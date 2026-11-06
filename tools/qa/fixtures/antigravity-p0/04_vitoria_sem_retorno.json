@@ -33,13 +33,13 @@
     }
   },
   "attributes": {
-    "strength": 0,
-    "agility": 0,
+    "zanjutsu": 0,
+    "hakuda": 0,
     "vitality": 0,
-    "reiatsu": 0,
-    "defense": 0,
-    "spiritual_power": 0,
-    "mastery": 0
+    "resistance": 0,
+    "kidou": 0,
+    "reserve": 0,
+    "control": 0
   },
   "quincy": {
     "profileMastery": 0.0,

@@ -1,9 +1,10 @@
-"""Script to generate synthetic P0 test fixtures for MAIN-SUB-01 progression audit."""
+"""Gerador de fixtures sintéticas P0 para auditoria de persistência de MAIN-SUB-01."""
 import json
 import os
 import uuid
 
-FIXTURES_DIR = r"c:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-design\tools\qa\fixtures\antigravity-p0"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FIXTURES_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "fixtures", "antigravity-p0"))
 
 RUKIA_UUID = "e5b8d810-7e3f-42a1-b844-0c2d385bb120"
 PLAYER_UUID = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
@@ -44,13 +45,13 @@ def make_base_player(race="shinigami", zanpakuto="asauchi"):
             }
         },
         "attributes": {
-            "strength": 0,
-            "agility": 0,
+            "zanjutsu": 0,
+            "hakuda": 0,
             "vitality": 0,
-            "reiatsu": 0,
-            "defense": 0,
-            "spiritual_power": 0,
-            "mastery": 0
+            "resistance": 0,
+            "kidou": 0,
+            "reserve": 0,
+            "control": 0
         },
         "quincy": {
             "profileMastery": 0.0,
@@ -190,7 +191,7 @@ def main():
     with open(os.path.join(FIXTURES_DIR, "06_tentativa_falhada_retry.json"), "w", encoding="utf-8") as f:
         json.dump(f6, f, indent=2)
 
-    print("Generated 6 synthetic fixtures in", FIXTURES_DIR)
+    print("Geradas 6 fixtures sintéticas em", FIXTURES_DIR)
 
 if __name__ == "__main__":
     main()

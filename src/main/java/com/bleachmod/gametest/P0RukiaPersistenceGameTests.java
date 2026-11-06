@@ -15,8 +15,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -25,8 +29,16 @@ import java.util.UUID;
 
 /**
  * P0 Rukia and Save Persistence Audit GameTests.
- * Validates save/load roundtrips, clone/death survival, checkpoint preservation,
- * idempotency of Asauchi claim, coop isolation, and Quincy relog normalization.
+ *
+ * NOTA DE ESCOPO:
+ * Esta suíte exercita os fluxos de serialização NBT, idempotência de recompensas,
+ * integridade de checkpoints em morte/clone, detecção física de ItemEntity no chão,
+ * recuperação de boss ausente sem softlock e isolamento de lifecycles da normalização Quincy.
+ *
+ * Distinções de escopo declaradas:
+ * - Testes de "sessão restaurada" simulam a desserialização de capability e inventário
+ *   em nível de servidor/GameTest. A homologação de relog com desconexão TCP de rede
+ *   exige observador de cliente dedicado real.
  */
 @GameTestHolder("bleachmod")
 @PrefixGameTestTemplate(false)
@@ -49,18 +61,27 @@ public final class P0RukiaPersistenceGameTests {
         return npc;
     }
 
+    private static void setupEncounterGround(GameTestHelper helper) {
+        for (int x = 4; x <= 10; x++) {
+            for (int z = -2; z <= 4; z++) {
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+            }
+        }
+    }
+
     @GameTest(template = "empty")
     public static void saveAndLoadPreservesAllRukiaStagesAndAttemptId(GameTestHelper helper) {
+        setupEncounterGround(helper);
         var player = createShinigamiPlayer(helper, "P0_Stages");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
         player.setPos(rukia.position());
 
+        QuestService.startQuest(player, RukiaOpeningQuest.KEY, rukia);
         var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
         var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
         helper.assertTrue(q != null, "Missing MAIN-SUB-01 quest definition");
 
         // 1. Accept Quest (Stage 0)
-        data.getPlayerQuestData().acceptQuest(RukiaOpeningQuest.KEY, q);
         var p0 = data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
         helper.assertTrue(RukiaOpeningQuest.stage(p0) == 0, "Initial stage must be 0");
         UUID originalAttempt = p0.getAttemptId();
@@ -114,13 +135,14 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(loadedCompleted.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Completed status must survive load");
         helper.assertTrue(pCompLoaded.isStarterAsauchiGranted(), "Asauchi granted flag must survive load");
 
+        StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
         helper.succeed();
     }
 
     @GameTest(template = "empty")
-    public static void relogDoesNotRepeatAsauchiRewardOrLoseAttemptIdentity(GameTestHelper helper) {
-        var player = createShinigamiPlayer(helper, "P0_RelogIdempotency");
+    public static void simulatedSessionRestorationMaintainsSingleAsauchiClaim(GameTestHelper helper) {
+        var player = createShinigamiPlayer(helper, "P0_SimulatedSession");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
         player.setPos(rukia.position());
 
@@ -128,7 +150,7 @@ public final class P0RukiaPersistenceGameTests {
         var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
         data.getPlayerQuestData().acceptQuest(RukiaOpeningQuest.KEY, q);
 
-        // Advance to stage 2 and talk to complete
+        // Advance to stage 2 and talk to complete initial delivery
         var p = data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
         p.setStoryTargetUuid(rukia.getUUID());
         p.setEncounterStarted(true);
@@ -137,21 +159,38 @@ public final class P0RukiaPersistenceGameTests {
         RukiaOpeningQuest.dialogue(player, rukia);
 
         helper.assertTrue(p.isStarterAsauchiGranted(), "Must have granted starter sword");
-        int countFirst = player.getInventory().countItem(ModItems.ASAUCHI.get());
-        helper.assertTrue(countFirst >= 1, "Player must hold at least 1 Asauchi");
+        int countInitial = player.getInventory().countItem(ModItems.ASAUCHI.get());
+        helper.assertTrue(countInitial == 1, "Player must hold exactly 1 Asauchi after delivery, got: " + countInitial);
 
-        // Simulate Relog: save NBT, load into fresh capability, call normalize and dialogue again
-        CompoundTag saved = data.save();
-        var reloggedPlayer = createShinigamiPlayer(helper, "P0_Relogged");
-        reloggedPlayer.setPos(rukia.position());
-        var reloggedData = PlayerCapability.get(reloggedPlayer).orElseThrow(() -> new IllegalStateException("Missing capability"));
-        reloggedData.load(saved);
-        ProgressionService.normalize(reloggedPlayer, reloggedData);
+        // Capture both capability state (PlayerData) AND vanilla inventory state
+        CompoundTag savedCaps = data.save();
+        ListTag savedInventory = new ListTag();
+        player.getInventory().save(savedInventory);
 
-        // Talking again must be completely idempotent: no additional sword
-        RukiaOpeningQuest.dialogue(reloggedPlayer, rukia);
-        int countSecond = reloggedPlayer.getInventory().countItem(ModItems.ASAUCHI.get());
-        helper.assertTrue(countSecond == countFirst, "Relog dialogue must not duplicate Asauchi: got " + countSecond + " vs " + countFirst);
+        // Create restored player session with identical GameProfile
+        var restoredPlayer = new FakePlayer(helper.getLevel(), player.getGameProfile());
+        restoredPlayer.setPos(rukia.position());
+        restoredPlayer.getInventory().load(savedInventory);
+        var restoredData = PlayerCapability.get(restoredPlayer).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        restoredData.load(savedCaps);
+        ProgressionService.normalize(restoredPlayer, restoredData);
+
+        // Verify restored session state before re-dialogue
+        helper.assertTrue(restoredPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1,
+                "Restored player inventory must contain exactly 1 Asauchi");
+        var restoredProgress = restoredData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        helper.assertTrue(restoredProgress.isStarterAsauchiGranted(), "Restored capability retains starterAsauchiGranted flag");
+
+        // Execute dialogue again on restored player
+        AABB area = restoredPlayer.getBoundingBox().inflate(6);
+        int droppedBefore = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
+        RukiaOpeningQuest.dialogue(restoredPlayer, rukia);
+        int droppedAfter = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
+
+        // Exact delta assertions: zero new items in inventory and zero new dropped items
+        int countAfterSecond = restoredPlayer.getInventory().countItem(ModItems.ASAUCHI.get());
+        helper.assertTrue(countAfterSecond == countInitial, "Inventory Asauchi count delta must be 0 (no duplicate): " + countAfterSecond);
+        helper.assertTrue(droppedAfter == droppedBefore, "World dropped Asauchi delta must be 0 (no dropped duplicate): " + (droppedAfter - droppedBefore));
 
         rukia.discard();
         helper.succeed();
@@ -159,40 +198,63 @@ public final class P0RukiaPersistenceGameTests {
 
     @GameTest(template = "empty")
     public static void cloneOnDeathPreservesCheckpointsAndPointsWithoutDataLoss(GameTestHelper helper) {
+        setupEncounterGround(helper);
         var player = createShinigamiPlayer(helper, "P0_DeathOriginal");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
         player.setPos(rukia.position());
 
-        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
-        var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
-        data.getPlayerQuestData().acceptQuest(RukiaOpeningQuest.KEY, q);
+        QuestService.startQuest(player, RukiaOpeningQuest.KEY, rukia);
         RukiaOpeningQuest.dialogue(player, rukia); // Stage 1 active
+        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
 
-        // Add SP, Ranks, Mastery
-        data.getResources().addTrainingPoints(75);
-        data.getAttributes().purchase(AttributeData.ZANJUTSU, data.getResources());
-        data.getCharacter().setZanpakutoMastery(CharacterData.ASAUCHI, "shikai", 15.5);
+        // Add exact 250 SP, purchase Zanjutsu level 1 (costs exactly 100 SP)
+        data.getResources().addTrainingPoints(250);
+        boolean bought = data.getAttributes().purchase(AttributeData.ZANJUTSU, data.getResources());
+        helper.assertTrue(bought, "Purchase of Zanjutsu rank 1 must succeed");
+        int expectedSp = 150; // 250 - 100
+        int expectedZanjutsu = 1;
+        double expectedMastery = 15.5;
+        data.getCharacter().setZanpakutoMastery(CharacterData.ASAUCHI, "shikai", expectedMastery);
 
         // Player dies during boss encounter -> onPlayerDeath rollbacks attempt but keeps checkpoint
         RukiaOpeningQuest.onPlayerDeath(player);
         var p = data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
         helper.assertTrue(RukiaOpeningQuest.isRetryPending(p), "Retry must be pending after death");
         helper.assertTrue(RukiaOpeningQuest.stage(p) == 1, "Stage 1 must be preserved on death checkpoint");
+        UUID expectedAttempt = p.getAttemptId();
+        UUID expectedTarget = p.getStoryTargetUuid();
 
-        // Clone to new player (respawn simulation)
+        // Simulate Clone event: serialize provider data, deserialize into respawned player, execute resetTransientState
         CompoundTag savedNbt = data.save();
         var respawned = createShinigamiPlayer(helper, "P0_DeathRespawned");
         var respawnedData = PlayerCapability.get(respawned).orElseThrow(() -> new IllegalStateException("Missing capability"));
         respawnedData.load(savedNbt);
         respawnedData.resetTransientState();
+        respawnedData.getCharacter().setActiveForm("zanpakuto", "sealed");
 
-        // Verify zero data loss on clone
-        helper.assertTrue(respawnedData.getResources().getTrainingPoints() >= 0, "SP balance must be consistent");
-        helper.assertTrue(respawnedData.getCharacter().getZanpakutoMastery(CharacterData.ASAUCHI, "shikai") == 15.5, "Mastery must survive");
+        // Verify EXACT equality without loose inequalities
+        helper.assertTrue(respawnedData.getResources().getTrainingPoints() == expectedSp,
+                "SP must be exactly " + expectedSp + " after clone, got: " + respawnedData.getResources().getTrainingPoints());
+        helper.assertTrue(respawnedData.getAttributes().level(AttributeData.ZANJUTSU) == expectedZanjutsu,
+                "Zanjutsu rank must be exactly " + expectedZanjutsu + " after clone, got: " + respawnedData.getAttributes().level(AttributeData.ZANJUTSU));
+        helper.assertTrue(respawnedData.getCharacter().getZanpakutoMastery(CharacterData.ASAUCHI, "shikai") == expectedMastery,
+                "Mastery must be exactly " + expectedMastery + " after clone");
+
         var pCloned = respawnedData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        helper.assertTrue(expectedAttempt.equals(pCloned.getAttemptId()), "AttemptId must match exactly after clone");
+        helper.assertTrue(expectedTarget.equals(pCloned.getStoryTargetUuid()), "StoryTargetUuid must match Rukia after clone");
         helper.assertTrue(RukiaOpeningQuest.isRetryPending(pCloned), "Retry pending must survive clone");
-        helper.assertTrue(rukia.getUUID().equals(pCloned.getStoryTargetUuid()), "Rukia UUID must survive clone");
+        helper.assertTrue(RukiaOpeningQuest.stage(pCloned) == 1, "Stage 1 checkpoint must survive clone");
 
+        // Omission safety verification: omit attributes tag on load
+        CompoundTag omittedTag = data.save();
+        omittedTag.remove("attributes");
+        PlayerData omittedData = new PlayerData();
+        omittedData.load(omittedTag);
+        helper.assertTrue(omittedData.getAttributes().level(AttributeData.ZANJUTSU) == 0,
+                "Omitted attributes tag must default safely to 0 without throwing");
+
+        StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
         helper.succeed();
     }
@@ -219,42 +281,125 @@ public final class P0RukiaPersistenceGameTests {
         QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 0, 1);
         QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 1, 1);
 
-        // Dialogue with full inventory must drop the sword safely without throwing
+        // Observe ItemEntity before dialogue in 6-block radius
+        AABB area = player.getBoundingBox().inflate(6);
+        int before = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
+                e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
+        helper.assertTrue(before == 0, "No Asauchi ItemEntity must exist before dialogue");
+
+        // Trigger dialogue with full inventory
         RukiaOpeningQuest.dialogue(player, rukia);
-        helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Quest completed with full inventory");
-        helper.assertTrue(p.isStarterAsauchiGranted(), "Sword marked granted even if dropped");
+
+        // Verify ItemEntity was dropped in the world
+        var droppedEntities = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
+                e -> e.getItem().is(ModItems.ASAUCHI.get()));
+        helper.assertTrue(droppedEntities.size() == 1,
+                "Exactly 1 Asauchi ItemEntity must be dropped on ground, found: " + droppedEntities.size());
+
+        ItemEntity dropped = droppedEntities.get(0);
+        helper.assertTrue(dropped.getItem().getCount() == 1, "Dropped Asauchi stack count must be exactly 1");
+        helper.assertTrue(dropped.getItem().is(ModItems.ASAUCHI.get()), "Dropped item must be ModItems.ASAUCHI");
+        helper.assertTrue(p.isStarterAsauchiGranted(), "Sword marked granted upon drop");
+
+        // Second dialogue call must be idempotent: no extra entity dropped
+        RukiaOpeningQuest.dialogue(player, rukia);
+        var droppedAfterSecond = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
+                e -> e.getItem().is(ModItems.ASAUCHI.get()));
+        helper.assertTrue(droppedAfterSecond.size() == 1,
+                "Second dialogue call must not duplicate dropped Asauchi");
 
         rukia.discard();
         helper.succeed();
     }
 
     @GameTest(template = "empty")
-    public static void reproduceQuincySealedNormalizationOnRelog(GameTestHelper helper) {
-        // Create Quincy player
-        var quincyPlayer = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "P0_QuincyAudit"));
+    public static void reproduceQuincyFormNormalizationToSealed(GameTestHelper helper) {
+        // Lifecycle 1: Form normalization via ProgressionService.normalize
+        var quincyPlayer = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "P0_QuincyNorm"));
+        var data = PlayerCapability.get(quincyPlayer).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        data.initializeQuincy();
+
+        data.getCharacter().setSelectedForm("quincy", "vollstandig");
+        data.getCharacter().setActiveForm("quincy", "vollstandig");
+
+        helper.assertTrue("quincy".equals(data.getCharacter().getRace()), "Race must be quincy");
+        helper.assertTrue("vollstandig".equals(data.getCharacter().getActiveForm()), "Active form set before normalize");
+
+        // ProgressionService.normalize validates registered forms in FormRegistry.
+        // Because FormRegistry only knows 'shinigami', for quincy it returns null -> forces sealed.
+        ProgressionService.normalize(data);
+
+        helper.assertTrue("sealed".equals(data.getCharacter().getActiveForm()),
+                "DIAGNOSTICO CONFIRMADO: normalize() forca activeForm para 'sealed' por falta de suporte racial no FormRegistry");
+        helper.assertTrue("sealed".equals(data.getCharacter().getSelectedForm()),
+                "DIAGNOSTICO CONFIRMADO: normalize() forca selectedForm para 'sealed'");
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void testQuincyTransientResetLifecycle(GameTestHelper helper) {
+        // Lifecycle 2: Transient state reset via resetTransientState (called on clone, logout, dimension travel)
+        var quincyPlayer = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "P0_QuincyTrans"));
         var data = PlayerCapability.get(quincyPlayer).orElseThrow(() -> new IllegalStateException("Missing capability"));
         data.initializeQuincy();
 
         data.getQuincy().grantVollstandig();
         data.getQuincy().setVollstandigActive(true);
-        data.getCharacter().setSelectedForm("quincy", "vollstandig");
-        data.getCharacter().setActiveForm("quincy", "vollstandig");
+        helper.assertTrue(data.getQuincy().isVollstandigActive(), "Vollstandig active before reset");
+        helper.assertTrue(data.getQuincy().hasVollstandig(), "Vollstandig learned before reset");
 
-        // Before normalization, custom quincy form is present
-        helper.assertTrue("quincy".equals(data.getCharacter().getRace()), "Race must be quincy");
-        helper.assertTrue("vollstandig".equals(data.getCharacter().getActiveForm()), "Active form set before normalize");
+        // Executing resetTransientState directly
+        data.resetTransientState();
 
-        // ProgressionService.normalize is called on login/relog
-        ProgressionService.normalize(data);
-
-        // Audit assertion: proves the reported P0 suspicion that Quincy is normalized to Shinigami sealed
-        helper.assertTrue("sealed".equals(data.getCharacter().getActiveForm()),
-                "CONFIRMED SUSPICION: Quincy activeForm was normalized to sealed");
-        helper.assertTrue("sealed".equals(data.getCharacter().getSelectedForm()),
-                "CONFIRMED SUSPICION: Quincy selectedForm was normalized to sealed");
         helper.assertTrue(!data.getQuincy().isVollstandigActive(),
-                "Transient vollstandigActive is cleared as intended");
+                "resetTransientState() desativa a flag transitiva vollstandigActive com sucesso");
+        helper.assertTrue(data.getQuincy().hasVollstandig(),
+                "resetTransientState() preserva a concessao permanente de Vollstandig");
 
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void missingBossEncounterRecoversViaRukiaWithoutSoftlock(GameTestHelper helper) {
+        // Segundo caso equivalente proposto pela frente: Recuperacao de boss ausente/despawnado
+        setupEncounterGround(helper);
+        var player = createShinigamiPlayer(helper, "P0_MissingBossRecovery");
+        var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
+        player.setPos(rukia.position());
+
+        QuestService.startQuest(player, RukiaOpeningQuest.KEY, rukia);
+        // Inicia o encontro (Stage 1 ativo)
+        RukiaOpeningQuest.dialogue(player, rukia);
+        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        var p = data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        helper.assertTrue(p.isEncounterStarted(), "Encounter started");
+        helper.assertTrue(RukiaOpeningQuest.stage(p) == 1, "Must be at stage 1");
+        UUID initialAttempt = p.getAttemptId();
+
+        // Discard any spawned boss to simulate missing/despawned boss in the world
+        for (var entity : helper.getLevel().getAllEntities()) {
+            if (entity instanceof com.bleachmod.entity.HollowBossEntity boss
+                    && entity.getPersistentData().hasUUID(Reference.TAG_QUEST_OWNER)
+                    && player.getUUID().equals(entity.getPersistentData().getUUID(Reference.TAG_QUEST_OWNER))) {
+                boss.discard();
+            }
+        }
+
+        // Chamada de recoverMissingEncounter detecta a ausencia do boss e reseta a tentativa:
+        RukiaOpeningQuest.recoverMissingEncounter(player, rukia);
+
+        helper.assertTrue(RukiaOpeningQuest.isRetryPending(p), "Retry must become pending after missing boss recovery");
+        helper.assertTrue(!initialAttempt.equals(p.getAttemptId()), "AttemptId must be renewed to prevent stale credits");
+        helper.assertTrue(!p.isEncounterStarted(), "Encounter must be marked unstarted so dialogue can respawn");
+        helper.assertTrue(RukiaOpeningQuest.stage(p) == 1, "Stage 1 checkpoint must be preserved");
+
+        // Interagir novamente com Rukia reinicia o boss sem softlock
+        RukiaOpeningQuest.dialogue(player, rukia);
+        helper.assertTrue(p.isEncounterStarted(), "Boss encounter successfully restarted after recovery");
+
+        StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
+        rukia.discard();
         helper.succeed();
     }
 }
