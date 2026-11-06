@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 9,
+  "character": {
+    "race": "shinigami",
+    "zanpakutoIdentity": "asauchi",
+    "selectedFormGroup": "zanpakuto",
+    "selectedForm": "sealed",
+    "activeFormGroup": "zanpakuto",
+    "activeForm": "sealed",
+    "unlockedForms": [
+      "sealed"
+    ],
+    "unlockedTechniques": [],
+    "formMasteries": {},
+    "techniqueMasteries": {},
+    "senbonBlade": 0,
+    "iceArmorVisual": false,
+    "carryState": 0
+  },
+  "resources": {
+    "maxReiatsu": 100.0,
+    "currentReiatsu": 100.0,
+    "stamina": 100.0,
+    "maxStamina": 100.0,
+    "trainingPoints": 0
+  },
+  "skills": {
+    "skills": {
+      "zanpakuto": {
+        "level": 0,
+        "maxLevel": 2
+      }
+    }
+  },
+  "attributes": {
+    "strength": 0,
+    "agility": 0,
+    "vitality": 0,
+    "reiatsu": 0,
+    "defense": 0,
+    "spiritual_power": 0,
+    "mastery": 0
+  },
+  "quincy": {
+    "profileMastery": 0.0,
+    "vollstandigLearned": false,
+    "antithesisBound": false,
+    "vollstandigActive": false,
+    "vollstandigMastery": 0.0,
+    "masteries": {},
+    "advancedMasteries": {}
+  },
+  "guard": {
+    "posture": 100.0,
+    "broken": false
+  },
+  "status": {
+    "hasCreatedCharacter": true
+  },
+  "appearance": {
+    "skinType": "default",
+    "slim": false,
+    "pieces": {}
+  },
+  "playerQuestData": {
+    "quests": {},
+    "sagaUnlocks": {},
+    "trackedQuestId": null,
+    "waypoints": {}
+  }
+}
