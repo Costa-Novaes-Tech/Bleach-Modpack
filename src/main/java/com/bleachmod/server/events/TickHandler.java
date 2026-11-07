@@ -7,6 +7,7 @@ import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.evolution.FormData;
 import com.bleachmod.common.evolution.TransformationsHelper;
 import com.bleachmod.common.network.SyncHelper;
+import com.bleachmod.common.technique.TechniqueService;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.TickEvent;
@@ -25,22 +26,45 @@ public class TickHandler {
             return;
         }
         PlayerCapability.get(player).ifPresent(data -> {
+            if (com.bleachmod.common.ZanpakutoCarry.update(player, data)) SyncHelper.appearance(player);
             if (!data.getStatus().hasCreatedCharacter()) {
+                com.bleachmod.common.technique.SenbonzakuraTechniqueService.cancel(player); com.bleachmod.common.technique.BenihimeTechniqueService.cancel(player);
                 return;
             }
             if (!player.isAlive() || player.isSpectator()) {
+                com.bleachmod.common.technique.SenbonzakuraTechniqueService.cancel(player); com.bleachmod.common.technique.BenihimeTechniqueService.cancel(player);
+                com.bleachmod.common.quincy.QuincyVollstandigService.stop(player,data);
                 data.resetTransientState();
+                com.bleachmod.common.GuardService.publish(player, data);
                 return;
             }
 
+            data.getStatus().tickTransientState();
+            com.bleachmod.common.GuardService.tick(player, data);
+            com.bleachmod.common.StaminaService.tick(player, data);
+            com.bleachmod.common.DodgeService.tick(player, data);
+
             float previousEnergy = data.getResources().getCurrentReiatsu();
             int previousCharge = data.getResources().getActionCharge();
+            TechniqueService.tickIgnition(player, data);
+            com.bleachmod.common.technique.FlameWaveService.tick(player, data);
+            com.bleachmod.common.technique.HyorinmaruTechniqueService.tick(player, data);
+            com.bleachmod.common.technique.NozarashiTechniqueService.tick(player, data);
+            TechniqueService.tickFlameFanGround(player, data);
+            TechniqueService.tickFlameBarrageGround(player, data);
+            TechniqueService.tickFlameDash(player, data);
+            com.bleachmod.common.technique.SenbonzakuraTechniqueService.tick(player, data); com.bleachmod.common.technique.BenihimeTechniqueService.tick(player,data);
+            com.bleachmod.common.quincy.QuincyTechniqueService.tickServer(player, data);
+            com.bleachmod.common.quincy.QuincyVollstandigService.tick(player,data);
             FormData active = TransformationsHelper.getActiveFormData(data);
             float drain = active == null ? 0.0F : CombatBalance.formDrain((float) active.getEnergyDrain(),
                     data.getAttributes().level(AttributeData.CONTROL));
-            if (drain > 0.0F) {
+            if(com.bleachmod.common.quincy.QuincyVollstandigService.active(player)) {
+                // Quincy maintenance is owned by its form service, without base regeneration.
+            } else if (drain > 0.0F) {
                 data.getResources().addReiatsu(-drain);
-                if (data.getResources().getCurrentReiatsu() <= data.getResources().getMaxReiatsu() * Reference.REVERT_REIATSU_RATIO) {
+                if (!data.getResources().areCostsDisabled()
+                        && data.getResources().getCurrentReiatsu() <= data.getResources().getMaxReiatsu() * Reference.REVERT_REIATSU_RATIO) {
                     FormModeHandler.revertToSealed(player, data, Component.translatable("message.bleachmod.form.drained_reiatsu"));
                 }
             } else {
@@ -57,18 +81,7 @@ public class TickHandler {
             if (player.tickCount % 4 == 0 || (previousEnergy != data.getResources().getCurrentReiatsu()
                     && (data.getResources().getCurrentReiatsu() == data.getResources().getMaxReiatsu()
                     || data.getResources().getCurrentReiatsu() == 0))) {
-                if (previousEnergy != data.getResources().getCurrentReiatsu() || previousCharge != data.getResources().getActionCharge())
-                    SyncHelper.resources(player);
-            }
-            active = TransformationsHelper.getActiveFormData(data);
-            if (player.tickCount % 100 == 0 && active != null && !Reference.FORM_SEALED.equals(active.getName())) {
-                data.getCharacter().addMastery(
-                        data.getCharacter().getActiveFormGroup(),
-                        active.getName(),
-                        active.getPassiveMasteryEveryFiveSeconds(),
-                        active.getMaxMastery()
-                );
-                SyncHelper.full(player);
+                SyncHelper.resources(player); // Owner HUD receives cooldown snapshots even at full reiatsu.
             }
         });
     }
@@ -78,6 +91,10 @@ public class TickHandler {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        PlayerCapability.get(player).ifPresent(data -> data.resetTransientState());
+        PlayerCapability.get(player).ifPresent(data -> {
+            data.getStatus().setCooldownsDisabled(false);
+            data.getResources().setCostsDisabled(false);
+            data.resetTransientState();
+        });
     }
 }

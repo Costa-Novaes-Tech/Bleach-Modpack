@@ -4,6 +4,8 @@ import com.bleachmod.Reference;
 import com.bleachmod.common.network.c2s.ClaimQuestRewardC2S;
 import com.bleachmod.common.network.c2s.ConfirmCharacterC2S;
 import com.bleachmod.common.network.c2s.ExecuteActionC2S;
+import com.bleachmod.common.network.c2s.ExecuteTechniqueC2S;
+import com.bleachmod.common.network.c2s.ExecuteTechniqueSlotC2S;
 import com.bleachmod.common.network.c2s.QuestActionC2S;
 import com.bleachmod.common.network.c2s.SelectFormC2S;
 import com.bleachmod.common.network.c2s.SetTrackedQuestC2S;
@@ -16,6 +18,7 @@ import com.bleachmod.common.network.s2c.ProgressionSyncS2C;
 import com.bleachmod.common.network.s2c.ResourceSyncS2C;
 import com.bleachmod.common.network.s2c.StoryToastS2C;
 import com.bleachmod.common.network.s2c.SyncQuestRegistryS2C;
+import com.bleachmod.common.network.s2c.OpenNpcQuestScreenS2C;
 import com.bleachmod.common.network.s2c.DamageIndicatorS2C;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkRegistry;
@@ -38,6 +41,7 @@ public final class NetworkHandler {
     }
 
     public static void register() {
+        // Guard is appended below to preserve the previous discriminators.
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.PurchaseAttributeC2S.class,
             com.bleachmod.common.network.c2s.PurchaseAttributeC2S::encode, com.bleachmod.common.network.c2s.PurchaseAttributeC2S::decode,
             com.bleachmod.common.network.c2s.PurchaseAttributeC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
@@ -47,6 +51,8 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, SelectFormC2S.class, SelectFormC2S::encode, SelectFormC2S::decode, SelectFormC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, UpdateStatC2S.class, UpdateStatC2S::encode, UpdateStatC2S::decode, UpdateStatC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, ExecuteActionC2S.class, ExecuteActionC2S::encode, ExecuteActionC2S::decode, ExecuteActionC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, ExecuteTechniqueC2S.class, ExecuteTechniqueC2S::encode, ExecuteTechniqueC2S::decode, ExecuteTechniqueC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, ExecuteTechniqueSlotC2S.class, ExecuteTechniqueSlotC2S::encode, ExecuteTechniqueSlotC2S::decode, ExecuteTechniqueSlotC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, UpdateSkillC2S.class, UpdateSkillC2S::encode, UpdateSkillC2S::decode, UpdateSkillC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, ConfirmCharacterC2S.class, ConfirmCharacterC2S::encode, ConfirmCharacterC2S::decode, ConfirmCharacterC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, PlayerSyncS2C.class, PlayerSyncS2C::encode, PlayerSyncS2C::decode, PlayerSyncS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
@@ -57,10 +63,33 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, StoryToastS2C.class, StoryToastS2C::encode, StoryToastS2C::decode, StoryToastS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, ActionFeedbackS2C.class, ActionFeedbackS2C::encode, ActionFeedbackS2C::decode, ActionFeedbackS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, DamageIndicatorS2C.class, DamageIndicatorS2C::encode, DamageIndicatorS2C::decode, DamageIndicatorS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, OpenNpcQuestScreenS2C.class, OpenNpcQuestScreenS2C::encode, OpenNpcQuestScreenS2C::decode, OpenNpcQuestScreenS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.DodgeC2S.class,
+                com.bleachmod.common.network.c2s.DodgeC2S::encode, com.bleachmod.common.network.c2s.DodgeC2S::decode,
+                com.bleachmod.common.network.c2s.DodgeC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.GuardC2S.class,
+                com.bleachmod.common.network.c2s.GuardC2S::encode, com.bleachmod.common.network.c2s.GuardC2S::decode,
+                com.bleachmod.common.network.c2s.GuardC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.SenbonPetalsS2C.class,
+                com.bleachmod.common.network.s2c.SenbonPetalsS2C::encode, com.bleachmod.common.network.s2c.SenbonPetalsS2C::decode,
+                com.bleachmod.common.network.s2c.SenbonPetalsS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.BenihimeFrameS2C.class,
+                com.bleachmod.common.network.s2c.BenihimeFrameS2C::encode,com.bleachmod.common.network.s2c.BenihimeFrameS2C::decode,
+                com.bleachmod.common.network.s2c.BenihimeFrameS2C::handle,Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++,com.bleachmod.common.network.s2c.HigashiExecutionS2C.class,
+                com.bleachmod.common.network.s2c.HigashiExecutionS2C::encode,com.bleachmod.common.network.s2c.HigashiExecutionS2C::decode,
+                com.bleachmod.common.network.s2c.HigashiExecutionS2C::handle,Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.ReleaseCinematicS2C.class, com.bleachmod.common.network.s2c.ReleaseCinematicS2C::encode, com.bleachmod.common.network.s2c.ReleaseCinematicS2C::decode, com.bleachmod.common.network.s2c.ReleaseCinematicS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.UpdateAppearanceC2S.class, com.bleachmod.common.network.c2s.UpdateAppearanceC2S::encode, com.bleachmod.common.network.c2s.UpdateAppearanceC2S::decode, com.bleachmod.common.network.c2s.UpdateAppearanceC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.OpenAppearanceEditorS2C.class, com.bleachmod.common.network.s2c.OpenAppearanceEditorS2C::encode, com.bleachmod.common.network.s2c.OpenAppearanceEditorS2C::decode, com.bleachmod.common.network.s2c.OpenAppearanceEditorS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendToServer(Object message) {
         CHANNEL.sendToServer(message);
+    }
+
+    public static void sendToTrackingAndSelf(Object message, ServerPlayer player) {
+        CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), message);
     }
 
     public static void sendToPlayer(Object message, ServerPlayer player) {

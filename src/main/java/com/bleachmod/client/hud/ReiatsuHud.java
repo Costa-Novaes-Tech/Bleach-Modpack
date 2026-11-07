@@ -1,20 +1,19 @@
 package com.bleachmod.client.hud;
 
-import com.bleachmod.client.BleachTextures;
+import com.bleachmod.client.gui.layout.LayoutContext;
+import com.bleachmod.client.gui.layout.LayoutRenderer;
 import com.bleachmod.common.CombatBalance;
 import com.bleachmod.common.data.AttributeData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.data.PlayerData;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 /**
- * Renders the Bleach concept HUD: a single panel showing VIDA / REIATSU / TRANSFORMACAO,
- * anchored top-left, with Spirit Points and the active Zanpakutō stage inside the
- * Transformacao row. Vanilla hearts are hidden by VanillaHealthHider once a character
- * exists, so this HUD owns the player's HP visualization.
+ * Renders the compact Bleach HUD: VIDA / REIATSU / TRANSFORMACAO stay in a
+ * responsive panel at the upper-left, while the detailed resource information
+ * sits beside the hotbar. Vanilla hearts are hidden by VanillaHealthHider once a
+ * character exists, so this HUD owns the player's HP visualization.
  */
 public final class ReiatsuHud {
     private static float shownCharge;
@@ -33,68 +32,46 @@ public final class ReiatsuHud {
                 return;
             }
             renderPanel(mc, graphics, screenWidth, screenHeight, data);
+            GuardVisuals.hud(graphics, screenWidth, screenHeight, data);
         });
     };
 
     private static void renderPanel(Minecraft mc, net.minecraft.client.gui.GuiGraphics g,
                                     int screenWidth, int screenHeight, PlayerData data) {
-        float scale = BleachTextures.HUD_SCALE;
-        int panelSrcW = BleachTextures.HUD_SRC_W;
-        int panelSrcH = BleachTextures.HUD_SRC_H;
-        int panelW = Math.round(panelSrcW * scale);
-        int panelH = Math.round(panelSrcH * scale);
-        int x = 6;
-        int y = 6;
+        // Positions, sizes and colors live in assets/bleachmod/gui_layouts/hud_*.json;
+        // this method only supplies the live values.
+        var resources = data.getResources();
+        LayoutContext context = new LayoutContext()
+                .value("health", computeHealthRatio(mc, data))
+                .value("reiatsu", resources.getCurrentReiatsu() / Math.max(1f, resources.getMaxReiatsu()))
+                .value("transform", computeTransformRatio(mc, data))
+                .value("stamina", resources.getStamina() / Math.max(1f, resources.getMaxStamina()))
+                .text("stamina_now", (int) Math.ceil(resources.getStamina()))
+                .text("stamina_max", (int) Math.ceil(resources.getMaxStamina()))
+                .text("reiatsu_now", (int) resources.getCurrentReiatsu())
+                .text("reiatsu_max", (int) resources.getMaxReiatsu())
+                .text("active_form", "quincy".equals(data.getCharacter().getRace()) ? net.minecraft.network.chat.Component.literal("Quincy") : com.bleachmod.common.evolution.FormNames.of(data.getCharacter(), data.getCharacter().getActiveForm()))
+                .text("target_form", "quincy".equals(data.getCharacter().getRace()) ? net.minecraft.network.chat.Component.literal("Quincy") : com.bleachmod.common.evolution.FormNames.of(data.getCharacter(), data.getCharacter().getTargetForm()))
+                .flag("form_pending", data.getCharacter().hasPendingTarget())
+                .text("tp", (int) resources.getTrainingPoints())
+                .text("cooldowns", formatCooldowns(data))
+                .flag("stamina_exhausted", resources.isStaminaExhausted())
+                .flag("in_combat", data.getStatus().isHudInCombat());
 
-        // Panel base (hud_panel_full.png) drawn at scale.
-        g.pose().pushPose();
-        g.pose().translate(x, y, 0);
-        g.pose().scale(scale, scale, 1.0F);
-        BleachTextures.blit(g, BleachTextures.HUD_PANEL, 0, 0, panelSrcW, panelSrcH, panelSrcW, panelSrcH);
-        g.pose().popPose();
+        LayoutRenderer.render(g, mc.font, "hud_status", context, screenWidth, screenHeight);
+        LayoutRenderer.render(g, mc.font, "hud_info", context, screenWidth, screenHeight);
+    }
 
-        // Three bar rows: VIDA, REIATSU, TRANSFORMACAO.
-        // Each fill uses the measured bounds of its own well. The three rows have
-        // different left edges and widths because their labels and right caps differ.
-        float healthRatio = computeHealthRatio(mc, data);
-        float reiatsuRatio = Math.max(0f, Math.min(1f,
-                data.getResources().getCurrentReiatsu() / Math.max(1f, data.getResources().getMaxReiatsu())));
-        float transformRatio = computeTransformRatio(mc, data);
-
-        drawConceptBar(g, x, y, scale,
-                BleachTextures.HUD_HEALTH_BOUNDS,
-                BleachTextures.HUD_HEALTH_FILL, healthRatio);
-        drawConceptBar(g, x, y, scale,
-                BleachTextures.HUD_REIATSU_BOUNDS,
-                BleachTextures.HUD_REIATSU_FILL, reiatsuRatio);
-        drawConceptBar(g, x, y, scale,
-                BleachTextures.HUD_TRANSFORM_BOUNDS,
-                BleachTextures.HUD_TRANSFORM_FILL, transformRatio);
-
-        // Percentage labels (drawn in code so they track the live value).
-        drawPercentLabel(g, mc.font, x, y, scale,
-                BleachTextures.HUD_HEALTH_BOUNDS, healthRatio * 100f);
-        drawPercentLabel(g, mc.font, x, y, scale,
-                BleachTextures.HUD_REIATSU_BOUNDS, reiatsuRatio * 100f);
-        drawPercentLabel(g, mc.font, x, y, scale,
-                BleachTextures.HUD_TRANSFORM_BOUNDS, transformRatio * 100f);
-
-        // SP + Zanpakutō stage live inside the Transformacao row, below the bar fill.
-        BleachTextures.HudBarBounds transformBounds = BleachTextures.HUD_TRANSFORM_BOUNDS;
-        int infoY = y + Math.round((transformBounds.y() + transformBounds.height() + 12) * scale);
-        int infoX = x + Math.round(BleachTextures.HUD_HEALTH_BOUNDS.bottomX() * scale);
-        g.drawString(mc.font,
-                Component.translatable("hud.bleachmod.reiatsu",
-                        (int) data.getResources().getCurrentReiatsu(),
-                        (int) data.getResources().getMaxReiatsu()),
-                infoX, infoY, 0xE8C547, false);
-        g.drawString(mc.font,
-                Component.translatable("hud.bleachmod.target",
-                        Component.translatable("form.bleachmod." + data.getCharacter().getActiveForm())),
-                infoX, infoY + 11, 0xCAB7FF, false);
-        g.drawString(mc.font,
-                Component.translatable("hud.bleachmod.tp", (int) data.getResources().getTrainingPoints()),
-                infoX, infoY + 22, 0xA0E8A0, false);
+    private static String formatCooldowns(PlayerData data) {
+        if (data.getStatus().areHudCooldownsDisabled()) return "TEST";
+        int[] values = data.getStatus().getHudCooldowns();
+        String[] slots = {"1", "2", "3", "4"};
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < slots.length; i++) {
+            if (i > 0) result.append("  ");
+            result.append(slots[i]).append(":").append(values[i] == 0 ? "OK" : (int) Math.ceil(values[i] / 20.0) + "s");
+        }
+        return result.toString();
     }
 
     private static float computeHealthRatio(Minecraft mc, PlayerData data) {
@@ -124,49 +101,5 @@ public final class ReiatsuHud {
             previousRender = 0L;
         }
         return Math.max(0f, Math.min(1f, shownCharge / 100f));
-    }
-
-    private static void drawConceptBar(net.minecraft.client.gui.GuiGraphics g, int panelX, int panelY,
-                                       float scale, BleachTextures.HudBarBounds bounds,
-                                       ResourceLocation fillTexture, float ratio) {
-        if (ratio <= 0f) {
-            return;
-        }
-        int destY = panelY + Math.round(bounds.y() * scale);
-        int destH = Math.max(1, Math.round(bounds.height() * scale));
-
-        // Draw one GUI-pixel slice at a time. Both sides interpolate between their
-        // measured top and bottom positions, producing the same slanted well as the
-        // reference instead of a rectangular fill that crosses the frame.
-        for (int row = 0; row < destH; row++) {
-            float t = destH == 1 ? 0.5F : (row + 0.5F) / destH;
-            float sourceRow = t * bounds.height();
-            int left = panelX + Math.round(lerp(bounds.topX(), bounds.bottomX(), t) * scale);
-            int right = panelX + Math.round(lerp(bounds.topRight(), bounds.bottomRight(), t) * scale);
-            int fullWidth = Math.max(1, right - left);
-            int visibleWidth = Math.max(1, Math.round(fullWidth * ratio));
-            int srcY = Math.min(BleachTextures.HUD_FILL_SRC_H - 1,
-                    (int) (sourceRow * BleachTextures.HUD_FILL_SRC_H / bounds.height()));
-
-            BleachTextures.blitSlice(g, fillTexture, left, destY + row, visibleWidth, 1,
-                    0, srcY,
-                    Math.max(1, Math.round(BleachTextures.HUD_FILL_SRC_W * ratio)), 1,
-                    BleachTextures.HUD_FILL_SRC_W, BleachTextures.HUD_FILL_SRC_H);
-        }
-    }
-
-    private static float lerp(int start, int end, float amount) {
-        return start + (end - start) * amount;
-    }
-
-    private static void drawPercentLabel(net.minecraft.client.gui.GuiGraphics g, net.minecraft.client.gui.Font font,
-                                         int panelX, int panelY, float scale,
-                                         BleachTextures.HudBarBounds bounds, float percent) {
-        int pct = Math.round(percent);
-        String text = pct + "%";
-        int rightX = panelX + Math.round(bounds.percentRight() * scale) - font.width(text);
-        int centerY = panelY + Math.round((bounds.y() + bounds.height() / 2f) * scale) - 4;
-        g.drawString(font, text, rightX + 1, centerY + 1, 0x80000000, false);
-        g.drawString(font, text, rightX, centerY, 0xFFFFFFFF, false);
     }
 }

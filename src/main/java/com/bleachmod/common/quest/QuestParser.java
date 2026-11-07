@@ -41,11 +41,26 @@ public final class QuestParser {
         if (json.has("category")) {
             quest.setCategory(json.get("category").getAsString());
         }
+        if (json.has("quest_giver")) {
+            String questGiver = json.get("quest_giver").getAsString();
+            if (!questGiver.matches("[a-z0-9_]{1,64}")) {
+                throw new IllegalArgumentException("Invalid quest giver: " + questGiver);
+            }
+            quest.setQuestGiver(questGiver);
+        }
         if (json.has("parallel_objectives")) {
             quest.setParallelObjectives(json.get("parallel_objectives").getAsBoolean());
         }
         if (json.has("prerequisites")) {
             quest.setPrerequisites(QuestPrerequisites.fromJson(json.getAsJsonObject("prerequisites")));
+        }
+        if (json.has("story")) {
+            quest.setStory(StoryQuestInfo.fromJson(json.getAsJsonObject("story")));
+            if (quest.getType() != QuestType.SAGA) throw new IllegalArgumentException("Story must belong to a saga");
+            if (quest.getPrerequisites().getOperator() != QuestPrerequisites.Operator.AND
+                    || quest.getPrerequisites().getConditions().stream().noneMatch(c ->
+                    c.type() == QuestPrerequisites.ConditionType.RACE && "shinigami".equals(c.race())))
+                throw new IllegalArgumentException("Story requires Shinigami");
         }
         if (json.has("objectives")) {
             json.getAsJsonArray("objectives").forEach(el -> quest.getObjectives().add(parseObjective(el.getAsJsonObject())));
@@ -62,22 +77,44 @@ public final class QuestParser {
     private static QuestObjective parseObjective(JsonObject json) {
         if (json.get("count").getAsInt() < 1 || json.get("count").getAsInt() > 10000)
             throw new IllegalArgumentException("Objective count must be 1..10000");
-        if (json.has("spawn") && !"NATURAL".equalsIgnoreCase(json.get("spawn").getAsString()))
-            throw new IllegalArgumentException("QUEST spawning is not supported in this MVP; use NATURAL");
-        if (json.has("count_mode") && !"ANY_MATCHING".equalsIgnoreCase(json.get("count_mode").getAsString()))
-            throw new IllegalArgumentException("Use ANY_MATCHING with NATURAL");
-        String id = json.has("entity") ? json.get("entity").getAsString() : json.get("item").getAsString();
-        if (!id.matches("#?[a-z0-9_.-]+:[a-z0-9_./-]+")) throw new IllegalArgumentException("Invalid resource ID: " + id);
+
+        if ("STORY".equals(json.get("type").getAsString()))
+            return new com.bleachmod.common.quest.objectives.StoryObjective(
+                    com.bleachmod.common.quest.objectives.StoryObjective.Action.valueOf(json.get("action").getAsString()),
+                    json.get("description").getAsString());
+        String id = json.has("entity")
+                ? json.get("entity").getAsString()
+                : json.get("item").getAsString();
+
+        if (!id.matches("#?[a-z0-9_.-]+:[a-z0-9_./-]+"))
+            throw new IllegalArgumentException("Invalid resource ID: " + id);
+
         String type = json.get("type").getAsString().toUpperCase(java.util.Locale.ROOT);
+
         return switch (type) {
             case "KILL" -> new KillObjective(
                     json.get("entity").getAsString(),
                     json.get("count").getAsInt(),
-                    json.has("spawn") ? KillObjective.SpawnMode.valueOf(json.get("spawn").getAsString().toUpperCase()) : KillObjective.SpawnMode.NATURAL,
-                    json.has("count_mode") ? KillObjective.CountMode.valueOf(json.get("count_mode").getAsString().toUpperCase()) : KillObjective.CountMode.ANY_MATCHING
+                    json.has("spawn")
+                            ? KillObjective.SpawnMode.valueOf(
+                            json.get("spawn").getAsString().toUpperCase()
+                    )
+                            : KillObjective.SpawnMode.NATURAL,
+                    json.has("count_mode")
+                            ? KillObjective.CountMode.valueOf(
+                            json.get("count_mode").getAsString().toUpperCase()
+                    )
+                            : KillObjective.CountMode.ANY_MATCHING
             );
-            case "ITEM" -> new ItemObjective(json.get("item").getAsString(), json.get("count").getAsInt());
-            default -> throw new IllegalArgumentException("Unsupported objective type: " + type);
+
+            case "ITEM" -> new ItemObjective(
+                    json.get("item").getAsString(),
+                    json.get("count").getAsInt()
+            );
+
+            default -> throw new IllegalArgumentException(
+                    "Unsupported objective type: " + type
+            );
         };
     }
 

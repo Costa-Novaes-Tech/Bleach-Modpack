@@ -16,6 +16,8 @@ out
 # gradle
 build
 .gradle
+.test-launcher-cache/
+.test-launcher.lock
 
 # other
 eclipse
@@ -27,3 +29,16 @@ src/generated
 # Files from Forge MDK
 forge*changelog.txt
 /run-gametest/
+/run-benihime-qa/
+Docs/game-design/00-handoff2.0.md
+Docs/planejamento/plano-migracao-documentacao-2026-09-11.md
+
+# mapas baixados (grandes, licenca de terceiros)
+Maps/
+
+# python
+__pycache__/
+
+# logs de execucao e lixo do macOS
+/logs/
+.DS_Store

@@ -9,6 +9,8 @@ import com.bleachmod.common.network.s2c.ProgressionSyncS2C;
 import com.bleachmod.common.network.s2c.ResourceSyncS2C;
 import com.bleachmod.common.network.s2c.StoryToastS2C;
 import com.bleachmod.common.network.s2c.SyncQuestRegistryS2C;
+import com.bleachmod.common.network.s2c.OpenNpcQuestScreenS2C;
+import com.bleachmod.client.gui.NpcQuestScreen;
 import com.bleachmod.common.quest.QuestRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
@@ -33,6 +35,10 @@ public final class ClientPacketHandler {
     }
 
     public static void handleAppearanceSync(AppearanceSyncS2C msg) {
+        if (msg.nbt()!=null && msg.nbt().getBoolean("devCombatReset")) {
+            com.bleachmod.client.model.HigashiExecutionVisuals.cancelOwnerPresentation(msg.playerId());
+            return;
+        }
         apply(msg.playerId(), msg.nbt());
     }
 
@@ -52,14 +58,41 @@ public final class ClientPacketHandler {
         }
     }
 
+    public static void handleOpenAppearanceEditor() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+        PlayerCapability.get(mc.player).ifPresent(data -> {
+            if (data.getStatus().hasCreatedCharacter())
+                mc.setScreen(new com.bleachmod.client.gui.CharacterAppearanceScreen(data.getCharacter().getRace(), false));
+        });
+    }
+
+    public static void handleOpenNpcQuestScreen(OpenNpcQuestScreenS2C msg) {
+        Minecraft.getInstance().setScreen(new NpcQuestScreen(msg.npcId(), msg.entityId()));
+    }
+
     private static void apply(int playerId, CompoundTag nbt) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || nbt == null) {
             return;
         }
         Entity entity = mc.level.getEntity(playerId);
+        if(nbt.contains("benihimeEntrance")) com.bleachmod.client.cinematic.BenihimeEntranceClient.accept(playerId,nbt.getCompound("benihimeEntrance"));
+        if(nbt.contains("hyorinmaruCinematic")) com.bleachmod.client.cinematic.HyorinmaruCinematicClient.accept(playerId,nbt.getCompound("hyorinmaruCinematic"));
+        if(nbt.contains("senbonzakuraCinematic")) com.bleachmod.client.cinematic.SenbonzakuraCinematicClient.accept(playerId,nbt.getCompound("senbonzakuraCinematic"));
+        if(nbt.contains("quincyForm")) com.bleachmod.client.cinematic.QuincyVollstandigVisuals.accept(playerId,nbt.getCompound("quincyForm"));
+        if(nbt.contains("ryujinBankaiEntrance")) com.bleachmod.client.cinematic.RyujinBankaiEntranceClient.accept(playerId,nbt.getCompound("ryujinBankaiEntrance"));
+        if(nbt.contains("signatureView")) com.bleachmod.client.model.SignatureActionVisuals.accept(playerId,nbt.getCompound("signatureView"));
+        if (nbt.contains("releaseView")) com.bleachmod.client.model.ZanpakutoReleaseAnimation.accept(playerId, nbt.getCompound("releaseView"));
+        if (nbt.contains("elementalView")) com.bleachmod.client.model.ElementalActionVisuals.accept(playerId, nbt.getCompound("elementalView"));
         if (entity instanceof Player player) {
-            PlayerCapability.get(player).ifPresent(data -> data.load(nbt));
+            PlayerCapability.get(player).ifPresent(data -> {
+                data.load(nbt);
+                if (nbt.contains("senbonHud")) data.getStatus().readSenbonHud(nbt.getCompound("senbonHud"));
+                if(nbt.contains("benihimeHud"))data.getStatus().readBenihimeHud(nbt.getCompound("benihimeHud"));
+                if (nbt.contains("guardView")) data.getGuard().readSnapshot(nbt.getCompound("guardView"));
+                if (nbt.contains("techniqueHud")) data.getStatus().readTechniqueHud(nbt.getCompound("techniqueHud"));
+            });
         }
     }
 }

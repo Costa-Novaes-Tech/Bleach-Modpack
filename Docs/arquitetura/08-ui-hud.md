@@ -10,12 +10,8 @@ Status de 304 × 228 mantém sete atributos/BP, com tooltips de compra. Radial e
 
 A branch `Life-UI` substitui os corações de Minecraft por uma HUD Bleach toda desenhada em código:
 
-- Painel base: `src/main/resources/assets/bleachmod/textures/gui/hud/bleach_hud_concept.png` (2170 × 725), desenhado em escala 0.45×.
-- Três trilhos de preenchimento entregues pelo usuário:
-  - `hud_health_fill.png` (Vida) — gradiente vermelho.
-  - `hud_reiatsu_fill.png` (Reiatsu) — gradiente azul.
-  - `hud_transform_fill.png` (Transformação) — gradiente vermelho→azul.
-- Spiritual Points e estágio da Zanpakutō ficam dentro da barra de Transformação. O game-side já chama esses valores de SP (Spiritual Points), embora a chave de tradução histórica seja `hud.bleachmod.tp`.
+- Painel e barras são definidos por dados: `gui_layouts/hud_status.json` e `gui_layouts/hud_info.json`. As texturas `status_panel.png` (480 × 118, `art_density` 2) e `status_fill_*.png` saem das artes originais em `art-src/gui/hud/` via `tools/gui/build_assets.py`. Guia completo: [Pipeline de GUI](../arte/pipeline-gui.md).
+- Reiatsu numérica, estágio da Zanpakutō e Spiritual Points formam um bloco separado no canto inferior esquerdo, imediatamente ao lado da hotbar (ou acima dela em telas estreitas). O game-side já chama esses valores de SP (Spiritual Points), embora a chave de tradução histórica seja `hud.bleachmod.tp`.
 - Cansaço da barra de Transformação: lê `ResourcesData.getActionCharge` (0–100). 0% quando o R não está sendo segurado.
 
 ### Suprimir corações vanilla
@@ -86,6 +82,7 @@ Quests e evolução têm superfícies distintas: uma **árvore de story** (tela 
 - Se `!hasCreatedCharacter`, o client **força** a tela (tick + key).
 - Carousel de raças com preview → customização (cabelo/olhos/aura/classe) → confirm seta a flag no server.
 - No Bleach MVP: uma raça (Shinigami) + nome da Zanpakutō / cores já bastam; o carousel pode ser stub.
+- **Bleach (19/10/2026):** `ConfirmRaceScreen` → `CharacterAppearanceScreen` (modelo clássico/slim, traje, cabelo, olhos, boca, cores de pele/cabelo/olhos por paleta, "Usar minha skin do Minecraft", Aleatório, Padrão, Voltar, Confirmar). Prévia 3D do próprio jogador via `AppearanceClient.preview`, sem enviar nada ao servidor. Na criação, ESC é bloqueado e Confirmar envia raça + aparência juntas.
 
 ### HUD de reiatsu / estágio
 
@@ -121,4 +118,4 @@ A tela K distribui sete categorias em duas colunas, mostra rank sem sufixo de ca
 
 ## Implementação Bleach — HUD (`bleach_player_hud`)
 
-A antiga `ReiatsuHud` foi rebatizada para overlay `bleach_player_hud` (registrado em `BleachClient.registerOverlays`) e reescrita para renderizar o painel conceitual. O overlay usa `GuiGraphics` para escalar o PNG inteiro com `PoseStack#scale`, depois blita cada fill na sua faixa interna e desenha a percentagem como texto. O cancelamento dos corações vanilla fica separado, em `VanillaHealthHider`, justamente porque o registro de overlay no Forge não permite removê-los.
+A antiga `ReiatsuHud` foi rebatizada para overlay `bleach_player_hud` (registrado em `BleachClient.registerOverlays`). Ela só calcula os valores (vida, reiatsu, carga, stamina, flags) num `LayoutContext`; posição, tamanho, cores e textos vêm dos layouts JSON, desenhados por `LayoutRenderer` num único `PoseStack`, com coordenadas em pixels da arte. O painel fica no tamanho nativo e só encolhe em telas estreitas (`max_width_fraction`). O bloco de valores detalhados fica no canto inferior esquerdo e sobe acima da altura da hotbar abaixo de 500 unidades de largura (`responsive`). O cancelamento dos corações vanilla fica separado, em `VanillaHealthHider`, porque o registro de overlay no Forge não permite removê-los.

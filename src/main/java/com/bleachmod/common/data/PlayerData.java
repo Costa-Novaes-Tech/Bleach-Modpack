@@ -12,11 +12,21 @@ public class PlayerData {
     private final ResourcesData resources = new ResourcesData();
     private final SkillsData skills = new SkillsData();
     private final StatusData status = new StatusData();
+    private final GuardData guard = new GuardData();
+    public GuardData getGuard() { return guard; }
+    private final com.bleachmod.common.appearance.AppearanceData appearance = new com.bleachmod.common.appearance.AppearanceData();
+    public com.bleachmod.common.appearance.AppearanceData getAppearance() { return appearance; }
     private final PlayerQuestData playerQuestData = new PlayerQuestData();
     private boolean dataLoaded;
     private final AttributeData attributes = new AttributeData();
+    private final com.bleachmod.common.quincy.QuincyData quincy = new com.bleachmod.common.quincy.QuincyData();
+
+    public com.bleachmod.common.quincy.QuincyData getQuincy() { return quincy; }
+
     public AttributeData getAttributes() { return attributes; }
+
     public void refreshDerivedResources() {
+        resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
         boolean wasFull = resources.isReiatsuFull();
         double derived = Reference.BASE_REIATSU + 20.0D * attributes.level(AttributeData.RESERVE);
         resources.setMaxReiatsu((float)Math.min(Float.MAX_VALUE, derived));
@@ -63,25 +73,54 @@ public class PlayerData {
         }
     }
 
+    public void initializeQuincy() {
+        guard.reset();
+        character.setRace(Reference.RACE_QUINCY);
+        status.setHasCreatedCharacter(true);
+        resources.setMaxReiatsu(Reference.BASE_REIATSU);
+        resources.setCurrentReiatsu(Reference.BASE_REIATSU);
+        resources.setActionCharge(0);
+        status.clearTransientState();
+        quincy.resetTransientState();
+        resources.fillStamina();
+    }
+
     public void initializeShinigami() {
+        guard.reset();
         character.initializeShinigami();
         status.setHasCreatedCharacter(true);
         updateTransformationSkillLimits(Reference.RACE_SHINIGAMI);
         resources.setMaxReiatsu(Reference.BASE_REIATSU);
         resources.setCurrentReiatsu(Reference.BASE_REIATSU);
         resources.setActionCharge(0);
+        status.clearTransientState();
+        resources.fillStamina();
     }
 
     public void resetTransientState() {
+        guard.release();
         resources.setActionCharge(0);
-        status.setActionCharging(false);
+        status.clearTransientState();
+        quincy.resetTransientState();
+    }
+
+    /** Leaving a level ends combat and drops what was bound to it, but cooldowns travel with the player. */
+    public void resetLevelBoundState() {
+        guard.release();
+        resources.setActionCharge(0);
+        status.clearTransformationState();
+        status.clearCombat();
+        quincy.resetTransientState();
     }
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schemaVersion", 3);
+        tag.putInt("schemaVersion", 9);
+        tag.put("guard", guard.save());
         tag.put("attributes", attributes.save());
+        tag.put("quincy", quincy.save());
         tag.put("character", character.save());
+        tag.put("appearance", appearance.save());
         tag.put("resources", resources.save());
         tag.put("skills", skills.save());
         tag.put("status", status.save());
@@ -90,9 +129,13 @@ public class PlayerData {
     }
 
     public void load(CompoundTag tag) {
+        if (tag.contains("guard")) guard.load(tag.getCompound("guard"));
+        else if (tag.contains("schemaVersion")) guard.reset(); // Legacy saves start with full posture.
         if (tag.contains("character")) {
             character.load(tag.getCompound("character"));
         }
+        // Saves before schema 9 have no appearance and keep the player's own Minecraft skin.
+        if (tag.contains("appearance")) appearance.load(tag.getCompound("appearance"));
         if (tag.contains("resources")) {
             resources.load(tag.getCompound("resources"));
         }
@@ -106,13 +149,21 @@ public class PlayerData {
             playerQuestData.load(tag.getCompound("playerQuestData"));
         }
         if (tag.contains("attributes")) attributes.load(tag.getCompound("attributes"));
+        if (tag.contains("quincy")) quincy.load(tag.getCompound("quincy"));
+        if (tag.contains("attributes") || tag.contains("schemaVersion"))
+            resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
         updateTransformationSkillLimits(character.getRace());
-        if (tag.contains("character") && !tag.getCompound("character").contains("unlockedForms")) {
+        if (tag.contains("character") && !tag.getCompound("character").contains("unlockedForms")
+                && CharacterData.RYUJIN.equals(character.getZanpakutoIdentity())) {
             character.unlockForm("sealed");
             if (skills.getLevel("zanpakuto") >= 1 || character.getMastery("zanpakuto", "shikai") > 0) character.unlockForm("shikai");
             if (skills.getLevel("zanpakuto") >= 2 || character.getMastery("zanpakuto", "bankai") > 0) character.unlockForm("bankai");
         }
+        if(tag.contains("schemaVersion") && tag.getInt("schemaVersion")<9 && tag.contains("status")) {
+            status.setIgnitionActive(false); // Retired sealed toggle must not survive the repertory migration.
+        }
         dataLoaded = true;
+        if (tag.getInt("schemaVersion") < 5 && tag.contains("character") && status.hasCreatedCharacter()) character.preserveLegacyTechniques();
     }
 
     public void copyFrom(PlayerData other) {

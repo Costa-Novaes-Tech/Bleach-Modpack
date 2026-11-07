@@ -54,6 +54,7 @@ public final class CapabilityEvents {
             if (event.getEntity() instanceof ServerPlayer player) {
                 PlayerCapability.get(player).ifPresent(data -> com.bleachmod.common.ProgressionService.normalize(player, data));
                 PlayerCapability.get(player).ifPresent(data -> data.getPlayerQuestData().bindDefinitions());
+                PlayerCapability.get(player).ifPresent(com.bleachmod.common.appearance.AppearanceService::normalize);
                 SyncHelper.questRegistry(player);
                 SyncHelper.full(player);
             }
@@ -65,6 +66,8 @@ public final class CapabilityEvents {
                 PlayerCapability.get(player).ifPresent(data -> {
                     com.bleachmod.common.ProgressionService.normalize(player, data);
                     data.getResources().setCurrentReiatsu(data.getResources().getMaxReiatsu());
+                    data.getResources().fillStamina();
+                    data.getGuard().reset();
                 });
                 SyncHelper.full(player);
                 SyncHelper.appearance(player);
@@ -74,8 +77,10 @@ public final class CapabilityEvents {
         @SubscribeEvent
         public static void changedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
             if (event.getEntity() instanceof ServerPlayer player) {
-                PlayerCapability.get(player).ifPresent(data -> data.resetTransientState());
+                PlayerCapability.get(player).ifPresent(PlayerData::resetLevelBoundState);
+                // The client built a brand-new player entity for the new level: resend everything.
                 SyncHelper.full(player);
+                SyncHelper.appearance(player);
             }
         }
         @SubscribeEvent
@@ -87,6 +92,7 @@ public final class CapabilityEvents {
         @SubscribeEvent
         public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
             PlayerCapability.get(event.getEntity()).ifPresent(data -> data.resetTransientState());
+            if (event.getEntity() instanceof ServerPlayer player) com.bleachmod.common.appearance.AppearanceService.forget(player);
         }
     }
 }

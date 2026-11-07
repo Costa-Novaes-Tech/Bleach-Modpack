@@ -3,6 +3,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'org.spongepowered.mixin' version '0.7.38'
 }
 
 version = mod_version
@@ -61,6 +62,8 @@ minecraft {
         // applies to all the run configs below
         configureEach {
             workingDirectory project.file('run')
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
 
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
@@ -74,6 +77,10 @@ minecraft {
             // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
             property 'forge.logging.console.level', 'debug'
 
+
+            // History Mode maps are versioned in the repository instead of living inside run/.
+            property 'bleachmod.mapsDir', project.file('history-maps').absolutePath
+
             mods {
                 "${mod_id}" {
                     source sourceSets.main
@@ -82,8 +89,85 @@ minecraft {
         }
 
         client {
+            if (providers.gradleProperty('storyQuestQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/story-quest-qa')
+                property 'bleachmod.storyQuestQa', 'true'
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('questNavigationQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/quest-navigation-qa')
+                property 'bleachmod.questNavigationQa', 'true'
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('questHudQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/quest-hud-qa')
+                property 'bleachmod.questHudQa', 'true'
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('classSelectionQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/class-selection-qa')
+                property 'bleachmod.classSelectionQa', 'true'
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('bossQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/boss-qa/base')
+                property 'bleachmod.bossQa', 'true'
+                property 'bleachmod.bossQaExit', providers.gradleProperty('bossQaExit').getOrElse('false')
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('hollowQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/hollow-qa/aerial')
+                property 'bleachmod.hollowQa', 'true'
+                property 'bleachmod.hollowQaExit', providers.gradleProperty('hollowQaExit').getOrElse('false')
+                property 'bleachmod.hollowGaitQa', providers.gradleProperty('hollowGaitQa').getOrElse('false')
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('benihimeQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file(providers.gradleProperty('ryujinV7Qa').map { it.toBoolean() }.getOrElse(false) ? 'run-benihime-qa/ryujin-v7' : (providers.gradleProperty('photonPilot').map { it.toBoolean() }.getOrElse(false) ? 'run-benihime-qa/photon' : 'run-benihime-qa/base'))
+                def visualProfile=providers.gradleProperty('ryujinVisualQaProfile').getOrElse('')
+                if (!visualProfile.isEmpty()) {
+                    if (!(visualProfile ==~ /[a-z0-9-]{1,40}/)) throw new GradleException('Invalid visual QA profile')
+                    workingDirectory project.file('run-benihime-qa/visual-' + visualProfile)
+                }
+                for (key in ['ryujinLightOff','ryujinLightProbe','qaNoScreenshots','ryujinQaReload','ryujinSolarPosePilot','ryujinV14Pilot','ryujinQaNoBackdropSmoke','ryujinQaMusicProbe'])
+                    property 'bleachmod.'+key,providers.gradleProperty(key).getOrElse('false')
+                property 'bleachmod.ryujinFireDetail',providers.gradleProperty('ryujinFireDetail').getOrElse('HIGH')
+                property 'bleachmod.ryujinQaRepeats',providers.gradleProperty('ryujinQaRepeats').getOrElse('1')
+                property 'bleachmod.ryujinQaVideo',providers.gradleProperty('ryujinQaVideo').getOrElse('false')
+                property 'bleachmod.qaFfmpeg',providers.gradleProperty('qaFfmpeg').getOrElse('')
+                property 'bleachmod.benihimeQa', 'true'
+                property 'bleachmod.cinematicQa', providers.gradleProperty('cinematicQa').getOrElse('false')
+                property 'bleachmod.higashiPoseQa', providers.gradleProperty('higashiPoseQa').getOrElse('false')
+                property 'bleachmod.benihimeMeleeQa', providers.gradleProperty('benihimeMeleeQa').getOrElse('false')
+                property 'bleachmod.benihimeCombatQa', providers.gradleProperty('benihimeCombatQa').getOrElse('false')
+                property 'bleachmod.ryujinQa', providers.gradleProperty('ryujinQa').getOrElse('false')
+                property 'bleachmod.ryujinBankaiQa', providers.gradleProperty('ryujinBankaiQa').getOrElse('false')
+                property 'bleachmod.ryujinBankaiQaFocus', providers.gradleProperty('ryujinBankaiQaFocus').getOrElse('false')
+                property 'bleachmod.ryujinBankaiQaKit', providers.gradleProperty('ryujinBankaiQaKit').getOrElse('false')
+                property 'bleachmod.ryujinBankaiQaCase', providers.gradleProperty('ryujinBankaiQaCase').getOrElse('-1')
+                property 'bleachmod.hyorinmaruQa', providers.gradleProperty('hyorinmaruQa').getOrElse('false')
+                property 'bleachmod.senbonzakuraQa', providers.gradleProperty('senbonzakuraQa').getOrElse('false')
+                property 'bleachmod.senbonCombatQa', providers.gradleProperty('senbonCombatQa').getOrElse('false')
+                property 'bleachmod.senbonComboQa', providers.gradleProperty('senbonComboQa').getOrElse('false')
+                property 'bleachmod.senbonQaRunId', providers.gradleProperty('senbonQaRunId').getOrElse('run-' + System.currentTimeMillis())
+                property 'bleachmod.senbonVfxDisable', providers.gradleProperty('senbonVfxDisable').getOrElse('false')
+                property 'bleachmod.senbonGardenQa', providers.gradleProperty('senbonGardenQa').getOrElse('false')
+                property 'bleachmod.senbonHakuteikenQa', providers.gradleProperty('senbonHakuteikenQa').getOrElse('false')
+                property 'bleachmod.quincyVollstandigQa', providers.gradleProperty('quincyVollstandigQa').getOrElse('false')
+                property 'bleachmod.quincyQa', providers.gradleProperty('quincyQa').getOrElse('false')
+                property 'bleachmod.quincyManifestationQa', providers.gradleProperty('quincyManifestationQa').getOrElse('false')
+                property 'bleachmod.devCommandsQa', providers.gradleProperty('devCommandsQa').getOrElse('false')
+                property 'bleachmod.qaAutoExit', providers.gradleProperty('qaAutoExit').getOrElse('false')
+                property 'bleachmod.cinematicQaFast', providers.gradleProperty('cinematicQaFast').getOrElse('false')
+                property 'bleachmod.benihimeStageQa', providers.gradleProperty('benihimeStageQa').getOrElse('false')
+                args '--width', '1280', '--height', '720'
+            }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+
+            // Keep the userdev client responsive on 16 GB development machines while the
+            // Gradle launcher remains alive. G1 favors short pauses over a large elastic heap.
+            jvmArgs '-Xms512m', '-Xmx2G', '-XX:+UseG1GC', '-XX:MaxGCPauseMillis=50'
         }
 
         server {
@@ -95,7 +179,12 @@ minecraft {
         // By default, the server will crash when no gametests are provided.
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
-            workingDirectory project.file('run-gametest')
+            if (providers.gradleProperty('storyQuestQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run-gametest/story-quest-start')
+            } else {
+            // Keep optional-mod registry entries out of the baseline test save.
+            workingDirectory project.file(providers.gradleProperty('ryujinV7GameTest').map { it.toBoolean() }.getOrElse(false) ? 'run-gametest/ryujin-v7' : (providers.gradleProperty('bossQa').map { it.toBoolean() }.getOrElse(false) ? 'run-gametest/boss-remaster' : (providers.gradleProperty('photonPilot').map { it.toBoolean() }.getOrElse(false) ? 'run-gametest/photon' : 'run-gametest/base')))
+            }
             property 'forge.enabledGameTestNamespaces', mod_id
         }
 
@@ -113,8 +202,29 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-    // Put repositories for dependencies here
-    // ForgeGradle automatically adds the Forge maven and Maven Central for you
+    flatDir {
+        name = 'ValidationMods'
+        dirs 'run/validation-dependencies'
+    }
+    maven {
+        name = 'MinecraftForge'
+        url = 'https://maven.minecraftforge.net/'
+    }
+    maven {
+        name = 'MinecraftLibraries'
+        url = 'https://libraries.minecraft.net/'
+    }
+    maven {
+        // PlayerAnimator (KosmX): keyframed full-body player animations for release cinematics.
+        name = 'KosmX'
+        url = 'https://maven.kosmx.dev/'
+    }
+    mavenCentral()
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+
+    // Put additional repositories for dependencies here.
+    // ForgeGradle also adds the Forge maven and Maven Central, but keeping them
+    // explicit makes fresh IDE imports more predictable.
 
     // If you have mod jar dependencies in ./libs, you can declare them as a repository like so.
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html#sub:flat_dir_resolver
@@ -123,13 +233,68 @@ repositories {
     // }
 }
 
+// Client mixins (character appearance). The plugin adds the config to every run and writes the refmap.
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
+configurations { combatRuntimeArtifacts { transitive = false } }
+configurations { photonPilotArtifacts { transitive = false } }
+def photonPilotEnabled = providers.gradleProperty('photonPilot').map { it.toBoolean() }.getOrElse(false)
+def shimmerPilotEnabled = providers.gradleProperty('shimmerPilot').map { it.toBoolean() }.getOrElse(false)
+
 dependencies {
+    if (providers.gradleProperty('renderPilot').map { it.toBoolean() }.getOrElse(false)) {
+        runtimeOnly fg.deobf("maven.modrinth:embeddium:UTbfe5d1")
+    }
+    if (providers.gradleProperty('shaderPilot').map { it.toBoolean() }.getOrElse(false)) {
+        runtimeOnly fg.deobf("maven.modrinth:oculus:iQ1SwGc3")
+    }
+    // Explicit optional client laboratory; the production base stays independent.
+    if (shimmerPilotEnabled) {
+        runtimeOnly fg.deobf("maven.modrinth:shimmer:BeAfFYQQ")
+    }
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // Optional VFX laboratory. Base pack stays at five jars; -PphotonPilot=true enables runtime.
+    compileOnly fg.deobf("maven.modrinth:photon-editor:a7chTVuf")
+    compileOnly fg.deobf("maven.modrinth:ldlib:ONxYJpRz")
+    photonPilotArtifacts "maven.modrinth:photon-editor:a7chTVuf"
+    photonPilotArtifacts "maven.modrinth:ldlib:ONxYJpRz"
+    if (photonPilotEnabled) {
+        runtimeOnly fg.deobf("maven.modrinth:photon-editor:a7chTVuf")
+        runtimeOnly fg.deobf("maven.modrinth:ldlib:ONxYJpRz")
+    }
+    implementation fg.deobf("maven.modrinth:geckolib:aC5KMoNg")
+    combatRuntimeArtifacts "maven.modrinth:geckolib:aC5KMoNg"
+    implementation fg.deobf("maven.modrinth:better-combat:${better_combat_version}")
+    implementation fg.deobf("maven.modrinth:playeranimator:${player_animator_version}")
+    implementation fg.deobf("maven.modrinth:cloth-config:${cloth_config_version}")
+    combatRuntimeArtifacts "maven.modrinth:better-combat:${better_combat_version}"
+    combatRuntimeArtifacts "maven.modrinth:playeranimator:${player_animator_version}"
+    combatRuntimeArtifacts "maven.modrinth:cloth-config:${cloth_config_version}"
     // Specify the version of Minecraft to use.
     // Any artifact can be supplied so long as it has a "userdev" classifier artifact and is a compatible patcher artifact.
     // The "userdev" classifier will be requested and setup by ForgeGradle.
     // If the group id is "net.minecraft" and the artifact id is one of ["client", "server", "joined"],
     // then special handling is done to allow a setup of a vanilla dependency without the use of an external repository.
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // Required at runtime by the modpack: body animations for Zanpakuto release cinematics.
+    // PlayerAnimator is supplied once through the pinned Modrinth Forge artifact above.
+
+    // WorldEdit is used to validate generated schematics in the development client.
+    // ForgeGradle must remap the published mod jar to the userdev mappings.
+    // Opt-in (validationWorldEdit=true) and only when the local jar exists: run/ is gitignored, and a
+    // missing jar breaks the whole deobf configuration (PlayerAnimator included).
+    def worldEditJar = file('run/validation-dependencies/worldedit-mod-7.2.15.jar')
+    if (providers.gradleProperty("validationWorldEdit").map { it.toBoolean() }.getOrElse(false)) {
+        if (worldEditJar.exists()) {
+            runtimeOnly fg.deobf("local:worldedit-mod:7.2.15")
+        } else {
+            logger.warn("validationWorldEdit=true but ${worldEditJar} is missing; running without WorldEdit.")
+        }
+    }
 
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
@@ -152,6 +317,14 @@ dependencies {
 // When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
 // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
 tasks.named('processResources', ProcessResources).configure {
+    from('Docs/poderes/licencas/71-audios-fornecidos-benihime.md') {
+        into 'META-INF/licenses'
+        rename { 'benihime-user-audio.txt' }
+    }
+    from('Docs/poderes/licencas/69-voz-benihime-mei.md') {
+        into 'META-INF/licenses'
+        rename { 'benihime-voice.txt' }
+    }
     var replaceProperties = [
             minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
             forge_version: forge_version, forge_version_range: forge_version_range,
@@ -176,7 +349,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'            : "${mod_id}.mixins.json"
         ])
     }
 
@@ -216,3 +390,20 @@ tasks.register('regressionTest', JavaExec) {
 }
 tasks.named('check') { dependsOn tasks.named('regressionTest') }
 
+
+// External original jars, not deobfuscated development artifacts, ready for the pilot installation.
+tasks.register('prepareCombatTestPack', Copy) {
+    dependsOn tasks.named('build')
+    from configurations.combatRuntimeArtifacts
+    from tasks.named('jar')
+    into layout.buildDirectory.dir('combat-test-pack/mods')
+}
+
+tasks.register('preparePhotonTestPack', Sync) {
+    dependsOn tasks.named('build')
+    from(configurations.combatRuntimeArtifacts) { into 'mods' }
+    from(configurations.photonPilotArtifacts) { into 'mods' }
+    from(tasks.named('jar')) { into 'mods' }
+    from('src/photonPilot/config') { into 'config' }
+    into layout.buildDirectory.dir('photon-test-pack')
+}

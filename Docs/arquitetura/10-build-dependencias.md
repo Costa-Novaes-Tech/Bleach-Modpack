@@ -6,6 +6,8 @@ Build 0.2.0 aprovado com 32 regressões. Quatro GameTests aprovados em run-gamet
 
 [Relatório atual](../planejamento/relatorio-implementacao-mvp-2026-09-10.md). As seções de Dragon Mine Z abaixo são referência do original.
 
+> **Bleach (19/10/2026):** o WorldEdit de validação é um jar local em `run/validation-dependencies/worldedit-mod-7.2.15.jar`. A pasta `run/` está no `.gitignore`, então um clone novo não tem esse arquivo. O `build.gradle` só adiciona o WorldEdit com `-PvalidationWorldEdit=true` **e** com o jar presente; faltando o jar, avisa e segue sem ele. Para validar schematics, copie o jar para essa pasta e passe a propriedade. Toda dependência obrigatória precisa vir de um repositório Maven declarado no `build.gradle`, nunca de uma pasta ignorada pelo git.
+
 
 Documento de referência para o fork Bleach. Fonte analisada: clone em `dragonminez/` (versão 2.1.3).
 
@@ -65,6 +67,8 @@ O construtor de `DragonMineZ` recusa carregar se estes mods estiverem presentes:
 Declaradas também em `mods.toml` com `type="incompatible"`. Motivo observado: conflito de rendering de tooltip e de pipeline de combate melee.
 
 ## Mixin e access transformer
+
+> **Bleach (19/10/2026):** primeiro mixin do projeto. Plugin `org.spongepowered.mixin` 0.7.+ (repositório Sponge em `settings.gradle`), processor `org.spongepowered:mixin:0.8.5:processor`, config `bleachmod.mixins.json`, refmap `bleachmod.refmap.json` e `MixinConfigs` no manifesto. Um único mixin de cliente, `AbstractClientPlayerMixin`, injeta em `getSkinTextureLocation` e `getModelName` para usar a skin composta e o modelo slim/clássico.
 
 - Plugin Mixin: SpongePowered 0.7.38 / processor 0.8.7
 - Config: `src/main/resources/dragonminez.mixins.json`

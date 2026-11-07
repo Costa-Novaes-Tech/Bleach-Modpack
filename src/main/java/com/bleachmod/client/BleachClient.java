@@ -4,9 +4,9 @@ import com.bleachmod.Reference;
 import com.bleachmod.client.input.ModKeybinds;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.init.ModItems;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -18,19 +18,28 @@ public final class BleachClient {
     }
 
     public static void init(FMLJavaModLoadingContext context) {
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT,ClientVisualConfig.SPEC,"bleachmod-client.toml");
         IEventBus modBus = context.getModEventBus();
         modBus.addListener(BleachClient::registerKeys);
         modBus.addListener(BleachClient::registerOverlays);
         modBus.addListener(BleachClient::onClientSetup);
+        modBus.addListener(BleachClient::registerReloadListeners);
     }
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
+        event.register(ModKeybinds.GUARD);
+        event.register(ModKeybinds.DODGE);
         event.register(ModKeybinds.JOURNAL);
         event.register(ModKeybinds.STATUS);
         event.register(ModKeybinds.WHEEL);
         event.register(ModKeybinds.CHARGE);
         event.register(ModKeybinds.CYCLE_FORM);
         event.register(ModKeybinds.DESCEND);
+
+        event.register(ModKeybinds.TECHNIQUE_SLOT_1);
+        event.register(ModKeybinds.TECHNIQUE_SLOT_2);
+        event.register(ModKeybinds.TECHNIQUE_SLOT_3);
+        event.register(ModKeybinds.TECHNIQUE_SLOT_4);
     }
 
     private static void registerOverlays(RegisterGuiOverlaysEvent event) {
@@ -38,20 +47,67 @@ public final class BleachClient {
         event.registerAboveAll("bleach_tracked_quest", com.bleachmod.client.hud.TrackedQuestHud.OVERLAY);
         event.registerAboveAll("bleach_toast", com.bleachmod.client.gui.StoryToastManager.OVERLAY);
         event.registerAboveAll("bleach_damage", com.bleachmod.client.hud.DamageHud.OVERLAY);
+        event.registerAboveAll("bleach_zanpakuto_guide", com.bleachmod.client.hud.ZanpakutoHud.OVERLAY);
+    }
+
+    private static void registerReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
+        // Appearance layers come from resource packs; rebuild composed skins after F3+T or a pack change.
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager ->
+                com.bleachmod.client.appearance.SkinCompositor.clear());
+        // Data-driven HUD layouts (assets/bleachmod/gui_layouts/*.json).
+        event.registerReloadListener(com.bleachmod.client.gui.layout.GuiLayouts.INSTANCE);
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(BleachClient::registerItemProperties);
+        event.enqueueWork(com.bleachmod.client.compat.BetterCombatClientCompat::init);
+        event.enqueueWork(com.bleachmod.client.model.ZanpakutoGuardPose::init);
+        event.enqueueWork(com.bleachmod.client.model.ZanpakutoReleaseAnimation::init);
+        event.enqueueWork(com.bleachmod.client.model.ElementalActionVisuals::init);
+        event.enqueueWork(com.bleachmod.client.model.HigashiExecutionVisuals::init);
+        event.enqueueWork(com.bleachmod.client.model.SignatureActionVisuals::init);
+        event.enqueueWork(com.bleachmod.client.model.SenbonHakuteikenVisuals::init);
+        event.enqueueWork(com.bleachmod.client.cinematic.CinematicDirector::init);
+        event.enqueueWork(com.bleachmod.client.cinematic.BenihimeEntranceClient::init);
+        event.enqueueWork(com.bleachmod.client.cinematic.HyorinmaruCinematicClient::init);
+        event.enqueueWork(com.bleachmod.client.cinematic.QuincyVollstandigVisuals::init);
+        event.enqueueWork(com.bleachmod.client.cinematic.SenbonzakuraCinematicClient::init);
+        event.enqueueWork(com.bleachmod.client.cinematic.RyujinBankaiEntranceClient::init);
+        event.enqueueWork(com.bleachmod.client.berserk.NozarashiStance::init);
     }
 
     private static void registerItemProperties() {
-        ItemProperties.register(ModItems.ASAUCHI.get(), Reference.id("form"), (stack, level, entity, seed) -> {
+        registerFormProperty(ModItems.ASAUCHI.get());
+        registerFormProperty(ModItems.RYUJIN_JAKKA.get());
+        registerFormProperty(ModItems.HYORINMARU.get());
+        registerFormProperty(ModItems.SENBONZAKURA.get()); registerFormProperty(ModItems.BENIHIME.get());
+        registerFormProperty(ModItems.NOZARASHI.get());
+        ItemProperties.register(ModItems.QUINCY_BOW.get(), new net.minecraft.resources.ResourceLocation("pull"), (stack, level, entity, seed) -> {
+            if (entity == null || entity.getUseItem() != stack) return 0.0F;
+            return (float) (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / (float)com.bleachmod.common.quincy.QuincyBowItem.chargeTicks(entity);
+        });
+        ItemProperties.register(ModItems.QUINCY_BOW.get(), new net.minecraft.resources.ResourceLocation("pulling"), (stack, level, entity, seed) -> {
+            return entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F;
+        });
+    }
+
+    private static void registerFormProperty(Item item) {
+        ItemProperties.register(item, Reference.id("form"), (stack, level, entity, seed) -> {
             Player player = entity instanceof Player holder ? holder : null;
             if (player == null) {
                 return 0.0F;
             }
             return PlayerCapability.get(player).map(data -> {
-                String form = data.getCharacter().getActiveForm();
+                String identity = data.getCharacter().getZanpakutoIdentity();
+                if (item == ModItems.SENBONZAKURA.get() && !identity.equals(com.bleachmod.common.data.CharacterData.SENBONZAKURA)) return 0.0F;
+                if (item == ModItems.HYORINMARU.get() && !identity.equals(com.bleachmod.common.data.CharacterData.HYORINMARU)) return 0.0F;
+                if (item == ModItems.RYUJIN_JAKKA.get() && !identity.equals(com.bleachmod.common.data.CharacterData.RYUJIN)) return 0.0F;
+                if (item == ModItems.NOZARASHI.get() && !identity.equals(com.bleachmod.common.data.CharacterData.NOZARASHI)) return 0.0F;
+                if (item == ModItems.ASAUCHI.get() && !identity.equals(com.bleachmod.common.data.CharacterData.ASAUCHI)) return 0.0F;
+                if (item == ModItems.BENIHIME.get() && !identity.equals(com.bleachmod.common.data.CharacterData.BENIHIME)) return 0.0F;
+                String form=data.getCharacter().getActiveForm();
+                if (item == ModItems.SENBONZAKURA.get() && Reference.FORM_BANKAI.equals(form)
+                        && data.getCharacter().getSenbonBlade() > 0) return data.getCharacter().getSenbonBlade() == 2 ? 4.0F : 3.0F;
                 if (Reference.FORM_BANKAI.equals(form)) {
                     return 2.0F;
                 }

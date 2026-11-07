@@ -15,8 +15,9 @@ Este projeto é um trabalho derivado do mod **Dragon Mine Z**, distribuído sob 
 | [`game-design/`](game-design/00-mapa-modular.md) | Planejamento modular da experiência, conteúdo e progressão | [Mapa modular](game-design/00-mapa-modular.md) |
 | [`desenvolvimento/`](desenvolvimento/manual-inicializacao.md) | Clone, Java 17, JAVA_HOME e `runClient` | [Manual de inicialização](desenvolvimento/manual-inicializacao.md) |
 | [`jogador/`](jogador/manual-do-jogador.md) | Jogar o MVP (controles, quests, progressão) | [Manual do jogador](jogador/manual-do-jogador.md) |
+| [`poderes/`](poderes/README.md) | Kit Ryūjin, contratos, comandos e histórico da feature | [Referência operacional](poderes/README.md) |
 | [`planejamento/`](planejamento/plano-implementacao-mvp.md) | Plano de entrega, revisão técnica e especificação da análise | [Plano do MVP](planejamento/plano-implementacao-mvp.md) |
-| [`arte/`](arte/prompts-arte-mvp.md) | Briefing e prompts de texturas/UI | [Prompts de arte](arte/prompts-arte-mvp.md) |
+| [`arte/`](arte/prompts-arte-mvp.md) | Briefing e prompts de texturas/UI; pipeline de GUI | [Prompts de arte](arte/prompts-arte-mvp.md) · [Pipeline de GUI](arte/pipeline-gui.md) · [Roadmap visual](arte/roadmap-visual.md) · [Assets das telas](arte/assets-telas.md) · [Decisões das telas](arte/telas-decisoes.md) |
 | [`arquitetura/`](arquitetura/00-overview.md) | Engenharia reversa do Dragon Mine Z (série 00–12) | [Overview](arquitetura/00-overview.md) |
 
 ---
@@ -106,6 +107,7 @@ Alinhados à plataforma do original para que a doc de capability/packets/eventos
 Passo a passo do clone até o cliente: [`desenvolvimento/manual-inicializacao.md`](desenvolvimento/manual-inicializacao.md). Java 17 e `JAVA_HOME` são obrigatórios.
 
 ```bash
+.\gradlew.bat clean
 ./gradlew runClient
 ```
 
@@ -131,7 +133,7 @@ O plano ativo de estabilização do MVP e das próximas entregas está em [`plan
 
 A estabilização já inclui rede direcionada, persistência versionada, comandos de desenvolvimento, tela de status, categorias de pontos e seletor radial. O rework atual substitui Poder por Zanjutsu/Hakuda, adiciona Vitalidade/Resistência/Kidou, exibe BP e reduz o consumo das formas. A inspeção visual final dos assets e o teste dedicado com dois clientes continuam pendentes.
 
-**Inimigos provisórios:** continuamos usando zumbis, com os esqueletos já presentes nas quests atuais. A criação do mob Hollow ficará para estudo posterior e não bloqueia o MVP. Textos e objetivos devem identificar os alvos reais.
+**Inimigos atuais:** Hollow e Hollow Boss existem como protótipos. Quests antigas podem conservar zumbis/esqueletos porque defaults não sobrescrevem JSONs de mundos existentes. Conferir os alvos reais no diário.
 
 **Regra de conclusão:** toda alteração na lógica do jogo deve atualizar, no mesmo trabalho, todos os arquivos `.md` pertinentes em `Docs`, incluindo manual, arquitetura, regras, rede, persistência e UI quando afetados. Pesquisar referências antigas e eliminar contradições. O plano contém uma matriz de documentos por sistema. Preservar a distinção entre a engenharia reversa de Dragon Mine Z e a implementação Bleach; não apresentar planejamento como funcionalidade disponível.
 
@@ -166,3 +168,9 @@ O conteúdo temático de Dragon Ball pertence aos respectivos detentores. Este f
 ## Estado da estabilização — 10/09/2026
 
 Consulte o [relatório de correções](planejamento/relatorio-implementacao-mvp-2026-09-10.md) e a [checklist atual](planejamento/todo-mvp.md). Build 0.2.0 aprovado com 32 regressões; quatro GameTests aprovados. Protocolo 2.1. A transparência dos PNGs e a homologação visual com dois clientes continuam pendentes. Mantidos sete atributos, BP e schema 3.
+
+## Ciclo Ryūjin Jakka — 03/10/2026
+
+Branch de entrega: Feature-Poderes-bankais; protocolo atual 2.3. B resolve Muralha/Tornado e C resolve Morcegos/Corte. O Corte conserva destruição, alcance 100 e abertura 25°, com dano base 48 e recarga de 60 segundos. As três técnicas novas usam partículas, sem alterar terreno. Oito NPCs e quest_giver já existem como protótipos. O design completo de cinco atributos/vínculo de Zanpakutō ainda não substitui o MVP de sete categorias.
+
+Contrato e critérios: [Ryūjin atual](poderes/08-contrato-ryujin-circulo-tornado-morcegos.md). Manual único: [jogador](jogador/manual-do-jogador.md). As matrizes anteriores são evidências datadas, não homologação das técnicas novas.
