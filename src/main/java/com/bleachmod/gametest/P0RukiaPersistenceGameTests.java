@@ -16,6 +16,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -25,6 +27,8 @@ import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.UUID;
 
 /**
@@ -33,12 +37,14 @@ import java.util.UUID;
  * NOTA DE ESCOPO:
  * Esta suíte exercita os fluxos de serialização NBT, idempotência de recompensas,
  * integridade de checkpoints em morte/clone, detecção física de ItemEntity no chão,
- * recuperação de boss ausente sem softlock e isolamento de lifecycles da normalização Quincy.
+ * recuperação de boss ausente sem softlock, persistência em reinício real via disco
+ * e isolamento de progresso/recompensas em modo cooperativo no servidor Forge.
  *
  * Distinções de escopo declaradas:
- * - Testes de "sessão restaurada" simulam a desserialização de capability e inventário
- *   em nível de servidor/GameTest. A homologação de relog com desconexão TCP de rede
- *   exige observador de cliente dedicado real.
+ * - Testes de "sessão restaurada" e "reinício via disco" simulam e exercitam a serialização
+ *   e desserialização completa de capability (NBT) e inventário vanilla em nível de servidor.
+ * - Duas conexões TCP concorrentes de clientes remotos reais exigem infraestrutura dedicada
+ *   multi-cliente fora do escopo headless deste executor.
  */
 @GameTestHolder("bleachmod")
 @PrefixGameTestTemplate(false)
@@ -400,6 +406,232 @@ public final class P0RukiaPersistenceGameTests {
 
         StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void realDiskRestartPreservesStateAndPreventsDuplicateAsauchi(GameTestHelper helper) {
+        setupEncounterGround(helper);
+        var player = createShinigamiPlayer(helper, "P0_DiskRestart");
+        var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
+        player.setPos(rukia.position());
+
+        QuestService.startQuest(player, RukiaOpeningQuest.KEY, rukia);
+        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
+
+        // Advance to stage 2
+        var p = data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        p.setStoryTargetUuid(rukia.getUUID());
+        p.setEncounterStarted(true);
+        QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 0, 1);
+        QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 1, 1);
+        data.getResources().addTrainingPoints(150);
+
+        // Estado antes da entrega
+        UUID originalUuid = player.getUUID();
+        UUID originalAttempt = p.getAttemptId();
+        helper.assertTrue(RukiaOpeningQuest.stage(p) == 2, "Stage must be 2 before final delivery");
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "Starter Asauchi not granted yet");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "No Asauchi in inventory before delivery");
+
+        // Diálogo final: entrega da Asauchi
+        RukiaOpeningQuest.dialogue(player, rukia);
+        helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Quest completed");
+        helper.assertTrue(p.isStarterAsauchiGranted(), "Starter Asauchi marked granted");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Player holds exactly 1 Asauchi");
+
+        // Persistência em disco: gravar em arquivo descartável
+        File tempFile;
+        try {
+            tempFile = File.createTempFile("p0_disk_player_", ".dat");
+            tempFile.deleteOnExit();
+            CompoundTag diskRoot = new CompoundTag();
+            diskRoot.putUUID("UUID", originalUuid);
+            diskRoot.put("ForgeCaps", data.save());
+            ListTag invTag = new ListTag();
+            player.getInventory().save(invTag);
+            diskRoot.put("Inventory", invTag);
+            NbtIo.writeCompressed(diskRoot, tempFile);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to write test player data to disk", e);
+        }
+
+        // Simula encerramento completo da sessão descartando objetos em memória
+        rukia.discard();
+        player.discard();
+
+        // Reabertura a partir do arquivo no disco
+        helper.assertTrue(tempFile.exists() && tempFile.length() > 0, "Disk file must exist and be non-empty");
+        CompoundTag loadedFromDisk;
+        try {
+            loadedFromDisk = NbtIo.readCompressed(tempFile);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read test player data from disk", e);
+        }
+
+        var reopenedPlayer = new FakePlayer(helper.getLevel(), new GameProfile(originalUuid, "P0_DiskRestart"));
+        var reopenedData = PlayerCapability.get(reopenedPlayer).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        reopenedData.load(loadedFromDisk.getCompound("ForgeCaps"));
+        reopenedPlayer.getInventory().load(loadedFromDisk.getList("Inventory", Tag.TAG_COMPOUND));
+        ProgressionService.normalize(reopenedPlayer, reopenedData);
+
+        // Comparação de estados antes e depois do reinício de disco
+        var reopenedProgress = reopenedData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        helper.assertTrue(reopenedPlayer.getUUID().equals(originalUuid), "UUID must match exactly after disk restart");
+        helper.assertTrue(reopenedData.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Quest completion must survive disk restart");
+        helper.assertTrue(RukiaOpeningQuest.stage(reopenedProgress) == 2, "Stage 2 checkpoint must survive disk restart");
+        helper.assertTrue(reopenedProgress.isStarterAsauchiGranted(), "starterAsauchiGranted must survive disk restart");
+        helper.assertTrue(originalAttempt.equals(reopenedProgress.getAttemptId()), "attemptId must survive disk restart");
+        helper.assertTrue(reopenedData.getResources().getTrainingPoints() == 150.0f, "SP balance (150.0) must survive disk restart");
+        helper.assertTrue(reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Inventory Asauchi count must remain 1 after disk restart");
+
+        // Repetir diálogo final na sessão reaberta: aferir contagem exata e delta zero
+        var reopenedRukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
+        reopenedPlayer.setPos(reopenedRukia.position());
+        reopenedProgress.setStoryTargetUuid(reopenedRukia.getUUID()); // Atualiza vínculo do NPC reaberto
+
+        AABB area = reopenedPlayer.getBoundingBox().inflate(6);
+        int droppedBefore = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
+        RukiaOpeningQuest.dialogue(reopenedPlayer, reopenedRukia);
+        int droppedAfter = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
+
+        int countAfterSecond = reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get());
+        helper.assertTrue(countAfterSecond == 1, "Inventory Asauchi count must remain exactly 1 (delta 0), got: " + countAfterSecond);
+        helper.assertTrue(droppedAfter == droppedBefore, "No duplicate Asauchi dropped in world on repeat dialogue (delta 0)");
+
+        tempFile.delete();
+        reopenedRukia.discard();
+        reopenedPlayer.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void realDiskRestartWithFullInventoryPreservesGroundItemAndPreventsDuplication(GameTestHelper helper) {
+        setupEncounterGround(helper);
+        var player = createShinigamiPlayer(helper, "P0_DiskFullInv");
+        var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
+        player.setPos(rukia.position());
+
+        QuestService.startQuest(player, RukiaOpeningQuest.KEY, rukia);
+        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
+
+        // Preenche os 36 slots com Terra
+        for (int i = 0; i < 36; i++) {
+            player.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+        }
+
+        // Avança para o estágio 2
+        var p = data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        p.setStoryTargetUuid(rukia.getUUID());
+        p.setEncounterStarted(true);
+        QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 0, 1);
+        QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 1, 1);
+
+        AABB area = player.getBoundingBox().inflate(6);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "No dropped Asauchi before dialogue");
+
+        // Diálogo final com inventário cheio: deve dropar no chão
+        RukiaOpeningQuest.dialogue(player, rukia);
+        helper.assertTrue(p.isStarterAsauchiGranted(), "Marked granted upon drop");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Inventory remains without Asauchi (was full)");
+
+        var dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
+        helper.assertTrue(dropped.size() == 1, "Exactly 1 Asauchi ItemEntity dropped on ground");
+        helper.assertTrue(dropped.get(0).getItem().getCount() == 1, "Dropped Asauchi stack count is 1");
+
+        // Grava no disco
+        File tempFile;
+        try {
+            tempFile = File.createTempFile("p0_disk_full_inv_", ".dat");
+            tempFile.deleteOnExit();
+            CompoundTag diskRoot = new CompoundTag();
+            diskRoot.putUUID("UUID", player.getUUID());
+            diskRoot.put("ForgeCaps", data.save());
+            ListTag invTag = new ListTag();
+            player.getInventory().save(invTag);
+            diskRoot.put("Inventory", invTag);
+            NbtIo.writeCompressed(diskRoot, tempFile);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to write full-inv player data to disk", e);
+        }
+
+        UUID originalUuid = player.getUUID();
+        rukia.discard();
+        player.discard();
+
+        // Reabre do disco
+        CompoundTag loadedFromDisk;
+        try {
+            loadedFromDisk = NbtIo.readCompressed(tempFile);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to read full-inv player data from disk", e);
+        }
+
+        var reopenedPlayer = new FakePlayer(helper.getLevel(), new GameProfile(originalUuid, "P0_DiskFullInv"));
+        var reopenedData = PlayerCapability.get(reopenedPlayer).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        reopenedData.load(loadedFromDisk.getCompound("ForgeCaps"));
+        reopenedPlayer.getInventory().load(loadedFromDisk.getList("Inventory", Tag.TAG_COMPOUND));
+        ProgressionService.normalize(reopenedPlayer, reopenedData);
+
+        var reopenedRukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
+        reopenedPlayer.setPos(reopenedRukia.position());
+        reopenedData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY).setStoryTargetUuid(reopenedRukia.getUUID());
+
+        // Repete o diálogo com inventário reaberto: não pode dropar outra espada nem alterar inventário
+        RukiaOpeningQuest.dialogue(reopenedPlayer, reopenedRukia);
+        var droppedAfterSecond = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
+        helper.assertTrue(droppedAfterSecond.size() == 1, "Still exactly 1 Asauchi on ground after repeat dialogue (delta 0)");
+        helper.assertTrue(reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Inventory still 0 Asauchi");
+
+        tempFile.delete();
+        reopenedRukia.discard();
+        reopenedPlayer.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void coopTwoPlayersIsolatedProgressAndRewards(GameTestHelper helper) {
+        setupEncounterGround(helper);
+        var playerA = createShinigamiPlayer(helper, "P0_CoopAlice");
+        var playerB = createShinigamiPlayer(helper, "P0_CoopBob");
+        var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
+        playerA.setPos(rukia.position());
+        playerB.setPos(rukia.position().add(1, 0, 1));
+
+        QuestService.startQuest(playerA, RukiaOpeningQuest.KEY, rukia);
+        QuestService.startQuest(playerB, RukiaOpeningQuest.KEY, rukia);
+
+        var dataA = PlayerCapability.get(playerA).orElseThrow(() -> new IllegalStateException("Missing capability A"));
+        var dataB = PlayerCapability.get(playerB).orElseThrow(() -> new IllegalStateException("Missing capability B"));
+        var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
+
+        // Somente Player A avança e derrota o Hollow Boss
+        var pA = dataA.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        var pB = dataB.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        pA.setStoryTargetUuid(rukia.getUUID());
+        pA.setEncounterStarted(true);
+        QuestService.incrementObjective(playerA, dataA, RukiaOpeningQuest.KEY, q, 0, 1);
+        QuestService.incrementObjective(playerA, dataA, RukiaOpeningQuest.KEY, q, 1, 1);
+
+        // Player A conclui diálogo final
+        RukiaOpeningQuest.dialogue(playerA, rukia);
+
+        // Verificação de isolamento estrito entre os dois jogadores
+        helper.assertTrue(dataA.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Player A must have completed quest");
+        helper.assertTrue(pA.isStarterAsauchiGranted(), "Player A must have received Asauchi flag");
+        helper.assertTrue(playerA.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Player A must hold 1 Asauchi");
+
+        helper.assertTrue(!dataB.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Player B must NOT have completed quest");
+        helper.assertTrue(!pB.isStarterAsauchiGranted(), "Player B must NOT have received Asauchi flag");
+        helper.assertTrue(RukiaOpeningQuest.stage(pB) == 0, "Player B must remain at Stage 0");
+        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Player B must hold 0 Asauchi");
+
+        rukia.discard();
+        playerA.discard();
+        playerB.discard();
         helper.succeed();
     }
 }
