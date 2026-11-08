@@ -22,6 +22,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -632,6 +634,86 @@ public final class P0RukiaPersistenceGameTests {
         rukia.discard();
         playerA.discard();
         playerB.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void dropLossDespawnAndCraftingRecoveryRoute(GameTestHelper helper) {
+        setupEncounterGround(helper);
+        var player = createShinigamiPlayer(helper, "P0_DropLoss");
+        var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
+        player.setPos(rukia.position());
+
+        QuestService.startQuest(player, RukiaOpeningQuest.KEY, rukia);
+        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
+
+        // Preenche o inventário completamente para forçar drop no chão
+        for (int i = 0; i < 36; i++) {
+            player.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
+        }
+
+        // Avança para o estágio 2 (boss derrotado)
+        var p = data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        p.setStoryTargetUuid(rukia.getUUID());
+        p.setEncounterStarted(true);
+        QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 0, 1);
+        QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 1, 1);
+
+        AABB area = player.getBoundingBox().inflate(6);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "No Asauchi dropped before dialogue");
+
+        // Diálogo final: entrega com inventário cheio -> dropa no chão
+        RukiaOpeningQuest.dialogue(player, rukia);
+        helper.assertTrue(p.isStarterAsauchiGranted(), "Sword marked granted upon drop");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Inventory has 0 Asauchi (was full)");
+
+        var droppedEntities = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
+        helper.assertTrue(droppedEntities.size() == 1, "Exactly 1 Asauchi ItemEntity dropped on ground");
+        ItemEntity droppedAsauchi = droppedEntities.get(0);
+
+        // Reprodução de perda do drop: simular despawn / destruição da entidade
+        droppedAsauchi.discard();
+
+        // Verificar que o chão não tem mais a espada
+        var remainingAfterDespawn = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
+        helper.assertTrue(remainingAfterDespawn.isEmpty(), "Ground ItemEntity confirmed removed/despawned");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Player still has 0 Asauchi");
+
+        // Repetir diálogo com Rukia após a perda do drop
+        RukiaOpeningQuest.dialogue(player, rukia);
+
+        // Idempotência preserva recompensa única: Rukia NÃO concede nova espada
+        helper.assertTrue(p.isStarterAsauchiGranted(), "starterAsauchiGranted flag remains true");
+        var afterRepeat = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
+        helper.assertTrue(afterRepeat.isEmpty(), "Rukia does not drop duplicate Asauchi after loss (delta 0)");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Player inventory remains 0 Asauchi");
+
+        // Verificação da rota de crafting da Asauchi
+        var recipeLoc = new ResourceLocation("bleachmod", "asauchi");
+        var recipeOpt = helper.getLevel().getRecipeManager().byKey(recipeLoc);
+        helper.assertTrue(recipeOpt.isPresent(), "Crafting recipe 'bleachmod:asauchi' must be registered in RecipeManager");
+
+        var recipe = recipeOpt.get();
+        ItemStack crafted = recipe.getResultItem(helper.getLevel().registryAccess());
+        helper.assertTrue(crafted.is(ModItems.ASAUCHI.get()), "Crafting recipe result must be ModItems.ASAUCHI");
+
+        // Simula fabricação pelo jogador liberando 1 slot de terra
+        player.getInventory().setItem(0, crafted);
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Crafted Asauchi successfully placed in inventory");
+
+        // Comprovar que a Asauchi craftada permite pilotar mecânicas de Shinigami
+        helper.assertTrue(com.bleachmod.common.compat.BetterCombatCompat.pilot(crafted), "Crafted Asauchi is valid weapon in BetterCombatCompat");
+        helper.assertTrue(CharacterData.knownIdentity(data.getCharacter().getZanpakutoIdentity()), "Zanpakuto identity is valid");
+
+        // Comprovar que MAIN-SUB-02 está desbloqueada e acessível
+        var sub02Quest = QuestRegistry.getQuest("shinigami_substitute:2");
+        helper.assertTrue(sub02Quest != null, "MAIN-SUB-02 quest must exist in registry");
+        helper.assertTrue(QuestAvailabilityChecker.isVisible(data, sub02Quest), "MAIN-SUB-02 must be visible and unlocked for the player");
+
+        rukia.discard();
+        player.discard();
         helper.succeed();
     }
 }
