@@ -1,0 +1,58 @@
+{
+  "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+  "video": null,
+  "audio": [
+    {
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\audio\\cue_prep.wav",
+      "sha256": "589f59663a68fe0c735b87f9a237c37a963722d438c496f5aaeba109393b4b6e",
+      "duration_seconds": 0.8,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "channel_peak_dbfs": [
+        -6.4
+      ],
+      "peak_dbfs": -6.4,
+      "rms_dbfs": -15.8,
+      "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+    },
+    {
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\audio\\cue_impact.wav",
+      "sha256": "add285b4d9d827ebb12ed6eee62cc6f5e69f77c276451e0d0f95408182caa8d0",
+      "duration_seconds": 0.35,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "channel_peak_dbfs": [
+        -4.4
+      ],
+      "peak_dbfs": -4.4,
+      "rms_dbfs": -24.9,
+      "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+    },
+    {
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\audio\\cue_recovery.wav",
+      "sha256": "0e2f343dd321f9e1753ab0fb3bbfeaa327a6aa47007e8925e0836d401bd5c8f5",
+      "duration_seconds": 0.7,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "channel_peak_dbfs": [
+        -10.4
+      ],
+      "peak_dbfs": -10.4,
+      "rms_dbfs": -20.7,
+      "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+    },
+    {
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\audio\\npc_speech_intro.wav",
+      "sha256": "e393a23254ba847fe57b99b70c0d07601ee4fb605c40475f66381a349e9ac59f",
+      "duration_seconds": 2.2,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "channel_peak_dbfs": [
+        -7.3
+      ],
+      "peak_dbfs": -7.3,
+      "rms_dbfs": -21.8,
+      "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+    }
+  ]
+}

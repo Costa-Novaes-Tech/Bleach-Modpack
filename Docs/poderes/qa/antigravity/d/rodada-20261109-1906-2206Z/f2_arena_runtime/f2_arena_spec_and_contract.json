@@ -1,0 +1,366 @@
+{
+  "arena_id": "bleachmod:d_combat_qa_arena_v1",
+  "dimensions_blocks": {
+    "width_x": 32,
+    "length_z": 32,
+    "height_y": 12
+  },
+  "environment_determinism": {
+    "time_of_day": 6000,
+    "doDaylightCycle": false,
+    "doWeatherCycle": false,
+    "weather": "clear",
+    "doMobSpawning": false,
+    "randomTickSpeed": 0,
+    "lighting": "Uniform sea_lantern grid every 4 blocks under barrier glass ceiling (block light 15, sky light 15)",
+    "floor_grid": {
+      "origin": [
+        0,
+        64,
+        0
+      ],
+      "metric_markers_every_1_block": "Alternating polished_andesite / polished_diorite with chiseled_stone_bricks every 1.0m and sea_lantern + gold_block every 5.0m",
+      "angular_rose_lines_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "wall_elevation_rulers_m": [
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        4.0
+      ]
+    }
+  },
+  "isolated_bays": [
+    {
+      "bay_id": "BAY_A_PLAYER_LOCOMOTION_AND_WEAPONS",
+      "bounds_local": {
+        "x": [
+          -14,
+          -5
+        ],
+        "z": [
+          -14,
+          14
+        ]
+      },
+      "subject": "Player Dummy / LocalClientPlayer (PlayerAnimator 1.0.2-rc1 + BetterCombat 1.9.0)",
+      "purpose": "Validar máscara parcial de ossos (upper body attack + lower body walk/turn), troca de 4 famílias de armas (espada longa, adaga, lança, arma pesada) e histerese start/loop/stop."
+    },
+    {
+      "bay_id": "BAY_B_HUMANOID_NPC_AND_DUMMY",
+      "bounds_local": {
+        "x": [
+          -4,
+          4
+        ],
+        "z": [
+          -14,
+          14
+        ]
+      },
+      "subject": "NPC Combatant GeckoLib 4.8.3 (ag_d_combatant_longsword / ag_d_combatant_spear) + Target Dummy Estático e Móvel",
+      "purpose": "Validar telegrafia, janela ativa de hit no servidor vs frame visual no cliente, knockback, stun e cancelamento para guarda."
+    },
+    {
+      "bay_id": "BAY_C_NON_HUMANOID_HOLLOW",
+      "bounds_local": {
+        "x": [
+          5,
+          14
+        ],
+        "z": [
+          -14,
+          14
+        ]
+      },
+      "subject": "Hollow Stalker Quadrúpede Articulado (ag_d_hollow_stalker, 22 ossos: 4 patas de 3 segmentos, cauda de 3 segmentos, mandíbula)",
+      "purpose": "Validar locomoção quadrúpede sem forçar rig humanoide, compressão de jarretes traseiros, bote parabólico (pounce), mordida de mandíbula e chicote de cauda."
+    }
+  ],
+  "camera_presets": {
+    "FRONT": {
+      "yaw_deg": 0.0,
+      "pitch_deg": 12.0,
+      "distance_m": 4.5,
+      "fov_deg": 50
+    },
+    "PROFILE_RIGHT": {
+      "yaw_deg": 90.0,
+      "pitch_deg": 10.0,
+      "distance_m": 4.5,
+      "fov_deg": 50
+    },
+    "THREE_QUARTER": {
+      "yaw_deg": 38.0,
+      "pitch_deg": 22.0,
+      "distance_m": 5.0,
+      "fov_deg": 50
+    },
+    "TOP_ORTHO_METRIC": {
+      "yaw_deg": 0.0,
+      "pitch_deg": 89.9,
+      "distance_m": 10.0,
+      "fov_deg": 35
+    }
+  },
+  "deterministic_courses": [
+    {
+      "course_id": "COURSE_1_STRAIGHT_SPRINT_AND_BRAKE",
+      "title": "Percurso 1 — Linha Reta, Aceleração e Frenagem Brusca (8.0m)",
+      "bay": "BAY_A_PLAYER_LOCOMOTION_AND_WEAPONS",
+      "duration_ticks": 60,
+      "duration_sec": 3.0,
+      "waypoints_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0
+        ],
+        [
+          0.0,
+          6.5
+        ],
+        [
+          0.0,
+          8.0
+        ]
+      ],
+      "phases": [
+        {
+          "ticks": [
+            0,
+            6
+          ],
+          "state": "IDLE_TO_WALK_START",
+          "speed_mps": 2.1,
+          "expected_pose": "Inércia inicial do tronco +5° X, pé direito desencosta sem deslizar o pé esquerdo."
+        },
+        {
+          "ticks": [
+            6,
+            36
+          ],
+          "state": "RUN_LOOP_STEADY",
+          "speed_mps": 5.6,
+          "expected_pose": "Passada rítmica com fase de contato plantada (foot_slip < 0.04 blocos/tick)."
+        },
+        {
+          "ticks": [
+            36,
+            48
+          ],
+          "state": "BRAKE_PLANT_RECOVERY",
+          "speed_mps": 0.8,
+          "expected_pose": "Pé dianteiro crava em Z=7.6m, joelho flexiona +38°, centro de massa absorve momento sem teleporte."
+        },
+        {
+          "ticks": [
+            48,
+            60
+          ],
+          "state": "IDLE_READY",
+          "speed_mps": 0.0,
+          "expected_pose": "Retorno suave ao idle de prontidão."
+        }
+      ],
+      "pass_criteria": [
+        "Deslizamento de pé de apoio (foot skate) <= 0.05 blocos durante fase plantada.",
+        "Zero inversão de joelho (leg_lower.rotX >= 0 em toda a corrida).",
+        "Sem oscilação start/stop quando velocidade cruza o limiar (histerese 0.08 -> 0.035 blocos/tick)."
+      ]
+    },
+    {
+      "course_id": "COURSE_2_TURN_90_180_DIRECTION_CHANGE",
+      "title": "Percurso 2 — Giro 90° / 180° e Mudança Brusca de Direção em L",
+      "bay": "BAY_A_PLAYER_LOCOMOTION_AND_WEAPONS",
+      "duration_ticks": 60,
+      "duration_sec": 3.0,
+      "waypoints_m": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0
+        ],
+        [
+          4.0,
+          4.0
+        ],
+        [
+          0.0,
+          4.0
+        ]
+      ],
+      "phases": [
+        {
+          "ticks": [
+            0,
+            18
+          ],
+          "state": "APPROACH_NORTH",
+          "yaw_deg": 0.0,
+          "expected_pose": "Avanço frontal 4.0m com lança empunhada em guarda diagonal."
+        },
+        {
+          "ticks": [
+            18,
+            32
+          ],
+          "state": "PIVOT_TURN_90_EAST",
+          "yaw_deg": 90.0,
+          "expected_pose": "Cabeça e peito lideram o giro 3 ticks antes do quadril; pé interno pivota sem estourar quadril."
+        },
+        {
+          "ticks": [
+            32,
+            46
+          ],
+          "state": "REVERSAL_TURN_180_WEST",
+          "yaw_deg": -90.0,
+          "expected_pose": "Reversão de 180° com plantio do pé externo, inclinação centrípeta do tronco (12°) e haste da lança controlada."
+        },
+        {
+          "ticks": [
+            46,
+            60
+          ],
+          "state": "STABILIZE_GUARD",
+          "yaw_deg": -90.0,
+          "expected_pose": "Alinhamento final entre headYaw, bodyYaw e vetor de movimento em <= 6 ticks."
+        }
+      ],
+      "pass_criteria": [
+        "Diferença máxima |headYaw - bodyYaw| <= 45° sem snap instantâneo (> 35°/tick).",
+        "Arma longa (lança) não atravessa o próprio torso durante reversão de 180°."
+      ]
+    },
+    {
+      "course_id": "COURSE_3_MELEE_COMBO_LAYER_SEPARATION",
+      "title": "Percurso 3 — Ataque Corpo a Corpo em Alvo Fixo/Móvel (Separação Animação vs VFX vs Server Hit)",
+      "bay": "BAY_B_HUMANOID_NPC_AND_DUMMY",
+      "duration_ticks": 60,
+      "duration_sec": 3.0,
+      "phases": [
+        {
+          "ticks": [
+            0,
+            11
+          ],
+          "layer_anim": "ANTICIPATION_COIL",
+          "layer_vfx": "NONE (proibido brilho precoce)",
+          "layer_server": "WINDUP (can_cancel=true, hitbox_active=false)"
+        },
+        {
+          "ticks": [
+            11,
+            18
+          ],
+          "layer_anim": "ACTIVE_SLASH_APEX (t=0.55s..0.90s)",
+          "layer_vfx": "SWORD_ARC_RIBBON (t=0.58s..0.82s ancorado em socket_weapon_right)",
+          "layer_server": "HIT_WINDOW_OPEN (ticks 12..16, raycast/OBB reach=2.85m, aplica dano=14.0 e knockback=0.45 no tick 14)"
+        },
+        {
+          "ticks": [
+            18,
+            34
+          ],
+          "layer_anim": "FOLLOW_THROUGH_AND_GUARD_CANCEL",
+          "layer_vfx": "IMPACT_SPARK_DECAY (4 ticks, opacidade <= 0.45 para não esconder pose)",
+          "layer_server": "RECOVERY_COOLDOWN (ticks 17..30, hit_consumed=true impede multi-hit indevido)"
+        },
+        {
+          "ticks": [
+            34,
+            60
+          ],
+          "layer_anim": "GUARD_PARRY_READY",
+          "layer_vfx": "NONE",
+          "layer_server": "GUARD_ACTIVE (damage_reduction=0.65, posture_regen_paused)"
+        }
+      ],
+      "pass_criteria": [
+        "Silhueta do golpe 100% legível com VFX=OFF (teste cego sem partículas).",
+        "Hit no servidor ocorre estritamente dentro da janela [tick 12, tick 16] correspondente ao ápice geométrico da lâmina.",
+        "VFX não oculta o contato da lâmina nem dispara caso o ataque seja interrompido no tick 9 (stun/cancel)."
+      ]
+    },
+    {
+      "course_id": "COURSE_4_HOLLOW_QUADRUPED_POUNCE_AND_TAIL_WHIP",
+      "title": "Percurso 4 — Hollow Quadrúpede: Compressão, Salto Parabólico, Mordida e Chicote de Cauda",
+      "bay": "BAY_C_NON_HUMANOID_HOLLOW",
+      "duration_ticks": 50,
+      "duration_sec": 2.5,
+      "phases": [
+        {
+          "ticks": [
+            0,
+            11
+          ],
+          "state": "PREDATOR_COIL",
+          "expected_pose": "Quartos traseiros comprimem (body Y=-3.2, pitch +18°), mandíbula entreabre (+12°), cauda ergue em S como contrapeso."
+        },
+        {
+          "ticks": [
+            11,
+            21
+          ],
+          "state": "AIRBORNE_POUNCE_BITE",
+          "expected_pose": "Impulso das patas traseiras (+62°), voo parabólico (body Y=+5.5, Z=-8.5), garras dianteiras abertas e mandíbula em abertura máxima (+48° no tick 15) fechando em mordida (-5° no tick 21)."
+        },
+        {
+          "ticks": [
+            21,
+            33
+          ],
+          "state": "LANDING_ABSORPTION_AND_TAIL_WHIP",
+          "expected_pose": "Patas dianteiras tocam o solo primeiro absorvendo impacto, seguido de chicote lateral da cauda (tail_1/2/3 varrem de +30° a -35° Y)."
+        },
+        {
+          "ticks": [
+            33,
+            50
+          ],
+          "state": "PROWL_RECOVERY",
+          "expected_pose": "Retorno quadrúpede estável sem cruzar patas dianteiras/traseiras."
+        }
+      ],
+      "pass_criteria": [
+        "Anatomia não-humanoide preservada: 4 patas de 3 segmentos e cauda de 3 segmentos operam em fase biomecânica correta.",
+        "Mandíbula fecha exatamente no frame de impacto da mordida (tick 21 / t=1.05s)."
+      ]
+    }
+  ],
+  "layer_separation_contract": {
+    "layer_1_animation_client": {
+      "authority": "Client Render Thread (GeckoLib GeoModel / PlayerAnimator ModifierLayer)",
+      "responsibility": "Interpolação de keyframes de ossos, máscaras de camada superior/inferior e sockets visuais.",
+      "prohibition": "Jamais decidir acerto, alcance, dano, invulnerabilidade ou estado de rede."
+    },
+    "layer_2_vfx_sfx_client": {
+      "authority": "Client Particle / Sound Engine acionado por eventos de frame ou pacotes S2C confirmados",
+      "responsibility": "Acentuar trajetória do socket_weapon e confirmar impacto já validado.",
+      "prohibition": "Jamais encobrir articulações (cotovelo/joelho/punho) ou compensar pose estática ('braço de papelão')."
+    },
+    "layer_3_combat_server": {
+      "authority": "Server Tick Thread (LivingEntity / CombatState / ServerLevel)",
+      "responsibility": "Validar distância real, linha de visão, janela de ticks ativos, consumo de stamina/reiatsu, aplicação de dano/knockback e cancelamento por stun.",
+      "prohibition": "Jamais depender de FPS do cliente ou da presença de partículas para computar gameplay."
+    }
+  }
+}

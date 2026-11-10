@@ -1,0 +1,39 @@
+{
+  "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+  "video": {
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\06_transfer_talisman_flawed\\06_transfer_talisman_flawed.mp4",
+    "sha256": "403c50585cd53f7dffaad6ca3f3e378af2e8447a98f8b0e1b0e7f5028a6834c7",
+    "duration_seconds": 7.0,
+    "streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 80 kb/s, 20 fps, 20 tbr, 10240 tbn (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 66 kb/s (default)"
+    ],
+    "has_video": true,
+    "has_audio": true,
+    "seconds": [
+      0.5,
+      1.8,
+      2.8,
+      3.2,
+      4.5,
+      6.0
+    ],
+    "frames": 6,
+    "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\06_transfer_talisman_flawed\\qa\\contact-sheet.png"
+  },
+  "audio": [
+    {
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\06_transfer_talisman_flawed\\soundtrack.wav",
+      "sha256": "5c95eb3e30a1a06cdf6471204d4566bc7640ab0c7c0a2eb0ae6b547806ff7db9",
+      "duration_seconds": 7.0,
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "channel_peak_dbfs": [
+        -4.6
+      ],
+      "peak_dbfs": -4.6,
+      "rms_dbfs": -23.6,
+      "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+    }
+  ]
+}

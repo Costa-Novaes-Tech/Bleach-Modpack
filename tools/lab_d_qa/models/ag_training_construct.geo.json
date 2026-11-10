@@ -1,0 +1,272 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ag_training_construct",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6,
+                10,
+                -4
+              ],
+              "size": [
+                12,
+                5,
+                8
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "chest_monolith",
+          "parent": "pelvis",
+          "pivot": [
+            0,
+            15,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9,
+                15,
+                -6
+              ],
+              "size": [
+                18,
+                14,
+                12
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "name": "head_crest",
+          "parent": "chest_monolith",
+          "pivot": [
+            0,
+            29,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                29,
+                -5
+              ],
+              "size": [
+                10,
+                8,
+                10
+              ],
+              "uv": [
+                60,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_upper",
+          "parent": "chest_monolith",
+          "pivot": [
+            -10,
+            26,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15,
+                18,
+                -3
+              ],
+              "size": [
+                5,
+                10,
+                6
+              ],
+              "uv": [
+                0,
+                44
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_left_lower",
+          "parent": "arm_left_upper",
+          "pivot": [
+            -12.5,
+            18,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -16,
+                6,
+                -4
+              ],
+              "size": [
+                7,
+                12,
+                8
+              ],
+              "uv": [
+                24,
+                44
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_upper",
+          "parent": "chest_monolith",
+          "pivot": [
+            10,
+            26,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                10,
+                18,
+                -3
+              ],
+              "size": [
+                5,
+                10,
+                6
+              ],
+              "uv": [
+                56,
+                44
+              ]
+            }
+          ]
+        },
+        {
+          "name": "arm_right_lower",
+          "parent": "arm_right_upper",
+          "pivot": [
+            12.5,
+            18,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                9,
+                6,
+                -4
+              ],
+              "size": [
+                7,
+                12,
+                8
+              ],
+              "uv": [
+                80,
+                44
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_left",
+          "parent": "pelvis",
+          "pivot": [
+            -5,
+            10,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                -3.5
+              ],
+              "size": [
+                6,
+                10,
+                7
+              ],
+              "uv": [
+                0,
+                68
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_right",
+          "parent": "pelvis",
+          "pivot": [
+            5,
+            10,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                0,
+                -3.5
+              ],
+              "size": [
+                6,
+                10,
+                7
+              ],
+              "uv": [
+                28,
+                68
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

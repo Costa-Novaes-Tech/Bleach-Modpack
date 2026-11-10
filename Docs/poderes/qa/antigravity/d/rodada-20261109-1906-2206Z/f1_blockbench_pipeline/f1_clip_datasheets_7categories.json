@@ -1,0 +1,1072 @@
+{
+  "categories": [
+    {
+      "category_id": "cat1_guard_idle_transitions",
+      "category_name": "1. Guarda/Idle de combate + entrada/saida de guarda",
+      "clips": [
+        {
+          "clip_id": "animation.combatant.guard_cycle_longsword",
+          "weapon_family": "longsword",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 2.0,
+          "fps": 20,
+          "total_frames": 40,
+          "loop_mode": "loop",
+          "phases": {
+            "enter_guard": [
+              0.0,
+              0.35
+            ],
+            "hold_breathing": [
+              0.35,
+              1.65
+            ],
+            "exit_relax": [
+              1.65,
+              2.0
+            ]
+          },
+          "cancel_window_s": [
+            0.0,
+            2.0
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            2.0
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "shoulder_right",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "planted [0.0..2.0s]",
+            "foot_left": "planted [0.0..2.0s]"
+          },
+          "player_animator_layer": {
+            "priority": 3000,
+            "mask": "upper_body_partial (arms/torso/head active; legs free)"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.guard_cycle_dagger",
+          "weapon_family": "dagger",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 1.6,
+          "fps": 20,
+          "total_frames": 32,
+          "loop_mode": "loop",
+          "phases": {
+            "enter_guard": [
+              0.0,
+              0.2
+            ],
+            "low_crouch_weave": [
+              0.2,
+              1.4
+            ],
+            "exit_relax": [
+              1.4,
+              1.6
+            ]
+          },
+          "cancel_window_s": [
+            0.0,
+            1.6
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            1.6
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "planted [0.0..1.6s]",
+            "foot_left": "balls_of_foot [0.0..1.6s]"
+          },
+          "player_animator_layer": {
+            "priority": 3000,
+            "mask": "upper_body_partial"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.guard_cycle_spear",
+          "weapon_family": "spear",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 2.2,
+          "fps": 20,
+          "total_frames": 44,
+          "loop_mode": "loop",
+          "phases": {
+            "enter_guard": [
+              0.0,
+              0.4
+            ],
+            "long_point_guard": [
+              0.4,
+              1.8
+            ],
+            "exit_relax": [
+              1.8,
+              2.2
+            ]
+          },
+          "cancel_window_s": [
+            0.0,
+            2.2
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            2.2
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "rear_anchor [0.0..2.2s]",
+            "foot_left": "lead_planted [0.0..2.2s]"
+          },
+          "player_animator_layer": {
+            "priority": 3000,
+            "mask": "upper_body_partial"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.guard_cycle_heavy",
+          "weapon_family": "heavy_greatsword",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 2.6,
+          "fps": 20,
+          "total_frames": 52,
+          "loop_mode": "loop",
+          "phases": {
+            "enter_shoulder_rest": [
+              0.0,
+              0.55
+            ],
+            "heavy_sway": [
+              0.55,
+              2.05
+            ],
+            "exit_relax": [
+              2.05,
+              2.6
+            ]
+          },
+          "cancel_window_s": [
+            0.1,
+            2.5
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            2.6
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "shoulder_right",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "wide_base [0.0..2.6s]",
+            "foot_left": "wide_base [0.0..2.6s]"
+          },
+          "player_animator_layer": {
+            "priority": 3000,
+            "mask": "upper_body_partial"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "cat2_locomotion_start_loop_stop_dir",
+      "category_name": "2. Locomocao com arma: inicio (start), ciclo (loop), parada (stop) e mudanca de direcao",
+      "clips": [
+        {
+          "clip_id": "animation.combatant.loco_start_loop_stop_longsword",
+          "weapon_family": "longsword",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 2.8,
+          "fps": 20,
+          "total_frames": 56,
+          "loop_mode": "once",
+          "phases": {
+            "start_accel": [
+              0.0,
+              0.55
+            ],
+            "stride_loop": [
+              0.55,
+              1.95
+            ],
+            "braking_stop": [
+              1.95,
+              2.8
+            ]
+          },
+          "cancel_window_s": [
+            0.2,
+            2.8
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            0.45
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -3.2
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right",
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "contact [0.0..0.35s, 0.95..1.35s, 1.95..2.8s]",
+            "foot_left": "contact [0.45..0.85s, 1.45..1.85s, 2.15..2.8s]"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.loco_start_loop_stop_dagger",
+          "weapon_family": "dagger",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 2.2,
+          "fps": 20,
+          "total_frames": 44,
+          "loop_mode": "once",
+          "phases": {
+            "burst_start": [
+              0.0,
+              0.35
+            ],
+            "sprint_loop": [
+              0.35,
+              1.6
+            ],
+            "quick_stop": [
+              1.6,
+              2.2
+            ]
+          },
+          "cancel_window_s": [
+            0.1,
+            2.2
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            0.3
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -3.8
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right",
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "contact [0.0..0.25s, 0.7..1.0s, 1.6..2.2s]",
+            "foot_left": "contact [0.35..0.65s, 1.1..1.4s, 1.75..2.2s]"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.loco_start_loop_stop_spear",
+          "weapon_family": "spear",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 3.0,
+          "fps": 20,
+          "total_frames": 60,
+          "loop_mode": "once",
+          "phases": {
+            "start_step": [
+              0.0,
+              0.6
+            ],
+            "measured_march": [
+              0.6,
+              2.1
+            ],
+            "planted_stop": [
+              2.1,
+              3.0
+            ]
+          },
+          "cancel_window_s": [
+            0.25,
+            3.0
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            0.5
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -3.0
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right",
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "contact [0.0..0.4s, 1.0..1.45s, 2.1..3.0s]",
+            "foot_left": "contact [0.5..0.95s, 1.55..2.0s, 2.25..3.0s]"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.loco_start_loop_stop_heavy",
+          "weapon_family": "heavy_greatsword",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 3.4,
+          "fps": 20,
+          "total_frames": 68,
+          "loop_mode": "once",
+          "phases": {
+            "heavy_inertia_start": [
+              0.0,
+              0.8
+            ],
+            "weighted_stride": [
+              0.8,
+              2.3
+            ],
+            "two_step_brake": [
+              2.3,
+              3.4
+            ]
+          },
+          "cancel_window_s": [
+            0.4,
+            3.4
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            0.65
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -2.6
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right",
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "contact [0.0..0.5s, 1.2..1.7s, 2.3..3.4s]",
+            "foot_left": "contact [0.6..1.1s, 1.8..2.25s, 2.6..3.4s]"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "cat3_pivots_turns_90_180",
+      "category_name": "3. Giros/pivots de 90\u00b0 e 180\u00b0 sem patinacao dos pes",
+      "clips": [
+        {
+          "clip_id": "animation.combatant.turn_pivot_90_180",
+          "weapon_family": "all_4_families_shared_lower_body",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 1.8,
+          "fps": 20,
+          "total_frames": 36,
+          "loop_mode": "once",
+          "phases": {
+            "head_torso_lead_90": [
+              0.0,
+              0.35
+            ],
+            "step_pivot_90_settle": [
+              0.35,
+              0.85
+            ],
+            "whip_torso_180": [
+              0.85,
+              1.25
+            ],
+            "cross_step_plant_180": [
+              1.25,
+              1.8
+            ]
+          },
+          "cancel_window_s": [
+            0.7,
+            1.8
+          ],
+          "locomotion_blend_window_s": [
+            1.45,
+            1.8
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right",
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_left": "pivot_anchor [0.0..0.6s], step [0.6..0.85s], plant [0.85..1.8s]",
+            "foot_right": "step_90 [0.25..0.55s], anchor_180 [0.55..1.25s], plant [1.5..1.8s]"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "cat4_primary_strike_loco_to_guard",
+      "category_name": "4. Golpe completo (antecipacao -> impacto -> follow-through -> recuperacao) \u2014 Gate F1",
+      "clips": [
+        {
+          "clip_id": "animation.combatant.loco_slash_guard_v2_fixed",
+          "weapon_family": "longsword",
+          "target_rig": "player_and_npc_humanoid",
+          "bbmodel_source": "ag_d_combatant_longsword_v2_fixed.bbmodel",
+          "duration_s": 3.2,
+          "fps": 20,
+          "total_frames": 64,
+          "loop_mode": "once",
+          "phases": {
+            "loco_entry_step": [
+              0.0,
+              0.8
+            ],
+            "coil_anticipation": [
+              0.8,
+              1.3
+            ],
+            "diagonal_cleave_impact": [
+              1.3,
+              1.65
+            ],
+            "follow_through_settle": [
+              1.65,
+              2.2
+            ],
+            "recovery_to_guard": [
+              2.2,
+              3.2
+            ]
+          },
+          "cancel_window_s": [
+            2.05,
+            3.2
+          ],
+          "locomotion_blend_window_s": [
+            2.45,
+            3.2
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -0.32
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "shoulder_right",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right",
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "step [0.0..0.8s], lead_planted_anchor [0.8..3.2s]",
+            "foot_left": "planted [0.0..0.35s], rear_brace [0.8..3.2s]"
+          },
+          "player_animator_layer": {
+            "priority": 2000,
+            "mask": "upper_body_during_loco_or_full_body_lunge"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.dagger_quick_reverse_slice",
+          "weapon_family": "dagger",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 1.6,
+          "fps": 20,
+          "total_frames": 32,
+          "loop_mode": "once",
+          "phases": {
+            "step_in": [
+              0.0,
+              0.3
+            ],
+            "wrist_cock_anticipation": [
+              0.3,
+              0.55
+            ],
+            "snap_cut_impact": [
+              0.55,
+              0.75
+            ],
+            "follow_through": [
+              0.75,
+              1.05
+            ],
+            "guard_recovery": [
+              1.05,
+              1.6
+            ]
+          },
+          "cancel_window_s": [
+            0.9,
+            1.6
+          ],
+          "locomotion_blend_window_s": [
+            1.1,
+            1.6
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -0.25
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "leg_upper_left",
+            "leg_lower_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "lead_plant [0.3..1.6s]",
+            "foot_left": "rear_pivot [0.0..1.6s]"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.spear_lunge_v2_fixed",
+          "weapon_family": "spear",
+          "target_rig": "player_and_npc_humanoid",
+          "bbmodel_source": "ag_d_combatant_spear_v2_fixed.bbmodel",
+          "duration_s": 3.1,
+          "fps": 20,
+          "total_frames": 62,
+          "loop_mode": "once",
+          "phases": {
+            "march_entry": [
+              0.0,
+              0.75
+            ],
+            "chamber_retract_anticipation": [
+              0.75,
+              1.25
+            ],
+            "linear_thrust_impact": [
+              1.25,
+              1.55
+            ],
+            "extended_hold_follow_through": [
+              1.55,
+              2.1
+            ],
+            "retract_to_guard": [
+              2.1,
+              3.1
+            ]
+          },
+          "cancel_window_s": [
+            1.95,
+            3.1
+          ],
+          "locomotion_blend_window_s": [
+            2.35,
+            3.1
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -0.45
+          ],
+          "active_bones": [
+            "hips",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "leg_upper_left",
+            "leg_lower_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "lunge_plant [1.25..2.3s]",
+            "foot_left": "rear_anchor_push [0.75..3.1s]"
+          }
+        },
+        {
+          "clip_id": "animation.combatant.heavy_overhead_cleave",
+          "weapon_family": "heavy_greatsword",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 3.6,
+          "fps": 20,
+          "total_frames": 72,
+          "loop_mode": "once",
+          "phases": {
+            "heavy_step": [
+              0.0,
+              0.75
+            ],
+            "deep_torso_windup": [
+              0.75,
+              1.65
+            ],
+            "crushing_downslam_impact": [
+              1.65,
+              2.05
+            ],
+            "ground_embed_vibration": [
+              2.05,
+              2.75
+            ],
+            "heave_recovery_to_guard": [
+              2.75,
+              3.6
+            ]
+          },
+          "cancel_window_s": [
+            2.65,
+            3.6
+          ],
+          "locomotion_blend_window_s": [
+            2.95,
+            3.6
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -0.38
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "shoulder_right",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right",
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "planted_brace [0.75..3.6s]",
+            "foot_left": "stomp_impact [1.65..3.6s]"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "cat5_two_hit_combo_and_cancel",
+      "category_name": "5. Combo curto de 2 golpes + janela de cancelamento",
+      "clips": [
+        {
+          "clip_id": "animation.combatant.combo_cancel_v2_fixed",
+          "weapon_family": "longsword",
+          "target_rig": "player_and_npc_humanoid",
+          "bbmodel_source": "ag_d_combatant_longsword_v2_fixed.bbmodel",
+          "duration_s": 2.4,
+          "fps": 20,
+          "total_frames": 48,
+          "loop_mode": "once",
+          "phases": {
+            "strike1_inward": [
+              0.0,
+              0.55
+            ],
+            "chamber_elbow_fold_link": [
+              0.55,
+              1.0
+            ],
+            "strike2_outward_cleave": [
+              1.0,
+              1.35
+            ],
+            "cancel_window_active": [
+              1.35,
+              1.75
+            ],
+            "settle_to_guard": [
+              1.75,
+              2.4
+            ]
+          },
+          "cancel_window_s": [
+            0.65,
+            0.95,
+            1.45,
+            2.1
+          ],
+          "locomotion_blend_window_s": [
+            1.65,
+            2.4
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -0.4
+          ],
+          "active_bones": [
+            "hips",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "leg_upper_left",
+            "leg_lower_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "planted [0.0..2.4s]",
+            "foot_left": "planted [0.0..2.4s]"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "cat6_defense_parry_dodge_hitreact",
+      "category_name": "6. Bloqueio/aparo, esquiva curta e reacao a impacto",
+      "clips": [
+        {
+          "clip_id": "animation.combatant.parry_sidestep_hitreact",
+          "weapon_family": "all_4_families_parametrized",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 2.6,
+          "fps": 20,
+          "total_frames": 52,
+          "loop_mode": "once",
+          "phases": {
+            "high_cross_parry": [
+              0.0,
+              0.75
+            ],
+            "evasive_sidestep_right": [
+              0.75,
+              1.65
+            ],
+            "flinch_hit_absorption": [
+              1.65,
+              2.6
+            ]
+          },
+          "cancel_window_s": [
+            0.55,
+            0.75,
+            1.4,
+            1.65,
+            2.25,
+            2.6
+          ],
+          "locomotion_blend_window_s": [
+            2.2,
+            2.6
+          ],
+          "root_displacement_blocks": [
+            0.35,
+            0.0,
+            0.15
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "head",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right",
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "plant [0.0..0.75s], lateral_push [0.75..1.3s], brace [1.65..2.6s]",
+            "foot_left": "plant [0.0..0.85s], slide_catch [1.1..2.6s]"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "cat7_draw_and_sheathe",
+      "category_name": "7. Saque (draw) e guardar arma (sheathe) com socket cintura/costas",
+      "clips": [
+        {
+          "clip_id": "animation.combatant.draw_and_sheathe_cycle",
+          "weapon_family": "longsword_waist_and_spear_back",
+          "target_rig": "player_and_npc_humanoid",
+          "duration_s": 2.4,
+          "fps": 20,
+          "total_frames": 48,
+          "loop_mode": "once",
+          "phases": {
+            "left_hand_thumb_koiguchi": [
+              0.0,
+              0.35
+            ],
+            "right_hand_draw_arc": [
+              0.35,
+              0.95
+            ],
+            "ready_guard_pause": [
+              0.95,
+              1.35
+            ],
+            "notto_wipe_and_sheathe": [
+              1.35,
+              2.4
+            ]
+          },
+          "cancel_window_s": [
+            0.85,
+            1.35
+          ],
+          "locomotion_blend_window_s": [
+            0.0,
+            2.4
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "active_bones": [
+            "chest",
+            "head",
+            "shoulder_right",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "socket_weapon_right",
+            "arm_upper_left",
+            "arm_lower_left",
+            "hand_left",
+            "sheath_waist_left"
+          ],
+          "foot_ground_contacts": {
+            "foot_right": "planted [0.0..2.4s]",
+            "foot_left": "planted [0.0..2.4s]"
+          },
+          "player_animator_layer": {
+            "priority": 3500,
+            "sync_tag": "BLEACH_ZANPAKUTO_DRAW"
+          }
+        }
+      ]
+    },
+    {
+      "category_id": "cat_hollow_non_humanoid",
+      "category_name": "8. Hollow Original Nao-Humanoide (Quadrupede c/ Mascara Ossea, Mandibula e Cauda Articulada)",
+      "clips": [
+        {
+          "clip_id": "animation.hollow_stalker.pounce_bite",
+          "weapon_family": "natural_fangs_claws_tail_stinger",
+          "target_rig": "ag_d_hollow_stalker_quadruped_22bones",
+          "bbmodel_source": "ag_d_hollow_stalker.bbmodel",
+          "duration_s": 2.8,
+          "fps": 20,
+          "total_frames": 56,
+          "loop_mode": "once",
+          "phases": {
+            "predator_coil_haunches": [
+              0.0,
+              0.7
+            ],
+            "ballistic_leap_jaw_open": [
+              0.7,
+              1.15
+            ],
+            "forepaw_crush_bite_snap": [
+              1.15,
+              1.5
+            ],
+            "tail_whip_counterbalance": [
+              1.5,
+              2.0
+            ],
+            "quadruped_stalk_recovery": [
+              2.0,
+              2.8
+            ]
+          },
+          "cancel_window_s": [
+            2.1,
+            2.8
+          ],
+          "locomotion_blend_window_s": [
+            2.2,
+            2.8
+          ],
+          "root_displacement_blocks": [
+            0.0,
+            0.0,
+            -0.72
+          ],
+          "active_bones": [
+            "hips",
+            "spine",
+            "chest",
+            "neck",
+            "head",
+            "jaw",
+            "leg_upper_front_right",
+            "leg_lower_front_right",
+            "leg_upper_front_left",
+            "leg_lower_front_left",
+            "leg_upper_back_right",
+            "leg_lower_back_right",
+            "leg_upper_back_left",
+            "leg_lower_back_left",
+            "tail1",
+            "tail2",
+            "tail3"
+          ],
+          "foot_ground_contacts": {
+            "paws_back": "coil_push [0.0..0.95s], land [1.5..2.8s]",
+            "paws_front": "lift [0.75..1.35s], slam_contact [1.4..2.8s]"
+          }
+        }
+      ]
+    }
+  ]
+}

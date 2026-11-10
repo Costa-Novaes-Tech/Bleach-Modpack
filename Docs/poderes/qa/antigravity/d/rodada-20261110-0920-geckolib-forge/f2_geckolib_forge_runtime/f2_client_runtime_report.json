@@ -1,0 +1,29 @@
+{
+  "step": "F2 - Minecraft 1.20.1 Forge Client Runtime Execution",
+  "timestamp": "2026-11-10T09:47:00-03:00",
+  "evidence_directory": "run/hollow-qa/aerial/hollow-evidence/Hollow-QA-1794314918823",
+  "metrics": {
+    "screenshots_count": 188,
+    "video_path": "Docs/poderes/qa/antigravity/d/rodada-20261110-0920-geckolib-forge/f2_geckolib_forge_runtime/videos/mc_forge_client_hollow_gait_20fps.mp4",
+    "video_size_bytes": 3140999,
+    "video_sha256": "4684e12ffee03f4aad4707212ad7e3905f288a2dbda8601f61680ffd192d0b25",
+    "video_fps": 20,
+    "video_duration_sec": 9.4,
+    "frames_jsonl_count": 188,
+    "combat_jsonl_count": 244,
+    "client_latest_log_sha256": "5868dd606ff53f3faa6ec584ad7167b998cec513aa54bee6b6bbd0b347a03851",
+    "client_debug_log_sha256": "37436d3d15084cc1d3c03a841a4694756c942d78cd2d99156949390e2fe8d5eb"
+  },
+  "geckolib_runtime_evidence": {
+    "entity": "com.bleachmod.entity.HollowEntity (GeoEntity)",
+    "renderer": "com.bleachmod.client.model.HollowRenderer (GeoEntityRenderer)",
+    "model_resource": "bleachmod:geo/hollow_brute.geo.json",
+    "animation_resource": "bleachmod:animations/hollow.animation.json",
+    "passes_recorded": [
+      "gait-side (ticks 80-198)",
+      "gait-front (ticks 200-318)",
+      "gait-rear (ticks 320-454)"
+    ]
+  },
+  "architectural_limitation_statement": "A inclus\u00e3o e registro de novos itens ou entidades de laborat\u00f3rio (ex: armas ag_d_combatant) diretamente nas classes de inicializa\u00e7\u00e3o de produ\u00e7\u00e3o (ItemInit, EntityInit) do modpack \u00e9 estritamente proibida pelas regras de preserva\u00e7\u00e3o de escopo. Desta forma, o teste no cliente Forge comprova a operacionalidade do runtime da GeckoLib 4 atrav\u00e9s da entidade GeckoLib autorizada (HollowEntity via HollowQaBootstrap), enquanto os prot\u00f3tipos de armas e rigs de combate mant\u00eam sua valida\u00e7\u00e3o estrita no viewer/runtime compat\u00edvel da GeckoLib (Blockbench Desktop 5.2.2)."
+}

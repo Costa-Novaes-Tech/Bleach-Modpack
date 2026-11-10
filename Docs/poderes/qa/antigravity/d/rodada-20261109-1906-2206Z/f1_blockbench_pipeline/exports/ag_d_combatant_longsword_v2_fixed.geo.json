@@ -1,0 +1,1124 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.bleachmod.ag_d_combatant_longsword_v2_fixed",
+        "texture_width": 64,
+        "texture_height": 128,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "hips",
+          "pivot": [
+            0,
+            12,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.4,
+                11.8,
+                -2.4
+              ],
+              "size": [
+                8.8,
+                2.2,
+                4.8
+              ],
+              "pivot": [
+                0,
+                12,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                34,
+                81
+              ]
+            }
+          ],
+          "parent": "root"
+        },
+        {
+          "name": "spine",
+          "pivot": [
+            0,
+            12.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                12.1,
+                -2.2
+              ],
+              "size": [
+                8,
+                5.9,
+                4.4
+              ],
+              "pivot": [
+                0,
+                12.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                35
+              ]
+            }
+          ],
+          "parent": "hips"
+        },
+        {
+          "name": "chest",
+          "pivot": [
+            0,
+            18.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.2,
+                18.4,
+                -2.2
+              ],
+              "size": [
+                8.4,
+                5.6,
+                4.4
+              ],
+              "pivot": [
+                0,
+                18.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                27,
+                35
+              ]
+            },
+            {
+              "origin": [
+                -4.3,
+                18.2,
+                -2.4
+              ],
+              "size": [
+                8.6,
+                5.0,
+                1.2
+              ],
+              "pivot": [
+                0,
+                18.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                19,
+                99
+              ]
+            },
+            {
+              "origin": [
+                -4.3,
+                18.2,
+                1.2
+              ],
+              "size": [
+                8.6,
+                5.0,
+                1.2
+              ],
+              "pivot": [
+                0,
+                18.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                107
+              ]
+            }
+          ],
+          "parent": "spine"
+        },
+        {
+          "name": "neck",
+          "pivot": [
+            0,
+            23,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [],
+          "parent": "chest"
+        },
+        {
+          "name": "head",
+          "pivot": [
+            0,
+            24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "pivot": [
+                0,
+                24,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                18
+              ]
+            },
+            {
+              "origin": [
+                -4.2,
+                24.2,
+                -4.3
+              ],
+              "size": [
+                8.4,
+                2.0,
+                1.2
+              ],
+              "pivot": [
+                0,
+                24,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                9,
+                115
+              ]
+            }
+          ],
+          "parent": "neck"
+        },
+        {
+          "name": "shoulder_right",
+          "pivot": [
+            4,
+            22,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3.8,
+                21.5,
+                -2.6
+              ],
+              "size": [
+                4.4,
+                3.3,
+                5.2
+              ],
+              "pivot": [
+                4,
+                22,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                17,
+                70
+              ]
+            }
+          ],
+          "parent": "chest"
+        },
+        {
+          "name": "arm_upper_right",
+          "pivot": [
+            5,
+            22,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                16.8,
+                -2
+              ],
+              "size": [
+                4,
+                5.8,
+                4
+              ],
+              "pivot": [
+                5,
+                22,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                59
+              ]
+            }
+          ],
+          "parent": "shoulder_right"
+        },
+        {
+          "name": "arm_lower_right",
+          "pivot": [
+            5,
+            17,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4.2,
+                12.8,
+                -1.8
+              ],
+              "size": [
+                3.6,
+                4.5,
+                3.6
+              ],
+              "pivot": [
+                5,
+                17,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                81
+              ]
+            }
+          ],
+          "parent": "arm_upper_right"
+        },
+        {
+          "name": "hand_right",
+          "pivot": [
+            5,
+            13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4.1,
+                10.6,
+                -2
+              ],
+              "size": [
+                3.8,
+                2.6,
+                4
+              ],
+              "pivot": [
+                5,
+                13,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                91
+              ]
+            }
+          ],
+          "parent": "arm_lower_right"
+        },
+        {
+          "name": "socket_weapon_right",
+          "pivot": [
+            5,
+            11.5,
+            -0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4.4,
+                10.5,
+                2.5
+              ],
+              "size": [
+                1.2,
+                2.0,
+                1.5
+              ],
+              "pivot": [
+                5,
+                11.5,
+                3
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                115
+              ]
+            },
+            {
+              "origin": [
+                4.5,
+                11,
+                -1.5
+              ],
+              "size": [
+                1.0,
+                1,
+                4.0
+              ],
+              "pivot": [
+                5,
+                11.5,
+                -0.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                38,
+                107
+              ]
+            },
+            {
+              "origin": [
+                2.8,
+                10.5,
+                -2.5
+              ],
+              "size": [
+                4.4,
+                2.0,
+                1.0
+              ],
+              "pivot": [
+                5,
+                11.5,
+                -2
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                32,
+                115
+              ]
+            },
+            {
+              "origin": [
+                4.5,
+                11,
+                -12.5
+              ],
+              "size": [
+                1.0,
+                1.2,
+                10.0
+              ],
+              "pivot": [
+                5,
+                11.5,
+                -2.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                33,
+                18
+              ]
+            },
+            {
+              "origin": [
+                4.4,
+                11,
+                -21.4
+              ],
+              "size": [
+                1.2,
+                1.2,
+                8.8
+              ],
+              "pivot": [
+                5,
+                11.5,
+                -12.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                34,
+                47
+              ]
+            },
+            {
+              "origin": [
+                4.4,
+                11.1,
+                -26.5
+              ],
+              "size": [
+                1.2,
+                1.0,
+                5.0
+              ],
+              "pivot": [
+                5,
+                11.5,
+                -21.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                23,
+                107
+              ]
+            }
+          ],
+          "parent": "hand_right"
+        },
+        {
+          "name": "shoulder_left",
+          "pivot": [
+            -4,
+            22,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.2,
+                21.5,
+                -2.6
+              ],
+              "size": [
+                4.4,
+                3.3,
+                5.2
+              ],
+              "pivot": [
+                -4,
+                22,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                40,
+                70
+              ]
+            }
+          ],
+          "parent": "chest"
+        },
+        {
+          "name": "arm_upper_left",
+          "pivot": [
+            -5,
+            22,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                16.8,
+                -2
+              ],
+              "size": [
+                4,
+                5.8,
+                4
+              ],
+              "pivot": [
+                -5,
+                22,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                34,
+                59
+              ]
+            }
+          ],
+          "parent": "shoulder_left"
+        },
+        {
+          "name": "arm_lower_left",
+          "pivot": [
+            -5,
+            17,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.8,
+                12.8,
+                -1.8
+              ],
+              "size": [
+                3.6,
+                4.5,
+                3.6
+              ],
+              "pivot": [
+                -5,
+                17,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                17,
+                81
+              ]
+            }
+          ],
+          "parent": "arm_upper_left"
+        },
+        {
+          "name": "hand_left",
+          "pivot": [
+            -5,
+            13,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.9,
+                10.6,
+                -2
+              ],
+              "size": [
+                3.8,
+                2.6,
+                4
+              ],
+              "pivot": [
+                -5,
+                13,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                36,
+                91
+              ]
+            }
+          ],
+          "parent": "arm_lower_left"
+        },
+        {
+          "name": "leg_upper_right",
+          "pivot": [
+            2,
+            12,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.1,
+                6,
+                -2
+              ],
+              "size": [
+                3.8,
+                6.2,
+                4
+              ],
+              "pivot": [
+                2,
+                12,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                47
+              ]
+            }
+          ],
+          "parent": "hips"
+        },
+        {
+          "name": "leg_lower_right",
+          "pivot": [
+            2,
+            6.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.3,
+                1.4,
+                -1.8
+              ],
+              "size": [
+                3.4,
+                5.3,
+                3.6
+              ],
+              "pivot": [
+                2,
+                6.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                17,
+                59
+              ]
+            }
+          ],
+          "parent": "leg_upper_right"
+        },
+        {
+          "name": "foot_right",
+          "pivot": [
+            2,
+            1.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.35,
+                0,
+                -3.4
+              ],
+              "size": [
+                3.3,
+                1.7,
+                5.0
+              ],
+              "pivot": [
+                2,
+                1.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                17,
+                91
+              ]
+            }
+          ],
+          "parent": "leg_lower_right"
+        },
+        {
+          "name": "leg_upper_left",
+          "pivot": [
+            -2,
+            12,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.9,
+                6,
+                -2
+              ],
+              "size": [
+                3.8,
+                6.2,
+                4
+              ],
+              "pivot": [
+                -2,
+                12,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                17,
+                47
+              ]
+            }
+          ],
+          "parent": "hips"
+        },
+        {
+          "name": "leg_lower_left",
+          "pivot": [
+            -2,
+            6.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.7,
+                1.4,
+                -1.8
+              ],
+              "size": [
+                3.4,
+                5.3,
+                3.6
+              ],
+              "pivot": [
+                -2,
+                6.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ],
+          "parent": "leg_upper_left"
+        },
+        {
+          "name": "foot_left",
+          "pivot": [
+            -2,
+            1.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.65,
+                0,
+                -3.4
+              ],
+              "size": [
+                3.3,
+                1.7,
+                5.0
+              ],
+              "pivot": [
+                -2,
+                1.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                99
+              ]
+            }
+          ],
+          "parent": "leg_lower_left"
+        },
+        {
+          "name": "sheath_waist_left",
+          "pivot": [
+            -4.6,
+            11.5,
+            0
+          ],
+          "rotation": [
+            22,
+            0,
+            8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.3,
+                10.5,
+                -1.5
+              ],
+              "size": [
+                1.4,
+                2.0,
+                2.5
+              ],
+              "pivot": [
+                -4.6,
+                11.5,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                49,
+                107
+              ]
+            },
+            {
+              "origin": [
+                -5.2,
+                10.7,
+                1
+              ],
+              "size": [
+                1.2,
+                1.4,
+                15
+              ],
+              "pivot": [
+                -4.6,
+                11.5,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ],
+          "parent": "hips"
+        }
+      ]
+    }
+  ]
+}

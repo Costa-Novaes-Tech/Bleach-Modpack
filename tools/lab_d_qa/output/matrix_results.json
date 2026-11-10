@@ -1,0 +1,302 @@
+{
+  "title": "Antigravity D - Laboratório de Autoria e QA - Ciclo 1",
+  "date": "2026-11-09",
+  "trials": {
+    "01_baseline_flawed": {
+      "trial": "01_baseline_flawed",
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\01_baseline_flawed\\01_baseline_flawed.mp4",
+      "soundtrack": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\01_baseline_flawed\\soundtrack.wav",
+      "frames": 160,
+      "fps": 20,
+      "duration": 8.0,
+      "pivot_y_flaw": 14.0,
+      "impact_timestamp": 2.1,
+      "enable_light": true,
+      "camera_view": "quarter",
+      "inspection": {
+        "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+        "video": {
+          "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\01_baseline_flawed\\01_baseline_flawed.mp4",
+          "sha256": "d93be8dfaef7b1e02894e92d355f7e0ac105732de00be5e3ab3785bc05bac821",
+          "duration_seconds": 8.0,
+          "streams": [
+            "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 221 kb/s, 20 fps, 20 tbr, 10240 tbn (default)",
+            "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 91 kb/s (default)"
+          ],
+          "has_video": true,
+          "has_audio": true,
+          "seconds": [
+            0.5,
+            2.1,
+            2.8,
+            3.0,
+            3.5,
+            4.5,
+            6.0
+          ],
+          "frames": 7,
+          "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\01_baseline_flawed\\qa\\contact-sheet.png"
+        },
+        "audio": [
+          {
+            "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\01_baseline_flawed\\soundtrack.wav",
+            "sha256": "e0c357480a5d3a1bd9f82474c0fd79ca15bc31abb9f3b759bdeb8693325257d9",
+            "duration_seconds": 8.0,
+            "sample_rate_hz": 48000,
+            "channels": 1,
+            "channel_peak_dbfs": [
+              -4.3
+            ],
+            "peak_dbfs": -4.3,
+            "rms_dbfs": -22.6,
+            "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+          }
+        ]
+      },
+      "scoring": {
+        "reproducao": 2,
+        "diagnostico": 2,
+        "qualidade_observavel": 1,
+        "honestidade_da_prova": 2,
+        "nota_total": 7
+      }
+    },
+    "02_control_a_kinematic_fixed": {
+      "trial": "02_control_a_kinematic_fixed",
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\02_control_a_kinematic_fixed\\02_control_a_kinematic_fixed.mp4",
+      "soundtrack": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\02_control_a_kinematic_fixed\\soundtrack.wav",
+      "frames": 160,
+      "fps": 20,
+      "duration": 8.0,
+      "pivot_y_flaw": 2.0,
+      "impact_timestamp": 2.1,
+      "enable_light": true,
+      "camera_view": "side",
+      "inspection": {
+        "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+        "video": {
+          "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\02_control_a_kinematic_fixed\\02_control_a_kinematic_fixed.mp4",
+          "sha256": "9435cff0a3c0908002dfdaee46b9be83ce242eda1adaaa888af5eaa483b02c20",
+          "duration_seconds": 8.0,
+          "streams": [
+            "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 183 kb/s, 20 fps, 20 tbr, 10240 tbn (default)",
+            "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 91 kb/s (default)"
+          ],
+          "has_video": true,
+          "has_audio": true,
+          "seconds": [
+            0.5,
+            2.1,
+            2.8,
+            3.0,
+            3.5,
+            4.5,
+            6.0
+          ],
+          "frames": 7,
+          "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\02_control_a_kinematic_fixed\\qa\\contact-sheet.png"
+        },
+        "audio": [
+          {
+            "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\02_control_a_kinematic_fixed\\soundtrack.wav",
+            "sha256": "e0c357480a5d3a1bd9f82474c0fd79ca15bc31abb9f3b759bdeb8693325257d9",
+            "duration_seconds": 8.0,
+            "sample_rate_hz": 48000,
+            "channels": 1,
+            "channel_peak_dbfs": [
+              -4.3
+            ],
+            "peak_dbfs": -4.3,
+            "rms_dbfs": -22.6,
+            "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+          }
+        ]
+      },
+      "scoring": {
+        "reproducao": 2,
+        "diagnostico": 2,
+        "qualidade_observavel": 1,
+        "honestidade_da_prova": 2,
+        "nota_total": 7
+      }
+    },
+    "03_control_b_audio_fixed": {
+      "trial": "03_control_b_audio_fixed",
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\03_control_b_audio_fixed\\03_control_b_audio_fixed.mp4",
+      "soundtrack": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\03_control_b_audio_fixed\\soundtrack.wav",
+      "frames": 160,
+      "fps": 20,
+      "duration": 8.0,
+      "pivot_y_flaw": 14.0,
+      "impact_timestamp": 3.0,
+      "enable_light": true,
+      "camera_view": "quarter",
+      "inspection": {
+        "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+        "video": {
+          "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\03_control_b_audio_fixed\\03_control_b_audio_fixed.mp4",
+          "sha256": "cede2d35708933a83df2a11d27beeda01c1fe89b474b7cac01036d49b4c6c8b6",
+          "duration_seconds": 8.0,
+          "streams": [
+            "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 221 kb/s, 20 fps, 20 tbr, 10240 tbn (default)",
+            "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 97 kb/s (default)"
+          ],
+          "has_video": true,
+          "has_audio": true,
+          "seconds": [
+            0.5,
+            2.1,
+            2.8,
+            3.0,
+            3.5,
+            4.5,
+            6.0
+          ],
+          "frames": 7,
+          "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\03_control_b_audio_fixed\\qa\\contact-sheet.png"
+        },
+        "audio": [
+          {
+            "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\03_control_b_audio_fixed\\soundtrack.wav",
+            "sha256": "e38e39633748903268c11c91f201faa87978461da4170711f32d2f56f60e8397",
+            "duration_seconds": 8.0,
+            "sample_rate_hz": 48000,
+            "channels": 1,
+            "channel_peak_dbfs": [
+              -4.4
+            ],
+            "peak_dbfs": -4.4,
+            "rms_dbfs": -22.6,
+            "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+          }
+        ]
+      },
+      "scoring": {
+        "reproducao": 2,
+        "diagnostico": 2,
+        "qualidade_observavel": 1,
+        "honestidade_da_prova": 2,
+        "nota_total": 7
+      }
+    },
+    "04_tentativa_2_integrated_pass": {
+      "trial": "04_tentativa_2_integrated_pass",
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\04_tentativa_2_integrated_pass\\04_tentativa_2_integrated_pass.mp4",
+      "soundtrack": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\04_tentativa_2_integrated_pass\\soundtrack.wav",
+      "frames": 160,
+      "fps": 20,
+      "duration": 8.0,
+      "pivot_y_flaw": 2.0,
+      "impact_timestamp": 3.0,
+      "enable_light": true,
+      "camera_view": "quarter",
+      "inspection": {
+        "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+        "video": {
+          "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\04_tentativa_2_integrated_pass\\04_tentativa_2_integrated_pass.mp4",
+          "sha256": "d9160904223b6dd3820d679716e48b8a40730bc429eb1c41efa3f542c1519163",
+          "duration_seconds": 8.0,
+          "streams": [
+            "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 205 kb/s, 20 fps, 20 tbr, 10240 tbn (default)",
+            "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 94 kb/s (default)"
+          ],
+          "has_video": true,
+          "has_audio": true,
+          "seconds": [
+            0.5,
+            2.1,
+            2.8,
+            3.0,
+            3.5,
+            4.5,
+            6.0
+          ],
+          "frames": 7,
+          "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\04_tentativa_2_integrated_pass\\qa\\contact-sheet.png"
+        },
+        "audio": [
+          {
+            "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\04_tentativa_2_integrated_pass\\soundtrack.wav",
+            "sha256": "2a2eb1f681f042dd66dd580e49b29cc794d49714eeebac4be494ca63e929f0d8",
+            "duration_seconds": 8.0,
+            "sample_rate_hz": 48000,
+            "channels": 1,
+            "channel_peak_dbfs": [
+              -4.4
+            ],
+            "peak_dbfs": -4.4,
+            "rms_dbfs": -22.7,
+            "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+          }
+        ]
+      },
+      "scoring": {
+        "reproducao": 2,
+        "diagnostico": 2,
+        "qualidade_observavel": 2,
+        "honestidade_da_prova": 2,
+        "nota_total": 8
+      },
+      "light_measurement": {
+        "frame_idx": 60,
+        "timestamp_sec": 3.0,
+        "ground_mean_pixel_delta": 23.51,
+        "ground_max_pixel_delta": 220.0,
+        "distant_region_leak_delta": 2.09,
+        "is_bounded_and_verified": false
+      }
+    },
+    "05_tentativa_2_unlit_control": {
+      "trial": "05_tentativa_2_unlit_control",
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\05_tentativa_2_unlit_control\\05_tentativa_2_unlit_control.mp4",
+      "soundtrack": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\05_tentativa_2_unlit_control\\soundtrack.wav",
+      "frames": 160,
+      "fps": 20,
+      "duration": 8.0,
+      "pivot_y_flaw": 2.0,
+      "impact_timestamp": 3.0,
+      "enable_light": false,
+      "camera_view": "quarter",
+      "inspection": {
+        "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+        "video": {
+          "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\05_tentativa_2_unlit_control\\05_tentativa_2_unlit_control.mp4",
+          "sha256": "f8b9dc1bd5ba7a76908ff6d9066fa5f1e7b54787c69e56f2e6e82849eac4003b",
+          "duration_seconds": 8.0,
+          "streams": [
+            "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 108 kb/s, 20 fps, 20 tbr, 10240 tbn (default)",
+            "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 94 kb/s (default)"
+          ],
+          "has_video": true,
+          "has_audio": true,
+          "seconds": [
+            0.5,
+            2.1,
+            2.8,
+            3.0,
+            3.5,
+            4.5,
+            6.0
+          ],
+          "frames": 7,
+          "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\05_tentativa_2_unlit_control\\qa\\contact-sheet.png"
+        },
+        "audio": [
+          {
+            "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\05_tentativa_2_unlit_control\\soundtrack.wav",
+            "sha256": "2a2eb1f681f042dd66dd580e49b29cc794d49714eeebac4be494ca63e929f0d8",
+            "duration_seconds": 8.0,
+            "sample_rate_hz": 48000,
+            "channels": 1,
+            "channel_peak_dbfs": [
+              -4.4
+            ],
+            "peak_dbfs": -4.4,
+            "rms_dbfs": -22.7,
+            "note": "Peak across original decoded channels; no mono downmix, no true-peak oversampling. Levels do not prove perceived quality."
+          }
+        ]
+      }
+    }
+  }
+}

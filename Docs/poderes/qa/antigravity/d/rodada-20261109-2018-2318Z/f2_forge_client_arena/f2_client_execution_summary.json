@@ -1,0 +1,39 @@
+{
+  "phase": "F2 - Cliente Forge, Arena e Cen\u00e1rios",
+  "component": "Minecraft 1.20.1 Forge Client Execution (HollowQaBootstrap)",
+  "command": ".\\gradlew.bat runClient -PhollowQa=true -PhollowQaExit=true -PhollowGaitQa=true --no-daemon",
+  "execution_date": "2026-11-09T20:46:33-03:00",
+  "build_result": "BUILD SUCCESSFUL in 2m 28s",
+  "exit_code": 0,
+  "backend": {
+    "library": "LWJGL version 3.3.1 build 7",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "gl_version": "4.6.0 - Build 32.0.101.7088",
+    "resolution": "1280x720",
+    "forge_version": "47.4.10",
+    "minecraft_version": "1.20.1"
+  },
+  "root_cause_and_fix": {
+    "barrier_identified": "Minecraft 1.20.1 freezes on AccessibilityOnboardingScreen when running on fresh disposable profile directory without options.txt",
+    "fix_applied": "Created run/hollow-qa/aerial/options.txt with onboardAccessibility:false and pauseOnLostFocus:false",
+    "result": "Minecraft successfully transitioned to TitleScreen, connected to integrated server, spawned Hollow entity and executed cinematic gait capture"
+  },
+  "metrics": {
+    "screenshots_count": 205,
+    "views_captured": [
+      "gait-side (ticks 80-198)",
+      "gait-front (ticks 200-318)",
+      "gait-rear (ticks 320-454)"
+    ],
+    "frames_logged": 188,
+    "combat_ticks_logged": 345,
+    "framebuffer_source": "Minecraft Screenshot.grab framebuffer"
+  },
+  "evidence_files": {
+    "latest_log": "f2_forge_client_arena/logs/client_latest.log",
+    "debug_log": "f2_forge_client_arena/logs/client_debug.log",
+    "frames_jsonl": "f2_forge_client_arena/arena_data/frames.jsonl",
+    "combat_jsonl": "f2_forge_client_arena/arena_data/combat.jsonl",
+    "screenshots_dir": "f2_forge_client_arena/screenshots/"
+  }
+}

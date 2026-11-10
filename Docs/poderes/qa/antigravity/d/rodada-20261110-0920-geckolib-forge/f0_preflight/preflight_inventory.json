@@ -1,0 +1,55 @@
+{
+  "round": "rodada-20261110-0920-geckolib-forge",
+  "timestamp": "2026-11-10T09:23:00-03:00",
+  "git": {
+    "branch": "antigravity_lab_qa_modpack",
+    "head": "662239f1e08cdc7f838b32941daaa7f9d2b6687e",
+    "status_short": [
+      "M tools/antigravity/Invoke-Design.ps1",
+      " M tools/antigravity/runtime.mjs",
+      "?? Docs/poderes/185-antigravity-d-laboratorio-qa-ciclo1-2026-11-09.md",
+      "?? Docs/poderes/186-antigravity-d-curriculo-modelos-animacao-qa-2026-11-09.md",
+      "?? Docs/poderes/187-antigravity-d-blockbench-validacao-prototipo-2026-11-09.md",
+      "?? Docs/poderes/188-antigravity-d-tres-fases-combate-mcp-opensource-2026-11-09.md",
+      "?? Docs/poderes/qa/antigravity/d/",
+      "?? tools/lab_d_qa/"
+    ]
+  },
+  "environment_versions": {
+    "blockbench_desktop": "5.2.2",
+    "blockbench_plugin_geckolib": "4.2.5",
+    "blockbench_format": "geckolib_model",
+    "minecraft_forge": "47.4.10",
+    "minecraft": "1.20.1",
+    "geckolib_forge_runtime": "4.8.4",
+    "player_animator": "1.0.2-rc1+1.20-forge",
+    "java_jvm": "17.0.20.1+1 (Eclipse Adoptium)"
+  },
+  "source_models_inventory": {
+    "ag_d_combatant_dagger.bbmodel": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-2018-2318Z\\f1_blockbench_real\\models\\ag_d_combatant_dagger.bbmodel",
+      "size": 28251,
+      "sha256": "2680aacf852e5f1bab04a7845a135202bd9e1c86490d4a5542a4514bd31c17e9"
+    },
+    "ag_d_combatant_heavy_greatsword.bbmodel": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-2018-2318Z\\f1_blockbench_real\\models\\ag_d_combatant_heavy_greatsword.bbmodel",
+      "size": 78104,
+      "sha256": "16f888383d92e3532bb7352d8d415f5c6479d97a9742000d71610bd8a2a90185"
+    },
+    "ag_d_combatant_longsword_v2_fixed.bbmodel": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-2018-2318Z\\f1_blockbench_real\\models\\ag_d_combatant_longsword_v2_fixed.bbmodel",
+      "size": 102942,
+      "sha256": "49ea184fa9640285e99098a4c1ce249394953e15cfd78527a8daa3496b353ddd"
+    },
+    "ag_d_combatant_spear_v2_fixed.bbmodel": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-2018-2318Z\\f1_blockbench_real\\models\\ag_d_combatant_spear_v2_fixed.bbmodel",
+      "size": 57298,
+      "sha256": "aa79595135a99ca8e81025e0ee3659b9618a35080b240a4e668cc8dcec43a711"
+    },
+    "ag_d_hollow_stalker.bbmodel": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-2018-2318Z\\f1_blockbench_real\\models\\ag_d_hollow_stalker.bbmodel",
+      "size": 48210,
+      "sha256": "1950470af5ceff22d8fd74960d52ec5fadb40d0cb106126be39756d8fca1ed1d"
+    }
+  }
+}

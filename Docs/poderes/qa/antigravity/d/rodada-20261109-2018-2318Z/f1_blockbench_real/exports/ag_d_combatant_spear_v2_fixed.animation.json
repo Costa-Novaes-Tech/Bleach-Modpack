@@ -1,0 +1,15 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.combatant.spear_lunge_v1_flawed": {
+      "animation_length": 3.1,
+      "loop": false,
+      "bones": {}
+    },
+    "animation.combatant.spear_lunge_v2_fixed": {
+      "animation_length": 3.1,
+      "loop": false,
+      "bones": {}
+    }
+  }
+}

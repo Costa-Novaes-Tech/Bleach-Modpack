@@ -1,0 +1,102 @@
+# Antigravity F — Laboratório de VFX, Animação e Ferramentas (Ciclo 2)
+Data: 10/11/2026  
+Branch: `antigravity_lab_qa_modpack`  
+HEAD base: `662239f1`  
+Checkout: `C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack`
+
+---
+
+## 1. F0 — Preflight, Inventário e Diferenciação de Estados
+
+### 1.1 Estado do Git e Auditoria de Diffs
+- **Worktree**: `C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack`
+- **Branch**: `antigravity_lab_qa_modpack`
+- **HEAD**: `662239f1`
+- **Auditoria de `Invoke-Design.ps1` e `runtime.mjs`**: O diff inspecionado comprova a adição de `C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack` à lista de `allowedRoots` e da branch `antigravity_lab_qa_modpack` à lista de `allowedBranches`. Essa modificação foi introduzida na Frente D para permitir a execução controlada de rotinas de QA sem violar os guardrails de checkout.
+
+### 1.2 Diferenciação Rigorosa dos Estados de Recursos
+- **Presente no disco**:
+  - `build/visual-lab/downloads/photon-forge-1.20.1-1.1.17.jar` (SHA-256 `3bd09a75...`)
+  - `build/visual-lab/downloads/ldlib-forge-1.20.1-1.0.42.jar` (SHA-256 `b6cc3420...`)
+  - Runtime base `1.20.1-forge-47.4.10` em `build/visual-lab/minecraft/`
+- **Instalado no perfil**:
+  - `build/visual-lab/profiles/photon/mods/photon-forge-1.20.1-1.1.17.jar`
+  - `build/visual-lab/profiles/photon/mods/ldlib-forge-1.20.1-1.0.42.jar`
+  - Hashes antes e depois da cópia: 100% idênticos.
+- **Carregado pelo runtime**:
+  - Minecraft Forge 1.20.1-47.4.10 iniciado via LWJGL 3.3.1 build 7 com `Intel(R) Iris(R) Xe Graphics` (OpenGL 4.6.0).
+  - LowDragLib e Photon confirmados no log (`LowDragLib is initializing on platform: Forge`, `Photon is initializing on platform: Forge`).
+- **Conectado via MCP**:
+  - `bleach-blockbench`: Diagnosticado como **inconclusivo / processo não ativo**, pois o executável do Blockbench não se encontrava em execução durante a amostragem não-destrutiva.
+- **Usado no teste**:
+  - Sessões reais de Forge 1.20.1 em modo isolado com amostragem de telemetria contínua.
+- **Saída reaberta**:
+  - 3 efeitos originais (`fx_f1_sword_trail_short`, `fx_f1_projectile_impact`, `fx_f1_transformation_aura`) gerados em `.fx` e `.fxproj`, relidos via `NbtReader` com roundtrip aprovado e validados no runtime sem erros de parsing.
+
+---
+
+## 2. Matriz Oficial de Licenças
+
+- **Photon (Low-Drag-MC/Photon)**:
+  - Licença Canônica: **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**.
+  - Fonte Oficial: `https://github.com/Low-Drag-MC/Photon/blob/main/LICENSE`
+  - Restrições: Uso gratuito para jogadores, servidores e modpacks não comerciais. Não autorizada monetização direta ou distribuição comercial sem permissão escrita.
+  - Direitos sobre Conteúdo Criado: O usuário/desenvolvedor detém a propriedade intelectual dos efeitos (`.fx`, `.fxproj`, grafos) que cria usando a ferramenta. A execução em jogo necessita do runtime do Photon.
+- **LowDragLib (Low-Drag-MC/LDLib2)**:
+  - Licença Canônica: **GNU Lesser General Public License v3.0 (LGPL-3.0)**.
+  - Fonte Oficial: `https://github.com/Low-Drag-MC/LDLib2/blob/main/LICENSE`
+- **Port Comunitário Photon 1.20.1 (37250977/photon-1.20.1-forge)**:
+  - Licença: CC BY-NC-SA 4.0 declarada com autorização formal pendente.
+  - Decisão: **Vetado como dependência de produção**.
+- **Locomotion (Trainguy9512/locomotion)**:
+  - Licença: **All Rights Reserved**.
+  - Restrições: Não é código aberto; redistribuição e empacotamento público dependem de consentimento escrito. Mantido estritamente como benchmark conceitual e arquitetural.
+
+---
+
+## 3. F1 — Candidato Forge 1.20.1 com Photon Editor 1.1.17
+
+### 3.1 Os Três Efeitos Originais
+Os três efeitos foram criados em formato NBT GZIP nativo e validados com roundtrip de deserialização:
+1. **`fx_f1_sword_trail_short`**:
+   - Arquivos: `.fx` (242 bytes, SHA-256 `1d78846e...`) e `.fxproj` (282 bytes, SHA-256 `77011ae8...`).
+   - Especificação: Trail emitter (8 ticks), gradiente ciano `(0.2, 0.7, 1.0, 0.9)` -> azul profundo `(0.0, 0.1, 0.4, 0.0)`, fade exponencial.
+2. **`fx_f1_projectile_impact`**:
+   - Arquivos: `.fx` (252 bytes, SHA-256 `b3f5e826...`) e `.fxproj` (288 bytes, SHA-256 `68f40367...`).
+   - Especificação: Particle emitter (12 ticks), burst de 24 partículas com dispersão radial (raio 0.3b), velocidade 0.5 e desaceleração por arrasto (`drag: 0.88`).
+3. **`fx_f1_transformation_aura`**:
+   - Arquivos: `.fx` (262 bytes, SHA-256 `757ffcaf...`) e `.fxproj` (300 bytes, SHA-256 `4d4a1c5b...`).
+   - Especificação: Particle emitter (40 ticks), espiral cilíndrica ascendente (raio 0.6b, altura 2.0b, velocidade 0.4), cor âmbar/dourada `(1.0, 0.82, 0.2, 0.75)`.
+
+### 3.2 Telemetria em Jogo
+- Duração da amostragem: 46.34 segundos.
+- Memória RSS: média de 762.1 MB, pico de 1255.0 MB.
+- Erros de parsing de efeitos no log: **0**.
+- Veredito da Camada F1: **PASS**.
+
+---
+
+## 4. F2 — Photon 2 Oficial (Status PENDENTE)
+
+- **Status**: **PENDENTE**.
+- **Justificativa**: Nenhum runtime MC 1.21.1 ou NeoForge instalado. Nenhuma ação de download executada em respeito aos guardrails.
+- **Tabela de Interoperabilidade**:
+  - Projetos v1 (`.fxproj`) **não abrem** nativamente no Photon 2 sem conversor.
+  - Assets exportados v2 dependem de LDLib2 e pipelines de shaders do Minecraft 1.21.1, sendo **incompatíveis com o Forge 1.20.1**.
+
+---
+
+## 5. F3 — Locomotion (Benchmark Documental)
+
+- **Status**: **ANÁLISE DOCUMENTAL / PLAYTEST PENDENTE**.
+- **Justificativa**: Binário não presente; licença proprietária *All Rights Reserved*.
+- **Entrega Conceitual**:
+  - Matriz de estados formais de locomoção e combate.
+  - Especificação de 3 armas originais (espada longa, lança e martelo pesado) com curvas de inércia e critérios de defeito (foot sliding < 0.05b, root drift = 0.000, grip continuity < 0.001b).
+
+---
+
+## 6. F4 — Ciclo de Aprendizagem e Regressão
+
+- **Falha 1 (Diagnóstico Blockbench)**: A hipótese de diálogo modal bloqueando a porta 8787 foi refutada por teste não-destrutivo que comprovou que o processo `Blockbench` não estava ativo no sistema operacional. Correção: registrar como "processo inativo / inconclusivo".
+- **Falha 2 (Amostragem de Telemetria sem psutil)**: A ausência da biblioteca `psutil` foi diagnosticada e corrigida pela implementação de amostragem nativa via `tasklist /FI "PID eq ..."` no Windows, eliminando dependências externas e permitindo a conclusão bem-sucedida da amostragem com 17 leituras em tempo real. Transferência aprovada para amostragem dos demais efeitos.

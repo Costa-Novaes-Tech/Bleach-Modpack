@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.combatant.loco_slash_guard_v1_flawed": {
+      "animation_length": 3.2,
+      "loop": false,
+      "bones": {}
+    },
+    "animation.combatant.loco_slash_guard_v2_fixed": {
+      "animation_length": 3.2,
+      "loop": false,
+      "bones": {}
+    },
+    "animation.combatant.combo_cancel_v1_flawed": {
+      "animation_length": 2.4,
+      "loop": false,
+      "bones": {}
+    },
+    "animation.combatant.combo_cancel_v2_fixed": {
+      "animation_length": 2.4,
+      "loop": false,
+      "bones": {}
+    }
+  }
+}

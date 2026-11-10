@@ -1,0 +1,686 @@
+{
+  "models": [
+    {
+      "slug": "ag_d_combatant_longsword_v2_fixed",
+      "bbmodel_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_combatant_longsword_v2_fixed.bbmodel",
+      "bbmodel_sha256": "49ea184fa9640285e99098a4c1ce249394953e15cfd78527a8daa3496b353ddd",
+      "bbmodel_bytes": 102942,
+      "geo_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.geo.json",
+      "geo_sha256": "39f57352005cbc00d162184dac67616fab946505a3068167353a2b234a0a2410",
+      "anim_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.animation.json",
+      "anim_sha256": "77543f0c08bb37ead2a21977432c8df22b40927201b0b56d98f9894972141786",
+      "pa_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.player_animation.json",
+      "pa_sha256": "c537c959a1d06cc327954f6e661d466f5474835836bd76cce5f1548b8f5a1fc5",
+      "elements_count": 29,
+      "bones_count": 22,
+      "animations_count": 4,
+      "evidence_category": "REAL \u2014 Blockbench (model) / EST\u00c1TICO (exports)"
+    },
+    {
+      "slug": "ag_d_combatant_spear_v2_fixed",
+      "bbmodel_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_combatant_spear_v2_fixed.bbmodel",
+      "bbmodel_sha256": "aa79595135a99ca8e81025e0ee3659b9618a35080b240a4e668cc8dcec43a711",
+      "bbmodel_bytes": 57298,
+      "geo_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.geo.json",
+      "geo_sha256": "f936fc7c309af4c0edf2e4c7183e1b035dfcc0eabc4a1393315a0a3492eea3d7",
+      "anim_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.animation.json",
+      "anim_sha256": "bb0cf2c8d9d655794bd7fd9b14f13dd063a296f06e931a378e7b08fb9b3477f7",
+      "pa_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.player_animation.json",
+      "pa_sha256": "d8fdfa40ca7d72f2a62884427b9ca4c72b44a01058d8ce1626bc9d0e2667f6f6",
+      "elements_count": 26,
+      "bones_count": 22,
+      "animations_count": 2,
+      "evidence_category": "REAL \u2014 Blockbench (model) / EST\u00c1TICO (exports)"
+    },
+    {
+      "slug": "ag_d_hollow_stalker",
+      "bbmodel_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_hollow_stalker.bbmodel",
+      "bbmodel_sha256": "1950470af5ceff22d8fd74960d52ec5fadb40d0cb106126be39756d8fca1ed1d",
+      "bbmodel_bytes": 48210,
+      "geo_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_hollow_stalker.geo.json",
+      "geo_sha256": "5def48a897d82b47dd3c3363129cc226871dbbfeb70768d1a62d84bd7761428a",
+      "anim_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_hollow_stalker.animation.json",
+      "anim_sha256": "8feb1d39ff2f001906bbb3c3075d62fbf4b2ccfb2ffd65a109f14e1186a9b6ca",
+      "pa_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_hollow_stalker.player_animation.json",
+      "pa_sha256": "1c02a903fd45ce83cd3e65b740a3bb919193bcb3138a8281d12d7c7797c83df9",
+      "elements_count": 26,
+      "bones_count": 22,
+      "animations_count": 1,
+      "evidence_category": "REAL \u2014 Blockbench (model) / EST\u00c1TICO (exports)"
+    },
+    {
+      "slug": "ag_d_combatant_dagger",
+      "bbmodel_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_combatant_dagger.bbmodel",
+      "bbmodel_sha256": "2680aacf852e5f1bab04a7845a135202bd9e1c86490d4a5542a4514bd31c17e9",
+      "bbmodel_bytes": 28251,
+      "geo_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_dagger.geo.json",
+      "geo_sha256": "cee6276183a13b092a79ebec879ca144d6fa864f87bc658484a555e34e6eb2ae",
+      "anim_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_dagger.animation.json",
+      "anim_sha256": "0aea8984b542a8c9eef5e6576de262e54f3c784b0cae8772b6f6b0c1cbba05c1",
+      "pa_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_dagger.player_animation.json",
+      "pa_sha256": "849a57d3dbbc2817256319bda27a70aa075217d03f74d7a3877dc511a3812567",
+      "elements_count": 27,
+      "bones_count": 23,
+      "animations_count": 1,
+      "evidence_category": "REAL \u2014 Blockbench (model) / EST\u00c1TICO (exports)"
+    },
+    {
+      "slug": "ag_d_combatant_heavy_greatsword",
+      "bbmodel_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_combatant_heavy_greatsword.bbmodel",
+      "bbmodel_sha256": "16f888383d92e3532bb7352d8d415f5c6479d97a9742000d71610bd8a2a90185",
+      "bbmodel_bytes": 78104,
+      "geo_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.geo.json",
+      "geo_sha256": "cca198ed8d85e8237adb0d0b6e72d3da2d09f54769f3e92e7ca1e7511daaa93a",
+      "anim_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.animation.json",
+      "anim_sha256": "b7f705ac26e49315596bb59f128630003b63c5588d367a1e599fb0a65a85d204",
+      "pa_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.player_animation.json",
+      "pa_sha256": "0933c13813e5db9fce831ea2fbb3b6f86c068763acf4c2f213eb07c564c5fad0",
+      "elements_count": 29,
+      "bones_count": 22,
+      "animations_count": 1,
+      "evidence_category": "REAL \u2014 Blockbench (model) / EST\u00c1TICO (exports)"
+    }
+  ],
+  "screenshots": [
+    {
+      "filename": "longsword_views_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_views_front.png",
+      "sha256": "2a65b3e1b0a888141fd4156a6397074ef89ae3249a01d39abca32423e7e2f997",
+      "size_bytes": 7248,
+      "source_step": 969,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_views_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_views_left.png",
+      "sha256": "507132deab87c11c18ddb6853274dcb77a1e486e52560c5a7b3c9ba42cea7ff1",
+      "size_bytes": 11406,
+      "source_step": 969,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_views_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_views_front_right.png",
+      "sha256": "fc65897c36fe9ee087239fa3f1bb52b3d42b480940bf7b2decdea348b0346c1b",
+      "size_bytes": 16105,
+      "source_step": 969,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t0_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t0_front.png",
+      "sha256": "a7fd12ef638af62669a3a365cc42047d68abb5fcb9e49f9e45f160c7a8a77536",
+      "size_bytes": 18054,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t0_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t0_front_right.png",
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "size_bytes": 24083,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t0_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t0_left.png",
+      "sha256": "d106208602cc778519b496977333d53bc22edf36e290ff77eb5b26dff62e34fd",
+      "size_bytes": 19811,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t08_anticip_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t08_anticip_front.png",
+      "sha256": "fc7d9b11b328349b3b6bfb078a747a52e0b2331516422354b66142f5dfdd36e9",
+      "size_bytes": 27509,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t08_anticip_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t08_anticip_front_right.png",
+      "sha256": "b14e4096e8339145b90649297093626d54fc818aa8de92a98e0bb27c6b664b85",
+      "size_bytes": 21013,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t08_anticip_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t08_anticip_left.png",
+      "sha256": "fe2053f3529a00bc81df9184218934b82d34f8a466470f047fcc14f6f6ad1a32",
+      "size_bytes": 19876,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t18_contact_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t18_contact_front.png",
+      "sha256": "c694276b197d3826db3f3cfa07e27467c8079e245f92aed3f25ef9bb447526ec",
+      "size_bytes": 21246,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t18_contact_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t18_contact_front_right.png",
+      "sha256": "d7da07b45054d6fa2a89c08f7e4ac7312bc606b274332833e9b3350e002e1af2",
+      "size_bytes": 27135,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t18_contact_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t18_contact_left.png",
+      "sha256": "af01884bce65e6220d5433a8de748c721df62d1c06b7a2d431cc927ab0fa9955",
+      "size_bytes": 26094,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t30_recovery_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t30_recovery_front.png",
+      "sha256": "ba0a19551dd7dc4f3733219cd7fec4d2abeba9cdc568ac7b6b8bd451cbc10a28",
+      "size_bytes": 20194,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t30_recovery_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t30_recovery_front_right.png",
+      "sha256": "20324bd69e8d53553e36ff9768f62862f7c676262312af6e2a6f98ced6dcf978",
+      "size_bytes": 23982,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "longsword_anim_t30_recovery_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t30_recovery_left.png",
+      "sha256": "5467715471f6303b6d8f22864f28a066c60506dda3a45cc1ad4ee0dfdba9d118",
+      "size_bytes": 19746,
+      "source_step": 977,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_views_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_views_front.png",
+      "sha256": "0066d712f1387d697516526002cb28a06e24f6d24219578c870f644aaceb99c0",
+      "size_bytes": 11308,
+      "source_step": 987,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_views_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_views_left.png",
+      "sha256": "e82accb55eda6cc46dc3b1abbad9d779bace6708e5db9d3a13650e7e96ea8716",
+      "size_bytes": 12083,
+      "source_step": 987,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_views_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_views_front_right.png",
+      "sha256": "1be731a2efe5a179716cf986ef4525cc36bdf5d5ed3f9bcb30b4adfc112dfd0e",
+      "size_bytes": 13027,
+      "source_step": 987,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t0_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t0_front.png",
+      "sha256": "b61ce75f7dfd0c1c43c7859a781e910c579b8529cfd25164205f4091bfa2be26",
+      "size_bytes": 23710,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t0_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t0_front_right.png",
+      "sha256": "d9a0193345904e53128139b5d4617224d864785384a173c47f85291a9f0c72c4",
+      "size_bytes": 27758,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t0_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t0_left.png",
+      "sha256": "8e1ae835dd53f372708fec7dd8e17e861996a5998525205847903d70b6fcdb18",
+      "size_bytes": 22906,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t07_anticip_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t07_anticip_front.png",
+      "sha256": "c3dd79b85e48cc358f3ce6461d9325b5315eeab216eee8f2e65db67391fb4726",
+      "size_bytes": 22442,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t07_anticip_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t07_anticip_front_right.png",
+      "sha256": "91f0ebbb64c588a1c06fe1824933a00c73d252e3d979cd48560cdf8fdfa5b107",
+      "size_bytes": 23043,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t07_anticip_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t07_anticip_left.png",
+      "sha256": "eedaaec05641443676407e57a2523219010e2dc891d4d2235e09a9a59c18796b",
+      "size_bytes": 19436,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t14_thrust_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t14_thrust_front.png",
+      "sha256": "a2ba18c745c91d51bc8d9697a28ae8ce2d7b54b89c9a8e2f399c0d1f960294df",
+      "size_bytes": 20550,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t14_thrust_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t14_thrust_front_right.png",
+      "sha256": "eb5faa4705a08f7e6d33d9895932de6cdedc9aea7981df71041a61142be18cd2",
+      "size_bytes": 22405,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t14_thrust_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t14_thrust_left.png",
+      "sha256": "d307bd1c86d4a4a05e24e971079c9926327043115c5f9cbe6371f99c91e2fb22",
+      "size_bytes": 20628,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t29_recovery_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t29_recovery_front.png",
+      "sha256": "34735998900fbc4f3bda5ca43c99a41f168825ee3cc2603b5f8bc240bf1a54f8",
+      "size_bytes": 23411,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t29_recovery_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t29_recovery_front_right.png",
+      "sha256": "8b847435dd398ebde4d0519db901519d89867f9e2d89f360fe20ed77641e3c06",
+      "size_bytes": 25710,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "spear_anim_t29_recovery_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t29_recovery_left.png",
+      "sha256": "609bbe30829c1fe934015d8656c43a0e6fc8af942c10576ca7479bda921efc04",
+      "size_bytes": 17784,
+      "source_step": 989,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_views_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_views_front.png",
+      "sha256": "d05cb9f95a4d2b96e77e0f8db9d889328668440c892f95603c937431ece7c06b",
+      "size_bytes": 6706,
+      "source_step": 997,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_views_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_views_left.png",
+      "sha256": "e97399dd2a597bdde38bc75ce450296591c6344bf90385a9b8db8579bd40c671",
+      "size_bytes": 10190,
+      "source_step": 997,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_views_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_views_front_right.png",
+      "sha256": "57c30e6f8333c79e1a78446bd0921f492cfdb3c7800fd6a6641c78b9eee3b617",
+      "size_bytes": 18507,
+      "source_step": 997,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t0_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t0_front.png",
+      "sha256": "5b58a18adf6b30ec3542dc2ec6c09177761d48803972693dd5703d74377a1d56",
+      "size_bytes": 15633,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t0_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t0_front_right.png",
+      "sha256": "685ac035eceb3c7b2d15eea6b5ed298dde4588f05bc208f868ebb4e9cae657fb",
+      "size_bytes": 24028,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t0_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t0_left.png",
+      "sha256": "c837cf19a33d1c44a22d19bbfd7fbb0747a8d669983dcf61df6022fac1320a14",
+      "size_bytes": 13255,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t05_compress_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t05_compress_front.png",
+      "sha256": "8610f3e2c0b474004204d34d63e24b7ad182ea822afd32b60beadca441d1fb99",
+      "size_bytes": 16163,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t05_compress_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t05_compress_front_right.png",
+      "sha256": "a6ef29625e437f59b182f039d2bc2d3d34eaa4c180d602c63759f93f8537f8a7",
+      "size_bytes": 24144,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t05_compress_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t05_compress_left.png",
+      "sha256": "b8257a4504b2f2fe29fd875d976df9940dc327b0a57205268ad0df7f4b7356a8",
+      "size_bytes": 20838,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t10_pounce_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t10_pounce_front.png",
+      "sha256": "01d3b43a0806877387e78e81a694f033a70b3ed10717d8139f955fe8eafc3a59",
+      "size_bytes": 19822,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t10_pounce_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t10_pounce_front_right.png",
+      "sha256": "a89b6392dbe2906cb74f46270490b1dd5e8cc29f899285a9d62a2dfe54a8d9cc",
+      "size_bytes": 26127,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t10_pounce_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t10_pounce_left.png",
+      "sha256": "43a1c9dedcc1cc813d966b0d58f1f3c97bea00ed6bddd23cc3b6d24d40207833",
+      "size_bytes": 17921,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t20_tailwhip_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_front.png",
+      "sha256": "136c73baf481f3f7398f42565c0a910806e2569699e22c15ef0070d25c551b92",
+      "size_bytes": 17748,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t20_tailwhip_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_front_right.png",
+      "sha256": "f61a6461ba08ad14e87c1dadc0216f2dd7edc6a754ef8d5f0a748e91770a0a4e",
+      "size_bytes": 25081,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "hollow_anim_t20_tailwhip_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_left.png",
+      "sha256": "c9ada149d0fca10dc5154f3926e120b32368b161941d0e617113b0dd55b30819",
+      "size_bytes": 20205,
+      "source_step": 999,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_views_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_views_front.png",
+      "sha256": "89ea8fef909001cb521105b57557631e64e3628a1966956dede6e547beb37c08",
+      "size_bytes": 9784,
+      "source_step": 1064,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_views_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_views_left.png",
+      "sha256": "51dc440b6af49a323dc84685bd5b7842aaf623a518e747e60ddcb7566f8ebdef",
+      "size_bytes": 11947,
+      "source_step": 1064,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_views_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_views_front_right.png",
+      "sha256": "10943f1860887893b1749581e97c7657f0bb52accec748db6399580268b99715",
+      "size_bytes": 18355,
+      "source_step": 1064,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t0_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t0_front.png",
+      "sha256": "e7cb046b3636fdb2af711c64bd6a0b249db3839892cc88b849e7671c180f96da",
+      "size_bytes": 16192,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t0_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t0_front_right.png",
+      "sha256": "ae57fe097218eb8c758ae7f2afe347c4b684246e40de0fdb204caeb445f6d25b",
+      "size_bytes": 21422,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t0_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t0_left.png",
+      "sha256": "05735651fbb125cee06cd68594690b6f5547a798a579fb801617271c706e9b59",
+      "size_bytes": 14489,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t02_anticip_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t02_anticip_front.png",
+      "sha256": "48cc0877e3f86baabdc448351b3df8ebd2b1c375fe66c33fba76249ae1a465c5",
+      "size_bytes": 16162,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t02_anticip_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t02_anticip_front_right.png",
+      "sha256": "cbddfa8c90af186eb6bd92ec4d9f5899e9c5f640e4141118ac439ee2d6140536",
+      "size_bytes": 21392,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t02_anticip_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t02_anticip_left.png",
+      "sha256": "6304f8bc0dab0f11a693244ba7989b2039f0d917f729e0bb79a521ff493503ae",
+      "size_bytes": 14452,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t05_flurry_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t05_flurry_front.png",
+      "sha256": "14d05d16167b59048c22fd229caf1c64d426daffa3606ff4e0d93312ffd757a9",
+      "size_bytes": 16150,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t05_flurry_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t05_flurry_front_right.png",
+      "sha256": "5b2e6e2023c669ce8c8a302769b05fb9c2b319c42e346a239ed3212361d342ea",
+      "size_bytes": 21375,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t05_flurry_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t05_flurry_left.png",
+      "sha256": "4e8d1c51f19224920792c95e462b5a1183af9f80805175d36c8ef267fe7cf3f9",
+      "size_bytes": 14434,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t12_recovery_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t12_recovery_front.png",
+      "sha256": "f90c6bee143c56213e039a184514b19c51b526afacd34e02350890200fa01688",
+      "size_bytes": 16109,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t12_recovery_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t12_recovery_front_right.png",
+      "sha256": "6e981490f8e6ae9476727491f9c443edd6b74e57b7064834c47a7e3119ab2bed",
+      "size_bytes": 21341,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "dagger_anim_t12_recovery_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t12_recovery_left.png",
+      "sha256": "4a01906dfc382b56ea7ce2b87b195ad9fdd00394f09f22d6339962bff56b5c09",
+      "size_bytes": 14396,
+      "source_step": 1066,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_views_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_views_front.png",
+      "sha256": "c0d854efb8aee6178361705cf0dc0c5a2875ddaf3e2c78aab09f6a80f1c17c1c",
+      "size_bytes": 6802,
+      "source_step": 1074,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_views_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_views_left.png",
+      "sha256": "0be163f708fe4befcf7f7d3ef6047e8058880f65c9edfa20837c52a20c27e0dc",
+      "size_bytes": 11101,
+      "source_step": 1074,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_views_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_views_front_right.png",
+      "sha256": "ed081cd530d56ef154a772f5c5962ccb40746d40fd2b0ab5be3b3a1dc1e0773a",
+      "size_bytes": 16032,
+      "source_step": 1074,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t0_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t0_front.png",
+      "sha256": "517a70cd07797f94c46bc5d71f46020f40f2d4b4c4bbc225eda5570f59ed900f",
+      "size_bytes": 15333,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t0_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t0_front_right.png",
+      "sha256": "4f509cca8e67d50d43630f984b7bc467c7e15bda836e368aab53e39c2b0fca48",
+      "size_bytes": 21785,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t0_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t0_left.png",
+      "sha256": "8aee071f298a4a3cd654f135fec61255174a5f0218a0188513b5cdebb3183697",
+      "size_bytes": 13254,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t09_lift_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t09_lift_front.png",
+      "sha256": "f27d8a99a5c63f389d47e8a17af729175586303f8993e01b31c0ede83bded0ca",
+      "size_bytes": 15334,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t09_lift_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t09_lift_front_right.png",
+      "sha256": "66265ca92a512954fa6a82b8f30b6e4b5eba359f67a2f1e01b7653ad321ac677",
+      "size_bytes": 21787,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t09_lift_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t09_lift_left.png",
+      "sha256": "cfd738f654bb0b7b4af856f870b84d82a5c8cafc6437c02f1e84b4ed3dd595f7",
+      "size_bytes": 13247,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t16_smash_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t16_smash_front.png",
+      "sha256": "3614965268615abae2f3ee54a47117a9cb7ba7ac5b6b493a3ea9c98f33f7b037",
+      "size_bytes": 15275,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t16_smash_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t16_smash_front_right.png",
+      "sha256": "f5031acac109129ec250938615981abeafaaf64133ffa766e140fe5f8cd8fcf1",
+      "size_bytes": 21730,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t16_smash_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t16_smash_left.png",
+      "sha256": "4fcb9fa6fcebb540d65962d4c92b0457900970d081d98665c808f23c36395f5a",
+      "size_bytes": 13180,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t23_recovery_front.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_front.png",
+      "sha256": "b68f40c357ba051413c4bf83691ec05d9cdf75cfbf81880e7146c40ef79cb287",
+      "size_bytes": 15304,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t23_recovery_front_right.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_front_right.png",
+      "sha256": "33512a1e6d85076f023775b500cd9606d3486cb5ce4b24ae6c578b5c33553b99",
+      "size_bytes": 21753,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "filename": "greatsword_anim_t23_recovery_left.png",
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_left.png",
+      "sha256": "878e97fcf465ace70e90de23720d4c569c1a57cfafbec988ad9b82737d8492aa",
+      "size_bytes": 13220,
+      "source_step": 1076,
+      "evidence_category": "REAL \u2014 Blockbench"
+    }
+  ]
+}

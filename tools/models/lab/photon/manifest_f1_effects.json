@@ -1,0 +1,29 @@
+[
+  {
+    "name": "fx_f1_sword_trail_short",
+    "fx_size": 242,
+    "fx_sha256": "1d78846ef0ccbe6cdb373054dd7a31401522d10bd21d68b85cf6667fbcd2ddbc",
+    "fxproj_size": 282,
+    "fxproj_sha256": "77011ae8222d7423fdab496f8b2a48dd6cd73bd429e19bcd072939fa5a4962c1",
+    "roundtrip_pass": true,
+    "runtime_dependency": "Photon 1.x / LDLib1 runtime required for in-game playback"
+  },
+  {
+    "name": "fx_f1_projectile_impact",
+    "fx_size": 252,
+    "fx_sha256": "b3f5e826f72e5d4431dddb6b772fb15ab53446dc8f0042422d18fe2e4f1a1b06",
+    "fxproj_size": 288,
+    "fxproj_sha256": "68f40367d13bc95d943f2fab7ac0b6d18db98b46c27e69fba5f5b331c7b9abda",
+    "roundtrip_pass": true,
+    "runtime_dependency": "Photon 1.x / LDLib1 runtime required for in-game playback"
+  },
+  {
+    "name": "fx_f1_transformation_aura",
+    "fx_size": 262,
+    "fx_sha256": "757ffcaf1215f128d624708e01e153e6eced7a314542ebf8d22c86adcdb6cdef",
+    "fxproj_size": 300,
+    "fxproj_sha256": "4d4a1c5be8a0606fdd10aabe2f5ce8e0b9d1a452e641dfbbfb201901a1c1c4ea",
+    "roundtrip_pass": true,
+    "runtime_dependency": "Photon 1.x / LDLib1 runtime required for in-game playback"
+  }
+]

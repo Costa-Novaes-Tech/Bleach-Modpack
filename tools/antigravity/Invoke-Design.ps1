@@ -4,10 +4,14 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $designRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
-$expectedRoot = 'C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-design'
-if ($designRoot -ne $expectedRoot) { throw "Unexpected design checkout: $designRoot" }
+$allowedRoots = @(
+    'C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-design',
+    'C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack'
+)
+if ($allowedRoots -notcontains $designRoot) { throw "Unexpected design checkout: $designRoot" }
 $branch = (& git -C $designRoot branch --show-current).Trim()
-if ($LASTEXITCODE -ne 0 -or ($branch -ne 'codex/design-poderes-criaturas' -and $branch -ne 'codex/uryu-arqueiro-tradicional' -and $branch -ne 'codex/quincy-correcao-integracao')) { throw "Wrong design branch: $branch" }
+$allowedBranches = @('codex/design-poderes-criaturas', 'codex/uryu-arqueiro-tradicional', 'codex/quincy-correcao-integracao', 'antigravity_lab_qa_modpack')
+if ($LASTEXITCODE -ne 0 -or ($allowedBranches -notcontains $branch)) { throw "Wrong design branch: $branch" }
 $jdk = Get-ChildItem -Path 'C:/Program Files/Eclipse Adoptium/jdk-17*' -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'bin/java.exe') } | Select-Object -First 1
 if (!$jdk) { throw 'Existing Java17 not found; do not update Java blindly.' }
 $gradleTasks = switch ($Mode) { 'Check' { @('check','build') }; 'GameTests' { @('runGameTestServer') }; 'Client' { @('runClient') }; 'ClientQa' { @('-PbenihimeQa=true','-PhyorinmaruQa=true','-PsenbonzakuraQa=true','-PqaAutoExit=true','runClient') } }

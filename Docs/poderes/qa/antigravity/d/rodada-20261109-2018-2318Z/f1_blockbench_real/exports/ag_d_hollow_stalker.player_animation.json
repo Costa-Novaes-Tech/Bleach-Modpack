@@ -1,0 +1,10 @@
+{
+  "format_version": "1.0",
+  "player_animations": {
+    "animation.hollow_stalker.pounce_bite": {
+      "length": 2.8,
+      "layer_mask": "full_body",
+      "bones": {}
+    }
+  }
+}
