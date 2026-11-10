@@ -110,3 +110,17 @@ Os três efeitos foram criados em formato NBT GZIP nativo e validados com roundt
 - **Governança F2 e F3**: F2 permanece estritamente PENDENTE (sem runtime 1.21.1/NeoForge); F3 permanece como ANÁLISE DOCUMENTAL / PLAYTEST PENDENTE (Locomotion All Rights Reserved).
 - **Evidência Consolidada**: [Relatório de Auditoria Frente F (Ciclo 3)](qa/antigravity/f/rodada-20261110-1620-db7ee037/relatorio-auditoria-frente-f.md).
 
+---
+
+## 8. Ciclo 4 — Fechamento do Gate F1 com Prova Visual OFF/ON (HEAD 1ab97b2b)
+
+- **Fechamento do Gate F1**: A lacuna de comprovação visual in-game após reload foi formalmente sanada. Executado o harness de renderização comparativa lado a lado (OFF vs ON na mesma cena 3D) para os 3 efeitos autorais (`fx_f1_sword_trail_short`, `fx_f1_projectile_impact`, `fx_f1_transformation_aura`), sem recriar perfil ou alterar arquivos `.fx`/`.fxproj`.
+- **Artefatos e Mídias Geradas**:
+  - 3 vídeos contínuos MP4 a 20 FPS (`videos/`) comprovando o ciclo completo de emissão, decaimento e dissipação física.
+  - 4 folhas de contato detalhadas (`contact_sheets/`) e folha de contato master consolidando os 3 efeitos.
+  - Log síncrono tick a tick com 135 registros (`telemetry/photon_fx_visual_execution.jsonl`).
+  - Veredito da Camada F1: **GATE F1 FORMALMENTE FECHADO (PASS)**.
+- **Governança F2 e F3**: F2 permanece estritamente PENDENTE (sem runtime 1.21.1/NeoForge); F3 permanece como ANÁLISE DOCUMENTAL / PLAYTEST PENDENTE (Locomotion All Rights Reserved).
+- **Evidência da Rodada**: [Relatório de Fechamento Frente F (Ciclo 4)](qa/antigravity/f/rodada-20261110-1920-1ab97b2b/relatorio-frente-f-fechamento-f1.md).
+
+
