@@ -1,0 +1,131 @@
+{
+  "round_id": "rodada-20261110-1530-cadencia-transferencia",
+  "worktree": "antigravity_lab_qa_modpack",
+  "branch": "antigravity_lab_qa_modpack",
+  "head_commit": "662239f1e08cdc7f838b32941daaa7f9d2b6687e",
+  "timestamp": "2026-11-10T15:47:00-03:00",
+  "total_files": 20,
+  "total_bytes": 767760,
+  "files": [
+    {
+      "path": "f1_reconciliacao_proveniencia\\auditoria_proveniencia_geo_json.json",
+      "size_bytes": 1025,
+      "sha256": "5b1e2723242966c3ea2e2c60548a4924c53cb3eff254dd8872e6ed6d9bd31533",
+      "category": "f1_reconciliacao_proveniencia"
+    },
+    {
+      "path": "f2_telemetria_cadencia_forge\\auditoria_cadencia_e_telemetria.json",
+      "size_bytes": 2275,
+      "sha256": "08b823e6a4a40cae8c051a0040cf9e16d2651878b5aa829dad69087124aaff79",
+      "category": "f2_telemetria_cadencia_forge"
+    },
+    {
+      "path": "f2_telemetria_cadencia_forge\\tabela_cadencia_amostrada.json",
+      "size_bytes": 4131,
+      "sha256": "5f8aa87fce1af0b0d4127a793d35202bf4f124a0c18d5a1d62219e7663c783f2",
+      "category": "f2_telemetria_cadencia_forge"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\analise_transferencia_cinematica.json",
+      "size_bytes": 2522,
+      "sha256": "6d5843b4b143687757a73b9a5a8592886f125693b94ec991b5a6a157478401fe",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\contact-sheet_04_kanabo_integrated_pass.png",
+      "size_bytes": 37326,
+      "sha256": "68f9af98d83b84fd0e6722857c430873744bc4eb88898f93e563035e9fcf5d6d",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\contact-sheet_05_spear_transfer_flawed.png",
+      "size_bytes": 32800,
+      "sha256": "68dc7c7e007a4eccae5c0becab794b5979fe565cd16f6c73ff203846956ee0a8",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\contact-sheet_06_spear_transfer_corrected.png",
+      "size_bytes": 33827,
+      "sha256": "0d01684a0b722859671666a27152897c84ec5cf1d35f3e7b482f491df3439adc",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\cs_01_baseline_both_flaws.png",
+      "size_bytes": 39437,
+      "sha256": "b158fcefc8ddf43f96d12b83d9ea122880e6b1ee7e899ff43290d4e49556073b",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\cs_02_control_socket_fixed.png",
+      "size_bytes": 38292,
+      "sha256": "ce174e0bcc19fca85c7a15b4eef66b6899c16dd3ec3b13fd97186edd92b9a9af",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\cs_03_control_collision_fixed.png",
+      "size_bytes": 39496,
+      "sha256": "acf8c805b42ed91fa3df6f7068b8841d2213a5a783136eb59379fec99a284554",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\cs_04_integrated_pass.png",
+      "size_bytes": 37326,
+      "sha256": "68f9af98d83b84fd0e6722857c430873744bc4eb88898f93e563035e9fcf5d6d",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\cs_05_flawed.png",
+      "size_bytes": 32800,
+      "sha256": "68dc7c7e007a4eccae5c0becab794b5979fe565cd16f6c73ff203846956ee0a8",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\contact_sheets\\cs_06_corrected.png",
+      "size_bytes": 33827,
+      "sha256": "0d01684a0b722859671666a27152897c84ec5cf1d35f3e7b482f491df3439adc",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\videos\\01_kanabo_baseline_both_flaws.mp4",
+      "size_bytes": 83638,
+      "sha256": "3ffbe3dbb338012dd4d81f19b4a579d9b1883f5d112924c66fa45a245bf10e28",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\videos\\02_kanabo_control_socket_fixed.mp4",
+      "size_bytes": 74569,
+      "sha256": "c376887e7aa15019406c6066f7d665fac8be4007d03c374b83b411827ff7a804",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\videos\\03_kanabo_control_collision_fixed.mp4",
+      "size_bytes": 80014,
+      "sha256": "673f75a52741cde2f01811726dc4a9137d3b36bb4567972a9e21d6065fcd7df8",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\videos\\04_kanabo_integrated_pass.mp4",
+      "size_bytes": 71761,
+      "sha256": "1444c1ac86ba8b299e4bc974c7c690d934063b1fc39e1fda33fa2910a07f71f5",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\videos\\05_spear_transfer_flawed.mp4",
+      "size_bytes": 50225,
+      "sha256": "dfbbab4cba18583985ee8dc20389dc77f339fb15b80ef96b5e7b9e8f2a12cb0b",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "f3_transferencia_armas_pesadas\\videos\\06_spear_transfer_corrected.mp4",
+      "size_bytes": 53160,
+      "sha256": "2291ddf3e81a028e42459503f7f0b588b138c70991f1d29c1571a0d07049d1e7",
+      "category": "f3_transferencia_armas_pesadas"
+    },
+    {
+      "path": "relatorio-cadencia-transferencia-frente-d.md",
+      "size_bytes": 19309,
+      "sha256": "9c3763dde7acf9194aa66fb2ca463ee392474736f4029ba6033263f16f184f1a",
+      "category": "root"
+    }
+  ]
+}

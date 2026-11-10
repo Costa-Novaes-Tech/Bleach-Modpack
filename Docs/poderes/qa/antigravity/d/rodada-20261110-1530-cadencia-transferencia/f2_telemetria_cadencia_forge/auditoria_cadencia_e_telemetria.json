@@ -1,0 +1,33 @@
+{
+  "telemetry_counts": {
+    "frames_recorded": 188,
+    "combat_log_entries": 244
+  },
+  "game_tick_span": {
+    "tick_start": 81,
+    "tick_end": 490,
+    "total_ticks_elapsed": 410,
+    "simulation_time_seconds": 20.45
+  },
+  "sampling_intervals": {
+    "delta_ticks_min": 1,
+    "delta_ticks_max": 4,
+    "delta_ticks_avg": 2.19,
+    "fps_client_min": 4,
+    "fps_client_max": 13,
+    "fps_client_avg": 9.83
+  },
+  "video_reconciliation": {
+    "video_fps_target": 20,
+    "video_duration_seconds": 9.4,
+    "simulation_duration_seconds": 20.45,
+    "playback_speed_ratio": 2.18,
+    "interpretation": "A gravacao ocorreu em tempo de jogo cobrindo 409 ticks (20,45 segundos simulados). A taxa de amostragem media foi de 1 frame a cada ~2,17 ticks, correspondendo a ~9,2 frames de jogo por segundo. Como o MP4 foi codificado a 20 FPS fixos para reproducao continua sem stuttering do visualizador, o video dura 9,4 segundos. Isso representa um retiming de aproximadamente 2,17x da velocidade real de simulacao. Portanto, os 20 FPS do arquivo MP4 representam a taxa de reproducao do video codificado, e NAO a taxa nativa de captura do Forge."
+  },
+  "topography_and_combat_analysis": {
+    "y_coordinate_observed": -60.0,
+    "world_preset": "Minecraft 1.20.1 Superflat (WorldPresets.FLAT)",
+    "ground_height_explanation": "No Minecraft 1.20.1, minBuildHeight e -64. O preset Superflat padrao gera Bedrock em Y=-64, duas camadas de Dirt em Y=-63 e Y=-62, e uma camada de Grass Block em Y=-61. Portanto, a superficie superior do bloco de grama onde as entidades pisam fica em Y = -60.0. A coordenada Y = -60.0 e perfeitamente valida e representa a superficie solida do terreno de testes, e NAO o void.",
+    "combat_log_limitation": "Os 244 registros do combat.jsonl apresentam invariavelmente phase='CIRCLE', hits=0, passes=0, attempts=0. Isso decorre do fato de o teste ter sido executado com a flag de laborat\u00f3rio -PhollowGaitQa=true, cuja rotina gaitTick() apenas move a entidade em trajetorias circulares e passagens retas para validar o ciclo de marcha (gait). Portanto, combat.jsonl comprova com rigor a locomocao continua da GeckoLib 4 no cliente Forge, mas NAO comprova o ciclo completo de combate funcional ou de dano."
+  }
+}
