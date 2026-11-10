@@ -45,3 +45,13 @@ O GDD em `origin/main` (`9906486`, 28/10) consolidou **10 missões do Substituto
 **P4 — expansão controlada.** Após a fatia aceita, estender repertórios, origens, facções e capítulos. M11/economia, M15/party e M16/migrações entram quando as fichas precisarem; não começar pelas 28 missões ou por uma cidade inteira.
 
 **Decisão pendente:** priorizar P1–P2 como próximo pacote jogável, com MAIN-SUB-01 logo em seguida, ou fazer N0/MAIN-SUB-01 primeiro e usar a progressão existente provisoriamente. Recomendo P0 → P1/P2 → P3 para que o primeiro mentor e a missão tenham recompensa e domínio coerentes, mantendo o conteúdo narrativo aprovado intacto. A escolha de custo/fonte/primeira skill deve vir de ficha, não deste roadmap.
+
+
+---
+
+## Portão Homologado P0 — Fallback de Bancada e Proteção de Drop (09/11/2026)
+
+- **Proteção do Drop Inicial:** O drop inicial da Asauchi em `MAIN-SUB-01` (`RukiaOpeningQuest.java`) conta com proteção limitada de 10 minutos (`setExtendedLifetime()`, 12.000 ticks) quando o inventário do jogador estiver cheio.
+- **Portão de Transição Karakura -> Soul Society:**
+  - **Arco de Karakura (Atual):** A receita de bancada (`asauchi.json`) permanece ativa temporariamente como rede de segurança/fallback contra perda acidental.
+  - **Gate para Remoção:** O fallback de bancada será descontinuado e removido do modpack **exclusivamente após a implementação e validação de Ōetsu Nimaiya e da rota de reposição canônica na Soul Society (Fatia P2/P3)**.
