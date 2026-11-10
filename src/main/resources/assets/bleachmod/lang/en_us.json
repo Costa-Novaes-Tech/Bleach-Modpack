@@ -667,5 +667,11 @@
   "entity.bleachmod.story_tosen": "Tosen",
   "entity.bleachmod.story_komamura": "Komamura",
   "entity.bleachmod.story_soifon": "Soifon",
-  "entity.bleachmod.story_byakuya": "Byakuya"
+  "entity.bleachmod.story_byakuya": "Byakuya",
+  "ability.bleachmod.shunpo": "Shunpo",
+  "message.bleachmod.shunpo.low_reiatsu": "Insufficient spiritual energy (PE) for Shunpo.",
+  "message.bleachmod.shunpo.low_stamina": "Insufficient stamina for Shunpo.",
+  "message.bleachmod.mentor.recusal_race": "Only Shinigami candidates may learn this Academy discipline.",
+  "message.bleachmod.mentor.already_learned": "You have already mastered the fundamentals of this technique.",
+  "message.bleachmod.mentor.purchased": "Technique acquired successfully! Practice in combat to hone your mastery."
 }
