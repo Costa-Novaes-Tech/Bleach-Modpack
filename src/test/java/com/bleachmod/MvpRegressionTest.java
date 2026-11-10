@@ -2386,6 +2386,76 @@ public final class MvpRegressionTest {
             }
             eq(0.5D, d.getCharacter().getMastery("hoho", "shunpo"));
         });
+        test("client double tap input model primes on tap one triggers within 300ms resets buffer and ignores late tap or open screen", () -> {
+            class DoubleTapTracker {
+                long lastPress = 0L;
+                boolean wasDown = false;
+                boolean screenOpen = false;
+                boolean windowActive = true;
+                int triggers = 0;
+
+                void tick(boolean isDown, long now) {
+                    if (screenOpen || !windowActive) {
+                        wasDown = false;
+                        lastPress = 0L;
+                        return;
+                    }
+                    boolean doubleTap = isDown && !wasDown && (now - lastPress <= 300);
+                    if (isDown && !wasDown) lastPress = now;
+                    wasDown = isDown;
+                    if (doubleTap) {
+                        triggers++;
+                        lastPress = 0L;
+                    }
+                }
+            }
+
+            DoubleTapTracker tracker = new DoubleTapTracker();
+
+            // 1st press at t=1000: primes, does not trigger
+            tracker.tick(true, 1000);
+            eq(0, tracker.triggers);
+            eq(1000L, tracker.lastPress);
+
+            // Hold at t=1050: no trigger
+            tracker.tick(true, 1050);
+            eq(0, tracker.triggers);
+
+            // Release at t=1100
+            tracker.tick(false, 1100);
+            eq(0, tracker.triggers);
+
+            // 2nd press at t=1200 (delta = 200ms <= 300ms): TRIGGERS!
+            tracker.tick(true, 1200);
+            eq(1, tracker.triggers);
+            eq(0L, tracker.lastPress);
+
+            // Release at t=1250
+            tracker.tick(false, 1250);
+
+            // 3rd rapid press at t=1350 (delta = 150ms from previous tap, but prime was reset to 0): NO TRIGGER, primes new
+            tracker.tick(true, 1350);
+            eq(1, tracker.triggers);
+            eq(1350L, tracker.lastPress);
+
+            // Release at t=1400
+            tracker.tick(false, 1400);
+
+            // 4th press at t=1800 (delta = 450ms > 300ms): TIMEOUT, NO TRIGGER, primes new
+            tracker.tick(true, 1800);
+            eq(1, tracker.triggers);
+            eq(1800L, tracker.lastPress);
+
+            // Screen open (e.g. Chat/GUI) at t=1900 with key still down
+            tracker.screenOpen = true;
+            tracker.tick(true, 1900);
+            eq(false, tracker.wasDown);
+
+            // Screen closes at t=2000, key still down
+            tracker.screenOpen = false;
+            tracker.tick(true, 2000);
+            eq(1, tracker.triggers);
+        });
         System.out.println("PASS: "+count+" regression scenarios");
     }
     private static Map<String,com.bleachmod.server.world.HistoryWorld.Destination> historyManifest(String json){try{var f=java.nio.file.Files.createTempFile("maps",".json");try{java.nio.file.Files.writeString(f,json);return com.bleachmod.server.world.HistoryWorld.parse(f);}finally{java.nio.file.Files.deleteIfExists(f);}}catch(java.io.IOException e){throw new IllegalArgumentException(e);}}

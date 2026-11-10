@@ -438,9 +438,10 @@ Para não arbitrar mecânicas sem aprovação formal do produto, a fatia do ment
 2. **Cenários do Teste de Duplo Toque (Janela de 300 ms em `ClientForgeEvents.java`):**
    - **Cenário C1 (Disparo Válido):** Pressionar `W`, soltar e pressionar `W` novamente dentro de $\le 300$ ms com jogador vivo, raça Shinigami e Shunpo $\ge 1$. Resultado esperado: Envio de pacote `ShunpoC2S(1, 0)`.
    - **Cenário C2 (Timeout / Toque Lento):** Pressionar `W`, aguardar $> 300$ ms (ex.: 350 ms) e pressionar `W`. Resultado esperado: Movimento de caminhada normal; nenhum pacote `ShunpoC2S` enviado.
-   - **Cenário C3 (Foco de Janela Perdido / GUI Ativa):** Duplo toque simulado enquanto `mc.screen != null` (chat, inventário, journal) ou foco de janela fora do jogo. Resultado esperado: `forwardWasDown = false` e bloqueio estrito de envio de pacotes.
-   - **Cenário C4 (Diagonais Combinadas):** Duplo toque com `W` + `A` dentro da janela. Resultado esperado: Vetor `ShunpoC2S(1, 1)` com sanitização trigonométrica e normalização unitária no servidor.
-   - **Cenário C5 (Interpolação de Câmera):** Observação visual do jogador em primeira e terceira pessoa durante o teleporte de 6 blocos. Avaliar ausência de *screen tear*, *camera pop* ou dessincronização visual entre a hitbox interpolada e a visão do jogador.
+   - **Cenário C3 (Foco de Janela Perdido / GUI Ativa):** Duplo toque simulado enquanto `mc.screen != null` (chat, inventário, journal) ou foco de janela fora do jogo. Resultado esperado: `forwardWasDown = false` e `lastForwardPress = 0L` limpando integralmente o buffer para evitar falso disparo na volta do foco.
+   - **Cenário C4 (Anti-Chaining de 3º Toque Rápido):** Ao disparar Shunpo no 2º toque, `lastForwardPress` é zerado imediatamente, garantindo que um 3º toque rápido não desencadeie novo disparo sem um novo ciclo de preparação.
+   - **Cenário C5 (Diagonais Combinadas):** Duplo toque com `W` + `A` dentro da janela. Resultado esperado: Vetor `ShunpoC2S(1, 1)` com sanitização trigonométrica e normalização unitária no servidor.
+   - **Cenário C6 (Interpolação de Câmera):** Observação visual do jogador em primeira e terceira pessoa durante o teleporte de 6 blocos. Avaliar ausência de *screen tear*, *camera pop* ou dessincronização visual entre a hitbox interpolada e a visão do jogador.
 
 ### 14.6. Desenho de Fases do Mentor e Perguntas Objetivas para Revisão de Produto
 1. **Fase 1 — Entidade e Registro de Roster (Infraestrutura):**
@@ -465,11 +466,11 @@ Para não arbitrar mecânicas sem aprovação formal do produto, a fatia do ment
 | Componente / Fluxo | Estado de Homologação | Evidência Técnica | Limitação Material Declarada |
 |---|---|---|---|
 | **ShunpoService (Física e Colisão)** | **PASS** | 20/20 GameTests em `ShunpoGameTests.java` (316/316 total) | Swept volume testado em grade discreta de 0.5b; não substitui percepção visual do jogador em tempo real. |
-| **Sanitização de Rede C2S** | **PASS** | `shunpoDirectionalInputSanitizesMalformedInput`, `shunpoC2SRepeatedDebounceAndMalformedBurstPrevention`, 194 regressões offline | Server-authoritative estrito: cliente envia somente intenção direcional `[-1, 1]`. |
+| **Sanitização de Rede C2S** | **PASS** | `shunpoDirectionalInputSanitizesMalformedInput`, `shunpoC2SRepeatedDebounceAndMalformedBurstPrevention`, 195 regressões offline | Server-authoritative estrito: cliente envia somente intenção direcional `[-1, 1]`. |
 | **Isolamento Cooperativo (2 Players)** | **PASS** | `shunpoTwoPlayersCoopStrictIsolation` in-engine | Comprovado para 2 FakePlayers simultâneos no mesmo chunk. |
 | **Persistência em Disco e Save Legado** | **PASS** | `shunpoRealDiskFilePersistenceAndLegacyMigration` com arquivo `.dat` temporário | I/O em arquivo compactado testado com NbtIo; arquivos temporários descartados com segurança. |
-| **Transação Atômica de SP (100 SP)** | **PASS** | `ProgressionService.purchaseSkill`, 194 regressões offline | Preço de 100 SP é hipótese de piloto até decisão final P0. |
-| **Ativação por Duplo Toque (Cliente)** | **PENDENTE** | `ClientForgeEvents.java` (implementado estaticamente com debounce 300ms) | **Limitação Headless:** Requer homologação manual com teclado físico e janela gráfica conectada. |
+| **Transação Atômica de SP (100 SP)** | **PASS** | `ProgressionService.purchaseSkill`, 195 regressões offline | Preço de 100 SP é hipótese de piloto até decisão final P0. |
+| **Ativação por Duplo Toque (Cliente)** | **PENDENTE** | `ClientForgeEvents.java` (anti-chaining e limpeza de GUI validados no modelo offline) | **Limitação Headless:** Requer homologação manual com teclado físico e janela gráfica conectada. |
 | **Entidade e GUI do Mentor** | **PENDENTE (Protótipo)** | Especificação de estados M08/M08a, overload contextual em `ProgressionService` | Aguarda liberação dos 4 gates de produto (Roster, MentorScreen, Tracker e Balanço). |
 | **Preservação de Frentes Paralelas** | **PASS** | Frentes A (Quincy), B (P0/Rukia/Asauchi), C (Acervo), D (Blockbench) e Ryūjin Jakka intactas | Zero alterações em código ou assets das demais frentes. |
 
@@ -480,10 +481,9 @@ Para não arbitrar mecânicas sem aprovação formal do produto, a fatia do ment
 - **Worktree:** `C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_maestria_mentor_shunpo`
 - **Branch:** `antigravity_maestria_mentor_shunpo`
 - **Base / Merge-Base:** `662239f1e08cdc7f838b32941daaa7f9d2b6687e`
-- **Commit Base Homologado:** `4a1eaa16db4141aa223f94f71e4dcf31bef8c2c4` (`feat(shunpo): consolidar servico server-authoritative de Shunpo e isolar piloto de mentor`)
 - **Java:** OpenJDK Temurin `17.0.20.1+1` (64-Bit Server VM)
 - **Gradle:** `8.8` / Forge `47.4.10` / Minecraft `1.20.1`
 - **JAR Homologado:** `build/libs/bleachmod-0.2.0.jar`
-  - Tamanho: `19.885.277 bytes`
-  - Hash SHA-256: `C389C7C710E0F4E7FC2A8C288C11B40A0E27A236FCA31AA52995769048626AFC`
+  - Tamanho: `19.885.357 bytes`
+  - Hash SHA-256: `AADF4BE5B6E6C864186EEFD53F5E7C695DCB82DF76556C669A9E27F77B31ED05`
 

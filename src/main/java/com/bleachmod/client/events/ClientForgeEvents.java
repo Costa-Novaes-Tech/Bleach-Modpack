@@ -79,6 +79,10 @@ public class ClientForgeEvents {
             backWasDown = false;
             leftWasDown = false;
             rightWasDown = false;
+            lastForwardPress = 0L;
+            lastBackPress = 0L;
+            lastLeftPress = 0L;
+            lastRightPress = 0L;
             return;
         }
 
@@ -91,6 +95,14 @@ public class ClientForgeEvents {
             if (lastCharging) NetworkHandler.sendToServer(new UpdateStatC2S(UpdateStatC2S.StatAction.ACTION_CHARGE, false));
             lastCharging = false;
             instantHeld = false;
+            forwardWasDown = false;
+            backWasDown = false;
+            leftWasDown = false;
+            rightWasDown = false;
+            lastForwardPress = 0L;
+            lastBackPress = 0L;
+            lastLeftPress = 0L;
+            lastRightPress = 0L;
             return;
         }
         if (dodgePressed && mc.player.isAlive()) {
@@ -126,6 +138,10 @@ public class ClientForgeEvents {
                     int f = doubleTapForward ? 1 : doubleTapBack ? -1 : 0;
                     int l = doubleTapLeft ? 1 : doubleTapRight ? -1 : 0;
                     NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.ShunpoC2S(f, l));
+                    if (doubleTapForward) lastForwardPress = 0L;
+                    if (doubleTapBack) lastBackPress = 0L;
+                    if (doubleTapLeft) lastLeftPress = 0L;
+                    if (doubleTapRight) lastRightPress = 0L;
                 }
             });
         }
