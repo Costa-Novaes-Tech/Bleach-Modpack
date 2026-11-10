@@ -1,0 +1,47 @@
+{
+  "exercise": "F2 \u2014 Hollow Entity Melee Attack Sequence QA (Forge Client / Server Ground Truth)",
+  "minecraft_version": "1.20.1",
+  "forge_version": "47.4.10",
+  "geckolib_version": "4.8.4",
+  "target_entity": {
+    "type": "minecraft:iron_golem",
+    "tag": "hollow_qa_target",
+    "spawn_position": [
+      -3.5,
+      -60.0,
+      5.3
+    ],
+    "initial_health": 500.0,
+    "final_health": 464.0,
+    "damage_received_total": 36.0
+  },
+  "attacker_entity": {
+    "class": "com.bleachmod.entity.HollowEntity",
+    "variant": "brute",
+    "spawn_position": [
+      -3.5,
+      -60.0,
+      0.5
+    ],
+    "final_position": [
+      -3.5,
+      -60.0,
+      2.75
+    ],
+    "successful_hits": 2,
+    "strike_attempts": 2
+  },
+  "lifecycle_validation": {
+    "APPROACH": "Deslocamento de Z=0.5 ate Z=2.7 (distancia reduzida de 4.8m para 2.6m, disparando o alcance)",
+    "PREPARE": "beginMeleeStrike() aciona strikeWindup=8 ticks com animacao strike_brute",
+    "IMPACT": "doHurtTarget() acerta o Iron Golem, decrementando 18 HP por golpe e incrementando hits",
+    "RECOVERY": "meleeCooldown=40 ticks em contagem regressiva impedindo spam de ataque"
+  },
+  "distinction_from_gait": "Diferente do log de marcha anterior (onde phase='CIRCLE' e hits=0), este ensaio comprova categoricamente o ciclo de ataque funcional, o acerto efetivo (hits > 0), o decremento de vida do alvo e a sincronizacao com a maquina de estados de combate do Forge.",
+  "artifacts": {
+    "telemetry_jsonl": "combat_attack_sequence.jsonl",
+    "total_ticks": 100,
+    "contact_sheet": "contact_sheet_hollow_combat_4phases.png",
+    "video_mp4": "videos/mc_forge_hollow_combat_attack_20fps.mp4"
+  }
+}
