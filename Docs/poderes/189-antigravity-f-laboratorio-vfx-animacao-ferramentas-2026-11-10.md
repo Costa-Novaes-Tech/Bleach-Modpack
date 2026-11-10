@@ -100,3 +100,13 @@ Os três efeitos foram criados em formato NBT GZIP nativo e validados com roundt
 
 - **Falha 1 (Diagnóstico Blockbench)**: A hipótese de diálogo modal bloqueando a porta 8787 foi refutada por teste não-destrutivo que comprovou que o processo `Blockbench` não estava ativo no sistema operacional. Correção: registrar como "processo inativo / inconclusivo".
 - **Falha 2 (Amostragem de Telemetria sem psutil)**: A ausência da biblioteca `psutil` foi diagnosticada e corrigida pela implementação de amostragem nativa via `tasklist /FI "PID eq ..."` no Windows, eliminando dependências externas e permitindo a conclusão bem-sucedida da amostragem com 17 leituras em tempo real. Transferência aprovada para amostragem dos demais efeitos.
+
+---
+
+## 7. Ciclo 3 — Auditoria Read-Only, Delimitação de Gate e Preservação (HEAD db7ee037)
+
+- **Auditoria de Hashes**: Os 3 efeitos autorais (`fx_f1_sword_trail_short`, `fx_f1_projectile_impact`, `fx_f1_transformation_aura`) e os JARs isolados (`photon-forge-1.20.1-1.1.17.jar`, `ldlib-forge-1.20.1-1.0.42.jar`) mantêm 100% de coincidência com o manifesto original sem necessidade de recriação.
+- **Delimitação Precisa de Gate**: A camada de inicialização, parsing NBT GZIP e registry de efeitos obteve veredito **PASS** (zero erros de parsing, 46.34s de amostragem no Forge 1.20.1). Como `saves/` estava vazio, o disparo visual em mundo 3D após reload (`/photon fx`) fica formalmente demarcado como **PENDENTE (Gate Aberto)** para playtest humano interativo.
+- **Governança F2 e F3**: F2 permanece estritamente PENDENTE (sem runtime 1.21.1/NeoForge); F3 permanece como ANÁLISE DOCUMENTAL / PLAYTEST PENDENTE (Locomotion All Rights Reserved).
+- **Evidência Consolidada**: [Relatório de Auditoria Frente F (Ciclo 3)](qa/antigravity/f/rodada-20261110-1620-db7ee037/relatorio-auditoria-frente-f.md).
+
