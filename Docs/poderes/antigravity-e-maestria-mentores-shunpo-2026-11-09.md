@@ -433,6 +433,31 @@ Para não arbitrar mecânicas sem aprovação formal do produto, a fatia do ment
 3. **Gate 3 (Tracking de Exercício):** Acoplamento do contador de 3 evasões no subsistema de eventos do servidor.
 4. **Gate 4 (Balanceamento Econômico):** Ratificação final do custo de 100 SP em relação ao roadmap P0 e migração dos atributos legados.
 
+### 14.5. Protocolo Formal do Gate de Cliente (PENDENTE)
+1. **Ambiente Requerido:** Cliente gráfico conectado com monitor e aceleração gráfica GPU (não-headless, tarefa `runClient`), com janela GLFW focada (`Minecraft.getInstance().isWindowActive()`).
+2. **Cenários do Teste de Duplo Toque (Janela de 300 ms em `ClientForgeEvents.java`):**
+   - **Cenário C1 (Disparo Válido):** Pressionar `W`, soltar e pressionar `W` novamente dentro de $\le 300$ ms com jogador vivo, raça Shinigami e Shunpo $\ge 1$. Resultado esperado: Envio de pacote `ShunpoC2S(1, 0)`.
+   - **Cenário C2 (Timeout / Toque Lento):** Pressionar `W`, aguardar $> 300$ ms (ex.: 350 ms) e pressionar `W`. Resultado esperado: Movimento de caminhada normal; nenhum pacote `ShunpoC2S` enviado.
+   - **Cenário C3 (Foco de Janela Perdido / GUI Ativa):** Duplo toque simulado enquanto `mc.screen != null` (chat, inventário, journal) ou foco de janela fora do jogo. Resultado esperado: `forwardWasDown = false` e bloqueio estrito de envio de pacotes.
+   - **Cenário C4 (Diagonais Combinadas):** Duplo toque com `W` + `A` dentro da janela. Resultado esperado: Vetor `ShunpoC2S(1, 1)` com sanitização trigonométrica e normalização unitária no servidor.
+   - **Cenário C5 (Interpolação de Câmera):** Observação visual do jogador em primeira e terceira pessoa durante o teleporte de 6 blocos. Avaliar ausência de *screen tear*, *camera pop* ou dessincronização visual entre a hitbox interpolada e a visão do jogador.
+
+### 14.6. Desenho de Fases do Mentor e Perguntas Objetivas para Revisão de Produto
+1. **Fase 1 — Entidade e Registro de Roster (Infraestrutura):**
+   - Criação da entrada `npc_shinigami_instructor` no catálogo de entidades e `roster.json`, associando modelo humanoide padrão da Academia e camada de textura de instrutor de campo.
+2. **Fase 2 — Interface Gráfica Dedicada (`MentorScreen`):**
+   - Construção de GUI cliente-servidor própria para diálogo de mentoria e árvore de treino, desacoplada da `NpcQuestScreen` (que atende exclusivamente às missões de história M13).
+3. **Fase 3 — Engine de Avaliação Prática (Tracker de 3 Esquivas):**
+   - Registro de listener server-side em eventos de combate que detecta evasão perfeita (`DodgeService`) contra ataques hostis sem quebrar guarda e sem exaustão de stamina.
+4. **Fase 4 — Política Econômica e Alinhamento com P0:**
+   - Formalização do custo final em SP (se mantém os 100 SP do piloto ou migra para a curva GDD M05) e resolução da dependência dos 7 atributos legados.
+
+**Perguntas Objetivas para Revisão de Produto:**
+- **Questão 1 (Localização):** O Instrutor da Academia deve permanecer permanentemente no Overworld (Karakura) como tutor de campo ou ser restrito à dimensão da Soul Society (Academia Shin'ō) após a conclusão do arco introdutório?
+- **Questão 2 (Exercício de Avaliação):** O requisito de "3 esquivas bem-sucedidas" deve exigir combate real contra Hollows/monstros no mundo ou ser exercitado em um minijogo/sparring com o próprio instrutor (dummy de treino)?
+- **Questão 3 (Precificação SP):** O custo de 100 SP atende ao balanceamento inicial do modpack ou deve ser ajustado para a tabela progressiva de proficiência (ex.: 50 SP base + requisitos de Atributos)?
+- **Questão 4 (Atributos):** A exigência de atributos para habilidades Hohō deve aguardar a migração global dos 7 ranks legados para os 5 universais do M05, ou pode operar temporariamente sobre a stamina bruta (`resources.stamina >= 50`)?
+
 ---
 
 ## 15. Matriz Geral de Aceite: PASS / FAIL / PENDENTE
@@ -454,7 +479,8 @@ Para não arbitrar mecânicas sem aprovação formal do produto, a fatia do ment
 
 - **Worktree:** `C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_maestria_mentor_shunpo`
 - **Branch:** `antigravity_maestria_mentor_shunpo`
-- **Base / HEAD Merge-Base:** `662239f1e08cdc7f838b32941daaa7f9d2b6687e`
+- **Base / Merge-Base:** `662239f1e08cdc7f838b32941daaa7f9d2b6687e`
+- **Commit Base Homologado:** `4a1eaa16db4141aa223f94f71e4dcf31bef8c2c4` (`feat(shunpo): consolidar servico server-authoritative de Shunpo e isolar piloto de mentor`)
 - **Java:** OpenJDK Temurin `17.0.20.1+1` (64-Bit Server VM)
 - **Gradle:** `8.8` / Forge `47.4.10` / Minecraft `1.20.1`
 - **JAR Homologado:** `build/libs/bleachmod-0.2.0.jar`
