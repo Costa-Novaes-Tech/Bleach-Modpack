@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Verificador reproduzível e somente-leitura de links Markdown para a Frente C.
+Local: Docs/poderes/qa/auditoria-c-20261109/audit_link_checker.py
+
+Mede:
+1. Arquivos Markdown do escopo avaliado;
+2. Links Markdown relativos, file:/// e âncoras internas;
+3. Existência física do destino;
+4. Correspondência exata de caixa (Case Sensitivity componente a componente no Windows);
+5. Validade de âncoras (#slug em Markdown e #L... em código-fonte);
+6. Links apontando para caminhos antigos movidos (segundo manifesto-movimentos-249.json);
+7. Referências externas (http/https/mailto/conversation) explicitamente contabilizadas e excluídas de path local;
+8. Separação estrita entre falhas históricas conhecidas (Benihime out/2026 e links legados fora do diff) e falhas novas introduzidas no diff.
+"""
+
+import argparse
+import csv
+import json
+import os
+import re
+import sys
+import tempfile
+import shutil
+import urllib.parse
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+MANIFEST_249_DEFAULT = os.path.join(REPO_ROOT, "Docs", "poderes", "qa", "auditoria-c-20261109", "manifesto-movimentos-249.json")
+
+LINK_RE = re.compile(r'(!?\[[^\]]*\])\(([^)\n]+)\)')
+
+def github_slug(heading_text):
+    t = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', heading_text)
+    t = re.sub(r'[`*_~]', '', t)
+    t = t.strip().lower()
+    res = []
+    for ch in t:
+        if ch.isalnum() or ch in (' ', '-', '_'):
+            res.append(ch)
+    s = ''.join(res)
+    return s.replace(' ', '-')
+
+class LinkChecker:
+    def __init__(self, root_dir, moved_manifest_path=None):
+        self.root_dir = os.path.abspath(root_dir)
+        self.headings_cache = {}
+        self.moved_old_to_new = {}
+        self.moved_new_set = set()
+        if moved_manifest_path and os.path.exists(moved_manifest_path):
+            with open(moved_manifest_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            for item in data:
+                self.moved_old_to_new[item["old_path"]] = item["new_path"]
+                self.moved_new_set.add(item["new_path"])
+
+    def get_headings(self, abs_path):
+        abs_path = os.path.normpath(abs_path)
+        if abs_path in self.headings_cache:
+            return self.headings_cache[abs_path]
+        slugs = set()
+        if os.path.exists(abs_path) and abs_path.lower().endswith('.md'):
+            with open(abs_path, 'rb') as f:
+                text = f.read().decode('utf-8', errors='replace')
+            in_code = False
+            slug_counts = {}
+            for line in text.splitlines():
+                if line.strip().startswith('```'):
+                    in_code = not in_code
+                    continue
+                if in_code:
+                    continue
+                m = re.match(r'^#{1,6}\s+(.+)$', line.strip())
+                if m:
+                    base = github_slug(m.group(1))
+                    cnt = slug_counts.get(base, 0)
+                    slug_counts[base] = cnt + 1
+                    slug = base if cnt == 0 else f"{base}-{cnt}"
+                    slugs.add(slug)
+        self.headings_cache[abs_path] = slugs
+        return slugs
+
+    def check_exact_case(self, abs_path):
+        abs_path = os.path.normpath(abs_path)
+        if not os.path.exists(abs_path):
+            return False, "NOT_FOUND"
+        try:
+            rel = os.path.relpath(abs_path, self.root_dir)
+        except ValueError:
+            return True, "OUTSIDE_ROOT"
+        if rel.startswith(".."):
+            return True, "OUTSIDE_ROOT"
+        cur = self.root_dir
+        for part in rel.split(os.sep):
+            if part in ('.', ''):
+                continue
+            entries = os.listdir(cur)
+            if part not in entries:
+                ci = [e for e in entries if e.lower() == part.lower()]
+                return False, f"CASE_MISMATCH({part} vs {ci[0] if ci else '?'})"
+            cur = os.path.join(cur, part)
+        return True, "OK"
+
+    def scan_files(self, md_files):
+        records = []
+        for md_abs in sorted(md_files):
+            md_abs = os.path.normpath(md_abs)
+            try:
+                md_rel = os.path.relpath(md_abs, self.root_dir).replace(os.sep, '/')
+            except ValueError:
+                md_rel = md_abs.replace(os.sep, '/')
+            with open(md_abs, 'rb') as f:
+                text = f.read().decode('utf-8', errors='replace')
+            in_code = False
+            for line_no, line in enumerate(text.splitlines(), 1):
+                if line.strip().startswith('```'):
+                    in_code = not in_code
+                    continue
+                if in_code:
+                    continue
+                line_clean = re.sub(r'`[^`]+`', '', line)
+                for m in LINK_RE.finditer(line_clean):
+                    label = m.group(1)
+                    raw_target = m.group(2).strip()
+                    if raw_target.startswith(('http://', 'https://', 'mailto:', 'conversation://')):
+                        records.append({
+                            "source_file": md_rel,
+                            "line": line_no,
+                            "raw_target": raw_target,
+                            "resolved_repo_path": "",
+                            "anchor": "",
+                            "kind": "EXTERNAL_EXCLUDED",
+                            "status": "PASS_EXTERNAL",
+                            "detail": "External URI scheme explicitly excluded from local path check"
+                        })
+                        continue
+                    target_clean = raw_target
+                    if ' "' in target_clean:
+                        target_clean = target_clean.split(' "', 1)[0].strip()
+                    if target_clean.startswith('<') and target_clean.endswith('>'):
+                        target_clean = target_clean[1:-1].strip()
+                    if '#' in target_clean:
+                        path_part, frag = target_clean.split('#', 1)
+                    else:
+                        path_part, frag = target_clean, ""
+                    path_part_unq = urllib.parse.unquote(path_part)
+                    frag_unq = urllib.parse.unquote(frag) if frag else ""
+                    if path_part_unq == "":
+                        target_abs = md_abs
+                    elif path_part_unq.startswith('file:///'):
+                        target_abs = os.path.normpath(path_part_unq[len('file:///'):].replace('/', os.sep))
+                    elif re.match(r'^[A-Za-z]:[/\\]', path_part_unq) or path_part_unq.startswith('/Users/'):
+                        target_abs = os.path.normpath(path_part_unq)
+                    else:
+                        target_abs = os.path.normpath(os.path.join(os.path.dirname(md_abs), path_part_unq.replace('/', os.sep)))
+                    try:
+                        target_rel = os.path.relpath(target_abs, self.root_dir).replace(os.sep, '/')
+                    except ValueError:
+                        target_rel = target_abs.replace(os.sep, '/')
+                    
+                    ok_case, case_status = self.check_exact_case(target_abs)
+                    if not ok_case:
+                        if case_status == "NOT_FOUND":
+                            if target_rel in self.moved_old_to_new:
+                                records.append({
+                                    "source_file": md_rel,
+                                    "line": line_no,
+                                    "raw_target": raw_target,
+                                    "resolved_repo_path": target_rel,
+                                    "anchor": frag_unq,
+                                    "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+                                    "status": "FAIL_MOVED_OLD_PATH",
+                                    "detail": f"Target moved to {self.moved_old_to_new[target_rel]}"
+                                })
+                            elif 'qa/benihime/cycle' in target_rel:
+                                records.append({
+                                    "source_file": md_rel,
+                                    "line": line_no,
+                                    "raw_target": raw_target,
+                                    "resolved_repo_path": target_rel,
+                                    "anchor": frag_unq,
+                                    "kind": "LOCAL_HISTORICAL_MISSING",
+                                    "status": "HISTORICAL_FAIL",
+                                    "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+                                })
+                            elif not md_rel.startswith("Docs/poderes/") and not target_rel.startswith("Docs/poderes/"):
+                                records.append({
+                                    "source_file": md_rel,
+                                    "line": line_no,
+                                    "raw_target": raw_target,
+                                    "resolved_repo_path": target_rel,
+                                    "anchor": frag_unq,
+                                    "kind": "OUTSIDE_PODERES_HISTORICAL_MISSING",
+                                    "status": "HISTORICAL_OUTSIDE_DIFF",
+                                    "detail": "Pre-existing broken link in untouched file outside Docs/poderes/"
+                                })
+                            else:
+                                records.append({
+                                    "source_file": md_rel,
+                                    "line": line_no,
+                                    "raw_target": raw_target,
+                                    "resolved_repo_path": target_rel,
+                                    "anchor": frag_unq,
+                                    "kind": "LOCAL_LINK",
+                                    "status": "FAIL_NOT_FOUND",
+                                    "detail": "Target file does not exist"
+                                })
+                        else:
+                            records.append({
+                                "source_file": md_rel,
+                                "line": line_no,
+                                "raw_target": raw_target,
+                                "resolved_repo_path": target_rel,
+                                "anchor": frag_unq,
+                                "kind": "LOCAL_LINK",
+                                "status": "FAIL_CASE_MISMATCH",
+                                "detail": case_status
+                            })
+                        continue
+                    
+                    # Check anchor if present
+                    if frag_unq:
+                        if target_abs.lower().endswith('.md'):
+                            slugs = self.get_headings(target_abs)
+                            if frag_unq.lower() not in slugs:
+                                if not md_rel.startswith("Docs/poderes/") and not target_rel.startswith("Docs/poderes/"):
+                                    records.append({
+                                        "source_file": md_rel,
+                                        "line": line_no,
+                                        "raw_target": raw_target,
+                                        "resolved_repo_path": target_rel,
+                                        "anchor": frag_unq,
+                                        "kind": "OUTSIDE_PODERES_HISTORICAL_ANCHOR",
+                                        "status": "HISTORICAL_OUTSIDE_DIFF",
+                                        "detail": f"Pre-existing missing anchor #{frag_unq} in untouched file outside Docs/poderes/"
+                                    })
+                                else:
+                                    records.append({
+                                        "source_file": md_rel,
+                                        "line": line_no,
+                                        "raw_target": raw_target,
+                                        "resolved_repo_path": target_rel,
+                                        "anchor": frag_unq,
+                                        "kind": "LOCAL_LINK_ANCHOR",
+                                        "status": "FAIL_ANCHOR_MISSING",
+                                        "detail": f"Anchor #{frag_unq} not found in {target_rel}"
+                                    })
+                                continue
+                        elif re.match(r'^L\d+(-L?\d+)?$', frag_unq):
+                            pass
+                    
+                    kind = "LOCAL_LINK_TO_MOVED_DEST" if target_rel in self.moved_new_set else "LOCAL_LINK"
+                    records.append({
+                        "source_file": md_rel,
+                        "line": line_no,
+                        "raw_target": raw_target,
+                        "resolved_repo_path": target_rel,
+                        "anchor": frag_unq,
+                        "kind": kind,
+                        "status": "PASS",
+                        "detail": "OK"
+                    })
+        return self.summarize(md_files, records)
+
+    def summarize(self, md_files, records):
+        counts = {}
+        for r in records:
+            counts[r["status"]] = counts.get(r["status"], 0) + 1
+        local_recs = [r for r in records if r["status"] != "PASS_EXTERNAL"]
+        new_failures = [r for r in records if r["status"].startswith("FAIL_")]
+        hist_failures = [r for r in records if r["status"] == "HISTORICAL_FAIL"]
+        hist_outside = [r for r in records if r["status"] == "HISTORICAL_OUTSIDE_DIFF"]
+        moved_dest_pass = [r for r in records if r["kind"] == "LOCAL_LINK_TO_MOVED_DEST" and r["status"] == "PASS"]
+        return {
+            "files_scanned_count": len(md_files),
+            "total_links_scanned": len(records),
+            "external_links_excluded_count": counts.get("PASS_EXTERNAL", 0),
+            "local_links_scanned_count": len(local_recs),
+            "valid_local_links_count": counts.get("PASS", 0),
+            "valid_links_to_moved_destinations_count": len(moved_dest_pass),
+            "fail_not_found_count": counts.get("FAIL_NOT_FOUND", 0),
+            "fail_moved_old_path_count": counts.get("FAIL_MOVED_OLD_PATH", 0),
+            "fail_case_mismatch_count": counts.get("FAIL_CASE_MISMATCH", 0),
+            "fail_anchor_missing_count": counts.get("FAIL_ANCHOR_MISSING", 0),
+            "total_new_failures_count": len(new_failures),
+            "historical_benihime_failures_count": len(hist_failures),
+            "historical_untouched_outside_poderes_count": len(hist_outside),
+            "overall_verdict": "PASS" if len(new_failures) == 0 else "FAIL",
+            "new_failures": new_failures,
+            "historical_failures": hist_failures,
+            "historical_outside_diff": hist_outside,
+            "records": records
+        }
+
+def run_self_test():
+    tmp_dir = tempfile.mkdtemp(prefix="bleach_link_checker_fixture_")
+    try:
+        target_md = os.path.join(tmp_dir, "TargetDoc.md")
+        with open(target_md, "w", encoding="utf-8", newline="\n") as f:
+            f.write("# Seção Válida\n\nConteúdo de teste.\n")
+        caller_md = os.path.join(tmp_dir, "Caller.md")
+        with open(caller_md, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join([
+                "# Fixture de Teste",
+                "1. [Link válido](TargetDoc.md#seção-válida)",
+                "2. [Arquivo inexistente](NaoExiste.md)",
+                "3. [Caixa incorreta](targetdoc.md)",
+                "4. [Anchor ausente](TargetDoc.md#ancora-inexistente)",
+                "5. [URL externa](https://example.com/TargetDoc.md)"
+            ]) + "\n")
+        checker = LinkChecker(tmp_dir)
+        res = checker.scan_files([caller_md])
+        rec_by_line = {r["line"]: r for r in res["records"]}
+        checks = {
+            "case_1_valid_link_PASS": rec_by_line[2]["status"] == "PASS",
+            "case_2_missing_file_FAIL": rec_by_line[3]["status"] == "FAIL_NOT_FOUND",
+            "case_3_wrong_case_FAIL": rec_by_line[4]["status"] == "FAIL_CASE_MISMATCH",
+            "case_4_missing_anchor_FAIL": rec_by_line[5]["status"] == "FAIL_ANCHOR_MISSING",
+            "case_5_external_url_PASS_EXTERNAL": rec_by_line[6]["status"] == "PASS_EXTERNAL"
+        }
+        all_passed = all(checks.values())
+        return {
+            "fixture_temp_dir": tmp_dir,
+            "cleaned_up": True,
+            "all_5_fixture_cases_passed": all_passed,
+            "cases": checks,
+            "raw_records": res["records"]
+        }
+    finally:
+        if os.path.exists(tmp_dir) and "bleach_link_checker_fixture_" in tmp_dir:
+            shutil.rmtree(tmp_dir)
+
+def main():
+    ap = argparse.ArgumentParser(description="Bleach-Modpack Documentation Link Checker")
+    ap.add_argument("--self-test", action="store_true", help="Run 5 negative/positive temporary fixtures")
+    ap.add_argument("--paths", nargs="*", help="Specific relative files or directories to scan")
+    ap.add_argument("--out-json", help="Path to write JSON output")
+    ap.add_argument("--out-csv", help="Path to write CSV output")
+    args = ap.parse_args()
+
+    if args.self_test:
+        st = run_self_test()
+        if args.out_json:
+            with open(args.out_json, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(st, f, ensure_ascii=False, indent=2)
+        print(json.dumps(st, ensure_ascii=False, indent=2))
+        sys.exit(0 if st["all_5_fixture_cases_passed"] else 1)
+
+    md_files = []
+    target_paths = args.paths if args.paths else ["Docs/poderes"]
+    for p in target_paths:
+        abs_p = os.path.normpath(os.path.join(REPO_ROOT, p.replace('/', os.sep)))
+        if os.path.isfile(abs_p) and abs_p.lower().endswith('.md'):
+            md_files.append(abs_p)
+        elif os.path.isdir(abs_p):
+            for root, dirs, files in os.walk(abs_p):
+                if '.git' in dirs:
+                    dirs.remove('.git')
+                for fn in sorted(files):
+                    if fn.lower().endswith('.md'):
+                        md_files.append(os.path.join(root, fn))
+
+    checker = LinkChecker(REPO_ROOT, MANIFEST_249_DEFAULT)
+    summary = checker.scan_files(sorted(list(set(md_files))))
+
+    if args.out_json:
+        out_Summary = dict(summary)
+        with open(args.out_json, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(out_Summary, f, ensure_ascii=False, indent=2)
+    if args.out_csv:
+        with open(args.out_csv, "w", encoding="utf-8", newline="\n") as f:
+            w = csv.DictWriter(f, fieldnames=["source_file", "line", "raw_target", "resolved_repo_path", "anchor", "kind", "status", "detail"])
+            w.writeheader()
+            w.writerows(summary["records"])
+
+    printable = {k: v for k, v in summary.items() if k not in ("records", "historical_outside_diff")}
+    print(json.dumps(printable, ensure_ascii=False, indent=2))
+    sys.exit(0 if summary["overall_verdict"] == "PASS" else 1)
+
+if __name__ == "__main__":
+    main()

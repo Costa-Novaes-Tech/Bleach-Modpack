@@ -1,0 +1,3190 @@
+{
+  "files_scanned_count": 12,
+  "total_links_scanned": 296,
+  "external_links_excluded_count": 139,
+  "local_links_scanned_count": 157,
+  "valid_local_links_count": 136,
+  "valid_links_to_moved_destinations_count": 0,
+  "fail_not_found_count": 0,
+  "fail_moved_old_path_count": 21,
+  "fail_case_mismatch_count": 0,
+  "fail_anchor_missing_count": 0,
+  "total_new_failures_count": 21,
+  "historical_failures_count": 0,
+  "overall_verdict": "FAIL",
+  "new_failures": [
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 13,
+      "raw_target": "../../../Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 15,
+      "raw_target": "../../../Docs/poderes/ryujin-v10-duracao-sustentacao-sol-2026-11-05.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v10-duracao-sustentacao-sol-2026-11-05.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v10-duracao-sustentacao-sol-2026-11-05.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 16,
+      "raw_target": "../../../Docs/poderes/ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 74,
+      "raw_target": "../../../Docs/poderes/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 75,
+      "raw_target": "../../../Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/qa-stack/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 47,
+      "raw_target": "../../../Docs/poderes/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 54,
+      "raw_target": "../../../Docs/poderes/ryujin-v13-sol-continuo-acabamento-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v13-sol-continuo-acabamento-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v13-sol-continuo-acabamento-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 55,
+      "raw_target": "../../../Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/qa-stack/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 61,
+      "raw_target": "../../../Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 66,
+      "raw_target": "../../../Docs/poderes/plano-poses-storyboards-modelagem-2026-11-05.md",
+      "resolved_repo_path": "Docs/poderes/plano-poses-storyboards-modelagem-2026-11-05.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/qa-stack/plano-poses-storyboards-modelagem-2026-11-05.md"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 176,
+      "raw_target": "poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/01-arquitetura-geral.md",
+      "line": 3,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/02-capability-system.md",
+      "line": 7,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/05-sistema-habilidades.md",
+      "line": 3,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/06-rede-sincronizacao.md",
+      "line": 7,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/07-persistencia-nbt.md",
+      "line": 7,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/09-eventos-forge.md",
+      "line": 3,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 125,
+      "raw_target": "../poderes/51-roadmap-better-combat-ferramentas-refatoracao-2026-10-16.md",
+      "resolved_repo_path": "Docs/poderes/51-roadmap-better-combat-ferramentas-refatoracao-2026-10-16.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/combate/51-roadmap-better-combat-ferramentas-refatoracao-2026-10-16.md"
+    },
+    {
+      "source_file": "Docs/jogador/manual-do-jogador.md",
+      "line": 82,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/jogador/manual-do-jogador.md",
+      "line": 267,
+      "raw_target": "../poderes/11-fechamento-ryujin-comandos-modelos-2026-10-03.md",
+      "resolved_repo_path": "Docs/poderes/11-fechamento-ryujin-comandos-modelos-2026-10-03.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/11-fechamento-ryujin-comandos-modelos-2026-10-03.md"
+    },
+    {
+      "source_file": "Docs/planejamento/plano-implementacao-mvp.md",
+      "line": 3,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    }
+  ],
+  "historical_failures": [],
+  "records": [
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 13,
+      "raw_target": "../../../Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 15,
+      "raw_target": "../../../Docs/poderes/ryujin-v10-duracao-sustentacao-sol-2026-11-05.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v10-duracao-sustentacao-sol-2026-11-05.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v10-duracao-sustentacao-sol-2026-11-05.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 16,
+      "raw_target": "../../../Docs/poderes/ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 74,
+      "raw_target": "../../../Docs/poderes/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "line": 75,
+      "raw_target": "../../../Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/qa-stack/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 21,
+      "raw_target": "https://github.com/bernie-g/geckolib/wiki/The-Animation-Controller-%28Geckolib4%29",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 21,
+      "raw_target": "https://github.com/bernie-g/geckolib/wiki/Triggerable-Animations-%28Geckolib4%29",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 21,
+      "raw_target": "https://github.com/bernie-g/geckolib/wiki/Keyframe-Triggers-%28Geckolib4%29",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 21,
+      "raw_target": "https://blockbench.net/wiki/guides/blockbench-overview-tips/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 47,
+      "raw_target": "../../../Docs/poderes/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 54,
+      "raw_target": "../../../Docs/poderes/ryujin-v13-sol-continuo-acabamento-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v13-sol-continuo-acabamento-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v13-sol-continuo-acabamento-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 55,
+      "raw_target": "../../../Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "resolved_repo_path": "Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/qa-stack/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 61,
+      "raw_target": "../../../Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "resolved_repo_path": "Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md"
+    },
+    {
+      "source_file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "line": 66,
+      "raw_target": "../../../Docs/poderes/plano-poses-storyboards-modelagem-2026-11-05.md",
+      "resolved_repo_path": "Docs/poderes/plano-poses-storyboards-modelagem-2026-11-05.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/qa-stack/plano-poses-storyboards-modelagem-2026-11-05.md"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 15,
+      "raw_target": "game-design/00-mapa-modular.md",
+      "resolved_repo_path": "Docs/game-design/00-mapa-modular.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 15,
+      "raw_target": "game-design/00-mapa-modular.md",
+      "resolved_repo_path": "Docs/game-design/00-mapa-modular.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 16,
+      "raw_target": "desenvolvimento/manual-inicializacao.md",
+      "resolved_repo_path": "Docs/desenvolvimento/manual-inicializacao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 16,
+      "raw_target": "desenvolvimento/manual-inicializacao.md",
+      "resolved_repo_path": "Docs/desenvolvimento/manual-inicializacao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 17,
+      "raw_target": "jogador/manual-do-jogador.md",
+      "resolved_repo_path": "Docs/jogador/manual-do-jogador.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 17,
+      "raw_target": "jogador/manual-do-jogador.md",
+      "resolved_repo_path": "Docs/jogador/manual-do-jogador.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 18,
+      "raw_target": "poderes/README.md",
+      "resolved_repo_path": "Docs/poderes/README.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 18,
+      "raw_target": "poderes/README.md",
+      "resolved_repo_path": "Docs/poderes/README.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 19,
+      "raw_target": "planejamento/plano-implementacao-mvp.md",
+      "resolved_repo_path": "Docs/planejamento/plano-implementacao-mvp.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 19,
+      "raw_target": "planejamento/plano-implementacao-mvp.md",
+      "resolved_repo_path": "Docs/planejamento/plano-implementacao-mvp.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 20,
+      "raw_target": "arte/prompts-arte-mvp.md",
+      "resolved_repo_path": "Docs/arte/prompts-arte-mvp.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 20,
+      "raw_target": "arte/prompts-arte-mvp.md",
+      "resolved_repo_path": "Docs/arte/prompts-arte-mvp.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 20,
+      "raw_target": "arte/pipeline-gui.md",
+      "resolved_repo_path": "Docs/arte/pipeline-gui.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 20,
+      "raw_target": "arte/roadmap-visual.md",
+      "resolved_repo_path": "Docs/arte/roadmap-visual.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 20,
+      "raw_target": "arte/assets-telas.md",
+      "resolved_repo_path": "Docs/arte/assets-telas.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 20,
+      "raw_target": "arte/telas-decisoes.md",
+      "resolved_repo_path": "Docs/arte/telas-decisoes.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 21,
+      "raw_target": "arquitetura/00-overview.md",
+      "resolved_repo_path": "Docs/arquitetura/00-overview.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 21,
+      "raw_target": "arquitetura/00-overview.md",
+      "resolved_repo_path": "Docs/arquitetura/00-overview.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 29,
+      "raw_target": "arquitetura/00-overview.md",
+      "resolved_repo_path": "Docs/arquitetura/00-overview.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 33,
+      "raw_target": "https://github.com/DragonMineZ/dragonminez",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 34,
+      "raw_target": "arquitetura/12-licenciamento-e-creditos.md",
+      "resolved_repo_path": "Docs/arquitetura/12-licenciamento-e-creditos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 97,
+      "raw_target": "arquitetura/10-build-dependencias.md",
+      "resolved_repo_path": "Docs/arquitetura/10-build-dependencias.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 107,
+      "raw_target": "desenvolvimento/manual-inicializacao.md",
+      "resolved_repo_path": "Docs/desenvolvimento/manual-inicializacao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 114,
+      "raw_target": "jogador/manual-do-jogador.md",
+      "resolved_repo_path": "Docs/jogador/manual-do-jogador.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 132,
+      "raw_target": "planejamento/plano-implementacao-mvp.md",
+      "resolved_repo_path": "Docs/planejamento/plano-implementacao-mvp.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 132,
+      "raw_target": "planejamento/revisao-tecnica-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/revisao-tecnica-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 157,
+      "raw_target": "../LICENSE",
+      "resolved_repo_path": "LICENSE",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 170,
+      "raw_target": "planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 170,
+      "raw_target": "planejamento/todo-mvp.md",
+      "resolved_repo_path": "Docs/planejamento/todo-mvp.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 176,
+      "raw_target": "poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/README.md",
+      "line": 176,
+      "raw_target": "jogador/manual-do-jogador.md",
+      "resolved_repo_path": "Docs/jogador/manual-do-jogador.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/01-arquitetura-geral.md",
+      "line": 3,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/01-arquitetura-geral.md",
+      "line": 13,
+      "raw_target": "../jogador/manual-do-jogador.md",
+      "resolved_repo_path": "Docs/jogador/manual-do-jogador.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/01-arquitetura-geral.md",
+      "line": 13,
+      "raw_target": "../planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/02-capability-system.md",
+      "line": 3,
+      "raw_target": "../planejamento/plano-skins-personagem.md",
+      "resolved_repo_path": "Docs/planejamento/plano-skins-personagem.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/02-capability-system.md",
+      "line": 7,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/02-capability-system.md",
+      "line": 17,
+      "raw_target": "../jogador/manual-do-jogador.md",
+      "resolved_repo_path": "Docs/jogador/manual-do-jogador.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/02-capability-system.md",
+      "line": 17,
+      "raw_target": "../planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/05-sistema-habilidades.md",
+      "line": 3,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/05-sistema-habilidades.md",
+      "line": 13,
+      "raw_target": "../jogador/manual-do-jogador.md",
+      "resolved_repo_path": "Docs/jogador/manual-do-jogador.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/05-sistema-habilidades.md",
+      "line": 13,
+      "raw_target": "../planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/06-rede-sincronizacao.md",
+      "line": 3,
+      "raw_target": "../planejamento/plano-skins-personagem.md",
+      "resolved_repo_path": "Docs/planejamento/plano-skins-personagem.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/06-rede-sincronizacao.md",
+      "line": 7,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/06-rede-sincronizacao.md",
+      "line": 17,
+      "raw_target": "../planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/07-persistencia-nbt.md",
+      "line": 3,
+      "raw_target": "../planejamento/plano-skins-personagem.md",
+      "resolved_repo_path": "Docs/planejamento/plano-skins-personagem.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/07-persistencia-nbt.md",
+      "line": 7,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/07-persistencia-nbt.md",
+      "line": 17,
+      "raw_target": "../jogador/manual-do-jogador.md",
+      "resolved_repo_path": "Docs/jogador/manual-do-jogador.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/07-persistencia-nbt.md",
+      "line": 17,
+      "raw_target": "../planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/arquitetura/09-eventos-forge.md",
+      "line": 3,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/arquitetura/09-eventos-forge.md",
+      "line": 13,
+      "raw_target": "../planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 3,
+      "raw_target": "05-atributos-e-recursos.md#112-rev-sp-02--compra-de-skills-e-transformações-com-spiritual-points",
+      "resolved_repo_path": "Docs/game-design/05-atributos-e-recursos.md",
+      "anchor": "112-rev-sp-02--compra-de-skills-e-transformações-com-spiritual-points",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 17,
+      "raw_target": "00-revisao-cobertura-m01-a-m10-2026-10-23.md#121-conclusão-do-checkpoint-autorizado--23102026",
+      "resolved_repo_path": "Docs/game-design/00-revisao-cobertura-m01-a-m10-2026-10-23.md",
+      "anchor": "121-conclusão-do-checkpoint-autorizado--23102026",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 19,
+      "raw_target": "13-campanhas-e-sidequests.md",
+      "resolved_repo_path": "Docs/game-design/13-campanhas-e-sidequests.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 25,
+      "raw_target": "01-visao-e-pilares.md",
+      "resolved_repo_path": "Docs/game-design/01-visao-e-pilares.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 25,
+      "raw_target": "02-trilhas-de-progressao.md",
+      "resolved_repo_path": "Docs/game-design/02-trilhas-de-progressao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 25,
+      "raw_target": "03-storyline-macro.md",
+      "resolved_repo_path": "Docs/game-design/03-storyline-macro.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 25,
+      "raw_target": "04-racas-e-origens.md",
+      "resolved_repo_path": "Docs/game-design/04-racas-e-origens.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 25,
+      "raw_target": "05-atributos-e-recursos.md",
+      "resolved_repo_path": "Docs/game-design/05-atributos-e-recursos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 25,
+      "raw_target": "06-habilidades-e-combate.md",
+      "resolved_repo_path": "Docs/game-design/06-habilidades-e-combate.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 25,
+      "raw_target": "00-mapa-modular.md",
+      "resolved_repo_path": "Docs/game-design/00-mapa-modular.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 85,
+      "raw_target": "../../gradle.properties",
+      "resolved_repo_path": "gradle.properties",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 85,
+      "raw_target": "../../build.gradle",
+      "resolved_repo_path": "build.gradle",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 85,
+      "raw_target": "../../src/main/resources/META-INF/mods.toml",
+      "resolved_repo_path": "src/main/resources/META-INF/mods.toml",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 85,
+      "raw_target": "../../gradle/wrapper/gradle-wrapper.properties",
+      "resolved_repo_path": "gradle/wrapper/gradle-wrapper.properties",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 97,
+      "raw_target": "../../src/main/java/com/bleachmod/Reference.java",
+      "resolved_repo_path": "src/main/java/com/bleachmod/Reference.java",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 101,
+      "raw_target": "https://www.minecraft.net/pt-pt/article/minecraft-java-edition-1-20-5",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 120,
+      "raw_target": "../../src/main/java/com/bleachmod/server/world/BleachDimensions.java",
+      "resolved_repo_path": "src/main/java/com/bleachmod/server/world/BleachDimensions.java",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 121,
+      "raw_target": "../../src/main/resources/data/bleachmod/worldgen/world_preset/history_mode.json",
+      "resolved_repo_path": "src/main/resources/data/bleachmod/worldgen/world_preset/history_mode.json",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 122,
+      "raw_target": "../../history-maps/README.md",
+      "resolved_repo_path": "history-maps/README.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 123,
+      "raw_target": "../../src/main/java/com/bleachmod/common/quest/QuestRegistry.java",
+      "resolved_repo_path": "src/main/java/com/bleachmod/common/quest/QuestRegistry.java",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 124,
+      "raw_target": "../../src/main/java/com/bleachmod/server/events/CapabilityEvents.java",
+      "resolved_repo_path": "src/main/java/com/bleachmod/server/events/CapabilityEvents.java",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 125,
+      "raw_target": "../poderes/51-roadmap-better-combat-ferramentas-refatoracao-2026-10-16.md",
+      "resolved_repo_path": "Docs/poderes/51-roadmap-better-combat-ferramentas-refatoracao-2026-10-16.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/combate/51-roadmap-better-combat-ferramentas-refatoracao-2026-10-16.md"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 212,
+      "raw_target": "https://www.minecraft.net/en-us/article/what-minecraft",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 213,
+      "raw_target": "https://www.minecraft.net/sv-se/article/minecraft--java-edition-1-20-1",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 214,
+      "raw_target": "https://docs.minecraftforge.net/en/1.20.x/concepts/sides/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 215,
+      "raw_target": "https://docs.minecraftforge.net/en/1.20.x/networking/simpleimpl/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 216,
+      "raw_target": "https://docs.minecraftforge.net/en/1.20.1/datastorage/capabilities/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 217,
+      "raw_target": "https://docs.minecraftforge.net/en/1.20.x/datastorage/saveddata/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 218,
+      "raw_target": "https://docs.minecraftforge.net/en/1.20.x/resources/server/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 219,
+      "raw_target": "https://docs.minecraftforge.net/en/1.20.x/blockentities/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 220,
+      "raw_target": "https://docs.minecraftforge.net/en/1.20.x/gettingstarted/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 221,
+      "raw_target": "https://www.minecraft.net/pt-pt/article/minecraft-java-edition-1-20-5",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 222,
+      "raw_target": "https://www.minecraft.net/en-us/article/minecraft-java-edition-1-19-4",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 223,
+      "raw_target": "https://www.viz.com/manga-books/manga/bleach/all",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 224,
+      "raw_target": "https://bleach-anime.com/en/story/story.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 225,
+      "raw_target": "https://bleach-anime.com/keyword/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 226,
+      "raw_target": "https://bleach-anime.com/en/character/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 227,
+      "raw_target": "https://bleach-anime.com/character/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 228,
+      "raw_target": "https://bleach-anime.com/onair/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 229,
+      "raw_target": "https://bleach-anime.com/news/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 230,
+      "raw_target": "https://www.viz.com/shonenjump/chapters/bleach-special-one-shot",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 231,
+      "raw_target": "https://www.viz.com/blog/posts/new-bleach-novels",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 232,
+      "raw_target": "https://www.tv-tokyo.co.jp/contents/bleach_test2/chara/index05.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 233,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ha.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 234,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_sa.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 235,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_01.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 236,
+      "raw_target": "https://pierrot.jp/title/bleach/chara_06.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 237,
+      "raw_target": "https://www.bleach-bravesouls.com/character/ulquiorra.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 239,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ka.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 240,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_16.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 241,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes29/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 243,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ra.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 245,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes11/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 246,
+      "raw_target": "https://www.tv-tokyo.co.jp/broad_bstvtokyo4k/program/detail/202402/23289_202402252330.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 248,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes26/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 250,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_03.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 252,
+      "raw_target": "https://bleach-anime.com/story/?id=8",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 254,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ma.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 255,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_a.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 256,
+      "raw_target": "https://www.shonenjump.com/xmedia/bleach/story/index4.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 257,
+      "raw_target": "https://bleach-anime.com/special/interview/04.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 263,
+      "raw_target": "https://www.shonenjump.com/xmedia/bleach/story/index5.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 264,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes30/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 265,
+      "raw_target": "https://www.bleach-bravesouls.com/en/character/ginjo.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 265,
+      "raw_target": "https://www.bleach-bravesouls.com/en/character/sado.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 265,
+      "raw_target": "https://www.bleach-bravesouls.com/en/character/yukio.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 265,
+      "raw_target": "https://www.bleach-bravesouls.com/en/character/tsukishima.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 284,
+      "raw_target": "../../.agents/skills/bleach-game-design/SKILL.md",
+      "resolved_repo_path": ".agents/skills/bleach-game-design/SKILL.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 284,
+      "raw_target": "00-handoff-atual.md",
+      "resolved_repo_path": "Docs/game-design/00-handoff-atual.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 288,
+      "raw_target": "06-habilidades-e-combate.md#m06-08--hollow--arrancar",
+      "resolved_repo_path": "Docs/game-design/06-habilidades-e-combate.md",
+      "anchor": "m06-08--hollow--arrancar",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 288,
+      "raw_target": "https://bleach-ros.bn-ent.net/character/?chara=ulquiorra-cifer",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 298,
+      "raw_target": "06-habilidades-e-combate.md#12-m06-08c--decidido--perfis-corporais-com-diferenças-funcionais-controladas",
+      "resolved_repo_path": "Docs/game-design/06-habilidades-e-combate.md",
+      "anchor": "12-m06-08c--decidido--perfis-corporais-com-diferenças-funcionais-controladas",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 302,
+      "raw_target": "06-habilidades-e-combate.md#18-m06-08d--decidido--incorporação-conforme-a-complexidade-da-capacidade",
+      "resolved_repo_path": "Docs/game-design/06-habilidades-e-combate.md",
+      "anchor": "18-m06-08d--decidido--incorporação-conforme-a-complexidade-da-capacidade",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 308,
+      "raw_target": "06-habilidades-e-combate.md#23-m06-08e--diretriz-herdada--mestres-repertórios-e-provas",
+      "resolved_repo_path": "Docs/game-design/06-habilidades-e-combate.md",
+      "anchor": "23-m06-08e--diretriz-herdada--mestres-repertórios-e-provas",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 308,
+      "raw_target": "06-habilidades-e-combate.md#24-m06-08f--decidido--alternância-corporal-e-armada-por-estado-de-empunhadura",
+      "resolved_repo_path": "Docs/game-design/06-habilidades-e-combate.md",
+      "anchor": "24-m06-08f--decidido--alternância-corporal-e-armada-por-estado-de-empunhadura",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 316,
+      "raw_target": "00-reconciliacao-handoff-hollow-2026-10-20.md",
+      "resolved_repo_path": "Docs/game-design/00-reconciliacao-handoff-hollow-2026-10-20.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 318,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_bestbout/episodes/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 344,
+      "raw_target": "06-habilidades-e-combate.md#m06-09--quincy",
+      "resolved_repo_path": "Docs/game-design/06-habilidades-e-combate.md",
+      "anchor": "m06-09--quincy",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 384,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ka.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 457,
+      "raw_target": "https://www.minecraft.net/en-us/article/minecraft-snapshot-23w06a",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 559,
+      "raw_target": "07-transformacoes-e-dominio.md",
+      "resolved_repo_path": "Docs/game-design/07-transformacoes-e-dominio.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 583,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_bestbout/episodes/index_2.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1031,
+      "raw_target": "https://docs.minecraftforge.net/en/1.20.1/datastorage/capabilities/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1044,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_01.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1044,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_03.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1044,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_16.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1081,
+      "raw_target": "00-reconciliacao-implementacao-assets-2026-10-22.md",
+      "resolved_repo_path": "Docs/game-design/00-reconciliacao-implementacao-assets-2026-10-22.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1087,
+      "raw_target": "08a-catalogo-funcional-de-npcs-e-faccoes.md",
+      "resolved_repo_path": "Docs/game-design/08a-catalogo-funcional-de-npcs-e-faccoes.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1146,
+      "raw_target": "https://www.shonenjump.com/xmedia/bleach/story/index4-3.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1155,
+      "raw_target": "https://pierrot.jp/title/bleach/chara.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1155,
+      "raw_target": "https://pierrot.jp/title/bleach/chara_03.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1162,
+      "raw_target": "08b-revisao-do-catalogo-2026-10-22.md",
+      "resolved_repo_path": "Docs/game-design/08b-revisao-do-catalogo-2026-10-22.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1180,
+      "raw_target": "09-mobs-bosses-e-encontros.md",
+      "resolved_repo_path": "Docs/game-design/09-mobs-bosses-e-encontros.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1182,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ha.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1182,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_01.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1182,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ma.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1193,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ha.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1193,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_01.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1205,
+      "raw_target": "09-mobs-bosses-e-encontros.md#88-hostilidade-dos-mobs-comuns--m09-03a-decidido",
+      "resolved_repo_path": "Docs/game-design/09-mobs-bosses-e-encontros.md",
+      "anchor": "88-hostilidade-dos-mobs-comuns--m09-03a-decidido",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1217,
+      "raw_target": "09-mobs-bosses-e-encontros.md#810-construções-e-alteração-de-blocos--m09-04a-decidido",
+      "resolved_repo_path": "Docs/game-design/09-mobs-bosses-e-encontros.md",
+      "anchor": "810-construções-e-alteração-de-blocos--m09-04a-decidido",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1229,
+      "raw_target": "09-mobs-bosses-e-encontros.md#814-momento-de-fixação-da-direção--m09-05a-decidido",
+      "resolved_repo_path": "Docs/game-design/09-mobs-bosses-e-encontros.md",
+      "anchor": "814-momento-de-fixação-da-direção--m09-05a-decidido",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1241,
+      "raw_target": "09-mobs-bosses-e-encontros.md#815-ciclo-do-encontro--organização-conceitual",
+      "resolved_repo_path": "Docs/game-design/09-mobs-bosses-e-encontros.md",
+      "anchor": "815-ciclo-do-encontro--organização-conceitual",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1258,
+      "raw_target": "09-mobs-bosses-e-encontros.md#821-interrupção-da-prova-por-descarregamentoreinício--m09-08a-decidido",
+      "resolved_repo_path": "Docs/game-design/09-mobs-bosses-e-encontros.md",
+      "anchor": "821-interrupção-da-prova-por-descarregamentoreinício--m09-08a-decidido",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1268,
+      "raw_target": "09-mobs-bosses-e-encontros.md#823-revisão-estrutural-do-ciclo--alcance-e-entregas",
+      "resolved_repo_path": "Docs/game-design/09-mobs-bosses-e-encontros.md",
+      "anchor": "823-revisão-estrutural-do-ciclo--alcance-e-entregas",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1282,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ha.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1282,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ka.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1282,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_sa.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1287,
+      "raw_target": "09-mobs-bosses-e-encontros.md#829-primeiro-elegível-a-concluir-consome--m09-10b-decidido",
+      "resolved_repo_path": "Docs/game-design/09-mobs-bosses-e-encontros.md",
+      "anchor": "829-primeiro-elegível-a-concluir-consome--m09-10b-decidido",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1297,
+      "raw_target": "09a-catalogo-funcional-de-adversarios-e-encontros.md",
+      "resolved_repo_path": "Docs/game-design/09a-catalogo-funcional-de-adversarios-e-encontros.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1309,
+      "raw_target": "09b-revisao-m09-2026-10-23.md",
+      "resolved_repo_path": "Docs/game-design/09b-revisao-m09-2026-10-23.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1311,
+      "raw_target": "10-dimensoes-locais-e-estruturas.md",
+      "resolved_repo_path": "Docs/game-design/10-dimensoes-locais-e-estruturas.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1313,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_sa.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1313,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ra.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1313,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ka.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1320,
+      "raw_target": "historico/2026-10-23-propostas-m10-02ab-rotas-e-travessia.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m10-02ab-rotas-e-travessia.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1322,
+      "raw_target": "https://bleach-anime.com/keyword/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1322,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes17/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1338,
+      "raw_target": "historico/2026-10-23-propostas-m10-03c-04a-busca-e-retorno.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m10-03c-04a-busca-e-retorno.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1345,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_02.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1345,
+      "raw_target": "https://www.hulu.jp/watch/100044758?t=0",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1355,
+      "raw_target": "historico/2026-10-23-revisao-m10-03a-e-proposta-03d-destinos.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-revisao-m10-03a-e-proposta-03d-destinos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1361,
+      "raw_target": "historico/2026-10-23-proposta-m10-03e-registro-de-destinos.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-03e-registro-de-destinos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1367,
+      "raw_target": "historico/2026-10-23-proposta-m10-05a-funcoes-rukongai-seireitei.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-05a-funcoes-rukongai-seireitei.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1373,
+      "raw_target": "historico/2026-10-23-proposta-m10-05b-apoio-em-hueco-mundo.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-05b-apoio-em-hueco-mundo.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1379,
+      "raw_target": "historico/2026-10-23-proposta-m10-05c-nucleo-urbano-humano.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-05c-nucleo-urbano-humano.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1379,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_01.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1379,
+      "raw_target": "https://bleach-anime.com/story/story-1st.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1385,
+      "raw_target": "historico/2026-10-23-proposta-m10-06a-recursos-e-bases.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-06a-recursos-e-bases.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1391,
+      "raw_target": "historico/2026-10-23-proposta-m10-07a-experiencia-de-travessia.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-07a-experiencia-de-travessia.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1397,
+      "raw_target": "historico/2026-10-23-proposta-m10-07b-convidados-nas-passagens.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-07b-convidados-nas-passagens.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1403,
+      "raw_target": "historico/2026-10-23-proposta-m10-07c-custo-e-janela-de-abertura.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-07c-custo-e-janela-de-abertura.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1409,
+      "raw_target": "historico/2026-10-23-propostas-m10-07de-preparo-e-ciclo-da-passagem.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m10-07de-preparo-e-ciclo-da-passagem.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1415,
+      "raw_target": "historico/2026-10-23-propostas-m10-07fg-limite-fechamento-e-sentido.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m10-07fg-limite-fechamento-e-sentido.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1419,
+      "raw_target": "10a-revisao-m10-2026-10-23.md",
+      "resolved_repo_path": "Docs/game-design/10a-revisao-m10-2026-10-23.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1421,
+      "raw_target": "historico/2026-10-23-proposta-m10-08a-ambiente-e-agua-hueco-mundo.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-08a-ambiente-e-agua-hueco-mundo.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1421,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_a.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1425,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_a.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1427,
+      "raw_target": "historico/2026-10-23-proposta-m10-08b-local-de-renascimento.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-08b-local-de-renascimento.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1433,
+      "raw_target": "historico/2026-10-23-proposta-m10-08c-recuperacao-do-renascimento.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-08c-recuperacao-do-renascimento.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1439,
+      "raw_target": "historico/2026-10-23-proposta-m10-08d-posicionamento-inicial-e-retorno.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-08d-posicionamento-inicial-e-retorno.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1445,
+      "raw_target": "historico/2026-10-23-proposta-m10-08e-descanso-nas-dimensoes-espirituais.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-08e-descanso-nas-dimensoes-espirituais.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1451,
+      "raw_target": "https://www.minecraft.net/en-us/article/spawning-and-dying",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1457,
+      "raw_target": "historico/2026-10-23-proposta-m10-08f-passagem-da-noite-por-mundo.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-08f-passagem-da-noite-por-mundo.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1463,
+      "raw_target": "historico/2026-10-23-proposta-m10-08g-criaturas-por-regiao.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-08g-criaturas-por-regiao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1469,
+      "raw_target": "10b-catalogo-funcional-de-lugares-e-rotas.md",
+      "resolved_repo_path": "Docs/game-design/10b-catalogo-funcional-de-lugares-e-rotas.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1481,
+      "raw_target": "historico/2026-10-23-proposta-m10-09c-momento-do-acesso-hollow.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-09c-momento-do-acesso-hollow.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1487,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ka.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1487,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_sa.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1487,
+      "raw_target": "https://bleach.fandom.com/wiki/K%C5%ABmon",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1487,
+      "raw_target": "https://bleach.fandom.com/wiki/Senkaimon",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1499,
+      "raw_target": "00-revisao-cobertura-m01-a-m10-2026-10-23.md",
+      "resolved_repo_path": "Docs/game-design/00-revisao-cobertura-m01-a-m10-2026-10-23.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1507,
+      "raw_target": "historico/2026-10-23-propostas-m10-10ab-atividades-locais.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m10-10ab-atividades-locais.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1509,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ra.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1509,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_sa.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1509,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_02.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1517,
+      "raw_target": "historico/2026-10-23-propostas-m10-11ab-ambiente-e-abrigo.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m10-11ab-ambiente-e-abrigo.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1521,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes02/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1521,
+      "raw_target": "https://bleach-anime.com/story/1st/?id=07",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1523,
+      "raw_target": "historico/2026-10-23-proposta-m10-12a-perfis-de-mundo.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m10-12a-perfis-de-mundo.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1529,
+      "raw_target": "historico/2026-10-23-propostas-m10-12bc-operadores-e-recuperacao.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m10-12bc-operadores-e-recuperacao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1539,
+      "raw_target": "04a-presenca-espiritual-e-interacao.md",
+      "resolved_repo_path": "Docs/game-design/04a-presenca-espiritual-e-interacao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1539,
+      "raw_target": "https://www.viz.com/manga-books/manga/bleach-volume-1/product/167/paperback",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1539,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_01.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1539,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes01/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1541,
+      "raw_target": "historico/2026-10-23-propostas-m04-rac30abc-presenca.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m04-rac30abc-presenca.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1547,
+      "raw_target": "https://www.shonenjump.com/xmedia/bleach/story/index5.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1547,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes01/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1547,
+      "raw_target": "https://www.viz.com/shonenjump/bleach-chapter-1/chapter/5829",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1553,
+      "raw_target": "historico/2026-10-23-propostas-m04-rac30abc-presenca.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m04-rac30abc-presenca.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1555,
+      "raw_target": "historico/2026-10-23-proposta-m04-rac31a-corpo-e-local-reset.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-proposta-m04-rac31a-corpo-e-local-reset.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1562,
+      "raw_target": "06a-estado-de-combate.md",
+      "resolved_repo_path": "Docs/game-design/06a-estado-de-combate.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1564,
+      "raw_target": "historico/2026-10-23-propostas-m06-cs01abc-estado-de-combate.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-23-propostas-m06-cs01abc-estado-de-combate.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1581,
+      "raw_target": "https://www.shonenjump.com/xmedia/bleach/story/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1581,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ha.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1581,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes01/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1581,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ma.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1629,
+      "raw_target": "https://www.minecraft.net/en-us/article/health-minecraft",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1629,
+      "raw_target": "https://www.minecraft.net/en-us/article/taking-inventory-apple",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1639,
+      "raw_target": "https://www.shonenjump.com/xmedia/bleach/story/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1639,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ha.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1639,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes03/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1639,
+      "raw_target": "https://bleach-anime.com/keyword/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1655,
+      "raw_target": "https://bleach-anime.com/keyword/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1665,
+      "raw_target": "https://bleach-anime.com/news/?id=60931",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1677,
+      "raw_target": "historico/2026-10-28-decisoes-m11-03ab-recuperacao-e-inanicao.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-decisoes-m11-03ab-recuperacao-e-inanicao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1679,
+      "raw_target": "historico/2026-10-28-proposta-m11-04a-recursos-ao-renascer.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-proposta-m11-04a-recursos-ao-renascer.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1685,
+      "raw_target": "historico/2026-10-28-proposta-m11-04a-recursos-ao-renascer.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-proposta-m11-04a-recursos-ao-renascer.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1687,
+      "raw_target": "historico/2026-10-28-proposta-m11-05a-posse-instrumentos-basicos.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-proposta-m11-05a-posse-instrumentos-basicos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1694,
+      "raw_target": "historico/2026-10-28-proposta-m11-05a-posse-instrumentos-basicos.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-proposta-m11-05a-posse-instrumentos-basicos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1696,
+      "raw_target": "https://pierrot.jp/title/bleach/keyword_ka.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1696,
+      "raw_target": "https://www.bandai.co.jp/catalog/item.php?jan_cd=4543112355577000",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1696,
+      "raw_target": "https://www.viz.com/shonenjump/bleach-chapter-186/chapter/14407",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1696,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes04/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1703,
+      "raw_target": "historico/2026-10-28-propostas-m11-05bcd-06a-instrumentos-e-asauchi.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-propostas-m11-05bcd-06a-instrumentos-e-asauchi.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1705,
+      "raw_target": "https://bleach-anime.com/keyword/",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1705,
+      "raw_target": "https://bleach-anime.com/en/story/?id=13",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1712,
+      "raw_target": "historico/2026-10-28-propostas-m11-05bcd-06a-instrumentos-e-asauchi.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-propostas-m11-05bcd-06a-instrumentos-e-asauchi.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1714,
+      "raw_target": "historico/2026-10-28-propostas-m11-desgaste-acesso-oetsu-e-repeticao.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-propostas-m11-desgaste-acesso-oetsu-e-repeticao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1718,
+      "raw_target": "https://bleach-anime.com/en/character/?chara=58",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1718,
+      "raw_target": "https://bleach-anime.com/en/story/?id=09",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1723,
+      "raw_target": "historico/2026-10-28-propostas-m11-desgaste-acesso-oetsu-e-repeticao.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-propostas-m11-desgaste-acesso-oetsu-e-repeticao.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1725,
+      "raw_target": "historico/2026-10-28-propostas-m11-07ab-zanpakuto-morte-e-desgaste.md",
+      "resolved_repo_path": "Docs/game-design/historico/2026-10-28-propostas-m11-07ab-zanpakuto-morte-e-desgaste.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1733,
+      "raw_target": "13-campanhas-e-sidequests.md",
+      "resolved_repo_path": "Docs/game-design/13-campanhas-e-sidequests.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1746,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes01/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1753,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_01.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1780,
+      "raw_target": "https://www.shueisha.co.jp/books/items/contents_amp.html?isbn=4-08-873310-X&title=www.shueisha.co.jp%2Fbooks",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1807,
+      "raw_target": "https://www.bleach-bravesouls.com/character/ururu.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1816,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_02.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1825,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes02/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1825,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_02.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1834,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes03/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1845,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes03/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1845,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_02.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1854,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes03/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1854,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_02.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1854,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes04/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1863,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_03.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1872,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes05/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1890,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_03.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1890,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes05/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1899,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_03.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1899,
+      "raw_target": "https://www.tv-tokyo.co.jp/anime/bleach_2012/episodes/episodes05/index.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1908,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_03.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1917,
+      "raw_target": "https://pierrot.jp/title/bleach/playback_03.html",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    },
+    {
+      "source_file": "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "line": 1919,
+      "raw_target": "00-fechamento-roteiro-substituto-soul-society-2026-10-28.md",
+      "resolved_repo_path": "Docs/game-design/00-fechamento-roteiro-substituto-soul-society-2026-10-28.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/jogador/manual-do-jogador.md",
+      "line": 5,
+      "raw_target": "../planejamento/plano-implementacao-mvp.md",
+      "resolved_repo_path": "Docs/planejamento/plano-implementacao-mvp.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/jogador/manual-do-jogador.md",
+      "line": 82,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/jogador/manual-do-jogador.md",
+      "line": 267,
+      "raw_target": "../poderes/11-fechamento-ryujin-comandos-modelos-2026-10-03.md",
+      "resolved_repo_path": "Docs/poderes/11-fechamento-ryujin-comandos-modelos-2026-10-03.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/11-fechamento-ryujin-comandos-modelos-2026-10-03.md"
+    },
+    {
+      "source_file": "Docs/planejamento/plano-implementacao-mvp.md",
+      "line": 3,
+      "raw_target": "../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "resolved_repo_path": "Docs/poderes/08-contrato-ryujin-circulo-tornado-morcegos.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK_TO_OLD_MOVED_PATH",
+      "status": "FAIL_MOVED_OLD_PATH",
+      "detail": "Target moved to Docs/poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md"
+    },
+    {
+      "source_file": "Docs/planejamento/plano-implementacao-mvp.md",
+      "line": 15,
+      "raw_target": "revisao-tecnica-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/revisao-tecnica-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/planejamento/plano-implementacao-mvp.md",
+      "line": 367,
+      "raw_target": "relatorio-implementacao-mvp-2026-09-10.md",
+      "resolved_repo_path": "Docs/planejamento/relatorio-implementacao-mvp-2026-09-10.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Docs/planejamento/plano-implementacao-mvp.md",
+      "line": 367,
+      "raw_target": "todo-mvp.md",
+      "resolved_repo_path": "Docs/planejamento/todo-mvp.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    }
+  ]
+}

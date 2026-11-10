@@ -1,0 +1,124 @@
+{
+  "md_files_scanned_in_docs_poderes": 301,
+  "total_links_scanned": 3267,
+  "local_links_scanned": 3072,
+  "valid_local_links": 3054,
+  "valid_links_pointing_outside_docs_poderes": 326,
+  "broken_new_links_count": 0,
+  "broken_new_links": [],
+  "case_mismatches_count": 0,
+  "case_mismatches": [],
+  "broken_anchors_count": 0,
+  "broken_anchors": [],
+  "broken_historical_links_count": 18,
+  "broken_historical_links": [
+    {
+      "source": "Docs/poderes/historico/benihime/68-infraestrutura-qa-entrada-benihime-2026-10-19.md",
+      "line": 124,
+      "target": "../../qa/benihime/cycle68/validation/minecraft-continuous-final.mp4",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/69-benihime-em-pe-empunhadura-audio-japones-2026-10-19.md",
+      "line": 45,
+      "target": "../../qa/benihime/cycle69/validation/diagnostic-bend-unavailable.png",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/69-benihime-em-pe-empunhadura-audio-japones-2026-10-19.md",
+      "line": 49,
+      "target": "../../qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/70-roadmap-revisao-benihime-audio-2026-10-20.md",
+      "line": 25,
+      "target": "../../qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 16,
+      "target": "../../qa/benihime/cycle73/0344-abertura.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 17,
+      "target": "../../qa/benihime/cycle73/0350-apoio.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 18,
+      "target": "../../qa/benihime/cycle73/A-sheet-0.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 18,
+      "target": "../../qa/benihime/cycle73/A-sheet-1.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 18,
+      "target": "../../qa/benihime/cycle73/A-sheet-2.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 25,
+      "target": "../../qa/benihime/cycle73/0634-camera.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 31,
+      "target": "../../qa/benihime/cycle73/B-sheet-1.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 31,
+      "target": "../../qa/benihime/cycle73/B-sheet-2.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 33,
+      "target": "../../qa/benihime/cycle73/0624-oclusao.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 33,
+      "target": "../../qa/benihime/cycle73/C-sheet-0.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 33,
+      "target": "../../qa/benihime/cycle73/C-sheet-1.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 33,
+      "target": "../../qa/benihime/cycle73/C-sheet-2.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 35,
+      "target": "../../qa/benihime/cycle73/D-sheet-1.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    },
+    {
+      "source": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+      "line": 35,
+      "target": "../../qa/benihime/cycle73/D-sheet-2.jpg",
+      "reason": "Evidência histórica de vídeo/frame Benihime (19-20/10/2026) nunca versionada no Git."
+    }
+  ]
+}

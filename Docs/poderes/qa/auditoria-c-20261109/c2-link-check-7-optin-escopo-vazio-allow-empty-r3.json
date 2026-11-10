@@ -1,0 +1,41 @@
+{
+  "files_scanned_count": 0,
+  "total_links_scanned": 0,
+  "external_links_excluded_count": 0,
+  "local_links_scanned_count": 0,
+  "valid_local_links_count": 0,
+  "valid_links_to_moved_destinations_count": 0,
+  "fail_not_found_count": 0,
+  "fail_moved_old_path_count": 0,
+  "fail_case_mismatch_count": 0,
+  "fail_anchor_missing_count": 0,
+  "total_new_failures_count": 0,
+  "scope_errors_count": 0,
+  "scope_warnings_count": 1,
+  "allow_empty_opt_in": true,
+  "historical_benihime_failures_count": 0,
+  "historical_untouched_outside_poderes_count": 0,
+  "overall_verdict": "WARN_EMPTY_SCOPE",
+  "scope_details": [
+    {
+      "requested_path": "Docs/poderes/qa/auditoria-c-20261109",
+      "resolved_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109",
+      "kind": "DIRECTORY",
+      "markdown_files_found": 0
+    }
+  ],
+  "scope_errors": [],
+  "scope_warnings": [
+    {
+      "requested_path": "Docs/poderes/qa/auditoria-c-20261109",
+      "resolved_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109",
+      "markdown_files_found": 0,
+      "warning_code": "WARN_EMPTY_DIRECTORY_ALLOWED",
+      "message": "WARNING [--allow-empty]: Diretório de escopo 'Docs/poderes/qa/auditoria-c-20261109' ('C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109') contém 0 arquivos Markdown (markdown_files_found=0). Modo opt-in vazio ativado; não usar como aprovação de aceite sem justificativa."
+    }
+  ],
+  "new_failures": [],
+  "historical_failures": [],
+  "historical_outside_diff": [],
+  "records": []
+}

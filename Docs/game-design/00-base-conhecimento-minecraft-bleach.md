@@ -122,7 +122,7 @@ As implicações abaixo são pontos de análise do mod; não aprovações de fun
 - Há mapas pré-construídos com manifesto, instalação e spawns. O [README dos mapas](../../history-maps/README.md) descreve a cópia para mundos novos e o manifesto por save. Não equivale a geração procedural completa do universo de Bleach.
 - [QuestRegistry.java](../../src/main/java/com/bleachmod/common/quest/QuestRegistry.java) carrega JSONs sob `<save>/bleachmod/`, separa snapshots lógicos e valida definições. Atualmente limita o conjunto a 128 quests; o horizonte de campanhas exigirá revisar esse limite antes de prometer volume de conteúdo.
 - O projeto usa capability do jogador e eventos de ciclo de vida. [CapabilityEvents.java](../../src/main/java/com/bleachmod/server/events/CapabilityEvents.java) contém tratamento de clone, login, mudança de dimensão e observação. Isso localiza a infraestrutura; não atesta todos os cenários de persistência.
-- Better Combat integra ataques físicos selecionados; serviços Bleach mantêm técnicas e progressão. O [ciclo 51](../poderes/51-roadmap-better-combat-ferramentas-refatoracao-2026-10-16.md) documenta a necessidade de evitar dano/custo duplicados e já registra o uso anterior de `game-design-architect`.
+- Better Combat integra ataques físicos selecionados; serviços Bleach mantêm técnicas e progressão. O [ciclo 51](../poderes/historico/combate/51-roadmap-better-combat-ferramentas-refatoracao-2026-10-16.md) documenta a necessidade de evitar dano/custo duplicados e já registra o uso anterior de `game-design-architect`.
 
 ### Perguntas obrigatórias ao adaptar uma capacidade
 

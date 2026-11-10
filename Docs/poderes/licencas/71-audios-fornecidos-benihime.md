@@ -13,4 +13,4 @@ Conversão reproduzível: `tools/audio/import_benihime_user_audio.py`. Manifesto
 
 ## Localização das fontes em 26/10/2026
 
-Os três WAVs utilizados estão versionados em tools/audio/source na raiz do repositório; os importadores usam essa pasta por padrão. O registro acima descreve o recebimento histórico e não é um caminho obrigatório atual. Ver [migração e manifesto](../audios-fontes-versionadas-2026-10-26.md). Nenhuma alteração de licença, conteúdo ou mixagem nesta migração.
+Os três WAVs utilizados estão versionados em tools/audio/source na raiz do repositório; os importadores usam essa pasta por padrão. O registro acima descreve o recebimento histórico e não é um caminho obrigatório atual. Ver [migração e manifesto](../historico/orquestracao/audios-fontes-versionadas-2026-10-26.md). Nenhuma alteração de licença, conteúdo ou mixagem nesta migração.

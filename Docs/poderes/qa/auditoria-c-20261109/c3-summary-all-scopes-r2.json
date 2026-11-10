@@ -1,0 +1,677 @@
+{
+  "scopes": [
+    {
+      "scope_name": "1-backlinks21",
+      "command": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -X utf8 C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\audit_link_checker.py --paths .agents/skills/bleach-mod-dev/SKILL.md .agents/skills/bleach-model-pipeline/SKILL.md Docs/README.md Docs/arquitetura/01-arquitetura-geral.md Docs/arquitetura/02-capability-system.md Docs/arquitetura/05-sistema-habilidades.md Docs/arquitetura/06-rede-sincronizacao.md Docs/arquitetura/07-persistencia-nbt.md Docs/arquitetura/09-eventos-forge.md Docs/game-design/00-base-conhecimento-minecraft-bleach.md Docs/jogador/manual-do-jogador.md Docs/planejamento/plano-implementacao-mvp.md --out-json C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-1-backlinks21-r2.json --out-csv C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-1-backlinks21-r2.csv",
+      "python_version": "3.13.2",
+      "exit_code": 0,
+      "out_json": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-1-backlinks21-r2.json",
+      "out_csv": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-1-backlinks21-r2.csv",
+      "summary": {
+        "files_scanned_count": 12,
+        "total_links_scanned": 296,
+        "external_links_excluded_count": 139,
+        "local_links_scanned_count": 157,
+        "valid_local_links_count": 157,
+        "valid_links_to_moved_destinations_count": 21,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "PASS"
+      },
+      "new_failures": [],
+      "historical_failures": []
+    },
+    {
+      "scope_name": "2-historico249",
+      "command": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -X utf8 C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\audit_link_checker.py --paths Docs/poderes/historico --out-json C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-2-historico249-r2.json --out-csv C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-2-historico249-r2.csv",
+      "python_version": "3.13.2",
+      "exit_code": 0,
+      "out_json": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-2-historico249-r2.json",
+      "out_csv": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-2-historico249-r2.csv",
+      "summary": {
+        "files_scanned_count": 249,
+        "total_links_scanned": 1947,
+        "external_links_excluded_count": 194,
+        "local_links_scanned_count": 1753,
+        "valid_local_links_count": 1735,
+        "valid_links_to_moved_destinations_count": 964,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "historical_benihime_failures_count": 18,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "PASS"
+      },
+      "new_failures": [],
+      "historical_failures": [
+        {
+          "source_file": "Docs/poderes/historico/benihime/68-infraestrutura-qa-entrada-benihime-2026-10-19.md",
+          "line": 124,
+          "raw_target": "../../qa/benihime/cycle68/validation/minecraft-continuous-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle68/validation/minecraft-continuous-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/69-benihime-em-pe-empunhadura-audio-japones-2026-10-19.md",
+          "line": 45,
+          "raw_target": "../../qa/benihime/cycle69/validation/diagnostic-bend-unavailable.png",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/diagnostic-bend-unavailable.png",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/69-benihime-em-pe-empunhadura-audio-japones-2026-10-19.md",
+          "line": 49,
+          "raw_target": "../../qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/70-roadmap-revisao-benihime-audio-2026-10-20.md",
+          "line": 25,
+          "raw_target": "../../qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 16,
+          "raw_target": "../../qa/benihime/cycle73/0344-abertura.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0344-abertura.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 17,
+          "raw_target": "../../qa/benihime/cycle73/0350-apoio.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0350-apoio.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-0.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-0.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 25,
+          "raw_target": "../../qa/benihime/cycle73/0634-camera.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0634-camera.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 31,
+          "raw_target": "../../qa/benihime/cycle73/B-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/B-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 31,
+          "raw_target": "../../qa/benihime/cycle73/B-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/B-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/0624-oclusao.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0624-oclusao.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-0.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-0.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 35,
+          "raw_target": "../../qa/benihime/cycle73/D-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/D-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 35,
+          "raw_target": "../../qa/benihime/cycle73/D-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/D-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        }
+      ]
+    },
+    {
+      "scope_name": "3-adjacentes",
+      "command": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -X utf8 C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\audit_link_checker.py --paths .agents/skills/bleach-mod-dev/SKILL.md .agents/skills/bleach-model-pipeline/SKILL.md Docs/README.md Docs/arquitetura/01-arquitetura-geral.md Docs/arquitetura/02-capability-system.md Docs/arquitetura/05-sistema-habilidades.md Docs/arquitetura/06-rede-sincronizacao.md Docs/arquitetura/07-persistencia-nbt.md Docs/arquitetura/09-eventos-forge.md Docs/game-design/00-base-conhecimento-minecraft-bleach.md Docs/game-design/00-handoff-atual.md Docs/jogador/manual-do-jogador.md Docs/planejamento/plano-implementacao-mvp.md Docs/poderes/00-CANON-GOVERNANCA-E-CONTINUIDADE.md Docs/poderes/00-CONTINUIDADE-CODEX.md Docs/poderes/00-INDICE-CANONICO.md Docs/poderes/01-CANON-RYUJIN-JAKKA.md Docs/poderes/02-CANON-SENBONZAKURA-HAKUTEIKEN.md Docs/poderes/03-CANON-QUINCY-ISHIDA.md Docs/poderes/04-CANON-HYORINMARU.md Docs/poderes/05-CANON-BENIHIME.md Docs/poderes/06-CANON-NOZARASHI-E-COMBATE.md Docs/poderes/07-CANON-CAMPANHAS-E-PERSISTENCIA.md Docs/poderes/08-CANON-METODO-QA-E-VISUAL.md Docs/poderes/README.md Docs/poderes/auditoria-documental-fechamento-c0-c4-2026-11-09.md Docs/poderes/auditoria-documental-manifesto-movimentos.md Docs/poderes/auditoria-documental-poderes-mapa.md Docs/poderes/auditoria-documental-poderes-resumo.md Docs/poderes/auditoria-documental-simulacao-arquivamento.md Docs/poderes/continuidade-quincy-senbon-xerj-2026-10-31.md Docs/poderes/licencas/01-CANON-LICENCAS-E-TERCEIROS.md Docs/poderes/licencas/69-voz-benihime-mei.md Docs/poderes/licencas/71-audios-fornecidos-benihime.md Docs/poderes/media/57-ryujin-previs/prompts-imagegen.md Docs/poderes/media/65-benihime-entrada/prompts-imagegen.md Docs/poderes/media/66-benihime-revisao/prompt-imagegen.md Docs/poderes/prompt-antigravity-a-quincy-continuidade-2026-11-08.md Docs/poderes/prompt-antigravity-a-quincy-plano-fases-2026-11-09.md Docs/poderes/prompt-antigravity-b-rukia-continuidade-2026-11-08.md Docs/poderes/prompt-antigravity-b-rukia-plano-fases-2026-11-09.md Docs/poderes/prompt-antigravity-c-documentacao-plano-fases-2026-11-09.md Docs/poderes/prompt-antigravity-d-laboratorio-treinamento-2026-11-09.md Docs/poderes/prompt-antigravity-e-maestria-mentores-2026-11-09.md Docs/poderes/qa/antigravity-benihime-combate/report.md Docs/poderes/qa/antigravity/94-before-final-consolidation-host.md Docs/poderes/qa/antigravity/94-before-final-consolidation.md Docs/poderes/qa/antigravity/baseline-runtime.agent-original.md Docs/poderes/qa/antigravity/baseline-runtime.md Docs/poderes/qa/antigravity/mcp-exercise-report.md Docs/poderes/qa/antigravity/piloto01/relatorio.md Docs/poderes/qa/antigravity/piloto02/relatorio.md Docs/poderes/qa/antigravity/runtime-mcp-report.md Docs/poderes/qa/benihime/cycle71/plano-qa.md Docs/poderes/qa/benihime/cycle71/relatorio-visual-final.md Docs/poderes/qa/benihime/cycle71/reteste-higashi.md Docs/poderes/qa/benihime/cycle71/revisao-visual-intermediaria.md Docs/poderes/qa/cycle89/README.md Docs/poderes/qa/cycle91/README.md Docs/poderes/qa/media-audit-2026-10-26/README.md Docs/poderes/revisao-ryujin-antigravity-lore-2026-11-09.md Docs/poderes/skills/antigravity-development-coach/SKILL.md Docs/poderes/skills/antigravity-development-coach/references/contrato-de-colaboracao.md Docs/poderes/skills/antigravity-development-coach/references/criterios-e-avaliacoes.md Docs/poderes/skills/antigravity-development-coach/references/estado-local-2026-10-22.md Docs/poderes/skills/bleach-antigravity-entrega/SKILL.md --out-json C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-3-adjacentes-r2.json --out-csv C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-3-adjacentes-r2.csv",
+      "python_version": "3.13.2",
+      "exit_code": 0,
+      "out_json": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-3-adjacentes-r2.json",
+      "out_csv": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-3-adjacentes-r2.csv",
+      "summary": {
+        "files_scanned_count": 66,
+        "total_links_scanned": 1838,
+        "external_links_excluded_count": 140,
+        "local_links_scanned_count": 1698,
+        "valid_local_links_count": 1698,
+        "valid_links_to_moved_destinations_count": 1001,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "PASS"
+      },
+      "new_failures": [],
+      "historical_failures": []
+    },
+    {
+      "scope_name": "4-diff-documental",
+      "command": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -X utf8 C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\audit_link_checker.py --paths .agents/skills/bleach-mod-dev/SKILL.md .agents/skills/bleach-model-pipeline/SKILL.md Docs/README.md Docs/arquitetura/01-arquitetura-geral.md Docs/arquitetura/02-capability-system.md Docs/arquitetura/05-sistema-habilidades.md Docs/arquitetura/06-rede-sincronizacao.md Docs/arquitetura/07-persistencia-nbt.md Docs/arquitetura/09-eventos-forge.md Docs/game-design/00-base-conhecimento-minecraft-bleach.md Docs/jogador/manual-do-jogador.md Docs/planejamento/plano-implementacao-mvp.md Docs/poderes --out-json C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-4-diff-documental-r2.json --out-csv C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-4-diff-documental-r2.csv",
+      "python_version": "3.13.2",
+      "exit_code": 0,
+      "out_json": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-4-diff-documental-r2.json",
+      "out_csv": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-4-diff-documental-r2.csv",
+      "summary": {
+        "files_scanned_count": 314,
+        "total_links_scanned": 3620,
+        "external_links_excluded_count": 334,
+        "local_links_scanned_count": 3286,
+        "valid_local_links_count": 3268,
+        "valid_links_to_moved_destinations_count": 1965,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "historical_benihime_failures_count": 18,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "PASS"
+      },
+      "new_failures": [],
+      "historical_failures": [
+        {
+          "source_file": "Docs/poderes/historico/benihime/68-infraestrutura-qa-entrada-benihime-2026-10-19.md",
+          "line": 124,
+          "raw_target": "../../qa/benihime/cycle68/validation/minecraft-continuous-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle68/validation/minecraft-continuous-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/69-benihime-em-pe-empunhadura-audio-japones-2026-10-19.md",
+          "line": 45,
+          "raw_target": "../../qa/benihime/cycle69/validation/diagnostic-bend-unavailable.png",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/diagnostic-bend-unavailable.png",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/69-benihime-em-pe-empunhadura-audio-japones-2026-10-19.md",
+          "line": 49,
+          "raw_target": "../../qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/70-roadmap-revisao-benihime-audio-2026-10-20.md",
+          "line": 25,
+          "raw_target": "../../qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 16,
+          "raw_target": "../../qa/benihime/cycle73/0344-abertura.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0344-abertura.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 17,
+          "raw_target": "../../qa/benihime/cycle73/0350-apoio.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0350-apoio.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-0.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-0.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 25,
+          "raw_target": "../../qa/benihime/cycle73/0634-camera.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0634-camera.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 31,
+          "raw_target": "../../qa/benihime/cycle73/B-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/B-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 31,
+          "raw_target": "../../qa/benihime/cycle73/B-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/B-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/0624-oclusao.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0624-oclusao.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-0.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-0.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 35,
+          "raw_target": "../../qa/benihime/cycle73/D-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/D-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 35,
+          "raw_target": "../../qa/benihime/cycle73/D-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/D-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        }
+      ]
+    },
+    {
+      "scope_name": "5-global-repo",
+      "command": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -X utf8 C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\audit_link_checker.py --paths .agents Docs GEMINI.md --out-json C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-5-global-repo-r2.json --out-csv C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-documentacao\\Docs\\poderes\\qa\\auditoria-c-20261109\\c3-link-check-5-global-repo-r2.csv",
+      "python_version": "3.13.2",
+      "exit_code": 0,
+      "out_json": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-5-global-repo-r2.json",
+      "out_csv": "Docs/poderes/qa/auditoria-c-20261109/c3-link-check-5-global-repo-r2.csv",
+      "summary": {
+        "files_scanned_count": 472,
+        "total_links_scanned": 4721,
+        "external_links_excluded_count": 677,
+        "local_links_scanned_count": 4044,
+        "valid_local_links_count": 3975,
+        "valid_links_to_moved_destinations_count": 1965,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "historical_benihime_failures_count": 18,
+        "historical_untouched_outside_poderes_count": 51,
+        "overall_verdict": "PASS"
+      },
+      "new_failures": [],
+      "historical_failures": [
+        {
+          "source_file": "Docs/poderes/historico/benihime/68-infraestrutura-qa-entrada-benihime-2026-10-19.md",
+          "line": 124,
+          "raw_target": "../../qa/benihime/cycle68/validation/minecraft-continuous-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle68/validation/minecraft-continuous-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/69-benihime-em-pe-empunhadura-audio-japones-2026-10-19.md",
+          "line": 45,
+          "raw_target": "../../qa/benihime/cycle69/validation/diagnostic-bend-unavailable.png",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/diagnostic-bend-unavailable.png",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/69-benihime-em-pe-empunhadura-audio-japones-2026-10-19.md",
+          "line": 49,
+          "raw_target": "../../qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/70-roadmap-revisao-benihime-audio-2026-10-20.md",
+          "line": 25,
+          "raw_target": "../../qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle69/validation/minecraft-native-final.mp4",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 16,
+          "raw_target": "../../qa/benihime/cycle73/0344-abertura.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0344-abertura.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 17,
+          "raw_target": "../../qa/benihime/cycle73/0350-apoio.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0350-apoio.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-0.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-0.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 18,
+          "raw_target": "../../qa/benihime/cycle73/A-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/A-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 25,
+          "raw_target": "../../qa/benihime/cycle73/0634-camera.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0634-camera.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 31,
+          "raw_target": "../../qa/benihime/cycle73/B-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/B-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 31,
+          "raw_target": "../../qa/benihime/cycle73/B-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/B-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/0624-oclusao.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/0624-oclusao.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-0.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-0.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 33,
+          "raw_target": "../../qa/benihime/cycle73/C-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/C-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 35,
+          "raw_target": "../../qa/benihime/cycle73/D-sheet-1.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/D-sheet-1.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        },
+        {
+          "source_file": "Docs/poderes/historico/benihime/73-analise-video-usuario-entrada-benihime-2026-10-20.md",
+          "line": 35,
+          "raw_target": "../../qa/benihime/cycle73/D-sheet-2.jpg",
+          "resolved_repo_path": "Docs/poderes/qa/benihime/cycle73/D-sheet-2.jpg",
+          "anchor": "",
+          "kind": "LOCAL_HISTORICAL_MISSING",
+          "status": "HISTORICAL_FAIL",
+          "detail": "Pre-existing historical unversioned media (Benihime Oct 2026)"
+        }
+      ]
+    }
+  ]
+}

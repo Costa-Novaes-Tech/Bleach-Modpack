@@ -1,0 +1,69 @@
+[
+  {
+    "batch": "batch1_bleach_mod_dev",
+    "files_checked": [
+      ".agents/skills/bleach-mod-dev/SKILL.md"
+    ],
+    "replacements_count": 5,
+    "exit_code": 0,
+    "overall_verdict": "PASS",
+    "valid_local_links_count": 5,
+    "valid_links_to_moved_destinations_count": 5,
+    "total_new_failures_count": 0
+  },
+  {
+    "batch": "batch2_bleach_model_pipeline",
+    "files_checked": [
+      ".agents/skills/bleach-model-pipeline/SKILL.md"
+    ],
+    "replacements_count": 5,
+    "exit_code": 0,
+    "overall_verdict": "PASS",
+    "valid_local_links_count": 5,
+    "valid_links_to_moved_destinations_count": 5,
+    "total_new_failures_count": 0
+  },
+  {
+    "batch": "batch3_readme_arquitetura_1_3",
+    "files_checked": [
+      "Docs/README.md",
+      "Docs/arquitetura/01-arquitetura-geral.md",
+      "Docs/arquitetura/02-capability-system.md",
+      "Docs/arquitetura/05-sistema-habilidades.md"
+    ],
+    "replacements_count": 4,
+    "exit_code": 0,
+    "overall_verdict": "PASS",
+    "valid_local_links_count": 40,
+    "valid_links_to_moved_destinations_count": 4,
+    "total_new_failures_count": 0
+  },
+  {
+    "batch": "batch4_arquitetura_4_6",
+    "files_checked": [
+      "Docs/arquitetura/06-rede-sincronizacao.md",
+      "Docs/arquitetura/07-persistencia-nbt.md",
+      "Docs/arquitetura/09-eventos-forge.md"
+    ],
+    "replacements_count": 3,
+    "exit_code": 0,
+    "overall_verdict": "PASS",
+    "valid_local_links_count": 9,
+    "valid_links_to_moved_destinations_count": 3,
+    "total_new_failures_count": 0
+  },
+  {
+    "batch": "batch5_gamedesign_jogador_planejamento",
+    "files_checked": [
+      "Docs/game-design/00-base-conhecimento-minecraft-bleach.md",
+      "Docs/jogador/manual-do-jogador.md",
+      "Docs/planejamento/plano-implementacao-mvp.md"
+    ],
+    "replacements_count": 4,
+    "exit_code": 0,
+    "overall_verdict": "PASS",
+    "valid_local_links_count": 98,
+    "valid_links_to_moved_destinations_count": 4,
+    "total_new_failures_count": 0
+  }
+]
