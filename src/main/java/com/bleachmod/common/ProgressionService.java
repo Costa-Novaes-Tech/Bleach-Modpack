@@ -20,10 +20,19 @@ public final class ProgressionService {
     }
     public static void normalize(PlayerData data) {
         data.refreshDerivedResources();
-        if (!TransformationsHelper.isUnlocked(data, "zanpakuto", data.getCharacter().getActiveForm()))
-            data.getCharacter().setActiveForm("zanpakuto","sealed");
-        if (!TransformationsHelper.isSelectable(data,"zanpakuto",data.getCharacter().getSelectedForm()))
-            data.getCharacter().setSelectedForm("zanpakuto","sealed");
+        if (com.bleachmod.Reference.RACE_SHINIGAMI.equals(data.getCharacter().getRace())) {
+            if (!TransformationsHelper.isUnlocked(data, "zanpakuto", data.getCharacter().getActiveForm()))
+                data.getCharacter().setActiveForm("zanpakuto","sealed");
+            if (!TransformationsHelper.isSelectable(data,"zanpakuto",data.getCharacter().getSelectedForm()))
+                data.getCharacter().setSelectedForm("zanpakuto","sealed");
+        } else if (com.bleachmod.Reference.RACE_QUINCY.equals(data.getCharacter().getRace())) {
+            if (com.bleachmod.Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup())) {
+                data.getCharacter().setActiveForm("", "");
+            }
+            if (com.bleachmod.Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getSelectedFormGroup())) {
+                data.getCharacter().setSelectedForm("", "");
+            }
+        }
         data.getResources().setActionCharge(0);
         data.getStatus().clearTransformationState();
     }

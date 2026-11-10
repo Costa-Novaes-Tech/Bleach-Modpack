@@ -76,7 +76,10 @@ public class PlayerData {
     public void initializeQuincy() {
         guard.reset();
         character.setRace(Reference.RACE_QUINCY);
+        character.setActiveForm("", "");
+        character.setSelectedForm("", "");
         status.setHasCreatedCharacter(true);
+        updateTransformationSkillLimits(Reference.RACE_QUINCY);
         resources.setMaxReiatsu(Reference.BASE_REIATSU);
         resources.setCurrentReiatsu(Reference.BASE_REIATSU);
         resources.setActionCharge(0);
