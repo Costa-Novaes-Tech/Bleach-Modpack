@@ -1,0 +1,112 @@
+{
+  "animation.combatant.idle_breathing": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 0.0,
+    "mean_foot_slide_mm": 0.0,
+    "contact_frames_r": 121,
+    "contact_frames_l": 121,
+    "hand_socket_drift_mm": 0.0,
+    "max_knee_flexion_deg": 0.0,
+    "max_chest_angular_vel_degs": 2.5,
+    "max_chest_angular_accel_degs2": 15.6
+  },
+  "animation.combatant.run_start": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 103.75,
+    "mean_foot_slide_mm": 51.88,
+    "contact_frames_r": 0,
+    "contact_frames_l": 10,
+    "hand_socket_drift_mm": 518.48,
+    "max_knee_flexion_deg": 35.0,
+    "max_chest_angular_vel_degs": 74.0,
+    "max_chest_angular_accel_degs2": 1200.0
+  },
+  "animation.combatant.run_loop": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 0.0,
+    "mean_foot_slide_mm": 0.0,
+    "contact_frames_r": 0,
+    "contact_frames_l": 0,
+    "hand_socket_drift_mm": 487.68,
+    "max_knee_flexion_deg": 65.0,
+    "max_chest_angular_vel_degs": 62.8,
+    "max_chest_angular_accel_degs2": 1018.2
+  },
+  "animation.combatant.run_stop": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 332.6,
+    "mean_foot_slide_mm": 166.3,
+    "contact_frames_r": 0,
+    "contact_frames_l": 19,
+    "hand_socket_drift_mm": 292.44,
+    "max_knee_flexion_deg": 27.9,
+    "max_chest_angular_vel_degs": 247.4,
+    "max_chest_angular_accel_degs2": 5088.7
+  },
+  "animation.combatant.jump_fall_land": {
+    "foot_slide_r_mm": 22.74,
+    "foot_slide_l_mm": 22.74,
+    "mean_foot_slide_mm": 22.74,
+    "contact_frames_r": 1,
+    "contact_frames_l": 1,
+    "hand_socket_drift_mm": 0.0,
+    "max_knee_flexion_deg": 41.9,
+    "max_chest_angular_vel_degs": 186.9,
+    "max_chest_angular_accel_degs2": 3397.6
+  },
+  "animation.combatant.pose_hold_longsword": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 0.0,
+    "mean_foot_slide_mm": 0.0,
+    "contact_frames_r": 0,
+    "contact_frames_l": 0,
+    "hand_socket_drift_mm": 0.0,
+    "max_knee_flexion_deg": 0.0,
+    "max_chest_angular_vel_degs": 0.0,
+    "max_chest_angular_accel_degs2": 0.0
+  },
+  "animation.combatant.pose_hold_spear": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 0.0,
+    "mean_foot_slide_mm": 0.0,
+    "contact_frames_r": 50,
+    "contact_frames_l": 50,
+    "hand_socket_drift_mm": 0.0,
+    "max_knee_flexion_deg": 0.0,
+    "max_chest_angular_vel_degs": 0.0,
+    "max_chest_angular_accel_degs2": 0.0
+  },
+  "animation.combatant.pose_hold_kanabo": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 0.0,
+    "mean_foot_slide_mm": 0.0,
+    "contact_frames_r": 50,
+    "contact_frames_l": 50,
+    "hand_socket_drift_mm": 0.0,
+    "max_knee_flexion_deg": 0.0,
+    "max_chest_angular_vel_degs": 0.0,
+    "max_chest_angular_accel_degs2": 0.0
+  },
+  "animation.combatant.pose_hold_offhand_item": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 0.0,
+    "mean_foot_slide_mm": 0.0,
+    "contact_frames_r": 0,
+    "contact_frames_l": 0,
+    "hand_socket_drift_mm": 0.0,
+    "max_knee_flexion_deg": 0.0,
+    "max_chest_angular_vel_degs": 0.0,
+    "max_chest_angular_accel_degs2": 0.0
+  },
+  "animation.combatant.weapon_swap": {
+    "foot_slide_r_mm": 0.0,
+    "foot_slide_l_mm": 0.0,
+    "mean_foot_slide_mm": 0.0,
+    "contact_frames_r": 0,
+    "contact_frames_l": 0,
+    "hand_socket_drift_mm": 320.63,
+    "max_knee_flexion_deg": 0.0,
+    "max_chest_angular_vel_degs": 164.7,
+    "max_chest_angular_accel_degs2": 1905.8
+  }
+}

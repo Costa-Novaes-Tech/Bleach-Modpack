@@ -1,0 +1,696 @@
+{
+  "mcp_version": "5.2.2",
+  "model": "ag_d_humanoid_locomotion_master",
+  "checks": {
+    "load_project": {
+      "name": "ag_d_humanoid_locomotion_master",
+      "format": "geckolib_model",
+      "format_name": "GeckoLib Animated Model",
+      "texture_width": 64,
+      "texture_height": 128,
+      "cubes": 29,
+      "groups": 23,
+      "textures": 1,
+      "animations": 10,
+      "mode": "edit"
+    },
+    "loaded_animations": [
+      "animation.combatant.idle_breathing",
+      "animation.combatant.run_start",
+      "animation.combatant.run_loop",
+      "animation.combatant.run_stop",
+      "animation.combatant.jump_fall_land",
+      "animation.combatant.pose_hold_longsword",
+      "animation.combatant.pose_hold_spear",
+      "animation.combatant.pose_hold_kanabo",
+      "animation.combatant.pose_hold_offhand_item",
+      "animation.combatant.weapon_swap"
+    ],
+    "check_model": {
+      "cubes": 29,
+      "groups": 23,
+      "textures": 1,
+      "texture_size": [
+        64,
+        128
+      ],
+      "animation_format": true,
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "issue_count": 0,
+      "by_type": {},
+      "issues": []
+    },
+    "check_rig": {
+      "rig": {
+        "kind": "humanoid",
+        "root": "root",
+        "hips": "hips",
+        "spine": [
+          "spine"
+        ],
+        "chest": "chest",
+        "neck": [
+          "neck"
+        ],
+        "head": "head",
+        "jaw": null,
+        "tail": [],
+        "arms": {
+          "left": {
+            "bones": [
+              "shoulder_left",
+              "arm_upper_left",
+              "arm_lower_left",
+              "hand_left"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "arm_upper_left",
+            "lower": "arm_lower_left",
+            "extremity": "hand_left",
+            "side": "left"
+          },
+          "right": {
+            "bones": [
+              "shoulder_right",
+              "arm_upper_right",
+              "arm_lower_right",
+              "hand_right",
+              "socket_weapon_right"
+            ],
+            "segments": 4,
+            "bendable": true,
+            "upper": "arm_upper_right",
+            "lower": "arm_lower_right",
+            "extremity": "hand_right",
+            "side": "right"
+          }
+        },
+        "legs": {
+          "left": {
+            "bones": [
+              "leg_upper_left",
+              "leg_lower_left",
+              "foot_left"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "leg_upper_left",
+            "lower": "leg_lower_left",
+            "extremity": "foot_left",
+            "side": "left"
+          },
+          "right": {
+            "bones": [
+              "leg_upper_right",
+              "leg_lower_right",
+              "foot_right"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "leg_upper_right",
+            "lower": "leg_lower_right",
+            "extremity": "foot_right",
+            "side": "right"
+          }
+        }
+      },
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "bone_count": 23,
+      "issue_count": 0,
+      "by_type": {},
+      "issues": [],
+      "ready_to_animate": true,
+      "verdict": "Rig looks good.",
+      "right_axis": "+x"
+    },
+    "audit_complexity": {
+      "verdict": "too_primitive",
+      "ready_for_texturing": false,
+      "target": "character",
+      "budget": {
+        "target": "character",
+        "minimum": 80,
+        "acceptable_from": 100,
+        "high_detail_from": 180,
+        "label": "standard mob / NPC"
+      },
+      "cubes": 29,
+      "groups": 23,
+      "rig_kind": "humanoid",
+      "metrics": {
+        "micro_cubes": 1,
+        "micro_pct": 3,
+        "small_cubes": 5,
+        "overlapping_cubes": 25,
+        "overlapping_pct": 86,
+        "overlapping_pairs": 46,
+        "rotated_elements": 1,
+        "inflated_cubes": 0,
+        "bone_depth": 9,
+        "cubes_per_bone": 1.261,
+        "largest_cube_share_pct": 24,
+        "total_cube_volume": 2128.828,
+        "pairwise_analysis": true
+      },
+      "monoliths": [],
+      "issue_count": 3,
+      "issues": [
+        {
+          "issue": "below_cube_budget",
+          "cubes": 29,
+          "minimum": 80,
+          "hint": "29 cubes for a standard mob / NPC is a rough blockout, not a model. Budget: acceptable from 100, high detail from 180. Add secondary volumes, fringes and micro-detail before texturing."
+        },
+        {
+          "issue": "low_micro_detail",
+          "micro_cubes": 1,
+          "micro_pct": 3,
+          "hint": "Fewer than 15% of cubes are small (<=2 units). Silhouette-breaking detail \u2014 studs, buckles, teeth, trim, rivets \u2014 is what stops a model reading as boxes. voxelize_matrix and generate_array produce it quickly."
+        },
+        {
+          "issue": "undetailed_slab",
+          "count": 1,
+          "cubes": [
+            {
+              "cube": "head_box",
+              "face": "up",
+              "bare_face_area": 64,
+              "size": [
+                8,
+                8,
+                8
+              ]
+            }
+          ],
+          "hint": "These cubes have a large face with nothing on or near it \u2014 a bare flat wall (the named face is the worst one). Break it with an overlay, a bevel cube at 45 degrees, or a generate_array row."
+        }
+      ],
+      "recommendations": [
+        "Add at least 51 more cubes of real detail before texturing.",
+        "voxelize_matrix for emblems, blades and plate patterns; generate_array for rivets, teeth, scales.",
+        "Break bare slabs with overlapping trim, 45-degree bevel cubes, or a fringe row."
+      ],
+      "note": "Density is necessary, not sufficient: a high cube count with no layering still looks flat. Pair this with compare_reference (silhouette) and check_model (z-fighting, untextured faces)."
+    },
+    "analyze_animation.combatant.idle_breathing": {
+      "animation": "animation.combatant.idle_breathing",
+      "length": 2.4,
+      "loop": "loop",
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "samples": 17,
+      "bones_with_keyframes": 11,
+      "total_keyframes": 51,
+      "per_bone": [
+        {
+          "bone": "hips",
+          "keyframes": 10,
+          "channels": [
+            "rotation",
+            "position"
+          ]
+        },
+        {
+          "bone": "chest",
+          "keyframes": 10,
+          "channels": [
+            "rotation",
+            "position"
+          ]
+        },
+        {
+          "bone": "head",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "shoulder_right",
+          "keyframes": 3,
+          "channels": [
+            "position"
+          ]
+        },
+        {
+          "bone": "shoulder_left",
+          "keyframes": 3,
+          "channels": [
+            "position"
+          ]
+        },
+        {
+          "bone": "arm_upper_right",
+          "keyframes": 3,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "arm_upper_left",
+          "keyframes": 3,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_upper_right",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_upper_left",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "foot_right",
+          "keyframes": 2,
+          "channels": [
+            "position"
+          ]
+        },
+        {
+          "bone": "foot_left",
+          "keyframes": 2,
+          "channels": [
+            "position"
+          ]
+        }
+      ],
+      "motion": {
+        "head": {
+          "travel": 0.33,
+          "max_forward": 0.13,
+          "at_forward_time": 0.6,
+          "max_backward": 0,
+          "at_backward_time": 0,
+          "rise": 0.3,
+          "drop": 0,
+          "loop_gap": 0
+        },
+        "hips": {
+          "travel": 0.36,
+          "max_forward": 0,
+          "at_forward_time": 0,
+          "max_backward": 0,
+          "at_backward_time": 0,
+          "rise": 0.08,
+          "drop": 0,
+          "loop_gap": 0
+        },
+        "hand_right": {
+          "travel": 2.26,
+          "max_forward": 1.51,
+          "at_forward_time": 0.6,
+          "max_backward": 0,
+          "at_backward_time": 1.8,
+          "rise": 0.81,
+          "drop": 0,
+          "loop_gap": 0
+        },
+        "hand_left": {
+          "travel": 1.99,
+          "max_forward": 1.32,
+          "at_forward_time": 1.8,
+          "max_backward": 0,
+          "at_backward_time": 0.45,
+          "rise": 0.71,
+          "drop": 0,
+          "loop_gap": 0
+        },
+        "foot_right": {
+          "travel": 0.82,
+          "max_forward": 0.02,
+          "at_forward_time": 1.35,
+          "max_backward": 0.23,
+          "at_backward_time": 0.6,
+          "rise": 0.12,
+          "drop": 0,
+          "loop_gap": 0
+        },
+        "foot_left": {
+          "travel": 0.82,
+          "max_forward": 0.02,
+          "at_forward_time": 0.15,
+          "max_backward": 0.23,
+          "at_backward_time": 1.8,
+          "rise": 0.12,
+          "drop": 0,
+          "loop_gap": 0
+        }
+      },
+      "motion_legend": "Distances are in model units along the model's own axes. \"forward\" = -z (the way it faces).",
+      "direction_check": null,
+      "issue_count": 3,
+      "by_type": {
+        "too_few_keyframes": 2,
+        "stiff_limbs": 1
+      },
+      "issues": [
+        {
+          "issue": "too_few_keyframes",
+          "bone": "foot_right",
+          "keyframes": 2,
+          "hint": "A cycle needs at least 4-8 keyframes per moving bone; 2 gives a linear back-and-forth."
+        },
+        {
+          "issue": "too_few_keyframes",
+          "bone": "foot_left",
+          "keyframes": 2,
+          "hint": "A cycle needs at least 4-8 keyframes per moving bone; 2 gives a linear back-and-forth."
+        },
+        {
+          "issue": "stiff_limbs",
+          "details": [
+            "right_arm: \"arm_lower_right\" (the elbow) has no keyframes while the upper segment swings \u2014 that is the cardboard look.",
+            "left_arm: \"arm_lower_left\" (the elbow) has no keyframes while the upper segment swings \u2014 that is the cardboard look.",
+            "right_leg: \"leg_lower_right\" (the knee) has no keyframes while the upper segment swings \u2014 that is the cardboard look.",
+            "left_leg: \"leg_lower_left\" (the knee) has no keyframes while the upper segment swings \u2014 that is the cardboard look."
+          ],
+          "hint": "Animate the lower segments too: elbows bend forward, knees bend backward."
+        }
+      ],
+      "verdict": "Fix the issues above, then re-run analyze_animation \u2014 do not show this to the user yet."
+    },
+    "analyze_animation.combatant.run_loop": {
+      "animation": "animation.combatant.run_loop",
+      "length": 0.8,
+      "loop": "loop",
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "samples": 17,
+      "bones_with_keyframes": 11,
+      "total_keyframes": 60,
+      "per_bone": [
+        {
+          "bone": "hips",
+          "keyframes": 10,
+          "channels": [
+            "rotation",
+            "position"
+          ]
+        },
+        {
+          "bone": "chest",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "head",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_upper_right",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_lower_right",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_upper_left",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_lower_left",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "arm_upper_right",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "arm_lower_right",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "arm_upper_left",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "arm_lower_left",
+          "keyframes": 5,
+          "channels": [
+            "rotation"
+          ]
+        }
+      ],
+      "motion": {
+        "head": {
+          "travel": 4.42,
+          "max_forward": 0,
+          "at_forward_time": 0.2,
+          "max_backward": 4.2,
+          "at_backward_time": 0,
+          "rise": 0.14,
+          "drop": -1.37,
+          "loop_gap": 0
+        },
+        "hips": {
+          "travel": 0.8,
+          "max_forward": 0,
+          "at_forward_time": 0,
+          "max_backward": 0,
+          "at_backward_time": 0,
+          "rise": 0.8,
+          "drop": -0.5,
+          "loop_gap": 0
+        },
+        "hand_right": {
+          "travel": 10.41,
+          "max_forward": 2.06,
+          "at_forward_time": 0.45,
+          "max_backward": 10.08,
+          "at_backward_time": 0,
+          "rise": 2.94,
+          "drop": 0,
+          "loop_gap": 0
+        },
+        "hand_left": {
+          "travel": 8.57,
+          "max_forward": 1.93,
+          "at_forward_time": 0.05,
+          "max_backward": 8.32,
+          "at_backward_time": 0.4,
+          "rise": 2.88,
+          "drop": 0,
+          "loop_gap": 0
+        },
+        "foot_right": {
+          "travel": 13.54,
+          "max_forward": 9.83,
+          "at_forward_time": 0.65,
+          "max_backward": 3.96,
+          "at_backward_time": 0.2,
+          "rise": 9.33,
+          "drop": 0,
+          "loop_gap": 0
+        },
+        "foot_left": {
+          "travel": 13.54,
+          "max_forward": 9.83,
+          "at_forward_time": 0.25,
+          "max_backward": 3.96,
+          "at_backward_time": 0.6,
+          "rise": 9.33,
+          "drop": 0,
+          "loop_gap": 0
+        }
+      },
+      "motion_legend": "Distances are in model units along the model's own axes. \"forward\" = -z (the way it faces).",
+      "direction_check": null,
+      "issue_count": 0,
+      "by_type": {},
+      "issues": [],
+      "verdict": "The motion measures clean. Now preview_animation and request_review so a human confirms it."
+    },
+    "analyze_animation.combatant.jump_fall_land": {
+      "animation": "animation.combatant.jump_fall_land",
+      "length": 1.2,
+      "loop": "once",
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "samples": 17,
+      "bones_with_keyframes": 8,
+      "total_keyframes": 62,
+      "per_bone": [
+        {
+          "bone": "hips",
+          "keyframes": 16,
+          "channels": [
+            "rotation",
+            "position"
+          ]
+        },
+        {
+          "bone": "chest",
+          "keyframes": 6,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_upper_right",
+          "keyframes": 7,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_lower_right",
+          "keyframes": 7,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_upper_left",
+          "keyframes": 7,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "leg_lower_left",
+          "keyframes": 7,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "arm_upper_right",
+          "keyframes": 6,
+          "channels": [
+            "rotation"
+          ]
+        },
+        {
+          "bone": "arm_upper_left",
+          "keyframes": 6,
+          "channels": [
+            "rotation"
+          ]
+        }
+      ],
+      "motion": {
+        "head": {
+          "travel": 7.8,
+          "max_forward": 1.77,
+          "at_forward_time": 0.375,
+          "max_backward": 4.79,
+          "at_backward_time": 0.825,
+          "rise": 7.79,
+          "drop": -3.64,
+          "loop_gap": 0
+        },
+        "hips": {
+          "travel": 7.8,
+          "max_forward": 0,
+          "at_forward_time": 0,
+          "max_backward": 0,
+          "at_backward_time": 0,
+          "rise": 7.8,
+          "drop": -2.6,
+          "loop_gap": 0
+        },
+        "hand_right": {
+          "travel": 16.59,
+          "max_forward": 10.77,
+          "at_forward_time": 0.375,
+          "max_backward": 4.42,
+          "at_backward_time": 0.15,
+          "rise": 13.76,
+          "drop": -2.96,
+          "loop_gap": 0
+        },
+        "hand_left": {
+          "travel": 15.03,
+          "max_forward": 9.69,
+          "at_forward_time": 0.375,
+          "max_backward": 4.21,
+          "at_backward_time": 0.15,
+          "rise": 12.57,
+          "drop": -3.01,
+          "loop_gap": 0
+        },
+        "foot_right": {
+          "travel": 11.68,
+          "max_forward": 9.6,
+          "at_forward_time": 0.825,
+          "max_backward": 1.18,
+          "at_backward_time": 0.375,
+          "rise": 8.54,
+          "drop": -0.25,
+          "loop_gap": 0
+        },
+        "foot_left": {
+          "travel": 11.68,
+          "max_forward": 9.6,
+          "at_forward_time": 0.825,
+          "max_backward": 1.18,
+          "at_backward_time": 0.375,
+          "rise": 8.54,
+          "drop": -0.25,
+          "loop_gap": 0
+        }
+      },
+      "motion_legend": "Distances are in model units along the model's own axes. \"forward\" = -z (the way it faces).",
+      "direction_check": null,
+      "issue_count": 2,
+      "by_type": {
+        "all_linear": 1,
+        "stiff_limbs": 1
+      },
+      "issues": [
+        {
+          "issue": "all_linear",
+          "hint": "Every keyframe is linear, which is what makes motion look mechanical. Use catmullrom for swings and settles; keep linear only for snappy impacts."
+        },
+        {
+          "issue": "stiff_limbs",
+          "details": [
+            "right_arm: \"arm_lower_right\" (the elbow) has no keyframes while the upper segment swings \u2014 that is the cardboard look.",
+            "left_arm: \"arm_lower_left\" (the elbow) has no keyframes while the upper segment swings \u2014 that is the cardboard look."
+          ],
+          "hint": "Animate the lower segments too: elbows bend forward, knees bend backward."
+        }
+      ],
+      "verdict": "Fix the issues above, then re-run analyze_animation \u2014 do not show this to the user yet."
+    }
+  },
+  "exported_geo": {
+    "path": "C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f1_blockbench_locomocao_poses/ag_d_humanoid_locomotion_master.geo.json",
+    "size": 101802,
+    "sha256": "d83631b5e08d3c2aa83aba60ba0ac2d0519a6d6034a4e7833d088f373b69a8cc"
+  },
+  "roundtrip_verified": true
+}
