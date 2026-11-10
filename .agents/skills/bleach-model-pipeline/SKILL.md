@@ -40,6 +40,18 @@ Referências primárias consultadas para estas regras: [GeckoLib 4 Animation Con
 
 ## 1. Ciclo de Vida do Asset
 
+### Regra de pranchas para Blockbench — decisão do usuário em 05/11/2026
+
+- Entregar **um arquivo por ângulo e por frame**, sem grades com várias vistas. Se uma geração mudar a empunhadura ao representar um perfil, rejeitar a versão e gerar a vista a partir do modelo nativo; não alterar o rig para coincidir com uma perspectiva incorreta. Manter imagens rejeitadas identificadas no manifesto, sem usá-las como contrato.
+- Para props muito maiores que o ator, manter um projeto de pose separado: o enquadramento automático do conjunto pode tornar mãos/arma ilegíveis. Capturas de sustentação não provam preparação/retorno; analisar movimento, corrigir postura estática e curvas mecânicas, e conferir o resultado no cliente.
+- Em perfis Blockbench isolados, confirmar porta e opção de scripts a cada retomada: a instalação do plugin não garante que 8788/`execute_script=false` continuem selecionados. Operar somente na instância própria, preservando 8787/Antigravity. Fontes e resultados deste ensaio: [Ryūjin v9](../../../Docs/poderes/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md).
+
+- Trate storyboard para modelagem como **folha de referência**, com frente, costas, perfis e 3/4 em escala/orientação coerentes; inclua vista superior quando a profundidade de jogador, prop e VFX importar.
+- Para cada pose, produza pares equivalentes: versão **limpa/lisa**, com volumes essenciais, e versão **em blocos** para converter em cubos/planos no Blockbench. Compare silhueta, pivôs, mão/arma e proporção nas mesmas vistas antes de modelar.
+- Remova cenário, adornos imaginados, partículas e iluminação que escondam geometria. Desenhe VFX, câmera e emissão em folhas separadas. Rotule eixos, frente/costas, escala conhecida, ossos/pivôs e versão; não apresente medidas estimadas por IA como fatos verificados.
+- Na Ryūjin, seguir [o plano P0–P7 e os gates de validação](../../../Docs/poderes/plano-poses-storyboards-modelagem-2026-11-05.md). A mesma disciplina se aplica às próximas pranchas Quincy. O editor e o cliente Forge continuam sendo a prova de animação e encaixe.
+- Aprendizado das pranchas Quincy em 05/11: conferir etiquetas de eixo entre folhas, escala entre variantes e se a linha “em blocos” realmente usa cuboides. Uma geração trouxe rótulos X contraditórios e segmentos afilados; a revisão de montagem v2 explicitou barras retangulares sobrepostas. Registrar a fonte escolhida e corrigir no editor antes de exportar, sem tratar texto da imagem como contrato do rig existente.
+
 ```
   [1. Concepção & Referência]
              │ (Análise visual de proporção, silhueta e pivôs)

@@ -1,3 +1,21 @@
+# Frente A vigente — Quincy/Vollständig, 06/11/2026
+
+Autorização explícita do usuário: este checkout é a frente visual Quincy do Antigravity.
+Workspace: C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-quincy-refino-v11
+Branch: codex/quincy-vollstandig-refino-v11, derivada de Feature-Poderes-bankais/9eb6a05.
+Codex mantém toda a Ryūjin no checkout principal. B mantém P0/Rukia. Preserve o trabalho das outras conversas.
+
+Leia Docs/poderes/prompt-antigravity-v11-quincy-vollstandig-refino-2026-11-06.md e Docs/poderes/divisao-frentes-v11-2026-11-06.md.
+Use a skill bleach-model-pipeline copiada no handoff e as skills de dev/design pertinentes.
+O manifesto Docs/poderes/handoff-antigravity-quincy-v11-manifest-2026-11-06.json identifica mudanças de contexto deliberadas. Não apagá-las para limpar o status nem afirmar que são novos modelos implementados.
+Não alterar Ryūjin, P0/Rukia ou configurações compartilhadas; arquivos visuais Quincy permitidos estão no prompt.
+Sem merge/push automático. Não usar main. Não controlar a instância Blockbench Codex/8788; sua instância própria, quando verificada, é 8787.
+O wrapper/MCP de runtime antigo pode fixar outro checkout/branch: não redirecioná-lo nem contornar seu guard. Inspecione o host e use apenas execução autorizada neste checkout.
+
+## Instruções históricas preservadas abaixo
+
+Os caminhos, branch exclusiva e primeiro exercício de Hydra abaixo são registros de outubro, superados para esta frente pela autorização explícita acima. As regras de preservação, evidência real e segurança continuam aplicáveis.
+
 # Frente Antigravity — design Bleach
 
 Workspace autorizado: C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-design

@@ -23,6 +23,7 @@ import org.joml.Matrix4f;
  */
 public class QuincyArrowRenderer extends ArrowRenderer<QuincyArrowEntity> {
     public static final ResourceLocation TEXTURE = Reference.id("textures/entity/projectiles/quincy_arrow.png");
+    public static volatile boolean reducedVfx = false;
 
     public QuincyArrowRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -44,9 +45,28 @@ public class QuincyArrowRenderer extends ArrowRenderer<QuincyArrowEntity> {
         poseStack.mulPose(Axis.YP.rotationDegrees(yRot - 90.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(xRot));
 
-        // Spiritual arrow is fully emissive (FULL_BRIGHT) day and night
-        int fullBright = LightTexture.FULL_BRIGHT;
+        // Visual origin continuity at release: blend from the bowstring nock position
+        // into the authoritative flight trajectory over the first 2 ticks (~0.1s).
+        // Authoritative server physics/trajectory are completely untouched.
+        if (entity.tickCount < 3) {
+            float blend = (entity.tickCount + partialTick) / 3.0F;
+            if (blend < 1.0F) {
+                float factor = 1.0F - blend;
+                // Offset between right-hand bow nock and authoritative eye spawn point:
+                // Local X is forward (+0.15m), Local Y is vertical (-0.24m down to chest), Local Z is lateral (+0.22m to bow nock)
+                poseStack.translate(0.15F * factor, -0.24F * factor, 0.22F * factor);
+            }
+        }
+
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(getTextureLocation(entity)));
+        renderBeamGeometry(poseStack, consumer, reducedVfx);
+
+        poseStack.popPose();
+        // Do NOT call super.render() to prevent rendering the vanilla wooden/feathered arrow
+    }
+
+    public static void renderBeamGeometry(PoseStack poseStack, VertexConsumer consumer, boolean reduced) {
+        int fullBright = LightTexture.FULL_BRIGHT;
 
         // Multi-planar crossed quads (4 planes at 0, 45, 90, 135 deg) for 3D visibility from all camera angles
         for (int p = 0; p < 4; p++) {
@@ -56,10 +76,12 @@ public class QuincyArrowRenderer extends ArrowRenderer<QuincyArrowEntity> {
             Matrix4f curPose = cur.pose();
             Matrix3f curNormal = cur.normal();
 
-            // 1. Outer luminous cyan halo (wider translucent aura)
-            renderQuad(consumer, curPose, curNormal,
-                    -0.45F, 0.45F, -0.075F, 0.075F, 0.0F,
-                    100, 220, 255, 190, fullBright);
+            // 1. Outer luminous cyan halo (wider translucent aura - skipped in reduced VFX pass)
+            if (!reduced) {
+                renderQuad(consumer, curPose, curNormal,
+                        -0.45F, 0.45F, -0.075F, 0.075F, 0.0F,
+                        100, 220, 255, 190, fullBright);
+            }
 
             // 2. Inner brilliant white core (dense Reishi beam)
             renderQuad(consumer, curPose, curNormal,
@@ -73,12 +95,9 @@ public class QuincyArrowRenderer extends ArrowRenderer<QuincyArrowEntity> {
 
             poseStack.popPose();
         }
-
-        poseStack.popPose();
-        // Do NOT call super.render() to prevent rendering the vanilla wooden/feathered arrow
     }
 
-    private static void renderQuad(VertexConsumer consumer, Matrix4f pose, Matrix3f normal,
+    public static void renderQuad(VertexConsumer consumer, Matrix4f pose, Matrix3f normal,
                                   float minX, float maxX, float minY, float maxY, float z,
                                   int r, int g, int b, int a, int light) {
         // Front face

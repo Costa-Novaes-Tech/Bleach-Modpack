@@ -1,0 +1,226 @@
+{
+  "arsenal-left-front-f10.png": {
+    "bytes": 299013,
+    "sha256": "04b457785d2ef06c73ee8f7c8bc3358d5fc9ea82bdc4dbb1ac889ceaffdeba86"
+  },
+  "arsenal-left-front-f20.png": {
+    "bytes": 299186,
+    "sha256": "e5a735df84c20e370fe8620e87f9487bd14c59a01803516853097ba0b8777888"
+  },
+  "arsenal-left-front.png": {
+    "bytes": 298900,
+    "sha256": "782167a67195a666070b6f377ef6816f15a13b5570dcb5a6f5c99ca5ed57d6fb"
+  },
+  "arsenal-right-front-f10.png": {
+    "bytes": 298703,
+    "sha256": "7d5d5ed1ff7bf1448e78ce5dc855cdb7e90a351cd4d32fd1a367f13d9b83f316"
+  },
+  "arsenal-right-front-f20.png": {
+    "bytes": 298800,
+    "sha256": "1c3afa89f72b31ab505b5505c03c8903b638df2abf60d2ea7af51d140eb0a4a7"
+  },
+  "arsenal-right-front.png": {
+    "bytes": 299038,
+    "sha256": "cdbe4e70a6ec12820633c422900d7f111c74849f1b4f534b565c6402d4a50f62"
+  },
+  "arsenal_left.gif": {
+    "bytes": 160310,
+    "sha256": "f89039d0aed17c56eee0e892e7ab96f453712f39f8a4fb55c0eb543f22bbdb8a"
+  },
+  "arsenal_right.gif": {
+    "bytes": 159886,
+    "sha256": "5af8d892955c908459aeabfe52d6db482aecaa16da527224eadd200327ca59af"
+  },
+  "crop-emergence-t00.png": {
+    "bytes": 4918,
+    "sha256": "4836694bf57894f4e649a598e35a16a733dd7976c0a7f6fe04ee6b6e797c3851"
+  },
+  "crop-emergence-t08.png": {
+    "bytes": 4918,
+    "sha256": "4836694bf57894f4e649a598e35a16a733dd7976c0a7f6fe04ee6b6e797c3851"
+  },
+  "crop-emergence-t16.png": {
+    "bytes": 22116,
+    "sha256": "89b45f3aae29ca8aaadeb688d95e2bbc0c4037e2dc170b59ab4a602e60738f5b"
+  },
+  "crop-emergence-t24.png": {
+    "bytes": 31370,
+    "sha256": "95c1823fec7475fd22df30792f73715b2b3a7f30c67271766154d504cb38d759"
+  },
+  "crop-emergence-t32.png": {
+    "bytes": 26629,
+    "sha256": "cd048f3bfc8549515ed19e5dae746cf3cbafc770d9b120b8923628b680b63f92"
+  },
+  "crop-emergence-t40.png": {
+    "bytes": 24884,
+    "sha256": "9ccfab3d9bd9fcb53c2405620678118797755f774ef3c7cb238a5491d2f40d97"
+  },
+  "emergence-arc-t00.png": {
+    "bytes": 86539,
+    "sha256": "9c64fc1c0ca41f9c117505868ae66be9e3a58997bc86ade0e7f75384a9e39b4a"
+  },
+  "emergence-arc-t08.png": {
+    "bytes": 86539,
+    "sha256": "9c64fc1c0ca41f9c117505868ae66be9e3a58997bc86ade0e7f75384a9e39b4a"
+  },
+  "emergence-arc-t16.png": {
+    "bytes": 164322,
+    "sha256": "fad2c27198e69e58e64b5a06b51f0170f13ed364375a17a7a38d1e2a7278d638"
+  },
+  "emergence-arc-t24.png": {
+    "bytes": 188927,
+    "sha256": "73607023e96162456bd5e6c9d6bf8f2e6f0c66893e6b2a14a8f63ed08d971a33"
+  },
+  "emergence-arc-t32.png": {
+    "bytes": 187486,
+    "sha256": "53fa7690cf65fe405ba94f8a958a4cddd1ac7383d43dbf3bfd5d8172ec8ef955"
+  },
+  "emergence-arc-t40.png": {
+    "bytes": 187272,
+    "sha256": "9f86a0382008a76c4956f66f097ee144434d6a16f0ca47183b39ef1bab094fc1"
+  },
+  "emergence-arc.png": {
+    "bytes": 187272,
+    "sha256": "9f86a0382008a76c4956f66f097ee144434d6a16f0ca47183b39ef1bab094fc1"
+  },
+  "emergence-back-f10.png": {
+    "bytes": 187801,
+    "sha256": "fae37060b96a3b4ae98ba5ee4531fa2b0b2f4dc35880ded6f0498cd56a264f77"
+  },
+  "emergence-back-f20.png": {
+    "bytes": 188504,
+    "sha256": "1eb45b81d303b080ab505bd8c7038d5dbe671716fb469c1cfee285c340f039bc"
+  },
+  "emergence-back.png": {
+    "bytes": 185309,
+    "sha256": "8cd183d502926efbc97f2052d45fbbd439a5be7fad6177aa2af1b95ea20e651f"
+  },
+  "emergence.gif": {
+    "bytes": 252822,
+    "sha256": "b985605fdd83f354a8ca3616e9abd738aa090272b9b8123eb78e139919a130c4"
+  },
+  "emergence_transition.gif": {
+    "bytes": 278096,
+    "sha256": "d6a9f020a61fde7785701831934a1980079971db68ae62830e384275138fb297"
+  },
+  "idle-back-f10.png": {
+    "bytes": 188006,
+    "sha256": "2d4930e09393109b966c8f38d95aa8d21bce5669322131ed11dffb90d577ef9d"
+  },
+  "idle-back-f20.png": {
+    "bytes": 189143,
+    "sha256": "94555cf24a1c5cf652e3e654448c2729578235d050e9d1356278120e6650e856"
+  },
+  "idle-back.png": {
+    "bytes": 191357,
+    "sha256": "a4667c3e5668f156496ac7d3e06459f5002de67d260bb347282bd686d0b46cb2"
+  },
+  "idle-front-t10.png": {
+    "bytes": 187314,
+    "sha256": "2b66476ec8cf8cf35a86e7ea587f9779b7f39552f5e4d467fb9106b3007b26f6"
+  },
+  "idle-front.png": {
+    "bytes": 187155,
+    "sha256": "8116092f69a6cf43109d5353774795b9b9550be5ec3eef99f45c166c83e7fa27"
+  },
+  "idle-profile-f10.png": {
+    "bytes": 172686,
+    "sha256": "90394c94888bcddbae6f7788aee313a4f97d298638afe33a01349156c5801702"
+  },
+  "idle-profile-f20.png": {
+    "bytes": 171790,
+    "sha256": "3118c3b47e145d92ab68875b01a733d80b4e95c6f6f76e66aef44aba4d92c9a2"
+  },
+  "idle-profile-t10.png": {
+    "bytes": 172089,
+    "sha256": "e841e9648321d7be7f98170e603875dd8e25832289cee3eed3e6b3af262483c5"
+  },
+  "idle-profile.png": {
+    "bytes": 171973,
+    "sha256": "ca93cb8efbc8683cd5b072983bc9e0d806f11288c957a1ff31acb676dc646204"
+  },
+  "idle_back.gif": {
+    "bytes": 148586,
+    "sha256": "82e4cd014f38c2ab5d9f226e7f607b2f11169be6449e4c14f6b573361f1b8162"
+  },
+  "idle_profile.gif": {
+    "bytes": 127573,
+    "sha256": "03f2f780a7abac3f5bd62fc65de85c63ee78be9bdd66b3846fa1f3020d3f8c26"
+  },
+  "iso-diffuse-only-t10.png": {
+    "bytes": 181960,
+    "sha256": "56f394c42f2e6dbee63320574d22d4ea4d29c78d181fcec380e562b2d1ffad1c"
+  },
+  "iso-diffuse-only.png": {
+    "bytes": 180870,
+    "sha256": "913ab657cf75be5709979644274bd4a2155002bf72e6220fdad49d31fe81c263"
+  },
+  "iso-dual-layer-t10.png": {
+    "bytes": 190084,
+    "sha256": "9c0fc310fc5f06951ff25fc72fe2ae3f1e2f34ce9de1ee4ed5ce1d41c698950c"
+  },
+  "iso-dual-layer.png": {
+    "bytes": 187941,
+    "sha256": "6d1904126186093e05c712d2ff35063b2855bcc3c1d842d81ae1ac351bb77a5c"
+  },
+  "iso-glow-only-t10.png": {
+    "bytes": 178678,
+    "sha256": "efc253f7d43311521eb9dc6ae7f04ba9a4e86a2fea150c04f5fbb8a25f6780f8"
+  },
+  "iso-glow-only.png": {
+    "bytes": 179078,
+    "sha256": "d7bcee2e824b949a7bb4eca4d4f5d8de0bedf162192ae443b0de1903b7929a41"
+  },
+  "quincy_v11_qa_contact_sheet.png": {
+    "bytes": 842476,
+    "sha256": "52c9049c38a3dd977e06149fb902e83f84d11a2786303d696c446c9c0da521c3"
+  },
+  "results.txt": {
+    "bytes": 2405,
+    "sha256": "5cde22e4c0e988971912bbc89ff792da598230970732d937e0708038f1061e79"
+  },
+  "settle-arc-t00.png": {
+    "bytes": 287890,
+    "sha256": "22d5993edff584aca2ab37915d3240db3b78b093ff02b705727d2dd5f18e6147"
+  },
+  "settle-arc-t04.png": {
+    "bytes": 287890,
+    "sha256": "22d5993edff584aca2ab37915d3240db3b78b093ff02b705727d2dd5f18e6147"
+  },
+  "settle-arc-t08.png": {
+    "bytes": 287635,
+    "sha256": "9ebb3a765159aef05cbe1aff5980fd10946d89dbbaa6745939c64fc2e8447c32"
+  },
+  "settle-arc-t12.png": {
+    "bytes": 287635,
+    "sha256": "9ebb3a765159aef05cbe1aff5980fd10946d89dbbaa6745939c64fc2e8447c32"
+  },
+  "settle-arc-t16.png": {
+    "bytes": 286856,
+    "sha256": "38e609a5d19589a48c07f26b50cbb071f7a83ceb1cc39538279a5961784c93db"
+  },
+  "settle-arc.png": {
+    "bytes": 286856,
+    "sha256": "38e609a5d19589a48c07f26b50cbb071f7a83ceb1cc39538279a5961784c93db"
+  },
+  "settle-recoil-f10.png": {
+    "bytes": 287480,
+    "sha256": "d7cb1b5de2eb2a8364af6ec27f9706902b7a70ce9a39956a65bdc4b2f9b7b62e"
+  },
+  "settle-recoil-f20.png": {
+    "bytes": 287768,
+    "sha256": "3bf85ea3d8dd8341ceb6b365fceed42266266db6538619b1627618b86e99d3c9"
+  },
+  "settle-recoil.png": {
+    "bytes": 287698,
+    "sha256": "085987d883f6e11552c5aba8b9fdc45a08c25973ad21574eec7bdf51ad3e9aed"
+  },
+  "settle_recoil.gif": {
+    "bytes": 181598,
+    "sha256": "ee80ac9d88424eec2ad83156dc6f0dda63097306caa4bc24c164262e21583da6"
+  },
+  "settle_transition.gif": {
+    "bytes": 181114,
+    "sha256": "745b16645625227a0a9d03557f174f4d1aabc21318961e77e423b32572fbbadb"
+  }
+}

@@ -24,6 +24,7 @@ public final class QuincyVollstandigVisuals {
     private static net.minecraft.client.multiplayer.ClientLevel world;
     private static CameraType previous;
     private static java.lang.reflect.Method setPosition;
+    public static volatile boolean reducedVfx = false;
     private QuincyVollstandigVisuals() { }
     public static void init(){dev.kosmx.playerAnim.minecraftApi.PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(Reference.id("quincy_entrance"),4100,Pose::new);}
     private static final class Pose implements dev.kosmx.playerAnim.api.layered.IAnimation {
@@ -84,7 +85,7 @@ public final class QuincyVollstandigVisuals {
         if(age>55&&age<155)g.drawCenteredString(mc.font,"Vollständig",w/2,h-band-20,0xCCF7FF);
     }
     @SubscribeEvent public static void render(RenderLevelStageEvent e){
-        var mc=Minecraft.getInstance();if(e.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES||world!=mc.level||mc.player==null)return;
+        var mc=Minecraft.getInstance();if(e.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES||world!=mc.level||mc.player==null||reducedVfx)return;
         var type=RenderType.lightning();var buffers=mc.renderBuffers().bufferSource();var out=buffers.getBuffer(type);var matrix=e.getPoseStack().last().pose();Vec3 camera=e.getCamera().getPosition();int count=0;
         for(var entry:VIEWS.entrySet()){
             if(++count>16)break;var entity=world.getEntity(entry.getKey());if(entity==null||!entity.isAlive()||entity.distanceToSqr(mc.player)>64*64)continue;

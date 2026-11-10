@@ -1,10 +1,12 @@
 package com.bleachmod.client.cinematic;
 
 import com.bleachmod.Reference;
+import com.bleachmod.client.model.QuincyManifestationAnimatable;
+import com.bleachmod.client.model.QuincyManifestationModel;
+import com.bleachmod.client.model.QuincyManifestationRenderer;
 import com.bleachmod.common.data.PlayerCapability;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
@@ -12,25 +14,16 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.core.animatable.GeoAnimatable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.model.GeoModel;
-import software.bernie.geckolib.renderer.GeoObjectRenderer;
-import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,24 +32,45 @@ import java.nio.file.StandardOpenOption;
 /**
  * Isolated dev testbench for Quincy Manifestation (Vollständig) 3D model, rig, and animations.
  * Loads and renders the exported GeckoLib assets (quincy_manifestation.geo.json,
- * quincy_manifestation.animation.json, quincy_manifestation.png) natively via GeckoLib 4.8.4 runtime.
+ * quincy_manifestation.animation.json, quincy_manifestation.png, quincy_manifestation_glow.png)
+ * natively via GeckoLib 4.8.4 runtime with dual-layer diffuse and emissive glowmask.
  * Does NOT alter production gameplay, netcode, or common registries.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class QuincyManifestationQa {
     public static final ResourceLocation TEXTURE = QuincyManifestationModel.TEX;
 
-    private static final String[] CASES = {
-            "emergence-back",
-            "idle-back",
-            "idle-profile",
-            "arsenal-left-front",
-            "arsenal-right-front",
-            "settle-recoil"
+    public static final class QaStageConfig {
+        public final String name;
+        public final String clip;
+        public final int maxTicks;
+        public final QuincyManifestationRenderer.RenderMode renderMode;
+        public final int cameraMode; // 0=Back (Dorsal), 1=Side (Profile), 2=ThreeQuarter
+        public final int[] captureTicks;
+
+        public QaStageConfig(String name, String clip, int maxTicks, QuincyManifestationRenderer.RenderMode renderMode, int cameraMode, int[] captureTicks) {
+            this.name = name;
+            this.clip = clip;
+            this.maxTicks = maxTicks;
+            this.renderMode = renderMode;
+            this.cameraMode = cameraMode;
+            this.captureTicks = captureTicks;
+        }
+    }
+
+    private static final QaStageConfig[] STAGES = {
+            new QaStageConfig("emergence-arc", "emergence", 40, QuincyManifestationRenderer.RenderMode.DUAL_LAYER, 0, new int[]{0, 8, 16, 24, 32, 40}),
+            new QaStageConfig("settle-arc", "settle", 16, QuincyManifestationRenderer.RenderMode.DUAL_LAYER, 2, new int[]{0, 4, 8, 12, 16}),
+            new QaStageConfig("iso-diffuse-only", "idle", 15, QuincyManifestationRenderer.RenderMode.DIFFUSE_ONLY, 0, new int[]{10}),
+            new QaStageConfig("iso-glow-only", "idle", 15, QuincyManifestationRenderer.RenderMode.GLOW_ONLY, 0, new int[]{10}),
+            new QaStageConfig("iso-dual-layer", "idle", 15, QuincyManifestationRenderer.RenderMode.DUAL_LAYER, 0, new int[]{10}),
+            new QaStageConfig("idle-front", "idle", 15, QuincyManifestationRenderer.RenderMode.DUAL_LAYER, 3, new int[]{10}),
+            new QaStageConfig("idle-profile", "idle", 15, QuincyManifestationRenderer.RenderMode.DUAL_LAYER, 1, new int[]{10})
     };
 
     private static int stage = 0;
     private static int wait = 0;
+    private static int warmup = 0;
     private static volatile int prepared = -1;
     private static Path out;
     private static volatile String failure;
@@ -64,7 +78,7 @@ public final class QuincyManifestationQa {
 
     // GeckoLib runtime animatable and renderer
     private static final QuincyManifestationAnimatable ANIMATABLE = new QuincyManifestationAnimatable();
-    private static QuincyManifestationRenderer RENDERER;
+    private static final QuincyManifestationRenderer RENDERER = new QuincyManifestationRenderer();
 
     private QuincyManifestationQa() { }
 
@@ -79,20 +93,19 @@ public final class QuincyManifestationQa {
     }
 
     public static String getClipForStage(int curStage, int curWait) {
-        switch (curStage) {
-            case 0: return "emergence";
-            case 1:
-            case 2: return "idle";
-            case 3: return "arsenal_left";
-            case 4: return "arsenal_right";
-            case 5: return curWait < 15 ? "recoil" : "settle";
-            default: return "idle";
+        if (curStage >= 0 && curStage < STAGES.length) {
+            return STAGES[curStage].clip;
         }
+        return "idle";
     }
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !enabled() || !BenihimeQaBootstrap.automatedFinished() || stage >= CASES.length) {
+        if (event.phase != TickEvent.Phase.END || !enabled() || !BenihimeQaBootstrap.automatedFinished() || stage >= STAGES.length) {
+            return;
+        }
+
+        if (stage == 0 && ++warmup < 25) {
             return;
         }
 
@@ -108,12 +121,15 @@ public final class QuincyManifestationQa {
 
         mc.options.hideGui = true;
         mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-        mc.player.setYRot(0);
+        mc.player.setYRot(180);
         mc.player.setXRot(0);
-        mc.player.yBodyRot = 0;
-        mc.player.yHeadRot = 0;
+        mc.player.yBodyRot = 180;
+        mc.player.yHeadRot = 180;
+
+        QaStageConfig cfg = STAGES[stage];
 
         if (wait == 0) {
+            failure = null;
             mc.options.broadcastOptions();
             final int test = stage;
             var server = mc.getSingleplayerServer();
@@ -137,20 +153,26 @@ public final class QuincyManifestationQa {
             });
         }
 
-        wait++;
-
-        // Intermediate continuous frame capture for animation interpolation proof
-        if (prepared == stage && (wait == 10 || wait == 20)) {
-            String frameName = CASES[stage] + "-f" + wait + ".png";
-            saveScreenshot(mc, frameName);
+        if (prepared != stage) {
+            return;
         }
 
-        if (wait < 30 || prepared != stage) {
+        // Check if current tick matches any scheduled capture ticks
+        for (int ct : cfg.captureTicks) {
+            if (wait == ct) {
+                String frameName = String.format("%s-t%02d.png", cfg.name, wait);
+                saveScreenshot(mc, frameName);
+                break;
+            }
+        }
+
+        if (wait < cfg.maxTicks) {
+            wait++;
             return;
         }
 
         var d = PlayerCapability.get(mc.player).orElseThrow(() -> new IllegalStateException("Missing client data"));
-        boolean ok = (failure == null) && d.getCharacter().getRace().equals("quincy");
+        boolean structuralOk = (failure == null) && d.getCharacter().getRace().equals("quincy");
 
         // Verify GeckoLib runtime loaded the 11 bones from quincy_manifestation.geo.json
         int bonesFound = 0;
@@ -168,13 +190,14 @@ public final class QuincyManifestationQa {
             }
         }
         if (bonesFound != 11) {
-            ok = false;
+            structuralOk = false;
             failure = "GeckoLib runtime failed to load all 11 bones: found " + bonesFound;
         }
 
-        String row = CASES[stage] + " " + (ok ? "PASS" : "FAIL") + " stage=" + stage
-                + " clip=" + getClipForStage(stage, wait) + " bones=" + bonesFound
-                + " cubes=34 satellites=4 runtime=geckolib failure=" + failure + "\n";
+        String row = cfg.name + " " + (structuralOk ? "STRUCTURAL_OK" : "STRUCTURAL_FAIL") + " stage=" + stage
+                + " clip=" + cfg.clip + " ticks=" + wait + " bones=" + bonesFound
+                + " cubes=52 satellites=4 renderMode=" + cfg.renderMode
+                + " note=artistic_silhouette_and_fluidity_pending_human_inspection failure=" + failure + "\n";
         try {
             Files.writeString(out.resolve("results.txt"), row, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
             Path evidenceDir = getProjectEvidenceDir(mc);
@@ -185,13 +208,13 @@ public final class QuincyManifestationQa {
             throw new IllegalStateException(ex);
         }
 
-        saveScreenshot(mc, CASES[stage] + ".png");
+        saveScreenshot(mc, cfg.name + ".png");
         com.mojang.logging.LogUtils.getLogger().info("QUINCY_MANIFESTATION_QA {} output={}", row.trim(), out.toAbsolutePath());
 
         stage++;
         wait = 0;
 
-        if (stage == CASES.length) {
+        if (stage == STAGES.length) {
             mc.options.hideGui = false;
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             if (Boolean.getBoolean("bleachmod.qaAutoExit")) {
@@ -203,10 +226,12 @@ public final class QuincyManifestationQa {
     private static void saveScreenshot(Minecraft mc, String fileName) {
         NativeImage img = Screenshot.takeScreenshot(mc.getMainRenderTarget());
         try {
-            img.writeToFile(out.resolve(fileName));
+            Path targetOut = out.resolve(fileName);
+            img.writeToFile(targetOut);
             Path evidenceDir = getProjectEvidenceDir(mc);
             if (evidenceDir != null) {
-                img.writeToFile(evidenceDir.resolve(fileName));
+                Files.createDirectories(evidenceDir);
+                Files.copy(targetOut, evidenceDir.resolve(fileName), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (Exception ex) {
             com.mojang.logging.LogUtils.getLogger().error("Failed saving QA screenshot {}", fileName, ex);
@@ -217,16 +242,13 @@ public final class QuincyManifestationQa {
 
     private static Path getProjectEvidenceDir(Minecraft mc) {
         try {
-            Path gameDir = mc.gameDirectory.toPath().toAbsolutePath();
-            Path c1 = gameDir.getParent().resolve("Docs/poderes/media/quincy-rig-20261030");
-            if (Files.isDirectory(c1.getParent())) {
-                Files.createDirectories(c1);
-                return c1;
-            }
-            Path c2 = gameDir.getParent().getParent().resolve("Docs/poderes/media/quincy-rig-20261030");
-            if (Files.isDirectory(c2.getParent())) {
-                Files.createDirectories(c2);
-                return c2;
+            Path gameDir = mc.gameDirectory.toPath().toAbsolutePath().normalize();
+            for (Path cur = gameDir; cur != null; cur = cur.getParent()) {
+                Path target = cur.resolve("Docs/poderes/qa/antigravity/quincy-v11");
+                if (Files.isDirectory(target.getParent())) {
+                    Files.createDirectories(target);
+                    return target;
+                }
             }
         } catch (Exception ignored) { }
         return null;
@@ -234,7 +256,7 @@ public final class QuincyManifestationQa {
 
     @SubscribeEvent
     public static void camera(ViewportEvent.ComputeCameraAngles event) {
-        if (!enabled() || stage >= CASES.length) {
+        if (!enabled() || stage >= STAGES.length) {
             return;
         }
 
@@ -244,23 +266,20 @@ public final class QuincyManifestationQa {
         var focus = p.position().add(0, 1.3, 0);
         Vec3 eye;
 
-        switch (stage) {
+        QaStageConfig cfg = STAGES[stage];
+        switch (cfg.cameraMode) {
             case 0:
-            case 1:
-                eye = focus.add(0, 0.4, 4.2); // Looking from +Z towards -Z (Back view)
+                eye = focus.add(0, 0.4, 4.6); // Looking from +Z towards -Z (Dorsal / Back view)
                 break;
-            case 2:
-                eye = focus.add(4.5, 0.2, 0.5); // Looking from +X (Side profile)
+            case 1:
+                eye = focus.add(5.0, 0.2, 0.0); // Looking from +X (Side profile)
                 break;
             case 3:
-                eye = focus.add(2.8, 0.3, -3.8); // Frontal left angle (-Z)
+                eye = focus.add(0, 0.4, -4.6); // Looking from -Z towards +Z (Front view)
                 break;
-            case 4:
-                eye = focus.add(-2.8, 0.3, -3.8); // Frontal right angle (-Z)
-                break;
-            case 5:
+            case 2:
             default:
-                eye = focus.add(3.5, 0.6, 3.2); // Three-quarter rear perspective (+X, +Z)
+                eye = focus.add(4.2, 0.8, 4.2); // Three-quarter rear perspective (+X, +Z)
                 break;
         }
 
@@ -280,115 +299,45 @@ public final class QuincyManifestationQa {
     }
 
     @SubscribeEvent
-    public static void render(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || !enabled() || stage >= CASES.length) {
+    public static void onRenderPlayer(RenderPlayerEvent.Post event) {
+        if (!enabled() || stage >= STAGES.length || event.getEntity() != Minecraft.getInstance().player) {
             return;
         }
 
-        var mc = Minecraft.getInstance();
-        var p = mc.player;
-        if (p == null || mc.level == null) return;
-
-        if (RENDERER == null) {
-            RENDERER = new QuincyManifestationRenderer();
-        }
-
         float pt = event.getPartialTick();
-        Vec3 playerPos = p.getPosition(pt);
-        Vec3 cameraPos = event.getCamera().getPosition();
-        Vec3 rel = playerPos.subtract(cameraPos);
+        var player = Minecraft.getInstance().player;
+        if (player == null) return;
 
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
-        pose.translate(rel.x, rel.y, rel.z);
 
-        // Align with player body yaw
-        float bodyYaw = Mth.lerp(pt, p.yBodyRotO, p.yBodyRot);
-        pose.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
+        // 1. LivingEntityRenderer setupRotations
+        float bodyYaw = Mth.rotLerp(pt, player.yBodyRotO, player.yBodyRot);
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
+        pose.scale(-1.0F, -1.0F, 1.0F);
+        pose.scale(0.9375F, 0.9375F, 0.9375F);
+        pose.translate(0.0F, -1.501F, 0.0F);
 
-        // Update animatable state
-        String clip = getClipForStage(stage, wait);
-        ANIMATABLE.setClip(clip);
+        // 2. Lock directly to the player's torso model part (exact Elytra / Senbon architecture):
+        // Eliminates any air gap, transfers torso orientation, and guarantees strict symmetry at X=0.00!
+        event.getRenderer().getModel().body.translateAndRotate(pose);
+
+        // 3. Cancel the LivingEntityRenderer (-1, -1, 1) inverted scale so GeckoLib
+        // renders the Bedrock model right-side up (+Y points up into the sky):
+        pose.scale(-1.0F, -1.0F, 1.0F);
+
+        // 4. Map from Minecraft body space (neck at origin) to Blockbench space (neck at Y=24 voxels / 1.5 blocks):
+        pose.translate(0.0, -1.5, 0.0);
+
+        // Update animatable state and render mode
+        QaStageConfig cfg = STAGES[stage];
+        ANIMATABLE.setClip(cfg.clip);
         ANIMATABLE.setTick(wait + pt);
 
-        MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-        RenderType rt = RenderType.entityTranslucent(QuincyManifestationModel.TEX);
-        VertexConsumer consumer = buffers.getBuffer(rt);
-
-        RENDERER.render(pose, ANIMATABLE, buffers, rt, consumer, LightTexture.FULL_BRIGHT);
-        buffers.endBatch(rt);
+        RENDERER.setRenderMode(cfg.renderMode);
+        MultiBufferSource buffers = event.getMultiBufferSource();
+        RENDERER.renderManifestation(pose, ANIMATABLE, buffers, pt, LightTexture.FULL_BRIGHT);
 
         pose.popPose();
-    }
-
-    // -----------------------------------------------------------------------------------------
-    // GeckoLib 4.8.4 Model, Animatable, and Renderer Implementations
-    // -----------------------------------------------------------------------------------------
-
-    public static final class QuincyManifestationModel extends GeoModel<QuincyManifestationAnimatable> {
-        public static final ResourceLocation GEO = Reference.id("geo/quincy_manifestation.geo.json");
-        public static final ResourceLocation TEX = Reference.id("textures/entity/quincy_manifestation.png");
-        public static final ResourceLocation ANIM = Reference.id("animations/quincy_manifestation.animation.json");
-
-        @Override
-        public ResourceLocation getModelResource(QuincyManifestationAnimatable animatable) {
-            return GEO;
-        }
-
-        @Override
-        public ResourceLocation getTextureResource(QuincyManifestationAnimatable animatable) {
-            return TEX;
-        }
-
-        @Override
-        public ResourceLocation getAnimationResource(QuincyManifestationAnimatable animatable) {
-            return ANIM;
-        }
-
-        @Override
-        public RenderType getRenderType(QuincyManifestationAnimatable animatable, ResourceLocation texture) {
-            return RenderType.entityTranslucent(texture);
-        }
-    }
-
-    public static final class QuincyManifestationAnimatable implements GeoAnimatable {
-        private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-        private String currentClip = "idle";
-        private double currentTick = 0;
-
-        public void setClip(String clip) {
-            this.currentClip = clip;
-        }
-
-        public void setTick(double tick) {
-            this.currentTick = tick;
-        }
-
-        public String getClip() {
-            return currentClip;
-        }
-
-        @Override
-        public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-            controllers.add(new AnimationController<>(this, "manifestation", 0, state -> {
-                return state.setAndContinue(RawAnimation.begin().thenLoop("animation.quincy_manifestation." + currentClip));
-            }));
-        }
-
-        @Override
-        public AnimatableInstanceCache getAnimatableInstanceCache() {
-            return cache;
-        }
-
-        @Override
-        public double getTick(Object o) {
-            return currentTick;
-        }
-    }
-
-    public static final class QuincyManifestationRenderer extends GeoObjectRenderer<QuincyManifestationAnimatable> {
-        public QuincyManifestationRenderer() {
-            super(new QuincyManifestationModel());
-        }
     }
 }

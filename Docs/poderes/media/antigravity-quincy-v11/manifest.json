@@ -1,0 +1,134 @@
+{
+  "estudo_conceitual_vollstandig_ia.jpg": {
+    "bytes": 597589,
+    "sha256": "19a01b23c334d75ef3829a9b0771441dc36ba75652eb58c5845cf526f40a61d6"
+  },
+  "estudo_conceitual_vollstandig_minecraft_ia.jpg": {
+    "bytes": 597589,
+    "sha256": "19a01b23c334d75ef3829a9b0771441dc36ba75652eb58c5845cf526f40a61d6"
+  },
+  "prompts-proveniencia.json": {
+    "bytes": 10988,
+    "sha256": "067e7093429de56ac48c5e3cf0fd820463e92212bf917ec235300f683e51c980"
+  },
+  "quincy_01_frente_blocos.png": {
+    "bytes": 33308,
+    "sha256": "6e6b8b6d9c67180a4fb8c9ce3a7330fe0ff0ee29bdfebd6149b931a490385eb0"
+  },
+  "quincy_01_frente_liso.png": {
+    "bytes": 32688,
+    "sha256": "2d698b87d5bc8b3c5efeee7000018e281b06b6b62b11989233485a35b2228bd0"
+  },
+  "quincy_02_costas_blocos.png": {
+    "bytes": 34269,
+    "sha256": "d4c8dd5dea75e8aeedd9f2c022deb3ad0b071d511d525c11ac1984fd868a44ca"
+  },
+  "quincy_02_costas_liso.png": {
+    "bytes": 33625,
+    "sha256": "0659c4f5857638d5c34193b28e595b004219b8c41e5d341f975d0efd11e4ff87"
+  },
+  "quincy_03_perfil_direito_blocos.png": {
+    "bytes": 33958,
+    "sha256": "9000e6cfb952c2f2f400655ab57dcdb025892b358527ba47b9652cfcd4507648"
+  },
+  "quincy_03_perfil_direito_liso.png": {
+    "bytes": 33420,
+    "sha256": "c654798715e6aca923e42abe3c0de6493f5039bd670cd13eafa33a44c1926cee"
+  },
+  "quincy_04_perfil_esquerdo_blocos.png": {
+    "bytes": 33438,
+    "sha256": "c8e49b9644c68545264fbea4b3af75d0fdd86a057ae0488536e5e6a3746335bc"
+  },
+  "quincy_04_perfil_esquerdo_liso.png": {
+    "bytes": 32926,
+    "sha256": "bcf71bd56c51501a65221b21574f522f8ff83405a3d95beed288aed6acdf7523"
+  },
+  "quincy_05_perspectiva_34_blocos.png": {
+    "bytes": 40194,
+    "sha256": "78ed6c54994d663a664b7a253ccee185c9bc3d93c4664e8c6b793bfc98985a4d"
+  },
+  "quincy_05_perspectiva_34_liso.png": {
+    "bytes": 39200,
+    "sha256": "3421e5d01c14360a9d791d91008ee0b8bfcba174ee138d803c7165f958b4a661"
+  },
+  "quincy_06_planta_superior_blocos.png": {
+    "bytes": 34051,
+    "sha256": "da5be222a52597c2fdb371c02d82ab913dc452a4dab29722c7bd311163e8fef9"
+  },
+  "quincy_06_planta_superior_liso.png": {
+    "bytes": 33450,
+    "sha256": "3d7bcb253e56431eafc7b8c63a47014be675018df493b684b3ebaf2d8344d388"
+  },
+  "quincy_07_detalhe_estrela_blocos.png": {
+    "bytes": 39537,
+    "sha256": "22cf8b150b7fe79604837426891ad69fd46ec2de352350bbe727a742cc5d0637"
+  },
+  "quincy_07_detalhe_estrela_liso.png": {
+    "bytes": 38648,
+    "sha256": "baabc1c1baa341a9e1b9c3c096c99219cfadec1d68bcca77c65b0f717fa926e3"
+  },
+  "quincy_08_detalhe_asa_blocos.png": {
+    "bytes": 32779,
+    "sha256": "8c7db5a1760c3208c35ba46432f460609f4417c834c4e38e410009457fc0b2e9"
+  },
+  "quincy_08_detalhe_asa_liso.png": {
+    "bytes": 32167,
+    "sha256": "b9240fe50ecc735eed0a735b35d655b8e0fdf7b663c95354dd44627ebe97d290"
+  },
+  "quincy_09_detalhe_pivos_dorsais_blocos.png": {
+    "bytes": 34151,
+    "sha256": "ab3e49c354e4c2e2ed059faaf0e24a0faf90196c550187be4ba745037f6fbb2c"
+  },
+  "quincy_09_detalhe_pivos_dorsais_liso.png": {
+    "bytes": 33529,
+    "sha256": "df590327f38974c6933035f953849732385040c5ae4825f6de610d3ce69ca391"
+  },
+  "quincy_10_movimento_emergencia_blocos.png": {
+    "bytes": 37797,
+    "sha256": "3ffe3b985f0677040da2173702ad24830d0695f53c58f18b50b7c10e25c3c413"
+  },
+  "quincy_10_movimento_emergencia_liso.png": {
+    "bytes": 37101,
+    "sha256": "eceef8127a6d1e0dfbc702e1ea2261aff8d18504108e77941c6a4850a956cbc8"
+  },
+  "quincy_11_movimento_idle_blocos.png": {
+    "bytes": 36848,
+    "sha256": "e9863f930cfe29c4cd54cff4b1310698b1cfa875a067a7a8146e230b44f2e502"
+  },
+  "quincy_11_movimento_idle_liso.png": {
+    "bytes": 36341,
+    "sha256": "2a2ac6a43e078001ba8bcc977e4274e865949241563698cda7d74e2ae86634e4"
+  },
+  "quincy_12_movimento_arsenal_left_blocos.png": {
+    "bytes": 33742,
+    "sha256": "120c2759a49afd53b06093f206184c36851972e8e7847568aaa1bea68a67421e"
+  },
+  "quincy_12_movimento_arsenal_left_liso.png": {
+    "bytes": 33112,
+    "sha256": "8f8d70223b5329e543ae163e21e3f24ce7499dddd8f5b8c8299ca60f9a41a99c"
+  },
+  "quincy_13_movimento_arsenal_right_blocos.png": {
+    "bytes": 33566,
+    "sha256": "3ca8d2d517e2bd976012ca1dd8ed6d83527c3d6f2862cd67e0792740d8a6355e"
+  },
+  "quincy_13_movimento_arsenal_right_liso.png": {
+    "bytes": 32920,
+    "sha256": "e706492ad0416f5ee2b7a4d308764b023a0e7bb07c518621a2a71533ac3ae110"
+  },
+  "quincy_14_movimento_recoil_blocos.png": {
+    "bytes": 39661,
+    "sha256": "cddaed335a4c83b13ed6e8548f5348416ea95ac51e898d902438c751da513510"
+  },
+  "quincy_14_movimento_recoil_liso.png": {
+    "bytes": 38732,
+    "sha256": "f7f5a991d58ed528724ebf56623992f016a5131a2455da343d6b64aee59f74eb"
+  },
+  "quincy_15_movimento_settle_blocos.png": {
+    "bytes": 33996,
+    "sha256": "8f5422a229954cd43054afb467f34f615982f50139a1fa48a875f0f280491af8"
+  },
+  "quincy_15_movimento_settle_liso.png": {
+    "bytes": 33333,
+    "sha256": "af7ae8b84ca39fbce1226acd50300046d4334601203023ec3e9738248545577a"
+  }
+}

@@ -119,7 +119,7 @@ public final class QuincyVollstandigGameTests {
             int totalCubes=0;
             Set<String> boneNames=new HashSet<>();
             for(var b:bones){boneNames.add(b.name());if(b.cubes()!=null)totalCubes+=b.cubes().length;}
-            h.assertTrue(totalCubes==34,"Expected 34 cubes, found "+totalCubes);
+            h.assertTrue(totalCubes==52,"Expected 52 cubes in V11 refino, found "+totalCubes);
             h.assertTrue(boneNames.contains("root")
                     && boneNames.contains("wing_left_root") && boneNames.contains("wing_left_mid") && boneNames.contains("wing_left_tip")
                     && boneNames.contains("wing_right_root") && boneNames.contains("wing_right_mid") && boneNames.contains("wing_right_tip")

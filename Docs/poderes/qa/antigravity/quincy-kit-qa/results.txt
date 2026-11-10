@@ -1,0 +1,80 @@
+tick=216 frame=pass1-reduced-phase1-draw-profile.png active=true arrows=0 camMode=0 desc="Pass 1 Draw Profile (Tension Start, Pull~0.5)" failure=null
+tick=222 frame=pass1-reduced-phase2-aim-profile.png active=true arrows=0 camMode=0 desc="Pass 1 Aim Profile (Full Draw, Arrow Nocked)" failure=null
+tick=225 frame=pass1-reduced-phase3-release-profile.png active=true arrows=5 camMode=0 desc="Pass 1 Release Profile (Arrow Loose In-Flight)" failure=null
+tick=231 frame=pass1-reduced-phase4-recoil-profile.png active=true arrows=5 camMode=0 desc="Pass 1 Recoil Profile (Recovery / Return)" failure=null
+tick=243 frame=pass1-reduced-phase1-draw-front.png active=true arrows=5 camMode=1 desc="Pass 1 Draw Front (Tension Start, Pull~0.5)" failure=null
+tick=249 frame=pass1-reduced-phase2-aim-front.png active=true arrows=0 camMode=1 desc="Pass 1 Aim Front (Full Draw, Alignment / Symmetry)" failure=null
+tick=252 frame=pass1-reduced-phase3-release-front.png active=true arrows=0 camMode=1 desc="Pass 1 Release Front (Arrow Loose Towards Camera)" failure=null
+tick=258 frame=pass1-reduced-phase4-recoil-front.png active=true arrows=5 camMode=1 desc="Pass 1 Recoil Front (Recovery / Return)" failure=null
+tick=271 frame=pass2-full-phase1-draw-profile.png active=true arrows=5 camMode=0 desc="Pass 2 Draw Profile (Full VFX Tension)" failure=null
+tick=277 frame=pass2-full-phase2-aim-profile.png active=true arrows=0 camMode=0 desc="Pass 2 Aim Profile (Full VFX Draw / Halos)" failure=null
+tick=280 frame=pass2-full-phase3-release-profile.png active=true arrows=0 camMode=0 desc="Pass 2 Release Profile (Full VFX Arrow Beam Loose)" failure=null
+tick=286 frame=pass2-full-phase4-recoil-profile.png active=true arrows=5 camMode=0 desc="Pass 2 Recoil Profile (Full VFX Recovery)" failure=null
+tick=299 frame=pass2-full-phase1-draw-front.png active=true arrows=5 camMode=1 desc="Pass 2 Draw Front (Full VFX Tension Front)" failure=null
+tick=305 frame=pass2-full-phase2-aim-front.png active=true arrows=0 camMode=1 desc="Pass 2 Aim Front (Full VFX Wings & Halos Front)" failure=null
+tick=308 frame=pass2-full-phase3-release-front.png active=true arrows=5 camMode=1 desc="Pass 2 Release Front (Full VFX Beam Towards Camera)" failure=null
+tick=314 frame=pass2-full-phase4-recoil-front.png active=true arrows=5 camMode=1 desc="Pass 2 Recoil Front (Full VFX Recovery Front)" failure=null
+tick=325 frame=vollstandig-post-recoil-front.png active=false arrows=0 camMode=1 desc="Vollstandig Deactivated / Settled" failure=null
+tick=209 frame=pass1-reduced-pose1-guarda-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Guarda Profile (Idle Carry, Bow Horizontal 90 deg)" failure=null
+tick=212 frame=pass1-reduced-pose2-saque-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Comeco Saque Profile (Inception Pull~0.15, Cant 45 deg, Core Shaft Coalescing)" failure=null
+tick=222 frame=pass1-reduced-pose3-mira-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Mira Profile (Full Draw Aim, Bow Vertical 0 deg, Arrow Nocked)" failure=null
+tick=224 frame=pass1-reduced-pose4-soltura-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Soltura Profile (Arrow Released, Visual Nock Alignment, In-Flight)" failure=null
+tick=231 frame=pass1-reduced-pose5-retorno-profile.png active=true arrows=5 arrowId=3 arrowAge=7 arrowPos=(0.50,-58.48,24.96) camMode=0 desc="Pass 1 Retorno Profile (Recoil / Post-Shot Recovery)" failure=null
+tick=236 frame=pass1-reduced-pose1-guarda-front.png active=true arrows=5 arrowId=3 arrowAge=12 arrowPos=(0.50,-58.48,44.59) camMode=1 desc="Pass 1 Guarda Front (Idle Carry, Bow Horizontal 90 deg)" failure=null
+tick=239 frame=pass1-reduced-pose2-saque-front.png active=true arrows=5 arrowId=3 arrowAge=15 arrowPos=(0.50,-58.48,53.98) camMode=1 desc="Pass 1 Comeco Saque Front (Inception Pull~0.15, Cant 45 deg, Core Shaft Coalescing)" failure=null
+tick=249 frame=pass1-reduced-pose3-mira-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Mira Front (Full Draw Aim, Bow Vertical 0 deg, Arrow Nocked)" failure=null
+tick=251 frame=pass1-reduced-pose4-soltura-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Soltura Front (Arrow Released Towards Camera, Visual Nock Alignment)" failure=null
+tick=258 frame=pass1-reduced-pose5-retorno-front.png active=true arrows=5 arrowId=13 arrowAge=7 arrowPos=(0.50,-58.48,24.96) camMode=1 desc="Pass 1 Retorno Front (Recoil / Post-Shot Recovery)" failure=null
+tick=263 frame=pass2-full-pose1-guarda-profile.png active=true arrows=5 arrowId=13 arrowAge=12 arrowPos=(0.50,-58.48,41.40) camMode=0 desc="Pass 2 Guarda Profile (Full VFX Idle Carry, Halos & Wings)" failure=null
+tick=267 frame=pass2-full-pose2-saque-profile.png active=true arrows=5 arrowId=13 arrowAge=16 arrowPos=(0.50,-58.48,50.88) camMode=0 desc="Pass 2 Comeco Saque Profile (Full VFX Draw Inception, Core Shaft Coalescing)" failure=null
+tick=277 frame=pass2-full-pose3-mira-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Mira Profile (Full VFX Aim, Vertical Bow, Full Wingspan & Nocked Arrow)" failure=null
+tick=279 frame=pass2-full-pose4-soltura-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Soltura Profile (Full VFX Arrow Loose In-Flight, Luminous Beam Trajectory)" failure=null
+tick=286 frame=pass2-full-pose5-retorno-profile.png active=true arrows=5 arrowId=23 arrowAge=7 arrowPos=(0.50,-58.48,28.31) camMode=0 desc="Pass 2 Retorno Profile (Full VFX Post-Shot Recoil & Recovery)" failure=null
+tick=291 frame=pass2-full-pose1-guarda-front.png active=true arrows=5 arrowId=23 arrowAge=12 arrowPos=(0.50,-58.48,44.59) camMode=1 desc="Pass 2 Guarda Front (Full VFX Front Carry, Dual Wings)" failure=null
+tick=295 frame=pass2-full-pose2-saque-front.png active=true arrows=5 arrowId=23 arrowAge=16 arrowPos=(0.50,-58.48,53.98) camMode=1 desc="Pass 2 Comeco Saque Front (Full VFX Tension Inception, Cant 45 deg)" failure=null
+tick=305 frame=pass2-full-pose3-mira-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Mira Front (Full VFX Full Draw Aim, Symmetrical Silhouette)" failure=null
+tick=307 frame=pass2-full-pose4-soltura-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Soltura Front (Full VFX Luminous Reishi Beam Released Towards Camera)" failure=null
+tick=314 frame=pass2-full-pose5-retorno-front.png active=true arrows=5 arrowId=33 arrowAge=6 arrowPos=(0.50,-58.48,24.96) camMode=1 desc="Pass 2 Retorno Front (Full VFX Recoil & Recovery)" failure=null
+tick=325 frame=vollstandig-post-recoil-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Vollstandig Deactivated / Settled" failure=null
+tick=209 frame=pass1-reduced-pose1-guarda-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Guarda Profile (Idle Carry, Bow Horizontal 90 deg)" failure=null
+tick=212 frame=pass1-reduced-pose2-saque-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Comeco Saque Profile (Inception Pull~0.15, Cant 45 deg, Core Shaft Coalescing)" failure=null
+tick=222 frame=pass1-reduced-pose3-mira-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Mira Profile (Full Draw Aim, Bow Vertical 0 deg, Arrow Nocked)" failure=null
+tick=224 frame=pass1-reduced-pose4-soltura-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Soltura Profile (Arrow Released, Visual Nock Alignment, In-Flight)" failure=null
+tick=231 frame=pass1-reduced-pose5-retorno-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Retorno Profile (Recoil / Post-Shot Recovery)" failure=null
+tick=236 frame=pass1-reduced-pose1-guarda-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Guarda Front (Idle Carry, Bow Horizontal 90 deg)" failure=null
+tick=239 frame=pass1-reduced-pose2-saque-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Comeco Saque Front (Inception Pull~0.15, Cant 45 deg, Core Shaft Coalescing)" failure=null
+tick=249 frame=pass1-reduced-pose3-mira-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Mira Front (Full Draw Aim, Bow Vertical 0 deg, Arrow Nocked)" failure=null
+tick=251 frame=pass1-reduced-pose4-soltura-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Soltura Front (Arrow Released Towards Camera, Visual Nock Alignment)" failure=null
+tick=258 frame=pass1-reduced-pose5-retorno-front.png active=true arrows=5 arrowId=13 arrowAge=6 arrowPos=(0.50,-58.48,41.40) camMode=1 desc="Pass 1 Retorno Front (Recoil / Post-Shot Recovery)" failure=null
+tick=263 frame=pass2-full-pose1-guarda-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Guarda Profile (Full VFX Idle Carry, Halos & Wings)" failure=null
+tick=267 frame=pass2-full-pose2-saque-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Comeco Saque Profile (Full VFX Draw Inception, Core Shaft Coalescing)" failure=null
+tick=277 frame=pass2-full-pose3-mira-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Mira Profile (Full VFX Aim, Vertical Bow, Full Wingspan & Nocked Arrow)" failure=null
+tick=279 frame=pass2-full-pose4-soltura-profile.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Soltura Profile (Full VFX Arrow Loose In-Flight, Luminous Beam Trajectory)" failure=null
+tick=286 frame=pass2-full-pose5-retorno-profile.png active=true arrows=5 arrowId=23 arrowAge=6 arrowPos=(0.50,-58.48,19.34) camMode=0 desc="Pass 2 Retorno Profile (Full VFX Post-Shot Recoil & Recovery)" failure=null
+tick=291 frame=pass2-full-pose1-guarda-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Guarda Front (Full VFX Front Carry, Dual Wings)" failure=null
+tick=295 frame=pass2-full-pose2-saque-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Comeco Saque Front (Full VFX Tension Inception, Cant 45 deg)" failure=null
+tick=305 frame=pass2-full-pose3-mira-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Mira Front (Full VFX Full Draw Aim, Symmetrical Silhouette)" failure=null
+tick=307 frame=pass2-full-pose4-soltura-front.png active=true arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Soltura Front (Full VFX Luminous Reishi Beam Released Towards Camera)" failure=null
+tick=314 frame=pass2-full-pose5-retorno-front.png active=true arrows=5 arrowId=33 arrowAge=7 arrowPos=(0.50,-58.48,35.04) camMode=1 desc="Pass 2 Retorno Front (Full VFX Recoil & Recovery)" failure=null
+tick=325 frame=vollstandig-post-recoil-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Vollstandig Deactivated / Settled" failure=null
+tick=209 frame=pass1-reduced-pose1-guarda-profile.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Guarda Profile (Idle Carry, Bow Horizontal 90 deg)" failure=null
+tick=212 frame=pass1-reduced-pose2-saque-profile.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Comeco Saque Profile (Inception Pull~0.15, Cant 45 deg, Core Shaft Coalescing)" failure=null
+tick=222 frame=pass1-reduced-pose3-mira-profile.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Mira Profile (Full Draw Aim, Bow Vertical 0 deg, Arrow Nocked)" failure=null
+tick=224 frame=pass1-reduced-pose4-soltura-profile.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 1 Soltura Profile (Arrow Released, Visual Nock Alignment, In-Flight)" failure=null
+tick=231 frame=pass1-reduced-pose5-retorno-profile.png active=false arrows=1 arrowId=5 arrowAge=5 arrowPos=(12.50,-58.48,37.73) camMode=0 desc="Pass 1 Retorno Profile (Recoil / Post-Shot Recovery)" failure=null
+tick=236 frame=pass1-reduced-pose1-guarda-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Guarda Front (Idle Carry, Bow Horizontal 90 deg)" failure=null
+tick=239 frame=pass1-reduced-pose2-saque-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Comeco Saque Front (Inception Pull~0.15, Cant 45 deg, Core Shaft Coalescing)" failure=null
+tick=249 frame=pass1-reduced-pose3-mira-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Mira Front (Full Draw Aim, Bow Vertical 0 deg, Arrow Nocked)" failure=null
+tick=251 frame=pass1-reduced-pose4-soltura-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 1 Soltura Front (Arrow Released Towards Camera, Visual Nock Alignment)" failure=null
+tick=258 frame=pass1-reduced-pose5-retorno-front.png active=false arrows=1 arrowId=7 arrowAge=2 arrowPos=(12.50,-58.48,44.38) camMode=1 desc="Pass 1 Retorno Front (Recoil / Post-Shot Recovery)" failure=null
+tick=263 frame=pass2-full-pose1-guarda-profile.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Guarda Profile (Full VFX Idle Carry, Halos & Wings)" failure=null
+tick=267 frame=pass2-full-pose2-saque-profile.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Comeco Saque Profile (Full VFX Draw Inception, Core Shaft Coalescing)" failure=null
+tick=277 frame=pass2-full-pose3-mira-profile.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Mira Profile (Full VFX Aim, Vertical Bow, Full Wingspan & Nocked Arrow)" failure=null
+tick=279 frame=pass2-full-pose4-soltura-profile.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=0 desc="Pass 2 Soltura Profile (Full VFX Arrow Loose In-Flight, Luminous Beam Trajectory)" failure=null
+tick=286 frame=pass2-full-pose5-retorno-profile.png active=false arrows=1 arrowId=9 arrowAge=7 arrowPos=(12.50,-58.48,15.11) camMode=0 desc="Pass 2 Retorno Profile (Full VFX Post-Shot Recoil & Recovery)" failure=null
+tick=291 frame=pass2-full-pose1-guarda-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Guarda Front (Full VFX Front Carry, Dual Wings)" failure=null
+tick=295 frame=pass2-full-pose2-saque-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Comeco Saque Front (Full VFX Tension Inception, Cant 45 deg)" failure=null
+tick=305 frame=pass2-full-pose3-mira-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Mira Front (Full VFX Full Draw Aim, Symmetrical Silhouette)" failure=null
+tick=307 frame=pass2-full-pose4-soltura-front.png active=false arrows=0 arrowId=-1 arrowAge=-1 arrowPos=none camMode=1 desc="Pass 2 Soltura Front (Full VFX Luminous Reishi Beam Released Towards Camera)" failure=null
+tick=314 frame=pass2-full-pose5-retorno-front.png active=false arrows=1 arrowId=11 arrowAge=7 arrowPos=(12.50,-58.48,43.60) camMode=1 desc="Pass 2 Retorno Front (Full VFX Recoil & Recovery)" failure=null
+tick=325 frame=vollstandig-post-recoil-front.png active=false arrows=1 arrowId=11 arrowAge=18 arrowPos=(12.50,-58.48,60.13) camMode=1 desc="Vollstandig Deactivated / Settled" failure=null

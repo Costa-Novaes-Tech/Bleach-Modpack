@@ -1,0 +1,302 @@
+{
+  "quincy_01_frente_liso.png": {
+    "sha256": "2d698b87d5bc8b3c5efeee7000018e281b06b6b62b11989233485a35b2228bd0",
+    "title": "QUINCY VOLLSTANDIG \u2014 VISTA FRONTAL (-Z)",
+    "view": "frente",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_01_frente_blocos.png": {
+    "sha256": "6e6b8b6d9c67180a4fb8c9ce3a7330fe0ff0ee29bdfebd6149b931a490385eb0",
+    "title": "QUINCY VOLLSTANDIG \u2014 VISTA FRONTAL (-Z)",
+    "view": "frente",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_02_costas_liso.png": {
+    "sha256": "0659c4f5857638d5c34193b28e595b004219b8c41e5d341f975d0efd11e4ff87",
+    "title": "QUINCY VOLLSTANDIG \u2014 VISTA DORSAL (+Z)",
+    "view": "costas",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_02_costas_blocos.png": {
+    "sha256": "d4c8dd5dea75e8aeedd9f2c022deb3ad0b071d511d525c11ac1984fd868a44ca",
+    "title": "QUINCY VOLLSTANDIG \u2014 VISTA DORSAL (+Z)",
+    "view": "costas",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_03_perfil_direito_liso.png": {
+    "sha256": "c654798715e6aca923e42abe3c0de6493f5039bd670cd13eafa33a44c1926cee",
+    "title": "QUINCY VOLLSTANDIG \u2014 PERFIL DIREITO (+X)",
+    "view": "perfil_direito",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_03_perfil_direito_blocos.png": {
+    "sha256": "9000e6cfb952c2f2f400655ab57dcdb025892b358527ba47b9652cfcd4507648",
+    "title": "QUINCY VOLLSTANDIG \u2014 PERFIL DIREITO (+X)",
+    "view": "perfil_direito",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_04_perfil_esquerdo_liso.png": {
+    "sha256": "bcf71bd56c51501a65221b21574f522f8ff83405a3d95beed288aed6acdf7523",
+    "title": "QUINCY VOLLSTANDIG \u2014 PERFIL ESQUERDO (-X)",
+    "view": "perfil_esquerdo",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_04_perfil_esquerdo_blocos.png": {
+    "sha256": "c8e49b9644c68545264fbea4b3af75d0fdd86a057ae0488536e5e6a3746335bc",
+    "title": "QUINCY VOLLSTANDIG \u2014 PERFIL ESQUERDO (-X)",
+    "view": "perfil_esquerdo",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_05_perspectiva_34_liso.png": {
+    "sha256": "3421e5d01c14360a9d791d91008ee0b8bfcba174ee138d803c7165f958b4a661",
+    "title": "QUINCY VOLLSTANDIG \u2014 PERSPECTIVA ISOMETRICA 3/4",
+    "view": "perspectiva_34",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_05_perspectiva_34_blocos.png": {
+    "sha256": "78ed6c54994d663a664b7a253ccee185c9bc3d93c4664e8c6b793bfc98985a4d",
+    "title": "QUINCY VOLLSTANDIG \u2014 PERSPECTIVA ISOMETRICA 3/4",
+    "view": "perspectiva_34",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_06_planta_superior_liso.png": {
+    "sha256": "3d7bcb253e56431eafc7b8c63a47014be675018df493b684b3ebaf2d8344d388",
+    "title": "QUINCY VOLLSTANDIG \u2014 PLANTA SUPERIOR (TOP-DOWN +Y)",
+    "view": "planta_superior",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_06_planta_superior_blocos.png": {
+    "sha256": "da5be222a52597c2fdb371c02d82ab913dc452a4dab29722c7bd311163e8fef9",
+    "title": "QUINCY VOLLSTANDIG \u2014 PLANTA SUPERIOR (TOP-DOWN +Y)",
+    "view": "planta_superior",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_07_detalhe_estrela_liso.png": {
+    "sha256": "baabc1c1baa341a9e1b9c3c096c99219cfadec1d68bcca77c65b0f717fa926e3",
+    "title": "DETALHE ESTRUTURAL \u2014 SATELITE REISHI 3D (OCTAEDRICO)",
+    "view": "perspectiva_34",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_07_detalhe_estrela_blocos.png": {
+    "sha256": "22cf8b150b7fe79604837426891ad69fd46ec2de352350bbe727a742cc5d0637",
+    "title": "DETALHE ESTRUTURAL \u2014 SATELITE REISHI 3D (OCTAEDRICO)",
+    "view": "perspectiva_34",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_08_detalhe_asa_liso.png": {
+    "sha256": "b9240fe50ecc735eed0a735b35d655b8e0fdf7b663c95354dd44627ebe97d290",
+    "title": "DETALHE ESTRUTURAL \u2014 ASA EM BLOCOS ESCALONADOS",
+    "view": "frente",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_08_detalhe_asa_blocos.png": {
+    "sha256": "8c7db5a1760c3208c35ba46432f460609f4417c834c4e38e410009457fc0b2e9",
+    "title": "DETALHE ESTRUTURAL \u2014 ASA EM BLOCOS ESCALONADOS",
+    "view": "frente",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_09_detalhe_pivos_dorsais_liso.png": {
+    "sha256": "df590327f38974c6933035f953849732385040c5ae4825f6de610d3ce69ca391",
+    "title": "DETALHE ESTRUTURAL \u2014 PIVOS DORSAIS E ANCORAGEM",
+    "view": "costas",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_09_detalhe_pivos_dorsais_blocos.png": {
+    "sha256": "ab3e49c354e4c2e2ed059faaf0e24a0faf90196c550187be4ba745037f6fbb2c",
+    "title": "DETALHE ESTRUTURAL \u2014 PIVOS DORSAIS E ANCORAGEM",
+    "view": "costas",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_10_movimento_emergencia_liso.png": {
+    "sha256": "eceef8127a6d1e0dfbc702e1ea2261aff8d18504108e77941c6a4850a956cbc8",
+    "title": "ESTAGIO 1 \u2014 MANIFESTACAO / EMERGENCIA (BEAT 16)",
+    "view": "costas",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_10_movimento_emergencia_blocos.png": {
+    "sha256": "3ffe3b985f0677040da2173702ad24830d0695f53c58f18b50b7c10e25c3c413",
+    "title": "ESTAGIO 1 \u2014 MANIFESTACAO / EMERGENCIA (BEAT 16)",
+    "view": "costas",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_11_movimento_idle_liso.png": {
+    "sha256": "2a2ac6a43e078001ba8bcc977e4274e865949241563698cda7d74e2ae86634e4",
+    "title": "ESTAGIO 2 \u2014 VOO ESTAVEL / RESPIRACAO REISHI (IDLE)",
+    "view": "costas",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_11_movimento_idle_blocos.png": {
+    "sha256": "e9863f930cfe29c4cd54cff4b1310698b1cfa875a067a7a8146e230b44f2e502",
+    "title": "ESTAGIO 2 \u2014 VOO ESTAVEL / RESPIRACAO REISHI (IDLE)",
+    "view": "costas",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_12_movimento_arsenal_left_liso.png": {
+    "sha256": "8f8d70223b5329e543ae163e21e3f24ce7499dddd8f5b8c8299ca60f9a41a99c",
+    "title": "ESTAGIO 3 \u2014 ARSENAL ESQUERDO / ALINHAMENTO FRONTAL",
+    "view": "frente",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_12_movimento_arsenal_left_blocos.png": {
+    "sha256": "120c2759a49afd53b06093f206184c36851972e8e7847568aaa1bea68a67421e",
+    "title": "ESTAGIO 3 \u2014 ARSENAL ESQUERDO / ALINHAMENTO FRONTAL",
+    "view": "frente",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_13_movimento_arsenal_right_liso.png": {
+    "sha256": "e706492ad0416f5ee2b7a4d308764b023a0e7bb07c518621a2a71533ac3ae110",
+    "title": "ESTAGIO 4 \u2014 ARSENAL DIREITO / ALINHAMENTO FRONTAL",
+    "view": "frente",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_13_movimento_arsenal_right_blocos.png": {
+    "sha256": "3ca8d2d517e2bd976012ca1dd8ed6d83527c3d6f2862cd67e0792740d8a6355e",
+    "title": "ESTAGIO 4 \u2014 ARSENAL DIREITO / ALINHAMENTO FRONTAL",
+    "view": "frente",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_14_movimento_recoil_liso.png": {
+    "sha256": "f7f5a991d58ed528724ebf56623992f016a5131a2455da343d6b64aee59f74eb",
+    "title": "ESTAGIO 5 \u2014 RECUO DE DISPARO (SHOCKWAVE PULSE)",
+    "view": "perspectiva_34",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_14_movimento_recoil_blocos.png": {
+    "sha256": "cddaed335a4c83b13ed6e8548f5348416ea95ac51e898d902438c751da513510",
+    "title": "ESTAGIO 5 \u2014 RECUO DE DISPARO (SHOCKWAVE PULSE)",
+    "view": "perspectiva_34",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  },
+  "quincy_15_movimento_settle_liso.png": {
+    "sha256": "af7ae8b84ca39fbce1226acd50300046d4334601203023ec3e9738248545577a",
+    "title": "ESTAGIO 6 \u2014 ESTABILIZACAO / SETTLE (RETORNO A IDLE)",
+    "view": "costas",
+    "mode": "liso",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Clean Sacred Quincy Reishi"
+  },
+  "quincy_15_movimento_settle_blocos.png": {
+    "sha256": "8f5422a229954cd43054afb467f34f615982f50139a1fa48a875f0f280491af8",
+    "title": "ESTAGIO 6 \u2014 ESTABILIZACAO / SETTLE (RETORNO A IDLE)",
+    "view": "costas",
+    "mode": "blocos",
+    "resolution": "1280x720",
+    "cubes": 52,
+    "bones": 11,
+    "style": "Minecraft Blockbench Volumetric Voxel"
+  }
+}
