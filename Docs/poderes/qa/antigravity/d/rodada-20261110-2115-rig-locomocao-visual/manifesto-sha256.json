@@ -1,0 +1,518 @@
+{
+  "round": "rodada-20261110-2115-rig-locomocao-visual",
+  "branch": "antigravity_lab_qa_modpack",
+  "base_head": "b19edbe897d5a88a665c9ce30870258eb51bbcf1",
+  "total_files": 85,
+  "files": [
+    {
+      "group": "script",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\d9_rig_calibration_and_d0.py",
+      "bytes": 17384,
+      "sha256": "179d957faac170309ace9a585e5c9a6a0d8d99a4cb6634c1fc86df75b672970d"
+    },
+    {
+      "group": "script",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\d9_rig_and_weapons.py",
+      "bytes": 30597,
+      "sha256": "debf9053911e33754db398e2487fb3f1f5a5f635d94e7f4f18750cf83442b255"
+    },
+    {
+      "group": "script",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\d9_motion_library.py",
+      "bytes": 53043,
+      "sha256": "19bd90af94cc93fcd4e9dac40c0def48e50f079207c84b2b2c61902198da6f95"
+    },
+    {
+      "group": "script",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\d9_qa_videos_and_metrics.py",
+      "bytes": 30611,
+      "sha256": "5daed85330c81cf74427695736955fdab18f94b84885e8981916579c08194679"
+    },
+    {
+      "group": "doc",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\193-antigravity-d-rig-locomocao-visual-2026-11-10.md",
+      "bytes": 3294,
+      "sha256": "8b0d2f786ef264d9dfd95fbe501ca28fa5357c56f9f2dd74afa894b69fb5e944"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_calib.bbmodel",
+      "bytes": 112682,
+      "sha256": "a365b023635fbc3a58e6b51b99d8a2949656c45bf97c2890ba297337eac808a1"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_calib.geo.json",
+      "bytes": 47646,
+      "sha256": "dcb84c8f05bab6695e6266ee7c0b59d0b32b5aa5822bf79cba2abd0e0390a292"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_calib_probe.bbmodel",
+      "bytes": 115859,
+      "sha256": "db78a98fe159a26d20e6a4846eea6c2e204a559fb4e2886b2e5b09e503fb7cca"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_calib_probe.geo.json",
+      "bytes": 49300,
+      "sha256": "d4d7a7e02f0f0e9abab254563cfbae7fa27b8953612569cbdb6c8dab5140931c"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_kanabo.animation.json",
+      "bytes": 322512,
+      "sha256": "831ef9389f18468ced17cd535cec2a989fe41f4d7ce6e96e4b8b2c6d7552b1a0"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_kanabo.bbmodel",
+      "bytes": 1366434,
+      "sha256": "679072693212dc88d6beb30ba9e7f383d9f3478c0e2ebec4929d82747f15b75a"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_kanabo.geo.json",
+      "bytes": 29041,
+      "sha256": "8abc9ede886b27cdbdf177716e024411d25d6abf20295cadbc98d85c0c660a3f"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_longsword.animation.json",
+      "bytes": 322218,
+      "sha256": "5c041b650e37bdc4fc4c4dd4aed1cd3b2a4f4d211411844a59fcf887afd420f9"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_longsword.bbmodel",
+      "bytes": 1367147,
+      "sha256": "81d8a55ce9de42ab3679f68ab7df195b5127f90c2e15067ca8bfa8dd7b7685c7"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_longsword.geo.json",
+      "bytes": 29508,
+      "sha256": "5996b222b6b67f8511a1e0765c82701197a1a6b799f8e5bc9ad742e585e4d9d1"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_offhand.animation.json",
+      "bytes": 321182,
+      "sha256": "c1114cb070f647676ccefbda05502ada752608b1453e707b910504b798ef9a5b"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_offhand.bbmodel",
+      "bytes": 1369124,
+      "sha256": "f3a34abefaa512b27ab30167f48486ad28f6dc9d13e538166607c049c7676fb9"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_offhand.geo.json",
+      "bytes": 30661,
+      "sha256": "34621d22ef218b5dcd3bc0c44cb7d2870dbf884d5509df59b3e4e16030597121"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_rz_probe.bbmodel",
+      "bytes": 71082,
+      "sha256": "9544fe7512d6db40aeddea67b239fd7e1826f22571e6fbe19befaf51cd3e4f2e"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_spear.animation.json",
+      "bytes": 321606,
+      "sha256": "38d4bb104eac6a440abf5e4c69632c9fa2a807365ff97d41d4ef3312f2d3f431"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_spear.bbmodel",
+      "bytes": 1364051,
+      "sha256": "ca1faf400f247d2943f85f7ffd908f90c4dc888bda1c76510a76ffaa97e7815e"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_spear.geo.json",
+      "bytes": 28484,
+      "sha256": "a395acbf9381f4d1859f2bc60ceaae187989049c0ef417c5612ea9aeb703fc92"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_swap.animation.json",
+      "bytes": 183603,
+      "sha256": "f9af27aed01d845dfcfb44ba0235d21c1d70502a0689e6ad94cbfb2e1bca45e1"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_swap.bbmodel",
+      "bytes": 855272,
+      "sha256": "f73b64982e5915ee0acdceeedbd2888fe1a868f73ec6ef3975937e117cffffd9"
+    },
+    {
+      "group": "design_lab_asset",
+      "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_swap.geo.json",
+      "bytes": 47086,
+      "sha256": "64e8ad170bce42626a2c5cd4026346e1e559db536e2b68914dfe4b401f96cec2"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\ag_d_combatant_v3_texture.png",
+      "bytes": 895,
+      "sha256": "733ecdc07ad249aa565d5bc71efdb1da819ff17b82aa408471df47272ac97e43"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_neutral_back.png",
+      "bytes": 18267,
+      "sha256": "cec2d3f934a0d174a6faae416f720752155745206a9d6756db782245f20b0aa3"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_neutral_front.png",
+      "bytes": 20354,
+      "sha256": "c44899e8a76b9450ee63c1a106af5441107f6c6dfb04587b7007c45e083f8ae5"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_neutral_front_right.png",
+      "bytes": 30758,
+      "sha256": "11b648661f0ed28276d687148f2b9826e6ef14c3f2e82dfca86c29c7a313b504"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_neutral_left.png",
+      "bytes": 18077,
+      "sha256": "261243353dc85466d76b0a296ac7be106ce1a3a93d2f410a749e72fe4623614f"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_pose_t05.png",
+      "bytes": 34336,
+      "sha256": "58be0e1bc8120eaa3975a3e1204ad286afdb875541cdce48f86b8f4fe1080ef6"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_pose_t10.png",
+      "bytes": 33567,
+      "sha256": "5649123a39cb1682fe13df7cb2ff9a0447ec93a518ffc3417ca72884cce4cae8"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_pose_t15.png",
+      "bytes": 28933,
+      "sha256": "d4d8d27cfc870998cee0e0c0bf79af4cf4261ff4de0d76be983019d5a7356909"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_pose_t20.png",
+      "bytes": 34018,
+      "sha256": "4f5675e91b0b254c8b88a70a91f85b51bcab26629ed4a49e94dedc1fccf76e8c"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\calib_pose_t25.png",
+      "bytes": 31116,
+      "sha256": "2852b3f9efd4a143a5f896106d3001261a45666c04a27236f72e721a2e0935b4"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\euler_order_probe.png",
+      "bytes": 22894,
+      "sha256": "10ad2bf427f65c236d7c633fafc5875fc71e133c0c7e6f0dc80cff59dea8117a"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\calib\\rz_sign_probe.png",
+      "bytes": 17349,
+      "sha256": "e33ce487278cf133b40ad9b9654c72f76fb6a1e52bd29574c2b640e7b7e8b50b"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\comparacao_baseline_b19edbe8\\side_by_side_vs_rejected_b19edbe8.png",
+      "bytes": 333722,
+      "sha256": "c20d9e9d1aa7fc49718740eb341142067463b9c4457aaeaad2407290cd563ff7"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d1_idle_kanabo.png",
+      "bytes": 131906,
+      "sha256": "99a23e9d1bc3725be0aea99e13f4c0e9753dac0d2673100d3a93f5d688c2aec2"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d1_idle_longsword.png",
+      "bytes": 93049,
+      "sha256": "cccb49553676917d7d2cfc07c5cbfb33b857fa821569564b99e1e6d1ead3ced0"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d1_idle_offhand.png",
+      "bytes": 100126,
+      "sha256": "12d19439831d494e9045bf3a706c5ef2628ede0779b9aa3948a4e5009a648f60"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d1_idle_spear.png",
+      "bytes": 85849,
+      "sha256": "47f658b68e3eeb4206c6d5f44303f2bc1ba0a26bb503dfae530976c4903196ac"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d2_run_loop_kanabo.png",
+      "bytes": 150382,
+      "sha256": "e84366dc347b62039b812062558ee0256bce1828629275a5246b3a9c33753b4f"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d2_run_loop_longsword.png",
+      "bytes": 116396,
+      "sha256": "f886d9ed8da4bfcf9db429eac2cbca2dbb12db3f7fee64c52a32d781e6a6a05a"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d2_run_loop_offhand.png",
+      "bytes": 123671,
+      "sha256": "d3fac7aafe7f7eb1f2e413633c36d1fafa257a68b789ffe2cf92e4d8785c6ed3"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d2_run_loop_spear.png",
+      "bytes": 102148,
+      "sha256": "86987dc69400f261d2f95f440e04731a3b34b2ad295d1867c2f52ad0a0bf7ce5"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d2_run_start_offhand.png",
+      "bytes": 142777,
+      "sha256": "db76ed4fe331bfb07fedcb3e9434ca25f19bc9fe38fbf79e5f1fab2be0b71a3d"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d2_run_stop_offhand.png",
+      "bytes": 137999,
+      "sha256": "478c7b418f6a7934ec6ded211c5aa8363e9569652fb5c3385286c86373dacba9"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d3_fall_loop_offhand.png",
+      "bytes": 144041,
+      "sha256": "43e7767d41ac84d8cdf93999d92fafe26c324a786906a3dd8945a8a81d8809f8"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d3_jump_start_offhand.png",
+      "bytes": 154852,
+      "sha256": "fd777044159a5daffbc038748ce649dad89bab6ad5b40767e7b69341155402c7"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d3_land_offhand.png",
+      "bytes": 161864,
+      "sha256": "505a6e5046ee7a0446a00b01816b0de0855026834875133cc1f327b267755e65"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d4_land_kanabo.png",
+      "bytes": 192656,
+      "sha256": "3e021280f4b01ef85dd61932f75887c15feddc3a9e743d82c902e3ca6a12f137"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d4_run_stop_kanabo.png",
+      "bytes": 204616,
+      "sha256": "44f695b890eb8c0f8222b07efb25359c17a2e8b3cdc81ae56eb5d2381407bd91"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d4_swap_mid_idle.png",
+      "bytes": 133112,
+      "sha256": "f4bd010d68c4ec3f3db2eb6e54935839c74ce60cf8a48f514d9c3f23fb420ca8"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d4_swap_mid_run.png",
+      "bytes": 135294,
+      "sha256": "a85d34b7fa2af386fb8d193a2b755b5bba6b965950ca6da26a3c28fd7abfbf19"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\contact_sheets\\d4_swap_post_land.png",
+      "bytes": 140858,
+      "sha256": "473cd2784f9243feb115a744933de1ef90772fe468de6049e475c12c6dc8756e"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\ag_d_combatant_v3_texture.png",
+      "bytes": 981,
+      "sha256": "cab63c22d8993fcf3a7d1311987174c69c0835914cf0c871c2f3758e01115721"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\d0_validation_summary.json",
+      "bytes": 5590,
+      "sha256": "371410bb896684991e38e3bdbdfcbe378683acc6e809296f9b59fb9c72a47585"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\screenshots\\d0_kanabo_multiview.png",
+      "bytes": 49203,
+      "sha256": "2d5845fccb6998d59fb1a18a15e1b71114940a216038b2819279fcd2c06e4975"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\screenshots\\d0_longsword_multiview.png",
+      "bytes": 44104,
+      "sha256": "a9c5ffc4bc80984abbb073fba9f14112ad2998dfb49c2f0dfb922c0a8879ccdd"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\screenshots\\d0_offhand_multiview.png",
+      "bytes": 48236,
+      "sha256": "90397f9e0e13fff73f84a763ca92f769b7300bc6e857e7991b5e9c68b3c68703"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\screenshots\\d0_spear_multiview.png",
+      "bytes": 43669,
+      "sha256": "6d0a404ca8acd91736ccfdd92d208dbab24c89fb531d9c5f92541c371079f014"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\relatorio-frente-d-rig-locomocao-visual.md",
+      "bytes": 19093,
+      "sha256": "49f81c999274ae0c8749074821259ac6870d63c1322e2b337d3231a744c68480"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\telemetria\\rig_exact_kinematics_telemetry.json",
+      "bytes": 48572,
+      "sha256": "e0b93811572c5176d62bfc12118f6abb4de5b8694aa8c0dfc9b998d20b1d2fe2"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d1_idle_kanabo.mp4",
+      "bytes": 31720,
+      "sha256": "017c15feb1430cd0b2be5a61e6fc1d9b024dd83da0ab00b956b7397d4374e798"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d1_idle_longsword.mp4",
+      "bytes": 29262,
+      "sha256": "e40b300acf0ae86e61f8445e560fc1d9bdb60ea0c16b59c6cdd0a94d44dfc1db"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d1_idle_offhand.mp4",
+      "bytes": 32903,
+      "sha256": "1d557f1b809f4be534bfe60a81c28714ed8f55ce8b50cd1550f1b7bbc36e2d57"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d1_idle_spear.mp4",
+      "bytes": 28905,
+      "sha256": "f2db6744303363f70354b1bc74c74a74f265d0048758e2a5d9975fe4e41c905c"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_loop_kanabo.mp4",
+      "bytes": 52982,
+      "sha256": "58412bab56fcbec11ed10cb135ca12e27d15d38bdc8f4764c88e400ade26be01"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_loop_longsword.mp4",
+      "bytes": 41378,
+      "sha256": "ba48197d5b732f55be417577c33f31eb14c02b36afde742fdcc1c46a550ecc18"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_loop_offhand.mp4",
+      "bytes": 51918,
+      "sha256": "91021f6ff41d1d109d1eaff74ea8a153fb01e3830e8594eb64ac3358617d34cd"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_loop_spear.mp4",
+      "bytes": 32624,
+      "sha256": "15341269d28cddf6951402ff77f897750aaf6ec63abc7aca67b3ec6a8996f32c"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_start_offhand.mp4",
+      "bytes": 19702,
+      "sha256": "d053f180059a6495381093f1244b763a8e15412e85e40d6f79895efda5fdd41c"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_stop_offhand.mp4",
+      "bytes": 25747,
+      "sha256": "1efc1f16b8a4f1df687aa8ec8c96c07cf96d69bf717c5493912b92d67e0e0c18"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d3_fall_loop_offhand.mp4",
+      "bytes": 24880,
+      "sha256": "a36b8a9adfffbe75e08b1f22fb4e6f85cd66fc00b3138e64c7ac06c1f1725008"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d3_jump_start_offhand.mp4",
+      "bytes": 28201,
+      "sha256": "1c32736252e1e54103d4fc60b6c957d82a518997231c797a3883ff90b206fdb6"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d3_land_offhand.mp4",
+      "bytes": 23445,
+      "sha256": "215a2dc585152f527b21fe9b331d05391cb79a3b564a17a2afdf3c887e0fa07d"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_combo_kanabo.mp4",
+      "bytes": 88290,
+      "sha256": "79cfbe407f1f1a55797cefb9cc93c0c7c9262b1791a4cdd7a4ac005590c15118"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_combo_longsword.mp4",
+      "bytes": 72808,
+      "sha256": "d1472c38e224661b04856328a27b01d2b8aa12d2280730f03b7bd6cde578056d"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_combo_offhand.mp4",
+      "bytes": 94195,
+      "sha256": "4c4378a672158e97ba439474357f15c05085db6e1fc5ea986899f83dc69e1912"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_combo_spear.mp4",
+      "bytes": 62144,
+      "sha256": "c6edcb000f1cc2569eeb2913c18f7ab0324f8401fd599828d100c4b07f757689"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_swap_mid_idle.mp4",
+      "bytes": 19428,
+      "sha256": "ca49ebc45759675ed1fdb8f6b8f7dba4bf6979dde3c864d20f0261fa3562dab8"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_swap_mid_run.mp4",
+      "bytes": 27143,
+      "sha256": "6f7cf6bcbf72d73c525faa7f81c4b1a156d1099e9af7d0bc611a554e2992aa11"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_swap_post_land.mp4",
+      "bytes": 16196,
+      "sha256": "9d226e11b55c04045b34095ddafec488c4f26aa0f97f54b06bd7f0ca4e4ce213"
+    },
+    {
+      "group": "qa_artifact",
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\videos_manifest.json",
+      "bytes": 8643,
+      "sha256": "db241733f0a1f5e58ab66db2ca529fecfac36bb0dc8a15524125a8377fb8292b"
+    }
+  ]
+}
