@@ -10,6 +10,9 @@ import com.bleachmod.common.quest.QuestProgress;
 import com.bleachmod.common.quest.QuestRegistry;
 import com.bleachmod.common.quest.QuestStatus;
 import com.bleachmod.common.quest.RukiaOpeningQuest;
+import com.bleachmod.common.quest.KonSchoolQuest;
+import com.bleachmod.common.quest.CampaignMission;
+import com.bleachmod.common.quest.StoryQuestService;
 import com.bleachmod.entity.QuestNpcEntity;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -37,6 +40,8 @@ public final class NpcQuestScreen extends Screen {
     private Button accept;
     private Button previous;
     private Button next;
+    private Button sphereDown;
+    private Button sphereUp;
 
     public NpcQuestScreen(String npcId, int entityId) {
         super(Component.translatable("screen.bleachmod.npc_quests"));
@@ -97,12 +102,27 @@ public final class NpcQuestScreen extends Screen {
             if (quest != null) {
                 boolean begin = quest.isStory() && data() != null && data().getPlayerQuestData().isAccepted(quest.getQuestKey());
                 NetworkHandler.sendToServer(new QuestActionC2S(begin ? QuestActionC2S.Action.BEGIN : QuestActionC2S.Action.START, quest.getQuestKey(), entityId));
-                if (begin && RukiaOpeningQuest.isStaged(quest)) onClose();
+                if (begin && (RukiaOpeningQuest.isStaged(quest) || CampaignMission.manages(quest) && !startingSphere(quest))) onClose();
             }
         }).bounds(left, buttonY, (panelWidth - 4) / 2, 20).build());
+        int adjustWidth = (panelWidth - 8) / 4;
+        sphereDown = addRenderableWidget(Button.builder(Component.translatable("screen.bleachmod.campaign.sphere_down"),
+                button -> adjustSphere(QuestActionC2S.Action.SPHERE_DOWN)).bounds(left, buttonY, adjustWidth, 20).build());
+        sphereUp = addRenderableWidget(Button.builder(Component.translatable("screen.bleachmod.campaign.sphere_up"),
+                button -> adjustSphere(QuestActionC2S.Action.SPHERE_UP)).bounds(left + adjustWidth + 4, buttonY, adjustWidth, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> onClose())
                 .bounds(left + (panelWidth + 4) / 2, buttonY, (panelWidth - 4) / 2, 20).build());
         refresh();
+    }
+
+    private boolean startingSphere(Quest quest) {
+        return CampaignMission.Activity.forQuest(quest) == CampaignMission.Activity.CANNON
+                && CampaignMission.stage(quest, data().getPlayerQuestData().getProgress(quest.getQuestKey())) == 0;
+    }
+
+    private void adjustSphere(QuestActionC2S.Action action) {
+        Quest quest = selectedQuest();
+        if (quest != null) NetworkHandler.sendToServer(new QuestActionC2S(action, quest.getQuestKey(), entityId));
     }
 
     @Override
@@ -155,6 +175,25 @@ public final class NpcQuestScreen extends Screen {
                 : playerData.getPlayerQuestData().getProgress(quest.getQuestKey());
         boolean compatible = progress == null || progress.matchesDefinition(quest);
         boolean begin = quest != null && quest.isStory() && progress != null && progress.getStatus() == QuestStatus.ACCEPTED && !progress.isEncounterStarted();
+        boolean boundCampaignGiver = CampaignMission.manages(quest) && minecraft.level.getEntity(entityId) instanceof QuestNpcEntity npc
+                && CampaignMission.isBoundGiver(quest, progress, npc);
+        boolean sphere = progress != null && progress.isEncounterStarted() && progress.getSphereGauge() != null
+                && boundCampaignGiver && CampaignMission.Activity.forQuest(quest) == CampaignMission.Activity.CANNON;
+        sphereDown.visible = sphere;
+        sphereUp.visible = sphere;
+        accept.visible = !sphere;
+        if (CampaignMission.manages(quest)) {
+            boolean available = playerData != null && QuestAvailabilityChecker.isAvailable(playerData, quest.getQuestKey());
+            String startLabel = switch (CampaignMission.stage(quest, progress)) {
+                case 1 -> CampaignMission.Activity.forQuest(quest) == CampaignMission.Activity.CANNON
+                        ? "screen.bleachmod.campaign.launch" : "screen.bleachmod.campaign.duel";
+                default -> "screen.bleachmod.journal.start";
+            };
+            accept.setMessage(Component.translatable(begin ? startLabel : "screen.bleachmod.npc_quests.accept"));
+            accept.active = compatible && (available || begin && boundCampaignGiver && CampaignMission.startsAtNpc(quest)
+                    && StoryQuestService.pendingReason(quest) == null);
+            return;
+        }
         if (RukiaOpeningQuest.isStaged(quest)) {
             boolean talking = minecraft.level.getEntity(entityId) instanceof QuestNpcEntity npc && RukiaOpeningQuest.canTalk(progress, npc, quest.getQuestKey());
             boolean chad = RukiaOpeningQuest.isChad(quest);
@@ -166,6 +205,11 @@ public final class NpcQuestScreen extends Screen {
                     : retry ? "bleachmod.story.sub_01.retry" : "bleachmod.story.sub_01.fight"));
             accept.active = compatible && (available || (talking && (!chad || !retry
                     || com.bleachmod.common.quest.StoryQuestService.pendingReason(quest) == null)));
+            return;
+        }
+        if (begin && KonSchoolQuest.isStaged(quest)) {
+            accept.setMessage(Component.translatable("bleachmod.story.sub_04.go_to_school"));
+            accept.active = false;
             return;
         }
         accept.setMessage(Component.translatable(begin ? "screen.bleachmod.journal.start" : "screen.bleachmod.npc_quests.accept"));
@@ -186,6 +230,16 @@ public final class NpcQuestScreen extends Screen {
                 : playerData.getPlayerQuestData().getProgress(quest.getQuestKey());
         result.add(Component.translatable(quest.getTitle()));
         result.add(Component.translatable(quest.getDescription()));
+        if (progress != null && progress.isEncounterStarted() && progress.getSphereGauge() != null) {
+            var gauge = progress.getSphereGauge();
+            StringBuilder meter = new StringBuilder("[");
+            for (int i = 0; i <= 20; i++) {
+                meter.append(i == Math.round(gauge.value() / 5f) ? '|' : i >= gauge.low() / 5 && i <= gauge.high() / 5 ? '=' : '-');
+            }
+            result.add(Component.literal(meter.append(']').toString()));
+            result.add(Component.translatable("screen.bleachmod.campaign.sphere_gauge", gauge.value(), gauge.low(), gauge.high(),
+                    gauge.held() / 20.0, gauge.required() / 20.0));
+        }
         if (RukiaOpeningQuest.isStaged(quest) && progress != null && progress.getStatus() == QuestStatus.ACCEPTED) {
             result.add(Component.empty());
             result.add(Component.translatable(RukiaOpeningQuest.textPrefix(quest) + "dialogue_" + RukiaOpeningQuest.stage(progress)));
@@ -201,7 +255,7 @@ public final class NpcQuestScreen extends Screen {
         }
         result.add(Component.translatable("screen.bleachmod.journal.objectives"));
         for (int i = 0; i < quest.getObjectives().size(); i++) {
-            if (!RukiaOpeningQuest.visibleObjective(quest, progress, i)) continue;
+            if (!StoryQuestService.visibleObjective(quest, progress, i)) continue;
             var objective = quest.getObjectives().get(i);
             int current = progress == null ? 0 : progress.getObjectiveProgress(i);
             int required = progress == null ? objective.getRequired() : progress.getRequired(i, objective.getRequired());

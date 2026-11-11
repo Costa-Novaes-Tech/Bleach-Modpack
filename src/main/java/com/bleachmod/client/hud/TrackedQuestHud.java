@@ -1,12 +1,16 @@
 package com.bleachmod.client.hud;
 
 import com.bleachmod.common.data.PlayerCapability;
+import com.bleachmod.common.quest.KonSchoolQuest;
+import com.bleachmod.common.quest.CampaignMission;
+import com.bleachmod.common.quest.objectives.KillObjective;
 import com.bleachmod.common.quest.PlayerQuestData;
 import com.bleachmod.common.quest.Quest;
 import com.bleachmod.common.quest.QuestProgress;
 import com.bleachmod.common.quest.QuestService;
 import com.bleachmod.common.quest.QuestType;
 import com.bleachmod.common.quest.QuestWaypoint;
+import com.bleachmod.common.quest.StoryQuestService;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -97,8 +101,22 @@ public final class TrackedQuestHud {
                                          int x, int y, int width, boolean tracked, int height) {
         boolean shrieker = waypoint != null && com.bleachmod.common.quest.RukiaOpeningQuest.SHRIEKER_ACTOR.equals(waypoint.npcId())
                 && com.bleachmod.common.quest.RukiaOpeningQuest.isChad(quest);
-        Component name = Component.translatable(shrieker ? "entity.bleachmod.story_shrieker"
-                : "entity.bleachmod.npc_" + (quest.isStory() ? quest.getStory().targetNpc() : quest.getQuestGiver()));
+        String nameKey = "entity.bleachmod.npc_" + (quest.isStory() ? quest.getStory().targetNpc() : quest.getQuestGiver());
+        if (KonSchoolQuest.isStaged(quest)) {
+            nameKey = waypoint != null && KonSchoolQuest.HOLLOW_WAYPOINT.equals(waypoint.npcId())
+                    ? "entity.bleachmod.hollow" : "bleachmod.story.sub_04.school_marker";
+        } else if (shrieker) nameKey = "entity.bleachmod.story_shrieker";
+        else if (waypoint != null && CampaignMission.manages(quest)) {
+            nameKey = switch (waypoint.npcId()) {
+                case CampaignMission.ENEMY_MARKER -> quest.getObjectives().get(1) instanceof KillObjective kill
+                        ? "entity." + kill.getEntityId().replace(':', '.') : nameKey;
+                case CampaignMission.CHECKPOINT_MARKER -> "hud.bleachmod.campaign.checkpoint";
+                case CampaignMission.FINISH_MARKER -> "hud.bleachmod.campaign.finish";
+                case "story_training_ururu", "story_training_urahara" -> "entity.bleachmod." + waypoint.npcId();
+                default -> nameKey;
+            };
+        }
+        Component name = Component.translatable(nameKey);
         boolean sameDimension = waypoint != null && waypoint.dimension().equals(mc.player.level().dimension().location());
         Component text;
         if (waypoint == null) text = Component.translatable("hud.bleachmod.quests.location_unknown", name);
@@ -108,6 +126,7 @@ public final class TrackedQuestHud {
                 case "minecraft:overworld" -> Component.translatable("hud.bleachmod.quests.overworld");
                 case "minecraft:the_nether" -> Component.translatable("hud.bleachmod.quests.nether");
                 case "minecraft:the_end" -> Component.translatable("hud.bleachmod.quests.end");
+                case "bleachmod:soul_society" -> Component.translatable("hud.bleachmod.campaign.soul_society");
                 default -> Component.literal(id);
             };
             text = Component.translatable("hud.bleachmod.quests.other_dimension", name, dimension);
@@ -157,6 +176,15 @@ public final class TrackedQuestHud {
 
     private static List<FormattedCharSequence> objectiveLines(Minecraft mc, Quest quest, QuestProgress progress, int width) {
         List<FormattedCharSequence> lines = new ArrayList<>();
+        if (CampaignMission.manages(quest) && !progress.isEncounterStarted()) {
+            if (StoryQuestService.pendingReason(quest) != null)
+                return mc.font.split(Component.translatable("hud.bleachmod.quests.content_pending"), width);
+            int stage = CampaignMission.stage(quest, progress);
+            if (stage < quest.getObjectives().size()) return mc.font.split(quest.getObjectives().get(stage).describe(), width);
+        }
+        if (KonSchoolQuest.isStaged(quest) && !progress.isEncounterStarted()) {
+            return mc.font.split(quest.getObjectives().get(0).describe(), width);
+        }
         if (quest.isStory() && !com.bleachmod.common.quest.RukiaOpeningQuest.isStaged(quest) && !progress.isEncounterStarted()) {
             var pending = com.bleachmod.common.quest.StoryQuestService.pendingReason(quest);
             return mc.font.split(Component.translatable(pending != null ? "hud.bleachmod.quests.content_pending" : "hud.bleachmod.quests.begin"), width);
@@ -170,7 +198,7 @@ public final class TrackedQuestHud {
             int required = progress.getRequired(i, objective.getRequired());
             int done = progress.getObjectiveProgress(i);
             if (done >= required || (!com.bleachmod.common.quest.RukiaOpeningQuest.isStaged(quest) && !QuestService.isObjectiveActive(quest, progress, i))
-                    || !com.bleachmod.common.quest.RukiaOpeningQuest.visibleObjective(quest, progress, i)) continue;
+                    || !StoryQuestService.visibleObjective(quest, progress, i)) continue;
             lines.addAll(mc.font.split(Component.literal("[" + done + "/" + required + "] ").append(objective.describe()), width));
         }
         return lines;

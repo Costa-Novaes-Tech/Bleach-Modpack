@@ -1,13 +1,18 @@
 package com.bleachmod.client.hud;
 
 import com.bleachmod.Reference;
+import com.bleachmod.client.gui.JournalScreen;
 import com.bleachmod.client.gui.NpcQuestScreen;
+import com.bleachmod.client.gui.StoryToastManager;
+import com.bleachmod.client.gui.layout.GuiLayouts;
+import com.bleachmod.client.gui.layout.LayoutGeometry;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.common.network.c2s.QuestActionC2S;
 import com.bleachmod.common.quest.*;
 import com.bleachmod.entity.AcidwireEntity;
+import com.bleachmod.entity.HollowEntity;
 import com.bleachmod.entity.QuestNpcEntity;
 import com.bleachmod.registry.ModEntities;
 import net.minecraft.client.*;
@@ -32,11 +37,13 @@ import java.util.function.Consumer;
 public final class AcidwireQaBootstrap {
     private static final String KEY=RukiaOpeningQuest.ORIHIME_KEY;
     private static final String CHAD=RukiaOpeningQuest.CHAD_KEY;
+    private static final String BAIT = "shinigami_substitute:6";
+    private static final String CANNON = CampaignMission.Activity.CANNON.key();
     private static boolean created;
     private static volatile boolean busy;
     private static volatile RuntimeException failure;
     private static int ticks,waiting,rukiaId,previewId,xpBefore;
-    private static volatile int chadId;
+    private static volatile int chadId, shopId, baitId, cannonId;
     private static UUID rukia,preview,victim,firstActor;
     private static File evidence;
     private static String capture;
@@ -84,7 +91,20 @@ public final class AcidwireQaBootstrap {
                 :ticks==650?data!=null&&data.getPlayerQuestData().isCompleted(KEY)
                 :ticks==755?mc.screen instanceof NpcQuestScreen && chadId>0
                 :ticks==775?data!=null&&data.getPlayerQuestData().isAccepted(CHAD)
-                :ticks==825?data!=null&&RukiaOpeningQuest.isRetryPending(data.getPlayerQuestData().getProgress(CHAD)):true;
+                :ticks==825?data!=null&&RukiaOpeningQuest.isRetryPending(data.getPlayerQuestData().getProgress(CHAD))
+                :ticks==940?mc.screen instanceof NpcQuestScreen && shopId>0
+                :ticks==975?data!=null&&data.getPlayerQuestData().isAccepted(KonSchoolQuest.KEY)
+                :ticks==1090?data!=null&&data.getPlayerQuestData().getProgress(KonSchoolQuest.KEY).isEncounterStarted()
+                :ticks==1150?data!=null&&data.getPlayerQuestData().isCompleted(KonSchoolQuest.KEY)
+                :ticks==1260?mc.screen instanceof NpcQuestScreen && baitId>0
+                :ticks==1290?data!=null&&data.getPlayerQuestData().isAccepted(BAIT)
+                :ticks==1340?data!=null&&data.getPlayerQuestData().getProgress(BAIT).isEncounterStarted()
+                :ticks==1420?data!=null&&data.getPlayerQuestData().isCompleted(BAIT)
+                :ticks==1470?mc.screen instanceof NpcQuestScreen && cannonId>0
+                :ticks==1510?data!=null&&data.getPlayerQuestData().getProgress(CANNON)!=null
+                        &&data.getPlayerQuestData().getProgress(CANNON).getSphereGauge()!=null
+                :ticks==1570?data!=null&&data.getPlayerQuestData().getProgress(CANNON).getObjectiveProgress(0)==1
+                :ticks==1600?data!=null&&data.getPlayerQuestData().isCompleted(CANNON):true;
         if(!ready){if(++waiting>300)throw new IllegalStateException("Acidwire QA sync timeout "+ticks);ticks--;return;}waiting=0;
         if(ticks==20){
             mc.options.pauseOnLostFocus=false;mc.options.guiScale().set(2);mc.resizeDisplay();mc.setScreen(null);
@@ -163,7 +183,187 @@ public final class AcidwireQaBootstrap {
             require(quests.getWaypoint(CHAD).entityId().equals(p.serverLevel().getEntity(chadId).getUUID()),"Compass did not keep the contextual Chad while Shrieker is pending");
         });
         if(ticks==835)capture="18-chad-combat-pending";
-        if(ticks==855){com.mojang.logging.LogUtils.getLogger().info("Acidwire QA complete: {}. Chad introduction and compass verified.",evidence);mc.stop();}
+        if(ticks>=855) schoolStage(mc);
+        if(ticks>=1170) campaignStage(mc);
+    }
+
+    private static void schoolStage(Minecraft mc) {
+        String key = KonSchoolQuest.KEY;
+        if (ticks == 855) {
+            StoryToastManager.clear();
+            mc.gui.getChat().clearMessages(false);
+            // Shrieker is still pending in the bundled campaign. Set up only the prerequisite in this disposable world.
+            server(p -> PlayerCapability.get(p).ifPresent(data -> data.getPlayerQuestData().completeQuest(CHAD)));
+        }
+        if (ticks == 925) server(p -> {
+            var shop = schoolNpc(p, KonSchoolQuest.GIVER, KonSchoolQuest.SHOP);
+            var school = schoolNpc(p, KonSchoolQuest.TARGET, KonSchoolQuest.SCHOOL);
+            require(shop.distanceToSqr(school) > KonSchoolQuest.START_RADIUS * KonSchoolQuest.START_RADIUS,
+                    "The two fallback anchors overlap the start radius");
+            shopId = shop.getId();
+            p.connection.teleport(shop.getX(), shop.getY(), shop.getZ()-3, 0, 0);
+            shop.mobInteract(p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        });
+        if (ticks == 945) capture = "19-urahara-offer";
+        if (ticks == 955) NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.START, key, shopId));
+        if (ticks == 975) { mc.setScreen(null); StoryToastManager.clear(); }
+        if (ticks == 980) capture = "20-kon-school-compass";
+        if (ticks == 995) mc.setScreen(new JournalScreen());
+        if (ticks == 1010) require(clickJournal(mc, 140, 246), "Could not select the fourth quest in the Journal");
+        if (ticks == 1018) {
+            require(!clickJournal(mc, 110, 460), "Journal start was enabled at the shop");
+            capture = "21-journal-away-from-school";
+        }
+        if (ticks == 1030) server(p -> {
+            var school = schoolNpc(p, KonSchoolQuest.TARGET, KonSchoolQuest.SCHOOL);
+            p.connection.teleport(school.getX(), school.getY(), school.getZ()-5, 0, 0);
+        });
+        if (ticks == 1040) NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.BEGIN, key, shopId));
+        if (ticks == 1050) server(p -> PlayerCapability.get(p).ifPresent(data -> require(
+                !data.getPlayerQuestData().getProgress(key).isEncounterStarted(), "An NPC packet started the school encounter")));
+        if (ticks == 1055) capture = "22-journal-at-school";
+        if (ticks == 1065) require(clickJournal(mc, 110, 460), "Journal start was disabled at the school");
+        if (ticks == 1090) {
+            mc.setScreen(null);
+            StoryToastManager.clear();
+            server(p -> {
+                var target = schoolHollow(p);
+                p.connection.teleport(target.getX(), target.getY(), target.getZ()-9, 0, 0);
+            });
+        }
+        if (ticks == 1110) capture = "23-school-hollow-compass";
+        if (ticks == 1125) server(p -> {
+            schoolHollow(p).hurt(p.damageSources().playerAttack(p), 100000);
+            PlayerCapability.get(p).ifPresent(data -> require(data.getPlayerQuestData().isCompleted(key)
+                    && data.getPlayerQuestData().getWaypoint(key) == null
+                    && QuestAvailabilityChecker.isVisible(data, QuestRegistry.getQuest("shinigami_substitute:5")),
+                    "School victory did not clear navigation and unlock Grand Fisher"));
+        });
+        if (ticks == 1150) capture = "24-school-epilogue";
+    }
+
+    private static void campaignStage(Minecraft mc) {
+        if (ticks == 1170) {
+            StoryToastManager.clear(); mc.gui.getChat().clearMessages(false);
+            server(p -> PlayerCapability.get(p).ifPresent(d -> d.getPlayerQuestData().completeQuest("shinigami_substitute:5")));
+        }
+        if (ticks == 1240) server(p -> {
+            var uryu = schoolNpc(p, "uryuu", "karakura_isca");
+            baitId = uryu.getId();
+            p.connection.teleport(uryu.getX(), uryu.getY(), uryu.getZ()-3, 0, 0);
+            uryu.mobInteract(p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        });
+        if (ticks == 1265) capture = "25-uryu-offer";
+        if (ticks == 1275) NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.START, BAIT, baitId));
+        if (ticks == 1290) {
+            mc.setScreen(null); StoryToastManager.clear();
+            server(p -> {
+                var quests = PlayerCapability.get(p).orElseThrow(IllegalStateException::new).getPlayerQuestData();
+                require(baitActors(p).isEmpty() && quests.getWaypoint(BAIT).entityId().equals(p.serverLevel().getEntity(baitId).getUUID()),
+                        "Acceptance spawned the wave or pointed at the wrong NPC");
+            });
+        }
+        if (ticks == 1300) capture = "26-uryu-compass";
+        if (ticks == 1315) NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.BEGIN, BAIT, baitId));
+        if (ticks == 1340) server(p -> {
+            var quests = PlayerCapability.get(p).orElseThrow(IllegalStateException::new).getPlayerQuestData();
+            var wave = baitActors(p);
+            var marker = quests.getWaypoint(BAIT);
+            require(wave.size() == 3 && wave.stream().anyMatch(actor -> actor.getUUID().equals(marker.entityId())),
+                    "The bait did not create the authored wave and compass");
+            var actor = p.serverLevel().getEntity(marker.entityId());
+            p.connection.teleport(actor.getX(), actor.getY(), actor.getZ()-8, 0, 0);
+        });
+        if (ticks == 1350) capture = "27-quincy-wave-compass";
+        if (ticks == 1360) server(p -> baitActors(p).get(0).hurt(p.damageSources().playerAttack(p), 100000));
+        if (ticks == 1380) { StoryToastManager.clear(); capture = "28-quincy-wave-remaining"; }
+        if (ticks == 1395) server(p -> {
+            baitActors(p).forEach(actor -> actor.hurt(p.damageSources().playerAttack(p), 100000));
+            var data = PlayerCapability.get(p).orElseThrow(IllegalStateException::new);
+            var menos = QuestRegistry.getQuest("shinigami_substitute:7");
+            require(data.getPlayerQuestData().isCompleted(BAIT) && QuestAvailabilityChecker.isVisible(data, menos)
+                    && StoryQuestService.pendingReason(menos) != null, "Bait victory did not unlock only the authored Menos gate");
+        });
+        if (ticks == 1420) capture = "29-quincy-wave-epilogue";
+        if (ticks == 1445) server(AcidwireQaBootstrap::prepareCannonFixture);
+        if (ticks == 1480) NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.START, CANNON, cannonId));
+        if (ticks == 1495) NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.BEGIN, CANNON, cannonId));
+        if (ticks == 1515 || ticks == 1525 || ticks == 1535)
+            NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.SPHERE_UP, CANNON, cannonId));
+        if (ticks == 1540) capture = "30-kukaku-sphere-controls";
+        if (ticks == 1575) capture = "31-kukaku-launch-ready";
+        if (ticks == 1585) {
+            mc.setScreen(null);
+            NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.BEGIN, CANNON, cannonId));
+        }
+        if (ticks == 1610) capture = "32-kukaku-arrival";
+        if (ticks == 1630) {
+            com.mojang.logging.LogUtils.getLogger().info("Acidwire QA complete: {}. Quincy wave and cannon verified.", evidence);
+            mc.stop();
+        }
+    }
+
+    private static java.util.List<HollowEntity> baitActors(ServerPlayer player) {
+        return player.serverLevel().getEntitiesOfClass(HollowEntity.class, player.getBoundingBox().inflate(48), actor -> {
+            var tag = actor.getPersistentData();
+            return actor.isAlive() && BAIT.equals(tag.getString(Reference.TAG_QUEST_KEY)) && tag.hasUUID(Reference.TAG_QUEST_OWNER)
+                    && player.getUUID().equals(tag.getUUID(Reference.TAG_QUEST_OWNER));
+        });
+    }
+
+    private static void prepareCannonFixture(ServerPlayer player) {
+        var pos = player.blockPosition().offset(5, 0, 8);
+        var arrival = pos.offset(18, 0, 0);
+        Path root = player.server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve(Reference.MOD_ID);
+        try {
+            var file = root.resolve("quests/shinigami_soul_society/03.json");
+            var json = com.google.gson.JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            json.getAsJsonObject("story").addProperty("dimension", "minecraft:overworld"); // The disposable QA world is flat.
+            Files.writeString(file, json.toString());
+            Files.writeString(root.resolve("campaign_sites.json"), "{\"" + CANNON + "\":{\"arena_radius\":5,\"arrival\":["
+                    + arrival.getX() + "," + arrival.getY() + "," + arrival.getZ()
+                    + "],\"sphere\":{\"low\":25,\"high\":45,\"step\":10,\"hold_ticks\":30,\"drift_ticks\":40}}}");
+            QuestRegistry.loadAll(player.server);
+        } catch (java.io.IOException error) { throw new IllegalStateException("Could not configure disposable cannon QA", error); }
+        PlayerCapability.get(player).ifPresent(data -> {
+            data.getStatus().clearCombat();
+            data.getPlayerQuestData().completeQuest("shinigami_substitute:10");
+            data.getPlayerQuestData().completeQuest("shinigami_soul_society:2");
+        });
+        var kukaku = ModEntities.NPC_KUKAKU.get().create(player.serverLevel());
+        kukaku.moveTo(pos.getX()+.5, pos.getY(), pos.getZ()+.5);
+        kukaku.setQuestContext("ss_canhao");
+        require(player.serverLevel().addFreshEntity(kukaku), "Kūkaku QA anchor could not spawn");
+        cannonId = kukaku.getId();
+        player.connection.teleport(kukaku.getX(), kukaku.getY(), kukaku.getZ()-3, 0, 0);
+        SyncHelper.questRegistry(player);
+        kukaku.mobInteract(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+    }
+
+    private static QuestNpcEntity schoolNpc(ServerPlayer player, String id, String context) {
+        var point = QuestNpcLocations.get(player.server).resolveContext(id, context, player.level().dimension().location(),
+                null, player.getX(), player.getY(), player.getZ());
+        require(point != null && player.serverLevel().getEntity(point.entityId()) instanceof QuestNpcEntity,
+                "Missing contextual NPC " + id + " / " + context);
+        return (QuestNpcEntity) player.serverLevel().getEntity(point.entityId());
+    }
+
+    private static HollowEntity schoolHollow(ServerPlayer player) {
+        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        var quests = data.getPlayerQuestData();
+        var point = quests.getWaypoint(KonSchoolQuest.KEY);
+        var actor = player.serverLevel().getEntity(quests.getProgress(KonSchoolQuest.KEY).getEncounterActor());
+        require(actor instanceof HollowEntity && point != null && point.entityId().equals(actor.getUUID()),
+                "School HUD did not track the spawned Hollow");
+        return (HollowEntity) actor;
+    }
+
+    private static boolean clickJournal(Minecraft mc, int x, int y) {
+        var layout = GuiLayouts.get("journal");
+        var placement = LayoutGeometry.place(layout, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+        double screenX = placement.toScreenX(x), screenY = placement.toScreenY(y);
+        return mc.screen instanceof JournalScreen journal && journal.mouseClicked(screenX, screenY, 0)
+                && journal.mouseReleased(screenX, screenY, 0);
     }
     @SubscribeEvent public static void render(TickEvent.RenderTickEvent event){
         if(event.phase!=TickEvent.Phase.END||!enabled()||capture==null)return;

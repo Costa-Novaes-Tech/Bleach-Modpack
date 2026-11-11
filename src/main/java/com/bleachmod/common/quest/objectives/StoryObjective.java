@@ -5,7 +5,7 @@ import net.minecraft.network.chat.Component;
 
 /** Typed content contracts. Pending routes/training cannot be completed by a kill or a conversation. */
 public final class StoryObjective extends QuestObjective {
-    public enum Action { INTERACT, PURSUIT, HIT, EXPEDITION, SPHERE_AND_LAUNCH, ROUTE, CIRCUIT }
+    public enum Action { INTERACT, PANEL_START, PURSUIT, HIT, EXPEDITION, SPHERE_AND_LAUNCH, ROUTE, CIRCUIT, NPC_START, STABILIZE, LAUNCH }
     private final Action action;
     private final String description;
 

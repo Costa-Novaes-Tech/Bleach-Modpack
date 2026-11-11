@@ -4,6 +4,9 @@ import com.bleachmod.Reference;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.data.PlayerData;
 import com.bleachmod.common.quest.PlayerQuestData;
+import com.bleachmod.common.quest.KonSchoolQuest;
+import com.bleachmod.common.quest.CampaignMission;
+import com.bleachmod.common.quest.CampaignActivities;
 import com.bleachmod.common.quest.Quest;
 import com.bleachmod.common.quest.QuestProgress;
 import com.bleachmod.common.quest.QuestRegistry;
@@ -17,24 +20,50 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public class QuestEvents {
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void onCampaignDamage(LivingDamageEvent event) { CampaignActivities.damage(event); }
+
+    @SubscribeEvent
+    public static void onCampaignBlockUse(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && event.getEntity() instanceof ServerPlayer player
+                && CampaignActivities.useBlock(player, event.getPos())) {
+            event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onCampaignLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) CampaignActivities.interrupt(player);
+    }
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) {
             return;
         }
-        if (event.player.tickCount % 20 != 0) {
-            return;
-        }
         if (!(event.player instanceof ServerPlayer player)) {
             return;
         }
+        CampaignActivities.tick(player);
+        if (player.tickCount % 20 != 0) return;
         PlayerCapability.get(player).ifPresent(data -> processItemObjectives(player, data));
         RukiaOpeningQuest.recoverMissingEncounter(player);
+        KonSchoolQuest.recoverMissingEncounter(player);
+        PlayerCapability.get(player).ifPresent(data -> {
+            var quests = data.getPlayerQuestData();
+            for (String key : quests.getAcceptedQuestIds()) {
+                Quest quest = QuestRegistry.getQuest(key);
+                if (CampaignMission.isEncounter(quest)) CampaignMission.recoverCombat(player, quest, quests.getProgress(key));
+            }
+        });
     }
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
@@ -124,7 +153,9 @@ public class QuestEvents {
                     if (!kill.matches(killed, questKey, i)) {
                         continue;
                     }
+                    int before = progress.getObjectiveProgress(i);
                     QuestService.incrementObjective(killer, data, questKey, quest, i, 1);
+                    if (progress.getObjectiveProgress(i) > before) progress.forgetCampaignActor(killed.getUUID());
                     if (!quest.isParallelObjectives()) break;
                 }
             }
@@ -132,12 +163,15 @@ public class QuestEvents {
     }
 
     private static void handlePlayerQuestFailure(ServerPlayer deadPlayer) {
+        CampaignActivities.interrupt(deadPlayer);
         PlayerCapability.get(deadPlayer).ifPresent(data -> {
             PlayerQuestData pqd = data.getPlayerQuestData();
             for (String questKey : pqd.getAcceptedQuestIds()) {
                 Quest quest = QuestRegistry.getQuest(questKey);
-                if (quest != null && quest.hasKillObjective()) {
-                    if (RukiaOpeningQuest.isStaged(quest) && !RukiaOpeningQuest.isChad(quest)) RukiaOpeningQuest.onPlayerDeath(deadPlayer, questKey);
+                if (CampaignMission.isEncounter(quest)) CampaignMission.retry(deadPlayer, quest, pqd.getProgress(questKey));
+                else if (quest != null && quest.hasKillObjective()) {
+                    if (KonSchoolQuest.isStaged(quest)) KonSchoolQuest.resetAttempt(deadPlayer, quest, pqd.getProgress(questKey));
+                    else if (RukiaOpeningQuest.isStaged(quest) && !RukiaOpeningQuest.isChad(quest)) RukiaOpeningQuest.onPlayerDeath(deadPlayer, questKey);
                     else QuestService.failQuest(deadPlayer, data, questKey);
                 }
             }

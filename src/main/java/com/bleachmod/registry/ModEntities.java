@@ -71,6 +71,13 @@ public class ModEntities {
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_HANATARO = registerNpc("hanataro");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_URURU = registerNpc("ururu");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_KON = registerNpc("kon");
+    public static final RegistryObject<EntityType<com.bleachmod.entity.CampaignTrainingActor>> TRAINING_URURU = registerTrainingActor("story_training_ururu");
+    public static final RegistryObject<EntityType<com.bleachmod.entity.CampaignTrainingActor>> TRAINING_URAHARA = registerTrainingActor("story_training_urahara");
+
+    private static RegistryObject<EntityType<com.bleachmod.entity.CampaignTrainingActor>> registerTrainingActor(String id) {
+        return ENTITY_TYPES.register(id, () -> EntityType.Builder.of(com.bleachmod.entity.CampaignTrainingActor::new, MobCategory.MISC)
+                .sized(0.6F, 1.8F).clientTrackingRange(8).noSave().build(id));
+    }
 
     static {
         // Skin-only NPCs from the roster; the quest givers above keep their fields for direct references.

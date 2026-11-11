@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
@@ -36,31 +37,76 @@ public final class StoryQuestService {
 
     public static QuestWaypoint target(ServerPlayer player, Quest quest, QuestProgress progress) {
         var story = quest.getStory();
-        return QuestNpcLocations.get(player.server).resolveContext(story.targetNpc(), story.targetContext(),
+        var index = QuestNpcLocations.get(player.server);
+        var waypoint = index.resolveContext(story.targetNpc(), story.targetContext(),
                 story.dimension(), progress.getStoryTargetUuid(), player.getX(), player.getY(), player.getZ());
+        if (waypoint == null && progress.getStoryTargetUuid() != null && !progress.isEncounterStarted()
+                && (KonSchoolQuest.isStaged(quest) || (CampaignMission.isEncounter(quest) && !CampaignMission.startsAtNpc(quest)))) {
+            return index.resolveContext(story.targetNpc(), story.targetContext(), story.dimension(), null,
+                    player.getX(), player.getY(), player.getZ());
+        }
+        return waypoint;
     }
 
     public static QuestWaypoint encounterWaypoint(ServerPlayer player, Quest quest, QuestProgress progress) {
-        if (!RukiaOpeningQuest.isChad(quest) || !RukiaOpeningQuest.isStaged(quest)
-                || !progress.matchesDefinition(quest) || !progress.isEncounterStarted()
-                || RukiaOpeningQuest.stage(progress) != 1 || progress.getEncounterActor() == null) return null;
+        if (CampaignMission.manages(quest) && progress.isEncounterStarted() && progress.matchesDefinition(quest)) {
+            if (!CampaignMission.isEncounter(quest)) return CampaignActivities.waypoint(player, quest, progress);
+            if (quest.getObjectives().get(1) instanceof KillObjective && player.serverLevel() == encounterLevel(player, quest)) {
+                var actor = progress.campaignActors().stream().map(player.serverLevel()::getEntity)
+                        .filter(entity -> entity != null && entity.isAlive()).min(java.util.Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
+                if (actor != null) return new QuestWaypoint(actor.getUUID(), CampaignMission.ENEMY_MARKER,
+                        quest.getStory().dimension(), actor.blockPosition(), quest.getStory().targetContext());
+            }
+            return null;
+        }
+        String marker;
+        if (KonSchoolQuest.isStaged(quest) && KonSchoolQuest.combatActive(quest, progress)) {
+            marker = KonSchoolQuest.HOLLOW_WAYPOINT;
+        } else if (RukiaOpeningQuest.isChad(quest) && RukiaOpeningQuest.isStaged(quest)
+                && progress.matchesDefinition(quest) && progress.isEncounterStarted() && RukiaOpeningQuest.stage(progress) == 1) {
+            marker = RukiaOpeningQuest.SHRIEKER_ACTOR;
+        } else return null;
+        if (progress.getEncounterActor() == null) return null;
         var story = quest.getStory();
-        var level = player.server.getLevel(ResourceKey.create(Registries.DIMENSION, story.dimension()));
+        var level = encounterLevel(player, quest);
         if (level == null) return null;
         var actor = level.getEntity(progress.getEncounterActor());
         if (actor != null && actor.isAlive()) progress.trackEncounter(actor);
         return progress.getEncounterPos() == null ? null : new QuestWaypoint(progress.getEncounterActor(),
-                RukiaOpeningQuest.SHRIEKER_ACTOR, story.dimension(), progress.getEncounterPos(), story.targetContext());
+                marker, story.dimension(), progress.getEncounterPos(), story.targetContext());
+    }
+
+    public static boolean visibleObjective(Quest quest, QuestProgress progress, int index) {
+        if (KonSchoolQuest.isStaged(quest)) return index == 0 || (progress != null && progress.getObjectiveProgress(0) > 0);
+        if (CampaignMission.manages(quest)) return index <= CampaignMission.stage(quest, progress);
+        return RukiaOpeningQuest.visibleObjective(quest, progress, index);
+    }
+
+    static boolean isEncounterMissing(ServerPlayer player, Quest quest, QuestProgress progress) {
+        if (progress.getEncounterActor() == null || progress.getEncounterPos() == null) return false;
+        var level = encounterLevel(player, quest);
+        if (level == null) return false;
+        var actor = level.getEntity(progress.getEncounterActor());
+        if (actor != null && actor.isAlive()) {
+            progress.trackEncounter(actor);
+            return false;
+        }
+        return level.hasChunkAt(progress.getEncounterPos());
+    }
+
+    static ServerLevel encounterLevel(ServerPlayer player, Quest quest) {
+        return player.server.getLevel(ResourceKey.create(Registries.DIMENSION, quest.getStory().dimension()));
     }
 
     public static void begin(ServerPlayer player, String key) {
-        if (RukiaOpeningQuest.isStaged(QuestRegistry.getQuest(key))) return;
+        Quest quest = QuestRegistry.getQuest(key);
+        if (RukiaOpeningQuest.isStaged(quest) || CampaignMission.manages(quest)) return;
         beginEncounter(player, key);
     }
 
     static void beginOpening(ServerPlayer player, String key) { cleanup(player, key); beginEncounter(player, key); }
 
-    private static void beginEncounter(ServerPlayer player, String key) {
+    static void beginEncounter(ServerPlayer player, String key) {
         var data = PlayerCapability.get(player).orElse(null);
         Quest quest = QuestRegistry.getQuest(key);
         if (data == null || quest == null || !quest.isStory() || !"shinigami".equals(data.getCharacter().getRace())) return;
@@ -69,24 +115,36 @@ public final class StoryQuestService {
                 || progress.isEncounterStarted() || !quest.getPrerequisites().evaluate(data)) return;
         Component pending = pendingReason(quest);
         if (pending != null) { player.displayClientMessage(pending, false); return; }
+        boolean school = KonSchoolQuest.isStaged(quest);
+        boolean campaign = CampaignMission.isEncounter(quest);
         QuestWaypoint target = target(player, quest, progress);
         if (target == null || !target.dimension().equals(player.level().dimension().location())
-                || target.pos().distToCenterSqr(player.position()) > 48 * 48
                 || !(player.serverLevel().getEntity(target.entityId()) instanceof QuestNpcEntity npc)
+                || (school ? npc.blockPosition() : target.pos()).distToCenterSqr(player.position()) > KonSchoolQuest.START_RADIUS * KonSchoolQuest.START_RADIUS
                 || !npc.isAlive() || !npc.getNpcId().equals(quest.getStory().targetNpc()) || !npc.getQuestContext().equals(target.context())) {
             player.displayClientMessage(Component.translatable("message.bleachmod.story.location_required"), false); return;
         }
-        if (!spawnEncounter(player, quest, target)) {
+        if (school || campaign) cleanup(player, key); // Also removes loaded actors from the previous saved definition.
+        var anchor = new QuestWaypoint(npc.getUUID(), npc.getNpcId(), target.dimension(), npc.blockPosition(), npc.getQuestContext());
+        if (!spawnEncounter(player, quest, progress, anchor)) {
             player.displayClientMessage(Component.translatable("message.bleachmod.story.no_space"), false); return;
         }
         progress.setStoryTargetUuid(target.entityId());
         progress.setEncounterStarted(true);
-        if (RukiaOpeningQuest.isOpening(quest)) QuestService.incrementObjective(player, data, key, quest, 0, 1);
+        if (school || campaign || RukiaOpeningQuest.isOpening(quest)) QuestService.incrementObjective(player, data, key, quest, 0, 1);
+        if (school && progress.getObjectiveProgress(0) == 0) {
+            KonSchoolQuest.resetAttempt(player, quest, progress);
+            return;
+        }
+        if (campaign && progress.getObjectiveProgress(0) == 0) {
+            CampaignMission.retry(player, quest, progress);
+            return;
+        }
         com.bleachmod.server.events.QuestNavigationEvents.refresh(player);
         SyncHelper.progression(player);
     }
 
-    private static boolean spawnEncounter(ServerPlayer player, Quest quest, QuestWaypoint target) {
+    private static boolean spawnEncounter(ServerPlayer player, Quest quest, QuestProgress progress, QuestWaypoint target) {
         var level = player.serverLevel();
         List<Mob> prepared = new ArrayList<>();
         for (int i = 0; i < quest.getObjectives().size(); i++) {
@@ -97,30 +155,8 @@ public final class StoryQuestService {
             if (type == null || kill.getSpawnMode() != KillObjective.SpawnMode.QUEST) return false;
             for (int n = 0; n < kill.getRequired(); n++) {
                 if (!(type.create(level) instanceof Mob mob)) return false;
-                boolean placed = false;
-                // Search only loaded space near the authored anchor; never place blocks or force chunks.
-                for (int radius = 6; radius <= 20 && !placed; radius += 2) {
-                    for (int angle = 0; angle < 360 && !placed; angle += 30) {
-                        BlockPos base = target.pos().offset((int) Math.round(Math.cos(Math.toRadians(angle)) * radius), 0,
-                                (int) Math.round(Math.sin(Math.toRadians(angle)) * radius));
-                        for (int dy = 2; dy >= -3 && !placed; dy--) {
-                            BlockPos pos = base.offset(0, dy, 0);
-                            if (!level.hasChunkAt(pos) || !level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)) continue;
-                            mob.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5, player.getYRot(), 0);
-                            if (!level.getWorldBorder().isWithinBounds(mob.getBoundingBox()) || !level.noCollision(mob)
-                                    || level.containsAnyLiquid(mob.getBoundingBox()) || mob.distanceToSqr(player) < 16) continue;
-                            if (prepared.stream().anyMatch(other -> other.getBoundingBox().intersects(mob.getBoundingBox()))) continue;
-                            placed = true;
-                        }
-                    }
-                }
-                if (!placed) { mob.discard(); prepared.forEach(Mob::discard); return false; }
-                mob.getPersistentData().putString(Reference.TAG_QUEST_KEY, quest.getQuestKey());
-                mob.getPersistentData().putInt(Reference.TAG_QUEST_OBJECTIVE_INDEX, i);
-                mob.getPersistentData().putUUID(Reference.TAG_QUEST_OWNER, player.getUUID());
-                var progress = com.bleachmod.common.data.PlayerCapability.get(player).orElseThrow(
-                        () -> new IllegalStateException("Missing quest owner")).getPlayerQuestData().getProgress(quest.getQuestKey());
-                mob.getPersistentData().putUUID("blc_quest_attempt", progress.getAttemptId());
+                if (!placeActor(player, mob, target.pos(), 6, 20, prepared)) { mob.discard(); prepared.forEach(Mob::discard); return false; }
+                tagActor(player, quest, progress, i, mob);
                 mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.EVENT, null, null);
                 mob.setPersistenceRequired();
                 prepared.add(mob);
@@ -128,9 +164,38 @@ public final class StoryQuestService {
         }
         for (Mob mob : prepared) {
             if (!level.addFreshEntity(mob)) { prepared.forEach(Mob::discard); return false; }
-            if (RukiaOpeningQuest.isStaged(quest)) PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing quest owner")).getPlayerQuestData().getProgress(quest.getQuestKey()).trackEncounter(mob);
+            if (RukiaOpeningQuest.isStaged(quest) || KonSchoolQuest.isStaged(quest)) progress.trackEncounter(mob);
         }
+        if (CampaignMission.isEncounter(quest)) prepared.forEach(mob -> progress.campaignActors().add(mob.getUUID()));
         return true;
+    }
+
+    static void tagActor(ServerPlayer player, Quest quest, QuestProgress progress, int index, Mob actor) {
+        var tag = actor.getPersistentData();
+        tag.putString(Reference.TAG_QUEST_KEY, quest.getQuestKey());
+        tag.putInt(Reference.TAG_QUEST_OBJECTIVE_INDEX, index);
+        tag.putUUID(Reference.TAG_QUEST_OWNER, player.getUUID());
+        tag.putUUID("blc_quest_attempt", progress.getAttemptId());
+    }
+
+    /** Search only loaded space near the authored anchor, without placing blocks or forcing chunks. */
+    static boolean placeActor(ServerPlayer player, Mob mob, BlockPos anchor, int minimum, int maximum, List<Mob> prepared) {
+        var level = player.serverLevel();
+        for (int radius = minimum; radius <= maximum; radius += 2) {
+            for (int angle = 0; angle < 360; angle += 30) {
+                BlockPos base = anchor.offset((int) Math.round(Math.cos(Math.toRadians(angle)) * radius), 0,
+                        (int) Math.round(Math.sin(Math.toRadians(angle)) * radius));
+                for (int dy = 2; dy >= -3; dy--) {
+                    BlockPos pos = base.offset(0, dy, 0);
+                    if (!level.hasChunkAt(pos) || !level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)) continue;
+                    mob.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5, player.getYRot(), 0);
+                    if (level.getWorldBorder().isWithinBounds(mob.getBoundingBox()) && level.noCollision(mob)
+                            && !level.containsAnyLiquid(mob.getBoundingBox()) && mob.distanceToSqr(player) >= 16
+                            && prepared.stream().noneMatch(other -> other.getBoundingBox().intersects(mob.getBoundingBox()))) return true;
+                }
+            }
+        }
+        return false;
     }
 
     public static boolean interact(ServerPlayer player, QuestNpcEntity npc) {
@@ -143,6 +208,7 @@ public final class StoryQuestService {
             QuestProgress progress = data.getPlayerQuestData().getProgress(key);
             if (RukiaOpeningQuest.isStaged(quest)) continue; // Dialogue advances only on explicit UI confirmation.
             if (!progress.isEncounterStarted() || !npc.getUUID().equals(progress.getStoryTargetUuid())
+                    || !npc.getNpcId().equals(quest.getStory().targetNpc())
                     || !npc.getQuestContext().equals(quest.getStory().targetContext())
                     || !quest.getStory().dimension().equals(npc.level().dimension().location())) continue;
             for (int i = 0; i < quest.getObjectives().size(); i++) {

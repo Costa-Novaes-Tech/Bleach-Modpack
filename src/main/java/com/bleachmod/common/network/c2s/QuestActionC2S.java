@@ -1,5 +1,8 @@
 package com.bleachmod.common.network.c2s;
 
+import com.bleachmod.common.quest.KonSchoolQuest;
+import com.bleachmod.common.quest.CampaignMission;
+import com.bleachmod.common.quest.CampaignActivities;
 import com.bleachmod.common.quest.QuestService;
 import com.bleachmod.common.quest.Quest;
 import com.bleachmod.common.quest.QuestRegistry;
@@ -13,7 +16,9 @@ import java.util.function.Supplier;
 public record QuestActionC2S(Action action, String questId, int npcEntityId) {
     public enum Action {
         START,
-        BEGIN
+        BEGIN,
+        SPHERE_DOWN,
+        SPHERE_UP
     }
 
     public static void encode(QuestActionC2S msg, FriendlyByteBuf buf) {
@@ -50,11 +55,19 @@ public record QuestActionC2S(Action action, String questId, int npcEntityId) {
                 QuestService.startQuest(player, msg.questId, giver);
             }
             if (msg.action == Action.BEGIN) {
-                if (com.bleachmod.common.quest.RukiaOpeningQuest.isStaged(QuestRegistry.getQuest(msg.questId))) {
+                Quest quest = QuestRegistry.getQuest(msg.questId);
+                if (KonSchoolQuest.isStaged(quest) && msg.npcEntityId != -1) return;
+                if (CampaignMission.manages(quest)) {
+                    CampaignMission.begin(player, quest, msg.npcEntityId);
+                } else if (com.bleachmod.common.quest.RukiaOpeningQuest.isStaged(quest)) {
                     if (player.level().getEntity(msg.npcEntityId) instanceof QuestNpcEntity npc)
                         com.bleachmod.common.quest.RukiaOpeningQuest.dialogue(player, npc, msg.questId);
                     else if (msg.npcEntityId == -1) com.bleachmod.common.quest.RukiaOpeningQuest.retry(player, msg.questId);
                 } else com.bleachmod.common.quest.StoryQuestService.begin(player, msg.questId);
+            }
+            if (msg.action == Action.SPHERE_DOWN || msg.action == Action.SPHERE_UP) {
+                CampaignActivities.adjustSphere(player, QuestRegistry.getQuest(msg.questId), msg.npcEntityId,
+                        msg.action == Action.SPHERE_UP ? 1 : -1);
             }
         });
         ctx.get().setPacketHandled(true);

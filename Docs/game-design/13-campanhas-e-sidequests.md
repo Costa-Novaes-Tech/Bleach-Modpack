@@ -404,6 +404,8 @@ Não tratar essas entradas como quests raciais ou filler. Os demais arcos e o re
 
 ### 10.6. MAIN-SUB-04 — Uma alma fora do lugar
 
+> **Implementação em 10/11/2026.** Urahara (`urahara` / `karakura_loja`) oferece a missão após Chad. O aceite aponta a bússola para Kon (`kon` / `karakura_escola`). O diário inicia o confronto na área indicada, e a bússola passa a acompanhar o Hollow criado para a tentativa. Vitória libera Grand Fisher após o epílogo, sem retorno à loja. Perder a tentativa conserva o aceite e permite reiniciar na escola.
+
 **Estrutura aprovada — M13-05B, 28/10/2026.** Resposta conjunta “Concordo com as recomendações”: incluir a missão curta do incidente da alma modificada, encaminhada por Urahara, com início pelo painel na área da escola, antes de Grand Fisher. CAMP-S01 (6–7) e CAMP-S03 confirmam o contexto de Urahara, a alma artificial no corpo de Ichigo, o perigo perto da escola e a posterior identidade de Kon. A conexão entre oferta, localização e luta abaixo é adaptação; não reencenar toda a perseguição da obra.
 
 | Campo | Estrutura aprovada e pendências |
@@ -419,7 +421,7 @@ Não tratar essas entradas como quests raciais ou filler. Os demais arcos e o re
 | Conclusão | Contrato 03B: vitória e desfecho local validam conclusão; disponibilizar Grand Fisher. Não obrigar retorno à loja somente para clicar em concluir |
 | Recompensa | Marco de campanha; não conceder Kon como pet, item, aliado ou alma utilizável. Ganhos adicionais, participação e replay ainda por ficha |
 | Falha/retomada | M09-06B/07B; área, ocupação, contexto de carregamento e participação exigem M09/M12/M15. Início no painel não cria alvo em outro lugar, teleporte, múltiplas cópias ou instância privada |
-| Pendências | Mapa/posição, perfil do alvo, acesso por caminho, participação/recompensas e diálogo final. Inclusão e fluxo aprovados em 05B; sem implementação/teste |
+| Pendências | Mapa definitivo, perfil próprio do Hollow, acesso por caminho e participação/recompensas adicionais |
 
 **Escolha de cobertura aprovada:** incluir a missão curta, com confronto da ocorrência e continuidade de Kon no contexto. A alternativa de manter o caso apenas em texto foi preterida; preservada em 12.9. Não reclassificar o caso como filler ou conceder poderes/itens por sua inclusão.
 
@@ -933,6 +935,8 @@ A recomendação inicial aplicava a convenção de vitória dos bosses a essa ap
 [Proposta anterior e explicação integral — NÃO ADOTADA](historico/2026-10-28-proposta-m13-19b-aizen-vencivel-nao-adotada.md). Preservar como evidência histórica, sem executar a ficha antiga nem reenviar sua pergunta.
 
 ### 10.32. Sequência consolidada dos dois primeiros arcos
+
+> **Integração de 10/11/2026.** O catálogo executa os fluxos de início e navegação. A isca Quincy usa sua onda de Hollows e as duas ocorrências de Rukia usam instâncias contextuais diferentes. As atividades próprias dependem de áreas autoradas. O usuário escolheu manter bloqueados os chefes sem ficha ou modelo. [Implantação e estado das missões](../planejamento/implantacao-missoes-shinigami-m13.md).
 
 **Fechamento da seleção/estrutura do roteiro em 28/10/2026.** Tabela organiza decisões 01A–19B; não adiciona missões, novos requisitos, recompensas ou implantação. Cada início/conclusão conserva 01A/02A/03B e os limites de acesso/participação das fichas. São **10 missões no arco Substituto e 18 na Soul Society**, incluindo preparações; fases de treino/luta não contam como missões adicionais.
 

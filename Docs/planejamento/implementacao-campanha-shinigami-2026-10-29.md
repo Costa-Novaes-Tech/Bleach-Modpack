@@ -2,6 +2,18 @@
 
 Data: 29/10/2026. Base: M13/10.32, commit `99064862`. Esta entrega implementa o catálogo de 28 missões e a seleção por personagem/contexto/progresso. As fichas narrativas continuam em [M13](../game-design/13-campanhas-e-sidequests.md); este arquivo descreve a integração executável.
 
+O estado atual dos dois arcos, incluindo as etapas restantes e a configuração de mapa, está no [guia de implantação M13](implantacao-missoes-shinigami-m13.md). Os registros datados abaixo preservam as entregas anteriores.
+
+## Quarta missão por etapas — 10/11/2026
+
+`MAIN-SUB-04` v2 começa após Chad. `bleachmod:npc_urahara` (`urahara` / `karakura_loja`) oferece e apresenta o caso. O aceite vincula o UUID de Urahara à oferta. A navegação usa outro UUID, de `bleachmod:npc_kon` (`kon` / `karakura_escola`), no Overworld. Os pontos autorados têm preferência. Sem pontos conhecidos, o servidor posiciona NPCs persistentes em terreno carregado, com o ponto de Kon a aproximadamente 60–72 blocos da loja. Esses pontos provisórios não incluem construções.
+
+O primeiro objetivo é ir à escola e iniciar pelo Diário de Missões. O alcance existente de 48 blocos limita o início e o servidor exige a instância contextual de Kon carregada. Um início válido cria o `bleachmod:hollow` da tentativa, revela a segunda etapa e troca a bússola para o ator. Morte do jogador ou perda do alvo encerra a luta, preserva o aceite e devolve a bússola à escola. A retomada é manual pelo diário. Vitória pessoal válida registra o epílogo de Kon, limpa o destino e disponibiliza Grand Fisher. O incidente é um marco de campanha sem recompensa adicional.
+
+A definição canônica antiga `04.json` recebe backup e migra para v2. Conclusões e definições customizadas são preservadas. Uma luta antiga em andamento precisa ser reiniciada na escola. O objetivo `PANEL_START` requer cliente e servidor com protocolo `2.38`. A campanha desde o início ainda depende do Shrieker em `MAIN-SUB-03`.
+
+[Cenários e capturas de QA](../qa/quests/2026-11-10-kon/README.md).
+
 ## Terceira missão por etapas — 10/11/2026
 
 `MAIN-SUB-03` v2 exige concluir Orihime. O NPC que oferece e inicia é `bleachmod:npc_sado_yasutora`, ID de diálogo `sado_yasutora`, no Overworld com `QuestContext:karakura_periquito`. A oferta usa a instância autorada quando presente. Sem âncora conhecida, o servidor cria uma instância persistente em terreno carregado e adequado depois da liberação. O aceite conserva o UUID do Chad na bússola. Outros NPCs e outras instâncias de Chad não confirmam o diálogo daquela tentativa.
@@ -89,26 +101,26 @@ O comando valida personagem, contexto e dimensão, e oferece sugestões. A dimen
 | 1 | MAIN-SUB-01 | shinigami_substitute:1 | rukia | karakura_inicio | rukia / karakura_inicio | Confronto Hollow implementado; requer área preparada |
 | 2 | MAIN-SUB-02 | shinigami_substitute:2 | Painel / diálogo Rukia | karakura_orihime | rukia / karakura_orihime | Acidwire registrado; etapas de introdução, combate e retorno |
 | 3 | MAIN-SUB-03 | shinigami_substitute:3 | sado_yasutora | karakura_periquito | sado_yasutora / karakura_periquito | Introdução, bússola e desfecho implementados. Combate aguarda Shrieker |
-| 4 | MAIN-SUB-04 | shinigami_substitute:4 | urahara | karakura_loja | kon / karakura_escola | Confronto Hollow implementado; requer área preparada |
+| 4 | MAIN-SUB-04 | shinigami_substitute:4 | urahara | karakura_loja | kon / karakura_escola | Oferta, início no diário, confronto e epílogo implementados; mapa definitivo pendente |
 | 5 | MAIN-SUB-05 | shinigami_substitute:5 | rukia | karakura_cemiterio | rukia / karakura_cemiterio | Boss ainda não registrado |
-| 6 | MAIN-SUB-06A | shinigami_substitute:6 | uryuu | karakura_isca | uryuu / karakura_isca | Confronto Hollow implementado; requer área preparada |
+| 6 | MAIN-SUB-06A | shinigami_substitute:6 | uryuu | karakura_isca | uryuu / karakura_isca | Oferta, onda de três Hollows, navegação e epílogo |
 | 7 | MAIN-SUB-06B | shinigami_substitute:7 | Painel | karakura_menos | uryuu / karakura_menos | Boss ainda não registrado |
 | 8 | MAIN-SUB-07 | shinigami_substitute:8 | Painel | karakura_prisao | kon / karakura_prisao | Boss ainda não registrado |
-| 9 | MAIN-SUB-PREP-01 | shinigami_substitute:9 | urahara | karakura_campo | urahara / karakura_campo | Aguarda percurso/ator/mecânica específica |
-| 10 | MAIN-SUB-08 | shinigami_substitute:10 | urahara | karakura_passagem | urahara / karakura_passagem | Aguarda percurso/ator/mecânica específica |
+| 9 | MAIN-SUB-PREP-01 | shinigami_substitute:9 | urahara | karakura_campo | urahara / karakura_campo | Perseguição e duelo. Requer campo configurado |
+| 10 | MAIN-SUB-08 | shinigami_substitute:10 | urahara | karakura_passagem | urahara / karakura_passagem | Travessia e volta. Requer rota e destinos configurados |
 | 11 | MAIN-SS-01 | shinigami_soul_society:1 | jidanbo | ss_portao | jidanbo / ss_portao | Boss ainda não registrado |
 | 12 | MAIN-SS-GANJU-01 | shinigami_soul_society:2 | ganju | ss_rukongai | ganju / ss_rukongai | Boss ainda não registrado |
-| 13 | MAIN-SS-02 | shinigami_soul_society:3 | kukaku | ss_canhao | kukaku / ss_canhao | Aguarda percurso/ator/mecânica específica |
+| 13 | MAIN-SS-02 | shinigami_soul_society:3 | kukaku | ss_canhao | kukaku / ss_canhao | Esfera e lançamento. Requer perfil e chegada configurados |
 | 14 | MAIN-SS-03A | shinigami_soul_society:4 | Painel | ss_chegada_ikkaku | ikkaku / ss_chegada_ikkaku | Boss ainda não registrado |
 | 15 | MAIN-SS-03B | shinigami_soul_society:5 | Painel | ss_chegada_yumichika | yumichika / ss_chegada_yumichika | Boss ainda não registrado |
 | 16 | MAIN-SS-04 | shinigami_soul_society:6 | Painel | ss_jirobo | uryuu / ss_jirobo | Boss ainda não registrado |
-| 17 | MAIN-SS-05 | shinigami_soul_society:7 | hanataro | ss_galerias | hanataro / ss_galerias | Aguarda percurso/ator/mecânica específica |
+| 17 | MAIN-SS-05 | shinigami_soul_society:7 | hanataro | ss_galerias | hanataro / ss_galerias | Percurso em ordem. Requer pontos configurados |
 | 18 | MAIN-SS-06 | shinigami_soul_society:8 | Painel | ss_renji | renji / ss_renji | Boss ainda não registrado |
 | 19 | MAIN-SS-07 | shinigami_soul_society:9 | Painel | ss_oitava | kyoraku / ss_oitava | Boss ainda não registrado |
 | 20 | MAIN-SS-08 | shinigami_soul_society:10 | Painel | ss_kenpachi | kenpachi / ss_kenpachi | Boss ainda não registrado |
 | 21 | MAIN-SS-09 | shinigami_soul_society:11 | Painel | ss_prisao | rukia / ss_prisao | Interação implementada; requer ponto no mapa |
 | 22 | MAIN-SS-10 | shinigami_soul_society:12 | Painel | ss_mayuri | mayuri / ss_mayuri | Boss ainda não registrado |
-| 23 | MAIN-SS-PREP-01 | shinigami_soul_society:13 | yoruichi | ss_treino | yoruichi / ss_treino | Aguarda percurso/ator/mecânica específica |
+| 23 | MAIN-SS-PREP-01 | shinigami_soul_society:13 | yoruichi | ss_treino | yoruichi / ss_treino | Circuito cronometrado e alvo final. Requer área configurada |
 | 24 | MAIN-SS-11A | shinigami_soul_society:14 | Painel | ss_tosen | tosen / ss_tosen | Boss ainda não registrado |
 | 25 | MAIN-SS-11B | shinigami_soul_society:15 | Painel | ss_komamura | komamura / ss_komamura | Boss ainda não registrado |
 | 26 | MAIN-SS-FRONT-01 | shinigami_soul_society:16 | Painel | ss_soifon | soifon / ss_soifon | Boss ainda não registrado |
@@ -117,12 +129,12 @@ O comando valida personagem, contexto e dimensão, e oferece sugestões. A dimen
 
 `bleachmod:story_*` são contratos de identidade das representações de combate. `story_orihime_brother` agora registra o Acidwire próprio; os demais continuam pendentes, sem mobs de substituição. Ausência do boss gera aviso e impede iniciar/concluir o confronto; não spawna porco, mob genérico ou NPC de serviço. O catálogo permanece válido no reload. A futura integração pode registrar o ID reservado ou migrar explicitamente a definição. Um Kenpachi moderno ou uma versão posterior do personagem não substitui sua representação deste arco. Byakuya permanece uma única missão; fases Shikai/Bankai/Senkei pertencem ao futuro boss, sem três recompensas.
 
-Ururu/Urahara preservam dois objetivos tipados (`PURSUIT`, `HIT`), e a documentação mantém 60 segundos / 30% como referência aprovada. O exercício, seus atores e o checkpoint de Ururu ainda não são executados nesta entrega. Expedição/retorno, esfera/lançamento, galerias e circuito também permanecem bloqueados até terem percursos e validadores reais; não foram reduzidos a falar com NPC ou esperar parado. Essas pendências já constam das fichas M13 e são adicionais aos bosses ausentes. A presença do JSON não significa campanha inteira jogável.
+Ururu/Urahara mantêm os objetivos `PURSUIT` e `HIT`, com 60 segundos / 30% como referência aprovada. Os atores e o checkpoint do duelo estão integrados. Expedição, esfera/lançamento, galerias e circuito têm validadores próprios e exigem pontos configurados no save. Consulte o [guia de implantação](implantacao-missoes-shinigami-m13.md).
 
 A composição de três Hollows em MAIN-SUB-06A é um default provisório de implementação; a quantidade é editável no JSON e precisa de calibração. Distância de início (48 blocos) e busca local de spawn (6–20 blocos, piso firme/espaço livre, somente chunks carregados) são parâmetros de integração, não valores canônicos. O sistema não altera terreno e pode recusar início sem espaço. Posicionar NPCs de combate exige área adequada ao encontro; a validação de colisão não certifica arenas/mapas de terceiros.
 
 ## Compatibilidade e verificação
 
-Protocolo de rede `2.36`: servidor e clientes devem usar esta versão juntos. Contexto de entidade, destino, início e progresso são persistidos/sincronizados. Os novos NPCs Jidanbō, Ganju, Kūkaku, Hanatarō, Ururu e Kon usam Steve provisoriamente; skins existentes não foram trocadas. NPC e boss permanecem entidades distintas.
+O protocolo vigente é `2.39`. Servidor e clientes precisam usar o mesmo build. Contexto de entidade, destino, início e progresso são persistidos ou sincronizados conforme seu ciclo de vida. Jidanbō, Ganju, Kūkaku, Hanatarō, Ururu e Kon usam o visual provisório já existente. NPC e boss permanecem entidades distintas.
 
 [Relatório e evidências](../qa/quests/2026-10-29-story/README.md).

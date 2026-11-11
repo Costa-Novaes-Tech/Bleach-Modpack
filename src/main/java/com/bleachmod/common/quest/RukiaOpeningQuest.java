@@ -61,16 +61,6 @@ public final class RukiaOpeningQuest {
                     QuestParser.parseQuest(contract, "shinigami_substitute").toJson());
         } catch (java.io.IOException | RuntimeException error) { return false; }
     }
-    public static boolean legacyChadDefinition(com.google.gson.JsonObject json) {
-        try {
-            var expected = StoryQuestDefaults.bundled().getAsJsonArray("quests").get(2).getAsJsonObject().deepCopy();
-            expected.addProperty("version", 1);
-            expected.getAsJsonArray("objectives").remove(0);
-            var old = QuestParser.parseQuest(expected, "shinigami_substitute");
-            if (!json.has("title")) return com.google.gson.JsonParser.parseString(old.progressDefinition()).equals(json);
-            return old.toJson().equals(QuestParser.parseQuest(json, "shinigami_substitute").toJson());
-        } catch (java.io.IOException | RuntimeException error) { return false; }
-    }
     public static int stage(QuestProgress p) {
         if (p == null || p.getObjectiveProgress(0) == 0) return 0;
         return p.getObjectiveProgress(1) == 0 ? 1 : 2;
@@ -159,12 +149,8 @@ public final class RukiaOpeningQuest {
             Quest q = QuestRegistry.getQuest(key);
             var p = data.getPlayerQuestData().getProgress(key);
             if (!isStaged(q) || p == null || !p.matchesDefinition(q) || p.getStatus() != QuestStatus.ACCEPTED || stage(p) != 1
-                    || !p.isEncounterStarted() || p.getEncounterActor() == null || p.getEncounterPos() == null) continue;
-            var level = player.server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, q.getStory().dimension()));
-            if (level == null) continue;
-            var actor = level.getEntity(p.getEncounterActor());
-            if (actor instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) { p.trackEncounter(actor); continue; }
-            if (level.hasChunkAt(p.getEncounterPos())) onPlayerDeath(player, key);
+                    || !p.isEncounterStarted()) continue;
+            if (StoryQuestService.isEncounterMissing(player, q, p)) onPlayerDeath(player, key);
         }
     }
     public static void dialogue(ServerPlayer player, QuestNpcEntity npc) { dialogue(player, npc, KEY); }

@@ -3,27 +3,31 @@ package com.bleachmod.common.quest;
 import net.minecraft.nbt.CompoundTag;
 
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 public class QuestProgress {
     private String definition = "";
     /** Legacy saves bind to the definitions loaded on their first upgraded login. */
     public boolean bindDefinition(Quest quest) {
-        if (!matchesDefinition(quest) && RukiaOpeningQuest.isStaged(quest)) {
+        if (!matchesDefinition(quest) && (RukiaOpeningQuest.isStaged(quest) || KonSchoolQuest.isStaged(quest) || CampaignMission.manages(quest))) {
             try {
                 var previous = com.google.gson.JsonParser.parseString(definition).getAsJsonObject();
                 if ((RukiaOpeningQuest.isOpening(quest) && RukiaOpeningQuest.legacyDefinition(previous))
                         || (RukiaOpeningQuest.isOrihime(quest) && RukiaOpeningQuest.legacyOrihimeDefinition(previous))
-                        || (RukiaOpeningQuest.isChad(quest) && RukiaOpeningQuest.legacyChadDefinition(previous))) {
+                        || StoryQuestDefaults.matchesLegacyStages(previous, quest)) {
                     definition = quest.progressDefinition();
                     objectives.clear(); objectiveRequirements.clear();
                     for (int i = 0; i < quest.getObjectives().size(); i++) {
                         objectiveRequirements.put(i, quest.getObjectives().get(i).getRequired());
-                        objectives.put(i, status == QuestStatus.SUCCESS ? 1 : 0);
+                        objectives.put(i, status == QuestStatus.SUCCESS ? quest.getObjectives().get(i).getRequired() : 0);
                     }
                     encounterStarted = false;
                     encounterActor = null;
                     encounterPos = null;
+                    campaignActors.clear();
                     attemptId = java.util.UUID.randomUUID();
                 }
             } catch (RuntimeException ignored) { return false; }
@@ -46,6 +50,14 @@ public class QuestProgress {
     public void markStarterAsauchiGranted() { starterAsauchiGranted = true; }
     private java.util.UUID encounterActor;
     private net.minecraft.core.BlockPos encounterPos;
+    // A directed fight must be restarted after its simulation is lost, including after a server restart.
+    private final Set<UUID> campaignActors = new LinkedHashSet<>();
+    Set<UUID> campaignActors() { return campaignActors; }
+    public void forgetCampaignActor(UUID id) { campaignActors.remove(id); }
+    public record SphereGauge(int value, int low, int high, int held, int required) {}
+    private SphereGauge sphereGauge;
+    public SphereGauge getSphereGauge() { return sphereGauge; }
+    void setSphereGauge(SphereGauge value) { sphereGauge = value; }
     public java.util.UUID getEncounterActor() { return encounterActor; }
     public net.minecraft.core.BlockPos getEncounterPos() { return encounterPos; }
     public void trackEncounter(net.minecraft.world.entity.Entity actor) {
@@ -124,8 +136,16 @@ public class QuestProgress {
         objectives.put(index, 0);
         encounterStarted = false;
         encounterActor = null; encounterPos = null;
+        campaignActors.clear();
+        sphereGauge = null;
         attemptId = java.util.UUID.randomUUID();
         failureCount++;
+    }
+
+    void finishCampaignStage() {
+        encounterStarted = false;
+        sphereGauge = null;
+        attemptId = UUID.randomUUID();
     }
 
     public void initializeRequirements(Quest quest) {
@@ -137,6 +157,8 @@ public class QuestProgress {
         storyTargetUuid = null;
         encounterStarted = false;
         encounterActor = null; encounterPos = null;
+        campaignActors.clear();
+        sphereGauge = null;
         attemptId = java.util.UUID.randomUUID();
         for (int i = 0; i < quest.getObjectives().size(); i++) {
             objectiveRequirements.put(i, quest.getObjectives().get(i).getRequired());
@@ -166,6 +188,8 @@ public class QuestProgress {
         tag.putString("definition", definition);
         tag.putString("status", status.name());
         tag.putInt("failureCount", failureCount);
+        if (sphereGauge != null) tag.putIntArray("sphere", new int[]{sphereGauge.value(), sphereGauge.low(),
+                sphereGauge.high(), sphereGauge.held(), sphereGauge.required()});
         tag.put("objectives", intMap(objectives));
         tag.put("objectiveRequirements", intMap(objectiveRequirements));
         CompoundTag rewardTag = new CompoundTag();
@@ -185,6 +209,10 @@ public class QuestProgress {
         progress.definition = tag.getString("definition");
         progress.status = QuestStatus.fromName(tag.getString("status"));
         progress.failureCount = tag.getInt("failureCount");
+        int[] sphere = tag.getIntArray("sphere");
+        if (sphere.length == 5 && sphere[0] >= 0 && sphere[0] <= 100 && sphere[1] > 0 && sphere[1] <= sphere[2]
+                && sphere[2] <= 100 && sphere[3] >= 0 && sphere[3] <= sphere[4] && sphere[4] > 0)
+            progress.sphereGauge = new SphereGauge(sphere[0], sphere[1], sphere[2], sphere[3], sphere[4]);
         readIntMap(tag.getCompound("objectives"), progress.objectives);
         readIntMap(tag.getCompound("objectiveRequirements"), progress.objectiveRequirements);
         CompoundTag rewardTag = tag.getCompound("rewards");

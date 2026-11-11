@@ -1,0 +1,395 @@
+package com.bleachmod.common.quest;
+
+import com.bleachmod.common.data.PlayerCapability;
+import com.bleachmod.common.data.PlayerData;
+import com.bleachmod.common.network.SyncHelper;
+import com.bleachmod.entity.CampaignTrainingActor;
+import com.bleachmod.entity.QuestNpcEntity;
+import com.bleachmod.registry.ModEntities;
+import com.bleachmod.server.events.QuestNavigationEvents;
+import com.bleachmod.server.world.BleachDimensions;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+
+/** Server-thread state for the M13 exercises and authored routes. An interrupted simulation cannot earn credit. */
+public final class CampaignActivities {
+    private static final int PURSUIT_TICKS = 60 * 20;
+    private static final float PURSUIT_FLOOR = .30F;
+    private static final Map<MinecraftServer, Map<UUID, Run>> ACTIVE = new WeakHashMap<>();
+
+    private static final class Run {
+        final CampaignMission.Activity kind;
+        final CampaignSites.Site site;
+        final QuestWaypoint anchor;
+        final UUID attempt;
+        final int stage;
+        UUID actor;
+        int ticks, elapsed, nextPoint, intensity, held;
+        float healthFloor;
+
+        Run(CampaignMission.Activity kind, CampaignSites.Site site, QuestWaypoint anchor, UUID attempt, int stage) {
+            this.kind = kind;
+            this.site = site;
+            this.anchor = anchor;
+            this.attempt = attempt;
+            this.stage = stage;
+        }
+
+        List<CampaignSites.Point> points() {
+            if (site instanceof CampaignSites.Passage passage) return passage.points();
+            if (site instanceof CampaignSites.Trail trail) return trail.points();
+            return List.of();
+        }
+    }
+
+    private CampaignActivities() {}
+
+    private static Run active(ServerPlayer player) {
+        var world = ACTIVE.get(player.server);
+        return world == null ? null : world.get(player.getUUID());
+    }
+
+    private static Run remove(ServerPlayer player) {
+        var world = ACTIVE.get(player.server);
+        return world == null ? null : world.remove(player.getUUID());
+    }
+
+    static void begin(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, CampaignMission.Activity kind) {
+        if (active(player) != null) return;
+        var pending = StoryQuestService.pendingReason(quest);
+        if (pending != null) { player.displayClientMessage(pending, false); return; }
+        var site = QuestRegistry.campaignSite(quest.getQuestKey());
+        if (site == null) { tell(player, kind.pending()); return; }
+        var target = StoryQuestService.target(player, quest, progress);
+        if (target == null || !target.dimension().equals(player.level().dimension().location())
+                || !(player.serverLevel().getEntity(target.entityId()) instanceof QuestNpcEntity npc)
+                || !npc.isAlive() || !npc.getUUID().equals(progress.getQuestGiverUuid()) || player.distanceToSqr(npc) > 36
+                || !npc.getNpcId().equals(quest.getStory().targetNpc()) || !npc.getQuestContext().equals(target.context())) {
+            tell(player, "message.bleachmod.story.location_required");
+            return;
+        }
+        int stage = CampaignMission.stage(quest, progress);
+        if (stage >= quest.getObjectives().size()) return;
+        var anchor = new QuestWaypoint(npc.getUUID(), target.npcId(), target.dimension(), npc.blockPosition(), target.context());
+        var run = new Run(kind, site, anchor, progress.getAttemptId(), stage);
+        if (!prepare(player, data, quest, progress, run)) return;
+
+        progress.setStoryTargetUuid(anchor.entityId());
+        progress.setEncounterStarted(true);
+        ACTIVE.computeIfAbsent(player.server, ignored -> new HashMap<>()).put(player.getUUID(), run);
+        if (site instanceof CampaignSites.Cannon cannon) {
+            if (stage == 0) updateGauge(player, progress, run, cannon);
+            else {
+                if (moveTo(player, player.serverLevel(), cannon.arrival())) finish(player, data, quest, progress, run);
+                else fail(player, quest, progress, "message.bleachmod.story.unsafe_arrival");
+                return;
+            }
+        }
+        QuestNavigationEvents.refresh(player);
+        SyncHelper.progression(player);
+    }
+
+    private static boolean prepare(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, Run run) {
+        if (run.site instanceof CampaignSites.Training training) return spawnTrainingActor(player, quest, progress, run, training);
+        if (run.site instanceof CampaignSites.Passage passage) {
+            if (data.getStatus().isInCombat() || !travelReady(player, passage)) {
+                tell(player, "message.bleachmod.story.travel_unavailable");
+                return false;
+            }
+            tell(player, "message.bleachmod.story.dangai_context");
+        }
+        if (run.site instanceof CampaignSites.Cannon cannon && (data.getStatus().isInCombat()
+                || !safeArrival(player, player.serverLevel(), cannon.arrival()))) {
+            tell(player, "message.bleachmod.story.travel_unavailable");
+            return false;
+        }
+        return true;
+    }
+
+    private static boolean spawnTrainingActor(ServerPlayer player, Quest quest, QuestProgress progress, Run run, CampaignSites.Training training) {
+        boolean pursuit = run.stage == 0;
+        if (pursuit) {
+            run.healthFloor = player.getMaxHealth() * PURSUIT_FLOOR;
+            if (player.isCreative() || player.getHealth() <= run.healthFloor) {
+                tell(player, "message.bleachmod.story.pursuit_health");
+                return false;
+            }
+        }
+        var type = pursuit ? ModEntities.TRAINING_URURU : ModEntities.TRAINING_URAHARA;
+        var actor = type.get().create(player.serverLevel());
+        if (actor == null) return false;
+        if (!StoryQuestService.placeActor(player, actor, run.anchor.pos(), 4, Math.min(20, training.arenaRadius() - 1), List.of())) {
+            actor.discard();
+            tell(player, "message.bleachmod.story.no_space");
+            return false;
+        }
+        StoryQuestService.tagActor(player, quest, progress, run.stage, actor);
+        actor.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(pursuit ? training.ururuDamage() : training.uraharaDamage());
+        actor.setPersistenceRequired();
+        if (!player.serverLevel().addFreshEntity(actor)) { actor.discard(); return false; }
+        actor.setTarget(player);
+        run.actor = actor.getUUID();
+        return true;
+    }
+
+    public static void tick(ServerPlayer player) {
+        var run = active(player);
+        if (run == null && player.tickCount % 20 != 0) return;
+        var data = PlayerCapability.get(player).orElse(null);
+        if (data == null) return;
+        if (run == null) {
+            var quests = data.getPlayerQuestData();
+            for (String key : quests.getAcceptedQuestIds()) {
+                var quest = QuestRegistry.getQuest(key);
+                if (CampaignMission.Activity.forQuest(quest) != null) CampaignMission.retry(player, quest, quests.getProgress(key));
+            }
+            return;
+        }
+        Quest quest = QuestRegistry.getQuest(run.kind.key());
+        var progress = data.getPlayerQuestData().getProgress(run.kind.key());
+        if (!valid(quest, progress, run) || CampaignMission.Activity.forQuest(quest) != run.kind) {
+            remove(player);
+            StoryQuestService.cleanup(player, run.kind.key());
+            return;
+        }
+        if (!player.isAlive() || player.isSpectator() || !"shinigami".equals(data.getCharacter().getRace())
+                || !run.anchor.dimension().equals(player.level().dimension().location())
+                || !run.site.equals(QuestRegistry.campaignSite(quest.getQuestKey()))) {
+            fail(player, quest, progress, "message.bleachmod.story.activity_retry");
+            return;
+        }
+        run.ticks++;
+        if (run.site instanceof CampaignSites.Training training) tickTraining(player, data, quest, progress, run, training);
+        else if (run.site instanceof CampaignSites.Cannon cannon) tickSphere(player, data, quest, progress, run, cannon);
+        else tickRoute(player, data, quest, progress, run);
+    }
+
+    private static boolean valid(Quest quest, QuestProgress progress, Run run) {
+        return quest != null && progress != null && progress.getStatus() == QuestStatus.ACCEPTED && progress.matchesDefinition(quest)
+                && progress.isEncounterStarted() && run.attempt.equals(progress.getAttemptId())
+                && run.stage == CampaignMission.stage(quest, progress);
+    }
+
+    private static void tickTraining(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, Run run, CampaignSites.Training training) {
+        var level = player.serverLevel();
+        if (!(level.getEntity(run.actor) instanceof CampaignTrainingActor actor) || !actor.isAlive()
+                || !level.isPositionEntityTicking(actor.blockPosition()) || !inRadius(player.position(), run.anchor.pos(), training.arenaRadius())
+                || !inRadius(actor.position(), run.anchor.pos(), training.arenaRadius()) || player.isCreative()) {
+            fail(player, quest, progress, "message.bleachmod.story.activity_retry");
+            return;
+        }
+        if (actor.getTarget() != player) actor.setTarget(player);
+        if (run.stage != 0) return; // Damage to the real duel actor resolves stage two.
+        if (player.getHealth() <= run.healthFloor) { fail(player, quest, progress, "message.bleachmod.story.pursuit_failed"); return; }
+        var path = actor.getNavigation().getPath();
+        boolean reachable = actor.hasLineOfSight(player) && (actor.distanceToSqr(player) <= 9 || path != null && !path.isDone() && path.canReach());
+        if (reachable && ++run.elapsed >= PURSUIT_TICKS) { finish(player, data, quest, progress, run); return; }
+        if (run.ticks % 20 == 1) player.displayClientMessage(Component.translatable(reachable
+                        ? "hud.bleachmod.campaign.ururu_timer" : "hud.bleachmod.campaign.ururu_paused",
+                (PURSUIT_TICKS - run.elapsed + 19) / 20, (int) Math.ceil(run.healthFloor * 10) / 10.0), true);
+    }
+
+    public static void damage(LivingDamageEvent event) {
+        if (event.getAmount() <= 0) return;
+        if (event.getEntity() instanceof ServerPlayer player) {
+            var run = active(player);
+            if (run != null && run.kind == CampaignMission.Activity.PREPARATION && run.stage == 0
+                    && player.getHealth() - event.getAmount() <= run.healthFloor)
+                interrupt(player, "message.bleachmod.story.pursuit_failed");
+            return;
+        }
+        if (!(event.getEntity() instanceof CampaignTrainingActor actor) || actor.isUruru()
+                || !(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+        var run = active(player);
+        if (run == null || run.kind != CampaignMission.Activity.PREPARATION || run.stage != 1 || !actor.getUUID().equals(run.actor)) return;
+        var quest = QuestRegistry.getQuest(run.kind.key());
+        PlayerCapability.get(player).ifPresent(data -> {
+            var progress = data.getPlayerQuestData().getProgress(run.kind.key());
+            if (!valid(quest, progress, run) || player.serverLevel() != actor.level() || !player.isAlive()
+                    || !(run.site instanceof CampaignSites.Training training)
+                    || !inRadius(player.position(), run.anchor.pos(), training.arenaRadius())) return;
+            event.setAmount(0);
+            finish(player, data, quest, progress, run);
+        });
+    }
+
+    public static void adjustSphere(ServerPlayer player, Quest quest, int npcId, int direction) {
+        if (quest == null || CampaignMission.Activity.forQuest(quest) != CampaignMission.Activity.CANNON) return;
+        var run = active(player);
+        if (run == null || !(run.site instanceof CampaignSites.Cannon cannon) || run.stage != 0
+                || !(player.level().getEntity(npcId) instanceof QuestNpcEntity npc) || !npc.getUUID().equals(run.anchor.entityId())
+                || !QuestAvailabilityChecker.isOfferedBy(quest, npc) || player.distanceToSqr(npc) > 36
+                || !inRadius(player.position(), run.anchor.pos(), cannon.arenaRadius())) return;
+        PlayerCapability.get(player).ifPresent(data -> {
+            var progress = data.getPlayerQuestData().getProgress(quest.getQuestKey());
+            if (!valid(quest, progress, run)) return;
+            run.intensity = Mth.clamp(run.intensity + Integer.signum(direction) * cannon.step(), 0, 100);
+            if (!inBand(run, cannon)) run.held = 0;
+            updateGauge(player, progress, run, cannon);
+        });
+    }
+
+    private static void tickSphere(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, Run run, CampaignSites.Cannon cannon) {
+        if (!inRadius(player.position(), run.anchor.pos(), cannon.arenaRadius())
+                || !(player.serverLevel().getEntity(run.anchor.entityId()) instanceof QuestNpcEntity npc) || !npc.isAlive()) {
+            fail(player, quest, progress, "message.bleachmod.story.activity_retry");
+            return;
+        }
+        if (run.ticks % cannon.driftTicks() == 0) run.intensity = Math.max(0, run.intensity - 1);
+        run.held = inBand(run, cannon) ? run.held + 1 : 0;
+        if (run.held >= cannon.holdTicks()) finish(player, data, quest, progress, run);
+        else if (run.ticks % 5 == 0) updateGauge(player, progress, run, cannon);
+    }
+
+    private static boolean inBand(Run run, CampaignSites.Cannon cannon) { return run.intensity >= cannon.low() && run.intensity <= cannon.high(); }
+
+    private static void updateGauge(ServerPlayer player, QuestProgress progress, Run run, CampaignSites.Cannon cannon) {
+        var gauge = new QuestProgress.SphereGauge(run.intensity, cannon.low(), cannon.high(), run.held, cannon.holdTicks());
+        if (!gauge.equals(progress.getSphereGauge())) {
+            progress.setSphereGauge(gauge);
+            SyncHelper.progression(player);
+        }
+    }
+
+    private static void tickRoute(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, Run run) {
+        if (run.site instanceof CampaignSites.Trail trail && trail.timeTicks() > 0) {
+            if (run.ticks > trail.timeTicks()) { fail(player, quest, progress, "message.bleachmod.story.circuit_timeout"); return; }
+            if (run.ticks % 20 == 1) player.displayClientMessage(Component.translatable("hud.bleachmod.campaign.circuit_timer",
+                    (trail.timeTicks() - run.ticks + 19) / 20), true);
+        }
+        var points = run.points();
+        if (run.nextPoint < points.size()) {
+            var point = points.get(run.nextPoint);
+            if (!inRadius(player.position(), point.pos(), point.radius())) return;
+            run.nextPoint++;
+            QuestNavigationEvents.refresh(player);
+        }
+        if (run.nextPoint != points.size() || run.kind == CampaignMission.Activity.RESCUE_DRILL) return;
+        if (run.site instanceof CampaignSites.Passage passage) {
+            if (data.getStatus().isInCombat() || !travelReady(player, passage)
+                    || !moveTo(player, player.server.getLevel(BleachDimensions.SOUL_SOCIETY), passage.arrival())) {
+                fail(player, quest, progress, "message.bleachmod.story.travel_unavailable");
+                return;
+            }
+            tell(player, "message.bleachmod.story.return_coordinates", passage.returnGate().getX(), passage.returnGate().getY(), passage.returnGate().getZ());
+        }
+        finish(player, data, quest, progress, run);
+    }
+
+    public static boolean useBlock(ServerPlayer player, BlockPos pos) {
+        if (!player.isAlive() || player.isSpectator() || !inRadius(player.position(), pos, 6)) return false;
+        var data = PlayerCapability.get(player).orElse(null);
+        if (data == null || !"shinigami".equals(data.getCharacter().getRace())) return false;
+        var run = active(player);
+        if (run != null && run.kind == CampaignMission.Activity.RESCUE_DRILL && run.site instanceof CampaignSites.Trail trail
+                && pos.equals(trail.finishBlock()) && run.anchor.dimension().equals(player.level().dimension().location())) {
+            Quest quest = QuestRegistry.getQuest(run.kind.key());
+            var progress = data.getPlayerQuestData().getProgress(run.kind.key());
+            if (valid(quest, progress, run) && run.nextPoint == trail.points().size() && run.ticks <= trail.timeTicks()
+                    && !player.serverLevel().getBlockState(pos).isAir()) finish(player, data, quest, progress, run);
+            else tell(player, "message.bleachmod.story.circuit_finish_required");
+            return true;
+        }
+        String key = CampaignMission.Activity.EXPEDITION.key();
+        if (player.level().dimension() == BleachDimensions.SOUL_SOCIETY && data.getPlayerQuestData().isCompleted(key)
+                && QuestRegistry.campaignSite(key) instanceof CampaignSites.Passage passage && pos.equals(passage.returnGate())) {
+            if (data.getStatus().isInCombat() || !moveTo(player, player.server.overworld(), passage.returnArrival()))
+                tell(player, "message.bleachmod.story.travel_unavailable");
+            return true;
+        }
+        return false;
+    }
+
+    static QuestWaypoint waypoint(ServerPlayer player, Quest quest, QuestProgress progress) {
+        var run = active(player);
+        if (run == null || !quest.getQuestKey().equals(run.kind.key()) || !valid(quest, progress, run)) return null;
+        if (run.actor != null && player.serverLevel().getEntity(run.actor) instanceof CampaignTrainingActor actor && actor.isAlive())
+            return new QuestWaypoint(run.actor, actor.isUruru() ? "story_training_ururu" : "story_training_urahara",
+                    run.anchor.dimension(), actor.blockPosition(), run.anchor.context());
+        var points = run.points();
+        if (run.nextPoint < points.size()) return marker(run, CampaignMission.CHECKPOINT_MARKER, points.get(run.nextPoint).pos());
+        if (run.kind == CampaignMission.Activity.RESCUE_DRILL && run.site instanceof CampaignSites.Trail trail)
+            return marker(run, CampaignMission.FINISH_MARKER, trail.finishBlock());
+        return null;
+    }
+
+    private static QuestWaypoint marker(Run run, String id, BlockPos pos) {
+        return new QuestWaypoint(run.attempt, id, run.anchor.dimension(), pos, run.anchor.context());
+    }
+
+    public static void interrupt(ServerPlayer player) { interrupt(player, "message.bleachmod.story.activity_retry"); }
+
+    private static void interrupt(ServerPlayer player, String reason) {
+        var run = active(player);
+        if (run == null) return;
+        var data = PlayerCapability.get(player).orElse(null);
+        var quest = QuestRegistry.getQuest(run.kind.key());
+        var progress = data == null ? null : data.getPlayerQuestData().getProgress(run.kind.key());
+        if (valid(quest, progress, run)) fail(player, quest, progress, reason);
+        else { remove(player); StoryQuestService.cleanup(player, run.kind.key()); }
+    }
+
+    private static void fail(ServerPlayer player, Quest quest, QuestProgress progress, String reason) {
+        remove(player);
+        CampaignMission.retry(player, quest, progress);
+        tell(player, reason);
+    }
+
+    private static void finish(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, Run run) {
+        remove(player);
+        QuestService.incrementObjective(player, data, quest.getQuestKey(), quest, run.stage, 1);
+        if (progress.getObjectiveProgress(run.stage) == 0 || progress.getStatus() == QuestStatus.ACCEPTED && progress.allObjectivesComplete(quest)) {
+            CampaignMission.retry(player, quest, progress);
+            return;
+        }
+        StoryQuestService.cleanup(player, quest.getQuestKey());
+        progress.finishCampaignStage();
+        QuestNavigationEvents.refresh(player);
+        SyncHelper.progression(player);
+    }
+
+    private static boolean travelReady(ServerPlayer player, CampaignSites.Passage passage) {
+        var soul = player.server.getLevel(BleachDimensions.SOUL_SOCIETY);
+        return safeArrival(player, soul, passage.arrival()) && !soul.isOutsideBuildHeight(passage.returnGate())
+                && soul.getWorldBorder().isWithinBounds(passage.returnGate()) && !soul.getBlockState(passage.returnGate()).isAir()
+                && safeArrival(player, player.server.overworld(), passage.returnArrival());
+    }
+
+    private static boolean safeArrival(ServerPlayer player, ServerLevel level, BlockPos pos) {
+        if (level == null || level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) return false;
+        var at = Vec3.atBottomCenterOf(pos);
+        var box = player.getDimensions(Pose.STANDING).makeBoundingBox(at.x, at.y, at.z);
+        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)
+                && level.getWorldBorder().isWithinBounds(box) && level.noCollision(player, box) && !level.containsAnyLiquid(box);
+    }
+
+    private static boolean moveTo(ServerPlayer player, ServerLevel level, BlockPos pos) {
+        if (!safeArrival(player, level, pos)) return false;
+        var at = Vec3.atBottomCenterOf(pos);
+        player.teleportTo(level, at.x, at.y, at.z, player.getYRot(), player.getXRot());
+        return player.serverLevel() == level && player.position().distanceToSqr(at) < 1;
+    }
+
+    private static boolean inRadius(Vec3 position, BlockPos center, int radius) {
+        return center.distToCenterSqr(position) <= radius * radius;
+    }
+
+    private static void tell(ServerPlayer player, String key, Object... args) {
+        player.displayClientMessage(Component.translatable(key, args), false);
+    }
+}
