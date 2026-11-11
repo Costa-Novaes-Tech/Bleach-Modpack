@@ -4,6 +4,7 @@ import com.bleachmod.Reference;
 import com.bleachmod.client.gui.ConfirmRaceScreen;
 import com.bleachmod.client.gui.JournalScreen;
 import com.bleachmod.client.input.ModKeybinds;
+import com.bleachmod.client.input.ShunpoInputTracker;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.evolution.TransformationsHelper;
 import com.bleachmod.common.network.NetworkHandler;
@@ -26,14 +27,7 @@ public class ClientForgeEvents {
     private static boolean instantHeld;
     private static boolean dodgeHeld;
     private static boolean guardHeld;
-    private static long lastForwardPress;
-    private static long lastBackPress;
-    private static long lastLeftPress;
-    private static long lastRightPress;
-    private static boolean forwardWasDown;
-    private static boolean backWasDown;
-    private static boolean leftWasDown;
-    private static boolean rightWasDown;
+    private static final ShunpoInputTracker SHUNPO_INPUT_TRACKER = new ShunpoInputTracker();
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -50,6 +44,7 @@ public class ClientForgeEvents {
             com.bleachmod.client.appearance.SkinCompositor.clear();
             lastCharging = false;
             instantHeld = false;
+            SHUNPO_INPUT_TRACKER.reset();
             return;
         }
 
@@ -75,14 +70,7 @@ public class ClientForgeEvents {
                 NetworkHandler.sendToServer(new UpdateStatC2S(UpdateStatC2S.StatAction.ACTION_CHARGE, false));
                 lastCharging = false;
             }
-            forwardWasDown = false;
-            backWasDown = false;
-            leftWasDown = false;
-            rightWasDown = false;
-            lastForwardPress = 0L;
-            lastBackPress = 0L;
-            lastLeftPress = 0L;
-            lastRightPress = 0L;
+            SHUNPO_INPUT_TRACKER.reset();
             return;
         }
 
@@ -95,14 +83,7 @@ public class ClientForgeEvents {
             if (lastCharging) NetworkHandler.sendToServer(new UpdateStatC2S(UpdateStatC2S.StatAction.ACTION_CHARGE, false));
             lastCharging = false;
             instantHeld = false;
-            forwardWasDown = false;
-            backWasDown = false;
-            leftWasDown = false;
-            rightWasDown = false;
-            lastForwardPress = 0L;
-            lastBackPress = 0L;
-            lastLeftPress = 0L;
-            lastRightPress = 0L;
+            SHUNPO_INPUT_TRACKER.reset();
             return;
         }
         if (dodgePressed && mc.player.isAlive()) {
@@ -111,39 +92,28 @@ public class ClientForgeEvents {
             NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.DodgeC2S(forward, left));
         }
 
-        boolean forwardDown = mc.options.keyUp.isDown();
-        boolean backDown = mc.options.keyDown.isDown();
-        boolean leftDown = mc.options.keyLeft.isDown();
-        boolean rightDown = mc.options.keyRight.isDown();
-
-        long now = System.currentTimeMillis();
-        boolean doubleTapForward = forwardDown && !forwardWasDown && (now - lastForwardPress <= 300);
-        boolean doubleTapBack = backDown && !backWasDown && (now - lastBackPress <= 300);
-        boolean doubleTapLeft = leftDown && !leftWasDown && (now - lastLeftPress <= 300);
-        boolean doubleTapRight = rightDown && !rightWasDown && (now - lastRightPress <= 300);
-
-        if (forwardDown && !forwardWasDown) lastForwardPress = now;
-        if (backDown && !backWasDown) lastBackPress = now;
-        if (leftDown && !leftWasDown) lastLeftPress = now;
-        if (rightDown && !rightWasDown) lastRightPress = now;
-
-        forwardWasDown = forwardDown;
-        backWasDown = backDown;
-        leftWasDown = leftDown;
-        rightWasDown = rightDown;
-
-        if (mc.player.isAlive() && (doubleTapForward || doubleTapBack || doubleTapLeft || doubleTapRight)) {
-            PlayerCapability.get(mc.player).ifPresent(data -> {
-                if ("shinigami".equals(data.getCharacter().getRace()) && data.getSkills().getLevel("shunpo") >= 1) {
-                    int f = doubleTapForward ? 1 : doubleTapBack ? -1 : 0;
-                    int l = doubleTapLeft ? 1 : doubleTapRight ? -1 : 0;
-                    NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.ShunpoC2S(f, l));
-                    if (doubleTapForward) lastForwardPress = 0L;
-                    if (doubleTapBack) lastBackPress = 0L;
-                    if (doubleTapLeft) lastLeftPress = 0L;
-                    if (doubleTapRight) lastRightPress = 0L;
-                }
-            });
+        if (!mc.player.isAlive()) {
+            SHUNPO_INPUT_TRACKER.reset();
+        } else {
+            ShunpoInputTracker.InputVector shunpoVector = SHUNPO_INPUT_TRACKER.sample(
+                    mc.screen != null,
+                    mc.isWindowActive(),
+                    mc.options.keyUp.isDown(),
+                    mc.options.keyDown.isDown(),
+                    mc.options.keyLeft.isDown(),
+                    mc.options.keyRight.isDown(),
+                    System.currentTimeMillis()
+            );
+            if (shunpoVector.isTriggered()) {
+                PlayerCapability.get(mc.player).ifPresent(data -> {
+                    if ("shinigami".equals(data.getCharacter().getRace()) && data.getSkills().getLevel("shunpo") >= 1) {
+                        NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.ShunpoC2S(
+                                shunpoVector.forward(),
+                                shunpoVector.left()
+                        ));
+                    }
+                });
+            }
         }
         while (ModKeybinds.CYCLE_FORM.consumeClick()) {
             cycleForm(mc);
@@ -188,6 +158,7 @@ public class ClientForgeEvents {
     public static void logout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
         lastCharging = false;
         instantHeld = false;
+        SHUNPO_INPUT_TRACKER.reset();
         com.bleachmod.client.gui.StoryToastManager.clear();
         com.bleachmod.common.quest.QuestRegistry.clearClient();
         com.bleachmod.common.evolution.FormRegistry.clearClient();

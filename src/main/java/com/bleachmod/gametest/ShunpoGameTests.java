@@ -633,4 +633,29 @@ public final class ShunpoGameTests {
 
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void shunpoRefusesNullPlayerAndUncreatedCharacterWithoutPartialCost(GameTestHelper h) {
+        var p = shinigamiPractitioner(h);
+        var d = data(p);
+
+        h.assertTrue(!ShunpoService.execute(null, d, 1, 0), "Absent/null player must be refused cleanly");
+        h.assertTrue(d.getResources().getCurrentReiatsu() == 100.0F, "PE untouched on null player");
+        h.assertTrue(d.getResources().getStamina() == 100.0F, "Stamina untouched on null player");
+        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 0, "Cooldown untouched on null player");
+
+        h.assertTrue(!ShunpoService.execute(p, null, 1, 0), "Null data must be refused cleanly");
+
+        d.getStatus().setHasCreatedCharacter(false);
+        Vec3 posBefore = p.position();
+        boolean uncreatedExec = ShunpoService.execute(p, d, 1, 0);
+        h.assertTrue(!uncreatedExec, "Uncreated character state must be refused");
+        h.assertTrue(p.position().equals(posBefore), "Position untouched on uncreated state");
+        h.assertTrue(d.getResources().getCurrentReiatsu() == 100.0F, "PE untouched on uncreated state");
+        h.assertTrue(d.getResources().getStamina() == 100.0F, "Stamina untouched on uncreated state");
+        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 0, "Cooldown untouched on uncreated state");
+        h.assertTrue(!d.getStatus().isDodging() && !d.getStatus().isActionCharging(), "No stuck transient state on refusal");
+
+        h.succeed();
+    }
 }

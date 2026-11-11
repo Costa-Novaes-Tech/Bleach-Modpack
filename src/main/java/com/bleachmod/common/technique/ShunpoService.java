@@ -28,6 +28,9 @@ public final class ShunpoService {
     private ShunpoService() { }
 
     public static boolean execute(ServerPlayer player, PlayerData data, int forward, int left) {
+        if (player == null || data == null) {
+            return false;
+        }
         if (!player.isAlive() || player.isSpectator() || player.isPassenger()) {
             return false;
         }

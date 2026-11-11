@@ -466,11 +466,11 @@ Para não arbitrar mecânicas sem aprovação formal do produto, a fatia do ment
 | Componente / Fluxo | Estado de Homologação | Evidência Técnica | Limitação Material Declarada |
 |---|---|---|---|
 | **ShunpoService (Física e Colisão)** | **PASS** | 20/20 GameTests em `ShunpoGameTests.java` (316/316 total) | Swept volume testado em grade discreta de 0.5b; não substitui percepção visual do jogador em tempo real. |
-| **Sanitização de Rede C2S** | **PASS** | `shunpoDirectionalInputSanitizesMalformedInput`, `shunpoC2SRepeatedDebounceAndMalformedBurstPrevention`, 195 regressões offline | Server-authoritative estrito: cliente envia somente intenção direcional `[-1, 1]`. |
+| **Sanitização de Rede C2S** | **PASS** | `shunpoDirectionalInputSanitizesMalformedInput`, `shunpoC2SRepeatedDebounceAndMalformedBurstPrevention`, `shunpoRefusesNullPlayerAndUncreatedCharacterWithoutPartialCost`, 206 regressões offline | Server-authoritative estrito: cliente envia somente intenção direcional `[-1, 1]`. |
 | **Isolamento Cooperativo (2 Players)** | **PASS** | `shunpoTwoPlayersCoopStrictIsolation` in-engine | Comprovado para 2 FakePlayers simultâneos no mesmo chunk. |
 | **Persistência em Disco e Save Legado** | **PASS** | `shunpoRealDiskFilePersistenceAndLegacyMigration` com arquivo `.dat` temporário | I/O em arquivo compactado testado com NbtIo; arquivos temporários descartados com segurança. |
-| **Transação Atômica de SP (100 SP)** | **PASS** | `ProgressionService.purchaseSkill`, 195 regressões offline | Preço de 100 SP é hipótese de piloto até decisão final P0. |
-| **Ativação por Duplo Toque (Cliente)** | **PENDENTE** | `ClientForgeEvents.java` (anti-chaining e limpeza de GUI validados no modelo offline) | **Limitação Headless:** Requer homologação manual com teclado físico e janela gráfica conectada. |
+| **Transação Atômica de SP (100 SP)** | **PASS** | `ProgressionService.purchaseSkill`, 206 regressões offline | Preço de 100 SP é hipótese de piloto até decisão final P0. |
+| **Ativação por Duplo Toque (Lógica + Cliente)** | **PARCIAL (Lógica PASS / Playtest PENDENTE)** | `ShunpoInputTracker` em produção ligado a `ClientForgeEvents.java`, 12 casos determinísticos offline (`PASS: 206 regression scenarios`) | **Limitação Headless:** Máquina de estado determinística comprovada offline na classe real; sessão interativa em janela GLFW e teclado físico segue **PENDENTE**. |
 | **Entidade e GUI do Mentor** | **PENDENTE (Protótipo)** | Especificação de estados M08/M08a, overload contextual em `ProgressionService` | Aguarda liberação dos 4 gates de produto (Roster, MentorScreen, Tracker e Balanço). |
 | **Preservação de Frentes Paralelas** | **PASS** | Frentes A (Quincy), B (P0/Rukia/Asauchi), C (Acervo), D (Blockbench) e Ryūjin Jakka intactas | Zero alterações em código ou assets das demais frentes. |
 
@@ -483,7 +483,28 @@ Para não arbitrar mecânicas sem aprovação formal do produto, a fatia do ment
 - **Base / Merge-Base:** `662239f1e08cdc7f838b32941daaa7f9d2b6687e`
 - **Java:** OpenJDK Temurin `17.0.20.1+1` (64-Bit Server VM)
 - **Gradle:** `8.8` / Forge `47.4.10` / Minecraft `1.20.1`
-- **JAR Homologado:** `build/libs/bleachmod-0.2.0.jar`
-  - Tamanho: `19.885.357 bytes`
-  - Hash SHA-256: `AADF4BE5B6E6C864186EEFD53F5E7C695DCB82DF76556C669A9E27F77B31ED05`
+- **JAR Atual:** `build/libs/bleachmod-0.2.0.jar`
+  - Tamanho: `19.890.734 bytes` (`mtime: 2026-11-10 22:02:59.045710`)
+  - Hash SHA-256: `41B3F7223C926E02C894DB0DE9274852089E95A098FEDD8D662F64BF80433FFC` (idêntico a `build/reobfJar/output.jar`)
+
+---
+
+## 17. Consolidação da Máquina de Input em Produção (`ShunpoInputTracker`) e Vínculo de Artefatos (10/11/2026)
+
+### 17.1. Correção Estrutural da Lacuna Produção vs Teste
+- Criado helper puro de produção [`ShunpoInputTracker.java`](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_maestria_mentor_shunpo/src/main/java/com/bleachmod/client/input/ShunpoInputTracker.java), sem dependências de Minecraft, Forge ou GLFW, com janela inclusiva documentada (`DOUBLE_TAP_WINDOW_MS = 300L`: `elapsed >= 0 && elapsed <= 300L`), detecção de borda de subida, supressão de `isRepeat`, reset em abertura de tela / perda de foco e cancelamento de eixo em entradas simultâneas contraditórias (`W+S`, `A+D`).
+- [`ClientForgeEvents.java`](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_maestria_mentor_shunpo/src/main/java/com/bleachmod/client/events/ClientForgeEvents.java) passou a delegar toda a detecção e limpeza (`mc.player == null`, `mc.screen != null || !mc.isWindowActive()`, pós-consumo de telas GUI, `!mc.player.isAlive()`, `logout`) à instância única `SHUNPO_INPUT_TRACKER`.
+- [`ShunpoService.java`](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_maestria_mentor_shunpo/src/main/java/com/bleachmod/common/technique/ShunpoService.java) ganhou guarda explícita `player == null || data == null` em `execute(...)`, acompanhada do GameTest `shunpoRefusesNullPlayerAndUncreatedCharacterWithoutPartialCost` em [`ShunpoGameTests.java`](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_maestria_mentor_shunpo/src/main/java/com/bleachmod/gametest/ShunpoGameTests.java).
+- Em [`MvpRegressionTest.java`](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_maestria_mentor_shunpo/src/test/java/com/bleachmod/MvpRegressionTest.java), a antiga classe interna local `DoubleTapTracker` foi removida e substituída por 12 testes determinísticos chamando diretamente `ShunpoInputTracker`, `ShunpoC2S` e `ShunpoService`.
+
+### 17.2. Execuções em Sequência e Auditoria `.class` vs JAR
+1. `./gradlew check --console=plain` → **exit 0**, `PASS: 206 regression scenarios` (206 cenários; zero falhas).
+2. `./gradlew build --console=plain` → **exit 0**, `BUILD SUCCESSFUL`, `PASS: 206 regression scenarios`, gera `build/libs/bleachmod-0.2.0.jar` (`19.890.734 bytes`, mtime `2026-11-10 22:02:59.045710`, SHA-256 `41b3f7223c926e02c894db0de9274852089e95a098fedd8d662f64bf80433ffc`).
+3. `./gradlew runGameTestServer --console=plain` → **exit 0**, `317 GAME TESTS COMPLETE — All 317 required tests passed :)` (21/21 `@GameTest` em `ShunpoGameTests`). Limite declarado: o target `forgegametestserveruserdev` carrega `build/resources/main` e `build/classes/java/main` via `sourceSets.main`, não o JAR reobfuscado; não há perfil Forge empacotado (`build/visual-lab` ausente) configurado neste worktree. Em verificação complementar direta sobre o JAR (`java -cp build/libs/bleachmod-0.2.0.jar`), `ShunpoInputTracker` executou com `JAR_TRACKER_SMOKE_PASS` (`exit 0`).
+4. **Comparação compilado vs JAR:**
+   - `build/classes/java/main/com/bleachmod/client/events/ClientForgeEvents.class`: `10.641 bytes`, SHA-256 `47cfe70c8c84850c837acc4169c50a67e0de72c94acdbe174144fdb0e12f0f27`.
+   - `com/bleachmod/client/events/ClientForgeEvents.class` dentro de `build/libs/bleachmod-0.2.0.jar`: `10.590 bytes`, SHA-256 `5dc7306cc875a9cd0b7674f423b5e6a4c9fb5fa7a39404b3356cca4522a0d8cb`.
+   - **Resultado honesto:** hashes **não idênticos** porque `build.gradle:358` configura `jar { finalizedBy 'reobfJar' }`, que aplica SpecialSource/ASM (`build/reobfJar/output.jar`, mesmo SHA-256 `41b3f722...` do JAR final) remapeando nomes Mojang para SRG (`Minecraft.player` → `f_91074_`) e renumerando índices do *constant pool* (observável até em `ShunpoInputTracker.class`: `3.633 bytes` em ambos, instruções normalizadas idênticas em `javap -c -p`, porém hashes SHA-256 distintos `d16a1b06...` vs `4f0a8448...`). A inspeção `javap -c -p` comprova que `ClientForgeEvents.class` no JAR já contém o novo código (`SHUNPO_INPUT_TRACKER`, `.reset()`, `.sample(...)`, `ShunpoC2S`, sem `lastForwardPress`).
+5. **Playtest em cliente real GLFW/teclado:** **PENDENTE** (sem sessão gráfica interativa humana para testar `W` duplo, `Alt+Tab` e câmera `F5`).
+
 

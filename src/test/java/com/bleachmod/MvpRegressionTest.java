@@ -9,8 +9,15 @@ import com.bleachmod.common.quest.rewards.*;
 import com.bleachmod.common.evolution.*;
 import com.bleachmod.common.ProgressionService;
 import com.bleachmod.client.gui.layout.*;
+import com.bleachmod.client.input.ShunpoInputTracker;
+import com.bleachmod.client.input.ShunpoInputTracker.Direction;
+import com.bleachmod.client.input.ShunpoInputTracker.InputVector;
+import com.bleachmod.common.network.c2s.ShunpoC2S;
+import com.bleachmod.common.technique.ShunpoService;
 import com.google.gson.*;
+import io.netty.buffer.Unpooled;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import java.util.*;
 
 /** Dependency-free regression runner, executed by Gradle check even offline. */
@@ -2386,75 +2393,226 @@ public final class MvpRegressionTest {
             }
             eq(0.5D, d.getCharacter().getMastery("hoho", "shunpo"));
         });
-        test("client double tap input model primes on tap one triggers within 300ms resets buffer and ignores late tap or open screen", () -> {
-            class DoubleTapTracker {
-                long lastPress = 0L;
-                boolean wasDown = false;
-                boolean screenOpen = false;
-                boolean windowActive = true;
-                int triggers = 0;
+        test("case 01: shunpo input tracker primes on first tap without packet including t=0", () -> {
+            ShunpoInputTracker atZero = new ShunpoInputTracker();
+            eq(InputVector.ZERO, atZero.sample(false, true, true, false, false, false, 0L));
+            yes(atZero.isPrimed(Direction.FORWARD));
+            eq(0L, atZero.lastTapMs(Direction.FORWARD));
+            yes(atZero.isDown(Direction.FORWARD));
 
-                void tick(boolean isDown, long now) {
-                    if (screenOpen || !windowActive) {
-                        wasDown = false;
-                        lastPress = 0L;
-                        return;
-                    }
-                    boolean doubleTap = isDown && !wasDown && (now - lastPress <= 300);
-                    if (isDown && !wasDown) lastPress = now;
-                    wasDown = isDown;
-                    if (doubleTap) {
-                        triggers++;
-                        lastPress = 0L;
-                    }
-                }
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1000L, tracker.lastTapMs(Direction.FORWARD));
+        });
+        test("case 02: shunpo input tracker triggers once at 299ms on second tap", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1050L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1299L));
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1300L));
+        });
+        test("case 03: shunpo input tracker inclusive 300ms boundary triggers once and clears prime", () -> {
+            eq(300L, ShunpoInputTracker.DOUBLE_TAP_WINDOW_MS);
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1050L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1300L));
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(0L, tracker.lastTapMs(Direction.FORWARD));
+        });
+        test("case 04: shunpo input tracker expires at 301ms and reprimes as new first tap", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1050L));
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1301L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1301L, tracker.lastTapMs(Direction.FORWARD));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1350L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1550L));
+        });
+        test("case 05: shunpo input tracker ignores held key across multiple ticks", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            int triggers = 0;
+            for (long t = 1000L; t <= 1250L; t += 50L) {
+                if (tracker.sample(false, true, true, false, false, false, t).isTriggered()) triggers++;
+            }
+            eq(0, triggers);
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1260L));
+            if (tracker.sample(false, true, true, false, false, false, 1290L).isTriggered()) triggers++;
+            for (long t = 1320L; t <= 1400L; t += 40L) {
+                if (tracker.sample(false, true, true, false, false, false, t).isTriggered()) triggers++;
+            }
+            eq(1, triggers);
+        });
+        test("case 06: shunpo input tracker suppresses keyboard auto-repeat events", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, false, false, false, false, 1000L));
+            for (long t : new long[]{1040L, 1080L, 1120L}) {
+                eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, true, false, false, false, t));
+            }
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, false, false, false, false, 1140L));
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, true, false, false, false, 1200L));
+
+            ShunpoInputTracker cold = new ShunpoInputTracker();
+            eq(InputVector.ZERO, cold.sample(false, true, true, false, false, false, true, false, false, false, 2000L));
+            yes(!cold.isPrimed(Direction.FORWARD));
+        });
+        test("case 07: shunpo input tracker blocks third rapid tap anti-chaining after valid trigger", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1050L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1200L));
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1250L));
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1350L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1350L, tracker.lastTapMs(Direction.FORWARD));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1400L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1500L));
+        });
+        test("case 08: shunpo input tracker clears key down state and timestamp when GUI opens", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            yes(tracker.isDown(Direction.FORWARD));
+            yes(tracker.isPrimed(Direction.FORWARD));
+
+            // GUI opens while W is down: clears both held key state and timestamp
+            eq(InputVector.ZERO, tracker.sample(true, true, true, false, false, false, 1050L));
+            yes(!tracker.isDown(Direction.FORWARD));
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(0L, tracker.lastTapMs(Direction.FORWARD));
+
+            // GUI closes within <300ms of t=1000: does not ghost-trigger, merely reprimes cleanly
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1150L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1150L, tracker.lastTapMs(Direction.FORWARD));
+
+            // Tap -> release -> open GUI -> close GUI -> tap within <300ms also does not ghost-trigger
+            ShunpoInputTracker releasedBeforeGui = new ShunpoInputTracker();
+            eq(InputVector.ZERO, releasedBeforeGui.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, releasedBeforeGui.sample(false, true, false, false, false, false, 1020L));
+            eq(InputVector.ZERO, releasedBeforeGui.sample(true, true, false, false, false, false, 1050L));
+            yes(!releasedBeforeGui.isDown(Direction.FORWARD));
+            yes(!releasedBeforeGui.isPrimed(Direction.FORWARD));
+            eq(0L, releasedBeforeGui.lastTapMs(Direction.FORWARD));
+            eq(InputVector.ZERO, releasedBeforeGui.sample(false, true, true, false, false, false, 1200L));
+        });
+        test("case 09: shunpo input tracker clears buffer across window focus loss and restore", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1020L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+
+            // Window loses focus (Alt+Tab): clears buffer
+            eq(InputVector.ZERO, tracker.sample(false, false, false, false, false, false, 1050L));
+            yes(!tracker.isDown(Direction.FORWARD));
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(0L, tracker.lastTapMs(Direction.FORWARD));
+
+            // Window regains focus within <300ms of t=1000 and player taps W: no phantom trigger
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1150L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1150L, tracker.lastTapMs(Direction.FORWARD));
+
+            tracker.reset();
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(0L, tracker.lastTapMs(Direction.FORWARD));
+        });
+        test("case 10: shunpo input tracker cardinal diagonal vectors match C2S wire bytes and cancel contradictory inputs", () -> {
+            record Combo(boolean w, boolean s, boolean a, boolean d, int expF, int expL) {}
+            List<Combo> validCombos = List.of(
+                    new Combo(true, false, false, false, 1, 0),
+                    new Combo(false, true, false, false, -1, 0),
+                    new Combo(false, false, true, false, 0, 1),
+                    new Combo(false, false, false, true, 0, -1),
+                    new Combo(true, false, true, false, 1, 1),
+                    new Combo(true, false, false, true, 1, -1),
+                    new Combo(false, true, true, false, -1, 1),
+                    new Combo(false, true, false, true, -1, -1)
+            );
+            for (Combo c : validCombos) {
+                ShunpoInputTracker t = new ShunpoInputTracker();
+                eq(InputVector.ZERO, t.sample(false, true, c.w(), c.s(), c.a(), c.d(), 1000L));
+                eq(InputVector.ZERO, t.sample(false, true, false, false, false, false, 1050L));
+                InputVector actual = t.sample(false, true, c.w(), c.s(), c.a(), c.d(), 1200L);
+                eq(new InputVector(c.expF(), c.expL()), actual);
+
+                FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+                ShunpoC2S.encode(new ShunpoC2S(actual.forward(), actual.left()), buf);
+                ShunpoC2S decoded = ShunpoC2S.decode(buf);
+                eq(c.expF(), decoded.forward());
+                eq(c.expL(), decoded.left());
+
+                var dir = DodgePolicy.direction(decoded.forward(), decoded.left(), 0.0F);
+                yes(Math.abs(dir.length() - 1.0D) < 1.0E-5D);
             }
 
-            DoubleTapTracker tracker = new DoubleTapTracker();
+            // Contradictory simultaneous W+S or A+D cancels opposing axis cleanly
+            ShunpoInputTracker ws = new ShunpoInputTracker();
+            eq(InputVector.ZERO, ws.sample(false, true, true, true, false, false, 1000L));
+            eq(InputVector.ZERO, ws.sample(false, true, false, false, false, false, 1050L));
+            eq(InputVector.ZERO, ws.sample(false, true, true, true, false, false, 1200L));
+            yes(!ws.isPrimed(Direction.FORWARD));
+            yes(!ws.isPrimed(Direction.BACK));
 
-            // 1st press at t=1000: primes, does not trigger
-            tracker.tick(true, 1000);
-            eq(0, tracker.triggers);
-            eq(1000L, tracker.lastPress);
+            // Prime W, press W+S, release S while keeping W down -> no phantom dash
+            ShunpoInputTracker cancelAfterPrime = new ShunpoInputTracker();
+            eq(InputVector.ZERO, cancelAfterPrime.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, cancelAfterPrime.sample(false, true, true, true, false, false, 1100L));
+            yes(!cancelAfterPrime.isPrimed(Direction.FORWARD));
+            eq(InputVector.ZERO, cancelAfterPrime.sample(false, true, true, false, false, false, 1150L));
 
-            // Hold at t=1050: no trigger
-            tracker.tick(true, 1050);
-            eq(0, tracker.triggers);
+            // Simultaneous contradictory W+S combined with clean diagonal-candidate A resolves unambiguously to (0, 1)
+            ShunpoInputTracker wsa = new ShunpoInputTracker();
+            eq(InputVector.ZERO, wsa.sample(false, true, true, true, true, false, 1000L));
+            eq(InputVector.ZERO, wsa.sample(false, true, false, false, false, false, 1050L));
+            eq(new InputVector(0, 1), wsa.sample(false, true, true, true, true, false, 1200L));
+        });
+        test("case 11: shunpo absent player and invalid pre-server state reject without partial resource consumption", () -> {
+            PlayerData d = player();
+            d.getSkills().registerOrUpdate("shunpo", 1);
+            d.getSkills().setSkillLevel("shunpo", 1);
+            d.getCharacter().setMastery("hoho", "shunpo", 0.0D);
 
-            // Release at t=1100
-            tracker.tick(false, 1100);
-            eq(0, tracker.triggers);
+            float peBefore = d.getResources().getCurrentReiatsu();
+            float staminaBefore = d.getResources().getStamina();
+            yes(!ShunpoService.execute(null, d, 1, 0));
+            yes(!ShunpoService.execute(null, null, 1, 0));
+            eq(peBefore, d.getResources().getCurrentReiatsu());
+            eq(staminaBefore, d.getResources().getStamina());
+            eq(0, d.getStatus().getShunpoCooldownTicks());
+            eq(0.0D, d.getCharacter().getMastery("hoho", "shunpo"));
 
-            // 2nd press at t=1200 (delta = 200ms <= 300ms): TRIGGERS!
-            tracker.tick(true, 1200);
-            eq(1, tracker.triggers);
-            eq(0L, tracker.lastPress);
+            // Server cooldown debounce + cooldown guard invariants
+            yes(d.getStatus().allowAction(100L));
+            yes(!d.getStatus().allowAction(101L));
+            d.getStatus().setShunpoCooldownTicks(ShunpoService.COOLDOWN_TICKS);
+            eq(100, d.getStatus().getShunpoCooldownTicks());
+        });
+        test("case 12: shunpo server rejection leaves client input tracker and transient state unlocked for retry", () -> {
+            ShunpoInputTracker clientTracker = new ShunpoInputTracker();
+            PlayerData d = player();
+            d.getSkills().registerOrUpdate("shunpo", 1);
+            d.getSkills().setSkillLevel("shunpo", 1);
 
-            // Release at t=1250
-            tracker.tick(false, 1250);
+            // Client pair 1 triggers C2S, server refuses (absent player / rejected execution)
+            eq(InputVector.ZERO, clientTracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, clientTracker.sample(false, true, false, false, false, false, 1040L));
+            InputVector firstVec = clientTracker.sample(false, true, true, false, false, false, 1180L);
+            eq(new InputVector(1, 0), firstVec);
+            yes(!ShunpoService.execute(null, d, firstVec.forward(), firstVec.left()));
 
-            // 3rd rapid press at t=1350 (delta = 150ms from previous tap, but prime was reset to 0): NO TRIGGER, primes new
-            tracker.tick(true, 1350);
-            eq(1, tracker.triggers);
-            eq(1350L, tracker.lastPress);
+            // No client local animation/charging/dodge lock remains and fresh double-tap pair still works
+            yes(!clientTracker.isPrimed(Direction.FORWARD));
+            yes(!d.getStatus().isDodging());
+            yes(!d.getStatus().isActionCharging());
+            eq(0, d.getStatus().getShunpoCooldownTicks());
 
-            // Release at t=1400
-            tracker.tick(false, 1400);
-
-            // 4th press at t=1800 (delta = 450ms > 300ms): TIMEOUT, NO TRIGGER, primes new
-            tracker.tick(true, 1800);
-            eq(1, tracker.triggers);
-            eq(1800L, tracker.lastPress);
-
-            // Screen open (e.g. Chat/GUI) at t=1900 with key still down
-            tracker.screenOpen = true;
-            tracker.tick(true, 1900);
-            eq(false, tracker.wasDown);
-
-            // Screen closes at t=2000, key still down
-            tracker.screenOpen = false;
-            tracker.tick(true, 2000);
-            eq(1, tracker.triggers);
+            eq(InputVector.ZERO, clientTracker.sample(false, true, false, false, false, false, 1220L));
+            eq(InputVector.ZERO, clientTracker.sample(false, true, true, false, false, false, 2000L));
+            eq(InputVector.ZERO, clientTracker.sample(false, true, false, false, false, false, 2040L));
+            eq(new InputVector(1, 0), clientTracker.sample(false, true, true, false, false, false, 2150L));
         });
         System.out.println("PASS: "+count+" regression scenarios");
     }
