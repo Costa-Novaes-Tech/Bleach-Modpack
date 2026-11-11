@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "target": "forgeclient",
+  "runtime_version": "1.20.1-forge-47.4.10",
+  "jar_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-quincy-refino-v11\\build\\libs\\bleachmod-0.2.0.jar",
+  "jar_size": 19236875,
+  "jar_sha256": "721e71cfa046f47c10598005837d04aa589a32c8a0b7e515dfb50e2e020fc09c",
+  "duration_seconds": 91.81,
+  "exit_code": 1,
+  "mod_detected_in_log": true,
+  "registries_frozen": true,
+  "title_screen_reached": true,
+  "timed_out": false,
+  "installed_mods": [
+    {
+      "name": "bettercombat-forge-1.9.0+1.20.1.jar",
+      "bytes": 1054339,
+      "sha256": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1"
+    },
+    {
+      "name": "cloth-config-11.1.136-forge.jar",
+      "bytes": 1181413,
+      "sha256": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2"
+    },
+    {
+      "name": "geckolib-forge-1.20.1-4.8.4.jar",
+      "bytes": 1038209,
+      "sha256": "4518779a31b6c2abb92c98b5ad17ef3d60177df68626bfc86c44de2764913c2b"
+    },
+    {
+      "name": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "bytes": 181437,
+      "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691"
+    },
+    {
+      "name": "bleachmod-0.2.0.jar",
+      "bytes": 19236875,
+      "sha256": "721e71cfa046f47c10598005837d04aa589a32c8a0b7e515dfb50e2e020fc09c"
+    }
+  ]
+}

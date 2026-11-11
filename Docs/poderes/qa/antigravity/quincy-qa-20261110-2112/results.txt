@@ -1,0 +1,11 @@
+round=quincy-qa-20261110-2112
+head_commit=6a99d753f4542618f614bb34659c418ab9dc32fc
+branch=codex/quincy-vollstandig-refino-v11
+jar_path=build/libs/bleachmod-0.2.0.jar
+jar_size=19236875
+jar_sha256=721e71cfa046f47c10598005837d04aa589a32c8a0b7e515dfb50e2e020fc09c
+jar_normalized_digest_ex_manifest_files_1151=1218ea3daa0e272b44cc511863a6ae6e2c069697989b38aeb083d6b1ad69d9d2
+gate_A_racial_base=PASS (ConfirmRaceScreen card 2, ConfirmCharacterC2S, ProgressionService.normalize, CapabilityEvents.ForgeBus.clone, cross-race rejection, zero passives)
+gate_B_kit_regressions=PASS (180/180 regressionTest on HEAD 6a99d753 + 301/301 Forge GameTests on run-gametest/base/logs/latest.log from 19:53:47; smoke forgeclient PASS in 91.81s to TitleScreen)
+gate_C_packaged_manual_playtest=PENDENTE (automatable harnesses guarded by !FMLEnvironment.production; requires human interactive run and video capture)
+gate_D_racial_campaign=OUT_OF_SCOPE (posterior work)

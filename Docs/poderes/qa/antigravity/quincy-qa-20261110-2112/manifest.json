@@ -1,0 +1,22 @@
+{
+  "gametest_latest.log": {
+    "bytes": 226992,
+    "sha256": "096ede9c9ede4fedcdd516ecc09fed9bb876189cc80e0e17e03cc5cb76728241"
+  },
+  "packaged_client_console.log": {
+    "bytes": 17949,
+    "sha256": "3c4de5972600b2469041af0d9719e9b4c8cf8ec4ceb0c5c3084afe4155d88b76"
+  },
+  "packaged_smoke_result.json": {
+    "bytes": 1424,
+    "sha256": "0b6c2f7e820a866ad4cabc40e74e41622b8521209ee434d94c0728cb9ab6db23"
+  },
+  "regressionTest_stdout.log": {
+    "bytes": 15141,
+    "sha256": "798f23b3c3a78875839a4d7942485386fb03ea5c45b21f35a329066923232648"
+  },
+  "results.txt": {
+    "bytes": 955,
+    "sha256": "d74e9a7bc09ef8deb7e419b4bdea8fa3f89dca4088eb8ad9ffa07446ddf902ab"
+  }
+}

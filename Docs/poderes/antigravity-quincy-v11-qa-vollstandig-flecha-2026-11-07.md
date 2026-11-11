@@ -363,3 +363,50 @@ Executado: ./gradlew check build runGameTestServer --console=plain (tempo: 3m 43
 - **Manifesto de Assets:** 136 entradas ntegras em `Docs/poderes/qa/antigravity/quincy-a7-qa/manifest.json`.
 - **Governana:** Regras de combate, balanceamento, danos, custos de PE e checkouts de outras frentes 100% preservados.
 
+
+
+---
+
+## 15. Fechamento de Rastreabilidade da Base Racial Quincy, Auditoria de Falhas e Separação A/B/C/D (10/11/2026 — Rodada 21:12)
+
+### 15.1 Baseline Git, JAR Candidato e Separação de Escopo
+- **Checkout Exclusivo:** `C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-quincy-refino-v11`
+- **Branch:** `codex/quincy-vollstandig-refino-v11` (HEAD base auditado: `6a99d753f4542618f614bb34659c418ab9dc32fc`, sem upstream configurado)
+- **JAR Candidato:** `build/libs/bleachmod-0.2.0.jar` (`19.236.875 bytes`, SHA-256 bruto `721e71cfa046f47c10598005837d04aa589a32c8a0b7e515dfb50e2e020fc09c`, `1.251` entradas ZIP totais / `1.151` arquivos ex-manifest com digest normalizado `1218ea3daa0e272b44cc511863a6ae6e2c069697989b38aeb083d6b1ad69d9d2`).
+- **Pasta Canônica Desta Rodada:** `Docs/poderes/qa/antigravity/quincy-qa-20261110-2112` (`manifest.json` com 5 arquivos e `0 mismatches` via `validate_round_manifest.py`, exit 0).
+- **Separação Explícita:**
+  - **A) Base Racial Técnica Quincy (RAC-09, RAC-13/14, M06-09):** `ConfirmRaceScreen` (card 2), `CharacterAppearanceScreen` (catálogo `catalog.json` possui `"races": []` em todas as peças e `"defaults"` apenas para `"shinigami"`, com fallback seguro em `AppearanceCatalog.defaults`), `ConfirmCharacterC2S` (`PlayerData.initializeQuincy()`), persistência de formas vazias (`""`) em `ProgressionService.normalize` e `CapabilityEvents.ForgeBus.clone`, rejeição cruzada em `TechniqueProgression.authorize` + `QuincyTechniqueService.authorize`, e ausência de passivas/Blut/Vollständig/linhagem gratuitos (**PASS**).
+  - **B) Regressões do Kit Vollständig/Flecha:** 180/180 regressões offline reexecutadas no HEAD `6a99d753` (`quincy-qa-20261110-2112/regressionTest_stdout.log`, 2m 13s, exit 0), 301/301 Forge GameTests arquivados de `run-gametest/base/logs/latest.log` (`gametest_latest.log`, `All 301 required tests passed :)`, 19:53:47, exit 0), e smoke `forgeclient` isolado validando o candidato `721e71cf...` (`packaged_smoke_result.json` `duration_seconds: 91.81`, `Sound engine started` aos ~87.3s em `packaged_client_console.log`, exit 0 do runner) (**PASS**).
+  - **C) Gate de Playtest Manual no JAR Empacotado:** **PENDENTE** (sem vídeo contínuo de gameplay interativo em produção; guardas `!FMLEnvironment.production` preservadas intactas em `ClassSelectionQaBootstrap` e `QuincyVollstandigQaSequence`).
+  - **D) Campanha Racial Quincy:** **FORA DO ESCOPO** (etapa posterior, não implementada nem iniciada aqui).
+
+### 15.2 Auditoria Causal das Tentativas Anteriores com `exit 1`
+1. **Runs em CWD incorreto (`Bleach-Modpack-design` sem `cd`):** steps `5010` (`task-5011.log`, cancelado aos 53s, exit 143), `5063` (`task-5064.log`, PASS com **176** cenários) e `5073` (`task-5074.log`, PASS com **176** cenários) rodaram no checkout de design em vez de `Bleach-Modpack-quincy-refino-v11`.
+2. **Falha #1 no worktree Quincy (`task-5080.log`, `./gradlew regressionTest --console=plain`, `:regressionTest FAILED`, 2m 17s, exit 1):** Testes 1..266 passaram; teste 267 (`Strict cross-race rejection between Quincy and Shinigami techniques`, `MvpRegressionTest.java:1898`) chamou `TechniqueProgression.authorize(null, quincy, slot)`, causando `NullPointerException` em `ReleaseAnimationService.busy(ReleaseAnimationService.java:37)` (`p.getUUID()`). Correção aplicada: guarda `if (player == null || data == null) return false;` em `TechniqueProgression.java:31`. Limite auditado: os loops offline em `MvpRegressionTest.java:1894,1898` exercitam a guarda de nulidade, enquanto a rejeição cruzada com `FakePlayer` não nulo é validada pelo GameTest `QuincyGameTests.quincyRejectsShinigamiTechniquesAndRequiresQuincyRace` (`301/301 PASS`).
+3. **Falha #2 no worktree Quincy (`task-5090.log`, `./gradlew regressionTest --console=plain`, `:regressionTest FAILED`, 1m 19s, exit 1):** Teste 267 passou; teste 268 (`Quincy racial baseline contract...`, `MvpRegressionTest.java:1916`) falhou com `Expected 1 but got 0` em `MvpRegressionTest.eq:2099` porque `AttributeData` inicia atributos não comprados em `0`. Corrigido para `eq(0, quincy.getAttributes().level(attr))` em `MvpRegressionTest.java:1916`.
+4. **Bateria final PASS vinculada a `6a99d753` / JAR `721e71cf...`:** `task-5100.log` (`180/180 PASS`, 1m 3s, exit 0), `task-5104.log` + `run-gametest/base/logs/latest.log` (`301/301 PASS`, 5m 44s, exit 0), `task-5116.log` (`./gradlew build`, `180/180 PASS` e JAR `721e71cf...`, 1m 20s, exit 0), `task-5126.log` (`run_packaged_jar_smoke.py`, exit 0) e reexecução de preservação `task-5321.log` -> `quincy-qa-20261110-2112/regressionTest_stdout.log` (`180/180 PASS`, 2m 13s, exit 0).
+5. **Demais ocorrências `exit 1` anteriores na conversa (classificação separada):**
+   - Regressões antigas no checkout design em 28/10 (`task-301.log` `Expected 22 but got 23`; `task-974.log` `Expected 0.5 but got 0.25`);
+   - Falhas de compilação `:compileJava FAILED` (`task-272`, `343`, `351`, `990`, `1415` em 28–29/10 no design; `task-3150.log` `QuincyManifestationQa.java:227` em 06/11 e `task-4079.log` `QuincyVollstandigV11GameTests.java:164` em 09/11 no quincy);
+   - Falhas antigas de `:runGameTestServer FAILED` (`task-369`, `1014`, `1345`, `1788`, `1794`, `2101`, `2151`, `2538` e `task-4095.log` em 09/11 em `quincyarrowtrajectorycontinuityandcancellation`);
+   - Caso negativo intencional de validação (`package_a7_qa_evidence.py --dir ...Temp`, step 4544, exit 1 esperado);
+   - Filtros vazios (`git grep`/`Get-Process` sem match) e erros de aspas PowerShell/one-liners Python (steps 4566, 4591, 4708, 4738, 4742, 4838, 4863..5150).
+
+### 15.3 Tabela Final de Gate e Rastreabilidade
+
+| Requisito | Commit / JAR / Hash | Comando / Log / Exit Code | Resultado | Limite | Próxima Ação |
+|---|---|---|:---:|---|---|
+| **Base racial Quincy (RAC-09, RAC-13/14, M06-09)** | `6a99d753` / JAR `19.236.875 B` `721e71cf...` / `quincy-qa-20261110-2112` | `./gradlew regressionTest --console=plain` (`regressionTest_stdout.log` linhas 189–192, exit 0) + `./gradlew runGameTestServer` (`gametest_latest.log`, exit 0) | **PASS** | Teste offline `MvpRegressionTest:1894,1898` exercita guarda `player == null`; `FakePlayer` não nulo provado em `QuincyGameTests:438-455`. `catalog.json` herda `"defaults.shinigami"` até preset Quincy próprio. | Manter contrato ao implementar M05/M06; preset visual Quincy opcional posterior. |
+| **Regressões kit Vollständig/arco + GameTests** | `6a99d753` / JAR `721e71cf...` (digest ex-manifest 1.151 arquivos `1218ea3d...`) | `regressionTest_stdout.log` (180/180, exit 0) + `gametest_latest.log` (301/301, exit 0) + `validate_round_manifest.py` (5/5, exit 0) | **PASS** | Frames/MP4s A7 em `quincy-qa-20261110-1620` permanecem em `userdev` no candidato `c6cafce4` (`f535fbf2...`), preservados sem alteração balística em `6a99d753`. | Preservar `quincy-qa-20261110-2112` no commit local. |
+| **Smoke do JAR empacotado (`forgeclient`)** | JAR `721e71cf...` / `packaged_smoke_result.json` (`0b6c2f7e...`) + `packaged_client_console.log` (`3c4de597...`) | `run_packaged_jar_smoke.py` (exit 0; `duration_seconds: 91.81`; `Sound engine started` ~87.3s) | **PASS** | Prova inicialização até TitleScreen em perfil isolado `build/packaged-qa-quincy`; Java retorna `1` apenas por `proc.terminate()` controlado no Windows. | Usar perfil isolado `build/packaged-qa-quincy` para o playtest manual. |
+| **Gate C — Playtest manual interativo do JAR empacotado** | JAR `721e71cf...` | Não automatizável sem violar `!FMLEnvironment.production`; sem gravação contínua pelo agente CLI | **PENDENTE** | Guarda `!FMLEnvironment.production` preservada. | Executar roteiro 15.4 com gravação de vídeo contínuo. |
+| **Campanha racial Quincy** | — | — | **FORA DO ESCOPO** | Trabalho posterior. | Iniciar somente em frente/rodada posterior após Gate C. |
+
+### 15.4 Roteiro Curto de Playtest Manual Interativo (Gate C)
+1. Inicie gravação de vídeo contínuo (OBS / Xbox Game Bar / ShareX) e abra o cliente Forge 1.20.1 (`47.4.10`) com `--gameDir C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-quincy-refino-v11\build\packaged-qa-quincy` (JAR candidato `bleachmod-0.2.0.jar` já isolado em `mods/`, sem tocar `.minecraft`).
+2. Crie um mundo singleplayer novo (com comandos habilitados se desejar validar `/bleachdev status`), selecione **Quincy** (card 2) em `ConfirmRaceScreen` e confirme na tela de aparência.
+3. No mundo: verifique `QuincyHud` (`Quincy · Kojaku`), tente acionar slots de técnica Shinigami (devem ser rejeitados) e confirme em `/bleachdev status` que exibe `raça=quincy | kit=Quincy` (e `domínio Quincy=0.0/100`, sem `forma=sealed`).
+4. Faça relog (sair e reentrar no mundo) e provoque morte/respawn: confirme via `QuincyHud` e `/bleachdev status` a persistência de `raça=quincy` e ausência de Zanpakutō selada imposta (`activeForm`/`selectedForm` vazios no save).
+5. Em um segundo mundo/personagem **Shinigami**, confirme `ZanpakutoHud` e rejeição do kit/arco Quincy; depois retorne ao personagem Quincy e valide disparo do Kojaku (`quincy_bow`) e ativação do **Vollständig** (em mundo de teste com `/bleachdev progress vollstandig`, tecla `G`).
+
+*Nota de preservação de workspace:* durante a reexecução de `regressionTest`, o Log4j2 rotacionou localmente `logs/debug-1.log.gz`..`debug-5.log.gz`; nenhum arquivo de `logs/` foi restaurado, apagado ou incluído em staging.
