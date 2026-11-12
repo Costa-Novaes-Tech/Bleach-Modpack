@@ -6,6 +6,7 @@ import com.bleachmod.common.visual.RyujinEyeFlame;
 import com.bleachmod.common.visual.RyujinSealFlow;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import java.util.LinkedHashMap;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.LightTexture;
@@ -20,8 +21,25 @@ import net.minecraftforge.fml.common.Mod;
 
 /** Small authored flamelets, attached to the actual animated head, never a screen overlay. */
 public final class RyujinEyeFlameLayer extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> {
+    private record DeferredCrown(PoseStack pose, RyujinEyeFlame.Flame flame, float top, float bottom) { }
+    private static final LinkedHashMap<Integer, DeferredCrown> DEFERRED = new LinkedHashMap<>();
     private static int cards;
-    public static void beginFrame(){cards=0;}
+    public static void beginFrame(){
+        cards=0;
+        DEFERRED.clear();
+    }
+
+    public static void flushDeferred(MultiBufferSource.BufferSource buffers){
+        if(DEFERRED.isEmpty())return;
+        var type=RyujinFlowRenderer.nativeEyeCrownType();
+        var out=buffers.getBuffer(type);
+        for(var crown:DEFERRED.values()){
+            drawProfileFlame(out,crown.pose(),crown.flame(),crown.top(),crown.bottom());
+            drawFlame(out,crown.pose(),crown.flame(),crown.top(),crown.bottom());
+        }
+        DEFERRED.clear();
+        buffers.endBatch(type);
+    }
     public static int cardCount(){return cards;}
     public RyujinEyeFlameLayer(RenderLayerParent<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> parent){super(parent);}
     @Override public void render(PoseStack pose,MultiBufferSource buffers,int light,AbstractClientPlayer player,
@@ -45,11 +63,18 @@ public final class RyujinEyeFlameLayer extends RenderLayer<AbstractClientPlayer,
             vertex(out,pose,ex,ey-endWidth,ez,1,endV,t.endAlpha());vertex(out,pose,ex,ey+endWidth,ez,0,endV,t.endAlpha());
         }
         int frame=Math.floorMod((int)Math.floor(tick/3),8);
-        out=buffers.getBuffer(RyujinFlowRenderer.eyeCrownType());
         var core=RyujinEyeFlame.core(tick);
         float top=frame/8F,bottom=(frame+1)/8F;
-        drawProfileFlame(out,pose,core,top,bottom);
-        drawFlame(out,pose,core,top,bottom);
+        if(Boolean.getBoolean("bleachmod.ryujinEyeComposite")&&RyujinSolarShader.compositeAfterLevel()){
+            var snapshot=new PoseStack();
+            snapshot.last().pose().set(pose.last().pose());
+            snapshot.last().normal().set(pose.last().normal());
+            DEFERRED.put(player.getId(),new DeferredCrown(snapshot,core,top,bottom));
+        }else{
+            out=buffers.getBuffer(RyujinFlowRenderer.eyeCrownType());
+            drawProfileFlame(out,pose,core,top,bottom);
+            drawFlame(out,pose,core,top,bottom);
+        }
         cards+=2+flames.size()+trail.size();pose.popPose();
     }
     private static void drawFlame(VertexConsumer out,PoseStack pose,RyujinEyeFlame.Flame f,float top,float bottom){

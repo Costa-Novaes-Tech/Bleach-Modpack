@@ -11,7 +11,7 @@ public final class RyujinFireLayout {
         final int stride;final double width;
         Detail(int stride,double width){this.stride=stride;this.width=width;}
     }
-    public enum Layer { BLADE, BASE, CURTAIN, CORONA, ABSORPTION, BACKDROP, LATERAL, SMOKE }
+    public enum Layer { BLADE, BASE, CURTAIN, CORONA, ABSORPTION, BACKDROP, LATERAL, SMOKE, INTERMEDIATE, SKULL_SMOKE, SKULL_FIRE, SKULL_THROAT }
     public record Card(Layer layer,Vec3 at,double width,double height,int alpha,boolean alternate,int seed) { }
     private RyujinFireLayout() { }
     private static double noise(int i){double v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v);}
@@ -43,10 +43,10 @@ public final class RyujinFireLayout {
         if(!Double.isFinite(phase)||!Double.isFinite(realTick)||phase<0||phase>=RyujinBankaiTimeline.ABSORPTION_END)return cards;
         Vec3 side=new Vec3(forward.z,0,-forward.x);
         double ignition=RyujinBankaiPresentation.ignition(phase);
-        double drain=1-RyujinBankaiTimeline.progress(phase,32,52);
+        double drain=1-RyujinBankaiTimeline.progress(phase,48,52);
         double wall=RyujinBankaiTimeline.progress(phase,10,20)*drain;
         double burst=RyujinBankaiTimeline.progress(phase,20,23)*(1-RyujinBankaiTimeline.progress(phase,26,30));
-        double contract=RyujinBankaiTimeline.progress(phase,32,52);
+        double contract=RyujinBankaiTimeline.progress(phase,48,52);
         Vec3 target=blade==null?anchor.add(0,1,0):blade.hand().lerp(blade.tip(),.55);
 
         // Two interleaved tongues coat the blade; keep the guard/hand readable.
@@ -54,6 +54,7 @@ public final class RyujinFireLayout {
             double p=.12+.86*(i/2.0)/18;
             double grip=Math.min(1,p/.34);
             double h=ignition*(.38+.48*noise(i+23))*(.86+.14*Math.sin(realTick*.22+i*1.6))*grip;
+            if(phase<20)h*=.28; // Vertical invocation: keep the hand, eye and blade silhouette readable.
             Vec3 at=blade.hand().lerp(blade.tip(),p).add(side.scale((i%2==0?1:-1)*.045)).add(0,h*.46,0);
             add(cards,Layer.BLADE,at,.16+.09*noise(i+43),h,230*ignition,i);
         }
@@ -91,17 +92,31 @@ public final class RyujinFireLayout {
             add(cards,Layer.CURTAIN,at,(.65+.55*noise(i+31))*wall,h*wall,(125+65*noise(i+9))*wall,i);
         }
         if(pilot && phase>20) addBackdrop(cards,anchor,forward,side,phase,realTick,drain,contract);
-        if(pilot && smoke && phase>21)addSmoke(cards,anchor,forward,side,phase,realTick,drain);
+        if(pilot && phase>20) addIntermediate(cards,anchor,forward,side,phase,realTick,drain);
+        if(pilot && smoke && phase>=20)addSmoke(cards,anchor,forward,side,phase,realTick,drain);
+        if(pilot && smoke)addSkullSmoke(cards,anchor,forward,side,realTick);
 
         // Corona follows the model, with real-time motion even during the scenic hold.
         Vec3 centre=(pilot||RyujinSolarPose.pilot())?RyujinSolarPose.center(anchor,forward,phase,blade):RyujinBankaiPresentation.sunCenter(anchor,forward);
         double radius=RyujinBankaiTimeline.sunRadius(phase);
-        if(radius>.08)for(int i=0;i<48;i++){
-            double a=i*Math.PI*2/48+realTick*.003;
-            double r=radius*(.82+.06*Math.sin(realTick*.07+i));
+        int coronaCount=realTick>=RyujinBankaiTimeline.SKULL_FORMATION_TICK?36:48;
+        if(radius>.08)for(int i=0;i<coronaCount;i++){
+            double a=i*Math.PI*2/coronaCount+realTick*.003;
+            double r=radius*((pilot?.94:.82)+.06*Math.sin(realTick*.07+i));
+            double depth=radius*(pilot?-.29+.08*Math.sin(i*1.9):Math.sin(i*1.9)*.13);
             Vec3 at=centre.add(side.scale(Math.cos(a)*r)).add(0,Math.sin(a)*r*.85,0)
-                    .add(forward.scale(Math.sin(i*1.9)*radius*.13));
-            add(cards,Layer.CORONA,at,radius*.16,radius*(.25+.10*noise(i+4)),190,i);
+                    .add(forward.scale(depth));
+            double width=radius*(pilot?.115+.045*noise(i+29):.16);
+            double height=radius*((pilot?.19:.25)+.10*noise(i+4));
+            if(realTick>=194){
+                double aperture=RyujinSkullPresentation.sample(realTick).solarAperture();
+                if(aperture<=.001)continue;
+                double lo=Math.max(at.y-height*.5,centre.y-radius*aperture);
+                double hi=Math.min(at.y+height*.5,centre.y+radius*aperture);
+                height=Math.max(0,hi-lo);
+                at=new Vec3(at.x,(lo+hi)*.5,at.z);
+            }
+            add(cards,Layer.CORONA,at,width,height,pilot?164:190,i);
         }
 
         // Directed streams replace the old tall body-centred vortex during absorption.
@@ -135,19 +150,19 @@ public final class RyujinFireLayout {
 
     private static void addSmoke(List<Card> cards,Vec3 anchor,Vec3 forward,Vec3 side,
                                  double phase,double tick,double drain){
-        for(int i=0;i<6;i++){
-            double x=(i<3?-1:1)*(11+(i%3)*5.8+.8*Math.sin(tick*.037+i));
-            double opacity=RyujinBankaiTimeline.progress(phase,21+i*.26,27+i*.26)*drain;
-            double height=4.4+2*noise(i+64)+.35*Math.sin(tick*.058+i);
-            Vec3 at=anchor.add(side.scale(x)).subtract(forward.scale(16+noise(i+10)*2.6))
-                    .add(0,8.3+height*.34+noise(i+5)*1.4,0);
-            add(cards,Layer.SMOKE,at,6+3*noise(i+82),height,(100+48*noise(i+18))*opacity,i);
+        for(int i=0;i<12;i++){
+            double opacity=RyujinBankaiTimeline.smooth((tick-70-i%4*1.8)/28)*drain;
+            double x=-25+50*i/11.0+.65*Math.sin(tick*.037+i);
+            double height=6.8+2.2*noise(i+64)+.5*Math.sin(tick*.058+i);
+            Vec3 at=anchor.add(side.scale(x)).subtract(forward.scale(16.5+noise(i+10)*2.1))
+                    .add(0,8.4+height*.40+noise(i+5)*1.2,0);
+            add(cards,Layer.SMOKE,at,7.8+2.1*noise(i+82),height,(130+50*noise(i+18))*opacity,i);
         }
     }
 
     private static void addBackdrop(List<Card> cards,Vec3 anchor,Vec3 forward,Vec3 side,
                                     double phase,double realTick,double drain,double contract){
-        int[] counts={24,18,12};
+        int[] counts=realTick>=RyujinBankaiTimeline.SKULL_FORMATION_TICK?new int[]{12,10,6}:new int[]{18,14,8};
         double[] spans={25,22,19};
         for(int layer=0;layer<counts.length;layer++){
             int count=counts[layer];
@@ -165,6 +180,43 @@ public final class RyujinFireLayout {
                 Vec3 at=anchor.add(side.scale(x)).subtract(forward.scale(depth)).add(0,.02+height*.5,0);
                 add(cards,Layer.BACKDROP,at,width,height,alpha,seed);
             }
+        }
+    }
+
+    private static void addIntermediate(List<Card> cards,Vec3 anchor,Vec3 forward,Vec3 side,
+                                         double phase,double tick,double drain){
+        for(int i=0;i<12;i++){
+            double strength=RyujinBankaiTimeline.progress(phase,23+i%3*.3,29+i%3*.3)*drain;
+            double height=(4.5+2.2*noise(i+413))*(.78+.22*Math.sin(tick*.32+i*1.79))*strength;
+            Vec3 at=anchor.add(side.scale(-7+14*i/11.0+.24*Math.sin(tick*.19+i)))
+                    .subtract(forward.scale(10.5+noise(i+27)*.8)).add(0,.04+height*.5,0);
+            add(cards,Layer.INTERMEDIATE,at,(1.25+.55*noise(i+19))*strength,height,195*strength,i);
+        }
+    }
+
+    private static void addSkullSmoke(List<Card> cards,Vec3 anchor,Vec3 forward,Vec3 side,double tick){
+        var skull=RyujinSkullPresentation.sample(tick);
+        double smoke=RyujinSkullPresentation.smoke(tick);
+        if(smoke<.001)return;
+        for(int i=0;i<4;i++){
+            double theta=i*Math.PI*2/4;
+            double x=Math.cos(theta)*(17+.5*Math.sin(tick*.15+i));
+            double y=15+Math.sin(theta)*12;
+            Vec3 at=anchor.add(side.scale(x)).subtract(forward.scale(18.9+.4*noise(i+51))).add(0,y,0);
+            add(cards,Layer.SKULL_SMOKE,at,4.8+noise(i+22)*2,5+noise(i+41)*2,
+                    160*smoke,i);
+        }
+        for(int i=0;i<4;i++){
+            double sign=i<2?-1:1;
+            double x=sign*(i%2==0?24:15),height=3+.8*Math.sin(tick*.18+i);
+            Vec3 at=anchor.add(side.scale(x)).subtract(forward.scale(16.2)).add(0,4.8+height*.5,0);
+            add(cards,Layer.SKULL_FIRE,at,2.3,height,170*smoke,i);
+        }
+        // Nested smoke cavities are behind the open face, never screen-space black masks.
+        for(int i=0;i<3;i++){
+            Vec3 at=anchor.subtract(forward.scale(22+i*3)).add(0,8.625,0);
+            add(cards,Layer.SKULL_THROAT,at,30-i*6,8+24*skull.jawOpen(),
+                    (200+i*20)*skull.opacity()*(.65+.35*skull.jawOpen()),i);
         }
     }
 }

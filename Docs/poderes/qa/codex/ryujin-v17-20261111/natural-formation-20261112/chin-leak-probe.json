@@ -1,0 +1,20 @@
+{
+  "roi": [
+    560,
+    420,
+    720,
+    485
+  ],
+  "threshold": "R>240 G>220 B>130",
+  "scope": "Fixed frontal QA camera, tick204; tests the reported lower solar leak only, not artistic approval",
+  "images": {
+    "before": {
+      "file": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-integrado-1-1794488036382839100\\ryujin-bankai-qa\\cycle118-1794488077390\\02_night_front\\screenshots\\frame-t204.png",
+      "bright_solar_pixels": 1324
+    },
+    "after": {
+      "file": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-integrado-1-1794491639266664700\\ryujin-bankai-qa\\cycle118-1794491692501\\02_night_front\\screenshots\\frame-t204.png",
+      "bright_solar_pixels": 0
+    }
+  }
+}

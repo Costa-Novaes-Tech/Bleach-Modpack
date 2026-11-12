@@ -37,7 +37,7 @@ public final class BankaiActivationProtectionService {
         if (player == null || !player.isAlive() || player.isSpectator()) return false;
 
         if (NozarashiReleaseEffects.inCinematic(player)) return true;
-        if (RyujinBankaiEntranceService.active(player)) return true;
+        if (RyujinBankaiEntranceService.protectionActive(player)) return true;
         if (SenbonzakuraCinematicService.active(player)) return true;
         if (HyorinmaruCinematicService.active(player)) return true;
         if (BenihimeEntranceService.active(player)) return true;

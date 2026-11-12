@@ -64,7 +64,7 @@ public final class RyujinSolarLight {
             if(size<.01){remove(owner);return;}
             Vec3 centre=RyujinBankaiPresentation.sunCenter(anchor,forward);
             if(com.bleachmod.common.visual.RyujinSolarPose.pilot())centre=com.bleachmod.common.visual.RyujinSolarPose.center(anchor,forward,phase,blade);
-            else if(blade!=null)centre=centre.lerp(blade.hand().lerp(blade.tip(),.55),RyujinBankaiTimeline.progress(phase,32,52));
+            else if(blade!=null)centre=centre.lerp(blade.hand().lerp(blade.tip(),.55),RyujinBankaiTimeline.progress(phase,48,52));
             Object light=LIGHTS.get(owner);
             if(light!=null&&(boolean)isRemoved.invoke(light)){LIGHTS.remove(owner);light=null;}
             if(light==null){

@@ -179,7 +179,9 @@ minecraft {
         // By default, the server will crash when no gametests are provided.
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
-            if (providers.gradleProperty('storyQuestQa').map { it.toBoolean() }.getOrElse(false)) {
+            if (providers.gradleProperty('ryujinV17Qa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('build/qa-ryujin-v17-server')
+            } else if (providers.gradleProperty('storyQuestQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run-gametest/story-quest-start')
             } else {
             // Keep optional-mod registry entries out of the baseline test save.

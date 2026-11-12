@@ -1,0 +1,53 @@
+[
+  {
+    "run": "v17-integrado-1-1794491639266664700",
+    "scene": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-integrado-1-1794491639266664700\\ryujin-bankai-qa\\cycle118-1794491692501\\02_night_front",
+    "jar_sha256": "1dcf96d938cce2e20b6b4dbbadc4130ebac0d3ed5dc271acc04746e8c3a13d97",
+    "exit": 0,
+    "case": 1,
+    "sound_engine_started": true,
+    "sound_failed": false,
+    "max_cards": 287,
+    "max_particles": 58,
+    "max_lights": 1,
+    "post_seal_clean": true,
+    "post_end_clean": true
+  },
+  {
+    "run": "v17-integrado-0-1794491778397672200",
+    "scene": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-integrado-0-1794491778397672200\\ryujin-bankai-qa\\cycle118-1794491822275\\01_day_back",
+    "jar_sha256": "1dcf96d938cce2e20b6b4dbbadc4130ebac0d3ed5dc271acc04746e8c3a13d97",
+    "exit": 0,
+    "case": 0,
+    "sound_engine_started": true,
+    "sound_failed": false,
+    "max_cards": 287,
+    "max_particles": 57,
+    "max_lights": 1,
+    "post_seal_clean": true,
+    "post_end_clean": true
+  },
+  {
+    "run": "v17-integrado-7-1794491935183959100",
+    "scene": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-integrado-7-1794491935183959100\\ryujin-bankai-qa\\cycle118-1794491982903\\08_cancel_after_commit",
+    "jar_sha256": "1dcf96d938cce2e20b6b4dbbadc4130ebac0d3ed5dc271acc04746e8c3a13d97",
+    "exit": 0,
+    "case": 7,
+    "sound_engine_started": true,
+    "sound_failed": false,
+    "max_cards": 287,
+    "max_particles": 53,
+    "max_lights": 1,
+    "post_seal_clean": true,
+    "post_end_clean": true,
+    "cancel_from_145": {
+      "samples": 911,
+      "max": {
+        "cards": 0,
+        "owned_particles": 0,
+        "owned_flames": 0,
+        "solar_lights": 0
+      }
+    }
+  }
+]

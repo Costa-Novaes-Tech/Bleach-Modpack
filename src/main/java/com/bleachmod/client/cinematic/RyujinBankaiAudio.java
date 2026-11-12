@@ -21,9 +21,9 @@ final class RyujinBankaiAudio {
         final boolean newMix = resourceAvailable("ryujin_audio_15s.json");
         double lastAge=-1;
         double bankaiStarted=Double.NaN, nameStarted=Double.NaN;
-        boolean bankai,name,extinguished,musicStarted,fireStarted,preheatStarted,voiceBurst,exploded,roared,absorbed,sealed;
+        boolean bankai,name,extinguished,musicStarted,fireStarted,preheatStarted,voiceBurst,exploded,roared,absorbed,sealed,climaxStarted;
         Score score,fire,preheat,roar;
-        Score impact,spread,crackle,ash;
+        Score impact,spread,crackle,ash,climax;
         final List<SoundInstance> playing=new ArrayList<>();
     }
     private static final Map<Integer,State> STATES=new HashMap<>();
@@ -39,6 +39,7 @@ final class RyujinBankaiAudio {
             follow(position);
         }
         void follow(Vec3 position){if(!relative){x=position.x;y=position.y;z=position.z;}}
+        void pitch(float value){pitch=value;}
         @Override public boolean canStartSilent(){return true;}
         @Override public void tick(){volume=gain;}
     }
@@ -53,12 +54,13 @@ final class RyujinBankaiAudio {
     private static void stopSounds(State s){
         var manager=Minecraft.getInstance().getSoundManager();
         s.playing.forEach(manager::stop);
-        for (Score sound : new Score[]{s.score,s.fire,s.preheat,s.roar,s.impact,s.spread,s.crackle,s.ash}) {
+        for (Score sound : new Score[]{s.score,s.fire,s.preheat,s.roar,s.impact,s.spread,s.crackle,s.ash,s.climax}) {
             if (sound!=null) manager.stop(sound);
         }
         s.playing.clear();
         s.score=s.fire=s.preheat=s.roar=null;
         s.impact=s.spread=s.crackle=s.ash=null;
+        s.climax=null;
     }
     static void clear(){STATES.values().forEach(RyujinBankaiAudio::stopSounds);STATES.clear();}
     static void retain(Set<Integer> owners){for(int id:List.copyOf(STATES.keySet()))if(!owners.contains(id))stop(id);}
@@ -210,6 +212,20 @@ final class RyujinBankaiAudio {
         }
         double absorptionAt=RyujinBankaiTimeline.realAge(RyujinBankaiTimeline.ABSORPTION_START,duration);
         double sealAt=RyujinBankaiTimeline.realAge(RyujinBankaiTimeline.ABSORPTION_END,duration);
+        double climaxAt=182.0*duration/RyujinBankaiTimeline.DURATION;
+        if(!s.climaxStarted && raw>=climaxAt){
+            s.climaxStarted=true;
+            if(raw<climaxAt+8 && localAudioAvailable("solar_roar_loop")){
+                s.climax=playScore(s,"effect.ryujin_v7_solar_roar_loop",SoundSource.PLAYERS,p,local,false,0);
+                s.climax.pitch(.65F);
+            }
+        }
+        if(s.climax!=null){
+            float rising=(float)RyujinBankaiTimeline.smooth((raw-climaxAt)/(absorptionAt-climaxAt));
+            float falling=(float)(1-RyujinBankaiTimeline.smooth((raw-absorptionAt)/(sealAt-absorptionAt)));
+            setGain(s.climax,p,.22F*rising*falling);
+            if(raw>=sealAt){mc.getSoundManager().stop(s.climax);s.climax=null;}
+        }
         if(!s.absorbed && raw>=absorptionAt){s.absorbed=true;if(raw<absorptionAt+8)playLocalAudio(s,"flame_absorption",local?.65F:.9F,p,local);}
         if(!s.sealed && raw>=sealAt){
             s.sealed=true;

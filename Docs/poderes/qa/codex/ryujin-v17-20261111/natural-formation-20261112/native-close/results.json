@@ -1,0 +1,14 @@
+[
+  {
+    "index": 0,
+    "name": "screenshot_views",
+    "isError": false,
+    "text": [
+      "Captured 1 view(s). The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "View: custom (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)"
+    ],
+    "images": [
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\natural-formation-20261112\\native-close\\00-screenshot_views-2.png"
+    ]
+  }
+]

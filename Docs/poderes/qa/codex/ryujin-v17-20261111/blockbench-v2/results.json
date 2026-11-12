@@ -1,0 +1,11 @@
+[
+  {
+    "index": 0,
+    "name": "preview_animation",
+    "isError": true,
+    "text": [
+      "Error: Cannot reach Blockbench on http://127.0.0.1:8788. Is Blockbench open with the BlockbenchMCP plugin installed and its server started? (fetch failed)"
+    ],
+    "images": []
+  }
+]

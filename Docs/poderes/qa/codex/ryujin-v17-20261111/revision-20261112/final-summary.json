@@ -1,0 +1,102 @@
+[
+  {
+    "run": "v17-integrado-1-1794488036382839100",
+    "scene": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-integrado-1-1794488036382839100\\ryujin-bankai-qa\\cycle118-1794488077390\\02_night_front",
+    "flags": {
+      "packagedRyujinQa": true,
+      "ryujinBankaiQa": true,
+      "benihimeQa": true,
+      "cinematicQaFast": true,
+      "qaAutoExit": true,
+      "ryujinV14Pilot": true,
+      "ryujinContinuousSolar": true,
+      "ryujinShaderComposite": true,
+      "ryujinBankaiQaCase": 1,
+      "ryujinFireDetail": "HIGH",
+      "ryujinQaVideo": true,
+      "ryujinQaReload": false,
+      "ryujinQaMusicProbe": true,
+      "ryujinQaAngle": 0,
+      "ryujinQaObserverDistance": 0,
+      "ryujinQaCancelTick": 76,
+      "qaFfmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe"
+    },
+    "jar_sha256": "10891cb385454de6adcdfe2fc1a31b67a52f586571dc6b098f44526915226e3a",
+    "exit": 0,
+    "sound_engine_started": true,
+    "sound_failed": false,
+    "max_cards": 285,
+    "max_owned_particles": 56,
+    "post_seal_clean": true,
+    "post_end_clean": true
+  },
+  {
+    "run": "v17-shimmer-1-1794488113524884700",
+    "scene": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-1-1794488113524884700\\ryujin-bankai-qa\\cycle118-1794488142981\\02_night_front",
+    "flags": {
+      "packagedRyujinQa": true,
+      "ryujinBankaiQa": true,
+      "benihimeQa": true,
+      "cinematicQaFast": true,
+      "qaAutoExit": true,
+      "ryujinV14Pilot": true,
+      "ryujinContinuousSolar": true,
+      "ryujinShaderComposite": false,
+      "ryujinBankaiQaCase": 1,
+      "ryujinFireDetail": "HIGH",
+      "ryujinQaVideo": false,
+      "ryujinQaReload": false,
+      "ryujinQaMusicProbe": true,
+      "ryujinQaAngle": 35,
+      "ryujinQaObserverDistance": 36,
+      "ryujinQaCancelTick": 76
+    },
+    "jar_sha256": "10891cb385454de6adcdfe2fc1a31b67a52f586571dc6b098f44526915226e3a",
+    "exit": 0,
+    "sound_engine_started": true,
+    "sound_failed": false,
+    "max_cards": 269,
+    "max_owned_particles": 192,
+    "post_seal_clean": true,
+    "post_end_clean": true
+  },
+  {
+    "run": "v17-integrado-7-1794488211313351800",
+    "scene": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-integrado-7-1794488211313351800\\ryujin-bankai-qa\\cycle118-1794488260397\\08_cancel_after_commit",
+    "flags": {
+      "packagedRyujinQa": true,
+      "ryujinBankaiQa": true,
+      "benihimeQa": true,
+      "cinematicQaFast": true,
+      "qaAutoExit": true,
+      "ryujinV14Pilot": true,
+      "ryujinContinuousSolar": true,
+      "ryujinShaderComposite": true,
+      "ryujinBankaiQaCase": 7,
+      "ryujinFireDetail": "HIGH",
+      "ryujinQaVideo": false,
+      "ryujinQaReload": false,
+      "ryujinQaMusicProbe": true,
+      "ryujinQaAngle": 0,
+      "ryujinQaObserverDistance": 0,
+      "ryujinQaCancelTick": 203
+    },
+    "jar_sha256": "10891cb385454de6adcdfe2fc1a31b67a52f586571dc6b098f44526915226e3a",
+    "exit": 0,
+    "sound_engine_started": true,
+    "sound_failed": false,
+    "max_cards": 285,
+    "max_owned_particles": 56,
+    "post_seal_clean": true,
+    "post_end_clean": true,
+    "cancel_after_208": {
+      "samples": 590,
+      "max": {
+        "cards": 0,
+        "owned_particles": 0,
+        "owned_flames": 0,
+        "solar_lights": 0
+      }
+    }
+  }
+]

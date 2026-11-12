@@ -4,6 +4,7 @@ import com.bleachmod.Reference;
 import com.bleachmod.common.visual.RyujinBankaiTimeline;
 import com.bleachmod.common.visual.RyujinSolarPose;
 import com.bleachmod.common.visual.RyujinBankaiPresentation;
+import com.bleachmod.common.visual.RyujinSkullPresentation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -61,6 +62,8 @@ public final class RyujinBankaiSunModel {
                 || realTick >= RyujinBankaiTimeline.realAge(RyujinBankaiTimeline.ABSORPTION_END,RyujinBankaiTimeline.DURATION)) return;
         Sun sun = SCENES.computeIfAbsent(id, ignored -> new Sun());
         sun.tick = realTick;
+        float aperture=RyujinSkullPresentation.sample(realTick).solarAperture();
+        if(aperture<=.001F)return;
         Vec3 offset=RyujinSolarPose.pilot()?RyujinSolarPose.center(anchor,forward,
                 RyujinBankaiTimeline.storyAge(realTick,RyujinBankaiTimeline.DURATION),blade)
                 .subtract(RyujinSolarPose.heldSourceCenter(anchor,forward)):Vec3.ZERO;

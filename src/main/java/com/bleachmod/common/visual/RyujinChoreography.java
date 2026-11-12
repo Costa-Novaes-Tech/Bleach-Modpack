@@ -118,17 +118,20 @@ public final class RyujinChoreography {
 
     /**
      * Authored 140-tick transformation stance for Ryūjin Bankai / Zanka no Tachi.
-     * Planted stance; one-handed low outward katana throughout the spoken Bankai.
-     * Revised from the vertical invocation after the user's flame-wall reference.
+     * Planted stance; a vertical invocation lowers to the outward blade after the burst.
      * Fades weight smoothly to 0 between ticks 120 and 140.
      */
     public static Pose bankaiEntrance(float age, float sign) {
         float breathe = (float) Math.sin(age * 0.15) * 0.015F;
         return curve(age, sign, neutral(0),
-                bankaiSide(8,0), bankaiSide(12,0), bankaiSide(20,0),
-                bankaiSide(23,.025), bankaiSide(30,0), bankaiSide(44,0),
+                bankaiVertical(8), bankaiVertical(12), bankaiVertical(20),
+                bankaiSide(30,0), bankaiSide(44,0),
                 bankaiSide(52,0), bankaiSide(60,0), bankaiSide(120,breathe),
                 neutral(140));
+    }
+    private static Key bankaiVertical(float tick) {
+        return key(tick, v(Math.toRadians(-100), 0, 0), v(-.12, -.08, .04),
+                Vec3.ZERO, v(.05, 0, .04), Vec3.ZERO, Vec3.ZERO, Vec3.ZERO);
     }
     private static Key bankaiSide(float tick,double breathe) {
         // Low grip and ~15-degree descending outward blade; mirror the whole pose.

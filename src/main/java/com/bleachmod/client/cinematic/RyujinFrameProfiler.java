@@ -1,6 +1,7 @@
 package com.bleachmod.client.cinematic;
 
 import com.bleachmod.client.model.RyujinSunVisual;
+import com.bleachmod.common.visual.RyujinBankaiTimeline;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -17,9 +18,9 @@ final class RyujinFrameProfiler {
     static void sample(Object trial,int tick){
         if(session!=trial){SAMPLES.clear();SCREENS.clear();previous=0;session=trial;}
         var screen=net.minecraft.client.Minecraft.getInstance().screen;
-        if(tick>=0&&tick<=320)SCREENS.merge(screen==null?"none":screen.getClass().getName(),1,Integer::sum);
+        if(tick>=0&&tick<=com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION+20)SCREENS.merge(screen==null?"none":screen.getClass().getName(),1,Integer::sum);
         long now=System.nanoTime();
-        if(previous!=0&&tick>=0&&tick<=320)SAMPLES.add(new Sample(tick,RyujinBankaiEntranceClient.localPlaybackTick(),(now-previous)/1e6,
+        if(previous!=0&&tick>=0&&tick<=com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION+20)SAMPLES.add(new Sample(tick,RyujinBankaiEntranceClient.localPlaybackTick(),(now-previous)/1e6,
                 RyujinSunVisual.cardCount(),RyujinSunVisual.particleCount(),RyujinSunVisual.flameCount(),RyujinSolarLight.count()));
         previous=now;
     }
@@ -43,8 +44,10 @@ final class RyujinFrameProfiler {
             report.addProperty("samples",steady.length);
             report.addProperty("p50_ms",percentile(steady,.5));report.addProperty("p95_ms",percentile(steady,.95));report.addProperty("p99_ms",percentile(steady,.99));
             var phases=new com.google.gson.JsonObject();
-            String[] names={"preparation","speech_ignition","explosion_formation","sustained_sun","absorption","sealed_blade","name_hold","return"};
-            int[] bounds={0,40,70,112,176,202,220,270,300};
+            String[] names={"preparation","speech_ignition","explosion_formation","sustained_sun",
+                    "smoke_skull_formation","smoke_skull_hold","skull_bite","swallowed_sun_hold","seal_cut","sealed_blade","name_hold","context_return","return"};
+            int[] bounds={0,40,70,112,RyujinBankaiTimeline.SKULL_FACE_START_TICK,RyujinBankaiTimeline.SKULL_FULL_TICK,194,RyujinBankaiTimeline.SKULL_CONTACT_TICK,
+                    RyujinBankaiTimeline.SEAL_CUT_TICK,RyujinBankaiTimeline.SEALED_TICK,220,270,290,320};
             for(int i=0;i<names.length;i++){
                 int from=bounds[i],to=bounds[i+1];
                 double[] times=SAMPLES.stream().filter(s->s.clientTick>=from&&s.clientTick<to).mapToDouble(Sample::ms).sorted().toArray();
@@ -64,14 +67,15 @@ final class RyujinFrameProfiler {
             report.addProperty("max_cards",SAMPLES.stream().mapToInt(Sample::cards).max().orElse(0));
             report.addProperty("max_owned_particles",SAMPLES.stream().mapToInt(Sample::particles).max().orElse(0));
             report.addProperty("max_lights",SAMPLES.stream().mapToInt(Sample::lights).max().orElse(0));
-            var sealed=SAMPLES.stream().filter(s->s.tick>=203).toList();
-            var ended=SAMPLES.stream().filter(s->s.tick>=302).toList();
+            int sealedFrom=RyujinBankaiTimeline.SEALED_TICK+1;
+            var sealed=SAMPLES.stream().filter(s->s.tick>=sealedFrom).toList();
+            var ended=SAMPLES.stream().filter(s->s.tick>=com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION+2).toList();
             report.addProperty("post_seal_samples",sealed.size());
             report.addProperty("post_seal_clean",!sealed.isEmpty()&&sealed.stream().allMatch(s->s.cards==0&&s.flames==0&&s.lights==0));
             report.addProperty("post_end_samples",ended.size());
             report.addProperty("post_end_clean",!ended.isEmpty()&&ended.stream().allMatch(s->s.cards==0&&s.particles==0&&s.lights==0));
             // Keep the original strict trial-based result; disclose clock drift separately.
-            var playbackSealed=SAMPLES.stream().filter(s->s.clientTick>=203||(s.clientTick<0&&s.tick>=203)).toList();
+            var playbackSealed=SAMPLES.stream().filter(s->s.clientTick>=sealedFrom||(s.clientTick<0&&s.tick>=sealedFrom)).toList();
             report.addProperty("playback_post_seal_samples",playbackSealed.size());
             report.addProperty("playback_post_seal_clean",!playbackSealed.isEmpty()&&playbackSealed.stream().allMatch(s->s.cards==0&&s.flames==0&&s.lights==0));
             report.addProperty("max_trial_playback_delta_ticks",SAMPLES.stream().filter(s->s.clientTick>=0).mapToDouble(s->s.tick-s.clientTick).max().orElse(0));

@@ -1,0 +1,7 @@
+{
+  "source": "Actual Minecraft OpenAL Soft output, not synthetic audio",
+  "method": "WAV file creation time vs framebuffer wall start",
+  "offset_seconds": 23.257725715637207,
+  "accuracy": "Approximate wall clock alignment, not sample/frame-accurate",
+  "output": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-integrado-1-1794491639266664700\\ryujin-bankai-qa\\cycle118-1794491692501\\02_night_front\\scene-audio-preview.mp4"
+}

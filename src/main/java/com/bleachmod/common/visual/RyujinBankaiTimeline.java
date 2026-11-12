@@ -4,19 +4,28 @@ import net.minecraft.util.Mth;
 
 /**
  * Authored presentation timeline for Ryūjin Jakka / Zanka no Tachi Bankai transformation.
- * Real presentation: 300 ticks (15 seconds), including a 64-tick full-sun hold and camera handoff.
+ * Real presentation: 320 ticks (16 seconds), including the smoke-skull climax and camera handoff.
  * Curves below use a separate 0..140 authored beat clock.
  *
  * Preserves the existing 60/40 gameplay contract (release 60, commit 40).
  * Presentation is a separate visual/camera layer.
  */
 public final class RyujinBankaiTimeline {
-    public static final int DURATION = 300;
+    public static final int DURATION = 320;
+    public static final int SKULL_FORMATION_TICK = 112;
+    public static final int SKULL_FACE_START_TICK = 116;
+    public static final int SKULL_FULL_TICK = 172;
+    public static final int SKULL_OPEN_TICK = 188;
+    public static final int SKULL_BITE_TICK = 194;
+    public static final int SKULL_CONTACT_TICK = 199;
+    // Eight real ticks to read the closed face before the existing weapon cut.
+    public static final int SEAL_CUT_TICK = 207;
+    public static final int SEALED_TICK = 210;
     // Keep the persisted client preference compatible; both paths share the revised score.
     public static final int COMPACT_DURATION = DURATION;
     public static final int AUTHORED_END = 140;
-    private static final double[] REAL_BEATS={0,40,70,84,112,176,202,220,270,300};
-    private static final double[] STORY_BEATS={0,12,20,24,30,32,52,60,112,140};
+    private static final double[] REAL_BEATS={0,40,70,84,112,176,188,194,199,207,210,220,270,290,320};
+    private static final double[] STORY_BEATS={0,12,20,24,30,32,34,36,40,48,52,60,110,112,140};
 
     /** Real scene ticks -> authored beats. Linear intervals preserve continuous motion;
      * the individual pose/camera curves apply their own easing. Never used for gameplay. */
@@ -38,7 +47,7 @@ public final class RyujinBankaiTimeline {
     public static final int FLAME_BURST = 20;
     public static final int SUN_FULL = 30;
     public static final int CUE_NAME = 60;
-    public static final int ABSORPTION_START = 32;
+    public static final int ABSORPTION_START = 48;
     public static final int ABSORPTION_END = 52;
     public static final int RETURN_START = 112;
 
@@ -94,12 +103,9 @@ public final class RyujinBankaiTimeline {
             return 0;
         } else if (age < SUN_FULL) {
             return 9.0 * progress(age, FLAME_BURST, SUN_FULL);
-        } else if (age < ABSORPTION_START) {
-            double pulse = Math.sin(age * 0.4) * 0.15;
-            return 9.0 + pulse;
-        } else if (age < 52) {
-            double p = progress(age, ABSORPTION_START, ABSORPTION_END);
-            return 9.0 * (1.0 - p);
+        } else if (age < ABSORPTION_END) {
+            // The jaw clips the disk. Its world-space radius stays fixed during the bite.
+            return 9.0;
         }
         return 0.0;
     }
@@ -108,14 +114,14 @@ public final class RyujinBankaiTimeline {
     public static double absorption(double ticks) {
         double age = clamp(ticks);
         if (age < ABSORPTION_START || age > ABSORPTION_END) return 0.0;
-        return progress(age, ABSORPTION_START, 48) * (1.0 - progress(age, 50, ABSORPTION_END));
+        return progress(age, ABSORPTION_START, 49) * (1.0 - progress(age, 50, ABSORPTION_END));
     }
 
     /** 0.0 to 1.0 carbonization level of the katana blade. */
     public static float carbonization(double ticks) {
         double age = (double) clamp(ticks);
-        if (age < 46) return 0.0F;
-        if (age < 54) return (float) progress(age, 46, 54);
+        if (age < ABSORPTION_START) return 0.0F;
+        if (age < ABSORPTION_END) return (float) progress(age, ABSORPTION_START, ABSORPTION_END);
         if (age < 124) return 1.0F;
         return (float) (1.0 - progress(age, 124, 140));
     }

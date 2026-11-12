@@ -16,14 +16,107 @@ import java.util.*;
 public final class MvpRegressionTest {
     private static int count;
     public static void main(String[] args) {
+        test("Ryujin rising smoke reveal preserves material and is independent of observer view",
+                com.bleachmod.client.model.RyujinSmokeGrowthRegression::verify);
+        test("Ryujin closed skull is readable for eight ticks before the unchanged weapon cut",()->{
+            var anchor=net.minecraft.world.phys.Vec3.ZERO;var front=new net.minecraft.world.phys.Vec3(0,0,1);
+            for(int t=199;t<207;t++){
+                var skull=com.bleachmod.common.visual.RyujinSkullPresentation.sample(t);
+                yes(skull.opacity()>.9F);eq(0F,skull.jawOpen());eq(1F,skull.solarAperture());eq(0F,skull.sealPulse());
+                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(t,320);
+                yes(phase<48);eq(0F,com.bleachmod.common.visual.RyujinBankaiTimeline.carbonization(phase));
+                var shot=com.bleachmod.common.visual.RyujinBankaiCamera.sample(anchor,front,phase);
+                eq(66F,shot.fov());
+            }
+            eq(207D,com.bleachmod.common.visual.RyujinBankaiTimeline.realAge(48,320));
+            eq(0F,com.bleachmod.common.visual.RyujinSkullPresentation.sample(207).solarAperture());
+        });
+        test("Ryujin smoke veins remain behind the wall and fit the total card budget in every detail level",()->{
+            var anchor=new net.minecraft.world.phys.Vec3(7,4,-3);var front=new net.minecraft.world.phys.Vec3(-1,0,0);
+            for(var detail:com.bleachmod.common.visual.RyujinFireLayout.Detail.values())for(int t=0;t<=320;t++){
+                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(t,320);
+                var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,front,phase,1);
+                var cards=com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,front,phase,t,blade,detail);
+                var veins=com.bleachmod.common.visual.RyujinSkullSmoke.sample(anchor,front,t,detail);
+                // The revised scene no longer draws the legacy solar pull strips.
+                var skull=com.bleachmod.common.visual.RyujinSkullPresentation.sample(t);
+                int cavity=skull.opacity()*(.65+.35*skull.jawOpen())>=.001?16:0;
+                yes(cards.size()+veins.size()+cavity+14+16<=com.bleachmod.common.visual.RyujinFireLayout.CARD_LIMIT);
+                if(t<=78||t>=210)yes(veins.isEmpty());
+                for(var v:veins){
+                    yes(v.from().subtract(anchor).dot(front)<=-16);
+                    yes(v.to().subtract(anchor).dot(front)<=-16);
+                    yes(v.from().y>anchor.y+6&&v.to().y>v.from().y);
+                    yes(v.width()>0&&v.alpha()>0&&v.alpha()<=145);
+                }
+            }
+        });
+        test("Ryujin native smoke rig shares the runtime jaw clock and has no scaling track",()->{
+            try{
+                var clip=JsonParser.parseString(java.nio.file.Files.readString(java.nio.file.Path.of(
+                        "src/main/resources/assets/bleachmod/animations/ryujin_bankai_skull.animation.json")))
+                        .getAsJsonObject().getAsJsonObject("animations").getAsJsonObject("animation.ryujin.skull_bite");
+                eq(16D,clip.get("animation_length").getAsDouble());
+                var bones=clip.getAsJsonObject("bones");yes(!bones.has("skull_root"));
+                for(var entry:bones.getAsJsonObject("cranium").getAsJsonObject("position").entrySet()){
+                    double tick=Double.parseDouble(entry.getKey())*20;
+                    double y=entry.getValue().getAsJsonObject().getAsJsonArray("post").get(1).getAsDouble();
+                    yes(Math.abs(y-(8+24*com.bleachmod.common.visual.RyujinSkullPresentation.sample(tick).jawOpen()))<.0001);
+                }
+                for(var entry:bones.getAsJsonObject("lower_jaw").getAsJsonObject("position").entrySet()){
+                    double tick=Double.parseDouble(entry.getKey())*20;
+                    double y=entry.getValue().getAsJsonObject().getAsJsonArray("post").get(1).getAsDouble();
+                    yes(Math.abs(y-(8-24*com.bleachmod.common.visual.RyujinSkullPresentation.sample(tick).jawOpen()))<.0001);
+                }
+            }catch(java.io.IOException error){throw new AssertionError(error);}
+        });
+        test("World clipping utility preserves width UV and lighting for rotated observers",
+                com.bleachmod.client.model.RyujinMaskRegression::verify);
+        test("Ryujin smoke skull waits for the sun, sustains its silhouette and clips rather than shrinks the disk",()->{
+            var origin=net.minecraft.world.phys.Vec3.ZERO;
+            var forward=new net.minecraft.world.phys.Vec3(0,0,1);
+            for(double t=0;t<=116;t+=.25)eq(0F,com.bleachmod.common.visual.RyujinSkullPresentation.sample(t).opacity());
+            float prior=0;
+            for(double t=116;t<=172;t+=.25){
+                var skull=com.bleachmod.common.visual.RyujinSkullPresentation.sample(t);
+                yes(skull.opacity()>=prior&&skull.opacity()-prior<.01);prior=skull.opacity();
+                eq(0F,skull.jawOpen());
+            }
+            for(int t=172;t<=187;t++)yes(com.bleachmod.common.visual.RyujinSkullPresentation.sample(t).opacity()>.9F);
+            eq(1F,com.bleachmod.common.visual.RyujinSkullPresentation.sample(193).jawOpen());
+            float last=1;
+            for(double t=194;t<=199;t+=.125){
+                var frame=com.bleachmod.common.visual.RyujinSkullPresentation.sample(t);
+                yes(frame.solarAperture()<=last);last=frame.solarAperture();
+                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(t,320);
+                eq(9D,com.bleachmod.common.visual.RyujinBankaiTimeline.sunRadius(phase));
+                var centre=com.bleachmod.common.visual.RyujinSolarPose.center(origin,forward,phase,null);
+                eq(com.bleachmod.common.visual.RyujinBankaiPresentation.sunCenter(origin,forward).y,centre.y);
+                yes(centre.dot(forward)<=-8&&centre.dot(forward)>=-24);
+            }
+            eq(1F,last);
+            eq(0F,com.bleachmod.common.visual.RyujinSkullPresentation.sample(210).opacity());
+            eq(0F,com.bleachmod.common.visual.RyujinSkullPresentation.sample(Double.NaN).opacity());
+        });
+        test("Ryujin invocation points the blade upward in either hand and lowers it after the burst",()->{
+            for(float sign:new float[]{-1,1}){
+                for(int tick=40;tick<=69;tick++){
+                    double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,320);
+                    var pose=com.bleachmod.common.visual.RyujinChoreography.bankaiEntrance((float)phase,sign);
+                    yes(com.bleachmod.common.visual.RyujinChoreography.bladeDirection(pose).y>.99);
+                }
+                var pose=com.bleachmod.common.visual.RyujinChoreography.bankaiEntrance(30,sign);
+                yes(Math.abs(com.bleachmod.common.visual.RyujinChoreography.bladeDirection(pose).y)<.5);
+            }
+        });
         test("Ryujin heat audio fades monotonically into the seal and scales with scene duration",()->{
             for(int duration:new int[]{150,300,600}){
                 float lastFire=1,lastRoar=1;
                 for(double t=176;t<=220;t+=.25){
-                    var gains=com.bleachmod.common.visual.RyujinAudioEnvelope.sample(t*duration/300,duration);
+                    var gains=com.bleachmod.common.visual.RyujinAudioEnvelope.sample(t*duration/com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION,duration);
                     yes(gains.fire()>=0&&gains.roar()>=0&&gains.preheat()==0);
                     yes(gains.fire()<=lastFire&&gains.roar()<=lastRoar);
-                    if(t>=202)yes(gains.fire()==0&&gains.roar()==0);
+                    if(t>=210)yes(gains.fire()==0&&gains.roar()==0);
                     lastFire=gains.fire();lastRoar=gains.roar();
                 }
             }
@@ -40,7 +133,7 @@ public final class MvpRegressionTest {
             eq(1F,com.bleachmod.common.visual.RyujinAudioEnvelope.speechRelease(85,start,37));
         });
         test("Ryujin eye flame stays anatomically right until the seal cutoff",()->{
-            for(int tick=0;tick<=300;tick++){
+            for(int tick=0;tick<=320;tick++){
                 var flames=com.bleachmod.common.visual.RyujinEyeFlame.sample(tick);
                 var trail=com.bleachmod.common.visual.RyujinEyeFlame.trail(tick);
                 var core=com.bleachmod.common.visual.RyujinEyeFlame.core(tick);
@@ -54,7 +147,7 @@ public final class MvpRegressionTest {
                         eq(trail.get(i-1).endAlpha(),strip.startAlpha());
                     }
                 }
-                if(tick<=20||tick>=202)yes(flames.isEmpty()&&core.alpha()==0);
+                if(tick<=20||tick>=210)yes(flames.isEmpty()&&core.alpha()==0);
                 if(tick>=32&&tick<=200)yes(!flames.isEmpty()&&core.alpha()>0);
                 for(var f:flames){
                     yes(f.at().x<-.25&&f.at().y<core.at().y+.05);
@@ -76,31 +169,31 @@ public final class MvpRegressionTest {
             var forward=new net.minecraft.world.phys.Vec3(0,0,1);
             var layer=com.bleachmod.common.visual.RyujinFireLayout.Layer.LATERAL;
             var smoke=com.bleachmod.common.visual.RyujinFireLayout.Layer.SMOKE;
-            for(int tick:new int[]{39,70,84,112,176,194,202,220}){
-                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,300);
+            for(int tick:new int[]{39,70,84,112,176,194,210,220}){
+                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,320);
                 var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(origin,forward,phase,1);
                 var full=com.bleachmod.common.visual.RyujinFireLayout.sample(origin,forward,phase,tick,blade,true,true);
                 var noSmoke=com.bleachmod.common.visual.RyujinFireLayout.sample(origin,forward,phase,tick,blade,true,false);
-                yes(full.size()<=noSmoke.size()&&full.size()+32+14<=com.bleachmod.common.visual.RyujinFireLayout.CARD_LIMIT);
+                yes(full.size()<=noSmoke.size()+23&&full.size()+32+14<=com.bleachmod.common.visual.RyujinFireLayout.CARD_LIMIT);
                 yes(noSmoke.stream().noneMatch(c->c.layer()==smoke));
                 var near=full.stream().filter(c->c.layer()==layer).toList();
                 var plumes=full.stream().filter(c->c.layer()==smoke).toList();
-                if(tick==112){eq(10,near.size());eq(6,plumes.size());}
-                if(tick<=70||tick>=202)yes(near.isEmpty()&&plumes.isEmpty());
+                if(tick==112){eq(10,near.size());eq(12,plumes.size());}
+                if(tick<=70||tick>=210)yes(near.isEmpty()&&plumes.isEmpty());
                 for(var c:near)yes(Math.abs(c.at().x)>2.6&&c.at().z>-4&&c.height()<1.5);
-                for(var c:plumes)yes(Math.abs(c.at().x)>10&&c.at().z<=-16&&c.at().y>9);
+                for(var c:plumes)yes(c.at().z<=-16&&c.at().y>9);
             }
         });
         test("Ryujin far fire stays behind the solar scene and clears at the seal",()->{
             var origin=new net.minecraft.world.phys.Vec3(17,-60,3);
             var forward=new net.minecraft.world.phys.Vec3(-1,0,0);
-            for(int tick:new int[]{70,84,112,160,176,194,202,220}){
-                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,300);
+            for(int tick:new int[]{70,84,112,160,176,194,210,220}){
+                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,320);
                 var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(origin,forward,phase,1);
                 var cards=com.bleachmod.common.visual.RyujinFireLayout.sample(origin,forward,phase,tick,blade,true);
                 var back=cards.stream().filter(c->c.layer()==com.bleachmod.common.visual.RyujinFireLayout.Layer.BACKDROP).toList();
-                if(tick>=112&&tick<=176)eq(54,back.size());
-                if(tick<=70||tick>=202)yes(back.isEmpty());
+                if(tick>=112&&tick<199)eq(28,back.size());
+                if(tick<=70||tick>=210)yes(back.isEmpty());
                 for(var c:back){
                     yes(c.at().subtract(origin).dot(forward)<-11);
                     yes(Math.abs(c.at().y-c.height()/2-origin.y-.02)<.000001);
@@ -111,10 +204,10 @@ public final class MvpRegressionTest {
         test("Ryujin seal streams are continuous and arrive on the blade before the heat cutoff",()->{
             var anchor=net.minecraft.world.phys.Vec3.ZERO;var forward=new net.minecraft.world.phys.Vec3(0,0,1);
             for(float sign:new float[]{-1,1})for(int tick=176;tick<=204;tick++){
-                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,300);
+                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,320);
                 var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,forward,phase,sign);
                 var strips=com.bleachmod.common.visual.RyujinSealFlow.sample(anchor,forward,phase,tick,blade);
-                if(tick>=202||tick==176){yes(strips.isEmpty());continue;}
+                if(tick>=210||tick==176){yes(strips.isEmpty());continue;}
                 if(strips.isEmpty())continue;
                 eq(32,strips.size());
                 for(int stream=0;stream<4;stream++)for(int segment=0;segment<8;segment++){
@@ -135,17 +228,17 @@ public final class MvpRegressionTest {
             var anchor=net.minecraft.world.phys.Vec3.ZERO;var forward=new net.minecraft.world.phys.Vec3(0,0,1);
             for(float sign:new float[]{-1,1}){
                 com.bleachmod.common.visual.RyujinBankaiCamera.Frame previous=null;
-                for(double tick=0;tick<=300;tick+=.25){
-                    double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,300);
+                for(double tick=0;tick<=320;tick+=.25){
+                    double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,320);
                     var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,forward,phase,sign);
                     var frame=com.bleachmod.common.visual.RyujinBankaiCamera.sample(anchor,forward,phase,sign,blade);
                     yes(frame.eye().dot(forward)>0&&Double.isFinite(frame.focus().lengthSqr()));
-                    if(previous!=null)yes(frame.eye().distanceTo(previous.eye())<.35);
+                    if(previous!=null && tick!=207)yes(frame.eye().distanceTo(previous.eye())<.35);
                     previous=frame;
                     if(phase>=30&&phase<=32){
                         yes(frame.eye().y<3&&frame.eye().horizontalDistance()<8);
                     }
-                    if(phase>=50&&phase<=112){
+                    if(phase>=48&&phase<=110){
                         yes(frame.focus().distanceTo(blade.hand().lerp(blade.tip(),.5))<.45);
                         yes(frame.eye().x*sign<0);
                     }
@@ -154,14 +247,14 @@ public final class MvpRegressionTest {
         });
         test("Ryujin sustained sun aligns dialogue, absorption and safe first-person handoff",()->{
             int duration=com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION;
-            eq(300,duration);
+            eq(320,duration);
             eq(duration,com.bleachmod.common.visual.RyujinBankaiTimeline.COMPACT_DURATION);
             eq(40D,com.bleachmod.common.visual.RyujinBankaiTimeline.realAge(12,duration));
             eq(220D,com.bleachmod.common.visual.RyujinBankaiTimeline.realAge(60,duration));
             eq(70D,com.bleachmod.common.visual.RyujinBankaiTimeline.realAge(20,duration));
             eq(112D,com.bleachmod.common.visual.RyujinBankaiTimeline.realAge(30,duration));
             eq(176D,com.bleachmod.common.visual.RyujinBankaiTimeline.realAge(32,duration));
-            eq(202D,com.bleachmod.common.visual.RyujinBankaiTimeline.realAge(52,duration));
+            eq(210D,com.bleachmod.common.visual.RyujinBankaiTimeline.realAge(52,duration));
             eq(0D,com.bleachmod.common.visual.RyujinBankaiTimeline.sunRadius(19));
             for(int tick=0;tick<70;tick++)
                 eq(0D,com.bleachmod.common.visual.RyujinBankaiTimeline.sunRadius(
@@ -171,10 +264,10 @@ public final class MvpRegressionTest {
                 yes(com.bleachmod.common.visual.RyujinBankaiTimeline.sunRadius(beat)>8.8);
                 eq(0D,com.bleachmod.common.visual.RyujinBankaiTimeline.absorption(beat));
                 var wide=com.bleachmod.common.visual.RyujinBankaiCamera.sample(net.minecraft.world.phys.Vec3.ZERO,new net.minecraft.world.phys.Vec3(0,0,1),beat);
-                eq(80F,wide.fov());
+                eq(66F,wide.fov());
             }
             double lastRadius=Double.POSITIVE_INFINITY;
-            for(int tick=176;tick<=202;tick++){
+            for(int tick=176;tick<=210;tick++){
                 double radius=com.bleachmod.common.visual.RyujinBankaiTimeline.sunRadius(
                         com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,duration));
                 yes(radius<=lastRadius+1e-9);
@@ -197,38 +290,37 @@ public final class MvpRegressionTest {
                 else yes(eye.dot(look)<0); // Final approach from behind, not through the face.
             }
         });
-        test("Ryujin solar centre holds behind the caster and converges to the actual blade",()->{
-            var anchor=net.minecraft.world.phys.Vec3.ZERO;
-            var forward=new net.minecraft.world.phys.Vec3(0,0,1);
-            for(float sign:new float[]{-1,1}){
-                var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,forward,52,sign);
-                eq(com.bleachmod.common.visual.RyujinBankaiPresentation.sunCenter(anchor,forward),com.bleachmod.common.visual.RyujinSolarPose.center(anchor,forward,31,blade));
-                yes(blade.hand().lerp(blade.tip(),.55).distanceToSqr(com.bleachmod.common.visual.RyujinSolarPose.center(anchor,forward,52,blade))<1e-16);
-                double last=Double.POSITIVE_INFINITY;
-                for(int phase=32;phase<=52;phase++){
-                    var at=com.bleachmod.common.visual.RyujinSolarPose.center(anchor,forward,phase,blade);
-                    double distance=at.distanceToSqr(blade.hand().lerp(blade.tip(),.55));
-                    yes(distance<=last+1e-9);last=distance;
-                }
+        test("Ryujin intact sun enters the skull in depth and never converges to the blade",()->{
+            var anchor=net.minecraft.world.phys.Vec3.ZERO;var forward=new net.minecraft.world.phys.Vec3(0,0,1);
+            var initial=com.bleachmod.common.visual.RyujinBankaiPresentation.sunCenter(anchor,forward);
+            double last=8;
+            for(double phase=31;phase<=52;phase+=.125){
+                var at=com.bleachmod.common.visual.RyujinSolarPose.center(anchor,forward,phase,null);
+                eq(initial.x,at.x);eq(initial.y,at.y);
+                double depth=-at.dot(forward);yes(depth>=last-1e-9&&depth>=8&&depth<=24);last=depth;
+                if(phase>=40)eq(24D,depth);
             }
         });
-        test("Ryujin confined frontal frame fits feet and sun inside its letterbox",()->{
+        test("Ryujin confined frontal frame keeps the feet and solar center readable",()->{
             var anchor=net.minecraft.world.phys.Vec3.ZERO;
             var forward=new net.minecraft.world.phys.Vec3(0,0,1);
-            var eye=new net.minecraft.world.phys.Vec3(0,4.5,5.75);
+            var eye=new net.minecraft.world.phys.Vec3(0,2.03,3.5);
             var planned=com.bleachmod.common.visual.RyujinBankaiCamera.sample(anchor,forward,31);
             for(double aspect:List.of(4D/3,16D/9)){
                 var fit=com.bleachmod.common.visual.RyujinBankaiCamera.confined(planned,eye,anchor,forward,31,aspect);
-                eq(eye,fit.eye());yes(fit.fov()>=80&&fit.fov()<=110);
+                eq(eye,fit.eye());yes(fit.fov()>=66&&fit.fov()<=110);
                 double angle=Math.atan2(fit.focus().y-eye.y,fit.focus().subtract(eye).horizontalDistance());
                 double visibleHalf=Math.atan(Math.tan(Math.toRadians(fit.fov()/2))*.8);
-                for(var point:List.of(anchor.add(0,.04,0),com.bleachmod.common.visual.RyujinBankaiPresentation.sunCenter(anchor,forward).add(0,9*1.35,0))){
+                for(var point:List.of(anchor.add(0,.04,0),com.bleachmod.common.visual.RyujinBankaiPresentation.sunCenter(anchor,forward))){
                     double elevation=Math.atan2(point.y-eye.y,point.subtract(eye).horizontalDistance());
                     yes(Math.abs(elevation-angle)<visibleHalf);
                 }
             }
             var free=com.bleachmod.common.visual.RyujinBankaiCamera.confined(planned,planned.eye(),anchor,forward,31,16D/9);
             eq(planned,free);
+            var detail=com.bleachmod.common.visual.RyujinBankaiCamera.sample(anchor,forward,49);
+            var sealedFit=com.bleachmod.common.visual.RyujinBankaiCamera.confined(detail,eye,anchor,forward,49,16D/9);
+            eq(detail.focus(),sealedFit.focus());eq(detail.fov(),sealedFit.fov());
             var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,forward,31,1);
             var frontal=com.bleachmod.common.visual.RyujinBankaiCamera.sample(anchor,forward,31,1,blade);
             var closeEye=new net.minecraft.world.phys.Vec3(0,2.03,5.74);
@@ -240,8 +332,8 @@ public final class MvpRegressionTest {
         test("Ryujin fire holds a grounded rear curtain and blade coat within a hard budget",()->{
             var anchor=net.minecraft.world.phys.Vec3.ZERO;
             var forward=new net.minecraft.world.phys.Vec3(0,0,1);
-            for(int t=0;t<=300;t++){
-                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(t,300);
+            for(int t=0;t<=320;t++){
+                double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(t,320);
                 var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,forward,phase,1);
                 var cards=com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,phase,t,blade);
                 yes(cards.size()<=com.bleachmod.common.visual.RyujinFireLayout.CARD_LIMIT);
@@ -258,7 +350,7 @@ public final class MvpRegressionTest {
                     eq(36L,cards.stream().filter(c->c.layer()==com.bleachmod.common.visual.RyujinFireLayout.Layer.BLADE).count());
                     for(var c:cards)if(c.layer()==com.bleachmod.common.visual.RyujinFireLayout.Layer.CURTAIN)yes(c.at().z<=-3);
                 }
-                if(t>=202)yes(cards.isEmpty());
+                if(t>=210)yes(cards.isEmpty());
             }
             var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,forward,31,1);
             var a=com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,31,144,blade);
@@ -272,7 +364,7 @@ public final class MvpRegressionTest {
                         com.bleachmod.common.visual.RyujinFireLayout.Layer.CURTAIN,
                         com.bleachmod.common.visual.RyujinFireLayout.Layer.CORONA))
                     yes(reduced.stream().anyMatch(c->c.layer()==layer));
-                yes(com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,52,202,blade,quality).isEmpty());
+                yes(com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,52,210,blade,quality).isEmpty());
                 yes(!com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,31,144,null,quality).isEmpty());
             }
         });

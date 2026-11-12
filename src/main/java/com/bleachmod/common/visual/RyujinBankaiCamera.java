@@ -31,24 +31,19 @@ public final class RyujinBankaiCamera {
     }
     public static Frame sample(Vec3 anchor, Vec3 forward, double age, float sign) {
         age=RyujinBankaiTimeline.clamp(age);
-        // All shots stay on the caster's front axis. The high wide eye sees over the
-        // shoulders while leaving the full rear sun and flame corona in frame.
+        // All shots stay on the caster's front axis; the corona may crop at the edges.
         Frame opening=frame(anchor,forward,7.8,2.5,1.45,0,58);
         Frame speech=frame(anchor,forward,4.3,2.65,1.65,0,48);
-        Frame wide=frame(anchor,forward,14.2,9.0,6.8,-2.2,80);
-        Frame seal=frame(anchor,forward,7.2,3.4,2.2,0,60);
+        Frame wide=frame(anchor,forward,7.0,2.1,3.5,-3,66);
         // Close again only as the sun finishes sealing into the outward blade.
         Frame detail=frame(anchor,forward,3.8,2.35,1.25,0,48);
         Frame name=frame(anchor,forward,5.2,1.5,1.15,0,54);
         if(age<10)return blend(opening,speech,age,0,10);
         if(age<20)return speech;
         if(age<30)return reveal(speech,wide,age);
-        if(age<=34)return wide;
-        if(age<52)return blend(wide,seal,age,34,52);
-        if(age<64)return blend(seal,detail,age,52,64);
-        if(age<=72)return detail;
-        if(age<88)return blend(detail,name,age,72,88);
-        return name;
+        if(age<RyujinBankaiTimeline.ABSORPTION_START)return wide;
+        if(age<110)return detail; // Deliberate cut at the bite contact, not a slow dolly.
+        return blend(detail,name,age,110,112);
     }
     /** Frontal weapon-side closeup; the same blade anchor drives the seal streams. */
     public static Frame sample(Vec3 anchor,Vec3 forward,double age,float sign,RyujinBankaiPresentation.Blade blade){
@@ -59,19 +54,20 @@ public final class RyujinBankaiCamera {
         if(age<14)return face;
         if(age<20)return blend(face,sample(anchor,forward,20-1e-5,sign),age,14,20);
         if(age<30)return reveal(sample(anchor,forward,20,sign),reveal,age);
-        if(age<=32)return reveal;
+        if(age<RyujinBankaiTimeline.ABSORPTION_START)return reveal;
         Vec3 right=new Vec3(-forward.z,0,forward.x);
         Vec3 focus=blade.hand().lerp(blade.tip(),.53).add(0,.31,0);
         Frame detail=new Frame(anchor.add(right.scale(sign*.95)).add(forward.scale(3.2)).add(0,1.55,0),focus,46);
         // The client hands off from this same shot when the return phase begins.
-        if(age<50)return blend(reveal,detail,age,32,50);
-        return detail;
+        if(age<110)return detail;
+        Frame context=frame(anchor,forward,4.0,1.75,1.35,0,50);
+        return blend(detail,context,age,110,112);
     }
     /** Fit the caster's feet and visible sun above terrain inside the letterboxed viewport.
      * Only used after a terrain hit; keep the frontal axis and the collision-safe eye. */
     public static Frame confined(Frame planned,Vec3 safeEye,Vec3 anchor,Vec3 forward,double age,double aspect){
         double radius=RyujinBankaiTimeline.sunRadius(age);
-        if(age<20||age>=52||radius<.1)return new Frame(safeEye,planned.focus,planned.fov);
+        if(age<20||age>=RyujinBankaiTimeline.ABSORPTION_START||radius<.1)return new Frame(safeEye,planned.focus,planned.fov);
         Vec3 sun=RyujinBankaiPresentation.sunCenter(anchor,forward);
         double actorDistance=Math.max(.1,safeEye.subtract(anchor).horizontalDistance());
         double sunDistance=Math.max(.1,safeEye.subtract(sun).horizontalDistance());

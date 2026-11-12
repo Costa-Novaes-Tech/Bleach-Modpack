@@ -42,7 +42,7 @@ import java.util.*;
 
 /**
  * Client-side cinematic director, camera controller, on-screen subtitles,
- * and audio manager for Ryūjin Jakka / Zanka no Tachi (300 real ticks; authored beats 0..140).
+ * and audio manager for Ryūjin Jakka / Zanka no Tachi (320 real ticks; authored beats 0..140).
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class RyujinBankaiEntranceClient {
@@ -121,6 +121,7 @@ public final class RyujinBankaiEntranceClient {
     private static void finish(int id) {
         SCENES.remove(id);
         RyujinBankaiSunModel.remove(id);
+        com.bleachmod.client.model.RyujinBankaiSkullModel.remove(id);
         RyujinSunVisual.remove(id);
         RyujinSolarLight.remove(id);
         RyujinBankaiAudio.stop(id);
@@ -174,6 +175,7 @@ public final class RyujinBankaiEntranceClient {
         RyujinBankaiAudio.clear();
         SCENES.clear();
         RyujinBankaiSunModel.clear();
+        com.bleachmod.client.model.RyujinBankaiSkullModel.clear();
         RyujinSunVisual.clear();
         RyujinSolarLight.clear();
         RyujinSolarPost.reset();
@@ -308,7 +310,7 @@ public final class RyujinBankaiEntranceClient {
         var hit = world.clip(new ClipContext(safeOrigin, eye, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
         if (hit.getType() != HitResult.Type.MISS) {
             eye = hit.getLocation().add(safeOrigin.subtract(eye).normalize().scale(0.25));
-            if(age>=20&&age<52&&RyujinBankaiTimeline.sunRadius(age)>.1){
+            if(age>=20&&age<RyujinBankaiTimeline.ABSORPTION_START&&RyujinBankaiTimeline.sunRadius(age)>.1){
                 var fit=RyujinBankaiCamera.confined(frame,eye,s.anchor,s.forward,age,
                         (double)mc.getWindow().getWidth()/Math.max(1,mc.getWindow().getHeight()));
                 focus=fit.focus();collisionFov=fit.fov();
@@ -388,9 +390,15 @@ public final class RyujinBankaiEntranceClient {
         int barHeight = Math.max(16, height / 10);
 
         double heat = RyujinBankaiPresentation.heat(age);
-        int warm = ((int)(heat * 22) << 24) | 0xEC5819;
-        g.fillGradient(0, barHeight, width, height / 3, warm, 0x00EC5819);
-        g.fillGradient(0, height * 2 / 3, width, height - barHeight, 0x00EC5819, warm);
+        int warm = ((int)(heat * 24) << 24) | 0xEC5819;
+        // A low orange/red aura fades before the blade shot; the face stays clear.
+        if(age<52){
+            double fade=1-RyujinBankaiTimeline.progress(age,48,52);
+            warm=((int)(heat*24*fade)<<24)|0xEC5819;
+            g.fillGradient(0,height*3/4,width,height-barHeight,0x00EC5819,warm);
+            g.fillGradient(0,height*7/8,width,height-barHeight,0x00A41E0C,
+                    ((int)(heat*16*fade)<<24)|0xA41E0C);
+        }
         int bars = ((int)(255 * (1 - RyujinBankaiTimeline.progress(age,112,138))) << 24);
         g.fill(0, 0, width, barHeight, bars);
         g.fill(0, height - barHeight, width, height, bars);
@@ -437,7 +445,7 @@ public final class RyujinBankaiEntranceClient {
         if(e.getStage()==RenderLevelStageEvent.Stage.AFTER_LEVEL && RyujinSolarPost.enabled() && cameraActive()){
             Scene scene=local();
             double phase=age(scene,e.getPartialTick());
-            if(phase>=20&&phase<RyujinBankaiTimeline.ABSORPTION_END){
+            if(phase>=20&&phase<RyujinBankaiTimeline.ABSORPTION_START){
                 var blade=blade(scene,Minecraft.getInstance().player.getId(),e.getPartialTick());
                 Vec3 center=com.bleachmod.common.visual.RyujinSolarPose.center(scene.anchor,scene.forward,phase,blade);
                 RyujinSolarPost.render(e,center,RyujinBankaiTimeline.sunRadius(phase),rawAge(scene,e.getPartialTick()));
@@ -461,6 +469,8 @@ public final class RyujinBankaiEntranceClient {
         try{
             RenderSystem.setProjectionMatrix(e.getProjectionMatrix(),VertexSorting.DISTANCE_TO_ORIGIN);
             renderScene(e,pose);
+            com.bleachmod.client.model.RyujinEyeFlameLayer.flushDeferred(
+                    Minecraft.getInstance().renderBuffers().bufferSource());
         }finally{
             RenderSystem.restoreProjectionMatrix();
         }
@@ -479,10 +489,12 @@ public final class RyujinBankaiEntranceClient {
             if (age >= 0 && age < RyujinBankaiTimeline.AUTHORED_END) {
                 boolean posed = entry.getKey() != mc.player.getId() || cameraEnabled;
                 var blade=posed?blade(scene,entry.getKey(),e.getPartialTick()):null;
-                RyujinBankaiSunModel.render(pose, cameraPos, scene.anchor, scene.forward,
-                        entry.getKey(), rawAge(scene, e.getPartialTick()),blade);
-                RyujinSunVisual.render(pose, cameraPos, scene.anchor, scene.forward, age,rawAge(scene,e.getPartialTick()),
-                        blade);
+                double realTick=rawAge(scene,e.getPartialTick());
+                RyujinSunVisual.render(pose,cameraPos,scene.anchor,scene.forward,age,realTick,blade,entry.getKey(),
+                        () -> com.bleachmod.client.model.RyujinBankaiSkullModel.render(pose,cameraPos,
+                                scene.anchor,scene.forward,entry.getKey(),realTick),
+                        () -> RyujinBankaiSunModel.render(pose,cameraPos,scene.anchor,scene.forward,
+                                entry.getKey(),realTick,blade));
             }
         }
     }

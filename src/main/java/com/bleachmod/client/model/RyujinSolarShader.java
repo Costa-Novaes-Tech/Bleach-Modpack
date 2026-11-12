@@ -15,11 +15,13 @@ import net.minecraftforge.fml.ModList;
 @Mod.EventBusSubscriber(modid=Reference.MOD_ID,value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
 public final class RyujinSolarShader {
     private static ShaderInstance solar;
+    private static ShaderInstance flameOverlay;
     private static boolean checkedOculus;
     private static Object iris;
     private static java.lang.reflect.Method isShaderPackInUse;
     private RyujinSolarShader(){ }
     public static ShaderInstance get(){return solar!=null?solar:GameRenderer.getRendertypeEyesShader();}
+    public static ShaderInstance flameOverlay(){return flameOverlay!=null?flameOverlay:GameRenderer.getRendertypeEyesShader();}
     public static String status(){
         return shaderPackActive()?(compositeAfterLevel()?"shader-pack-post":"shader-pack-entity")
                 :solar==null?"fallback-eyes":"solar-unlit";
@@ -51,6 +53,13 @@ public final class RyujinSolarShader {
         }
     }
     @SubscribeEvent public static void register(RegisterShadersEvent event){
+        try{
+            event.registerShader(new ShaderInstance(event.getResourceProvider(),Reference.id("ryujin_flame_overlay"),DefaultVertexFormat.NEW_ENTITY),shader->{
+                flameOverlay=shader;LogUtils.getLogger().info("Ryujin near flame material ready: additive RGB, destination alpha preserved");
+            });
+        }catch(java.io.IOException|RuntimeException error){
+            flameOverlay=null;LogUtils.getLogger().warn("Ryujin near flame material unavailable",error);
+        }
         try{
             event.registerShader(new ShaderInstance(event.getResourceProvider(),Reference.id("ryujin_solar"),DefaultVertexFormat.NEW_ENTITY),shader->{
                 solar=shader;LogUtils.getLogger().info("Ryujin solar shader ready: unlit with alpha discard");

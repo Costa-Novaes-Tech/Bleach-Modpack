@@ -14,7 +14,9 @@ public final class RyujinSolarPose {
         return anchor.subtract(forward.scale(68*MODEL_SCALE/16)).add(0,98*MODEL_SCALE/16+MODEL_BASE_Y,0);
     }
     public static Vec3 center(Vec3 anchor,Vec3 forward,double phase,RyujinBankaiPresentation.Blade blade){
-        Vec3 target=blade==null?anchor.add(0,1,0):blade.hand().lerp(blade.tip(),.55);
-        return RyujinBankaiPresentation.sunCenter(anchor,forward).lerp(target,RyujinBankaiTimeline.progress(phase,32,52));
+        // The full circular mesh enters the mouth in depth; it never flattens or
+        // contracts toward the weapon. The skull's alpha-tested depth masks it.
+        double bite=RyujinBankaiTimeline.progress(phase,36,40);
+        return RyujinBankaiPresentation.sunCenter(anchor,forward).subtract(forward.scale(16*bite));
     }
 }

@@ -1,0 +1,48 @@
+[
+  {
+    "index": 0,
+    "name": "preview_animation",
+    "isError": false,
+    "text": [
+      "animation.ryujin.skull_staging_v17 (16s) — 18 pose(s)",
+      "t=8.75s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=8.75s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=8.9s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=8.9s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.05s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.05s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.35s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.35s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.65s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.65s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.8s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.8s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.95s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=9.95s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=10.1s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=10.1s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=11s View: front (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)",
+      "t=11s View: front_right (the model's FRONT (its face)) — model's RIGHT is on the IMAGE LEFT (mirrored — you face it)"
+    ],
+    "images": [
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-2.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-4.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-6.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-8.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-10.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-12.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-14.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-16.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-18.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-20.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-22.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-24.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-26.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-28.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-30.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-32.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-34.png",
+      "Docs\\poderes\\qa\\codex\\ryujin-v17-20261111\\blockbench-v2-native\\00-preview_animation-36.png"
+    ]
+  }
+]

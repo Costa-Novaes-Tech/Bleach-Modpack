@@ -22,11 +22,12 @@ import java.util.UUID;
 
 /**
  * Authoritative presentation service for Ryūjin Jakka / Zanka no Tachi Bankai cinematic.
- * Tracks the 300-tick visual presentation separately from the 60/40 gameplay release contract.
+ * Tracks the visual presentation separately from the 60/40 gameplay release contract.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public final class RyujinBankaiEntranceService {
     public static final int DURATION = RyujinBankaiTimeline.DURATION;
+    private static final int PROTECTION_DURATION = 300;
 
     private record Scene(long start, Vec3 anchor, float yaw, ResourceKey<Level> dimension) { }
     private static final Map<UUID, Scene> SCENES = new HashMap<>();
@@ -55,6 +56,14 @@ public final class RyujinBankaiEntranceService {
 
     public static boolean active(ServerPlayer player) {
         return SCENES.containsKey(player.getUUID());
+    }
+
+    /** Preserve the protection window that existed before the extra camera-return second. */
+    public static boolean protectionActive(ServerPlayer player) {
+        Scene scene = SCENES.get(player.getUUID());
+        if (scene == null) return false;
+        long age = player.level().getGameTime() - scene.start;
+        return age >= 0 && age < PROTECTION_DURATION;
     }
 
     public static void cancel(ServerPlayer player) {

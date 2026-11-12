@@ -22,17 +22,17 @@ public final class RyujinBankaiPresentation {
     public static double heat(double age) {
         double preparation = .12 * RyujinBankaiTimeline.progress(age, 0, 12);
         double burst = .88 * RyujinBankaiTimeline.progress(age, 19, 22)
-                * (1 - RyujinBankaiTimeline.progress(age, 26, 53));
+                * (1 - RyujinBankaiTimeline.progress(age, 48, 52));
         return preparation + burst;
     }
     /** Presentation-only ignition; early waist/blade fire is separate from the large burst. */
     public static double ignition(double age) {
         return RyujinBankaiTimeline.progress(age,6,12)
-                * (1-RyujinBankaiTimeline.progress(age,32,52));
+                * (1-RyujinBankaiTimeline.progress(age,48,52));
     }
     public static double actorShadow(double age) {
         return .72*RyujinBankaiTimeline.progress(age,8,12)
-                * (1-RyujinBankaiTimeline.progress(age,32,54));
+                * (1-RyujinBankaiTimeline.progress(age,48,54));
     }
     /** Foreground tongues stay below the player's waist and vary across time and space. */
     public static double frontFlameHeight(double age,int index) {

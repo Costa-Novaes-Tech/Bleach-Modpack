@@ -23,8 +23,8 @@ public final class RyujinSealFlow {
     public static List<Strip> sample(Vec3 anchor,Vec3 forward,double phase,double realTick,
                                      RyujinBankaiPresentation.Blade blade){
         var strips=new ArrayList<Strip>(STREAMS*SEGMENTS);
-        if(blade==null||!Double.isFinite(phase)||!Double.isFinite(realTick)||phase<=32||phase>=52)return strips;
-        double envelope=RyujinBankaiTimeline.progress(phase,32,35)*(1-RyujinBankaiTimeline.progress(phase,50,52));
+        if(blade==null||!Double.isFinite(phase)||!Double.isFinite(realTick)||phase<=48||phase>=52)return strips;
+        double envelope=RyujinBankaiTimeline.progress(phase,48,49)*(1-RyujinBankaiTimeline.progress(phase,50,52));
         if(envelope<=.001)return strips;
         Vec3 side=new Vec3(-forward.z,0,forward.x);
         Vec3 centre=RyujinSolarPose.center(anchor,forward,phase,blade);

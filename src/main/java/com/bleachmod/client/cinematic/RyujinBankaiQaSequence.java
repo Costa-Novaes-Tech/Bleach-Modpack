@@ -33,7 +33,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid=Reference.MOD_ID,value=Dist.CLIENT)
 public final class RyujinBankaiQaSequence {
     private static final String[] CASES={"day_back","night_front","first_return","left_front","near_wall","move_after_commit","cancel_before_commit","cancel_after_commit","army_and_supreme","supreme_front","supreme_profile","supreme_left_profile","irregular_day","eye_right_profile","death_after_commit"};
-    private static final Set<Integer> CUE_FRAMES=Set.of(24,32,39,40,67,70,84,112,144,160,175,176,184,188,190,194,198,200,202,208,220,244,254,260,265,270,300);
+    private static final Set<Integer> CUE_FRAMES=Set.of(24,32,39,40,67,70,76,80,84,88,96,104,112,116,120,124,128,132,136,137,138,140,144,148,152,156,160,164,168,172,175,176,178,179,181,184,187,188,190,193,194,196,198,199,200,202,204,206,207,208,210,220,244,254,260,265,270,289,290,300,320);
     private record Trial(UUID owner,long start,int index) { }
     private static volatile Trial trial;
     private static int stage,wait,lastFrame=-1,repetition;
@@ -171,7 +171,8 @@ public final class RyujinBankaiQaSequence {
         var p=server.getPlayerList().getPlayer(t.owner);if(p==null)return;long age=p.level().getGameTime()-t.start;
         if(age==0)PlayerCapability.get(p).ifPresent(d->FormModeHandler.instantTransform(p,d));
         if(t.index==5 && age==82)p.teleportTo(p.serverLevel(),p.getX()+3,p.getY(),p.getZ()+2,35,0);
-        if((t.index==6 && age==36) || (t.index==7 && age==76)) {ReleaseAnimationService.cancel(p);RyujinBankaiEntranceService.cancel(p);}
+        int cancelTick=Math.max(61,Math.min(201,Integer.getInteger("bleachmod.ryujinQaCancelTick",76)));
+        if((t.index==6 && age==36) || (t.index==7 && age==cancelTick)) {ReleaseAnimationService.cancel(p);RyujinBankaiEntranceService.cancel(p);}
         if(t.index==14 && age==86){
             p.serverLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DO_IMMEDIATE_RESPAWN).set(true,server);
             p.kill();
@@ -193,8 +194,31 @@ public final class RyujinBankaiQaSequence {
     private static java.lang.reflect.Method qaCameraPosition;
     @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void profile(net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles e){
-        var t=trial;if(t==null || t.index!=10&&t.index!=11&&t.index!=13 || !enabled())return;
+        var t=trial;if(t==null || !enabled())return;
         var mc=Minecraft.getInstance();double age=mc.level.getGameTime()-t.start;
+        int angle=Integer.getInteger("bleachmod.ryujinQaAngle",0);
+        int distance=Integer.getInteger("bleachmod.ryujinQaObserverDistance",0);
+        if((angle!=0||distance>0) && age>=84 && age<com.bleachmod.common.visual.RyujinBankaiTimeline.SEALED_TICK){
+            // QA viewpoint only. The scene's anchors, bones and masks stay in world space.
+            // This is not a substitute for a second networked client's synchronization test.
+            Vec3 center=mc.player.getPosition((float)e.getPartialTick());
+            float radians=(float)Math.toRadians(angle);
+            Vec3 eye=e.getCamera().getPosition().subtract(center).yRot(radians).add(center);
+            Vec3 direction=Vec3.directionFromRotation(e.getPitch(),e.getYaw()).yRot(radians);
+            if(distance>0){
+                Vec3 front=Vec3.directionFromRotation(0,mc.player.getYRot());
+                eye=center.add(front.yRot(radians).scale(distance)).add(0,17,0);
+                direction=center.subtract(front.scale(8)).add(0,17,0).subtract(eye).normalize();
+            }
+            try{
+                if(qaCameraPosition==null)qaCameraPosition=net.minecraftforge.fml.util.ObfuscationReflectionHelper.findMethod(net.minecraft.client.Camera.class,"m_90581_",Vec3.class);
+                qaCameraPosition.invoke(e.getCamera(),eye);
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException("QA observer angle failed",failure);}
+            e.setYaw((float)Math.toDegrees(Math.atan2(-direction.x,direction.z)));
+            e.setPitch((float)-Math.toDegrees(Math.asin(direction.y)));e.setRoll(0);
+            return;
+        }
+        if(t.index!=10&&t.index!=11&&t.index!=13)return;
         boolean eyeCheck=t.index==13;
         if(eyeCheck?(age<24||age>48):(age<140||age>200))return;
         Vec3 pos=mc.player.getPosition((float)e.getPartialTick());
@@ -205,6 +229,13 @@ public final class RyujinBankaiQaSequence {
             qaCameraPosition.invoke(e.getCamera(),eye);
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("QA profile camera failed",failure);}
         Vec3 dir=focus.subtract(eye).normalize();e.setYaw((float)Math.toDegrees(Math.atan2(-dir.x,dir.z)));e.setPitch((float)-Math.toDegrees(Math.asin(dir.y)));e.setRoll(0);
+    }
+    @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void observerFov(net.minecraftforge.client.event.ViewportEvent.ComputeFov e){
+        var t=trial;var mc=Minecraft.getInstance();
+        if(t==null||!enabled()||mc.level==null||Integer.getInteger("bleachmod.ryujinQaObserverDistance",0)<=0||!e.usedConfiguredFov())return;
+        double age=mc.level.getGameTime()-t.start;
+        if(age>=84&&age<com.bleachmod.common.visual.RyujinBankaiTimeline.SEALED_TICK)e.setFOV(80);
     }
     @SubscribeEvent public static void capture(TickEvent.RenderTickEvent e) {
         var t=trial;if(e.phase!=TickEvent.Phase.END || t==null || folder==null || !enabled())return;
@@ -223,8 +254,8 @@ public final class RyujinBankaiQaSequence {
             Files.createDirectories(folder);Screenshot.grab(folder.toFile(),file,mc.getMainRenderTarget(),message->{});
             var c=mc.gameRenderer.getMainCamera();var p=c.getPosition();
             Files.writeString(folder.resolve("frames.jsonl"),String.format(Locale.ROOT,
-                    "{\"file\":\"screenshots/%s\",\"tick\":%d,\"wallMs\":%d,\"fps\":%d,\"cameraType\":\"%s\",\"active\":%b,\"camPos\":[%.5f,%.5f,%.5f],\"yaw\":%.3f,\"pitch\":%.3f}%n",
-                    file,age,System.currentTimeMillis(),mc.getFps(),mc.options.getCameraType(),RyujinBankaiEntranceClient.localEntranceActive(),p.x,p.y,p.z,c.getYRot(),c.getXRot()),StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+                    "{\"file\":\"screenshots/%s\",\"tick\":%d,\"client_tick\":%.3f,\"wallMs\":%d,\"fps\":%d,\"cameraType\":\"%s\",\"active\":%b,\"camPos\":[%.5f,%.5f,%.5f],\"yaw\":%.3f,\"pitch\":%.3f}%n",
+                    file,age,RyujinBankaiEntranceClient.localPlaybackTick(),System.currentTimeMillis(),mc.getFps(),mc.options.getCameraType(),RyujinBankaiEntranceClient.localEntranceActive(),p.x,p.y,p.z,c.getYRot(),c.getXRot()),StandardOpenOption.CREATE,StandardOpenOption.APPEND);
         }catch(java.io.IOException failure){LogUtils.getLogger().warn("Ryujin Bankai QA capture",failure);}
     }
 }

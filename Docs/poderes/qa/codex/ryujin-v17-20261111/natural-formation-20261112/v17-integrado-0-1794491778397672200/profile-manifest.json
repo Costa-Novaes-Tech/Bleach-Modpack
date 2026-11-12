@@ -1,0 +1,43 @@
+{
+  "profile": "integrado",
+  "case": 0,
+  "source": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-teste-mods\\build\\visual-lab\\profiles\\integrado",
+  "runtime_library": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-teste-mods\\build\\visual-lab\\minecraft",
+  "jar_sha256": "1dcf96d938cce2e20b6b4dbbadc4130ebac0d3ed5dc271acc04746e8c3a13d97",
+  "flags": {
+    "packagedRyujinQa": true,
+    "ryujinBankaiQa": true,
+    "benihimeQa": true,
+    "cinematicQaFast": true,
+    "qaAutoExit": true,
+    "ryujinV14Pilot": true,
+    "ryujinContinuousSolar": true,
+    "ryujinShaderComposite": true,
+    "ryujinBankaiQaCase": 0,
+    "ryujinFireDetail": "HIGH",
+    "ryujinQaVideo": false,
+    "ryujinQaReload": false,
+    "ryujinQaMusicProbe": true,
+    "ryujinQaAngle": 35,
+    "ryujinQaObserverDistance": 36,
+    "ryujinQaCancelTick": 76
+  },
+  "mods": {
+    "bettercombat-forge-1.9.0+1.20.1.jar": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1",
+    "bleachmod-0.2.0.jar": "1dcf96d938cce2e20b6b4dbbadc4130ebac0d3ed5dc271acc04746e8c3a13d97",
+    "cloth-config-11.1.136-forge.jar": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2",
+    "embeddium-0.3.31+mc1.20.1-forge-lab.jar": "69c60bff8af26c5b0ccd43637753ec445470c682aae89edc2fcb1f9ab5a79707",
+    "geckolib-forge-1.20.1-4.8.4.jar": "4518779a31b6c2abb92c98b5ad17ef3d60177df68626bfc86c44de2764913c2b",
+    "notenoughanimations-forge-1.12.7-mc1.20.1.jar": "e32732b87c6e0cf5031959c5746d1d3e8125dd39a9ba98627a2d2599d4085fb0",
+    "oculus-mc1.20.1-1.7.0.jar": "4b3df65f47e7fb2ce6db5426be339044b2acbe6680c58c4a3ca18df55bc233b8",
+    "player-animation-lib-forge-1.0.2-rc1+1.20.jar": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+    "Shimmer-forge-1.20.1-0.3.0-ryujin-oculus.jar": "4cf490495eaba0e4fd2ebd257878e62018764edc0421ebb1805abc4762290142",
+    "skinlayers3d-forge-1.11.4-mc1.20.1.jar": "df839af815c55fff84136136bc02868d93771f4a7fcbbf9a9f9d0e04c0d29904"
+  },
+  "exit": 0,
+  "seconds": 65.94,
+  "completed": 1,
+  "sound_engine_started": true,
+  "sound_failed": false,
+  "audio_captured": false
+}

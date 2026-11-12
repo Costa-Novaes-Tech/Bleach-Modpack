@@ -28,7 +28,7 @@ import java.util.UUID;
 
 /**
  * Server-authoritative contract and numerical validation for Ryūjin Jakka / Zanka no Tachi Bankai transformation.
- * Verifies the 60/40 gameplay contract, 300-tick presentation lifecycle, Reiatsu expenditure,
+ * Verifies the 60/40 gameplay contract, 320-tick presentation lifecycle, Reiatsu expenditure,
  * movement decoupling, pre- and post-commit cancellation semantics, and camera/timeline curves.
  */
 @GameTestHolder("bleachmod")
@@ -73,6 +73,26 @@ public final class RyujinBankaiGameTests {
     private static void clean(FakePlayer p) {
         ReleaseAnimationService.cancel(p);
         RyujinBankaiEntranceService.cancel(p);
+    }
+
+    @GameTest(template="empty",batch="ryujin_v17_protection",timeoutTicks=340)
+    public static void extraCameraSecondDoesNotExtendActivationProtection(GameTestHelper h){
+        var p=player(h);
+        RyujinBankaiEntranceService.begin(p);
+        h.assertTrue(RyujinBankaiEntranceService.snapshot(p).getInt("duration")==320,"Scene packet must advertise sixteen seconds");
+        h.runAfterDelay(299,()->{
+            h.assertTrue(RyujinBankaiEntranceService.protectionActive(p),"Existing protection ended early");
+        });
+        h.runAfterDelay(300,()->{
+            h.assertTrue(!RyujinBankaiEntranceService.protectionActive(p),"Camera return must not add invulnerability");
+            h.assertTrue(!RyujinBankaiEntranceService.snapshot(p).isEmpty(),"Visual snapshot ended before the return");
+        });
+        h.runAfterDelay(320,()->{
+            h.assertTrue(RyujinBankaiEntranceService.snapshot(p).isEmpty(),"Scene snapshot outlived tick 320");
+            clean(p);
+            h.assertTrue(!RyujinBankaiEntranceService.active(p),"Scene state leaked after cancellation");
+            h.succeed();
+        });
     }
 
     @GameTest(template="empty",batch="ryujin_scene_world_fire")
@@ -455,7 +475,7 @@ public final class RyujinBankaiGameTests {
         // Phase progression
         h.assertTrue(RyujinBankaiTimeline.phase(0) == RyujinBankaiTimeline.Phase.GROWTH, "Phase 0 should be GROWTH");
         h.assertTrue(RyujinBankaiTimeline.phase(30) == RyujinBankaiTimeline.Phase.SUSTAINED_SUN, "Phase 30 should be SUSTAINED_SUN");
-        h.assertTrue(RyujinBankaiTimeline.phase(40) == RyujinBankaiTimeline.Phase.ABSORPTION, "Phase 40 should be ABSORPTION");
+        h.assertTrue(RyujinBankaiTimeline.phase(49) == RyujinBankaiTimeline.Phase.ABSORPTION, "Phase 49 should be ABSORPTION after the bite");
         h.assertTrue(RyujinBankaiTimeline.phase(55) == RyujinBankaiTimeline.Phase.CARBONIZATION_HOLD, "Phase 55 should be CARBONIZATION_HOLD");
         h.assertTrue(RyujinBankaiTimeline.phase(80) == RyujinBankaiTimeline.Phase.NAME_PRONUNCIATION, "Phase 80 should be NAME_PRONUNCIATION");
         h.assertTrue(RyujinBankaiTimeline.phase(130) == RyujinBankaiTimeline.Phase.RETURN, "Phase 130 should be RETURN");
@@ -483,18 +503,18 @@ public final class RyujinBankaiGameTests {
         Vec3 anchor = new Vec3(10, 64, 10);
         Vec3 forward = new Vec3(0, 0, 1);
         RyujinBankaiCamera.Frame frameWide = RyujinBankaiCamera.sample(anchor, forward, 30);
-        h.assertTrue(frameWide.fov() == 80.0F, "Solar panorama FOV must include the complete sun inside letterbox bars");
-        h.assertTrue(frameWide.eye().distanceTo(anchor) > 14.0, "Solar panorama must pull back and rise above the caster");
+        h.assertTrue(frameWide.fov() == 66.0F, "Solar reveal must retain the approved frontal FOV");
+        h.assertTrue(frameWide.eye().distanceTo(anchor) < 8.0 && frameWide.eye().y < anchor.y+3, "Solar reveal must keep the player large, below the former high panorama");
         RyujinBankaiCamera.Frame frameSpeech = RyujinBankaiCamera.sample(anchor, forward, 12);
         h.assertTrue(frameSpeech.fov() == 48.0F && frameSpeech.eye().distanceTo(anchor) < 5.5,
-                "Bankai speech shot must frame the low outward sword and actor");
+                "Bankai speech shot must frame the vertical sword and actor");
 
         RyujinBankaiCamera.Frame frameDetail = RyujinBankaiCamera.sample(anchor, forward, 68);
         h.assertTrue(frameDetail.fov() == 48.0F, "Detail shot FOV must be 48");
         h.assertTrue(frameDetail.eye().distanceTo(anchor) > 4.3 && frameDetail.eye().distanceTo(anchor) < 4.7, "Frontal detail must include face and sealed blade without an extreme close-up");
 
         RyujinBankaiCamera.Frame frameMed = RyujinBankaiCamera.sample(anchor, forward, 100);
-        h.assertTrue(frameMed.fov() == 54.0F, "Medium shot FOV must be 54");
+        h.assertTrue(frameMed.fov() == 48.0F, "Sealed blade closeup must hold through the name voice");
         h.assertTrue(frameMed.eye().distanceTo(anchor) < 6.0 && frameMed.eye().distanceTo(anchor) > 4.0, "Medium shot distance must be ~4.8 blocks");
 
         // Left-handed mirroring
@@ -515,9 +535,9 @@ public final class RyujinBankaiGameTests {
         h.assertTrue(poseHold.weight() > 0.9F, "Pose weight at tick 80 must be fully active");
 
         for(float sign:new float[]{-1,1}) {
-            var outward=RyujinChoreography.bladeDirection(RyujinChoreography.bankaiEntrance(12,sign));
+            var outward=RyujinChoreography.bladeDirection(RyujinChoreography.bankaiEntrance(30,sign));
             h.assertTrue(outward.x*sign>.9 && outward.y<-.15 && outward.y>-.4,
-                    "Invocation blade must point outwards and slightly down in either hand");
+                    "After the burst the blade points outwards and slightly down in either hand");
         }
         h.assertTrue(RyujinBankaiCamera.sample(anchor,forward,19).eye().equals(frameSpeech.eye()),
                 "Hold close camera through the spoken Bankai before explosion");
@@ -546,22 +566,22 @@ public final class RyujinBankaiGameTests {
             var panorama=RyujinBankaiCamera.sample(origin,f,30);
             var sealed=RyujinBankaiCamera.sample(origin,f,68);
             h.assertTrue(invocation.eye().distanceTo(origin)<5.5,"Invocation must frame the raised katana close up");
-            h.assertTrue(panorama.eye().distanceTo(origin)>14 && panorama.eye().y>panorama.focus().y+2,
-                    "Solar panorama must pull back and look down on the caster");
+            h.assertTrue(panorama.eye().distanceTo(origin)<8 && panorama.eye().y<origin.y+3,
+                    "Solar reveal keeps the approved close frontal composition");
             h.assertTrue(sealed.eye().distanceTo(origin)<5.5,"Sealed blade must return to a close shot");
             Vec3 toSun=com.bleachmod.common.visual.RyujinBankaiPresentation.sunCenter(origin,f).subtract(panorama.eye());
             double centerAngle=Math.acos(net.minecraft.util.Mth.clamp(
                     panorama.focus().subtract(panorama.eye()).normalize().dot(toSun.normalize()),-1.0,1.0));
             // The cinema bars cover ten percent of the screen at each edge.
             double visibleHalfAngle=Math.atan(Math.tan(Math.toRadians(panorama.fov()/2.0))*.8);
-            h.assertTrue(centerAngle+Math.asin(12.0/toSun.length())<visibleHalfAngle,
-                    "Full sun and flame rim must fit between the panoramic letterbox bars");
+            h.assertTrue(centerAngle<visibleHalfAngle,
+                    "Solar core stays legible; the approved close frame may crop the corona");
             var prev=RyujinBankaiCamera.sample(origin,f,0);
             for(double age=.25;age<=140;age+=.25) {
                 var frame=RyujinBankaiCamera.sample(origin,f,age);
                 h.assertTrue(Math.abs(frame.eye().subtract(origin).dot(right))<1e-6,"Frontal camera drifted laterally");
                 h.assertTrue(frame.eye().subtract(origin).dot(f)>3,"Camera crossed the caster before return");
-                h.assertTrue(frame.eye().distanceTo(prev.eye())<.4 && frame.focus().distanceTo(prev.focus())<.4,"Discontinuous dolly boundary");
+                h.assertTrue(age==RyujinBankaiTimeline.ABSORPTION_START || (frame.eye().distanceTo(prev.eye())<.4 && frame.focus().distanceTo(prev.focus())<.4),"Discontinuous dolly boundary");
                 prev=frame;
             }
             for(float sign:new float[]{-1,1}) {
@@ -596,7 +616,7 @@ public final class RyujinBankaiGameTests {
             h.assertTrue(RyujinBankaiTimeline.storyAge(duration,duration)==140,"Presentation failed to settle");
             h.assertTrue(duration-RyujinBankaiTimeline.realAge(60,duration)>=50,"Name voice would be cut at the end");
         }
-        h.assertTrue(RyujinBankaiTimeline.DURATION==300 && RyujinBankaiTimeline.COMPACT_DURATION==300,"Both preferences must share the revised fifteen-second score");
+        h.assertTrue(RyujinBankaiTimeline.DURATION==320 && RyujinBankaiTimeline.COMPACT_DURATION==320,"Both preferences must share the revised sixteen-second score");
         double full=RyujinBankaiTimeline.realAge(RyujinBankaiTimeline.SUN_FULL,RyujinBankaiTimeline.DURATION);
         double absorb=RyujinBankaiTimeline.realAge(RyujinBankaiTimeline.ABSORPTION_START,RyujinBankaiTimeline.DURATION);
         h.assertTrue(absorb-full>=60,"Full sun must remain exposed for at least three seconds");
