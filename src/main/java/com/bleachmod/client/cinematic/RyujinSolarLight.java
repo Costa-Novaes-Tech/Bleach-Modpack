@@ -80,6 +80,7 @@ public final class RyujinSolarLight {
     @SubscribeEvent public static void reload(RegisterClientReloadListenersEvent event){
         event.registerReloadListener((ResourceManagerReloadListener)resources->{
             clear();
+            com.bleachmod.client.model.RyujinSkullVolumeRenderer.clear();
             com.bleachmod.client.model.RyujinSunVisual.clear();
             com.bleachmod.client.model.RyujinSolarPost.reset();
         });

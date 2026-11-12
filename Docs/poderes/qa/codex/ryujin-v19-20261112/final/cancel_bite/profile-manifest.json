@@ -1,0 +1,41 @@
+{
+  "profile": "shimmer",
+  "case": 7,
+  "source": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-teste-mods\\build\\visual-lab\\profiles\\shimmer",
+  "runtime_library": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-teste-mods\\build\\visual-lab\\minecraft",
+  "jar_sha256": "54d839aa0aeb1059b0d41e2429f50ec4d9e3fb94a9c1668dfbf947f068308661",
+  "flags": {
+    "packagedRyujinQa": true,
+    "ryujinBankaiQa": true,
+    "benihimeQa": true,
+    "cinematicQaFast": true,
+    "qaAutoExit": true,
+    "ryujinV14Pilot": true,
+    "ryujinContinuousSolar": true,
+    "ryujinShaderComposite": false,
+    "ryujinBankaiQaCase": 7,
+    "ryujinFireDetail": "HIGH",
+    "ryujinQaVideo": false,
+    "ryujinQaReload": false,
+    "ryujinQaMusicProbe": true,
+    "ryujinQaAngle": 0,
+    "ryujinQaObserverDistance": 0,
+    "ryujinQaCancelTick": 196,
+    "qaNoScreenshots": false,
+    "ryujinLegacySkull": false
+  },
+  "mods": {
+    "bettercombat-forge-1.9.0+1.20.1.jar": "49c69dccf2c641246b4e3deca81ebac21f0ee119e81fc713b838b8e33569eea1",
+    "bleachmod-0.2.0.jar": "54d839aa0aeb1059b0d41e2429f50ec4d9e3fb94a9c1668dfbf947f068308661",
+    "cloth-config-11.1.136-forge.jar": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2",
+    "geckolib-forge-1.20.1-4.8.4.jar": "4518779a31b6c2abb92c98b5ad17ef3d60177df68626bfc86c44de2764913c2b",
+    "player-animation-lib-forge-1.0.2-rc1+1.20.jar": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+    "Shimmer-forge-1.20.1-0.3.0.jar": "cbf4e4379e6ce0dcfcedd21444fd146a9231d537a14790ec8736e4dc4c7faa9a"
+  },
+  "exit": 0,
+  "seconds": 93.52,
+  "completed": 1,
+  "sound_engine_started": true,
+  "sound_failed": false,
+  "audio_captured": false
+}

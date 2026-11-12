@@ -1,0 +1,117 @@
+[
+  {
+    "name": "get_status",
+    "arguments": {}
+  },
+  {
+    "name": "load_project",
+    "arguments": {
+      "path": "C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack/tools/models/lab/codex/ryujin_skull_v19/codex_ryujin_skull_volume_grey_v19.bbmodel"
+    }
+  },
+  {
+    "name": "set_camera_angle",
+    "arguments": {
+      "position": [
+        0,
+        24,
+        -100
+      ],
+      "target": [
+        0,
+        22,
+        0
+      ]
+    }
+  },
+  {
+    "name": "screenshot",
+    "arguments": {
+      "width": 840,
+      "height": 720,
+      "annotate": false
+    }
+  },
+  {
+    "name": "set_camera_angle",
+    "arguments": {
+      "position": [
+        75,
+        38,
+        -95
+      ],
+      "target": [
+        0,
+        22,
+        0
+      ]
+    }
+  },
+  {
+    "name": "screenshot",
+    "arguments": {
+      "width": 840,
+      "height": 720,
+      "annotate": false
+    }
+  },
+  {
+    "name": "set_camera_angle",
+    "arguments": {
+      "position": [
+        100,
+        27,
+        0
+      ],
+      "target": [
+        0,
+        22,
+        0
+      ]
+    }
+  },
+  {
+    "name": "screenshot",
+    "arguments": {
+      "width": 840,
+      "height": 720,
+      "annotate": false
+    }
+  },
+  {
+    "name": "load_project",
+    "arguments": {
+      "path": "C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack/tools/models/lab/codex/ryujin_skull_v19/codex_ryujin_skull_volume_v19.bbmodel"
+    }
+  },
+  {
+    "name": "export_model",
+    "arguments": {
+      "codec": "obj",
+      "path": "C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack/tools/models/lab/codex/ryujin_skull_v19/codex_ryujin_skull_volume_v19.obj"
+    }
+  },
+  {
+    "name": "set_camera_angle",
+    "arguments": {
+      "position": [
+        75,
+        38,
+        -95
+      ],
+      "target": [
+        0,
+        22,
+        0
+      ]
+    }
+  },
+  {
+    "name": "screenshot",
+    "arguments": {
+      "width": 840,
+      "height": 720,
+      "annotate": false
+    }
+  }
+]

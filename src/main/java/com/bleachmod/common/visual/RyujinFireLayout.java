@@ -131,7 +131,30 @@ public final class RyujinFireLayout {
             Vec3 at=from.lerp(end,t).add(side.scale(Math.sin(t*10+realTick*.1)*.15*(1-t)));
             add(cards,Layer.ABSORPTION,at,.34*absorption,.9*absorption,220*absorption,i);
         }
+        if(pilot)clearMouth(cards,anchor,forward,realTick);
         return cards;
+    }
+
+    /** Actor-space staging, never a camera/screen mask. Keep the base rooted while
+     * yielding the central jaw silhouette gradually; the side wall stays intense. */
+    private static void clearMouth(List<Card> cards,Vec3 anchor,Vec3 forward,double tick){
+        double gather=RyujinBankaiTimeline.smooth((tick-144)/40);
+        if(gather==0)return;
+        Vec3 side=new Vec3(forward.z,0,-forward.x);
+        for(int i=0;i<cards.size();i++){
+            Card c=cards.get(i);
+            if(c.layer!=Layer.CURTAIN&&c.layer!=Layer.INTERMEDIATE&&c.layer!=Layer.BACKDROP)continue;
+            double x=c.at.subtract(anchor).dot(side);
+            double central=1-RyujinBankaiTimeline.smooth((Math.abs(x)-6)/12);
+            double amount=gather*central;
+            double floor=c.at.y-c.height*.5;
+            double cap=c.layer==Layer.BACKDROP?2.8:1.15;
+            double h=c.height+(Math.min(c.height,cap)-c.height)*amount;
+            // Roots bend outwards without crossing the actor or changing card count.
+            double deflect=Math.tanh(x*.4)*2.2*amount;
+            Vec3 at=c.at.add(side.scale(deflect)).add(0,(h-c.height)*.5,0);
+            cards.set(i,new Card(c.layer,new Vec3(at.x,floor+h*.5,at.z),c.width,h,c.alpha,c.alternate,c.seed));
+        }
     }
 
     private static void addLateralFire(List<Card> cards,Vec3 anchor,Vec3 forward,Vec3 side,
@@ -209,7 +232,7 @@ public final class RyujinFireLayout {
         for(int i=0;i<4;i++){
             double sign=i<2?-1:1;
             double x=sign*(i%2==0?24:15),height=3+.8*Math.sin(tick*.18+i);
-            Vec3 at=anchor.add(side.scale(x)).subtract(forward.scale(16.2)).add(0,4.8+height*.5,0);
+            Vec3 at=anchor.add(side.scale(x)).subtract(forward.scale(34)).add(0,4.8+height*.5,0);
             add(cards,Layer.SKULL_FIRE,at,2.3,height,170*smoke,i);
         }
         // Nested smoke cavities are behind the open face, never screen-space black masks.

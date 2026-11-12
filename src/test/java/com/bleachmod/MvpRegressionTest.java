@@ -16,6 +16,69 @@ import java.util.*;
 public final class MvpRegressionTest {
     private static int count;
     public static void main(String[] args) {
+        test("Ryujin mouth clearance stays rooted, leaves side fire intact and follows actor rotation",()->{
+            for(double yaw:new double[]{0,.7,Math.PI/2}){
+                var anchor=new net.minecraft.world.phys.Vec3(12,4,-9);
+                var front=new net.minecraft.world.phys.Vec3(Math.sin(yaw),0,Math.cos(yaw));
+                var side=new net.minecraft.world.phys.Vec3(front.z,0,-front.x);
+                for(int tick=184;tick<207;tick++){
+                    double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(tick,320);
+                    var cards=com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,front,phase,tick,null,true,true);
+                    int central=0,lateral=0;
+                    for(var c:cards){
+                        var layer=c.layer();double x=Math.abs(c.at().subtract(anchor).dot(side));
+                        if(layer==com.bleachmod.common.visual.RyujinFireLayout.Layer.BACKDROP){
+                            if(x<6){yes(c.height()<=2.80001);central++;}
+                            if(x>19){yes(c.height()>3);lateral++;}
+                            yes(Math.abs(c.at().y-c.height()/2-anchor.y-.02)<.00001);
+                        }
+                        if(layer==com.bleachmod.common.visual.RyujinFireLayout.Layer.SKULL_FIRE)
+                            yes(c.at().subtract(anchor).dot(front)<-33.9);
+                    }
+                    yes(central>0&&lateral>0);
+                }
+            }
+        });
+        test("Ryujin travelling smoke bends move continuously with shared joins and quiet roots",()->{
+            var origin=net.minecraft.world.phys.Vec3.ZERO;var front=new net.minecraft.world.phys.Vec3(0,0,1);
+            var detail=com.bleachmod.common.visual.RyujinFireLayout.Detail.HIGH;
+            var a=com.bleachmod.common.visual.RyujinSkullSmoke.sample(origin,front,180,detail);
+            var b=com.bleachmod.common.visual.RyujinSkullSmoke.sample(origin,front,180.01,detail);
+            var c=com.bleachmod.common.visual.RyujinSkullSmoke.sample(origin,front,185,detail);
+            eq(18,a.size());eq(a.size(),b.size());
+            for(int i=0;i<a.size();i++){
+                yes(a.get(i).from().distanceTo(b.get(i).from())<.01);
+                if(i%3!=2)yes(a.get(i).to().distanceTo(a.get(i+1).from())<.000001);
+                if(i%3==0)yes(a.get(i).from().distanceTo(c.get(i).from())<.000001);
+                if(i%3==1)yes(a.get(i).from().distanceTo(c.get(i).from())>.03);
+            }
+        });
+        test("Ryujin native mesh has real depth, a closed concave throat and a jaw that opens downward",()->{
+            try{
+                var mesh=com.bleachmod.common.visual.RyujinSkullMesh.read(java.nio.file.Files.newBufferedReader(
+                        java.nio.file.Path.of("src/main/resources/assets/bleachmod/models/effect/ryujin_skull_volume.obj")));
+                eq(4398,mesh.triangles().size());
+                double zMin=999,zMax=-999;int throat=0;
+                for(var t:mesh.triangles())for(var v:List.of(t.a(),t.b(),t.c())){
+                    if(t.part().equals("throat")){zMin=Math.min(zMin,v.at().z);zMax=Math.max(zMax,v.at().z);throat++;}
+                }
+                yes(zMax-zMin>23);yes(throat>0);eq(8D,mesh.jawLift(0));
+                var point=new net.minecraft.world.phys.Vec3(0,9,-8);
+                double prior=99;
+                for(double open=0;open<=1;open+=.05){
+                    double y=com.bleachmod.common.visual.RyujinSkullMesh.pose("lower_jaw_face",point,open,mesh.jawLift(open)).y;
+                    yes(y<prior);prior=y;
+                }
+            }catch(java.io.IOException error){throw new AssertionError(error);}
+        });
+        test("Ryujin mesh loader rejects malformed resources rather than reading external material paths",()->{
+            for(String obj:List.of("v NaN 0 0", "v 1 2", "o arbitrary\nf 1/1/1 2/2/2 3/3/3", "call external.obj")){
+                boolean rejected=false;
+                try{com.bleachmod.common.visual.RyujinSkullMesh.read(new java.io.StringReader(obj));}
+                catch(java.io.IOException expected){rejected=true;}
+                yes(rejected);
+            }
+        });
         test("Ryujin rising smoke reveal preserves material and is independent of observer view",
                 com.bleachmod.client.model.RyujinSmokeGrowthRegression::verify);
         test("Ryujin closed skull is readable for eight ticks before the unchanged weapon cut",()->{

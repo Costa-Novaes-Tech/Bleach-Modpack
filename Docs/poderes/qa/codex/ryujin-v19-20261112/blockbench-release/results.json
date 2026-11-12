@@ -1,0 +1,118 @@
+[
+  {
+    "index": 0,
+    "name": "get_status",
+    "isError": false,
+    "text": [
+      "{\n  \"blockbench_version\": \"5.2.2\",\n  \"has_project\": true,\n  \"project\": {\n    \"name\": \"codex_ryujin_skull_volume_v19\",\n    \"format\": \"free\",\n    \"format_name\": \"Generic Model\",\n    \"texture_width\": 1254,\n    \"texture_height\": 1254,\n    \"cubes\": 0,\n    \"groups\": 0,\n    \"textures\": 1,\n    \"animations\": 0,\n    \"mode\": \"edit\"\n  },\n  \"orientation\": {\n    \"facing\": \"-z\",\n    \"model_right_is\": \"+x\",\n    \"model_left_is\": \"-x\",\n    \"reminder\": \"The model faces -z. Its own RIGHT hand/arm/leg is at +x, its LEFT at -x. On a front-view render you see it mirrored, so its right hand appears on the LEFT of the image. Use get_orientation / which_side / check_sides instead of judging by eye.\"\n  },\n  \"pending_user_requests\": 0\n}"
+    ],
+    "images": []
+  },
+  {
+    "index": 1,
+    "name": "load_project",
+    "isError": false,
+    "text": [
+      "{\n  \"name\": \"codex_ryujin_skull_volume_grey_v19\",\n  \"format\": \"free\",\n  \"format_name\": \"Generic Model\",\n  \"texture_width\": 1254,\n  \"texture_height\": 1254,\n  \"cubes\": 0,\n  \"groups\": 0,\n  \"textures\": 2,\n  \"animations\": 0,\n  \"mode\": \"edit\"\n}"
+    ],
+    "images": []
+  },
+  {
+    "index": 2,
+    "name": "set_camera_angle",
+    "isError": false,
+    "text": [
+      "{\n  \"camera\": [\n    1.2246467991473532e-14,\n    24.000000000000004,\n    -100\n  ]\n}"
+    ],
+    "images": []
+  },
+  {
+    "index": 3,
+    "name": "screenshot",
+    "isError": false,
+    "text": [
+      "current view — looking at the model's FRONT (its face). model's RIGHT is on the IMAGE LEFT (mirrored — you face it)"
+    ],
+    "images": [
+      "Docs\\poderes\\qa\\codex\\ryujin-v19-20261112\\blockbench-release\\03-screenshot-1.png"
+    ]
+  },
+  {
+    "index": 4,
+    "name": "set_camera_angle",
+    "isError": false,
+    "text": [
+      "{\n  \"camera\": [\n    75.00000000000003,\n    37.99999999999999,\n    -95\n  ]\n}"
+    ],
+    "images": []
+  },
+  {
+    "index": 5,
+    "name": "screenshot",
+    "isError": false,
+    "text": [
+      "current view — looking at the model's FRONT (its face). model's RIGHT is on the IMAGE LEFT (mirrored — you face it)"
+    ],
+    "images": [
+      "Docs\\poderes\\qa\\codex\\ryujin-v19-20261112\\blockbench-release\\05-screenshot-1.png"
+    ]
+  },
+  {
+    "index": 6,
+    "name": "set_camera_angle",
+    "isError": false,
+    "text": [
+      "{\n  \"camera\": [\n    100,\n    27,\n    6.123233995736766e-15\n  ]\n}"
+    ],
+    "images": []
+  },
+  {
+    "index": 7,
+    "name": "screenshot",
+    "isError": false,
+    "text": [
+      "current view — looking at the model's RIGHT side. model's left/right are edge-on here"
+    ],
+    "images": [
+      "Docs\\poderes\\qa\\codex\\ryujin-v19-20261112\\blockbench-release\\07-screenshot-1.png"
+    ]
+  },
+  {
+    "index": 8,
+    "name": "load_project",
+    "isError": false,
+    "text": [
+      "{\n  \"name\": \"codex_ryujin_skull_volume_v19\",\n  \"format\": \"free\",\n  \"format_name\": \"Generic Model\",\n  \"texture_width\": 1254,\n  \"texture_height\": 1254,\n  \"cubes\": 0,\n  \"groups\": 0,\n  \"textures\": 1,\n  \"animations\": 0,\n  \"mode\": \"edit\"\n}"
+    ],
+    "images": []
+  },
+  {
+    "index": 9,
+    "name": "export_model",
+    "isError": false,
+    "text": [
+      "{\n  \"exported\": true,\n  \"path\": \"C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack/tools/models/lab/codex/ryujin_skull_v19/codex_ryujin_skull_volume_v19.obj\",\n  \"codec\": \"obj\",\n  \"bytes\": 804143\n}"
+    ],
+    "images": []
+  },
+  {
+    "index": 10,
+    "name": "set_camera_angle",
+    "isError": false,
+    "text": [
+      "{\n  \"camera\": [\n    75.00000000000003,\n    37.99999999999999,\n    -95\n  ]\n}"
+    ],
+    "images": []
+  },
+  {
+    "index": 11,
+    "name": "screenshot",
+    "isError": false,
+    "text": [
+      "current view — looking at the model's FRONT (its face). model's RIGHT is on the IMAGE LEFT (mirrored — you face it)"
+    ],
+    "images": [
+      "Docs\\poderes\\qa\\codex\\ryujin-v19-20261112\\blockbench-release\\11-screenshot-1.png"
+    ]
+  }
+]

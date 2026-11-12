@@ -25,9 +25,11 @@ def digest(path):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profile',choices=['integrado','shimmer'],default='integrado')
+    parser.add_argument('--profile',choices=['integrado','shimmer'],default='shimmer')
     parser.add_argument('--case',type=int,choices=range(-1,15),default=1)
     parser.add_argument('--record',action='store_true')
+    parser.add_argument('--no-screenshots',action='store_true')
+    parser.add_argument('--legacy-skull',action='store_true',help='Control: v18 rig with the same fire and camera')
     parser.add_argument('--reload',action='store_true')
     parser.add_argument('--angle',type=int,choices=[0,35,90],default=0)
     parser.add_argument('--observer-distance',type=int,choices=[0,18,28,36],default=0)
@@ -53,6 +55,7 @@ def main():
            'ryujinQaReload':args.reload,'ryujinQaMusicProbe':True,'ryujinQaAngle':args.angle,
            'ryujinQaObserverDistance':args.observer_distance,
            'ryujinQaCancelTick':args.cancel_tick}
+    flags.update(qaNoScreenshots=args.no_screenshots,ryujinLegacySkull=args.legacy_skull)
     env=os.environ.copy()
     if args.record:
         from imageio_ffmpeg import get_ffmpeg_exe

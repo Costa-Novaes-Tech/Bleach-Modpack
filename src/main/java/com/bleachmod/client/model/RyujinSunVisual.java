@@ -56,7 +56,7 @@ public final class RyujinSunVisual {
     public static int particleCount(){return PARTICLES.values().stream().mapToInt(List::size).sum()+PACK_SPARKS.values().stream().mapToInt(List::size).sum();}
     public static int flameCount(){return (int)PARTICLES.values().stream().flatMap(List::stream).filter(p->p.flame&&p.particle.isAlive()).count()+PACK_SPARKS.values().stream().mapToInt(List::size).sum();}
     public static int cardCount(){return renderedCards+RyujinEyeFlameLayer.cardCount();}
-    public static void beginFrame(){renderedCards=0;}
+    public static void beginFrame(){renderedCards=0;RyujinSkullVolumeRenderer.beginFrame();}
 
     public static void render(PoseStack pose, Vec3 camera, Vec3 anchor, Vec3 forward, double age,
                               double realTick,RyujinBankaiPresentation.Blade blade,int owner,Runnable drawSkull,Runnable drawSun) {
@@ -72,10 +72,11 @@ public final class RyujinSunVisual {
         var rv=new org.joml.Vector3f(1,0,0).rotate(mc.gameRenderer.getMainCamera().rotation());
         Vec3 right=new Vec3(rv.x,0,rv.z).normalize(), up=new Vec3(0,1,0);
         var smokeType=RyujinFlowRenderer.smokeType();
-        renderedCards+=RyujinFlowRenderer.smokeCavity(pose,camera,anchor,forward,realTick);
+        boolean volume=RyujinSkullVolumeRenderer.available();
+        if(!volume)renderedCards+=RyujinFlowRenderer.smokeCavity(pose,camera,anchor,forward,realTick);
         VertexConsumer throat=null;
         for(var fire:flames){
-            if(fire.layer()!=RyujinFireLayout.Layer.SKULL_THROAT)continue;
+            if(volume||fire.layer()!=RyujinFireLayout.Layer.SKULL_THROAT)continue;
             if(throat==null)throat=buffers.getBuffer(smokeType);
             backdrop(throat,pose.last().pose(),camera,fire,right,up,realTick*.4,true);
         }

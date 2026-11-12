@@ -1,0 +1,29 @@
+{
+  "source": "tools/models/lab/codex/ryujin_skull_v19/codex_ryujin_skull_volume_v19.bbmodel",
+  "source_sha256": "35183ece0733db12102e79d0ff6389d981b19d42a69a813c12bdb7e6285d4233",
+  "native_obj_sha256": "c0d1ce92b1cda45139fdcfc02ba2732811a445724db3e31a0ae909acea8728d1",
+  "views": {
+    "03-screenshot-1.png": "grey front",
+    "05-screenshot-1.png": "grey three-quarter",
+    "07-screenshot-1.png": "grey profile",
+    "11-screenshot-1.png": "textured three-quarter"
+  },
+  "files": [
+    {
+      "file": "03-screenshot-1.png",
+      "sha256": "712c6c46b6b3355e677da488d190e2cf1bc6b2b7a8b28216089bb06ae5f59c2b"
+    },
+    {
+      "file": "05-screenshot-1.png",
+      "sha256": "279a0ff57b93233c487a9497e785ab256d924e5ec5efa5dfb9a6400a65319d57"
+    },
+    {
+      "file": "07-screenshot-1.png",
+      "sha256": "4f22586675e7e755df62bc2bed1107653cf3de8e4403b144f29e39ddc6a5f635"
+    },
+    {
+      "file": "11-screenshot-1.png",
+      "sha256": "b14e12fc49cc3afa494d18e63a9a1390f30b73cb4c8bf861c71c312f57601d68"
+    }
+  ]
+}

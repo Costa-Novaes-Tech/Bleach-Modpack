@@ -2,6 +2,8 @@
 
 12/11/2026. **Análise e propostas; não implementadas nem homologadas.** O usuário autorizou versionar as implementações existentes e pediu somente análise das próximas melhorias. As quatro imagens desta rodada são referências visuais, não instruções executáveis.
 
+**Continuação autorizada posteriormente:** o usuário aprovou a execução, restringindo esta rodada ao Shimmer isolado. Implementação, correções e provas estão no [registro v19](ryujin-v19-shimmer-volume-fumaca-2026-11-12.md). As seções abaixo preservam a proposta original; seus critérios não devem ser confundidos com resultados já homologados.
+
 A v18 resolveu o vazamento inferior do sol na mordida fechada e tornou a formação contínua. A imagem lateral confirma o limite restante: o rosto é um conjunto de planos curvos texturizados. A cavidade atual combina um gradiente plano em dois anéis, em profundidade fixa, com três cartões de fumaça; isso escurece o fundo, mas não constitui uma garganta côncava. As labaredas centrais continuam fisicamente à frente da mandíbula e encobrem seus detalhes.
 
 ## Contratos preservados

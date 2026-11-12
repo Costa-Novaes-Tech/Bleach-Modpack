@@ -1,0 +1,16 @@
+[
+  {
+    "file": "teeth-blocks-t204.png",
+    "run": "v17-shimmer-1-1794504423898613000",
+    "jar_sha256": "40b9fd867350d8845a52781757389d9a6d46828a42b2a65a667ed0282fff6ac1",
+    "sha256": "6bbe3fafc2ab94625d2dea84b09d9f5aabd7c1e9849ddbe07a61f364eda32d9e",
+    "note": "Rejected isolated teeth geometry"
+  },
+  {
+    "file": "throat-disc-t193.png",
+    "run": "v17-shimmer-0-1794505165274557100",
+    "jar_sha256": "2e75753d8d0d3bd48ede421f688fd7bfb6271e0326500183b9c803c8449feb55",
+    "sha256": "2fad5a2b162d123461767f53ac0831f06861720b2ebfa2d37547b6cd8601d3e5",
+    "note": "Rejected wide dark cavity before taper/density correction"
+  }
+]

@@ -9,7 +9,7 @@ import java.util.Locale;
 
 /** Development QA only. Actual inter-frame cadence, with capture mode disclosed. */
 final class RyujinFrameProfiler {
-    private record Sample(int tick,double clientTick,double ms,int cards,int particles,int flames,int lights) { }
+    private record Sample(int tick,double clientTick,double ms,int cards,int particles,int flames,int lights,int skullTriangles) { }
     private static final ArrayList<Sample> SAMPLES=new ArrayList<>();
     private static long previous;
     private static Object session;
@@ -21,7 +21,8 @@ final class RyujinFrameProfiler {
         if(tick>=0&&tick<=com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION+20)SCREENS.merge(screen==null?"none":screen.getClass().getName(),1,Integer::sum);
         long now=System.nanoTime();
         if(previous!=0&&tick>=0&&tick<=com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION+20)SAMPLES.add(new Sample(tick,RyujinBankaiEntranceClient.localPlaybackTick(),(now-previous)/1e6,
-                RyujinSunVisual.cardCount(),RyujinSunVisual.particleCount(),RyujinSunVisual.flameCount(),RyujinSolarLight.count()));
+                RyujinSunVisual.cardCount(),RyujinSunVisual.particleCount(),RyujinSunVisual.flameCount(),RyujinSolarLight.count(),
+                com.bleachmod.client.model.RyujinSkullVolumeRenderer.triangleCount()));
         previous=now;
     }
     private static double percentile(double[] sorted,double p){return sorted.length==0?0:sorted[Math.min(sorted.length-1,(int)Math.ceil(p*sorted.length)-1)];}
@@ -29,8 +30,8 @@ final class RyujinFrameProfiler {
         if(SAMPLES.isEmpty())return;
         try{
             Files.createDirectories(folder);
-            var lines=new StringBuilder("tick,client_tick,frame_ms,cards,owned_particles,owned_flames,solar_lights\n");
-            for(var s:SAMPLES)lines.append(String.format(Locale.ROOT,"%d,%.3f,%.5f,%d,%d,%d,%d%n",s.tick,s.clientTick,s.ms,s.cards,s.particles,s.flames,s.lights));
+            var lines=new StringBuilder("tick,client_tick,frame_ms,cards,owned_particles,owned_flames,solar_lights,skull_triangles\n");
+            for(var s:SAMPLES)lines.append(String.format(Locale.ROOT,"%d,%.3f,%.5f,%d,%d,%d,%d,%d%n",s.tick,s.clientTick,s.ms,s.cards,s.particles,s.flames,s.lights,s.skullTriangles));
             Files.writeString(folder.resolve("frame-times.csv"),lines);
             double[] steady=SAMPLES.stream().filter(s->s.tick>=112&&s.tick<176).mapToDouble(Sample::ms).sorted().toArray();
             var mc=net.minecraft.client.Minecraft.getInstance();
@@ -65,6 +66,7 @@ final class RyujinFrameProfiler {
             report.addProperty("light_backend",RyujinSolarLight.backend());
             report.addProperty("solar_light_enabled",com.bleachmod.client.ClientVisualConfig.RYUJIN_SOLAR_LIGHTS.get()&&!Boolean.getBoolean("bleachmod.ryujinLightOff"));
             report.addProperty("max_cards",SAMPLES.stream().mapToInt(Sample::cards).max().orElse(0));
+            report.addProperty("max_skull_triangles",SAMPLES.stream().mapToInt(Sample::skullTriangles).max().orElse(0));
             report.addProperty("max_owned_particles",SAMPLES.stream().mapToInt(Sample::particles).max().orElse(0));
             report.addProperty("max_lights",SAMPLES.stream().mapToInt(Sample::lights).max().orElse(0));
             int sealedFrom=RyujinBankaiTimeline.SEALED_TICK+1;
@@ -73,7 +75,7 @@ final class RyujinFrameProfiler {
             report.addProperty("post_seal_samples",sealed.size());
             report.addProperty("post_seal_clean",!sealed.isEmpty()&&sealed.stream().allMatch(s->s.cards==0&&s.flames==0&&s.lights==0));
             report.addProperty("post_end_samples",ended.size());
-            report.addProperty("post_end_clean",!ended.isEmpty()&&ended.stream().allMatch(s->s.cards==0&&s.particles==0&&s.lights==0));
+            report.addProperty("post_end_clean",!ended.isEmpty()&&ended.stream().allMatch(s->s.cards==0&&s.particles==0&&s.lights==0&&s.skullTriangles==0));
             // Keep the original strict trial-based result; disclose clock drift separately.
             var playbackSealed=SAMPLES.stream().filter(s->s.clientTick>=sealedFrom||(s.clientTick<0&&s.tick>=sealedFrom)).toList();
             report.addProperty("playback_post_seal_samples",playbackSealed.size());
