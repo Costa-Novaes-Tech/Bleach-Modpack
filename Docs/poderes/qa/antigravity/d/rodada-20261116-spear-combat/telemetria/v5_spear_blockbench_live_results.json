@@ -1,0 +1,194 @@
+{
+  "model": "ag_d_v5_spear.bbmodel",
+  "check_model": {
+    "cubes": 126,
+    "groups": 23,
+    "textures": 1,
+    "texture_size": [
+      64,
+      128
+    ],
+    "animation_format": true,
+    "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+    "issue_count": 0,
+    "by_type": {},
+    "issues": []
+  },
+  "check_rig": {
+    "rig": {
+      "kind": "humanoid",
+      "root": "root",
+      "hips": "hips",
+      "spine": [
+        "spine"
+      ],
+      "chest": "chest",
+      "neck": [
+        "neck"
+      ],
+      "head": "head",
+      "jaw": null,
+      "tail": [],
+      "arms": {
+        "left": {
+          "bones": [
+            "shoulder_left",
+            "arm_upper_left",
+            "arm_lower_left",
+            "hand_left",
+            "socket_weapon_left"
+          ],
+          "segments": 4,
+          "bendable": true,
+          "upper": "arm_upper_left",
+          "lower": "arm_lower_left",
+          "extremity": "hand_left",
+          "side": "left"
+        },
+        "right": {
+          "bones": [
+            "shoulder_right",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "socket_weapon_right"
+          ],
+          "segments": 4,
+          "bendable": true,
+          "upper": "arm_upper_right",
+          "lower": "arm_lower_right",
+          "extremity": "hand_right",
+          "side": "right"
+        }
+      },
+      "legs": {
+        "left": {
+          "bones": [
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "segments": 3,
+          "bendable": true,
+          "upper": "leg_upper_left",
+          "lower": "leg_lower_left",
+          "extremity": "foot_left",
+          "side": "left"
+        },
+        "right": {
+          "bones": [
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right"
+          ],
+          "segments": 3,
+          "bendable": true,
+          "upper": "leg_upper_right",
+          "lower": "leg_lower_right",
+          "extremity": "foot_right",
+          "side": "right"
+        }
+      }
+    },
+    "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+    "bone_count": 23,
+    "issue_count": 0,
+    "by_type": {},
+    "issues": [],
+    "ready_to_animate": true,
+    "verdict": "Rig looks good.",
+    "right_axis": "+x"
+  },
+  "audit_complexity": {
+    "verdict": "acceptable",
+    "ready_for_texturing": true,
+    "target": "character",
+    "budget": {
+      "target": "character",
+      "minimum": 80,
+      "acceptable_from": 100,
+      "high_detail_from": 180,
+      "label": "standard mob / NPC"
+    },
+    "cubes": 126,
+    "groups": 23,
+    "rig_kind": "humanoid",
+    "metrics": {
+      "micro_cubes": 25,
+      "micro_pct": 20,
+      "small_cubes": 71,
+      "overlapping_cubes": 115,
+      "overlapping_pct": 91,
+      "overlapping_pairs": 224,
+      "rotated_elements": 8,
+      "inflated_cubes": 0,
+      "bone_depth": 9,
+      "cubes_per_bone": 5.478,
+      "largest_cube_share_pct": 17,
+      "total_cube_volume": 2936.318,
+      "pairwise_analysis": true
+    },
+    "monoliths": [],
+    "issue_count": 0,
+    "issues": [],
+    "recommendations": [
+      "Density looks good \u2014 run check_model for z-fighting and untextured faces, then pack_uv and texture."
+    ],
+    "note": "Density is necessary, not sufficient: a high cube count with no layering still looks flat. Pair this with compare_reference (silhouette) and check_model (z-fighting, untextured faces)."
+  },
+  "export_geckolib_ok": true,
+  "export_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261116_spear\\ag_d_v5_spear.export.geo.json",
+  "sheets_count": 7,
+  "videos_count": 7,
+  "videos": [
+    {
+      "file": "spear_guard_idle.mp4",
+      "bytes": 233913,
+      "frames": 80,
+      "fps": 20,
+      "duration_s": 4.0
+    },
+    {
+      "file": "spear_combo_1_thrust.mp4",
+      "bytes": 101817,
+      "frames": 21,
+      "fps": 20,
+      "duration_s": 1.05
+    },
+    {
+      "file": "spear_combo_2_spin_downcut.mp4",
+      "bytes": 130351,
+      "frames": 27,
+      "fps": 20,
+      "duration_s": 1.35
+    },
+    {
+      "file": "spear_combo_3_rising_cut.mp4",
+      "bytes": 93647,
+      "frames": 21,
+      "fps": 20,
+      "duration_s": 1.05
+    },
+    {
+      "file": "spear_combo_4_tornado.mp4",
+      "bytes": 166155,
+      "frames": 31,
+      "fps": 20,
+      "duration_s": 1.55
+    },
+    {
+      "file": "spear_combo_5_overhead_slam.mp4",
+      "bytes": 108201,
+      "frames": 27,
+      "fps": 20,
+      "duration_s": 1.35
+    },
+    {
+      "file": "spear_combo_1_to_5_preview.mp4",
+      "bytes": 589822,
+      "frames": 133,
+      "fps": 20,
+      "duration_s": 6.65
+    }
+  ]
+}

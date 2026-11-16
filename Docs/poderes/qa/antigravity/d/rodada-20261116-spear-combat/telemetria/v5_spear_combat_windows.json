@@ -1,0 +1,222 @@
+{
+  "spear_combo_1_thrust": {
+    "window_ticks": [
+      4,
+      10,
+      12
+    ],
+    "window_seconds": [
+      0.2,
+      0.5,
+      0.6
+    ],
+    "tip_start_bb": [
+      -19.03,
+      43.173,
+      -21.622
+    ],
+    "tip_peak_bb": [
+      10.912,
+      58.883,
+      -7.639
+    ],
+    "tip_end_bb": [
+      10.239,
+      57.508,
+      -11.951
+    ],
+    "tip_start_blocks": [
+      -1.1894,
+      2.6983,
+      -1.3514
+    ],
+    "tip_peak_blocks": [
+      0.682,
+      3.6802,
+      -0.4774
+    ],
+    "tip_end_blocks": [
+      0.64,
+      3.5943,
+      -0.7469
+    ],
+    "contact_arc_length_blocks": 2.94,
+    "max_tip_speed_blocks_s": 17.78
+  },
+  "spear_combo_2_spin_downcut": {
+    "window_ticks": [
+      18,
+      20,
+      22
+    ],
+    "window_seconds": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "tip_start_bb": [
+      32.215,
+      35.844,
+      10.57
+    ],
+    "tip_peak_bb": [
+      19.855,
+      54.148,
+      2.971
+    ],
+    "tip_end_bb": [
+      39.115,
+      32.704,
+      3.928
+    ],
+    "tip_start_blocks": [
+      2.0134,
+      2.2402,
+      0.6606
+    ],
+    "tip_peak_blocks": [
+      1.241,
+      3.3843,
+      0.1857
+    ],
+    "tip_end_blocks": [
+      2.4447,
+      2.044,
+      0.2455
+    ],
+    "contact_arc_length_blocks": 3.825,
+    "max_tip_speed_blocks_s": 48.86
+  },
+  "spear_combo_3_rising_cut": {
+    "window_ticks": [
+      10,
+      12,
+      13
+    ],
+    "window_seconds": [
+      0.5,
+      0.6,
+      0.65
+    ],
+    "tip_start_bb": [
+      6.171,
+      57.407,
+      -5.312
+    ],
+    "tip_peak_bb": [
+      8.224,
+      57.23,
+      -3.228
+    ],
+    "tip_end_bb": [
+      8.224,
+      57.23,
+      -3.228
+    ],
+    "tip_start_blocks": [
+      0.3857,
+      3.5879,
+      -0.332
+    ],
+    "tip_peak_blocks": [
+      0.514,
+      3.5769,
+      -0.2018
+    ],
+    "tip_end_blocks": [
+      0.514,
+      3.5769,
+      -0.2018
+    ],
+    "contact_arc_length_blocks": 0.183,
+    "max_tip_speed_blocks_s": 19.1
+  },
+  "spear_combo_4_tornado": {
+    "window_ticks": [
+      8,
+      13,
+      18
+    ],
+    "window_seconds": [
+      0.4,
+      0.65,
+      0.9
+    ],
+    "tip_start_bb": [
+      -17.503,
+      53.504,
+      2.846
+    ],
+    "tip_peak_bb": [
+      20.563,
+      51.243,
+      1.442
+    ],
+    "tip_end_bb": [
+      20.849,
+      49.622,
+      8.232
+    ],
+    "tip_start_blocks": [
+      -1.094,
+      3.344,
+      0.1779
+    ],
+    "tip_peak_blocks": [
+      1.2852,
+      3.2027,
+      0.0901
+    ],
+    "tip_end_blocks": [
+      1.3031,
+      3.1014,
+      0.5145
+    ],
+    "contact_arc_length_blocks": 8.997,
+    "max_tip_speed_blocks_s": 50.39
+  },
+  "spear_combo_5_overhead_slam": {
+    "window_ticks": [
+      15,
+      18,
+      19
+    ],
+    "window_seconds": [
+      0.75,
+      0.9,
+      0.95
+    ],
+    "tip_start_bb": [
+      1.429,
+      56.241,
+      -13.341
+    ],
+    "tip_peak_bb": [
+      -6.173,
+      40.04,
+      -31.587
+    ],
+    "tip_end_bb": [
+      -6.173,
+      40.018,
+      -31.607
+    ],
+    "tip_start_blocks": [
+      0.0893,
+      3.5151,
+      -0.8338
+    ],
+    "tip_peak_blocks": [
+      -0.3858,
+      2.5025,
+      -1.9742
+    ],
+    "tip_end_blocks": [
+      -0.3858,
+      2.5011,
+      -1.9754
+    ],
+    "contact_arc_length_blocks": 2.149,
+    "max_tip_speed_blocks_s": 30.76
+  }
+}
