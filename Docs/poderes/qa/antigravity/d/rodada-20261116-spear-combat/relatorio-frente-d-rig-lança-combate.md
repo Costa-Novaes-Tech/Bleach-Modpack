@@ -152,7 +152,10 @@ Todas as evidências abaixo foram capturadas diretamente do **Blockbench Desktop
 - [sheet_spear_combo_5_overhead_slam.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_combo_5_overhead_slam.png)
 - [sheet_spear_combo_1_to_5_preview.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_combo_1_to_5_preview.png)
 
-### Vídeos MP4 Contínuos em 20 FPS Reais (Codificação H.264 / CRF 18)
+### Vídeos MP4 Contínuos em 20 FPS Reais (Codificação H.264 / CRF 18 / Viewport Blockbench)
+Todos os 13 clipes foram capturados em 20 FPS reais com projeção simultânea de perfil e três-quartos (`left` e `front_right`):
+
+#### Clipes de Combate:
 - [spear_guard_idle.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_guard_idle.mp4) (4.0s / 80 frames / 233 KB)
 - [spear_combo_1_thrust.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_combo_1_thrust.mp4) (1.05s / 21 frames / 101 KB)
 - [spear_combo_2_spin_downcut.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_combo_2_spin_downcut.mp4) (1.35s / 27 frames / 130 KB)
@@ -160,6 +163,14 @@ Todas as evidências abaixo foram capturadas diretamente do **Blockbench Desktop
 - [spear_combo_4_tornado.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_combo_4_tornado.mp4) (1.55s / 31 frames / 166 KB)
 - [spear_combo_5_overhead_slam.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_combo_5_overhead_slam.mp4) (1.35s / 27 frames / 108 KB)
 - [spear_combo_1_to_5_preview.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_combo_1_to_5_preview.mp4) (6.65s / 133 frames / 589 KB)
+
+#### Clipes de Locomoção:
+- [spear_run_start.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_run_start.mp4) (0.35s / 7 frames / 35 KB)
+- [spear_run_loop.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_run_loop.mp4) (1.8s / 36 frames / 158 KB — 3 ciclos completos)
+- [spear_run_stop.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_run_stop.mp4) (0.45s / 9 frames / 42 KB)
+- [spear_jump_start.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_jump_start.mp4) (0.4s / 8 frames / 37 KB)
+- [spear_fall_loop.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_fall_loop.mp4) (1.8s / 36 frames / 73 KB — 3 ciclos completos)
+- [spear_land.mp4](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f3_videos_20fps/spear_land.mp4) (0.4s / 8 frames / 39 KB)
 
 ### Arquivos JSON de Telemetria e Manifesto SHA-256
 - [v5_spear_geometry_hygiene.json](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/telemetria/v5_spear_geometry_hygiene.json)
