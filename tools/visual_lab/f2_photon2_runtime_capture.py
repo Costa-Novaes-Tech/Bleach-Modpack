@@ -510,6 +510,7 @@ ACCEPTANCE_CRITERIA = {
     "cleanup_residual_delta_max": {"op": "<=", "target": 1.5, "desc": "Post-cleanup chamber mean luma returns within <= 1.5 of dark baseline"},
     "perf_windows_off_count": {"op": "==", "target": 3, "desc": "3 consecutive ~30s OFF measurement windows recorded"},
     "perf_windows_on_count": {"op": "==", "target": 3, "desc": "3 consecutive ~30s ON active load measurement windows recorded"},
+    "perf_windows_duration_match": {"min": 28.0, "max": 32.0, "desc": "All 3 OFF and 3 ON perf windows have real duration within [28.0, 32.0] s"},
     "perf_telemetry_non_constant": {"op": ">", "target": 0.0, "desc": "WorkingSetMB / CPU% show real non-zero variance across samples"},
 }
 
@@ -717,35 +718,51 @@ def analyze_run(out_dir: Path) -> dict:
         default=None,
     )
 
+    off_durations = [w.get("duration_s", 0.0) for w in perf_windows["off"]]
+    on_durations = [w.get("duration_s", 0.0) for w in perf_windows["on"]]
+    dur_min = ACCEPTANCE_CRITERIA["perf_windows_duration_match"]["min"]
+    dur_max = ACCEPTANCE_CRITERIA["perf_windows_duration_match"]["max"]
+    perf_duration_ok = (
+        len(off_durations) == 3
+        and len(on_durations) == 3
+        and all(dur_min <= d <= dur_max for d in off_durations + on_durations)
+    )
+
+    perf_only_mode = not (out_dir / "framebuffer" / "00_chamber_dark_off.png").exists()
     checks = {
         "runtime_zero_fx_load_errors": len(load_errors) == 0,
         "fx_cache_reload_confirmed": len(cache_clears) >= 1,
-        "dark_baseline_chamber_luma_max": (base_off is not None and base_off <= ACCEPTANCE_CRITERIA["dark_baseline_chamber_luma_max"]["target"]),
-        "vanilla_glowstone_chamber_delta_min": (
-            glow_luma is not None and base_off is not None and (glow_luma - base_off) >= ACCEPTANCE_CRITERIA["vanilla_glowstone_chamber_delta_min"]["target"]
-        ),
-        "fx_light_vs_off_chamber_delta_min": all(
-            comparisons[k].get("delta_light_vs_off_chamber", -999) >= ACCEPTANCE_CRITERIA["fx_light_vs_off_chamber_delta_min"]["target"]
-            for k in ("sword_trail", "projectile_impact", "transformation_aura")
-        ),
-        "fx_light_vs_nolight_wall_delta_min": all(
-            comparisons[k].get("delta_light_vs_nolight_wall", -999) >= ACCEPTANCE_CRITERIA["fx_light_vs_nolight_wall_delta_min"]["target"]
-            for k in ("sword_trail", "projectile_impact", "transformation_aura")
-        ),
-        "voxel_shadow_occluder_or_bleed_reduction_min": (
-            best_shadow_reduction is not None
-            and best_shadow_reduction >= ACCEPTANCE_CRITERIA["voxel_shadow_occluder_or_bleed_reduction_min"]["target"]
-        ),
-        "cleanup_residual_delta_max": (
-            cleanup_luma is not None and base_off is not None and abs(cleanup_luma - base_off) <= ACCEPTANCE_CRITERIA["cleanup_residual_delta_max"]["target"]
-        ),
         "perf_windows_off_count": len(perf_windows["off"]) == 3,
         "perf_windows_on_count": len(perf_windows["on"]) == 3,
+        "perf_windows_duration_match": perf_duration_ok,
         "perf_telemetry_non_constant": (all_ws_stdev > 0.0 and all_cpu_stdev > 0.0),
     }
+    if not perf_only_mode:
+        checks.update({
+            "dark_baseline_chamber_luma_max": (base_off is not None and base_off <= ACCEPTANCE_CRITERIA["dark_baseline_chamber_luma_max"]["target"]),
+            "vanilla_glowstone_chamber_delta_min": (
+                glow_luma is not None and base_off is not None and (glow_luma - base_off) >= ACCEPTANCE_CRITERIA["vanilla_glowstone_chamber_delta_min"]["target"]
+            ),
+            "fx_light_vs_off_chamber_delta_min": all(
+                comparisons[k].get("delta_light_vs_off_chamber", -999) >= ACCEPTANCE_CRITERIA["fx_light_vs_off_chamber_delta_min"]["target"]
+                for k in ("sword_trail", "projectile_impact", "transformation_aura")
+            ),
+            "fx_light_vs_nolight_wall_delta_min": all(
+                comparisons[k].get("delta_light_vs_nolight_wall", -999) >= ACCEPTANCE_CRITERIA["fx_light_vs_nolight_wall_delta_min"]["target"]
+                for k in ("sword_trail", "projectile_impact", "transformation_aura")
+            ),
+            "voxel_shadow_occluder_or_bleed_reduction_min": (
+                best_shadow_reduction is not None
+                and best_shadow_reduction >= ACCEPTANCE_CRITERIA["voxel_shadow_occluder_or_bleed_reduction_min"]["target"]
+            ),
+            "cleanup_residual_delta_max": (
+                cleanup_luma is not None and base_off is not None and abs(cleanup_luma - base_off) <= ACCEPTANCE_CRITERIA["cleanup_residual_delta_max"]["target"]
+            ),
+        })
 
     summary = {
         "out_dir": str(out_dir),
+        "mode": "perf_only" if perf_only_mode else "full",
         "acceptance_criteria": ACCEPTANCE_CRITERIA,
         "checks": checks,
         "all_checks_passed": all(checks.values()),
@@ -778,6 +795,180 @@ def analyze_run(out_dir: Path) -> dict:
     }
     (out_dir / "f2_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     return summary
+
+
+def _run_perf_windows(hwnd, proc_pid, ev, shots, window_s: float = 30.0):
+    """Run 3x30s OFF followed by 3x30s ON with equal wall-clock durations and F3 outside [t_ws, t_we]."""
+    # 3x30s OFF baseline performance telemetry
+    cmd(hwnd, "/debug start", "perf_off_debug_start", proc_pid, ev)
+    for w_idx in (1, 2, 3):
+        t_ws = time.time()
+        deadline = time.monotonic() + window_s
+        rem = deadline - time.monotonic()
+        if rem > 0:
+            time.sleep(rem)
+        t_we = time.time()
+        toggle_f3(hwnd, proc_pid, ev, f"perf_off_w{w_idx}_f3_on")
+        f3_p = shot(hwnd, shots, f"perf_off_w{w_idx}_f3", proc_pid, ev)
+        toggle_f3(hwnd, proc_pid, ev, f"perf_off_w{w_idx}_f3_off")
+        ev("perf_window", mode="off", window_index=w_idx, t_start=t_ws, t_end=t_we, f3_screenshot=f3_p.name if f3_p else None)
+    cmd(hwnd, "/debug stop", "perf_off_debug_stop", proc_pid, ev)
+    time.sleep(0.5)
+
+    # 3x30s ON active load performance telemetry (FX scheduled inside [t_ws, deadline])
+    cmd(hwnd, "/debug start", "perf_on_debug_start", proc_pid, ev)
+    cmd(hwnd, "/photon fx photon:fx_f2_transformation_aura_light entity @e[tag=f2_dummy,limit=1]", "perf_on_aura_start", proc_pid, ev)
+    for w_idx in (1, 2, 3):
+        t_ws = time.time()
+        deadline = time.monotonic() + window_s
+        step = 0
+        while time.monotonic() < deadline - 4.5:
+            cmd(hwnd, "/photon fx photon:fx_f2_projectile_impact_light block 2 -59 -1", f"perf_on_w{w_idx}_imp_{step}", proc_pid, ev)
+            if time.monotonic() >= deadline - 3.0:
+                step += 1
+                break
+            cmd(hwnd, "/tp @e[tag=f2_slash,limit=1] 1.0 -59.3 -2.8", f"perf_on_w{w_idx}_rst_{step}", proc_pid, ev)
+            fast_cmd(hwnd, "/photon fx photon:fx_f2_sword_trail_light entity @e[tag=f2_slash,limit=1]", f"perf_on_w{w_idx}_trl_{step}", proc_pid, ev)
+            fast_cmd(hwnd, '/data merge entity @e[tag=f2_slash,limit=1] {Motion:[0.40d,0.08d,0.12d]}', f"perf_on_w{w_idx}_swp_{step}", proc_pid, ev)
+            step += 1
+            sleep_left = deadline - time.monotonic()
+            if sleep_left > 1.5:
+                time.sleep(min(1.5, sleep_left))
+        rem = deadline - time.monotonic()
+        if rem > 0:
+            time.sleep(rem)
+        t_we = time.time()
+        toggle_f3(hwnd, proc_pid, ev, f"perf_on_w{w_idx}_f3_on")
+        f3_p = shot(hwnd, shots, f"perf_on_w{w_idx}_f3", proc_pid, ev)
+        toggle_f3(hwnd, proc_pid, ev, f"perf_on_w{w_idx}_f3_off")
+        ev("perf_window", mode="on", window_index=w_idx, t_start=t_ws, t_end=t_we, steps_executed=step, f3_screenshot=f3_p.name if f3_p else None)
+    cmd(hwnd, "/debug stop", "perf_on_debug_stop", proc_pid, ev)
+    cmd(hwnd, "/photon fx remove entity @e[tag=f2_dummy] true", "perf_on_aura_stop", proc_pid, ev)
+    cmd(hwnd, "/photon fx remove entity @e[tag=f2_slash] true", "perf_on_slash_stop", proc_pid, ev)
+    cmd(hwnd, "/photon fx remove block 2 -59 -1 true", "perf_on_block_stop", proc_pid, ev)
+    time.sleep(1.5)
+    shot(hwnd, shots, "post_perf_restored_off", proc_pid, ev)
+
+
+def _setup_chamber_and_entities(hwnd, proc_pid, ev):
+    setup_cmds = [
+        "/gamemode creative @p",
+        "/time set 18000",
+        "/weather clear",
+        "/gamerule doDaylightCycle false",
+        "/gamerule doMobSpawning false",
+        "/kill @e[type=!minecraft:player]",
+        "/fill -6 -61 -7 9 -52 7 minecraft:obsidian hollow",
+        "/fill -5 -60 -6 8 -53 6 minecraft:air",
+        "/fill -5 -60 -6 8 -53 -6 minecraft:black_concrete",
+        "/fill -5 -61 -5 8 -61 -3 minecraft:deepslate_tiles",
+        "/fill -5 -61 -2 8 -61 0 minecraft:white_concrete",
+        "/fill 8 -60 -5 8 -53 0 minecraft:white_concrete",
+        "/fill -5 -60 1 8 -53 1 minecraft:stone_bricks",
+        "/fill 4 -60 -2 4 -58 -2 minecraft:obsidian",
+        "/fill -5 -61 2 8 -61 6 minecraft:white_concrete",
+        "/fill 8 -60 2 8 -53 6 minecraft:white_concrete",
+        "/setblock -4 -60 -3 minecraft:obsidian",
+        "/setblock -1 -60 3 minecraft:obsidian",
+        '/summon minecraft:armor_stand 2.5 -60.0 -0.5 {NoGravity:1b,Invulnerable:1b,ShowArms:1b,Tags:["f2_dummy"]}',
+        '/summon minecraft:armor_stand 1.0 -59.3 -2.8 {NoGravity:1b,Invulnerable:1b,ShowArms:1b,Tags:["f2_slash"]}',
+        "/photon_client clear_client_fx_cache",
+    ]
+    for idx, c in enumerate(setup_cmds):
+        cmd(hwnd, c, f"setup_{idx:02d}", proc_pid, ev)
+    cmd(hwnd, "/tp @p -3.5 -59.0 -2.5 -82 12", "cam_front", proc_pid, ev)
+    time.sleep(0.5)
+
+
+def run_perf_only(sub_dir_name: str = "f2_perf30", round_dir: Path | None = None):
+    out = (round_dir or ROUND_DIR) / sub_dir_name
+    shots = out / "framebuffer"
+    out.mkdir(parents=True, exist_ok=True)
+    shots.mkdir(parents=True, exist_ok=True)
+    for old_png in shots.glob("*.png"):
+        old_png.unlink()
+    events = []
+
+    def ev(kind, **kw):
+        rec = {"t_wall": round(time.time(), 3), "kind": kind, **kw}
+        events.append(rec)
+        print("[F2-PERF30]", json.dumps(rec, ensure_ascii=False), flush=True)
+
+    PROFILE.mkdir(parents=True, exist_ok=True)
+    ensure_options_txt()
+    create_world_1211(ev)
+    command = launch_mc()
+    log_path = out / "client_console.log"
+    logf = open(log_path, "w", encoding="utf-8")
+    proc = subprocess.Popen(command, cwd=str(PROFILE), stdout=logf, stderr=subprocess.STDOUT)
+    ev("client_launched", pid=proc.pid, java=JAVA, version=VERSION_ID, mc_dir=str(MC_DIR), sub_dir=sub_dir_name, mode="perf_only")
+
+    stop_sampler = threading.Event()
+    sampler_th = None
+    hwnd = None
+    try:
+        t0 = time.time()
+        joined = False
+        while time.time() - t0 < 240:
+            time.sleep(2)
+            if proc.poll() is not None:
+                ev("client_exited_early", code=proc.returncode)
+                return 1
+            txt = log_path.read_text(encoding="utf-8", errors="replace")
+            if "joined the game" in txt:
+                joined = True
+                break
+        if not joined:
+            ev("join_timeout")
+            return 1
+        ev("world_joined", seconds=round(time.time() - t0, 1))
+        time.sleep(6)
+        hwnd, title = find_window(proc.pid)
+        ev("window", hwnd=hwnd, title=title, pid=proc.pid)
+        if not hwnd:
+            return 1
+        verify_hwnd(hwnd, proc.pid)
+        sampler_th = start_pid_sampler(proc.pid, out / "process_metrics.csv", stop_sampler)
+        _setup_chamber_and_entities(hwnd, proc.pid, ev)
+        _run_perf_windows(hwnd, proc.pid, ev, shots, window_s=30.0)
+    except Guard as g:
+        ev("input_aborted", reason=str(g))
+        return 1
+    finally:
+        stop_sampler.set()
+        if sampler_th is not None:
+            sampler_th.join(timeout=3)
+        if hwnd and proc.poll() is None:
+            try:
+                verify_hwnd(hwnd, proc.pid)
+                user32.PostMessageW(hwnd, WM_CLOSE, 0, 0)
+                proc.wait(timeout=25)
+            except Exception:
+                if proc.poll() is None:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=15)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+        elif proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+        ev("client_stopped", code=proc.returncode)
+        logf.close()
+        latest = PROFILE / "logs" / "latest.log"
+        if latest.exists():
+            shutil.copy2(latest, out / "mc_latest.log")
+        cfg = PROFILE / "config" / "photon-client.toml"
+        if cfg.exists():
+            shutil.copy2(cfg, out / "photon-client.toml")
+        (out / "events.json").write_text(json.dumps(events, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    summary = analyze_run(out)
+    print("[F2-SUMMARY]", json.dumps(summary["checks"], ensure_ascii=False), flush=True)
+    return 0 if summary["all_checks_passed"] else 1
 
 
 def run_full(sub_dir_name: str = "f2_full", round_dir: Path | None = None):
@@ -962,42 +1153,8 @@ def run_full(sub_dir_name: str = "f2_full", round_dir: Path | None = None):
         time.sleep(1.8)
         shot(hwnd, shots, "post_cleanup_off", proc.pid, ev)
 
-        # 9. 3x30s OFF baseline performance telemetry + F3 HUD snapshots + /debug profile
-        cmd(hwnd, "/debug start", "perf_off_debug_start", proc.pid, ev)
-        for w_idx in (1, 2, 3):
-            t_ws = time.time()
-            time.sleep(29.2)
-            toggle_f3(hwnd, proc.pid, ev, f"perf_off_w{w_idx}_f3_on")
-            f3_p = shot(hwnd, shots, f"perf_off_w{w_idx}_f3", proc.pid, ev)
-            toggle_f3(hwnd, proc.pid, ev, f"perf_off_w{w_idx}_f3_off")
-            t_we = time.time()
-            ev("perf_window", mode="off", window_index=w_idx, t_start=t_ws, t_end=t_we, f3_screenshot=f3_p.name if f3_p else None)
-        cmd(hwnd, "/debug stop", "perf_off_debug_stop", proc.pid, ev)
-        time.sleep(0.5)
-
-        # 10. 3x30s ON active load performance telemetry (continuous aura_light + periodic impact/trail bursts)
-        cmd(hwnd, "/debug start", "perf_on_debug_start", proc.pid, ev)
-        cmd(hwnd, "/photon fx photon:fx_f2_transformation_aura_light entity @e[tag=f2_dummy,limit=1]", "perf_on_aura_start", proc.pid, ev)
-        for w_idx in (1, 2, 3):
-            t_ws = time.time()
-            # 6 cycles (~4.9s each = ~29.4s active loop) re-triggering impact + slash alongside persistent looping aura
-            for step in range(6):
-                cmd(hwnd, "/photon fx photon:fx_f2_projectile_impact_light block 2 -59 -1", f"perf_on_w{w_idx}_imp_{step}", proc.pid, ev)
-                cmd(hwnd, "/tp @e[tag=f2_slash,limit=1] 1.0 -59.3 -2.8", f"perf_on_w{w_idx}_rst_{step}", proc.pid, ev)
-                fast_cmd(hwnd, "/photon fx photon:fx_f2_sword_trail_light entity @e[tag=f2_slash,limit=1]", f"perf_on_w{w_idx}_trl_{step}", proc.pid, ev)
-                fast_cmd(hwnd, '/data merge entity @e[tag=f2_slash,limit=1] {Motion:[0.40d,0.08d,0.12d]}', f"perf_on_w{w_idx}_swp_{step}", proc.pid, ev)
-                time.sleep(2.15)
-            toggle_f3(hwnd, proc.pid, ev, f"perf_on_w{w_idx}_f3_on")
-            f3_p = shot(hwnd, shots, f"perf_on_w{w_idx}_f3", proc.pid, ev)
-            toggle_f3(hwnd, proc.pid, ev, f"perf_on_w{w_idx}_f3_off")
-            t_we = time.time()
-            ev("perf_window", mode="on", window_index=w_idx, t_start=t_ws, t_end=t_we, f3_screenshot=f3_p.name if f3_p else None)
-        cmd(hwnd, "/debug stop", "perf_on_debug_stop", proc.pid, ev)
-        cmd(hwnd, "/photon fx remove entity @e[tag=f2_dummy] true", "perf_on_aura_stop", proc.pid, ev)
-        cmd(hwnd, "/photon fx remove entity @e[tag=f2_slash] true", "perf_on_slash_stop", proc.pid, ev)
-        cmd(hwnd, "/photon fx remove block 2 -59 -1 true", "perf_on_block_stop", proc.pid, ev)
-        time.sleep(1.5)
-        shot(hwnd, shots, "post_perf_restored_off", proc.pid, ev)
+        # 9-10. 3x30s OFF vs 3x30s ON performance telemetry (equal wall-clock windows, F3 outside window)
+        _run_perf_windows(hwnd, proc.pid, ev, shots, window_s=30.0)
 
     except Guard as g:
         ev("input_aborted", reason=str(g))
@@ -1049,7 +1206,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true", help="Run F2 isolated smoke boot & inspect config/ldlib2/photonlight.")
     ap.add_argument("--full", action="store_true", help="Run full F2 dark-room, dynamic-light/shadow, bleed & 3x30s perf capture.")
-    ap.add_argument("--subdir", default="f2_full", help="Output subdirectory under ROUND_DIR for --full or --analyze-only.")
+    ap.add_argument("--perf-only", action="store_true", help="Run isolated 3x30s OFF vs ON perf telemetry only (no visual tests).")
+    ap.add_argument("--subdir", default="f2_full", help="Output subdirectory under ROUND_DIR for --full, --perf-only, or --analyze-only.")
     ap.add_argument("--round-id", default=None, help="Optional round directory name under Docs/poderes/qa/antigravity/f/.")
     ap.add_argument("--analyze-only", action="store_true", help="Re-run ROI/CSV analysis on existing ROUND_DIR/subdir without launching MC.")
     args = ap.parse_args()
@@ -1058,6 +1216,8 @@ def main():
         summary = analyze_run(target_round / args.subdir)
         print(json.dumps({"checks": summary["checks"], "all_checks_passed": summary["all_checks_passed"]}, indent=2))
         return 0
+    if args.perf_only:
+        return run_perf_only(args.subdir, target_round)
     if args.full:
         return run_full(args.subdir, target_round)
     if args.smoke:

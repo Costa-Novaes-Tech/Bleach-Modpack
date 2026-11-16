@@ -1,0 +1,514 @@
+[
+  {
+    "t_wall": 1794848267.673,
+    "kind": "world_reuse",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\shimmer-g2\\saves\\F-Shimmer-Solo-20261116"
+  },
+  {
+    "t_wall": 1794848267.847,
+    "kind": "client_launched",
+    "pid": 21812,
+    "java": "C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot/bin/java.exe",
+    "version": "1.20.1-forge-47.4.10",
+    "step": "g2-no-shimmer",
+    "jars": {
+      "embeddium-0.3.31+mc1.20.1.jar": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb",
+      "oculus-mc1.20.1-1.8.0.jar": "0945df0cba0f62b3901dd80c3268e5311b770ece78c78037a45db12ac0425fef"
+    }
+  },
+  {
+    "t_wall": 1794848306.275,
+    "kind": "world_joined",
+    "seconds": 38.4
+  },
+  {
+    "t_wall": 1794848311.279,
+    "kind": "window",
+    "hwnd": 47384216,
+    "title": "Minecraft* Forge 1.20.1 - Singleplayer",
+    "pid": 21812
+  },
+  {
+    "t_wall": 1794848312.526,
+    "kind": "command",
+    "label": "setup_00",
+    "command": "/gamemode creative @p"
+  },
+  {
+    "t_wall": 1794848313.72,
+    "kind": "command",
+    "label": "setup_01",
+    "command": "/time set 18000"
+  },
+  {
+    "t_wall": 1794848314.902,
+    "kind": "command",
+    "label": "setup_02",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794848316.231,
+    "kind": "command",
+    "label": "setup_03",
+    "command": "/gamerule doDaylightCycle false"
+  },
+  {
+    "t_wall": 1794848317.545,
+    "kind": "command",
+    "label": "setup_04",
+    "command": "/gamerule doMobSpawning false"
+  },
+  {
+    "t_wall": 1794848318.886,
+    "kind": "command",
+    "label": "setup_05",
+    "command": "/kill @e[type=!minecraft:player]"
+  },
+  {
+    "t_wall": 1794848320.365,
+    "kind": "command",
+    "label": "setup_06",
+    "command": "/fill -6 -61 -7 9 -52 7 minecraft:obsidian hollow"
+  },
+  {
+    "t_wall": 1794848321.746,
+    "kind": "command",
+    "label": "setup_07",
+    "command": "/fill -5 -60 -6 8 -53 6 minecraft:air"
+  },
+  {
+    "t_wall": 1794848323.226,
+    "kind": "command",
+    "label": "setup_08",
+    "command": "/fill -5 -61 -5 8 -61 5 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794848324.678,
+    "kind": "command",
+    "label": "setup_09",
+    "command": "/fill 8 -60 -5 8 -53 5 minecraft:stone_bricks"
+  },
+  {
+    "t_wall": 1794848326.101,
+    "kind": "command",
+    "label": "setup_10",
+    "command": "/fill 4 -60 -2 4 -58 -2 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794848327.491,
+    "kind": "command",
+    "label": "setup_11",
+    "command": "/setblock -4 -60 -1 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794848328.805,
+    "kind": "command",
+    "label": "setup_12",
+    "command": "/tp @p -3.5 -59.0 -0.5 -88 10"
+  },
+  {
+    "t_wall": 1794848329.579,
+    "kind": "framebuffer_screenshot",
+    "label": "00_dark_off",
+    "source": "2026-11-16_13.58.49.png",
+    "file": "00_00_dark_off.png",
+    "bytes": 220413,
+    "sha256": "505c006fe170cec6a7260c10b382399d70a03ab8565582eea744b9279713a085"
+  },
+  {
+    "t_wall": 1794848329.931,
+    "kind": "toggle_f3",
+    "label": "f3_on_off"
+  },
+  {
+    "t_wall": 1794848330.106,
+    "kind": "framebuffer_screenshot",
+    "label": "01_f3_dark_off",
+    "source": "2026-11-16_13.58.49_2.png",
+    "file": "01_01_f3_dark_off.png",
+    "bytes": 249754,
+    "sha256": "a8bfa98ffd51eb2d804b03859ea49c75249f1a7056390092cc7a9877764ff202"
+  },
+  {
+    "t_wall": 1794848330.458,
+    "kind": "toggle_f3",
+    "label": "f3_off_off"
+  },
+  {
+    "t_wall": 1794848331.812,
+    "kind": "command",
+    "label": "src_torch_on",
+    "command": "/setblock 2 -59 -1 minecraft:torch"
+  },
+  {
+    "t_wall": 1794848332.789,
+    "kind": "framebuffer_screenshot",
+    "label": "src_torch",
+    "source": "2026-11-16_13.58.52.png",
+    "file": "02_src_torch.png",
+    "bytes": 608731,
+    "sha256": "c6b7a40974c6521349e2855f9994f4dd5ce4cf01dd9b4fa9871bf6868550a0de"
+  },
+  {
+    "t_wall": 1794848333.143,
+    "kind": "toggle_f3",
+    "label": "f3_on_torch"
+  },
+  {
+    "t_wall": 1794848333.332,
+    "kind": "framebuffer_screenshot",
+    "label": "f3_torch",
+    "source": "2026-11-16_13.58.53.png",
+    "file": "03_f3_torch.png",
+    "bytes": 612739,
+    "sha256": "8918369b34240adb517f54aa1b3c2966ca597adec60b652a0fa404185f1e154a"
+  },
+  {
+    "t_wall": 1794848333.685,
+    "kind": "toggle_f3",
+    "label": "f3_off_torch"
+  },
+  {
+    "t_wall": 1794848335.025,
+    "kind": "command",
+    "label": "src_torch_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848336.825,
+    "kind": "command",
+    "label": "src_soul_torch_on",
+    "command": "/setblock 2 -59 -1 minecraft:soul_torch"
+  },
+  {
+    "t_wall": 1794848337.808,
+    "kind": "framebuffer_screenshot",
+    "label": "src_soul_torch",
+    "source": "2026-11-16_13.58.57.png",
+    "file": "04_src_soul_torch.png",
+    "bytes": 462568,
+    "sha256": "069e06d6b9a89c5bfe212dd7642e5b25ca0468b27e8d7b5ea08e1c3f31efdb7c"
+  },
+  {
+    "t_wall": 1794848339.15,
+    "kind": "command",
+    "label": "src_soul_torch_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848340.923,
+    "kind": "command",
+    "label": "src_lantern_on",
+    "command": "/setblock 2 -59 -1 minecraft:lantern"
+  },
+  {
+    "t_wall": 1794848341.899,
+    "kind": "framebuffer_screenshot",
+    "label": "src_lantern",
+    "source": "2026-11-16_13.59.01.png",
+    "file": "05_src_lantern.png",
+    "bytes": 636414,
+    "sha256": "487680749b497703ab80e7e9bce3beef8717d8ff807db04b9758e408c753ad37"
+  },
+  {
+    "t_wall": 1794848343.238,
+    "kind": "command",
+    "label": "src_lantern_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848345.055,
+    "kind": "command",
+    "label": "src_soul_lantern_on",
+    "command": "/setblock 2 -59 -1 minecraft:soul_lantern"
+  },
+  {
+    "t_wall": 1794848346.035,
+    "kind": "framebuffer_screenshot",
+    "label": "src_soul_lantern",
+    "source": "2026-11-16_13.59.05.png",
+    "file": "06_src_soul_lantern.png",
+    "bytes": 458001,
+    "sha256": "43b406b978edf52e4f70664340753daf67b048beddc491870485d4353cbb83eb"
+  },
+  {
+    "t_wall": 1794848346.387,
+    "kind": "toggle_f3",
+    "label": "f3_on_soul_lantern"
+  },
+  {
+    "t_wall": 1794848346.509,
+    "kind": "framebuffer_screenshot",
+    "label": "f3_soul_lantern",
+    "source": "2026-11-16_13.59.06.png",
+    "file": "07_f3_soul_lantern.png",
+    "bytes": 473922,
+    "sha256": "19d3c507812cc04b427be34bd68a08cdc82418fd4720d008218150877f8d9f5e"
+  },
+  {
+    "t_wall": 1794848346.861,
+    "kind": "toggle_f3",
+    "label": "f3_off_soul_lantern"
+  },
+  {
+    "t_wall": 1794848348.199,
+    "kind": "command",
+    "label": "src_soul_lantern_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848350.117,
+    "kind": "command",
+    "label": "src_redstone_lamp_off_on",
+    "command": "/setblock 2 -59 -1 minecraft:redstone_lamp[lit=false]"
+  },
+  {
+    "t_wall": 1794848351.043,
+    "kind": "framebuffer_screenshot",
+    "label": "src_redstone_lamp_off",
+    "source": "2026-11-16_13.59.10.png",
+    "file": "08_src_redstone_lamp_off.png",
+    "bytes": 221112,
+    "sha256": "d9a9711be90d0c4de439e1ba41631d9bf8f84e4fef2759a77c3224ab2fabebfd"
+  },
+  {
+    "t_wall": 1794848352.381,
+    "kind": "command",
+    "label": "src_redstone_lamp_off_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848354.288,
+    "kind": "command",
+    "label": "src_redstone_lamp_on_on",
+    "command": "/setblock 2 -59 -1 minecraft:redstone_lamp[lit=true]"
+  },
+  {
+    "t_wall": 1794848355.269,
+    "kind": "framebuffer_screenshot",
+    "label": "src_redstone_lamp_on",
+    "source": "2026-11-16_13.59.15.png",
+    "file": "09_src_redstone_lamp_on.png",
+    "bytes": 633128,
+    "sha256": "daa80212610847334762e9077bcbd325e53c18f45b09985716f89a08694459dd"
+  },
+  {
+    "t_wall": 1794848356.609,
+    "kind": "command",
+    "label": "src_redstone_lamp_on_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848358.399,
+    "kind": "command",
+    "label": "src_glowstone_on",
+    "command": "/setblock 2 -59 -1 minecraft:glowstone"
+  },
+  {
+    "t_wall": 1794848359.376,
+    "kind": "framebuffer_screenshot",
+    "label": "src_glowstone",
+    "source": "2026-11-16_13.59.19.png",
+    "file": "10_src_glowstone.png",
+    "bytes": 637770,
+    "sha256": "adb66295198ac2efab9477a676058700878f782c4bed64fbffc7c3b4a2445a7c"
+  },
+  {
+    "t_wall": 1794848360.72,
+    "kind": "command",
+    "label": "src_glowstone_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848362.527,
+    "kind": "command",
+    "label": "src_sea_lantern_on",
+    "command": "/setblock 2 -59 -1 minecraft:sea_lantern"
+  },
+  {
+    "t_wall": 1794848363.506,
+    "kind": "framebuffer_screenshot",
+    "label": "src_sea_lantern",
+    "source": "2026-11-16_13.59.23.png",
+    "file": "11_src_sea_lantern.png",
+    "bytes": 636515,
+    "sha256": "fb8d4b886b54c96eab2f805b4f357e422b3fdb6d1d99550c11d4c8007ca06276"
+  },
+  {
+    "t_wall": 1794848363.858,
+    "kind": "toggle_f3",
+    "label": "f3_on_sea_lantern"
+  },
+  {
+    "t_wall": 1794848364.037,
+    "kind": "framebuffer_screenshot",
+    "label": "f3_sea_lantern",
+    "source": "2026-11-16_13.59.23_2.png",
+    "file": "12_f3_sea_lantern.png",
+    "bytes": 638495,
+    "sha256": "2af8d124390904dd3eeeebb0e71ac612ef174d536ee5e7800b05ea4d25d41346"
+  },
+  {
+    "t_wall": 1794848364.389,
+    "kind": "toggle_f3",
+    "label": "f3_off_sea_lantern"
+  },
+  {
+    "t_wall": 1794848365.729,
+    "kind": "command",
+    "label": "src_sea_lantern_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848367.517,
+    "kind": "command",
+    "label": "src_campfire_on",
+    "command": "/setblock 2 -59 -1 minecraft:campfire"
+  },
+  {
+    "t_wall": 1794848368.495,
+    "kind": "framebuffer_screenshot",
+    "label": "src_campfire",
+    "source": "2026-11-16_13.59.28.png",
+    "file": "13_src_campfire.png",
+    "bytes": 631957,
+    "sha256": "886dff58e8e121e83b15bf3a6fc9a2f0f9f05308422f2ae020e8d5d81c8456bd"
+  },
+  {
+    "t_wall": 1794848369.834,
+    "kind": "command",
+    "label": "src_campfire_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848371.865,
+    "kind": "command",
+    "label": "vanilla_flame_particles",
+    "command": "/particle minecraft:flame 2.0 -58.5 -1.0 0.2 0.2 0.2 0.01 40 force"
+  },
+  {
+    "t_wall": 1794848372.242,
+    "kind": "framebuffer_screenshot",
+    "label": "vanilla_particles_flame",
+    "source": "2026-11-16_13.59.32.png",
+    "file": "14_vanilla_particles_flame.png",
+    "bytes": 222343,
+    "sha256": "0e04d1943eef89487281ee6d76ff64c6984337f175bd1b51feee0dd13f3370f8"
+  },
+  {
+    "t_wall": 1794848373.66,
+    "kind": "command",
+    "label": "temporal_soul_on",
+    "command": "/setblock 2 -59 -1 minecraft:soul_lantern"
+  },
+  {
+    "t_wall": 1794848374.782,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t00",
+    "source": "2026-11-16_13.59.34.png",
+    "file": "15_temporal_t00.png",
+    "bytes": 458197,
+    "sha256": "654edb04ed59407e6d8e883ca5a24b0a10abe90aae511cf326c7d6b0abb9f96d"
+  },
+  {
+    "t_wall": 1794848375.959,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t01",
+    "source": "2026-11-16_13.59.35.png",
+    "file": "16_temporal_t01.png",
+    "bytes": 453488,
+    "sha256": "8d80a1c804b4a6d878509bc3a216e670850576e03343201a0ec1b3080fb1aa7a"
+  },
+  {
+    "t_wall": 1794848377.134,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t02",
+    "source": "2026-11-16_13.59.36.png",
+    "file": "17_temporal_t02.png",
+    "bytes": 459337,
+    "sha256": "9546138856dc5f266fa33d2ffb40117c49ce696d22efbce0e0af1350081783fd"
+  },
+  {
+    "t_wall": 1794848378.306,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t03",
+    "source": "2026-11-16_13.59.38.png",
+    "file": "18_temporal_t03.png",
+    "bytes": 463034,
+    "sha256": "9fcf4e07be6c0164cf711838b597069d9a1912fe5853761855ffb2091e39247b"
+  },
+  {
+    "t_wall": 1794848379.474,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t04",
+    "source": "2026-11-16_13.59.39.png",
+    "file": "19_temporal_t04.png",
+    "bytes": 451973,
+    "sha256": "97d7a1e70900f7bd705b636e35fda36316476d65687658303ddcf4215f3a868c"
+  },
+  {
+    "t_wall": 1794848380.647,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t05",
+    "source": "2026-11-16_13.59.40.png",
+    "file": "20_temporal_t05.png",
+    "bytes": 457704,
+    "sha256": "dc1c34baa688caf1217eccbb16b4ea99b361d262fe57cea1b3c8c3e929acfd29"
+  },
+  {
+    "t_wall": 1794848381.814,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t06",
+    "source": "2026-11-16_13.59.41.png",
+    "file": "21_temporal_t06.png",
+    "bytes": 455535,
+    "sha256": "53559d2a0949b9bfe008894fd6110ad415b3f11d38b9a7733e0ebc4e8844f242"
+  },
+  {
+    "t_wall": 1794848382.984,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t07",
+    "source": "2026-11-16_13.59.42.png",
+    "file": "22_temporal_t07.png",
+    "bytes": 459522,
+    "sha256": "eb061cc9836deebc58f325cf1ab53beba5abe8b19cfbde7f07557cc513f55e49"
+  },
+  {
+    "t_wall": 1794848384.21,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t08",
+    "source": "2026-11-16_13.59.43.png",
+    "file": "23_temporal_t08.png",
+    "bytes": 453356,
+    "sha256": "6573dbd6796778113a7202920492b520fe45b61fed97ee316c5fc1858c1248f7"
+  },
+  {
+    "t_wall": 1794848385.384,
+    "kind": "framebuffer_screenshot",
+    "label": "temporal_t09",
+    "source": "2026-11-16_13.59.45.png",
+    "file": "24_temporal_t09.png",
+    "bytes": 454593,
+    "sha256": "ae0ad2fe95ce9f0cfd7b6bd383bc2a47b8d3f7843163f42d9dd2ccab883593e0"
+  },
+  {
+    "t_wall": 1794848386.728,
+    "kind": "command",
+    "label": "temporal_soul_off",
+    "command": "/setblock 2 -59 -1 minecraft:air"
+  },
+  {
+    "t_wall": 1794848387.642,
+    "kind": "framebuffer_screenshot",
+    "label": "post_cleanup_off",
+    "source": "2026-11-16_13.59.47.png",
+    "file": "25_post_cleanup_off.png",
+    "bytes": 223853,
+    "sha256": "df5694e984e8856f03f310869371eae7b99875d11c450025865d130d827cf193"
+  },
+  {
+    "t_wall": 1794848391.579,
+    "kind": "client_stopped",
+    "code": 0
+  }
+]

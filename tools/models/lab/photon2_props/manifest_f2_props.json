@@ -1,0 +1,34 @@
+{
+  "format": "photon_2_nbt_gzip",
+  "photon_target_version": "2.2.11",
+  "mc_target_version": "1.21.1",
+  "neoforge_target_version": "21.1.265",
+  "repo_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\photon2_props",
+  "runtime_fx_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\ldlib2\\assets\\photon\\fx",
+  "effects": {
+    "fx_f2_prop_torch_light": {
+      "resource_location": "photon:fx_f2_prop_torch_light",
+      "fx_bytes": 1332,
+      "fx_sha256": "102282a732f760e6d8410f2c13b50e42fafb49a205cd99cafcd0d904400cd3aa",
+      "fxproj_bytes": 1383,
+      "fxproj_sha256": "e38acf3643c3106b7faa9eb60ecf48fad3bca826f47592ee2aaf6cfe2cfa268d",
+      "roundtrip_ok": true
+    },
+    "fx_f2_prop_lantern_light": {
+      "resource_location": "photon:fx_f2_prop_lantern_light",
+      "fx_bytes": 1110,
+      "fx_sha256": "e2eb193314ac819cd0e8d4c1b92ee4e8d61e17605c1ea1c8bf7894cd79a3e032",
+      "fxproj_bytes": 1161,
+      "fxproj_sha256": "8ff59054f74ad7b23e521bfc0f65a4762b33b9619fc8fdb1726e3f665a61446a",
+      "roundtrip_ok": true
+    },
+    "fx_f2_prop_soul_lantern_light": {
+      "resource_location": "photon:fx_f2_prop_soul_lantern_light",
+      "fx_bytes": 1323,
+      "fx_sha256": "7626f0b5e584e5ba06ceb01cc50b1488df737a0b9a1aec4e70376dd70cac5403",
+      "fxproj_bytes": 1373,
+      "fxproj_sha256": "34ba3e95cdaeaffead9045faa2d59bb8655885d1598cbfa0f59e488e7dda3e01",
+      "roundtrip_ok": true
+    }
+  }
+}

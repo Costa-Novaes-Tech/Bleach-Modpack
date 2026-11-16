@@ -1,0 +1,102 @@
+{
+  "format": "photon_2_nbt_gzip",
+  "purpose": "F2 restrained-vs-cinematic glow comparison",
+  "photon_target_version": "2.2.11",
+  "mc_target_version": "1.21.1",
+  "neoforge_target_version": "21.1.265",
+  "baseline_preserved": true,
+  "variants": {
+    "restrained": {
+      "core_start_size": 0.12,
+      "core_emission_rate": 3.0,
+      "changed_fields": [
+        "soft_circle core emitter startSize",
+        "soft_circle core emitter emissionRate"
+      ],
+      "all_other_fx_parameters": "copied from generate_photon2_props.build_prop_specs()"
+    },
+    "cinematic": {
+      "core_start_size": 0.18,
+      "core_emission_rate": 4.0,
+      "changed_fields": [
+        "soft_circle core emitter startSize",
+        "soft_circle core emitter emissionRate"
+      ],
+      "all_other_fx_parameters": "copied from generate_photon2_props.build_prop_specs()"
+    }
+  },
+  "effects": {
+    "fx_f2_glow_restrained_torch": {
+      "resource_location": "photon:fx_f2_glow_restrained_torch",
+      "source_effect": "fx_f2_prop_torch_light",
+      "core_emitter": "torch_flame_core",
+      "roundtrip_ok": true,
+      "fx_bytes": 1332,
+      "fx_sha256": "e566c447280b1d0265e2222e16c076b98b9f5fbf3532500279cd7cd0532c2af0",
+      "fxproj_bytes": 1389,
+      "fxproj_sha256": "1b9de04c7262bd3dd3c900a6d0623ae9c36f12cdbacb682501d8706837b30643",
+      "runtime_copy_sha256": "e566c447280b1d0265e2222e16c076b98b9f5fbf3532500279cd7cd0532c2af0",
+      "object_count": 3
+    },
+    "fx_f2_glow_restrained_lantern": {
+      "resource_location": "photon:fx_f2_glow_restrained_lantern",
+      "source_effect": "fx_f2_prop_lantern_light",
+      "core_emitter": "lantern_core",
+      "roundtrip_ok": true,
+      "fx_bytes": 1123,
+      "fx_sha256": "0559767491024e875286a10cbe14cb61627075649bae059a7b2c1898c71866e8",
+      "fxproj_bytes": 1178,
+      "fxproj_sha256": "0927a2917d6fdc14701b09d4960429211308c8c9ed14707ecaa091f0ae698b3a",
+      "runtime_copy_sha256": "0559767491024e875286a10cbe14cb61627075649bae059a7b2c1898c71866e8",
+      "object_count": 2
+    },
+    "fx_f2_glow_restrained_soul_lantern": {
+      "resource_location": "photon:fx_f2_glow_restrained_soul_lantern",
+      "source_effect": "fx_f2_prop_soul_lantern_light",
+      "core_emitter": "soul_lantern_core",
+      "roundtrip_ok": true,
+      "fx_bytes": 1326,
+      "fx_sha256": "b83f46e005d8db7c9b16b89eba42465701398c5358b11410459376095c717a2e",
+      "fxproj_bytes": 1384,
+      "fxproj_sha256": "39fdc5fb0e92e97251e2a18511b80d027d55e13d9dfc7b10f51c2e0f58a73f78",
+      "runtime_copy_sha256": "b83f46e005d8db7c9b16b89eba42465701398c5358b11410459376095c717a2e",
+      "object_count": 3
+    },
+    "fx_f2_glow_cinematic_torch": {
+      "resource_location": "photon:fx_f2_glow_cinematic_torch",
+      "source_effect": "fx_f2_prop_torch_light",
+      "core_emitter": "torch_flame_core",
+      "roundtrip_ok": true,
+      "fx_bytes": 1340,
+      "fx_sha256": "d0cf6af9fb87032f6ec45b507a08ed6a21f696fca673d7013b65aeb9ed745591",
+      "fxproj_bytes": 1395,
+      "fxproj_sha256": "91837826d1bb91ed8998c141cb13380974a8a4d06ced39cd221c56c34f09a054",
+      "runtime_copy_sha256": "d0cf6af9fb87032f6ec45b507a08ed6a21f696fca673d7013b65aeb9ed745591",
+      "object_count": 3
+    },
+    "fx_f2_glow_cinematic_lantern": {
+      "resource_location": "photon:fx_f2_glow_cinematic_lantern",
+      "source_effect": "fx_f2_prop_lantern_light",
+      "core_emitter": "lantern_core",
+      "roundtrip_ok": true,
+      "fx_bytes": 1119,
+      "fx_sha256": "bd66df2c615a022564a1b52ec8d471c6642a7e69a9cd4e8210add78bc56bb9bb",
+      "fxproj_bytes": 1175,
+      "fxproj_sha256": "5f51b29f2380aad27240390760968617327c04c58afa17710a90106a634f7155",
+      "runtime_copy_sha256": "bd66df2c615a022564a1b52ec8d471c6642a7e69a9cd4e8210add78bc56bb9bb",
+      "object_count": 2
+    },
+    "fx_f2_glow_cinematic_soul_lantern": {
+      "resource_location": "photon:fx_f2_glow_cinematic_soul_lantern",
+      "source_effect": "fx_f2_prop_soul_lantern_light",
+      "core_emitter": "soul_lantern_core",
+      "roundtrip_ok": true,
+      "fx_bytes": 1330,
+      "fx_sha256": "3656d7772e11a171050c10e7dd0adf7b8823e97212d1470be3c5d9019911135d",
+      "fxproj_bytes": 1388,
+      "fxproj_sha256": "14f536a9f7980d4b255fa787fc9cc08e827f42e252e7221d3a77eb1d7ed5c17f",
+      "runtime_copy_sha256": "3656d7772e11a171050c10e7dd0adf7b8823e97212d1470be3c5d9019911135d",
+      "object_count": 3
+    }
+  }
+}
