@@ -1,0 +1,103 @@
+[
+  {
+    "t_wall": 1794398529.57,
+    "kind": "world_created",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\saves\\F2-Photon2-DarkRoom-20261110",
+    "data_version": 3955
+  },
+  {
+    "t_wall": 1794398529.888,
+    "kind": "client_launched",
+    "pid": 25668,
+    "java": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\jdk-21\\jdk-21.0.13+9\\bin\\java.exe",
+    "version": "neoforge-21.1.265",
+    "mc_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\m2"
+  },
+  {
+    "t_wall": 1794398568.219,
+    "kind": "world_joined",
+    "seconds": 38.3
+  },
+  {
+    "t_wall": 1794398574.222,
+    "kind": "window",
+    "hwnd": 1705114,
+    "title": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "pid": 25668
+  },
+  {
+    "t_wall": 1794398575.415,
+    "kind": "command",
+    "label": "smoke_night",
+    "command": "/time set 18000"
+  },
+  {
+    "t_wall": 1794398577.002,
+    "kind": "command",
+    "label": "smoke_weather",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794398578.776,
+    "kind": "command",
+    "label": "smoke_clear_cache",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794398580.493,
+    "kind": "command",
+    "label": "smoke_photonlight_stats",
+    "command": "/photonlight stats"
+  },
+  {
+    "t_wall": 1794398581.13,
+    "kind": "framebuffer_screenshot",
+    "label": "smoke_dark_baseline",
+    "source": "2026-11-11_09.03.01.png",
+    "file": "00_smoke_dark_baseline.png",
+    "bytes": 172546,
+    "sha256": "4b19cf3a31ab0ba4aabc8202dcb6b436901225618a54e505cc4801aec45b913e"
+  },
+  {
+    "t_wall": 1794398582.64,
+    "kind": "command",
+    "label": "smoke_photonlight_demo",
+    "command": "/photonlight demo"
+  },
+  {
+    "t_wall": 1794398584.263,
+    "kind": "framebuffer_screenshot",
+    "label": "smoke_photonlight_demo",
+    "source": "2026-11-11_09.03.04.png",
+    "file": "01_smoke_photonlight_demo.png",
+    "bytes": 189520,
+    "sha256": "43fb18b44a4278f046cd879aea6ab7dc82f288d7cb7f8b01273256e949cc6256"
+  },
+  {
+    "t_wall": 1794398585.781,
+    "kind": "command",
+    "label": "smoke_photonlight_clear",
+    "command": "/photonlight clear"
+  },
+  {
+    "t_wall": 1794398587.623,
+    "kind": "command",
+    "label": "smoke_cleanup_entities",
+    "command": "/kill @e[type=!minecraft:player]"
+  },
+  {
+    "t_wall": 1794398592.392,
+    "kind": "client_stopped",
+    "code": 0
+  },
+  {
+    "t_wall": 1794398592.413,
+    "kind": "ldlib2_dirs",
+    "exists": true,
+    "entries": [
+      "ldlib2\\assets",
+      "ldlib2\\assets\\ldlib2",
+      "ldlib2\\assets\\photon"
+    ]
+  }
+]

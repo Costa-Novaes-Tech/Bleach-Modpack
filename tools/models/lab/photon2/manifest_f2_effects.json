@@ -1,0 +1,135 @@
+{
+  "format": "photon_2_nbt_gzip",
+  "photon_target_version": "2.2.11",
+  "mc_target_version": "1.21.1",
+  "neoforge_target_version": "21.1.265",
+  "repo_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\photon2",
+  "runtime_fx_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\ldlib2\\assets\\photon\\fx",
+  "effects": {
+    "fx_f2_sword_trail_light": {
+      "role": "primary",
+      "resource_location": "photon:fx_f2_sword_trail_light",
+      "object_types": [
+        "trail_emitter",
+        "particle_emitter",
+        "light"
+      ],
+      "has_light": true,
+      "cast_shadows": true,
+      "fx_bytes": 1281,
+      "fx_sha256": "cd65ad695ff094a73d04ae949ecd4972670099a101a38ba6e4588b58f04c944e",
+      "fxproj_bytes": 1326,
+      "fxproj_sha256": "e4fa2b780bb423ddf057d9324fbf839951e6508d0fad6df4b0232e9f0bb1632d",
+      "roundtrip_ok": true
+    },
+    "fx_f2_sword_trail_nolight": {
+      "role": "ablation_nolight",
+      "resource_location": "photon:fx_f2_sword_trail_nolight",
+      "object_types": [
+        "trail_emitter",
+        "particle_emitter"
+      ],
+      "has_light": false,
+      "cast_shadows": false,
+      "fx_bytes": 1100,
+      "fx_sha256": "b0de5aeff0a74793da155b60e536933ae8149db654f63fd12348a5f4f6ceb94f",
+      "fxproj_bytes": 1151,
+      "fxproj_sha256": "e59c0a275939f95b06d76d0f52f9feaaca11efb2f8aeb00dafec5871cd2c32e7",
+      "roundtrip_ok": true
+    },
+    "fx_f2_projectile_impact_light": {
+      "role": "primary",
+      "resource_location": "photon:fx_f2_projectile_impact_light",
+      "object_types": [
+        "particle_emitter",
+        "particle_emitter",
+        "light"
+      ],
+      "has_light": true,
+      "cast_shadows": true,
+      "fx_bytes": 1354,
+      "fx_sha256": "e10d8f3284bc5939e3d42c79a8a68f292dc58f5e24383054fa305c81b4f4f2d0",
+      "fxproj_bytes": 1407,
+      "fxproj_sha256": "310280103863464cee514d2669b478be04208b96d340f165dfb92a5de2dc6be7",
+      "roundtrip_ok": true
+    },
+    "fx_f2_projectile_impact_nolight": {
+      "role": "ablation_nolight",
+      "resource_location": "photon:fx_f2_projectile_impact_nolight",
+      "object_types": [
+        "particle_emitter",
+        "particle_emitter"
+      ],
+      "has_light": false,
+      "cast_shadows": false,
+      "fx_bytes": 1177,
+      "fx_sha256": "a35902e5d8bbfd19ad357d5bbd1215b53b97a8bd86ac5c0c053b82f2e587cbe3",
+      "fxproj_bytes": 1236,
+      "fxproj_sha256": "5382536c6eadba7858917fac3d64d35df6c283c84b204ab9c371c3b9a7eb9bba",
+      "roundtrip_ok": true
+    },
+    "fx_f2_projectile_impact_noshadow": {
+      "role": "ablation_noshadow",
+      "resource_location": "photon:fx_f2_projectile_impact_noshadow",
+      "object_types": [
+        "particle_emitter",
+        "particle_emitter",
+        "light"
+      ],
+      "has_light": true,
+      "cast_shadows": false,
+      "fx_bytes": 1353,
+      "fx_sha256": "45b078e2a595674a7257ee1e876189c8b8655b772412255c7fb73317abef35a6",
+      "fxproj_bytes": 1411,
+      "fxproj_sha256": "f44934b11fe3e54acb690d89611f49f923660d464bd50db30de428e876250d7f",
+      "roundtrip_ok": true
+    },
+    "fx_f2_transformation_aura_light": {
+      "role": "primary",
+      "resource_location": "photon:fx_f2_transformation_aura_light",
+      "object_types": [
+        "particle_emitter",
+        "particle_emitter",
+        "light"
+      ],
+      "has_light": true,
+      "cast_shadows": true,
+      "fx_bytes": 1312,
+      "fx_sha256": "32fc898976fbc4ab050c1e817e02d4bb3bf56db75bf538e5fcaeda1bff0ed643",
+      "fxproj_bytes": 1363,
+      "fxproj_sha256": "90076fed6f08fea9d932a7e5379a28cda9a0760b57c957212723f88ae864f3d5",
+      "roundtrip_ok": true
+    },
+    "fx_f2_transformation_aura_nolight": {
+      "role": "ablation_nolight",
+      "resource_location": "photon:fx_f2_transformation_aura_nolight",
+      "object_types": [
+        "particle_emitter",
+        "particle_emitter"
+      ],
+      "has_light": false,
+      "cast_shadows": false,
+      "fx_bytes": 1135,
+      "fx_sha256": "f78698b3cec37c78423b7995216dfef35fa63923aeb0358e5052f66c9897e20e",
+      "fxproj_bytes": 1188,
+      "fxproj_sha256": "9734e2a69dfb27e05cee0827ea8cbc773699db850431f703c059a36af8d2c590",
+      "roundtrip_ok": true
+    },
+    "fx_f2_transformation_aura_noshadow": {
+      "role": "ablation_noshadow",
+      "resource_location": "photon:fx_f2_transformation_aura_noshadow",
+      "object_types": [
+        "particle_emitter",
+        "particle_emitter",
+        "light"
+      ],
+      "has_light": true,
+      "cast_shadows": false,
+      "fx_bytes": 1311,
+      "fx_sha256": "fc53d5ad5ce58168ba02a4d9dab6712eae497841a0362414eafaa14e8165703a",
+      "fxproj_bytes": 1366,
+      "fxproj_sha256": "1925a460af911cf6d9b5ab134d40dc8d26d18d93748310d9f6faa5fa69cb9325",
+      "roundtrip_ok": true
+    }
+  }
+}

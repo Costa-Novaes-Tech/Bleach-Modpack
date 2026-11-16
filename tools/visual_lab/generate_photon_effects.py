@@ -119,143 +119,273 @@ class NbtReader:
             return (elem_t, items)
         raise NotImplementedError(f"Tag {t}")
 
+def serialize_compound_uncompressed(root_name, compound_dict):
+    writer = NbtWriter()
+    writer.write_tag(TAG_COMPOUND, root_name, compound_dict)
+    return writer.buf.getvalue()
+
+def read_nbt_compound(raw_bytes):
+    if raw_bytes[:2] == b"\x1f\x8b":
+        raw_bytes = gzip.decompress(raw_bytes)
+    r = NbtReader(gzip.compress(raw_bytes))
+    return r.read_tag()
+
+def nbt_const(val):
+    tag_t = TAG_FLOAT if isinstance(val, float) else TAG_INT
+    return {
+        "_type": (TAG_STRING, "Constant"),
+        "number": (tag_t, val),
+    }
+
+def nbt_color(argb_hex):
+    signed_val = int.from_bytes(bytes.fromhex(argb_hex), "big", signed=True)
+    return {
+        "_type": (TAG_STRING, "Color"),
+        "number": (TAG_INT, signed_val),
+    }
+
+def nbt_nf3(x, y, z):
+    return {
+        "x": (TAG_COMPOUND, nbt_const(x)),
+        "y": (TAG_COMPOUND, nbt_const(y)),
+        "z": (TAG_COMPOUND, nbt_const(z)),
+    }
+
+def nbt_gradient(stops):
+    a_vals, r_vals, g_vals, b_vals = [], [], [], []
+    for t, r, g, b, a in stops:
+        t_f = float(t)
+        a_vals.extend([t_f, float(a)])
+        r_vals.extend([t_f, float(r)])
+        g_vals.extend([t_f, float(g)])
+        b_vals.extend([t_f, float(b)])
+    return {
+        "_type": (TAG_STRING, "Gradient"),
+        "a": (TAG_LIST, (TAG_FLOAT, a_vals)),
+        "r": (TAG_LIST, (TAG_FLOAT, r_vals)),
+        "g": (TAG_LIST, (TAG_FLOAT, g_vals)),
+        "b": (TAG_LIST, (TAG_FLOAT, b_vals)),
+    }
+
+def nbt_transform(pos=(0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0)):
+    return {
+        "localPosition": (TAG_COMPOUND, {"x": (TAG_FLOAT, pos[0]), "y": (TAG_FLOAT, pos[1]), "z": (TAG_FLOAT, pos[2])}),
+        "localRotation": (TAG_COMPOUND, {"x": (TAG_FLOAT, 0.0), "y": (TAG_FLOAT, 0.0), "z": (TAG_FLOAT, 0.0), "w": (TAG_FLOAT, 1.0)}),
+        "localScale": (TAG_COMPOUND, {"x": (TAG_FLOAT, scale[0]), "y": (TAG_FLOAT, scale[1]), "z": (TAG_FLOAT, scale[2])}),
+    }
+
+def nbt_material(texture_resloc, cull=0):
+    return {
+        "cull": (TAG_BYTE, cull),
+        "depthTest": (TAG_BYTE, 1),
+        "depthMask": (TAG_BYTE, 0),
+        "material": (TAG_COMPOUND, {
+            "_type": (TAG_STRING, "TextureMaterial"),
+            "texture": (TAG_STRING, texture_resloc),
+            "discardThreshold": (TAG_FLOAT, 0.01),
+        }),
+    }
+
+def nbt_fullbright_lights():
+    return {
+        "enable": (TAG_BYTE, 1),
+        "skyLight": (TAG_COMPOUND, nbt_const(15.0)),
+        "blockLight": (TAG_COMPOUND, nbt_const(15.0)),
+    }
+
+def wrap_fx(fx_objects):
+    return {
+        "mainFX": (TAG_COMPOUND, {
+            "fxObjects": (TAG_LIST, (TAG_COMPOUND, fx_objects)),
+        }),
+        "subFXs": (TAG_COMPOUND, {}),
+    }
+
+def make_fx_and_proj(fx_objects):
+    fx_body = wrap_fx(fx_objects)
+    fx_compound = {
+        "_version": (TAG_INT, 1),
+        "fx": (TAG_COMPOUND, fx_body),
+    }
+    fxproj_compound = {
+        "_version": (TAG_INT, 1),
+        "resources": (TAG_COMPOUND, {
+            "ldlib.gui.editor.group.colors": (TAG_COMPOUND, {}),
+            "curves": (TAG_COMPOUND, {}),
+            "gradients": (TAG_COMPOUND, {}),
+        }),
+        "fx": (TAG_COMPOUND, fx_body),
+    }
+    return fx_compound, fxproj_compound
+
 def create_effects():
     root = Path('.').resolve()
     target_dir_fx = root / "build/visual-lab/profiles/photon/ldlib/assets/photon/fx"
+    target_dir_proj = root / "build/visual-lab/profiles/photon/ldlib/projects/fxproj"
     target_dir_models = root / "tools/models/lab/photon"
     target_dir_fx.mkdir(parents=True, exist_ok=True)
+    target_dir_proj.mkdir(parents=True, exist_ok=True)
     target_dir_models.mkdir(parents=True, exist_ok=True)
 
-    # 1. Rastro curto de espada ficticia (trail)
+    # Remove stale Cycle-2 gzip .fxproj from runtime fx dir (projects belong in ldlib/projects/fxproj/)
+    for stale_proj in target_dir_fx.glob("fx_f1_*.fxproj"):
+        stale_proj.unlink()
+
+    # 1. Rastro curto de espada (TrailEmitter siguiendo entidade)
     trail_obj = {
         "_type": (TAG_STRING, "trail"),
-        "name": (TAG_STRING, "trail_emitter"),
+        "_version": (TAG_INT, 1),
+        "name": (TAG_STRING, "sword_trail_ribbon"),
         "visible": (TAG_BYTE, 1),
         "delay": (TAG_INT, 0),
-        "transform": (TAG_COMPOUND, {
-            "pos": (TAG_LIST, (TAG_FLOAT, [0.0, 0.0, 0.0])),
-            "rot": (TAG_LIST, (TAG_FLOAT, [0.0, 0.0, 0.0, 1.0])),
-            "scale": (TAG_LIST, (TAG_FLOAT, [1.0, 1.0, 1.0]))
-        }),
+        "transform": (TAG_COMPOUND, nbt_transform(pos=(0.0, 0.0, 0.0))),
         "config": (TAG_COMPOUND, {
-            "lifetime": (TAG_FLOAT, 8.0),
-            "width": (TAG_FLOAT, 0.8),
-            "render_type": (TAG_STRING, "translucent"),
-            "color_start": (TAG_LIST, (TAG_FLOAT, [0.2, 0.7, 1.0, 0.9])),
-            "color_end": (TAG_LIST, (TAG_FLOAT, [0.0, 0.1, 0.4, 0.0]))
-        })
-    }
-    
-    fx_trail_compound = {
-        "_version": (TAG_INT, 1),
-        "name": (TAG_STRING, "fx_f1_sword_trail_short"),
-        "objects": (TAG_LIST, (TAG_COMPOUND, [trail_obj]))
-    }
-    
-    fxproj_trail_compound = {
-        "_version": (TAG_INT, 1),
-        "name": (TAG_STRING, "fx_f1_sword_trail_short"),
-        "resources": (TAG_COMPOUND, {
-            "material": (TAG_COMPOUND, {}),
-            "mesh": (TAG_COMPOUND, {}),
-            "color": (TAG_COMPOUND, {}),
-            "curve": (TAG_COMPOUND, {}),
-            "gradient": (TAG_COMPOUND, {})
+            "duration": (TAG_INT, 40),
+            "looping": (TAG_BYTE, 0),
+            "startDelay": (TAG_INT, 0),
+            "time": (TAG_INT, 16),
+            "minVertexDistance": (TAG_FLOAT, 0.05),
+            "smoothInterpolation": (TAG_BYTE, 1),
+            "calculateSmoothByShader": (TAG_BYTE, 0),
+            "parallelRendering": (TAG_BYTE, 0),
+            "uvMode": (TAG_STRING, "Stretch"),
+            "widthOverTrail": (TAG_COMPOUND, nbt_const(0.55)),
+            "colorOverTrail": (TAG_COMPOUND, nbt_gradient([
+                (0.0, 0.75, 0.98, 1.0, 1.0),
+                (0.55, 0.20, 0.78, 1.0, 0.92),
+                (1.0, 0.08, 0.35, 1.0, 0.0),
+            ])),
+            "material": (TAG_COMPOUND, nbt_material("photon:textures/particle/laser.png", cull=0)),
+            "lights": (TAG_COMPOUND, nbt_fullbright_lights()),
+            "renderer": (TAG_COMPOUND, {
+                "layer": (TAG_STRING, "Translucent"),
+                "bloomEffect": (TAG_BYTE, 0),
+            }),
         }),
-        "fxObjects": (TAG_LIST, (TAG_COMPOUND, [trail_obj]))
     }
+    fx_trail_compound, fxproj_trail_compound = make_fx_and_proj([trail_obj])
 
-    # 2. Impacto de projetil (particle burst)
+    # 2. Impacto de projetil (ParticleEmitter one-shot burst)
     impact_obj = {
         "_type": (TAG_STRING, "particle"),
+        "_version": (TAG_INT, 1),
         "name": (TAG_STRING, "impact_burst_emitter"),
         "visible": (TAG_BYTE, 1),
         "delay": (TAG_INT, 0),
-        "transform": (TAG_COMPOUND, {
-            "pos": (TAG_LIST, (TAG_FLOAT, [0.0, 0.0, 0.0])),
-            "rot": (TAG_LIST, (TAG_FLOAT, [0.0, 0.0, 0.0, 1.0])),
-            "scale": (TAG_LIST, (TAG_FLOAT, [1.0, 1.0, 1.0]))
-        }),
+        "transform": (TAG_COMPOUND, nbt_transform(pos=(0.0, 0.0, 0.0))),
         "config": (TAG_COMPOUND, {
-            "lifetime": (TAG_FLOAT, 12.0),
-            "count": (TAG_INT, 24),
-            "speed": (TAG_FLOAT, 0.5),
-            "drag": (TAG_FLOAT, 0.88),
-            "shape": (TAG_STRING, "Sphere"),
-            "radius": (TAG_FLOAT, 0.3),
-            "color": (TAG_LIST, (TAG_FLOAT, [1.0, 0.9, 0.3, 1.0]))
-        })
-    }
-    
-    fx_impact_compound = {
-        "_version": (TAG_INT, 1),
-        "name": (TAG_STRING, "fx_f1_projectile_impact"),
-        "objects": (TAG_LIST, (TAG_COMPOUND, [impact_obj]))
-    }
-    
-    fxproj_impact_compound = {
-        "_version": (TAG_INT, 1),
-        "name": (TAG_STRING, "fx_f1_projectile_impact"),
-        "resources": (TAG_COMPOUND, {
-            "material": (TAG_COMPOUND, {}),
-            "mesh": (TAG_COMPOUND, {}),
-            "color": (TAG_COMPOUND, {}),
-            "curve": (TAG_COMPOUND, {}),
-            "gradient": (TAG_COMPOUND, {})
+            "duration": (TAG_INT, 24),
+            "looping": (TAG_BYTE, 0),
+            "startDelay": (TAG_COMPOUND, nbt_const(0.0)),
+            "startLifetime": (TAG_COMPOUND, nbt_const(16.0)),
+            "startSpeed": (TAG_COMPOUND, nbt_const(0.28)),
+            "startSize": (TAG_COMPOUND, nbt_nf3(0.45, 0.45, 0.45)),
+            "startRotation": (TAG_COMPOUND, nbt_nf3(0.0, 0.0, 0.0)),
+            "startColor": (TAG_COMPOUND, nbt_color("FFFFCC33")),
+            "simulationSpace": (TAG_STRING, "World"),
+            "maxParticles": (TAG_INT, 300),
+            "emission": (TAG_COMPOUND, {
+                "emissionRate": (TAG_COMPOUND, nbt_const(0.0)),
+                "emissionMode": (TAG_STRING, "Exacting"),
+                "bursts": (TAG_LIST, (TAG_COMPOUND, [{
+                    "time": (TAG_INT, 0),
+                    "count": (TAG_COMPOUND, nbt_const(64)),
+                    "cycles": (TAG_INT, 1),
+                    "interval": (TAG_INT, 1),
+                    "probability": (TAG_FLOAT, 1.0),
+                }])),
+            }),
+            "shape": (TAG_COMPOUND, {
+                "shape": (TAG_COMPOUND, {
+                    "_type": (TAG_STRING, "sphere"),
+                    "radius": (TAG_FLOAT, 0.22),
+                    "radiusThickness": (TAG_FLOAT, 1.0),
+                    "arc": (TAG_FLOAT, 360.0),
+                }),
+            }),
+            "material": (TAG_COMPOUND, nbt_material("photon:textures/particle/ring.png", cull=0)),
+            "lights": (TAG_COMPOUND, nbt_fullbright_lights()),
+            "colorOverLifetime": (TAG_COMPOUND, {
+                "enable": (TAG_BYTE, 1),
+                "color": (TAG_COMPOUND, nbt_gradient([
+                    (0.0, 1.0, 0.94, 0.45, 1.0),
+                    (0.5, 1.0, 0.52, 0.12, 0.92),
+                    (1.0, 0.85, 0.18, 0.04, 0.0),
+                ])),
+            }),
+            "renderer": (TAG_COMPOUND, {
+                "layer": (TAG_STRING, "Translucent"),
+                "renderMode": (TAG_STRING, "Billboard"),
+                "bloomEffect": (TAG_BYTE, 0),
+            }),
         }),
-        "fxObjects": (TAG_LIST, (TAG_COMPOUND, [impact_obj]))
     }
+    fx_impact_compound, fxproj_impact_compound = make_fx_and_proj([impact_obj])
 
-    # 3. Aura breve de transformacao (ascending spiral particle)
+    # 3. Aura de transformacao (ParticleEmitter looping + velocidade ascendente em cilindro)
     aura_obj = {
         "_type": (TAG_STRING, "particle"),
-        "name": (TAG_STRING, "ascending_spiral_emitter"),
+        "_version": (TAG_INT, 1),
+        "name": (TAG_STRING, "transformation_aura_emitter"),
         "visible": (TAG_BYTE, 1),
         "delay": (TAG_INT, 0),
-        "transform": (TAG_COMPOUND, {
-            "pos": (TAG_LIST, (TAG_FLOAT, [0.0, 0.0, 0.0])),
-            "rot": (TAG_LIST, (TAG_FLOAT, [0.0, 0.0, 0.0, 1.0])),
-            "scale": (TAG_LIST, (TAG_FLOAT, [1.0, 1.0, 1.0]))
-        }),
+        "transform": (TAG_COMPOUND, nbt_transform(pos=(0.0, 0.0, 0.0))),
         "config": (TAG_COMPOUND, {
-            "lifetime": (TAG_FLOAT, 40.0),
-            "rate": (TAG_FLOAT, 40.0),
-            "speed": (TAG_FLOAT, 0.4),
-            "shape": (TAG_STRING, "Cylinder"),
-            "radius": (TAG_FLOAT, 0.6),
-            "height": (TAG_FLOAT, 2.0),
-            "color": (TAG_LIST, (TAG_FLOAT, [1.0, 0.82, 0.2, 0.75]))
-        })
-    }
-    
-    fx_aura_compound = {
-        "_version": (TAG_INT, 1),
-        "name": (TAG_STRING, "fx_f1_transformation_aura"),
-        "objects": (TAG_LIST, (TAG_COMPOUND, [aura_obj]))
-    }
-    
-    fxproj_aura_compound = {
-        "_version": (TAG_INT, 1),
-        "name": (TAG_STRING, "fx_f1_transformation_aura"),
-        "resources": (TAG_COMPOUND, {
-            "material": (TAG_COMPOUND, {}),
-            "mesh": (TAG_COMPOUND, {}),
-            "color": (TAG_COMPOUND, {}),
-            "curve": (TAG_COMPOUND, {}),
-            "gradient": (TAG_COMPOUND, {})
+            "duration": (TAG_INT, 60),
+            "looping": (TAG_BYTE, 1),
+            "startDelay": (TAG_COMPOUND, nbt_const(0.0)),
+            "startLifetime": (TAG_COMPOUND, nbt_const(24.0)),
+            "startSpeed": (TAG_COMPOUND, nbt_const(0.12)),
+            "startSize": (TAG_COMPOUND, nbt_nf3(0.36, 0.36, 0.36)),
+            "startRotation": (TAG_COMPOUND, nbt_nf3(0.0, 0.0, 0.0)),
+            "startColor": (TAG_COMPOUND, nbt_color("FFFFE040")),
+            "simulationSpace": (TAG_STRING, "World"),
+            "maxParticles": (TAG_INT, 400),
+            "emission": (TAG_COMPOUND, {
+                "emissionRate": (TAG_COMPOUND, nbt_const(4.0)),
+                "emissionMode": (TAG_STRING, "Exacting"),
+                "bursts": (TAG_LIST, (TAG_COMPOUND, [])),
+            }),
+            "shape": (TAG_COMPOUND, {
+                "shape": (TAG_COMPOUND, {
+                    "_type": (TAG_STRING, "cylinder"),
+                    "radius": (TAG_FLOAT, 0.72),
+                    "radiusThickness": (TAG_FLOAT, 0.18),
+                    "arc": (TAG_FLOAT, 360.0),
+                }),
+            }),
+            "material": (TAG_COMPOUND, nbt_material("photon:textures/particle/smoke.png", cull=0)),
+            "lights": (TAG_COMPOUND, nbt_fullbright_lights()),
+            "velocityOverLifetime": (TAG_COMPOUND, {
+                "enable": (TAG_BYTE, 1),
+                "linear": (TAG_COMPOUND, nbt_nf3(0.0, 0.14, 0.0)),
+            }),
+            "colorOverLifetime": (TAG_COMPOUND, {
+                "enable": (TAG_BYTE, 1),
+                "color": (TAG_COMPOUND, nbt_gradient([
+                    (0.0, 1.0, 0.96, 0.52, 0.0),
+                    (0.25, 1.0, 0.85, 0.22, 0.95),
+                    (1.0, 0.95, 0.52, 0.05, 0.0),
+                ])),
+            }),
+            "renderer": (TAG_COMPOUND, {
+                "layer": (TAG_STRING, "Translucent"),
+                "renderMode": (TAG_STRING, "Billboard"),
+                "bloomEffect": (TAG_BYTE, 0),
+            }),
         }),
-        "fxObjects": (TAG_LIST, (TAG_COMPOUND, [aura_obj]))
     }
+    fx_aura_compound, fxproj_aura_compound = make_fx_and_proj([aura_obj])
 
     effects = [
         ("fx_f1_sword_trail_short", fx_trail_compound, fxproj_trail_compound),
         ("fx_f1_projectile_impact", fx_impact_compound, fxproj_impact_compound),
-        ("fx_f1_transformation_aura", fx_aura_compound, fxproj_aura_compound)
+        ("fx_f1_transformation_aura", fx_aura_compound, fxproj_aura_compound),
     ]
 
     manifest = []
     for name, fx_comp, fxproj_comp in effects:
-        # Serializar .fx
+        # Serializar .fx (gzip comprimido, consumido por FXHelper.getFX via NbtIo.readCompressed)
         fx_bytes = serialize_compound_gzip("", fx_comp)
         fx_path_rt = target_dir_fx / f"{name}.fx"
         fx_path_md = target_dir_models / f"{name}.fx"
@@ -263,33 +393,38 @@ def create_effects():
         fx_path_md.write_bytes(fx_bytes)
         fx_sha256 = hashlib.sha256(fx_bytes).hexdigest()
 
-        # Serializar .fxproj
-        fxproj_bytes = serialize_compound_gzip("", fxproj_comp)
-        fxproj_path_rt = target_dir_fx / f"{name}.fxproj"
+        # Serializar .fxproj (NBT NAO comprimido, lido por IProject.loadProject via NbtIo.read)
+        fxproj_bytes = serialize_compound_uncompressed("", fxproj_comp)
+        fxproj_path_rt = target_dir_proj / f"{name}.fxproj"
         fxproj_path_md = target_dir_models / f"{name}.fxproj"
         fxproj_path_rt.write_bytes(fxproj_bytes)
         fxproj_path_md.write_bytes(fxproj_bytes)
         fxproj_sha256 = hashlib.sha256(fxproj_bytes).hexdigest()
 
         # Validacao de reabertura (Roundtrip)
-        r_fx = NbtReader(fx_bytes)
-        t, n, val = r_fx.read_tag()
-        assert t == TAG_COMPOUND and "_version" in val, f"Roundtrip failed for {name}.fx"
+        t, n, val = read_nbt_compound(fx_bytes)
+        assert t == TAG_COMPOUND and "_version" in val and "fx" in val, f"Roundtrip failed for {name}.fx"
+        fx_objs = val["fx"][1]["mainFX"][1]["fxObjects"][1][1]
+        assert len(fx_objs) >= 1 and "config" in fx_objs[0] and "_type" in fx_objs[0], f"Missing fxObjects config in {name}.fx"
 
-        r_proj = NbtReader(fxproj_bytes)
-        t_p, n_p, val_p = r_proj.read_tag()
-        assert t_p == TAG_COMPOUND and "resources" in val_p, f"Roundtrip failed for {name}.fxproj"
+        t_p, n_p, val_p = read_nbt_compound(fxproj_bytes)
+        assert t_p == TAG_COMPOUND and "resources" in val_p and "fx" in val_p, f"Roundtrip failed for {name}.fxproj"
 
         manifest.append({
             "name": name,
+            "schema_version": 1,
+            "photon_target": "1.20.1-1.1.17",
+            "fx_encoding": "gzip-nbt",
+            "fxproj_encoding": "uncompressed-nbt",
+            "fx_path_runtime": str(fx_path_rt),
+            "fxproj_path_editor": str(fxproj_path_rt),
             "fx_size": len(fx_bytes),
             "fx_sha256": fx_sha256,
             "fxproj_size": len(fxproj_bytes),
             "fxproj_sha256": fxproj_sha256,
             "roundtrip_pass": True,
-            "runtime_dependency": "Photon 1.x / LDLib1 runtime required for in-game playback"
         })
-        print(f"Efeito {name}: .fx e .fxproj gravados e validados! SHA-256: {fx_sha256[:16]}...", flush=True)
+        print(f"Efeito {name}: .fx ({len(fx_bytes)}B gzip) e .fxproj ({len(fxproj_bytes)}B nbt) gravados! SHA-256: {fx_sha256[:16]}...", flush=True)
 
     out_json = target_dir_models / "manifest_f1_effects.json"
     out_json.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

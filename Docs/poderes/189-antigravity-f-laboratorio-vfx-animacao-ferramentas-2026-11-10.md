@@ -123,4 +123,14 @@ Os três efeitos foram criados em formato NBT GZIP nativo e validados com roundt
 - **Governança F2 e F3**: F2 permanece estritamente PENDENTE (sem runtime 1.21.1/NeoForge); F3 permanece como ANÁLISE DOCUMENTAL / PLAYTEST PENDENTE (Locomotion All Rights Reserved).
 - **Evidência da Rodada**: [Relatório de Fechamento Frente F (Ciclo 4)](qa/antigravity/f/rodada-20261110-1920-1ab97b2b/relatorio-frente-f-fechamento-f1.md).
 
+## 9. Ciclo 5 e Reteste F2 H2 (2026-11-11 a 2026-11-16) — Reclassificação, F1 Real e F2 Photon 2 Isolado
+
+- **Reclassificação do Ciclo 4**: Documentada em [AUDITORIA_RECLASSIFICACAO_CICLO4.md](qa/antigravity/f/rodada-20261110-1920-1ab97b2b/AUDITORIA_RECLASSIFICACAO_CICLO4.md) (preservando todos os arquivos/vídeos anteriores; classificando `run_photon_fx_visual_qa.py` e `run_photon_effect_benchmark.py` como harness demonstrativo `PIL`/FFmpeg e menu-only).
+- **Fechamento Real F1 (Forge 1.20.1 + Photon 1.1.17 + LDLib 1.0.42)**: Validado em `qa/antigravity/f/rodada-20261110-2105-b19edbe8/f1_remediation_h2/` com capturas diretas do framebuffer, `/photon_editor` aberto, `clear client cache fx: 1`, `/debug` `70.73 s / 1415 ticks (20.01 TPS)` e `process_metrics.csv` (`75` amostras, WS médio `1965.34 MB`, CPU média `17.19%`).
+- **F2 Photon 2 `2.2.11` (NeoForge 21.1.265 + LDLib2 2.2.46.a)**:
+  - **H1 (`f2_full`)**: Falha de carga nos 8 `.fx` (`NoSuchElementException` em `ReadOnlyManagedRef.writePersisted:211` para `EmissionSetting.bursts`), preservada em [`h1_failure_summary.json`](qa/antigravity/f/rodada-20261110-2105-b19edbe8/f2_full/h1_failure_summary.json).
+  - **H2 (`f2_remediation_h2`) e Reteste em novo ID (`rodada-20261116-0945-f2h2reteste/f2_retest_h2`)**: Corrigido o wrapper `@ReadOnlyManaged` `{uid, payload}` em `tools/visual_lab/generate_photon2_effects.py`. No reteste `f2_retest_h2`, todos os **11/11** checks passaram (`exit 0`, `0` erros de carga nos 8 `.fx`, `Client Light: 0` no HUD F3 com luz ativa, redução de vazamento atrás da parede de `99.89%` com `VOXEL` shadow, `/debug` `20.01 TPS` OFF / `20.00 TPS` ON, `process_metrics.csv` CPU `1.40% -> 1.90%`, WS `1996.69 -> 2010.35 MB`, F3 `29-30 fps` sob `vsync` e `GPU: 4-17% -> 6-29%`).
+- **Relatórios finais**: [Relatório Final Frente F](qa/antigravity/f/rodada-20261110-2105-b19edbe8/relatorio-final-frente-f.md) e [Relatório Reteste F2 H2](qa/antigravity/f/rodada-20261116-0945-f2h2reteste/relatorio-reteste-f2-h2.md). Escopo F2 estritamente restrito ao laboratório NeoForge 1.21.1 (sem comprovação para Forge 1.20.1 e sem promoção a produção).
+
+
 
