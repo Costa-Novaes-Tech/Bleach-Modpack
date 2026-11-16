@@ -393,19 +393,19 @@ def build_spear_combo_1_thrust_v6(
             use_2h_blend = 0.0
         else:
             a = smoothstep01((t - 0.45) / 0.35)
-            target_ry = -18.0 if end_to_attack2_gather else -8.0
-            target_chy = -16.0 if end_to_attack2_gather else -4.0
+            target_ry = -14.0 if end_to_attack2_gather else -8.0
+            target_chy = -12.0 if end_to_attack2_gather else -4.0
             hips_ry = 10.0 + (target_ry - 10.0) * a
             chest_ry = 22.0 + (target_chy - 22.0) * a
-            chest_rx = -12.0 + 10.0 * a
-            hips_dp = [-0.2 + 0.2 * a, -1.80 + 0.55 * a, -1.6 + 1.6 * a]
-            end_palm = np.array([7.5, 15.5, -2.0]) if end_to_attack2_gather else np.array([4.4, 13.5, -1.5])
-            end_aim = np.array([0.10, 0.08, -0.99]) if end_to_attack2_gather else np.array([-0.46, 0.28, -0.84])
+            chest_rx = -12.0 + (10.0 if not end_to_attack2_gather else 9.0) * a
+            hips_dp = [-0.2 + (0.4 if end_to_attack2_gather else 0.2) * a, -1.80 + (0.45 if end_to_attack2_gather else 0.55) * a, -1.6 + (2.0 if end_to_attack2_gather else 1.6) * a]
+            end_palm = np.array([7.2, 15.4, -2.8]) if end_to_attack2_gather else np.array([4.4, 13.5, -1.5])
+            end_aim = np.array([0.18, 0.06, -0.98]) if end_to_attack2_gather else np.array([-0.46, 0.28, -0.84])
             palm_t = np.array([3.6, 16.5, -8.8]) * (1 - a) + end_palm * a
             aim_d = np.array([-0.04, 0.04, -0.998]) * (1 - a) + end_aim * a
-            l_arm_u = [-30.0 + 36.0 * a, -32.0 + 20.0 * a, -26.0 + 10.0 * a]
-            l_arm_l = [48.0 - 6.0 * a, 0.0, 0.0]
-            l_hand = [-10.0 + 10.0 * a, 8.0 - 8.0 * a, 0.0]
+            l_arm_u = [-30.0 + (22.0 if end_to_attack2_gather else 36.0) * a, -32.0 + (18.0 if end_to_attack2_gather else 20.0) * a, -26.0 + (10.0 if end_to_attack2_gather else 10.0) * a]
+            l_arm_l = [48.0 + (0.0 if end_to_attack2_gather else -6.0) * a, 0.0, 0.0]
+            l_hand = [-10.0 + (0.0 if end_to_attack2_gather else 10.0) * a, 8.0 + (0.0 if end_to_attack2_gather else -8.0) * a, 0.0]
             use_2h_blend = 0.0 if end_to_attack2_gather else max(0.0, (a - 0.55) / 0.45)
 
         r, p = _solve_grounded_stance_v6(
@@ -447,93 +447,111 @@ def build_spear_combo_1_thrust_v6(
 
 
 # ==============================================================================
-# 3. ATTACK 2: 1H SPEAR FLOURISH + VISIBLE REGRIP + 2H DIAGONAL DOWNCUT (24t / 1.20s)
+# 3. ATTACK 2: CONTROLLED 1H RIGHT-FLANK SPIN + VISIBLE REGRIP + 2H DIAGONAL DOWNCUT (24t / 1.20s)
 # ==============================================================================
 def build_spear_combo_2_spin_downcut_v6(
     duration: float = 1.20,
     n_frames: int = 25,
-    start_from_gather: bool = False,
+    start_from_gather: bool = True,
 ) -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
-    idle0 = _get_idle0()
+    """
+    24 ticks (1.20s) matching exact phase choreography:
+    - Ticks 0..3   (0.00..0.15s): Continue from Attack 1 recovery, weight shifts to rear right leg, torso counter-coils right, left hand hovers ready (NO early grab).
+    - Ticks 4..8   (0.20..0.40s): Short, controlled ~200 deg 1H right-flank spear flourish (bent elbow, spear & butt strictly clear of head/torso/armor).
+    - Ticks 9..12  (0.45..0.60s): Visible IK left-hand approach & full grip stabilization BEFORE cut starts (ticks 11..12 locked <= 0.01 blk).
+    - Ticks 13..18 (0.65..0.90s): Kinetic-chain 2H diagonal downcut (hips->chest->arms->blade tip sweeps High-Right through Target [-1, +18, -44] -> Low-Left).
+    - Ticks 19..22 (0.95..1.10s): Decelerated diagonal follow-through (does not halt abruptly at contact).
+    - Ticks 23..24 (1.15..1.20s): Loaded low-left stance feeding Attack 3 seamlessly.
+    """
     frames = []
 
     for i in range(n_frames):
         t = round(i * (duration / (n_frames - 1)), 4)
-        # 0.00..0.20s (0..4t): Gather lateral right (+X), release left hand
-        # 0.20..0.60s (4..12t): 1-Handed lateral-vertical 360° spear wheel flourish on right flank (body stays facing forward!)
-        # 0.60..0.85s (12..17t): Visible Regrip (12..14t approach, 15..16t touch, 17t locked <= 0.01 blk)
-        # 0.85..1.10s (17..22t): 2-Handed diagonal downcut (High-Right -> Low-Left)
-        # 1.10..1.20s (22..24t): Low-Left absorption ready for Attack 3
-        if t <= 0.20 + 1e-6:
-            a = smoothstep01(t / 0.20)
-            s_ry = -18.0 if start_from_gather else -8.0
-            s_chy = -16.0 if start_from_gather else -4.0
-            hips_ry = s_ry + (-18.0 - s_ry) * a
-            chest_ry = s_chy + (-16.0 - s_chy) * a
-            chest_rx = -2.0
-            hips_y = -1.25 - 0.15 * a
-            palm_t = np.array([4.4 + 4.4 * a, 13.5 + 8.0 * a, -1.5 - 1.5 * a])
-            # Lift spear cleanly upward/forward on right flank so 1H spin clears ground (+Y > 0)!
-            aim_d = np.array([-0.46 * (1 - a) + 0.42 * a, 0.28 + 0.22 * a, -0.84 + 0.12 * a])
+        hips_dp = [0.2, -1.35, 0.4]
+        l_approach_off = np.array([-3.0, -3.2, +1.8])
+
+        if t <= 0.15 + 1e-6:
+            # Ticks 0..3: Weight shift onto rear right leg (+Z), slight counter-coil right, left hand tracks close without grabbing
+            a = smoothstep01(t / 0.15)
+            hips_ry = -14.0 - 4.0 * a
+            chest_ry = -12.0 - 6.0 * a
+            chest_rx = -3.0 + 1.0 * a
+            hips_dp = [0.2 + 0.3 * a, -1.35 - 0.25 * a, 0.4 + 0.9 * a]
+            palm_t = np.array([7.2 + 1.4 * a, 15.4 + 2.4 * a, -2.8 - 0.6 * a])
+            aim_d = np.array([0.18 + 0.28 * a, 0.06 + 0.08 * a, -0.98 + 0.10 * a])
             grip_mode = "free"
-            regrip_a = 0.0
+            l_hover_target = palm_t + np.array([-4.4, 0.2, -4.2])
+        elif t <= 0.40 + 1e-6:
+            # Ticks 4..8: Short, controlled right-flank twirl (X >= +9.8, aim_x in [0.18..0.40] so butt NEVER enters chest!)
+            a = smoothstep01((t - 0.15) / 0.25)
+            hips_ry = -18.0 - 4.0 * math.sin(a * math.pi)
+            chest_ry = -18.0 - 4.0 * math.sin(a * math.pi)
+            chest_rx = -2.0 + 4.0 * a
+            hips_dp = [0.2, -1.55 + 0.10 * a, 0.8 - 0.2 * a]
+            palm_t = np.array([9.6 + 0.6 * math.sin(a * math.pi), 18.2 + 3.8 * a, -2.4])
+            # Constrained right-flank cone keeping butt >= +6.0 BB outside torso & tip >= +8 BB above floor
+            if a <= 0.33:
+                s = smoothstep01(a / 0.33)
+                aim_d = np.array([0.24, 0.14, -0.96]) * (1 - s) + np.array([0.40, -0.22, -0.89]) * s
+            elif a <= 0.68:
+                s = smoothstep01((a - 0.33) / 0.35)
+                aim_d = np.array([0.40, -0.22, -0.89]) * (1 - s) + np.array([0.36, 0.86, -0.36]) * s
+            else:
+                s = smoothstep01((a - 0.68) / 0.32)
+                aim_d = np.array([0.36, 0.86, -0.36]) * (1 - s) + np.array([0.20, 0.60, -0.77]) * s
+            grip_mode = "free"
+            l_hover_target = np.array([2.2, 16.5 + 2.0 * a, -6.2])
         elif t <= 0.60 + 1e-6:
-            # 1H diagonal-lateral 360° spear flourish at high right flank (tipY strictly > +2 BB above ground!)
-            a = (t - 0.20) / 0.40
-            theta = 2.0 * math.pi * a
-            hips_ry = -18.0 + 6.0 * math.sin(theta * 0.5)
-            chest_ry = -16.0 + 8.0 * a
-            chest_rx = -2.0 + 3.0 * math.sin(theta)
-            hips_y = -1.40 + 0.20 * math.sin(theta)
-            # High right palm keeps entire 36.8 BB forward spear cleanly above floor across full 360 deg flourish!
-            palm_t = np.array([8.8 + 0.8 * math.sin(theta), 22.0 + 1.6 * math.cos(theta), -2.5 - 1.2 * math.sin(theta)])
-            # Right-flank inclined spear flourish: tip stays high & clear (tipY >= +6 BB, never underground!)
-            aim_d = np.array([
-                0.35 + 0.38 * math.cos(theta) + 0.48 * math.sin(theta),
-                0.24 + 0.34 * math.cos(theta) - 0.28 * math.sin(theta),
-                -0.78 * math.cos(theta) + 0.42 * math.sin(theta),
-            ])
-            grip_mode = "free"
-            regrip_a = 0.0
-        elif t <= 0.85 + 1e-6:
-            # High-Right Regrip phase: approach (0..0.5), touch (0.5..0.80), full lock (0.80..1.0)
-            a = smoothstep01((t - 0.60) / 0.25)
-            hips_ry = -12.0 - 6.0 * a
-            chest_ry = -8.0 - 8.0 * a
-            chest_rx = -2.0 + 2.0 * a
-            hips_y = -1.40 + 0.25 * a
-            palm_t = np.array([8.8 - 5.2 * a, 22.0 - 4.0 * a, -2.5 + 1.1 * a])
-            aim_d = np.array([0.55 - 0.85 * a, 0.56 - 0.13 * a, -0.62 - 0.22 * a])
+            # Ticks 9..12: Visible 2-hand regrip (ticks 9..10 approach, tick 11 touch, tick 12 STABILIZED lock before cut!)
+            a = smoothstep01((t - 0.40) / 0.20)
+            hips_ry = -18.0 - 2.0 * (1 - a)
+            chest_ry = -18.0
+            chest_rx = 2.0 - 4.0 * a
+            hips_dp = [0.5 - 0.2 * a, -1.45 - 0.25 * a, 1.1 - 1.5 * a]
+            palm_t = np.array([9.6 - 4.2 * a, 22.0 - 1.4 * a, -2.4 - 2.8 * a])
+            aim_d = np.array([0.20 - 0.34 * a, 0.60 - 0.10 * a, -0.77 - 0.08 * a])
             grip_mode = "regrip"
-            regrip_a = a
+            regrip_w = min(1.0, (t - 0.40) / 0.14)
+            l_hover_target = l_approach_off * (1.0 - smoothstep01(regrip_w))
+        elif t <= 0.90 + 1e-6:
+            # Ticks 13..18: 2-Handed kinetic-chain diagonal downcut crossing target [-1, 18, -42] with 0.000 grip
+            a = smoothstep01((t - 0.60) / 0.30)
+            hips_ry = -18.0 + 20.0 * a
+            chest_ry = -18.0 + 20.0 * a
+            chest_rx = -2.0 - 14.0 * a
+            hips_dp = [0.2 - 0.3 * a, -1.65 - 0.25 * math.sin(a * math.pi * 0.7), -0.4 - 3.6 * a]
+            palm_t = np.array([5.4 - 2.2 * a, 20.6 - 4.4 * a, -5.2 - 1.2 * a])
+            aim_d = np.array([-0.14 - 0.42 * a, 0.50 - 0.70 * a, -0.85 + 0.04 * math.cos(a * math.pi)])
+            grip_mode = "locked"
+            l_hover_target = np.zeros(3)
         elif t <= 1.10 + 1e-6:
-            # 2-Handed Diagonal Downcut: High-Right -> Low-Left across opponent!
-            a = smoothstep01((t - 0.85) / 0.25)
-            hips_ry = -18.0 + 18.0 * a
-            chest_ry = -16.0 + 14.0 * a
-            chest_rx = 0.0 - 11.0 * a
-            hips_y = -1.15 - 0.70 * a
-            palm_t = np.array([3.6 - 0.8 * a, 18.0 - 3.3 * a, -1.4 + 0.2 * a])
-            aim_d = np.array([-0.30 - 0.32 * a, 0.43 - 0.63 * a, -0.84 + 0.08 * a])
+            # Ticks 19..22: Decelerated follow-through down-left (`0.000 grip`, clear of torso!)
+            a = smoothstep01((t - 0.90) / 0.20)
+            hips_ry = 2.0
+            chest_ry = 2.0
+            chest_rx = -16.0
+            hips_dp = [-0.1, -1.85 - 0.10 * a, -4.0 + 0.4 * a]
+            palm_t = np.array([3.2, 16.2 - 0.3 * a, -6.4 - 0.2 * a])
+            aim_d = np.array([-0.56 - 0.02 * a, -0.20 - 0.02 * a, -0.80])
             grip_mode = "locked"
-            regrip_a = 1.0
+            l_hover_target = np.zeros(3)
         else:
-            # Follow-through low-left (ready for Attack 3, <= 0.02 blk grip!)
+            # Ticks 23..24: Low-left loaded exit ready for Attack 3 rising cut (`grip = 0.000`)
             a = smoothstep01((t - 1.10) / 0.10)
-            hips_ry = 0.0
-            chest_ry = -2.0
-            chest_rx = -11.0 - 1.0 * a
-            hips_y = -1.85 - 0.05 * a
-            palm_t = np.array([2.8 - 0.1 * a, 14.7 - 0.1 * a, -1.2])
-            aim_d = np.array([-0.62, -0.20 - 0.01 * a, -0.76])
+            hips_ry = 2.0
+            chest_ry = 2.0 - 2.0 * a
+            chest_rx = -16.0
+            hips_dp = [-0.1, -1.95 + 0.10 * a, -3.6 + 0.4 * a]
+            palm_t = np.array([3.2 + 0.2 * a, 15.9 + 0.1 * a, -6.6 + 0.4 * a])
+            aim_d = np.array([-0.58 + 0.02 * a, -0.22 + 0.02 * a, -0.78 - 0.02 * a])
             grip_mode = "locked"
-            regrip_a = 1.0
+            l_hover_target = np.zeros(3)
 
         r, p = _solve_grounded_stance_v6(
             hips_rot=[-3.0, hips_ry, 0.0],
-            hips_dp=[0.0, hips_y, 0.0],
-            ankle_l_world=np.array([-2.5, 1.5, -2.6]),
-            ankle_r_world=np.array([+2.6, 1.5, +2.3]),
+            hips_dp=hips_dp,
+            ankle_l_world=np.array([-3.2, 1.5, -2.6]),
+            ankle_r_world=np.array([+3.4, 1.5, +2.6]),
         )
         r["spine"] = [0.35 * chest_rx, 0.35 * chest_ry, 0.0]
         r["chest"] = [chest_rx, chest_ry, 0.0]
@@ -545,31 +563,20 @@ def build_spear_combo_2_spin_downcut_v6(
         if grip_mode == "locked":
             _solve_spear_2h_coupled(r, p, palm_t, aim_d, roll_deg=-12.0)
         elif grip_mode == "regrip":
-            r_locked = copy.deepcopy(r)
-            _solve_spear_2h_coupled(r_locked, p, palm_t, aim_d, roll_deg=-12.0)
-            # Blend from free counterweight toward locked grip cleanly!
-            _solve_right_arm_and_aim(r, p, palm_t, aim_d, roll_deg=-12.0)
-            l_free = {"shoulder_left": [0.0, -12.0, -4.0], "arm_upper_left": [22.0, -14.0, -18.0], "arm_lower_left": [58.0, 0.0, 0.0], "hand_left": [-10.0, 8.0, 0.0]}
-            # By regrip_a >= 0.80, lock cleanly to guarantee <= 0.02 blk before cut!
-            w = min(1.0, regrip_a / 0.80)
-            if w >= 0.999:
-                r = r_locked
+            if float(np.linalg.norm(l_hover_target)) < 0.05:
+                _solve_spear_2h_coupled(r, p, palm_t, aim_d, roll_deg=-12.0)
             else:
-                for b in ("shoulder_right", "arm_upper_right", "arm_lower_right", "hand_right"):
-                    r[b] = [round(r[b][j] * (1 - w) + r_locked[b][j] * w, 2) for j in range(3)]
-                for b in ("shoulder_left", "arm_upper_left", "arm_lower_left", "hand_left"):
-                    r[b] = [round(l_free[b][j] * (1 - w) + r_locked[b][j] * w, 2) for j in range(3)]
+                _solve_right_arm_and_aim(r, p, palm_t, aim_d, roll_deg=-12.0)
+                fk_r = fk_solve(r, p)
+                ps_r, Rs_r = fk_r["socket_weapon_right"]
+                lead_world = ps_r + Rs_r @ np.array(SPEAR_V6_LEAD_GRIP_LOCAL)
+                _solve_left_arm_v6(r, p, lead_world + l_hover_target, elbow_outward_bias=-14.0)
         else:
-            _solve_right_arm_and_aim(r, p, palm_t, aim_d, roll_deg=0.0, allow_shoulder_protract=False)
-            r["shoulder_left"] = [0.0, -12.0, -4.0]
-            r["arm_upper_left"] = [18.0, -16.0, -18.0]
-            r["arm_lower_left"] = [62.0, 0.0, 0.0]
-            r["hand_left"] = [-10.0, 8.0, 0.0]
+            _solve_right_arm_and_aim(r, p, palm_t, aim_d, roll_deg=-4.0, allow_shoulder_protract=True)
+            _solve_left_arm_v6(r, p, l_hover_target, elbow_outward_bias=-14.0)
 
         frames.append((t, r, p))
 
-    if not start_from_gather:
-        frames[0] = (0.0, copy.deepcopy(idle0[1]), copy.deepcopy(idle0[2]))
     return unwrap_frames(frames)
 
 
@@ -580,47 +587,61 @@ def build_spear_combo_3_rising_cut_v6(
     duration: float = 0.80,
     n_frames: int = 17,
 ) -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
+    """
+    16 ticks (0.80s):
+    - Ticks 0..2   (0.00..0.10s): Short knee compression from Combo 2 finish (NO rewind!).
+    - Ticks 3..9   (0.15..0.45s): Legs/hips extend & transfer forward-right; tip slices diagonally UP-RIGHT across target [-1,+18,-44] -> high right [+15, +34, -37].
+    - Ticks 10..13 (0.50..0.65s): Body deceleration above shoulder line (never near face/head).
+    - Ticks 14..16 (0.70..0.80s): Smooth carry into Combo 4 horizontal waist-chest coil.
+    """
     c2_end = build_spear_combo_2_spin_downcut_v6(1.20, 25)[-1]
     frames = []
 
     for i in range(n_frames):
         t = round(i * (duration / (n_frames - 1)), 4)
-        # Starts cleanly from Attack 2 low-left finish!
-        # 0.00..0.15s (0..3t): Absorb low & load knees
-        # 0.15..0.55s (3..11t): Continuous upward diagonal slash (Low-Left -> High-Right-Forward, clear of face!)
-        # 0.55..0.80s (11..16t): Follow-through leveling out-right into Tornado prep
-        if t <= 0.15 + 1e-6:
-            a = smoothstep01(t / 0.15)
-            hips_ry = 0.0
-            chest_ry = -2.0
-            chest_rx = -12.0 - 2.0 * a
-            hips_y = -1.90 - 0.10 * a
-            palm_t = np.array([2.7 - 0.2 * a, 14.6 - 0.3 * a, -1.2])
-            aim_d = np.array([-0.62, -0.21 - 0.03 * a, -0.76])
-        elif t <= 0.55 + 1e-6:
-            a = smoothstep01((t - 0.15) / 0.40)
-            hips_ry = 0.0 - 14.0 * a
-            chest_ry = -2.0 - 14.0 * a
-            chest_rx = -14.0 + 12.0 * a
-            hips_y = -2.00 + 1.30 * a  # legs drive strongly upward
-            palm_t = np.array([2.5 - 0.4 * a, 14.3 + 3.2 * a, -1.2 - 1.3 * a])
-            # Spear tip slashes diagonally UP-RIGHT across front (low-left -> high-center/right, clear of face!)
-            aim_d = np.array([-0.62 + 0.64 * a, -0.24 + 0.64 * a, -0.76 - 0.15 * math.sin(a * math.pi)])
+        if t <= 0.10 + 1e-6:
+            # Ticks 0..2: Short continuity compression from Combo 2 exit (`grip = 0.000`)
+            a = smoothstep01(t / 0.10)
+            hips_ry = 2.0
+            chest_ry = 0.0
+            chest_rx = -16.0 - 2.0 * a
+            hips_dp = [-0.1, -1.85 - 0.20 * a, -3.2 - 0.3 * a]
+            palm_t = np.array([3.4 - 0.1 * a, 16.0 - 0.3 * a, -6.2 - 0.2 * a])
+            aim_d = np.array([-0.56, -0.20 - 0.02 * a, -0.80])
+        elif t <= 0.45 + 1e-6:
+            # Ticks 3..9: Explosive leg-driven rising diagonal cut (Low-Left -> High-Right across target center!)
+            a = smoothstep01((t - 0.10) / 0.35)
+            hips_ry = 2.0 - 20.0 * a
+            chest_ry = 0.0 - 22.0 * a
+            chest_rx = -18.0 + 18.0 * a
+            hips_dp = [-0.1 + 0.5 * a, -2.05 + 1.30 * a, -3.5 - 0.8 * math.sin(a * math.pi)]
+            palm_t = np.array([3.3 - 1.9 * a, 15.7 + 2.6 * a, -6.4 - 0.6 * math.sin(a * math.pi)])
+            # Crosses cleanly from low-left (-0.56) to high-right (+0.36, +0.44) above shoulder!
+            aim_d = np.array([-0.56 + 0.92 * a, -0.22 + 0.66 * a, -0.80 - 0.10 * math.sin(a * math.pi)])
+        elif t <= 0.65 + 1e-6:
+            # Ticks 10..13: Body deceleration above shoulder & re-center feet
+            a = smoothstep01((t - 0.45) / 0.20)
+            hips_ry = -18.0
+            chest_ry = -22.0 + 4.0 * a
+            chest_rx = 0.0 - 2.0 * a
+            hips_dp = [0.4 - 0.4 * a, -0.75 - 0.45 * a, -3.5 + 2.0 * a]
+            palm_t = np.array([1.4 + 1.8 * a, 18.3 - 1.0 * a, -6.4 + 1.2 * a])
+            aim_d = np.array([0.36 - 0.32 * a, 0.44 - 0.18 * a, -0.82 - 0.08 * a])
         else:
-            a = smoothstep01((t - 0.55) / 0.25)
-            hips_ry = -14.0 + 14.0 * a
-            chest_ry = -16.0 + 8.0 * a
-            chest_rx = -2.0 - 4.0 * a
-            hips_y = -0.70 - 1.30 * a  # Drop CoM into low Tornado crouch!
-            palm_t = np.array([2.1 + 1.5 * a, 17.5 - 2.1 * a, -2.5 + 0.9 * a])
-            # Carry energy horizontally right-forward ready for 360° Tornado sweep
-            aim_d = np.array([0.02 - 0.54 * a, 0.40 - 0.36 * a, -0.91 + 0.06 * a])
+            # Ticks 14..16: Carry into Combo 4 horizontal waist/chest prep (`grip = 0.000`, `OBB > 0`)
+            a = smoothstep01((t - 0.65) / 0.15)
+            hips_ry = -18.0
+            chest_ry = -18.0 + 2.0 * a
+            chest_rx = -2.0 - 2.0 * a
+            hips_dp = [0.0, -1.20 - 0.40 * a, -1.5 + 1.5 * a]
+            palm_t = np.array([3.2 + 1.4 * a, 17.3 - 0.7 * a, -5.2 + 1.2 * a])
+            aim_d = np.array([0.04 - 0.40 * a, 0.26 - 0.21 * a, -0.90 - 0.02 * a])
 
         r, p = _solve_grounded_stance_v6(
-            hips_rot=[-2.0, hips_ry, 0.0],
-            hips_dp=[0.0, hips_y, 0.0],
-            ankle_l_world=np.array([-2.5, 1.5, -2.6]),
-            ankle_r_world=np.array([+2.6, 1.5, +2.3]),
+            hips_rot=[-3.0, hips_ry, 0.0],
+            hips_dp=hips_dp,
+            ankle_l_world=np.array([-3.4 + 0.4 * max(0.0, (t - 0.45) / 0.35), 1.5, -3.4 + 1.2 * max(0.0, (t - 0.45) / 0.35)]),
+            ankle_r_world=np.array([+3.6 - 0.6 * max(0.0, (t - 0.45) / 0.35), 1.5, +2.8 - 0.8 * max(0.0, (t - 0.45) / 0.35)]),
         )
         r["spine"] = [0.35 * chest_rx, 0.35 * chest_ry, 0.0]
         r["chest"] = [chest_rx, chest_ry, 0.0]
@@ -643,47 +664,67 @@ def build_spear_combo_4_tornado_v6(
     duration: float = 1.30,
     n_frames: int = 27,
 ) -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
+    """
+    26 ticks (1.30s):
+    - Ticks 0..4   (0.00..0.20s): Waist/chest horizontal stance, bend knees, counter-coil hips right (-18 -> -30 deg).
+    - Ticks 5..19  (0.25..0.95s): Sequential-chain single 360 deg spin (-30 -> +345 deg) with hips leading, chest trailing/whipping,
+                                  head spotting lag, and crisp two-beat pivot foot steps keeping CoM centered!
+    - Ticks 20..23 (1.00..1.15s): Foot-anchored deceleration (+345 -> +360 deg), chest/spear settle without overshoot.
+    - Ticks 24..26 (1.20..1.30s): Stable centered exit facing initial -Z (exact 360.0 deg), knees unlocked, ready for Attack 5.
+    """
     c3_end = build_spear_combo_3_rising_cut_v6(0.80, 17)[-1]
     frames = []
 
     for i in range(n_frames):
         t = round(i * (duration / (n_frames - 1)), 4)
-        # 0.00..0.25s (0..5t): Low crouch base & counter-coil
-        # 0.25..1.00s (5..20t): ONE complete monotonic 360° spin (`yaw: 0 -> +360` deg!) with horizontal sweep
-        # 1.00..1.30s (20..26t): Decelerate & plant firmly facing forward (`yaw = 360°`)
-        if t <= 0.25 + 1e-6:
-            a = smoothstep01(t / 0.25)
-            yaw = -24.0 * a
-            hips_y = -2.00 - 0.25 * a
-            chest_ry = -8.0 - 10.0 * a
+        step_r_lift = 0.0
+        step_l_lift = 0.0
+        if t <= 0.20 + 1e-6:
+            a = smoothstep01(t / 0.20)
+            yaw = -18.0 - 12.0 * a
+            hips_y = -1.60 - 0.50 * a
+            chest_ry = -16.0 - 6.0 * a
             chest_rx = -4.0 - 2.0 * a
-            step_lift = 0.0
-        elif t <= 1.00 + 1e-6:
-            a = smoothstep01((t - 0.25) / 0.75)
-            # Single monotonic 360-deg revolution (-24 -> +336 = +360 net, finishing smoothly toward 360)
-            yaw = -24.0 + 360.0 * a
-            hips_y = -2.25 + 0.35 * math.sin(a * math.pi)
-            chest_ry = -18.0 + 16.0 * math.sin(a * math.pi)
+            palm_local = np.array([3.8, 16.2, -3.4])
+            aim_local = np.array([-0.36 - 0.14 * a, 0.05 - 0.02 * a, -0.92 + 0.06 * a])
+        elif t <= 0.95 + 1e-6:
+            a = (t - 0.20) / 0.75
+            u = smoothstep01(a)
+            yaw = -30.0 + 375.0 * u
+            hips_y = -2.10 + 0.30 * math.sin(a * math.pi)
+            chest_ry = -22.0 + 14.0 * smoothstep01(a)
             chest_rx = -6.0
-            # Athletic martial-arts pivot step during middle of spin (only while mid-turn, both planted before & after!)
-            step_lift = math.sin(a * math.pi) ** 1.5
-        else:
-            a = smoothstep01((t - 1.00) / 0.30)
-            yaw = 336.0 + 24.0 * a  # Finishes cleanly at +360.0° (facing opponent front!)
-            hips_y = -2.25 + 0.85 * a
-            chest_ry = -18.0 * (1 - a)
+            if a < 0.48:
+                step_r_lift = math.sin((a / 0.48) * math.pi) ** 1.3
+            elif a >= 0.52:
+                step_l_lift = math.sin(((a - 0.52) / 0.48) * math.pi) ** 1.3
+            palm_local = np.array([3.8, 16.2, -3.4])
+            aim_local = np.array([-0.50, 0.03 + 0.02 * math.sin(a * math.pi), -0.86])
+        elif t <= 1.15 + 1e-6:
+            a = smoothstep01((t - 0.95) / 0.20)
+            yaw = 345.0 + 15.0 * a
+            hips_y = -2.10 + 0.45 * a
+            chest_ry = -8.0 * (1.0 - a)
             chest_rx = -6.0 + 2.0 * a
-            step_lift = 0.0
+            palm_local = np.array([3.8 - 0.4 * a, 16.2 + 0.3 * a, -3.4 + 1.4 * a])
+            aim_local = np.array([-0.50 + 0.02 * a, 0.03 + 0.11 * a, -0.86])
+        else:
+            a = smoothstep01((t - 1.15) / 0.15)
+            yaw = 360.0
+            hips_y = -1.65 + 0.10 * a
+            chest_ry = 0.0
+            chest_rx = -4.0
+            palm_local = np.array([3.4, 16.5, -2.0])
+            aim_local = np.array([-0.48, 0.14, -0.86])
 
-        # Grounded feet during prep & brake; right foot lifts cleanly in pivot-step during mid-spin
-        ankle_l = np.array([-2.6, 1.5, -1.8])
-        ankle_r = np.array([+2.6, 1.5 + 1.4 * step_lift, +1.8 - 1.2 * step_lift])
+        ankle_l = np.array([-3.0, 1.5 + 1.5 * step_l_lift, -2.2])
+        ankle_r = np.array([+3.0, 1.5 + 1.5 * step_r_lift, +2.0])
         R_yaw = rot_zyx_matrix(0.0, yaw, 0.0)
         ankle_l_w = R_yaw @ ankle_l
         ankle_r_w = R_yaw @ ankle_r
 
         r, p = _solve_grounded_stance_v6(
-            hips_rot=[-3.0, yaw, 0.0],
+            hips_rot=[-2.0, yaw, 0.0],
             hips_dp=[0.0, hips_y, 0.0],
             ankle_l_world=ankle_l_w,
             ankle_r_world=ankle_r_w,
@@ -691,20 +732,16 @@ def build_spear_combo_4_tornado_v6(
         r["spine"] = [0.35 * chest_rx, 0.35 * chest_ry, 0.0]
         r["chest"] = [chest_rx, chest_ry, 0.0]
         r["neck"] = [-0.35 * chest_rx, -0.3 * chest_ry, 0.0]
-        r["head"] = [-0.55 * chest_rx, -0.4 * chest_ry, 0.0]
+        r["head"] = [-0.55 * chest_rx, -0.45 * chest_ry, 0.0]
         r["shoulder_right"] = [2.0, 12.0, 4.0]
         r["shoulder_left"] = [1.0, -16.0, -4.0]
 
-        # Body-frame spear horizontal sweep: stays within 2H anatomical reach (`<= 0.02 blk`) across all 360 deg!
-        palm_local = np.array([3.6, 15.4, -1.6])
-        aim_local = np.array([-0.52, 0.04, -0.85])
         palm_w = R_yaw @ palm_local
         aim_w = R_yaw @ aim_local
         _solve_spear_2h_coupled(r, p, palm_w, aim_w, roll_deg=-8.0)
 
         frames.append((t, r, p))
 
-    # Seamless start from c3_end
     frames[0] = (0.0, copy.deepcopy(c3_end[1]), copy.deepcopy(c3_end[2]))
     return unwrap_frames(frames)
 
@@ -717,71 +754,93 @@ def build_spear_combo_5_overhead_slam_v6(
     n_frames: int = 29,
     yaw_offset: float = 0.0,
 ) -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
-    idle0 = _get_idle0()
+    """
+    28 ticks (1.40s), STRICTLY GROUNDED (ZERO jump, both soles planted):
+    - Ticks 0..5   (0.00..0.25s): Widen athletic slam base from Combo 4 finish, align torso toward -Z target.
+    - Ticks 6..12  (0.30..0.60s): Shoulders + torso + elbows lift spear overhead (hands/shaft strictly clear of chest & head!).
+    - Ticks 13..16 (0.65..0.80s): Brief intent anticipation apex over -Z target corridor, knees loaded.
+    - Ticks 17..21 (0.85..1.05s): Heavy sequential forward lunge & slam driving BLADE TIP onto ground surface near target base (`Z ~ -42..-44 BB, Y ~ +0.8 BB`).
+    - Ticks 22..25 (1.10..1.25s): Controlled impact dissipation without rebound jitter (`0.000 blk` locked grip!).
+    - Ticks 26..28 (1.30..1.40s): Smooth unhurried recovery back into stable guard stance.
+    """
     frames = []
 
     for i in range(n_frames):
         t = round(i * (duration / (n_frames - 1)), 4)
-        # NO JUMP! Feet stay planted at Y=0 ALL 29 frames!
-        # 0.00..0.25s (0..5t): Brake tornado momentum & firm 2-hand grip
-        # 0.25..0.60s (5..12t): Deep knee crouch + overhead spear loading (tip visible high forward-up!)
-        # 0.60..0.85s (12..17t): Explosive downward drive (chest crunches forward, arms whip downward)
-        # 0.85..1.05s (17..21t): Floor impact (tip stops cleanly at surface Y ~ +0.8 BB, never < 0!) + knee absorb
-        # 1.05..1.40s (21..28t): Recovery back to spear_guard_idle
+        ankle_l_loc = np.array([-3.0, 1.5, -3.2])
+        ankle_r_loc = np.array([+3.2, 1.5, +2.6])
+
         if t <= 0.25 + 1e-6:
+            # Ticks 0..5: Widen base cleanly from Combo 4 finish & bring hands forward-clear of torso
             a = smoothstep01(t / 0.25)
-            hips_y = -1.40 - 0.50 * a
+            hips_dp_loc = np.array([0.0, -1.55 - 0.30 * a, -1.0 * a])
             chest_rx = -4.0 - 2.0 * a
             chest_ry = 0.0
             hips_ry = yaw_offset
-            palm_t = np.array([3.6 - 1.6 * a, 15.4 + 4.4 * a, -1.6 + 0.4 * a])
-            aim_d = np.array([-0.52 + 0.04 * a, 0.04 + 0.44 * a, -0.85 + 0.16 * a])
+            ankle_l_loc = np.array([-3.0, 1.5, -2.2 - 1.0 * a])
+            ankle_r_loc = np.array([+3.0 + 0.2 * a, 1.5, +2.0 + 0.6 * a])
+            palm_t = np.array([3.4, 16.5 + 2.1 * a, -2.0 - 2.0 * a])
+            aim_d = np.array([-0.48, 0.14 + 0.28 * a, -0.86 + 0.09 * a])
         elif t <= 0.60 + 1e-6:
-            # Deep grounded coil & high overhead load within 2H anatomical reach
+            # Ticks 6..12: Shoulders + torso + elbows elevate spear overhead clear in front of helmet/chest
             a = smoothstep01((t - 0.25) / 0.35)
-            hips_y = -1.90 - 0.30 * a
-            chest_rx = -6.0 + 14.0 * a  # Torso arches slightly back (+8°) to load slam!
+            hips_dp_loc = np.array([0.0, -1.85 + 0.95 * a, -1.0 - 0.6 * a])
+            chest_rx = -6.0 + 3.0 * a
             chest_ry = 0.0
             hips_ry = yaw_offset
-            palm_t = np.array([2.0 - 0.4 * a, 19.8 + 2.2 * a, -1.2 + 0.4 * a])
-            aim_d = np.array([-0.48 + 0.02 * a, 0.48 + 0.16 * a, -0.69 + 0.08 * a])
-        elif t <= 0.85 + 1e-6:
-            # Explosive coordinated slam drive!
-            a = smoothstep01((t - 0.60) / 0.25)
-            hips_y = -2.20 - 0.30 * a
-            chest_rx = 8.0 - 30.0 * a  # Crunches powerfully FORWARD (-22°)!
+            palm_t = np.array([3.4 - 1.2 * a, 18.6 + 3.0 * a, -4.0 - 0.2 * a])
+            aim_d = np.array([-0.48 + 0.04 * a, 0.42 + 0.24 * a, -0.77 + 0.20 * a])
+        elif t <= 0.80 + 1e-6:
+            # Ticks 13..16: Intent anticipation apex aimed straight down -Z target corridor
+            a = smoothstep01((t - 0.60) / 0.20)
+            hips_dp_loc = np.array([0.0, -0.90 - 0.45 * a, -1.6 - 0.4 * a])
+            chest_rx = -3.0 + 4.0 * a
             chest_ry = 0.0
             hips_ry = yaw_offset
-            palm_t = np.array([1.6 + 0.8 * a, 22.0 - 8.6 * a, -0.8 - 0.8 * a])
-            # Drives spear downward so tip reaches ground surface Y ~ +0.8..+1.1 BB within anatomical reach!
-            aim_d = np.array([-0.46 + 0.04 * a, 0.64 - 0.975 * a, -0.61 - 0.24 * a])
+            palm_t = np.array([2.2, 21.6 + 0.2 * a, -4.2])
+            aim_d = np.array([-0.44 + 0.08 * a, 0.66 - 0.06 * a, -0.57 - 0.12 * a])
         elif t <= 1.05 + 1e-6:
-            # Floor contact & knee shock absorption (zero floor penetration!)
-            a = (t - 0.85) / 0.20
-            bounce = math.sin(a * math.pi)
-            hips_y = -2.50 - 0.40 * bounce
-            chest_rx = -22.0 - 3.0 * bounce
+            # Ticks 17..21: Heavy sequential forward-down slam & knee shock absorb (`grip <= 0.01`, tip on floor near target base!)
+            a = smoothstep01((t - 0.80) / 0.20) if t <= 1.00 + 1e-6 else 1.0
+            shock = math.sin(((t - 0.95) / 0.10) * math.pi) if t >= 0.95 else 0.0
+            hips_dp_loc = np.array([0.0, -1.35 - 0.85 * a - 0.15 * shock, -2.0 - 3.6 * a])
+            chest_rx = 1.0 - 27.0 * a - 2.0 * shock
             chest_ry = 0.0
             hips_ry = yaw_offset
-            palm_t = np.array([2.4, 13.4 - 0.35 * bounce, -1.6])
-            aim_d = np.array([-0.42, -0.335 + 0.02 * bounce, -0.85])
+            ankle_l_loc = np.array([-3.0, 1.5, -5.0]) * a + np.array([-3.0, 1.5, -3.2]) * (1 - a)
+            ankle_r_loc = np.array([+3.2, 1.5, +2.6])
+            palm_t = np.array([2.2, 21.8 - 7.0 * a - 0.2 * shock, -4.2 - 3.2 * a])
+            aim_d = np.array([-0.36 + 0.08 * a, 0.60 - 0.97 * a + 0.015 * shock, -0.69 - 0.20 * a])
+        elif t <= 1.25 + 1e-6:
+            # Ticks 22..25: Controlled force dissipation (NO jitter, `0.000` grip!)
+            a = smoothstep01((t - 1.05) / 0.20)
+            ar = a ** 0.55
+            hips_dp_loc = np.array([0.0, -2.20 + 0.45 * ar, -5.6 + 2.6 * a])
+            chest_rx = -26.0 + 16.0 * ar
+            chest_ry = -3.0 * a
+            hips_ry = yaw_offset - 4.0 * a
+            ankle_l_loc = np.array([-3.0 + 0.5 * a, 1.5, -5.0 + 1.6 * a])
+            ankle_r_loc = np.array([+3.2 - 0.4 * a, 1.5, +2.6 - 0.3 * a])
+            palm_t = np.array([2.2 + 1.6 * a, 14.8 + 0.2 * a, -7.4 + 2.8 * a])
+            aim_d = np.array([-0.28 - 0.14 * a, -0.37 + 0.45 * ar, -0.89])
         else:
-            # Smooth recovery back to guard idle within anatomical 2H reach
-            a = smoothstep01((t - 1.05) / 0.35)
-            ar = a ** 0.35
-            hips_y = -2.50 + 1.25 * ar
-            chest_rx = -22.0 + 20.0 * ar
-            chest_ry = -4.0 * a
-            hips_ry = yaw_offset - 8.0 * a
-            palm_t = np.array([2.4 + 2.0 * a, 13.4 + 0.1 * a, -1.6 + 0.1 * a])
-            aim_d = np.array([-0.42 - 0.04 * a, -0.335 + 0.615 * ar, -0.85 + 0.01 * a])
+            # Ticks 26..28: Smooth recovery back to guard idle
+            a = smoothstep01((t - 1.25) / 0.15)
+            hips_dp_loc = np.array([0.1 * a, -1.75 + 0.50 * a, -3.0 * (1.0 - a)])
+            chest_rx = -10.0 + 8.0 * a
+            chest_ry = -3.0 - 1.5 * a
+            hips_ry = yaw_offset - 4.0 - 3.5 * a
+            ankle_l_loc = np.array([-2.5 + 0.2 * a, 1.5, -3.4 + 0.9 * a])
+            ankle_r_loc = np.array([+2.8 - 0.3 * a, 1.5, +2.3 - 0.1 * a])
+            palm_t = np.array([3.8 + 0.6 * a, 15.0 - 1.5 * a, -4.6 + 3.1 * a])
+            aim_d = np.array([-0.42 - 0.04 * a, 0.08 + 0.20 * a, -0.89 + 0.05 * a])
 
         R_yaw = rot_zyx_matrix(0.0, yaw_offset, 0.0)
         r, p = _solve_grounded_stance_v6(
             hips_rot=[-2.0, hips_ry, 0.0],
-            hips_dp=[0.0, hips_y, 0.0],
-            ankle_l_world=R_yaw @ np.array([-2.6, 1.5, -2.5]),
-            ankle_r_world=R_yaw @ np.array([+2.6, 1.5, +2.2]),
+            hips_dp=(R_yaw @ hips_dp_loc).tolist(),
+            ankle_l_world=R_yaw @ ankle_l_loc,
+            ankle_r_world=R_yaw @ ankle_r_loc,
         )
         r["spine"] = [0.4 * chest_rx, 0.35 * chest_ry, 0.0]
         r["chest"] = [chest_rx, chest_ry, 0.0]
@@ -792,13 +851,12 @@ def build_spear_combo_5_overhead_slam_v6(
 
         _solve_spear_2h_coupled(r, p, R_yaw @ palm_t, R_yaw @ aim_d, roll_deg=-10.0)
 
-        # Safety floor clamp for spear tip in slam impact: ensure tip Y >= +0.4 BB
+        # Safety floor clamp for spear tip in slam impact: ensure tip Y >= +0.45 BB
         fk_chk = fk_solve(r, p)
         ps_c, Rs_c = fk_chk["socket_weapon_right"]
         tip_c = ps_c + Rs_c @ np.array(SPEAR_V6_TIP_LOCAL)
         if tip_c[1] < 0.45:
-            # Slightly raise pitch of aim_d so tip kisses surface without piercing below Y=0
-            lift_y = (0.55 - tip_c[1]) / 36.8
+            lift_y = (0.60 - tip_c[1]) / 36.8
             aim_adj = R_yaw @ (aim_d + np.array([0.0, lift_y, 0.0]))
             _solve_spear_2h_coupled(r, p, R_yaw @ palm_t, aim_adj, roll_deg=-10.0)
 
