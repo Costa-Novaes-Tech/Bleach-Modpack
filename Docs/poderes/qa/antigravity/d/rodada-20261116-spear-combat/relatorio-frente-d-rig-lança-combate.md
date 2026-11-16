@@ -140,10 +140,16 @@ Seguindo as diretrizes de QA técnico e honestidade empírica, registram-se abai
 
 Todas as evidências abaixo foram capturadas diretamente do **Blockbench Desktop 5.2.2** via MCP ou codificadas a partir do viewport real:
 
+### Modelo 3D Nativo do Blockbench (.bbmodel v5) e Arquivos de Rig
+- [ag_d_v5_spear.bbmodel (f0_rig_modelos)](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f0_rig_modelos/ag_d_v5_spear.bbmodel) (1.963.633 B — 126 cubos, 23 ossos/grupos, 13 animações com 4.142 keyframes).
+- [ag_d_v5_spear.bbmodel (tools/models/lab)](file:///C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-design/tools/models/lab/antigravity/rodada_20261116_spear/ag_d_v5_spear.bbmodel)
+- [ag_d_combatant_v5_spear_texture.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f0_rig_modelos/ag_d_combatant_v5_spear_texture.png)
+
 ### Multi-View em Pose de Ligação (Bind Pose)
 - [v5_spear_multiview.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f0_rig_modelos/v5_spear_multiview.png) (Frontal, Perfil Esquerdo, Perfil Direito, Três-Quartos Front-Right, Traseira).
 
-### Folhas de Contato (Contact Sheets em Alta Resolução)
+### Folhas de Contato (Contact Sheets em Alta Resolução — 13 Animações)
+#### Combate:
 - [sheet_spear_guard_idle.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_guard_idle.png)
 - [sheet_spear_combo_1_thrust.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_combo_1_thrust.png)
 - [sheet_spear_combo_2_spin_downcut.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_combo_2_spin_downcut.png)
@@ -151,6 +157,14 @@ Todas as evidências abaixo foram capturadas diretamente do **Blockbench Desktop
 - [sheet_spear_combo_4_tornado.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_combo_4_tornado.png)
 - [sheet_spear_combo_5_overhead_slam.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_combo_5_overhead_slam.png)
 - [sheet_spear_combo_1_to_5_preview.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_combo_1_to_5_preview.png)
+
+#### Locomoção:
+- [sheet_spear_run_start.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_run_start.png)
+- [sheet_spear_run_loop.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_run_loop.png)
+- [sheet_spear_run_stop.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_run_stop.png)
+- [sheet_spear_jump_start.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_jump_start.png)
+- [sheet_spear_fall_loop.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_fall_loop.png)
+- [sheet_spear_land.png](file:///C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/Docs/poderes/qa/antigravity/d/rodada-20261116-spear-combat/f1_animacoes_lança/sheet_spear_land.png)
 
 ### Vídeos MP4 Contínuos em 20 FPS Reais (Codificação H.264 / CRF 18 / Viewport Blockbench)
 Todos os 13 clipes foram capturados em 20 FPS reais com projeção simultânea de perfil e três-quartos (`left` e `front_right`):

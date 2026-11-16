@@ -15,6 +15,10 @@
     "bytes": 1229,
     "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e"
   },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f0_rig_modelos\\ag_d_v5_spear.bbmodel": {
+    "bytes": 1963633,
+    "sha256": "6e87b646969044639b7601edb682e0177fb198c34b59993f8625176e22fc819d"
+  },
   "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f0_rig_modelos\\v5_spear_multiview.png": {
     "bytes": 64445,
     "sha256": "c19c05060b916e15d2cfd82ad9946a1bdfa01b96bd420a414181fa4c6c890476"
@@ -43,9 +47,33 @@
     "bytes": 182106,
     "sha256": "0fae20cb6a1f425dac1325249d08dba408c1f963ef592eacd5e4810fad9c4b9f"
   },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f1_animacoes_lan\u00e7a\\sheet_spear_fall_loop.png": {
+    "bytes": 158397,
+    "sha256": "c204caf924ef970975792a0b88bcbd8b225634bb82ee61683d785419496a0362"
+  },
   "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f1_animacoes_lan\u00e7a\\sheet_spear_guard_idle.png": {
     "bytes": 164451,
     "sha256": "08e67057124b9830919eb9d05b9a4c7583dfc4cf91ed70abed83be2672184180"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f1_animacoes_lan\u00e7a\\sheet_spear_jump_start.png": {
+    "bytes": 177374,
+    "sha256": "3936fb1f5ef896e9f21a81e6918f1b833e5636071bc8641ad0afa1ec08b06983"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f1_animacoes_lan\u00e7a\\sheet_spear_land.png": {
+    "bytes": 172003,
+    "sha256": "900d6b250c545c635059ee4c291dfa92e2b662d3bde6b09307552c6feec9b348"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f1_animacoes_lan\u00e7a\\sheet_spear_run_loop.png": {
+    "bytes": 188158,
+    "sha256": "708a510073ab1db66cb6a5c840504d415d9ff1f3cac104045f2bb9a10fd4da21"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f1_animacoes_lan\u00e7a\\sheet_spear_run_start.png": {
+    "bytes": 172820,
+    "sha256": "a9d827d2da284b0597e22374680e8c66a5dbbacf6a3e059cc9ac4a827c3083e7"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f1_animacoes_lan\u00e7a\\sheet_spear_run_stop.png": {
+    "bytes": 167171,
+    "sha256": "d755835d90cc12a4757b99f3aa6bac24fe581aef8dff12a0f0f4ebdaa21b32f4"
   },
   "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\f2_trajetoria_e_metricas\\v5_spear_tip_trajectory_chart.png": {
     "bytes": 50070,
@@ -104,8 +132,8 @@
     "sha256": "3cc40d951abe12a3c589c8f6416cecd0e2fbb0869250f2050eca9841c432d0a7"
   },
   "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\relatorio-frente-d-rig-lan\u00e7a-combate.md": {
-    "bytes": 19899,
-    "sha256": "6884bbabc184348313f375c759f0ab9f9b30f3a0ed7a3b11aaec9460462aaade"
+    "bytes": 21633,
+    "sha256": "6f4ea720126b94ec50383a823f4f73fe1cc059faecc3457b69bbb7127350f4f5"
   },
   "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-combat\\telemetria\\v5_spear_blockbench_live_results.json": {
     "bytes": 5029,
