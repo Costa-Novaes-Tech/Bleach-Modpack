@@ -88,6 +88,10 @@
       "bytes": 215644,
       "sha256": "6f49bf89ec6b58301144db01b393b16714df014a70a9d86469e774130db34e6c"
     },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_2_regrip_every_tick.png": {
+      "bytes": 276240,
+      "sha256": "ffa26c3296e2cce34bbd5a0802bc2385ea0bddddf13420aaa600ef2e17bc666f"
+    },
     "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_2_spin_downcut.png": {
       "bytes": 288603,
       "sha256": "a830c8d1870ea5feb4e1f9850e190c594117fd4c774c777c9c0d7a9af5f2e6e0"
@@ -131,6 +135,10 @@
     "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_5_overhead_slam.png": {
       "bytes": 302512,
       "sha256": "5382f2a62569bd3b5512d764c07acc84a5dde6610e840cd86ffe828a2312104e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_transitions_seams_v7.png": {
+      "bytes": 389933,
+      "sha256": "ce12e260aceb20bf4b53d6eb89b7784c7741b98f4825d62795bfa9594f565380"
     },
     "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/v7_tip_trajectory_chart.png": {
       "bytes": 38702,
