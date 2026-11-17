@@ -128,21 +128,21 @@ def analyze_v9_specific_metrics(gecko_doc: dict[str, Any]) -> dict[str, Any]:
         "rows": r3,
     }
 
-    # Combo 4 metrics (`32t / 1.60s` grounded vertical low circular sweep)
-    prep_rows = [x for x in r4 if x["t"] <= 0.35 + 1e-6]
-    active_rows = [x for x in r4 if 0.35 - 1e-6 <= x["t"] <= 1.35 + 1e-6]
-    accent_rows = [x for x in r4 if 0.80 - 1e-6 <= x["t"] <= 0.90 + 1e-6]
+    # Combo 4 metrics (`20t / 1.00s` fast grounded vertical low circular sweep)
+    prep_rows = [x for x in r4 if x["t"] <= 0.20 + 1e-6]
+    active_rows = [x for x in r4 if 0.20 - 1e-6 <= x["t"] <= 0.70 + 1e-6]
+    accent_rows = [x for x in r4 if 0.80 - 1e-6 <= x["t"] <= 1.00 + 1e-6]
     prep_yaws = [x["hips_ry"] for x in prep_rows]
     act_yaws = [x["hips_ry"] for x in active_rows]
     act_tip_ys = [x["tip"][1] for x in active_rows]
     tip_az_deg = [round(math.degrees(math.atan2(x["tip"][0], -x["tip"][2])), 2) for x in active_rows]
     c4_metrics = {
         "ticks": len(r4) - 1,
-        "duration_s": 1.60,
-        "prep_window_s": [0.0, 0.35],
+        "duration_s": 1.00,
+        "prep_window_s": [0.0, 0.20],
         "prep_hips_yaw_min_max_deg": [min(prep_yaws), max(prep_yaws)],
         "prep_yaw_delta_deg": round(max(prep_yaws) - min(prep_yaws), 3),
-        "active_window_s": [0.35, 1.35],
+        "active_window_s": [0.20, 0.70],
         "active_hips_yaw_start_deg": act_yaws[0],
         "active_hips_yaw_end_deg": act_yaws[-1],
         "active_spin_total_deg": round(act_yaws[-1] - act_yaws[0], 3),
@@ -152,12 +152,12 @@ def analyze_v9_specific_metrics(gecko_doc: dict[str, Any]) -> dict[str, Any]:
         "active_tip_y_min_max_bb": [round(min(act_tip_ys), 2), round(max(act_tip_ys), 2)],
         "active_tip_y_band_bb": round(max(act_tip_ys) - min(act_tip_ys), 2),
         "active_tip_azimuth_samples_deg": tip_az_deg,
-        "accent_window_s": [0.80, 0.90],
+        "accent_window_s": [0.80, 1.00],
         "accent_sole_y_l": [x["yl"] for x in accent_rows],
         "accent_sole_y_r": [x["yr"] for x in accent_rows],
         "final_yaw_deg": r4[-1]["hips_ry"],
         "return_to_initial_mod360_err_deg": round(abs(((r4[-1]["hips_ry"] - r4[0]["hips_ry"] + 180.0) % 360.0) - 180.0), 3),
-        "recovery_window_s": [1.35, 1.60],
+        "recovery_window_s": [0.70, 1.00],
         "max_grip_bb": round(max(x["grip_bb"] for x in r4), 4),
         "rows": r4,
     }
@@ -187,7 +187,7 @@ def analyze_v9_specific_metrics(gecko_doc: dict[str, Any]) -> dict[str, Any]:
         "c1_end_to_c2_start": pose_diff_mod360("spear_combo_1_thrust", 0.80, "spear_combo_2_spin_downcut", 0.0),
         "c2_end_to_c3_start": pose_diff_mod360("spear_combo_2_spin_downcut", 1.20, "spear_combo_3_rising_cut", 0.0),
         "c3_end_to_c4_start": pose_diff_mod360("spear_combo_3_rising_cut", 0.90, "spear_combo_4_tornado", 0.0),
-        "c4_end_to_c5_start": pose_diff_mod360("spear_combo_4_tornado", 1.60, "spear_combo_5_overhead_slam", 0.0),
+        "c4_end_to_c5_start": pose_diff_mod360("spear_combo_4_tornado", 1.00, "spear_combo_5_overhead_slam", 0.0),
     }
 
     return {
@@ -314,7 +314,7 @@ def make_transition_seam_sheet_v9(
     view = "front_right"
     times_23 = [1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.35, 1.40]  # C2 end=1.20 == C3 start
     times_34 = [1.95, 2.00, 2.05, 2.10, 2.15, 2.20, 2.25, 2.30]  # C3 end=2.10 == C4 start
-    times_45 = [4.35, 4.40, 4.45, 4.50, 4.55, 4.60, 4.65, 4.70]  # C4 end=4.50 (0.8+1.2+0.9+1.6) == C5 start
+    times_45 = [3.75, 3.80, 3.85, 3.90, 3.95, 4.00, 4.05, 4.10]  # C4 end=3.90 (0.8+1.2+0.9+1.0) == C5 start
 
     sample_im = next(iter(frames_24.values()))
     cw, ch_b = sample_im.width, sample_im.height
@@ -325,13 +325,13 @@ def make_transition_seam_sheet_v9(
     dr = ImageDraw.Draw(sheet)
     dr.text(
         (16, 14),
-        "Frente D v9 | Emendas Consecutivas Tick-a-Tick: C2->C3 (t=1.20s) | C3->C4 (t=2.10s) | C4->C5 (t=4.50s)",
+        "Frente D v9 | Emendas Consecutivas Tick-a-Tick: C2->C3 (t=1.20s) | C3->C4 (t=2.10s) | C4->C5 (t=3.90s)",
         fill=(120, 220, 255),
     )
     rows_spec = [
         ("C2->C3", times_23, 1.20, frames_24),
         ("C3->C4", times_34, 2.10, frames_24),
-        ("C4->C5", times_45, 4.50, frames_15),
+        ("C4->C5", times_45, 3.90, frames_15),
     ]
     for r_i, (lbl, tlist, seam_t, fmap) in enumerate(rows_spec):
         for c_i, t in enumerate(tlist):
@@ -572,10 +572,10 @@ def run_all_v9_qa() -> dict[str, Any]:
             extra_note=f"tipY {spec['combo_3']['start_low_tip_bb'][1]} -> {spec['combo_3']['end_high_tip_bb'][1]} BB | OBB severe hits=0 (clr -0.047) | Seam C3->C4={spec['seams']['c3_end_to_c4_start']['rot_deg']} deg",
         ),
         render_biomechanical_board_v9(
-            "Combo 4 (Varredura Circular Baixa & Plantada ~360 deg + Eixo Vertical)",
+            "Combo 4 (Varredura Circular Rapida & Plantada ~360 deg in 0.50s + Eixo Vertical)",
             spec["combo_4"]["rows"],
-            [(0, 7, "Descida & Coil", (130, 190, 255)), (8, 15, "Varredura Esq->Dir", (255, 145, 110)), (16, 18, "Acento Plantado", (255, 95, 95)), (19, 27, "Fechamento 360", (245, 180, 95)), (28, 32, "Retorno C5 (0=360)", (115, 235, 150))],
-            contact_ticks=[12, 16, 17, 18, 23], recovery_ticks=[28, 29, 30, 31, 32],
+            [(0, 4, "Descida & Coil", (130, 190, 255)), (5, 14, "Giro Rapido ~360", (255, 110, 95)), (15, 20, "Freio Plantado->C5", (115, 235, 150))],
+            contact_ticks=[6, 8, 10, 12, 14], recovery_ticks=[16, 17, 18, 19, 20],
             out_png=F1_V9_DIR / "board_combo_4_biomechanics_v9.png",
             extra_note=f"chest_rx={spec['combo_4']['chest_rx_min_max_deg']} deg | Banda Y ponta={spec['combo_4']['active_tip_y_min_max_bb']} BB | Retorno err={spec['combo_4']['return_to_initial_mod360_err_deg']} deg",
         ),
@@ -585,7 +585,7 @@ def run_all_v9_qa() -> dict[str, Any]:
     st = call_bb("get_status")
     assert st.get("ok"), f"Blockbench MCP unreachable: {st}"
 
-    call_bb("load_project", {"path": str(bb_path)}, timeout=120)
+    call_bb("load_project", {"path": str(bb_path)}, timeout=240)
     chk_model = call_bb("check_model", {}, timeout=60).get("result", {})
     chk_rig = call_bb("check_rig", {}, timeout=60).get("result", {})
     aud_comp = call_bb("audit_complexity", {"target": "character"}, timeout=60).get("result", {})
@@ -599,7 +599,7 @@ def run_all_v9_qa() -> dict[str, Any]:
 
     roundtrip_bb = DESIGN_LAB_V9_DIR / "ag_d_v9_spear.roundtrip.bbmodel"
     call_bb("export_project", {"path": str(roundtrip_bb)}, timeout=90)
-    rt_load = call_bb("load_project", {"path": str(roundtrip_bb)}, timeout=120)
+    rt_load = call_bb("load_project", {"path": str(roundtrip_bb)}, timeout=240)
     rt_chk_model = call_bb("check_model", {}, timeout=60).get("result", {})
     rt_chk_rig = call_bb("check_rig", {}, timeout=60).get("result", {})
     rt_anims = call_bb("list_animations", {}, timeout=60).get("result", [])
@@ -609,7 +609,7 @@ def run_all_v9_qa() -> dict[str, Any]:
     stage_bb["model_identifier"] = "ag_d_v9_spear_qa_stage"
     stage_path = DESIGN_LAB_V9_DIR / "ag_d_v9_spear_qa_stage.bbmodel"
     stage_path.write_text(json.dumps(stage_bb, indent=2), encoding="utf-8")
-    call_bb("load_project", {"path": str(stage_path)}, timeout=120)
+    call_bb("load_project", {"path": str(stage_path)}, timeout=240)
 
     sheets: list[str] = [str(p.relative_to(REPO_ROOT)) for p in boards]
     videos: list[dict[str, Any]] = []
@@ -629,24 +629,24 @@ def run_all_v9_qa() -> dict[str, Any]:
         sheets.append(str(p.relative_to(REPO_ROOT)))
     videos.append(encode_mp4_from_captured_v9("spear_combo_3_rising_cut", times_c3, ["left", "front_right", "front"], f_c3, F3_V9_DIR / "spear_combo_3_rising_cut.mp4"))
 
-    times_c4 = [round(i * 0.05, 4) for i in range(33)]
+    times_c4 = [round(i * 0.05, 4) for i in range(21)]
     f_c4 = _capture_bb_frames_clean("animation.combatant.spear_combo_4_tornado", times_c4, ["front_right", "top", "left", "front"], width=480, height=380)
     for vw in ("front_right", "top", "left", "front"):
-        p = make_grid_sheet_from_frames_v9(f"Combo 4 (Varredura Plantada) — {vw}", "spear_combo_4", times_c4, vw, f_c4, F1_V9_DIR / f"sheet_spear_combo_4_all_{vw}.png", cols=6)
+        p = make_grid_sheet_from_frames_v9(f"Combo 4 (Varredura Rapida) — {vw}", "spear_combo_4", times_c4, vw, f_c4, F1_V9_DIR / f"sheet_spear_combo_4_all_{vw}.png", cols=6)
         sheets.append(str(p.relative_to(REPO_ROOT)))
     videos.append(encode_mp4_from_captured_v9("spear_combo_4_tornado", times_c4, ["front", "top", "front_right"], f_c4, F3_V9_DIR / "spear_combo_4_tornado.mp4"))
     videos.append(encode_mp4_from_captured_v9("spear_combo_4_tornado_top_left", times_c4, ["top", "left"], f_c4, F3_V9_DIR / "spear_combo_4_tornado_top_left.mp4"))
 
     # Continuous `2 -> 3 -> 4` transition video + sheet
-    times_24 = [round(i * 0.05, 4) for i in range(75)]
+    times_24 = [round(i * 0.05, 4) for i in range(63)]
     f_24 = _capture_bb_frames_clean("animation.combatant.spear_combo_2_to_4_preview", times_24, ["front_right", "left", "top"], width=480, height=380)
-    p_24_sh = make_grid_sheet_from_frames_v9("Transicoes Continuas 2->3->4 (Todos os 75 ticks)", "combo_2_to_4", times_24, "front_right", f_24, F1_V9_DIR / "sheet_spear_combo_2_to_4_all.png", cols=8)
+    p_24_sh = make_grid_sheet_from_frames_v9("Transicoes Continuas 2->3->4 (Todos os 63 ticks)", "combo_2_to_4", times_24, "front_right", f_24, F1_V9_DIR / "sheet_spear_combo_2_to_4_all.png", cols=8)
     videos.append(encode_mp4_from_captured_v9("spear_combo_2_to_4_transitions", times_24, ["front_right", "left", "top"], f_24, F3_V9_DIR / "spear_combo_2_to_4_transitions.mp4"))
 
-    # Full `1 -> 5 -> guard` uninterrupted chain (`6.40s`, 129 frames)
-    times_15 = [round(i * 0.05, 4) for i in range(129)]
+    # Full `1 -> 5 -> guard` uninterrupted chain (`5.80s`, 117 frames)
+    times_15 = [round(i * 0.05, 4) for i in range(117)]
     f_15 = _capture_bb_frames_clean("animation.combatant.spear_combo_1_to_5_preview", times_15, ["front_right", "left"], width=520, height=400)
-    samp_15 = [round((i / 15.0) * 6.40, 4) for i in range(16)]
+    samp_15 = [round((i / 15.0) * 5.80, 4) for i in range(16)]
     p_15_sh = make_grid_sheet_from_frames_v9("Cadeia Ininterrupta 1->5->Guarda", "combo_1_to_5", samp_15, "front_right", f_15, F1_V9_DIR / "sheet_spear_combo_1_to_5_preview.png", cols=4)
     p_seam_sh = make_transition_seam_sheet_v9(f_24, f_15, F1_V9_DIR / "sheet_spear_transitions_2_3_4_v9.png")
     sheets.extend([str(p_24_sh.relative_to(REPO_ROOT)), str(p_15_sh.relative_to(REPO_ROOT)), str(p_seam_sh.relative_to(REPO_ROOT))])

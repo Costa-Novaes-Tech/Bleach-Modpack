@@ -264,7 +264,7 @@
     },
     {
       "name": "animation.combatant.spear_combo_4_tornado",
-      "length": 1.6,
+      "length": 1,
       "loop": "once"
     },
     {
@@ -274,12 +274,12 @@
     },
     {
       "name": "animation.combatant.spear_combo_2_to_4_preview",
-      "length": 3.7,
+      "length": 3.1,
       "loop": "once"
     },
     {
       "name": "animation.combatant.spear_combo_1_to_5_preview",
-      "length": 6.4,
+      "length": 5.8,
       "loop": "once"
     },
     {
@@ -385,11 +385,11 @@
     {
       "file": "spear_combo_4_tornado.mp4",
       "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f3_videos_20fps\\spear_combo_4_tornado.mp4",
-      "bytes": 252216,
-      "sha256": "1bfa5833dfba6783d3612749bfbebeb31b1a943b164a067a3701d52c94d2a0ff",
-      "frames": 33,
+      "bytes": 177145,
+      "sha256": "bec8214c154db54fe12d71b82759ba93851174584d55abc74f18245a8cfa4355",
+      "frames": 21,
       "fps": 20,
-      "duration_s": 1.65,
+      "duration_s": 1.05,
       "views": [
         "front",
         "top",
@@ -399,11 +399,11 @@
     {
       "file": "spear_combo_4_tornado_top_left.mp4",
       "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f3_videos_20fps\\spear_combo_4_tornado_top_left.mp4",
-      "bytes": 163487,
-      "sha256": "625986f1ab8c926eed22eafdff58874b55c5be6c22153178b14c5616a0a8c038",
-      "frames": 33,
+      "bytes": 110864,
+      "sha256": "32db5c6ac9d341db2f831bd0e93225abe0f276b1ff2e288cae95ebbab56e3e47",
+      "frames": 21,
       "fps": 20,
-      "duration_s": 1.65,
+      "duration_s": 1.05,
       "views": [
         "top",
         "left"
@@ -412,11 +412,11 @@
     {
       "file": "spear_combo_2_to_4_transitions.mp4",
       "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f3_videos_20fps\\spear_combo_2_to_4_transitions.mp4",
-      "bytes": 495551,
-      "sha256": "083baf16706b104b08f897b011bf61f73e1a48de6cb0965cec3e39f2d1204cb9",
-      "frames": 75,
+      "bytes": 414325,
+      "sha256": "188de26fef8b7c28ee1b6a15846aa8711a4764a0678d882b33a11297de3adb1d",
+      "frames": 63,
       "fps": 20,
-      "duration_s": 3.75,
+      "duration_s": 3.15,
       "views": [
         "front_right",
         "left",
@@ -426,11 +426,11 @@
     {
       "file": "spear_combo_1_to_5_preview.mp4",
       "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f3_videos_20fps\\spear_combo_1_to_5_preview.mp4",
-      "bytes": 563120,
-      "sha256": "98c2d4188523af6c2515917e966dc3b348b86b0c30d9543da84d5c8d50679abf",
-      "frames": 129,
+      "bytes": 501654,
+      "sha256": "7e7025bae0dfc05b6f88b238d41d989993bf5434c9e18ab48133ba59162c66a2",
+      "frames": 117,
       "fps": 20,
-      "duration_s": 6.45,
+      "duration_s": 5.85,
       "views": [
         "front_right",
         "left"
@@ -439,11 +439,11 @@
     {
       "file": "spear_combo_1_to_5_preview_slowmo_033x.mp4",
       "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f3_videos_20fps\\spear_combo_1_to_5_preview_slowmo_033x.mp4",
-      "bytes": 879528,
-      "sha256": "d3b2d8a654ba38b055efe1d5a96add8b00920ee95315dab3e36b567e99919743",
-      "frames": 387,
+      "bytes": 803359,
+      "sha256": "eabaf7bcc713ef2f6da008f8aa1ad1bb9535ee56bf256e27c90911373e62ff2d",
+      "frames": 351,
       "fps": 20,
-      "duration_s": 19.35,
+      "duration_s": 17.55,
       "views": [
         "front_right",
         "left"

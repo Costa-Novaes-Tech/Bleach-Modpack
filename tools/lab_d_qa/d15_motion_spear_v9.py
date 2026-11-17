@@ -372,27 +372,28 @@ def build_spear_combo_3_rising_cut_v9(
 
 
 # ==============================================================================
-# ATTACK 4 v9: PLANTED VERTICAL LOW CIRCULAR SWEEP (~360°) WITH PIVOT + ARC STEPS + ACCENT (32t / 1.60s)
+# ATTACK 4 v9: FAST EXPLOSIVE PLANTED VERTICAL CIRCULAR SWEEP (~360° in 0.45s, 20t / 1.00s)
 # ==============================================================================
 def build_spear_combo_4_tornado_v9(
-    duration: float = 1.60,
-    n_frames: int = 33,
+    duration: float = 1.00,
+    n_frames: int = 21,
 ) -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
     """
-    Replaces spinning tornado feel with a low, planted, vertically upright circular sweep:
-    - Body axis stays vertical (`hips_pitch = -1.0°`, `chest_rx in [-2.5°, +2.5°]`, zero roll tilt).
-    - Preparation (`0.00..0.35s`) lowers 2H spear clearly to abdomen/waist height (`~14-15 BB`) & coils `-22°`.
-    - Active Sweep (`0.35..1.35s`) rotates smoothly `-22° -> +338°` (`360°` wide horizontal sweep!) with hips leading trunk by ~10-14°,
-      planted pivot + short low arc steps (`lift <= 0.90 BB`), clear double-planted visual impact accent (`0.75..0.90s`), zero skating.
-    - Recovery (`1.35..1.60s`) decelerates onto solid double-support (`hips = +360° == 0°`), rising smoothly to C5 start pose!
+    Fast, explosive, vertically upright circular sweep (`~360°` core spin in `0.45s`):
+    - Body axis stays vertical (`hips_pitch in [-2.0°, -1.0°]`, `chest_rx in [-4.0°, +2.5°]`, zero roll tilt).
+    - Prep (`0.00..0.20s`): quick drop to waist/abdomen height (`~14.5-15.5 BB`) & `-24°` windup coil.
+    - Active Fast Spin (`0.20..0.70s`): explosive `0.50s` `~360°` sweep (`-24° -> +324°` hips, `-48° -> +318°` chest)
+      with rapid alternating 2-tick lifted pivot steps (`|theta - hips_ry| <= 42°`, `0` skating, `0` leg crossing).
+    - Grounded Brake & Rise (`0.70..1.00s`): rapid deceleration onto double-support (`0.80..1.00s`) at `360° == 0°`,
+      rising cleanly into C5 start pose (`0.000°` seam).
     """
     c3_end = build_spear_combo_3_rising_cut_v9(0.90, 19)[-1]
     frames = []
 
     L_START_C4 = np.array([-3.6, 1.5, -3.2])
     R_FROM_C3 = np.array([+3.9, 1.5, +2.6])
-    L_RING = np.array([-3.6, 1.5, -2.0])
-    R_RING = np.array([+3.6, 1.5, +1.8])
+    L_RING = np.array([-3.7, 1.5, -2.0])
+    R_RING = np.array([+3.7, 1.5, +1.8])
     L_END = np.array([-3.6, 1.5, -3.2])
     R_END = np.array([+3.8, 1.5, +2.6])
 
@@ -402,127 +403,114 @@ def build_spear_combo_4_tornado_v9(
     for i in range(n_frames):
         t = round(i * (duration / (n_frames - 1)), 4)
 
-        if t <= 0.35 + 1e-6:
+        if t <= 0.20 + 1e-6:
             # ------------------------------------------------------------------
-            # PHASE A (ticks 0..7, 0.00..0.35s): PREP — upright coil & lower spear to abdomen level (~14.5 BB)
+            # PHASE A (ticks 0..4, 0.00..0.20s): FAST PREP — coil `-24°` & drop spear to waist level
             # ------------------------------------------------------------------
-            a = smoothstep01(t / 0.35)
-            hips_ry = -22.0 * smoothstep01(max(0.0, (t - 0.12) / 0.23))
-            chest_ry = -17.0 - 7.0 * a
-            chest_rx = 2.5 - 3.5 * a  # stays upright (`2.5 -> -1.0 deg`)!
+            a = smoothstep01(t / 0.20)
+            hips_ry = -24.0 * smoothstep01(max(0.0, (t - 0.05) / 0.15))
+            chest_ry = -17.0 - 9.0 * a
+            chest_rx = 2.5 - 3.5 * a  # upright (`2.5 -> -1.0°`)
             chest_rz = 0.0
-            hips_dp = np.array([0.0, -1.15 - 0.55 * a, -1.00 * (1.0 - a)])
+            hips_dp = np.array([0.0, -1.15 - 0.60 * a, -1.00 * (1.0 - a)])
             palm_ch = np.array([5.68 + 0.52 * a, 1.18 - 2.53 * a, -3.45 + 0.10 * a])
             aim_yaw = np.array([-0.46 - 0.18 * a, 0.48 - 0.46 * a, -0.76])
 
-            if t <= 0.18 + 1e-6:
-                u_s = t / 0.18
+            if t <= 0.10 + 1e-6:
+                u_s = t / 0.10
                 sr = smoothstep01(u_s)
-                ankle_r = R_FROM_C3 * (1.0 - sr) + _ring_pt(R_RING, -22.0) * sr
-                ankle_r[1] = 1.5 + 1.05 * math.sin(u_s * math.pi)
+                ankle_r = R_FROM_C3 * (1.0 - sr) + _ring_pt(R_RING, -24.0) * sr
+                ankle_r[1] = 1.5 + 1.10 * math.sin(u_s * math.pi)
                 ankle_l = L_START_C4.copy()
-                fyaw_r = -13.0 * (1.0 - sr) + (-22.0) * sr
+                fyaw_r = -13.0 * (1.0 - sr) + (-24.0) * sr
                 fyaw_l = 0.0
             else:
-                u_s = (t - 0.18) / 0.17
+                u_s = (t - 0.10) / 0.10
                 sl = smoothstep01(u_s)
-                ankle_r = _ring_pt(R_RING, -22.0)
-                ankle_l = L_START_C4 * (1.0 - sl) + _ring_pt(L_RING, -22.0) * sl
-                ankle_l[1] = 1.5 + 1.05 * math.sin(u_s * math.pi)
-                fyaw_r = -22.0
-                fyaw_l = -22.0 * sl
+                ankle_r = _ring_pt(R_RING, -24.0)
+                ankle_l = L_START_C4 * (1.0 - sl) + _ring_pt(L_RING, -24.0) * sl
+                ankle_l[1] = 1.5 + 1.10 * math.sin(u_s * math.pi)
+                fyaw_r = -24.0
+                fyaw_l = -24.0 * sl
 
-        elif t <= 1.35 + 1e-6:
+        elif t <= 0.70 + 1e-6:
             # ------------------------------------------------------------------
-            # PHASE B (ticks 7..27, 0.35..1.35s): GROUNDED LOW CIRCULAR SWEEP (~360°)
-            # Wide stance + rapid pivot steps keep |theta - hips_ry| <= 36° ALWAYS (0 leg crossing!)
+            # PHASE B (ticks 4..14, 0.20..0.70s): EXPLOSIVE FAST 360° LOW CIRCULAR WHIRL (`~780°/s` peak!)
+            # 2-tick (`0.10s`) alternating lifted circular pivot steps (`|theta - hips_ry| <= 42°`)
             # ------------------------------------------------------------------
-            u = (t - 0.35) / 1.00
-            accent = math.sin(min(1.0, max(0.0, (u - 0.40) / 0.20)) * math.pi) if 0.40 <= u <= 0.60 else 0.0
-            if t <= 0.50 + 1e-6:
-                u_s = (t - 0.35) / 0.15
+            u = (t - 0.20) / 0.50
+            if t <= 0.30 + 1e-6:
+                u_s = (t - 0.20) / 0.10
                 s = smoothstep01(u_s)
-                theta_l, theta_r = -22.0, -22.0 + 72.0 * s
+                theta_l, theta_r = -24.0, -24.0 + 80.0 * s
                 ankle_l, ankle_r = _ring_pt(L_RING, theta_l), _ring_pt(R_RING, theta_r)
                 ankle_r[1] = 1.5 + 1.15 * math.sin(u_s * math.pi)
-                hips_ry = -22.0 + 36.0 * s
-            elif t <= 0.65 + 1e-6:
-                u_s = (t - 0.50) / 0.15
+                hips_ry = -24.0 + 42.0 * s
+            elif t <= 0.40 + 1e-6:
+                u_s = (t - 0.30) / 0.10
                 s = smoothstep01(u_s)
-                theta_r, theta_l = 50.0, -22.0 + 90.0 * s
+                theta_r, theta_l = 56.0, -24.0 + 160.0 * s
                 ankle_r, ankle_l = _ring_pt(R_RING, theta_r), _ring_pt(L_RING, theta_l)
                 ankle_l[1] = 1.5 + 1.15 * math.sin(u_s * math.pi)
-                hips_ry = 14.0 + 45.0 * s
-            elif t <= 0.80 + 1e-6:
-                u_s = (t - 0.65) / 0.15
+                hips_ry = 18.0 + 78.0 * s
+            elif t <= 0.50 + 1e-6:
+                u_s = (t - 0.40) / 0.10
                 s = smoothstep01(u_s)
-                theta_l, theta_r = 68.0, 50.0 + 78.0 * s
+                theta_l, theta_r = 136.0, 56.0 + 160.0 * s
                 ankle_l, ankle_r = _ring_pt(L_RING, theta_l), _ring_pt(R_RING, theta_r)
                 ankle_r[1] = 1.5 + 1.15 * math.sin(u_s * math.pi)
-                hips_ry = 59.0 + 39.0 * s
-            elif t <= 0.90 + 1e-6:
-                # Double-support planted ACCENT (`t=0.80..0.90s`): both feet stationary on circular arc!
-                sa = smoothstep01((t - 0.80) / 0.10)
-                theta_l, theta_r = 68.0, 128.0
-                ankle_l, ankle_r = _ring_pt(L_RING, theta_l), _ring_pt(R_RING, theta_r)
-                hips_ry = 98.0 + 14.0 * sa
-            elif t <= 1.05 + 1e-6:
-                u_s = (t - 0.90) / 0.15
+                hips_ry = 96.0 + 80.0 * s
+            elif t <= 0.60 + 1e-6:
+                u_s = (t - 0.50) / 0.10
                 s = smoothstep01(u_s)
-                theta_r, theta_l = 128.0, 68.0 + 102.0 * s
+                theta_r, theta_l = 216.0, 136.0 + 160.0 * s
                 ankle_r, ankle_l = _ring_pt(R_RING, theta_r), _ring_pt(L_RING, theta_l)
                 ankle_l[1] = 1.5 + 1.15 * math.sin(u_s * math.pi)
-                hips_ry = 112.0 + 42.0 * s
-            elif t <= 1.20 + 1e-6:
-                u_s = (t - 1.05) / 0.15
-                s = smoothstep01(u_s)
-                theta_l, theta_r = 170.0, 128.0 + 107.0 * s
-                ankle_l, ankle_r = _ring_pt(L_RING, theta_l), _ring_pt(R_RING, theta_r)
-                ankle_r[1] = 1.5 + 1.15 * math.sin(u_s * math.pi)
-                hips_ry = 154.0 + 52.0 * s
+                hips_ry = 176.0 + 80.0 * s
             else:
-                u_s = (t - 1.20) / 0.15
+                u_s = (t - 0.60) / 0.10
                 s = smoothstep01(u_s)
-                theta_r, theta_l = 235.0, 170.0 + 120.0 * s
-                ankle_r, ankle_l = _ring_pt(R_RING, theta_r), _ring_pt(L_RING, theta_l)
-                ankle_l[1] = 1.5 + 1.15 * math.sin(u_s * math.pi)
-                hips_ry = 206.0 + 62.0 * s
+                theta_l = 296.0
+                theta_r_end = 216.0
+                ankle_l = _ring_pt(L_RING, theta_l)
+                ankle_r = _ring_pt(R_RING, theta_r_end) * (1.0 - s) + R_END * s
+                ankle_r[1] = 1.5 + 1.15 * math.sin(u_s * math.pi)
+                theta_r = theta_r_end + (360.0 - theta_r_end) * s
+                hips_ry = 256.0 + 68.0 * s
 
-            chest_ry = -24.0 + 18.0 * smoothstep01(u) - 4.0 * accent
-            chest_rx = -1.0 - 1.5 * accent
+            chest_ry = -26.0 + 20.0 * smoothstep01(u)
+            chest_rx = -1.0 - 1.5 * math.sin(u * math.pi)
             chest_rz = -2.0 * math.sin(u * math.pi)
-            hips_dp = np.array([0.0, -1.70 - 0.16 * accent, 0.0])
-            palm_ch = np.array([6.20, -1.35 - 0.15 * accent, -3.35])
-            aim_yaw = np.array([-0.64, 0.02 - 0.02 * accent, -0.77])
+            hips_dp = np.array([0.0, -1.75 - 0.12 * math.sin(u * math.pi), 0.0])
+            palm_ch = np.array([6.20, -1.35, -3.35])
+            aim_yaw = np.array([-0.64, 0.02, -0.77])
             fyaw_l, fyaw_r = theta_l, theta_r
 
         else:
             # ------------------------------------------------------------------
-            # PHASE C (ticks 27..32, 1.35..1.60s): DECELERATE & RISE CLEANLY TO C5 READY (`hips=360.0° == 0.0°`)
+            # PHASE C (ticks 14..20, 0.70..1.00s): DOUBLE-PLANTED BRAKE & RISE TO C5 READY (`hips=360° == 0°`)
             # ------------------------------------------------------------------
-            a = smoothstep01((t - 1.35) / 0.25)
-            hips_ry = 268.0 + 92.0 * a
+            a = smoothstep01((t - 0.70) / 0.30)
+            hips_ry = 324.0 + 24.0 * smoothstep01(min(1.0, (t - 0.70) / 0.10)) + 12.0 * smoothstep01(max(0.0, (t - 0.80) / 0.20))
             chest_ry = -6.0 - 10.0 * a
             chest_rx = -1.0 - 3.0 * a
             chest_rz = 0.0
-            hips_dp = np.array([0.0, -1.70, 0.0])
+            hips_dp = np.array([0.0, -1.75 + 0.05 * a, 0.0])
             palm_ch = np.array([6.20, -1.35 + 0.05 * a, -3.35 + 0.15 * a])
             aim_yaw = np.array([-0.64 + 0.12 * a, 0.02 + 0.12 * a, -0.77 - 0.07 * a])
 
-            if t <= 1.50 + 1e-6:
-                u_s = (t - 1.35) / 0.15
-                sr = smoothstep01(u_s)
-                ankle_l = _ring_pt(L_RING, 290.0)
-                ankle_r = _ring_pt(R_RING, 235.0) * (1.0 - sr) + R_END * sr
-                ankle_r[1] = 1.5 + 1.15 * math.sin(u_s * math.pi)
-                fyaw_l, fyaw_r = 290.0, 235.0 + 125.0 * sr
-            else:
-                u_s = (t - 1.50) / 0.10
+            if t <= 0.80 + 1e-6:
+                u_s = (t - 0.70) / 0.10
                 sl = smoothstep01(u_s)
                 ankle_r = R_END.copy()
-                ankle_l = _ring_pt(L_RING, 290.0) * (1.0 - sl) + L_END * sl
-                ankle_l[1] = 1.5 + 1.05 * math.sin(u_s * math.pi)
-                fyaw_r, fyaw_l = 360.0, 290.0 + 70.0 * sl
+                ankle_l = _ring_pt(L_RING, 296.0) * (1.0 - sl) + L_END * sl
+                ankle_l[1] = 1.5 + 1.10 * math.sin(u_s * math.pi)
+                fyaw_r, fyaw_l = 360.0, 296.0 + 64.0 * sl
+            else:
+                # Double-support solidly planted (`0.80..1.00s`) braking & rising cleanly into C5!
+                ankle_l = L_END.copy()
+                ankle_r = R_END.copy()
+                fyaw_l, fyaw_r = 360.0, 360.0
 
         aim_yaw /= float(np.linalg.norm(aim_yaw))
         r, p, p_ch, R_ch, R_yaw = _assemble_torso_and_anchored_legs_v9(
@@ -532,7 +520,7 @@ def build_spear_combo_4_tornado_v9(
             hips_dp=hips_dp,
             ankle_l_world=ankle_l,
             ankle_r_world=ankle_r,
-            hips_pitch=-1.0 if 0.35 < t <= 1.35 + 1e-6 else (-1.0 - 1.0 * smoothstep01(max(0.0, (t - 1.35) / 0.25)) if t > 1.35 else -2.0 + 1.0 * smoothstep01(t / 0.35)),
+            hips_pitch=-1.0 if 0.20 < t <= 0.70 + 1e-6 else (-1.0 - 1.0 * smoothstep01(max(0.0, (t - 0.70) / 0.30)) if t > 0.70 else -2.0 + 1.0 * smoothstep01(t / 0.20)),
             chest_rz=chest_rz,
             foot_yaw_l_world=fyaw_l,
             foot_yaw_r_world=fyaw_r,
@@ -550,10 +538,10 @@ def build_spear_combo_4_tornado_v9(
 def build_spear_combo_2_to_4_preview_v9() -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
     c2 = build_spear_combo_2_spin_downcut_v9(1.20, 25)
     c3 = build_spear_combo_3_rising_cut_v9(0.90, 19)
-    c4 = build_spear_combo_4_tornado_v9(1.60, 33)
+    c4 = build_spear_combo_4_tornado_v9(1.00, 21)
     combined: list[tuple[float, dict[str, list[float]], dict[str, list[float]]]] = []
     t_off = 0.0
-    for seg, seg_len in [(c2, 1.20), (c3, 0.90), (c4, 1.60)]:
+    for seg, seg_len in [(c2, 1.20), (c3, 0.90), (c4, 1.00)]:
         for idx, (lt, r, p) in enumerate(seg):
             if idx == 0 and combined:
                 continue
@@ -566,12 +554,12 @@ def build_spear_combo_1_to_5_preview_v9() -> list[tuple[float, dict[str, list[fl
     c1 = build_spear_combo_1_thrust_v6(0.80, 17, end_to_attack2_gather=True)
     c2 = build_spear_combo_2_spin_downcut_v9(1.20, 25)
     c3 = build_spear_combo_3_rising_cut_v9(0.90, 19)
-    c4 = build_spear_combo_4_tornado_v9(1.60, 33)
+    c4 = build_spear_combo_4_tornado_v9(1.00, 21)
     c5 = build_spear_combo_5_overhead_slam_v7(1.40, 29, yaw_offset=360.0)
 
     combined: list[tuple[float, dict[str, list[float]], dict[str, list[float]]]] = []
     t_off = 0.0
-    for seg, seg_len in [(c1, 0.80), (c2, 1.20), (c3, 0.90), (c4, 1.60), (c5, 1.40)]:
+    for seg, seg_len in [(c1, 0.80), (c2, 1.20), (c3, 0.90), (c4, 1.00), (c5, 1.40)]:
         for idx, (lt, r, p) in enumerate(seg):
             if idx == 0 and combined:
                 continue
@@ -624,7 +612,7 @@ def generate_all_spear_animations_v9() -> tuple[dict[str, Any], dict[str, Any]]:
 
     c2 = build_spear_combo_2_spin_downcut_v9(1.20, 25)
     c3 = build_spear_combo_3_rising_cut_v9(0.90, 19)
-    c4 = build_spear_combo_4_tornado_v9(1.60, 33)
+    c4 = build_spear_combo_4_tornado_v9(1.00, 21)
     c2_4 = build_spear_combo_2_to_4_preview_v9()
     c1_5 = build_spear_combo_1_to_5_preview_v9()
 
@@ -633,10 +621,10 @@ def generate_all_spear_animations_v9() -> tuple[dict[str, Any], dict[str, Any]]:
         ("animation.combatant.spear_combo_1_thrust", *_preserved("animation.combatant.spear_combo_1_thrust")),
         ("animation.combatant.spear_combo_2_spin_downcut", *_built("animation.combatant.spear_combo_2_spin_downcut", 1.20, False, c2)),
         ("animation.combatant.spear_combo_3_rising_cut", *_built("animation.combatant.spear_combo_3_rising_cut", 0.90, False, c3)),
-        ("animation.combatant.spear_combo_4_tornado", *_built("animation.combatant.spear_combo_4_tornado", 1.60, False, c4)),
+        ("animation.combatant.spear_combo_4_tornado", *_built("animation.combatant.spear_combo_4_tornado", 1.00, False, c4)),
         ("animation.combatant.spear_combo_5_overhead_slam", *_preserved("animation.combatant.spear_combo_5_overhead_slam")),
-        ("animation.combatant.spear_combo_2_to_4_preview", *_built("animation.combatant.spear_combo_2_to_4_preview", 3.70, False, c2_4)),
-        ("animation.combatant.spear_combo_1_to_5_preview", *_built("animation.combatant.spear_combo_1_to_5_preview", 6.40, False, c1_5)),
+        ("animation.combatant.spear_combo_2_to_4_preview", *_built("animation.combatant.spear_combo_2_to_4_preview", 3.10, False, c2_4)),
+        ("animation.combatant.spear_combo_1_to_5_preview", *_built("animation.combatant.spear_combo_1_to_5_preview", 5.80, False, c1_5)),
         ("animation.combatant.run_start", *_preserved("animation.combatant.run_start")),
         ("animation.combatant.run_loop", *_preserved("animation.combatant.run_loop")),
         ("animation.combatant.run_stop", *_preserved("animation.combatant.run_stop")),

@@ -14,7 +14,7 @@ Sobre o baseline `v8` preservado em commit local próprio (`e8cb6438`), a itera�
 
 - **Combo 2 (`spear_combo_2_spin_downcut` — `24 ticks / 1.20 s`):** Mantém giro controlado com 1 mão (`dTipY max = 8.25 BB/t`, `tk 5->6 = +8.25 BB`) e troca de pegada legível (`ticks 9–10`), com recuo do centro de massa para a perna traseira (`hips.z = +0.26 BB`), acompanhamento visual da cabeça no alvo, chicote cinético `quadril -> tronco -> braço -> ponta`, acento breve de contato no alvo (`tip.z = -38.80 BB`), absorção nos joelhos e saída baixa equilibrada (`exit_low_tip_bb = [-14.50, 6.45, -34.86]`). `0` penetrações OBB severas (`min_clr = -0.202 BB`), deslize `0.0001 blk/t`, `sole_y = 0.000`, `grip_locked = 0.0003 blk`.
 - **Combo 3 (`spear_combo_3_rising_cut` — `18 ticks / 0.90 s`):** Parte exatamente da saída baixa do Combo 2 (`seam C2->C3 = 0.0000° / 0.0000 BB`), executa compressão curta de joelhos/quadril, aceleração não uniforme em chicote de pernas/quadril para tronco/ponta em diagonal ascendente (`tip.y = 4.24 -> 33.79 BB`, cruzando `z = -38.11 BB` no alvo) até guarda alta pronta para o Combo 4 (`end_high_tip_bb = [1.15, 33.79, -34.23]`). `0` penetrações OBB severas (`min_clr = -0.047 BB` vs `-0.229 BB` no `v8`), deslize `0.0002 blk/t`, `sole_y = 0.000`, `grip_locked = 0.0003 blk`.
-- **Combo 4 (`spear_combo_4_tornado` — `32 ticks / 1.60 s`, varredura circular baixa e plantada):** Substitui o efeito tornado/peão por varredura circular baixa na altura do abdômen (`active_tip_y = [14.50, 16.34] BB`, banda de `1.84 BB`) com eixo corporal vertical (`hips_pitch in [-2.0°, -1.0°]`, `chest_rx in [-4.0°, +2.5°]`, `chest_rz in [-2.0°, 0.0°]`, rolamento nulo), passos curtos sem cruzamento de coxas (`0` penetrações OBB severas, `min_clr = -0.176 BB`), apoio duplo plantado no acento visual (`0.80..0.90 s`, `yr = 0.000`, `yl <= 0.106 BB`), giro contínuo de ~360° da ponta e retorno exato para o Combo 5 (`360.0° == 0.0° mod 360°`, `seam C4->C5 = 0.0000° / 0.0000 BB`). Deslize máximo `0.0060 blk/t`, `grip_locked = 0.0016 blk`.
+- **Combo 4 (`spear_combo_4_tornado` — `20 ticks / 1.00 s`, varredura circular rápida e plantada):** Substitui o efeito tornado/peão por varredura circular baixa de alta velocidade na altura do abdômen (`active_tip_y = [15.02, 16.09] BB`, banda de `1.07 BB`) com giro ativo de ~360° concentrado em `0.50 s` (`t=0.20..0.70 s`, picos de `~39–40°/tick` ≈ `780–800°/s`, ~2× mais rápido que o ciclo anterior de `1.00 s`). Eixo corporal permanece vertical (`hips_pitch in [-2.0°, -1.0°]`, `chest_rx in [-4.0°, +2.5°]`, `chest_rz in [-2.0°, 0.0°]`, rolamento nulo), passos circulares curtos sem cruzamento de coxas (`0` penetrações OBB severas, `min_clr = -0.189 BB`), freio em apoio duplo plantado (`0.80..1.00 s`) e retorno exato para o Combo 5 (`360.0° == 0.0° mod 360°`, `seam C4->C5 = 0.01° / 0.0000 BB`). Deslize máximo `0.0003 blk/t`, `grip_locked = 0.0007 blk`.
 
 ---
 
@@ -52,19 +52,19 @@ Arquivos preservados dos ciclos anteriores (`v3..v8`, inclusive downloads de ref
 | `min_sole_bb` | `0.000` | `-0.000` | Sem afundar piso |
 | `obb_severe_hits` / `min_clr_bb` | `0` / `-0.229` | `0` / `-0.047` | Ganho de folga tronco/elmo |
 | `start_low_tip_bb -> end_high_tip_bb` | `6.74 -> 33.74` | `6.45 -> 33.79` | Subida contínua pela zona do alvo |
-| **Combo 4** (`30 t` -> `32 t / 1.60 s`) | | | |
-| `locked_max_grip_blk` | `0.0003` | `0.0016` | Pico `0.0257 BB` (`t19`, `< 0.002 blk`) |
-| `max_foot_slide_blk` | `0.0088` | `0.0060` | Pivôs/passos sem patinação |
-| `min_sole_bb` | `0.000` | `-0.000` | Apoio duplo `0.80..0.90 s` |
-| `obb_severe_hits` / `min_clr_bb` | `0` / `-0.184` | `0` / `-0.176` | Zero cruzamento de coxas ou toque no torso |
-| `active_tip_y_min_max_bb` (banda) | `[15.55, 16.34]` (`0.79`) | `[14.50, 16.34]` (`1.84`) | Altura abdominal durante varredura |
+| **Combo 4** (`30 t` -> `20 t / 1.00 s`) | | | |
+| `locked_max_grip_blk` | `0.0003` | `0.0007` | Pico `0.0116 BB` (`< 0.001 blk`) |
+| `max_foot_slide_blk` | `0.0088` | `0.0003` | Pivôs/passos rápidos sem patinação |
+| `min_sole_bb` | `0.000` | `-0.001` | Freio duplo plantado `0.80..1.00 s` |
+| `obb_severe_hits` / `min_clr_bb` | `0` / `-0.184` | `0` / `-0.189` | Zero cruzamento de coxas ou toque no torso |
+| `active_tip_y_min_max_bb` (banda) | `[15.55, 16.34]` (`0.79`) | `[15.02, 16.09]` (`1.07`) | Altura abdominal durante giro rápido (`0.50 s`) |
 | Eixo (`hips_pitch` / `chest_rx` / `chest_rz`) | — | `[-2,-1]` / `[-4,2.5]` / `[-2,0]` | Postura vertical estável |
 | Erro retorno `mod 360°` | `0.0°` | `0.0°` | `360.0° == 0.0°` |
 | **Costuras de Transição** | | | |
 | `c2_end -> c3_start` (`t=1.20 s`) | `0.0° / 0.0 BB` | `0.0° / 0.0 BB` | Continuidade exata |
 | `c3_end -> c4_start` (`t=2.10 s`) | `0.0° / 0.0 BB` | `0.0° / 0.0 BB` | Continuidade exata |
-| `c4_end -> c5_start` (`t=4.50 s`) | `0.0° / 0.0 BB` | `0.0° / 0.0 BB` | Continuidade exata |
-| `2 -> 3 -> 4 preview` (`74 t / 3.70 s`) | — | `0` hits OBB (`-0.202 BB`) | `grip=0.0016`, `slide=0.0060` |
+| `c4_end -> c5_start` (`t=3.90 s`) | `0.0° / 0.0 BB` | `0.01° / 0.0 BB` | Continuidade sem salto |
+| `2 -> 3 -> 4 preview` (`62 t / 3.10 s`) | — | `0` hits OBB (`-0.202 BB`) | `grip=0.0007`, `slide=0.0003` |
 
 > **Nota transparente sobre `c1_end -> c2_start`:** No JSON independente de métricas específicas (`v9_specific_metrics.json`), `spear_combo_1_thrust` isolado (`end_to_attack2_gather=False`, preservado bit-a-bit de `v6/v7/v8`) diverge da entrada `t=0` de `Combo 2` em `45.11° / 0.40 BB` porque a cadeia encadeada `spear_combo_1_to_5_preview` usa `end_to_attack2_gather=True` no Combo 1 especificamente para unir `1 -> 2` sem corte seco.
 
@@ -76,13 +76,13 @@ Arquivos preservados dos ciclos anteriores (`v3..v8`, inclusive downloads de ref
    - `check_model`: `126` cubos, `23` grupos, textura `64x128`, `issue_count = 0`.
    - `check_rig`: rig humanóide (`23` bones, eixo frontal `-Z`, direita `+X`), `issue_count = 0`, `ready_to_animate = true`.
    - `audit_complexity`: `verdict = "acceptable"` (`standard mob / NPC`).
-   - Exportação Bedrock (`ag_d_v9_spear.export.geo.json`): `50268` bytes, `23` bones, `126` cubos, SHA-256 `fcbde00a4bfa75438f657e14b42e013d903169e8538147d051b28c8250ba6a65`.
+   - Exportação Bedrock (`ag_d_v9_spear.export.geo.json`): `50268` bytes, `23` bones, `126` cubos.
    - Round-trip `.bbmodel` salvo (`ag_d_v9_spear.roundtrip.bbmodel`) e recarregado: `roundtrip_import_ok = true`, `check_model issues = 0`, `check_rig issues = 0`, `14` clipes presentes.
    - Renderização visual a `20 FPS`: `21` folhas/pranchas PNG (`board_*_v9.png`, `sheet_*_all_*.png` em `front_right`, `front`, `left`, `top`, `sheet_spear_transitions_2_3_4_v9.png`, `sheet_spear_combo_1_to_5_preview.png`, regressões), `12` comparações diretas lado a lado em `comparacao_v8_vs_v9/` e `11` vídeos `.mp4` em `f3_videos_20fps/`.
 2. **Minecraft Forge `1.20.1` (`47.4.10`) + GeckoLib `4.8.4` (`-Dlabd.spearQa.version=v9`):**
-   - `ForgeQaHarness.java` atualizado com `C3_EXTRA` (`+2` para `v9`) e `C4_EXTRA` (`+8` para `v9`, mantendo `v6/v7=0` e `v8=4`).
-   - Execução limpa (`returncode = 0`, `101.61 s`, `had_exception_in_log = false`, `completed_marker_in_log = true`).
-   - Reproduzidos todos os `12` clipes GeckoLib e todas as `17` fases (`guard_idle`, `combo_1..5`, `loco_*`, `interrupt_*`, `f5_third_person_check`); capturados `70` frames / `forge_spear_v9_qa_20fps.mp4` (`3.5 s` a `20 FPS`) + `forge_spear_v9_contact_sheet.png`.
+   - `ForgeQaHarness.java` atualizado com `C3_EXTRA = 2` e `C4_EXTRA = -4` para `v9` (`C3 = 18t`, `C4 = 20t`, mantendo `v6/v7/v8` intactos).
+   - Execução limpa (`returncode = 0`, `70.70 s`, `had_exception_in_log = false`, `completed_marker_in_log = true`).
+   - Reproduzidos todos os `12` clipes GeckoLib e todas as `17` fases (`guard_idle`, `combo_1..5`, `loco_*`, `interrupt_*`, `f5_third_person_check`); capturados `93` frames / `forge_spear_v9_qa_20fps.mp4` (`4.65 s` a `20 FPS`, SHA-256 `c8f3c902068a2f1109654ee039c2d41ed7c54e5c3f9bf16d126807b8a60f2997`) + `forge_spear_v9_contact_sheet.png`.
    - **Limite explícito:** Este harness valida exclusivamente carregamento de `.geo.json`/`.animation.json`/textura, transição de estados de animação no GeckoLib e câmera/renderização isolada no cliente Forge. **Não comprova** hitboxes reais de combate, detecção de dano em produção, sincronismo autoritativo em servidor multiplayer, kit Quincy ou sistemas da Frente F.
 
 ---

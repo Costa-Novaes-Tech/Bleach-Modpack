@@ -41,7 +41,7 @@ public final class ForgeQaHarness {
     private static final boolean AUTO_RUN = Boolean.parseBoolean(System.getProperty("labd.spearQa.auto", "true"));
     private static final String QA_VER = System.getProperty("labd.spearQa.version", "v6");
     private static final int C3_EXTRA = "v9".equals(QA_VER) ? 2 : 0;
-    private static final int C4_EXTRA = "v9".equals(QA_VER) ? 8 : ("v8".equals(QA_VER) ? 4 : 0);
+    private static final int C4_EXTRA = "v9".equals(QA_VER) ? -4 : ("v8".equals(QA_VER) ? 4 : 0);
 
     private static boolean worldLaunched = false;
     private static boolean scenarioInitialized = false;

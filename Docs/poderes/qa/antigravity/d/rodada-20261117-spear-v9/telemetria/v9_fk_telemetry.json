@@ -166,74 +166,49 @@
   },
   {
     "clip": "animation.combatant.spear_combo_4_tornado",
-    "duration_s": 1.6,
-    "ticks": 32,
+    "duration_s": 1.0,
+    "ticks": 20,
     "loop": false,
-    "locked_max_grip_blk": 0.0016,
-    "all_frames_max_grip_blk": 0.0016,
-    "min_sole_bb": -0.0,
-    "max_foot_slide_blk": 0.006,
-    "min_tip_y_bb": 14.5,
+    "locked_max_grip_blk": 0.0007,
+    "all_frames_max_grip_blk": 0.0007,
+    "min_sole_bb": -0.001,
+    "max_foot_slide_blk": 0.0003,
+    "min_tip_y_bb": 15.02,
     "max_tip_y_bb": 33.79,
-    "min_tip_x_bb": -35.58,
-    "max_tip_x_bb": 35.61,
+    "min_tip_x_bb": -35.11,
+    "max_tip_x_bb": 35.55,
     "min_tip_z_bb": -36.04,
-    "min_butt_y_bb": 11.18,
+    "min_butt_y_bb": 11.31,
     "yaw_range_deg": [
-      -22.0,
+      -24.0,
       360.0
     ],
-    "max_step_yaw_jump_deg": 29.9,
-    "face_occlusion_pct": 3.0,
+    "max_step_yaw_jump_deg": 40.0,
+    "face_occlusion_pct": 4.8,
     "loop_pos_gap_blk": 0.0,
     "loop_rot_gap_deg": 0.0,
     "phase_detail": {},
-    "locked_max_grip_bb": 0.0257,
-    "locked_max_grip_blocks": 0.0016,
+    "locked_max_grip_bb": 0.0116,
+    "locked_max_grip_blocks": 0.00072,
     "grip_within_001bb": false,
     "bad_grip_frames_gt_001bb": [
       {
+        "tick": 4,
+        "t": 0.2,
+        "grip_bb": 0.0116
+      },
+      {
         "tick": 6,
         "t": 0.3,
-        "grip_bb": 0.0103
-      },
-      {
-        "tick": 7,
-        "t": 0.35,
-        "grip_bb": 0.0142
-      },
-      {
-        "tick": 8,
-        "t": 0.4,
-        "grip_bb": 0.0103
-      },
-      {
-        "tick": 10,
-        "t": 0.5,
         "grip_bb": 0.0102
       },
       {
-        "tick": 19,
-        "t": 0.95,
-        "grip_bb": 0.0257
-      },
-      {
-        "tick": 20,
-        "t": 1.0,
-        "grip_bb": 0.0245
-      },
-      {
-        "tick": 21,
-        "t": 1.05,
-        "grip_bb": 0.0201
-      },
-      {
-        "tick": 22,
-        "t": 1.1,
-        "grip_bb": 0.0108
+        "tick": 12,
+        "t": 0.6,
+        "grip_bb": 0.0101
       }
     ],
-    "full_spear_shaft_min_clearance_bb": 2.973
+    "full_spear_shaft_min_clearance_bb": 3.001
   },
   {
     "clip": "animation.combatant.spear_combo_5_overhead_slam",
@@ -267,25 +242,25 @@
   },
   {
     "clip": "animation.combatant.spear_combo_2_to_4_preview",
-    "duration_s": 3.7,
-    "ticks": 74,
+    "duration_s": 3.1,
+    "ticks": 62,
     "loop": false,
-    "locked_max_grip_blk": 0.0016,
+    "locked_max_grip_blk": 0.0007,
     "all_frames_max_grip_blk": 1.1749,
-    "min_sole_bb": -0.0,
-    "max_foot_slide_blk": 0.006,
+    "min_sole_bb": -0.001,
+    "max_foot_slide_blk": 0.0003,
     "min_tip_y_bb": 4.24,
     "max_tip_y_bb": 35.9,
-    "min_tip_x_bb": -35.58,
+    "min_tip_x_bb": -35.11,
     "max_tip_x_bb": 41.62,
     "min_tip_z_bb": -38.8,
     "min_butt_y_bb": 10.21,
     "yaw_range_deg": [
-      -22.0,
+      -24.0,
       360.0
     ],
-    "max_step_yaw_jump_deg": 29.9,
-    "face_occlusion_pct": 2.7,
+    "max_step_yaw_jump_deg": 40.0,
+    "face_occlusion_pct": 3.2,
     "loop_pos_gap_blk": 0.0,
     "loop_rot_gap_deg": 0.0,
     "phase_detail": {
@@ -297,7 +272,7 @@
         0.0,
         0.0
       ],
-      "locked_max_grip_blk": 0.0016
+      "locked_max_grip_blk": 0.0007
     },
     "locked_max_grip_bb": 18.7991,
     "locked_max_grip_blocks": 1.17494,
@@ -359,60 +334,35 @@
         "grip_bb": 3.9391
       },
       {
+        "tick": 46,
+        "t": 2.3,
+        "grip_bb": 0.0116
+      },
+      {
         "tick": 48,
         "t": 2.4,
-        "grip_bb": 0.0103
-      },
-      {
-        "tick": 49,
-        "t": 2.45,
-        "grip_bb": 0.0142
-      },
-      {
-        "tick": 50,
-        "t": 2.5,
-        "grip_bb": 0.0103
-      },
-      {
-        "tick": 52,
-        "t": 2.6,
         "grip_bb": 0.0102
       },
       {
-        "tick": 61,
-        "t": 3.05,
-        "grip_bb": 0.0257
-      },
-      {
-        "tick": 62,
-        "t": 3.1,
-        "grip_bb": 0.0245
-      },
-      {
-        "tick": 63,
-        "t": 3.15,
-        "grip_bb": 0.0201
-      },
-      {
-        "tick": 64,
-        "t": 3.2,
-        "grip_bb": 0.0108
+        "tick": 54,
+        "t": 2.7,
+        "grip_bb": 0.0101
       }
     ],
     "full_spear_shaft_min_clearance_bb": 1.383
   },
   {
     "clip": "animation.combatant.spear_combo_1_to_5_preview",
-    "duration_s": 6.4,
-    "ticks": 128,
+    "duration_s": 5.8,
+    "ticks": 116,
     "loop": false,
-    "locked_max_grip_blk": 0.0016,
+    "locked_max_grip_blk": 0.0007,
     "all_frames_max_grip_blk": 1.575,
     "min_sole_bb": -0.001,
     "max_foot_slide_blk": 0.0646,
     "min_tip_y_bb": 0.9,
     "max_tip_y_bb": 36.65,
-    "min_tip_x_bb": -35.58,
+    "min_tip_x_bb": -35.11,
     "max_tip_x_bb": 41.62,
     "min_tip_z_bb": -46.3,
     "min_butt_y_bb": 9.88,
@@ -420,57 +370,32 @@
       -26.0,
       360.0
     ],
-    "max_step_yaw_jump_deg": 29.9,
-    "face_occlusion_pct": 20.9,
+    "max_step_yaw_jump_deg": 40.0,
+    "face_occlusion_pct": 23.1,
     "loop_pos_gap_blk": 0.0,
     "loop_rot_gap_deg": 0.0,
     "phase_detail": {
-      "locked_segments_max_grip_blk": 0.0016,
+      "locked_segments_max_grip_blk": 0.0007,
       "final_recovery_min_sole_bb": -0.001
     },
-    "locked_max_grip_bb": 0.0257,
-    "locked_max_grip_blocks": 0.0016,
+    "locked_max_grip_bb": 0.0116,
+    "locked_max_grip_blocks": 0.00072,
     "grip_within_001bb": false,
     "bad_grip_frames_gt_001bb": [
       {
+        "tick": 62,
+        "t": 3.1,
+        "grip_bb": 0.0116
+      },
+      {
         "tick": 64,
         "t": 3.2,
-        "grip_bb": 0.0103
-      },
-      {
-        "tick": 65,
-        "t": 3.25,
-        "grip_bb": 0.0142
-      },
-      {
-        "tick": 66,
-        "t": 3.3,
-        "grip_bb": 0.0103
-      },
-      {
-        "tick": 68,
-        "t": 3.4,
         "grip_bb": 0.0102
       },
       {
-        "tick": 77,
-        "t": 3.85,
-        "grip_bb": 0.0257
-      },
-      {
-        "tick": 78,
-        "t": 3.9,
-        "grip_bb": 0.0245
-      },
-      {
-        "tick": 79,
-        "t": 3.95,
-        "grip_bb": 0.0201
-      },
-      {
-        "tick": 80,
-        "t": 4.0,
-        "grip_bb": 0.0108
+        "tick": 70,
+        "t": 3.5,
+        "grip_bb": 0.0101
       }
     ],
     "full_spear_shaft_min_clearance_bb": 1.383
