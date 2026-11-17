@@ -39,6 +39,7 @@ import java.util.UUID;
 public final class ForgeQaHarness {
     private static final Logger LOGGER = LoggerFactory.getLogger(ForgeQaHarness.class);
     private static final boolean AUTO_RUN = Boolean.parseBoolean(System.getProperty("labd.spearQa.auto", "true"));
+    private static final int C4_EXTRA = "v8".equals(System.getProperty("labd.spearQa.version", "v6")) ? 4 : 0;
 
     private static boolean worldLaunched = false;
     private static boolean scenarioInitialized = false;
@@ -181,7 +182,7 @@ public final class ForgeQaHarness {
 
         // Advance deterministic QA script
         final int tickNow = qaTick++;
-        if (tickNow > 280) {
+        if (tickNow > 280 + C4_EXTRA) {
             finishAndStop(mc, server);
             return;
         }
@@ -207,37 +208,37 @@ public final class ForgeQaHarness {
             } else if (tickNow < 96) {
                 currentPhase = "combo_3_rising_cut";
                 currentClip = "combo_3";
-            } else if (tickNow < 122) {
+            } else if (tickNow < 122 + C4_EXTRA) {
                 currentPhase = "combo_4_tornado";
                 currentClip = "combo_4";
-            } else if (tickNow < 151) {
+            } else if (tickNow < 151 + C4_EXTRA) {
                 currentPhase = "combo_5_overhead_slam";
                 currentClip = "combo_5";
-            } else if (tickNow < 166) {
+            } else if (tickNow < 166 + C4_EXTRA) {
                 currentPhase = "post_combo_guard";
                 currentClip = "guard_idle";
                 ent.moveTo(0.5, -60.0, 1.5, 180.0f, 0.0f);
-            } else if (tickNow < 172) {
+            } else if (tickNow < 172 + C4_EXTRA) {
                 currentPhase = "loco_run_start";
                 currentClip = "run_start";
                 ent.setDeltaMovement(0.0, ent.getDeltaMovement().y, -0.14);
-            } else if (tickNow < 188) {
+            } else if (tickNow < 188 + C4_EXTRA) {
                 currentPhase = "loco_run_loop";
                 currentClip = "run_loop";
                 ent.setDeltaMovement(0.0, ent.getDeltaMovement().y, -0.23);
-            } else if (tickNow < 196) {
+            } else if (tickNow < 196 + C4_EXTRA) {
                 currentPhase = "loco_run_stop";
                 currentClip = "run_stop";
                 ent.setDeltaMovement(0.0, ent.getDeltaMovement().y, -0.05);
-            } else if (tickNow == 196) {
+            } else if (tickNow == 196 + C4_EXTRA) {
                 currentPhase = "loco_jump_start";
                 currentClip = "jump_start";
                 ent.setDeltaMovement(0.0, 0.52, -0.04);
                 ent.hasImpulse = true;
-            } else if (tickNow < 204) {
+            } else if (tickNow < 204 + C4_EXTRA) {
                 currentPhase = "loco_jump_start";
                 currentClip = "jump_start";
-            } else if (tickNow < 222) {
+            } else if (tickNow < 222 + C4_EXTRA) {
                 if (ent.onGround() && ent.getDeltaMovement().y <= 0.0) {
                     currentPhase = "loco_land";
                     currentClip = "land";
@@ -245,15 +246,15 @@ public final class ForgeQaHarness {
                     currentPhase = "loco_fall_loop";
                     currentClip = "fall_loop";
                 }
-            } else if (tickNow < 232) {
+            } else if (tickNow < 232 + C4_EXTRA) {
                 currentPhase = "loco_land_settle";
                 currentClip = "guard_idle";
                 ent.setDeltaMovement(Vec3.ZERO);
                 ent.moveTo(0.5, -60.0, 0.5, 180.0f, 0.0f);
-            } else if (tickNow < 242) {
+            } else if (tickNow < 242 + C4_EXTRA) {
                 currentPhase = "interrupt_mid_combo2";
                 currentClip = "combo_2";
-            } else if (tickNow < 262) {
+            } else if (tickNow < 262 + C4_EXTRA) {
                 currentPhase = "interrupt_recovery_guard";
                 currentClip = "guard_idle";
             } else {
@@ -267,10 +268,10 @@ public final class ForgeQaHarness {
         SpearDummyEntity clientEnt = findClientDummy(mc);
         if (clientEnt != null && mc.player != null) {
             Vec3 base = clientEnt.position();
-            if (tickNow >= 262) {
+            if (tickNow >= 262 + C4_EXTRA) {
                 // Real F5 camera perspective test
-                mc.options.setCameraType((tickNow < 271) ? CameraType.THIRD_PERSON_BACK : CameraType.THIRD_PERSON_FRONT);
-                currentCam = (tickNow < 271) ? "f5_third_person_back" : "f5_third_person_front";
+                mc.options.setCameraType((tickNow < 271 + C4_EXTRA) ? CameraType.THIRD_PERSON_BACK : CameraType.THIRD_PERSON_FRONT);
+                currentCam = (tickNow < 271 + C4_EXTRA) ? "f5_third_person_back" : "f5_third_person_front";
                 mc.player.setPos(base.x, base.y + 0.2, base.z + 2.2);
                 mc.player.setYRot(180.0f);
                 mc.player.setXRot(12.0f);
@@ -280,7 +281,7 @@ public final class ForgeQaHarness {
                 if (tickNow >= 10 && tickNow < 20) {
                     currentCam = "front";
                     cx = base.x; cy = base.y + 1.45; cz = base.z - 4.2;
-                } else if ((tickNow >= 20 && tickNow < 30) || (tickNow >= 40 && tickNow < 56) || (tickNow >= 122 && tickNow < 151) || (tickNow >= 171 && tickNow < 222)) {
+                } else if ((tickNow >= 20 && tickNow < 30) || (tickNow >= 40 && tickNow < 56) || (tickNow >= 122 + C4_EXTRA && tickNow < 151 + C4_EXTRA) || (tickNow >= 171 + C4_EXTRA && tickNow < 222 + C4_EXTRA)) {
                     currentCam = "profile_left";
                     cx = base.x - 4.4; cy = base.y + 1.35; cz = base.z - 0.8;
                 } else if (tickNow >= 30 && tickNow < 40) {
