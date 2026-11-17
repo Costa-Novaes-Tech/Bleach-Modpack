@@ -1,0 +1,89 @@
+{
+  "assets": {
+    "geo": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\geo\\ag_d_v9_spear.geo.json",
+      "sha256": "fcbde00a4bfa75438f657e14b42e013d903169e8538147d051b28c8250ba6a65",
+      "bytes": 50268
+    },
+    "animation": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\animations\\ag_d_v9_spear.animation.json",
+      "sha256": "7e0f2b1f4af8a86fc84340b2ebf5171a9ffb1f883664cc133614e4335626eb0c",
+      "bytes": 672609
+    },
+    "texture": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\textures\\entity\\ag_d_combatant_v9_spear.png",
+      "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e",
+      "bytes": 1229
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 245560,
+    "jar_sha256": "a6689885b0488bb784729662e1d31dd7e0b5ddc75288590665e851aaabb039dd",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "LabDSpearQaMod.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 101.61,
+    "stdout_tail": "[15:42:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. \n[15:42:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. \n[15:42:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. \n[15:42:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. \n[15:42:31] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. \n[15:42:32] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld\n[15:42:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%\n[15:42:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%\n[15:42:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%\n[15:42:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 1%\n[15:42:34] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 9%\n[15:42:35] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 27%\n[15:42:35] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%\n[15:42:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 71%\n[15:42:37] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler\n[15:42:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 97%\n[15:42:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 4053 ms\n[15:42:37] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10\n[15:42:37] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 6, from 0\n[15:42:37] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false\n[15:42:39] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.\n[15:42:39] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:ec896d31] logged in with entity id 1 at (1.5, -60.0, -3.5)\n[15:42:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game\n[15:42:40] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements\n[15:42:41] [Server thread/INFO] [co.la.sp.ForgeQaHarness/]: LabD Spear QA: Spawned SpearDummyEntity c8173d76-0eb8-4abf-ae6a-2def597bce64 facing North (-Z)\n[15:42:57] [Render thread/INFO] [co.la.sp.ForgeQaHarness/]: LabD Spear QA: Completed all 281 ticks cleanly. Stopping client.\n[15:42:57] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server\n[15:42:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players\n[15:42:57] [Render thread/INFO] [minecraft/Minecraft]: Stopping!\n[15:42:57] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected\n[15:42:57] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game\n[15:42:57] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out\n[15:42:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds\n[15:42:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794940946476]'/minecraft:overworld\n[15:43:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794940946476]'/minecraft:the_end\n[15:43:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794940946476]'/minecraft:the_nether\n[15:43:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (labd_spear_qa_1794940946476): All chunks are saved\n[15:43:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved\n[15:43:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved\n[15:43:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "stderr_tail": "",
+    "run_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\run\\spear-qa"
+  },
+  "evidence": {
+    "returncode": 0,
+    "elapsed_s": 101.61,
+    "captured_frames": 70,
+    "telemetry_rows": 70,
+    "unique_gecko_anims_played": [
+      "animation.combatant.fall_loop",
+      "animation.combatant.jump_start",
+      "animation.combatant.land",
+      "animation.combatant.run_loop",
+      "animation.combatant.run_start",
+      "animation.combatant.run_stop",
+      "animation.combatant.spear_combo_1_thrust",
+      "animation.combatant.spear_combo_2_spin_downcut",
+      "animation.combatant.spear_combo_3_rising_cut",
+      "animation.combatant.spear_combo_4_tornado",
+      "animation.combatant.spear_combo_5_overhead_slam",
+      "animation.combatant.spear_guard_idle"
+    ],
+    "phases_observed": [
+      "combo_1_thrust",
+      "combo_2_spin_downcut",
+      "combo_3_rising_cut",
+      "combo_4_tornado",
+      "combo_5_overhead_slam",
+      "f5_third_person_check",
+      "guard_idle_angles",
+      "interrupt_mid_combo2",
+      "interrupt_recovery_guard",
+      "loco_fall_loop",
+      "loco_jump_start",
+      "loco_land",
+      "loco_land_settle",
+      "loco_run_loop",
+      "loco_run_start",
+      "loco_run_stop",
+      "post_combo_guard"
+    ],
+    "mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f4_forge_qa_runtime\\forge_spear_v9_qa_20fps.mp4",
+      "bytes": 1549293,
+      "sha256": "70b42d80b517888b005970df8bb46d07c3f67f9bc66091ab27cf9baf437c4764",
+      "frames": 70,
+      "fps": 20,
+      "duration_s": 3.5
+    },
+    "contact_sheet": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f4_forge_qa_runtime\\forge_spear_v9_contact_sheet.png",
+    "had_exception_in_log": false,
+    "completed_marker_in_log": true
+  }
+}

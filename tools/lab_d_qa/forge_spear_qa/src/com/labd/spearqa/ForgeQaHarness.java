@@ -39,7 +39,9 @@ import java.util.UUID;
 public final class ForgeQaHarness {
     private static final Logger LOGGER = LoggerFactory.getLogger(ForgeQaHarness.class);
     private static final boolean AUTO_RUN = Boolean.parseBoolean(System.getProperty("labd.spearQa.auto", "true"));
-    private static final int C4_EXTRA = "v8".equals(System.getProperty("labd.spearQa.version", "v6")) ? 4 : 0;
+    private static final String QA_VER = System.getProperty("labd.spearQa.version", "v6");
+    private static final int C3_EXTRA = "v9".equals(QA_VER) ? 2 : 0;
+    private static final int C4_EXTRA = "v9".equals(QA_VER) ? 8 : ("v8".equals(QA_VER) ? 4 : 0);
 
     private static boolean worldLaunched = false;
     private static boolean scenarioInitialized = false;
@@ -205,7 +207,7 @@ public final class ForgeQaHarness {
             } else if (tickNow < 80) {
                 currentPhase = "combo_2_spin_downcut";
                 currentClip = "combo_2";
-            } else if (tickNow < 96) {
+            } else if (tickNow < 96 + C3_EXTRA) {
                 currentPhase = "combo_3_rising_cut";
                 currentClip = "combo_3";
             } else if (tickNow < 122 + C4_EXTRA) {

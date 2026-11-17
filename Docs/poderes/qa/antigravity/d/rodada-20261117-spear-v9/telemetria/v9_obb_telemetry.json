@@ -1,0 +1,709 @@
+[
+  {
+    "clip": "animation.combatant.spear_guard_idle",
+    "sampled_frames": 41,
+    "min_overall_clearance_bb": -1.4041,
+    "min_overall_clearance_mm": -87.76,
+    "severe_penetration_hits": 328,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.471,
+      "forearm_vs_head_torso": -1.4041,
+      "kusazuri_vs_thighs": 0.1857,
+      "right_leg_vs_left_leg": 0.0997,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 999.0
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.5,
+        "cube_a": "shd_stud_2_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.471,
+        "signed_clearance_mm": 29.43
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.0,
+        "cube_a": "hand_right",
+        "cube_b": "sp_sash_crimson",
+        "signed_clearance_bb": -1.4041,
+        "signed_clearance_mm": -87.76
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 1.0,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": 0.1857,
+        "signed_clearance_mm": 11.61
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.55,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": 0.0997,
+        "signed_clearance_mm": 6.23
+      }
+    },
+    "obb_collision_pass": false
+  },
+  {
+    "clip": "animation.combatant.spear_combo_1_thrust",
+    "sampled_frames": 17,
+    "min_overall_clearance_bb": -1.4041,
+    "min_overall_clearance_mm": -87.76,
+    "severe_penetration_hits": 39,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.226,
+      "forearm_vs_head_torso": -1.4041,
+      "kusazuri_vs_thighs": 0.164,
+      "right_leg_vs_left_leg": -0.129,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 0.1571
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.15,
+        "cube_a": "shd_stud_2_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.226,
+        "signed_clearance_mm": 14.13
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.8,
+        "cube_a": "hand_right",
+        "cube_b": "sp_sash_crimson",
+        "signed_clearance_bb": -1.4041,
+        "signed_clearance_mm": -87.76
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.35,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": 0.164,
+        "signed_clearance_mm": 10.25
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.15,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": -0.129,
+        "signed_clearance_mm": -8.06
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.4,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "sp_lamella_back",
+        "signed_clearance_bb": 0.1571,
+        "signed_clearance_mm": 9.82
+      }
+    },
+    "obb_collision_pass": false
+  },
+  {
+    "clip": "animation.combatant.spear_combo_2_spin_downcut",
+    "sampled_frames": 25,
+    "min_overall_clearance_bb": -0.2019,
+    "min_overall_clearance_mm": -12.62,
+    "severe_penetration_hits": 0,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.1627,
+      "forearm_vs_head_torso": -0.0261,
+      "kusazuri_vs_thighs": -0.0159,
+      "right_leg_vs_left_leg": -0.2019,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 1.4997
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.7,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.1627,
+        "signed_clearance_mm": 10.17
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 1.2,
+        "cube_a": "wrist_cuff_right",
+        "cube_b": "chest_cuirass_front",
+        "signed_clearance_bb": -0.0261,
+        "signed_clearance_mm": -1.63
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.65,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": -0.0159,
+        "signed_clearance_mm": -0.99
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.65,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": -0.2019,
+        "signed_clearance_mm": -12.62
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.2,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "chest_cuirass_back",
+        "signed_clearance_bb": 1.4997,
+        "signed_clearance_mm": 93.73
+      }
+    },
+    "obb_collision_pass": true
+  },
+  {
+    "clip": "animation.combatant.spear_combo_3_rising_cut",
+    "sampled_frames": 19,
+    "min_overall_clearance_bb": -0.0471,
+    "min_overall_clearance_mm": -2.95,
+    "severe_penetration_hits": 0,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": -0.0471,
+      "forearm_vs_head_torso": -0.0261,
+      "kusazuri_vs_thighs": 0.1942,
+      "right_leg_vs_left_leg": 0.1645,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 999.0
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.5,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": -0.0471,
+        "signed_clearance_mm": -2.95
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.0,
+        "cube_a": "wrist_cuff_right",
+        "cube_b": "chest_cuirass_front",
+        "signed_clearance_bb": -0.0261,
+        "signed_clearance_mm": -1.63
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.55,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": 0.1942,
+        "signed_clearance_mm": 12.14
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.15,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": 0.1645,
+        "signed_clearance_mm": 10.28
+      }
+    },
+    "obb_collision_pass": true
+  },
+  {
+    "clip": "animation.combatant.spear_combo_4_tornado",
+    "sampled_frames": 33,
+    "min_overall_clearance_bb": -0.1759,
+    "min_overall_clearance_mm": -10.99,
+    "severe_penetration_hits": 0,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.0423,
+      "forearm_vs_head_torso": -0.1365,
+      "kusazuri_vs_thighs": -0.0002,
+      "right_leg_vs_left_leg": -0.1759,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 999.0
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.0,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.0423,
+        "signed_clearance_mm": 2.65
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 1.2,
+        "cube_a": "hand_right",
+        "cube_b": "sp_lamella_front",
+        "signed_clearance_bb": -0.1365,
+        "signed_clearance_mm": -8.53
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 1.5,
+        "cube_a": "hp_tasset_side_right",
+        "cube_b": "thigh_outer_band_right",
+        "signed_clearance_bb": -0.0002,
+        "signed_clearance_mm": -0.01
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 1.45,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": -0.1759,
+        "signed_clearance_mm": -10.99
+      }
+    },
+    "obb_collision_pass": true
+  },
+  {
+    "clip": "animation.combatant.spear_combo_5_overhead_slam",
+    "sampled_frames": 29,
+    "min_overall_clearance_bb": -0.181,
+    "min_overall_clearance_mm": -11.31,
+    "severe_penetration_hits": 0,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.0558,
+      "forearm_vs_head_torso": -0.181,
+      "kusazuri_vs_thighs": 0.0948,
+      "right_leg_vs_left_leg": 0.0272,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 999.0
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.6,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.0558,
+        "signed_clearance_mm": 3.49
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.95,
+        "cube_a": "wrist_cuff_right",
+        "cube_b": "chest_cuirass_front",
+        "signed_clearance_bb": -0.181,
+        "signed_clearance_mm": -11.31
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 1.0,
+        "cube_a": "hp_tasset_side_right",
+        "cube_b": "thigh_outer_band_right",
+        "signed_clearance_bb": 0.0948,
+        "signed_clearance_mm": 5.93
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.0,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": 0.0272,
+        "signed_clearance_mm": 1.7
+      }
+    },
+    "obb_collision_pass": true
+  },
+  {
+    "clip": "animation.combatant.spear_combo_2_to_4_preview",
+    "sampled_frames": 75,
+    "min_overall_clearance_bb": -0.2019,
+    "min_overall_clearance_mm": -12.62,
+    "severe_penetration_hits": 0,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": -0.0471,
+      "forearm_vs_head_torso": -0.1365,
+      "kusazuri_vs_thighs": -0.0159,
+      "right_leg_vs_left_leg": -0.2019,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 1.4997
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 1.7,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": -0.0471,
+        "signed_clearance_mm": -2.95
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 3.3,
+        "cube_a": "hand_right",
+        "cube_b": "sp_lamella_front",
+        "signed_clearance_bb": -0.1365,
+        "signed_clearance_mm": -8.53
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.65,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": -0.0159,
+        "signed_clearance_mm": -0.99
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.65,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": -0.2019,
+        "signed_clearance_mm": -12.62
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.2,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "chest_cuirass_back",
+        "signed_clearance_bb": 1.4997,
+        "signed_clearance_mm": 93.73
+      }
+    },
+    "obb_collision_pass": true
+  },
+  {
+    "clip": "animation.combatant.spear_combo_1_to_5_preview",
+    "sampled_frames": 129,
+    "min_overall_clearance_bb": -1.2654,
+    "min_overall_clearance_mm": -79.08,
+    "severe_penetration_hits": 19,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": -0.0471,
+      "forearm_vs_head_torso": -1.2654,
+      "kusazuri_vs_thighs": -0.0159,
+      "right_leg_vs_left_leg": -0.2019,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 0.1571
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 2.5,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": -0.0471,
+        "signed_clearance_mm": -2.95
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.0,
+        "cube_a": "hand_right",
+        "cube_b": "sp_sash_crimson",
+        "signed_clearance_bb": -1.2654,
+        "signed_clearance_mm": -79.08
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 1.45,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": -0.0159,
+        "signed_clearance_mm": -0.99
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 1.45,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": -0.2019,
+        "signed_clearance_mm": -12.62
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.4,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "sp_lamella_back",
+        "signed_clearance_bb": 0.1571,
+        "signed_clearance_mm": 9.82
+      }
+    },
+    "obb_collision_pass": false
+  },
+  {
+    "clip": "animation.combatant.run_start",
+    "sampled_frames": 7,
+    "min_overall_clearance_bb": -2.7879,
+    "min_overall_clearance_mm": -174.24,
+    "severe_penetration_hits": 137,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.619,
+      "forearm_vs_head_torso": -2.7879,
+      "kusazuri_vs_thighs": 0.1634,
+      "right_leg_vs_left_leg": -0.0362,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 1.8063
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.0,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.619,
+        "signed_clearance_mm": 38.68
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.2,
+        "cube_a": "hand_right",
+        "cube_b": "body_lower",
+        "signed_clearance_bb": -2.7879,
+        "signed_clearance_mm": -174.24
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.3,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": 0.1634,
+        "signed_clearance_mm": 10.21
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.2,
+        "cube_a": "ankle_guard_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": -0.0362,
+        "signed_clearance_mm": -2.26
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.3,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "hips_obi_belt",
+        "signed_clearance_bb": 1.8063,
+        "signed_clearance_mm": 112.89
+      }
+    },
+    "obb_collision_pass": false
+  },
+  {
+    "clip": "animation.combatant.run_loop",
+    "sampled_frames": 13,
+    "min_overall_clearance_bb": -2.12,
+    "min_overall_clearance_mm": -132.5,
+    "severe_penetration_hits": 218,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 1.0506,
+      "forearm_vs_head_torso": -2.12,
+      "kusazuri_vs_thighs": 0.1634,
+      "right_leg_vs_left_leg": -0.2062,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 2.3167
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.15,
+        "cube_a": "pauldron_right",
+        "cube_b": "kb_cheek_guard_right",
+        "signed_clearance_bb": 1.0506,
+        "signed_clearance_mm": 65.66
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.55,
+        "cube_a": "hand_right",
+        "cube_b": "sp_lamella_front",
+        "signed_clearance_bb": -2.12,
+        "signed_clearance_mm": -132.5
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.0,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": 0.1634,
+        "signed_clearance_mm": 10.21
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.15,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": -0.2062,
+        "signed_clearance_mm": -12.89
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.3,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "thigh_outer_band_right",
+        "signed_clearance_bb": 2.3167,
+        "signed_clearance_mm": 144.8
+      }
+    },
+    "obb_collision_pass": false
+  },
+  {
+    "clip": "animation.combatant.run_stop",
+    "sampled_frames": 9,
+    "min_overall_clearance_bb": -2.9608,
+    "min_overall_clearance_mm": -185.05,
+    "severe_penetration_hits": 179,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.3282,
+      "forearm_vs_head_torso": -2.9608,
+      "kusazuri_vs_thighs": 0.157,
+      "right_leg_vs_left_leg": 0.1183,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 1.6692
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.2,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.3282,
+        "signed_clearance_mm": 20.51
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.05,
+        "cube_a": "hand_right",
+        "cube_b": "body_lower",
+        "signed_clearance_bb": -2.9608,
+        "signed_clearance_mm": -185.05
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.05,
+        "cube_a": "hp_tasset_side_right",
+        "cube_b": "thigh_outer_band_right",
+        "signed_clearance_bb": 0.157,
+        "signed_clearance_mm": 9.81
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.2,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": 0.1183,
+        "signed_clearance_mm": 7.39
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.0,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "leg_upper_right",
+        "signed_clearance_bb": 1.6692,
+        "signed_clearance_mm": 104.33
+      }
+    },
+    "obb_collision_pass": false
+  },
+  {
+    "clip": "animation.combatant.jump_start",
+    "sampled_frames": 8,
+    "min_overall_clearance_bb": -1.7497,
+    "min_overall_clearance_mm": -109.36,
+    "severe_penetration_hits": 136,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.5465,
+      "forearm_vs_head_torso": -1.7497,
+      "kusazuri_vs_thighs": 0.1789,
+      "right_leg_vs_left_leg": 0.09,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 1.0644
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.0,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.5465,
+        "signed_clearance_mm": 34.15
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.0,
+        "cube_a": "hand_right",
+        "cube_b": "sp_lamella_front",
+        "signed_clearance_bb": -1.7497,
+        "signed_clearance_mm": -109.36
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.1,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": 0.1789,
+        "signed_clearance_mm": 11.18
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.2,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": 0.09,
+        "signed_clearance_mm": 5.63
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.35,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "hips_obi_belt",
+        "signed_clearance_bb": 1.0644,
+        "signed_clearance_mm": 66.53
+      }
+    },
+    "obb_collision_pass": false
+  },
+  {
+    "clip": "animation.combatant.fall_loop",
+    "sampled_frames": 13,
+    "min_overall_clearance_bb": -1.3887,
+    "min_overall_clearance_mm": -86.79,
+    "severe_penetration_hits": 246,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.0796,
+      "forearm_vs_head_torso": -1.3887,
+      "kusazuri_vs_thighs": 0.1885,
+      "right_leg_vs_left_leg": 0.0833,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 1.2329
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.15,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.0796,
+        "signed_clearance_mm": 4.97
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.25,
+        "cube_a": "hand_right",
+        "cube_b": "sp_lamella_front",
+        "signed_clearance_bb": -1.3887,
+        "signed_clearance_mm": -86.79
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.0,
+        "cube_a": "hp_tasset_side_right",
+        "cube_b": "thigh_outer_band_right",
+        "signed_clearance_bb": 0.1885,
+        "signed_clearance_mm": 11.78
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.45,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": 0.0833,
+        "signed_clearance_mm": 5.2
+      },
+      "weapon_distal_vs_wearer": {
+        "time_s": 0.15,
+        "cube_a": "sp_butt_ferrule",
+        "cube_b": "hips_obi_belt",
+        "signed_clearance_bb": 1.2329,
+        "signed_clearance_mm": 77.06
+      }
+    },
+    "obb_collision_pass": false
+  },
+  {
+    "clip": "animation.combatant.land",
+    "sampled_frames": 8,
+    "min_overall_clearance_bb": -1.7098,
+    "min_overall_clearance_mm": -106.87,
+    "severe_penetration_hits": 109,
+    "rules_min_clearance_bb": {
+      "pauldron_vs_head": 0.5492,
+      "forearm_vs_head_torso": -1.7098,
+      "kusazuri_vs_thighs": 0.1792,
+      "right_leg_vs_left_leg": 0.0861,
+      "sheath_vs_left_leg_arm": 999.0,
+      "weapon_distal_vs_wearer": 999.0
+    },
+    "rules_worst_detail": {
+      "pauldron_vs_head": {
+        "time_s": 0.35,
+        "cube_a": "shd_cap_left",
+        "cube_b": "head_box",
+        "signed_clearance_bb": 0.5492,
+        "signed_clearance_mm": 34.32
+      },
+      "forearm_vs_head_torso": {
+        "time_s": 0.35,
+        "cube_a": "hand_right",
+        "cube_b": "sp_lamella_front",
+        "signed_clearance_bb": -1.7098,
+        "signed_clearance_mm": -106.87
+      },
+      "kusazuri_vs_thighs": {
+        "time_s": 0.2,
+        "cube_a": "hp_tasset_side_left",
+        "cube_b": "thigh_outer_band_left",
+        "signed_clearance_bb": 0.1792,
+        "signed_clearance_mm": 11.2
+      },
+      "right_leg_vs_left_leg": {
+        "time_s": 0.15,
+        "cube_a": "leg_upper_right",
+        "cube_b": "leg_upper_left",
+        "signed_clearance_bb": 0.0861,
+        "signed_clearance_mm": 5.38
+      }
+    },
+    "obb_collision_pass": false
+  }
+]
