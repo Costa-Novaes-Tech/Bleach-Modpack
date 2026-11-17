@@ -1,0 +1,228 @@
+{
+  "round": "rodada-20261116-spear-v7",
+  "base_commit_preflight": "4156e77f2db772bc90a156a8c921b03c4f4417c8",
+  "design_lab_v7": {
+    "tools/models/lab/antigravity/rodada_20261116_spear_v7/ag_d_v7_spear.animation.json": {
+      "bytes": 509321,
+      "sha256": "3e5e353ad2a8c9fc90047dd59a3d26cc699db3bb587b9d7a7a8a7bd9da645df3"
+    },
+    "tools/models/lab/antigravity/rodada_20261116_spear_v7/ag_d_v7_spear.bbmodel": {
+      "bytes": 2252641,
+      "sha256": "ce55241c0eee0d0c69ab2812186ba81058d9ce2245237dcc043342514ed6d9f5"
+    },
+    "tools/models/lab/antigravity/rodada_20261116_spear_v7/ag_d_v7_spear.export.geo.json": {
+      "bytes": 50268,
+      "sha256": "d92b6a46a9185de1a64797c64e7d286e0e9a3c58a2c48f6fb3561ee4a1022a98"
+    },
+    "tools/models/lab/antigravity/rodada_20261116_spear_v7/ag_d_v7_spear.roundtrip.bbmodel": {
+      "bytes": 935064,
+      "sha256": "787a5b146b917427842690d119d0d20bcd57d6553695bf68441c55bdc9939857"
+    },
+    "tools/models/lab/antigravity/rodada_20261116_spear_v7/ag_d_v7_spear_qa_stage.bbmodel": {
+      "bytes": 2259220,
+      "sha256": "e64ae71339bfef8f9e773d20931aab31e4b3490c2b0f2fec100142acfab702aa"
+    }
+  },
+  "forge_assets_v7": {
+    "tools/lab_d_qa/forge_spear_qa/resources/assets/labdspearqa/animations/ag_d_v7_spear.animation.json": {
+      "bytes": 509321,
+      "sha256": "3e5e353ad2a8c9fc90047dd59a3d26cc699db3bb587b9d7a7a8a7bd9da645df3"
+    },
+    "tools/lab_d_qa/forge_spear_qa/resources/assets/labdspearqa/geo/ag_d_v7_spear.geo.json": {
+      "bytes": 50268,
+      "sha256": "d92b6a46a9185de1a64797c64e7d286e0e9a3c58a2c48f6fb3561ee4a1022a98"
+    },
+    "tools/lab_d_qa/forge_spear_qa/resources/assets/labdspearqa/textures/entity/ag_d_combatant_v7_spear.png": {
+      "bytes": 1229,
+      "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e"
+    }
+  },
+  "forge_jar": {
+    "tools/lab_d_qa/forge_spear_qa/build/labdspearqa.jar": {
+      "bytes": 117420,
+      "sha256": "b4b619cee420dd5f46bef011c85ee02a86f0af06b991be8da9c763f99cfeaba5"
+    }
+  },
+  "round_files": {
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/comparacao_v6_vs_v7/comparacao_v6_vs_v7_c2_front_right.png": {
+      "bytes": 588955,
+      "sha256": "82ba87c23e8b261283ab525bf98c0cdd6f642ac0e054eea0283cde7987276114"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/comparacao_v6_vs_v7/comparacao_v6_vs_v7_c2_left.png": {
+      "bytes": 435755,
+      "sha256": "3be18b0bf6ba824f56703e17f8dd7787429c7181ca503d7fad6eac667385cb0b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/comparacao_v6_vs_v7/comparacao_v6_vs_v7_c3_rising.png": {
+      "bytes": 398475,
+      "sha256": "5362ec8a16b750f1adf1e22e7ca30637c736e892351b8911509a1ccbe3ca0cb9"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/comparacao_v6_vs_v7/comparacao_v6_vs_v7_c4_tornado.png": {
+      "bytes": 580129,
+      "sha256": "f712dc1ca92bb8e1eca155a750a30c816d27ca0e7f4d53b31ec7f8e083aea108"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/comparacao_v6_vs_v7/comparacao_v6_vs_v7_c5_slam.png": {
+      "bytes": 443228,
+      "sha256": "01259f5e0253b7e75e804c1e2616208d18b37f7846db6850391f4502a1d7a6f2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/comparacao_v6_vs_v7/comparacao_v6_vs_v7_combo_chain.png": {
+      "bytes": 795895,
+      "sha256": "13609b163a09b2be5ceaac5b3c533de40a317713736c3f0136d743adfaf14037"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f0_rig_modelos/ag_d_combatant_v7_spear_texture.png": {
+      "bytes": 1229,
+      "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f0_rig_modelos/ag_d_v7_spear.bbmodel": {
+      "bytes": 2252641,
+      "sha256": "ce55241c0eee0d0c69ab2812186ba81058d9ce2245237dcc043342514ed6d9f5"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_1_to_5_preview.png": {
+      "bytes": 399204,
+      "sha256": "6c01db4756c38f804a17e1e99ca10fb1f8bf3273712826c8e860391fe818b8b3"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_2_front.png": {
+      "bytes": 214624,
+      "sha256": "fc4701be87f3fc015df580dd95ee97c8946ed68893a32d910ea6156472a993b2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_2_left.png": {
+      "bytes": 215644,
+      "sha256": "6f49bf89ec6b58301144db01b393b16714df014a70a9d86469e774130db34e6c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_2_spin_downcut.png": {
+      "bytes": 288603,
+      "sha256": "a830c8d1870ea5feb4e1f9850e190c594117fd4c774c777c9c0d7a9af5f2e6e0"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_2_to_5_guard.png": {
+      "bytes": 394267,
+      "sha256": "cbc7b97bf55cf5244f95dec0364bf0feb34bfdd4224a19c9e959c802703be526"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_2_top.png": {
+      "bytes": 187621,
+      "sha256": "d9bb6cc99b05f5b6d1b8931936abdcfa37a98e63ef78a4711dd11497f0ec678b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_3_left.png": {
+      "bytes": 137654,
+      "sha256": "5bb0e5a9c351866470faa392b4dac6262b973d604003ee24176c04ff9b23740d"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_3_rising_cut.png": {
+      "bytes": 199232,
+      "sha256": "674f2e5e320868ef2c1821779b8b6e515831a1ad6138f35768d0efb30a6d54a2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_4_back.png": {
+      "bytes": 208662,
+      "sha256": "f76819396c1a5a3729026a6a1c0b1bcc1df07650cb0e7c15e80350a56ff3e6d1"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_4_front.png": {
+      "bytes": 193946,
+      "sha256": "599ffc1d9b73f5af68c7a801a58959460d77f541845f2c0476a593ff30fe46b2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_4_top.png": {
+      "bytes": 178115,
+      "sha256": "c73fe47288d1c1ba60241ffb12b8d102e0cd1bc579ccaf18ce489dcb4b48755a"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_4_tornado.png": {
+      "bytes": 286435,
+      "sha256": "4c6e8b87ee3f2b13377f9a5c35b37bff51b07ee90ebf9fca62b22ffd57200b58"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_5_left.png": {
+      "bytes": 218431,
+      "sha256": "2a3614d9e049c9f651251e0664dff76bfe5c2ee1409f609f304f291d0c5272f8"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/sheet_spear_combo_5_overhead_slam.png": {
+      "bytes": 302512,
+      "sha256": "5382f2a62569bd3b5512d764c07acc84a5dde6610e840cd86ffe828a2312104e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f1_animacoes_combate/v7_tip_trajectory_chart.png": {
+      "bytes": 38702,
+      "sha256": "b03ba11a1a46a6db55de8739079739d5d0a6e47320a82817cc877be394587d73"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f2_locomocao_e_regressao/sheet_run_loop_regcheck.png": {
+      "bytes": 154228,
+      "sha256": "45dc0fdcccde33e801259c44b5a44acf8c922571a12519d75e57d78417bb82a5"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f2_locomocao_e_regressao/sheet_spear_combo_1_thrust_regcheck.png": {
+      "bytes": 145057,
+      "sha256": "f776c975d105d5a01d6f3aefea7cec925dc5e1a15181096b2f7945e30fea920f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f2_locomocao_e_regressao/sheet_spear_guard_idle_regcheck.png": {
+      "bytes": 189969,
+      "sha256": "84b97d370ae18a2c9b221a1beacff9eb992300712bdcda464071f3a008209a10"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/run_loop_regcheck.mp4": {
+      "bytes": 116161,
+      "sha256": "7d5ba5abe653fa407b851d27a7ea2c6e92a10651f4f4cdddf2a6ae176bb452d6"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_combo_1_thrust_regcheck.mp4": {
+      "bytes": 98266,
+      "sha256": "1c67e98b19103d998d69a8375262ca732b482ca5cfd8f507336adb770e4fe934"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_combo_1_to_5_preview.mp4": {
+      "bytes": 526789,
+      "sha256": "d0326e0b54408a7c721ecf145febe620751869a521e06f860340f8414d2bd9d5"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_combo_1_to_5_preview_slowmo_033x.mp4": {
+      "bytes": 848825,
+      "sha256": "a54daa199939f75a5cbfd01abde2faf943415d6fce1c66ae9c673fb561516c69"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_combo_2_spin_downcut.mp4": {
+      "bytes": 168562,
+      "sha256": "6429007cbd2faa040351c05db0dec07cc83e1edd34a31770ae7d6d5b7a023993"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_combo_2_to_5_guard.mp4": {
+      "bytes": 450714,
+      "sha256": "bda920b653661ae0fc33048609e2c9a102f12beb109018c2fd53651c3440f9b8"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_combo_3_rising_cut.mp4": {
+      "bytes": 89574,
+      "sha256": "2b7d21e4ed5133874ff94ce42093b34302406be61d79291692eba940ac423515"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_combo_4_tornado.mp4": {
+      "bytes": 210854,
+      "sha256": "cc25de2d290fd8ed2ca3aea58b5225afdc872d145bbdc9fd38058d88eb5d6e12"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_combo_5_overhead_slam.mp4": {
+      "bytes": 136004,
+      "sha256": "374512619a88f9824a04b8bd2faa86743e24fc911807d2fcf1e188e8879cf95b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f3_videos_20fps/spear_guard_idle_regcheck.mp4": {
+      "bytes": 94922,
+      "sha256": "c11bb9243a4014e5b94c16c764edb0dd1cdd4a30dc5bca814dc0e4c528780700"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f4_forge_qa_runtime/forge_latest.log": {
+      "bytes": 20446,
+      "sha256": "f478f67ece00e409a342109d2d860265fd8b48d6d7df696689faf4dc9ee61a89"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f4_forge_qa_runtime/forge_qa_telemetry.jsonl": {
+      "bytes": 19261,
+      "sha256": "3bc536898df4ac3315723cdc39791c6a071740ba134d9461d0f31dbd846d9ef5"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f4_forge_qa_runtime/forge_spear_v7_contact_sheet.png": {
+      "bytes": 1321387,
+      "sha256": "1c00a6587c29a83c1828de9095f738f013f91a5fcd53585892a85c25edce1358"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/f4_forge_qa_runtime/forge_spear_v7_qa_20fps.mp4": {
+      "bytes": 1876753,
+      "sha256": "8a5f25c2a98c6ccc21ac1fe6ebb8a137979846edab6a6f51f7cc26295d1e4f8d"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/telemetria/v7_blockbench_live_results.json": {
+      "bytes": 14478,
+      "sha256": "388e97e1c2ef0023393da060e4d6f76c94f5bc2f074639c6da5d3124abd7f620"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/telemetria/v7_fk_telemetry.json": {
+      "bytes": 11834,
+      "sha256": "8ab9b6f513fdb2722b5795c4e22169da4a7bd0d2deabb7ce0030d7d300e967a9"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/telemetria/v7_forge_qa_results.json": {
+      "bytes": 8257,
+      "sha256": "86ea42497f539aa5afde90156795a022406932cd6a22982e903d5f6db9c26220"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/telemetria/v7_geometry_hygiene.json": {
+      "bytes": 427,
+      "sha256": "3900ed984a72640cd7eecc4488aa68d37bf96fc12daa48c0e50240e04eae33d2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261116-spear-v7/telemetria/v7_obb_telemetry.json": {
+      "bytes": 20198,
+      "sha256": "9a6505f04319d07de0ba50e255b3ea999b1cdc7238b6056e1447e5a0b89d9007"
+    }
+  }
+}

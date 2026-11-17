@@ -1,0 +1,89 @@
+{
+  "assets": {
+    "geo": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\geo\\ag_d_v7_spear.geo.json",
+      "sha256": "d92b6a46a9185de1a64797c64e7d286e0e9a3c58a2c48f6fb3561ee4a1022a98",
+      "bytes": 50268
+    },
+    "animation": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\animations\\ag_d_v7_spear.animation.json",
+      "sha256": "66d24083eaa3a1ec5f18c141804b1dc1ee0851e3335265795a927b67c2eaec85",
+      "bytes": 513105
+    },
+    "texture": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\textures\\entity\\ag_d_combatant_v7_spear.png",
+      "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e",
+      "bytes": 1229
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 117777,
+    "jar_sha256": "2c980ebd9cdef2ee7c762e27731fef6f2992f0ad2ae1fac447ea9c7c725cd4b1",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "LabDSpearQaMod.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 80.16,
+    "stdout_tail": "[22:17:46] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. \n[22:17:46] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. \n[22:17:46] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. \n[22:17:46] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. \n[22:17:46] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. \n[22:17:46] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. \n[22:17:46] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. \n[22:17:47] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld\n[22:17:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%\n[22:17:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%\n[22:17:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%\n[22:17:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%\n[22:17:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%\n[22:17:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 31%\n[22:17:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 58%\n[22:17:51] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler\n[22:17:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 3477 ms\n[22:17:51] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10\n[22:17:51] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 6, from 0\n[22:17:51] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false\n[22:17:52] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.\n[22:17:52] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:3caa8ec6] logged in with entity id 1 at (-8.5, -60.0, -4.5)\n[22:17:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game\n[22:17:53] [Server thread/INFO] [co.la.sp.ForgeQaHarness/]: LabD Spear QA: Spawned SpearDummyEntity 60bac434-86a7-4aa9-a59e-2c07582407bd facing North (-Z)\n[22:17:53] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements\n[22:18:09] [Render thread/INFO] [co.la.sp.ForgeQaHarness/]: LabD Spear QA: Completed all 281 ticks cleanly. Stopping client.\n[22:18:09] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server\n[22:18:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players\n[22:18:09] [Render thread/INFO] [minecraft/Minecraft]: Stopping!\n[22:18:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected\n[22:18:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game\n[22:18:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out\n[22:18:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds\n[22:18:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794878262840]'/minecraft:overworld\n[22:18:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794878262840]'/minecraft:the_nether\n[22:18:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794878262840]'/minecraft:the_end\n[22:18:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (labd_spear_qa_1794878262840): All chunks are saved\n[22:18:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved\n[22:18:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved\n[22:18:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "stderr_tail": "",
+    "run_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\run\\spear-qa"
+  },
+  "evidence": {
+    "returncode": 0,
+    "elapsed_s": 80.16,
+    "captured_frames": 81,
+    "telemetry_rows": 81,
+    "unique_gecko_anims_played": [
+      "animation.combatant.fall_loop",
+      "animation.combatant.jump_start",
+      "animation.combatant.land",
+      "animation.combatant.run_loop",
+      "animation.combatant.run_start",
+      "animation.combatant.run_stop",
+      "animation.combatant.spear_combo_1_thrust",
+      "animation.combatant.spear_combo_2_spin_downcut",
+      "animation.combatant.spear_combo_3_rising_cut",
+      "animation.combatant.spear_combo_4_tornado",
+      "animation.combatant.spear_combo_5_overhead_slam",
+      "animation.combatant.spear_guard_idle"
+    ],
+    "phases_observed": [
+      "combo_1_thrust",
+      "combo_2_spin_downcut",
+      "combo_3_rising_cut",
+      "combo_4_tornado",
+      "combo_5_overhead_slam",
+      "f5_third_person_check",
+      "guard_idle_angles",
+      "interrupt_mid_combo2",
+      "interrupt_recovery_guard",
+      "loco_fall_loop",
+      "loco_jump_start",
+      "loco_land",
+      "loco_land_settle",
+      "loco_run_loop",
+      "loco_run_start",
+      "loco_run_stop",
+      "post_combo_guard"
+    ],
+    "mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-v7\\f4_forge_qa_runtime\\forge_spear_v7_qa_20fps.mp4",
+      "bytes": 1876753,
+      "sha256": "8a5f25c2a98c6ccc21ac1fe6ebb8a137979846edab6a6f51f7cc26295d1e4f8d",
+      "frames": 81,
+      "fps": 20,
+      "duration_s": 4.05
+    },
+    "contact_sheet": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261116-spear-v7\\f4_forge_qa_runtime\\forge_spear_v7_contact_sheet.png",
+    "had_exception_in_log": false,
+    "completed_marker_in_log": true
+  }
+}
