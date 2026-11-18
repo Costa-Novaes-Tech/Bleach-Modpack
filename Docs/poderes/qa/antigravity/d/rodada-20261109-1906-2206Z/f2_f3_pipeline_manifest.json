@@ -1,0 +1,50 @@
+{
+  "f2_arena_spec": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/f2_arena_spec_and_contract.json",
+  "f2_arena_spec_sha256": "ef483725266f4fafd5beb137af451d580829ac55fe24401345c70a19355027d5",
+  "f2_mcp_spec": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/f2_mcp_runtime_extension_spec.json",
+  "f2_mcp_spec_sha256": "918344609c78182758551891edfd4bb7ee53175db343bbfc617927afa4b0eb26",
+  "f2_rendered_courses": [
+    {
+      "course_id": "percurso1_reta_frenagem",
+      "mp4_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/videos_20fps/percurso1_reta_frenagem_20fps.mp4",
+      "mp4_sha256": "7499dede9dc9292798d7a2c1cf2111606dcebf262ad43da1f29e55c9e979b3ee",
+      "mp4_bytes": 78585,
+      "contact_sheet_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/contact_sheets/percurso1_reta_frenagem_contact_sheet.png",
+      "contact_sheet_sha256": "1f25949ca62041676e42ac10760b6b23f544c8c785f1339170c6539e43975759",
+      "frames": 60,
+      "fps": 20
+    },
+    {
+      "course_id": "percurso2_giro_90_180",
+      "mp4_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/videos_20fps/percurso2_giro_90_180_20fps.mp4",
+      "mp4_sha256": "693cf62ee1ed8d6f0792ca6a00718ae7974bd34bf40cbde49d53891de257ef00",
+      "mp4_bytes": 78534,
+      "contact_sheet_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/contact_sheets/percurso2_giro_90_180_contact_sheet.png",
+      "contact_sheet_sha256": "d458e3872f7c861b5f3de4f06260825db985cb4e723c91680ac8d5acdf0dae52",
+      "frames": 60,
+      "fps": 20
+    },
+    {
+      "course_id": "percurso3_combate_melee_separacao_camadas",
+      "mp4_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/videos_20fps/percurso3_combate_melee_separacao_camadas_20fps.mp4",
+      "mp4_sha256": "95909e3fc3ef9571ba04089286c2a7ee9e41ffb2065e2c46d5790df0159e1f8e",
+      "mp4_bytes": 80297,
+      "contact_sheet_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/contact_sheets/percurso3_combate_melee_separacao_camadas_contact_sheet.png",
+      "contact_sheet_sha256": "920d3b6d6f6eab15f76c641a03adc20deb1a1bb5da2729dac7f8375863758427",
+      "frames": 60,
+      "fps": 20
+    },
+    {
+      "course_id": "percurso4_hollow_quadrupede_investida",
+      "mp4_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/videos_20fps/percurso4_hollow_quadrupede_investida_20fps.mp4",
+      "mp4_sha256": "29c9623eaa3e3b9997c5a45159fccd5eeed70fa25a93b0458baac66e565d688e",
+      "mp4_bytes": 83240,
+      "contact_sheet_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/contact_sheets/percurso4_hollow_quadrupede_investida_contact_sheet.png",
+      "contact_sheet_sha256": "9888bebafdfddc608fd3f79b04d1b7622a79c5366695eccc70e7ae41b1440632",
+      "frames": 50,
+      "fps": 20
+    }
+  ],
+  "f3_matrix_and_gltf": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f3_opensource_triage/f3_comparison_matrix_and_gltf_poc.json",
+  "f3_matrix_and_gltf_sha256": "a536f4e605ca2f5b77c71678190cfe7984a3090bc79085d5603a998ad10e9ab8"
+}

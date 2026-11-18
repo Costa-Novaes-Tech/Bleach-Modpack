@@ -1,0 +1,10 @@
+{
+  "format_version": "1.0",
+  "player_animations": {
+    "animation.combatant.dagger_flurry": {
+      "length": 1.4,
+      "layer_mask": "upper_body_mask",
+      "bones": {}
+    }
+  }
+}

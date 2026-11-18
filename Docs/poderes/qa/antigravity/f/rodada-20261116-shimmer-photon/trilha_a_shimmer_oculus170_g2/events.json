@@ -1,0 +1,37 @@
+[
+  {
+    "t_wall": 1794869635.136,
+    "kind": "world_reuse",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\shimmer-g2\\saves\\F-Shimmer-Solo-20261116"
+  },
+  {
+    "t_wall": 1794869635.43,
+    "kind": "client_launched",
+    "pid": 7280,
+    "java": "C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot/bin/java.exe",
+    "version": "1.20.1-forge-47.4.10",
+    "step": "shimmer-oculus170-g2",
+    "jars": {
+      "Shimmer-forge-1.20.1-0.3.0.jar": "cbf4e4379e6ce0dcfcedd21444fd146a9231d537a14790ec8736e4dc4c7faa9a",
+      "embeddium-0.3.31+mc1.20.1.jar": "eed3d1325f2acc2fd4e69bb495e5ccb91d962126ac5330f0582ebc2a3daf47fb",
+      "oculus-mc1.20.1-1.7.0.jar": "4b3df65f47e7fb2ce6db5426be339044b2acbe6680c58c4a3ca18df55bc233b8"
+    }
+  },
+  {
+    "t_wall": 1794869671.797,
+    "kind": "world_joined",
+    "seconds": 36.4
+  },
+  {
+    "t_wall": 1794869676.799,
+    "kind": "window",
+    "hwnd": null,
+    "title": null,
+    "pid": 7280
+  },
+  {
+    "t_wall": 1794869676.8,
+    "kind": "client_stopped",
+    "code": 4294967295
+  }
+]

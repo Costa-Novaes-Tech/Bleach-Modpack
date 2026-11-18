@@ -1,0 +1,18 @@
+{
+  "geo_json_on_disk": {
+    "file": "ag_roundtrip_longsword_exported.geo.json",
+    "size_bytes": 102943,
+    "sha256": "dc5b98e51e21413d062d18fbedd84331972f22812153039efca04d1c7319a903"
+  },
+  "bbmodel_on_disk": {
+    "file": "ag_roundtrip_longsword_reloaded.bbmodel",
+    "size_bytes": 102945,
+    "sha256": "52825f2d04ba317571c817da98b39a2da5178d24f8780a71507af9b33df7aa84"
+  },
+  "manifest_recorded_geo_json": {
+    "size_bytes": 102943,
+    "sha256": "dc5b98e51e21413d062d18fbedd84331972f22812153039efca04d1c7319a903",
+    "matches_disk": true
+  },
+  "diagnostic": "O manifesto geral anterior manifesto_geral_rodada.json continha exatamente os valores reais calculados em disco: 102943 bytes e SHA-256 dc5b98e51e21413d062d18fbedd84331972f22812153039efca04d1c7319a903. A discrepancia de 102.990 bytes ocorreu exclusivamente como erro de digitacao/transcricao manual na tabela do relatorio markdown relatorio-geckolib-forge-frente-d.md, onde foi atribuido um tamanho aproximado e um hash placeholder."
+}

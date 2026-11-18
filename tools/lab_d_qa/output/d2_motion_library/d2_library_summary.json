@@ -1,0 +1,56 @@
+{
+  "longsword_quarter": {
+    "clip_id": "longsword_quarter",
+    "weapon_family": "longsword",
+    "view": "quarter",
+    "duration": 2.0,
+    "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\longsword_quarter\\longsword_quarter.mp4",
+    "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\longsword_quarter\\qa\\contact-sheet.png",
+    "sha256": "fc3779f2ec57f775d15f14c2d81607007183e5c83625bb6b0df0dcfcb4c6794a"
+  },
+  "longsword_side": {
+    "clip_id": "longsword_side",
+    "weapon_family": "longsword",
+    "view": "side",
+    "duration": 2.0,
+    "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\longsword_side\\longsword_side.mp4",
+    "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\longsword_side\\qa\\contact-sheet.png",
+    "sha256": "a7f9ef7ae0fafc792adc0f364defba25d1e22c2a03e0a6d3874f36cb03bd88e6"
+  },
+  "dagger_quarter": {
+    "clip_id": "dagger_quarter",
+    "weapon_family": "dagger",
+    "view": "quarter",
+    "duration": 1.2,
+    "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\dagger_quarter\\dagger_quarter.mp4",
+    "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\dagger_quarter\\qa\\contact-sheet.png",
+    "sha256": "7ca65f51daa48dd868c9260b55991e69f2611cfd2a3cf7339bfe0cbb5316fb2b"
+  },
+  "spear_side": {
+    "clip_id": "spear_side",
+    "weapon_family": "spear",
+    "view": "side",
+    "duration": 2.4,
+    "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\spear_side\\spear_side.mp4",
+    "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\spear_side\\qa\\contact-sheet.png",
+    "sha256": "464ccbafd62dcd636ea2e8593b0e79efccd7568a3702965768a08d0e606755dc"
+  },
+  "heavy_kanabo_quarter": {
+    "clip_id": "heavy_kanabo_quarter",
+    "weapon_family": "heavy_kanabo",
+    "view": "quarter",
+    "duration": 3.0,
+    "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\heavy_kanabo_quarter\\heavy_kanabo_quarter.mp4",
+    "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\heavy_kanabo_quarter\\qa\\contact-sheet.png",
+    "sha256": "a3a9654dce4f387f2d97e1116c8812bf86eaa84eadcc5656af45d73209131ffd"
+  },
+  "locomotion_quarter": {
+    "clip_id": "locomotion_quarter",
+    "weapon_family": "locomotion",
+    "view": "quarter",
+    "duration": 4.8,
+    "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\locomotion_quarter\\locomotion_quarter.mp4",
+    "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\locomotion_quarter\\qa\\contact-sheet.png",
+    "sha256": "3eaa5ff4a84e3a17e7b818a2bc04df9b936d312be892af7d58b73ef693f618fb"
+  }
+}

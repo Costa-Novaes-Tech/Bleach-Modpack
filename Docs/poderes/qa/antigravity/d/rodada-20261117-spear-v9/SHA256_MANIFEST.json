@@ -1,0 +1,307 @@
+[
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_board_c2.png",
+    "bytes": 125739,
+    "sha256": "0fcd9f8e6c8e5864b0b2acbcf5728f5990b8023d93b9fce9c1a37aed7b2c1b48"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_board_c3.png",
+    "bytes": 112543,
+    "sha256": "1f578e86ea14e0df17e8e07fc940db592a47125105005ee82b0579d92d25a7cf"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_board_c4.png",
+    "bytes": 131544,
+    "sha256": "0f2828fd01d61e46942613a6133ac86eccaea0c83d23d547f2c5599d06aa3aa8"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_c2_front.png",
+    "bytes": 784847,
+    "sha256": "957ebbbe0ffa5ce9e8e921e31dad8ee41e5d89be558dc45a3b5709c847665ef1"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_c2_front_right.png",
+    "bytes": 1075323,
+    "sha256": "a988ea66d66aefc82406868ef36cd3b18f9970261d72cafe6545250bef631386"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_c2_left.png",
+    "bytes": 734162,
+    "sha256": "8b726ba612a2efbc53c6f6bfd03e716e260cc5014cd7b304cc2d3236979d50c6"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_c3_front_right.png",
+    "bytes": 814092,
+    "sha256": "16a32cb6871d43cdc6f9079962f88b87496a3d377f52160db1d8fb09876e1fa8"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_c3_left.png",
+    "bytes": 583903,
+    "sha256": "67e5b7ebe4f8fbe9ce0926e7ad3659acfe1e2a79381af86c5bb3f2224697f5c8"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_c4_front_right.png",
+    "bytes": 1134520,
+    "sha256": "9d77f1ddf6b046a331433827be7dd81ff046f4ad89e22f62a9c73bc454276250"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_c4_left.png",
+    "bytes": 837235,
+    "sha256": "b216b21451f95f7b8f25a4959f837554b94b677d708e92f16259203410f33202"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_c4_top.png",
+    "bytes": 735204,
+    "sha256": "768baa6947fcea7c75a2932d870b8267d96e1732dbfe5066487dc9ea9ba72915"
+  },
+  {
+    "path": "comparacao_v8_vs_v9/comparacao_v8_vs_v9_cadeia_1_to_5.png",
+    "bytes": 755605,
+    "sha256": "2f61af4572a690f0df4a2e3f5eafc47d6f2f8181f1f95f54f63138ddcbc3ab55"
+  },
+  {
+    "path": "f0_rig_modelos/ag_d_combatant_v9_spear_texture.png",
+    "bytes": 1229,
+    "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e"
+  },
+  {
+    "path": "f0_rig_modelos/ag_d_v9_spear.animation.json",
+    "bytes": 612040,
+    "sha256": "f021dc35948b1530192a51277a2ef5a7af48703d11bd853282eaf1d9b56506b8"
+  },
+  {
+    "path": "f0_rig_modelos/ag_d_v9_spear.bbmodel",
+    "bytes": 2667919,
+    "sha256": "3bb7d091ec9d606ced6a256984e6d8c836830a97d7e629c20125ea63c5bfcb29"
+  },
+  {
+    "path": "f0_rig_modelos/ag_d_v9_spear.export.geo.json",
+    "bytes": 50268,
+    "sha256": "fcbde00a4bfa75438f657e14b42e013d903169e8538147d051b28c8250ba6a65"
+  },
+  {
+    "path": "f1_animacoes_combate/board_combo_2_biomechanics_v9.png",
+    "bytes": 59591,
+    "sha256": "1ab1d497d5a607f8152646fbee53285235f1627ea3f066a806998dd950cdc5fe"
+  },
+  {
+    "path": "f1_animacoes_combate/board_combo_3_biomechanics_v9.png",
+    "bytes": 54821,
+    "sha256": "36bfa999d620ce09a315ebe62727bf31f028e75e5b42451a78ae494f77eb96ad"
+  },
+  {
+    "path": "f1_animacoes_combate/board_combo_4_biomechanics_v9.png",
+    "bytes": 61962,
+    "sha256": "7cd406201d1fe053de202b977a198348e924765b9138dee4d56a48c6c2073176"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_1_to_5_preview.png",
+    "bytes": 382530,
+    "sha256": "1415f2fbae26cf82f6bc2f43008d71950ab033d472072dcad8f8c366c42d6002"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_2_all_front.png",
+    "bytes": 402280,
+    "sha256": "007c57fd7dc924661b1fde7cd2553b808ca4eb5f0f31428a58223f8023a19f5a"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_2_all_front_right.png",
+    "bytes": 557049,
+    "sha256": "ea27e493f5b2d53abaee4d52b9b2418c5cbcfc324d73a2391e7bb1b58a815556"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_2_all_left.png",
+    "bytes": 373543,
+    "sha256": "fefa1a5516343057b4274cde522206f4956584f4c604f333a599f9d0c00f8bc2"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_2_all_top.png",
+    "bytes": 330644,
+    "sha256": "7ad2a371f7bee5e0f6f7005a49ba811d7e6d66cd0621696a47af0d344338061a"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_2_to_4_all.png",
+    "bytes": 1332589,
+    "sha256": "398e79d4fa9c30835e6366c185d8ca7a51bc5b8f32fabf008c0938669654dbca"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_3_all_front.png",
+    "bytes": 298100,
+    "sha256": "1c74f413e2a0bb3a4de981e783480fe39f46a01e1ca184de4efc19a642c6d839"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_3_all_front_right.png",
+    "bytes": 412159,
+    "sha256": "812b06a778ab2738a754fc68b888c7fafba781faa5687fae5ab61e23f4124df1"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_3_all_left.png",
+    "bytes": 296896,
+    "sha256": "6b872a6caecebb0c57e1e039b1236847ae409d22c15f2e1ded76467325b4727d"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_4_all_front.png",
+    "bytes": 304478,
+    "sha256": "db9e00cf36fb18b571746a53063cddfcf2f07035dde140ddd215cbcc05efecf5"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_4_all_front_right.png",
+    "bytes": 470525,
+    "sha256": "fc4591135993c8efb121705578b196d49c560093c7fc70ccb9e893e4b8e01ba0"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_4_all_left.png",
+    "bytes": 337912,
+    "sha256": "512a18d3c66d69270be2bb57a518c6c076a296d520d100a9ac80552ceee6b77a"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_combo_4_all_top.png",
+    "bytes": 287427,
+    "sha256": "18e3e0f39aa43caa4998c389426724630d16bea55115da50490bb71619d2ca86"
+  },
+  {
+    "path": "f1_animacoes_combate/sheet_spear_transitions_2_3_4_v9.png",
+    "bytes": 582331,
+    "sha256": "4399cc8c3adc06428cc1919b808a9ac76a01a48c3dd4f52011923c3090eafd92"
+  },
+  {
+    "path": "f1_animacoes_combate/v9_tip_trajectory_chart.png",
+    "bytes": 38313,
+    "sha256": "8665426dfbd1a4b683a35db4fa6f71fda076a027d0993bac92ad4e7d3d7a6997"
+  },
+  {
+    "path": "f2_locomocao_e_regressao/sheet_run_loop_regcheck.png",
+    "bytes": 148042,
+    "sha256": "d1833f2b505f6584254798b3d669877f1d4fb1dc9b73f969b5c7514a23e1d16c"
+  },
+  {
+    "path": "f2_locomocao_e_regressao/sheet_spear_combo_1_thrust_regcheck.png",
+    "bytes": 141290,
+    "sha256": "5690515a9227a02c60c5c33c142bce1ee686ddceabd6bb3e3a5ea5230ebe8114"
+  },
+  {
+    "path": "f2_locomocao_e_regressao/sheet_spear_combo_5_overhead_slam_regcheck.png",
+    "bytes": 206448,
+    "sha256": "9f0f5ba3760c8f8e370681690e27783cbdbbf81f20259acf99935d4a2f989663"
+  },
+  {
+    "path": "f2_locomocao_e_regressao/sheet_spear_guard_idle_regcheck.png",
+    "bytes": 186383,
+    "sha256": "01ce9b35beec8e57f396b576a2de63cdd46bb31240d8d87d266f1ff8e5fd98c8"
+  },
+  {
+    "path": "f3_videos_20fps/run_loop_regcheck.mp4",
+    "bytes": 119328,
+    "sha256": "6225e939f1f1ced01777371b697c3a62cdbedbb747998f5366be6531e6172619"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_1_thrust_regcheck.mp4",
+    "bytes": 95937,
+    "sha256": "7ebdd5bc7aecdd7eda4db4faaa09dcc49d50bd131bd6f0ae4d5c557dee405bde"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_1_to_5_preview.mp4",
+    "bytes": 501654,
+    "sha256": "7e7025bae0dfc05b6f88b238d41d989993bf5434c9e18ab48133ba59162c66a2"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_1_to_5_preview_slowmo_033x.mp4",
+    "bytes": 803359,
+    "sha256": "eabaf7bcc713ef2f6da008f8aa1ad1bb9535ee56bf256e27c90911373e62ff2d"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_2_spin_downcut.mp4",
+    "bytes": 167462,
+    "sha256": "2dd3370678132cb95ec6b7d694100ff1fbf51e59b5779d6fd7d064da4434c9d0"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_2_to_4_transitions.mp4",
+    "bytes": 414325,
+    "sha256": "188de26fef8b7c28ee1b6a15846aa8711a4764a0678d882b33a11297de3adb1d"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_3_rising_cut.mp4",
+    "bytes": 116134,
+    "sha256": "4598061f2052d1686518996d87371a5a98bc8d71dca173d2c272a9a284eeefe7"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_4_tornado.mp4",
+    "bytes": 177145,
+    "sha256": "bec8214c154db54fe12d71b82759ba93851174584d55abc74f18245a8cfa4355"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_4_tornado_top_left.mp4",
+    "bytes": 110864,
+    "sha256": "32db5c6ac9d341db2f831bd0e93225abe0f276b1ff2e288cae95ebbab56e3e47"
+  },
+  {
+    "path": "f3_videos_20fps/spear_combo_5_overhead_slam_regcheck.mp4",
+    "bytes": 139670,
+    "sha256": "a292dc6f1e16f6426f9d06f58d49647e90ebc062588a2b7c1be478a651bb84f4"
+  },
+  {
+    "path": "f3_videos_20fps/spear_guard_idle_regcheck.mp4",
+    "bytes": 93891,
+    "sha256": "8a2358bbf2526856f47f6a265d92b0354ab60b29623af72acf31bef744069f9c"
+  },
+  {
+    "path": "f4_forge_qa_runtime/forge_latest.log",
+    "bytes": 26809,
+    "sha256": "d7d294b0d384185e065a3e8f04f6e605c0fa924401647c440dac1a37a0cc26ea"
+  },
+  {
+    "path": "f4_forge_qa_runtime/forge_qa_telemetry.jsonl",
+    "bytes": 22057,
+    "sha256": "3fc2d6f24ad89318cf5df931232b59bb9b9bdbd223c7164b632d802426022711"
+  },
+  {
+    "path": "f4_forge_qa_runtime/forge_spear_v9_contact_sheet.png",
+    "bytes": 1326585,
+    "sha256": "b872b4f7281ee6ecbb57fb5b2247469f2ace4c7f962184a4490cd55e30e2bcb3"
+  },
+  {
+    "path": "f4_forge_qa_runtime/forge_spear_v9_qa_20fps.mp4",
+    "bytes": 2083448,
+    "sha256": "c8f3c902068a2f1109654ee039c2d41ed7c54e5c3f9bf16d126807b8a60f2997"
+  },
+  {
+    "path": "relatorio-frente-d-v9.md",
+    "bytes": 11154,
+    "sha256": "8410131aafb3fa910db9d0baef9ab6b28fb322e0ce1fd7b08e6986745d5fbd1b"
+  },
+  {
+    "path": "telemetria/v9_blockbench_live_results.json",
+    "bytes": 17209,
+    "sha256": "cc0d6746fc4535c5208fb9568e998dd261133e4a4390f62b582d47f238edd1f6"
+  },
+  {
+    "path": "telemetria/v9_fk_telemetry.json",
+    "bytes": 14604,
+    "sha256": "9d3ee22b794018ac1a862cab4182cf94df97387ae7c4de64a10c0aaba785a3c6"
+  },
+  {
+    "path": "telemetria/v9_forge_qa_results.json",
+    "bytes": 7430,
+    "sha256": "63d6c1f6c01613adcb750a0acd6240e34e4540ac518aac77a46b774df7f23ba8"
+  },
+  {
+    "path": "telemetria/v9_geometry_hygiene.json",
+    "bytes": 427,
+    "sha256": "86c25dbc8e9a354da98d1bad5da0e8535d0599f3391c91c349322a0e48db30ea"
+  },
+  {
+    "path": "telemetria/v9_obb_telemetry.json",
+    "bytes": 22127,
+    "sha256": "28272937b0dad0dd598be940b9d6d4c00bd2112511182f4daaf4185610a0e8e1"
+  },
+  {
+    "path": "telemetria/v9_specific_metrics.json",
+    "bytes": 46904,
+    "sha256": "c92d9eea0a0f1890149aa91df47307c9f9779df8672f84f74b17e8d769ba2ffd"
+  },
+  {
+    "path": "telemetria/v9_vs_v8_metrics_delta.json",
+    "bytes": 2624,
+    "sha256": "3c4118cb300d96f46a6a35e8f675a10727db8696ecc79e0866b86bd7ed1b4a0d"
+  }
+]

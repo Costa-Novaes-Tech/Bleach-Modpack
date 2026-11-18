@@ -1,0 +1,480 @@
+{
+  "v3": {
+    "bbmodel_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_spear.bbmodel",
+    "bbmodel_bytes": 1364051,
+    "bbmodel_sha256": "ca1faf400f247d2943f85f7ffd908f90c4dc888bda1c76510a76ffaa97e7815e",
+    "anim_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_spear.animation.json",
+    "anim_bytes": 321606,
+    "anim_sha256": "38d4bb104eac6a440abf5e4c69632c9fa2a807365ff97d41d4ef3312f2d3f431",
+    "cubes": 29,
+    "animation_count": 8,
+    "clips": {
+      "animation.combatant.idle_spear": {
+        "duration_s": 3.0,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          31.5,
+          32.6
+        ],
+        "max_step_dyaw_deg": 0.0
+      },
+      "animation.combatant.run_start": {
+        "duration_s": 0.3,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.01,
+        "tip_y_range_bb": [
+          23.0,
+          31.5
+        ],
+        "max_step_dyaw_deg": 2.3
+      },
+      "animation.combatant.run_loop": {
+        "duration_s": 0.6,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          22.2,
+          26.6
+        ],
+        "max_step_dyaw_deg": 2.8
+      },
+      "animation.combatant.run_stop": {
+        "duration_s": 0.4,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          23.0,
+          34.1
+        ],
+        "max_step_dyaw_deg": 3.7
+      },
+      "animation.combatant.jump_start": {
+        "duration_s": 0.35,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          19.2,
+          34.5
+        ],
+        "max_step_dyaw_deg": 1.9
+      },
+      "animation.combatant.fall_loop": {
+        "duration_s": 0.6,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": 4.4,
+        "tip_y_range_bb": [
+          35.0,
+          35.9
+        ],
+        "max_step_dyaw_deg": 0.0
+      },
+      "animation.combatant.land": {
+        "duration_s": 0.35,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          21.3,
+          31.5
+        ],
+        "max_step_dyaw_deg": 1.1
+      },
+      "animation.combatant.combo_spear": {
+        "duration_s": 4.5,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.01,
+        "tip_y_range_bb": [
+          19.2,
+          35.5
+        ],
+        "max_step_dyaw_deg": 3.7
+      }
+    }
+  },
+  "v4": {
+    "bbmodel_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_spear.bbmodel",
+    "bbmodel_bytes": 525504,
+    "bbmodel_sha256": "ec78dc45a5331fe6fc9bda6abef3e4a92a0dc53b70d33fc8b46647fe5e3dfce3",
+    "anim_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_spear.animation.json",
+    "anim_bytes": 278407,
+    "anim_sha256": "1a21ed2de7470ce082d50b9a8eb4e998c37393eda49fe6fceb152476453e790c",
+    "cubes": 109,
+    "animation_count": 9,
+    "clips": {
+      "animation.combatant.idle": {
+        "duration_s": 3.0,
+        "max_grip_blk": 0.051,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          32.9,
+          33.5
+        ],
+        "max_step_dyaw_deg": 0.0
+      },
+      "animation.combatant.run_start": {
+        "duration_s": 0.3,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.01,
+        "tip_y_range_bb": [
+          25.7,
+          33.3
+        ],
+        "max_step_dyaw_deg": 1.2
+      },
+      "animation.combatant.run_loop": {
+        "duration_s": 0.6,
+        "max_grip_blk": 0.055,
+        "min_sole_bb": 0.0,
+        "tip_y_range_bb": [
+          20.0,
+          30.7
+        ],
+        "max_step_dyaw_deg": 4.2
+      },
+      "animation.combatant.run_stop": {
+        "duration_s": 0.4,
+        "max_grip_blk": 0.053,
+        "min_sole_bb": -0.02,
+        "tip_y_range_bb": [
+          21.6,
+          34.8
+        ],
+        "max_step_dyaw_deg": 1.2
+      },
+      "animation.combatant.jump_start": {
+        "duration_s": 0.35,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": 0.0,
+        "tip_y_range_bb": [
+          22.6,
+          37.5
+        ],
+        "max_step_dyaw_deg": 2.4
+      },
+      "animation.combatant.fall_loop": {
+        "duration_s": 0.6,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": 4.58,
+        "tip_y_range_bb": [
+          33.0,
+          33.9
+        ],
+        "max_step_dyaw_deg": 0.0
+      },
+      "animation.combatant.land": {
+        "duration_s": 0.35,
+        "max_grip_blk": 0.05,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          24.3,
+          34.4
+        ],
+        "max_step_dyaw_deg": 1.4
+      },
+      "animation.combatant.attack_primary": {
+        "duration_s": 0.85,
+        "max_grip_blk": 0.051,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          17.0,
+          32.9
+        ],
+        "max_step_dyaw_deg": 6.9
+      },
+      "animation.combatant.combo_spear": {
+        "duration_s": 5.35,
+        "max_grip_blk": 0.057,
+        "min_sole_bb": -0.02,
+        "tip_y_range_bb": [
+          17.0,
+          37.5
+        ],
+        "max_step_dyaw_deg": 6.9
+      }
+    }
+  },
+  "v5": {
+    "bbmodel_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261116_spear\\ag_d_v5_spear.bbmodel",
+    "bbmodel_bytes": 1963633,
+    "bbmodel_sha256": "6e87b646969044639b7601edb682e0177fb198c34b59993f8625176e22fc819d",
+    "anim_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261116_spear\\ag_d_v5_spear.animation.json",
+    "anim_bytes": 435027,
+    "anim_sha256": "cd61421b9ef045266132681e5ba1e8bc8a02be293edeedf7e6649edf09088eb1",
+    "cubes": 126,
+    "animation_count": 13,
+    "clips": {
+      "animation.combatant.spear_guard_idle": {
+        "duration_s": 2.0,
+        "max_grip_blk": 1.087,
+        "min_sole_bb": -0.06,
+        "tip_y_range_bb": [
+          59.6,
+          66.4
+        ],
+        "max_step_dyaw_deg": 0.2
+      },
+      "animation.combatant.spear_combo_1_thrust": {
+        "duration_s": 1.0,
+        "max_grip_blk": 1.378,
+        "min_sole_bb": -0.34,
+        "tip_y_range_bb": [
+          29.0,
+          71.4
+        ],
+        "max_step_dyaw_deg": 5.8
+      },
+      "animation.combatant.spear_combo_2_spin_downcut": {
+        "duration_s": 1.3,
+        "max_grip_blk": 1.398,
+        "min_sole_bb": -0.45,
+        "tip_y_range_bb": [
+          -1.6,
+          67.1
+        ],
+        "max_step_dyaw_deg": 11.2
+      },
+      "animation.combatant.spear_combo_3_rising_cut": {
+        "duration_s": 1.0,
+        "max_grip_blk": 1.231,
+        "min_sole_bb": -0.07,
+        "tip_y_range_bb": [
+          32.9,
+          69.7
+        ],
+        "max_step_dyaw_deg": 8.1
+      },
+      "animation.combatant.spear_combo_4_tornado": {
+        "duration_s": 1.5,
+        "max_grip_blk": 1.413,
+        "min_sole_bb": -0.85,
+        "tip_y_range_bb": [
+          50.5,
+          68.6
+        ],
+        "max_step_dyaw_deg": 338.8
+      },
+      "animation.combatant.spear_combo_5_overhead_slam": {
+        "duration_s": 1.3,
+        "max_grip_blk": 1.465,
+        "min_sole_bb": 0.01,
+        "tip_y_range_bb": [
+          37.4,
+          68.8
+        ],
+        "max_step_dyaw_deg": 0.0
+      },
+      "animation.combatant.spear_combo_1_to_5_preview": {
+        "duration_s": 6.6,
+        "max_grip_blk": 1.465,
+        "min_sole_bb": -0.85,
+        "tip_y_range_bb": [
+          -1.6,
+          71.4
+        ],
+        "max_step_dyaw_deg": 338.8
+      },
+      "animation.combatant.run_start": {
+        "duration_s": 0.3,
+        "max_grip_blk": 1.163,
+        "min_sole_bb": -0.09,
+        "tip_y_range_bb": [
+          53.3,
+          55.3
+        ],
+        "max_step_dyaw_deg": 3.0
+      },
+      "animation.combatant.run_loop": {
+        "duration_s": 0.6,
+        "max_grip_blk": 1.174,
+        "min_sole_bb": -2.12,
+        "tip_y_range_bb": [
+          53.8,
+          58.4
+        ],
+        "max_step_dyaw_deg": 2.2
+      },
+      "animation.combatant.run_stop": {
+        "duration_s": 0.4,
+        "max_grip_blk": 1.176,
+        "min_sole_bb": -0.11,
+        "tip_y_range_bb": [
+          48.7,
+          57.8
+        ],
+        "max_step_dyaw_deg": 0.8
+      },
+      "animation.combatant.jump_start": {
+        "duration_s": 0.35,
+        "max_grip_blk": 1.157,
+        "min_sole_bb": 0.01,
+        "tip_y_range_bb": [
+          53.3,
+          61.4
+        ],
+        "max_step_dyaw_deg": 0.0
+      },
+      "animation.combatant.fall_loop": {
+        "duration_s": 0.6,
+        "max_grip_blk": 1.157,
+        "min_sole_bb": 5.66,
+        "tip_y_range_bb": [
+          57.8,
+          59.9
+        ],
+        "max_step_dyaw_deg": 0.0
+      },
+      "animation.combatant.land": {
+        "duration_s": 0.35,
+        "max_grip_blk": 1.157,
+        "min_sole_bb": 0.01,
+        "tip_y_range_bb": [
+          53.3,
+          64.2
+        ],
+        "max_step_dyaw_deg": 0.0
+      }
+    }
+  },
+  "v6": {
+    "bbmodel_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261116_spear_v6\\ag_d_v6_spear.bbmodel",
+    "bbmodel_bytes": 2253268,
+    "bbmodel_sha256": "036df02cd2df7f91d6c7396d353536305a87c36ed1fbddb23d11659d412190df",
+    "anim_path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261116_spear_v6\\ag_d_v6_spear.animation.json",
+    "anim_bytes": 508066,
+    "anim_sha256": "f198ef85f0e365544a2bbd37010de8fac1a3bf1e699ea289f1cc240f2aa6a065",
+    "cubes": 126,
+    "animation_count": 13,
+    "clips": {
+      "animation.combatant.spear_guard_idle": {
+        "duration_s": 2.0,
+        "max_grip_blk": 0.001,
+        "min_sole_bb": -0.01,
+        "tip_y_range_bb": [
+          22.1,
+          24.1
+        ],
+        "max_step_dyaw_deg": 0.1
+      },
+      "animation.combatant.spear_combo_1_thrust": {
+        "duration_s": 0.8,
+        "max_grip_blk": 1.575,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          16.1,
+          23.2
+        ],
+        "max_step_dyaw_deg": 12.4
+      },
+      "animation.combatant.spear_combo_2_spin_downcut": {
+        "duration_s": 1.2,
+        "max_grip_blk": 1.239,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          5.6,
+          49.4
+        ],
+        "max_step_dyaw_deg": 5.4
+      },
+      "animation.combatant.spear_combo_3_rising_cut": {
+        "duration_s": 0.8,
+        "max_grip_blk": 0.0,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          4.3,
+          32.9
+        ],
+        "max_step_dyaw_deg": 4.1
+      },
+      "animation.combatant.spear_combo_4_tornado": {
+        "duration_s": 1.3,
+        "max_grip_blk": 0.0,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          15.2,
+          15.7
+        ],
+        "max_step_dyaw_deg": 35.9
+      },
+      "animation.combatant.spear_combo_5_overhead_slam": {
+        "duration_s": 1.4,
+        "max_grip_blk": 0.051,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          0.4,
+          45.7
+        ],
+        "max_step_dyaw_deg": 1.6
+      },
+      "animation.combatant.spear_combo_1_to_5_preview": {
+        "duration_s": 6.0,
+        "max_grip_blk": 1.575,
+        "min_sole_bb": -0.01,
+        "tip_y_range_bb": [
+          0.4,
+          49.4
+        ],
+        "max_step_dyaw_deg": 35.9
+      },
+      "animation.combatant.run_start": {
+        "duration_s": 0.3,
+        "max_grip_blk": 0.0,
+        "min_sole_bb": -0.01,
+        "tip_y_range_bb": [
+          23.3,
+          24.7
+        ],
+        "max_step_dyaw_deg": 1.2
+      },
+      "animation.combatant.run_loop": {
+        "duration_s": 0.6,
+        "max_grip_blk": 0.001,
+        "min_sole_bb": 0.0,
+        "tip_y_range_bb": [
+          21.3,
+          25.4
+        ],
+        "max_step_dyaw_deg": 4.2
+      },
+      "animation.combatant.run_stop": {
+        "duration_s": 0.4,
+        "max_grip_blk": 0.001,
+        "min_sole_bb": -0.02,
+        "tip_y_range_bb": [
+          22.8,
+          24.7
+        ],
+        "max_step_dyaw_deg": 1.2
+      },
+      "animation.combatant.jump_start": {
+        "duration_s": 0.35,
+        "max_grip_blk": 0.0,
+        "min_sole_bb": 0.0,
+        "tip_y_range_bb": [
+          15.6,
+          34.2
+        ],
+        "max_step_dyaw_deg": 2.4
+      },
+      "animation.combatant.fall_loop": {
+        "duration_s": 0.6,
+        "max_grip_blk": 0.001,
+        "min_sole_bb": 4.34,
+        "tip_y_range_bb": [
+          27.2,
+          32.3
+        ],
+        "max_step_dyaw_deg": 0.0
+      },
+      "animation.combatant.land": {
+        "duration_s": 0.35,
+        "max_grip_blk": 0.0,
+        "min_sole_bb": -0.0,
+        "tip_y_range_bb": [
+          15.9,
+          24.3
+        ],
+        "max_step_dyaw_deg": 1.4
+      }
+    }
+  }
+}

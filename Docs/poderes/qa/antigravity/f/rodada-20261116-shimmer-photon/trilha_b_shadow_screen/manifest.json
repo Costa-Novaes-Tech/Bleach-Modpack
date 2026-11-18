@@ -1,0 +1,204 @@
+{
+  "mode": "shadow-ab",
+  "shadow_mode": "SCREEN",
+  "fx_load_errors_count": 0,
+  "fx_load_errors": [],
+  "screenshots": {
+    "00_00_dark_off.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261116-shimmer-photon\\trilha_b_shadow_screen\\framebuffer\\00_00_dark_off.png",
+      "sha256": "85c9110aba3b80307a41dba6bca1606b5b7d398b735db0b0857848c0de09e099",
+      "bytes": 265220,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 6.819,
+          "median_luma": 7.0,
+          "mean_rgb": [
+            6.02,
+            6.89,
+            8.53
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.888,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.27,
+            3.84,
+            5.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "behind_pillar_left": {
+          "mean_luma": 3.79,
+          "median_luma": 1.114,
+          "mean_rgb": [
+            3.77,
+            3.69,
+            4.36
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "01_01_shadow_screen_light_only.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261116-shimmer-photon\\trilha_b_shadow_screen\\framebuffer\\01_01_shadow_screen_light_only.png",
+      "sha256": "1166278daab3c703fb78fccde88268b40269860e8cb85205a9f604fbefb2d517",
+      "bytes": 454245,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 28.435,
+          "median_luma": 26.736,
+          "mean_rgb": [
+            36.05,
+            26.79,
+            16.96
+          ],
+          "clipped_frac_ge245": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma": 5.501,
+          "median_luma": 3.826,
+          "mean_rgb": [
+            5.57,
+            5.31,
+            6.31
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "behind_pillar_left": {
+          "mean_luma": 5.47,
+          "median_luma": 2.413,
+          "mean_rgb": [
+            6.24,
+            5.14,
+            5.15
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 1.529,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            2.14,
+            1.15,
+            1.88
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "02_02_f3_shadow_screen.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261116-shimmer-photon\\trilha_b_shadow_screen\\framebuffer\\02_02_f3_shadow_screen.png",
+      "sha256": "638b5b9b4e1de19b4c4e8287664e426445f72a2fdf570928f4abb227b4ab4e20",
+      "bytes": 468607,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 34.326,
+          "median_luma": 29.22,
+          "mean_rgb": [
+            41.54,
+            32.83,
+            23.1
+          ],
+          "clipped_frac_ge245": 0.0018
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.299,
+          "median_luma": 5.559,
+          "mean_rgb": [
+            18.32,
+            18.13,
+            19.09
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "behind_pillar_left": {
+          "mean_luma": 33.839,
+          "median_luma": 7.0,
+          "mean_rgb": [
+            34.42,
+            33.6,
+            33.53
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 60.071,
+          "median_luma": 45.114,
+          "mean_rgb": [
+            60.35,
+            59.87,
+            60.35
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "03_03_post_cleanup_off.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261116-shimmer-photon\\trilha_b_shadow_screen\\framebuffer\\03_03_post_cleanup_off.png",
+      "sha256": "4f93e2d18bbd38e8f96e0a75c1fb9020c874e4f124012aef0b100a3271e8d33c",
+      "bytes": 262505,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 6.799,
+          "median_luma": 7.0,
+          "mean_rgb": [
+            6.02,
+            6.87,
+            8.5
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.869,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.27,
+            3.82,
+            5.7
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "behind_pillar_left": {
+          "mean_luma": 3.789,
+          "median_luma": 1.114,
+          "mean_rgb": [
+            3.77,
+            3.69,
+            4.36
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    }
+  }
+}

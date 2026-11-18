@@ -1,0 +1,100 @@
+{
+  "longsword": {
+    "bbmodel": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_longsword.bbmodel",
+    "bbmodel_bytes": 69476,
+    "bbmodel_sha256": "9818f4bb7275afa501b1f8017aba7e7b6092886cb59687d0bb3c490f1bc4cc2f",
+    "geo_json": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_longsword.geo.json",
+    "geo_bytes": 29508,
+    "geo_sha256": "5996b222b6b67f8511a1e0765c82701197a1a6b799f8e5bc9ad742e585e4d9d1",
+    "cubes": 30,
+    "groups": 23,
+    "check_model_issues": 0,
+    "check_rig_issues": 0,
+    "check_rig_verdict": "Rig looks good.",
+    "complexity_verdict": "too_primitive",
+    "roundtrip_ok": true,
+    "roundtrip_model_issues": 0,
+    "roundtrip_rig_issues": 0,
+    "multiview_png": [
+      "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\screenshots\\d0_longsword_multiview.png"
+    ]
+  },
+  "spear": {
+    "bbmodel": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_spear.bbmodel",
+    "bbmodel_bytes": 66992,
+    "bbmodel_sha256": "13a32b39191a26fd16d1c91ed723e11fe3afb5e5f1636bfa88f5fd125a563e34",
+    "geo_json": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_spear.geo.json",
+    "geo_bytes": 28484,
+    "geo_sha256": "a395acbf9381f4d1859f2bc60ceaae187989049c0ef417c5612ea9aeb703fc92",
+    "cubes": 29,
+    "groups": 22,
+    "check_model_issues": 0,
+    "check_rig_issues": 0,
+    "check_rig_verdict": "Rig looks good.",
+    "complexity_verdict": "too_primitive",
+    "roundtrip_ok": true,
+    "roundtrip_model_issues": 0,
+    "roundtrip_rig_issues": 0,
+    "multiview_png": [
+      "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\screenshots\\d0_spear_multiview.png"
+    ]
+  },
+  "kanabo": {
+    "bbmodel": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_kanabo.bbmodel",
+    "bbmodel_bytes": 68469,
+    "bbmodel_sha256": "1d4996dae3d1b23d3f0f93b42b97d3971269e75e9ffc37628c736756d78f5612",
+    "geo_json": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_kanabo.geo.json",
+    "geo_bytes": 29041,
+    "geo_sha256": "8abc9ede886b27cdbdf177716e024411d25d6abf20295cadbc98d85c0c660a3f",
+    "cubes": 30,
+    "groups": 22,
+    "check_model_issues": 0,
+    "check_rig_issues": 0,
+    "check_rig_verdict": "Rig looks good.",
+    "complexity_verdict": "too_primitive",
+    "roundtrip_ok": true,
+    "roundtrip_model_issues": 0,
+    "roundtrip_rig_issues": 0,
+    "multiview_png": [
+      "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\screenshots\\d0_kanabo_multiview.png"
+    ]
+  },
+  "offhand": {
+    "bbmodel": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_offhand.bbmodel",
+    "bbmodel_bytes": 72489,
+    "bbmodel_sha256": "b3419723b712852dff5b1c724054624da4f0af67e7becaf9106f10fe77e571b8",
+    "geo_json": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_offhand.geo.json",
+    "geo_bytes": 30661,
+    "geo_sha256": "34621d22ef218b5dcd3bc0c44cb7d2870dbf884d5509df59b3e4e16030597121",
+    "cubes": 32,
+    "groups": 23,
+    "check_model_issues": 0,
+    "check_rig_issues": 0,
+    "check_rig_verdict": "Rig looks good.",
+    "complexity_verdict": "too_primitive",
+    "roundtrip_ok": true,
+    "roundtrip_model_issues": 0,
+    "roundtrip_rig_issues": 0,
+    "multiview_png": [
+      "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\f0_rig_modelos\\screenshots\\d0_offhand_multiview.png"
+    ]
+  },
+  "swap": {
+    "bbmodel": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_swap.bbmodel",
+    "bbmodel_bytes": 112989,
+    "bbmodel_sha256": "83a3aca5f1750ac70c5fc6cf381134f301dae22f475d327642812acfea987713",
+    "geo_json": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261110_2115\\ag_d_v3_swap.geo.json",
+    "geo_bytes": 47086,
+    "geo_sha256": "64e8ad170bce42626a2c5cd4026346e1e559db536e2b68914dfe4b401f96cec2",
+    "cubes": 56,
+    "groups": 28,
+    "check_model_issues": 10,
+    "check_rig_issues": 0,
+    "check_rig_verdict": "Rig looks good.",
+    "complexity_verdict": "too_primitive",
+    "roundtrip_ok": false,
+    "roundtrip_model_issues": 10,
+    "roundtrip_rig_issues": 0,
+    "multiview_png": []
+  }
+}

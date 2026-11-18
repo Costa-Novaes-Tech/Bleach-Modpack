@@ -1,0 +1,1997 @@
+[
+  {
+    "name": "animation.combatant.idle_longsword",
+    "family": "longsword",
+    "duration_s": 3.0,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -0.257,
+      -0.197
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0003,
+    "foot_sliding_max_bb": 0.005,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.011,
+    "hand_socket_drift_max_blocks": 0.0187,
+    "hand_socket_drift_max_bb": 0.299,
+    "offhand_height_std_blocks": 0.0077,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -26.4,
+      -23.3
+    ],
+    "elbow_rx_range_deg": [
+      6.0,
+      42.0
+    ],
+    "elbow_r_rx_range_deg": [
+      41.0,
+      42.0
+    ],
+    "elbow_l_rx_range_deg": [
+      6.0,
+      6.0
+    ],
+    "chest_rx_range_deg": [
+      -2.0,
+      -0.5
+    ],
+    "chest_ry_range_deg": [
+      2.2,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 1.19,
+    "weapon_tip_y_min_bb": 44.14,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_start",
+    "family": "longsword",
+    "duration_s": 0.3,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -1.679,
+      -0.17
+    ],
+    "foot_slide_mode": "loco_transition_stance_sweep",
+    "cruise_speed_blocks_per_s": 0.856,
+    "foot_sliding_max_blocks": 0.0137,
+    "foot_sliding_max_bb": 0.22,
+    "sole_y_min_bb": -0.011,
+    "sole_y_max_bb": 2.102,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0638,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -98.0,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      9.5,
+      53.7
+    ],
+    "elbow_r_rx_range_deg": [
+      43.5,
+      53.7
+    ],
+    "elbow_l_rx_range_deg": [
+      9.5,
+      28.3
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 1.84,
+    "weapon_tip_y_min_bb": 39.75,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_loop",
+    "family": "longsword",
+    "duration_s": 0.6,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -1.964,
+      -0.75
+    ],
+    "foot_slide_mode": "steady_run_world_root_compensated",
+    "cruise_speed_blocks_per_s": 2.127,
+    "foot_sliding_max_blocks": 0.0022,
+    "foot_sliding_max_bb": 0.036,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 2.109,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0461,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -103.5,
+      -40.1
+    ],
+    "elbow_rx_range_deg": [
+      6.4,
+      53.7
+    ],
+    "elbow_r_rx_range_deg": [
+      42.3,
+      53.7
+    ],
+    "elbow_l_rx_range_deg": [
+      6.4,
+      31.7
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -5.5
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 4.78,
+    "weapon_tip_y_min_bb": 37.81,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_stop",
+    "family": "longsword",
+    "duration_s": 0.4,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.036,
+      -0.197
+    ],
+    "foot_slide_mode": "loco_transition_stance_sweep",
+    "cruise_speed_blocks_per_s": 0.018,
+    "foot_sliding_max_blocks": 0.0107,
+    "foot_sliding_max_bb": 0.171,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 2.027,
+    "hand_socket_drift_max_blocks": 0.0123,
+    "hand_socket_drift_max_bb": 0.196,
+    "offhand_height_std_blocks": 0.0741,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -95.4,
+      -23.3
+    ],
+    "elbow_rx_range_deg": [
+      6.0,
+      43.5
+    ],
+    "elbow_r_rx_range_deg": [
+      42.0,
+      43.5
+    ],
+    "elbow_l_rx_range_deg": [
+      6.0,
+      9.5
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      3.9
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 3.15,
+    "weapon_tip_y_min_bb": 39.75,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.jump_start",
+    "family": "longsword",
+    "duration_s": 0.35,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.67,
+      5.2
+    ],
+    "foot_slide_mode": "prep_crouch_window_0_to_0.15s",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0033,
+    "foot_sliding_max_bb": 0.053,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 6.596,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.2244,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -83.9,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      6.4,
+      52.0
+    ],
+    "elbow_r_rx_range_deg": [
+      42.0,
+      52.0
+    ],
+    "elbow_l_rx_range_deg": [
+      6.4,
+      31.4
+    ],
+    "chest_rx_range_deg": [
+      -10.0,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      -4.0,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 23.92,
+    "weapon_tip_y_min_bb": 36.46,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.fall_loop",
+    "family": "longsword",
+    "duration_s": 0.6,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      3.75,
+      4.65
+    ],
+    "foot_slide_mode": "airborne_no_ground_contact",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0,
+    "foot_sliding_max_bb": 0.0,
+    "sole_y_min_bb": 4.404,
+    "sole_y_max_bb": 5.701,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.004,
+    "offhand_height_std_blocks": 0.0206,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -72.0,
+      -44.0
+    ],
+    "elbow_rx_range_deg": [
+      15.4,
+      52.0
+    ],
+    "elbow_r_rx_range_deg": [
+      52.0,
+      52.0
+    ],
+    "elbow_l_rx_range_deg": [
+      15.4,
+      15.4
+    ],
+    "chest_rx_range_deg": [
+      -6.5,
+      -3.5
+    ],
+    "chest_ry_range_deg": [
+      -3.0,
+      -3.0
+    ],
+    "clavicle_activity_span_deg": 0.0,
+    "weapon_tip_y_min_bb": 48.2,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.land",
+    "family": "longsword",
+    "duration_s": 0.35,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.945,
+      -0.176
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0027,
+    "foot_sliding_max_bb": 0.044,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.038,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.004,
+    "offhand_height_std_blocks": 0.1067,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -89.0,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      35.2,
+      56.7
+    ],
+    "elbow_r_rx_range_deg": [
+      52.0,
+      56.7
+    ],
+    "elbow_l_rx_range_deg": [
+      35.2,
+      39.7
+    ],
+    "chest_rx_range_deg": [
+      -8.7,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      0.0,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 2.22,
+    "weapon_tip_y_min_bb": 39.76,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.combo_longsword",
+    "family": "longsword",
+    "duration_s": 4.5,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.945,
+      5.2
+    ],
+    "foot_slide_mode": "piecewise_combo_state_windows",
+    "cruise_speed_blocks_per_s": 2.127,
+    "foot_sliding_max_blocks": 0.0107,
+    "foot_sliding_max_bb": 0.171,
+    "sole_y_min_bb": -0.011,
+    "sole_y_max_bb": 6.596,
+    "hand_socket_drift_max_blocks": 0.0187,
+    "hand_socket_drift_max_bb": 0.299,
+    "offhand_height_std_blocks": 0.1374,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -103.5,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      6.0,
+      56.7
+    ],
+    "elbow_r_rx_range_deg": [
+      41.0,
+      56.7
+    ],
+    "elbow_l_rx_range_deg": [
+      6.0,
+      39.7
+    ],
+    "chest_rx_range_deg": [
+      -10.0,
+      3.9
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 27.53,
+    "weapon_tip_y_min_bb": 36.46,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.idle_spear",
+    "family": "spear",
+    "duration_s": 3.0,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -0.257,
+      -0.197
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0003,
+    "foot_sliding_max_bb": 0.005,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.011,
+    "hand_socket_drift_max_blocks": 0.0002,
+    "hand_socket_drift_max_bb": 0.004,
+    "offhand_height_std_blocks": 0.0067,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -26.4,
+      -23.3
+    ],
+    "elbow_rx_range_deg": [
+      42.0,
+      52.0
+    ],
+    "elbow_r_rx_range_deg": [
+      51.2,
+      52.0
+    ],
+    "elbow_l_rx_range_deg": [
+      42.0,
+      42.2
+    ],
+    "chest_rx_range_deg": [
+      -2.0,
+      -0.5
+    ],
+    "chest_ry_range_deg": [
+      2.2,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 0.26,
+    "weapon_tip_y_min_bb": 34.04,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_start",
+    "family": "spear",
+    "duration_s": 0.3,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -1.679,
+      -0.17
+    ],
+    "foot_slide_mode": "loco_transition_stance_sweep",
+    "cruise_speed_blocks_per_s": 0.856,
+    "foot_sliding_max_blocks": 0.0137,
+    "foot_sliding_max_bb": 0.22,
+    "sole_y_min_bb": -0.011,
+    "sole_y_max_bb": 2.102,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0826,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -98.0,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      38.2,
+      53.3
+    ],
+    "elbow_r_rx_range_deg": [
+      52.0,
+      52.0
+    ],
+    "elbow_l_rx_range_deg": [
+      38.2,
+      53.3
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 4.4,
+    "weapon_tip_y_min_bb": 24.72,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_loop",
+    "family": "spear",
+    "duration_s": 0.6,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -1.964,
+      -0.75
+    ],
+    "foot_slide_mode": "steady_run_world_root_compensated",
+    "cruise_speed_blocks_per_s": 2.127,
+    "foot_sliding_max_blocks": 0.0022,
+    "foot_sliding_max_bb": 0.036,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 2.109,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.042,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -103.5,
+      -40.1
+    ],
+    "elbow_rx_range_deg": [
+      20.6,
+      54.8
+    ],
+    "elbow_r_rx_range_deg": [
+      49.2,
+      54.8
+    ],
+    "elbow_l_rx_range_deg": [
+      20.6,
+      54.4
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -5.5
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 8.29,
+    "weapon_tip_y_min_bb": 23.75,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_stop",
+    "family": "spear",
+    "duration_s": 0.4,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.036,
+      -0.197
+    ],
+    "foot_slide_mode": "loco_transition_stance_sweep",
+    "cruise_speed_blocks_per_s": 0.018,
+    "foot_sliding_max_blocks": 0.0107,
+    "foot_sliding_max_bb": 0.171,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 2.027,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0902,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -95.4,
+      -23.3
+    ],
+    "elbow_rx_range_deg": [
+      38.3,
+      53.3
+    ],
+    "elbow_r_rx_range_deg": [
+      52.0,
+      52.0
+    ],
+    "elbow_l_rx_range_deg": [
+      38.3,
+      53.3
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      3.9
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 4.37,
+    "weapon_tip_y_min_bb": 24.72,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.jump_start",
+    "family": "spear",
+    "duration_s": 0.35,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.67,
+      5.2
+    ],
+    "foot_slide_mode": "prep_crouch_window_0_to_0.15s",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0033,
+    "foot_sliding_max_bb": 0.053,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 6.596,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.2124,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -83.9,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      43.9,
+      52.0
+    ],
+    "elbow_r_rx_range_deg": [
+      52.0,
+      52.0
+    ],
+    "elbow_l_rx_range_deg": [
+      43.9,
+      49.5
+    ],
+    "chest_rx_range_deg": [
+      -10.0,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      -4.0,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 13.7,
+    "weapon_tip_y_min_bb": 20.59,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.fall_loop",
+    "family": "spear",
+    "duration_s": 0.6,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      3.75,
+      4.65
+    ],
+    "foot_slide_mode": "airborne_no_ground_contact",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0,
+    "foot_sliding_max_bb": 0.0,
+    "sole_y_min_bb": 4.404,
+    "sole_y_max_bb": 5.701,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0206,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -72.0,
+      -44.0
+    ],
+    "elbow_rx_range_deg": [
+      56.0,
+      59.2
+    ],
+    "elbow_r_rx_range_deg": [
+      56.0,
+      56.0
+    ],
+    "elbow_l_rx_range_deg": [
+      59.2,
+      59.2
+    ],
+    "chest_rx_range_deg": [
+      -6.5,
+      -3.5
+    ],
+    "chest_ry_range_deg": [
+      -3.0,
+      -3.0
+    ],
+    "clavicle_activity_span_deg": 0.0,
+    "weapon_tip_y_min_bb": 37.49,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.land",
+    "family": "spear",
+    "duration_s": 0.35,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.945,
+      -0.176
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0027,
+    "foot_sliding_max_bb": 0.044,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.038,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.1225,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -89.0,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      41.0,
+      52.0
+    ],
+    "elbow_r_rx_range_deg": [
+      52.0,
+      52.0
+    ],
+    "elbow_l_rx_range_deg": [
+      41.0,
+      45.1
+    ],
+    "chest_rx_range_deg": [
+      -8.7,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      0.0,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 2.34,
+    "weapon_tip_y_min_bb": 22.94,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.combo_spear",
+    "family": "spear",
+    "duration_s": 4.5,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.945,
+      5.2
+    ],
+    "foot_slide_mode": "piecewise_combo_state_windows",
+    "cruise_speed_blocks_per_s": 2.127,
+    "foot_sliding_max_blocks": 0.0107,
+    "foot_sliding_max_bb": 0.171,
+    "sole_y_min_bb": -0.011,
+    "sole_y_max_bb": 6.596,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.1524,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -103.5,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      20.6,
+      59.2
+    ],
+    "elbow_r_rx_range_deg": [
+      49.2,
+      56.0
+    ],
+    "elbow_l_rx_range_deg": [
+      20.6,
+      59.2
+    ],
+    "chest_rx_range_deg": [
+      -10.0,
+      3.9
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 16.97,
+    "weapon_tip_y_min_bb": 20.59,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.idle_kanabo",
+    "family": "kanabo",
+    "duration_s": 3.0,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -0.47,
+      -0.418
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0004,
+    "foot_sliding_max_bb": 0.006,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.009,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0056,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -35.5,
+      -33.5
+    ],
+    "elbow_rx_range_deg": [
+      15.6,
+      58.0
+    ],
+    "elbow_r_rx_range_deg": [
+      57.4,
+      58.0
+    ],
+    "elbow_l_rx_range_deg": [
+      15.6,
+      18.0
+    ],
+    "chest_rx_range_deg": [
+      -2.5,
+      -1.2
+    ],
+    "chest_ry_range_deg": [
+      4.0,
+      4.0
+    ],
+    "clavicle_activity_span_deg": 0.79,
+    "weapon_tip_y_min_bb": 43.32,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_start",
+    "family": "kanabo",
+    "duration_s": 0.3,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.02,
+      -0.381
+    ],
+    "foot_slide_mode": "loco_transition_stance_sweep",
+    "cruise_speed_blocks_per_s": 1.005,
+    "foot_sliding_max_blocks": 0.0089,
+    "foot_sliding_max_bb": 0.143,
+    "sole_y_min_bb": -0.011,
+    "sole_y_max_bb": 1.889,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0595,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -99.4,
+      -32.3
+    ],
+    "elbow_rx_range_deg": [
+      16.4,
+      61.1
+    ],
+    "elbow_r_rx_range_deg": [
+      48.1,
+      61.1
+    ],
+    "elbow_l_rx_range_deg": [
+      16.4,
+      31.4
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -2.5
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      4.0
+    ],
+    "clavicle_activity_span_deg": 2.45,
+    "weapon_tip_y_min_bb": 37.09,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_loop",
+    "family": "kanabo",
+    "duration_s": 0.6,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.307,
+      -1.1
+    ],
+    "foot_slide_mode": "steady_run_world_root_compensated",
+    "cruise_speed_blocks_per_s": 2.126,
+    "foot_sliding_max_blocks": 0.0024,
+    "foot_sliding_max_bb": 0.038,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 1.766,
+    "hand_socket_drift_max_blocks": 0.0114,
+    "hand_socket_drift_max_bb": 0.183,
+    "offhand_height_std_blocks": 0.0603,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -103.5,
+      -49.6
+    ],
+    "elbow_rx_range_deg": [
+      6.0,
+      63.9
+    ],
+    "elbow_r_rx_range_deg": [
+      48.1,
+      63.9
+    ],
+    "elbow_l_rx_range_deg": [
+      6.0,
+      33.7
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -5.5
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 4.89,
+    "weapon_tip_y_min_bb": 35.07,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_stop",
+    "family": "kanabo",
+    "duration_s": 0.4,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.381,
+      -0.418
+    ],
+    "foot_slide_mode": "loco_transition_stance_sweep",
+    "cruise_speed_blocks_per_s": 0.017,
+    "foot_sliding_max_blocks": 0.0104,
+    "foot_sliding_max_bb": 0.166,
+    "sole_y_min_bb": -0.001,
+    "sole_y_max_bb": 1.686,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0994,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -99.3,
+      -33.5
+    ],
+    "elbow_rx_range_deg": [
+      18.0,
+      60.1
+    ],
+    "elbow_r_rx_range_deg": [
+      56.0,
+      60.1
+    ],
+    "elbow_l_rx_range_deg": [
+      18.0,
+      31.2
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      3.8
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      4.0
+    ],
+    "clavicle_activity_span_deg": 1.31,
+    "weapon_tip_y_min_bb": 39.42,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.jump_start",
+    "family": "kanabo",
+    "duration_s": 0.35,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.67,
+      5.2
+    ],
+    "foot_slide_mode": "prep_crouch_window_0_to_0.15s",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0036,
+    "foot_sliding_max_bb": 0.057,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 6.596,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.2111,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -83.9,
+      -32.3
+    ],
+    "elbow_rx_range_deg": [
+      24.4,
+      58.0
+    ],
+    "elbow_r_rx_range_deg": [
+      58.0,
+      58.0
+    ],
+    "elbow_l_rx_range_deg": [
+      24.4,
+      29.0
+    ],
+    "chest_rx_range_deg": [
+      -10.0,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      -4.0,
+      4.0
+    ],
+    "clavicle_activity_span_deg": 22.23,
+    "weapon_tip_y_min_bb": 37.57,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.fall_loop",
+    "family": "kanabo",
+    "duration_s": 0.6,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      3.75,
+      4.65
+    ],
+    "foot_slide_mode": "airborne_no_ground_contact",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0,
+    "foot_sliding_max_bb": 0.0,
+    "sole_y_min_bb": 4.404,
+    "sole_y_max_bb": 5.701,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.005,
+    "offhand_height_std_blocks": 0.0206,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -72.0,
+      -44.0
+    ],
+    "elbow_rx_range_deg": [
+      24.6,
+      58.0
+    ],
+    "elbow_r_rx_range_deg": [
+      58.0,
+      58.0
+    ],
+    "elbow_l_rx_range_deg": [
+      24.6,
+      24.6
+    ],
+    "chest_rx_range_deg": [
+      -6.5,
+      -3.5
+    ],
+    "chest_ry_range_deg": [
+      -3.0,
+      -3.0
+    ],
+    "clavicle_activity_span_deg": 0.0,
+    "weapon_tip_y_min_bb": 47.09,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.land",
+    "family": "kanabo",
+    "duration_s": 0.35,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.955,
+      -0.387
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0027,
+    "foot_sliding_max_bb": 0.044,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.039,
+    "hand_socket_drift_max_blocks": 0.0003,
+    "hand_socket_drift_max_bb": 0.004,
+    "offhand_height_std_blocks": 0.0891,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -89.2,
+      -32.3
+    ],
+    "elbow_rx_range_deg": [
+      29.1,
+      60.0
+    ],
+    "elbow_r_rx_range_deg": [
+      56.0,
+      60.0
+    ],
+    "elbow_l_rx_range_deg": [
+      29.1,
+      35.0
+    ],
+    "chest_rx_range_deg": [
+      -8.7,
+      -2.5
+    ],
+    "chest_ry_range_deg": [
+      0.0,
+      4.0
+    ],
+    "clavicle_activity_span_deg": 2.48,
+    "weapon_tip_y_min_bb": 38.9,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.combo_kanabo",
+    "family": "kanabo",
+    "duration_s": 4.5,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.955,
+      5.2
+    ],
+    "foot_slide_mode": "piecewise_combo_state_windows",
+    "cruise_speed_blocks_per_s": 2.126,
+    "foot_sliding_max_blocks": 0.0104,
+    "foot_sliding_max_bb": 0.166,
+    "sole_y_min_bb": -0.011,
+    "sole_y_max_bb": 6.596,
+    "hand_socket_drift_max_blocks": 0.0114,
+    "hand_socket_drift_max_bb": 0.183,
+    "offhand_height_std_blocks": 0.146,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -103.5,
+      -32.3
+    ],
+    "elbow_rx_range_deg": [
+      6.0,
+      63.9
+    ],
+    "elbow_r_rx_range_deg": [
+      48.1,
+      63.9
+    ],
+    "elbow_l_rx_range_deg": [
+      6.0,
+      35.0
+    ],
+    "chest_rx_range_deg": [
+      -10.0,
+      3.8
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 24.04,
+    "weapon_tip_y_min_bb": 35.07,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.idle_offhand",
+    "family": "offhand",
+    "duration_s": 3.0,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -0.257,
+      -0.197
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0003,
+    "foot_sliding_max_bb": 0.005,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.011,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.0101,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -26.4,
+      -23.3
+    ],
+    "elbow_rx_range_deg": [
+      41.2,
+      56.0
+    ],
+    "elbow_r_rx_range_deg": [
+      41.2,
+      42.0
+    ],
+    "elbow_l_rx_range_deg": [
+      55.0,
+      56.0
+    ],
+    "chest_rx_range_deg": [
+      -2.0,
+      -0.5
+    ],
+    "chest_ry_range_deg": [
+      2.2,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 1.8,
+    "weapon_tip_y_min_bb": 29.45,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_start",
+    "family": "offhand",
+    "duration_s": 0.3,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -1.679,
+      -0.17
+    ],
+    "foot_slide_mode": "loco_transition_stance_sweep",
+    "cruise_speed_blocks_per_s": 0.856,
+    "foot_sliding_max_blocks": 0.0137,
+    "foot_sliding_max_bb": 0.22,
+    "sole_y_min_bb": -0.011,
+    "sole_y_max_bb": 2.102,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.0898,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -98.0,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      42.0,
+      68.0
+    ],
+    "elbow_r_rx_range_deg": [
+      42.0,
+      68.0
+    ],
+    "elbow_l_rx_range_deg": [
+      56.0,
+      56.0
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 3.0,
+    "weapon_tip_y_min_bb": 19.73,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_loop",
+    "family": "offhand",
+    "duration_s": 0.6,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -1.964,
+      -0.75
+    ],
+    "foot_slide_mode": "steady_run_world_root_compensated",
+    "cruise_speed_blocks_per_s": 2.127,
+    "foot_sliding_max_blocks": 0.0022,
+    "foot_sliding_max_bb": 0.036,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 2.109,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.0361,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -103.5,
+      -40.1
+    ],
+    "elbow_rx_range_deg": [
+      54.2,
+      96.0
+    ],
+    "elbow_r_rx_range_deg": [
+      68.0,
+      96.0
+    ],
+    "elbow_l_rx_range_deg": [
+      54.2,
+      61.8
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -5.5
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 7.6,
+    "weapon_tip_y_min_bb": 19.73,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.run_stop",
+    "family": "offhand",
+    "duration_s": 0.4,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.036,
+      -0.197
+    ],
+    "foot_slide_mode": "loco_transition_stance_sweep",
+    "cruise_speed_blocks_per_s": 0.018,
+    "foot_sliding_max_blocks": 0.0107,
+    "foot_sliding_max_bb": 0.171,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 2.027,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.0978,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -95.4,
+      -23.3
+    ],
+    "elbow_rx_range_deg": [
+      42.0,
+      68.0
+    ],
+    "elbow_r_rx_range_deg": [
+      42.0,
+      68.0
+    ],
+    "elbow_l_rx_range_deg": [
+      56.0,
+      56.0
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      3.9
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 3.0,
+    "weapon_tip_y_min_bb": 19.73,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.jump_start",
+    "family": "offhand",
+    "duration_s": 0.35,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.67,
+      5.2
+    ],
+    "foot_slide_mode": "prep_crouch_window_0_to_0.15s",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0033,
+    "foot_sliding_max_bb": 0.053,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 6.596,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.2134,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -83.9,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      42.0,
+      56.0
+    ],
+    "elbow_r_rx_range_deg": [
+      42.0,
+      52.0
+    ],
+    "elbow_l_rx_range_deg": [
+      56.0,
+      56.0
+    ],
+    "chest_rx_range_deg": [
+      -10.0,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      -4.0,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 0.0,
+    "weapon_tip_y_min_bb": 12.97,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.fall_loop",
+    "family": "offhand",
+    "duration_s": 0.6,
+    "loop": true,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      3.75,
+      4.65
+    ],
+    "foot_slide_mode": "airborne_no_ground_contact",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0,
+    "foot_sliding_max_bb": 0.0,
+    "sole_y_min_bb": 4.404,
+    "sole_y_max_bb": 5.701,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.0206,
+    "loop_pos_gap_blocks": 0.0,
+    "loop_ang_gap_deg": 0,
+    "knee_rx_range_deg": [
+      -72.0,
+      -44.0
+    ],
+    "elbow_rx_range_deg": [
+      51.0,
+      57.0
+    ],
+    "elbow_r_rx_range_deg": [
+      51.0,
+      57.0
+    ],
+    "elbow_l_rx_range_deg": [
+      56.0,
+      56.0
+    ],
+    "chest_rx_range_deg": [
+      -6.5,
+      -3.5
+    ],
+    "chest_ry_range_deg": [
+      -3.0,
+      -3.0
+    ],
+    "clavicle_activity_span_deg": 4.0,
+    "weapon_tip_y_min_bb": 35.69,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.land",
+    "family": "offhand",
+    "duration_s": 0.35,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.945,
+      -0.176
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0027,
+    "foot_sliding_max_bb": 0.044,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.038,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.1205,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -89.0,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      42.0,
+      63.0
+    ],
+    "elbow_r_rx_range_deg": [
+      42.0,
+      63.0
+    ],
+    "elbow_l_rx_range_deg": [
+      56.0,
+      56.0
+    ],
+    "chest_rx_range_deg": [
+      -8.7,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      0.0,
+      2.5
+    ],
+    "clavicle_activity_span_deg": 0.0,
+    "weapon_tip_y_min_bb": 27.94,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.combo_offhand",
+    "family": "offhand",
+    "duration_s": 4.5,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.945,
+      5.2
+    ],
+    "foot_slide_mode": "piecewise_combo_state_windows",
+    "cruise_speed_blocks_per_s": 2.127,
+    "foot_sliding_max_blocks": 0.0107,
+    "foot_sliding_max_bb": 0.171,
+    "sole_y_min_bb": -0.011,
+    "sole_y_max_bb": 6.596,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.1434,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -103.5,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      41.2,
+      96.0
+    ],
+    "elbow_r_rx_range_deg": [
+      41.2,
+      96.0
+    ],
+    "elbow_l_rx_range_deg": [
+      54.2,
+      61.8
+    ],
+    "chest_rx_range_deg": [
+      -10.0,
+      3.9
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 15.0,
+    "weapon_tip_y_min_bb": 12.97,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.weapon_swap_idle",
+    "family": "offhand",
+    "duration_s": 1.4,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -0.839,
+      -0.18
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0021,
+    "foot_sliding_max_bb": 0.034,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.007,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.0414,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -47.4,
+      -22.4
+    ],
+    "elbow_rx_range_deg": [
+      6.0,
+      75.8
+    ],
+    "elbow_r_rx_range_deg": [
+      41.9,
+      75.8
+    ],
+    "elbow_l_rx_range_deg": [
+      6.0,
+      27.7
+    ],
+    "chest_rx_range_deg": [
+      -2.0,
+      -1.2
+    ],
+    "chest_ry_range_deg": [
+      -7.3,
+      4.0
+    ],
+    "clavicle_activity_span_deg": 17.06,
+    "weapon_tip_y_min_bb": 33.06,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.weapon_swap_run",
+    "family": "offhand",
+    "duration_s": 1.2,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -1.964,
+      -0.75
+    ],
+    "foot_slide_mode": "steady_run_world_root_compensated",
+    "cruise_speed_blocks_per_s": 2.127,
+    "foot_sliding_max_blocks": 0.0022,
+    "foot_sliding_max_bb": 0.036,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 2.109,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.0448,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -103.5,
+      -40.1
+    ],
+    "elbow_rx_range_deg": [
+      20.6,
+      96.0
+    ],
+    "elbow_r_rx_range_deg": [
+      49.2,
+      96.0
+    ],
+    "elbow_l_rx_range_deg": [
+      20.6,
+      61.8
+    ],
+    "chest_rx_range_deg": [
+      -7.5,
+      -5.5
+    ],
+    "chest_ry_range_deg": [
+      -6.5,
+      6.5
+    ],
+    "clavicle_activity_span_deg": 28.42,
+    "weapon_tip_y_min_bb": 17.01,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  },
+  {
+    "name": "animation.combatant.weapon_swap_recovery",
+    "family": "offhand",
+    "duration_s": 0.8,
+    "loop": false,
+    "coordinate_unit": "1 block = 16 BB units",
+    "root_drift_max_blocks": 0.0,
+    "pelvis_offset_y_range_bb": [
+      -2.955,
+      -0.176
+    ],
+    "foot_slide_mode": "stationary_planted_soles",
+    "cruise_speed_blocks_per_s": 0.0,
+    "foot_sliding_max_blocks": 0.0027,
+    "foot_sliding_max_bb": 0.044,
+    "sole_y_min_bb": -0.0,
+    "sole_y_max_bb": 0.039,
+    "hand_socket_drift_max_blocks": 0.0,
+    "hand_socket_drift_max_bb": 0.0,
+    "offhand_height_std_blocks": 0.0795,
+    "loop_pos_gap_blocks": null,
+    "loop_ang_gap_deg": null,
+    "knee_rx_range_deg": [
+      -89.2,
+      -22.0
+    ],
+    "elbow_rx_range_deg": [
+      6.4,
+      60.0
+    ],
+    "elbow_r_rx_range_deg": [
+      42.0,
+      60.0
+    ],
+    "elbow_l_rx_range_deg": [
+      6.4,
+      37.7
+    ],
+    "chest_rx_range_deg": [
+      -8.7,
+      -2.0
+    ],
+    "chest_ry_range_deg": [
+      -4.8,
+      4.0
+    ],
+    "clavicle_activity_span_deg": 10.96,
+    "weapon_tip_y_min_bb": 30.78,
+    "ground_penetration_flag": false,
+    "gates": {
+      "foot_slide_lt_0.05_blk": true,
+      "hand_grip_lt_0.02_blk": true,
+      "loop_gap_pass": true,
+      "no_anatomical_inversion": true,
+      "no_floor_clip": true
+    }
+  }
+]

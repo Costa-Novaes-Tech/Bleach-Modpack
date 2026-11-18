@@ -1,0 +1,42 @@
+{
+  "weapon_class_comparison": {
+    "class_1_longsword": {
+      "name": "Espada Longa de Laboratorio",
+      "mass_distribution": "Balanceada, centro de massa proximo a guarda (0.3m do socket)",
+      "motion_type": "Corte angular horizontal continuo (slash)",
+      "biomechanics": "Rotacao de tronco com recuperacao fluida, centro de gravidade estavel"
+    },
+    "class_2_spear": {
+      "name": "Lanca Perfurante de Laboratorio",
+      "mass_distribution": "Distribuida ao longo da haste de 2.2m com ponta pontiaguda",
+      "motion_type": "Estocada linear axial profunda (lunge thrust)",
+      "biomechanics": "Extensao anteroposterior com base de pernas aberta; correcao de snapping no recuo e espacamento de joelho"
+    },
+    "class_3_heavy_hammer_kanabo": {
+      "name": "Kanabo / Martelo Pesado de Laboratorio",
+      "mass_distribution": "Massa pesada concentrada na cabeca octogonal (inercia extrema)",
+      "motion_type": "Golpe descendente vertical de esmagamento (overhead smash)",
+      "biomechanics": "Antecipacao carregada com hiperextensao espinhal, aceleracao violenta para o solo, absorcao de impacto nos joelhos e parada sem ground clipping"
+    }
+  },
+  "kinematic_hypotheses_and_fixes": [
+    {
+      "parameter": "Ground Collision (Zero Ground Clipping)",
+      "flawed_baseline": "Arm pitch alcanca -85 graus penetrando 450 mm abaixo do piso (Y = -0.45m)",
+      "correction": "Limite angular a -65 graus com rebote elastico de inercia (+5 graus) e flexao de joelhos; retencao do impacto rigorosamente acima de Y >= 0.0m",
+      "telemetry_result": "Ground penetration reduzida de 450 mm para 0 mm (100% livre de clipping)"
+    },
+    {
+      "parameter": "Socket Rigidity (Hand Socket Slip)",
+      "flawed_baseline": "Aceleracao extrema da cabeca pesada gera deslizamento do socket de 35 mm para fora da mao do personagem",
+      "correction": "Vinculacao rigida hierarquica ao socket_weapon_right com anulacao de translacao residual",
+      "telemetry_result": "Socket drift reduzido de 35.0 mm para 0.0 mm (fixacao estrita)"
+    },
+    {
+      "parameter": "Spear Autonomous Transfer",
+      "flawed_baseline": "Snapping instantaneo no root motion de volta ao repouso e contato da lamina com o joelho esquerdo",
+      "correction": "Curva de amortecimento quadratico (ease-out) e elevacao de 15 graus no cotovelo esquerdo",
+      "telemetry_result": "Eliminacao completa do pop de raiz e folga de 25 mm garantida em relacao ao joelho"
+    }
+  ]
+}

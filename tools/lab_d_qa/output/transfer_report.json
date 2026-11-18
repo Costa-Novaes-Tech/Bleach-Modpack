@@ -1,0 +1,28 @@
+{
+  "exercise": "Transferencia de Aprendizado: Prop Talisma de Defesa e Pulso de Barreira",
+  "assets": [
+    "ag_focus_talisman.geo.json",
+    "ag_focus_talisman.png",
+    "cue_ward_charge.wav",
+    "cue_ward_deflect.wav"
+  ],
+  "flaw_1_diagnosis": "Sobreposicao coplanar no plano Z (-0.1 a 0.1) entre o nucleo e a borda de bronze gerando z-fighting. Corrigido com deslocamento de profundidade Z para [-0.18, 0.18].",
+  "flaw_2_diagnosis": "Corte binario instantaneo da luz de barreira no marco 2.8s (1.0 -> 0.0 em 1 frame). Corrigido com envelope de decaimento cubico suave entre 2.8s e 3.6s.",
+  "trial_flawed": {
+    "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\06_transfer_talisman_flawed\\06_transfer_talisman_flawed.mp4",
+    "soundtrack": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\06_transfer_talisman_flawed\\soundtrack.wav",
+    "duration": 7.0
+  },
+  "trial_corrected": {
+    "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\07_transfer_talisman_corrected\\07_transfer_talisman_corrected.mp4",
+    "soundtrack": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\07_transfer_talisman_corrected\\soundtrack.wav",
+    "duration": 7.0
+  },
+  "scoring": {
+    "reproducao": 2,
+    "diagnostico": 2,
+    "qualidade_observavel": 2,
+    "honestidade_da_prova": 2,
+    "nota_total": 8
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "scope": "NeoForge 1.21.1 + Photon 2.2.11 isolated profile; not evidence of Forge 1.20.1 compatibility",
+  "out_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\f\\rodada-20261116-glow-compare\\f2_glow_compare",
+  "world": "F2-Photon2-GlowCompare-20261116",
+  "process_exit_code": 0,
+  "fx_load_errors_count": 0,
+  "fx_load_errors": [],
+  "screenshot_count": 16,
+  "screenshots": {
+    "00_hall_dark_baseline.png": {
+      "sha256": "bbf7902f80320566f201ebd2f55f375d490f0fc361cbe70d6606807b315b64e4",
+      "bytes": 180230,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        13.1,
+        13.01,
+        13.08
+      ],
+      "mean_luma": 13.044
+    },
+    "01_hall_restrained_torch_only.png": {
+      "sha256": "8f30b50224fdc96caaf9358bef3cab630aba3ee616d2127196a6cb15c7f435aa",
+      "bytes": 465748,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        36.24,
+        29.83,
+        21.75
+      ],
+      "mean_luma": 30.823
+    },
+    "02_hall_restrained_soul_lantern_only.png": {
+      "sha256": "7a75fa3759db3636be8e37dd5de7d8bb519457cc69a7a99a4ec2ec7549ed995b",
+      "bytes": 452245,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        17.88,
+        28.05,
+        29.8
+      ],
+      "mean_luma": 25.211
+    },
+    "03_hall_restrained_three_props_combined.png": {
+      "sha256": "7445142e935bbabc697cfa844435d5e8e725474850b2f16d1503ca3a41c7dd59",
+      "bytes": 702724,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        59.95,
+        59.82,
+        49.08
+      ],
+      "mean_luma": 58.633
+    },
+    "04_hall_restrained_multi_light_conflict.png": {
+      "sha256": "1a3dc0f887f3fea62e01dcc8fc0e548d1fa4e8d17ccf887394a3dca583450bf5",
+      "bytes": 824890,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        84.73,
+        78.91,
+        64.28
+      ],
+      "mean_luma": 78.98
+    },
+    "05_hall_restrained_post_cleanup.png": {
+      "sha256": "e6b03750ddc0c8c795bee49a37efef13539e7405e7c4e0de51433a7b51b98fbe",
+      "bytes": 193046,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        10.15,
+        10.27,
+        10.25
+      ],
+      "mean_luma": 10.23
+    },
+    "06_hall_cinematic_torch_only.png": {
+      "sha256": "0efe550a59101c37eaa8146b2490ee5d6d18fa0f659cb5203dfe2e98e9fc8a0a",
+      "bytes": 499618,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        35.89,
+        29.64,
+        21.58
+      ],
+      "mean_luma": 30.592
+    },
+    "07_hall_cinematic_soul_lantern_only.png": {
+      "sha256": "4bf9d9dafe459f8be6389e0c1c9053097bef45eae17b248bc571741d4cc70f2c",
+      "bytes": 464182,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        18.39,
+        28.15,
+        29.79
+      ],
+      "mean_luma": 25.417
+    },
+    "08_hall_cinematic_three_props_combined.png": {
+      "sha256": "0f745ccd47f8795f844c3516dfade281592f4bec9c6f2775ec403ea349332668",
+      "bytes": 710132,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        65.95,
+        65.37,
+        54.81
+      ],
+      "mean_luma": 64.337
+    },
+    "09_hall_cinematic_multi_light_conflict.png": {
+      "sha256": "ed4bcf785251e8ae78fd97a11b8fe23cd76aa253cf3c48bcf1efc45e57c0200c",
+      "bytes": 840460,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        91.79,
+        85.89,
+        71.59
+      ],
+      "mean_luma": 86.023
+    },
+    "10_hall_cinematic_post_cleanup.png": {
+      "sha256": "bd8cb7f4fb2bb5d055ef37e7fdb3e0ccd124a2e5e3e20ee3b10fa25ad201f67c",
+      "bytes": 193097,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        10.14,
+        10.27,
+        10.24
+      ],
+      "mean_luma": 10.226
+    },
+    "11_day_restrained_two_props.png": {
+      "sha256": "8564f811cea7e64d6e873fdf5fc4e95587e140030d438b5b11bc8aeb6ad7afc6",
+      "bytes": 675859,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        134.49,
+        144.84,
+        145.03
+      ],
+      "mean_luma": 141.766
+    },
+    "12_dusk_rain_restrained_two_props.png": {
+      "sha256": "395f0f037c63f5ab13c43b9f684088ac6243048e4dc0ec8a552e6330352bdd48",
+      "bytes": 362092,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        67.54,
+        70.66,
+        86.14
+      ],
+      "mean_luma": 71.489
+    },
+    "13_day_cinematic_two_props.png": {
+      "sha256": "bc0f9b1da5733b9b2a045472810e8fa57fb3404357e6d90c4ca79554165e04d5",
+      "bytes": 556217,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        150.97,
+        162.02,
+        162.86
+      ],
+      "mean_luma": 158.813
+    },
+    "14_dusk_rain_cinematic_two_props.png": {
+      "sha256": "7a64c84683116b9dbf28094f65f9202c46090e68ae3ff247eb2d3015da559e26",
+      "bytes": 286370,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        70.39,
+        74.26,
+        90.76
+      ],
+      "mean_luma": 74.985
+    },
+    "15_hall_final_cleanup_baseline.png": {
+      "sha256": "55546281d932d19fdcaefde29bd1f3058a0e9c3779030bc4073fb1bbe09f8e76",
+      "bytes": 180169,
+      "size": [
+        1280,
+        720
+      ],
+      "mean_rgb": [
+        12.94,
+        13.04,
+        13.1
+      ],
+      "mean_luma": 13.019
+    }
+  },
+  "mean_rgb_luma_are_descriptive_only": true,
+  "fps_or_frametime_measured": false,
+  "flicker_assessment": "not verified by still images; requires time-series/video capture"
+}

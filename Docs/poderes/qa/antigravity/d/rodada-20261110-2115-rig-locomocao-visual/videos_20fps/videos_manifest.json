@@ -1,0 +1,182 @@
+[
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d1_idle_longsword.mp4",
+    "fps": 20,
+    "frames": 61,
+    "duration_s": 3.05,
+    "size_px": "960x380",
+    "bytes": 29262,
+    "sha256": "e40b300acf0ae86e61f8445e560fc1d9bdb60ea0c16b59c6cdd0a94d44dfc1db"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_loop_longsword.mp4",
+    "fps": 20,
+    "frames": 37,
+    "duration_s": 1.85,
+    "size_px": "960x380",
+    "bytes": 41378,
+    "sha256": "ba48197d5b732f55be417577c33f31eb14c02b36afde742fdcc1c46a550ecc18"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_combo_longsword.mp4",
+    "fps": 20,
+    "frames": 91,
+    "duration_s": 4.55,
+    "size_px": "960x380",
+    "bytes": 72808,
+    "sha256": "d1472c38e224661b04856328a27b01d2b8aa12d2280730f03b7bd6cde578056d"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d1_idle_spear.mp4",
+    "fps": 20,
+    "frames": 61,
+    "duration_s": 3.05,
+    "size_px": "960x380",
+    "bytes": 28905,
+    "sha256": "f2db6744303363f70354b1bc74c74a74f265d0048758e2a5d9975fe4e41c905c"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_loop_spear.mp4",
+    "fps": 20,
+    "frames": 37,
+    "duration_s": 1.85,
+    "size_px": "960x380",
+    "bytes": 32624,
+    "sha256": "15341269d28cddf6951402ff77f897750aaf6ec63abc7aca67b3ec6a8996f32c"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_combo_spear.mp4",
+    "fps": 20,
+    "frames": 91,
+    "duration_s": 4.55,
+    "size_px": "960x380",
+    "bytes": 62144,
+    "sha256": "c6edcb000f1cc2569eeb2913c18f7ab0324f8401fd599828d100c4b07f757689"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d1_idle_kanabo.mp4",
+    "fps": 20,
+    "frames": 61,
+    "duration_s": 3.05,
+    "size_px": "960x380",
+    "bytes": 31720,
+    "sha256": "017c15feb1430cd0b2be5a61e6fc1d9b024dd83da0ab00b956b7397d4374e798"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_loop_kanabo.mp4",
+    "fps": 20,
+    "frames": 37,
+    "duration_s": 1.85,
+    "size_px": "960x380",
+    "bytes": 52982,
+    "sha256": "58412bab56fcbec11ed10cb135ca12e27d15d38bdc8f4764c88e400ade26be01"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_combo_kanabo.mp4",
+    "fps": 20,
+    "frames": 91,
+    "duration_s": 4.55,
+    "size_px": "960x380",
+    "bytes": 88290,
+    "sha256": "79cfbe407f1f1a55797cefb9cc93c0c7c9262b1791a4cdd7a4ac005590c15118"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d1_idle_offhand.mp4",
+    "fps": 20,
+    "frames": 61,
+    "duration_s": 3.05,
+    "size_px": "960x380",
+    "bytes": 32903,
+    "sha256": "1d557f1b809f4be534bfe60a81c28714ed8f55ce8b50cd1550f1b7bbc36e2d57"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_loop_offhand.mp4",
+    "fps": 20,
+    "frames": 37,
+    "duration_s": 1.85,
+    "size_px": "960x380",
+    "bytes": 51918,
+    "sha256": "91021f6ff41d1d109d1eaff74ea8a153fb01e3830e8594eb64ac3358617d34cd"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_combo_offhand.mp4",
+    "fps": 20,
+    "frames": 91,
+    "duration_s": 4.55,
+    "size_px": "960x380",
+    "bytes": 94195,
+    "sha256": "4c4378a672158e97ba439474357f15c05085db6e1fc5ea986899f83dc69e1912"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_start_offhand.mp4",
+    "fps": 20,
+    "frames": 13,
+    "duration_s": 0.65,
+    "size_px": "960x380",
+    "bytes": 19702,
+    "sha256": "d053f180059a6495381093f1244b763a8e15412e85e40d6f79895efda5fdd41c"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d2_run_stop_offhand.mp4",
+    "fps": 20,
+    "frames": 17,
+    "duration_s": 0.85,
+    "size_px": "960x380",
+    "bytes": 25747,
+    "sha256": "1efc1f16b8a4f1df687aa8ec8c96c07cf96d69bf717c5493912b92d67e0e0c18"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d3_jump_start_offhand.mp4",
+    "fps": 20,
+    "frames": 15,
+    "duration_s": 0.75,
+    "size_px": "960x380",
+    "bytes": 28201,
+    "sha256": "1c32736252e1e54103d4fc60b6c957d82a518997231c797a3883ff90b206fdb6"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d3_fall_loop_offhand.mp4",
+    "fps": 20,
+    "frames": 25,
+    "duration_s": 1.25,
+    "size_px": "960x380",
+    "bytes": 24880,
+    "sha256": "a36b8a9adfffbe75e08b1f22fb4e6f85cd66fc00b3138e64c7ac06c1f1725008"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d3_land_offhand.mp4",
+    "fps": 20,
+    "frames": 15,
+    "duration_s": 0.75,
+    "size_px": "960x380",
+    "bytes": 23445,
+    "sha256": "215a2dc585152f527b21fe9b331d05391cb79a3b564a17a2afdf3c887e0fa07d"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_swap_mid_idle.mp4",
+    "fps": 20,
+    "frames": 29,
+    "duration_s": 1.45,
+    "size_px": "960x380",
+    "bytes": 19428,
+    "sha256": "ca49ebc45759675ed1fdb8f6b8f7dba4bf6979dde3c864d20f0261fa3562dab8"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_swap_mid_run.mp4",
+    "fps": 20,
+    "frames": 25,
+    "duration_s": 1.25,
+    "size_px": "960x380",
+    "bytes": 27143,
+    "sha256": "6f7cf6bcbf72d73c525faa7f81c4b1a156d1099e9af7d0bc611a554e2992aa11"
+  },
+  {
+    "mp4": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-2115-rig-locomocao-visual\\videos_20fps\\d4_swap_post_land.mp4",
+    "fps": 20,
+    "frames": 17,
+    "duration_s": 0.85,
+    "size_px": "960x380",
+    "bytes": 16196,
+    "sha256": "9d226e11b55c04045b34095ddafec488c4f26aa0f97f54b06bd7f0ca4e4ce213"
+  }
+]

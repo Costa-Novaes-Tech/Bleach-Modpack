@@ -1,0 +1,32 @@
+{
+  "round_id": "rodada-20261109-2018-2318Z",
+  "timestamp_utc": "2026-11-09T23:18:32Z",
+  "timestamp_local": "2026-11-09T20:18:32-03:00",
+  "worktree": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack",
+  "branch": "antigravity_lab_qa_modpack",
+  "head": "662239f1e08cdc7f838b32941daaa7f9d2b6687e",
+  "git_clean_status": true,
+  "tracked_modifications": 0,
+  "prev_round_manifests": {
+    "preflight_baseline.json": {
+      "exists": true,
+      "sha256": "0d86e224e7096eb760609d46936800de467c04d48bd63192822936af8e7aafc3",
+      "size": 438202
+    },
+    "sample_copy_hashes.json": {
+      "exists": true,
+      "sha256": "9c160b2ea48c4e36f5825aa8d6b1b4b3bed82d8f23c1af7f4894c7c94c81f07e",
+      "size": 3943
+    },
+    "f1_pipeline_manifest.json": {
+      "exists": true,
+      "sha256": "a657655014e94bb63d7eda41bc3af2cebc056c8e56c076947c6c7285bb6abcd6",
+      "size": 17669
+    },
+    "f2_f3_pipeline_manifest.json": {
+      "exists": true,
+      "sha256": "daade99cd6cb497ba56869ca67c715b3cded71263964ff5451d4608a4128c170",
+      "size": 3302
+    }
+  }
+}

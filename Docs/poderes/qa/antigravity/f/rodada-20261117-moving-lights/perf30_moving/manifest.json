@@ -1,0 +1,513 @@
+{
+  "part": "perf30_moving",
+  "shadow_mode": "VOXEL",
+  "presentmon": "NOT_INSTALLED_NAO_MEDIDO",
+  "windows": [
+    {
+      "condition": "00_baseline_off",
+      "window": 0,
+      "t_start": 1794936942.911,
+      "t_end": 1794936972.912,
+      "duration_s": 30.001
+    },
+    {
+      "condition": "00_baseline_off",
+      "window": 1,
+      "t_start": 1794936972.912,
+      "t_end": 1794937002.912,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "00_baseline_off",
+      "window": 2,
+      "t_start": 1794937002.912,
+      "t_end": 1794937032.913,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "01_1_moving_noshadow",
+      "window": 0,
+      "t_start": 1794937046.101,
+      "t_end": 1794937076.101,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "01_1_moving_noshadow",
+      "window": 1,
+      "t_start": 1794937079.168,
+      "t_end": 1794937109.168,
+      "duration_s": 30.001
+    },
+    {
+      "condition": "01_1_moving_noshadow",
+      "window": 2,
+      "t_start": 1794937112.287,
+      "t_end": 1794937142.287,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "02_1_moving_voxel_shadow",
+      "window": 0,
+      "t_start": 1794937158.236,
+      "t_end": 1794937188.236,
+      "duration_s": 30.001
+    },
+    {
+      "condition": "02_1_moving_voxel_shadow",
+      "window": 1,
+      "t_start": 1794937191.303,
+      "t_end": 1794937221.304,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "02_1_moving_voxel_shadow",
+      "window": 2,
+      "t_start": 1794937224.368,
+      "t_end": 1794937254.368,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "03_4_moving_voxel_shadow",
+      "window": 0,
+      "t_start": 1794937294.66,
+      "t_end": 1794937324.661,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "03_4_moving_voxel_shadow",
+      "window": 1,
+      "t_start": 1794937337.62,
+      "t_end": 1794937367.62,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "03_4_moving_voxel_shadow",
+      "window": 2,
+      "t_start": 1794937379.867,
+      "t_end": 1794937409.867,
+      "duration_s": 30.001
+    },
+    {
+      "condition": "04_8_moving_voxel_shadow",
+      "window": 0,
+      "t_start": 1794937491.119,
+      "t_end": 1794937521.119,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "04_8_moving_voxel_shadow",
+      "window": 1,
+      "t_start": 1794937545.689,
+      "t_end": 1794937575.689,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "04_8_moving_voxel_shadow",
+      "window": 2,
+      "t_start": 1794937600.322,
+      "t_end": 1794937630.322,
+      "duration_s": 30.001
+    }
+  ],
+  "world": "F2-Photon2-Matrix-20261116",
+  "fx_load_errors_count": 0,
+  "fx_load_errors": [],
+  "aggregate": {},
+  "screenshots": {
+    "00_00_baseline_off_end.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-moving-lights\\perf30_moving\\framebuffer\\00_00_baseline_off_end.png",
+      "sha256": "575fb35335104591b8811522828d3001e51b42ba68c623f70d1785d5698577c6",
+      "bytes": 222828,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "particle_core": {
+          "mean_luma": 7.095,
+          "median_luma": 6.0,
+          "mean_rgb": [
+            7.09,
+            7.08,
+            7.21
+          ],
+          "clipped_frac_ge245": 0.0049
+        },
+        "particle_halo": {
+          "mean_luma": 7.768,
+          "median_luma": 6.0,
+          "mean_rgb": [
+            7.66,
+            7.77,
+            8.02
+          ],
+          "clipped_frac_ge245": 0.0012
+        },
+        "prev_pos_left": {
+          "mean_luma": 5.47,
+          "median_luma": 1.114,
+          "mean_rgb": [
+            5.39,
+            5.4,
+            6.05
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "curr_pos_right": {
+          "mean_luma": 8.262,
+          "median_luma": 6.0,
+          "mean_rgb": [
+            8.08,
+            8.27,
+            8.69
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "shadow_behind_pillar": {
+          "mean_luma": 4.552,
+          "median_luma": 5.0,
+          "mean_rgb": [
+            4.51,
+            4.5,
+            4.95
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 1.718,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.71,
+            1.57,
+            2.49
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 0.63,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.68,
+            0.5,
+            1.19
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "01_01_1_moving_noshadow_end.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-moving-lights\\perf30_moving\\framebuffer\\01_01_1_moving_noshadow_end.png",
+      "sha256": "e194a20a577050a3e4018a93c9a19358c5fac58d126f21535f8026dbcecfa221",
+      "bytes": 493495,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "particle_core": {
+          "mean_luma": 17.967,
+          "median_luma": 17.363,
+          "mean_rgb": [
+            10.72,
+            20.61,
+            23.36
+          ],
+          "clipped_frac_ge245": 0.004
+        },
+        "particle_halo": {
+          "mean_luma": 17.903,
+          "median_luma": 16.692,
+          "mean_rgb": [
+            11.0,
+            20.01,
+            25.12
+          ],
+          "clipped_frac_ge245": 0.001
+        },
+        "prev_pos_left": {
+          "mean_luma": 28.047,
+          "median_luma": 6.015,
+          "mean_rgb": [
+            17.3,
+            31.9,
+            36.41
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "curr_pos_right": {
+          "mean_luma": 9.641,
+          "median_luma": 6.701,
+          "mean_rgb": [
+            8.5,
+            10.03,
+            10.62
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "shadow_behind_pillar": {
+          "mean_luma": 18.906,
+          "median_luma": 21.743,
+          "mean_rgb": [
+            9.27,
+            21.53,
+            30.66
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 1.779,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.72,
+            1.65,
+            2.6
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 2.25,
+          "median_luma": 0.456,
+          "mean_rgb": [
+            1.18,
+            2.1,
+            5.84
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "02_02_1_moving_voxel_shadow_end.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-moving-lights\\perf30_moving\\framebuffer\\02_02_1_moving_voxel_shadow_end.png",
+      "sha256": "6bceda7646ec299fa820a0f00a79d281be3d100cdfc32539380888bfba912e14",
+      "bytes": 481966,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "particle_core": {
+          "mean_luma": 8.71,
+          "median_luma": 7.0,
+          "mean_rgb": [
+            7.61,
+            8.91,
+            10.59
+          ],
+          "clipped_frac_ge245": 0.0049
+        },
+        "particle_halo": {
+          "mean_luma": 12.309,
+          "median_luma": 7.413,
+          "mean_rgb": [
+            9.14,
+            12.94,
+            17.39
+          ],
+          "clipped_frac_ge245": 0.0012
+        },
+        "prev_pos_left": {
+          "mean_luma": 28.185,
+          "median_luma": 6.015,
+          "mean_rgb": [
+            17.39,
+            32.05,
+            36.57
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "curr_pos_right": {
+          "mean_luma": 9.643,
+          "median_luma": 6.701,
+          "mean_rgb": [
+            8.5,
+            10.03,
+            10.62
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "shadow_behind_pillar": {
+          "mean_luma": 18.603,
+          "median_luma": 20.814,
+          "mean_rgb": [
+            9.16,
+            21.15,
+            30.28
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 1.779,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.72,
+            1.65,
+            2.6
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 2.25,
+          "median_luma": 0.456,
+          "mean_rgb": [
+            1.18,
+            2.1,
+            5.83
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "03_03_4_moving_voxel_shadow_end.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-moving-lights\\perf30_moving\\framebuffer\\03_03_4_moving_voxel_shadow_end.png",
+      "sha256": "02861ab39843ae2c4688c741a004c5dc877b953b5d168a1f851487b0920001da",
+      "bytes": 650400,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "particle_core": {
+          "mean_luma": 63.973,
+          "median_luma": 49.909,
+          "mean_rgb": [
+            39.25,
+            72.99,
+            82.38
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "particle_halo": {
+          "mean_luma": 61.045,
+          "median_luma": 49.909,
+          "mean_rgb": [
+            34.19,
+            70.23,
+            84.17
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "prev_pos_left": {
+          "mean_luma": 37.86,
+          "median_luma": 11.275,
+          "mean_rgb": [
+            22.24,
+            43.32,
+            50.72
+          ],
+          "clipped_frac_ge245": 0.0003
+        },
+        "curr_pos_right": {
+          "mean_luma": 37.714,
+          "median_luma": 23.743,
+          "mean_rgb": [
+            22.04,
+            43.83,
+            47.34
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "shadow_behind_pillar": {
+          "mean_luma": 49.121,
+          "median_luma": 41.187,
+          "mean_rgb": [
+            27.3,
+            54.89,
+            76.65
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 5.094,
+          "median_luma": 0.684,
+          "mean_rgb": [
+            2.86,
+            5.31,
+            9.83
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 4.399,
+          "median_luma": 1.026,
+          "mean_rgb": [
+            1.97,
+            4.23,
+            11.63
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "04_04_8_moving_voxel_shadow_end.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-moving-lights\\perf30_moving\\framebuffer\\04_04_8_moving_voxel_shadow_end.png",
+      "sha256": "afccc055209441b2893a25d26ec76998307f8873e2b3ef433a76545404c90b13",
+      "bytes": 719420,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "particle_core": {
+          "mean_luma": 93.001,
+          "median_luma": 84.466,
+          "mean_rgb": [
+            52.11,
+            108.29,
+            121.51
+          ],
+          "clipped_frac_ge245": 0.0081
+        },
+        "particle_halo": {
+          "mean_luma": 90.939,
+          "median_luma": 84.064,
+          "mean_rgb": [
+            48.42,
+            106.04,
+            124.73
+          ],
+          "clipped_frac_ge245": 0.0084
+        },
+        "prev_pos_left": {
+          "mean_luma": 52.565,
+          "median_luma": 20.653,
+          "mean_rgb": [
+            31.3,
+            59.74,
+            71.39
+          ],
+          "clipped_frac_ge245": 0.0284
+        },
+        "curr_pos_right": {
+          "mean_luma": 53.679,
+          "median_luma": 38.269,
+          "mean_rgb": [
+            30.47,
+            62.76,
+            67.8
+          ],
+          "clipped_frac_ge245": 0.0153
+        },
+        "shadow_behind_pillar": {
+          "mean_luma": 73.919,
+          "median_luma": 69.239,
+          "mean_rgb": [
+            38.55,
+            84.28,
+            113.32
+          ],
+          "clipped_frac_ge245": 0.0176
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.157,
+          "median_luma": 1.254,
+          "mean_rgb": [
+            3.99,
+            8.68,
+            16.4
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "far_control_top": {
+          "mean_luma": 7.883,
+          "median_luma": 1.824,
+          "mean_rgb": [
+            3.3,
+            7.77,
+            20.48
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    }
+  }
+}

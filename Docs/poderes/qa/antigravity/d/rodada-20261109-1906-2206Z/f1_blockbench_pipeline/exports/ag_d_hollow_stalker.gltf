@@ -1,0 +1,386 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Antigravity-D Blockbench-to-glTF PoC Converter (Non-Blocking)"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "ag_d_hollow_stalker",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "root",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        1
+      ]
+    },
+    {
+      "name": "hips",
+      "translation": [
+        0.0,
+        0.975,
+        0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        2,
+        13,
+        16,
+        19
+      ]
+    },
+    {
+      "name": "spine",
+      "translation": [
+        0.0,
+        0.975,
+        0.08125
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        3
+      ]
+    },
+    {
+      "name": "chest",
+      "translation": [
+        0.0,
+        0.975,
+        -0.24375
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        4,
+        7,
+        10
+      ]
+    },
+    {
+      "name": "neck",
+      "translation": [
+        0.0,
+        1.05625,
+        -0.4875
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "translation": [
+        0.0,
+        1.21875,
+        -0.690625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        6
+      ]
+    },
+    {
+      "name": "jaw",
+      "translation": [
+        0.0,
+        1.1375,
+        -0.771875
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "leg_upper_front_right",
+      "translation": [
+        0.24375,
+        0.853125,
+        -0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        8
+      ]
+    },
+    {
+      "name": "leg_lower_front_right",
+      "translation": [
+        0.24375,
+        0.47125,
+        -0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        9
+      ]
+    },
+    {
+      "name": "paw_front_right",
+      "translation": [
+        0.24375,
+        0.138125,
+        -0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "leg_upper_front_left",
+      "translation": [
+        -0.24375,
+        0.853125,
+        -0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        11
+      ]
+    },
+    {
+      "name": "leg_lower_front_left",
+      "translation": [
+        -0.24375,
+        0.47125,
+        -0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        12
+      ]
+    },
+    {
+      "name": "paw_front_left",
+      "translation": [
+        -0.24375,
+        0.138125,
+        -0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "leg_upper_back_right",
+      "translation": [
+        0.24375,
+        0.89375,
+        0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        14
+      ]
+    },
+    {
+      "name": "leg_lower_back_right",
+      "translation": [
+        0.24375,
+        0.47125,
+        0.455
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        15
+      ]
+    },
+    {
+      "name": "paw_back_right",
+      "translation": [
+        0.24375,
+        0.138125,
+        0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "leg_upper_back_left",
+      "translation": [
+        -0.24375,
+        0.89375,
+        0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        17
+      ]
+    },
+    {
+      "name": "leg_lower_back_left",
+      "translation": [
+        -0.24375,
+        0.47125,
+        0.455
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        18
+      ]
+    },
+    {
+      "name": "paw_back_left",
+      "translation": [
+        -0.24375,
+        0.138125,
+        0.40625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "tail1",
+      "translation": [
+        0.0,
+        1.02375,
+        0.609375
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        20
+      ]
+    },
+    {
+      "name": "tail2",
+      "translation": [
+        0.0,
+        0.99125,
+        0.8775
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        21
+      ]
+    },
+    {
+      "name": "tail3",
+      "translation": [
+        0.0,
+        0.95875,
+        1.145625
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "extras": {
+    "source_bbmodel": "ag_d_hollow_stalker.bbmodel",
+    "coordinate_system": "glTF (+Y up, +Z forward, meters=1/16 block, quaternion XYZW)",
+    "geckolib_conversion_note": "GeckoLib uses 1/16 block units, Euler degrees XYZ, -Z forward, +X model-right, relative bone pivot deltas.",
+    "animation_names": [
+      "animation.hollow_stalker.pounce_bite"
+    ]
+  }
+}

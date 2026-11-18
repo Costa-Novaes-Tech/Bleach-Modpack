@@ -1,0 +1,389 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Antigravity-D Blockbench-to-glTF PoC Converter (Non-Blocking)"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "ag_d_combatant_longsword_v2_fixed",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "root",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        1
+      ]
+    },
+    {
+      "name": "hips",
+      "translation": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        2,
+        15,
+        18,
+        21
+      ]
+    },
+    {
+      "name": "spine",
+      "translation": [
+        0.0,
+        0.78125,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        3
+      ]
+    },
+    {
+      "name": "chest",
+      "translation": [
+        0.0,
+        1.15625,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        4,
+        6,
+        11
+      ]
+    },
+    {
+      "name": "neck",
+      "translation": [
+        0.0,
+        1.4375,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        5
+      ]
+    },
+    {
+      "name": "head",
+      "translation": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "shoulder_right",
+      "translation": [
+        0.25,
+        1.375,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        7
+      ]
+    },
+    {
+      "name": "arm_upper_right",
+      "translation": [
+        0.3125,
+        1.375,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        8
+      ]
+    },
+    {
+      "name": "arm_lower_right",
+      "translation": [
+        0.3125,
+        1.0625,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        9
+      ]
+    },
+    {
+      "name": "hand_right",
+      "translation": [
+        0.3125,
+        0.8125,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        10
+      ]
+    },
+    {
+      "name": "socket_weapon_right",
+      "translation": [
+        0.3125,
+        0.71875,
+        -0.03125
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "shoulder_left",
+      "translation": [
+        -0.25,
+        1.375,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        12
+      ]
+    },
+    {
+      "name": "arm_upper_left",
+      "translation": [
+        -0.3125,
+        1.375,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        13
+      ]
+    },
+    {
+      "name": "arm_lower_left",
+      "translation": [
+        -0.3125,
+        1.0625,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        14
+      ]
+    },
+    {
+      "name": "hand_left",
+      "translation": [
+        -0.3125,
+        0.8125,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "leg_upper_right",
+      "translation": [
+        0.125,
+        0.75,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        16
+      ]
+    },
+    {
+      "name": "leg_lower_right",
+      "translation": [
+        0.125,
+        0.40625,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        17
+      ]
+    },
+    {
+      "name": "foot_right",
+      "translation": [
+        0.125,
+        0.09375,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "leg_upper_left",
+      "translation": [
+        -0.125,
+        0.75,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        19
+      ]
+    },
+    {
+      "name": "leg_lower_left",
+      "translation": [
+        -0.125,
+        0.40625,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "children": [
+        20
+      ]
+    },
+    {
+      "name": "foot_left",
+      "translation": [
+        -0.125,
+        0.09375,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "sheath_waist_left",
+      "translation": [
+        -0.2875,
+        0.71875,
+        0.0
+      ],
+      "rotation": [
+        0.190344,
+        0.01331,
+        0.068475,
+        0.979236
+      ]
+    }
+  ],
+  "extras": {
+    "source_bbmodel": "ag_d_combatant_longsword_v2_fixed.bbmodel",
+    "coordinate_system": "glTF (+Y up, +Z forward, meters=1/16 block, quaternion XYZW)",
+    "geckolib_conversion_note": "GeckoLib uses 1/16 block units, Euler degrees XYZ, -Z forward, +X model-right, relative bone pivot deltas.",
+    "animation_names": [
+      "animation.combatant.loco_slash_guard_v1_flawed",
+      "animation.combatant.loco_slash_guard_v2_fixed",
+      "animation.combatant.combo_cancel_v1_flawed",
+      "animation.combatant.combo_cancel_v2_fixed"
+    ]
+  }
+}

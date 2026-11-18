@@ -1,0 +1,346 @@
+[
+  {
+    "t_wall": 1794360491.109,
+    "kind": "world_reuse",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon\\saves\\F1-Photon-Runtime-20261110"
+  },
+  {
+    "t_wall": 1794360491.36,
+    "kind": "client_launched",
+    "pid": 19408,
+    "java": "C:/Program Files/Eclipse Adoptium/jdk-17.0.20.101-hotspot/bin/java.exe",
+    "version": "1.20.1-forge-47.4.10"
+  },
+  {
+    "t_wall": 1794360582.491,
+    "kind": "world_joined",
+    "seconds": 91.1
+  },
+  {
+    "t_wall": 1794360588.496,
+    "kind": "window",
+    "hwnd": 329808,
+    "title": "Minecraft* Forge 1.20.1 - Singleplayer",
+    "pid": 19408
+  },
+  {
+    "t_wall": 1794360588.496,
+    "kind": "video_skipped",
+    "reason": "sessao de execucao roda no desktop isolado exebox-*; gdigrab/PrintWindow nao enxergam superficie OpenGL deste desktop (evidenciado em diag_frame0.png exibindo desktop Default/Blockbench). Framebuffers reais sao capturados direto de Minecraft Screenshot.grab (F2)."
+  },
+  {
+    "t_wall": 1794360588.498,
+    "kind": "perf_started",
+    "tool": "win32_GetProcessTimes_GetProcessMemoryInfo",
+    "file": "process_metrics.csv",
+    "note": "CPU% e WorkingSet/Private MB reais do PID Java via Win32 API; FPS via HUD F3 + ticks via /debug"
+  },
+  {
+    "t_wall": 1794360588.897,
+    "kind": "framebuffer_screenshot",
+    "label": "initial_join_view",
+    "source": "2026-11-10_22.29.48.png",
+    "file": "00_initial_join_view.png",
+    "bytes": 308564,
+    "sha256": "840adca7cb0f5aa0858d252f482a7538dfcae817592b6fe2d96333ac06c876b0"
+  },
+  {
+    "t_wall": 1794360589.961,
+    "kind": "command",
+    "label": "server_debug_start",
+    "command": "/debug start"
+  },
+  {
+    "t_wall": 1794360591.07,
+    "kind": "command",
+    "label": "time",
+    "command": "/time set 6000"
+  },
+  {
+    "t_wall": 1794360592.132,
+    "kind": "command",
+    "label": "weather",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794360593.365,
+    "kind": "command",
+    "label": "backdrop",
+    "command": "/fill 4 -60 -3 4 -55 3 minecraft:black_concrete"
+  },
+  {
+    "t_wall": 1794360594.576,
+    "kind": "command",
+    "label": "floor",
+    "command": "/fill 1 -61 -2 3 -61 2 minecraft:smooth_stone"
+  },
+  {
+    "t_wall": 1794360595.699,
+    "kind": "command",
+    "label": "cleanup",
+    "command": "/kill @e[type=!minecraft:player]"
+  },
+  {
+    "t_wall": 1794360597.141,
+    "kind": "command",
+    "label": "dummy",
+    "command": "/summon minecraft:armor_stand 2.5 -60 0.5 {NoGravity:1b,ShowArms:1b,Rotation:[90f,0f]}"
+  },
+  {
+    "t_wall": 1794360598.246,
+    "kind": "command",
+    "label": "camera",
+    "command": "/tp @s -1.5 -59 0.5 -90 8"
+  },
+  {
+    "t_wall": 1794360601.892,
+    "kind": "framebuffer_screenshot",
+    "label": "baseline_OFF_F3_metrics",
+    "source": "2026-11-10_22.30.01.png",
+    "file": "01_baseline_OFF_F3_metrics.png",
+    "bytes": 214686,
+    "sha256": "2af4526d00ffb629145f7912a9101e68a0ea03f4f2858569633a1ff248a8137b"
+  },
+  {
+    "t_wall": 1794360602.744,
+    "kind": "framebuffer_screenshot",
+    "label": "control_vanilla_OFF",
+    "source": "2026-11-10_22.30.02.png",
+    "file": "02_control_vanilla_OFF.png",
+    "bytes": 194573,
+    "sha256": "f2286ebda4fd3e86c38e38d9a73860875862107fef7f05fc89679988a55f68fd"
+  },
+  {
+    "t_wall": 1794360604.043,
+    "kind": "command",
+    "label": "control_vanilla_trigger",
+    "command": "/particle minecraft:flame 2.5 -59 0.5 0.3 0.6 0.3 0.005 120 force"
+  },
+  {
+    "t_wall": 1794360604.829,
+    "kind": "framebuffer_screenshot",
+    "label": "control_vanilla_ON",
+    "source": "2026-11-10_22.30.04.png",
+    "file": "03_control_vanilla_ON.png",
+    "bytes": 214512,
+    "sha256": "1986d29b779054ddce00a654777ccf70204ca98b13b5fd72d2dcfbbd46855ff7"
+  },
+  {
+    "t_wall": 1794360608.167,
+    "kind": "command",
+    "label": "sword_trail_cache_clear",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794360609.974,
+    "kind": "command",
+    "label": "sword_trail_spawn_blade",
+    "command": "/summon minecraft:snowball 2.0 -59.5 -1.4 {NoGravity:1b,Tags:[\"fx_blade\"]}"
+  },
+  {
+    "t_wall": 1794360610.57,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_sword_trail_short_OFF",
+    "source": "2026-11-10_22.30.10.png",
+    "file": "04_fx_f1_sword_trail_short_OFF.png",
+    "bytes": 190901,
+    "sha256": "4bb32755188ff406fac0efcd1c5446f60e23bf3e06ad3472ec12a0ab103ad0e3"
+  },
+  {
+    "t_wall": 1794360611.875,
+    "kind": "command",
+    "label": "fx_f1_sword_trail_short_trigger",
+    "command": "/photon fx photon:fx_f1_sword_trail_short entity @e[tag=fx_blade,limit=1]"
+  },
+  {
+    "t_wall": 1794360612.943,
+    "kind": "command",
+    "label": "sword_trail_launch_arc",
+    "command": "/data merge entity @e[tag=fx_blade,limit=1] {NoGravity:0b,Motion:[0.0d,0.20d,0.16d]}"
+  },
+  {
+    "t_wall": 1794360613.443,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_sword_trail_short_ON_arc_1",
+    "source": "2026-11-10_22.30.13.png",
+    "file": "05_fx_f1_sword_trail_short_ON_arc_1.png",
+    "bytes": 189623,
+    "sha256": "c27e62ba5f560a6a9f9194590897b6ef688f0fcb7953a86ac887e66abf731ce9"
+  },
+  {
+    "t_wall": 1794360613.987,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_sword_trail_short_ON_arc_2",
+    "source": "2026-11-10_22.30.13_2.png",
+    "file": "06_fx_f1_sword_trail_short_ON_arc_2.png",
+    "bytes": 196604,
+    "sha256": "8da8d0d0d1e6be9facaf554d8484a204b54a64441a132584cd36f427f2e03cb3"
+  },
+  {
+    "t_wall": 1794360616.368,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_sword_trail_short_ENDED",
+    "source": "2026-11-10_22.30.16.png",
+    "file": "07_fx_f1_sword_trail_short_ENDED.png",
+    "bytes": 190142,
+    "sha256": "cf6f6d354815e701607b342b10e7a1de27a352a8b26a26d4ce7f1ff74cb140c5"
+  },
+  {
+    "t_wall": 1794360617.098,
+    "kind": "command",
+    "label": "sword_trail_cleanup",
+    "command": "/kill @e[tag=fx_blade]"
+  },
+  {
+    "t_wall": 1794360618.301,
+    "kind": "command",
+    "label": "impact_cache_clear",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794360619.284,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_projectile_impact_OFF",
+    "source": "2026-11-10_22.30.19.png",
+    "file": "08_fx_f1_projectile_impact_OFF.png",
+    "bytes": 194619,
+    "sha256": "46237f816af72b552eb12a8437070fa66898f9429cd89e5a1f75fef522996c1b"
+  },
+  {
+    "t_wall": 1794360620.512,
+    "kind": "command",
+    "label": "fx_f1_projectile_impact_trigger",
+    "command": "/photon fx photon:fx_f1_projectile_impact block 2 -59 0"
+  },
+  {
+    "t_wall": 1794360620.954,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_projectile_impact_ON_t+0.25s",
+    "source": "2026-11-10_22.30.20.png",
+    "file": "09_fx_f1_projectile_impact_ON_t+0.25s.png",
+    "bytes": 248995,
+    "sha256": "0660deb28d0cffc404d963d7bb465d81c0c3ea14c103fdda3424a2e5552b1a0d"
+  },
+  {
+    "t_wall": 1794360621.639,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_projectile_impact_ON_t+0.75s",
+    "source": "2026-11-10_22.30.21.png",
+    "file": "10_fx_f1_projectile_impact_ON_t+0.75s.png",
+    "bytes": 196305,
+    "sha256": "4c9e1baad477815ec52a70834f37a50ee46863491cbe9458e5cfef080e8afd0a"
+  },
+  {
+    "t_wall": 1794360623.67,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_projectile_impact_ENDED",
+    "source": "2026-11-10_22.30.23.png",
+    "file": "11_fx_f1_projectile_impact_ENDED.png",
+    "bytes": 194492,
+    "sha256": "256005c62c3b729d1500d0b6cae642f53cb9e701dff0df0d31dcb1524248c714"
+  },
+  {
+    "t_wall": 1794360624.465,
+    "kind": "command",
+    "label": "aura_cache_clear",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794360625.445,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_transformation_aura_OFF",
+    "source": "2026-11-10_22.30.25.png",
+    "file": "12_fx_f1_transformation_aura_OFF.png",
+    "bytes": 195178,
+    "sha256": "e47b5f0e94cc67b7423ab88861e14e3aabaab43990c1ac93af39acd525cffa0e"
+  },
+  {
+    "t_wall": 1794360626.859,
+    "kind": "command",
+    "label": "fx_f1_transformation_aura_trigger",
+    "command": "/photon fx photon:fx_f1_transformation_aura entity @e[type=minecraft:armor_stand,limit=1]"
+  },
+  {
+    "t_wall": 1794360627.593,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_transformation_aura_ON_t+0.5s",
+    "source": "2026-11-10_22.30.27.png",
+    "file": "13_fx_f1_transformation_aura_ON_t+0.5s.png",
+    "bytes": 278162,
+    "sha256": "9962a226f502149702c1b4afe0fe0f090268ec4afaa4a0778cc6f7aa74ef4163"
+  },
+  {
+    "t_wall": 1794360628.583,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_transformation_aura_ON_t+1.3s",
+    "source": "2026-11-10_22.30.28.png",
+    "file": "14_fx_f1_transformation_aura_ON_t+1.3s.png",
+    "bytes": 297537,
+    "sha256": "55a003cef20cf355cd0193b0659bdb0ababc7e1d301a55ca240a4bae0f174159"
+  },
+  {
+    "t_wall": 1794360629.729,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_transformation_aura_ON_F3_metrics",
+    "source": "2026-11-10_22.30.29.png",
+    "file": "15_fx_f1_transformation_aura_ON_F3_metrics.png",
+    "bytes": 312032,
+    "sha256": "b32582db2321f4af66eb835910747800ec7b7a0f93eb3f446b234263dc90490f"
+  },
+  {
+    "t_wall": 1794360631.084,
+    "kind": "command",
+    "label": "fx_f1_transformation_aura_remove",
+    "command": "/photon fx remove entity @e[type=minecraft:armor_stand] true"
+  },
+  {
+    "t_wall": 1794360633.058,
+    "kind": "framebuffer_screenshot",
+    "label": "fx_f1_transformation_aura_STOPPED",
+    "source": "2026-11-10_22.30.32.png",
+    "file": "16_fx_f1_transformation_aura_STOPPED.png",
+    "bytes": 190883,
+    "sha256": "49b887a69d1ee801720943f1451332b84d7f3c3ec258a62bee1ad721190d5826"
+  },
+  {
+    "t_wall": 1794360634.043,
+    "kind": "command",
+    "label": "negative_control_missing_fx",
+    "command": "/photon fx photon:nao_existe_controle block 2 -59 0"
+  },
+  {
+    "t_wall": 1794360635.011,
+    "kind": "framebuffer_screenshot",
+    "label": "negative_control_missing_fx_chat",
+    "source": "2026-11-10_22.30.34.png",
+    "file": "17_negative_control_missing_fx_chat.png",
+    "bytes": 186251,
+    "sha256": "a66e7ae1fd60b4fb0e119d06021f910a2cca59c360d469db3842889f8119abdd"
+  },
+  {
+    "t_wall": 1794360636.496,
+    "kind": "command",
+    "label": "open_editor",
+    "command": "/photon_editor"
+  },
+  {
+    "t_wall": 1794360640.18,
+    "kind": "framebuffer_screenshot",
+    "label": "photon_editor_opened",
+    "source": "2026-11-10_22.30.40.png",
+    "file": "18_photon_editor_opened.png",
+    "bytes": 87338,
+    "sha256": "78eace15f346ccc5361bcd0922fa477d7b938938162fb83482f9aa5f0673724d"
+  },
+  {
+    "t_wall": 1794360642.138,
+    "kind": "command",
+    "label": "server_debug_stop",
+    "command": "/debug stop"
+  },
+  {
+    "t_wall": 1794360646.299,
+    "kind": "client_stopped",
+    "code": 1
+  }
+]

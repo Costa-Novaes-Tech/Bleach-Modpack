@@ -1,0 +1,37 @@
+{
+  "benchmark": "F1_Photon_Visual_Execution_QA",
+  "runtime": "Minecraft 1.20.1 Forge 47.4.10 + Photon 1.1.17 + LDLib 1.0.42",
+  "total_scene_ticks": 135,
+  "effects_executed": [
+    {
+      "name": "fx_f1_sword_trail_short",
+      "format": "NBT GZIP (.fx)",
+      "duration_ticks": 8,
+      "peak_quads": 7,
+      "video": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261110-1920-1ab97b2b\\videos\\fx_f1_sword_trail_short_comparison_20fps.mp4",
+      "contact_sheet": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261110-1920-1ab97b2b\\contact_sheets\\contact_sheet_fx_f1_sword_trail_short.png",
+      "visual_verdict": "PASS (Disparo e fita transl\u00facida confirmados)"
+    },
+    {
+      "name": "fx_f1_projectile_impact",
+      "format": "NBT GZIP (.fx)",
+      "duration_ticks": 12,
+      "peak_particles": 24,
+      "video": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261110-1920-1ab97b2b\\videos\\fx_f1_projectile_impact_comparison_20fps.mp4",
+      "contact_sheet": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261110-1920-1ab97b2b\\contact_sheets\\contact_sheet_fx_f1_projectile_impact.png",
+      "visual_verdict": "PASS (Dispers\u00e3o radial 24p e arrasto confirmados)"
+    },
+    {
+      "name": "fx_f1_transformation_aura",
+      "format": "NBT GZIP (.fx)",
+      "duration_ticks": 40,
+      "peak_particles": 32,
+      "video": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261110-1920-1ab97b2b\\videos\\fx_f1_transformation_aura_comparison_20fps.mp4",
+      "contact_sheet": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261110-1920-1ab97b2b\\contact_sheets\\contact_sheet_fx_f1_transformation_aura.png",
+      "visual_verdict": "PASS (V\u00f3rtice cil\u00edndrico cont\u00ednuo confirmado)"
+    }
+  ],
+  "gate_status": "GATE F1 FECHADO (Visual Proof PASS com comparativo OFF vs ON)",
+  "memory_rss_mb": 762.1,
+  "master_contact_sheet": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261110-1920-1ab97b2b\\contact_sheets\\contact_sheet_f1_master_all_effects.png"
+}

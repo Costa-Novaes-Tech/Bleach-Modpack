@@ -1,0 +1,70 @@
+{
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_kanabo.animation.json": {
+    "bytes": 278398,
+    "sha256": "7bcee39fb531406056a2f3894e84094a9108befde8ccaae3d7e6b112b1db1c06"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_kanabo.bbmodel": {
+    "bytes": 525540,
+    "sha256": "52bef46e370273edac32b99b0aad5e93687a9fefb6ec18f52806886d26219222"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_longsword.animation.json": {
+    "bytes": 300330,
+    "sha256": "88015ca1ff715e5a99d0d72ac8665f8e472b364202ee4daed6a5e97af65b3dd2"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_longsword.bbmodel": {
+    "bytes": 563613,
+    "sha256": "ce7c9309bf05a46a1829cde507daffd05f0a43151fc3efe635e33ab83d0beddf"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_offhand.animation.json": {
+    "bytes": 293953,
+    "sha256": "a44afd52bd9732799d2714763e0d3217c4b17bd540b115868900acc4affbd70a"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_offhand.bbmodel": {
+    "bytes": 554144,
+    "sha256": "54ea8e2c2fb9b31a9e3dd6d408dc09b5fbfd9b98bbcd1f20e7b5cdcb95b72a6b"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_spear.animation.json": {
+    "bytes": 278407,
+    "sha256": "1a21ed2de7470ce082d50b9a8eb4e998c37393eda49fe6fceb152476453e790c"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_spear.bbmodel": {
+    "bytes": 525504,
+    "sha256": "ec78dc45a5331fe6fc9bda6abef3e4a92a0dc53b70d33fc8b46647fe5e3dfce3"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_swap.animation.json": {
+    "bytes": 112363,
+    "sha256": "8b1f69c9f3aa34d38a570a3a7ee62b428652edfcaead932263625bdd6b075d57"
+  },
+  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\models\\lab\\antigravity\\rodada_20261111_v4\\ag_d_v4_swap.bbmodel": {
+    "bytes": 276630,
+    "sha256": "5648525146510a1b970f01430fd2457670893551bed1c561b2030755167f9ce2"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261111-v4-refinamento\\f0_rig_modelos\\ag_d_combatant_v4_texture.png": {
+    "bytes": 1227,
+    "sha256": "d2c1a3d4881e280abe4183f2b7447a2e24fd705ba307e53a8692b4f2809d8fa9"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261111-v4-refinamento\\f2_colisao_obb_e_metricas\\v4_fk_and_obb_telemetry_summary.png": {
+    "bytes": 91370,
+    "sha256": "a7bfa699807ac1d4164781cab38be34e89a4cedfa6d8fa9f2ba6fc5209e07932"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261111-v4-refinamento\\telemetria\\v3_vs_v4_comparison.json": {
+    "bytes": 12126,
+    "sha256": "46eddb68dee20d02bfa0946b31a3ffae49bfe4e6c8df586903fe4a838bfbb361"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261111-v4-refinamento\\telemetria\\v4_blockbench_live_results.json": {
+    "bytes": 58,
+    "sha256": "c3afe5a72121c270c59fda18045c178a1dd5b83c2ace524a4f85fd2819c993ce"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261111-v4-refinamento\\telemetria\\v4_fk_kinematics_telemetry.json": {
+    "bytes": 39407,
+    "sha256": "bab0ad5dcbf5507af78d3633fc907b6b66238978c62a843237bfed4599641294"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261111-v4-refinamento\\telemetria\\v4_geometry_hygiene.json": {
+    "bytes": 2405,
+    "sha256": "124125b2ae8c5d56827b365d344214eafa51dacfb10f550234bfc1a4d2844ed6"
+  },
+  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\d\\rodada-20261111-v4-refinamento\\telemetria\\v4_obb_clearance_telemetry.json": {
+    "bytes": 64931,
+    "sha256": "5322570f93871733118424ee1211b97373f03a5908ef5c17cd93274deaa98da6"
+  }
+}

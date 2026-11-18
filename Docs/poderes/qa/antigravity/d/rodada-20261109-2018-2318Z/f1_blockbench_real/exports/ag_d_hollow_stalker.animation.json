@@ -1,0 +1,10 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hollow_stalker.pounce_bite": {
+      "animation_length": 2.8,
+      "loop": false,
+      "bones": {}
+    }
+  }
+}

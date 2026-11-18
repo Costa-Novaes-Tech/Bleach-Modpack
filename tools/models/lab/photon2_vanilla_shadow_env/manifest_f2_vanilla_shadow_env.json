@@ -1,0 +1,82 @@
+{
+  "format": "photon_2_nbt_gzip",
+  "photon_target_version": "2.2.11",
+  "mc_target_version": "1.21.1",
+  "neoforge_target_version": "21.1.265",
+  "repo_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\photon2_vanilla_shadow_env",
+  "runtime_fx_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\ldlib2\\assets\\photon\\fx",
+  "effects": {
+    "fx_f2v_light_torch": {
+      "resource_location": "photon:fx_f2v_light_torch",
+      "fx_bytes": 1093,
+      "fx_sha256": "e60fa1bd18192a2e7db8be246299d04c3d23e7243e38f2cab57a3ea97803ee46",
+      "fxproj_bytes": 1141,
+      "fxproj_sha256": "8adda7885661cfa4afa4e4b2694a6d27bda6f7faa5c5396c8c812fdd19047568",
+      "roundtrip_ok": true,
+      "module_count": 2
+    },
+    "fx_f2v_light_soul": {
+      "resource_location": "photon:fx_f2v_light_soul",
+      "fx_bytes": 1103,
+      "fx_sha256": "ad62c67ae48100ed6f0d37405535a4d09f8a72ecbdceffd1387bac65b97e931f",
+      "fxproj_bytes": 1151,
+      "fxproj_sha256": "32ddc425155c8a468b7742ce568545bbe419bcc2f4028d78a86d7c766c91dba0",
+      "roundtrip_ok": true,
+      "module_count": 2
+    },
+    "fx_f2v_light_redstone": {
+      "resource_location": "photon:fx_f2v_light_redstone",
+      "fx_bytes": 1104,
+      "fx_sha256": "f6b9765232757ad4f13823e51dadab5784ab65d5d99f4a5f7e41c8931d0cfe17",
+      "fxproj_bytes": 1153,
+      "fxproj_sha256": "d4f450261f22ebeec18cc4523ba4a038c53f47c28dcd58dbba81ef940828b5cc",
+      "roundtrip_ok": true,
+      "module_count": 2
+    },
+    "fx_f2v_light_glowstone": {
+      "resource_location": "photon:fx_f2v_light_glowstone",
+      "fx_bytes": 1099,
+      "fx_sha256": "639a4da310a14c21c789cc739c5b24962e8c1b665ac55118e929d23144139e9a",
+      "fxproj_bytes": 1147,
+      "fxproj_sha256": "18ca23f224213408a9fb447b207858f8a4d6a5bb388390bd80f501f7d420f89c",
+      "roundtrip_ok": true,
+      "module_count": 2
+    },
+    "fx_f2v_light_sealantern": {
+      "resource_location": "photon:fx_f2v_light_sealantern",
+      "fx_bytes": 1105,
+      "fx_sha256": "290543d63b1d002bfc20d4cf38fa6f91070fe588b5b3378e4475ae9296764684",
+      "fxproj_bytes": 1152,
+      "fxproj_sha256": "8ddd4ed4b81b138043902b620568143e6808e3d4e9795cba35ce1af4d18f8ff8",
+      "roundtrip_ok": true,
+      "module_count": 2
+    },
+    "fx_f2v_light_lava": {
+      "resource_location": "photon:fx_f2v_light_lava",
+      "fx_bytes": 1100,
+      "fx_sha256": "d9da6b6cc9234d702dd38e6c075e02fcbd2f9ff0b098250f27a7f30d6d5c956e",
+      "fxproj_bytes": 1147,
+      "fxproj_sha256": "fb775f27ae940481fbbb7cbd140afeb4ad78fb9a5536b059d905a151d241c645",
+      "roundtrip_ok": true,
+      "module_count": 2
+    },
+    "fx_f2v_shadow_probe": {
+      "resource_location": "photon:fx_f2v_shadow_probe",
+      "fx_bytes": 1110,
+      "fx_sha256": "dab980477d780a70830c28a3a1bedd45f166c7a90feece7678b81bf7225a99b7",
+      "fxproj_bytes": 1157,
+      "fxproj_sha256": "e1e79d2abdf694b4b85fbe32fc06c1687a77cbd2fc59b79aafc5a5bc59433433",
+      "roundtrip_ok": true,
+      "module_count": 2
+    },
+    "fx_f2v_env_probe": {
+      "resource_location": "photon:fx_f2v_env_probe",
+      "fx_bytes": 1110,
+      "fx_sha256": "b9a3b769931cad3d68eb4cbce055c462911bd34e5877cf1ad4a8eb08792f6b33",
+      "fxproj_bytes": 1157,
+      "fxproj_sha256": "458c63101073bf6dc70f92a8a76bb345310d51627f45be084d6e564b7f9c9dfe",
+      "roundtrip_ok": true,
+      "module_count": 2
+    }
+  }
+}

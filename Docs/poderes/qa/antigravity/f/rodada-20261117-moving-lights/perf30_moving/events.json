@@ -1,0 +1,1180 @@
+[
+  {
+    "t_wall": 1794936876.358,
+    "kind": "world_reuse",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\saves\\F2-Photon2-Matrix-20261116"
+  },
+  {
+    "t_wall": 1794936876.626,
+    "kind": "client_launched",
+    "pid": 31104,
+    "shadow_mode": "VOXEL",
+    "world": "F2-Photon2-Matrix-20261116"
+  },
+  {
+    "t_wall": 1794936904.831,
+    "kind": "world_joined",
+    "seconds": 28.2
+  },
+  {
+    "t_wall": 1794936910.832,
+    "kind": "window",
+    "hwnd": 6948526,
+    "title": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "pid": 31104
+  },
+  {
+    "t_wall": 1794936912.081,
+    "kind": "command",
+    "label": "setup_00",
+    "command": "/gamemode creative @p"
+  },
+  {
+    "t_wall": 1794936913.276,
+    "kind": "command",
+    "label": "setup_01",
+    "command": "/time set 18000"
+  },
+  {
+    "t_wall": 1794936914.463,
+    "kind": "command",
+    "label": "setup_02",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794936915.798,
+    "kind": "command",
+    "label": "setup_03",
+    "command": "/gamerule doDaylightCycle false"
+  },
+  {
+    "t_wall": 1794936917.114,
+    "kind": "command",
+    "label": "setup_04",
+    "command": "/gamerule doMobSpawning false"
+  },
+  {
+    "t_wall": 1794936918.453,
+    "kind": "command",
+    "label": "setup_05",
+    "command": "/kill @e[type=!minecraft:player]"
+  },
+  {
+    "t_wall": 1794936919.935,
+    "kind": "command",
+    "label": "setup_06",
+    "command": "/fill -6 -61 -7 9 -52 7 minecraft:obsidian hollow"
+  },
+  {
+    "t_wall": 1794936921.315,
+    "kind": "command",
+    "label": "setup_07",
+    "command": "/fill -5 -60 -6 8 -53 6 minecraft:air"
+  },
+  {
+    "t_wall": 1794936922.788,
+    "kind": "command",
+    "label": "setup_08",
+    "command": "/fill -5 -61 -5 8 -61 5 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794936924.24,
+    "kind": "command",
+    "label": "setup_09",
+    "command": "/fill 8 -60 -5 8 -53 5 minecraft:stone_bricks"
+  },
+  {
+    "t_wall": 1794936925.669,
+    "kind": "command",
+    "label": "setup_10",
+    "command": "/fill 4 -60 -2 4 -58 -2 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794936927.091,
+    "kind": "command",
+    "label": "setup_11",
+    "command": "/fill 4 -60 0 4 -59 0 minecraft:oak_fence"
+  },
+  {
+    "t_wall": 1794936928.631,
+    "kind": "command",
+    "label": "setup_12",
+    "command": "/setblock 4 -59 1 minecraft:oak_leaves[persistent=true]"
+  },
+  {
+    "t_wall": 1794936930.013,
+    "kind": "command",
+    "label": "setup_13",
+    "command": "/fill 4 -60 2 4 -59 2 minecraft:glass"
+  },
+  {
+    "t_wall": 1794936931.437,
+    "kind": "command",
+    "label": "setup_14",
+    "command": "/setblock 4 -61 3 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794936932.785,
+    "kind": "command",
+    "label": "setup_15",
+    "command": "/setblock 4 -60 3 minecraft:water"
+  },
+  {
+    "t_wall": 1794936934.175,
+    "kind": "command",
+    "label": "setup_16",
+    "command": "/setblock -4 -60 -1 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794936935.55,
+    "kind": "command",
+    "label": "setup_17",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794936936.866,
+    "kind": "command",
+    "label": "setup_18",
+    "command": "/tp @p -3.5 -59.0 -0.5 -88 10"
+  },
+  {
+    "t_wall": 1794936938.239,
+    "kind": "command",
+    "label": "clear_side_props",
+    "command": "/fill 4 -60 0 4 -58 3 minecraft:air"
+  },
+  {
+    "t_wall": 1794936942.911,
+    "kind": "command",
+    "label": "00_baseline_off_dbg_start",
+    "command": "/debug start"
+  },
+  {
+    "t_wall": 1794937034.076,
+    "kind": "command",
+    "label": "00_baseline_off_dbg_stop",
+    "command": "/debug stop"
+  },
+  {
+    "t_wall": 1794937034.204,
+    "kind": "framebuffer_screenshot",
+    "label": "00_baseline_off_end",
+    "source": "2026-11-17_14.37.14.png",
+    "file": "00_00_baseline_off_end.png",
+    "bytes": 222828,
+    "sha256": "575fb35335104591b8811522828d3001e51b42ba68c623f70d1785d5698577c6"
+  },
+  {
+    "t_wall": 1794937036.439,
+    "kind": "command",
+    "label": "kill_f2_p_0",
+    "command": "/kill @e[tag=f2_p_0]"
+  },
+  {
+    "t_wall": 1794937038.579,
+    "kind": "command",
+    "label": "summon_f2_p_0",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.0 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_0\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937040.318,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_on_0",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_noshadow entity @e[tag=f2_p_0,limit=1]"
+  },
+  {
+    "t_wall": 1794937042.989,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_dbg_start",
+    "command": "/debug start"
+  },
+  {
+    "t_wall": 1794937044.411,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_rst_0_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937046.101,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_mot_0_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937077.517,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_rst_1_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937079.168,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_mot_1_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937110.595,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_rst_2_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937112.259,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_mot_2_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937143.447,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_dbg_stop",
+    "command": "/debug stop"
+  },
+  {
+    "t_wall": 1794937143.643,
+    "kind": "framebuffer_screenshot",
+    "label": "01_1_moving_noshadow_end",
+    "source": "2026-11-17_14.39.03.png",
+    "file": "01_01_1_moving_noshadow_end.png",
+    "bytes": 493495,
+    "sha256": "e194a20a577050a3e4018a93c9a19358c5fac58d126f21535f8026dbcecfa221"
+  },
+  {
+    "t_wall": 1794937145.155,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_off_0",
+    "command": "/photon fx remove entity @e[tag=f2_p_0,limit=1] true"
+  },
+  {
+    "t_wall": 1794937146.415,
+    "kind": "command",
+    "label": "01_1_moving_noshadow_kill_0",
+    "command": "/kill @e[tag=f2_p_0]"
+  },
+  {
+    "t_wall": 1794937148.653,
+    "kind": "command",
+    "label": "kill_f2_p_0",
+    "command": "/kill @e[tag=f2_p_0]"
+  },
+  {
+    "t_wall": 1794937150.775,
+    "kind": "command",
+    "label": "summon_f2_p_0",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.0 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_0\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937152.498,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_on_0",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_0,limit=1]"
+  },
+  {
+    "t_wall": 1794937155.167,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_dbg_start",
+    "command": "/debug start"
+  },
+  {
+    "t_wall": 1794937156.586,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_rst_0_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937158.235,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_mot_0_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937189.654,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_rst_1_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937191.303,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_mot_1_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937222.721,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_rst_2_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937224.368,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_mot_2_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937255.53,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_dbg_stop",
+    "command": "/debug stop"
+  },
+  {
+    "t_wall": 1794937255.674,
+    "kind": "framebuffer_screenshot",
+    "label": "02_1_moving_voxel_shadow_end",
+    "source": "2026-11-17_14.40.55.png",
+    "file": "02_02_1_moving_voxel_shadow_end.png",
+    "bytes": 481966,
+    "sha256": "6bceda7646ec299fa820a0f00a79d281be3d100cdfc32539380888bfba912e14"
+  },
+  {
+    "t_wall": 1794937257.19,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_off_0",
+    "command": "/photon fx remove entity @e[tag=f2_p_0,limit=1] true"
+  },
+  {
+    "t_wall": 1794937258.428,
+    "kind": "command",
+    "label": "02_1_moving_voxel_shadow_kill_0",
+    "command": "/kill @e[tag=f2_p_0]"
+  },
+  {
+    "t_wall": 1794937260.664,
+    "kind": "command",
+    "label": "kill_f2_p_0",
+    "command": "/kill @e[tag=f2_p_0]"
+  },
+  {
+    "t_wall": 1794937262.781,
+    "kind": "command",
+    "label": "summon_f2_p_0",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.0 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_0\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937264.508,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_on_0",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_0,limit=1]"
+  },
+  {
+    "t_wall": 1794937265.745,
+    "kind": "command",
+    "label": "kill_f2_p_1",
+    "command": "/kill @e[tag=f2_p_1]"
+  },
+  {
+    "t_wall": 1794937267.872,
+    "kind": "command",
+    "label": "summon_f2_p_1",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -1.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_1\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937269.599,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_on_1",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_1,limit=1]"
+  },
+  {
+    "t_wall": 1794937270.836,
+    "kind": "command",
+    "label": "kill_f2_p_2",
+    "command": "/kill @e[tag=f2_p_2]"
+  },
+  {
+    "t_wall": 1794937272.957,
+    "kind": "command",
+    "label": "summon_f2_p_2",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 0.0 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_2\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937274.7,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_on_2",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_2,limit=1]"
+  },
+  {
+    "t_wall": 1794937275.936,
+    "kind": "command",
+    "label": "kill_f2_p_3",
+    "command": "/kill @e[tag=f2_p_3]"
+  },
+  {
+    "t_wall": 1794937278.053,
+    "kind": "command",
+    "label": "summon_f2_p_3",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 1.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_3\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937279.777,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_on_3",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_3,limit=1]"
+  },
+  {
+    "t_wall": 1794937282.444,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_dbg_start",
+    "command": "/debug start"
+  },
+  {
+    "t_wall": 1794937283.862,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_0_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937285.507,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_0_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937286.928,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_0_1",
+    "command": "/tp @e[tag=f2_p_1,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937288.569,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_0_1",
+    "command": "/data merge entity @e[tag=f2_p_1,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937289.973,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_0_2",
+    "command": "/tp @e[tag=f2_p_2,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937291.613,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_0_2",
+    "command": "/data merge entity @e[tag=f2_p_2,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937293.018,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_0_3",
+    "command": "/tp @e[tag=f2_p_3,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937294.66,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_0_3",
+    "command": "/data merge entity @e[tag=f2_p_3,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937326.114,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_1_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937327.854,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_1_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937329.387,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_1_1",
+    "command": "/tp @e[tag=f2_p_1,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937331.129,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_1_1",
+    "command": "/data merge entity @e[tag=f2_p_1,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937332.595,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_1_2",
+    "command": "/tp @e[tag=f2_p_2,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937334.367,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_1_2",
+    "command": "/data merge entity @e[tag=f2_p_2,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937335.825,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_1_3",
+    "command": "/tp @e[tag=f2_p_3,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937337.619,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_1_3",
+    "command": "/data merge entity @e[tag=f2_p_3,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937369.035,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_2_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937370.682,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_2_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937372.098,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_2_1",
+    "command": "/tp @e[tag=f2_p_1,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937373.746,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_2_1",
+    "command": "/data merge entity @e[tag=f2_p_1,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937375.154,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_2_2",
+    "command": "/tp @e[tag=f2_p_2,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937376.805,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_2_2",
+    "command": "/data merge entity @e[tag=f2_p_2,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937378.215,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_rst_2_3",
+    "command": "/tp @e[tag=f2_p_3,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937379.866,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_mot_2_3",
+    "command": "/data merge entity @e[tag=f2_p_3,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937411.028,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_dbg_stop",
+    "command": "/debug stop"
+  },
+  {
+    "t_wall": 1794937411.244,
+    "kind": "framebuffer_screenshot",
+    "label": "03_4_moving_voxel_shadow_end",
+    "source": "2026-11-17_14.43.31.png",
+    "file": "03_03_4_moving_voxel_shadow_end.png",
+    "bytes": 650400,
+    "sha256": "02861ab39843ae2c4688c741a004c5dc877b953b5d168a1f851487b0920001da"
+  },
+  {
+    "t_wall": 1794937412.759,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_off_0",
+    "command": "/photon fx remove entity @e[tag=f2_p_0,limit=1] true"
+  },
+  {
+    "t_wall": 1794937413.996,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_kill_0",
+    "command": "/kill @e[tag=f2_p_0]"
+  },
+  {
+    "t_wall": 1794937415.51,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_off_1",
+    "command": "/photon fx remove entity @e[tag=f2_p_1,limit=1] true"
+  },
+  {
+    "t_wall": 1794937416.747,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_kill_1",
+    "command": "/kill @e[tag=f2_p_1]"
+  },
+  {
+    "t_wall": 1794937418.258,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_off_2",
+    "command": "/photon fx remove entity @e[tag=f2_p_2,limit=1] true"
+  },
+  {
+    "t_wall": 1794937419.495,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_kill_2",
+    "command": "/kill @e[tag=f2_p_2]"
+  },
+  {
+    "t_wall": 1794937421.005,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_off_3",
+    "command": "/photon fx remove entity @e[tag=f2_p_3,limit=1] true"
+  },
+  {
+    "t_wall": 1794937422.241,
+    "kind": "command",
+    "label": "03_4_moving_voxel_shadow_kill_3",
+    "command": "/kill @e[tag=f2_p_3]"
+  },
+  {
+    "t_wall": 1794937424.477,
+    "kind": "command",
+    "label": "kill_f2_p_0",
+    "command": "/kill @e[tag=f2_p_0]"
+  },
+  {
+    "t_wall": 1794937426.598,
+    "kind": "command",
+    "label": "summon_f2_p_0",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.0 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_0\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937428.32,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_on_0",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_0,limit=1]"
+  },
+  {
+    "t_wall": 1794937429.558,
+    "kind": "command",
+    "label": "kill_f2_p_1",
+    "command": "/kill @e[tag=f2_p_1]"
+  },
+  {
+    "t_wall": 1794937431.682,
+    "kind": "command",
+    "label": "summon_f2_p_1",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -1.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_1\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937433.409,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_on_1",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_1,limit=1]"
+  },
+  {
+    "t_wall": 1794937434.647,
+    "kind": "command",
+    "label": "kill_f2_p_2",
+    "command": "/kill @e[tag=f2_p_2]"
+  },
+  {
+    "t_wall": 1794937436.766,
+    "kind": "command",
+    "label": "summon_f2_p_2",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 0.0 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_2\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937438.495,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_on_2",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_2,limit=1]"
+  },
+  {
+    "t_wall": 1794937439.734,
+    "kind": "command",
+    "label": "kill_f2_p_3",
+    "command": "/kill @e[tag=f2_p_3]"
+  },
+  {
+    "t_wall": 1794937441.851,
+    "kind": "command",
+    "label": "summon_f2_p_3",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 1.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_3\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937443.598,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_on_3",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_3,limit=1]"
+  },
+  {
+    "t_wall": 1794937444.848,
+    "kind": "command",
+    "label": "kill_f2_p_4",
+    "command": "/kill @e[tag=f2_p_4]"
+  },
+  {
+    "t_wall": 1794937446.97,
+    "kind": "command",
+    "label": "summon_f2_p_4",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.0 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_4\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937448.694,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_on_4",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_4,limit=1]"
+  },
+  {
+    "t_wall": 1794937449.93,
+    "kind": "command",
+    "label": "kill_f2_p_5",
+    "command": "/kill @e[tag=f2_p_5]"
+  },
+  {
+    "t_wall": 1794937452.053,
+    "kind": "command",
+    "label": "summon_f2_p_5",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -1.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_5\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937453.776,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_on_5",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_5,limit=1]"
+  },
+  {
+    "t_wall": 1794937455.013,
+    "kind": "command",
+    "label": "kill_f2_p_6",
+    "command": "/kill @e[tag=f2_p_6]"
+  },
+  {
+    "t_wall": 1794937457.12,
+    "kind": "command",
+    "label": "summon_f2_p_6",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 0.0 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_6\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937458.842,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_on_6",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_6,limit=1]"
+  },
+  {
+    "t_wall": 1794937460.078,
+    "kind": "command",
+    "label": "kill_f2_p_7",
+    "command": "/kill @e[tag=f2_p_7]"
+  },
+  {
+    "t_wall": 1794937462.195,
+    "kind": "command",
+    "label": "summon_f2_p_7",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 1.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_p_7\"],Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937463.928,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_on_7",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_p_7,limit=1]"
+  },
+  {
+    "t_wall": 1794937466.599,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_dbg_start",
+    "command": "/debug start"
+  },
+  {
+    "t_wall": 1794937468.016,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_0_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937469.671,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_0_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937471.091,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_0_1",
+    "command": "/tp @e[tag=f2_p_1,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937472.741,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_0_1",
+    "command": "/data merge entity @e[tag=f2_p_1,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937474.15,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_0_2",
+    "command": "/tp @e[tag=f2_p_2,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937475.8,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_0_2",
+    "command": "/data merge entity @e[tag=f2_p_2,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937477.212,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_0_3",
+    "command": "/tp @e[tag=f2_p_3,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937478.859,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_0_3",
+    "command": "/data merge entity @e[tag=f2_p_3,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937480.279,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_0_4",
+    "command": "/tp @e[tag=f2_p_4,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937481.928,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_0_4",
+    "command": "/data merge entity @e[tag=f2_p_4,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937483.348,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_0_5",
+    "command": "/tp @e[tag=f2_p_5,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937484.998,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_0_5",
+    "command": "/data merge entity @e[tag=f2_p_5,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937486.407,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_0_6",
+    "command": "/tp @e[tag=f2_p_6,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937488.055,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_0_6",
+    "command": "/data merge entity @e[tag=f2_p_6,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937489.47,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_0_7",
+    "command": "/tp @e[tag=f2_p_7,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937491.119,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_0_7",
+    "command": "/data merge entity @e[tag=f2_p_7,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937522.539,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_1_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937524.19,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_1_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937525.608,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_1_1",
+    "command": "/tp @e[tag=f2_p_1,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937527.256,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_1_1",
+    "command": "/data merge entity @e[tag=f2_p_1,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937528.667,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_1_2",
+    "command": "/tp @e[tag=f2_p_2,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937530.31,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_1_2",
+    "command": "/data merge entity @e[tag=f2_p_2,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937531.719,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_1_3",
+    "command": "/tp @e[tag=f2_p_3,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937533.367,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_1_3",
+    "command": "/data merge entity @e[tag=f2_p_3,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937534.785,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_1_4",
+    "command": "/tp @e[tag=f2_p_4,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937536.442,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_1_4",
+    "command": "/data merge entity @e[tag=f2_p_4,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937537.859,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_1_5",
+    "command": "/tp @e[tag=f2_p_5,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937539.516,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_1_5",
+    "command": "/data merge entity @e[tag=f2_p_5,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937540.973,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_1_6",
+    "command": "/tp @e[tag=f2_p_6,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937542.629,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_1_6",
+    "command": "/data merge entity @e[tag=f2_p_6,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937544.039,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_1_7",
+    "command": "/tp @e[tag=f2_p_7,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937545.689,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_1_7",
+    "command": "/data merge entity @e[tag=f2_p_7,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937577.115,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_2_0",
+    "command": "/tp @e[tag=f2_p_0,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937578.767,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_2_0",
+    "command": "/data merge entity @e[tag=f2_p_0,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937580.183,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_2_1",
+    "command": "/tp @e[tag=f2_p_1,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937581.852,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_2_1",
+    "command": "/data merge entity @e[tag=f2_p_1,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937583.263,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_2_2",
+    "command": "/tp @e[tag=f2_p_2,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937584.912,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_2_2",
+    "command": "/data merge entity @e[tag=f2_p_2,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937586.329,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_2_3",
+    "command": "/tp @e[tag=f2_p_3,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937587.989,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_2_3",
+    "command": "/data merge entity @e[tag=f2_p_3,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937589.416,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_2_4",
+    "command": "/tp @e[tag=f2_p_4,limit=1] 2.0 -59.0 -3.0"
+  },
+  {
+    "t_wall": 1794937591.078,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_2_4",
+    "command": "/data merge entity @e[tag=f2_p_4,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937592.504,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_2_5",
+    "command": "/tp @e[tag=f2_p_5,limit=1] 2.0 -59.0 -1.5"
+  },
+  {
+    "t_wall": 1794937594.176,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_2_5",
+    "command": "/data merge entity @e[tag=f2_p_5,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937595.592,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_2_6",
+    "command": "/tp @e[tag=f2_p_6,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794937597.259,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_2_6",
+    "command": "/data merge entity @e[tag=f2_p_6,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937598.668,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_rst_2_7",
+    "command": "/tp @e[tag=f2_p_7,limit=1] 2.0 -59.0 1.5"
+  },
+  {
+    "t_wall": 1794937600.322,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_mot_2_7",
+    "command": "/data merge entity @e[tag=f2_p_7,limit=1] {Motion:[0.0d,0.0d,0.04d]}"
+  },
+  {
+    "t_wall": 1794937631.482,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_dbg_stop",
+    "command": "/debug stop"
+  },
+  {
+    "t_wall": 1794937631.685,
+    "kind": "framebuffer_screenshot",
+    "label": "04_8_moving_voxel_shadow_end",
+    "source": "2026-11-17_14.47.11.png",
+    "file": "04_04_8_moving_voxel_shadow_end.png",
+    "bytes": 719420,
+    "sha256": "afccc055209441b2893a25d26ec76998307f8873e2b3ef433a76545404c90b13"
+  },
+  {
+    "t_wall": 1794937633.193,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_off_0",
+    "command": "/photon fx remove entity @e[tag=f2_p_0,limit=1] true"
+  },
+  {
+    "t_wall": 1794937634.429,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_kill_0",
+    "command": "/kill @e[tag=f2_p_0]"
+  },
+  {
+    "t_wall": 1794937635.941,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_off_1",
+    "command": "/photon fx remove entity @e[tag=f2_p_1,limit=1] true"
+  },
+  {
+    "t_wall": 1794937637.18,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_kill_1",
+    "command": "/kill @e[tag=f2_p_1]"
+  },
+  {
+    "t_wall": 1794937638.694,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_off_2",
+    "command": "/photon fx remove entity @e[tag=f2_p_2,limit=1] true"
+  },
+  {
+    "t_wall": 1794937639.931,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_kill_2",
+    "command": "/kill @e[tag=f2_p_2]"
+  },
+  {
+    "t_wall": 1794937641.445,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_off_3",
+    "command": "/photon fx remove entity @e[tag=f2_p_3,limit=1] true"
+  },
+  {
+    "t_wall": 1794937642.686,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_kill_3",
+    "command": "/kill @e[tag=f2_p_3]"
+  },
+  {
+    "t_wall": 1794937644.202,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_off_4",
+    "command": "/photon fx remove entity @e[tag=f2_p_4,limit=1] true"
+  },
+  {
+    "t_wall": 1794937645.442,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_kill_4",
+    "command": "/kill @e[tag=f2_p_4]"
+  },
+  {
+    "t_wall": 1794937646.957,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_off_5",
+    "command": "/photon fx remove entity @e[tag=f2_p_5,limit=1] true"
+  },
+  {
+    "t_wall": 1794937648.195,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_kill_5",
+    "command": "/kill @e[tag=f2_p_5]"
+  },
+  {
+    "t_wall": 1794937649.705,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_off_6",
+    "command": "/photon fx remove entity @e[tag=f2_p_6,limit=1] true"
+  },
+  {
+    "t_wall": 1794937650.94,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_kill_6",
+    "command": "/kill @e[tag=f2_p_6]"
+  },
+  {
+    "t_wall": 1794937652.449,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_off_7",
+    "command": "/photon fx remove entity @e[tag=f2_p_7,limit=1] true"
+  },
+  {
+    "t_wall": 1794937653.686,
+    "kind": "command",
+    "label": "04_8_moving_voxel_shadow_kill_7",
+    "command": "/kill @e[tag=f2_p_7]"
+  },
+  {
+    "t_wall": 1794937656.499,
+    "kind": "client_stopped",
+    "code": 0
+  }
+]

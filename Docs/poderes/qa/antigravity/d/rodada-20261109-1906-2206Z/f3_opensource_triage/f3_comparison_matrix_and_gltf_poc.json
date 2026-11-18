@@ -1,0 +1,175 @@
+{
+  "phase": "Fase 3 — Triagem de Ferramentas Open Source sem Blender Instalado",
+  "zero_installation_compliance": true,
+  "evaluated_candidates": [
+    {
+      "id": 1,
+      "name": "Recorte (murilonerdx/scrap-minecraft-to-blender) e similares",
+      "repository_status": "Repositório 'murilonerdx/scrap-minecraft-to-blender' não está publicado/disponível publicamente no GitHub de @murilonerdx; ferramentas análogas de código aberto são MCprep (TheDuckCow/MCprep, GPL-3.0), Mineways (erich666/Mineways, BSD) e MiBlend.",
+      "purpose": "Extração de regiões de mundo/blocos do Minecraft (.obj/.mtl/rigs) para renderização cinemática no Blender.",
+      "requires_blender": true,
+      "exports_compatible_with_minecraft": "Não diretamente (.blend/.obj de cenário estático; não gera .geo.json Box-UV nem .animation.json GeckoLib).",
+      "mcp_cli_automation": "Baixa (depende de instância do Blender Python bpy).",
+      "operational_cost": "Alto (exigiria instalar Blender + add-ons fora do escopo autorizado).",
+      "risk": "Alto (incompatível com a restrição 'sem Blender instalado' e sem retorno para rigs de entidades GeckoLib).",
+      "verdict": "REJEITADO"
+    },
+    {
+      "id": 2,
+      "name": "Godot 4 + Godot MCP (zeegzoog/godot-mcp / godot-dev-bridge)",
+      "repository_status": "Público e ativo (Rust MCP server + GDScript WebSocket plugin na porta 9333 + CLI headless).",
+      "purpose": "Motor 3D/2D open source (MIT) com ponte MCP para inspeção de cena, pré-visualização de state machines de animação, colisão e câmeras programáticas.",
+      "requires_blender": false,
+      "exports_compatible_with_minecraft": "Indireto via glTF 2.0 (.gltf/.glb), mas não suporta nativamente semântica Bedrock/GeckoLib Box-UV nem Molang.",
+      "mcp_cli_automation": "Alta (34+ ferramentas MCP via WebSocket e CLI headless).",
+      "operational_cost": "Médio-Alto (introduziria um segundo motor de jogo completo quando já temos Blockbench MCP + Forge GameTestServer).",
+      "risk": "Médio (divergência entre o AnimationTree do Godot e a matemática de pivôs/eixos do GeckoLib/PlayerAnimator no Minecraft).",
+      "verdict": "DESCARTADO PARA ESTA FRENTE (Redundante frente ao Blockbench MCP + Arena Forge)"
+    },
+    {
+      "id": 3,
+      "name": "Ekza Studio (ekza-space/ekza-studio)",
+      "repository_status": "Público sob licença MIT (Three.js + React Three Fiber, por Wotori Studio).",
+      "purpose": "Estúdio web 3D com Auto-Rig, skinning por pesos de vértice e animação de avatares VRM/VRMA (.glb).",
+      "requires_blender": false,
+      "exports_compatible_with_minecraft": "Não (opera em malhas contínuas com vertex weights/skinning VRM, enquanto GeckoLib/PlayerAnimator exigem cubos rígidos por osso sem deformação de malha).",
+      "mcp_cli_automation": "Baixa (aplicação web interativa focada em ecossistema Bevy/Web3).",
+      "operational_cost": "Médio",
+      "risk": "Alto (incompatibilidade estrutural: vertex skinning VRM vs hierarquia rígida de cubos Bedrock/GeckoLib).",
+      "verdict": "REJEITADO"
+    },
+    {
+      "id": 4,
+      "name": "Dust3D (huxingyi/dust3d)",
+      "repository_status": "Público sob licença MIT (C++/Qt desktop app).",
+      "purpose": "Modelagem 3D orgânica 'sketch-to-mesh' baseada em nós com auto-rigging e exportação .glb/.fbx/.obj.",
+      "requires_blender": false,
+      "exports_compatible_with_minecraft": "Não (gera malhas orgânicas subdivididas/trianguladas que violam a estética e o formato de cubos Box-UV do Minecraft/GeckoLib).",
+      "mcp_cli_automation": "Nenhuma (GUI desktop sem servidor MCP).",
+      "operational_cost": "Baixo",
+      "risk": "Alto (incompatível com o pipeline de cubos ortogonais do Minecraft).",
+      "verdict": "REJEITADO"
+    },
+    {
+      "id": 5,
+      "name": "Ecossistema Nativo Minecraft: GeckoLib 4 + PlayerAnimator + Princípios de Combate (vs Epic Fight)",
+      "repository_status": "GeckoLib 4.8.3 (MIT) e PlayerAnimator 1.0.2-rc1 (MIT) já integrados e ativos no build.gradle; Epic Fight (Yesssssman/epicfightmod) tem código GPL-3.0 e assets All Rights Reserved.",
+      "purpose": "Animação de entidades/armas/efeitos (GeckoLib 4) e animação procedural/keyframe de jogadores em camadas (PlayerAnimator + Better Combat).",
+      "requires_blender": false,
+      "exports_compatible_with_minecraft": "100% Nativo (.geo.json, .animation.json, .player_animation.json gerados diretamente de .bbmodel).",
+      "mcp_cli_automation": "Alta quando combinado ao nosso bleach-blockbench MCP + validador/conversor Python determinístico + extensão QA do bleach-design-runtime.",
+      "operational_cost": "Mínimo (zero dependências externas novas no modpack).",
+      "risk": "Baixo para GeckoLib 4 + PlayerAnimator (MIT). ALTO/PROIBITIVO para Epic Fight (licença GPL-3.0 viral + assets proprietários + substituição invasiva do PlayerRenderer).",
+      "verdict": "RECOMENDADO (Manter GeckoLib 4 + PlayerAnimator e evoluir apenas a ponte local de QA/conversão determinística)"
+    }
+  ],
+  "gltf_conversion_analysis_and_poc": {
+    "finding_blockbench_gltf_dialog": "No Blockbench 5.2.2 Desktop, chamar export_model(codec='gltf') ou codec='bedrock' aciona o diálogo nativo de arquivo do Electron, causando timeout HTTP após 61.000ms. A exportação determinística sem travamento deve partir do arquivo .bbmodel salvo via save_project.",
+    "mathematical_conversion_rules": {
+      "1_hierarchy_and_pivots": "No Blockbench/Bedrock (.geo.json), cada osso possui um 'pivot' absoluto em espaço de modelo (unidades de 1/16 de bloco) e os cubos possuem 'origin' e 'size' absolutos. No glTF 2.0, cada nó possui 'translation' relativa ao osso pai: T_gltf(node) = (Pivot_child - Pivot_parent) / 16.0 metros, e os vértices do cubo são deslocados por (Vertex_world - Pivot_node) / 16.0.",
+      "2_euler_to_quaternion_and_axis_conventions": "GeckoLib (.animation.json) usa ângulos de Euler [rotX, rotY, rotZ] em graus com inversão de sinal em X e Y em relação ao espaço de tela do Blockbench, enquanto PlayerAnimator (.player_animation.json) usa radianos (deg * pi / 180) e exige 'torso'/'right_arm'/'left_arm'/'right_leg'/'left_leg' com máscara de camada. Já o glTF 2.0 armazena rotações em Quaternions unitários [qx, qy, qz, qw] interpolados em tempo contínuo (segundos).",
+      "3_skinning_vs_rigid_bone_attachment": "Ferramentas glTF externas (Ekza, Dust3D, Blender) exportam uma única malha com pesos suaves (JOINTS_0 / WEIGHTS_0 com até 4 ossos por vértice). O GeckoLib 4 NÃO suporta deformação suave de vértices (vertex skinning): cada cubo pertence 100% a um único osso rígido. Portanto, importar um .glb arbitrário para GeckoLib descarta deformações de malha e exige re-discretização em cubos Box-UV."
+    },
+    "verified_gltf_exports_from_phase1": [
+      {
+        "file": "ag_d_combatant_longsword_v1_flawed.gltf",
+        "sha256": "d4f33975323b62db1615789c6ff1ccda95db0dbce4775c9cf324759022b57d38",
+        "size_bytes": 6083,
+        "asset_version": "2.0",
+        "generator": "Antigravity-D Blockbench-to-glTF PoC Converter (Non-Blocking)",
+        "node_count": 22,
+        "mesh_count": 0,
+        "sample_bones": [
+          "root",
+          "hips",
+          "spine",
+          "chest",
+          "neck",
+          "head",
+          "shoulder_right",
+          "arm_upper_right"
+        ]
+      },
+      {
+        "file": "ag_d_combatant_longsword_v2_fixed.gltf",
+        "sha256": "547c299986c5d31c02bf778a912774c6f674be47a59c08285b5ece86a80acf4c",
+        "size_bytes": 6242,
+        "asset_version": "2.0",
+        "generator": "Antigravity-D Blockbench-to-glTF PoC Converter (Non-Blocking)",
+        "node_count": 22,
+        "mesh_count": 0,
+        "sample_bones": [
+          "root",
+          "hips",
+          "spine",
+          "chest",
+          "neck",
+          "head",
+          "shoulder_right",
+          "arm_upper_right"
+        ]
+      },
+      {
+        "file": "ag_d_combatant_spear_v1_flawed.gltf",
+        "sha256": "357b73b70b1507573e933431a3fefce5ca4799ee3dec47bb713dac932a687bf1",
+        "size_bytes": 6058,
+        "asset_version": "2.0",
+        "generator": "Antigravity-D Blockbench-to-glTF PoC Converter (Non-Blocking)",
+        "node_count": 22,
+        "mesh_count": 0,
+        "sample_bones": [
+          "root",
+          "hips",
+          "spine",
+          "chest",
+          "neck",
+          "head",
+          "shoulder_right",
+          "arm_upper_right"
+        ]
+      },
+      {
+        "file": "ag_d_combatant_spear_v2_fixed.gltf",
+        "sha256": "1171e82b80830d0346d73db9b7e6cbc18334eaa664052dcb2b56282d540a3460",
+        "size_bytes": 6107,
+        "asset_version": "2.0",
+        "generator": "Antigravity-D Blockbench-to-glTF PoC Converter (Non-Blocking)",
+        "node_count": 22,
+        "mesh_count": 0,
+        "sample_bones": [
+          "root",
+          "hips",
+          "spine",
+          "chest",
+          "neck",
+          "head",
+          "shoulder_right",
+          "arm_upper_right"
+        ]
+      },
+      {
+        "file": "ag_d_hollow_stalker.gltf",
+        "sha256": "81ed1f4c669d362d0f5c4aadcd7921dd8671008058edf89a1eb575a945b0cd85",
+        "size_bytes": 6161,
+        "asset_version": "2.0",
+        "generator": "Antigravity-D Blockbench-to-glTF PoC Converter (Non-Blocking)",
+        "node_count": 22,
+        "mesh_count": 0,
+        "sample_bones": [
+          "root",
+          "hips",
+          "spine",
+          "chest",
+          "neck",
+          "head",
+          "jaw",
+          "leg_upper_front_right"
+        ]
+      }
+    ]
+  },
+  "single_pilot_recommendation": {
+    "recommended_pilot": "Piloto Único: Extensão Local de QA e Validação Determinística ('bleach-design-runtime v0.2' + Conversor Headless .bbmodel -> GeckoLib/PlayerAnimator/glTF)",
+    "justification": "Não exige Blender nem motores externos (Godot/Ekza/Dust3D), respeita 100% as licenças MIT já presentes no projeto (GeckoLib 4 + PlayerAnimator), elimina o bloqueio de janelas modais do Electron no Blockbench e fecha o ciclo entre autoria 3D e validação em ticks reais na Arena Forge 1.20.1."
+  }
+}

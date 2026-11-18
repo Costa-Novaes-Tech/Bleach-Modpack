@@ -1,0 +1,25 @@
+{
+  "format_version": "1.0",
+  "player_animations": {
+    "animation.combatant.loco_slash_guard_v1_flawed": {
+      "length": 3.2,
+      "layer_mask": "upper_body_mask",
+      "bones": {}
+    },
+    "animation.combatant.loco_slash_guard_v2_fixed": {
+      "length": 3.2,
+      "layer_mask": "upper_body_mask",
+      "bones": {}
+    },
+    "animation.combatant.combo_cancel_v1_flawed": {
+      "length": 2.4,
+      "layer_mask": "upper_body_mask",
+      "bones": {}
+    },
+    "animation.combatant.combo_cancel_v2_fixed": {
+      "length": 2.4,
+      "layer_mask": "upper_body_mask",
+      "bones": {}
+    }
+  }
+}

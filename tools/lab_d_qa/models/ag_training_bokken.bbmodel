@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "format_version": "4.8",
+    "model_format": "geckolib_model",
+    "box_uv": true
+  },
+  "name": "ag_training_bokken",
+  "geometry_name": "ag_training_bokken",
+  "resolution": {
+    "width": 64,
+    "height": 64
+  },
+  "elements": [
+    {
+      "name": "handle",
+      "box_uv": true,
+      "from": [
+        -0.75,
+        0,
+        -1
+      ],
+      "to": [
+        0.75,
+        6,
+        1
+      ],
+      "origin": [
+        0,
+        2.0,
+        0
+      ],
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            4,
+            6
+          ]
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            8,
+            6
+          ]
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            6
+          ]
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            6,
+            6
+          ]
+        },
+        "up": {
+          "uv": [
+            2,
+            0,
+            4,
+            2
+          ]
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            6,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "tsuba",
+      "box_uv": true,
+      "from": [
+        -1.5,
+        6,
+        -2
+      ],
+      "to": [
+        1.5,
+        6.75,
+        2
+      ],
+      "origin": [
+        0,
+        6,
+        0
+      ],
+      "uv_offset": [
+        16,
+        0
+      ]
+    },
+    {
+      "name": "blade_body",
+      "box_uv": true,
+      "from": [
+        -0.6,
+        6.75,
+        -1.2
+      ],
+      "to": [
+        0.6,
+        22.75,
+        1.2
+      ],
+      "origin": [
+        0,
+        6.75,
+        0
+      ],
+      "uv_offset": [
+        0,
+        16
+      ]
+    },
+    {
+      "name": "blade_tip",
+      "box_uv": true,
+      "from": [
+        -0.5,
+        22.75,
+        -1.0
+      ],
+      "to": [
+        0.5,
+        28.75,
+        1.0
+      ],
+      "origin": [
+        0,
+        22.75,
+        0
+      ],
+      "uv_offset": [
+        32,
+        16
+      ]
+    }
+  ],
+  "outliner": [
+    {
+      "name": "root",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "handle_grip",
+          "origin": [
+            0,
+            2.0,
+            0
+          ],
+          "children": [
+            0,
+            {
+              "name": "tsuba_guard",
+              "origin": [
+                0,
+                6,
+                0
+              ],
+              "children": [
+                1
+              ]
+            },
+            {
+              "name": "blade_body",
+              "origin": [
+                0,
+                6.75,
+                0
+              ],
+              "children": [
+                2,
+                {
+                  "name": "blade_tip",
+                  "origin": [
+                    0,
+                    22.75,
+                    0
+                  ],
+                  "children": [
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\models\\ag_training_bokken.png",
+      "name": "ag_training_bokken.png",
+      "folder": "block",
+      "namespace": "",
+      "id": "0",
+      "source": "data:image/png;base64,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"
+    }
+  ]
+}

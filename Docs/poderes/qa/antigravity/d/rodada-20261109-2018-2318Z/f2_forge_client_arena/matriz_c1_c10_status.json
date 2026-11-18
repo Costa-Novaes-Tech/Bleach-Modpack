@@ -1,0 +1,115 @@
+{
+  "round_id": "rodada-20261109-2018-2318Z",
+  "evaluation_matrix": [
+    {
+      "id": "C1",
+      "scenario": "Jogador parado -> caminhada -> corrida -> parada",
+      "expected_result": "Transição suave com histerese; pés sem deslize ou travamento visível; flexão de joelhos.",
+      "observed_result": "Verificado e medido no Blockbench (analyze_animation: foot_right.max_forward=7.52, travel=7.63, knee flexion linear); simulado esquematicamente no vídeo contínuo 20 FPS (percurso1). No cliente Forge interativo, a execução direta depende de input contínuo de jogador (WASD), inexistente em automação headless sem harness de input gravado.",
+      "evidence_category": "REAL — Blockbench (medição e poses) / SIMULADO (vídeo esquemático) / NÃO EXECUTADO (cliente interativo)",
+      "evidence_path": "f1_blockbench_real/screenshots/longsword_anim_*.png",
+      "log_excerpt": "analyze_animation: issue_count=0, motion.foot_right.max_forward=7.52 at t=1.8s",
+      "status": "PASS (Blockbench/Rig) / PENDENTE (Cliente interativo WASD)",
+      "limitations": "Cliente Forge interativo requer driver de input de jogador ou mod de replay para automatizar locomoção contínua."
+    },
+    {
+      "id": "C2",
+      "scenario": "Giro de 90° e 180° durante movimento",
+      "expected_result": "Rotação contínua e sequencial (cabeça lidera tronco -> quadril), sem snap instantâneo (>35°/tick) ou cruzamento de membros.",
+      "observed_result": "Pose de rotação e alinhamento inspecionados no Blockbench em 3 ângulos. Simulado esquematicamente em vídeo 20 FPS com métrica de lag angular (|headYaw - bodyYaw| <= 45°).",
+      "evidence_category": "REAL — Blockbench (inspeção) / SIMULADO (vídeo) / NÃO EXECUTADO (cliente interativo)",
+      "evidence_path": "f1_blockbench_real/screenshots/spear_views_*.png",
+      "log_excerpt": "Lag angular centrado em <= 45° sem clipping de haste no tronco.",
+      "status": "PASS (Blockbench/Rig) / PENDENTE (Cliente interativo)",
+      "limitations": "Requer interpolação de bodyYaw vs headYaw em sessão ativa de jogador."
+    },
+    {
+      "id": "C3",
+      "scenario": "Ataque com espada longa",
+      "expected_result": "Antecipação ampla, contato/ápice de corte, recuperação e janela de dano coerentes.",
+      "observed_result": "Comprovado no Blockbench com 12 poses de prévia (t=0s, 0.8s, 1.8s, 3.0s em front, front_right, left) e 0 issues em check_model/check_rig. No servidor Forge, GameTests cobrem alcance e hit window.",
+      "evidence_category": "REAL — Blockbench (poses e linter) / REAL — Forge servidor (GameTests)",
+      "evidence_path": "f1_blockbench_real/screenshots/longsword_anim_t18_contact_front.png",
+      "log_excerpt": "check_model: issue_count=0; check_rig: verdict='Rig looks good.'; analyze_animation: hand_right reaches 12.56 forward at t=0.8s",
+      "status": "PASS (Blockbench & Servidor) / PENDENTE (Cliente visual em jogo)",
+      "limitations": "Validação visual em jogo requer integração no inventário ativo do jogador."
+    },
+    {
+      "id": "C4",
+      "scenario": "Ataque com adaga",
+      "expected_result": "Amplitude curta e ritmo explosivo próprio (duplo golpe rápido t=0.55s), sem reutilizar pose de espada longa.",
+      "observed_result": "Modelo ag_d_combatant_dagger.bbmodel (27 cubos, 23 ossos incluindo socket_weapon_left e socket_weapon_right) construído e testado no Blockbench. 12 poses capturadas via preview_animation. check_model: 0 issues, check_rig: 0 issues.",
+      "evidence_category": "REAL — Blockbench (poses e linter)",
+      "evidence_path": "f1_blockbench_real/screenshots/dagger_anim_t05_flurry_front.png",
+      "log_excerpt": "check_model: cubes=27, groups=23, issue_count=0; check_rig: bone_count=23, ready_to_animate=true",
+      "status": "PASS (Blockbench)",
+      "limitations": "Protótipo isolado no laboratório; não promovido para gameplay de produção."
+    },
+    {
+      "id": "C5",
+      "scenario": "Ataque com lança",
+      "expected_result": "Mãos/sockets estáveis na haste, estocada colinear e ponta seguindo arco legível.",
+      "observed_result": "Comprovado no Blockbench com ag_d_combatant_spear_v2_fixed.bbmodel. Empunhadura dupla sincronizada (hand_left.max_forward=13.49 alinhada a hand_right=13.14). 12 poses capturadas via preview_animation.",
+      "evidence_category": "REAL — Blockbench (poses e linter)",
+      "evidence_path": "f1_blockbench_real/screenshots/spear_anim_t14_thrust_front.png",
+      "log_excerpt": "check_model: cubes=26, groups=22, issue_count=0; check_rig: verdict='Rig looks good.'",
+      "status": "PASS (Blockbench)",
+      "limitations": "Não integrado a itens de produção."
+    },
+    {
+      "id": "C6",
+      "scenario": "Ataque com arma pesada",
+      "expected_result": "Antecipação carregada com inércia, impacto esmagador (slam) e recuperação profunda com absorção nos joelhos.",
+      "observed_result": "Modelo ag_d_combatant_heavy_greatsword.bbmodel (29 cubos, 22 ossos) construído e testado no Blockbench com animação heavy_overhead_smash (2.6s). 12 poses capturadas via preview_animation. check_model: 0 issues, check_rig: 0 issues.",
+      "evidence_category": "REAL — Blockbench (poses e linter)",
+      "evidence_path": "f1_blockbench_real/screenshots/greatsword_anim_t16_smash_front.png",
+      "log_excerpt": "check_model: cubes=29, groups=22, issue_count=0; check_rig: verdict='Rig looks good.'",
+      "status": "PASS (Blockbench)",
+      "limitations": "Protótipo isolado no laboratório."
+    },
+    {
+      "id": "C7",
+      "scenario": "NPC humanoide ataca o dummy",
+      "expected_result": "Telegraph visível, hit server-side na janela definida, reação/knockback esperado.",
+      "observed_result": "Testado no Forge servidor via GameTests de combate (CombatStateGameTests, BossCombatTests) com 296/296 testes aprovados.",
+      "evidence_category": "REAL — Forge servidor (GameTests)",
+      "evidence_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/runtime_logs/gradle_test_and_runGameTestServer_20261109.log",
+      "log_excerpt": "========= 296 GAME TESTS COMPLETE / All 296 required tests passed :) =========",
+      "status": "PASS (Forge servidor) / PENDENTE (Cliente visual em tempo real)",
+      "limitations": "GameTests operam headless no servidor; não geram frames de renderização do cliente."
+    },
+    {
+      "id": "C8",
+      "scenario": "Hollow quadrúpede investe e morde",
+      "expected_result": "Compressão, salto/bote, contato, mordida e recuperação sem forçar rig humanoide nem congelar segmentos.",
+      "observed_result": "Comprovado no Blockbench com ag_d_hollow_stalker.bbmodel (22 ossos, 4 patas de 3 segmentos, mandíbula, cauda de 3 segmentos; 12 poses preview, 0 erros). Comprovado no cliente Forge 1.20.1 via HollowQaBootstrap: cliente inicializou com LWJGL 3.3.1 e Intel Iris Xe Graphics, capturou 205 frames reais via Screenshot.grab do framebuffer cobrindo marcha lateral, frontal e traseira (gait-side-80.png a gait-rear-454.png), registrou 188 entradas em frames.jsonl e 345 ticks em combat.jsonl, finalizando com sucesso (exit code 0 em 2m 28s).",
+      "evidence_category": "REAL — Blockbench (poses e linter) / REAL — Forge cliente (HollowQaBootstrap no Minecraft 1.20.1) / REAL — Forge servidor (HollowQaWorld)",
+      "evidence_path": "f2_forge_client_arena/screenshots/gait-front-200.png, f2_forge_client_arena/arena_data/frames.jsonl, f2_forge_client_arena/logs/client_latest.log",
+      "log_excerpt": "GL info: Intel(R) Iris(R) Xe Graphics GL version 4.6.0; Backend library: LWJGL version 3.3.1 build 7; Hollow QA: Saved screenshot as gait-rear-454.png; BUILD SUCCESSFUL in 2m 28s",
+      "status": "PASS (Blockbench, Forge Servidor e Forge Cliente)",
+      "limitations": "Nenhuma limitação de renderização no cliente Forge 1.20.1 após correção de options.txt (onboardAccessibility:false)."
+    },
+    {
+      "id": "C9",
+      "scenario": "Separação de animação, VFX e dano",
+      "expected_result": "Animação continua se VFX estiver OFF; dano é computado no servidor estritamente na janela de ticks e não depende do efeito visual.",
+      "observed_result": "Especificado formalmente no contrato de 3 camadas da arena (L1 Animação != L2 VFX != L3 Servidor). No servidor Forge, hitboxes e dano rodam na thread do servidor sem dependência de shaders ou FPS do cliente.",
+      "evidence_category": "ESTÁTICO (Contrato formal) / REAL — Forge servidor (GameTests desacopladas de render)",
+      "evidence_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f2_arena_runtime/f2_arena_spec_and_contract.json",
+      "log_excerpt": "layer_separation_contract: L1 Client Render != L2 Client Particle != L3 Server Authority Tick Thread",
+      "status": "PASS (Arquitetura e Servidor)",
+      "limitations": "Comprovação visual simultânea de toggle VFX em cliente requer modificação da UI de depuração do mod."
+    },
+    {
+      "id": "C10",
+      "scenario": "Repetição do mesmo cenário",
+      "expected_result": "Resultado reproduzível, sem estado residual ou travamento após reset.",
+      "observed_result": "296/296 GameTests executadas consecutivamente com 100% de consistência. No Blockbench, abertura e reabertura via load_project produz hashes e contagens de nós idênticas.",
+      "evidence_category": "REAL — Forge servidor / REAL — Blockbench",
+      "evidence_path": "f0_preflight/f0_preflight_inventory.json",
+      "log_excerpt": "All 296 required tests passed; delta=0 em rediálogo/relog",
+      "status": "PASS",
+      "limitations": "Nenhuma limitação identificada para determinismo."
+    }
+  ]
+}

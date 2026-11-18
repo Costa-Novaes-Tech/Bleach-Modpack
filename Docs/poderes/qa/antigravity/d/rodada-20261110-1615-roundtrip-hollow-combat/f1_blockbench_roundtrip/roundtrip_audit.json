@@ -1,0 +1,64 @@
+{
+  "phase": "F1 - Blockbench 5.2.2 Real Round-trip Audit",
+  "editor_version": "Blockbench 5.2.2 Desktop",
+  "plugin_geckolib": "4.2.5",
+  "mcp_bridge_protocol": 1,
+  "bridge_port": 8787,
+  "source_model": {
+    "file": "ag_rt_combatant_longsword_source.bbmodel",
+    "size_bytes": 102942,
+    "sha256": "49ea184fa9640285e99098a4c1ce249394953e15cfd78527a8daa3496b353ddd",
+    "format": "geckolib_model",
+    "format_name": "GeckoLib Animated Model",
+    "texture_size": [64, 128],
+    "cubes": 29,
+    "groups": 22,
+    "textures": 1,
+    "animations": 4,
+    "check_model_issues": 0,
+    "check_rig_issues": 0,
+    "rig_verdict": "Rig looks good."
+  },
+  "export_operation": {
+    "tool_invoked": "export_project",
+    "codec_triggered": "GeckoLib Animated Model Codec (Format.codec.export)",
+    "exported_file": "ag_rt_combatant_longsword_exported.geo.json",
+    "size_bytes": 102942,
+    "sha256": "1967dcc0db9348e6f09b15a4b58671bb5d9da2adc80a8e31c550435121288ef1"
+  },
+  "reloaded_project": {
+    "tool_invoked": "load_project",
+    "name": "ag_rt_combatant_longsword_exported.geo",
+    "format": "geckolib_model",
+    "format_name": "GeckoLib Animated Model",
+    "texture_size": [64, 128],
+    "cubes": 29,
+    "groups": 22,
+    "textures": 1,
+    "animations": 4,
+    "check_model_issues": 0,
+    "check_rig_issues": 0,
+    "rig_verdict": "Rig looks good.",
+    "saved_bbmodel_file": "ag_rt_combatant_longsword_reloaded.bbmodel",
+    "saved_size_bytes": 102947,
+    "saved_sha256": "47133ac1aa4caea40395f8f3e274be27a081e45ab2a52dd3a9ad9ae80ae1e348"
+  },
+  "geometric_parity": {
+    "cubes_diff": 0,
+    "bones_diff": 0,
+    "textures_diff": 0,
+    "animations_diff": 0,
+    "parity_verdict": "100% Paridade Geometrica e Estrutural Confirmada"
+  },
+  "tool_distinction": {
+    "load_project": "Carrega o arquivo diretamente na sessao ativa do editor via API Blockbench, inferindo formato (.bbmodel ou .geo.json).",
+    "export_project": "Aciona o codec primario do formato ativo (para geckolib_model, compila a arvore de cubos/ossos para GeckoLib 4.0 .geo.json) escrevendo diretamente no disco.",
+    "export_model": "Exige especificacao explicita do identificador do codec (bedrock, obj, modded_entity), podendo disparar modal de selecao de arquivo em tempo de execucao."
+  },
+  "visual_artifacts": {
+    "frames_collected": 51,
+    "views": ["front", "left", "front_right"],
+    "contact_sheet": "contact_sheet_roundtrip_timeline.png",
+    "video_mp4_20fps": "videos/ag_longsword_roundtrip_timeline_20fps.mp4"
+  }
+}
