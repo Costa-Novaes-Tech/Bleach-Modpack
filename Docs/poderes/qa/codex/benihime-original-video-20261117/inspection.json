@@ -1,0 +1,42 @@
+{
+  "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+  "video": {
+    "path": "C:\\Users\\joaop\\Downloads\\Gravação\\Gravação de Tela 2026-11-17 143833.mp4",
+    "sha256": "6c253c43a560a68836695a2ef8d386d60d0264e19ea1770397ccfde440c95066",
+    "duration_seconds": 44.8,
+    "streams": [
+      "Stream #0:0[0x1](und): Video: h264 (Main) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080 [SAR 1:1 DAR 16:9], 8512 kb/s, 30 fps, 30 tbr, 30k tbn (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 192 kb/s (default)"
+    ],
+    "has_video": true,
+    "has_audio": true,
+    "seconds": [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0,
+      32.0,
+      34.0,
+      36.0,
+      38.0,
+      40.0,
+      42.0,
+      44.0
+    ],
+    "frames": 23,
+    "contact_sheet": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\Docs\\poderes\\qa\\codex\\benihime-original-video-20261117\\contact-sheet.png"
+  },
+  "audio": []
+}

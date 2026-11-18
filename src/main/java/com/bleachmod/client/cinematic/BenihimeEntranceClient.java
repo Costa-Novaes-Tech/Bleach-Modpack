@@ -138,7 +138,7 @@ public final class BenihimeEntranceClient {
     private record Shot(Vec3 eye,Vec3 focus,float fov){ }
     private static Shot shot(Scene s,double age){
         Vec3 a=s.anchor,f=s.forward,right=new Vec3(-f.z,0,f.x);Vec3 eye,focus;float fov=55;
-        if(s.bench&&angle.equals("hand")){eye=a.add(f.scale(-7)).add(right.scale(-4)).add(0,5,0);focus=a.add(f.scale(-12)).add(0,4.6,0);fov=45;}
+        if(s.bench&&angle.equals("hand")){eye=a.add(f.scale(-7)).add(right.scale(4)).add(0,5,0);focus=a.add(f.scale(-12)).add(right.scale(.5)).add(0,4.6,0);fov=45;}
         else if(s.bench&&angle.equals("side")){eye=a.add(right.scale(19)).add(f.scale(-5)).add(0,6,0);focus=a.add(f.scale(-10)).add(0,4.8,0);}
         else if(age<72&&!s.bench){double t=Mth.clamp(age/50,0,1);double face=com.bleachmod.common.visual.BenihimePlayerPose.faceHeight(age);eye=a.add(s.actorForward.scale(2.3-.7*t)).add(0,face+.12,0);focus=a.add(0,face,0);fov=42;}
         else if(s.bench){double t=1;double lateral=2*t*(1-com.bleachmod.common.visual.BenihimeEntranceTimeline.progress(age,340,450));eye=a.add(f.scale(3+5*t)).add(right.scale(lateral)).add(0,1.5+1.6*t,0);focus=a.add(f.scale(-8*t)).add(0,1+2.5*t,0);fov=58;}

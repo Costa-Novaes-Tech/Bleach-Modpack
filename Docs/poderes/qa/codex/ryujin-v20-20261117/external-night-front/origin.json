@@ -1,0 +1,30 @@
+{
+  "sandbox": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-1-1794932982942035700",
+  "trial": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-1-1794932982942035700\\ryujin-bankai-qa\\cycle118-1794933095107\\02_night_front",
+  "jar_sha256": "f5f0e994cb75c52665e87a78cec2c12716847edf44ad7577cbd84a5205951e53",
+  "files": {
+    "console.log": "0ebbab7a3efb3cfeb5b07c515e4883e16aff7273f522c36fd5da2711aea5342c",
+    "frame-t070.png": "03d37d0e5cbc6d47702f14e17d4fb9dba4fa46b30c69aab77c34172908d5ea72",
+    "frame-t112.png": "1e83ce44043eae9390badce67a9b50119d5b9d01119d4cec7080677b5501b768",
+    "frame-t116.png": "fd2daeaf746ba85613e65fac25d893afc78d4c2a316d8f785ad8d242c69e93eb",
+    "frame-t144.png": "06f38d9693b549fd7acdfe5c5257d02e40c9880f7656356c8d294e385f9d1048",
+    "frame-t156.png": "83c3ba51fcedefac7bd57447644c8cf15ea60badac7bd6a1341120e120e030ce",
+    "frame-t175.png": "da8a6e9280e9fd4fb7d585727b6de2cc66965f4da883c27e5d6fa0fc88491e32",
+    "frame-t181.png": "f5f36336bf3bd69c9cc5ae550765cf265058276720132da3cb748a9eed98c5bb",
+    "frame-t187.png": "18198167bf9c2c59892606b34ba1e7fc84c9b867183032ede78eb1020d9e6265",
+    "frame-t193.png": "53afbedfabe3f6b0de67126b848be7d566056a6bc3d88eb402903d17ef6a5080",
+    "frame-t196.png": "2cfcee2bf1f52bc1ff464d560c95d92c36e6491fac7797955296e31c08c2881f",
+    "frame-t199.png": "296cb7cdad256725587797c0771274a0ad1d7faaaec13a70d7e96be13c1c5566",
+    "frame-t206.png": "929bddea9476cbab6ba1afe3e8761c92b0c73fa08a8442a2b9690588e1d38e1d",
+    "frame-t207.png": "d091bb87e776fb05dcbfc731df473d84921cfe31aa5dd551562613043230bb36",
+    "frame-t210.png": "a8327fe4965aa5f515df3c322706304ded8b6d753e6ff7b79cea3a459a34f08b",
+    "frame-t220.png": "b8d852510943174d54343cfdad0367e54b1516857ea79e08b62844bd87fd418e",
+    "frame-t320.png": "d3a779dc157336c72f0cc5d6427092551cafa460be2a75a7f48a68a587ab532b",
+    "frame-times.csv": "39dddbd2ef9eebd0b2f696ba10be73cae122051c75947c391d16256c929ab992",
+    "frames.jsonl": "d6deff6be3692c540ae0a30f1abfc6d8f6d14fc869bd4fb1de196cbda3e594be",
+    "performance.json": "d51695aadc4689e1047802472607b6a0f01623fa947aae6cf6213263ce579c24",
+    "profile-manifest.json": "8d2fea58380f03b0b8f9c8e7928638d86fd86df9df3bf2e2a959c26de890c468",
+    "scene-video.mp4": "df682b2018244ae9316b7de04ffd3a79c4e72c1cdd329840fe43c322f59e807d",
+    "video-capture.json": "42b54158714d453ffed5ec7fef2eb14694e0e75d40d20f83b8505c6a1f235e18"
+  }
+}

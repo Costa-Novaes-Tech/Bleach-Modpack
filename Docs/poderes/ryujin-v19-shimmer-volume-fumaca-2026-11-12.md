@@ -64,6 +64,8 @@ O [vídeo frontal com áudio](qa/codex/ryujin-v19-20261112/final/night_front/rev
 
 ## Limites e próxima revisão
 
+**Retorno humano em 12/11:** o usuário considera o modelo da caveira bom e pede planejar fluxo de fumaça no próprio rosto e uma nuvem que envolva a profundidade. Essa aprovação é do modelo; não homologa automaticamente toda a transformação, performance ou multiplayer. A nova etapa e a remodelagem futura da Benihime estão no [plano de rosto vivo e articulação](plano-rosto-fumaca-ryujin-e-benihime-articulada-2026-11-12.md), somente documental. O método comprovado foi consolidado no [protocolo de modelagem](protocolo-modelagem-rigs-vfx-2026-11-12.md).
+
 - O atlas frontal ainda participa fortemente da leitura; este é um volume de fumaça estilizado, não uma reconstrução anatômica completa.
 - Apesar das vistas verificadas, acabamento de dentes, junções do fundo e intensidade da fumaça continuam sujeitos à avaliação visual do usuário. A casca posterior precisa permanecer tênue.
 - A nova geometria custa mais que o rig v18. Não prometer ganho de FPS por haver menos cartões; repetir medições se outros mods/cenas forem adicionados.

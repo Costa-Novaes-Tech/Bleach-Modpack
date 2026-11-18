@@ -30,10 +30,10 @@ public final class BenihimeEntranceGeometry {
         return gap + (5.8 - gap) * progress(ticks, 236, 320);
     }
     public static Vec3 hemAnchor(double ticks) {
-        return new Vec3(-curtainGap(ticks, 4.6), 4.6, 12.1 - .65 * grip(ticks));
+        return new Vec3(curtainGap(ticks, 4.6), 4.6, 12.1 - .65 * grip(ticks));
     }
     private static double grip(double ticks) {
-        return progress(ticks, 158, 174) * (1 - progress(ticks, 236, 256));
+        return progress(ticks, 168, 176) * (1 - progress(ticks, 236, 256));
     }
     private static Vec3 v(double x, double y, double z) { return new Vec3(x, y, z); }
     private static Vec3 key(double ticks, double[] times, Vec3... points) {
@@ -50,42 +50,52 @@ public final class BenihimeEntranceGeometry {
         double seconds = ticks / 20;
         // Shift root only as each opposite arm takes weight. Floor targets below stay world-locked.
         double offset = 8 - 4 * progress(ticks, 226, 260)
-                - 2 * progress(ticks, 280, 308) - 2 * progress(ticks, 316, 340);
-        double rise = progress(ticks, 376, 446);
+                - 2 * progress(ticks, 280, 308) - 2 * progress(ticks, 316, 340)
+                - 5.0 * progress(ticks, 340, 376);
+        // She stays supported by her arms. Only the curtain reach lifts the chest briefly.
+        double reachLift = progress(ticks, 138, 160) * (1 - progress(ticks, 194, 236));
+        double sewLean = progress(ticks, 340, 376);
+        double rise = progress(ticks, 376, 420);
         double weightShift = .18 * Math.sin(Math.PI * progress(ticks, 280, 308))
                 - .18 * Math.sin(Math.PI * progress(ticks, 316, 340));
         double breathe = Math.sin(seconds * 1.1) * .018;
         Vec3 shift = v(weightShift, breathe, offset);
         Vec3 waist = v(0, 2.25 + .12 * progress(ticks, 376, 406), 11.1).add(shift);
-        Vec3 chest = v(0, 4.5, 9.2).lerp(v(0, 7.45, 11), rise).add(shift);
-        Vec3 neck = v(0, 5.35, 8.4).lerp(v(0, 8.62, 11), progress(ticks, 382, 448)).add(shift);
-        Vec3 head = v(0, 6.15, 8.1).lerp(v(0, 9.47, 10.9), progress(ticks, 388, 450)).add(shift);
-        Vec3 leftWrist;
-        if (ticks < 240) {
-            Vec3 approach = key(ticks, new double[]{0, 141, 158}, v(0, 4.65, 15.4), v(0, 4.65, 15.4), v(.14, 4.65, 13.05));
-            leftWrist = approach.lerp(hemAnchor(ticks).add(.55, .05, .95), progress(ticks, 158, 173));
+        Vec3 chest = v(0, 3.75 + .75 * reachLift - .35 * sewLean, 9.2 - 1.2 * sewLean).add(shift);
+        Vec3 neck = v(0, 4.65 + .75 * reachLift - .35 * sewLean, 8.4 - 2.0 * sewLean).add(shift);
+        Vec3 head = v(0, 5.45 + .75 * reachLift - .35 * sewLean, 8.1 - 2.3 * sewLean).add(shift);
+        Vec3 leftWrist = key(ticks, new double[]{0, 240, 260, 280, 308, 340},
+                v(-3.1, .38, 15.2), v(-3.1, .38, 15.2), v(-3.1, .38, 9.5),
+                v(-3.1, .38, 8.6), v(-3.1, .38, 8.6), v(-3.1, .38, 6.6));
+        if (ticks > 316 && ticks < 340)
+            leftWrist = leftWrist.add(0, .42 * Math.sin(Math.PI * progress(ticks, 316, 340)), 0);
+        Vec3 rightWrist;
+        if (ticks < 256) {
+            Vec3 edge = hemAnchor(ticks);
+            rightWrist = key(ticks, new double[]{0, 138, 156, 162, 168, 176},
+                    v(3.1, .38, 15.2), v(3.1, .38, 15.2), v(.72, 4.65, 13.35),
+                    edge.add(-.38, .05, .95), edge.add(-.38, .05, -.30),
+                    edge.add(-.38, .05, -.30));
+            if (ticks > 176)
+                rightWrist = edge.add(-.38, .05, -.30)
+                        .lerp(hemAnchor(256).add(.55, .05, .95), progress(ticks, 236, 256));
         } else {
-            leftWrist = key(ticks, new double[]{240, 260, 280, 308, 344, 360},
-                    hemAnchor(240).add(.55, .05, .95), v(-3.3, 2.1, 10.2),
-                    v(-3.1, .38, 9.5), v(-3.1, .38, 7.5), v(-3.1, .38, 7.5), v(-3.1, .38, 6.6));
-            // Clear floor on the moving half of the stride; fixed endpoints remain planted.
-            if (ticks > 280 && ticks < 308) leftWrist = leftWrist.add(0, .42 * Math.sin(Math.PI * progress(ticks, 280, 308)), 0);
-            if (ticks > 344 && ticks < 360) leftWrist = leftWrist.add(0, .22 * Math.sin(Math.PI * progress(ticks, 344, 360)), 0);
+            rightWrist = key(ticks, new double[]{256, 280, 308, 340},
+                    hemAnchor(256).add(.55, .05, .95), v(3.1, .38, 8.6),
+                    v(3.1, .38, 6.6), v(3.1, .38, 6.6));
+            if (ticks > 280 && ticks < 308)
+                rightWrist = rightWrist.add(0, .42 * Math.sin(Math.PI * progress(ticks, 280, 308)), 0);
         }
-        Vec3 rightWrist = key(ticks, new double[]{0, 226, 248, 266, 280, 314, 334},
-                v(.2, 3.4, 18), v(.2, 3.4, 18), v(1.5, 3.9, 13.2), v(3.9, 1.1, 9.4),
-                v(3.1, .38, 8.6), v(3.1, .38, 8.6), v(3.1, .38, 6.6));
-        if (ticks > 314 && ticks < 334) rightWrist = rightWrist.add(0, .45 * Math.sin(Math.PI * progress(ticks, 314, 334)), 0);
-        // Stagger releases from the floor; avoid the mirrored, rigid arm lift of the old study.
-        leftWrist = leftWrist.lerp(v(-2.85, 6.0, 6.3), progress(ticks, 391, 444));
-        rightWrist = rightWrist.lerp(v(2.85, 6.0, 6.3), progress(ticks, 404, 454));
-        double idle = progress(ticks, 454, 490);
+        // Both elbows remain low for the face stitch; right guides, left tensions the thread.
+        leftWrist = leftWrist.lerp(v(-.52, 1.65, .55), progress(ticks, 376, 420));
+        rightWrist = rightWrist.lerp(v(.52, 1.65, .55), progress(ticks, 382, 426));
+        double idle = progress(ticks, 520, 550);
         leftWrist = leftWrist.add(.06 * Math.sin(seconds * .7) * idle, .05 * Math.sin(seconds) * idle, 0);
         rightWrist = rightWrist.add(.06 * Math.sin(seconds * .7 + 1) * idle, .05 * Math.sin(seconds + .8) * idle, 0);
         // Resolve bounded local ground before the arm IK: pelvis and torso share the load.
         double stage = safeGround(ground,0,11.1);
-        double lw = progress(ticks,260,280)*(1-progress(ticks,391,444));
-        double rw = progress(ticks,266,280)*(1-progress(ticks,404,454));
+        double lw = progress(ticks,260,280)*(1-progress(ticks,376,420));
+        double rw = progress(ticks,266,280)*(1-progress(ticks,382,426));
         double lg = safeGround(ground,leftWrist.x,leftWrist.z), rg = safeGround(ground,rightWrist.x,rightWrist.z);
         leftWrist=leftWrist.add(0,stage*(1-lw)+lg*lw,0);
         rightWrist=rightWrist.add(0,stage*(1-rw)+rg*rw,0);
@@ -251,10 +261,11 @@ public final class BenihimeEntranceGeometry {
         }
         Vec3 clothPoint(double t, int side, double u, double h, double grow, double gone) {
             double y = h * 12 * grow, gap = curtainGap(t, y), touch = grip(t);
+            double active = side == 1 ? touch : 0;
             double wave = .12 * Math.sin(u * Math.PI * 8 + h * 2) * Math.sin(h * Math.PI)
-                    + .24 * touch * (1 - u) * Math.sin(u * Math.PI * 8 + h * 2 - t / 40) * Math.sin(h * Math.PI);
+                    + .24 * active * (1 - u) * Math.sin(u * Math.PI * 8 + h * 2 - t / 40) * Math.sin(h * Math.PI);
             // Wave vanishes at the shared hem anchor, giving fingers the same exact contact point.
-            double pinch = -.65 * touch * Math.exp(-Math.pow((y - 4.6) / .9, 2)) * Math.pow(1 - u, 3);
+            double pinch = -.65 * active * Math.exp(-Math.pow((y - 4.6) / .9, 2)) * Math.pow(1 - u, 3);
             return v(side * (gap + (8 - gap) * u + gone * 8), y, 12.1 + wave * Math.sin(u * Math.PI) + pinch);
         }
         List<Vec3> ring(Vec3 center, double rx, double rz, double phase, int count) {
@@ -325,7 +336,26 @@ public final class BenihimeEntranceGeometry {
                 tube(arm.elbow(), arm.wrist(), .29, .20, SKIN, 12);
                 hand(t, side, arm.wrist(), rig.rise());
             }
+            if (t >= 376 && t <= 560) faceSuture(t, rig);
             subject = false;
+        }
+        void faceSuture(double t, Rig rig) {
+            double work = progress(t, 392, 440);
+            double seam = progress(t, 440, 510);
+            Vec3 face = v(0, 1.65, -.19);
+            Vec3 right = rig.right().wrist().add(-.14, -.15, -.48);
+            Vec3 left = rig.left().wrist().add(.14, -.15, -.48);
+            if (work > 0) {
+                Vec3 contact = face.add(.20 - .38 * seam, .10 - .13 * seam, 0);
+                Vec3 tension = left.lerp(face.add(-.28, .24, -.06), work);
+                Vec3 guide = right.lerp(contact, work);
+                path(List.of(tension, tension.lerp(guide, .48).add(0, .18, -.18), guide), .011, 0xC64455DD);
+            }
+            // Short visible stitches follow the face plane; the player model is not modified.
+            for (int i = 0; i < 3; i++) if (seam >= (i + 1) / 3.0) {
+                double y = 1.76 - i * .11;
+                path(List.of(v(-.13, y, -.20), v(0, y - .025, -.25), v(.13, y, -.20)), .009, 0xBA4053DD);
+            }
         }
         void faceAndHair(double t, Vec3 head, Vec3 chest, Vec3 waist) {
             double[][] profile = {{-1.08,.14,.18},{-.9,.36,.36},{-.65,.54,.46},{-.32,.68,.54},{.04,.74,.59},{.38,.73,.59},{.70,.67,.55},{.96,.51,.43},{1.14,.15,.16}};
@@ -368,8 +398,8 @@ public final class BenihimeEntranceGeometry {
             return wrist.add(local.x * Math.cos(roll) - local.y * Math.sin(roll), local.x * Math.sin(roll) + local.y * Math.cos(roll), local.z);
         }
         void hand(double t, int side, Vec3 wrist, double rise) {
-            double roll = side == -1 ? -Math.PI / 2 * progress(t, 138, 162) * (1 - progress(t, 240, 280)) : .12 * progress(t, 226, 248) * (1 - progress(t, 248, 280));
-            double g = side == -1 ? grip(t) : 0;
+            double roll = side == 1 ? Math.PI / 2 * progress(t, 138, 162) * (1 - progress(t, 236, 280)) : .12 * progress(t, 226, 248) * (1 - progress(t, 248, 280));
+            double g = side == 1 ? grip(t) : 0;
             double curtainGrip=g;
             if(combatAction>0){double motion=Math.pow(Math.sin(Math.PI*combatPhase),2);roll+=side*motion*(combatAction==4?.55:.25);g=Math.max(g,motion*(combatAction==2?.35:.75));}
             Vec3 palm = handPoint(wrist, v(0, -.2, -.42), roll);
@@ -391,23 +421,18 @@ public final class BenihimeEntranceGeometry {
                 // Pads settle on the reference floor while the palm bears weight.
                 double grounded=ease((.9-(wrist.y-groundY))/.45)*(1-rise);
                 a=a.lerp(v(a.x,-.29,a.z),grounded);b=b.lerp(v(b.x,-.32,b.z),grounded);tip=tip.lerp(v(tip.x,-.33,tip.z),grounded);
-                double weight = curtainGrip * progress(t, 158 + finger, 172 + finger);
+                double weight = curtainGrip * progress(t, 168 + finger, 176 + finger);
                 double y = 4.65 - x;
-                Vec3[] natural = {root,a,b,tip}, target = {node.add(.335,y-node.y,.18),node.add(.22,y-node.y,-.14),node.add(-.10,y-node.y,-.28),node.add(.02,y-node.y,.02)};
+                Vec3[] natural = {root,a,b,tip}, target = {node.add(-.28,y-node.y,-.20),node.add(-.12,y-node.y,-.30),node.add(.04,y-node.y,-.25),node.add(.10,y-node.y,-.18)};
                 Vec3[] fingerPoints = new Vec3[4];
                 for (int k = 0; k < 4; k++) fingerPoints[k] = handPoint(wrist,natural[k],roll).lerp(target[k],weight);
                 for (int k = 1; k < 4; k++) tube(fingerPoints[k-1],fingerPoints[k],.085-k*.01,.075-k*.01,SKIN,8);
                 for (int k = 0; k < 3; k++) oval(fingerPoints[k],.072,.06,.072,SKIN,8,4);
                 tube(fingerPoints[3].add(0,.045,.01),fingerPoints[2].lerp(fingerPoints[3],.65).add(0,.05,0),.035,.039,0xF1DED1FF,6);
-                if (t > 450) {
-                    Vec3 end = v(side * .3 + x * 2, 1.28, 0), start = fingerPoints[3];
-                    Vec3 partial = start.lerp(end, progress(t, 450 + finger * 2, 480 + finger * 2));
-                    path(List.of(start,start.lerp(partial,.5).add(.04*Math.sin(t/20+finger),0,0),partial),.009,0xBA4053DD);
-                }
             }
             Vec3 thumbRoot = handPoint(wrist,v(side*.39,-.22,-.29),roll);
-            Vec3 thumbA = handPoint(wrist,v(side*.62,-.28,-.57),roll).lerp(node.add(.42,.30,.30),curtainGrip);
-            Vec3 thumbB = handPoint(wrist,v(side*.72,-.36-rise*.30,-.81),roll).lerp(node.add(.12,.27,.13),curtainGrip);
+            Vec3 thumbA = handPoint(wrist,v(side*.62,-.28,-.57),roll).lerp(node.add(-.12,.30,.05),curtainGrip);
+            Vec3 thumbB = handPoint(wrist,v(side*.72,-.36-rise*.30,-.81),roll).lerp(node.add(.08,.27,.16),curtainGrip);
             if(wrist.y-groundY<.9&&rise<.1)thumbB=thumbB.add(0,.04*ease((.9-(wrist.y-groundY))/.45),0);
             tube(thumbRoot,thumbA,.11,.085,SKIN,8);tube(thumbA,thumbB,.085,.055,SKIN,8);
             // Fine wrist seams reinforce the reconstructed, stitched identity.

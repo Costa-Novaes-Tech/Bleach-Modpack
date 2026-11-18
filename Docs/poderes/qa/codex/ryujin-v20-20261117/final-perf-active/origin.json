@@ -1,0 +1,11 @@
+{
+  "sandbox": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-1-1794933708444426400",
+  "trial": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-1-1794933708444426400\\ryujin-bankai-qa\\cycle118-1794933748400\\02_night_front",
+  "jar_sha256": "6087326dfb239ef72701b452b88e08887c1c9261fe9463b40cef9f560060ad2c",
+  "files": {
+    "console.log": "844ff0addf7dc7058a6e18c13a355bf5212a1d79e860bdd0556b2825806fbd8c",
+    "frame-times.csv": "cc33e91a298492f0c05c853bc3bfae6465a781c7b4f1eeb07e079199af0fef43",
+    "performance.json": "835bcda42513b622e220acb1b94aec40743fd1dc4105801fb9cb028342d37554",
+    "profile-manifest.json": "4c9a923842e9b0bdc632cbe922118ef7f4232c98074ba61b02681d6bd9fef438"
+  }
+}
