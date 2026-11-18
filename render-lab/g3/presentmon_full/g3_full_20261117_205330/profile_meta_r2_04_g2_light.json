@@ -1,0 +1,9 @@
+{
+  "label": "r2_04_g2_light",
+  "round": 2,
+  "profile": "04_g2_light",
+  "pid": 13340,
+  "mc_exit_code": 0,
+  "expected_log_substr": "Profile: LIGHT",
+  "captures": []
+}

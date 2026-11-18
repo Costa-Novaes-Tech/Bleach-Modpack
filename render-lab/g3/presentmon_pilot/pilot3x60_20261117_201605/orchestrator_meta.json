@@ -1,0 +1,9 @@
+﻿{
+    "run_id":  "pilot3x60_20261117_201605",
+    "orchestrator_is_elevated":  false,
+    "mc_launched_without_elevation":  true,
+    "target_pid":  25540,
+    "mc_closed_cleanly":  true,
+    "mc_exit_code":  null,
+    "finished_at":  "2026-11-17T20:21:04.1811775-03:00"
+}

@@ -1,0 +1,173 @@
+--- v2/run_pilot_uac.ps1
++++ v3/run_pilot_uac.ps1
+@@ -5,6 +5,9 @@
+ $StateFile = Join-Path $PilotDir "pilot_state.json"
+ $ResultFile = Join-Path $PilotDir "pilot_result.json"
+ $DoneFlag = Join-Path $PilotDir "pilot_done.flag"
++
++$MinDurationS = 55.0
++$MaxDurationS = 65.0
+ 
+ $OverallStatus = "FAILED"
+ $FailureReason = $null
+@@ -37,7 +40,9 @@
+     Write-Host "Validated Minecraft PID $TargetPid ($($ProcInfo.Name)) targeting g3-presentmon-profile."
+     New-Item -ItemType Directory -Force -Path $RawDir | Out-Null
+ 
++    $Inv = [System.Globalization.CultureInfo]::InvariantCulture
+     $AllPassed = $true
++
+     foreach ($rep in 1..3) {
+         $csv = Join-Path $RawDir "pilot_04_g2_light__A_vila_dia__rep$rep.csv"
+         $out = Join-Path $RawDir "pilot_rep$rep.stdout.txt"
+@@ -52,11 +57,16 @@
+             -ArgumentList $argStr `
+             -Wait -PassThru -NoNewWindow -RedirectStandardOutput $out -RedirectStandardError $err
+ 
+-        $repStatus = "FAIL"
++        $repStatus = "FAILED"
+         $repReason = $null
+         $csvBytes = 0
+-        $rowCount = 0
++        $sampleRows = 0
+         $headerOk = $false
++        $allPidMatch = $false
++        $mismatchedPidRows = 0
++        $timeStartMs = $null
++        $timeEndMs = $null
++        $durationS = $null
+ 
+         if ($p.ExitCode -ne 0) {
+             $repReason = "PresentMon exited with code $($p.ExitCode)"
+@@ -67,16 +77,64 @@
+             if ($csvBytes -le 0) {
+                 $repReason = "CSV file is empty (0 bytes)"
+             } else {
+-                $lines = Get-Content $csv -ErrorAction SilentlyContinue
+-                $rowCount = if ($lines) { $lines.Count } else { 0 }
+-                $header = if ($rowCount -ge 1) { $lines[0] } else { "" }
+-                $headerOk = ($header -match "MsBetweenPresents") -and ($header -match "ProcessID")
+-                if (-not $headerOk) {
+-                    $repReason = "CSV header missing expected PresentMon columns"
+-                } elseif ($rowCount -lt 2) {
+-                    $repReason = "CSV has no data rows (line count = $rowCount)"
+-                } else {
+-                    $repStatus = "PASS"
++                $reader = [System.IO.StreamReader]::new($csv, [System.Text.Encoding]::UTF8)
++                try {
++                    $headerLine = $reader.ReadLine()
++                    if ([string]::IsNullOrWhiteSpace($headerLine)) {
++                        $repReason = "CSV header line is empty"
++                    } else {
++                        $cols = $headerLine.Split(",")
++                        $idxPid = [Array]::IndexOf($cols, "ProcessID")
++                        $idxTime = [Array]::IndexOf($cols, "TimeInMs")
++                        $idxPres = [Array]::IndexOf($cols, "MsBetweenPresents")
++                        $headerOk = ($idxPid -ge 0) -and ($idxTime -ge 0) -and ($idxPres -ge 0)
++
++                        if (-not $headerOk) {
++                            $repReason = "CSV header missing required columns (ProcessID, TimeInMs, MsBetweenPresents)"
++                        } else {
++                            $minT = [double]::PositiveInfinity
++                            $maxT = [double]::NegativeInfinity
++                            while ($null -ne ($line = $reader.ReadLine())) {
++                                if ([string]::IsNullOrWhiteSpace($line)) { continue }
++                                $parts = $line.Split(",")
++                                if ($parts.Length -le [Math]::Max($idxPid, $idxTime)) { continue }
++                                $sampleRows++
++
++                                $rowPid = 0
++                                if (-not [int]::TryParse($parts[$idxPid], [ref]$rowPid) -or ($rowPid -ne $TargetPid)) {
++                                    $mismatchedPidRows++
++                                }
++
++                                $tVal = 0.0
++                                if ([double]::TryParse($parts[$idxTime], [System.Globalization.NumberStyles]::Float, $Inv, [ref]$tVal)) {
++                                    if ($tVal -lt $minT) { $minT = $tVal }
++                                    if ($tVal -gt $maxT) { $maxT = $tVal }
++                                }
++                            }
++
++                            $allPidMatch = ($sampleRows -gt 0) -and ($mismatchedPidRows -eq 0)
++                            if ($sampleRows -gt 0 -and -not [double]::IsInfinity($minT) -and -not [double]::IsInfinity($maxT)) {
++                                $timeStartMs = [Math]::Round($minT, 4)
++                                $timeEndMs = [Math]::Round($maxT, 4)
++                                $durationS = [Math]::Round(($maxT - $minT) / 1000.0, 3)
++                            }
++
++                            if ($sampleRows -lt 10) {
++                                $repReason = "Insufficient sample rows ($sampleRows)"
++                            } elseif (-not $allPidMatch) {
++                                $repReason = "ProcessID mismatch on $mismatchedPidRows of $sampleRows rows (expected $TargetPid)"
++                            } elseif ($null -eq $durationS) {
++                                $repReason = "Could not compute duration from TimeInMs"
++                            } elseif ($durationS -lt $MinDurationS -or $durationS -gt $MaxDurationS) {
++                                $repReason = "Covered duration ${durationS}s outside expected [${MinDurationS}s, ${MaxDurationS}s]"
++                            } else {
++                                $repStatus = "PASS"
++                            }
++                        }
++                    }
++                }
++                finally {
++                    $reader.Dispose()
+                 }
+             }
+         }
+@@ -86,17 +144,22 @@
+         }
+ 
+         $RepResults += [PSCustomObject]@{
+-            repetition   = $rep
+-            session_name = $sessionName
+-            status       = $repStatus
+-            exit_code    = $p.ExitCode
+-            csv_path     = $csv
+-            csv_bytes    = $csvBytes
+-            total_lines  = $rowCount
+-            header_valid = $headerOk
+-            reason       = $repReason
++            repetition          = $rep
++            session_name        = $sessionName
++            status              = $repStatus
++            exit_code           = $p.ExitCode
++            csv_path            = $csv
++            csv_bytes           = $csvBytes
++            sample_rows         = $sampleRows
++            header_valid        = $headerOk
++            all_pid_match       = $allPidMatch
++            mismatched_pid_rows = $mismatchedPidRows
++            time_start_ms       = $timeStartMs
++            time_end_ms         = $timeEndMs
++            duration_s          = $durationS
++            reason              = $repReason
+         }
+-        Write-Host "Rep $rep result: $repStatus (exit=$($p.ExitCode), bytes=$csvBytes, lines=$rowCount, reason=$repReason)"
++        Write-Host "Rep $rep result: $repStatus (exit=$($p.ExitCode), rows=$sampleRows, dur=${durationS}s, pid_match=$allPidMatch, reason=$repReason)"
+         Start-Sleep -Seconds 3
+     }
+ 
+@@ -104,7 +167,7 @@
+         $OverallStatus = "SUCCESS"
+     } else {
+         $OverallStatus = "FAILED"
+-        $FailureReason = "One or more repetitions failed validation."
++        $FailureReason = "One or more repetitions failed duration, PID, or CSV validation."
+     }
+ }
+ catch {
+@@ -117,11 +180,12 @@
+         overall_status = $OverallStatus
+         failure_reason = $FailureReason
+         target_pid     = $TargetPid
++        duration_rule  = "TimeInMs span in [${MinDurationS}s, ${MaxDurationS}s] and 100% ProcessID == $TargetPid"
+         finished_at    = (Get-Date -Format o)
+         repetitions    = $RepResults
+     }
+     $FinalResult | ConvertTo-Json -Depth 5 | Set-Content -Path $ResultFile -Encoding UTF8
+-    # Signal launcher termination ONLY (not proof of capture success; see pilot_result.json)
+-    Set-Content -Path $DoneFlag -Value "TERMINATED status=$OverallStatus at=$(Get-Date -Format o)" -Encoding UTF8
++    # Signal launcher termination ONLY (capture outcome is recorded in pilot_result.json)
++    Set-Content -Path $DoneFlag -Value "TERMINATED at=$(Get-Date -Format o)" -Encoding UTF8
+     Write-Host "Explicit pilot result written to $ResultFile (overall_status=$OverallStatus)."
+ }

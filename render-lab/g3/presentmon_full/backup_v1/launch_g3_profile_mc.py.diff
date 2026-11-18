@@ -1,0 +1,204 @@
+--- v1/launch_g3_profile_mc.py
++++ v2/launch_g3_profile_mc.py
+@@ -4,6 +4,7 @@
+ import hashlib
+ import json
+ import os
++import re
+ import shutil
+ import subprocess
+ import sys
+@@ -72,11 +73,23 @@
+     },
+ }
+ 
++# Scenario D uses 6 continuous vanilla campfires placed along the arena wall (plus 16 NoAI mobs)
++# so particle load stays continuous across the entire 60s window without chat/HUD flashes.
++SETUP_COMBAT_CAMPFIRES = [
++    "/tp @s 600.5 -57 2.5 0 12",
++    "/setblock 593 -60 22 minecraft:campfire[lit=true]",
++    "/setblock 596 -60 22 minecraft:campfire[lit=true]",
++    "/setblock 599 -60 22 minecraft:campfire[lit=true]",
++    "/setblock 601 -60 22 minecraft:campfire[lit=true]",
++    "/setblock 604 -60 22 minecraft:campfire[lit=true]",
++    "/setblock 607 -60 22 minecraft:campfire[lit=true]",
++]
++
+ SCENARIOS = [
+-    {"id": "A_vila_dia", "tp": "/tp @s 0.5 -57 0.5 0 8", "setup": ["/time set 6000", "/weather clear"], "particle": None},
+-    {"id": "B_floresta_noite", "tp": "/tp @s 200.5 -58 2.5 0 6", "setup": ["/time set 18000", "/weather clear"], "particle": None},
+-    {"id": "D_combate_comum", "tp": "/tp @s 600.5 -57 2.5 0 12", "setup": ["/time set 6000", "/weather clear"], "particle": "/particle minecraft:flame 600 -59 15 3.5 0.6 2.5 0.01 80 force"},
+-    {"id": "C_agua_chuva", "tp": "/tp @s 400.5 -55 2.5 0 18", "setup": ["/time set 6000", "/weather rain"], "particle": None},
++    {"id": "A_vila_dia", "tp": "/tp @s 0.5 -57 0.5 0 8", "setup": ["/time set 6000", "/weather clear"]},
++    {"id": "B_floresta_noite", "tp": "/tp @s 200.5 -58 2.5 0 6", "setup": ["/time set 18000", "/weather clear"]},
++    {"id": "D_combate_comum", "tp": "/tp @s 600.5 -57 2.5 0 12", "setup": ["/time set 6000", "/weather clear"]},
++    {"id": "C_agua_chuva", "tp": "/tp @s 400.5 -55 2.5 0 18", "setup": ["/time set 6000", "/weather rain"]},
+ ]
+ 
+ 
+@@ -233,42 +246,73 @@
+     return th
+ 
+ 
+-def request_presentmon_capture(queue_dir: Path, req_payload: dict, timeout_s: float = 110.0) -> dict:
++def publish_atomic_json(target: Path, payload: dict):
++    tmp = target.parent / f"{target.name}.tmp.{os.getpid()}"
++    tmp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
++    os.replace(tmp, target)
++
++
++def request_presentmon_capture(queue_dir: Path, capture_id: str, pid: int, timed_s: int, timeout_s: float = 110.0) -> dict:
++    if not re.fullmatch(r"[A-Za-z0-9_]{3,80}", capture_id):
++        raise ValueError(f"Unsafe capture_id: {capture_id}")
++    req_id = f"{capture_id}_{int(time.time() * 1000)}"
++    session_name = f"{capture_id}_{pid}"
++
+     req_file = queue_dir / "capture_request.json"
+     resp_file = queue_dir / "capture_response.json"
+     if resp_file.exists():
+         resp_file.unlink()
+-    req_file.write_text(json.dumps(req_payload, indent=2), encoding="utf-8")
++
++    publish_atomic_json(req_file, {
++        "request_id": req_id,
++        "capture_id": capture_id,
++        "session_name": session_name,
++        "pid": pid,
++        "timed_s": timed_s,
++    })
+ 
+     deadline = time.time() + timeout_s
+     while time.time() < deadline:
+         if resp_file.exists():
+             data = json.loads(resp_file.read_text(encoding="utf-8-sig"))
+             resp_file.unlink()
++            # Strict response-to-request correlation validation
++            if data.get("request_id") != req_id:
++                raise RuntimeError(f"IPC request_id mismatch: expected {req_id}, got {data.get('request_id')}")
++            if data.get("capture_id") != capture_id:
++                raise RuntimeError(f"IPC capture_id mismatch: expected {capture_id}, got {data.get('capture_id')}")
++            if int(data.get("pid", -1)) != pid:
++                raise RuntimeError(f"IPC pid mismatch: expected {pid}, got {data.get('pid')}")
++            if int(data.get("timed_s", -1)) != timed_s:
++                raise RuntimeError(f"IPC timed_s mismatch: expected {timed_s}, got {data.get('timed_s')}")
++            dur = data.get("duration_s")
++            if data.get("status") != "SUCCESS" or not data.get("all_pid_match") or dur is None or not (timed_s - 5.0 <= float(dur) <= timed_s + 5.0):
++                raise RuntimeError(f"Capture validation failed for {capture_id}: status={data.get('status')} dur={dur}s reason={data.get('reason')}")
+             return data
+-        time.sleep(0.4)
+-    raise TimeoutError(f"Timed out waiting for PresentMon helper response for {req_payload['request_id']}")
++        time.sleep(0.35)
++    raise TimeoutError(f"Timed out waiting for PresentMon helper response for {req_id}")
+ 
+ 
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--run-dir", required=True)
+     ap.add_argument("--profile", required=True, choices=list(PROFILES.keys()))
++    ap.add_argument("--round", type=int, default=1)
+     ap.add_argument("--timed", type=int, default=60)
+     ap.add_argument("--scenarios", nargs="*", default=[s["id"] for s in SCENARIOS])
+-    ap.add_argument("--reps", type=int, default=3)
++    ap.add_argument("--reps", type=int, default=1)
++    ap.add_argument("--rep-start", type=int, default=1)
+     ap.add_argument("--tag", default="")
++    ap.add_argument("--setup-campfires", action="store_true")
+     args = ap.parse_args()
+ 
+     run_dir = Path(args.run_dir)
+     queue_dir = run_dir / "ipc"
+-    raw_dir = run_dir / "raw"
+     logs_dir = run_dir / "logs"
+     shots_dir = run_dir / "screenshots"
+     prof = PROFILES[args.profile]
+-    label_prefix = f"{args.tag}_{args.profile}" if args.tag else args.profile
+-
+-    # Write Oculus & shaderpack configuration
++    label_prefix = f"{args.tag}_{args.profile}" if args.tag else f"r{args.round}_{args.profile}"
++
+     (PROFILE / "config" / "oculus.properties").write_text(
+         f"enableShaders={'true' if prof['enable_shaders'] else 'false'}\nshaderPack={prof['shader_pack']}\n",
+         encoding="utf-8",
+@@ -323,14 +367,17 @@
+         if not joined or hwnd is None:
+             raise TimeoutError(f"Timed out waiting for join/window in {label_prefix}")
+ 
+-        # Verify expected Oculus profile in latest.log
+         if prof["expected_log_substr"] not in log_txt:
+             raise RuntimeError(f"Expected '{prof['expected_log_substr']}' not found in latest.log for {label_prefix}")
+ 
+         start_pid_sampler(proc.pid, pid_samples, stop_evt)
+         time.sleep(6.0)
+ 
+-        # Warmup pass across selected scenarios
++        if args.setup_campfires:
++            for ccmd in SETUP_COMBAT_CAMPFIRES:
++                send_command(hwnd, ccmd, proc.pid)
++            time.sleep(1.5)
++
+         active_scenarios = [s for s in SCENARIOS if s["id"] in args.scenarios]
+         for sc in active_scenarios:
+             send_command(hwnd, sc["tp"], proc.pid)
+@@ -349,43 +396,30 @@
+             time.sleep(4.0)
+ 
+             shot_p = capture_f2_screenshot(hwnd, proc.pid, shots_dir / f"{label_prefix}__{sc_id}.png")
+-            for rep in range(1, args.reps + 1):
+-                if sc["particle"]:
+-                    send_command(hwnd, sc["particle"], proc.pid)
+-                    time.sleep(0.2)
+-                req_id = f"{label_prefix}__{sc_id}__rep{rep}"
+-                csv_p = raw_dir / f"{req_id}.csv"
+-                out_p = raw_dir / f"{req_id}.stdout.txt"
+-                err_p = raw_dir / f"{req_id}.stderr.txt"
++            for offset in range(args.reps):
++                rep_num = args.rep_start + offset
++                capture_id = f"{args.tag or f'r{args.round}'}_{args.profile}_{sc_id}_rep{rep_num}"
+                 t0 = time.time()
+                 resp = request_presentmon_capture(
+                     queue_dir,
+-                    {
+-                        "request_id": req_id,
+-                        "pid": proc.pid,
+-                        "timed_s": args.timed,
+-                        "session_name": f"{req_id}_{proc.pid}",
+-                        "csv_path": str(csv_p),
+-                        "stdout_path": str(out_p),
+-                        "stderr_path": str(err_p),
+-                    },
++                    capture_id=capture_id,
++                    pid=proc.pid,
++                    timed_s=args.timed,
+                     timeout_s=args.timed + 50.0,
+                 )
+                 t1 = time.time()
+                 win_s = [x for x in pid_samples if t0 <= x["t"] <= t1]
++                resp["round"] = args.round
+                 resp["profile"] = args.profile
+                 resp["scenario"] = sc_id
+-                resp["repetition"] = rep
+-                resp["tag"] = args.tag
++                resp["repetition"] = rep_num
++                resp["tag"] = args.tag or "main"
+                 resp["screenshot"] = str(shot_p.relative_to(WORKTREE)).replace("\\", "/")
+                 resp["screenshot_sha256"] = sha256_file(shot_p)
+                 resp["proc_samples"] = win_s
+                 captures.append(resp)
+-
+-                print(f"  [{req_id}] status={resp.get('status')} rows={resp.get('total_rows')} dur={resp.get('duration_s')}s", flush=True)
+-                if resp.get("status") != "SUCCESS":
+-                    raise RuntimeError(f"Capture failed for {req_id}: {resp.get('reason')}")
+-                if rep < args.reps:
++                print(f"  [{capture_id}] status={resp.get('status')} rows={resp.get('total_rows')} dur={resp.get('duration_s')}s", flush=True)
++                if offset + 1 < args.reps:
+                     time.sleep(3.0)
+     finally:
+         stop_evt.set()
+@@ -401,6 +435,7 @@
+         meta_out = run_dir / f"profile_meta_{label_prefix}.json"
+         meta_out.write_text(json.dumps({
+             "label": label_prefix,
++            "round": args.round,
+             "profile": args.profile,
+             "pid": proc.pid if proc else None,
+             "mc_exit_code": proc.poll() if proc else None,

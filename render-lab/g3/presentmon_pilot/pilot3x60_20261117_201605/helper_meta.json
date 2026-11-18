@@ -1,0 +1,49 @@
+﻿{
+    "run_id":  "pilot3x60_20261117_201605",
+    "helper_status":  "COMPLETED",
+    "helper_error":  null,
+    "target_pid":  25540,
+    "executable":  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\tools\\presentmon\\2.6.0\\PresentMon-2.6.0-x64.exe",
+    "repetitions":  [
+                        {
+                            "repetition":  1,
+                            "session_name":  "pilot3x60_20261117_201605_rep1_25540",
+                            "started_at":  "2026-11-17T20:17:46.7827282-03:00",
+                            "finished_at":  "2026-11-17T20:18:47.5268808-03:00",
+                            "effective_args":  "--process_id 25540 --session_name pilot3x60_20261117_201605_rep1_25540 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep1.csv",
+                            "exit_code":  0,
+                            "csv_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep1.csv",
+                            "csv_exists":  true,
+                            "csv_bytes":  3101894,
+                            "stdout_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep1.stdout.txt",
+                            "stderr_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep1.stderr.txt"
+                        },
+                        {
+                            "repetition":  2,
+                            "session_name":  "pilot3x60_20261117_201605_rep2_25540",
+                            "started_at":  "2026-11-17T20:18:50.7696646-03:00",
+                            "finished_at":  "2026-11-17T20:19:51.3987420-03:00",
+                            "effective_args":  "--process_id 25540 --session_name pilot3x60_20261117_201605_rep2_25540 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep2.csv",
+                            "exit_code":  0,
+                            "csv_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep2.csv",
+                            "csv_exists":  true,
+                            "csv_bytes":  2799097,
+                            "stdout_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep2.stdout.txt",
+                            "stderr_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep2.stderr.txt"
+                        },
+                        {
+                            "repetition":  3,
+                            "session_name":  "pilot3x60_20261117_201605_rep3_25540",
+                            "started_at":  "2026-11-17T20:19:54.4149846-03:00",
+                            "finished_at":  "2026-11-17T20:20:55.1873353-03:00",
+                            "effective_args":  "--process_id 25540 --session_name pilot3x60_20261117_201605_rep3_25540 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep3.csv",
+                            "exit_code":  0,
+                            "csv_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep3.csv",
+                            "csv_exists":  true,
+                            "csv_bytes":  2532646,
+                            "stdout_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep3.stdout.txt",
+                            "stderr_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep3.stderr.txt"
+                        }
+                    ],
+    "finished_at":  "2026-11-17T20:20:55.2058935-03:00"
+}

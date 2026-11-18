@@ -1,0 +1,32 @@
+--- v2/launch_pilot_mc.py
++++ v3/launch_pilot_mc.py
+@@ -189,15 +189,28 @@
+         raise
+     finally:
+         close_owned_process(proc, hwnd)
++        termination_signal_received = done_flag.exists()
++        capture_result_status = "MISSING"
++        result_file = PILOT_DIR / "pilot_result.json"
++        if result_file.exists():
++            try:
++                capture_result_status = json.loads(result_file.read_text(encoding="utf-8-sig")).get("overall_status", "UNKNOWN")
++            except Exception:
++                capture_result_status = "UNREADABLE"
+         summary = {
+             "launcher_status": launcher_status,
++            "termination_signal_received": termination_signal_received,
++            "capture_result_status": capture_result_status,
+             "pid": proc.pid if proc else None,
+             "mc_exit_code": proc.poll() if proc else None,
+             "error": error_detail,
+             "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+         }
+         (PILOT_DIR / "launcher_result.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+-        print(f"PILOT_MC_EXITED status={launcher_status} code={summary['mc_exit_code']}", flush=True)
++        print(
++            f"PILOT_MC_EXITED launcher_status={launcher_status} signal={termination_signal_received} capture={capture_result_status} code={summary['mc_exit_code']}",
++            flush=True,
++        )
+ 
+ 
+ if __name__ == "__main__":

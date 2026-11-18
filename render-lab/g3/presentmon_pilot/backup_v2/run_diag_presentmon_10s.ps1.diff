@@ -1,0 +1,66 @@
+--- v1/run_diag_presentmon_10s.ps1
++++ v2/run_diag_presentmon_10s.ps1
+@@ -2,6 +2,7 @@
+ $PilotDir = "C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_pilot"
+ $DiagDir = Join-Path $PilotDir "diag_10s"
+ $Launcher = Join-Path $PilotDir "launch_pilot_mc.py"
++$Helper = Join-Path $PilotDir "presentmon_helper_10s.ps1"
+ $PresentMon = "C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack\build\visual-lab\tools\presentmon\2.6.0\PresentMon-2.6.0-x64.exe"
+ $StateFile = Join-Path $PilotDir "pilot_state.json"
+ $DoneFlag = Join-Path $PilotDir "pilot_done.flag"
+@@ -18,6 +19,7 @@
+ $CsvPath = Join-Path $DiagDir "diag_10s.csv"
+ $StdoutPath = Join-Path $DiagDir "diag_10s.stdout.txt"
+ $StderrPath = Join-Path $DiagDir "diag_10s.stderr.txt"
++$ExitFile = Join-Path $DiagDir "diag_10s.exitcode.txt"
+ $CsvExists = $false
+ $CsvBytes = 0
+ $HeaderValid = $false
+@@ -26,14 +28,19 @@
+ $DurationS = $null
+ 
+ try {
++    $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
++    if ($isAdmin) {
++        throw "Run this orchestrator in normal (non-elevated) PowerShell so Python/Minecraft do not run as Administrator."
++    }
+     if (!(Test-Path $PresentMon)) { throw "PresentMon not found: $PresentMon" }
+     if (!(Test-Path $Launcher)) { throw "Launcher not found: $Launcher" }
++    if (!(Test-Path $Helper)) { throw "Helper not found: $Helper" }
+ 
+-    if (Test-Path $StateFile) { Remove-Item $StateFile -Force }
+-    if (Test-Path $DoneFlag) { Remove-Item $DoneFlag -Force }
+-    if (Test-Path $CsvPath) { Remove-Item $CsvPath -Force }
++    foreach ($f in @($StateFile, $DoneFlag, $CsvPath, $ExitFile)) {
++        if (Test-Path $f) { Remove-Item $f -Force }
++    }
+ 
+-    Write-Host "Starting isolated pilot Minecraft on interactive desktop..."
++    Write-Host "Starting isolated pilot Minecraft as standard user on interactive desktop..."
+     $LauncherOut = Join-Path $DiagDir "launcher.stdout.txt"
+     $LauncherErr = Join-Path $DiagDir "launcher.stderr.txt"
+     $LauncherProc = Start-Process -FilePath "python" -ArgumentList "`"$Launcher`"" -PassThru -NoNewWindow `
+@@ -68,13 +75,18 @@
+         "--output_file", $CsvPath
+     )
+ 
+-    Write-Host "Running PresentMon 2.6.0 (10s) on PID $TargetPid..."
+-    $pmProc = Start-Process -FilePath $PresentMon -ArgumentList $EffectiveArgs -Wait -PassThru -NoNewWindow `
+-        -RedirectStandardOutput $StdoutPath -RedirectStandardError $StderrPath
+-    $ExitCode = $pmProc.ExitCode
++    Write-Host "MINECRAFT_READY pid=$TargetPid. Requesting temporary UAC ONLY for PresentMon helper (10s)..."
++    $HelperArgStr = "-NoProfile -ExecutionPolicy Bypass -File `"$Helper`" -TargetPid $TargetPid -SessionName `"$sessionName`" -CsvPath `"$CsvPath`" -StdoutPath `"$StdoutPath`" -StderrPath `"$StderrPath`" -ExitFile `"$ExitFile`""
++    Start-Process -FilePath "powershell.exe" -Verb RunAs -ArgumentList $HelperArgStr -Wait
++
++    if (Test-Path $ExitFile) {
++        $ExitCode = [int]((Get-Content $ExitFile -Raw).Trim())
++    }
+ 
+     $CsvExists = Test-Path $CsvPath
+-    if ($ExitCode -ne 0) {
++    if ($null -eq $ExitCode) {
++        $FailureReason = "PresentMon helper did not write exit code"
++    } elseif ($ExitCode -ne 0) {
+         $FailureReason = "PresentMon exited with code $ExitCode"
+     } elseif (-not $CsvExists) {
+         $FailureReason = "CSV_NOT_CREATED at $CsvPath"

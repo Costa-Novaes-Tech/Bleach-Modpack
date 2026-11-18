@@ -1,0 +1,39 @@
+#version 120
+
+#define COLOR_EFFECT
+#define BLEACH_EXPOSURE 1.08 // [1.00 1.04 1.08 1.12 1.15 1.20]
+#define BLEACH_SATURATION 1.18 // [1.00 1.10 1.18 1.25 1.32 1.40]
+#define BLEACH_TINT_STRENGTH 0.20 // [0.00 0.10 0.20 0.35 0.50 0.65]
+
+uniform sampler2D colortex0;
+
+varying vec2 texcoord;
+
+vec3 srgbToLinear(vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(2.2));
+}
+
+vec3 linearToSrgb(vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+}
+
+void main() {
+    vec3 color = texture2D(colortex0, texcoord).rgb;
+
+#ifdef COLOR_EFFECT
+    vec3 linearCol = srgbToLinear(color);
+    linearCol *= BLEACH_EXPOSURE;
+
+    float luma = dot(linearCol, vec3(0.2126, 0.7152, 0.0722));
+    linearCol = mix(vec3(luma), linearCol, BLEACH_SATURATION);
+
+    vec3 warmTint = mix(vec3(1.0), vec3(1.06, 0.99, 0.90), BLEACH_TINT_STRENGTH);
+    linearCol *= warmTint;
+
+    // Reinhard suave preservando legibilidade em cenas claras e escuras
+    vec3 mapped = linearCol / (0.85 + linearCol);
+    color = linearToSrgb(mapped);
+#endif
+
+    gl_FragData[0] = vec4(color, 1.0);
+}

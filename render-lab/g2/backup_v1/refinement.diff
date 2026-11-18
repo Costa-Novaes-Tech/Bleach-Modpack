@@ -1,0 +1,90 @@
+--- v1/final.fsh
++++ v2/final.fsh
+@@ -1,38 +1,58 @@
+ #version 120
+ 
+ #define COLOR_EFFECT
+-#define BLEACH_EXPOSURE 1.08 // [1.00 1.04 1.08 1.12 1.15 1.20]
+-#define BLEACH_SATURATION 1.18 // [1.00 1.10 1.18 1.25 1.32 1.40]
+-#define BLEACH_TINT_STRENGTH 0.20 // [0.00 0.10 0.20 0.35 0.50 0.65]
++#define BLEACH_EXPOSURE 1.08 // [1.00 1.03 1.08 1.13 1.18]
++#define BLEACH_SATURATION 1.12 // [1.00 1.06 1.12 1.18 1.24]
++#define BLEACH_TINT_STRENGTH 0.35 // [0.00 0.15 0.25 0.35 0.55 0.70]
+ 
+ uniform sampler2D colortex0;
+ 
+ varying vec2 texcoord;
+ 
+ vec3 srgbToLinear(vec3 c) {
+-    return pow(max(c, vec3(0.0)), vec3(2.2));
++    return pow(clamp(c, vec3(0.0), vec3(1.0)), vec3(2.2));
+ }
+ 
+ vec3 linearToSrgb(vec3 c) {
+-    return pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
++    return pow(clamp(c, vec3(0.0), vec3(1.0)), vec3(1.0 / 2.2));
++}
++
++// Reinhard estendido normalizado pelo ponto branco E:
++// - Dominio: u >= 0; denominador 1.0 + u >= 1.0 (sem divisao por zero)
++// - Estritamente monotonico crescente por canal
++// - Preserva branco unitario: input linear 1.0 -> mapped = 1.0
++vec3 toneMapWhitePreserving(vec3 lin, float exposure) {
++    float safeExp = max(exposure, 0.01);
++    vec3 u = max(lin, vec3(0.0)) * safeExp;
++    vec3 num = u * (vec3(1.0) + 0.25 * u);
++    vec3 mappedRaw = num / (vec3(1.0) + u);
++    float whiteNorm = (safeExp * (1.0 + 0.25 * safeExp)) / (1.0 + safeExp);
++    return clamp(mappedRaw / max(whiteNorm, 1e-5), vec3(0.0), vec3(1.0));
+ }
+ 
+ void main() {
+-    vec3 color = texture2D(colortex0, texcoord).rgb;
++    vec3 raw = texture2D(colortex0, texcoord).rgb;
++    // Protecao contra NaN/valores negativos no framebuffer de entrada
++    vec3 color = clamp(mix(vec3(0.0), raw, step(vec3(0.0), raw)), vec3(0.0), vec3(1.0));
+ 
+ #ifdef COLOR_EFFECT
+     vec3 linearCol = srgbToLinear(color);
+-    linearCol *= BLEACH_EXPOSURE;
++    vec3 mapped = toneMapWhitePreserving(linearCol, BLEACH_EXPOSURE);
+ 
+-    float luma = dot(linearCol, vec3(0.2126, 0.7152, 0.0722));
+-    linearCol = mix(vec3(luma), linearCol, BLEACH_SATURATION);
++    float luma = dot(mapped, vec3(0.2126, 0.7152, 0.0722));
++    // Saturacao adaptativa (vibrance): realca tons medios sem clipar canais de blocos ja saturados
++    float chroma = max(mapped.r, max(mapped.g, mapped.b)) - min(mapped.r, min(mapped.g, mapped.b));
++    float effSat = 1.0 + (BLEACH_SATURATION - 1.0) * (1.0 - 0.75 * clamp(chroma, 0.0, 1.0));
++    vec3 graded = max(mix(vec3(luma), mapped, effSat), vec3(0.0));
+ 
+-    vec3 warmTint = mix(vec3(1.0), vec3(1.06, 0.99, 0.90), BLEACH_TINT_STRENGTH);
+-    linearCol *= warmTint;
++    // Split-toning sutil Bleach: sombras frias limpas + realces marfim quentes
++    float shadowWeight = 1.0 - smoothstep(0.0, 0.55, luma);
++    float highWeight = smoothstep(0.35, 1.0, luma);
++    vec3 splitTint = mix(vec3(1.0), vec3(0.95, 0.98, 1.06), shadowWeight)
++                   * mix(vec3(1.0), vec3(1.03, 1.01, 0.96), highWeight);
++    graded = clamp(graded * mix(vec3(1.0), splitTint, BLEACH_TINT_STRENGTH), vec3(0.0), vec3(1.0));
+ 
+-    // Reinhard suave preservando legibilidade em cenas claras e escuras
+-    vec3 mapped = linearCol / (0.85 + linearCol);
+-    color = linearToSrgb(mapped);
++    color = linearToSrgb(graded);
+ #endif
+ 
+     gl_FragData[0] = vec4(color, 1.0);
+--- v1/shaders.properties
++++ v2/shaders.properties
+@@ -2,9 +2,9 @@
+ # Apenas opcoes realmente implementadas nos shaders (nenhuma opcao declarativa falsa).
+ 
+ profile.MINIMUM=!COLOR_EFFECT
+-profile.LIGHT=COLOR_EFFECT BLEACH_EXPOSURE=1.08 BLEACH_SATURATION=1.18 BLEACH_TINT_STRENGTH=0.20
+-profile.BALANCED=COLOR_EFFECT BLEACH_EXPOSURE=1.12 BLEACH_SATURATION=1.25 BLEACH_TINT_STRENGTH=0.35
+-profile.HIGH=COLOR_EFFECT BLEACH_EXPOSURE=1.15 BLEACH_SATURATION=1.32 BLEACH_TINT_STRENGTH=0.50
++profile.LIGHT=COLOR_EFFECT BLEACH_EXPOSURE=1.03 BLEACH_SATURATION=1.06 BLEACH_TINT_STRENGTH=0.15
++profile.BALANCED=COLOR_EFFECT BLEACH_EXPOSURE=1.08 BLEACH_SATURATION=1.12 BLEACH_TINT_STRENGTH=0.35
++profile.HIGH=COLOR_EFFECT BLEACH_EXPOSURE=1.13 BLEACH_SATURATION=1.18 BLEACH_TINT_STRENGTH=0.55
+ 
+ screen=COLOR_EFFECT BLEACH_EXPOSURE BLEACH_SATURATION BLEACH_TINT_STRENGTH
+ sliders=BLEACH_EXPOSURE BLEACH_SATURATION BLEACH_TINT_STRENGTH

@@ -1,0 +1,29 @@
+$ErrorActionPreference = "Stop"
+$PilotDir = "C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_pilot"
+$RawDir = Join-Path $PilotDir "raw"
+$PresentMon = "C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack\build\visual-lab\tools\presentmon\2.6.0\PresentMon-2.6.0-x64.exe"
+$StateFile = Join-Path $PilotDir "pilot_state.json"
+
+if (!(Test-Path $StateFile)) {
+    Write-Error "pilot_state.json not found. Start launch_pilot_mc.py first."
+}
+$State = Get-Content $StateFile -Raw | ConvertFrom-Json
+$TargetPid = [int]$State.pid
+Write-Host "Targeting Minecraft PID: $TargetPid (Profile: $($State.profile), Scenario: $($State.scenario))"
+
+New-Item -ItemType Directory -Force -Path $RawDir | Out-Null
+
+foreach ($rep in 1..3) {
+    $csv = Join-Path $RawDir "pilot_04_g2_light__A_vila_dia__rep$rep.csv"
+    $out = Join-Path $RawDir "pilot_rep$rep.stdout.txt"
+    $err = Join-Path $RawDir "pilot_rep$rep.stderr.txt"
+    Write-Host "Running PresentMon 2.6.0 rep $rep (60s)..."
+    $p = Start-Process -FilePath $PresentMon `
+        -ArgumentList "--process_id $TargetPid --timed 60 --no_console_stats --output_file `"$csv`"" `
+        -Wait -PassThru -NoNewWindow -RedirectStandardOutput $out -RedirectStandardError $err
+    Write-Host "Rep $rep finished with exit code $($p.ExitCode). CSV exists: $(Test-Path $csv)"
+    Start-Sleep -Seconds 3
+}
+
+Set-Content -Path (Join-Path $PilotDir "pilot_done.flag") -Value "DONE $(Get-Date -Format o)"
+Write-Host "All 3 PresentMon pilot captures complete."

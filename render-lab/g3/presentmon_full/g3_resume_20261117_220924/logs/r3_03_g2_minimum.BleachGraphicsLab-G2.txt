@@ -1,0 +1,2 @@
+#Tue Nov 17 23:01:33 BRT 2026
+COLOR_EFFECT=false

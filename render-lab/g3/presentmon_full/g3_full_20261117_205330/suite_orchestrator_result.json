@@ -1,0 +1,41 @@
+﻿{
+    "run_id":  "g3_full_20261117_205330",
+    "suite_status":  "FAILED",
+    "suite_error":  "Round 2 / Profile 04_g2_light failed with exit code 1; aborting suite.",
+    "orchestrator_is_elevated":  false,
+    "mc_launched_without_elevation":  true,
+    "helper_closed_cleanly":  true,
+    "schedule":  [
+                     {
+                         "rep":  1,
+                         "round":  1,
+                         "order":  [
+                                       "01_vanilla_oculus_off",
+                                       "02_complementary_potato",
+                                       "03_g2_minimum",
+                                       "04_g2_light"
+                                   ]
+                     },
+                     {
+                         "rep":  2,
+                         "round":  2,
+                         "order":  [
+                                       "04_g2_light",
+                                       "03_g2_minimum",
+                                       "02_complementary_potato",
+                                       "01_vanilla_oculus_off"
+                                   ]
+                     },
+                     {
+                         "rep":  3,
+                         "round":  3,
+                         "order":  [
+                                       "02_complementary_potato",
+                                       "04_g2_light",
+                                       "01_vanilla_oculus_off",
+                                       "03_g2_minimum"
+                                   ]
+                     }
+                 ],
+    "finished_at":  "2026-11-17T21:55:42.7428022-03:00"
+}

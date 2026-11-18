@@ -1,0 +1,227 @@
+--- v1/presentmon_helper_full.ps1
++++ v2/presentmon_helper_full.ps1
+@@ -1,15 +1,61 @@
+ param(
+     [Parameter(Mandatory = $true)][string]$QueueDir,
+-    [int]$MaxRuntimeMinutes = 90
++    [Parameter(Mandatory = $true)][string]$RawDir,
++    [int]$MaxRuntimeMinutes = 95
+ )
+ 
+ $ErrorActionPreference = "Stop"
++$AllowedRoot = [System.IO.Path]::GetFullPath("C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_full")
+ $PresentMon = "C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack\build\visual-lab\tools\presentmon\2.6.0\PresentMon-2.6.0-x64.exe"
+-$ReqFile = Join-Path $QueueDir "capture_request.json"
+-$RespFile = Join-Path $QueueDir "capture_response.json"
+-$StopFlag = Join-Path $QueueDir "suite_finished.flag"
+-$ReadyFlag = Join-Path $QueueDir "helper_ready.flag"
+-$LogFile = Join-Path $QueueDir "helper.log"
++
++function Assert-SafeDirectory([string]$DirPath, [string]$BaseRoot) {
++    New-Item -ItemType Directory -Force -Path $DirPath | Out-Null
++    $resolved = [System.IO.Path]::GetFullPath($DirPath).TrimEnd('\')
++    $baseClean = $BaseRoot.TrimEnd('\')
++    if (-not $resolved.StartsWith($baseClean + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
++        throw "Directory '$resolved' escapes allowed root '$baseClean'"
++    }
++    # Walk from BaseRoot to resolved verifying zero ReparsePoint (symlink/junction) segments
++    $cur = $baseClean
++    $rel = $resolved.Substring($baseClean.Length).TrimStart('\')
++    foreach ($seg in $rel.Split('\', [System.StringSplitOptions]::RemoveEmptyEntries)) {
++        $cur = Join-Path $cur $seg
++        $item = Get-Item -LiteralPath $cur -Force
++        if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
++            throw "ReparsePoint/link detected in path component: $cur"
++        }
++    }
++    return $resolved
++}
++
++function Assert-SafeNewFile([string]$BaseDir, [string]$FileName) {
++    $candidate = [System.IO.Path]::GetFullPath((Join-Path $BaseDir $FileName))
++    $prefix = $BaseDir.TrimEnd('\') + [System.IO.Path]::DirectorySeparatorChar
++    if (-not $candidate.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) {
++        throw "Target path '$candidate' escapes RawDir '$BaseDir'"
++    }
++    if (Test-Path -LiteralPath $candidate) {
++        throw "FILE_COLLISION: refusing to overwrite pre-existing file '$candidate'"
++    }
++    return $candidate
++}
++
++function Publish-AtomicJson([string]$TargetPath, [object]$Obj) {
++    $dir = Split-Path -Parent $TargetPath
++    $tmp = Join-Path $dir ("$(Split-Path -Leaf $TargetPath).tmp.$PID")
++    $json = $Obj | ConvertTo-Json -Depth 6
++    [System.IO.File]::WriteAllText($tmp, $json, [System.Text.UTF8Encoding]::new($false))
++    [System.IO.File]::Move($tmp, $TargetPath, $true)
++}
++
++$SafeQueueDir = Assert-SafeDirectory -DirPath $QueueDir -BaseRoot $AllowedRoot
++$SafeRawDir = Assert-SafeDirectory -DirPath $RawDir -BaseRoot $AllowedRoot
++
++$ReqFile = Join-Path $SafeQueueDir "capture_request.json"
++$RespFile = Join-Path $SafeQueueDir "capture_response.json"
++$StopFlag = Join-Path $SafeQueueDir "suite_finished.flag"
++$ReadyFlag = Join-Path $SafeQueueDir "helper_ready.flag"
++$LogFile = Join-Path $SafeQueueDir "helper.log"
+ 
+ function Write-HLog([string]$msg) {
+     $line = "$(Get-Date -Format o) | $msg"
+@@ -26,16 +72,18 @@
+         total_rows     = 0
+         all_pid_match  = $false
+         pid_mismatches = 0
++        time_start_ms  = $null
++        time_end_ms    = $null
+         duration_s     = $null
+         pres_valid     = 0
+         pres_cov_pct   = 0.0
+     }
+-    if (!(Test-Path $CsvPath)) {
++    if (!(Test-Path -LiteralPath $CsvPath)) {
+         $res.reason = "CSV_NOT_CREATED"
+         return $res
+     }
+     $res.csv_exists = $true
+-    $res.csv_bytes = (Get-Item $CsvPath).Length
++    $res.csv_bytes = (Get-Item -LiteralPath $CsvPath).Length
+     if ($res.csv_bytes -le 0) {
+         $res.reason = "CSV_EMPTY"
+         return $res
+@@ -77,10 +125,9 @@
+         }
+         $res.all_pid_match = ($res.total_rows -gt 0) -and ($res.pid_mismatches -eq 0)
+         if ($res.total_rows -gt 0 -and -not [double]::IsInfinity($minT) -and -not [double]::IsInfinity($maxT)) {
++            $res.time_start_ms = [Math]::Round($minT, 4)
++            $res.time_end_ms = [Math]::Round($maxT, 4)
+             $res.duration_s = [Math]::Round(($maxT - $minT) / 1000.0, 3)
+-        }
+-        if ($res.total_rows -gt 0) {
+-            $res.pres_cov_pct = [Math]::Round(100.0 * $res.pres_valid / $res.total_rows, 2)
+         }
+         if ($res.total_rows -lt 10) {
+             $res.reason = "TOO_FEW_ROWS ($($res.total_rows))"
+@@ -88,10 +135,13 @@
+             $res.reason = "PID_MISMATCH ($($res.pid_mismatches) rows)"
+         } elseif ($null -eq $res.duration_s -or $res.duration_s -lt $MinDurS -or $res.duration_s -gt $MaxDurS) {
+             $res.reason = "DURATION_OUT_OF_RANGE ($($res.duration_s)s not in [$MinDurS, $MaxDurS])"
+-        } elseif ($res.pres_cov_pct -lt 95.0) {
+-            $res.reason = "LOW_PRESENT_COVERAGE ($($res.pres_cov_pct)%)"
+         } else {
+-            $res.status = "SUCCESS"
++            $res.pres_cov_pct = [Math]::Round(100.0 * $res.pres_valid / $res.total_rows, 2)
++            if ($res.pres_cov_pct -lt 95.0) {
++                $res.reason = "LOW_PRESENT_COVERAGE ($($res.pres_cov_pct)%)"
++            } else {
++                $res.status = "SUCCESS"
++            }
+         }
+         return $res
+     }
+@@ -101,46 +151,64 @@
+ }
+ 
+ try {
+-    New-Item -ItemType Directory -Force -Path $QueueDir | Out-Null
+-    if (!(Test-Path $PresentMon)) { throw "PresentMon not found: $PresentMon" }
++    if (!(Test-Path -LiteralPath $PresentMon)) { throw "PresentMon not found: $PresentMon" }
+ 
+     Set-Content -Path $ReadyFlag -Value "READY $(Get-Date -Format o)" -Encoding UTF8
+-    Write-HLog "Elevated PresentMon helper ready. Watching $QueueDir"
++    Write-HLog "Elevated PresentMon helper ready. Queue=$SafeQueueDir Raw=$SafeRawDir"
+ 
+     $deadline = (Get-Date).AddMinutes($MaxRuntimeMinutes)
+-    while (-not (Test-Path $StopFlag)) {
++    while (-not (Test-Path -LiteralPath $StopFlag)) {
+         if ((Get-Date) -gt $deadline) {
+             Write-HLog "Max runtime reached ($MaxRuntimeMinutes min); exiting."
+             break
+         }
+-        if (Test-Path $ReqFile) {
+-            $req = Get-Content $ReqFile -Raw | ConvertFrom-Json
++        if (Test-Path -LiteralPath $ReqFile) {
++            $req = Get-Content -LiteralPath $ReqFile -Raw | ConvertFrom-Json
++            $reqId = [string]$req.request_id
++            $captureId = [string]$req.capture_id
++            $sessionName = [string]$req.session_name
+             $targetPid = [int]$req.pid
+             $timedS = [int]$req.timed_s
+-            $csvPath = [string]$req.csv_path
+-            $outPath = [string]$req.stdout_path
+-            $errPath = [string]$req.stderr_path
+-            $sessionName = [string]$req.session_name
+ 
+             $resp = @{
+-                request_id     = $req.request_id
++                request_id     = $reqId
++                capture_id     = $captureId
++                pid            = $targetPid
++                timed_s        = $timedS
+                 status         = "FAILED"
+                 reason         = $null
+                 exit_code      = $null
+                 effective_args = $null
++                csv_path       = $null
++                stdout_path    = $null
++                stderr_path    = $null
+                 started_at     = (Get-Date -Format o)
+                 finished_at    = $null
+             }
+ 
+             try {
++                # Reject arbitrary paths or invalid identifiers from queue
++                if ($captureId -notmatch '^[A-Za-z0-9_]{3,80}$') {
++                    throw "INVALID_CAPTURE_ID: '$captureId'"
++                }
++                if ($sessionName -notmatch '^[A-Za-z0-9_]{3,96}$') {
++                    throw "INVALID_SESSION_NAME: '$sessionName'"
++                }
++                if ($timedS -notin @(10, 60)) {
++                    throw "INVALID_TIMED_S: $timedS (allowed: 10, 60)"
++                }
++
++                $csvPath = Assert-SafeNewFile -BaseDir $SafeRawDir -FileName "${captureId}.csv"
++                $outPath = Assert-SafeNewFile -BaseDir $SafeRawDir -FileName "${captureId}.stdout.txt"
++                $errPath = Assert-SafeNewFile -BaseDir $SafeRawDir -FileName "${captureId}.stderr.txt"
++                $resp.csv_path = $csvPath
++                $resp.stdout_path = $outPath
++                $resp.stderr_path = $errPath
++
+                 $ProcInfo = Get-CimInstance Win32_Process -Filter "ProcessId = $targetPid" -ErrorAction Stop
+                 if ($null -eq $ProcInfo -or $ProcInfo.Name -notin @("java.exe", "javaw.exe") -or ($ProcInfo.CommandLine -notmatch "g3-presentmon-profile")) {
+                     throw "Invalid target PID $targetPid ($($ProcInfo.Name))"
+                 }
+-
+-                $csvDir = Split-Path -Parent $csvPath
+-                New-Item -ItemType Directory -Force -Path $csvDir | Out-Null
+-                if (Test-Path $csvPath) { Remove-Item $csvPath -Force }
+ 
+                 $ArgsArray = @(
+                     "--process_id", "$targetPid",
+@@ -151,7 +219,7 @@
+                     "--output_file", $csvPath
+                 )
+                 $resp.effective_args = ($ArgsArray -join " ")
+-                Write-HLog "Capturing $($req.request_id) PID=$targetPid timed=${timedS}s"
++                Write-HLog "Capturing $captureId PID=$targetPid timed=${timedS}s"
+ 
+                 $p = Start-Process -FilePath $PresentMon -ArgumentList $ArgsArray -Wait -PassThru -NoNewWindow `
+                     -RedirectStandardOutput $outPath -RedirectStandardError $errPath
+@@ -173,11 +241,11 @@
+                 $resp.finished_at = (Get-Date -Format o)
+             }
+ 
+-            Remove-Item $ReqFile -Force -ErrorAction SilentlyContinue
+-            $resp | ConvertTo-Json -Depth 4 | Set-Content -Path $RespFile -Encoding UTF8
+-            Write-HLog "Response $($req.request_id): status=$($resp.status) rows=$($resp.total_rows) dur=$($resp.duration_s)s reason=$($resp.reason)"
+-        }
+-        Start-Sleep -Milliseconds 400
++            Remove-Item -LiteralPath $ReqFile -Force -ErrorAction SilentlyContinue
++            Publish-AtomicJson -TargetPath $RespFile -Obj $resp
++            Write-HLog "Response ${reqId}: status=$($resp.status) rows=$($resp.total_rows) dur=$($resp.duration_s)s reason=$($resp.reason)"
++        }
++        Start-Sleep -Milliseconds 350
+     }
+     Write-HLog "Helper stopping cleanly."
+ }

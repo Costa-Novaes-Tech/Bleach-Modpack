@@ -1,0 +1,36 @@
+﻿{
+    "run_id":  "g3_resume_20261117_220924",
+    "session_role":  "resumption_session_2_R2_R3",
+    "resumed_from_session1":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330",
+    "interruption_note":  "Session 1 (g3_full_20261117_205330) completed R1 (16/16 valid) and suspended during R2/04_g2_light/A_vila_dia (2026-11-17T21:22:48-\u003e21:55:42-03:00; partial 37.656s CSV marked invalid). Session 2 re-ran preflight and R2/R3 only.",
+    "started_at":  "2026-11-17T22:09:24.5735006-03:00",
+    "finished_at":  "2026-11-17T23:07:13.0190724-03:00",
+    "rewarmup_preflight_passed":  true,
+    "suite_status":  "SUCCESS",
+    "suite_error":  null,
+    "orchestrator_is_elevated":  false,
+    "mc_launched_without_elevation":  true,
+    "helper_closed_cleanly":  true,
+    "schedule":  [
+                     {
+                         "rep":  2,
+                         "round":  2,
+                         "order":  [
+                                       "04_g2_light",
+                                       "03_g2_minimum",
+                                       "02_complementary_potato",
+                                       "01_vanilla_oculus_off"
+                                   ]
+                     },
+                     {
+                         "rep":  3,
+                         "round":  3,
+                         "order":  [
+                                       "02_complementary_potato",
+                                       "04_g2_light",
+                                       "01_vanilla_oculus_off",
+                                       "03_g2_minimum"
+                                   ]
+                     }
+                 ]
+}

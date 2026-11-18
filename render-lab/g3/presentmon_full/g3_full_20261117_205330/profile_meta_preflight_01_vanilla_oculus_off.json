@@ -1,0 +1,128 @@
+{
+  "label": "preflight_01_vanilla_oculus_off",
+  "round": 1,
+  "profile": "01_vanilla_oculus_off",
+  "pid": 20152,
+  "mc_exit_code": 0,
+  "expected_log_substr": "Shaders are disabled",
+  "captures": [
+    {
+      "duration_s": 9.964,
+      "request_id": "preflight_01_vanilla_oculus_off_A_vila_dia_rep1_1794959687106",
+      "stderr_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330\\raw\\preflight_01_vanilla_oculus_off_A_vila_dia_rep1.stderr.txt",
+      "pres_valid": 5603,
+      "csv_bytes": 1183631,
+      "time_start_ms": 19.7796,
+      "capture_id": "preflight_01_vanilla_oculus_off_A_vila_dia_rep1",
+      "pid": 20152,
+      "status": "SUCCESS",
+      "timed_s": 10,
+      "csv_exists": true,
+      "exit_code": 0,
+      "stdout_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330\\raw\\preflight_01_vanilla_oculus_off_A_vila_dia_rep1.stdout.txt",
+      "pid_mismatches": 0,
+      "effective_args": "--process_id 20152 --session_name preflight_01_vanilla_oculus_off_A_vila_dia_rep1_20152 --timed 10 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330\\raw\\preflight_01_vanilla_oculus_off_A_vila_dia_rep1.csv",
+      "started_at": "2026-11-17T20:54:47.8709355-03:00",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330\\raw\\preflight_01_vanilla_oculus_off_A_vila_dia_rep1.csv",
+      "reason": null,
+      "total_rows": 5603,
+      "all_pid_match": true,
+      "pres_cov_pct": 100,
+      "finished_at": "2026-11-17T20:55:00.0611649-03:00",
+      "time_end_ms": 9983.5553,
+      "round": 1,
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "A_vila_dia",
+      "repetition": 1,
+      "tag": "preflight",
+      "screenshot": "render-lab/g3/presentmon_full/g3_full_20261117_205330/screenshots/preflight_01_vanilla_oculus_off__A_vila_dia.png",
+      "screenshot_sha256": "935bcf78c6e01e738474bbe1f678d38f8c09d4edd734bb5005270e0143dcc794",
+      "proc_samples": [
+        {
+          "t": 1794959687.3667786,
+          "cpu_pct_total_cores": 20.17,
+          "ws_mib": 2806.66,
+          "priv_mib": 3924.33
+        },
+        {
+          "t": 1794959688.3674479,
+          "cpu_pct_total_cores": 22.9,
+          "ws_mib": 2822.75,
+          "priv_mib": 3939.98
+        },
+        {
+          "t": 1794959689.3684242,
+          "cpu_pct_total_cores": 14.44,
+          "ws_mib": 2841.64,
+          "priv_mib": 3939.88
+        },
+        {
+          "t": 1794959690.3688216,
+          "cpu_pct_total_cores": 27.46,
+          "ws_mib": 2888.3,
+          "priv_mib": 3949.64
+        },
+        {
+          "t": 1794959691.3694847,
+          "cpu_pct_total_cores": 25.63,
+          "ws_mib": 2936.39,
+          "priv_mib": 3951.43
+        },
+        {
+          "t": 1794959692.3712344,
+          "cpu_pct_total_cores": 24.83,
+          "ws_mib": 2936.22,
+          "priv_mib": 3951.26
+        },
+        {
+          "t": 1794959693.373113,
+          "cpu_pct_total_cores": 22.74,
+          "ws_mib": 2936.2,
+          "priv_mib": 3951.23
+        },
+        {
+          "t": 1794959694.3748355,
+          "cpu_pct_total_cores": 26.52,
+          "ws_mib": 2934.71,
+          "priv_mib": 3949.15
+        },
+        {
+          "t": 1794959695.3757477,
+          "cpu_pct_total_cores": 15.61,
+          "ws_mib": 2934.69,
+          "priv_mib": 3949.0
+        },
+        {
+          "t": 1794959696.376192,
+          "cpu_pct_total_cores": 13.54,
+          "ws_mib": 2889.6,
+          "priv_mib": 3913.71
+        },
+        {
+          "t": 1794959697.3766987,
+          "cpu_pct_total_cores": 15.62,
+          "ws_mib": 2899.72,
+          "priv_mib": 3920.85
+        },
+        {
+          "t": 1794959698.3772352,
+          "cpu_pct_total_cores": 14.84,
+          "ws_mib": 2897.42,
+          "priv_mib": 3917.98
+        },
+        {
+          "t": 1794959699.377582,
+          "cpu_pct_total_cores": 13.41,
+          "ws_mib": 2897.45,
+          "priv_mib": 3918.0
+        },
+        {
+          "t": 1794959700.378046,
+          "cpu_pct_total_cores": 16.14,
+          "ws_mib": 2904.6,
+          "priv_mib": 3924.39
+        }
+      ]
+    }
+  ]
+}

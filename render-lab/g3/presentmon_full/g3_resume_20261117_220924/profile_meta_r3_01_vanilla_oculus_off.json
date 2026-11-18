@@ -1,0 +1,1634 @@
+{
+  "label": "r3_01_vanilla_oculus_off",
+  "round": 3,
+  "profile": "01_vanilla_oculus_off",
+  "pid": 18912,
+  "mc_exit_code": 0,
+  "expected_log_substr": "Shaders are disabled",
+  "captures": [
+    {
+      "duration_s": 59.978,
+      "request_id": "r3_01_vanilla_oculus_off_A_vila_dia_rep3_1794966987263",
+      "stderr_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_A_vila_dia_rep3.stderr.txt",
+      "pres_valid": 35868,
+      "csv_bytes": 7633757,
+      "time_start_ms": 6.6589,
+      "capture_id": "r3_01_vanilla_oculus_off_A_vila_dia_rep3",
+      "pid": 18912,
+      "status": "SUCCESS",
+      "timed_s": 60,
+      "csv_exists": true,
+      "exit_code": 0,
+      "stdout_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_A_vila_dia_rep3.stdout.txt",
+      "pid_mismatches": 0,
+      "effective_args": "--process_id 18912 --session_name r3_01_vanilla_oculus_off_A_vila_dia_rep3_18912 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_A_vila_dia_rep3.csv",
+      "started_at": "2026-11-17T22:56:27.3973002-03:00",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_A_vila_dia_rep3.csv",
+      "reason": null,
+      "total_rows": 35868,
+      "all_pid_match": true,
+      "pres_cov_pct": 100,
+      "finished_at": "2026-11-17T22:57:28.2639604-03:00",
+      "time_end_ms": 59984.4488,
+      "round": 3,
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "A_vila_dia",
+      "repetition": 3,
+      "tag": "main",
+      "screenshot": "render-lab/g3/presentmon_full/g3_resume_20261117_220924/screenshots/r3_01_vanilla_oculus_off__A_vila_dia.png",
+      "screenshot_sha256": "57cdd0449db6e4ef7ee0908be447af67b45b729128d96018c0f4218a982bf8fe",
+      "proc_samples": [
+        {
+          "t": 1794966987.6438727,
+          "cpu_pct_total_cores": 21.73,
+          "ws_mib": 2384.76,
+          "priv_mib": 3356.44
+        },
+        {
+          "t": 1794966988.644899,
+          "cpu_pct_total_cores": 14.31,
+          "ws_mib": 2384.11,
+          "priv_mib": 3355.74
+        },
+        {
+          "t": 1794966989.645376,
+          "cpu_pct_total_cores": 17.31,
+          "ws_mib": 2383.85,
+          "priv_mib": 3355.46
+        },
+        {
+          "t": 1794966990.6459007,
+          "cpu_pct_total_cores": 17.18,
+          "ws_mib": 2383.96,
+          "priv_mib": 3355.57
+        },
+        {
+          "t": 1794966991.6468105,
+          "cpu_pct_total_cores": 33.04,
+          "ws_mib": 2383.89,
+          "priv_mib": 3355.46
+        },
+        {
+          "t": 1794966992.647683,
+          "cpu_pct_total_cores": 17.69,
+          "ws_mib": 2383.46,
+          "priv_mib": 3354.81
+        },
+        {
+          "t": 1794966993.6482544,
+          "cpu_pct_total_cores": 22.25,
+          "ws_mib": 2389.59,
+          "priv_mib": 3360.15
+        },
+        {
+          "t": 1794966994.6490266,
+          "cpu_pct_total_cores": 23.16,
+          "ws_mib": 2389.93,
+          "priv_mib": 3360.57
+        },
+        {
+          "t": 1794966995.6497126,
+          "cpu_pct_total_cores": 23.55,
+          "ws_mib": 2389.96,
+          "priv_mib": 3360.57
+        },
+        {
+          "t": 1794966996.6501343,
+          "cpu_pct_total_cores": 19.65,
+          "ws_mib": 2386.37,
+          "priv_mib": 3356.91
+        },
+        {
+          "t": 1794966997.650866,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2382.8,
+          "priv_mib": 3353.34
+        },
+        {
+          "t": 1794966998.6514308,
+          "cpu_pct_total_cores": 13.66,
+          "ws_mib": 2382.32,
+          "priv_mib": 3352.79
+        },
+        {
+          "t": 1794966999.6518164,
+          "cpu_pct_total_cores": 14.84,
+          "ws_mib": 2382.57,
+          "priv_mib": 3353.04
+        },
+        {
+          "t": 1794967000.65222,
+          "cpu_pct_total_cores": 14.97,
+          "ws_mib": 2382.57,
+          "priv_mib": 3353.04
+        },
+        {
+          "t": 1794967001.652805,
+          "cpu_pct_total_cores": 14.44,
+          "ws_mib": 2382.57,
+          "priv_mib": 3353.04
+        },
+        {
+          "t": 1794967002.6532433,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2382.57,
+          "priv_mib": 3353.04
+        },
+        {
+          "t": 1794967003.654045,
+          "cpu_pct_total_cores": 15.48,
+          "ws_mib": 2382.57,
+          "priv_mib": 3353.04
+        },
+        {
+          "t": 1794967004.6548398,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2382.82,
+          "priv_mib": 3353.29
+        },
+        {
+          "t": 1794967005.6554039,
+          "cpu_pct_total_cores": 16.01,
+          "ws_mib": 2382.82,
+          "priv_mib": 3353.29
+        },
+        {
+          "t": 1794967006.656474,
+          "cpu_pct_total_cores": 17.04,
+          "ws_mib": 2383.78,
+          "priv_mib": 3353.29
+        },
+        {
+          "t": 1794967007.6569092,
+          "cpu_pct_total_cores": 15.1,
+          "ws_mib": 2383.78,
+          "priv_mib": 3353.29
+        },
+        {
+          "t": 1794967008.657203,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2383.8,
+          "priv_mib": 3353.32
+        },
+        {
+          "t": 1794967009.6578157,
+          "cpu_pct_total_cores": 14.31,
+          "ws_mib": 2383.8,
+          "priv_mib": 3353.32
+        },
+        {
+          "t": 1794967010.6584532,
+          "cpu_pct_total_cores": 15.62,
+          "ws_mib": 2383.8,
+          "priv_mib": 3353.32
+        },
+        {
+          "t": 1794967011.659325,
+          "cpu_pct_total_cores": 15.74,
+          "ws_mib": 2383.8,
+          "priv_mib": 3353.32
+        },
+        {
+          "t": 1794967012.6599767,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2383.81,
+          "priv_mib": 3353.32
+        },
+        {
+          "t": 1794967013.660794,
+          "cpu_pct_total_cores": 16.13,
+          "ws_mib": 2383.81,
+          "priv_mib": 3353.32
+        },
+        {
+          "t": 1794967014.6616533,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2383.7,
+          "priv_mib": 3353.19
+        },
+        {
+          "t": 1794967015.6621754,
+          "cpu_pct_total_cores": 15.75,
+          "ws_mib": 2383.7,
+          "priv_mib": 3353.19
+        },
+        {
+          "t": 1794967016.6628888,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2383.7,
+          "priv_mib": 3353.19
+        },
+        {
+          "t": 1794967017.6635096,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2383.7,
+          "priv_mib": 3353.19
+        },
+        {
+          "t": 1794967018.6640928,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2383.7,
+          "priv_mib": 3353.19
+        },
+        {
+          "t": 1794967019.6648774,
+          "cpu_pct_total_cores": 16.0,
+          "ws_mib": 2383.77,
+          "priv_mib": 3353.25
+        },
+        {
+          "t": 1794967020.6652737,
+          "cpu_pct_total_cores": 16.4,
+          "ws_mib": 2383.77,
+          "priv_mib": 3353.25
+        },
+        {
+          "t": 1794967021.6659496,
+          "cpu_pct_total_cores": 15.87,
+          "ws_mib": 2383.77,
+          "priv_mib": 3353.24
+        },
+        {
+          "t": 1794967022.6663604,
+          "cpu_pct_total_cores": 14.58,
+          "ws_mib": 2383.77,
+          "priv_mib": 3353.24
+        },
+        {
+          "t": 1794967023.666779,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2401.82,
+          "priv_mib": 3353.24
+        },
+        {
+          "t": 1794967024.6683624,
+          "cpu_pct_total_cores": 18.07,
+          "ws_mib": 2407.83,
+          "priv_mib": 3353.49
+        },
+        {
+          "t": 1794967025.6693528,
+          "cpu_pct_total_cores": 15.35,
+          "ws_mib": 2407.83,
+          "priv_mib": 3353.49
+        },
+        {
+          "t": 1794967026.670216,
+          "cpu_pct_total_cores": 17.56,
+          "ws_mib": 2407.89,
+          "priv_mib": 3353.55
+        },
+        {
+          "t": 1794967027.6706398,
+          "cpu_pct_total_cores": 15.1,
+          "ws_mib": 2407.89,
+          "priv_mib": 3353.55
+        },
+        {
+          "t": 1794967028.6710284,
+          "cpu_pct_total_cores": 17.44,
+          "ws_mib": 2407.96,
+          "priv_mib": 3353.62
+        },
+        {
+          "t": 1794967029.6717718,
+          "cpu_pct_total_cores": 16.39,
+          "ws_mib": 2407.98,
+          "priv_mib": 3353.62
+        },
+        {
+          "t": 1794967030.6725578,
+          "cpu_pct_total_cores": 16.26,
+          "ws_mib": 2407.98,
+          "priv_mib": 3353.62
+        },
+        {
+          "t": 1794967031.6736605,
+          "cpu_pct_total_cores": 15.74,
+          "ws_mib": 2407.98,
+          "priv_mib": 3353.62
+        },
+        {
+          "t": 1794967032.6742282,
+          "cpu_pct_total_cores": 15.88,
+          "ws_mib": 2407.98,
+          "priv_mib": 3353.62
+        },
+        {
+          "t": 1794967033.6750507,
+          "cpu_pct_total_cores": 15.35,
+          "ws_mib": 2407.94,
+          "priv_mib": 3353.55
+        },
+        {
+          "t": 1794967034.675876,
+          "cpu_pct_total_cores": 15.87,
+          "ws_mib": 2407.82,
+          "priv_mib": 3353.43
+        },
+        {
+          "t": 1794967035.6763396,
+          "cpu_pct_total_cores": 16.01,
+          "ws_mib": 2407.82,
+          "priv_mib": 3353.43
+        },
+        {
+          "t": 1794967036.6767948,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2407.82,
+          "priv_mib": 3353.43
+        },
+        {
+          "t": 1794967037.677307,
+          "cpu_pct_total_cores": 14.58,
+          "ws_mib": 2407.8,
+          "priv_mib": 3353.39
+        },
+        {
+          "t": 1794967038.6778796,
+          "cpu_pct_total_cores": 14.84,
+          "ws_mib": 2407.8,
+          "priv_mib": 3353.39
+        },
+        {
+          "t": 1794967039.6783762,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2407.8,
+          "priv_mib": 3353.39
+        },
+        {
+          "t": 1794967040.6795242,
+          "cpu_pct_total_cores": 13.27,
+          "ws_mib": 2407.8,
+          "priv_mib": 3353.39
+        },
+        {
+          "t": 1794967041.6807454,
+          "cpu_pct_total_cores": 15.61,
+          "ws_mib": 2396.42,
+          "priv_mib": 3341.17
+        },
+        {
+          "t": 1794967042.6812508,
+          "cpu_pct_total_cores": 14.45,
+          "ws_mib": 2396.42,
+          "priv_mib": 3341.17
+        },
+        {
+          "t": 1794967043.6816738,
+          "cpu_pct_total_cores": 13.28,
+          "ws_mib": 2396.42,
+          "priv_mib": 3341.17
+        },
+        {
+          "t": 1794967044.6825457,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2396.61,
+          "priv_mib": 3341.36
+        },
+        {
+          "t": 1794967045.683249,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2396.61,
+          "priv_mib": 3341.36
+        },
+        {
+          "t": 1794967046.683913,
+          "cpu_pct_total_cores": 15.74,
+          "ws_mib": 2396.61,
+          "priv_mib": 3341.36
+        },
+        {
+          "t": 1794967047.6846342,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2396.54,
+          "priv_mib": 3341.27
+        },
+        {
+          "t": 1794967048.6853087,
+          "cpu_pct_total_cores": 14.31,
+          "ws_mib": 2396.54,
+          "priv_mib": 3341.27
+        }
+      ]
+    },
+    {
+      "duration_s": 59.987,
+      "request_id": "r3_01_vanilla_oculus_off_B_floresta_noite_rep3_1794967056925",
+      "stderr_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_B_floresta_noite_rep3.stderr.txt",
+      "pres_valid": 37904,
+      "csv_bytes": 8055185,
+      "time_start_ms": 13.9229,
+      "capture_id": "r3_01_vanilla_oculus_off_B_floresta_noite_rep3",
+      "pid": 18912,
+      "status": "SUCCESS",
+      "timed_s": 60,
+      "csv_exists": true,
+      "exit_code": 0,
+      "stdout_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_B_floresta_noite_rep3.stdout.txt",
+      "pid_mismatches": 0,
+      "effective_args": "--process_id 18912 --session_name r3_01_vanilla_oculus_off_B_floresta_noite_rep3_18912 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_B_floresta_noite_rep3.csv",
+      "started_at": "2026-11-17T22:57:37.0254987-03:00",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_B_floresta_noite_rep3.csv",
+      "reason": null,
+      "total_rows": 37904,
+      "all_pid_match": true,
+      "pres_cov_pct": 100,
+      "finished_at": "2026-11-17T22:58:37.9621961-03:00",
+      "time_end_ms": 60000.6731,
+      "round": 3,
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "B_floresta_noite",
+      "repetition": 3,
+      "tag": "main",
+      "screenshot": "render-lab/g3/presentmon_full/g3_resume_20261117_220924/screenshots/r3_01_vanilla_oculus_off__B_floresta_noite.png",
+      "screenshot_sha256": "5f9971a529209aafa0031f9f4194276f8c7f31e1e5ec872963effa9186185174",
+      "proc_samples": [
+        {
+          "t": 1794967057.6915946,
+          "cpu_pct_total_cores": 14.97,
+          "ws_mib": 2396.72,
+          "priv_mib": 3296.55
+        },
+        {
+          "t": 1794967058.692433,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2396.72,
+          "priv_mib": 3296.55
+        },
+        {
+          "t": 1794967059.6928124,
+          "cpu_pct_total_cores": 14.97,
+          "ws_mib": 2396.71,
+          "priv_mib": 3296.55
+        },
+        {
+          "t": 1794967060.693953,
+          "cpu_pct_total_cores": 15.61,
+          "ws_mib": 2396.71,
+          "priv_mib": 3296.55
+        },
+        {
+          "t": 1794967061.6947067,
+          "cpu_pct_total_cores": 19.52,
+          "ws_mib": 2396.39,
+          "priv_mib": 3296.23
+        },
+        {
+          "t": 1794967062.6958847,
+          "cpu_pct_total_cores": 27.83,
+          "ws_mib": 2396.18,
+          "priv_mib": 3296.0
+        },
+        {
+          "t": 1794967063.6964343,
+          "cpu_pct_total_cores": 14.71,
+          "ws_mib": 2396.18,
+          "priv_mib": 3296.0
+        },
+        {
+          "t": 1794967064.6973903,
+          "cpu_pct_total_cores": 14.83,
+          "ws_mib": 2396.18,
+          "priv_mib": 3296.0
+        },
+        {
+          "t": 1794967065.6980608,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2396.2,
+          "priv_mib": 3296.0
+        },
+        {
+          "t": 1794967066.698642,
+          "cpu_pct_total_cores": 19.78,
+          "ws_mib": 2396.62,
+          "priv_mib": 3296.66
+        },
+        {
+          "t": 1794967067.6993654,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2393.09,
+          "priv_mib": 3293.09
+        },
+        {
+          "t": 1794967068.6999323,
+          "cpu_pct_total_cores": 14.97,
+          "ws_mib": 2393.09,
+          "priv_mib": 3293.09
+        },
+        {
+          "t": 1794967069.7006578,
+          "cpu_pct_total_cores": 13.79,
+          "ws_mib": 2393.09,
+          "priv_mib": 3293.09
+        },
+        {
+          "t": 1794967070.7010481,
+          "cpu_pct_total_cores": 16.14,
+          "ws_mib": 2393.09,
+          "priv_mib": 3293.09
+        },
+        {
+          "t": 1794967071.701813,
+          "cpu_pct_total_cores": 16.39,
+          "ws_mib": 2393.27,
+          "priv_mib": 3293.27
+        },
+        {
+          "t": 1794967072.7025895,
+          "cpu_pct_total_cores": 15.61,
+          "ws_mib": 2393.27,
+          "priv_mib": 3293.27
+        },
+        {
+          "t": 1794967073.7033825,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2393.27,
+          "priv_mib": 3293.27
+        },
+        {
+          "t": 1794967074.7042456,
+          "cpu_pct_total_cores": 13.79,
+          "ws_mib": 2393.27,
+          "priv_mib": 3293.27
+        },
+        {
+          "t": 1794967075.704622,
+          "cpu_pct_total_cores": 14.97,
+          "ws_mib": 2393.27,
+          "priv_mib": 3293.27
+        },
+        {
+          "t": 1794967076.7052886,
+          "cpu_pct_total_cores": 14.31,
+          "ws_mib": 2393.27,
+          "priv_mib": 3293.27
+        },
+        {
+          "t": 1794967077.705781,
+          "cpu_pct_total_cores": 15.1,
+          "ws_mib": 2393.27,
+          "priv_mib": 3293.27
+        },
+        {
+          "t": 1794967078.7064636,
+          "cpu_pct_total_cores": 16.13,
+          "ws_mib": 2393.29,
+          "priv_mib": 3293.29
+        },
+        {
+          "t": 1794967079.7069645,
+          "cpu_pct_total_cores": 15.88,
+          "ws_mib": 2393.35,
+          "priv_mib": 3293.36
+        },
+        {
+          "t": 1794967080.7074025,
+          "cpu_pct_total_cores": 17.57,
+          "ws_mib": 2393.35,
+          "priv_mib": 3293.36
+        },
+        {
+          "t": 1794967081.7079546,
+          "cpu_pct_total_cores": 21.99,
+          "ws_mib": 2393.13,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967082.7087386,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2393.13,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967083.7095213,
+          "cpu_pct_total_cores": 14.18,
+          "ws_mib": 2393.13,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967084.7102602,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2393.13,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967085.7111259,
+          "cpu_pct_total_cores": 14.05,
+          "ws_mib": 2393.13,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967086.7117198,
+          "cpu_pct_total_cores": 15.75,
+          "ws_mib": 2393.13,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967087.712348,
+          "cpu_pct_total_cores": 16.4,
+          "ws_mib": 2393.36,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967088.713095,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2393.36,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967089.7136495,
+          "cpu_pct_total_cores": 14.58,
+          "ws_mib": 2393.36,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967090.714088,
+          "cpu_pct_total_cores": 14.58,
+          "ws_mib": 2393.36,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967091.7145154,
+          "cpu_pct_total_cores": 14.97,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.32
+        },
+        {
+          "t": 1794967092.7150037,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.32
+        },
+        {
+          "t": 1794967093.7156026,
+          "cpu_pct_total_cores": 13.92,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.32
+        },
+        {
+          "t": 1794967094.7160413,
+          "cpu_pct_total_cores": 13.54,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.32
+        },
+        {
+          "t": 1794967095.7169793,
+          "cpu_pct_total_cores": 14.31,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.32
+        },
+        {
+          "t": 1794967096.7178953,
+          "cpu_pct_total_cores": 14.83,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.32
+        },
+        {
+          "t": 1794967097.7187464,
+          "cpu_pct_total_cores": 14.18,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.33
+        },
+        {
+          "t": 1794967098.7200255,
+          "cpu_pct_total_cores": 14.82,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.33
+        },
+        {
+          "t": 1794967099.7209346,
+          "cpu_pct_total_cores": 15.61,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.33
+        },
+        {
+          "t": 1794967100.721522,
+          "cpu_pct_total_cores": 14.44,
+          "ws_mib": 2393.55,
+          "priv_mib": 3293.33
+        },
+        {
+          "t": 1794967101.7219112,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2393.37,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967102.7223482,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2393.37,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967103.723083,
+          "cpu_pct_total_cores": 15.35,
+          "ws_mib": 2393.37,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967104.7239292,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2393.37,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967105.7249231,
+          "cpu_pct_total_cores": 16.39,
+          "ws_mib": 2393.37,
+          "priv_mib": 3293.14
+        },
+        {
+          "t": 1794967106.7253354,
+          "cpu_pct_total_cores": 15.75,
+          "ws_mib": 2393.43,
+          "priv_mib": 3293.2
+        },
+        {
+          "t": 1794967107.7256832,
+          "cpu_pct_total_cores": 14.32,
+          "ws_mib": 2393.43,
+          "priv_mib": 3293.2
+        },
+        {
+          "t": 1794967108.7269032,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2393.43,
+          "priv_mib": 3293.2
+        },
+        {
+          "t": 1794967109.7280676,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2393.43,
+          "priv_mib": 3293.2
+        },
+        {
+          "t": 1794967110.7287633,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2380.88,
+          "priv_mib": 3279.17
+        },
+        {
+          "t": 1794967111.7292213,
+          "cpu_pct_total_cores": 14.97,
+          "ws_mib": 2381.06,
+          "priv_mib": 3279.36
+        },
+        {
+          "t": 1794967112.729951,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2381.01,
+          "priv_mib": 3279.27
+        },
+        {
+          "t": 1794967113.730503,
+          "cpu_pct_total_cores": 14.05,
+          "ws_mib": 2381.01,
+          "priv_mib": 3279.27
+        },
+        {
+          "t": 1794967114.7312746,
+          "cpu_pct_total_cores": 15.35,
+          "ws_mib": 2381.07,
+          "priv_mib": 3279.37
+        },
+        {
+          "t": 1794967115.7317574,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2381.07,
+          "priv_mib": 3279.37
+        },
+        {
+          "t": 1794967116.732263,
+          "cpu_pct_total_cores": 13.66,
+          "ws_mib": 2381.03,
+          "priv_mib": 3279.3
+        },
+        {
+          "t": 1794967117.7331727,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2381.03,
+          "priv_mib": 3279.3
+        },
+        {
+          "t": 1794967118.7340257,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2381.03,
+          "priv_mib": 3279.3
+        }
+      ]
+    },
+    {
+      "duration_s": 59.964,
+      "request_id": "r3_01_vanilla_oculus_off_D_combate_comum_rep3_1794967126452",
+      "stderr_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_D_combate_comum_rep3.stderr.txt",
+      "pres_valid": 29991,
+      "csv_bytes": 6419313,
+      "time_start_ms": 23.0215,
+      "capture_id": "r3_01_vanilla_oculus_off_D_combate_comum_rep3",
+      "pid": 18912,
+      "status": "SUCCESS",
+      "timed_s": 60,
+      "csv_exists": true,
+      "exit_code": 0,
+      "stdout_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_D_combate_comum_rep3.stdout.txt",
+      "pid_mismatches": 0,
+      "effective_args": "--process_id 18912 --session_name r3_01_vanilla_oculus_off_D_combate_comum_rep3_18912 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_D_combate_comum_rep3.csv",
+      "started_at": "2026-11-17T22:58:46.5274964-03:00",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_D_combate_comum_rep3.csv",
+      "reason": null,
+      "total_rows": 29991,
+      "all_pid_match": true,
+      "pres_cov_pct": 100,
+      "finished_at": "2026-11-17T22:59:47.4184244-03:00",
+      "time_end_ms": 59986.6912,
+      "round": 3,
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "D_combate_comum",
+      "repetition": 3,
+      "tag": "main",
+      "screenshot": "render-lab/g3/presentmon_full/g3_resume_20261117_220924/screenshots/r3_01_vanilla_oculus_off__D_combate_comum.png",
+      "screenshot_sha256": "b055335f68b8db84dff05cd93876ef460d54d7db4e997f7300ebd1c40667d459",
+      "proc_samples": [
+        {
+          "t": 1794967126.7388508,
+          "cpu_pct_total_cores": 17.96,
+          "ws_mib": 2397.83,
+          "priv_mib": 3342.24
+        },
+        {
+          "t": 1794967127.739722,
+          "cpu_pct_total_cores": 16.0,
+          "ws_mib": 2397.89,
+          "priv_mib": 3342.3
+        },
+        {
+          "t": 1794967128.7403388,
+          "cpu_pct_total_cores": 16.66,
+          "ws_mib": 2397.89,
+          "priv_mib": 3342.3
+        },
+        {
+          "t": 1794967129.7410536,
+          "cpu_pct_total_cores": 16.39,
+          "ws_mib": 2397.96,
+          "priv_mib": 3342.37
+        },
+        {
+          "t": 1794967130.741605,
+          "cpu_pct_total_cores": 16.01,
+          "ws_mib": 2397.97,
+          "priv_mib": 3342.39
+        },
+        {
+          "t": 1794967131.7421029,
+          "cpu_pct_total_cores": 14.71,
+          "ws_mib": 2397.98,
+          "priv_mib": 3342.46
+        },
+        {
+          "t": 1794967132.7425056,
+          "cpu_pct_total_cores": 14.45,
+          "ws_mib": 2397.81,
+          "priv_mib": 3342.29
+        },
+        {
+          "t": 1794967133.7431378,
+          "cpu_pct_total_cores": 15.49,
+          "ws_mib": 2397.82,
+          "priv_mib": 3342.29
+        },
+        {
+          "t": 1794967134.7436502,
+          "cpu_pct_total_cores": 16.53,
+          "ws_mib": 2397.64,
+          "priv_mib": 3342.11
+        },
+        {
+          "t": 1794967135.7440841,
+          "cpu_pct_total_cores": 16.01,
+          "ws_mib": 2397.68,
+          "priv_mib": 3342.12
+        },
+        {
+          "t": 1794967136.744724,
+          "cpu_pct_total_cores": 16.79,
+          "ws_mib": 2394.11,
+          "priv_mib": 3338.55
+        },
+        {
+          "t": 1794967137.7453215,
+          "cpu_pct_total_cores": 15.1,
+          "ws_mib": 2394.12,
+          "priv_mib": 3338.55
+        },
+        {
+          "t": 1794967138.745911,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2394.12,
+          "priv_mib": 3338.55
+        },
+        {
+          "t": 1794967139.7466958,
+          "cpu_pct_total_cores": 15.48,
+          "ws_mib": 2394.12,
+          "priv_mib": 3338.55
+        },
+        {
+          "t": 1794967140.7472434,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2394.12,
+          "priv_mib": 3338.55
+        },
+        {
+          "t": 1794967141.747837,
+          "cpu_pct_total_cores": 16.79,
+          "ws_mib": 2394.13,
+          "priv_mib": 3338.55
+        },
+        {
+          "t": 1794967142.7481925,
+          "cpu_pct_total_cores": 14.32,
+          "ws_mib": 2394.15,
+          "priv_mib": 3338.55
+        },
+        {
+          "t": 1794967143.7487943,
+          "cpu_pct_total_cores": 15.1,
+          "ws_mib": 2394.21,
+          "priv_mib": 3338.62
+        },
+        {
+          "t": 1794967144.7494264,
+          "cpu_pct_total_cores": 15.75,
+          "ws_mib": 2394.4,
+          "priv_mib": 3338.8
+        },
+        {
+          "t": 1794967145.7499049,
+          "cpu_pct_total_cores": 15.49,
+          "ws_mib": 2394.4,
+          "priv_mib": 3338.8
+        },
+        {
+          "t": 1794967146.7504983,
+          "cpu_pct_total_cores": 14.18,
+          "ws_mib": 2394.4,
+          "priv_mib": 3338.8
+        },
+        {
+          "t": 1794967147.7511802,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2394.4,
+          "priv_mib": 3338.8
+        },
+        {
+          "t": 1794967148.7517657,
+          "cpu_pct_total_cores": 13.79,
+          "ws_mib": 2394.4,
+          "priv_mib": 3338.8
+        },
+        {
+          "t": 1794967149.7526536,
+          "cpu_pct_total_cores": 16.0,
+          "ws_mib": 2394.4,
+          "priv_mib": 3338.8
+        },
+        {
+          "t": 1794967150.7532108,
+          "cpu_pct_total_cores": 16.4,
+          "ws_mib": 2394.41,
+          "priv_mib": 3338.8
+        },
+        {
+          "t": 1794967151.7540183,
+          "cpu_pct_total_cores": 15.87,
+          "ws_mib": 2394.43,
+          "priv_mib": 3338.85
+        },
+        {
+          "t": 1794967152.7548735,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2394.43,
+          "priv_mib": 3338.85
+        },
+        {
+          "t": 1794967153.7557418,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2394.43,
+          "priv_mib": 3338.85
+        },
+        {
+          "t": 1794967154.756261,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2394.25,
+          "priv_mib": 3338.66
+        },
+        {
+          "t": 1794967155.7568698,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2394.25,
+          "priv_mib": 3338.66
+        },
+        {
+          "t": 1794967156.757413,
+          "cpu_pct_total_cores": 14.71,
+          "ws_mib": 2394.25,
+          "priv_mib": 3338.66
+        },
+        {
+          "t": 1794967157.7581966,
+          "cpu_pct_total_cores": 15.74,
+          "ws_mib": 2394.25,
+          "priv_mib": 3338.66
+        },
+        {
+          "t": 1794967158.7587547,
+          "cpu_pct_total_cores": 15.49,
+          "ws_mib": 2394.31,
+          "priv_mib": 3338.73
+        },
+        {
+          "t": 1794967159.7592444,
+          "cpu_pct_total_cores": 14.32,
+          "ws_mib": 2394.31,
+          "priv_mib": 3338.73
+        },
+        {
+          "t": 1794967160.7597492,
+          "cpu_pct_total_cores": 15.1,
+          "ws_mib": 2394.31,
+          "priv_mib": 3338.73
+        },
+        {
+          "t": 1794967161.7605288,
+          "cpu_pct_total_cores": 15.35,
+          "ws_mib": 2394.32,
+          "priv_mib": 3338.73
+        },
+        {
+          "t": 1794967162.7614074,
+          "cpu_pct_total_cores": 16.26,
+          "ws_mib": 2394.32,
+          "priv_mib": 3338.73
+        },
+        {
+          "t": 1794967163.7620523,
+          "cpu_pct_total_cores": 15.61,
+          "ws_mib": 2394.32,
+          "priv_mib": 3338.73
+        },
+        {
+          "t": 1794967164.7629356,
+          "cpu_pct_total_cores": 15.87,
+          "ws_mib": 2394.5,
+          "priv_mib": 3338.92
+        },
+        {
+          "t": 1794967165.7636597,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2394.51,
+          "priv_mib": 3338.92
+        },
+        {
+          "t": 1794967166.7644923,
+          "cpu_pct_total_cores": 14.57,
+          "ws_mib": 2394.51,
+          "priv_mib": 3338.92
+        },
+        {
+          "t": 1794967167.76487,
+          "cpu_pct_total_cores": 15.88,
+          "ws_mib": 2394.51,
+          "priv_mib": 3338.92
+        },
+        {
+          "t": 1794967168.7653878,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2394.51,
+          "priv_mib": 3338.92
+        },
+        {
+          "t": 1794967169.7666214,
+          "cpu_pct_total_cores": 16.39,
+          "ws_mib": 2394.51,
+          "priv_mib": 3338.92
+        },
+        {
+          "t": 1794967170.7671766,
+          "cpu_pct_total_cores": 15.49,
+          "ws_mib": 2394.51,
+          "priv_mib": 3338.92
+        },
+        {
+          "t": 1794967171.7676227,
+          "cpu_pct_total_cores": 16.66,
+          "ws_mib": 2394.55,
+          "priv_mib": 3338.99
+        },
+        {
+          "t": 1794967172.7687366,
+          "cpu_pct_total_cores": 17.17,
+          "ws_mib": 2394.61,
+          "priv_mib": 3339.02
+        },
+        {
+          "t": 1794967173.7691853,
+          "cpu_pct_total_cores": 16.27,
+          "ws_mib": 2394.61,
+          "priv_mib": 3339.02
+        },
+        {
+          "t": 1794967174.7697902,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2394.38,
+          "priv_mib": 3338.76
+        },
+        {
+          "t": 1794967175.7705088,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2394.38,
+          "priv_mib": 3338.76
+        },
+        {
+          "t": 1794967176.7709172,
+          "cpu_pct_total_cores": 14.45,
+          "ws_mib": 2394.38,
+          "priv_mib": 3338.76
+        },
+        {
+          "t": 1794967177.7714975,
+          "cpu_pct_total_cores": 15.62,
+          "ws_mib": 2394.38,
+          "priv_mib": 3338.76
+        },
+        {
+          "t": 1794967178.7722964,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2394.38,
+          "priv_mib": 3338.76
+        },
+        {
+          "t": 1794967179.7728093,
+          "cpu_pct_total_cores": 28.24,
+          "ws_mib": 2394.42,
+          "priv_mib": 3338.81
+        },
+        {
+          "t": 1794967180.773538,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2394.42,
+          "priv_mib": 3338.81
+        },
+        {
+          "t": 1794967181.773843,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2394.38,
+          "priv_mib": 3338.74
+        },
+        {
+          "t": 1794967182.774428,
+          "cpu_pct_total_cores": 16.14,
+          "ws_mib": 2394.3,
+          "priv_mib": 3338.59
+        },
+        {
+          "t": 1794967183.7752657,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2394.3,
+          "priv_mib": 3338.59
+        },
+        {
+          "t": 1794967184.7758608,
+          "cpu_pct_total_cores": 13.92,
+          "ws_mib": 2394.49,
+          "priv_mib": 3338.78
+        },
+        {
+          "t": 1794967185.7765148,
+          "cpu_pct_total_cores": 14.31,
+          "ws_mib": 2394.49,
+          "priv_mib": 3338.78
+        },
+        {
+          "t": 1794967186.777287,
+          "cpu_pct_total_cores": 15.87,
+          "ws_mib": 2394.49,
+          "priv_mib": 3338.78
+        },
+        {
+          "t": 1794967187.7781126,
+          "cpu_pct_total_cores": 16.26,
+          "ws_mib": 2394.49,
+          "priv_mib": 3338.78
+        }
+      ]
+    },
+    {
+      "duration_s": 59.982,
+      "request_id": "r3_01_vanilla_oculus_off_C_agua_chuva_rep3_1794967195542",
+      "stderr_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_C_agua_chuva_rep3.stderr.txt",
+      "pres_valid": 22855,
+      "csv_bytes": 4946756,
+      "time_start_ms": 7.4568,
+      "capture_id": "r3_01_vanilla_oculus_off_C_agua_chuva_rep3",
+      "pid": 18912,
+      "status": "SUCCESS",
+      "timed_s": 60,
+      "csv_exists": true,
+      "exit_code": 0,
+      "stdout_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_C_agua_chuva_rep3.stdout.txt",
+      "pid_mismatches": 0,
+      "effective_args": "--process_id 18912 --session_name r3_01_vanilla_oculus_off_C_agua_chuva_rep3_18912 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_C_agua_chuva_rep3.csv",
+      "started_at": "2026-11-17T22:59:55.8192623-03:00",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\r3_01_vanilla_oculus_off_C_agua_chuva_rep3.csv",
+      "reason": null,
+      "total_rows": 22855,
+      "all_pid_match": true,
+      "pres_cov_pct": 100,
+      "finished_at": "2026-11-17T23:00:56.6508300-03:00",
+      "time_end_ms": 59989.2365,
+      "round": 3,
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "C_agua_chuva",
+      "repetition": 3,
+      "tag": "main",
+      "screenshot": "render-lab/g3/presentmon_full/g3_resume_20261117_220924/screenshots/r3_01_vanilla_oculus_off__C_agua_chuva.png",
+      "screenshot_sha256": "3c5db3d07607441a3635016da15d9ab0316ca9f6f1f4e4f8b321c15d9b06997e",
+      "proc_samples": [
+        {
+          "t": 1794967195.782437,
+          "cpu_pct_total_cores": 15.49,
+          "ws_mib": 2410.21,
+          "priv_mib": 3356.38
+        },
+        {
+          "t": 1794967196.7828982,
+          "cpu_pct_total_cores": 14.71,
+          "ws_mib": 2410.21,
+          "priv_mib": 3356.38
+        },
+        {
+          "t": 1794967197.7835298,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2410.39,
+          "priv_mib": 3356.56
+        },
+        {
+          "t": 1794967198.7843602,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2410.4,
+          "priv_mib": 3356.56
+        },
+        {
+          "t": 1794967199.7850184,
+          "cpu_pct_total_cores": 14.96,
+          "ws_mib": 2410.16,
+          "priv_mib": 3356.33
+        },
+        {
+          "t": 1794967200.7859728,
+          "cpu_pct_total_cores": 16.91,
+          "ws_mib": 2410.23,
+          "priv_mib": 3356.39
+        },
+        {
+          "t": 1794967201.7865891,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2409.99,
+          "priv_mib": 3356.16
+        },
+        {
+          "t": 1794967202.7873497,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2409.99,
+          "priv_mib": 3356.16
+        },
+        {
+          "t": 1794967203.7883377,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2410.19,
+          "priv_mib": 3356.16
+        },
+        {
+          "t": 1794967204.7890942,
+          "cpu_pct_total_cores": 13.27,
+          "ws_mib": 2410.19,
+          "priv_mib": 3356.16
+        },
+        {
+          "t": 1794967205.789861,
+          "cpu_pct_total_cores": 15.61,
+          "ws_mib": 2406.64,
+          "priv_mib": 3352.62
+        },
+        {
+          "t": 1794967206.790588,
+          "cpu_pct_total_cores": 14.57,
+          "ws_mib": 2406.65,
+          "priv_mib": 3352.62
+        },
+        {
+          "t": 1794967207.791141,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2406.46,
+          "priv_mib": 3352.43
+        },
+        {
+          "t": 1794967208.791445,
+          "cpu_pct_total_cores": 15.49,
+          "ws_mib": 2406.47,
+          "priv_mib": 3352.43
+        },
+        {
+          "t": 1794967209.7918944,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2406.47,
+          "priv_mib": 3352.43
+        },
+        {
+          "t": 1794967210.7923758,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2406.47,
+          "priv_mib": 3352.43
+        },
+        {
+          "t": 1794967211.7927415,
+          "cpu_pct_total_cores": 14.19,
+          "ws_mib": 2406.47,
+          "priv_mib": 3352.43
+        },
+        {
+          "t": 1794967212.793344,
+          "cpu_pct_total_cores": 15.49,
+          "ws_mib": 2406.47,
+          "priv_mib": 3352.43
+        },
+        {
+          "t": 1794967213.7938085,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2406.53,
+          "priv_mib": 3352.49
+        },
+        {
+          "t": 1794967214.7943625,
+          "cpu_pct_total_cores": 14.84,
+          "ws_mib": 2406.53,
+          "priv_mib": 3352.49
+        },
+        {
+          "t": 1794967215.7950692,
+          "cpu_pct_total_cores": 16.0,
+          "ws_mib": 2406.53,
+          "priv_mib": 3352.49
+        },
+        {
+          "t": 1794967216.7957952,
+          "cpu_pct_total_cores": 14.44,
+          "ws_mib": 2406.53,
+          "priv_mib": 3352.49
+        },
+        {
+          "t": 1794967217.796309,
+          "cpu_pct_total_cores": 14.71,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967218.7969685,
+          "cpu_pct_total_cores": 15.61,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967219.7976332,
+          "cpu_pct_total_cores": 14.05,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967220.7982967,
+          "cpu_pct_total_cores": 14.7,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967221.7989268,
+          "cpu_pct_total_cores": 14.83,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967222.799669,
+          "cpu_pct_total_cores": 15.35,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967223.8004618,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967224.8008223,
+          "cpu_pct_total_cores": 16.14,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967225.801443,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2406.72,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967226.8033366,
+          "cpu_pct_total_cores": 15.21,
+          "ws_mib": 2406.73,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967227.8054745,
+          "cpu_pct_total_cores": 14.68,
+          "ws_mib": 2406.54,
+          "priv_mib": 3352.55
+        },
+        {
+          "t": 1794967228.8059342,
+          "cpu_pct_total_cores": 13.93,
+          "ws_mib": 2406.54,
+          "priv_mib": 3352.55
+        },
+        {
+          "t": 1794967229.8061848,
+          "cpu_pct_total_cores": 19.01,
+          "ws_mib": 2406.54,
+          "priv_mib": 3352.55
+        },
+        {
+          "t": 1794967230.8070304,
+          "cpu_pct_total_cores": 27.06,
+          "ws_mib": 2406.55,
+          "priv_mib": 3352.55
+        },
+        {
+          "t": 1794967231.807533,
+          "cpu_pct_total_cores": 15.36,
+          "ws_mib": 2406.55,
+          "priv_mib": 3352.55
+        },
+        {
+          "t": 1794967232.8082273,
+          "cpu_pct_total_cores": 15.74,
+          "ws_mib": 2406.51,
+          "priv_mib": 3352.48
+        },
+        {
+          "t": 1794967233.8085103,
+          "cpu_pct_total_cores": 13.54,
+          "ws_mib": 2406.51,
+          "priv_mib": 3352.48
+        },
+        {
+          "t": 1794967234.8089287,
+          "cpu_pct_total_cores": 14.32,
+          "ws_mib": 2406.51,
+          "priv_mib": 3352.48
+        },
+        {
+          "t": 1794967235.8093123,
+          "cpu_pct_total_cores": 14.32,
+          "ws_mib": 2406.51,
+          "priv_mib": 3352.48
+        },
+        {
+          "t": 1794967236.810117,
+          "cpu_pct_total_cores": 13.14,
+          "ws_mib": 2406.51,
+          "priv_mib": 3352.48
+        },
+        {
+          "t": 1794967237.8106005,
+          "cpu_pct_total_cores": 15.23,
+          "ws_mib": 2406.7,
+          "priv_mib": 3352.67
+        },
+        {
+          "t": 1794967238.8111713,
+          "cpu_pct_total_cores": 15.88,
+          "ws_mib": 2406.7,
+          "priv_mib": 3352.67
+        },
+        {
+          "t": 1794967239.8116772,
+          "cpu_pct_total_cores": 14.19,
+          "ws_mib": 2406.76,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967240.8122916,
+          "cpu_pct_total_cores": 14.18,
+          "ws_mib": 2406.76,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967241.8127515,
+          "cpu_pct_total_cores": 13.93,
+          "ws_mib": 2406.76,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967242.8132436,
+          "cpu_pct_total_cores": 15.1,
+          "ws_mib": 2406.76,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967243.8137972,
+          "cpu_pct_total_cores": 16.01,
+          "ws_mib": 2406.76,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967244.8145065,
+          "cpu_pct_total_cores": 16.13,
+          "ws_mib": 2406.8,
+          "priv_mib": 3352.73
+        },
+        {
+          "t": 1794967245.814931,
+          "cpu_pct_total_cores": 14.06,
+          "ws_mib": 2406.79,
+          "priv_mib": 3352.7
+        },
+        {
+          "t": 1794967246.815478,
+          "cpu_pct_total_cores": 14.58,
+          "ws_mib": 2406.79,
+          "priv_mib": 3352.7
+        },
+        {
+          "t": 1794967247.8160174,
+          "cpu_pct_total_cores": 14.05,
+          "ws_mib": 2406.6,
+          "priv_mib": 3352.46
+        },
+        {
+          "t": 1794967248.816846,
+          "cpu_pct_total_cores": 14.83,
+          "ws_mib": 2406.6,
+          "priv_mib": 3352.46
+        },
+        {
+          "t": 1794967249.8174608,
+          "cpu_pct_total_cores": 15.49,
+          "ws_mib": 2388.02,
+          "priv_mib": 3330.94
+        },
+        {
+          "t": 1794967250.8182077,
+          "cpu_pct_total_cores": 15.09,
+          "ws_mib": 2388.02,
+          "priv_mib": 3330.94
+        },
+        {
+          "t": 1794967251.8188446,
+          "cpu_pct_total_cores": 14.18,
+          "ws_mib": 2388.02,
+          "priv_mib": 3330.94
+        },
+        {
+          "t": 1794967252.8193681,
+          "cpu_pct_total_cores": 14.84,
+          "ws_mib": 2388.02,
+          "priv_mib": 3330.94
+        },
+        {
+          "t": 1794967253.819814,
+          "cpu_pct_total_cores": 14.71,
+          "ws_mib": 2388.02,
+          "priv_mib": 3330.94
+        },
+        {
+          "t": 1794967254.8206196,
+          "cpu_pct_total_cores": 14.57,
+          "ws_mib": 2388.02,
+          "priv_mib": 3330.94
+        },
+        {
+          "t": 1794967255.8211746,
+          "cpu_pct_total_cores": 15.1,
+          "ws_mib": 2388.08,
+          "priv_mib": 3331.0
+        },
+        {
+          "t": 1794967256.8218484,
+          "cpu_pct_total_cores": 15.22,
+          "ws_mib": 2388.08,
+          "priv_mib": 3331.0
+        }
+      ]
+    }
+  ]
+}
