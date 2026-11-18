@@ -1,0 +1,2721 @@
+{
+  "math_verification": {
+    "E=1.00": {
+      "samples_srgb_in": [
+        0.0,
+        0.001,
+        0.02,
+        0.18,
+        0.5,
+        0.9,
+        1.0
+      ],
+      "srgb_out": [
+        0.0,
+        0.001238,
+        0.024762,
+        0.221156,
+        0.579881,
+        0.927804,
+        1.0
+      ],
+      "strictly_monotonic": true,
+      "zero_maps_to_zero": true,
+      "one_maps_to_one": true
+    },
+    "E=1.04": {
+      "samples_srgb_in": [
+        0.0,
+        0.001,
+        0.02,
+        0.18,
+        0.5,
+        0.9,
+        1.0
+      ],
+      "srgb_out": [
+        0.0,
+        0.001245,
+        0.024895,
+        0.222281,
+        0.581669,
+        0.928181,
+        1.0
+      ],
+      "strictly_monotonic": true,
+      "zero_maps_to_zero": true,
+      "one_maps_to_one": true
+    },
+    "E=1.10": {
+      "samples_srgb_in": [
+        0.0,
+        0.001,
+        0.02,
+        0.18,
+        0.5,
+        0.9,
+        1.0
+      ],
+      "srgb_out": [
+        0.0,
+        0.001255,
+        0.02509,
+        0.223919,
+        0.584225,
+        0.928698,
+        1.0
+      ],
+      "strictly_monotonic": true,
+      "zero_maps_to_zero": true,
+      "one_maps_to_one": true
+    },
+    "E=1.16": {
+      "samples_srgb_in": [
+        0.0,
+        0.001,
+        0.02,
+        0.18,
+        0.5,
+        0.9,
+        1.0
+      ],
+      "srgb_out": [
+        0.0,
+        0.001264,
+        0.025279,
+        0.225499,
+        0.586638,
+        0.929161,
+        1.0
+      ],
+      "strictly_monotonic": true,
+      "zero_maps_to_zero": true,
+      "one_maps_to_one": true
+    },
+    "E=1.20": {
+      "samples_srgb_in": [
+        0.0,
+        0.001,
+        0.02,
+        0.18,
+        0.5,
+        0.9,
+        1.0
+      ],
+      "srgb_out": [
+        0.0,
+        0.00127,
+        0.025401,
+        0.226522,
+        0.588172,
+        0.929443,
+        1.0
+      ],
+      "strictly_monotonic": true,
+      "zero_maps_to_zero": true,
+      "one_maps_to_one": true
+    }
+  },
+  "runs": [
+    {
+      "label": "01_vanilla_oculus_off",
+      "enable_shaders": false,
+      "exit_code": 0,
+      "elapsed_s": 171.29,
+      "log": "render-lab/g2/evidencias_v2/logs/01_vanilla_oculus_off.latest.log",
+      "log_sha256": "276ef60ad1e3db2a9751663252ddc10b10aa4bd81f1a2f63796aa473974fa8c4",
+      "oculus_log_highlights": [
+        "[16nov.2026 13:12:50.277] [Render thread/ERROR] [Embeddium-MixinTaintDetector/]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.",
+        "[16nov.2026 13:12:50.387] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Vendor: Intel",
+        "[16nov.2026 13:12:50.388] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Renderer: Intel(R) Iris(R) Xe Graphics",
+        "[16nov.2026 13:12:50.388] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Version: 4.6.0 - Build 32.0.101.7088",
+        "[16nov.2026 13:12:51.148] [Render thread/INFO] [Oculus/]: OpenGL 4.5 detected, enabling DSA.",
+        "[16nov.2026 13:12:51.190] [Render thread/INFO] [Oculus/]: Shaders are disabled because enableShaders is set to false in iris.properties",
+        "[16nov.2026 13:12:51.190] [Render thread/INFO] [Oculus/]: Shaders are disabled",
+        "[16nov.2026 13:12:55.198] [Render thread/INFO] [Oculus/]: GPU: Intel(R) Iris(R) Xe Graphics (Supports OpenGL 4.6.0 - Build 32.0.101.7088)",
+        "[16nov.2026 13:12:58.926] [Worker-Main-1/ERROR] [net.minecraft.client.multiplayer.AccountProfileKeyPairManager/]: Failed to retrieve profile key pair",
+        "[16nov.2026 13:13:42.071] [Render thread/INFO] [Oculus/]: Creating pipeline for dimension NamespacedId{namespace='minecraft', name='overworld'}"
+      ],
+      "scenes": {
+        "scene1_outdoor": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/01_vanilla_oculus_off__scene1_outdoor.png",
+          "sha256": "c6754ccb454ce9e84a8d26ad42fc0e16da824631e6cff87fd07a31e4cfe0b8b3",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                111.97,
+                132.29,
+                122.54
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                31.15
+              ]
+            },
+            "sky": {
+              "rect": [
+                520,
+                40,
+                240,
+                100
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                156.63,
+                191.93,
+                255.0
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                100.0
+              ]
+            },
+            "snow_white": {
+              "rect": [
+                215,
+                220,
+                65,
+                160
+              ],
+              "pixels": 10400,
+              "mean_rgb": [
+                180.12,
+                184.97,
+                183.4
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.5
+              ]
+            },
+            "white_concrete": {
+              "rect": [
+                340,
+                220,
+                110,
+                160
+              ],
+              "pixels": 17600,
+              "mean_rgb": [
+                152.87,
+                157.54,
+                158.17
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stone": {
+              "rect": [
+                530,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                92.72,
+                92.72,
+                92.72
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wood": {
+              "rect": [
+                710,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                120.39,
+                97.24,
+                58.42
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "leaves": {
+              "rect": [
+                900,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                50.49,
+                69.62,
+                30.86
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.59
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                5.52
+              ]
+            },
+            "grass": {
+              "rect": [
+                240,
+                560,
+                160,
+                100
+              ],
+              "pixels": 16000,
+              "mean_rgb": [
+                77.04,
+                100.61,
+                47.07
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene2_dark_interior": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/01_vanilla_oculus_off__scene2_dark_interior.png",
+          "sha256": "ede86ab2284fd2ac1862970faa2c595a9ee552be57dfcb6e8e59bb63c9b790bc",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                20.98,
+                15.63,
+                9.8
+              ],
+              "clip_low_pct": [
+                1.59,
+                1.97,
+                2.73
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "lit_wall_left": {
+              "rect": [
+                100,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                21.79,
+                18.15,
+                13.44
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "midtone_center": {
+              "rect": [
+                560,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                19.47,
+                15.67,
+                11.97
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "shadow_right": {
+              "rect": [
+                1040,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                6.75,
+                5.89,
+                5.27
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                4.54
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "floor_wood": {
+              "rect": [
+                540,
+                500,
+                200,
+                120
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                32.09,
+                21.81,
+                11.12
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene3_emissive_colors": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/01_vanilla_oculus_off__scene3_emissive_colors.png",
+          "sha256": "015b68741ef6af748f99be2f9dfa66005e3d8c9ecc3f47c10205d3d6982b62b7",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                106.45,
+                124.44,
+                108.83
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                27.57
+              ]
+            },
+            "sea_lantern": {
+              "rect": [
+                420,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                149.69,
+                167.28,
+                160.26
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "glowstone": {
+              "rect": [
+                510,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                137.0,
+                104.56,
+                67.88
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "emerald": {
+              "rect": [
+                605,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                33.81,
+                158.32,
+                69.16
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yellow_concrete": {
+              "rect": [
+                700,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                186.1,
+                135.44,
+                16.8
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "blue_concrete": {
+              "rect": [
+                795,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                34.4,
+                35.86,
+                110.49
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_concrete": {
+              "rect": [
+                890,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                109.9,
+                25.35,
+                25.29
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "02_profile_MINIMUM",
+      "enable_shaders": true,
+      "exit_code": 0,
+      "elapsed_s": 159.97,
+      "log": "render-lab/g2/evidencias_v2/logs/02_profile_MINIMUM.latest.log",
+      "log_sha256": "de0f641138a54ed9020be2192f22f171406b8b45dc38a106fc785ff30c3d8c64",
+      "oculus_log_highlights": [
+        "[16nov.2026 13:44:21.771] [Render thread/ERROR] [Embeddium-MixinTaintDetector/]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.",
+        "[16nov.2026 13:44:21.837] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Vendor: Intel",
+        "[16nov.2026 13:44:21.838] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Renderer: Intel(R) Iris(R) Xe Graphics",
+        "[16nov.2026 13:44:21.838] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Version: 4.6.0 - Build 32.0.101.7088",
+        "[16nov.2026 13:44:22.381] [Render thread/INFO] [Oculus/]: OpenGL 4.5 detected, enabling DSA.",
+        "[16nov.2026 13:44:22.692] [Render thread/INFO] [Oculus/]: Profile: MINIMUM (+0 options changed by user)",
+        "[16nov.2026 13:44:22.892] [Render thread/INFO] [Oculus/]: Using shaderpack: BleachGraphicsLab-G2",
+        "[16nov.2026 13:44:25.497] [Render thread/INFO] [Oculus/]: GPU: Intel(R) Iris(R) Xe Graphics (Supports OpenGL 4.6.0 - Build 32.0.101.7088)",
+        "[16nov.2026 13:44:26.673] [Worker-Main-2/ERROR] [net.minecraft.client.multiplayer.AccountProfileKeyPairManager/]: Failed to retrieve profile key pair",
+        "[16nov.2026 13:44:46.817] [Render thread/INFO] [Oculus/]: Creating pipeline for dimension NamespacedId{namespace='minecraft', name='overworld'}"
+      ],
+      "scenes": {
+        "scene1_outdoor": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/02_profile_MINIMUM__scene1_outdoor.png",
+          "sha256": "eef4c2e8eafb1db8feb52cb66afef6ff0f2a068afeeeb6900e1f4d113eeb7fec",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                109.57,
+                134.65,
+                131.19
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                31.09
+              ]
+            },
+            "sky": {
+              "rect": [
+                520,
+                40,
+                240,
+                100
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                120.0,
+                167.0,
+                255.0
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                100.0
+              ]
+            },
+            "snow_white": {
+              "rect": [
+                215,
+                220,
+                65,
+                160
+              ],
+              "pixels": 10400,
+              "mean_rgb": [
+                238.07,
+                244.29,
+                242.59
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.5
+              ]
+            },
+            "white_concrete": {
+              "rect": [
+                340,
+                220,
+                110,
+                160
+              ],
+              "pixels": 17600,
+              "mean_rgb": [
+                203.39,
+                209.33,
+                210.33
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stone": {
+              "rect": [
+                530,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                123.18,
+                123.18,
+                123.18
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wood": {
+              "rect": [
+                710,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                159.96,
+                129.23,
+                77.64
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "leaves": {
+              "rect": [
+                900,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                61.74,
+                86.94,
+                36.26
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.02
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                5.45
+              ]
+            },
+            "grass": {
+              "rect": [
+                240,
+                560,
+                160,
+                100
+              ],
+              "pixels": 16000,
+              "mean_rgb": [
+                82.02,
+                106.84,
+                50.26
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene2_dark_interior": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/02_profile_MINIMUM__scene2_dark_interior.png",
+          "sha256": "c1f445f8468b31cd7f62f87a163d32f4cb3339266148da016fa606169f31dd98",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                27.5,
+                20.64,
+                13.38
+              ],
+              "clip_low_pct": [
+                0.17,
+                0.17,
+                0.2
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "lit_wall_left": {
+              "rect": [
+                100,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                38.87,
+                32.5,
+                24.24
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "midtone_center": {
+              "rect": [
+                560,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                26.59,
+                21.36,
+                16.1
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "shadow_right": {
+              "rect": [
+                1040,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                13.36,
+                11.11,
+                9.75
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "floor_wood": {
+              "rect": [
+                540,
+                500,
+                200,
+                120
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                37.01,
+                24.4,
+                12.1
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene3_emissive_colors": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/02_profile_MINIMUM__scene3_emissive_colors.png",
+          "sha256": "ee147d222c68ca072a17223e6d9a09402e1b6b5cefdb638bd9da97715f67f66c",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                101.54,
+                122.76,
+                113.37
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                27.51
+              ]
+            },
+            "sea_lantern": {
+              "rect": [
+                420,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                188.44,
+                209.57,
+                200.25
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "glowstone": {
+              "rect": [
+                510,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                172.35,
+                131.38,
+                85.5
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "emerald": {
+              "rect": [
+                605,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                42.77,
+                198.73,
+                86.89
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yellow_concrete": {
+              "rect": [
+                700,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                233.65,
+                170.21,
+                20.99
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "blue_concrete": {
+              "rect": [
+                795,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                42.81,
+                44.78,
+                138.94
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_concrete": {
+              "rect": [
+                890,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                137.96,
+                32.13,
+                32.13
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "03_profile_LIGHT",
+      "enable_shaders": true,
+      "exit_code": 0,
+      "elapsed_s": 148.09,
+      "log": "render-lab/g2/evidencias_v2/logs/03_profile_LIGHT.latest.log",
+      "log_sha256": "399d14536b495b2ec6308652f08993dd6d04f270e0015122de8dcbe891c9f292",
+      "oculus_log_highlights": [
+        "[16nov.2026 13:18:47.755] [Render thread/ERROR] [Embeddium-MixinTaintDetector/]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.",
+        "[16nov.2026 13:18:47.845] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Vendor: Intel",
+        "[16nov.2026 13:18:47.845] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Renderer: Intel(R) Iris(R) Xe Graphics",
+        "[16nov.2026 13:18:47.846] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Version: 4.6.0 - Build 32.0.101.7088",
+        "[16nov.2026 13:18:48.583] [Render thread/INFO] [Oculus/]: OpenGL 4.5 detected, enabling DSA.",
+        "[16nov.2026 13:18:49.014] [Render thread/INFO] [Oculus/]: Profile: LIGHT (+0 options changed by user)",
+        "[16nov.2026 13:18:49.342] [Render thread/INFO] [Oculus/]: Using shaderpack: BleachGraphicsLab-G2",
+        "[16nov.2026 13:18:52.398] [Render thread/INFO] [Oculus/]: GPU: Intel(R) Iris(R) Xe Graphics (Supports OpenGL 4.6.0 - Build 32.0.101.7088)",
+        "[16nov.2026 13:18:54.034] [Worker-Main-2/ERROR] [net.minecraft.client.multiplayer.AccountProfileKeyPairManager/]: Failed to retrieve profile key pair",
+        "[16nov.2026 13:19:18.303] [Render thread/INFO] [Oculus/]: Creating pipeline for dimension NamespacedId{namespace='minecraft', name='overworld'}"
+      ],
+      "scenes": {
+        "scene1_outdoor": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/03_profile_LIGHT__scene1_outdoor.png",
+          "sha256": "446235e5109ef1f92b2f9024ef795ba0dffda7e6c3791357db793631769626a3",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                126.09,
+                153.12,
+                136.75
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.05
+              ],
+              "clip_high_pct": [
+                0.91,
+                0.0,
+                31.09
+              ]
+            },
+            "sky": {
+              "rect": [
+                520,
+                40,
+                240,
+                100
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                139.0,
+                186.0,
+                255.0
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                100.0
+              ]
+            },
+            "snow_white": {
+              "rect": [
+                215,
+                220,
+                65,
+                160
+              ],
+              "pixels": 10400,
+              "mean_rgb": [
+                242.15,
+                246.79,
+                243.99
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                36.38,
+                0.0,
+                0.5
+              ]
+            },
+            "white_concrete": {
+              "rect": [
+                340,
+                220,
+                110,
+                160
+              ],
+              "pixels": 17600,
+              "mean_rgb": [
+                216.53,
+                221.49,
+                221.75
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stone": {
+              "rect": [
+                530,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                143.1,
+                143.73,
+                144.08
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wood": {
+              "rect": [
+                710,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                179.01,
+                148.93,
+                89.94
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "leaves": {
+              "rect": [
+                900,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                73.48,
+                103.32,
+                32.51
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.94
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                5.45
+              ]
+            },
+            "grass": {
+              "rect": [
+                240,
+                560,
+                160,
+                100
+              ],
+              "pixels": 16000,
+              "mean_rgb": [
+                97.7,
+                126.72,
+                57.2
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene2_dark_interior": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/03_profile_LIGHT__scene2_dark_interior.png",
+          "sha256": "f0f2e136616592c9cffdd5f7c4dabcdc55d608961a824b859427a0146a0b6f79",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                33.62,
+                25.13,
+                15.21
+              ],
+              "clip_low_pct": [
+                0.17,
+                0.17,
+                0.21
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "lit_wall_left": {
+              "rect": [
+                100,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                47.48,
+                39.38,
+                28.61
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "midtone_center": {
+              "rect": [
+                560,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                32.39,
+                26.0,
+                19.16
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "shadow_right": {
+              "rect": [
+                1040,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                16.35,
+                13.76,
+                11.91
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "floor_wood": {
+              "rect": [
+                540,
+                500,
+                200,
+                120
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                45.43,
+                29.84,
+                12.79
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene3_emissive_colors": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/03_profile_LIGHT__scene3_emissive_colors.png",
+          "sha256": "c605df56a702f4aaaee9c2dcb8a5968f7e854f81892ff7d693f5d80f658d8a02",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                116.67,
+                140.18,
+                118.59
+              ],
+              "clip_low_pct": [
+                1.92,
+                0.0,
+                3.44
+              ],
+              "clip_high_pct": [
+                0.39,
+                0.1,
+                27.51
+              ]
+            },
+            "sea_lantern": {
+              "rect": [
+                420,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                200.19,
+                220.32,
+                211.85
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "glowstone": {
+              "rect": [
+                510,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                187.14,
+                145.52,
+                93.69
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                14.53,
+                3.83,
+                0.0
+              ]
+            },
+            "emerald": {
+              "rect": [
+                605,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                28.78,
+                212.74,
+                97.36
+              ],
+              "clip_low_pct": [
+                66.97,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yellow_concrete": {
+              "rect": [
+                700,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                240.7,
+                188.5,
+                0.0
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                100.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "blue_concrete": {
+              "rect": [
+                795,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                51.7,
+                54.58,
+                162.94
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_concrete": {
+              "rect": [
+                890,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                160.48,
+                36.18,
+                36.21
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "04_profile_BALANCED",
+      "enable_shaders": true,
+      "exit_code": 0,
+      "elapsed_s": 118.13,
+      "log": "render-lab/g2/evidencias_v2/logs/04_profile_BALANCED.latest.log",
+      "log_sha256": "852f33f2bccc46806c5c4a04c3f272c31bb38bcec33a51b5476836d4b2c3f5a0",
+      "oculus_log_highlights": [
+        "[16nov.2026 13:20:49.318] [Render thread/ERROR] [Embeddium-MixinTaintDetector/]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.",
+        "[16nov.2026 13:20:49.406] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Vendor: Intel",
+        "[16nov.2026 13:20:49.406] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Renderer: Intel(R) Iris(R) Xe Graphics",
+        "[16nov.2026 13:20:49.406] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Version: 4.6.0 - Build 32.0.101.7088",
+        "[16nov.2026 13:20:50.055] [Render thread/INFO] [Oculus/]: OpenGL 4.5 detected, enabling DSA.",
+        "[16nov.2026 13:20:50.453] [Render thread/INFO] [Oculus/]: Profile: BALANCED (+0 options changed by user)",
+        "[16nov.2026 13:20:50.640] [Render thread/INFO] [Oculus/]: Using shaderpack: BleachGraphicsLab-G2",
+        "[16nov.2026 13:20:52.971] [Render thread/INFO] [Oculus/]: GPU: Intel(R) Iris(R) Xe Graphics (Supports OpenGL 4.6.0 - Build 32.0.101.7088)",
+        "[16nov.2026 13:20:54.177] [Worker-Main-2/ERROR] [net.minecraft.client.multiplayer.AccountProfileKeyPairManager/]: Failed to retrieve profile key pair",
+        "[16nov.2026 13:21:16.611] [Render thread/INFO] [Oculus/]: Creating pipeline for dimension NamespacedId{namespace='minecraft', name='overworld'}"
+      ],
+      "scenes": {
+        "scene1_outdoor": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/04_profile_BALANCED__scene1_outdoor.png",
+          "sha256": "87423d58d318036a748bcb452de71b6fed742b00354422b7e97f7b26d06dbd06",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                125.47,
+                153.62,
+                133.67
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                4.75
+              ],
+              "clip_high_pct": [
+                0.92,
+                0.91,
+                31.09
+              ]
+            },
+            "sky": {
+              "rect": [
+                520,
+                40,
+                240,
+                100
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                138.0,
+                186.0,
+                255.0
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                100.0
+              ]
+            },
+            "snow_white": {
+              "rect": [
+                215,
+                220,
+                65,
+                160
+              ],
+              "pixels": 10400,
+              "mean_rgb": [
+                242.39,
+                247.2,
+                242.88
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                36.7,
+                36.38,
+                0.5
+              ]
+            },
+            "white_concrete": {
+              "rect": [
+                340,
+                220,
+                110,
+                160
+              ],
+              "pixels": 17600,
+              "mean_rgb": [
+                216.8,
+                221.75,
+                221.52
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stone": {
+              "rect": [
+                530,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                143.75,
+                144.07,
+                144.88
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wood": {
+              "rect": [
+                710,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                180.42,
+                149.26,
+                86.75
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "leaves": {
+              "rect": [
+                900,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                72.21,
+                104.12,
+                16.21
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                90.15
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                5.45
+              ]
+            },
+            "grass": {
+              "rect": [
+                240,
+                560,
+                160,
+                100
+              ],
+              "pixels": 16000,
+              "mean_rgb": [
+                96.84,
+                127.58,
+                52.49
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene2_dark_interior": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/04_profile_BALANCED__scene2_dark_interior.png",
+          "sha256": "95dad268b9c176f3485188f4d7f28a9344b2c3e9064f8e4f14481e3496d32d67",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                33.96,
+                25.08,
+                13.95
+              ],
+              "clip_low_pct": [
+                0.2,
+                0.17,
+                1.12
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "lit_wall_left": {
+              "rect": [
+                100,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                47.54,
+                39.38,
+                27.95
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "midtone_center": {
+              "rect": [
+                560,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                32.76,
+                25.9,
+                18.79
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "shadow_right": {
+              "rect": [
+                1040,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                16.64,
+                13.76,
+                11.8
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "floor_wood": {
+              "rect": [
+                540,
+                500,
+                200,
+                120
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                46.1,
+                29.76,
+                10.15
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                1.42
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene3_emissive_colors": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/04_profile_BALANCED__scene3_emissive_colors.png",
+          "sha256": "9bfa9b6dcfa4b74a3e6d4cd60cad1789c2d9afdf428d4d30b1cf116cd6ae0453",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                116.07,
+                140.49,
+                116.15
+              ],
+              "clip_low_pct": [
+                2.14,
+                0.0,
+                3.65
+              ],
+              "clip_high_pct": [
+                0.4,
+                0.1,
+                27.51
+              ]
+            },
+            "sea_lantern": {
+              "rect": [
+                420,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                199.4,
+                221.07,
+                212.13
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "glowstone": {
+              "rect": [
+                510,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                188.58,
+                145.52,
+                89.89
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                14.53,
+                3.83,
+                0.0
+              ]
+            },
+            "emerald": {
+              "rect": [
+                605,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                27.01,
+                213.74,
+                91.6
+              ],
+              "clip_low_pct": [
+                74.47,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yellow_concrete": {
+              "rect": [
+                700,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                241.72,
+                188.56,
+                0.0
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                100.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "blue_concrete": {
+              "rect": [
+                795,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                50.77,
+                53.73,
+                166.94
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_concrete": {
+              "rect": [
+                890,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                162.95,
+                32.16,
+                32.51
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "05_profile_HIGH",
+      "enable_shaders": true,
+      "exit_code": 0,
+      "elapsed_s": 136.06,
+      "log": "render-lab/g2/evidencias_v2/logs/05_profile_HIGH.latest.log",
+      "log_sha256": "7c6552cf3ea7f80050a740838de41253c5ab949648af4e8a16d755670cf7c211",
+      "oculus_log_highlights": [
+        "[16nov.2026 13:46:44.485] [Render thread/ERROR] [Embeddium-MixinTaintDetector/]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.",
+        "[16nov.2026 13:46:44.651] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Vendor: Intel",
+        "[16nov.2026 13:46:44.651] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Renderer: Intel(R) Iris(R) Xe Graphics",
+        "[16nov.2026 13:46:44.651] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Version: 4.6.0 - Build 32.0.101.7088",
+        "[16nov.2026 13:46:45.344] [Render thread/INFO] [Oculus/]: OpenGL 4.5 detected, enabling DSA.",
+        "[16nov.2026 13:46:45.894] [Render thread/INFO] [Oculus/]: Profile: HIGH (+0 options changed by user)",
+        "[16nov.2026 13:46:46.151] [Render thread/INFO] [Oculus/]: Using shaderpack: BleachGraphicsLab-G2",
+        "[16nov.2026 13:46:50.799] [Render thread/INFO] [Oculus/]: GPU: Intel(R) Iris(R) Xe Graphics (Supports OpenGL 4.6.0 - Build 32.0.101.7088)",
+        "[16nov.2026 13:46:53.542] [Worker-Main-2/ERROR] [net.minecraft.client.multiplayer.AccountProfileKeyPairManager/]: Failed to retrieve profile key pair",
+        "[16nov.2026 13:47:23.038] [Render thread/INFO] [Oculus/]: Creating pipeline for dimension NamespacedId{namespace='minecraft', name='overworld'}"
+      ],
+      "scenes": {
+        "scene1_outdoor": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/05_profile_HIGH__scene1_outdoor.png",
+          "sha256": "f9f5ecfcf3160c0c0f8624524fd720ce3fd334a9938ecc2a8bc3accf3f188087",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                124.84,
+                154.38,
+                131.06
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                4.75
+              ],
+              "clip_high_pct": [
+                0.92,
+                0.91,
+                31.09
+              ]
+            },
+            "sky": {
+              "rect": [
+                520,
+                40,
+                240,
+                100
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                137.0,
+                187.0,
+                255.0
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                100.0
+              ]
+            },
+            "snow_white": {
+              "rect": [
+                215,
+                220,
+                65,
+                160
+              ],
+              "pixels": 10400,
+              "mean_rgb": [
+                243.05,
+                247.49,
+                241.96
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                37.04,
+                36.38,
+                0.5
+              ]
+            },
+            "white_concrete": {
+              "rect": [
+                340,
+                220,
+                110,
+                160
+              ],
+              "pixels": 17600,
+              "mean_rgb": [
+                217.51,
+                222.12,
+                221.5
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "stone": {
+              "rect": [
+                530,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                143.77,
+                144.1,
+                145.88
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "wood": {
+              "rect": [
+                710,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                181.67,
+                149.42,
+                83.2
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "leaves": {
+              "rect": [
+                900,
+                220,
+                120,
+                160
+              ],
+              "pixels": 19200,
+              "mean_rgb": [
+                71.25,
+                104.74,
+                15.95
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                90.15
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                5.45
+              ]
+            },
+            "grass": {
+              "rect": [
+                240,
+                560,
+                160,
+                100
+              ],
+              "pixels": 16000,
+              "mean_rgb": [
+                95.95,
+                128.38,
+                46.85
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene2_dark_interior": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/05_profile_HIGH__scene2_dark_interior.png",
+          "sha256": "071f274de4f3e3673540dfffa4262f9c95098beef4256b7acf81f64df69f3f47",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                35.21,
+                25.79,
+                12.34
+              ],
+              "clip_low_pct": [
+                0.2,
+                0.02,
+                12.82
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "lit_wall_left": {
+              "rect": [
+                100,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                49.65,
+                40.98,
+                28.66
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "midtone_center": {
+              "rect": [
+                560,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                34.27,
+                27.01,
+                18.82
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "shadow_right": {
+              "rect": [
+                1040,
+                220,
+                120,
+                120
+              ],
+              "pixels": 14400,
+              "mean_rgb": [
+                16.91,
+                13.98,
+                11.92
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "floor_wood": {
+              "rect": [
+                540,
+                500,
+                200,
+                120
+              ],
+              "pixels": 24000,
+              "mean_rgb": [
+                47.73,
+                30.24,
+                5.3
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                33.83
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "scene3_emissive_colors": {
+          "screenshot": "render-lab/g2/evidencias_v2/screenshots/05_profile_HIGH__scene3_emissive_colors.png",
+          "sha256": "81bb3ace17c5996ff820545dd5c03acea924049196a266171cd15c93fddc1a20",
+          "rois": {
+            "full_frame": {
+              "rect": [
+                0,
+                0,
+                1280,
+                720
+              ],
+              "pixels": 921600,
+              "mean_rgb": [
+                115.44,
+                141.03,
+                113.21
+              ],
+              "clip_low_pct": [
+                2.17,
+                0.0,
+                4.22
+              ],
+              "clip_high_pct": [
+                0.81,
+                0.1,
+                27.51
+              ]
+            },
+            "sea_lantern": {
+              "rect": [
+                420,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                198.76,
+                221.04,
+                210.43
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "glowstone": {
+              "rect": [
+                510,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                189.65,
+                145.62,
+                84.97
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                28.89,
+                3.83,
+                0.0
+              ]
+            },
+            "emerald": {
+              "rect": [
+                605,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                25.58,
+                214.75,
+                84.41
+              ],
+              "clip_low_pct": [
+                74.47,
+                0.0,
+                7.5
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "yellow_concrete": {
+              "rect": [
+                700,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                242.75,
+                189.29,
+                0.0
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                100.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "blue_concrete": {
+              "rect": [
+                795,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                50.12,
+                53.58,
+                170.93
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_concrete": {
+              "rect": [
+                890,
+                240,
+                60,
+                160
+              ],
+              "pixels": 9600,
+              "mean_rgb": [
+                164.96,
+                27.64,
+                28.09
+              ],
+              "clip_low_pct": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "clip_high_pct": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

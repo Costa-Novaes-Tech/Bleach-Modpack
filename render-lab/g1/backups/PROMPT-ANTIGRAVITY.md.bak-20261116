@@ -1,0 +1,3 @@
+# Primeira tarefa para o Antigravity — Frente G
+
+Ative a skill `/bleach-graphics-engineer` no checkout do Bleach-Modpack. Primeiro confirme qual branch e diretório estão abertos; o GEMINI.md existente trata de uma frente antiga de design, que não deve ser sobrescrita. Faça somente G0–G3: auditoria dos renderizadores/dependências e das opções gráficas, estudo verificável da playlist fornecida, matriz de compatibilidade dos mods e plano de benchmarks, além da proposta de Bleach Graphics Manager. **Não instale ferramentas nem altere código de produção neste ciclo.** Relate as informações e evidências coletadas, lacunas e a recomendação do primeiro protótipo gráfico a ser aprovado.

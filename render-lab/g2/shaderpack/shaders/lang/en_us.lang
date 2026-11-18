@@ -1,0 +1,8 @@
+profile.MINIMUM=Minimum (Pass-Through)
+profile.LIGHT=Light Cinematic
+profile.BALANCED=Balanced
+profile.HIGH=High
+option.COLOR_EFFECT=Color Grading Effect
+option.BLEACH_EXPOSURE=Exposure
+option.BLEACH_SATURATION=Saturation
+option.BLEACH_TINT_STRENGTH=Warm Anime Tint

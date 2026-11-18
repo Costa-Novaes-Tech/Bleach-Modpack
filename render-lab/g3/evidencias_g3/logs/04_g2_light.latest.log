@@ -1,0 +1,436 @@
+[16nov.2026 19:24:49.204] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, GraphicsLabG3, --version, 1.20.1-forge-47.4.10, --gameDir, C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\build\g3-profile, --assetsDir, C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-teste-mods\build\visual-lab\minecraft\assets, --assetIndex, 5, --uuid, 00000000-0000-0000-0000-000000000003, --accessToken, ????????, --clientId, ${clientid}, --xuid, ${auth_xuid}, --userType, msa, --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, g3_bench_world, --launchTarget, forgeclient, --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[16nov.2026 19:24:49.204] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.20.1 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[16nov.2026 19:24:49.449] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[16nov.2026 19:24:49.568] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[16nov.2026 19:24:50.161] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[16nov.2026 19:24:50.264] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-teste-mods/build/visual-lab/minecraft/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23100!/ Service=ModLauncher Env=CLIENT
+[16nov.2026 19:24:50.286] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: Intel(R) Iris(R) Xe Graphics GL version 4.6.0 - Build 32.0.101.7088, Intel
+[16nov.2026 19:24:50.694] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-teste-mods\build\visual-lab\minecraft\libraries\net\minecraftforge\fmlcore\1.20.1-47.4.10\fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[16nov.2026 19:24:50.703] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-teste-mods\build\visual-lab\minecraft\libraries\net\minecraftforge\javafmllanguage\1.20.1-47.4.10\javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[16nov.2026 19:24:50.711] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-teste-mods\build\visual-lab\minecraft\libraries\net\minecraftforge\lowcodelanguage\1.20.1-47.4.10\lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[16nov.2026 19:24:50.724] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-teste-mods\build\visual-lab\minecraft\libraries\net\minecraftforge\mclanguage\1.20.1-47.4.10\mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[16nov.2026 19:24:50.945] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: Found 3 dependencies adding them to mods collection
+[16nov.2026 19:24:52.520] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[16nov.2026 19:24:52.554] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.4.10, --gameDir, C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\build\g3-profile, --assetsDir, C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack-teste-mods\build\visual-lab\minecraft\assets, --uuid, 00000000-0000-0000-0000-000000000003, --username, GraphicsLabG3, --assetIndex, 5, --accessToken, ????????, --clientId, ${clientid}, --xuid, ${auth_xuid}, --userType, msa, --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, g3_bench_world]
+[16nov.2026 19:24:52.869] [main/INFO] [Embeddium/]: Loaded configuration file for Embeddium: 50 options available, 3 override(s) found
+[16nov.2026 19:24:52.878] [main/INFO] [Embeddium-GraphicsAdapterProbe/]: Searching for graphics cards...
+[16nov.2026 19:24:53.211] [main/INFO] [Embeddium-GraphicsAdapterProbe/]: Found graphics card: GraphicsAdapterInfo[vendor=INTEL, name=Intel(R) Iris(R) Xe Graphics, version=DriverVersion=32.0.101.7088]
+[16nov.2026 19:24:53.611] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/entity/RenderFlame (java.lang.ClassNotFoundException: mekanism.client.render.entity.RenderFlame)
+[16nov.2026 19:24:53.611] [main/WARN] [mixin/]: Error loading class: mekanism/client/render/armor/MekaSuitArmor (java.lang.ClassNotFoundException: mekanism.client.render.armor.MekaSuitArmor)
+[16nov.2026 19:24:53.798] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.world.sky.WorldRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.799] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.world.sky.ClientWorldMixin' as rule 'mixin.features.render.world.sky' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.799] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.world.sky.BackgroundRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.802] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.gui.font.GlyphRendererMixin' as rule 'mixin.features.render.gui.font' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.802] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.gui.font.FontSetMixin' as rule 'mixin.features.render.gui.font' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.804] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.shadows.EntityRenderDispatcherMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.804] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.remove_streams.ModelPartMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.804] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.remove_streams.HierarchicalModelMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.804] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.fast_render.ModelPartMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.806] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.fast_render.CuboidMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:53.806] [main/WARN] [Embeddium/]: Force-disabling mixin 'features.render.entity.cull.EntityRendererMixin' as rule 'mixin.features.render.entity' (added by mods [oculus]) disables it and children
+[16nov.2026 19:24:54.058] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.3.5).
+[16nov.2026 19:24:59.376] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 250 milliseconds
+[16nov.2026 19:25:02.193] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-teste-mods/build/visual-lab/minecraft/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23160!/assets/.mcassetsroot' uses unexpected schema
+[16nov.2026 19:25:02.193] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-teste-mods/build/visual-lab/minecraft/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23160!/data/.mcassetsroot' uses unexpected schema
+[16nov.2026 19:25:02.225] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[16nov.2026 19:25:02.237] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: GraphicsLabG3
+[16nov.2026 19:25:02.453] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[16nov.2026 19:25:02.516] [Render thread/ERROR] [Embeddium-MixinTaintDetector/]: Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.
+[16nov.2026 19:25:02.517] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gui.SodiumGameOptions, which may cause instability.
+[16nov.2026 19:25:02.564] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Vendor: Intel
+[16nov.2026 19:25:02.564] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Renderer: Intel(R) Iris(R) Xe Graphics
+[16nov.2026 19:25:02.564] [Render thread/INFO] [Embeddium-PostlaunchChecks/]: OpenGL Version: 4.6.0 - Build 32.0.101.7088
+[16nov.2026 19:25:02.796] [Render thread/INFO] [Oculus/]: Debug functionality is disabled.
+[16nov.2026 19:25:02.801] [Render thread/INFO] [Oculus/]: OpenGL 4.5 detected, enabling DSA.
+[16nov.2026 19:25:03.016] [Render thread/INFO] [Oculus/]: Profile: LIGHT (+0 options changed by user)
+[16nov.2026 19:25:03.096] [Render thread/INFO] [Oculus/]: Using shaderpack: BleachGraphicsLab-G2
+[16nov.2026 19:25:03.252] [modloading-worker-0/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gui.SodiumOptionsGUI, which may cause instability.
+[16nov.2026 19:25:03.268] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[16nov.2026 19:25:03.268] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[16nov.2026 19:25:04.569] [Render thread/INFO] [Oculus/]: Hardware information:
+[16nov.2026 19:25:04.569] [Render thread/INFO] [Oculus/]: CPU: 12x 13th Gen Intel(R) Core(TM) i5-1334U
+[16nov.2026 19:25:04.569] [Render thread/INFO] [Oculus/]: GPU: Intel(R) Iris(R) Xe Graphics (Supports OpenGL 4.6.0 - Build 32.0.101.7088)
+[16nov.2026 19:25:04.570] [Render thread/INFO] [Oculus/]: OS: Windows 11 (10.0)
+[16nov.2026 19:25:04.832] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.vertex.VertexFormatDescriptionImpl, which may cause instability.
+[16nov.2026 19:25:04.864] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.vertex.buffer.SodiumBufferBuilder, which may cause instability.
+[16nov.2026 19:25:04.905] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.SodiumWorldRenderer, which may cause instability.
+[16nov.2026 19:25:05.326] [Worker-Main-2/ERROR] [net.minecraft.client.multiplayer.AccountProfileKeyPairManager/]: Failed to retrieve profile key pair
+java.io.IOException: Could not retrieve profile key pair
+	at net.minecraft.client.multiplayer.AccountProfileKeyPairManager.m_253252_(AccountProfileKeyPairManager.java:129) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at net.minecraft.client.multiplayer.AccountProfileKeyPairManager.m_252828_(AccountProfileKeyPairManager.java:74) ~[client-1.20.1-20230612.114412-srg.jar%23160!/:?]
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1760) ~[?:?]
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?]
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?]
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?]
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?]
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?]
+[16nov.2026 19:25:05.361] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[16nov.2026 19:25:05.523] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[16nov.2026 19:25:05.571] [Worker-Main-11/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[16nov.2026 19:25:06.319] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.28
+[16nov.2026 19:25:09.019] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[16nov.2026 19:25:09.020] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[16nov.2026 19:25:09.863] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Altofalantes (Realtek(R) Audio)
+[16nov.2026 19:25:09.864] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[16nov.2026 19:25:09.968] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[16nov.2026 19:25:10.070] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[16nov.2026 19:25:10.072] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[16nov.2026 19:25:10.076] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[16nov.2026 19:25:10.079] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[16nov.2026 19:25:10.115] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[16nov.2026 19:25:10.121] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[16nov.2026 19:25:10.122] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[16nov.2026 19:25:10.124] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[16nov.2026 19:25:10.593] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[16nov.2026 19:25:10.684] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[16nov.2026 19:25:10.693] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[16nov.2026 19:25:10.694] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[16nov.2026 19:25:12.700] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[16nov.2026 19:25:12.862] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1271 advancements
+[16nov.2026 19:25:13.236] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList, which may cause instability.
+[16nov.2026 19:25:13.401] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[16nov.2026 19:25:13.402] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[16nov.2026 19:25:13.810] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[16nov.2026 19:25:15.983] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[16nov.2026 19:25:15.983] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[16nov.2026 19:25:15.983] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[16nov.2026 19:25:15.984] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[16nov.2026 19:25:15.984] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[16nov.2026 19:25:16.324] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 4%
+[16nov.2026 19:25:16.827] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 68%
+[16nov.2026 19:25:17.056] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[16nov.2026 19:25:17.065] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 3246 ms
+[16nov.2026 19:25:17.164] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 8, from 10
+[16nov.2026 19:25:17.166] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[16nov.2026 19:25:17.305] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[16nov.2026 19:25:17.817] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[16nov.2026 19:25:17.952] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: GraphicsLabG3[local:E:04a2bfb1] logged in with entity id 1 at (400.5, -60.0, 2.5)
+[16nov.2026 19:25:18.065] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: GraphicsLabG3 joined the game
+[16nov.2026 19:25:18.086] [Render thread/INFO] [Oculus/]: Reloading pipeline on dimension change: null => NamespacedId{namespace='minecraft', name='overworld'}
+[16nov.2026 19:25:18.089] [Render thread/INFO] [Oculus/]: Creating pipeline for dimension NamespacedId{namespace='minecraft', name='overworld'}
+[16nov.2026 19:25:18.200] [Render thread/INFO] [Oculus/]: Starting custom uniform resolving
+[16nov.2026 19:25:19.584] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.RenderSectionManager, which may cause instability.
+[16nov.2026 19:25:19.599] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask, which may cause instability.
+[16nov.2026 19:25:19.632] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.format.ChunkMeshFormats, which may cause instability.
+[16nov.2026 19:25:19.636] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.format.ChunkMeshAttribute, which may cause instability.
+[16nov.2026 19:25:19.641] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.attribute.GlVertexFormat$Builder, which may cause instability.
+[16nov.2026 19:25:19.646] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.attribute.GlVertexAttributeFormat, which may cause instability.
+[16nov.2026 19:25:19.650] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.DefaultChunkRenderer, which may cause instability.
+[16nov.2026 19:25:19.656] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.ShaderChunkRenderer, which may cause instability.
+[16nov.2026 19:25:19.675] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers, which may cause instability.
+[16nov.2026 19:25:19.681] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.builder.ChunkMeshBufferBuilder, which may cause instability.
+[16nov.2026 19:25:19.688] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.buffers.BakedChunkModelBuilder, which may cause instability.
+[16nov.2026 19:25:19.708] [Render thread/WARN] [mixin/]: Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[16nov.2026 19:25:19.713] [Render thread/WARN] [mixin/]: Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[16nov.2026 19:25:19.736] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.model.light.smooth.SmoothLightPipeline, which may cause instability.
+[16nov.2026 19:25:19.740] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.model.light.flat.FlatLightPipeline, which may cause instability.
+[16nov.2026 19:25:19.799] [Render thread/INFO] [ChunkBuilder/]: Started 6 worker threads
+[16nov.2026 19:25:20.081] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 2 advancements
+[16nov.2026 19:25:20.250] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.shader.ShaderType, which may cause instability.
+[16nov.2026 19:25:20.257] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.shader.GlProgram, which may cause instability.
+[16nov.2026 19:25:20.317] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.vertex.serializers.VertexSerializerRegistryImpl, which may cause instability.
+[16nov.2026 19:25:20.336] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.CloudRenderer, which may cause instability.
+[16nov.2026 19:25:20.366] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader clouds could not find uniform named ModelViewMat in the specified shader program.
+[16nov.2026 19:25:20.366] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader clouds could not find uniform named ProjMat in the specified shader program.
+[16nov.2026 19:25:20.366] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader clouds could not find uniform named ColorModulator in the specified shader program.
+[16nov.2026 19:25:20.366] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader clouds could not find uniform named FogStart in the specified shader program.
+[16nov.2026 19:25:20.366] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader clouds could not find uniform named FogEnd in the specified shader program.
+[16nov.2026 19:25:20.366] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader clouds could not find uniform named FogColor in the specified shader program.
+[16nov.2026 19:25:20.773] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.region.RenderRegion$DeviceResources, which may cause instability.
+[16nov.2026 19:25:27.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 0.500000, -57.000000, 0.500000]
+[16nov.2026 19:25:30.442] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 888 block(s)]
+[16nov.2026 19:25:31.636] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[16nov.2026 19:25:32.909] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 294 block(s)]
+[16nov.2026 19:25:34.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 100 block(s)]
+[16nov.2026 19:25:35.369] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 6 block(s)]
+[16nov.2026 19:25:36.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 448 block(s)]
+[16nov.2026 19:25:37.868] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 180 block(s)]
+[16nov.2026 19:25:39.086] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 12 block(s)]
+[16nov.2026 19:25:40.397] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 448 block(s)]
+[16nov.2026 19:25:41.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 180 block(s)]
+[16nov.2026 19:25:42.875] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 5 block(s)]
+[16nov.2026 19:25:44.321] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 75 block(s)]
+[16nov.2026 19:25:45.574] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 5 block(s)]
+[16nov.2026 19:25:47.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 75 block(s)]
+[16nov.2026 19:25:48.093] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 200.500000, -58.000000, 2.500000]
+[16nov.2026 19:25:51.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 406 block(s)]
+[16nov.2026 19:25:52.389] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 6 block(s)]
+[16nov.2026 19:25:53.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 75 block(s)]
+[16nov.2026 19:25:55.100] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 7 block(s)]
+[16nov.2026 19:25:56.545] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 75 block(s)]
+[16nov.2026 19:25:57.816] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 6 block(s)]
+[16nov.2026 19:25:59.254] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 75 block(s)]
+[16nov.2026 19:26:00.524] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 7 block(s)]
+[16nov.2026 19:26:01.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 75 block(s)]
+[16nov.2026 19:26:03.239] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 7 block(s)]
+[16nov.2026 19:26:04.678] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 75 block(s)]
+[16nov.2026 19:26:05.888] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Changed the block at 192, -59, 12]
+[16nov.2026 19:26:07.099] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Changed the block at 208, -59, 14]
+[16nov.2026 19:26:08.311] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Changed the block at 200, -59, 20]
+[16nov.2026 19:26:09.714] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 400.500000, -55.000000, 2.500000]
+[16nov.2026 19:26:12.529] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 1576 block(s)]
+[16nov.2026 19:26:13.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 1566 block(s)]
+[16nov.2026 19:26:15.081] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 55 block(s)]
+[16nov.2026 19:26:16.380] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[16nov.2026 19:26:17.676] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No blocks were filled
+[16nov.2026 19:26:19.068] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 600.500000, -57.000000, 2.500000]
+[16nov.2026 19:26:19.236] [Render thread/WARN] [Embeddium-MixinTaintDetector/]: Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.model.BakedModelEncoder, which may cause instability.
+[16nov.2026 19:26:21.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 1786 block(s)]
+[16nov.2026 19:26:23.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 1710 block(s)]
+[16nov.2026 19:26:24.358] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Successfully filled 76 block(s)]
+[16nov.2026 19:26:25.543] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Killed 26 entities]
+[16nov.2026 19:26:27.128] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:28.732] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:30.336] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:31.947] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:33.547] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:35.158] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:36.761] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:38.391] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:39.997] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:41.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:43.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:44.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Zombie]
+[16nov.2026 19:26:46.442] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Skeleton]
+[16nov.2026 19:26:48.072] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Skeleton]
+[16nov.2026 19:26:49.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Skeleton]
+[16nov.2026 19:26:51.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Summoned new Skeleton]
+[16nov.2026 19:26:52.391] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 0.500000, -57.000000, 0.500000]
+[16nov.2026 19:26:53.396] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the time to 6000]
+[16nov.2026 19:26:54.405] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the weather to clear]
+[16nov.2026 19:26:59.492] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 200.500000, -58.000000, 2.500000]
+[16nov.2026 19:27:00.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the time to 18000]
+[16nov.2026 19:27:01.509] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the weather to clear]
+[16nov.2026 19:27:07.163] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 600.500000, -57.000000, 2.500000]
+[16nov.2026 19:27:07.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the time to 6000]
+[16nov.2026 19:27:08.623] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the weather to clear]
+[16nov.2026 19:27:13.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 400.500000, -55.000000, 2.500000]
+[16nov.2026 19:27:14.729] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the time to 6000]
+[16nov.2026 19:27:15.725] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the weather to rain]
+[16nov.2026 19:27:21.511] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 0.500000, -57.000000, 0.500000]
+[16nov.2026 19:27:22.517] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the time to 6000]
+[16nov.2026 19:27:23.521] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the weather to clear]
+[16nov.2026 19:27:27.512] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Saved screenshot as 2026-11-16_19.27.27.png
+[16nov.2026 19:27:27.969] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:27:37.971] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 4308 ticks (430.78 ticks per second)
+[16nov.2026 19:27:38.012] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3130077710867916301\server\metrics\ticking.csv
+[16nov.2026 19:27:38.060] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15197355141033735820\client\metrics\gpu.csv
+[16nov.2026 19:27:38.113] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15197355141033735820\client\metrics\event-loops.csv
+[16nov.2026 19:27:38.142] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15197355141033735820\client\metrics\ticking.csv
+[16nov.2026 19:27:38.196] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15197355141033735820\client\metrics\jvm.csv
+[16nov.2026 19:27:38.228] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15197355141033735820\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:27:38.262] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15197355141033735820\client\metrics\chunk_rendering.csv
+[16nov.2026 19:27:38.330] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15197355141033735820\client\metrics\mailboxes.csv
+[16nov.2026 19:27:38.432] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID dd349319-46e5-475d-9c2d-f76e33a3d9b9
+[16nov.2026 19:27:38.442] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15197355141033735820\client\metrics\cpu.csv
+[16nov.2026 19:27:38.744] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 3326836f-6386-4b27-9857-313fe92516ed
+[16nov.2026 19:27:38.896] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 4bb3d3e6-fd7f-4834-a37f-179a44a3a0c8
+[16nov.2026 19:27:39.599] [IO-Worker-13/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_27_39-g3_bench_world-1_20_1.zip
+[16nov.2026 19:27:39.704] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_27_39-g3_bench_world-1_20_1.zip
+[16nov.2026 19:27:40.582] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:27:50.583] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 5490 ticks (548.94 ticks per second)
+[16nov.2026 19:27:50.600] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8641125577199182153\client\metrics\gpu.csv
+[16nov.2026 19:27:50.623] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8641125577199182153\client\metrics\event-loops.csv
+[16nov.2026 19:27:50.640] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8641125577199182153\client\metrics\ticking.csv
+[16nov.2026 19:27:50.657] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling15357063189041561226\server\metrics\ticking.csv
+[16nov.2026 19:27:50.658] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8641125577199182153\client\metrics\jvm.csv
+[16nov.2026 19:27:50.683] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8641125577199182153\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:27:50.703] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8641125577199182153\client\metrics\chunk_rendering.csv
+[16nov.2026 19:27:50.733] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8641125577199182153\client\metrics\mailboxes.csv
+[16nov.2026 19:27:50.822] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8641125577199182153\client\metrics\cpu.csv
+[16nov.2026 19:27:50.902] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID ed64d9d8-7251-4f2d-b964-1cbc00d996e1
+[16nov.2026 19:27:51.097] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID bda55049-43ec-412c-85b4-07f1caa16888
+[16nov.2026 19:27:51.255] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 4cbbb010-ac92-4fe7-bb4e-777cf82dcf89
+[16nov.2026 19:27:52.010] [IO-Worker-13/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_27_51-g3_bench_world-1_20_1.zip
+[16nov.2026 19:27:52.084] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_27_51-g3_bench_world-1_20_1.zip
+[16nov.2026 19:27:52.769] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:28:02.770] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 5526 ticks (552.55 ticks per second)
+[16nov.2026 19:28:02.790] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1616129247788173169\client\metrics\gpu.csv
+[16nov.2026 19:28:02.804] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling17280876095168475844\server\metrics\ticking.csv
+[16nov.2026 19:28:02.814] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1616129247788173169\client\metrics\event-loops.csv
+[16nov.2026 19:28:02.836] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1616129247788173169\client\metrics\ticking.csv
+[16nov.2026 19:28:02.862] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1616129247788173169\client\metrics\jvm.csv
+[16nov.2026 19:28:02.889] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1616129247788173169\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:28:02.910] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1616129247788173169\client\metrics\chunk_rendering.csv
+[16nov.2026 19:28:02.949] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1616129247788173169\client\metrics\mailboxes.csv
+[16nov.2026 19:28:02.973] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID d590804b-6c6d-4b54-b5e0-a0b7d0188882
+[16nov.2026 19:28:03.036] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1616129247788173169\client\metrics\cpu.csv
+[16nov.2026 19:28:03.150] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 18eb388c-02b8-41f3-8802-c6aae313a8f2
+[16nov.2026 19:28:03.315] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 67d0bfbb-09ea-45b3-b332-af6ae9fa6b5d
+[16nov.2026 19:28:04.440] [IO-Worker-14/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_28_04-g3_bench_world-1_20_1.zip
+[16nov.2026 19:28:04.572] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_28_04-g3_bench_world-1_20_1.zip
+[16nov.2026 19:28:05.876] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 200.500000, -58.000000, 2.500000]
+[16nov.2026 19:28:06.887] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the time to 18000]
+[16nov.2026 19:28:07.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the weather to clear]
+[16nov.2026 19:28:11.918] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Saved screenshot as 2026-11-16_19.28.11.png
+[16nov.2026 19:28:12.178] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:28:22.177] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 5608 ticks (560.79 ticks per second)
+[16nov.2026 19:28:22.193] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling855329755197130486\client\metrics\gpu.csv
+[16nov.2026 19:28:22.204] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling1538217196768148978\server\metrics\ticking.csv
+[16nov.2026 19:28:22.213] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling855329755197130486\client\metrics\event-loops.csv
+[16nov.2026 19:28:22.225] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling855329755197130486\client\metrics\ticking.csv
+[16nov.2026 19:28:22.237] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling855329755197130486\client\metrics\jvm.csv
+[16nov.2026 19:28:22.252] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling855329755197130486\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:28:22.268] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling855329755197130486\client\metrics\chunk_rendering.csv
+[16nov.2026 19:28:22.302] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling855329755197130486\client\metrics\mailboxes.csv
+[16nov.2026 19:28:22.353] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling855329755197130486\client\metrics\cpu.csv
+[16nov.2026 19:28:22.361] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 86e50d05-4763-49d4-940c-fa0186dcc019
+[16nov.2026 19:28:22.541] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 1efae8b9-7167-4c9c-a66d-e1d7b66324a5
+[16nov.2026 19:28:22.678] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 1c18952d-3232-4048-8ac1-de24e6fe66a8
+[16nov.2026 19:28:23.307] [IO-Worker-14/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_28_23-g3_bench_world-1_20_1.zip
+[16nov.2026 19:28:23.409] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_28_23-g3_bench_world-1_20_1.zip
+[16nov.2026 19:28:24.053] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:28:34.053] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 5447 ticks (544.65 ticks per second)
+[16nov.2026 19:28:34.067] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11581339656739996181\client\metrics\gpu.csv
+[16nov.2026 19:28:34.084] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11581339656739996181\client\metrics\event-loops.csv
+[16nov.2026 19:28:34.096] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11581339656739996181\client\metrics\ticking.csv
+[16nov.2026 19:28:34.101] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6074166865499703400\server\metrics\ticking.csv
+[16nov.2026 19:28:34.116] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11581339656739996181\client\metrics\jvm.csv
+[16nov.2026 19:28:34.139] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11581339656739996181\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:28:34.168] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11581339656739996181\client\metrics\chunk_rendering.csv
+[16nov.2026 19:28:34.198] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11581339656739996181\client\metrics\mailboxes.csv
+[16nov.2026 19:28:34.255] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 01e77a9a-a097-40db-9d63-346f869287c1
+[16nov.2026 19:28:34.266] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11581339656739996181\client\metrics\cpu.csv
+[16nov.2026 19:28:34.445] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 8553eedc-0b53-47da-860c-01bea0aaaaac
+[16nov.2026 19:28:34.603] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 47851b14-9f7c-46a2-9d5c-a1e0b507b66f
+[16nov.2026 19:28:35.132] [IO-Worker-14/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_28_35-g3_bench_world-1_20_1.zip
+[16nov.2026 19:28:35.178] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_28_35-g3_bench_world-1_20_1.zip
+[16nov.2026 19:28:35.945] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:28:45.948] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 5179 ticks (517.79 ticks per second)
+[16nov.2026 19:28:45.954] [IO-Worker-14/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling17472343623479201105\server\metrics\ticking.csv
+[16nov.2026 19:28:45.972] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6473483559857944675\client\metrics\gpu.csv
+[16nov.2026 19:28:45.998] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6473483559857944675\client\metrics\event-loops.csv
+[16nov.2026 19:28:46.012] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6473483559857944675\client\metrics\ticking.csv
+[16nov.2026 19:28:46.029] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6473483559857944675\client\metrics\jvm.csv
+[16nov.2026 19:28:46.050] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6473483559857944675\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:28:46.070] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6473483559857944675\client\metrics\chunk_rendering.csv
+[16nov.2026 19:28:46.116] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 13f65098-f9bb-4367-be73-938d9dc983f6
+[16nov.2026 19:28:46.128] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6473483559857944675\client\metrics\mailboxes.csv
+[16nov.2026 19:28:46.191] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6473483559857944675\client\metrics\cpu.csv
+[16nov.2026 19:28:46.309] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 95478601-d514-4e7c-a7bc-604f6fdd9133
+[16nov.2026 19:28:46.435] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID b351714b-e121-49af-99ad-a674059c52d1
+[16nov.2026 19:28:46.998] [IO-Worker-13/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_28_46-g3_bench_world-1_20_1.zip
+[16nov.2026 19:28:47.050] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_28_46-g3_bench_world-1_20_1.zip
+[16nov.2026 19:28:48.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 600.500000, -57.000000, 2.500000]
+[16nov.2026 19:28:49.524] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the time to 6000]
+[16nov.2026 19:28:50.527] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the weather to clear]
+[16nov.2026 19:28:54.476] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Saved screenshot as 2026-11-16_19.28.54.png
+[16nov.2026 19:28:55.638] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Displaying particle minecraft:flame]
+[16nov.2026 19:28:56.354] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:29:06.349] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling858947804221883756\server\metrics\ticking.csv
+[16nov.2026 19:29:06.354] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 4433 ticks (443.30 ticks per second)
+[16nov.2026 19:29:06.363] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling9243851910829417845\client\metrics\gpu.csv
+[16nov.2026 19:29:06.375] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling9243851910829417845\client\metrics\event-loops.csv
+[16nov.2026 19:29:06.382] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling9243851910829417845\client\metrics\ticking.csv
+[16nov.2026 19:29:06.391] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling9243851910829417845\client\metrics\jvm.csv
+[16nov.2026 19:29:06.406] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling9243851910829417845\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:29:06.416] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling9243851910829417845\client\metrics\chunk_rendering.csv
+[16nov.2026 19:29:06.439] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling9243851910829417845\client\metrics\mailboxes.csv
+[16nov.2026 19:29:06.476] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling9243851910829417845\client\metrics\cpu.csv
+[16nov.2026 19:29:06.479] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 7bd3d065-04ce-495a-9e3f-103d9cdcfeb5
+[16nov.2026 19:29:06.631] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 65f1f42e-ece3-4fb5-afcd-9ebc05e87314
+[16nov.2026 19:29:06.764] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 6259fed8-b95e-4c5b-b068-905e402c35a2
+[16nov.2026 19:29:07.279] [IO-Worker-12/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_29_07-g3_bench_world-1_20_1.zip
+[16nov.2026 19:29:07.314] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_29_07-g3_bench_world-1_20_1.zip
+[16nov.2026 19:29:08.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Displaying particle minecraft:flame]
+[16nov.2026 19:29:09.535] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:29:19.536] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 4437 ticks (443.66 ticks per second)
+[16nov.2026 19:29:19.548] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling4705294599264826648\client\metrics\gpu.csv
+[16nov.2026 19:29:19.549] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling14971749167612759463\server\metrics\ticking.csv
+[16nov.2026 19:29:19.563] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling4705294599264826648\client\metrics\event-loops.csv
+[16nov.2026 19:29:19.569] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling4705294599264826648\client\metrics\ticking.csv
+[16nov.2026 19:29:19.585] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling4705294599264826648\client\metrics\jvm.csv
+[16nov.2026 19:29:19.595] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling4705294599264826648\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:29:19.604] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling4705294599264826648\client\metrics\chunk_rendering.csv
+[16nov.2026 19:29:19.628] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling4705294599264826648\client\metrics\mailboxes.csv
+[16nov.2026 19:29:19.658] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling4705294599264826648\client\metrics\cpu.csv
+[16nov.2026 19:29:19.684] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 329a2086-1fb7-478d-a9ee-271dc3ebd8ed
+[16nov.2026 19:29:19.833] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 10c0943a-8b3e-4dff-91ce-2deda075675c
+[16nov.2026 19:29:20.005] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID c98a181f-9c60-47bf-b523-5d4e90a7d2c3
+[16nov.2026 19:29:20.383] [IO-Worker-12/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_29_20-g3_bench_world-1_20_1.zip
+[16nov.2026 19:29:20.412] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_29_20-g3_bench_world-1_20_1.zip
+[16nov.2026 19:29:22.032] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Displaying particle minecraft:flame]
+[16nov.2026 19:29:22.729] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:29:32.728] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 4471 ticks (447.09 ticks per second)
+[16nov.2026 19:29:32.738] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11319716885049581206\client\metrics\gpu.csv
+[16nov.2026 19:29:32.752] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11319716885049581206\client\metrics\event-loops.csv
+[16nov.2026 19:29:32.759] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11319716885049581206\client\metrics\ticking.csv
+[16nov.2026 19:29:32.768] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11319716885049581206\client\metrics\jvm.csv
+[16nov.2026 19:29:32.781] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11319716885049581206\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:29:32.791] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11319716885049581206\client\metrics\chunk_rendering.csv
+[16nov.2026 19:29:32.798] [IO-Worker-13/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling12473734071478786129\server\metrics\ticking.csv
+[16nov.2026 19:29:32.818] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11319716885049581206\client\metrics\mailboxes.csv
+[16nov.2026 19:29:32.857] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling11319716885049581206\client\metrics\cpu.csv
+[16nov.2026 19:29:32.946] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID b153e632-82e1-477a-a0a4-ebcd843ad246
+[16nov.2026 19:29:33.119] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID a72dc856-5af9-4333-ad97-43d5e8444413
+[16nov.2026 19:29:33.264] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID c9e33916-03db-4c74-99e8-6ee5b6a45594
+[16nov.2026 19:29:33.763] [IO-Worker-12/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_29_33-g3_bench_world-1_20_1.zip
+[16nov.2026 19:29:33.800] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_29_33-g3_bench_world-1_20_1.zip
+[16nov.2026 19:29:35.265] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Teleported GraphicsLabG3 to 400.500000, -55.000000, 2.500000]
+[16nov.2026 19:29:36.252] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the time to 6000]
+[16nov.2026 19:29:37.256] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [GraphicsLabG3: Set the weather to rain]
+[16nov.2026 19:29:41.236] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Saved screenshot as 2026-11-16_19.29.41.png
+[16nov.2026 19:29:41.482] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:29:51.482] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 3913 ticks (391.28 ticks per second)
+[16nov.2026 19:29:51.494] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3065115977769478875\client\metrics\gpu.csv
+[16nov.2026 19:29:51.505] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3065115977769478875\client\metrics\event-loops.csv
+[16nov.2026 19:29:51.511] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3065115977769478875\client\metrics\ticking.csv
+[16nov.2026 19:29:51.518] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3065115977769478875\client\metrics\jvm.csv
+[16nov.2026 19:29:51.526] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3065115977769478875\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:29:51.536] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3065115977769478875\client\metrics\chunk_rendering.csv
+[16nov.2026 19:29:51.546] [IO-Worker-16/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling6397595016978694083\server\metrics\ticking.csv
+[16nov.2026 19:29:51.557] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3065115977769478875\client\metrics\mailboxes.csv
+[16nov.2026 19:29:51.587] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling3065115977769478875\client\metrics\cpu.csv
+[16nov.2026 19:29:51.742] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 2b2f778b-ca52-4143-aee4-eb38bfd3e279
+[16nov.2026 19:29:51.890] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID e57b0b86-24dd-44d0-abed-d18049587fad
+[16nov.2026 19:29:52.014] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 76f49e38-7e43-411e-a8f4-482bc426de21
+[16nov.2026 19:29:52.510] [IO-Worker-12/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_29_52-g3_bench_world-1_20_1.zip
+[16nov.2026 19:29:52.556] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_29_52-g3_bench_world-1_20_1.zip
+[16nov.2026 19:29:53.356] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:30:03.358] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 3201 ticks (320.03 ticks per second)
+[16nov.2026 19:30:03.368] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling962672403160277471\client\metrics\gpu.csv
+[16nov.2026 19:30:03.382] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling962672403160277471\client\metrics\event-loops.csv
+[16nov.2026 19:30:03.390] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling962672403160277471\client\metrics\ticking.csv
+[16nov.2026 19:30:03.396] [IO-Worker-16/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling10413326109318502287\server\metrics\ticking.csv
+[16nov.2026 19:30:03.402] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling962672403160277471\client\metrics\jvm.csv
+[16nov.2026 19:30:03.418] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling962672403160277471\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:30:03.432] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling962672403160277471\client\metrics\chunk_rendering.csv
+[16nov.2026 19:30:03.452] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling962672403160277471\client\metrics\mailboxes.csv
+[16nov.2026 19:30:03.490] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling962672403160277471\client\metrics\cpu.csv
+[16nov.2026 19:30:03.569] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 6b1eb352-a571-4164-b782-5f6b1f367261
+[16nov.2026 19:30:03.747] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 7effc9ee-ecda-487f-9fb8-27944440874b
+[16nov.2026 19:30:03.876] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 55329806-f38a-4a6a-a349-36dbeee1ee11
+[16nov.2026 19:30:04.362] [IO-Worker-12/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_30_04-g3_bench_world-1_20_1.zip
+[16nov.2026 19:30:04.411] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_30_04-g3_bench_world-1_20_1.zip
+[16nov.2026 19:30:05.239] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling started for 10 seconds. Use F3 + L to stop early
+[16nov.2026 19:30:15.239] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Stopped tick profiling after 10.00 seconds and 4134 ticks (413.38 ticks per second)
+[16nov.2026 19:30:15.253] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling13885017255550572158\client\metrics\gpu.csv
+[16nov.2026 19:30:15.273] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling13885017255550572158\client\metrics\event-loops.csv
+[16nov.2026 19:30:15.284] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling13885017255550572158\client\metrics\ticking.csv
+[16nov.2026 19:30:15.293] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling13885017255550572158\client\metrics\jvm.csv
+[16nov.2026 19:30:15.296] [IO-Worker-16/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling8040324152325873875\server\metrics\ticking.csv
+[16nov.2026 19:30:15.302] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling13885017255550572158\client\metrics\chunk_rendering_dispatching.csv
+[16nov.2026 19:30:15.311] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling13885017255550572158\client\metrics\chunk_rendering.csv
+[16nov.2026 19:30:15.334] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling13885017255550572158\client\metrics\mailboxes.csv
+[16nov.2026 19:30:15.376] [IO-Worker-12/INFO] [net.minecraft.util.profiling.metrics.storage.MetricsPersister/]: Flushed metrics to C:\Users\joaop\AppData\Local\Temp\minecraft-profiling13885017255550572158\client\metrics\cpu.csv
+[16nov.2026 19:30:15.435] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 83b029ee-35d5-47df-ab73-d5701db45d33
+[16nov.2026 19:30:15.612] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID 2f132157-d9b3-4ef9-a290-cc18709c4eef
+[16nov.2026 19:30:15.722] [Server thread/FATAL] [net.minecraftforge.common.ForgeMod/]: Preparing crash report with UUID c439e6c5-89c5-4a77-991c-64d008e66897
+[16nov.2026 19:30:16.129] [IO-Worker-12/INFO] [net.minecraft.util.FileZipper/]: Compressed to debug\profiling\2026-11-16_19_30_16-g3_bench_world-1_20_1.zip
+[16nov.2026 19:30:16.159] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Debug]: Profiling ended. Saved results to debug\profiling\2026-11-16_19_30_16-g3_bench_world-1_20_1.zip
+[16nov.2026 19:30:16.744] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[16nov.2026 19:30:16.792] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: GraphicsLabG3 lost connection: Disconnected
+[16nov.2026 19:30:16.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: GraphicsLabG3 left the game
+[16nov.2026 19:30:16.816] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[16nov.2026 19:30:16.855] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[16nov.2026 19:30:16.856] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[16nov.2026 19:30:16.856] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[16nov.2026 19:30:17.493] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[g3_bench_world]'/minecraft:overworld
+[16nov.2026 19:30:18.470] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[g3_bench_world]'/minecraft:the_end
+[16nov.2026 19:30:18.473] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[g3_bench_world]'/minecraft:the_nether
+[16nov.2026 19:30:18.509] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (g3_bench_world): All chunks are saved
+[16nov.2026 19:30:18.510] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16nov.2026 19:30:18.510] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16nov.2026 19:30:18.510] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16nov.2026 19:30:18.971] [Render thread/INFO] [ChunkBuilder/]: Stopping worker threads

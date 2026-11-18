@@ -1,0 +1,186 @@
+{
+  "run_id": "pilot3x60_20261117_201605",
+  "overall_status": "SUCCESS",
+  "profile": "04_g2_light",
+  "scenario": "A_vila_dia",
+  "target_pid": 25540,
+  "orchestrator_is_elevated": false,
+  "mc_launched_without_elevation": true,
+  "mc_closed_cleanly": true,
+  "mc_exit_code": null,
+  "repetitions": [
+    {
+      "repetition": 1,
+      "session_name": "pilot3x60_20261117_201605_rep1_25540",
+      "started_at": "2026-11-17T20:17:46.7827282-03:00",
+      "finished_at": "2026-11-17T20:18:47.5268808-03:00",
+      "effective_args": "--process_id 25540 --session_name pilot3x60_20261117_201605_rep1_25540 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep1.csv",
+      "exit_code": 0,
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep1.csv",
+      "csv_exists": true,
+      "csv_bytes": 3101894,
+      "stdout_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep1.stdout.txt",
+      "stderr_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep1.stderr.txt",
+      "csv_created": true,
+      "csv_sha256": "3e8f06dc52ef1b20abca2d62a8fa7f8e0e248661bbe9423c091a764c6ef39b4e",
+      "total_rows": 13952,
+      "all_pid_match": true,
+      "pid_mismatches": 0,
+      "time_start_ms": 25.1235,
+      "time_end_ms": 59971.0996,
+      "duration_s": 59.946,
+      "structurally_valid": true,
+      "coverage_adequate": true,
+      "percentiles_computed": true,
+      "present_modes": {
+        "Composed: Copy with GPU GDI": 13952
+      },
+      "present_runtimes": {
+        "Other": 13952
+      },
+      "MsBetweenPresents": {
+        "valid_count": 13952,
+        "valid_pct": 100.0,
+        "mean_ms": 4.2969,
+        "p50_ms": 4.0361,
+        "p95_ms": 7.4556,
+        "p99_ms": 10.3868,
+        "max_ms": 58.3125,
+        "fps_equiv_from_mean_presents": 232.73
+      },
+      "MsGPUTime": {
+        "valid_count": 13952,
+        "valid_pct": 100.0,
+        "mean_ms": 4.1243,
+        "p50_ms": 3.7615,
+        "p95_ms": 7.1975,
+        "p99_ms": 9.8651,
+        "max_ms": 59.0214
+      },
+      "MsBetweenDisplayChange_valid_count": 6931,
+      "MsBetweenDisplayChange_valid_pct": 49.68,
+      "status": "SUCCESS",
+      "reason": null
+    },
+    {
+      "repetition": 2,
+      "session_name": "pilot3x60_20261117_201605_rep2_25540",
+      "started_at": "2026-11-17T20:18:50.7696646-03:00",
+      "finished_at": "2026-11-17T20:19:51.3987420-03:00",
+      "effective_args": "--process_id 25540 --session_name pilot3x60_20261117_201605_rep2_25540 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep2.csv",
+      "exit_code": 0,
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep2.csv",
+      "csv_exists": true,
+      "csv_bytes": 2799097,
+      "stdout_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep2.stdout.txt",
+      "stderr_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep2.stderr.txt",
+      "csv_created": true,
+      "csv_sha256": "c1368e19477c286c997fabe41bf4c9b16666c709022fa67417f4b3eaee19db67",
+      "total_rows": 12496,
+      "all_pid_match": true,
+      "pid_mismatches": 0,
+      "time_start_ms": 12.0678,
+      "time_end_ms": 59997.9269,
+      "duration_s": 59.986,
+      "structurally_valid": true,
+      "coverage_adequate": true,
+      "percentiles_computed": true,
+      "present_modes": {
+        "Composed: Copy with GPU GDI": 12496
+      },
+      "present_runtimes": {
+        "Other": 12496
+      },
+      "MsBetweenPresents": {
+        "valid_count": 12496,
+        "valid_pct": 100.0,
+        "mean_ms": 4.8007,
+        "p50_ms": 4.5644,
+        "p95_ms": 8.0477,
+        "p99_ms": 10.7396,
+        "max_ms": 64.6992,
+        "fps_equiv_from_mean_presents": 208.3
+      },
+      "MsGPUTime": {
+        "valid_count": 12496,
+        "valid_pct": 100.0,
+        "mean_ms": 4.5402,
+        "p50_ms": 4.1976,
+        "p95_ms": 7.7636,
+        "p99_ms": 10.1889,
+        "max_ms": 64.471
+      },
+      "MsBetweenDisplayChange_valid_count": 6871,
+      "MsBetweenDisplayChange_valid_pct": 54.99,
+      "status": "SUCCESS",
+      "reason": null
+    },
+    {
+      "repetition": 3,
+      "session_name": "pilot3x60_20261117_201605_rep3_25540",
+      "started_at": "2026-11-17T20:19:54.4149846-03:00",
+      "finished_at": "2026-11-17T20:20:55.1873353-03:00",
+      "effective_args": "--process_id 25540 --session_name pilot3x60_20261117_201605_rep3_25540 --timed 60 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep3.csv",
+      "exit_code": 0,
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\pilot_04_g2_light__A_vila_dia__rep3.csv",
+      "csv_exists": true,
+      "csv_bytes": 2532646,
+      "stdout_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep3.stdout.txt",
+      "stderr_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\pilot3x60_20261117_201605\\raw\\rep3.stderr.txt",
+      "csv_created": true,
+      "csv_sha256": "f52257b6ba17209cd30085c9316426c6f92b64d6ebbf76b6b0a7dfedea0538ba",
+      "total_rows": 11259,
+      "all_pid_match": true,
+      "pid_mismatches": 0,
+      "time_start_ms": 16.012,
+      "time_end_ms": 59993.9454,
+      "duration_s": 59.978,
+      "structurally_valid": true,
+      "coverage_adequate": true,
+      "percentiles_computed": true,
+      "present_modes": {
+        "Composed: Copy with GPU GDI": 11259
+      },
+      "present_runtimes": {
+        "Other": 11259
+      },
+      "MsBetweenPresents": {
+        "valid_count": 11259,
+        "valid_pct": 100.0,
+        "mean_ms": 5.3275,
+        "p50_ms": 5.0219,
+        "p95_ms": 9.2435,
+        "p99_ms": 12.9117,
+        "max_ms": 61.3185,
+        "fps_equiv_from_mean_presents": 187.71
+      },
+      "MsGPUTime": {
+        "valid_count": 11259,
+        "valid_pct": 100.0,
+        "mean_ms": 5.0309,
+        "p50_ms": 4.6197,
+        "p95_ms": 9.1548,
+        "p99_ms": 12.595,
+        "max_ms": 25.0858
+      },
+      "MsBetweenDisplayChange_valid_count": 6467,
+      "MsBetweenDisplayChange_valid_pct": 57.44,
+      "status": "SUCCESS",
+      "reason": null
+    }
+  ],
+  "log_hashes": {
+    "BleachGraphicsLab-G2.txt": "26bae58d7c986eb0a9e75a79f7a23bd3ad9b2d3d4a0f32f84a344b5371cd52cf",
+    "launcher.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "launcher.stdout.txt": "7561723df7dd25b81b26d14d0fc7cf5ef8c69ec35c787695e56e99f6ddfe0f34",
+    "minecraft.latest.log": "72cd30824c7acef8e6dadf0abe2c35ef471bbef0bebeb7dccfbd1106da89304d",
+    "oculus.properties": "2d63173f6d41fa8c3a351ed3ec40c97781aa5c7d8d554b02ae50ced6e85cd856",
+    "options.txt": "64f869d28be1d6be55f2007524fe40154ae2984bda0321f2078e3990e83c7680"
+  },
+  "script_hashes": {
+    "launch_pilot_mc.py": "6fd2f50cb3da3ad26d6fd98c51dffc4a9b51b578977f0e24e9f4a7d1f65f2efc",
+    "run_pilot_3x60.ps1": "ed9ad024cc2a3fcf0b70bfbb13cd0e842c7c849306558dfb20369ddef2529cae",
+    "presentmon_helper_3x60.ps1": "d6f4c44fa2d23048cfd06fc6302d29ad185c323e0650e2683a4d592c22471b90",
+    "analyze_pilot_3x60.py": "01c06fbe828f43bbbd5dad0bca5b071941e265c55086eaad03c0a57ebec5766d"
+  }
+}

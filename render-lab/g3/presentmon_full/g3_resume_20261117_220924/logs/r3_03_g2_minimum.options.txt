@@ -1,0 +1,11 @@
+version:3465
+tutorialStep:none
+onboardAccessibility:false
+pauseOnLostFocus:false
+renderDistance:8
+guiScale:2
+enableVsync:false
+maxFps:260
+fov:0.0
+gamma:0.5
+soundCategory_master:0.0

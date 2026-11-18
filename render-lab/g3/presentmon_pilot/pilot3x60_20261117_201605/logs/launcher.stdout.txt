@@ -1,0 +1,2 @@
+MINECRAFT_READY pid=25540 hwnd=5048170
+PILOT_MC_EXITED launcher_status=SIGNALED_DONE signal=True capture=FAILED code=0

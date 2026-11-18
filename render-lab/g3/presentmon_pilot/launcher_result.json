@@ -1,0 +1,9 @@
+{
+  "launcher_status": "SIGNALED_DONE",
+  "termination_signal_received": true,
+  "capture_result_status": "FAILED",
+  "pid": 25540,
+  "mc_exit_code": 0,
+  "error": null,
+  "finished_at": "2026-11-17T20:21:03"
+}

@@ -1,0 +1,910 @@
+{
+  "methodology_notice": "Sessao 1 (R1) e Sessao 2 (R2/R3) ocorreram em sessoes distintas apos suspensao do SO. Nao tratar R1->R2->R3 como serie continua.",
+  "sessions": [
+    {
+      "session_label": "S1",
+      "session_id": "g3_full_20261117_205330",
+      "run_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330",
+      "suite_status": "FAILED",
+      "suite_error": "Round 2 / Profile 04_g2_light failed with exit code 1; aborting suite.",
+      "session_role": null,
+      "orchestrator_is_elevated": false,
+      "mc_launched_without_elevation": true,
+      "helper_closed_cleanly": true,
+      "valid_main_captures": 16,
+      "valid_preflight_captures": 2,
+      "invalid_partial_captures": 1,
+      "first_main_started_at": "2026-11-17T20:58:05.8670724-03:00",
+      "last_main_finished_at": "2026-11-17T21:21:03.6179953-03:00",
+      "finished_at": "2026-11-17T21:55:42.7428022-03:00"
+    },
+    {
+      "session_label": "S2",
+      "session_id": "g3_resume_20261117_220924",
+      "run_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924",
+      "suite_status": "SUCCESS",
+      "suite_error": null,
+      "session_role": "resumption_session_2_R2_R3",
+      "orchestrator_is_elevated": false,
+      "mc_launched_without_elevation": true,
+      "helper_closed_cleanly": true,
+      "valid_main_captures": 32,
+      "valid_preflight_captures": 2,
+      "invalid_partial_captures": 0,
+      "first_main_started_at": "2026-11-17T22:16:22.4051083-03:00",
+      "last_main_finished_at": "2026-11-17T23:07:07.1710548-03:00",
+      "finished_at": "2026-11-17T23:07:13.0190724-03:00"
+    }
+  ],
+  "preflight_s1": [
+    {
+      "session_label": "S1",
+      "session_id": "g3_full_20261117_205330",
+      "tag": "preflight",
+      "round": 1,
+      "execution_order": 0,
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "A_vila_dia",
+      "repetition": 1,
+      "pid": 20152,
+      "started_at": "2026-11-17T20:54:47.8709355-03:00",
+      "finished_at": "2026-11-17T20:55:00.0611649-03:00",
+      "status": "SUCCESS",
+      "proc_cpu_pct_12cores": 19.56,
+      "proc_ws_mib": 2894.74,
+      "screenshot": "render-lab/g3/presentmon_full/g3_full_20261117_205330/screenshots/preflight_01_vanilla_oculus_off__A_vila_dia.png",
+      "screenshot_sha256": "935bcf78c6e01e738474bbe1f678d38f8c09d4edd734bb5005270e0143dcc794",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330\\raw\\preflight_01_vanilla_oculus_off_A_vila_dia_rep1.csv",
+      "csv_sha256": "d735f44c2ea3e5263220267a5e66de4c1c0fb1aa9beb0f4ac82ba2075f6820f0",
+      "total_rows": 5603,
+      "observed_pids": {
+        "20152": 5603
+      },
+      "pid_mismatches": 0,
+      "duration_s": 9.964,
+      "pres_valid_count": 5603,
+      "pres_valid_pct": 100.0,
+      "pres_mean_ms": 1.7785,
+      "pres_p50_ms": 1.637,
+      "pres_p95_ms": 3.0075,
+      "pres_p99_ms": 4.0621,
+      "pres_max_ms": 29.3396,
+      "present_rate_hz": 562.26,
+      "gpu_valid_count": 5603,
+      "gpu_valid_pct": 100.0,
+      "gpu_mean_ms": 1.7654,
+      "gpu_p50_ms": 1.5369,
+      "gpu_p95_ms": 2.899,
+      "gpu_p99_ms": 3.9366,
+      "disp_valid_count": 1192,
+      "disp_valid_pct": 21.27,
+      "present_modes": {
+        "Composed: Copy with GPU GDI": 5603
+      },
+      "present_runtimes": {
+        "Other": 5603
+      }
+    },
+    {
+      "session_label": "S1",
+      "session_id": "g3_full_20261117_205330",
+      "tag": "preflight",
+      "round": 1,
+      "execution_order": 0,
+      "profile": "04_g2_light",
+      "scenario": "A_vila_dia",
+      "repetition": 1,
+      "pid": 23576,
+      "started_at": "2026-11-17T20:56:13.7272048-03:00",
+      "finished_at": "2026-11-17T20:56:25.2960147-03:00",
+      "status": "SUCCESS",
+      "proc_cpu_pct_12cores": 17.61,
+      "proc_ws_mib": 2626.82,
+      "screenshot": "render-lab/g3/presentmon_full/g3_full_20261117_205330/screenshots/preflight_04_g2_light__A_vila_dia.png",
+      "screenshot_sha256": "863a1f6d41fe4210f821133146c306ca01ed1bd34a91984619c3494b3a8ee3a9",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330\\raw\\preflight_04_g2_light_A_vila_dia_rep1.csv",
+      "csv_sha256": "a6d47e4f94c4f3dba8fe3ebb64a650465e294ef44608f60e75d6184c0434d632",
+      "total_rows": 3403,
+      "observed_pids": {
+        "23576": 3403
+      },
+      "pid_mismatches": 0,
+      "duration_s": 9.964,
+      "pres_valid_count": 3403,
+      "pres_valid_pct": 100.0,
+      "pres_mean_ms": 2.9291,
+      "pres_p50_ms": 2.7133,
+      "pres_p95_ms": 4.9431,
+      "pres_p99_ms": 6.1763,
+      "pres_max_ms": 11.2501,
+      "present_rate_hz": 341.4,
+      "gpu_valid_count": 3403,
+      "gpu_valid_pct": 100.0,
+      "gpu_mean_ms": 2.9143,
+      "gpu_p50_ms": 2.5933,
+      "gpu_p95_ms": 4.6647,
+      "gpu_p99_ms": 6.0278,
+      "disp_valid_count": 1193,
+      "disp_valid_pct": 35.06,
+      "present_modes": {
+        "Composed: Copy with GPU GDI": 3403
+      },
+      "present_runtimes": {
+        "Other": 3403
+      }
+    }
+  ],
+  "preflight_s2": [
+    {
+      "session_label": "S2",
+      "session_id": "g3_resume_20261117_220924",
+      "tag": "preflight",
+      "round": 1,
+      "execution_order": 0,
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "A_vila_dia",
+      "repetition": 1,
+      "pid": 30508,
+      "started_at": "2026-11-17T22:11:02.5286203-03:00",
+      "finished_at": "2026-11-17T22:11:14.6777600-03:00",
+      "status": "SUCCESS",
+      "proc_cpu_pct_12cores": 18.35,
+      "proc_ws_mib": 2644.95,
+      "screenshot": "render-lab/g3/presentmon_full/g3_resume_20261117_220924/screenshots/preflight_01_vanilla_oculus_off__A_vila_dia.png",
+      "screenshot_sha256": "935bcf78c6e01e738474bbe1f678d38f8c09d4edd734bb5005270e0143dcc794",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\preflight_01_vanilla_oculus_off_A_vila_dia_rep1.csv",
+      "csv_sha256": "eb8714a7cbd9c302832f8636b00e268eff0ac6942ffb718fe579c45e892458f5",
+      "total_rows": 3185,
+      "observed_pids": {
+        "30508": 3185
+      },
+      "pid_mismatches": 0,
+      "duration_s": 9.979,
+      "pres_valid_count": 3185,
+      "pres_valid_pct": 100.0,
+      "pres_mean_ms": 3.1336,
+      "pres_p50_ms": 2.9505,
+      "pres_p95_ms": 5.4482,
+      "pres_p99_ms": 7.5942,
+      "pres_max_ms": 17.784,
+      "present_rate_hz": 319.12,
+      "gpu_valid_count": 3185,
+      "gpu_valid_pct": 100.0,
+      "gpu_mean_ms": 3.066,
+      "gpu_p50_ms": 2.8052,
+      "gpu_p95_ms": 5.3554,
+      "gpu_p99_ms": 7.7017,
+      "disp_valid_count": 1195,
+      "disp_valid_pct": 37.52,
+      "present_modes": {
+        "Composed: Copy with GPU GDI": 3185
+      },
+      "present_runtimes": {
+        "Other": 3185
+      }
+    },
+    {
+      "session_label": "S2",
+      "session_id": "g3_resume_20261117_220924",
+      "tag": "preflight",
+      "round": 1,
+      "execution_order": 0,
+      "profile": "04_g2_light",
+      "scenario": "A_vila_dia",
+      "repetition": 1,
+      "pid": 5332,
+      "started_at": "2026-11-17T22:13:11.8052913-03:00",
+      "finished_at": "2026-11-17T22:13:23.8813082-03:00",
+      "status": "SUCCESS",
+      "proc_cpu_pct_12cores": 17.95,
+      "proc_ws_mib": 2263.57,
+      "screenshot": "render-lab/g3/presentmon_full/g3_resume_20261117_220924/screenshots/preflight_04_g2_light__A_vila_dia.png",
+      "screenshot_sha256": "863a1f6d41fe4210f821133146c306ca01ed1bd34a91984619c3494b3a8ee3a9",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_resume_20261117_220924\\raw\\preflight_04_g2_light_A_vila_dia_rep1.csv",
+      "csv_sha256": "937f6b3af16aec8529d87aaa1e171e98f21739aa8ca92337d4a87a616754af90",
+      "total_rows": 1738,
+      "observed_pids": {
+        "5332": 1738
+      },
+      "pid_mismatches": 0,
+      "duration_s": 9.972,
+      "pres_valid_count": 1738,
+      "pres_valid_pct": 100.0,
+      "pres_mean_ms": 5.7402,
+      "pres_p50_ms": 5.2932,
+      "pres_p95_ms": 9.7261,
+      "pres_p99_ms": 12.4754,
+      "pres_max_ms": 21.3104,
+      "present_rate_hz": 174.21,
+      "gpu_valid_count": 1738,
+      "gpu_valid_pct": 100.0,
+      "gpu_mean_ms": 5.6028,
+      "gpu_p50_ms": 5.1248,
+      "gpu_p95_ms": 9.6457,
+      "gpu_p99_ms": 12.7211,
+      "disp_valid_count": 1131,
+      "disp_valid_pct": 65.07,
+      "present_modes": {
+        "Composed: Copy with GPU GDI": 1738
+      },
+      "present_runtimes": {
+        "Other": 1738
+      }
+    }
+  ],
+  "invalid_or_partial_captures": [
+    {
+      "session_label": "S1",
+      "session_id": "g3_full_20261117_205330",
+      "csv_name": "r2_04_g2_light_A_vila_dia_rep2.csv",
+      "csv_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_full\\g3_full_20261117_205330\\raw\\r2_04_g2_light_A_vila_dia_rep2.csv",
+      "duration_s": 37.656,
+      "total_rows": 14631,
+      "observed_pids": {
+        "13340": 14631
+      },
+      "pres_p50_ms": 2.3958,
+      "gpu_p50_ms": 2.3154,
+      "csv_sha256": "980d18a9e15b6cbb6991d43f71ed0fed445fdab3093b0c72a2b788f28953c292",
+      "invalidation_reason": "ORPHAN_OR_PARTIAL_CSV_NOT_VALIDATED_AS_COMPLETE_CAPTURE"
+    }
+  ],
+  "by_profile_scenario": [
+    {
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "A_vila_dia",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 1.5671,
+      "s2_r2_r3_p50s_ms": [
+        1.4867,
+        1.52
+      ],
+      "s2_p50_mean_ms": 1.5033,
+      "s2_r2_to_r3_drift_ms": 0.0333,
+      "s2_vs_s1_shift_ms": -0.0638,
+      "s2_vs_s1_rel_shift_pct": 4.07,
+      "inter_session_shift_flag": false,
+      "combined_p50_mean_ms": 1.525,
+      "combined_p50_std_ms": 0.04,
+      "combined_p95_mean_ms": 3.194,
+      "combined_p99_mean_ms": 4.413,
+      "combined_gpu_p50_mean_ms": 1.458,
+      "combined_gpu_p95_mean_ms": 3.0
+    },
+    {
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "B_floresta_noite",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 1.479,
+      "s2_r2_r3_p50s_ms": [
+        1.463,
+        1.4681
+      ],
+      "s2_p50_mean_ms": 1.4655,
+      "s2_r2_to_r3_drift_ms": 0.0051,
+      "s2_vs_s1_shift_ms": -0.0135,
+      "s2_vs_s1_rel_shift_pct": 0.91,
+      "inter_session_shift_flag": false,
+      "combined_p50_mean_ms": 1.47,
+      "combined_p50_std_ms": 0.008,
+      "combined_p95_mean_ms": 2.899,
+      "combined_p99_mean_ms": 3.851,
+      "combined_gpu_p50_mean_ms": 1.367,
+      "combined_gpu_p95_mean_ms": 2.628
+    },
+    {
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "C_agua_chuva",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 2.3654,
+      "s2_r2_r3_p50s_ms": [
+        2.4263,
+        2.4068
+      ],
+      "s2_p50_mean_ms": 2.4165,
+      "s2_r2_to_r3_drift_ms": -0.0195,
+      "s2_vs_s1_shift_ms": 0.0511,
+      "s2_vs_s1_rel_shift_pct": 2.16,
+      "inter_session_shift_flag": false,
+      "combined_p50_mean_ms": 2.4,
+      "combined_p50_std_ms": 0.031,
+      "combined_p95_mean_ms": 5.168,
+      "combined_p99_mean_ms": 6.388,
+      "combined_gpu_p50_mean_ms": 2.381,
+      "combined_gpu_p95_mean_ms": 5.118
+    },
+    {
+      "profile": "01_vanilla_oculus_off",
+      "scenario": "D_combate_comum",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 1.9719,
+      "s2_r2_r3_p50s_ms": [
+        1.8185,
+        1.8193
+      ],
+      "s2_p50_mean_ms": 1.8189,
+      "s2_r2_to_r3_drift_ms": 0.0008,
+      "s2_vs_s1_shift_ms": -0.153,
+      "s2_vs_s1_rel_shift_pct": 7.76,
+      "inter_session_shift_flag": false,
+      "combined_p50_mean_ms": 1.87,
+      "combined_p50_std_ms": 0.088,
+      "combined_p95_mean_ms": 3.688,
+      "combined_p99_mean_ms": 4.816,
+      "combined_gpu_p50_mean_ms": 1.855,
+      "combined_gpu_p95_mean_ms": 3.677
+    },
+    {
+      "profile": "02_complementary_potato",
+      "scenario": "A_vila_dia",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 7.9254,
+      "s2_r2_r3_p50s_ms": [
+        10.5121,
+        7.7781
+      ],
+      "s2_p50_mean_ms": 9.1451,
+      "s2_r2_to_r3_drift_ms": -2.734,
+      "s2_vs_s1_shift_ms": 1.2197,
+      "s2_vs_s1_rel_shift_pct": 15.39,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 8.739,
+      "combined_p50_std_ms": 1.538,
+      "combined_p95_mean_ms": 16.282,
+      "combined_p99_mean_ms": 20.219,
+      "combined_gpu_p50_mean_ms": 9.074,
+      "combined_gpu_p95_mean_ms": 11.797
+    },
+    {
+      "profile": "02_complementary_potato",
+      "scenario": "B_floresta_noite",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 7.7188,
+      "s2_r2_r3_p50s_ms": [
+        9.6705,
+        7.8533
+      ],
+      "s2_p50_mean_ms": 8.7619,
+      "s2_r2_to_r3_drift_ms": -1.8172,
+      "s2_vs_s1_shift_ms": 1.0431,
+      "s2_vs_s1_rel_shift_pct": 13.51,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 8.414,
+      "combined_p50_std_ms": 1.09,
+      "combined_p95_mean_ms": 15.697,
+      "combined_p99_mean_ms": 19.218,
+      "combined_gpu_p50_mean_ms": 8.884,
+      "combined_gpu_p95_mean_ms": 10.497
+    },
+    {
+      "profile": "02_complementary_potato",
+      "scenario": "C_agua_chuva",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 7.9082,
+      "s2_r2_r3_p50s_ms": [
+        12.0788,
+        7.6922
+      ],
+      "s2_p50_mean_ms": 9.8855,
+      "s2_r2_to_r3_drift_ms": -4.3866,
+      "s2_vs_s1_shift_ms": 1.9773,
+      "s2_vs_s1_rel_shift_pct": 25.0,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 9.226,
+      "combined_p50_std_ms": 2.473,
+      "combined_p95_mean_ms": 22.202,
+      "combined_p99_mean_ms": 27.099,
+      "combined_gpu_p50_mean_ms": 9.493,
+      "combined_gpu_p95_mean_ms": 17.613
+    },
+    {
+      "profile": "02_complementary_potato",
+      "scenario": "D_combate_comum",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 8.0357,
+      "s2_r2_r3_p50s_ms": [
+        13.8534,
+        8.4576
+      ],
+      "s2_p50_mean_ms": 11.1555,
+      "s2_r2_to_r3_drift_ms": -5.3958,
+      "s2_vs_s1_shift_ms": 3.1198,
+      "s2_vs_s1_rel_shift_pct": 38.82,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 10.116,
+      "combined_p50_std_ms": 3.244,
+      "combined_p95_mean_ms": 19.969,
+      "combined_p99_mean_ms": 27.464,
+      "combined_gpu_p50_mean_ms": 9.944,
+      "combined_gpu_p95_mean_ms": 16.45
+    },
+    {
+      "profile": "03_g2_minimum",
+      "scenario": "A_vila_dia",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 2.3595,
+      "s2_r2_r3_p50s_ms": [
+        4.8428,
+        2.4323
+      ],
+      "s2_p50_mean_ms": 3.6376,
+      "s2_r2_to_r3_drift_ms": -2.4105,
+      "s2_vs_s1_shift_ms": 1.2781,
+      "s2_vs_s1_rel_shift_pct": 54.17,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 3.212,
+      "combined_p50_std_ms": 1.413,
+      "combined_p95_mean_ms": 5.837,
+      "combined_p99_mean_ms": 7.446,
+      "combined_gpu_p50_mean_ms": 3.112,
+      "combined_gpu_p95_mean_ms": 5.57
+    },
+    {
+      "profile": "03_g2_minimum",
+      "scenario": "B_floresta_noite",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 2.4099,
+      "s2_r2_r3_p50s_ms": [
+        5.0306,
+        2.3412
+      ],
+      "s2_p50_mean_ms": 3.6859,
+      "s2_r2_to_r3_drift_ms": -2.6894,
+      "s2_vs_s1_shift_ms": 1.276,
+      "s2_vs_s1_rel_shift_pct": 52.95,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 3.261,
+      "combined_p50_std_ms": 1.533,
+      "combined_p95_mean_ms": 5.996,
+      "combined_p99_mean_ms": 7.912,
+      "combined_gpu_p50_mean_ms": 3.135,
+      "combined_gpu_p95_mean_ms": 5.695
+    },
+    {
+      "profile": "03_g2_minimum",
+      "scenario": "C_agua_chuva",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 3.1925,
+      "s2_r2_r3_p50s_ms": [
+        12.471,
+        3.1337
+      ],
+      "s2_p50_mean_ms": 7.8024,
+      "s2_r2_to_r3_drift_ms": -9.3373,
+      "s2_vs_s1_shift_ms": 4.6099,
+      "s2_vs_s1_rel_shift_pct": 144.4,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 6.266,
+      "combined_p50_std_ms": 5.374,
+      "combined_p95_mean_ms": 20.693,
+      "combined_p99_mean_ms": 40.14,
+      "combined_gpu_p50_mean_ms": 6.227,
+      "combined_gpu_p95_mean_ms": 19.723
+    },
+    {
+      "profile": "03_g2_minimum",
+      "scenario": "D_combate_comum",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 3.017,
+      "s2_r2_r3_p50s_ms": [
+        6.102,
+        2.7793
+      ],
+      "s2_p50_mean_ms": 4.4406,
+      "s2_r2_to_r3_drift_ms": -3.3227,
+      "s2_vs_s1_shift_ms": 1.4236,
+      "s2_vs_s1_rel_shift_pct": 47.19,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 3.966,
+      "combined_p50_std_ms": 1.854,
+      "combined_p95_mean_ms": 8.43,
+      "combined_p99_mean_ms": 15.857,
+      "combined_gpu_p50_mean_ms": 3.881,
+      "combined_gpu_p95_mean_ms": 8.371
+    },
+    {
+      "profile": "04_g2_light",
+      "scenario": "A_vila_dia",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 2.4123,
+      "s2_r2_r3_p50s_ms": [
+        4.9408,
+        2.367
+      ],
+      "s2_p50_mean_ms": 3.6539,
+      "s2_r2_to_r3_drift_ms": -2.5738,
+      "s2_vs_s1_shift_ms": 1.2416,
+      "s2_vs_s1_rel_shift_pct": 51.47,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 3.24,
+      "combined_p50_std_ms": 1.473,
+      "combined_p95_mean_ms": 6.237,
+      "combined_p99_mean_ms": 8.537,
+      "combined_gpu_p50_mean_ms": 3.113,
+      "combined_gpu_p95_mean_ms": 5.836
+    },
+    {
+      "profile": "04_g2_light",
+      "scenario": "B_floresta_noite",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 2.3426,
+      "s2_r2_r3_p50s_ms": [
+        4.8466,
+        2.4189
+      ],
+      "s2_p50_mean_ms": 3.6327,
+      "s2_r2_to_r3_drift_ms": -2.4277,
+      "s2_vs_s1_shift_ms": 1.2901,
+      "s2_vs_s1_rel_shift_pct": 55.07,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 3.203,
+      "combined_p50_std_ms": 1.424,
+      "combined_p95_mean_ms": 5.898,
+      "combined_p99_mean_ms": 7.745,
+      "combined_gpu_p50_mean_ms": 3.085,
+      "combined_gpu_p95_mean_ms": 5.408
+    },
+    {
+      "profile": "04_g2_light",
+      "scenario": "C_agua_chuva",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 3.1702,
+      "s2_r2_r3_p50s_ms": [
+        10.9741,
+        3.1594
+      ],
+      "s2_p50_mean_ms": 7.0667,
+      "s2_r2_to_r3_drift_ms": -7.8147,
+      "s2_vs_s1_shift_ms": 3.8965,
+      "s2_vs_s1_rel_shift_pct": 122.91,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 5.768,
+      "combined_p50_std_ms": 4.509,
+      "combined_p95_mean_ms": 13.525,
+      "combined_p99_mean_ms": 23.732,
+      "combined_gpu_p50_mean_ms": 5.651,
+      "combined_gpu_p95_mean_ms": 13.226
+    },
+    {
+      "profile": "04_g2_light",
+      "scenario": "D_combate_comum",
+      "reps_total": 3,
+      "sessions_present": [
+        "S1",
+        "S2"
+      ],
+      "s1_r1_p50_ms": 2.7566,
+      "s2_r2_r3_p50s_ms": [
+        6.1616,
+        2.7795
+      ],
+      "s2_p50_mean_ms": 4.4706,
+      "s2_r2_to_r3_drift_ms": -3.3821,
+      "s2_vs_s1_shift_ms": 1.714,
+      "s2_vs_s1_rel_shift_pct": 62.18,
+      "inter_session_shift_flag": true,
+      "combined_p50_mean_ms": 3.899,
+      "combined_p50_std_ms": 1.959,
+      "combined_p95_mean_ms": 7.65,
+      "combined_p99_mean_ms": 11.321,
+      "combined_gpu_p50_mean_ms": 3.794,
+      "combined_gpu_p95_mean_ms": 7.644
+    }
+  ],
+  "paired_marginal_costs": [
+    {
+      "scenario": "A_vila_dia",
+      "comparison": "03_g2_minimum - 01_vanilla_oculus_off",
+      "metric_tag": "oculus_pipeline",
+      "s1_r1_delta_ms": 0.7924,
+      "s2_r2_delta_ms": 3.3561,
+      "s2_r3_delta_ms": 0.9123,
+      "s2_mean_delta_ms": 2.1342,
+      "sign_conflict_gt_0_05ms": false
+    },
+    {
+      "scenario": "A_vila_dia",
+      "comparison": "04_g2_light - 03_g2_minimum",
+      "metric_tag": "g2_light_over_min",
+      "s1_r1_delta_ms": 0.0528,
+      "s2_r2_delta_ms": 0.098,
+      "s2_r3_delta_ms": -0.0653,
+      "s2_mean_delta_ms": 0.0164,
+      "sign_conflict_gt_0_05ms": true
+    },
+    {
+      "scenario": "A_vila_dia",
+      "comparison": "02_complementary_potato - 04_g2_light",
+      "metric_tag": "potato_over_g2_light",
+      "s1_r1_delta_ms": 5.5131,
+      "s2_r2_delta_ms": 5.5713,
+      "s2_r3_delta_ms": 5.4111,
+      "s2_mean_delta_ms": 5.4912,
+      "sign_conflict_gt_0_05ms": false
+    },
+    {
+      "scenario": "B_floresta_noite",
+      "comparison": "03_g2_minimum - 01_vanilla_oculus_off",
+      "metric_tag": "oculus_pipeline",
+      "s1_r1_delta_ms": 0.9309,
+      "s2_r2_delta_ms": 3.5676,
+      "s2_r3_delta_ms": 0.8731,
+      "s2_mean_delta_ms": 2.2203,
+      "sign_conflict_gt_0_05ms": false
+    },
+    {
+      "scenario": "B_floresta_noite",
+      "comparison": "04_g2_light - 03_g2_minimum",
+      "metric_tag": "g2_light_over_min",
+      "s1_r1_delta_ms": -0.0673,
+      "s2_r2_delta_ms": -0.184,
+      "s2_r3_delta_ms": 0.0777,
+      "s2_mean_delta_ms": -0.0531,
+      "sign_conflict_gt_0_05ms": true
+    },
+    {
+      "scenario": "B_floresta_noite",
+      "comparison": "02_complementary_potato - 04_g2_light",
+      "metric_tag": "potato_over_g2_light",
+      "s1_r1_delta_ms": 5.3762,
+      "s2_r2_delta_ms": 4.8239,
+      "s2_r3_delta_ms": 5.4344,
+      "s2_mean_delta_ms": 5.1292,
+      "sign_conflict_gt_0_05ms": false
+    },
+    {
+      "scenario": "C_agua_chuva",
+      "comparison": "03_g2_minimum - 01_vanilla_oculus_off",
+      "metric_tag": "oculus_pipeline",
+      "s1_r1_delta_ms": 0.8271,
+      "s2_r2_delta_ms": 10.0447,
+      "s2_r3_delta_ms": 0.7269,
+      "s2_mean_delta_ms": 5.3858,
+      "sign_conflict_gt_0_05ms": false
+    },
+    {
+      "scenario": "C_agua_chuva",
+      "comparison": "04_g2_light - 03_g2_minimum",
+      "metric_tag": "g2_light_over_min",
+      "s1_r1_delta_ms": -0.0223,
+      "s2_r2_delta_ms": -1.4969,
+      "s2_r3_delta_ms": 0.0257,
+      "s2_mean_delta_ms": -0.7356,
+      "sign_conflict_gt_0_05ms": false
+    },
+    {
+      "scenario": "C_agua_chuva",
+      "comparison": "02_complementary_potato - 04_g2_light",
+      "metric_tag": "potato_over_g2_light",
+      "s1_r1_delta_ms": 4.738,
+      "s2_r2_delta_ms": 1.1047,
+      "s2_r3_delta_ms": 4.5328,
+      "s2_mean_delta_ms": 2.8188,
+      "sign_conflict_gt_0_05ms": false
+    },
+    {
+      "scenario": "D_combate_comum",
+      "comparison": "03_g2_minimum - 01_vanilla_oculus_off",
+      "metric_tag": "oculus_pipeline",
+      "s1_r1_delta_ms": 1.0451,
+      "s2_r2_delta_ms": 4.2835,
+      "s2_r3_delta_ms": 0.96,
+      "s2_mean_delta_ms": 2.6218,
+      "sign_conflict_gt_0_05ms": false
+    },
+    {
+      "scenario": "D_combate_comum",
+      "comparison": "04_g2_light - 03_g2_minimum",
+      "metric_tag": "g2_light_over_min",
+      "s1_r1_delta_ms": -0.2604,
+      "s2_r2_delta_ms": 0.0596,
+      "s2_r3_delta_ms": 0.0002,
+      "s2_mean_delta_ms": 0.0299,
+      "sign_conflict_gt_0_05ms": true
+    },
+    {
+      "scenario": "D_combate_comum",
+      "comparison": "02_complementary_potato - 04_g2_light",
+      "metric_tag": "potato_over_g2_light",
+      "s1_r1_delta_ms": 5.2791,
+      "s2_r2_delta_ms": 7.6918,
+      "s2_r3_delta_ms": 5.6781,
+      "s2_mean_delta_ms": 6.6849,
+      "sign_conflict_gt_0_05ms": false
+    }
+  ],
+  "reliability_assessment": {
+    "has_session_break": true,
+    "inter_session_shift_flags": [
+      {
+        "profile": "02_complementary_potato",
+        "scenario": "A_vila_dia",
+        "s1_p50_ms": 7.9254,
+        "s2_p50_mean_ms": 9.1451,
+        "s2_vs_s1_shift_ms": 1.2197,
+        "rel_shift_pct": 15.39
+      },
+      {
+        "profile": "02_complementary_potato",
+        "scenario": "B_floresta_noite",
+        "s1_p50_ms": 7.7188,
+        "s2_p50_mean_ms": 8.7619,
+        "s2_vs_s1_shift_ms": 1.0431,
+        "rel_shift_pct": 13.51
+      },
+      {
+        "profile": "02_complementary_potato",
+        "scenario": "C_agua_chuva",
+        "s1_p50_ms": 7.9082,
+        "s2_p50_mean_ms": 9.8855,
+        "s2_vs_s1_shift_ms": 1.9773,
+        "rel_shift_pct": 25.0
+      },
+      {
+        "profile": "02_complementary_potato",
+        "scenario": "D_combate_comum",
+        "s1_p50_ms": 8.0357,
+        "s2_p50_mean_ms": 11.1555,
+        "s2_vs_s1_shift_ms": 3.1198,
+        "rel_shift_pct": 38.82
+      },
+      {
+        "profile": "03_g2_minimum",
+        "scenario": "A_vila_dia",
+        "s1_p50_ms": 2.3595,
+        "s2_p50_mean_ms": 3.6376,
+        "s2_vs_s1_shift_ms": 1.2781,
+        "rel_shift_pct": 54.17
+      },
+      {
+        "profile": "03_g2_minimum",
+        "scenario": "B_floresta_noite",
+        "s1_p50_ms": 2.4099,
+        "s2_p50_mean_ms": 3.6859,
+        "s2_vs_s1_shift_ms": 1.276,
+        "rel_shift_pct": 52.95
+      },
+      {
+        "profile": "03_g2_minimum",
+        "scenario": "C_agua_chuva",
+        "s1_p50_ms": 3.1925,
+        "s2_p50_mean_ms": 7.8024,
+        "s2_vs_s1_shift_ms": 4.6099,
+        "rel_shift_pct": 144.4
+      },
+      {
+        "profile": "03_g2_minimum",
+        "scenario": "D_combate_comum",
+        "s1_p50_ms": 3.017,
+        "s2_p50_mean_ms": 4.4406,
+        "s2_vs_s1_shift_ms": 1.4236,
+        "rel_shift_pct": 47.19
+      },
+      {
+        "profile": "04_g2_light",
+        "scenario": "A_vila_dia",
+        "s1_p50_ms": 2.4123,
+        "s2_p50_mean_ms": 3.6539,
+        "s2_vs_s1_shift_ms": 1.2416,
+        "rel_shift_pct": 51.47
+      },
+      {
+        "profile": "04_g2_light",
+        "scenario": "B_floresta_noite",
+        "s1_p50_ms": 2.3426,
+        "s2_p50_mean_ms": 3.6327,
+        "s2_vs_s1_shift_ms": 1.2901,
+        "rel_shift_pct": 55.07
+      },
+      {
+        "profile": "04_g2_light",
+        "scenario": "C_agua_chuva",
+        "s1_p50_ms": 3.1702,
+        "s2_p50_mean_ms": 7.0667,
+        "s2_vs_s1_shift_ms": 3.8965,
+        "rel_shift_pct": 122.91
+      },
+      {
+        "profile": "04_g2_light",
+        "scenario": "D_combate_comum",
+        "s1_p50_ms": 2.7566,
+        "s2_p50_mean_ms": 4.4706,
+        "s2_vs_s1_shift_ms": 1.714,
+        "rel_shift_pct": 62.18
+      }
+    ],
+    "sign_conflicts": [
+      {
+        "scenario": "A_vila_dia",
+        "comparison": "04_g2_light - 03_g2_minimum",
+        "metric_tag": "g2_light_over_min",
+        "s1_r1_delta_ms": 0.0528,
+        "s2_r2_delta_ms": 0.098,
+        "s2_r3_delta_ms": -0.0653,
+        "s2_mean_delta_ms": 0.0164,
+        "sign_conflict_gt_0_05ms": true
+      },
+      {
+        "scenario": "B_floresta_noite",
+        "comparison": "04_g2_light - 03_g2_minimum",
+        "metric_tag": "g2_light_over_min",
+        "s1_r1_delta_ms": -0.0673,
+        "s2_r2_delta_ms": -0.184,
+        "s2_r3_delta_ms": 0.0777,
+        "s2_mean_delta_ms": -0.0531,
+        "sign_conflict_gt_0_05ms": true
+      },
+      {
+        "scenario": "D_combate_comum",
+        "comparison": "04_g2_light - 03_g2_minimum",
+        "metric_tag": "g2_light_over_min",
+        "s1_r1_delta_ms": -0.2604,
+        "s2_r2_delta_ms": 0.0596,
+        "s2_r3_delta_ms": 0.0002,
+        "s2_mean_delta_ms": 0.0299,
+        "sign_conflict_gt_0_05ms": true
+      }
+    ],
+    "recommendation": "REPETICAO_PAREADA_RECOMENDADA: detectar mudanca de baseline entre S1 e S2 ou inversao de sinal >0.05 ms nas comparacoes sinalizadas; executar bateria continua unica para o par/perfil afetado."
+  }
+}

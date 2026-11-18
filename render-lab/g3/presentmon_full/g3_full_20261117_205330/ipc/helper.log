@@ -1,0 +1,40 @@
+﻿2026-11-17T20:53:33.9076988-03:00 | Elevated PresentMon helper ready. Queue=C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_full\g3_full_20261117_205330\ipc Raw=C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_full\g3_full_20261117_205330\raw
+2026-11-17T20:54:48.8700447-03:00 | Capturing preflight_01_vanilla_oculus_off_A_vila_dia_rep1 PID=20152 timed=10s
+2026-11-17T20:55:01.1748674-03:00 | Response preflight_01_vanilla_oculus_off_A_vila_dia_rep1_1794959687106: status=SUCCESS rows=5603 dur=9.964s reason=
+2026-11-17T20:56:14.1576761-03:00 | Capturing preflight_04_g2_light_A_vila_dia_rep1 PID=23576 timed=10s
+2026-11-17T20:56:25.5444252-03:00 | Response preflight_04_g2_light_A_vila_dia_rep1_1794959773512: status=SUCCESS rows=3403 dur=9.964s reason=
+2026-11-17T20:58:06.2679133-03:00 | Capturing r1_01_vanilla_oculus_off_A_vila_dia_rep1 PID=28056 timed=60s
+2026-11-17T20:59:07.7680957-03:00 | Response r1_01_vanilla_oculus_off_A_vila_dia_rep1_1794959885697: status=SUCCESS rows=33090 dur=59.969s reason=
+2026-11-17T20:59:15.8193829-03:00 | Capturing r1_01_vanilla_oculus_off_B_floresta_noite_rep1 PID=28056 timed=60s
+2026-11-17T21:00:17.2432684-03:00 | Response r1_01_vanilla_oculus_off_B_floresta_noite_rep1_1794959955279: status=SUCCESS rows=36758 dur=59.98s reason=
+2026-11-17T21:00:25.2497235-03:00 | Capturing r1_01_vanilla_oculus_off_D_combate_comum_rep1 PID=28056 timed=60s
+2026-11-17T21:01:26.2522065-03:00 | Response r1_01_vanilla_oculus_off_D_combate_comum_rep1_1794960024816: status=SUCCESS rows=27157 dur=59.991s reason=
+2026-11-17T21:01:34.3763986-03:00 | Capturing r1_01_vanilla_oculus_off_C_agua_chuva_rep1 PID=28056 timed=60s
+2026-11-17T21:02:35.2209729-03:00 | Response r1_01_vanilla_oculus_off_C_agua_chuva_rep1_1794960093927: status=SUCCESS rows=23019 dur=59.982s reason=
+2026-11-17T21:04:16.0730242-03:00 | Capturing r1_02_complementary_potato_A_vila_dia_rep1 PID=25416 timed=60s
+2026-11-17T21:05:16.7971240-03:00 | Response r1_02_complementary_potato_A_vila_dia_rep1_1794960255283: status=SUCCESS rows=7111 dur=59.933s reason=
+2026-11-17T21:05:25.7803070-03:00 | Capturing r1_02_complementary_potato_B_floresta_noite_rep1 PID=25416 timed=60s
+2026-11-17T21:06:26.5901881-03:00 | Response r1_02_complementary_potato_B_floresta_noite_rep1_1794960324904: status=SUCCESS rows=7335 dur=59.936s reason=
+2026-11-17T21:06:35.9466621-03:00 | Capturing r1_02_complementary_potato_D_combate_comum_rep1 PID=25416 timed=60s
+2026-11-17T21:07:36.7035362-03:00 | Response r1_02_complementary_potato_D_combate_comum_rep1_1794960394752: status=SUCCESS rows=6802 dur=59.936s reason=
+2026-11-17T21:07:45.9314585-03:00 | Capturing r1_02_complementary_potato_C_agua_chuva_rep1 PID=25416 timed=60s
+2026-11-17T21:08:46.7829894-03:00 | Response r1_02_complementary_potato_C_agua_chuva_rep1_1794960464931: status=SUCCESS rows=6696 dur=59.934s reason=
+2026-11-17T21:10:26.2963505-03:00 | Capturing r1_03_g2_minimum_A_vila_dia_rep1 PID=23316 timed=60s
+2026-11-17T21:11:27.3673371-03:00 | Response r1_03_g2_minimum_A_vila_dia_rep1_1794960625585: status=SUCCESS rows=23425 dur=59.961s reason=
+2026-11-17T21:11:35.5549328-03:00 | Capturing r1_03_g2_minimum_B_floresta_noite_rep1 PID=23316 timed=60s
+2026-11-17T21:12:36.6501465-03:00 | Response r1_03_g2_minimum_B_floresta_noite_rep1_1794960694847: status=SUCCESS rows=22873 dur=59.981s reason=
+2026-11-17T21:12:44.8158220-03:00 | Capturing r1_03_g2_minimum_D_combate_comum_rep1 PID=23316 timed=60s
+2026-11-17T21:13:45.7926020-03:00 | Response r1_03_g2_minimum_D_combate_comum_rep1_1794960764087: status=SUCCESS rows=18274 dur=59.965s reason=
+2026-11-17T21:13:53.9087944-03:00 | Capturing r1_03_g2_minimum_C_agua_chuva_rep1 PID=23316 timed=60s
+2026-11-17T21:14:54.7943125-03:00 | Response r1_03_g2_minimum_C_agua_chuva_rep1_1794960833321: status=SUCCESS rows=16310 dur=59.958s reason=
+2026-11-17T21:16:34.4847235-03:00 | Capturing r1_04_g2_light_A_vila_dia_rep1 PID=2732 timed=60s
+2026-11-17T21:17:35.6805581-03:00 | Response r1_04_g2_light_A_vila_dia_rep1_1794960993704: status=SUCCESS rows=22850 dur=59.973s reason=
+2026-11-17T21:17:43.8344614-03:00 | Capturing r1_04_g2_light_B_floresta_noite_rep1 PID=2732 timed=60s
+2026-11-17T21:18:44.9172506-03:00 | Response r1_04_g2_light_B_floresta_noite_rep1_1794961063298: status=SUCCESS rows=23467 dur=59.957s reason=
+2026-11-17T21:18:53.3799302-03:00 | Capturing r1_04_g2_light_D_combate_comum_rep1 PID=2732 timed=60s
+2026-11-17T21:19:54.5130587-03:00 | Response r1_04_g2_light_D_combate_comum_rep1_1794961132659: status=SUCCESS rows=20228 dur=59.989s reason=
+2026-11-17T21:20:02.8896150-03:00 | Capturing r1_04_g2_light_C_agua_chuva_rep1 PID=2732 timed=60s
+2026-11-17T21:21:03.9725605-03:00 | Response r1_04_g2_light_C_agua_chuva_rep1_1794961202199: status=SUCCESS rows=16985 dur=59.933s reason=
+2026-11-17T21:22:48.3713961-03:00 | Capturing r2_04_g2_light_A_vila_dia_rep2 PID=13340 timed=60s
+2026-11-17T21:55:42.2472214-03:00 | Response r2_04_g2_light_A_vila_dia_rep2_1794961367515: status=FAILED rows=14631 dur=37.656s reason=DURATION_OUT_OF_RANGE (37.656s not in [55, 65])
+2026-11-17T21:55:42.6277993-03:00 | Helper stopping cleanly.
