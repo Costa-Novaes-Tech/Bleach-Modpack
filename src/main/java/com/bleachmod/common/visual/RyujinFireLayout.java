@@ -222,6 +222,8 @@ public final class RyujinFireLayout {
         double smoke=RyujinSkullPresentation.smoke(tick);
         if(smoke<.001)return;
         for(int i=0;i<4;i++){
+            // Replace these billboards with curved bands; do not simply stack more cards.
+            if(RyujinSkullVeil.enabled())continue;
             double theta=i*Math.PI*2/4;
             double x=Math.cos(theta)*(17+.5*Math.sin(tick*.15+i));
             double y=15+Math.sin(theta)*12;

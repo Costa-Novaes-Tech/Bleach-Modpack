@@ -1,0 +1,13 @@
+{
+  "source": "Minecraft framebuffer; no desktop capture, no microphone",
+  "fps": 20,
+  "width": 1280,
+  "height": 720,
+  "wall_start_ms": 1794933665534,
+  "accepted_frames": 390,
+  "queue_drops": 3,
+  "repeated_frames": 63,
+  "note": "Repeated frames preserve wall time when rendering/capture stalls. Not a performance benchmark.",
+  "error": "",
+  "encoder_exit": 0
+}

@@ -1,0 +1,28 @@
+{
+  "sandbox": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-7-1794933876964738200",
+  "trial": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-7-1794933876964738200\\ryujin-bankai-qa\\cycle118-1794933923475\\08_cancel_after_commit",
+  "jar_sha256": "6087326dfb239ef72701b452b88e08887c1c9261fe9463b40cef9f560060ad2c",
+  "files": {
+    "console.log": "f56e80581c2197971a9627c385b1a27f255f8dfb6703b41eb623089f1bf658f6",
+    "frame-t070.png": "4aac5afff7a8b5993caeb0dac508552559720c24a6de8df3006f385b1ceda45a",
+    "frame-t112.png": "acf18b8ddb0208af6635be0cbcf89bbc7dab8c1cd89b16110d674b74ad67ada2",
+    "frame-t116.png": "ff991894eec37423f05bdc3d44910ab231cb37b50fb1082bc649faf26eff826a",
+    "frame-t144.png": "2bcd77655b5e7176c7bf0ad455f22d9021f228754eb248eafd1fe87328ef16d6",
+    "frame-t156.png": "3a34ac0ff36a87c68d13e5b4e0f22fdb79e7657638b01463d2b3b217219c397f",
+    "frame-t175.png": "bdf2f57b0f94c43f9bdf011c4f234bcddcb87a31ae7d40b8b166e695b45dc0bc",
+    "frame-t181.png": "890b6fed4db08e9e64e7532ed7f216fc6f97f3c48a0ac84fd9c89871bcfd3851",
+    "frame-t187.png": "bccd8517e96d8c6e433853e5e5865496bdd817189b8614d0bc7ed1cceb6b15d4",
+    "frame-t193.png": "2b2f50537c124f7902cdc5fba5079b2918762ef4eff7c383aad6b9017749e651",
+    "frame-t196.png": "af5c725b56890f307f3dc8e00bfedb8638462b46c2446c3fac5867e4fad20b34",
+    "frame-t199.png": "2f94976f5be917defe6f426acca764aea84c4b6d2b8c2699bf10df582ef16cb4",
+    "frame-t206.png": "7f3bcde7cab6a159a4c015d1226e11e1b1f9b8b593aa980ab4c76eb8e7d53d7f",
+    "frame-t207.png": "617ec47c584d3e84b50871588e914752130b3b93350b0d6f5d22a5870f1b8e47",
+    "frame-t210.png": "3aa78607d4292fc016823b4e635a924a13856e04757644f90ef3a434d9adde28",
+    "frame-t220.png": "a1ce015e9adcc524822b6d07d18a5a414325c4f41ec6610d479104771b66b594",
+    "frame-t320.png": "87b809f93d5fa7aff87d5f90c6c4ce776ac3923212872916248daa25dd25306a",
+    "frame-times.csv": "146bed0b66fbb8a95d246783339d21611ac1c5cefc75894a5e6a7274b7dacbf1",
+    "frames.jsonl": "14b77b48933286589f80c197a43a4b80aee0ba5ddd57562229088a29b9201032",
+    "performance.json": "dca117fe4b4ff2de4455a697903baec097f837a3e74e2fe4849edcfc36667771",
+    "profile-manifest.json": "8e0d1159d88feec94b3828b4cb882dc8c3a36d0eaa4b90e0c6631c779d2fc584"
+  }
+}

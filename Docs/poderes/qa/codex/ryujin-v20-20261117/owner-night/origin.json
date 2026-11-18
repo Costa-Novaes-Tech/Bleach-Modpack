@@ -1,0 +1,28 @@
+{
+  "sandbox": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-1-1794933159568131600",
+  "trial": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\run-benihime-qa\\v17-shimmer-1-1794933159568131600\\ryujin-bankai-qa\\cycle118-1794933235686\\02_night_front",
+  "jar_sha256": "f5f0e994cb75c52665e87a78cec2c12716847edf44ad7577cbd84a5205951e53",
+  "files": {
+    "console.log": "717702ad14350c0f5b81b889e39bb368e45348cb6d5f574a07f4e9a15d6c51f7",
+    "frame-t070.png": "87bfffe36d6a7c5f5f4cfa63b7ce9117948af22bc2b8d9e9278863a3f121e28a",
+    "frame-t112.png": "565a62aecaf42bd8cc99024486682627175a4693d2725179cf2757fa05fedcbf",
+    "frame-t116.png": "55d8d36eafa8d34f251b8fbe7f6ec8ea3724f72cd40faeb8a7cff14b2e998b9e",
+    "frame-t144.png": "260cebddc71501f96ef3b573979fc70a7b1d618a73d0f23ea18b6bd8cae0eaec",
+    "frame-t175.png": "e21034728f127fdcb70b3bd75ad8abb4e0abffa25fb15b2f0e8cbb851d08e9f6",
+    "frame-t181.png": "9d8a585d99226826dda95f06da4b7a28f7fd64f8812a82d6da7f63ad357eedde",
+    "frame-t187.png": "cc2cf7f5942968a67300349be921d873a7353391bddd17facf6a43aedb46e5bd",
+    "frame-t196.png": "c8f1f1440cc54067dcb53947a9aa1a060eb1c9a482e277e454eeb04c17fe93f9",
+    "frame-t199.png": "3da5846ae392b432917d42f222e1c9f8aa76cb439ccddc0abee5409cacecc8cb",
+    "frame-t206.png": "3d1413bdf435ed0e21bdb0a4d4573365aa75827b728e39c0c3f6c698e67aca63",
+    "frame-t207.png": "a7832a86c9f4898fb29426e49d03a722a7f04b9a057d103c7002fc3d578c3dd4",
+    "frame-t210.png": "799bf7561ff453d8e9437c18f5b4a9582c3536f2f098ebb7926f2a3f60e687a6",
+    "frame-t220.png": "5b0ab0eaf3339ea9de5f2b03528849e70e21007f30094a0fd75b555c28ae1c5e",
+    "frame-t320.png": "54e0144829c1cf81e7001161625514bbe2fe7f2600ae8f098488ed3b65b2c7af",
+    "frame-times.csv": "87619446d21eb2c6747e18e8ecc8bee947abde0bc27dbf88c05f39c143521c04",
+    "frames.jsonl": "ed9670805387789e7f381ad9ec3ea2c324f888888b82bc165f4a08c829be9589",
+    "performance.json": "9f42a990f67b30a91ce3d1bd0562570a956d656403e31397ae5ecae513e1e060",
+    "profile-manifest.json": "b29d09a364866ea6e4c9be356922b15b0528f65b536e310838fbb688612b1d9b",
+    "scene-video.mp4": "a992e97ab6a771cb12574bd1986495fad7af581fcda18b2f3a2ff2edf88ac2d8",
+    "video-capture.json": "e992bd6117a1280de33c76e4693f4f6f18afc58038256e77dfd5fc76d44c38ac"
+  }
+}

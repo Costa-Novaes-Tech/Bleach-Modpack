@@ -5,7 +5,7 @@ public final class BenihimeEntranceTimeline {
     public static final int DURATION = 560;
     public enum Phase {
         KNEEL(0), CURTAIN_RISE(72), CLOSED(108), REACH(138), GRIP(166),
-        PULL(176), FACE(236), CRAWL(260), GROUND_HOLD(340), RISE(376),
+        PULL(176), FACE(236), CRAWL(260), GROUND_HOLD(340), SUTURE(376),
         THREADS(450), SETTLE(520);
         private final int start;
         Phase(int start) { this.start = start; }

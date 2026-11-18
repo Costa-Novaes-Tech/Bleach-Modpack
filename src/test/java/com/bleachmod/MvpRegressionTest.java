@@ -16,6 +16,10 @@ import java.util.*;
 public final class MvpRegressionTest {
     private static int count;
     public static void main(String[] args) {
+        test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
+        test("Ryujin smoke flow protects sockets, nose and both tooth margins",com.bleachmod.client.model.RyujinSkullFlowRegression::masks);
+        test("Ryujin smoke flow is bounded, deterministic and independent of render FPS",com.bleachmod.client.model.RyujinSkullFlowRegression::motion);
+        test("Ryujin curved smoke shares joins and follows actor coordinates",com.bleachmod.client.model.RyujinSkullFlowRegression::veil);
         test("Ryujin mouth clearance stays rooted, leaves side fire intact and follows actor rotation",()->{
             for(double yaw:new double[]{0,.7,Math.PI/2}){
                 var anchor=new net.minecraft.world.phys.Vec3(12,4,-9);
@@ -104,7 +108,9 @@ public final class MvpRegressionTest {
                 // The revised scene no longer draws the legacy solar pull strips.
                 var skull=com.bleachmod.common.visual.RyujinSkullPresentation.sample(t);
                 int cavity=skull.opacity()*(.65+.35*skull.jawOpen())>=.001?16:0;
-                yes(cards.size()+veins.size()+cavity+14+16<=com.bleachmod.common.visual.RyujinFireLayout.CARD_LIMIT);
+                int veil=com.bleachmod.common.visual.RyujinSkullVeil.sample(anchor,front,t,detail,3).size();
+                // The volume veil and legacy flat cavity are mutually exclusive.
+                yes(cards.size()+veins.size()+Math.max(cavity,veil)+14+16<=com.bleachmod.common.visual.RyujinFireLayout.CARD_LIMIT);
                 if(t<=78||t>=210)yes(veins.isEmpty());
                 for(var v:veins){
                     yes(v.from().subtract(anchor).dot(front)<=-16);

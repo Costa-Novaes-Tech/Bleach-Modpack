@@ -25,15 +25,15 @@ public final class BenihimeEntranceCamera {
     private static Vec3 graspFocus(double age) {
         var rig=BenihimeEntranceGeometry.sample(age);
         // Include the palm and the moving hem instead of aiming at a hardcoded curtain centre.
-        return BenihimeEntranceGeometry.hemAnchor(age).add(.2,.08,.08).lerp(rig.left().wrist(),.22);
+        return BenihimeEntranceGeometry.hemAnchor(age).add(-.2,.08,.08).lerp(rig.right().wrist(),.22);
     }
     private static Frame grasp(double age) {
         Vec3 focus=graspFocus(age);
-        return new Frame(focus.add(-3.4,.65,-4.4),focus,42);
+        return new Frame(focus.add(3.4,.65,-4.4),focus,42);
     }
     private static Frame reveal(double age) {
         Vec3 focus=graspFocus(age).lerp(BenihimeEntranceGeometry.sample(age).head(),.65);
-        return new Frame(new Vec3(-4.6,5.8,2),focus,50);
+        return new Frame(new Vec3(4.6,5.8,2),focus,50);
     }
     public static Frame sample(double age) {
         age=BenihimeEntranceTimeline.clamp(age);

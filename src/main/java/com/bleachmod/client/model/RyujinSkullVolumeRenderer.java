@@ -3,6 +3,7 @@ package com.bleachmod.client.model;
 import com.bleachmod.Reference;
 import com.bleachmod.common.visual.RyujinSkullMesh;
 import com.bleachmod.common.visual.RyujinSkullPresentation;
+import com.bleachmod.common.visual.RyujinSkullFlow;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
@@ -25,7 +26,7 @@ public final class RyujinSkullVolumeRenderer {
     private static final class Types extends RenderType {
         private Types(){super("ryujin_volume_types",DefaultVertexFormat.NEW_ENTITY,VertexFormat.Mode.TRIANGLES,256,false,true,()->{},()->{});}
         static final RenderType FACE=create("ryujin_skull_volume",DefaultVertexFormat.NEW_ENTITY,VertexFormat.Mode.TRIANGLES,262144,false,true,
-                CompositeState.builder().setShaderState(new ShaderStateShard(RyujinSolarShader::get))
+                CompositeState.builder().setShaderState(new ShaderStateShard(RyujinSkullMaterial::get))
                         .setTextureState(new TextureStateShard(TEX,false,false))
                         .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL)
                         .setLightmapState(LIGHTMAP).setOverlayState(OVERLAY)
@@ -56,13 +57,14 @@ public final class RyujinSkullVolumeRenderer {
         }
         return mesh!=null;
     }
-    public static boolean render(PoseStack pose,Vec3 camera,Vec3 anchor,Vec3 forward,double tick){
+    public static boolean render(PoseStack pose,Vec3 camera,Vec3 anchor,Vec3 forward,int owner,double tick){
         if(!available())return false;
         var current=mesh;if(current==null)return false;
         var frame=RyujinSkullPresentation.sample(tick);
         if(frame.opacity()<.001||anchor.distanceToSqr(camera)>128*128)return true;
         renderedTriangles+=current.triangles().size();
         double open=frame.jawOpen(),lift=current.jawLift(open);
+        var flow=RyujinSkullFlow.sample(tick,owner,RyujinSkullFlow.enabled()&&RyujinSkullMaterial.ready());
         Vec3 at=anchor.subtract(forward.scale(26)).add(0,-2,0).subtract(camera);
         pose.pushPose();pose.translate(at.x,at.y,at.z);
         float yaw=(float)Math.toDegrees(Math.atan2(-forward.x,forward.z));
@@ -88,17 +90,19 @@ public final class RyujinSkullVolumeRenderer {
             if(t.part().equals("throat"))continue;
             boolean back=t.part().equals("cranium_rear")||t.part().equals("lower_jaw_depth");
             if(back!=(pass==0))continue;
-            vertex(out,pose,t.part(),t.a(),frame,tick,open,lift,back);
-            vertex(out,pose,t.part(),t.b(),frame,tick,open,lift,back);
-            vertex(out,pose,t.part(),t.c(),frame,tick,open,lift,back);
+            vertex(out,pose,t.part(),t.a(),frame,tick,open,lift,back,flow);
+            vertex(out,pose,t.part(),t.b(),frame,tick,open,lift,back,flow);
+            vertex(out,pose,t.part(),t.c(),frame,tick,open,lift,back,flow);
           }
+          if(pass==1)RyujinSkullMaterial.configure(tick,owner,flow.strength());
           buffers.endBatch(type);
         }
         pose.popPose();return true;
     }
     private static void vertex(VertexConsumer out,PoseStack pose,String part,RyujinSkullMesh.Vertex v,
-                               RyujinSkullPresentation.Frame frame,double tick,double open,double lift,boolean back){
-        Vec3 p=RyujinSkullMesh.pose(part,v.at(),open,lift);
+                               RyujinSkullPresentation.Frame frame,double tick,double open,double lift,boolean back,RyujinSkullFlow.Frame flow){
+        Vec3 source=back?v.at():RyujinSkullFlow.deform(v.at(),v.u(),v.v(),v.smokeMask(),flow);
+        Vec3 p=RyujinSkullMesh.pose(part,source,open,lift);
         float density=RyujinSkullPresentation.reveal(tick,p.y*.625-2,-p.x*1.25);
         // Small deterministic relief response, with a night floor. This is material
         // shading, not a claim of physical shadow casting or extra Shimmer lights.
@@ -112,7 +116,7 @@ public final class RyujinSkullVolumeRenderer {
         }
         float alpha=(float)(frame.opacity()*density*(back?.28F:1)*fade);
         out.vertex(pose.last().pose(),(float)p.x,(float)p.y,(float)p.z).color(r,g,b,(int)(255*alpha))
-                .uv(v.u(),v.v()).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT)
+                .uv(v.u(),v.v()).overlayCoords(back?0:Math.round(v.smokeMask()*255),0).uv2(LightTexture.FULL_BRIGHT)
                 .normal(pose.last().normal(),(float)v.normal().x,(float)v.normal().y,(float)v.normal().z).endVertex();
     }
 }

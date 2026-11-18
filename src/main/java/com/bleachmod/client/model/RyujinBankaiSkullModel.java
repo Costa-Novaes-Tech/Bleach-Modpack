@@ -39,10 +39,11 @@ public final class RyujinBankaiSkullModel {
     }
     private RyujinBankaiSkullModel(){ }
     public static void remove(int id){SCENES.remove(id);}
-    public static void clear(){SCENES.clear();RyujinSkullVolumeRenderer.clear();}
+    public static void clear(){SCENES.clear();RyujinSkullVolumeRenderer.clear();RyujinSmokeV21Renderer.clear();}
 
     public static void render(PoseStack pose,Vec3 camera,Vec3 anchor,Vec3 forward,int owner,double tick){
-        if(RyujinSkullVolumeRenderer.render(pose,camera,anchor,forward,tick))return;
+        if(RyujinSmokeV21Renderer.renderBankai(pose,camera,anchor,forward,tick,owner))return;
+        if(RyujinSkullVolumeRenderer.render(pose,camera,anchor,forward,owner,tick))return;
         var frame=RyujinSkullPresentation.sample(tick);
         if(frame.opacity()<.001F || anchor.distanceToSqr(camera)>128*128)return;
         var skull=SCENES.computeIfAbsent(owner,id->new Skull());skull.tick=tick;

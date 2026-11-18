@@ -38,6 +38,14 @@ Referências primárias consultadas para estas regras: [GeckoLib 4 Animation Con
 
 ---
 
+### Malha livre, volume e transferência — Ryūjin v19, 12/11/2026
+
+Consultar o [protocolo reutilizável de modelagem, rigs e VFX](../../../Docs/poderes/protocolo-modelagem-rigs-vfx-2026-11-12.md) ao transferir o laboratório da caveira para outro asset. Ele separa fonte, export nativo, parser, articulação, materiais e prova no cliente; não aplicar a toda tarefa de documentação.
+
+- O OBJ nativo da v19 foi consumido por um renderer próprio. Seu parser e suas poses são específicos da caveira, não skinning genérico da Benihime nem prova de suporte a malha livre no construtor padrão GeckoLib. Provar o caminho efetivo antes de remodelar um personagem inteiro.
+- Validar também domínio UV versus dimensões do PNG e topologia/UVs do export. Dentes detalhados e uma cavidade escura foram reprovados no cliente apesar da prova estrutural: observar escala, perfil e sentido da articulação antes de promover.
+- Contabilizar triângulos e sobreposição transparente além de cartões. O par medido da v19 custou mais que o fallback; não converter menor contagem de cartões em promessa de desempenho. Fonte, erros e limites estão no protocolo; planos novos de fumaça/Benihime não são resultados implementados.
+
 ## 1. Ciclo de Vida do Asset
 
 ### Lição de correntes e efeitos na cabeça — Ryūjin v14, 06/11/2026
@@ -196,3 +204,10 @@ Antes de concluir qualquer entrega de design ou modelo:
 3. **Coreografia Cinemática de Câmeras**:
    - Habilidades de alto impacto utilizam a integração com `CinematicDirector` no evento `ViewportEvent.ComputeCameraAngles`.
    - Estruturação em múltiplos planos (*Shots*): plano baixo de lançamento, plano orbital heróico em ângulo holandês (*Dutch angle* de 3°–5°), mergulho rasante com zoom de FOV (teleobjetiva de 50°–60°) e plano aberto de impacto no solo com *Screen Shake* quadrático e retorno suave ao controle do jogador.
+
+
+## Material animado que mascara outro objeto — Ryujin v20
+
+- Quando a fumaça também mascara um prop luminoso, separar o fluxo de cor da cobertura/depth canônica e proteger cavidades/dentes. Validar o programa no cliente real; compilar Java não prova GLSL.
+- Faixas curvas precisam de prova frontal e em ¾: joins corretos e orçamento baixo não impedem a aparência de aletas soltas. Sobrepor a borda interna atrás da máscara pode integrar a neblina sem encobrir o rosto.
+- Manter comparações de custo com o mesmo JAR e controles locais, sem captura. Reload gráfico bem-sucedido não comprova áudio íntegro: registrar erros de streams separadamente. [Prova, correção e limites da v20](../../../Docs/poderes/ryujin-v20-rosto-fumaca-neblina-2026-11-17.md).

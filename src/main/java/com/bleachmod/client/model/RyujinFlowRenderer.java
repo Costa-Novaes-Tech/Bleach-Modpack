@@ -61,6 +61,12 @@ public final class RyujinFlowRenderer {
                 CompositeState.builder().setShaderState(new ShaderStateShard(GameRenderer::getPositionColorShader))
                         .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL)
                         .setWriteMaskState(COLOR_WRITE).createCompositeState(false));
+        static final RenderType VEIL=create("ryujin_curved_skull_smoke",DefaultVertexFormat.NEW_ENTITY,VertexFormat.Mode.QUADS,2048,false,true,
+                CompositeState.builder().setShaderState(new ShaderStateShard(RyujinSolarShader::get))
+                        .setTextureState(new TextureStateShard(SMOKE_TEXTURE,false,false))
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL)
+                        .setLightmapState(LIGHTMAP).setOverlayState(OVERLAY)
+                        .setWriteMaskState(COLOR_WRITE).createCompositeState(false));
 
         private static RenderType flameType(String name,int size){
             return create(name,DefaultVertexFormat.NEW_ENTITY,VertexFormat.Mode.QUADS,size,false,true,
@@ -84,6 +90,25 @@ public final class RyujinFlowRenderer {
     public static RenderType eyeCrownType(){return compatible(Types.EYE_CROWN,EYE_CROWN_TEXTURE,RyujinSolarShader.shaderPackActive());}
     public static RenderType farFireType(){return compatible(Types.FAR_FIRE,FAR_FIRE_TEXTURE,RyujinSolarShader.usePackMaterial());}
     public static RenderType smokeType(){return RyujinSolarShader.usePackMaterial()?RenderType.entityTranslucent(SMOKE_TEXTURE):Types.SMOKE;}
+    public static int skullVeil(PoseStack pose,Vec3 camera,Vec3 anchor,Vec3 forward,double tick,int owner){
+        var quads=com.bleachmod.common.visual.RyujinSkullVeil.sample(anchor,forward,tick,
+                com.bleachmod.client.ClientVisualConfig.RYUJIN_FIRE_DETAIL.get(),owner);
+        if(quads.isEmpty())return 0;
+        var buffers=Minecraft.getInstance().renderBuffers().bufferSource();var out=buffers.getBuffer(Types.VEIL);
+        for(var q:quads){
+            float u=q.band()/4F,v=Math.floorMod((int)(tick/7)+q.band()*3,8)/8F;
+            veilVertex(out,pose,camera,q.a(),u,v+(1-q.from())*.125F,q.alphaFrom());
+            veilVertex(out,pose,camera,q.b(),u+.25F,v+(1-q.from())*.125F,q.alphaFrom());
+            veilVertex(out,pose,camera,q.c(),u+.25F,v+(1-q.to())*.125F,q.alphaTo());
+            veilVertex(out,pose,camera,q.d(),u,v+(1-q.to())*.125F,q.alphaTo());
+        }
+        buffers.endBatch(Types.VEIL);return quads.size();
+    }
+    private static void veilVertex(VertexConsumer out,PoseStack pose,Vec3 camera,Vec3 point,float u,float v,int alpha){
+        Vec3 p=point.subtract(camera);
+        out.vertex(pose.last().pose(),(float)p.x,(float)p.y,(float)p.z).color(115,113,119,alpha).uv(u,v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0,1,0).endVertex();
+    }
     /** Soft world-space cavity under the moving smoke, with no opaque rectangle or depth writes. */
     public static int smokeCavity(PoseStack pose,Vec3 camera,Vec3 anchor,Vec3 forward,double tick){
         var skull=com.bleachmod.common.visual.RyujinSkullPresentation.sample(tick);
