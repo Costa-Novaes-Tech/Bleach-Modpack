@@ -22,6 +22,7 @@ final class RyujinFrameProfiler {
         long now=System.nanoTime();
         if(previous!=0&&tick>=0&&tick<=com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION+20)SAMPLES.add(new Sample(tick,RyujinBankaiEntranceClient.localPlaybackTick(),(now-previous)/1e6,
                 RyujinSunVisual.cardCount(),RyujinSunVisual.particleCount(),RyujinSunVisual.flameCount(),RyujinSolarLight.count(),
+                com.bleachmod.common.visual.RyujinSkullPresentation.sample(tick).opacity()<.001f ? 0 :
                 com.bleachmod.client.model.RyujinSmokeV21Material.active()
                         ? com.bleachmod.client.model.RyujinSmokeV21Renderer.lastBaseTriangles()
                           + com.bleachmod.client.model.RyujinSmokeV21Renderer.lastSmokeTriangles()

@@ -13,6 +13,9 @@ uniform float BaseOuterScale;
 uniform float RearShellAlpha;
 uniform float FrontViewDot;
 uniform float SceneOpacity;
+uniform float SceneSeconds;
+uniform float OwnerPhase;
+uniform float FlowStrength;
 
 in float vertexDistance;
 in vec4 vertexColor;
@@ -43,6 +46,14 @@ void main() {
         discard;
     }
 
-    vec3 rgb = canonical.rgb * vertexColor.rgb * ColorModulator.rgb * mix(0.70, 1.0, frontViewFactor * profileFade);
+    // Move charcoal detail inside the face while preserving the original alpha/depth
+    // silhouette. The mask excludes sockets, nose and tooth margins.
+    float flowMask = allowFade * FlowStrength * smoothstep(0.68, 0.95, canonical.a);
+    float slow = sin(texCoord0.y * 27.0 + texCoord0.x * 17.0 - SceneSeconds * 1.8 + OwnerPhase);
+    float shear = cos(texCoord0.x * 31.0 - texCoord0.y * 13.0 + SceneSeconds * 1.2 + OwnerPhase);
+    vec2 flowUV = vec2(shear * 0.004, slow * 0.011) * flowMask;
+    vec3 movingCharcoal = texture(Sampler0, texCoord0 + flowUV).rgb;
+    vec3 rgb = mix(canonical.rgb, movingCharcoal, flowMask) * vertexColor.rgb * ColorModulator.rgb
+            * mix(0.70, 1.0, frontViewFactor * profileFade);
     fragColor = linear_fog(vec4(rgb, alpha), vertexDistance, FogStart, FogEnd, FogColor);
 }

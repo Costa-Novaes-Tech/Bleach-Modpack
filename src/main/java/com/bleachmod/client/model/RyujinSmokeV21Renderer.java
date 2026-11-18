@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import com.bleachmod.common.visual.RyujinSkullPresentation;
+import com.bleachmod.common.visual.RyujinSkullFlow;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
@@ -158,7 +159,8 @@ public final class RyujinSmokeV21Renderer {
         shader.safeGetUniform("SceneOpacity").set(sceneOpacity);
     }
 
-    private static void configureBaseShader(PoseStack pose, float outerScale, float rearAlpha) {
+    private static void configureBaseShader(PoseStack pose, float outerScale, float rearAlpha,
+                                            double ageTicks, int actorSeed, float flowStrength) {
         var shader = RyujinSmokeV21Material.skullBaseShader();
         if (shader == null) return;
         var center = new org.joml.Vector3f(0.0f, 18.0f, 0.0f);
@@ -174,6 +176,9 @@ public final class RyujinSmokeV21Renderer {
         shader.safeGetUniform("RearShellAlpha").set(rearAlpha);
         shader.safeGetUniform("FrontViewDot").set(frontDot);
         shader.safeGetUniform("SceneOpacity").set(sceneOpacity);
+        shader.safeGetUniform("SceneSeconds").set((float) (ageTicks * .05));
+        shader.safeGetUniform("OwnerPhase").set(Math.floorMod(actorSeed, 97) * .317F);
+        shader.safeGetUniform("FlowStrength").set(flowStrength);
     }
 
     /**
@@ -266,12 +271,15 @@ public final class RyujinSmokeV21Renderer {
     public static boolean renderBankai(PoseStack pose, Vec3 camera, Vec3 anchor, Vec3 forward,
                                        double ageTicks, int actorSeed) {
         if (!RyujinSmokeV21Material.active()) return false;
+        lastBaseTriangles = 0;
+        lastSmokeQuads = 0;
+        lastSmokeTriangles = 0;
         var frame = RyujinSkullPresentation.sample(ageTicks);
         if (frame.opacity() < .001f || anchor.distanceToSqr(camera) > 128 * 128) return true;
         if (ensureSkullLoaded() == null) return false;
         sceneOpacity = frame.opacity();
         renderSkullComposition(pose, camera, anchor, forward, ageTicks, actorSeed,
-                .62f, .08f, frame.jawOpen());
+                .78f, .08f, frame.jawOpen());
         return true;
     }
 
@@ -286,6 +294,7 @@ public final class RyujinSmokeV21Renderer {
         if (mesh == null) return;
 
         double lift = RyujinSmokeV21Mesh.jawLift(jawOpen);
+        var faceFlow = RyujinSkullFlow.sample(ageTicks, actorSeed, RyujinSkullFlow.enabled());
         Vec3 at = anchor.subtract(forward.scale(26.0)).add(0.0, -2.0, 0.0).subtract(camera);
 
         var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
@@ -321,12 +330,12 @@ public final class RyujinSmokeV21Renderer {
                 if (t.part().equals("throat")) continue;
                 boolean back = t.part().equals("cranium_rear") || t.part().equals("lower_jaw_depth");
                 if (back != (pass == 0)) continue;
-                emitSkullTriVert(out, pose, t.part(), t.a(), jawOpen, lift, back);
-                emitSkullTriVert(out, pose, t.part(), t.b(), jawOpen, lift, back);
-                emitSkullTriVert(out, pose, t.part(), t.c(), jawOpen, lift, back);
+                emitSkullTriVert(out, pose, t.part(), t.a(), jawOpen, lift, back, faceFlow);
+                emitSkullTriVert(out, pose, t.part(), t.b(), jawOpen, lift, back, faceFlow);
+                emitSkullTriVert(out, pose, t.part(), t.c(), jawOpen, lift, back, faceFlow);
                 lastBaseTriangles++;
             }
-            configureBaseShader(pose, baseOuterScale, rearAlpha);
+            configureBaseShader(pose, baseOuterScale, rearAlpha, ageTicks, actorSeed, faceFlow.strength());
             buffers.endBatch(type);
         }
 
@@ -337,8 +346,11 @@ public final class RyujinSmokeV21Renderer {
     }
 
     private static void emitSkullTriVert(VertexConsumer out, PoseStack pose, String part, RyujinSmokeV21Mesh.Vertex v,
-                                         double jawOpen, double lift, boolean back) {
-        Vec3 p = RyujinSmokeV21Mesh.pose(part, v.at(), jawOpen, lift);
+                                         double jawOpen, double lift, boolean back, RyujinSkullFlow.Frame flow) {
+        float smokeRegion = back ? 0 : RyujinSkullFlow.mask(v.u(), v.v());
+        Vec3 subtle = RyujinSkullFlow.deform(v.at(), v.u(), v.v(), smokeRegion, flow);
+        Vec3 source = v.at().add(subtle.subtract(v.at()).scale(4.0));
+        Vec3 p = RyujinSmokeV21Mesh.pose(part, source, jawOpen, lift);
         double facing = Math.abs(v.normal().z);
         double tint = back ? 0.34 : 0.60 + 0.16 * facing;
         int r = (int) (255.0 * tint), g = (int) (255.0 * tint), b = (int) (255.0 * (tint + 0.02));

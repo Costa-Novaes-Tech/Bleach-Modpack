@@ -68,7 +68,11 @@ void main() {
     // Erosao organica de contorno: a borda muda de forma enquanto a massa desliza
     float combinedDensity = mainSmoke.a * (0.62 + 0.56 * eddySmoke.a);
     float erodeLow = 0.07 + 0.11 * gLocal * (1.0 - mainSmoke.a);
-    float finalAlpha = smoothstep(erodeLow, 0.84, combinedDensity) * vertexColor.a * ColorModulator.a * grazingAlpha * SceneOpacity;
+    // The atlases average low alpha. Preserve their irregular shape, but give the
+    // face and wall connectors enough coverage to read against a night sky.
+    float coverage = smoothstep(erodeLow * 0.55, 0.66, combinedDensity);
+    float finalAlpha = min(0.62, pow(coverage, 0.72) * 1.18 * vertexColor.a
+            * ColorModulator.a * grazingAlpha * SceneOpacity);
 
     if (finalAlpha < 0.008) {
         discard;
@@ -76,7 +80,8 @@ void main() {
 
     // Contraste interno suave de carvao / cinza-escuro (dobras vivas sem chapa lisa)
     vec3 darkShade = mix(mainSmoke.rgb, eddySmoke.rgb * 0.88, 0.34);
-    vec3 finalRgb = darkShade * vertexColor.rgb * ColorModulator.rgb;
+    vec3 finalRgb = max(darkShade, vec3(0.14)) * (0.78 + 0.45 * vertexColor.rgb)
+            * ColorModulator.rgb;
 
     vec4 color = vec4(finalRgb, finalAlpha);
     fragColor = linear_fog(color, vertexDistance, FogStart, FogEnd, FogColor);

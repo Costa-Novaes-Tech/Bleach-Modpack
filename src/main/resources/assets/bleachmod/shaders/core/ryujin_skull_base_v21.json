@@ -30,6 +30,9 @@
     { "name": "BaseOuterScale", "type": "float", "count": 1, "values": [ 0.65 ] },
     { "name": "RearShellAlpha", "type": "float", "count": 1, "values": [ 0.14 ] },
     { "name": "FrontViewDot", "type": "float", "count": 1, "values": [ 1.0 ] },
-    { "name": "SceneOpacity", "type": "float", "count": 1, "values": [ 1.0 ] }
+    { "name": "SceneOpacity", "type": "float", "count": 1, "values": [ 1.0 ] },
+    { "name": "SceneSeconds", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "OwnerPhase", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "FlowStrength", "type": "float", "count": 1, "values": [ 0.0 ] }
   ]
 }

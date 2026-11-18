@@ -22,3 +22,17 @@ O profiler registra p50 de 25,26 ms no trecho sustentado do v21 e 42,48 ms no v2
 ## Próxima revisão
 
 Executar uma cena contínua com um segundo cliente e comparar a leitura do rosto, da garganta e das conexões com o paredão em dia e noite. Medir novamente sem captura de quadros no trecho cronometrado. Manter o seletor experimental até essa revisão visual e de custo.
+
+## Correção do playtest manual — 18/11/2026
+
+A gravação do usuário revelou `resourcePacks:[]` no `run/options.txt`. O comando manual anterior ativava Java/Shimmer, mas não selecionava `RyujinSunV16Full.zip`, `RyujinAudio15Local.zip` nem `RyujinAudio15HeavyMusicLocal.zip`. Assim, o sol usava o atlas antigo e a trilha B não tinha seu arquivo de som. O log confirmava `Reloading ResourceManager: vanilla, mod_resources` apesar de o Shimmer estar carregado. A cena gravada não representava o candidato visual e sonoro completo.
+
+`tools/visual_lab/prepare_ryujin_playtest.py --apply` agora verifica os três ZIPs, preserva a seleção de outros packs, salva `options.txt.before-ryujin-v21` e ativa sol, áudio base e música B nessa ordem. Uma segunda execução não reescreve o arquivo. A mesma preparação pode receber `--run-dir run-benihime-qa/base` para comparação QA. O teste QA também precisa de `-PryujinV14Pilot=true -PryujinContinuousSolar=true`, além de `-PryujinSmokeV21=true` e `-PshimmerPilot=true`, para corresponder ao perfil manual.
+
+O perfil manual agora falha na configuração do Gradle se os packs não estiverem selecionados, evitando outro teste silencioso com sol/áudio antigos. Com o perfil completo, `night_front` foi concluído em `run-benihime-qa/base/ryujin-bankai-qa/cycle118-1795006732455/02_night_front`: o log registra os três packs, `music.ryujin_entrance` e a API de luz Shimmer; as capturas de `t148`, `t175` e `t199` recuperam o disco solar contínuo e o sol retido na boca da caveira. Essa captura antecede o reforço posterior de densidade dos cartões de fumaça.
+
+A v21 anterior animava cartões externos, mas mantinha a textura principal do rosto parada. O material do rosto agora desloca apenas a cor interna nas regiões mascaradas e aplica pequena deformação temporal na malha, preservando alfa/profundidade dos olhos, nariz e dentes. Esta correção exige nova comparação visual em movimento e observador; não basta o teste de compilação.
+
+O QA seguinte, com o mesmo perfil completo e fumaça reforçada, concluiu `night_front` em `run-benihime-qa/base/ryujin-bankai-qa/cycle118-1795007192844/02_night_front`. As capturas `frame-t175.png`, `frame-t187.png`, `frame-t193.png` e `frame-t199.png` mostram o sol inteiro e luminoso, o paredão e uma face de fumaça mais legível atrás do sol; no instante da mordida, a boca ainda contém o disco. O evento de música e a inicialização da luz Shimmer constam no log. A limpeza após o selo e após a cena foi verdadeira, sem erro de compilação de shader nesse ensaio. A inspeção de capturas comprova a composição estática nesses marcos; audição, movimento contínuo e visão de observador ainda requerem teste humano.
+
+O custo da v21 continua aberto: no trecho de sol sustentado com captura automática e outro processo que mantinha o log ocupado, o profiler registrou p50 de 29,12 ms e p95 de 56,92 ms (83 amostras). Não usar essa medição como prova de desempenho estável; repetir em cliente isolado e sem capturas antes de homologar. O seletor v21 permanece desligado por padrão.
