@@ -1,0 +1,442 @@
+[
+  {
+    "t_wall": 1794932042.841,
+    "kind": "world_reuse",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\saves\\F2-Photon2-Matrix-20261116"
+  },
+  {
+    "t_wall": 1794932043.339,
+    "kind": "client_launched",
+    "pid": 15600,
+    "shadow_mode": "VOXEL",
+    "world": "F2-Photon2-Matrix-20261116"
+  },
+  {
+    "t_wall": 1794932102.027,
+    "kind": "world_joined",
+    "seconds": 58.7
+  },
+  {
+    "t_wall": 1794932108.029,
+    "kind": "window",
+    "hwnd": 1050584,
+    "title": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "pid": 15600
+  },
+  {
+    "t_wall": 1794932109.277,
+    "kind": "command",
+    "label": "env_setup_0",
+    "command": "/gamemode creative @p"
+  },
+  {
+    "t_wall": 1794932110.611,
+    "kind": "command",
+    "label": "env_setup_1",
+    "command": "/gamerule doDaylightCycle false"
+  },
+  {
+    "t_wall": 1794932111.971,
+    "kind": "command",
+    "label": "env_setup_2",
+    "command": "/gamerule doMobSpawning false"
+  },
+  {
+    "t_wall": 1794932113.308,
+    "kind": "command",
+    "label": "env_setup_3",
+    "command": "/kill @e[type=!minecraft:player]"
+  },
+  {
+    "t_wall": 1794932114.798,
+    "kind": "command",
+    "label": "env_setup_4",
+    "command": "/fill 20 -61 -6 34 -61 6 minecraft:stone_bricks"
+  },
+  {
+    "t_wall": 1794932116.188,
+    "kind": "command",
+    "label": "env_setup_5",
+    "command": "/fill 20 -60 -6 34 -50 6 minecraft:air"
+  },
+  {
+    "t_wall": 1794932117.689,
+    "kind": "command",
+    "label": "env_setup_6",
+    "command": "/fill 32 -60 -5 32 -55 5 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794932119.122,
+    "kind": "command",
+    "label": "env_setup_7",
+    "command": "/fill 28 -60 0 28 -58 0 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794932120.499,
+    "kind": "command",
+    "label": "env_setup_8",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794932121.809,
+    "kind": "command",
+    "label": "env_setup_9",
+    "command": "/tp @p 22.5 -59.0 0.5 -88 10"
+  },
+  {
+    "t_wall": 1794932123.514,
+    "kind": "command",
+    "label": "01_daylight_time",
+    "command": "/time set 6000"
+  },
+  {
+    "t_wall": 1794932124.706,
+    "kind": "command",
+    "label": "01_daylight_weather",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794932126.016,
+    "kind": "framebuffer_screenshot",
+    "label": "000_01_daylight_off_r0",
+    "source": "2026-11-17_13.15.25.png",
+    "file": "00_000_01_daylight_off_r0.png",
+    "bytes": 354187,
+    "sha256": "98fdc7dea0356f9753841230104171f29e743db36c48a7c52df5e6448081892b"
+  },
+  {
+    "t_wall": 1794932126.718,
+    "kind": "framebuffer_screenshot",
+    "label": "001_01_daylight_off_r1",
+    "source": "2026-11-17_13.15.26.png",
+    "file": "01_001_01_daylight_off_r1.png",
+    "bytes": 340374,
+    "sha256": "d77c585f2c5403d629397be0bb23af18ae20931f06c629ae6af0a9a44b05e771"
+  },
+  {
+    "t_wall": 1794932127.431,
+    "kind": "framebuffer_screenshot",
+    "label": "002_01_daylight_off_r2",
+    "source": "2026-11-17_13.15.27.png",
+    "file": "02_002_01_daylight_off_r2.png",
+    "bytes": 322839,
+    "sha256": "ebab425fd25ba011a102de3a222aee24569aa93c2a513d1388250de1a5c9660c"
+  },
+  {
+    "t_wall": 1794932128.92,
+    "kind": "command",
+    "label": "01_daylight_fx_on",
+    "command": "/photon fx photon:fx_f2v_env_probe block 26 -59 0"
+  },
+  {
+    "t_wall": 1794932130.42,
+    "kind": "framebuffer_screenshot",
+    "label": "003_01_daylight_photon_r0",
+    "source": "2026-11-17_13.15.30.png",
+    "file": "03_003_01_daylight_photon_r0.png",
+    "bytes": 457136,
+    "sha256": "e68e2eb196958ac02b1752cc6638279b541821d2040f447eea1492c68c42b285"
+  },
+  {
+    "t_wall": 1794932131.183,
+    "kind": "framebuffer_screenshot",
+    "label": "004_01_daylight_photon_r1",
+    "source": "2026-11-17_13.15.30_2.png",
+    "file": "04_004_01_daylight_photon_r1.png",
+    "bytes": 451190,
+    "sha256": "956d18ffcae3b53da0f34e0c7e0a02ffae33769be0118098ec6a4e25d2ed5b41"
+  },
+  {
+    "t_wall": 1794932131.892,
+    "kind": "framebuffer_screenshot",
+    "label": "005_01_daylight_photon_r2",
+    "source": "2026-11-17_13.15.31.png",
+    "file": "05_005_01_daylight_photon_r2.png",
+    "bytes": 438267,
+    "sha256": "0b3fdc2cbe981eb99cc429822d352cb7d746042521f17630943d483d1e8b34b8"
+  },
+  {
+    "t_wall": 1794932133.279,
+    "kind": "command",
+    "label": "01_daylight_fx_off",
+    "command": "/photon fx remove block 26 -59 0 true"
+  },
+  {
+    "t_wall": 1794932134.892,
+    "kind": "command",
+    "label": "02_dusk_time",
+    "command": "/time set 12500"
+  },
+  {
+    "t_wall": 1794932136.079,
+    "kind": "command",
+    "label": "02_dusk_weather",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794932137.427,
+    "kind": "framebuffer_screenshot",
+    "label": "006_02_dusk_off_r0",
+    "source": "2026-11-17_13.15.37.png",
+    "file": "06_006_02_dusk_off_r0.png",
+    "bytes": 198179,
+    "sha256": "70205bb873617cd166871585ea601fb9a21367a1a754c63cf08b885cde43ae8b"
+  },
+  {
+    "t_wall": 1794932138.093,
+    "kind": "framebuffer_screenshot",
+    "label": "007_02_dusk_off_r1",
+    "source": "2026-11-17_13.15.37_2.png",
+    "file": "07_007_02_dusk_off_r1.png",
+    "bytes": 198491,
+    "sha256": "58285bc20a71cbdca4c2ecd5664d036acff1da7bc4483ec2bc31a6531cc38a02"
+  },
+  {
+    "t_wall": 1794932138.752,
+    "kind": "framebuffer_screenshot",
+    "label": "008_02_dusk_off_r2",
+    "source": "2026-11-17_13.15.38.png",
+    "file": "08_008_02_dusk_off_r2.png",
+    "bytes": 198149,
+    "sha256": "85dc412b72b6e6319ff9dae676cfbdf3dc135c3d253b34c815c56b188302026a"
+  },
+  {
+    "t_wall": 1794932140.264,
+    "kind": "command",
+    "label": "02_dusk_fx_on",
+    "command": "/photon fx photon:fx_f2v_env_probe block 26 -59 0"
+  },
+  {
+    "t_wall": 1794932141.752,
+    "kind": "framebuffer_screenshot",
+    "label": "009_02_dusk_photon_r0",
+    "source": "2026-11-17_13.15.41.png",
+    "file": "09_009_02_dusk_photon_r0.png",
+    "bytes": 418752,
+    "sha256": "482cf6300077df39af48edbb19ee9f071cd65fdab0f5052a2289023264bd5b54"
+  },
+  {
+    "t_wall": 1794932142.467,
+    "kind": "framebuffer_screenshot",
+    "label": "010_02_dusk_photon_r1",
+    "source": "2026-11-17_13.15.42.png",
+    "file": "10_010_02_dusk_photon_r1.png",
+    "bytes": 413670,
+    "sha256": "8ca0fd0affc21fcd2cee58b1fc4ac44eb425ffaae2296188056c15641c28b4d1"
+  },
+  {
+    "t_wall": 1794932143.187,
+    "kind": "framebuffer_screenshot",
+    "label": "011_02_dusk_photon_r2",
+    "source": "2026-11-17_13.15.42_2.png",
+    "file": "11_011_02_dusk_photon_r2.png",
+    "bytes": 412339,
+    "sha256": "8703a2fd61ba4325139a88b64bc0c5488a1bcc4f5a598ef00cc9dc33f0a67850"
+  },
+  {
+    "t_wall": 1794932144.605,
+    "kind": "command",
+    "label": "02_dusk_fx_off",
+    "command": "/photon fx remove block 26 -59 0 true"
+  },
+  {
+    "t_wall": 1794932146.2,
+    "kind": "command",
+    "label": "03_night_time",
+    "command": "/time set 18000"
+  },
+  {
+    "t_wall": 1794932147.388,
+    "kind": "command",
+    "label": "03_night_weather",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794932148.648,
+    "kind": "framebuffer_screenshot",
+    "label": "012_03_night_off_r0",
+    "source": "2026-11-17_13.15.48.png",
+    "file": "12_012_03_night_off_r0.png",
+    "bytes": 164549,
+    "sha256": "1707895e14eabffd85872884d96a24bd9f7284cacf43848a4a5c44285e5d5f33"
+  },
+  {
+    "t_wall": 1794932149.316,
+    "kind": "framebuffer_screenshot",
+    "label": "013_03_night_off_r1",
+    "source": "2026-11-17_13.15.49.png",
+    "file": "13_013_03_night_off_r1.png",
+    "bytes": 166581,
+    "sha256": "aa01eaec23089e9a7bb89983370d33da534a0b7b42b949ae5bf24da7edd50fd4"
+  },
+  {
+    "t_wall": 1794932149.961,
+    "kind": "framebuffer_screenshot",
+    "label": "014_03_night_off_r2",
+    "source": "2026-11-17_13.15.49_2.png",
+    "file": "14_014_03_night_off_r2.png",
+    "bytes": 169075,
+    "sha256": "dd468b947b4a89c5ef5b51755ad2cefa8b2145f4244fead7dbc2ff29c41be331"
+  },
+  {
+    "t_wall": 1794932151.473,
+    "kind": "command",
+    "label": "03_night_fx_on",
+    "command": "/photon fx photon:fx_f2v_env_probe block 26 -59 0"
+  },
+  {
+    "t_wall": 1794932152.992,
+    "kind": "framebuffer_screenshot",
+    "label": "015_03_night_photon_r0",
+    "source": "2026-11-17_13.15.52.png",
+    "file": "15_015_03_night_photon_r0.png",
+    "bytes": 433134,
+    "sha256": "18d2a87b6ffe7c1b5ddd3eb2f2a41b1230736d373613f159971e6a5af54491c8"
+  },
+  {
+    "t_wall": 1794932153.702,
+    "kind": "framebuffer_screenshot",
+    "label": "016_03_night_photon_r1",
+    "source": "2026-11-17_13.15.53.png",
+    "file": "16_016_03_night_photon_r1.png",
+    "bytes": 428644,
+    "sha256": "133fc9eb5b8230218b39806e6f1aaf94dea406019f3c1dc5070a5c7d6ab7f051"
+  },
+  {
+    "t_wall": 1794932154.468,
+    "kind": "framebuffer_screenshot",
+    "label": "017_03_night_photon_r2",
+    "source": "2026-11-17_13.15.54.png",
+    "file": "17_017_03_night_photon_r2.png",
+    "bytes": 428507,
+    "sha256": "743c77bd091bcd51b87be76a1c08582cbdd2ebde5ede91d9c487d8b8e42a1c35"
+  },
+  {
+    "t_wall": 1794932155.85,
+    "kind": "command",
+    "label": "03_night_fx_off",
+    "command": "/photon fx remove block 26 -59 0 true"
+  },
+  {
+    "t_wall": 1794932157.453,
+    "kind": "command",
+    "label": "04_rain_day_time",
+    "command": "/time set 6000"
+  },
+  {
+    "t_wall": 1794932158.63,
+    "kind": "command",
+    "label": "04_rain_day_weather",
+    "command": "/weather rain"
+  },
+  {
+    "t_wall": 1794932161.843,
+    "kind": "framebuffer_screenshot",
+    "label": "018_04_rain_day_off_r0",
+    "source": "2026-11-17_13.16.01.png",
+    "file": "18_018_04_rain_day_off_r0.png",
+    "bytes": 458024,
+    "sha256": "2c1bf935fb5649cfe7b69fde09b776ddfb7f767ea4ce965e4197ccec4775ad07"
+  },
+  {
+    "t_wall": 1794932162.549,
+    "kind": "framebuffer_screenshot",
+    "label": "019_04_rain_day_off_r1",
+    "source": "2026-11-17_13.16.02.png",
+    "file": "19_019_04_rain_day_off_r1.png",
+    "bytes": 481452,
+    "sha256": "d53984d261e9e667c12fb1df1946895098760d3fab873d77d6dccb3e01bf8407"
+  },
+  {
+    "t_wall": 1794932163.284,
+    "kind": "framebuffer_screenshot",
+    "label": "020_04_rain_day_off_r2",
+    "source": "2026-11-17_13.16.03.png",
+    "file": "20_020_04_rain_day_off_r2.png",
+    "bytes": 511303,
+    "sha256": "e0278904dc83e1fd1f234c54c6501c07475ac80c571b3e9e8550961fa647b566"
+  },
+  {
+    "t_wall": 1794932164.793,
+    "kind": "command",
+    "label": "04_rain_day_fx_on",
+    "command": "/photon fx photon:fx_f2v_env_probe block 26 -59 0"
+  },
+  {
+    "t_wall": 1794932166.408,
+    "kind": "framebuffer_screenshot",
+    "label": "021_04_rain_day_photon_r0",
+    "source": "2026-11-17_13.16.05.png",
+    "file": "21_021_04_rain_day_photon_r0.png",
+    "bytes": 690752,
+    "sha256": "956f23f9f85bad8bbd92e0595973982240570fd466dfe3c2890fa60532850131"
+  },
+  {
+    "t_wall": 1794932167.259,
+    "kind": "framebuffer_screenshot",
+    "label": "022_04_rain_day_photon_r1",
+    "source": "2026-11-17_13.16.06.png",
+    "file": "22_022_04_rain_day_photon_r1.png",
+    "bytes": 691015,
+    "sha256": "e6f659574b0f2eb7dd760923f2f94bc007e5b80baa329990d94bb5437e831377"
+  },
+  {
+    "t_wall": 1794932168.135,
+    "kind": "framebuffer_screenshot",
+    "label": "023_04_rain_day_photon_r2",
+    "source": "2026-11-17_13.16.07.png",
+    "file": "23_023_04_rain_day_photon_r2.png",
+    "bytes": 695031,
+    "sha256": "5eca46541767118e1e12d2af271f3789115ee860f1e4afd5e71652489bbad9e4"
+  },
+  {
+    "t_wall": 1794932169.523,
+    "kind": "command",
+    "label": "04_rain_day_fx_off",
+    "command": "/photon fx remove block 26 -59 0 true"
+  },
+  {
+    "t_wall": 1794932171.11,
+    "kind": "command",
+    "label": "cleanup_clear",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794932172.307,
+    "kind": "command",
+    "label": "cleanup_night",
+    "command": "/time set 18000"
+  },
+  {
+    "t_wall": 1794932173.566,
+    "kind": "framebuffer_screenshot",
+    "label": "024_05_cleanup_night_off_r0",
+    "source": "2026-11-17_13.16.13.png",
+    "file": "24_024_05_cleanup_night_off_r0.png",
+    "bytes": 359875,
+    "sha256": "6b2a754f35e6524f9d66993e203e6e45df18f4727c93c84af0e993449fdd0cfe"
+  },
+  {
+    "t_wall": 1794932174.272,
+    "kind": "framebuffer_screenshot",
+    "label": "025_05_cleanup_night_off_r1",
+    "source": "2026-11-17_13.16.14.png",
+    "file": "25_025_05_cleanup_night_off_r1.png",
+    "bytes": 301900,
+    "sha256": "4d9b70c265060a2bde90f99e79625de8e5e61142cce37f055c2fb02ceda5f720"
+  },
+  {
+    "t_wall": 1794932174.928,
+    "kind": "framebuffer_screenshot",
+    "label": "026_05_cleanup_night_off_r2",
+    "source": "2026-11-17_13.16.14_2.png",
+    "file": "26_026_05_cleanup_night_off_r2.png",
+    "bytes": 215103,
+    "sha256": "c1725cceef206c3f8c32b350c7c4ed0a7aaf8e8e459d05bf98246d17a8fdba5e"
+  },
+  {
+    "t_wall": 1794932177.957,
+    "kind": "client_stopped",
+    "code": 0
+  }
+]

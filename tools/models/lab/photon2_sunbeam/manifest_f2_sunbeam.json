@@ -1,0 +1,35 @@
+{
+  "format": "photon_2_nbt_gzip",
+  "photon_target_version": "2.2.11",
+  "mc_target_version": "1.21.1",
+  "neoforge_target_version": "21.1.265",
+  "direction_target": [
+    -14.0,
+    -7.0,
+    -1.0
+  ],
+  "quat_xyzw": [
+    0.037488,
+    0.0,
+    -0.524826,
+    0.850383
+  ],
+  "effects": {
+    "fx_f2v_sun_spot_shadow": {
+      "resource_location": "photon:fx_f2v_sun_spot_shadow",
+      "fx_bytes": 1121,
+      "fx_sha256": "dca73d1b053cad65f8a30126da464f11c74536e401f4d292bc63bd552ade5bc4",
+      "fxproj_bytes": 1169,
+      "fxproj_sha256": "9e4dc4ac797a7eb614ce0c263d6e163d59e72bb59e742f41e7d53c0120b9499f",
+      "roundtrip_ok": true
+    },
+    "fx_f2v_sun_spot_volumetric": {
+      "resource_location": "photon:fx_f2v_sun_spot_volumetric",
+      "fx_bytes": 1124,
+      "fx_sha256": "eb9cb96cf9928358941c034e64f66848055809878926ace25610270fd8bc5fc1",
+      "fxproj_bytes": 1173,
+      "fxproj_sha256": "bc370708085c7bd9e7cb0edc9014019d34ea38573c98b1e3bec1f76fdeb8c560",
+      "roundtrip_ok": true
+    }
+  }
+}

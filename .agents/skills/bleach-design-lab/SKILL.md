@@ -52,3 +52,6 @@ MCP `bleach-design-runtime`: start_design_task(mode=Check|GameTests|ClientQa) e 
    - Registrar sintoma, hipóteses e teste discriminante para cada defeito; só declarar causa matemática/geométrica após sustentá-la com evidência. Material, shader, câmera ou rig podem produzir sintomas parecidos. O caderno de testes e limites reutilizáveis está em `Docs/poderes/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md`.
    - Antes de dar uma alteração como concluída, comparar os frames antes/depois sob critérios estritos de sobreposição de malha, alinhamento esquelético e silhueta em jogo.
 
+## Laboratório Photon 2 / Frente F (Atualização 17/11/2026)
+- Para ensaios isolados de VFX/iluminação dinâmica em `NeoForge 1.21.1 + Photon 2.2.11` (`build/visual-lab/profiles/photon2`), consulte [frente-f-photon-lab.md](references/frente-f-photon-lab.md): segregação estrita da Trilha A (`Forge 1.20.1 + Shimmer/Oculus`), separação causal entre `LightObject` vs partícula emissiva vs `litParticles`, eixo padrão `(0, -1, 0)` de `Spot`, movimento determinístico sem `Marker:1b` + `Motion`, fechamento seguro via `WM_CLOSE`, colunas reais de `process_metrics.csv` (`cpu_pct_total_cores`), proibição de medir FPS/GPU sem `PresentMon` validado e handoff solar/folhas/água direcionado a **G4/G5**.
+

@@ -86,3 +86,48 @@
     - `02_02_lit_compact_under_amber_light.png`: `src_luma=32.011`, `wall=5.522`, `clip=0.0104`.
     - `03_03_lit_compact_under_cyan_light.png`: `src_luma=76.815`, `wall=5.627`, `clip=0.0905`.
     - `04_04_post_cleanup_off.png`: `src_luma=6.795`, `wall=3.869`, `clip=0.0015`.
+
+
+---
+
+## 7. Matriz Causal 2×2 (`litParticles` × `LightObject` ciano) e Calibração de Clipping (`17/11/2026`)
+
+- **Contexto de execução**: branch `antigravity_lab_qa_modpack` (HEAD `4156e77f`), perfil isolado `build/visual-lab/profiles/photon2` (`Minecraft 1.21.1`, `NeoForge 21.1.265`, `Photon 2.2.11`, mundo `F2-Photon2-Matrix-20261116`, modo de sombra `VOXEL`, `1280×720`). O efeito histórico `fx_f2m_lit_particle_compact` foi preservado intacto.
+- **Gerador e manifesto dos FX novos**: `tools/visual_lab/generate_photon2_lit_2x2.py` -> `exit 0`, manifesto `tools/models/lab/photon2_lit_2x2/manifest_f2_lit_2x2.json`:
+  - `photon:fx_f2l_unlit_particle`: `940 B`, SHA-256 `004c38186f2cd37318b4d49dc87c7e6429d953df3458de8c6cb4db71815fbb4b`, `roundtrip_ok=true`.
+  - `photon:fx_f2l_cyan_light_only`: `1125 B`, SHA-256 `172ca93e36b148b47922f4c5f980d69a7e981452e0aa9c21d10a2a11e701c8ff`, `roundtrip_ok=true` (âncora sem partícula visível + `LightObject` ciano `intensity=12.0`).
+  - `photon:fx_f2l_cyan_light_int06`: `1119 B`, SHA-256 `933dd78f5230226bb9c8dfc11a2c4485094b1d19ceea57a81cd9257bdab4259d`, `roundtrip_ok=true` (`LightObject` ciano `intensity=6.0`).
+  - `photon:fx_f2l_cyan_combined_lowclip`: `1145 B`, SHA-256 `19054f19c80538e94f511937c8de39e1660ebe84915358190629fe0ce3266ec8`, `roundtrip_ok=true` (emissor ciano calibrado: `hdr_intensity=0.65`, `startSize=0.10`, `emissionRate=2`, `color_argb=0xCC3CE8FF`, `emitter_position=(-0.35, 0.2, 0.0)`, `LightObject.intensity=8.0`).
+- **Execução do harness**: `python tools/visual_lab/f2_photon2_lit_2x2_capture.py` -> `exit 0`, `client_stopped: code 0`, `37` capturas (`00`..`36`), `79` eventos em `events.json`, `fx_load_errors_count=0`. Artefatos em `Docs/poderes/qa/antigravity/f/rodada-20261117-lit2x2/f2_lit_2x2/`.
+
+### 7.1 Métricas agregadas por ROI (`clipped_frac_ge245` com limiar `>= 245`)
+
+| Condição | `n` | `particle_core` luma (`clip`) | `particle_halo` luma (`clip`) | `source_center` luma (`clip`) | `exposed_wall_right` luma | `far_control_top` luma |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `00_baseline_off` | 3 | `6.401 ± 0.0000` (`0.0000`) | `7.527 ± 0.0015` (`0.0019`) | `6.808 ± 0.0113` (`0.0015`) | `3.881 ± 0.0096` | `0.642 ± 0.0000` |
+| `01_caseA_litOFF_lightOFF` | 3 | `27.826 ± 0.5393` (`0.0630`) | `11.506 ± 0.1019` (`0.0132`) | `10.012 ± 0.0666` (`0.0107`) | `3.877 ± 0.0153` | `0.642 ± 0.0000` |
+| `02_caseB_litON_lightOFF` | 3 | `27.997 ± 0.1335` (`0.0638`) | `11.541 ± 0.0291` (`0.0133`) | `10.035 ± 0.0377` (`0.0108`) | `3.878 ± 0.0141` | `0.642 ± 0.0000` |
+| `03_caseC_litOFF_lightON` | 3 | `64.221 ± 0.1083` (`0.0669`) | `34.367 ± 0.0235` (`0.0121`) | `32.705 ± 0.0133` (`0.0098`) | `5.625 ± 0.0047` | `1.621 ± 0.0000` |
+| `04_caseD_litON_lightON` | 3 | `63.462 ± 0.2783` (`0.0639`) | `34.214 ± 0.0601` (`0.0115`) | `32.582 ± 0.0502` (`0.0094`) | `5.617 ± 0.0112` | `1.621 ± 0.0000` |
+| `05_temporal_caseD` (10s) | 10 | `63.877 ± 0.3812` (`0.0659`) | `34.300 ± 0.0751` (`0.0119`) | `32.652 ± 0.0596` (`0.0097`) | `5.625 ± 0.0103` | `1.621 ± 0.0000` |
+| `06_cleanup_post_2x2` | 3 | `6.401 ± 0.0000` (`0.0000`) | `7.528 ± 0.0021` (`0.0019`) | `6.805 ± 0.0146` (`0.0015`) | `3.877 ± 0.0100` | `0.642 ± 0.0000` |
+| `07_cal_cyan_light_int06` | 3 | `47.767 ± 0.3256` (`0.0651`) | `23.630 ± 0.0670` (`0.0132`) | `22.432 ± 0.0500` (`0.0107`) | `4.756 ± 0.0140` | `1.100 ± 0.0000` |
+| `08_cal_cyan_combined_lowclip` | 3 | `32.845 ± 0.0000` (`0.0000`) | `25.405 ± 0.0471` (`0.0011`) | `24.534 ± 0.0389` (`0.0009`) | `5.069 ± 0.0059` | `1.287 ± 0.0000` |
+| `09_final_cleanup_off` | 3 | `6.401 ± 0.0000` (`0.0000`) | `7.527 ± 0.0020` (`0.0019`) | `6.811 ± 0.0144` (`0.0015`) | `3.880 ± 0.0118` | `0.642 ± 0.0000` |
+
+### 7.2 Respostas causais da matriz 2×2 e calibração de clipping
+
+1. **O que muda na partícula (`litParticles` OFF vs ON)**:
+   - Sem `LightObject` (`02_caseB` vs `01_caseA`), `litParticles=true` não altera o brilho da partícula de forma significativa (`27.997 ± 0.1335` vs `27.826 ± 0.5393`, diferença `+0.171` luma dentro do desvio-padrão).
+   - Com `LightObject` ciano (`04_caseD` vs `03_caseC`), `litParticles=true` também não produziu brilho extra sobre o núcleo autoemissivo com `hdr_intensity=2.5` (`63.462 ± 0.2783` vs `64.221 ± 0.1083`; janela temporal de 10 s `05_temporal_caseD` manteve `63.877 ± 0.3812`). Na inspeção visual (`03_01`, `06_02`, `09_03`, `12_04`), o núcleo da partícula permanece um ponto branco saturado em todos os 4 casos por causa do `hdr_intensity=2.5`.
+2. **O que muda nas superfícies (`LightObject` OFF vs ON)**:
+   - `litParticles` isolado (`02_caseB`) produz **zero** iluminação em superfícies (`exposed_wall_right=3.878` vs baseline `3.881`; `far_control_top=0.642`).
+   - `LightObject` ciano (`03_caseC` e `04_caseD`) é o único responsável pela iluminação das superfícies: `exposed_wall_right` sobe de `3.881` para `5.625` (`+1.744` luma, RGB `[3.79, 5.99, 8.55]`) e `far_control_top` sobe de `0.642` para `1.621`.
+3. **Caso D mostra interação ou soma simples?**:
+   - Não há amplificação sinérgica: `04_caseD` e `03_caseC` têm superfícies praticamente idênticas (`5.617` vs `5.625` na parede; `1.621` vs `1.621` no controle distante) e núcleo dentro da faixa de dispersão. O efeito no cenário vem integralmente do `LightObject`; a flag `litParticles` não ilumina blocos e, com `hdr_intensity=2.5`, não diferencia visualmente a partícula.
+4. **Limpeza vs ruído de baseline**:
+   - Após os cleanups (`06_cleanup_post_2x2` e `09_final_cleanup_off`), todas as ROIs retornam ao baseline com variação `<= 0.004` luma (`particle_core=6.401`, `exposed_wall_right=3.877` / `3.880` vs `3.881`), confirmando ausência de vazamento residual.
+5. **Calibração do clipping ciano**:
+   - Reduzir apenas `LightObject.intensity` de `12.0` para `6.0` (`07_cal_cyan_light_int06`, varredura monoparamétrica) não reduziu o clipping do núcleo (`0.0651`, ainda `6.51%` >= 245), provando que o clipping do núcleo vinha do `hdr_intensity=2.5` da própria partícula.
+   - A variante combinada calibrada `fx_f2l_cyan_combined_lowclip` (`08_cal_cyan_combined_lowclip`, `hdr_intensity=0.65`, `startSize=0.10`, `emissionRate=2`, `color_argb=0xCC3CE8FF`, `emitter_position=(-0.35, 0.2, 0.0)`, `LightObject.intensity=8.0`) reduziu o clipping para **`0.0000` (0.00%)** em `particle_core`, **`0.0011` (0.11%)** em `particle_halo` e **`0.0009` (0.09%)** em `source_center` — bem abaixo da meta de `<= 2%` (`<= 0.0200`) — mantendo a partícula visível em ciano suave (`31_08_cal_cyan_combined_lowclip_r0.png`) e a parede iluminada (`exposed_wall_right=5.069`, RGB `[3.61, 5.31, 7.65]`). Nota metodológica: como o emissor nessa variante foi deslocado para `(-0.35, 0.2, 0.0)` à esquerda da cerca e ajustou múltiplos parâmetros juntos, `particle_halo` e `source_center` são as ROIs que contêm a partícula nessa condição (`0.09%–0.11%` de clipping).
+- **Limitações mantidas**: resultado restrito ao perfil isolado `NeoForge 1.21.1 + Photon 2.2.11`; não comprova compatibilidade com `Forge 1.20.1` nem autoriza promoção a produção; luminância/RGB de framebuffer não equivale a lux; desempenho de FPS/frametime/GPU continua não verificado.

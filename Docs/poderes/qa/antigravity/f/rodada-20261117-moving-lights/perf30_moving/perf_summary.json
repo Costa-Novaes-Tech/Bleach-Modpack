@@ -1,0 +1,184 @@
+{
+  "windows": [
+    {
+      "condition": "00_baseline_off",
+      "window": 0,
+      "t_start": 1794936942.911,
+      "t_end": 1794936972.912,
+      "duration_s": 30.001
+    },
+    {
+      "condition": "00_baseline_off",
+      "window": 1,
+      "t_start": 1794936972.912,
+      "t_end": 1794937002.912,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "00_baseline_off",
+      "window": 2,
+      "t_start": 1794937002.912,
+      "t_end": 1794937032.913,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "01_1_moving_noshadow",
+      "window": 0,
+      "t_start": 1794937046.101,
+      "t_end": 1794937076.101,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "01_1_moving_noshadow",
+      "window": 1,
+      "t_start": 1794937079.168,
+      "t_end": 1794937109.168,
+      "duration_s": 30.001
+    },
+    {
+      "condition": "01_1_moving_noshadow",
+      "window": 2,
+      "t_start": 1794937112.287,
+      "t_end": 1794937142.287,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "02_1_moving_voxel_shadow",
+      "window": 0,
+      "t_start": 1794937158.236,
+      "t_end": 1794937188.236,
+      "duration_s": 30.001
+    },
+    {
+      "condition": "02_1_moving_voxel_shadow",
+      "window": 1,
+      "t_start": 1794937191.303,
+      "t_end": 1794937221.304,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "02_1_moving_voxel_shadow",
+      "window": 2,
+      "t_start": 1794937224.368,
+      "t_end": 1794937254.368,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "03_4_moving_voxel_shadow",
+      "window": 0,
+      "t_start": 1794937294.66,
+      "t_end": 1794937324.661,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "03_4_moving_voxel_shadow",
+      "window": 1,
+      "t_start": 1794937337.62,
+      "t_end": 1794937367.62,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "03_4_moving_voxel_shadow",
+      "window": 2,
+      "t_start": 1794937379.867,
+      "t_end": 1794937409.867,
+      "duration_s": 30.001
+    },
+    {
+      "condition": "04_8_moving_voxel_shadow",
+      "window": 0,
+      "t_start": 1794937491.119,
+      "t_end": 1794937521.119,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "04_8_moving_voxel_shadow",
+      "window": 1,
+      "t_start": 1794937545.689,
+      "t_end": 1794937575.689,
+      "duration_s": 30.0
+    },
+    {
+      "condition": "04_8_moving_voxel_shadow",
+      "window": 2,
+      "t_start": 1794937600.322,
+      "t_end": 1794937630.322,
+      "duration_s": 30.001
+    }
+  ],
+  "summary": {
+    "00_baseline_off": {
+      "windows": 3,
+      "durations_s": [
+        30.001,
+        30.0,
+        30.0
+      ],
+      "samples": 89,
+      "cpu_avg_pct": 1.62,
+      "ws_avg_mb": 1946.3,
+      "ws_peak_mb": 1961.94,
+      "private_avg_mb": 2129.82,
+      "private_peak_mb": 2145.7
+    },
+    "01_1_moving_noshadow": {
+      "windows": 3,
+      "durations_s": [
+        30.0,
+        30.001,
+        30.0
+      ],
+      "samples": 90,
+      "cpu_avg_pct": 2.82,
+      "ws_avg_mb": 2009.8,
+      "ws_peak_mb": 2070.5,
+      "private_avg_mb": 2192.91,
+      "private_peak_mb": 2258.12
+    },
+    "02_1_moving_voxel_shadow": {
+      "windows": 3,
+      "durations_s": [
+        30.001,
+        30.0,
+        30.0
+      ],
+      "samples": 90,
+      "cpu_avg_pct": 1.59,
+      "ws_avg_mb": 2008.65,
+      "ws_peak_mb": 2025.68,
+      "private_avg_mb": 2188.77,
+      "private_peak_mb": 2207.69
+    },
+    "03_4_moving_voxel_shadow": {
+      "windows": 3,
+      "durations_s": [
+        30.0,
+        30.0,
+        30.001
+      ],
+      "samples": 90,
+      "cpu_avg_pct": 2.05,
+      "ws_avg_mb": 1989.19,
+      "ws_peak_mb": 2001.39,
+      "private_avg_mb": 2165.62,
+      "private_peak_mb": 2179.49
+    },
+    "04_8_moving_voxel_shadow": {
+      "windows": 3,
+      "durations_s": [
+        30.0,
+        30.0,
+        30.001
+      ],
+      "samples": 90,
+      "cpu_avg_pct": 1.61,
+      "ws_avg_mb": 1963.0,
+      "ws_peak_mb": 1976.75,
+      "private_avg_mb": 2132.97,
+      "private_peak_mb": 2148.93
+    }
+  },
+  "debug_tps_lines": [],
+  "presentmon_ms_between_presents": "NAO_MEDIDO (PresentMon ausente)",
+  "gpu_time": "NAO_MEDIDO (PresentMon ausente)"
+}

@@ -1,0 +1,985 @@
+[
+  {
+    "t_wall": 1794936629.151,
+    "kind": "world_reuse",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\saves\\F2-Photon2-Matrix-20261116"
+  },
+  {
+    "t_wall": 1794936629.462,
+    "kind": "client_launched",
+    "pid": 32844,
+    "shadow_mode": "VOXEL",
+    "world": "F2-Photon2-Matrix-20261116"
+  },
+  {
+    "t_wall": 1794936667.922,
+    "kind": "world_joined",
+    "seconds": 38.5
+  },
+  {
+    "t_wall": 1794936673.925,
+    "kind": "window",
+    "hwnd": 2820150,
+    "title": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "pid": 32844
+  },
+  {
+    "t_wall": 1794936675.182,
+    "kind": "command",
+    "label": "setup_00",
+    "command": "/gamemode creative @p"
+  },
+  {
+    "t_wall": 1794936676.377,
+    "kind": "command",
+    "label": "setup_01",
+    "command": "/time set 18000"
+  },
+  {
+    "t_wall": 1794936677.563,
+    "kind": "command",
+    "label": "setup_02",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794936678.895,
+    "kind": "command",
+    "label": "setup_03",
+    "command": "/gamerule doDaylightCycle false"
+  },
+  {
+    "t_wall": 1794936680.21,
+    "kind": "command",
+    "label": "setup_04",
+    "command": "/gamerule doMobSpawning false"
+  },
+  {
+    "t_wall": 1794936681.551,
+    "kind": "command",
+    "label": "setup_05",
+    "command": "/kill @e[type=!minecraft:player]"
+  },
+  {
+    "t_wall": 1794936683.035,
+    "kind": "command",
+    "label": "setup_06",
+    "command": "/fill -6 -61 -7 9 -52 7 minecraft:obsidian hollow"
+  },
+  {
+    "t_wall": 1794936684.426,
+    "kind": "command",
+    "label": "setup_07",
+    "command": "/fill -5 -60 -6 8 -53 6 minecraft:air"
+  },
+  {
+    "t_wall": 1794936685.902,
+    "kind": "command",
+    "label": "setup_08",
+    "command": "/fill -5 -61 -5 8 -61 5 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794936687.364,
+    "kind": "command",
+    "label": "setup_09",
+    "command": "/fill 8 -60 -5 8 -53 5 minecraft:stone_bricks"
+  },
+  {
+    "t_wall": 1794936688.793,
+    "kind": "command",
+    "label": "setup_10",
+    "command": "/fill 4 -60 -2 4 -58 -2 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794936690.211,
+    "kind": "command",
+    "label": "setup_11",
+    "command": "/fill 4 -60 0 4 -59 0 minecraft:oak_fence"
+  },
+  {
+    "t_wall": 1794936691.746,
+    "kind": "command",
+    "label": "setup_12",
+    "command": "/setblock 4 -59 1 minecraft:oak_leaves[persistent=true]"
+  },
+  {
+    "t_wall": 1794936693.128,
+    "kind": "command",
+    "label": "setup_13",
+    "command": "/fill 4 -60 2 4 -59 2 minecraft:glass"
+  },
+  {
+    "t_wall": 1794936694.583,
+    "kind": "command",
+    "label": "setup_14",
+    "command": "/setblock 4 -61 3 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794936695.934,
+    "kind": "command",
+    "label": "setup_15",
+    "command": "/setblock 4 -60 3 minecraft:water"
+  },
+  {
+    "t_wall": 1794936697.324,
+    "kind": "command",
+    "label": "setup_16",
+    "command": "/setblock -4 -60 -1 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794936698.701,
+    "kind": "command",
+    "label": "setup_17",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794936700.021,
+    "kind": "command",
+    "label": "setup_18",
+    "command": "/tp @p -3.5 -59.0 -0.5 -88 10"
+  },
+  {
+    "t_wall": 1794936701.386,
+    "kind": "command",
+    "label": "clear_side_props",
+    "command": "/fill 4 -60 0 4 -58 3 minecraft:air"
+  },
+  {
+    "t_wall": 1794936702.478,
+    "kind": "framebuffer_screenshot",
+    "label": "000_00_baseline_off_r0",
+    "source": "2026-11-17_14.31.42.png",
+    "file": "00_000_00_baseline_off_r0.png",
+    "bytes": 265286,
+    "sha256": "2855f5d6ed0207f9fb45f4244922d962ea0185f87d3ddf05d4476d3a3b9434ae"
+  },
+  {
+    "t_wall": 1794936703.072,
+    "kind": "framebuffer_screenshot",
+    "label": "001_00_baseline_off_r1",
+    "source": "2026-11-17_14.31.42_2.png",
+    "file": "01_001_00_baseline_off_r1.png",
+    "bytes": 225965,
+    "sha256": "b4b173dac4df5699832af52993f091fac72c7773e11d1ddf198de447cbe6dc33"
+  },
+  {
+    "t_wall": 1794936703.714,
+    "kind": "framebuffer_screenshot",
+    "label": "002_00_baseline_off_r2",
+    "source": "2026-11-17_14.31.43.png",
+    "file": "02_002_00_baseline_off_r2.png",
+    "bytes": 228006,
+    "sha256": "1c6702c76c667a4a08d5abb9680cb383f3f147b5a8c716d414958d0a85b63ce4"
+  },
+  {
+    "t_wall": 1794936705.005,
+    "kind": "command",
+    "label": "kill_f2_dyn_proj",
+    "command": "/kill @e[tag=f2_dyn_proj]"
+  },
+  {
+    "t_wall": 1794936707.162,
+    "kind": "command",
+    "label": "summon_f2_dyn_proj",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_dyn_proj\"],Motion:[0.0d,0.0d,0.0d]}"
+  },
+  {
+    "t_wall": 1794936708.93,
+    "kind": "command",
+    "label": "m1_on",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_dyn_proj,limit=1]"
+  },
+  {
+    "t_wall": 1794936710.795,
+    "kind": "command",
+    "label": "m1_tp_0",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -3.5"
+  },
+  {
+    "t_wall": 1794936711.155,
+    "kind": "framebuffer_screenshot",
+    "label": "003_01_slow_voxel_10s_t0",
+    "source": "2026-11-17_14.31.50.png",
+    "file": "03_003_01_slow_voxel_10s_t0.png",
+    "bytes": 460960,
+    "sha256": "e583fcfb9d10962d6474c58f367c0c9f87355f71b31c23c751cb014ad1a3ab44"
+  },
+  {
+    "t_wall": 1794936713.489,
+    "kind": "command",
+    "label": "m1_tp_1",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -2.85"
+  },
+  {
+    "t_wall": 1794936713.832,
+    "kind": "framebuffer_screenshot",
+    "label": "004_01_slow_voxel_10s_t1",
+    "source": "2026-11-17_14.31.53.png",
+    "file": "04_004_01_slow_voxel_10s_t1.png",
+    "bytes": 478854,
+    "sha256": "83efac0144ce068b578a8fd3ea637d85ca8a1a9d47ddccd8a94a828fd00cadb8"
+  },
+  {
+    "t_wall": 1794936716.167,
+    "kind": "command",
+    "label": "m1_tp_2",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -2.2"
+  },
+  {
+    "t_wall": 1794936716.525,
+    "kind": "framebuffer_screenshot",
+    "label": "005_01_slow_voxel_10s_t2",
+    "source": "2026-11-17_14.31.56.png",
+    "file": "05_005_01_slow_voxel_10s_t2.png",
+    "bytes": 493026,
+    "sha256": "cae174ec2b2e8a579d82ca252ac2912399abfc8475a8dfbd720b885ce9ec7c65"
+  },
+  {
+    "t_wall": 1794936718.848,
+    "kind": "command",
+    "label": "m1_tp_3",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -1.55"
+  },
+  {
+    "t_wall": 1794936719.204,
+    "kind": "framebuffer_screenshot",
+    "label": "006_01_slow_voxel_10s_t3",
+    "source": "2026-11-17_14.31.59.png",
+    "file": "06_006_01_slow_voxel_10s_t3.png",
+    "bytes": 499147,
+    "sha256": "47ef5f656268ccfcdb339a316c7582ba7de7a9814f2b31de906ec9a828b69438"
+  },
+  {
+    "t_wall": 1794936721.515,
+    "kind": "command",
+    "label": "m1_tp_4",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -0.9"
+  },
+  {
+    "t_wall": 1794936721.864,
+    "kind": "framebuffer_screenshot",
+    "label": "007_01_slow_voxel_10s_t4",
+    "source": "2026-11-17_14.32.01.png",
+    "file": "07_007_01_slow_voxel_10s_t4.png",
+    "bytes": 500981,
+    "sha256": "94c8c43e50dcbaa2619860b2f07543cee8fed5d63cd453db80f8c843cc161167"
+  },
+  {
+    "t_wall": 1794936724.186,
+    "kind": "command",
+    "label": "m1_tp_5",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -0.25"
+  },
+  {
+    "t_wall": 1794936724.535,
+    "kind": "framebuffer_screenshot",
+    "label": "008_01_slow_voxel_10s_t5",
+    "source": "2026-11-17_14.32.04.png",
+    "file": "08_008_01_slow_voxel_10s_t5.png",
+    "bytes": 493260,
+    "sha256": "6e692f788231a1017cd781f042c4bf3dab4799d01a0090b7ead291c6a66b9dbc"
+  },
+  {
+    "t_wall": 1794936726.836,
+    "kind": "command",
+    "label": "m1_tp_6",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 0.4"
+  },
+  {
+    "t_wall": 1794936727.169,
+    "kind": "framebuffer_screenshot",
+    "label": "009_01_slow_voxel_10s_t6",
+    "source": "2026-11-17_14.32.07.png",
+    "file": "09_009_01_slow_voxel_10s_t6.png",
+    "bytes": 491693,
+    "sha256": "9382e6ef3cfd26040d4fa2f72e9653b35cb5839c3347fe0e18b27929e227293f"
+  },
+  {
+    "t_wall": 1794936729.48,
+    "kind": "command",
+    "label": "m1_tp_7",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 1.05"
+  },
+  {
+    "t_wall": 1794936729.842,
+    "kind": "framebuffer_screenshot",
+    "label": "010_01_slow_voxel_10s_t7",
+    "source": "2026-11-17_14.32.09.png",
+    "file": "10_010_01_slow_voxel_10s_t7.png",
+    "bytes": 488765,
+    "sha256": "def2a4401563713356501e602abc0ac110f77982262ceac2fc830e464b184f8c"
+  },
+  {
+    "t_wall": 1794936732.156,
+    "kind": "command",
+    "label": "m1_tp_8",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 1.7"
+  },
+  {
+    "t_wall": 1794936732.522,
+    "kind": "framebuffer_screenshot",
+    "label": "011_01_slow_voxel_10s_t8",
+    "source": "2026-11-17_14.32.12.png",
+    "file": "11_011_01_slow_voxel_10s_t8.png",
+    "bytes": 488020,
+    "sha256": "83eed66ee874e13ae6e51e50a8c07423a50f93c0fd0fac581a4a77c092aa6990"
+  },
+  {
+    "t_wall": 1794936734.832,
+    "kind": "command",
+    "label": "m1_tp_9",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 2.35"
+  },
+  {
+    "t_wall": 1794936735.228,
+    "kind": "framebuffer_screenshot",
+    "label": "012_01_slow_voxel_10s_t9",
+    "source": "2026-11-17_14.32.15.png",
+    "file": "12_012_01_slow_voxel_10s_t9.png",
+    "bytes": 483667,
+    "sha256": "43d7d12efbf015044f968afe773c490ab032f8efd16e9822bd892e10a3e3b7cc"
+  },
+  {
+    "t_wall": 1794936737.533,
+    "kind": "command",
+    "label": "m1_tp_10",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 3.0"
+  },
+  {
+    "t_wall": 1794936737.932,
+    "kind": "framebuffer_screenshot",
+    "label": "013_01_slow_voxel_10s_t10",
+    "source": "2026-11-17_14.32.17.png",
+    "file": "13_013_01_slow_voxel_10s_t10.png",
+    "bytes": 469285,
+    "sha256": "203bdce97373bebeb8cd57679d24e600fbdfeb372246c009cc8241d30f4f3b66"
+  },
+  {
+    "t_wall": 1794936739.493,
+    "kind": "command",
+    "label": "m1_off",
+    "command": "/photon fx remove entity @e[tag=f2_dyn_proj,limit=1] true"
+  },
+  {
+    "t_wall": 1794936740.774,
+    "kind": "command",
+    "label": "m1_kill",
+    "command": "/kill @e[tag=f2_dyn_proj]"
+  },
+  {
+    "t_wall": 1794936742.554,
+    "kind": "command",
+    "label": "kill_f2_dyn_proj",
+    "command": "/kill @e[tag=f2_dyn_proj]"
+  },
+  {
+    "t_wall": 1794936744.711,
+    "kind": "command",
+    "label": "summon_f2_dyn_proj",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_dyn_proj\"],Motion:[0.0d,0.0d,0.0d]}"
+  },
+  {
+    "t_wall": 1794936746.478,
+    "kind": "command",
+    "label": "m2_on",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_shadow entity @e[tag=f2_dyn_proj,limit=1]"
+  },
+  {
+    "t_wall": 1794936748.256,
+    "kind": "command",
+    "label": "m2_tp_0",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -3.5"
+  },
+  {
+    "t_wall": 1794936748.6,
+    "kind": "framebuffer_screenshot",
+    "label": "014_02_fast_voxel_10s_t0",
+    "source": "2026-11-17_14.32.28.png",
+    "file": "14_014_02_fast_voxel_10s_t0.png",
+    "bytes": 469411,
+    "sha256": "c9d5260424d0350a644f4f09e5a075616cce554b80d9c95a5fa2a57268be6f15"
+  },
+  {
+    "t_wall": 1794936750.903,
+    "kind": "command",
+    "label": "m2_tp_1",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794936751.249,
+    "kind": "framebuffer_screenshot",
+    "label": "015_02_fast_voxel_10s_t1",
+    "source": "2026-11-17_14.32.31.png",
+    "file": "15_015_02_fast_voxel_10s_t1.png",
+    "bytes": 500639,
+    "sha256": "7a16a83f7d175672aaa22ba6821a9d1d84a5b85d6103b3626f89e50fedaa2e9e"
+  },
+  {
+    "t_wall": 1794936753.548,
+    "kind": "command",
+    "label": "m2_tp_2",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 3.5"
+  },
+  {
+    "t_wall": 1794936753.89,
+    "kind": "framebuffer_screenshot",
+    "label": "016_02_fast_voxel_10s_t2",
+    "source": "2026-11-17_14.32.33.png",
+    "file": "16_016_02_fast_voxel_10s_t2.png",
+    "bytes": 465051,
+    "sha256": "202def2d85c007ecd461ce90929c429ad2150b78d2534da0d0748deafd9deefb"
+  },
+  {
+    "t_wall": 1794936756.194,
+    "kind": "command",
+    "label": "m2_tp_3",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794936756.547,
+    "kind": "framebuffer_screenshot",
+    "label": "017_02_fast_voxel_10s_t3",
+    "source": "2026-11-17_14.32.36.png",
+    "file": "17_017_02_fast_voxel_10s_t3.png",
+    "bytes": 498292,
+    "sha256": "8e23e5f59d11af1b8eb2b5f1c1cb6255f406bba957bbe062ab5b7d90fee91b62"
+  },
+  {
+    "t_wall": 1794936758.865,
+    "kind": "command",
+    "label": "m2_tp_4",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -3.5"
+  },
+  {
+    "t_wall": 1794936759.148,
+    "kind": "framebuffer_screenshot",
+    "label": "018_02_fast_voxel_10s_t4",
+    "source": "2026-11-17_14.32.39.png",
+    "file": "18_018_02_fast_voxel_10s_t4.png",
+    "bytes": 468787,
+    "sha256": "86cc07c12e3a816298119472da309b4024e5d283c963f9dfe06be9516cb08390"
+  },
+  {
+    "t_wall": 1794936761.448,
+    "kind": "command",
+    "label": "m2_tp_5",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794936761.789,
+    "kind": "framebuffer_screenshot",
+    "label": "019_02_fast_voxel_10s_t5",
+    "source": "2026-11-17_14.32.41.png",
+    "file": "19_019_02_fast_voxel_10s_t5.png",
+    "bytes": 498640,
+    "sha256": "c312aaef18a90bb37cade70ecc1cf3e0fb3e65dfda99f79f743a562b5253c044"
+  },
+  {
+    "t_wall": 1794936764.095,
+    "kind": "command",
+    "label": "m2_tp_6",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 3.5"
+  },
+  {
+    "t_wall": 1794936764.447,
+    "kind": "framebuffer_screenshot",
+    "label": "020_02_fast_voxel_10s_t6",
+    "source": "2026-11-17_14.32.44.png",
+    "file": "20_020_02_fast_voxel_10s_t6.png",
+    "bytes": 464463,
+    "sha256": "c1494e9332ab42ec31a9c287ac6325698ae8f98de3855ca5a74977aa0e485109"
+  },
+  {
+    "t_wall": 1794936766.748,
+    "kind": "command",
+    "label": "m2_tp_7",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794936767.082,
+    "kind": "framebuffer_screenshot",
+    "label": "021_02_fast_voxel_10s_t7",
+    "source": "2026-11-17_14.32.46.png",
+    "file": "21_021_02_fast_voxel_10s_t7.png",
+    "bytes": 495804,
+    "sha256": "d73a3ec8bddcd467262bd958d2e8ca4f585e98f09fd1de7f62edd5b9aeee37f3"
+  },
+  {
+    "t_wall": 1794936769.396,
+    "kind": "command",
+    "label": "m2_tp_8",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -3.5"
+  },
+  {
+    "t_wall": 1794936769.734,
+    "kind": "framebuffer_screenshot",
+    "label": "022_02_fast_voxel_10s_t8",
+    "source": "2026-11-17_14.32.49.png",
+    "file": "22_022_02_fast_voxel_10s_t8.png",
+    "bytes": 469196,
+    "sha256": "2ebc7246885b41baceabd739265c0bbe68bfec07e81ff75eb6c4e3c4c89ef717"
+  },
+  {
+    "t_wall": 1794936772.038,
+    "kind": "command",
+    "label": "m2_tp_9",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 0.0"
+  },
+  {
+    "t_wall": 1794936772.385,
+    "kind": "framebuffer_screenshot",
+    "label": "023_02_fast_voxel_10s_t9",
+    "source": "2026-11-17_14.32.52.png",
+    "file": "23_023_02_fast_voxel_10s_t9.png",
+    "bytes": 498336,
+    "sha256": "12c663d18a6d71c019b201805f7d49cb53d48875e86fad803f1a5805dda2a75e"
+  },
+  {
+    "t_wall": 1794936774.688,
+    "kind": "command",
+    "label": "m2_tp_10",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 3.5"
+  },
+  {
+    "t_wall": 1794936775.03,
+    "kind": "framebuffer_screenshot",
+    "label": "024_02_fast_voxel_10s_t10",
+    "source": "2026-11-17_14.32.54.png",
+    "file": "24_024_02_fast_voxel_10s_t10.png",
+    "bytes": 465383,
+    "sha256": "3e409d9d9965992c364282fd6c8ffdd941b6d44ceef9efefd096210516ac02c3"
+  },
+  {
+    "t_wall": 1794936776.591,
+    "kind": "command",
+    "label": "m2_off",
+    "command": "/photon fx remove entity @e[tag=f2_dyn_proj,limit=1] true"
+  },
+  {
+    "t_wall": 1794936777.868,
+    "kind": "command",
+    "label": "m2_kill",
+    "command": "/kill @e[tag=f2_dyn_proj]"
+  },
+  {
+    "t_wall": 1794936779.649,
+    "kind": "command",
+    "label": "kill_f2_dyn_proj",
+    "command": "/kill @e[tag=f2_dyn_proj]"
+  },
+  {
+    "t_wall": 1794936781.803,
+    "kind": "command",
+    "label": "summon_f2_dyn_proj",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_dyn_proj\"],Motion:[0.0d,0.0d,0.0d]}"
+  },
+  {
+    "t_wall": 1794936783.597,
+    "kind": "command",
+    "label": "m3_on",
+    "command": "/photon fx photon:fx_f2dyn_proj_attached_noshadow entity @e[tag=f2_dyn_proj,limit=1]"
+  },
+  {
+    "t_wall": 1794936785.46,
+    "kind": "command",
+    "label": "m3_tp_0",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -3.5"
+  },
+  {
+    "t_wall": 1794936785.813,
+    "kind": "framebuffer_screenshot",
+    "label": "025_03_slow_noshadow_10s_t0",
+    "source": "2026-11-17_14.33.05.png",
+    "file": "25_025_03_slow_noshadow_10s_t0.png",
+    "bytes": 481230,
+    "sha256": "88b4b12875e183a55684fe31756d581c2abc10e6d47d69a71d4af0567f5fef55"
+  },
+  {
+    "t_wall": 1794936788.137,
+    "kind": "command",
+    "label": "m3_tp_1",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -2.85"
+  },
+  {
+    "t_wall": 1794936788.476,
+    "kind": "framebuffer_screenshot",
+    "label": "026_03_slow_noshadow_10s_t1",
+    "source": "2026-11-17_14.33.08.png",
+    "file": "26_026_03_slow_noshadow_10s_t1.png",
+    "bytes": 490262,
+    "sha256": "4f2d96701b9ab9d3a985e5ae352bea41917f4e8790b0368daf654a73ee14d557"
+  },
+  {
+    "t_wall": 1794936790.785,
+    "kind": "command",
+    "label": "m3_tp_2",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -2.2"
+  },
+  {
+    "t_wall": 1794936791.126,
+    "kind": "framebuffer_screenshot",
+    "label": "027_03_slow_noshadow_10s_t2",
+    "source": "2026-11-17_14.33.10.png",
+    "file": "27_027_03_slow_noshadow_10s_t2.png",
+    "bytes": 498886,
+    "sha256": "240b7b74ec632f560942c0a8382be20f0ebd8e54fd5711894bfccd21cd6d45c5"
+  },
+  {
+    "t_wall": 1794936793.447,
+    "kind": "command",
+    "label": "m3_tp_3",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -1.55"
+  },
+  {
+    "t_wall": 1794936793.795,
+    "kind": "framebuffer_screenshot",
+    "label": "028_03_slow_noshadow_10s_t3",
+    "source": "2026-11-17_14.33.13.png",
+    "file": "28_028_03_slow_noshadow_10s_t3.png",
+    "bytes": 497406,
+    "sha256": "c5c6811608cc1fdbd6325fe6703aee30a3883e67ced6e4c3e21a67599c0881e1"
+  },
+  {
+    "t_wall": 1794936796.106,
+    "kind": "command",
+    "label": "m3_tp_4",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -0.9"
+  },
+  {
+    "t_wall": 1794936796.455,
+    "kind": "framebuffer_screenshot",
+    "label": "029_03_slow_noshadow_10s_t4",
+    "source": "2026-11-17_14.33.16.png",
+    "file": "29_029_03_slow_noshadow_10s_t4.png",
+    "bytes": 500494,
+    "sha256": "137fc4341646cf5c6cf30e930989bb8b21b35164d7c545ca1a35a191f5a52283"
+  },
+  {
+    "t_wall": 1794936798.779,
+    "kind": "command",
+    "label": "m3_tp_5",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -0.25"
+  },
+  {
+    "t_wall": 1794936799.129,
+    "kind": "framebuffer_screenshot",
+    "label": "030_03_slow_noshadow_10s_t5",
+    "source": "2026-11-17_14.33.18.png",
+    "file": "30_030_03_slow_noshadow_10s_t5.png",
+    "bytes": 499681,
+    "sha256": "43e1dc5e0fcff85760a62e713faa91bee32efb0e5927132c2deb648d08cc2a40"
+  },
+  {
+    "t_wall": 1794936801.428,
+    "kind": "command",
+    "label": "m3_tp_6",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 0.4"
+  },
+  {
+    "t_wall": 1794936801.855,
+    "kind": "framebuffer_screenshot",
+    "label": "031_03_slow_noshadow_10s_t6",
+    "source": "2026-11-17_14.33.21.png",
+    "file": "31_031_03_slow_noshadow_10s_t6.png",
+    "bytes": 496061,
+    "sha256": "4c5ad542b69b44c4f12709143a3daaf182a8f65f4b6d4db4fc98c93c76c14201"
+  },
+  {
+    "t_wall": 1794936804.169,
+    "kind": "command",
+    "label": "m3_tp_7",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 1.05"
+  },
+  {
+    "t_wall": 1794936804.52,
+    "kind": "framebuffer_screenshot",
+    "label": "032_03_slow_noshadow_10s_t7",
+    "source": "2026-11-17_14.33.24.png",
+    "file": "32_032_03_slow_noshadow_10s_t7.png",
+    "bytes": 490596,
+    "sha256": "3bb0fc9d5e13c7c6480c9d7b50088c75239b996b059f924c8276a63190812b90"
+  },
+  {
+    "t_wall": 1794936806.823,
+    "kind": "command",
+    "label": "m3_tp_8",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 1.7"
+  },
+  {
+    "t_wall": 1794936807.168,
+    "kind": "framebuffer_screenshot",
+    "label": "033_03_slow_noshadow_10s_t8",
+    "source": "2026-11-17_14.33.27.png",
+    "file": "33_033_03_slow_noshadow_10s_t8.png",
+    "bytes": 489053,
+    "sha256": "d19eda890da987e77d871d6c6af1390bc83e8bd3e57b99a0998e29ec045403ab"
+  },
+  {
+    "t_wall": 1794936809.483,
+    "kind": "command",
+    "label": "m3_tp_9",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 2.35"
+  },
+  {
+    "t_wall": 1794936809.771,
+    "kind": "framebuffer_screenshot",
+    "label": "034_03_slow_noshadow_10s_t9",
+    "source": "2026-11-17_14.33.29.png",
+    "file": "34_034_03_slow_noshadow_10s_t9.png",
+    "bytes": 484012,
+    "sha256": "65e6699ed0558dff3db47497fb34b4b925ce8a6b1c4dbd216ef653412e2fd182"
+  },
+  {
+    "t_wall": 1794936812.074,
+    "kind": "command",
+    "label": "m3_tp_10",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 3.0"
+  },
+  {
+    "t_wall": 1794936812.375,
+    "kind": "framebuffer_screenshot",
+    "label": "035_03_slow_noshadow_10s_t10",
+    "source": "2026-11-17_14.33.32.png",
+    "file": "35_035_03_slow_noshadow_10s_t10.png",
+    "bytes": 469001,
+    "sha256": "6f9f4dc8bd8a7bae8a44f5b9b2df79d30ad6ea0952cf00c250f674bbfa95c7ab"
+  },
+  {
+    "t_wall": 1794936813.937,
+    "kind": "command",
+    "label": "m3_off",
+    "command": "/photon fx remove entity @e[tag=f2_dyn_proj,limit=1] true"
+  },
+  {
+    "t_wall": 1794936815.217,
+    "kind": "command",
+    "label": "m3_kill",
+    "command": "/kill @e[tag=f2_dyn_proj]"
+  },
+  {
+    "t_wall": 1794936816.998,
+    "kind": "command",
+    "label": "kill_f2_dyn_proj",
+    "command": "/kill @e[tag=f2_dyn_proj]"
+  },
+  {
+    "t_wall": 1794936819.158,
+    "kind": "command",
+    "label": "summon_f2_dyn_proj",
+    "command": "/summon minecraft:armor_stand 2.0 -59.0 -3.5 {NoGravity:1b,Invisible:1b,Marker:1b,Tags:[\"f2_dyn_proj\"],Motion:[0.0d,0.0d,0.0d]}"
+  },
+  {
+    "t_wall": 1794936820.859,
+    "kind": "command",
+    "label": "m4_on",
+    "command": "/photon fx photon:fx_f2dyn_trail_visual entity @e[tag=f2_dyn_proj,limit=1]"
+  },
+  {
+    "t_wall": 1794936822.62,
+    "kind": "command",
+    "label": "m4_tp_0",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -3.5"
+  },
+  {
+    "t_wall": 1794936822.966,
+    "kind": "framebuffer_screenshot",
+    "label": "036_04_trail_plus_light_10s_t0",
+    "source": "2026-11-17_14.33.42.png",
+    "file": "36_036_04_trail_plus_light_10s_t0.png",
+    "bytes": 444656,
+    "sha256": "b14a76f9fa7334d9b7b56b1c6937dcd22a28b5f46465de01496df263d1ca1881"
+  },
+  {
+    "t_wall": 1794936825.308,
+    "kind": "command",
+    "label": "m4_tp_1",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -2.85"
+  },
+  {
+    "t_wall": 1794936825.593,
+    "kind": "framebuffer_screenshot",
+    "label": "037_04_trail_plus_light_10s_t1",
+    "source": "2026-11-17_14.33.45.png",
+    "file": "37_037_04_trail_plus_light_10s_t1.png",
+    "bytes": 454997,
+    "sha256": "94a85c40bd3fb85f786d15daad230b5888c5a85d056d40658e0ca45764d09c62"
+  },
+  {
+    "t_wall": 1794936827.92,
+    "kind": "command",
+    "label": "m4_tp_2",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -2.2"
+  },
+  {
+    "t_wall": 1794936828.275,
+    "kind": "framebuffer_screenshot",
+    "label": "038_04_trail_plus_light_10s_t2",
+    "source": "2026-11-17_14.33.48.png",
+    "file": "38_038_04_trail_plus_light_10s_t2.png",
+    "bytes": 465884,
+    "sha256": "76e91f51499b59898fbcda0152c4dd9d12065399575880d1c7a2ff22642e840e"
+  },
+  {
+    "t_wall": 1794936830.599,
+    "kind": "command",
+    "label": "m4_tp_3",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -1.55"
+  },
+  {
+    "t_wall": 1794936830.892,
+    "kind": "framebuffer_screenshot",
+    "label": "039_04_trail_plus_light_10s_t3",
+    "source": "2026-11-17_14.33.50.png",
+    "file": "39_039_04_trail_plus_light_10s_t3.png",
+    "bytes": 469854,
+    "sha256": "e446fa30ae8c75ddf5adea0aebd45d9e0e3e7d9df80efdb7e27d955e3abe0421"
+  },
+  {
+    "t_wall": 1794936833.207,
+    "kind": "command",
+    "label": "m4_tp_4",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -0.9"
+  },
+  {
+    "t_wall": 1794936833.56,
+    "kind": "framebuffer_screenshot",
+    "label": "040_04_trail_plus_light_10s_t4",
+    "source": "2026-11-17_14.33.53.png",
+    "file": "40_040_04_trail_plus_light_10s_t4.png",
+    "bytes": 473270,
+    "sha256": "38e31dd4b1bef704b271f33c5ee49c49423a227ca680a8432d3a554e7acde419"
+  },
+  {
+    "t_wall": 1794936835.882,
+    "kind": "command",
+    "label": "m4_tp_5",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 -0.25"
+  },
+  {
+    "t_wall": 1794936836.174,
+    "kind": "framebuffer_screenshot",
+    "label": "041_04_trail_plus_light_10s_t5",
+    "source": "2026-11-17_14.33.56.png",
+    "file": "41_041_04_trail_plus_light_10s_t5.png",
+    "bytes": 466720,
+    "sha256": "0a1791c3f92291abd611e4ddd9f3d04baa1a0497295813324c073c21721939d9"
+  },
+  {
+    "t_wall": 1794936838.481,
+    "kind": "command",
+    "label": "m4_tp_6",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 0.4"
+  },
+  {
+    "t_wall": 1794936838.817,
+    "kind": "framebuffer_screenshot",
+    "label": "042_04_trail_plus_light_10s_t6",
+    "source": "2026-11-17_14.33.58.png",
+    "file": "42_042_04_trail_plus_light_10s_t6.png",
+    "bytes": 463248,
+    "sha256": "745584c48425fed3fcb6ddd12774c9e7bacbc72960ab7bfce39d7a9cc7b225f7"
+  },
+  {
+    "t_wall": 1794936841.132,
+    "kind": "command",
+    "label": "m4_tp_7",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 1.05"
+  },
+  {
+    "t_wall": 1794936841.474,
+    "kind": "framebuffer_screenshot",
+    "label": "043_04_trail_plus_light_10s_t7",
+    "source": "2026-11-17_14.34.01.png",
+    "file": "43_043_04_trail_plus_light_10s_t7.png",
+    "bytes": 462469,
+    "sha256": "5514824b2e40dfdfdc16eb47ee287cbbda6d2a0719d46823eba96bd0f02d078d"
+  },
+  {
+    "t_wall": 1794936843.783,
+    "kind": "command",
+    "label": "m4_tp_8",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 1.7"
+  },
+  {
+    "t_wall": 1794936844.128,
+    "kind": "framebuffer_screenshot",
+    "label": "044_04_trail_plus_light_10s_t8",
+    "source": "2026-11-17_14.34.03.png",
+    "file": "44_044_04_trail_plus_light_10s_t8.png",
+    "bytes": 461718,
+    "sha256": "418b57231a13d8752d67c5a233c90a74815635ed04b9931764f292e074709637"
+  },
+  {
+    "t_wall": 1794936846.448,
+    "kind": "command",
+    "label": "m4_tp_9",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 2.35"
+  },
+  {
+    "t_wall": 1794936846.745,
+    "kind": "framebuffer_screenshot",
+    "label": "045_04_trail_plus_light_10s_t9",
+    "source": "2026-11-17_14.34.06.png",
+    "file": "45_045_04_trail_plus_light_10s_t9.png",
+    "bytes": 454684,
+    "sha256": "7c033893e471752d3b46fdbe23dd187fabcb0f0fe5622ee4174d8c9e750ded15"
+  },
+  {
+    "t_wall": 1794936849.051,
+    "kind": "command",
+    "label": "m4_tp_10",
+    "command": "/tp @e[tag=f2_dyn_proj,limit=1] 2.0 -59.0 3.0"
+  },
+  {
+    "t_wall": 1794936849.347,
+    "kind": "framebuffer_screenshot",
+    "label": "046_04_trail_plus_light_10s_t10",
+    "source": "2026-11-17_14.34.09.png",
+    "file": "46_046_04_trail_plus_light_10s_t10.png",
+    "bytes": 446670,
+    "sha256": "dabbdbfd574abe9f18198d4c13600b5c88da14c256e2c7a4eb1b31ba5581095e"
+  },
+  {
+    "t_wall": 1794936850.9,
+    "kind": "command",
+    "label": "m4_off",
+    "command": "/photon fx remove entity @e[tag=f2_dyn_proj,limit=1] true"
+  },
+  {
+    "t_wall": 1794936852.184,
+    "kind": "command",
+    "label": "m4_kill",
+    "command": "/kill @e[tag=f2_dyn_proj]"
+  },
+  {
+    "t_wall": 1794936853.275,
+    "kind": "framebuffer_screenshot",
+    "label": "047_05_cleanup_post_motion_r0",
+    "source": "2026-11-17_14.34.13.png",
+    "file": "47_047_05_cleanup_post_motion_r0.png",
+    "bytes": 227098,
+    "sha256": "84917a4a5799efd1d98f30111ff60babcb86d4c1ee157f9d3b0c7e7bd60d7c56"
+  },
+  {
+    "t_wall": 1794936853.868,
+    "kind": "framebuffer_screenshot",
+    "label": "048_05_cleanup_post_motion_r1",
+    "source": "2026-11-17_14.34.13_2.png",
+    "file": "48_048_05_cleanup_post_motion_r1.png",
+    "bytes": 229056,
+    "sha256": "3752dc7e3b70495a1f47f13a581bba1befff0f89f2c99268d3c09bdeaa820ba8"
+  },
+  {
+    "t_wall": 1794936854.466,
+    "kind": "framebuffer_screenshot",
+    "label": "049_05_cleanup_post_motion_r2",
+    "source": "2026-11-17_14.34.14.png",
+    "file": "49_049_05_cleanup_post_motion_r2.png",
+    "bytes": 227940,
+    "sha256": "d52412a454dfe1d09921ca222d70cb15f1357f9c26dde8c1a4978bd2ae44be98"
+  },
+  {
+    "t_wall": 1794936856.158,
+    "kind": "client_stopped",
+    "code": 0
+  }
+]

@@ -1,0 +1,4620 @@
+{
+  "part": "vanilla_sources",
+  "shadow_mode": "VOXEL",
+  "world": "F2-Photon2-Matrix-20261116",
+  "camera": "-3.5 -59.0 -0.5 -88 10",
+  "fx_load_errors_count": 0,
+  "fx_load_errors": [],
+  "aggregate": {
+    "00_baseline_off": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 6.301,
+          "mean_luma_stdev": 0.009,
+          "mean_rgb_avg": [
+            5.67,
+            6.31,
+            7.89
+          ],
+          "clipped_avg": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 3.88,
+          "mean_luma_stdev": 0.0136,
+          "mean_rgb_avg": [
+            3.29,
+            3.83,
+            5.71
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 14.788,
+          "mean_luma_stdev": 2.6604,
+          "mean_rgb_avg": [
+            13.48,
+            14.96,
+            17.32
+          ],
+          "clipped_avg": 0.014
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.642,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "01_torch_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 34.809,
+          "mean_luma_stdev": 0.683,
+          "mean_rgb_avg": [
+            34.81,
+            34.44,
+            36.71
+          ],
+          "clipped_avg": 0.0061
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 15.536,
+          "mean_luma_stdev": 0.3283,
+          "mean_rgb_avg": [
+            13.99,
+            15.56,
+            19.46
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 69.446,
+          "mean_luma_stdev": 0.8682,
+          "mean_rgb_avg": [
+            65.09,
+            70.37,
+            76.13
+          ],
+          "clipped_avg": 0.0171
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.484,
+          "mean_luma_stdev": 0.0337,
+          "mean_rgb_avg": [
+            1.93,
+            1.15,
+            2.04
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "01_torch_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 19.369,
+          "mean_luma_stdev": 0.0122,
+          "mean_rgb_avg": [
+            24.34,
+            17.82,
+            14.35
+          ],
+          "clipped_avg": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 6.077,
+          "mean_luma_stdev": 0.008,
+          "mean_rgb_avg": [
+            6.37,
+            5.8,
+            6.75
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 42.372,
+          "mean_luma_stdev": 0.6005,
+          "mean_rgb_avg": [
+            49.17,
+            41.07,
+            31.28
+          ],
+          "clipped_avg": 0.0188
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.019,
+          "mean_luma_stdev": 0.0035,
+          "mean_rgb_avg": [
+            1.28,
+            0.77,
+            1.62
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "02_soul_torch_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 19.454,
+          "mean_luma_stdev": 0.2087,
+          "mean_rgb_avg": [
+            19.7,
+            19.25,
+            19.85
+          ],
+          "clipped_avg": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 8.234,
+          "mean_luma_stdev": 0.0235,
+          "mean_rgb_avg": [
+            7.26,
+            8.28,
+            10.57
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 49.743,
+          "mean_luma_stdev": 1.8963,
+          "mean_rgb_avg": [
+            50.59,
+            49.74,
+            47.53
+          ],
+          "clipped_avg": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.729,
+          "mean_luma_stdev": 0.001,
+          "mean_rgb_avg": [
+            0.86,
+            0.55,
+            1.31
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "02_soul_torch_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 14.67,
+          "mean_luma_stdev": 0.0104,
+          "mean_rgb_avg": [
+            8.66,
+            16.45,
+            21.29
+          ],
+          "clipped_avg": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 4.932,
+          "mean_luma_stdev": 0.0078,
+          "mean_rgb_avg": [
+            3.59,
+            5.15,
+            7.33
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 35.551,
+          "mean_luma_stdev": 0.8912,
+          "mean_rgb_avg": [
+            20.96,
+            41.02,
+            45.63
+          ],
+          "clipped_avg": 0.0144
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.759,
+          "mean_luma_stdev": 0.001,
+          "mean_rgb_avg": [
+            0.71,
+            0.62,
+            1.61
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "03_lantern_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 39.467,
+          "mean_luma_stdev": 0.2016,
+          "mean_rgb_avg": [
+            38.83,
+            39.04,
+            43.35
+          ],
+          "clipped_avg": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 18.135,
+          "mean_luma_stdev": 0.1605,
+          "mean_rgb_avg": [
+            16.2,
+            18.12,
+            23.28
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 90.669,
+          "mean_luma_stdev": 3.4948,
+          "mean_rgb_avg": [
+            83.66,
+            91.83,
+            103.05
+          ],
+          "clipped_avg": 0.0171
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.807,
+          "mean_luma_stdev": 0.0297,
+          "mean_rgb_avg": [
+            2.35,
+            1.42,
+            2.35
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "03_lantern_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 19.357,
+          "mean_luma_stdev": 0.0029,
+          "mean_rgb_avg": [
+            24.32,
+            17.8,
+            14.33
+          ],
+          "clipped_avg": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 6.074,
+          "mean_luma_stdev": 0.007,
+          "mean_rgb_avg": [
+            6.37,
+            5.79,
+            6.74
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 42.878,
+          "mean_luma_stdev": 1.7608,
+          "mean_rgb_avg": [
+            50.04,
+            41.51,
+            31.17
+          ],
+          "clipped_avg": 0.0171
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.026,
+          "mean_luma_stdev": 0.004,
+          "mean_rgb_avg": [
+            1.29,
+            0.77,
+            1.64
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "04_soul_lantern_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 19.486,
+          "mean_luma_stdev": 0.0734,
+          "mean_rgb_avg": [
+            19.46,
+            19.39,
+            20.06
+          ],
+          "clipped_avg": 0.0009
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 8.2,
+          "mean_luma_stdev": 0.0426,
+          "mean_rgb_avg": [
+            7.23,
+            8.24,
+            10.55
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 49.074,
+          "mean_luma_stdev": 1.5162,
+          "mean_rgb_avg": [
+            49.91,
+            49.07,
+            46.9
+          ],
+          "clipped_avg": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.731,
+          "mean_luma_stdev": 0.001,
+          "mean_rgb_avg": [
+            0.86,
+            0.55,
+            1.32
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "04_soul_lantern_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 14.659,
+          "mean_luma_stdev": 0.0025,
+          "mean_rgb_avg": [
+            8.65,
+            16.44,
+            21.26
+          ],
+          "clipped_avg": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 4.924,
+          "mean_luma_stdev": 0.0081,
+          "mean_rgb_avg": [
+            3.58,
+            5.14,
+            7.31
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 35.918,
+          "mean_luma_stdev": 1.3794,
+          "mean_rgb_avg": [
+            21.53,
+            41.31,
+            45.86
+          ],
+          "clipped_avg": 0.0171
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.759,
+          "mean_luma_stdev": 0.0006,
+          "mean_rgb_avg": [
+            0.71,
+            0.62,
+            1.61
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "05_redstone_torch_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 11.237,
+          "mean_luma_stdev": 0.0243,
+          "mean_rgb_avg": [
+            11.81,
+            10.77,
+            12.13
+          ],
+          "clipped_avg": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 5.326,
+          "mean_luma_stdev": 0.008,
+          "mean_rgb_avg": [
+            4.56,
+            5.32,
+            7.38
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 31.158,
+          "mean_luma_stdev": 0.7012,
+          "mean_rgb_avg": [
+            31.61,
+            30.91,
+            31.23
+          ],
+          "clipped_avg": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.644,
+          "mean_luma_stdev": 0.0006,
+          "mean_rgb_avg": [
+            0.69,
+            0.51,
+            1.22
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "05_redstone_torch_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 8.141,
+          "mean_luma_stdev": 0.0108,
+          "mean_rgb_avg": [
+            10.28,
+            6.98,
+            8.51
+          ],
+          "clipped_avg": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 4.053,
+          "mean_luma_stdev": 0.0102,
+          "mean_rgb_avg": [
+            3.68,
+            3.91,
+            5.77
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 22.798,
+          "mean_luma_stdev": 0.4955,
+          "mean_rgb_avg": [
+            31.36,
+            18.89,
+            20.48
+          ],
+          "clipped_avg": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.642,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "06_glowstone_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 48.782,
+          "mean_luma_stdev": 0.5551,
+          "mean_rgb_avg": [
+            52.05,
+            47.66,
+            46.0
+          ],
+          "clipped_avg": 0.0007
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 17.98,
+          "mean_luma_stdev": 0.3586,
+          "mean_rgb_avg": [
+            16.09,
+            17.96,
+            23.02
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 89.928,
+          "mean_luma_stdev": 3.9542,
+          "mean_rgb_avg": [
+            83.08,
+            91.08,
+            101.93
+          ],
+          "clipped_avg": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.798,
+          "mean_luma_stdev": 0.0365,
+          "mean_rgb_avg": [
+            2.35,
+            1.41,
+            2.34
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "06_glowstone_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 25.698,
+          "mean_luma_stdev": 0.0095,
+          "mean_rgb_avg": [
+            29.27,
+            24.92,
+            20.36
+          ],
+          "clipped_avg": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 7.748,
+          "mean_luma_stdev": 0.0072,
+          "mean_rgb_avg": [
+            7.94,
+            7.56,
+            8.2
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 52.11,
+          "mean_luma_stdev": 1.3919,
+          "mean_rgb_avg": [
+            55.6,
+            52.51,
+            40.89
+          ],
+          "clipped_avg": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.455,
+          "mean_luma_stdev": 0.0065,
+          "mean_rgb_avg": [
+            1.77,
+            1.16,
+            2.16
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "07_sea_lantern_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 56.063,
+          "mean_luma_stdev": 0.1513,
+          "mean_rgb_avg": [
+            52.16,
+            57.17,
+            60.56
+          ],
+          "clipped_avg": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 18.081,
+          "mean_luma_stdev": 0.1115,
+          "mean_rgb_avg": [
+            16.15,
+            18.08,
+            23.18
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 90.052,
+          "mean_luma_stdev": 3.588,
+          "mean_rgb_avg": [
+            83.16,
+            91.21,
+            102.14
+          ],
+          "clipped_avg": 0.0144
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.822,
+          "mean_luma_stdev": 0.0285,
+          "mean_rgb_avg": [
+            2.37,
+            1.44,
+            2.36
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "07_sea_lantern_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 28.254,
+          "mean_luma_stdev": 0.0107,
+          "mean_rgb_avg": [
+            26.5,
+            28.07,
+            33.81
+          ],
+          "clipped_avg": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 8.313,
+          "mean_luma_stdev": 0.0095,
+          "mean_rgb_avg": [
+            7.34,
+            8.25,
+            11.2
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 56.021,
+          "mean_luma_stdev": 1.4813,
+          "mean_rgb_avg": [
+            51.5,
+            57.38,
+            60.87
+          ],
+          "clipped_avg": 0.0144
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.627,
+          "mean_luma_stdev": 0.01,
+          "mean_rgb_avg": [
+            1.63,
+            1.27,
+            3.43
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "08_shroomlight_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 53.167,
+          "mean_luma_stdev": 0.2465,
+          "mean_rgb_avg": [
+            61.88,
+            50.32,
+            44.97
+          ],
+          "clipped_avg": 0.0063
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 18.314,
+          "mean_luma_stdev": 0.188,
+          "mean_rgb_avg": [
+            16.35,
+            18.3,
+            23.56
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 91.526,
+          "mean_luma_stdev": 3.8192,
+          "mean_rgb_avg": [
+            84.37,
+            92.67,
+            104.4
+          ],
+          "clipped_avg": 0.0144
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.842,
+          "mean_luma_stdev": 0.0396,
+          "mean_rgb_avg": [
+            2.4,
+            1.45,
+            2.39
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "08_shroomlight_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 25.702,
+          "mean_luma_stdev": 0.0121,
+          "mean_rgb_avg": [
+            29.28,
+            24.92,
+            20.36
+          ],
+          "clipped_avg": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 7.752,
+          "mean_luma_stdev": 0.0125,
+          "mean_rgb_avg": [
+            7.94,
+            7.57,
+            8.21
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 51.67,
+          "mean_luma_stdev": 1.6788,
+          "mean_rgb_avg": [
+            55.18,
+            52.07,
+            40.41
+          ],
+          "clipped_avg": 0.0144
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.459,
+          "mean_luma_stdev": 0.008,
+          "mean_rgb_avg": [
+            1.77,
+            1.16,
+            2.17
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "09_campfire_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 53.862,
+          "mean_luma_stdev": 2.2685,
+          "mean_rgb_avg": [
+            57.62,
+            52.82,
+            49.36
+          ],
+          "clipped_avg": 0.0023
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 18.004,
+          "mean_luma_stdev": 0.0611,
+          "mean_rgb_avg": [
+            16.11,
+            17.99,
+            23.05
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 90.351,
+          "mean_luma_stdev": 4.3285,
+          "mean_rgb_avg": [
+            83.57,
+            91.47,
+            102.37
+          ],
+          "clipped_avg": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.817,
+          "mean_luma_stdev": 0.0164,
+          "mean_rgb_avg": [
+            2.36,
+            1.44,
+            2.36
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "09_campfire_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 18.717,
+          "mean_luma_stdev": 0.0031,
+          "mean_rgb_avg": [
+            29.35,
+            14.93,
+            10.29
+          ],
+          "clipped_avg": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 6.304,
+          "mean_luma_stdev": 0.0047,
+          "mean_rgb_avg": [
+            7.92,
+            5.52,
+            6.13
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 39.44,
+          "mean_luma_stdev": 0.6274,
+          "mean_rgb_avg": [
+            55.53,
+            34.46,
+            22.89
+          ],
+          "clipped_avg": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma_avg": 1.13,
+          "mean_luma_stdev": 0.006,
+          "mean_rgb_avg": [
+            1.76,
+            0.76,
+            1.37
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "10_lava_vanilla": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 7.966,
+          "mean_luma_stdev": 0.0462,
+          "mean_rgb_avg": [
+            6.92,
+            8.04,
+            10.33
+          ],
+          "clipped_avg": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 3.892,
+          "mean_luma_stdev": 0.0119,
+          "mean_rgb_avg": [
+            3.29,
+            3.84,
+            5.73
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 15.484,
+          "mean_luma_stdev": 0.5554,
+          "mean_rgb_avg": [
+            14.15,
+            15.65,
+            18.15
+          ],
+          "clipped_avg": 0.0158
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.646,
+          "mean_luma_stdev": 0.0006,
+          "mean_rgb_avg": [
+            0.7,
+            0.51,
+            1.23
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "10_lava_photon": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 24.068,
+          "mean_luma_stdev": 0.005,
+          "mean_rgb_avg": [
+            34.99,
+            20.51,
+            13.75
+          ],
+          "clipped_avg": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 5.891,
+          "mean_luma_stdev": 0.0056,
+          "mean_rgb_avg": [
+            7.18,
+            5.21,
+            6.03
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 42.588,
+          "mean_luma_stdev": 0.8562,
+          "mean_rgb_avg": [
+            58.46,
+            38.06,
+            24.27
+          ],
+          "clipped_avg": 0.0171
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.994,
+          "mean_luma_stdev": 0.0006,
+          "mean_rgb_avg": [
+            1.46,
+            0.69,
+            1.3
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "11_particle_flame": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 7.901,
+          "mean_luma_stdev": 0.1679,
+          "mean_rgb_avg": [
+            8.32,
+            7.68,
+            7.95
+          ],
+          "clipped_avg": 0.0026
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 3.888,
+          "mean_luma_stdev": 0.0069,
+          "mean_rgb_avg": [
+            3.29,
+            3.84,
+            5.72
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 14.869,
+          "mean_luma_stdev": 2.0909,
+          "mean_rgb_avg": [
+            13.48,
+            15.06,
+            17.53
+          ],
+          "clipped_avg": 0.0128
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.642,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "12_particle_soul_flame": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 7.733,
+          "mean_luma_stdev": 0.3354,
+          "mean_rgb_avg": [
+            6.31,
+            8.13,
+            9.43
+          ],
+          "clipped_avg": 0.0021
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 3.884,
+          "mean_luma_stdev": 0.0114,
+          "mean_rgb_avg": [
+            3.29,
+            3.83,
+            5.71
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 14.077,
+          "mean_luma_stdev": 0.188,
+          "mean_rgb_avg": [
+            12.71,
+            14.26,
+            16.71
+          ],
+          "clipped_avg": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.642,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "99_final_cleanup_off": {
+      "n": 3,
+      "rois": {
+        "source_center": {
+          "mean_luma_avg": 6.307,
+          "mean_luma_stdev": 0.0149,
+          "mean_rgb_avg": [
+            5.67,
+            6.32,
+            7.9
+          ],
+          "clipped_avg": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma_avg": 3.889,
+          "mean_luma_stdev": 0.0147,
+          "mean_rgb_avg": [
+            3.29,
+            3.84,
+            5.72
+          ],
+          "clipped_avg": 0.0
+        },
+        "floor_front": {
+          "mean_luma_avg": 14.321,
+          "mean_luma_stdev": 0.6082,
+          "mean_rgb_avg": [
+            13.0,
+            14.5,
+            16.89
+          ],
+          "clipped_avg": 0.0139
+        },
+        "far_control_top": {
+          "mean_luma_avg": 0.642,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "00_000_00_baseline_off_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\00_000_00_baseline_off_r0.png",
+      "sha256": "63c5036670535fdc9c4d0fc98fa60432301563a8b796b2c961ef3fef839f5948",
+      "bytes": 264806,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 6.311,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            5.67,
+            6.33,
+            7.9
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.895,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.85,
+            5.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 16.587,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            15.21,
+            16.78,
+            19.2
+          ],
+          "clipped_frac_ge245": 0.0205
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "01_001_00_baseline_off_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\01_001_00_baseline_off_r1.png",
+      "sha256": "00254d1702038b2c97e96ca8c6e0699119af250784a1f4d7e41a97092e890d26",
+      "bytes": 260541,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 6.296,
+          "median_luma": 6.559,
+          "mean_rgb": [
+            5.68,
+            6.3,
+            7.88
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.869,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.81,
+            5.69
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 16.045,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            14.77,
+            16.2,
+            18.56
+          ],
+          "clipped_frac_ge245": 0.0205
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "02_002_00_baseline_off_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\02_002_00_baseline_off_r2.png",
+      "sha256": "f7dbeb6a07db2f7f3adb43f2d06f1292f1a94780019e7f9bc5e266818f7d25e4",
+      "bytes": 264576,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 6.295,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            5.67,
+            6.31,
+            7.88
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.875,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.28,
+            3.82,
+            5.7
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 11.732,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            10.46,
+            11.9,
+            14.21
+          ],
+          "clipped_frac_ge245": 0.0009
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "03_003_01_torch_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\03_003_01_torch_vanilla_r0.png",
+      "sha256": "568915fe3d0ff2b556e457f6ad9de8cb42ea8aa6c158a4e221844ca067288a00",
+      "bytes": 547280,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 34.272,
+          "median_luma": 29.882,
+          "mean_rgb": [
+            34.44,
+            33.88,
+            35.86
+          ],
+          "clipped_frac_ge245": 0.0067
+        },
+        "exposed_wall_right": {
+          "mean_luma": 15.24,
+          "median_luma": 6.239,
+          "mean_rgb": [
+            13.76,
+            15.26,
+            19.01
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 69.769,
+          "median_luma": 66.464,
+          "mean_rgb": [
+            65.71,
+            70.69,
+            75.68
+          ],
+          "clipped_frac_ge245": 0.014
+        },
+        "far_control_top": {
+          "mean_luma": 1.446,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            1.88,
+            1.11,
+            2.0
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "04_004_01_torch_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\04_004_01_torch_vanilla_r1.png",
+      "sha256": "815564740b8af3392aab22fdbba94efce2c9fdca3bd561a699140b55657eb97b",
+      "bytes": 556589,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 35.578,
+          "median_luma": 30.882,
+          "mean_rgb": [
+            35.51,
+            35.19,
+            37.75
+          ],
+          "clipped_frac_ge245": 0.0068
+        },
+        "exposed_wall_right": {
+          "mean_luma": 15.889,
+          "median_luma": 6.239,
+          "mean_rgb": [
+            14.26,
+            15.91,
+            20.04
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 70.107,
+          "median_luma": 65.828,
+          "mean_rgb": [
+            65.38,
+            71.03,
+            77.76
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 1.511,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            1.97,
+            1.17,
+            2.07
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "05_005_01_torch_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\05_005_01_torch_vanilla_r2.png",
+      "sha256": "e5dd00b1a98733eddcad3ee59a0f393c414eac862a35891245ed7d779c98830b",
+      "bytes": 547228,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 34.578,
+          "median_luma": 30.181,
+          "mean_rgb": [
+            34.48,
+            34.25,
+            36.51
+          ],
+          "clipped_frac_ge245": 0.0049
+        },
+        "exposed_wall_right": {
+          "mean_luma": 15.478,
+          "median_luma": 6.239,
+          "mean_rgb": [
+            13.95,
+            15.51,
+            19.33
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 68.463,
+          "median_luma": 64.312,
+          "mean_rgb": [
+            64.18,
+            69.38,
+            74.96
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.494,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            1.94,
+            1.16,
+            2.05
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "06_006_01_torch_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\06_006_01_torch_photon_r0.png",
+      "sha256": "1b987ab88fe53200373a867397378580f86e9f41381e90247dd551a289b525c1",
+      "bytes": 429517,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.377,
+          "median_luma": 20.838,
+          "mean_rgb": [
+            24.34,
+            17.83,
+            14.36
+          ],
+          "clipped_frac_ge245": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.085,
+          "median_luma": 3.94,
+          "mean_rgb": [
+            6.38,
+            5.8,
+            6.76
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 42.846,
+          "median_luma": 36.11,
+          "mean_rgb": [
+            49.57,
+            41.55,
+            31.86
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.023,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.28,
+            0.77,
+            1.63
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "07_007_01_torch_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\07_007_01_torch_photon_r1.png",
+      "sha256": "18e3a538c1b3712ed4a1d3b84dfcfa6d965b6fea5dee8c425660e95126f32154",
+      "bytes": 427119,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.355,
+          "median_luma": 20.712,
+          "mean_rgb": [
+            24.33,
+            17.8,
+            14.33
+          ],
+          "clipped_frac_ge245": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.069,
+          "median_luma": 3.94,
+          "mean_rgb": [
+            6.37,
+            5.79,
+            6.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 42.574,
+          "median_luma": 35.996,
+          "mean_rgb": [
+            49.48,
+            41.25,
+            31.3
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 1.019,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.28,
+            0.77,
+            1.62
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "08_008_01_torch_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\08_008_01_torch_photon_r2.png",
+      "sha256": "0c1f55bbaf17a69c30c52b0895145d41c27365a2bb249e076f5c3d0e44a2e2d1",
+      "bytes": 427871,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.375,
+          "median_luma": 20.897,
+          "mean_rgb": [
+            24.34,
+            17.82,
+            14.36
+          ],
+          "clipped_frac_ge245": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.077,
+          "median_luma": 3.94,
+          "mean_rgb": [
+            6.37,
+            5.8,
+            6.75
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 41.697,
+          "median_luma": 35.996,
+          "mean_rgb": [
+            48.45,
+            40.4,
+            30.68
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.016,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.27,
+            0.77,
+            1.62
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "09_009_02_soul_torch_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\09_009_02_soul_torch_vanilla_r0.png",
+      "sha256": "9c9fb5616208fc4e145933b58cba75f4faf3e99bf752c8373f8d033ef5b09e8c",
+      "bytes": 413918,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.695,
+          "median_luma": 15.441,
+          "mean_rgb": [
+            19.79,
+            19.55,
+            20.16
+          ],
+          "clipped_frac_ge245": 0.0023
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.242,
+          "median_luma": 2.94,
+          "mean_rgb": [
+            7.26,
+            8.29,
+            10.57
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 51.36,
+          "median_luma": 46.961,
+          "mean_rgb": [
+            52.61,
+            51.29,
+            48.47
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 0.728,
+          "median_luma": 0.413,
+          "mean_rgb": [
+            0.86,
+            0.55,
+            1.31
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "10_010_02_soul_torch_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\10_010_02_soul_torch_vanilla_r1.png",
+      "sha256": "712f2e98aa68d33a4ccc1b7f89ec33a1856be9261d3baf1c6b75f9887018ebfc",
+      "bytes": 411686,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.335,
+          "median_luma": 15.417,
+          "mean_rgb": [
+            19.67,
+            19.1,
+            19.67
+          ],
+          "clipped_frac_ge245": 0.0009
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.253,
+          "median_luma": 2.94,
+          "mean_rgb": [
+            7.27,
+            8.3,
+            10.59
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 50.214,
+          "median_luma": 45.776,
+          "mean_rgb": [
+            50.97,
+            50.22,
+            48.18
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 0.729,
+          "median_luma": 0.413,
+          "mean_rgb": [
+            0.86,
+            0.55,
+            1.31
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "11_011_02_soul_torch_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\11_011_02_soul_torch_vanilla_r2.png",
+      "sha256": "ab12f77855878f309b494ea41fb433eb115b41a63e522d01d649a7d19feaf6fb",
+      "bytes": 415382,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.332,
+          "median_luma": 14.968,
+          "mean_rgb": [
+            19.65,
+            19.09,
+            19.72
+          ],
+          "clipped_frac_ge245": 0.001
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.208,
+          "median_luma": 2.94,
+          "mean_rgb": [
+            7.24,
+            8.24,
+            10.55
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 47.656,
+          "median_luma": 43.146,
+          "mean_rgb": [
+            48.19,
+            47.72,
+            45.94
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 0.73,
+          "median_luma": 0.413,
+          "mean_rgb": [
+            0.86,
+            0.55,
+            1.32
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "12_012_02_soul_torch_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\12_012_02_soul_torch_photon_r0.png",
+      "sha256": "c2f408721cc5c9f6e0257a0d4a1ac1131afcfd9c5b208d1c72853a39b2ada6f4",
+      "bytes": 395313,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 14.676,
+          "median_luma": 15.423,
+          "mean_rgb": [
+            8.66,
+            16.45,
+            21.3
+          ],
+          "clipped_frac_ge245": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.937,
+          "median_luma": 2.869,
+          "mean_rgb": [
+            3.59,
+            5.16,
+            7.34
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 36.461,
+          "median_luma": 30.362,
+          "mean_rgb": [
+            20.99,
+            42.28,
+            47.08
+          ],
+          "clipped_frac_ge245": 0.0113
+        },
+        "far_control_top": {
+          "mean_luma": 0.76,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.71,
+            0.62,
+            1.61
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "13_013_02_soul_torch_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\13_013_02_soul_torch_photon_r1.png",
+      "sha256": "f4e4f97ed8f9cd53e0e3cbd41567715ad9f37cf5eecb55d0b4a040cfc7bcb0ff",
+      "bytes": 393251,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 14.658,
+          "median_luma": 15.423,
+          "mean_rgb": [
+            8.65,
+            16.43,
+            21.26
+          ],
+          "clipped_frac_ge245": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.923,
+          "median_luma": 2.869,
+          "mean_rgb": [
+            3.58,
+            5.14,
+            7.32
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 35.511,
+          "median_luma": 29.704,
+          "mean_rgb": [
+            21.12,
+            40.91,
+            45.47
+          ],
+          "clipped_frac_ge245": 0.0155
+        },
+        "far_control_top": {
+          "mean_luma": 0.759,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.71,
+            0.62,
+            1.61
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "14_014_02_soul_torch_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\14_014_02_soul_torch_photon_r2.png",
+      "sha256": "3d2de2b696796aa6dc2f2db6414588f1605ab00571f564bd827c3fb91e6ed805",
+      "bytes": 396042,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 14.676,
+          "median_luma": 15.423,
+          "mean_rgb": [
+            8.66,
+            16.46,
+            21.3
+          ],
+          "clipped_frac_ge245": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.936,
+          "median_luma": 2.869,
+          "mean_rgb": [
+            3.59,
+            5.16,
+            7.34
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 34.68,
+          "median_luma": 29.117,
+          "mean_rgb": [
+            20.78,
+            39.88,
+            44.34
+          ],
+          "clipped_frac_ge245": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma": 0.758,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.71,
+            0.62,
+            1.61
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "15_015_03_lantern_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\15_015_03_lantern_vanilla_r0.png",
+      "sha256": "ceff1e6589add9605254b027a02544ea5ffb3de9d49b6e0e9da768a6cb038a9e",
+      "bytes": 594517,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 39.438,
+          "median_luma": 35.067,
+          "mean_rgb": [
+            38.8,
+            39.0,
+            43.38
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.12,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.2,
+            18.1,
+            23.27
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 94.19,
+          "median_luma": 88.081,
+          "mean_rgb": [
+            87.45,
+            95.33,
+            106.02
+          ],
+          "clipped_frac_ge245": 0.014
+        },
+        "far_control_top": {
+          "mean_luma": 1.782,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.33,
+            1.4,
+            2.33
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "16_016_03_lantern_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\16_016_03_lantern_vanilla_r1.png",
+      "sha256": "a141ed072f2743513c7d3b51685d6de96d4ace4d01f5de7eecf0d797c1b5e3d6",
+      "bytes": 581596,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 39.282,
+          "median_luma": 35.067,
+          "mean_rgb": [
+            38.69,
+            38.87,
+            42.95
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 17.982,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.08,
+            17.98,
+            22.99
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 90.615,
+          "median_luma": 85.554,
+          "mean_rgb": [
+            83.61,
+            91.83,
+            102.73
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 1.8,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.34,
+            1.42,
+            2.34
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "17_017_03_lantern_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\17_017_03_lantern_vanilla_r2.png",
+      "sha256": "4cbd5dcdd8e1724241722d4c2300e4080474641ff4dde7655aa9a8f14deea627",
+      "bytes": 589653,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 39.682,
+          "median_luma": 35.181,
+          "mean_rgb": [
+            39.0,
+            39.25,
+            43.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.302,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.32,
+            18.29,
+            23.58
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 87.201,
+          "median_luma": 82.81,
+          "mean_rgb": [
+            79.93,
+            88.34,
+            100.39
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.84,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.39,
+            1.45,
+            2.39
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "18_018_03_lantern_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\18_018_03_lantern_photon_r0.png",
+      "sha256": "c1798488fb399face2f98fd99be140f4bf2107d590b00235d7f30a0a604b8c00",
+      "bytes": 424250,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.36,
+          "median_luma": 20.712,
+          "mean_rgb": [
+            24.32,
+            17.81,
+            14.33
+          ],
+          "clipped_frac_ge245": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.082,
+          "median_luma": 3.94,
+          "mean_rgb": [
+            6.38,
+            5.8,
+            6.75
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 44.547,
+          "median_luma": 37.181,
+          "mean_rgb": [
+            52.28,
+            43.07,
+            31.87
+          ],
+          "clipped_frac_ge245": 0.014
+        },
+        "far_control_top": {
+          "mean_luma": 1.03,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.29,
+            0.78,
+            1.65
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "19_019_03_lantern_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\19_019_03_lantern_photon_r1.png",
+      "sha256": "c41b1ab67c17c25952ad66c8c41ff6f7b2285cc9f0667660ad8b86d3e5a37772",
+      "bytes": 423472,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.355,
+          "median_luma": 20.795,
+          "mean_rgb": [
+            24.32,
+            17.8,
+            14.32
+          ],
+          "clipped_frac_ge245": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.069,
+          "median_luma": 3.94,
+          "mean_rgb": [
+            6.37,
+            5.79,
+            6.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 43.05,
+          "median_luma": 36.508,
+          "mean_rgb": [
+            50.17,
+            41.68,
+            31.41
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 1.025,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.29,
+            0.77,
+            1.64
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "20_020_03_lantern_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\20_020_03_lantern_photon_r2.png",
+      "sha256": "380d1e1108ebc11365d87d9b940068adcaceb43d355b48c62ea9ad0ee6206fef",
+      "bytes": 424293,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.355,
+          "median_luma": 20.712,
+          "mean_rgb": [
+            24.33,
+            17.8,
+            14.33
+          ],
+          "clipped_frac_ge245": 0.0008
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.071,
+          "median_luma": 3.94,
+          "mean_rgb": [
+            6.37,
+            5.79,
+            6.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 41.038,
+          "median_luma": 35.996,
+          "mean_rgb": [
+            47.66,
+            39.77,
+            30.23
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.022,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.28,
+            0.77,
+            1.63
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "21_021_04_soul_lantern_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\21_021_04_soul_lantern_vanilla_r0.png",
+      "sha256": "cde5477f0a448c1c5d36c01c74ad23d6b760e6c656ba05566386fa3b34a4ba3e",
+      "bytes": 417572,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.526,
+          "median_luma": 14.968,
+          "mean_rgb": [
+            19.52,
+            19.42,
+            20.09
+          ],
+          "clipped_frac_ge245": 0.0009
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.213,
+          "median_luma": 2.94,
+          "mean_rgb": [
+            7.24,
+            8.25,
+            10.56
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 50.076,
+          "median_luma": 46.374,
+          "mean_rgb": [
+            51.21,
+            50.04,
+            47.3
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 0.73,
+          "median_luma": 0.413,
+          "mean_rgb": [
+            0.86,
+            0.55,
+            1.32
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "22_022_04_soul_lantern_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\22_022_04_soul_lantern_vanilla_r1.png",
+      "sha256": "0e993129683e637046ed195039e2845f37c9115fa1bac6b8604fe8a5610c3814",
+      "bytes": 416907,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.53,
+          "median_luma": 14.968,
+          "mean_rgb": [
+            19.49,
+            19.43,
+            20.13
+          ],
+          "clipped_frac_ge245": 0.0009
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.234,
+          "median_luma": 2.94,
+          "mean_rgb": [
+            7.26,
+            8.27,
+            10.59
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 49.817,
+          "median_luma": 45.075,
+          "mean_rgb": [
+            50.57,
+            49.84,
+            47.69
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 0.731,
+          "median_luma": 0.413,
+          "mean_rgb": [
+            0.86,
+            0.55,
+            1.32
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "23_023_04_soul_lantern_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\23_023_04_soul_lantern_vanilla_r2.png",
+      "sha256": "01fc20698eac4de8e10f61b5437845d365d677320cfce112f20eadb53ce12f48",
+      "bytes": 408317,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 19.401,
+          "median_luma": 14.968,
+          "mean_rgb": [
+            19.37,
+            19.31,
+            19.96
+          ],
+          "clipped_frac_ge245": 0.0009
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.152,
+          "median_luma": 2.94,
+          "mean_rgb": [
+            7.18,
+            8.19,
+            10.49
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 47.33,
+          "median_luma": 43.146,
+          "mean_rgb": [
+            47.95,
+            47.33,
+            45.7
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 0.732,
+          "median_luma": 0.413,
+          "mean_rgb": [
+            0.86,
+            0.55,
+            1.32
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "24_024_04_soul_lantern_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\24_024_04_soul_lantern_photon_r0.png",
+      "sha256": "c93ce2a9eed9684c27e6fc7245a3021fad948691e57b9f14ffd9fdec64f923dc",
+      "bytes": 389258,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 14.659,
+          "median_luma": 15.423,
+          "mean_rgb": [
+            8.65,
+            16.44,
+            21.26
+          ],
+          "clipped_frac_ge245": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.928,
+          "median_luma": 2.869,
+          "mean_rgb": [
+            3.58,
+            5.15,
+            7.31
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 37.13,
+          "median_luma": 30.248,
+          "mean_rgb": [
+            21.71,
+            42.93,
+            47.7
+          ],
+          "clipped_frac_ge245": 0.014
+        },
+        "far_control_top": {
+          "mean_luma": 0.76,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.72,
+            0.62,
+            1.61
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "25_025_04_soul_lantern_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\25_025_04_soul_lantern_photon_r1.png",
+      "sha256": "0167cbe4630e6d3ae2e80325ec643d802ef8aa69ef69514666ed0a5a99364ae2",
+      "bytes": 390296,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 14.661,
+          "median_luma": 15.423,
+          "mean_rgb": [
+            8.65,
+            16.44,
+            21.26
+          ],
+          "clipped_frac_ge245": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.93,
+          "median_luma": 2.869,
+          "mean_rgb": [
+            3.58,
+            5.15,
+            7.32
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 36.207,
+          "median_luma": 29.704,
+          "mean_rgb": [
+            21.85,
+            41.59,
+            46.13
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 0.759,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.71,
+            0.62,
+            1.61
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "26_026_04_soul_lantern_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\26_026_04_soul_lantern_photon_r2.png",
+      "sha256": "69d218dbc9acc6943888b28821156154d784141242d9847fb46dcf31fe1cf446",
+      "bytes": 389073,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 14.656,
+          "median_luma": 15.423,
+          "mean_rgb": [
+            8.66,
+            16.43,
+            21.26
+          ],
+          "clipped_frac_ge245": 0.0014
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.915,
+          "median_luma": 2.869,
+          "mean_rgb": [
+            3.58,
+            5.13,
+            7.3
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 34.417,
+          "median_luma": 29.117,
+          "mean_rgb": [
+            21.04,
+            39.42,
+            43.75
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 0.759,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.71,
+            0.62,
+            1.61
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "27_027_05_redstone_torch_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\27_027_05_redstone_torch_vanilla_r0.png",
+      "sha256": "8b806f1ac485c36c46c4bb18642d1b7c21abf95323526df88d7016a95f6f6027",
+      "bytes": 323409,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 11.221,
+          "median_luma": 7.886,
+          "mean_rgb": [
+            11.73,
+            10.78,
+            12.15
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 5.318,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            4.56,
+            5.31,
+            7.37
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 31.323,
+          "median_luma": 28.744,
+          "mean_rgb": [
+            32.0,
+            31.01,
+            31.15
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 0.644,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.51,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "28_028_05_redstone_torch_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\28_028_05_redstone_torch_vanilla_r1.png",
+      "sha256": "a34b3fffb160cbab701b81f32bdd8c78efe9fbce6dbe0ddc60324e4e609cc71c",
+      "bytes": 324682,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 11.265,
+          "median_luma": 7.886,
+          "mean_rgb": [
+            11.85,
+            10.8,
+            12.14
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 5.334,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            4.56,
+            5.33,
+            7.39
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 31.762,
+          "median_luma": 27.673,
+          "mean_rgb": [
+            32.18,
+            31.53,
+            31.87
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 0.644,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.51,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "29_029_05_redstone_torch_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\29_029_05_redstone_torch_vanilla_r2.png",
+      "sha256": "24be9c9b0e39b88260986a36be4645e3c3f21fb8ec6b2096c1a7f06293bf1131",
+      "bytes": 330759,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 11.225,
+          "median_luma": 8.0,
+          "mean_rgb": [
+            11.86,
+            10.73,
+            12.1
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 5.325,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            4.55,
+            5.32,
+            7.39
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 30.389,
+          "median_luma": 25.858,
+          "mean_rgb": [
+            30.64,
+            30.2,
+            30.67
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 0.643,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.51,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "30_030_05_redstone_torch_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\30_030_05_redstone_torch_photon_r0.png",
+      "sha256": "f238b6e5ef9b47e2132192a3c5bb854ef44956c8ddc0b19ced4c3c821a4f6caf",
+      "bytes": 315045,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 8.153,
+          "median_luma": 7.484,
+          "mean_rgb": [
+            10.29,
+            6.99,
+            8.53
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.065,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.69,
+            3.92,
+            5.79
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 22.675,
+          "median_luma": 17.478,
+          "mean_rgb": [
+            31.95,
+            18.46,
+            20.07
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "31_031_05_redstone_torch_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\31_031_05_redstone_torch_photon_r1.png",
+      "sha256": "754743630ce58730f8b6c3f95265fc59caa50da79e9cf2e85850df6db14b268f",
+      "bytes": 304946,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 8.133,
+          "median_luma": 7.484,
+          "mean_rgb": [
+            10.28,
+            6.97,
+            8.49
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.046,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.68,
+            3.9,
+            5.75
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 23.343,
+          "median_luma": 17.218,
+          "mean_rgb": [
+            31.91,
+            19.43,
+            21.02
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "32_032_05_redstone_torch_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\32_032_05_redstone_torch_photon_r2.png",
+      "sha256": "57f1314aff9357c3509d7184605bf6152320576d17575c29ea37cfc92d161090",
+      "bytes": 307566,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 8.136,
+          "median_luma": 7.484,
+          "mean_rgb": [
+            10.28,
+            6.97,
+            8.5
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 4.049,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.68,
+            3.9,
+            5.76
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 22.375,
+          "median_luma": 16.773,
+          "mean_rgb": [
+            30.23,
+            18.77,
+            20.35
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "33_033_06_glowstone_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\33_033_06_glowstone_vanilla_r0.png",
+      "sha256": "f5cf78811b81d34441909450d3510074daa7dd6b282f42f0d421864a25470c4b",
+      "bytes": 588654,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 49.207,
+          "median_luma": 39.768,
+          "mean_rgb": [
+            52.41,
+            48.07,
+            46.66
+          ],
+          "clipped_frac_ge245": 0.0007
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.235,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.29,
+            18.21,
+            23.47
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 94.352,
+          "median_luma": 88.825,
+          "mean_rgb": [
+            87.35,
+            95.52,
+            106.69
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 1.798,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.36,
+            1.41,
+            2.34
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "34_034_06_glowstone_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\34_034_06_glowstone_vanilla_r1.png",
+      "sha256": "53cbbb1036e615ea7c2439275100bb45c5de7318bf2fe99050e7c15cb07f3f13",
+      "bytes": 578827,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 48.154,
+          "median_luma": 38.067,
+          "mean_rgb": [
+            51.53,
+            47.03,
+            45.08
+          ],
+          "clipped_frac_ge245": 0.0007
+        },
+        "exposed_wall_right": {
+          "mean_luma": 17.57,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            15.76,
+            17.56,
+            22.35
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 88.696,
+          "median_luma": 82.995,
+          "mean_rgb": [
+            82.22,
+            89.85,
+            99.74
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 1.761,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.3,
+            1.38,
+            2.3
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "35_035_06_glowstone_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\35_035_06_glowstone_vanilla_r2.png",
+      "sha256": "812afa142f58b46c6f752c26ad6b0009e25b1e8b3a5a840170ed0cb1a2598114",
+      "bytes": 581328,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 48.985,
+          "median_luma": 39.625,
+          "mean_rgb": [
+            52.21,
+            47.87,
+            46.27
+          ],
+          "clipped_frac_ge245": 0.0007
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.135,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.21,
+            18.12,
+            23.25
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 86.737,
+          "median_luma": 82.038,
+          "mean_rgb": [
+            79.68,
+            87.88,
+            99.36
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.834,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.38,
+            1.45,
+            2.39
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "36_036_06_glowstone_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\36_036_06_glowstone_photon_r0.png",
+      "sha256": "a7a9add2e6d2d44ccf307164f59e56b344e1c34088266819004eef4ae54bdc69",
+      "bytes": 474730,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 25.691,
+          "median_luma": 28.404,
+          "mean_rgb": [
+            29.27,
+            24.91,
+            20.34
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 7.746,
+          "median_luma": 4.744,
+          "mean_rgb": [
+            7.94,
+            7.56,
+            8.2
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 53.584,
+          "median_luma": 45.572,
+          "mean_rgb": [
+            57.35,
+            54.01,
+            41.51
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 1.462,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.78,
+            1.17,
+            2.17
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "37_037_06_glowstone_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\37_037_06_glowstone_photon_r1.png",
+      "sha256": "c2d9f660b9eaf99f8b5d4bed57d670e6c207cc71c3a451e66ba0ad1d0938bde7",
+      "bytes": 476565,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 25.709,
+          "median_luma": 28.37,
+          "mean_rgb": [
+            29.28,
+            24.93,
+            20.38
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 7.756,
+          "median_luma": 4.744,
+          "mean_rgb": [
+            7.94,
+            7.57,
+            8.22
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 51.929,
+          "median_luma": 45.273,
+          "mean_rgb": [
+            55.32,
+            52.33,
+            40.96
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 1.455,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.77,
+            1.16,
+            2.16
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "38_038_06_glowstone_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\38_038_06_glowstone_photon_r2.png",
+      "sha256": "6441259011a3071b57d46b171cebf7e6c069d8926744f9f093d61be1bd223a68",
+      "bytes": 475265,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 25.695,
+          "median_luma": 28.425,
+          "mean_rgb": [
+            29.27,
+            24.91,
+            20.35
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 7.742,
+          "median_luma": 4.744,
+          "mean_rgb": [
+            7.93,
+            7.56,
+            8.19
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 50.818,
+          "median_luma": 44.501,
+          "mean_rgb": [
+            54.12,
+            51.2,
+            40.19
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.449,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.76,
+            1.15,
+            2.16
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "39_039_07_sea_lantern_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\39_039_07_sea_lantern_vanilla_r0.png",
+      "sha256": "0dc55e7af128f80eba54eeb4bdb06c861c2148a7e011f46720da5e8ff6e9f13a",
+      "bytes": 583263,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 55.96,
+          "median_luma": 39.067,
+          "mean_rgb": [
+            52.09,
+            57.08,
+            60.33
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 17.968,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.08,
+            17.96,
+            22.96
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 93.552,
+          "median_luma": 87.739,
+          "mean_rgb": [
+            87.0,
+            94.74,
+            104.63
+          ],
+          "clipped_frac_ge245": 0.0113
+        },
+        "far_control_top": {
+          "mean_luma": 1.794,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.34,
+            1.41,
+            2.33
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "40_040_07_sea_lantern_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\40_040_07_sea_lantern_vanilla_r1.png",
+      "sha256": "f80f7aead2f7c51813fcb9c319d1c1330ac78d8774fa49ad42bc00eef1c9b2f7",
+      "bytes": 587053,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 55.993,
+          "median_luma": 39.067,
+          "mean_rgb": [
+            52.07,
+            57.1,
+            60.58
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.083,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.13,
+            18.09,
+            23.18
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 90.221,
+          "median_luma": 85.066,
+          "mean_rgb": [
+            83.15,
+            91.4,
+            102.7
+          ],
+          "clipped_frac_ge245": 0.0155
+        },
+        "far_control_top": {
+          "mean_luma": 1.82,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.36,
+            1.44,
+            2.35
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "41_041_07_sea_lantern_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\41_041_07_sea_lantern_vanilla_r2.png",
+      "sha256": "6f438b7066443da740a84280d87a672217b504369cdfa2c3c16f119317b13f8c",
+      "bytes": 582161,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 56.237,
+          "median_luma": 39.366,
+          "mean_rgb": [
+            52.33,
+            57.34,
+            60.77
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.191,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.24,
+            18.18,
+            23.39
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 86.382,
+          "median_luma": 82.223,
+          "mean_rgb": [
+            79.34,
+            87.5,
+            99.08
+          ],
+          "clipped_frac_ge245": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma": 1.851,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.4,
+            1.46,
+            2.41
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "42_042_07_sea_lantern_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\42_042_07_sea_lantern_photon_r0.png",
+      "sha256": "41f7ef8a4a0e3bc2dec75041bfe721a6a4169017f87f4936f4095890601b192d",
+      "bytes": 506841,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 28.248,
+          "median_luma": 31.516,
+          "mean_rgb": [
+            26.5,
+            28.06,
+            33.8
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.313,
+          "median_luma": 4.858,
+          "mean_rgb": [
+            7.35,
+            8.24,
+            11.2
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 57.729,
+          "median_luma": 49.488,
+          "mean_rgb": [
+            53.01,
+            59.16,
+            62.75
+          ],
+          "clipped_frac_ge245": 0.0113
+        },
+        "far_control_top": {
+          "mean_luma": 1.637,
+          "median_luma": 0.228,
+          "mean_rgb": [
+            1.64,
+            1.28,
+            3.45
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "43_043_07_sea_lantern_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\43_043_07_sea_lantern_photon_r1.png",
+      "sha256": "8de25c8aab46735f8638bdb73292a7fdddbaa7b7a8ab850160d03face149e870",
+      "bytes": 506456,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 28.266,
+          "median_luma": 31.516,
+          "mean_rgb": [
+            26.5,
+            28.08,
+            33.83
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.323,
+          "median_luma": 4.858,
+          "mean_rgb": [
+            7.34,
+            8.26,
+            11.22
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 55.241,
+          "median_luma": 48.776,
+          "mean_rgb": [
+            50.78,
+            56.58,
+            60.05
+          ],
+          "clipped_frac_ge245": 0.0155
+        },
+        "far_control_top": {
+          "mean_luma": 1.626,
+          "median_luma": 0.228,
+          "mean_rgb": [
+            1.63,
+            1.27,
+            3.43
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "44_044_07_sea_lantern_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\44_044_07_sea_lantern_photon_r2.png",
+      "sha256": "70fb4d060afaf169b12f9feb3b5dc618cadf47beac3eabf95cebc25c501b65f6",
+      "bytes": 504490,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 28.247,
+          "median_luma": 31.516,
+          "mean_rgb": [
+            26.5,
+            28.06,
+            33.79
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 8.304,
+          "median_luma": 4.858,
+          "mean_rgb": [
+            7.34,
+            8.24,
+            11.19
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 55.092,
+          "median_luma": 48.619,
+          "mean_rgb": [
+            50.71,
+            56.41,
+            59.82
+          ],
+          "clipped_frac_ge245": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma": 1.617,
+          "median_luma": 0.228,
+          "mean_rgb": [
+            1.62,
+            1.27,
+            3.41
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "45_045_08_shroomlight_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\45_045_08_shroomlight_vanilla_r0.png",
+      "sha256": "177d2ec50657d3e5de9f404fa435a40bfa70fafe04fb5059dd0a69fb0bec32f1",
+      "bytes": 585881,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 52.923,
+          "median_luma": 39.625,
+          "mean_rgb": [
+            61.74,
+            50.05,
+            44.6
+          ],
+          "clipped_frac_ge245": 0.0063
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.125,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.21,
+            18.1,
+            23.27
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 95.387,
+          "median_luma": 88.081,
+          "mean_rgb": [
+            88.75,
+            96.49,
+            107.12
+          ],
+          "clipped_frac_ge245": 0.0113
+        },
+        "far_control_top": {
+          "mean_luma": 1.804,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.35,
+            1.42,
+            2.36
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "46_046_08_shroomlight_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\46_046_08_shroomlight_vanilla_r1.png",
+      "sha256": "16e1367ee108872ca79dfd70ecf890b3d378cb5e1fd35dbf639a97167565d13f",
+      "bytes": 590125,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 53.163,
+          "median_luma": 39.768,
+          "mean_rgb": [
+            61.83,
+            50.34,
+            44.99
+          ],
+          "clipped_frac_ge245": 0.0063
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.317,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.33,
+            18.31,
+            23.56
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 91.442,
+          "median_luma": 86.081,
+          "mean_rgb": [
+            84.1,
+            92.64,
+            104.54
+          ],
+          "clipped_frac_ge245": 0.0155
+        },
+        "far_control_top": {
+          "mean_luma": 1.838,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.39,
+            1.45,
+            2.38
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "47_047_08_shroomlight_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\47_047_08_shroomlight_vanilla_r2.png",
+      "sha256": "4faca92b74c3f3ea3fba98016f772016c80237b82e9352acc364a53bcd027afe",
+      "bytes": 586707,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 53.416,
+          "median_luma": 40.252,
+          "mean_rgb": [
+            62.08,
+            50.57,
+            45.33
+          ],
+          "clipped_frac_ge245": 0.0063
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.501,
+          "median_luma": 7.652,
+          "mean_rgb": [
+            16.51,
+            18.48,
+            23.85
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 87.75,
+          "median_luma": 83.853,
+          "mean_rgb": [
+            80.27,
+            88.89,
+            101.53
+          ],
+          "clipped_frac_ge245": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma": 1.883,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.45,
+            1.49,
+            2.43
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "48_048_08_shroomlight_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\48_048_08_shroomlight_photon_r0.png",
+      "sha256": "4c63f7968e20565b7d606f84195257f1641d92793cb481f7264d815ed80994b0",
+      "bytes": 477311,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 25.703,
+          "median_luma": 28.452,
+          "mean_rgb": [
+            29.28,
+            24.92,
+            20.36
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 7.758,
+          "median_luma": 4.744,
+          "mean_rgb": [
+            7.95,
+            7.57,
+            8.22
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 53.498,
+          "median_luma": 45.615,
+          "mean_rgb": [
+            57.28,
+            53.91,
+            41.43
+          ],
+          "clipped_frac_ge245": 0.0113
+        },
+        "far_control_top": {
+          "mean_luma": 1.467,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.78,
+            1.17,
+            2.18
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "49_049_08_shroomlight_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\49_049_08_shroomlight_photon_r1.png",
+      "sha256": "4269b6a75f57f880b28cadfe90dbd5242cd37d74120a928a1ad3041ff0941048",
+      "bytes": 476028,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 25.713,
+          "median_luma": 28.37,
+          "mean_rgb": [
+            29.28,
+            24.93,
+            20.38
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 7.761,
+          "median_luma": 4.858,
+          "mean_rgb": [
+            7.94,
+            7.58,
+            8.23
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 51.316,
+          "median_luma": 44.974,
+          "mean_rgb": [
+            54.72,
+            51.72,
+            40.3
+          ],
+          "clipped_frac_ge245": 0.0155
+        },
+        "far_control_top": {
+          "mean_luma": 1.458,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.77,
+            1.16,
+            2.17
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "50_050_08_shroomlight_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\50_050_08_shroomlight_photon_r2.png",
+      "sha256": "da2f188f184adcf74d04d5aaea587c13bdcc6413d567b1efe1f1243d54318471",
+      "bytes": 472499,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 25.689,
+          "median_luma": 28.404,
+          "mean_rgb": [
+            29.27,
+            24.9,
+            20.34
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "exposed_wall_right": {
+          "mean_luma": 7.738,
+          "median_luma": 4.673,
+          "mean_rgb": [
+            7.93,
+            7.55,
+            8.19
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 50.197,
+          "median_luma": 44.387,
+          "mean_rgb": [
+            53.53,
+            50.58,
+            39.5
+          ],
+          "clipped_frac_ge245": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma": 1.451,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.76,
+            1.16,
+            2.16
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "51_051_09_campfire_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\51_051_09_campfire_vanilla_r0.png",
+      "sha256": "8acc1c334526a7f99dd50b3ed23c86423ac7e1830902eeb451c79957062c8f2c",
+      "bytes": 583976,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 55.291,
+          "median_luma": 40.654,
+          "mean_rgb": [
+            58.94,
+            54.2,
+            51.36
+          ],
+          "clipped_frac_ge245": 0.0023
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.067,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.17,
+            18.04,
+            23.18
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 94.624,
+          "median_luma": 88.01,
+          "mean_rgb": [
+            88.01,
+            95.73,
+            106.27
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 1.805,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.35,
+            1.42,
+            2.36
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "52_052_09_campfire_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\52_052_09_campfire_vanilla_r1.png",
+      "sha256": "0156d8fb96a6b71d08274259bc0cc13d2d0622754329062a23e4097769bfa53d",
+      "bytes": 581721,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 51.246,
+          "median_luma": 38.067,
+          "mean_rgb": [
+            55.03,
+            50.26,
+            46.4
+          ],
+          "clipped_frac_ge245": 0.0023
+        },
+        "exposed_wall_right": {
+          "mean_luma": 18.0,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.09,
+            17.99,
+            23.05
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 90.459,
+          "median_luma": 85.081,
+          "mean_rgb": [
+            83.51,
+            91.63,
+            102.67
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 1.811,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.35,
+            1.43,
+            2.35
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "53_053_09_campfire_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\53_053_09_campfire_vanilla_r2.png",
+      "sha256": "45081c30f35859cb066c27f95a2540b458eaed86e66137cd031bd481cb3f150a",
+      "bytes": 575347,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 55.048,
+          "median_luma": 40.067,
+          "mean_rgb": [
+            58.9,
+            54.0,
+            50.33
+          ],
+          "clipped_frac_ge245": 0.0023
+        },
+        "exposed_wall_right": {
+          "mean_luma": 17.945,
+          "median_luma": 7.538,
+          "mean_rgb": [
+            16.07,
+            17.93,
+            22.92
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 85.969,
+          "median_luma": 81.81,
+          "mean_rgb": [
+            79.2,
+            87.04,
+            98.18
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.836,
+          "median_luma": 1.0,
+          "mean_rgb": [
+            2.38,
+            1.46,
+            2.37
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "54_054_09_campfire_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\54_054_09_campfire_photon_r0.png",
+      "sha256": "f13d1cf6abba5906b99fb139d2a21b318cceec7ab2778369074b38a46c68a216",
+      "bytes": 414221,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 18.716,
+          "median_luma": 20.47,
+          "mean_rgb": [
+            29.36,
+            14.93,
+            10.29
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.306,
+          "median_luma": 4.271,
+          "mean_rgb": [
+            7.92,
+            5.52,
+            6.13
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 40.081,
+          "median_luma": 33.356,
+          "mean_rgb": [
+            57.24,
+            34.78,
+            22.39
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 1.136,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.77,
+            0.77,
+            1.38
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "55_055_09_campfire_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\55_055_09_campfire_photon_r1.png",
+      "sha256": "6c078c4d590a067a266b1ccf8bd40246e9ffd38eadc4a4a3d275bea3c286f66d",
+      "bytes": 412597,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 18.72,
+          "median_luma": 20.47,
+          "mean_rgb": [
+            29.35,
+            14.94,
+            10.3
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.308,
+          "median_luma": 4.31,
+          "mean_rgb": [
+            7.92,
+            5.52,
+            6.14
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 39.413,
+          "median_luma": 32.943,
+          "mean_rgb": [
+            55.17,
+            34.53,
+            23.22
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 1.13,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.76,
+            0.76,
+            1.37
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "56_056_09_campfire_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\56_056_09_campfire_photon_r2.png",
+      "sha256": "284ffcb4eb76026dac32dcb23b5493138fa7278f837f151cc3358ade4bf9af1d",
+      "bytes": 411304,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 18.714,
+          "median_luma": 20.47,
+          "mean_rgb": [
+            29.35,
+            14.93,
+            10.28
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 6.299,
+          "median_luma": 4.299,
+          "mean_rgb": [
+            7.91,
+            5.51,
+            6.12
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 38.827,
+          "median_luma": 32.395,
+          "mean_rgb": [
+            54.17,
+            34.08,
+            23.07
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 1.124,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.75,
+            0.76,
+            1.36
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "57_057_10_lava_vanilla_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\57_057_10_lava_vanilla_r0.png",
+      "sha256": "78996f387d9d316a345c2dc7e2daa48a5d092a1e971c1cb8424f7a4439c37bd9",
+      "bytes": 261754,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 7.937,
+          "median_luma": 7.0,
+          "mean_rgb": [
+            6.87,
+            8.02,
+            10.31
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.9,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.85,
+            5.74
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 16.084,
+          "median_luma": 10.673,
+          "mean_rgb": [
+            14.65,
+            16.28,
+            18.86
+          ],
+          "clipped_frac_ge245": 0.0155
+        },
+        "far_control_top": {
+          "mean_luma": 0.647,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.7,
+            0.51,
+            1.23
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "58_058_10_lava_vanilla_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\58_058_10_lava_vanilla_r1.png",
+      "sha256": "a5000351150a4a29f4ec48e2cc8e46612d817331199e10baae369ebf2ba4bc76",
+      "bytes": 258029,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 7.941,
+          "median_luma": 7.0,
+          "mean_rgb": [
+            6.92,
+            8.01,
+            10.29
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.878,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.82,
+            5.71
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 15.38,
+          "median_luma": 10.0,
+          "mean_rgb": [
+            14.08,
+            15.53,
+            18.02
+          ],
+          "clipped_frac_ge245": 0.0155
+        },
+        "far_control_top": {
+          "mean_luma": 0.646,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.7,
+            0.51,
+            1.23
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "59_059_10_lava_vanilla_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\59_059_10_lava_vanilla_r2.png",
+      "sha256": "771d8a0d7d27bf402bfc892a3c46451e2d5aab8ae904e2bcff9547253b2ca08d",
+      "bytes": 263338,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 8.019,
+          "median_luma": 7.0,
+          "mean_rgb": [
+            6.97,
+            8.1,
+            10.38
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.897,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.85,
+            5.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 14.988,
+          "median_luma": 10.0,
+          "mean_rgb": [
+            13.72,
+            15.13,
+            17.56
+          ],
+          "clipped_frac_ge245": 0.0164
+        },
+        "far_control_top": {
+          "mean_luma": 0.646,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.7,
+            0.51,
+            1.23
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "60_060_10_lava_photon_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\60_060_10_lava_photon_r0.png",
+      "sha256": "bf8666494e9d52e317fa1c49ce6ed169a4ea52f79b43ef406b32bc66ff88a9e1",
+      "bytes": 398555,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 24.073,
+          "median_luma": 22.655,
+          "mean_rgb": [
+            34.98,
+            20.52,
+            13.76
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 5.897,
+          "median_luma": 4.271,
+          "mean_rgb": [
+            7.17,
+            5.22,
+            6.04
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 42.61,
+          "median_luma": 35.765,
+          "mean_rgb": [
+            58.96,
+            37.94,
+            23.77
+          ],
+          "clipped_frac_ge245": 0.014
+        },
+        "far_control_top": {
+          "mean_luma": 0.994,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.46,
+            0.7,
+            1.3
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "61_061_10_lava_photon_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\61_061_10_lava_photon_r1.png",
+      "sha256": "e6a7ba3da8450e4f9bf54eff4c8768a744816ffa9179a37c427677f967a6c883",
+      "bytes": 398709,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 24.063,
+          "median_luma": 22.655,
+          "mean_rgb": [
+            34.99,
+            20.5,
+            13.74
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 5.886,
+          "median_luma": 4.125,
+          "mean_rgb": [
+            7.18,
+            5.2,
+            6.02
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 43.433,
+          "median_luma": 36.014,
+          "mean_rgb": [
+            59.56,
+            38.83,
+            24.84
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 0.994,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.46,
+            0.69,
+            1.3
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "62_062_10_lava_photon_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\62_062_10_lava_photon_r2.png",
+      "sha256": "360cb0f6297b162f42e526dac2ed7337257deaff913edbffca05a92a3d24c6ce",
+      "bytes": 399515,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 24.068,
+          "median_luma": 22.655,
+          "mean_rgb": [
+            34.99,
+            20.51,
+            13.75
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 5.89,
+          "median_luma": 4.157,
+          "mean_rgb": [
+            7.18,
+            5.21,
+            6.03
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 41.721,
+          "median_luma": 33.758,
+          "mean_rgb": [
+            56.87,
+            37.41,
+            24.19
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 0.993,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            1.46,
+            0.69,
+            1.3
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "63_063_11_particle_flame_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\63_063_11_particle_flame_r0.png",
+      "sha256": "0185dcf41855723b631a0126196d3d04ae113c034bf3f61b00f66e9be315a57e",
+      "bytes": 265383,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 7.782,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            8.04,
+            7.61,
+            8.0
+          ],
+          "clipped_frac_ge245": 0.0044
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.892,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.84,
+            5.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 16.67,
+          "median_luma": 10.271,
+          "mean_rgb": [
+            15.22,
+            16.87,
+            19.41
+          ],
+          "clipped_frac_ge245": 0.0182
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "64_064_11_particle_flame_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\64_064_11_particle_flame_r1.png",
+      "sha256": "4bad70961d09903d7db670d7fe8f18d7b8efecfbc89a299f93610c4eb5df04b9",
+      "bytes": 265146,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 7.828,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            8.32,
+            7.56,
+            7.91
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.88,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.83,
+            5.7
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 15.361,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            14.04,
+            15.53,
+            17.94
+          ],
+          "clipped_frac_ge245": 0.014
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "65_065_11_particle_flame_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\65_065_11_particle_flame_r2.png",
+      "sha256": "3c9d87274a8e3d2ddad39821a2a17df76829f539ae1ec4b6e6e6e84218cd438c",
+      "bytes": 265203,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 8.093,
+          "median_luma": 6.787,
+          "mean_rgb": [
+            8.6,
+            7.86,
+            7.93
+          ],
+          "clipped_frac_ge245": 0.0019
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.892,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.84,
+            5.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 12.576,
+          "median_luma": 10.0,
+          "mean_rgb": [
+            11.17,
+            12.77,
+            15.25
+          ],
+          "clipped_frac_ge245": 0.0061
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "66_066_12_particle_soul_flame_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\66_066_12_particle_soul_flame_r0.png",
+      "sha256": "7929de9b2b7fcb03b6f3d458d302e050681449e1937ea80d506e416e933fe628",
+      "bytes": 266408,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 7.847,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            6.31,
+            8.28,
+            9.65
+          ],
+          "clipped_frac_ge245": 0.0017
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.881,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.83,
+            5.7
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 13.888,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            12.56,
+            14.06,
+            16.51
+          ],
+          "clipped_frac_ge245": 0.0113
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "67_067_12_particle_soul_flame_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\67_067_12_particle_soul_flame_r1.png",
+      "sha256": "3ca325a5186697583f7a8da60fabe4eb5b2c56c55c18388e05c274b1b946a691",
+      "bytes": 268441,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 7.355,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            6.15,
+            7.66,
+            8.95
+          ],
+          "clipped_frac_ge245": 0.002
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.897,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.85,
+            5.74
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 14.079,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            12.67,
+            14.28,
+            16.74
+          ],
+          "clipped_frac_ge245": 0.0118
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "68_068_12_particle_soul_flame_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\68_068_12_particle_soul_flame_r2.png",
+      "sha256": "8e868a61bce68ab39cbb155cd30e1db07ca2e0ffaa98ae0052b426b7dfa34c4d",
+      "bytes": 263482,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 7.996,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            6.46,
+            8.45,
+            9.69
+          ],
+          "clipped_frac_ge245": 0.0025
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.875,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.28,
+            3.82,
+            5.7
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 14.264,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            12.91,
+            14.45,
+            16.88
+          ],
+          "clipped_frac_ge245": 0.0123
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "69_069_99_final_cleanup_off_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\69_069_99_final_cleanup_off_r0.png",
+      "sha256": "c9d017e2f1a14398bc3978ce7b155bad0543cd0cf232470ce0a7b1d84afe129c",
+      "bytes": 267325,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 6.318,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            5.67,
+            6.33,
+            7.92
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.898,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.85,
+            5.74
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 14.157,
+          "median_luma": 10.0,
+          "mean_rgb": [
+            12.76,
+            14.35,
+            16.82
+          ],
+          "clipped_frac_ge245": 0.0114
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "70_070_99_final_cleanup_off_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\70_070_99_final_cleanup_off_r1.png",
+      "sha256": "e8dee0c0c0257f3e687899a66fdf9d6903b0d0e8f9deb688e00ca8fb1714709e",
+      "bytes": 256913,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 6.29,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            5.66,
+            6.3,
+            7.87
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.872,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.28,
+            3.82,
+            5.68
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 13.811,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            12.53,
+            13.97,
+            16.33
+          ],
+          "clipped_frac_ge245": 0.0128
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "71_071_99_final_cleanup_off_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-vanilla-shadow-env\\vanilla_sources\\framebuffer\\71_071_99_final_cleanup_off_r2.png",
+      "sha256": "1633c0030b269add232bad731855792ea734964afda761371396c578a493e22c",
+      "bytes": 268264,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "source_center": {
+          "mean_luma": 6.313,
+          "median_luma": 6.673,
+          "mean_rgb": [
+            5.67,
+            6.33,
+            7.91
+          ],
+          "clipped_frac_ge245": 0.0015
+        },
+        "exposed_wall_right": {
+          "mean_luma": 3.897,
+          "median_luma": 2.527,
+          "mean_rgb": [
+            3.29,
+            3.85,
+            5.73
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "floor_front": {
+          "mean_luma": 14.994,
+          "median_luma": 9.972,
+          "mean_rgb": [
+            13.7,
+            15.17,
+            17.51
+          ],
+          "clipped_frac_ge245": 0.0174
+        },
+        "far_control_top": {
+          "mean_luma": 0.642,
+          "median_luma": 0.114,
+          "mean_rgb": [
+            0.69,
+            0.5,
+            1.22
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    }
+  }
+}

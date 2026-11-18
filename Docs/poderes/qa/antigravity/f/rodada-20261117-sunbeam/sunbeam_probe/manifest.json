@@ -1,0 +1,1601 @@
+{
+  "part": "sunbeam_probe",
+  "shadow_mode": "VOXEL",
+  "world": "F2-Photon2-Matrix-20261116",
+  "world_time": 23200,
+  "camera": "53.5 -57.5 1.5 -86 2",
+  "spot_block_pos": [
+    74,
+    -53,
+    0
+  ],
+  "spot_direction": [
+    -14.0,
+    -7.0,
+    -1.0
+  ],
+  "spot_inner_angle": 14.0,
+  "spot_outer_angle": 28.0,
+  "spot_intensity": 24.0,
+  "spot_range_blocks": 28.0,
+  "spot_volumetric_strength": 0.95,
+  "fx_load_errors_count": 0,
+  "fx_load_errors": [],
+  "aggregate": {
+    "A_sunrise_vanilla_off": {
+      "n": 3,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma_avg": 43.832,
+          "mean_luma_stdev": 0.0012,
+          "mean_rgb_avg": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_avg": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma_avg": 93.242,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_avg": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma_avg": 29.741,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            34.78,
+            28.14,
+            24.77
+          ],
+          "clipped_avg": 0.0275
+        },
+        "water_surface": {
+          "mean_luma_avg": 44.395,
+          "mean_luma_stdev": 0.4359,
+          "mean_rgb_avg": [
+            40.52,
+            42.56,
+            64.03
+          ],
+          "clipped_avg": 0.0139
+        },
+        "far_control_top": {
+          "mean_luma_avg": 83.84,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "B_sunrise_spot_shadow": {
+      "n": 3,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma_avg": 43.835,
+          "mean_luma_stdev": 0.0012,
+          "mean_rgb_avg": [
+            51.72,
+            40.4,
+            40.88
+          ],
+          "clipped_avg": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma_avg": 93.242,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_avg": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma_avg": 29.764,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_avg": 0.0275
+        },
+        "water_surface": {
+          "mean_luma_avg": 47.694,
+          "mean_luma_stdev": 0.4021,
+          "mean_rgb_avg": [
+            44.01,
+            45.86,
+            66.75
+          ],
+          "clipped_avg": 0.0268
+        },
+        "far_control_top": {
+          "mean_luma_avg": 83.84,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "C_sunrise_spot_volumetric": {
+      "n": 3,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma_avg": 43.834,
+          "mean_luma_stdev": 0.0021,
+          "mean_rgb_avg": [
+            51.72,
+            40.39,
+            40.88
+          ],
+          "clipped_avg": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma_avg": 93.242,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_avg": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma_avg": 29.764,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_avg": 0.0275
+        },
+        "water_surface": {
+          "mean_luma_avg": 47.261,
+          "mean_luma_stdev": 0.516,
+          "mean_rgb_avg": [
+            43.35,
+            45.28,
+            67.71
+          ],
+          "clipped_avg": 0.0122
+        },
+        "far_control_top": {
+          "mean_luma_avg": 83.84,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "C_temporal_10s": {
+      "n": 10,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma_avg": 43.834,
+          "mean_luma_stdev": 0.0027,
+          "mean_rgb_avg": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_avg": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma_avg": 93.242,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_avg": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma_avg": 29.764,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_avg": 0.0275
+        },
+        "water_surface": {
+          "mean_luma_avg": 46.321,
+          "mean_luma_stdev": 0.3325,
+          "mean_rgb_avg": [
+            42.86,
+            44.52,
+            64.69
+          ],
+          "clipped_avg": 0.023
+        },
+        "far_control_top": {
+          "mean_luma_avg": 83.84,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    },
+    "D_cleanup_off": {
+      "n": 3,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma_avg": 43.834,
+          "mean_luma_stdev": 0.0012,
+          "mean_rgb_avg": [
+            51.72,
+            40.39,
+            40.88
+          ],
+          "clipped_avg": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma_avg": 93.242,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_avg": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma_avg": 29.741,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            34.78,
+            28.14,
+            24.77
+          ],
+          "clipped_avg": 0.0275
+        },
+        "water_surface": {
+          "mean_luma_avg": 45.51,
+          "mean_luma_stdev": 0.182,
+          "mean_rgb_avg": [
+            41.64,
+            43.68,
+            65.06
+          ],
+          "clipped_avg": 0.0179
+        },
+        "far_control_top": {
+          "mean_luma_avg": 83.84,
+          "mean_luma_stdev": 0.0,
+          "mean_rgb_avg": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_avg": 0.0
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "00_000_A_sunrise_vanilla_off_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\00_000_A_sunrise_vanilla_off_r0.png",
+      "sha256": "dbc4e6676aa1f4ec48e71b83a778e408a37209d7cc4bc4f0901547862135a7d1",
+      "bytes": 372972,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.831,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.741,
+          "median_luma": 18.854,
+          "mean_rgb": [
+            34.78,
+            28.14,
+            24.77
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 44.033,
+          "median_luma": 40.71,
+          "mean_rgb": [
+            40.09,
+            42.14,
+            64.12
+          ],
+          "clipped_frac_ge245": 0.0086
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "01_001_A_sunrise_vanilla_off_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\01_001_A_sunrise_vanilla_off_r1.png",
+      "sha256": "2dfcc3a2df3d382dc8f4b7eed81d34d89e1d29dc3018a9c1da16f7ca4d9de636",
+      "bytes": 370559,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.833,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.741,
+          "median_luma": 18.854,
+          "mean_rgb": [
+            34.78,
+            28.14,
+            24.77
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 44.274,
+          "median_luma": 35.482,
+          "mean_rgb": [
+            40.4,
+            42.45,
+            63.86
+          ],
+          "clipped_frac_ge245": 0.0147
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "02_002_A_sunrise_vanilla_off_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\02_002_A_sunrise_vanilla_off_r2.png",
+      "sha256": "67aefa7d608f6b089b3af7f48faf3b160c9dbdd93a9577010cb01906b42d81db",
+      "bytes": 376980,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.833,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.741,
+          "median_luma": 18.854,
+          "mean_rgb": [
+            34.78,
+            28.14,
+            24.77
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 44.879,
+          "median_luma": 35.482,
+          "mean_rgb": [
+            41.08,
+            43.08,
+            64.12
+          ],
+          "clipped_frac_ge245": 0.0183
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "03_003_B_sunrise_spot_shadow_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\03_003_B_sunrise_spot_shadow_r0.png",
+      "sha256": "f69b7314ddfc6a7596f8763a7d89845f3002c570127196ebad8027bf8b8d964d",
+      "bytes": 384103,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.834,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 47.232,
+          "median_luma": 40.71,
+          "mean_rgb": [
+            43.45,
+            45.36,
+            66.76
+          ],
+          "clipped_frac_ge245": 0.0223
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "04_004_B_sunrise_spot_shadow_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\04_004_B_sunrise_spot_shadow_r1.png",
+      "sha256": "eb7569bff958519557e89ffb4158a11fa4e74cf988d84c887bfb0d8a7bb31274",
+      "bytes": 383073,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.836,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.4,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 47.967,
+          "median_luma": 38.643,
+          "mean_rgb": [
+            44.21,
+            46.13,
+            67.27
+          ],
+          "clipped_frac_ge245": 0.0273
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "05_005_B_sunrise_spot_shadow_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\05_005_B_sunrise_spot_shadow_r2.png",
+      "sha256": "4e0596e0ef2097b70a61de1f3e71ba06b86daeaf42e0a399a2d1c9a0f090cbea",
+      "bytes": 385415,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.836,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.4,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 47.882,
+          "median_luma": 36.613,
+          "mean_rgb": [
+            44.38,
+            46.1,
+            66.21
+          ],
+          "clipped_frac_ge245": 0.0309
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "06_006_C_sunrise_spot_volumetric_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\06_006_C_sunrise_spot_volumetric_r0.png",
+      "sha256": "61041f20b8fff69cc5842e02585d4cd432d3ed7002927105ea1f4a9390e589ff",
+      "bytes": 379662,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.832,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 47.78,
+          "median_luma": 45.824,
+          "mean_rgb": [
+            43.84,
+            45.75,
+            68.54
+          ],
+          "clipped_frac_ge245": 0.0084
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "07_007_C_sunrise_spot_volumetric_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\07_007_C_sunrise_spot_volumetric_r1.png",
+      "sha256": "db6443d12c54ea141ec78c2f766051d6cc6bfbd2a9553d4199c4178e4f175e51",
+      "bytes": 377122,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.836,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.4,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 47.254,
+          "median_luma": 45.824,
+          "mean_rgb": [
+            43.33,
+            45.26,
+            67.8
+          ],
+          "clipped_frac_ge245": 0.012
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "08_008_C_sunrise_spot_volumetric_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\08_008_C_sunrise_spot_volumetric_r2.png",
+      "sha256": "2a26ff016d41a5cc9365863eed4b359dc47465f2f6fdb1548433ec100adabfef",
+      "bytes": 379255,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.835,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.748,
+          "median_luma": 41.71,
+          "mean_rgb": [
+            42.89,
+            44.82,
+            66.79
+          ],
+          "clipped_frac_ge245": 0.0161
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "09_009_C_temporal_10s_t0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\09_009_C_temporal_10s_t0.png",
+      "sha256": "e649f28067ad19bb838dc3f802bd48ddf29ff88b4b253ea341adf2950fff7a7b",
+      "bytes": 381431,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.829,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.71,
+            40.39,
+            40.86
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.31,
+          "median_luma": 35.841,
+          "mean_rgb": [
+            42.58,
+            44.46,
+            65.61
+          ],
+          "clipped_frac_ge245": 0.021
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "10_010_C_temporal_10s_t1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\10_010_C_temporal_10s_t1.png",
+      "sha256": "0da1f5f04f02703e158d2a7cdf8bfa7f529cec8dad9540484c164ed9bf231e18",
+      "bytes": 389230,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.834,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.351,
+          "median_luma": 36.497,
+          "mean_rgb": [
+            42.64,
+            44.51,
+            65.55
+          ],
+          "clipped_frac_ge245": 0.021
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "11_011_C_temporal_10s_t2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\11_011_C_temporal_10s_t2.png",
+      "sha256": "c88e46e0f2f5d5f399954e2d6ec80ee8068c08471cff605311b0245d77551251",
+      "bytes": 385513,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.836,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.4,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.927,
+          "median_luma": 41.71,
+          "mean_rgb": [
+            43.07,
+            45.03,
+            66.82
+          ],
+          "clipped_frac_ge245": 0.0174
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "12_012_C_temporal_10s_t3.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\12_012_C_temporal_10s_t3.png",
+      "sha256": "5040598df27274f18831965566adf76652ee3428cecf6f675373b85beacb2d2b",
+      "bytes": 382331,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.834,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.366,
+          "median_luma": 36.428,
+          "mean_rgb": [
+            42.6,
+            44.52,
+            65.77
+          ],
+          "clipped_frac_ge245": 0.021
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "13_013_C_temporal_10s_t4.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\13_013_C_temporal_10s_t4.png",
+      "sha256": "86afcebf9cf5f604cc220ca32bb366383bc48bff0b9a44963d6e6120b5ef9ef7",
+      "bytes": 385718,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.837,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.4,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.359,
+          "median_luma": 35.781,
+          "mean_rgb": [
+            42.88,
+            44.57,
+            64.73
+          ],
+          "clipped_frac_ge245": 0.0246
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "14_014_C_temporal_10s_t5.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\14_014_C_temporal_10s_t5.png",
+      "sha256": "3922ddb3456cc8a9f22081730f217102fd514f80e948933127accdff91b794aa",
+      "bytes": 386852,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.829,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.71,
+            40.39,
+            40.86
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.47,
+          "median_luma": 35.781,
+          "mean_rgb": [
+            43.45,
+            44.73,
+            63.32
+          ],
+          "clipped_frac_ge245": 0.0282
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "15_015_C_temporal_10s_t6.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\15_015_C_temporal_10s_t6.png",
+      "sha256": "98bc0dc386322f12fccfeb3223e4e968030c61fab6e693c958736a17ca56a7da",
+      "bytes": 396647,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.834,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.652,
+          "median_luma": 35.781,
+          "mean_rgb": [
+            43.67,
+            44.92,
+            63.38
+          ],
+          "clipped_frac_ge245": 0.0282
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "16_016_C_temporal_10s_t7.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\16_016_C_temporal_10s_t7.png",
+      "sha256": "7a3c151ea2e77c39a8802d95a715c7fb272c03ee84f433d89257f9f4f8d75677",
+      "bytes": 391319,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.835,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 46.031,
+          "median_luma": 35.781,
+          "mean_rgb": [
+            42.89,
+            44.28,
+            63.29
+          ],
+          "clipped_frac_ge245": 0.0228
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "17_017_C_temporal_10s_t8.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\17_017_C_temporal_10s_t8.png",
+      "sha256": "72a43b14886eefcf7e3b5aafc40fd57e2e4c8e875717567509652633618cb50c",
+      "bytes": 384093,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.834,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.87
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 45.856,
+          "median_luma": 35.781,
+          "mean_rgb": [
+            42.39,
+            44.06,
+            64.19
+          ],
+          "clipped_frac_ge245": 0.0227
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "18_018_C_temporal_10s_t9.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\18_018_C_temporal_10s_t9.png",
+      "sha256": "fc67c34d4ee295f9fdeb853b23ee9ec634a5fd4159c80d6d1b4c17114e1f8374",
+      "bytes": 385423,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.836,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.4,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.764,
+          "median_luma": 18.898,
+          "mean_rgb": [
+            34.81,
+            28.16,
+            24.78
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 45.884,
+          "median_luma": 35.781,
+          "mean_rgb": [
+            42.4,
+            44.09,
+            64.26
+          ],
+          "clipped_frac_ge245": 0.0227
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "19_019_D_cleanup_off_r0.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\19_019_D_cleanup_off_r0.png",
+      "sha256": "fab2c28322e5e62a0b3ff6fbfe2266ec787b07fe5f5bae76189515a32c2dfe41",
+      "bytes": 375374,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.835,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.741,
+          "median_luma": 18.854,
+          "mean_rgb": [
+            34.78,
+            28.14,
+            24.77
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 45.716,
+          "median_luma": 40.71,
+          "mean_rgb": [
+            41.8,
+            43.86,
+            65.53
+          ],
+          "clipped_frac_ge245": 0.0156
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "20_020_D_cleanup_off_r1.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\20_020_D_cleanup_off_r1.png",
+      "sha256": "107677d10f46d892af6c7025866f5e18b8ade5a93576fadb35c799f5015fe7a0",
+      "bytes": 372120,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.835,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.741,
+          "median_luma": 18.854,
+          "mean_rgb": [
+            34.78,
+            28.14,
+            24.77
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 45.443,
+          "median_luma": 36.026,
+          "mean_rgb": [
+            41.54,
+            43.62,
+            65.04
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    },
+    "21_021_D_cleanup_off_r2.png": {
+      "path": "Docs\\poderes\\qa\\antigravity\\f\\rodada-20261117-sunbeam\\sunbeam_probe\\framebuffer\\21_021_D_cleanup_off_r2.png",
+      "sha256": "2c090295e9c19eadca643f08860e457f427b8a7288a49a8e03d066b73a57e21f",
+      "bytes": 379498,
+      "width": 1280,
+      "height": 720,
+      "rois": {
+        "horizon_beam": {
+          "mean_luma": 43.833,
+          "median_luma": 21.912,
+          "mean_rgb": [
+            51.72,
+            40.39,
+            40.88
+          ],
+          "clipped_frac_ge245": 0.0474
+        },
+        "shaded_wall": {
+          "mean_luma": 93.242,
+          "median_luma": 115.875,
+          "mean_rgb": [
+            138.18,
+            77.22,
+            57.86
+          ],
+          "clipped_frac_ge245": 0.0
+        },
+        "oak_leaves": {
+          "mean_luma": 29.741,
+          "median_luma": 18.854,
+          "mean_rgb": [
+            34.78,
+            28.14,
+            24.77
+          ],
+          "clipped_frac_ge245": 0.0275
+        },
+        "water_surface": {
+          "mean_luma": 45.371,
+          "median_luma": 35.613,
+          "mean_rgb": [
+            41.57,
+            43.57,
+            64.6
+          ],
+          "clipped_frac_ge245": 0.0191
+        },
+        "far_control_top": {
+          "mean_luma": 83.84,
+          "median_luma": 97.039,
+          "mean_rgb": [
+            101.85,
+            74.66,
+            83.86
+          ],
+          "clipped_frac_ge245": 0.0
+        }
+      }
+    }
+  }
+}
