@@ -83,6 +83,7 @@ public final class RyujinSunVisual {
         if(throat!=null)buffers.endBatch(smokeType);
         renderedCards+=RyujinFlowRenderer.smokeRibbons(pose,camera,anchor,forward,realTick);
         drawSkull.run(); // Face ahead of its throat and smoke veins, behind the wall and sun.
+        if(volume&&!RyujinSmokeV21Material.active())renderedCards+=RyujinFlowRenderer.skullVeil(pose,camera,anchor,forward,realTick,owner);
         VertexConsumer smoke=null;
         for(var fire:flames){
             if(fire.layer()!=RyujinFireLayout.Layer.SMOKE&&fire.layer()!=RyujinFireLayout.Layer.SKULL_SMOKE)continue;

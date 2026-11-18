@@ -22,7 +22,10 @@ final class RyujinFrameProfiler {
         long now=System.nanoTime();
         if(previous!=0&&tick>=0&&tick<=com.bleachmod.common.visual.RyujinBankaiTimeline.DURATION+20)SAMPLES.add(new Sample(tick,RyujinBankaiEntranceClient.localPlaybackTick(),(now-previous)/1e6,
                 RyujinSunVisual.cardCount(),RyujinSunVisual.particleCount(),RyujinSunVisual.flameCount(),RyujinSolarLight.count(),
-                com.bleachmod.client.model.RyujinSkullVolumeRenderer.triangleCount()));
+                com.bleachmod.client.model.RyujinSmokeV21Material.active()
+                        ? com.bleachmod.client.model.RyujinSmokeV21Renderer.lastBaseTriangles()
+                          + com.bleachmod.client.model.RyujinSmokeV21Renderer.lastSmokeTriangles()
+                        : com.bleachmod.client.model.RyujinSkullVolumeRenderer.triangleCount()));
         previous=now;
     }
     private static double percentile(double[] sorted,double p){return sorted.length==0?0:sorted[Math.min(sorted.length-1,(int)Math.ceil(p*sorted.length)-1)];}
@@ -42,6 +45,7 @@ final class RyujinFrameProfiler {
             report.addProperty("vsync",mc.options.enableVsync().get());
             report.addProperty("fps_limit",mc.options.framerateLimit().get());
             report.addProperty("fire_detail",com.bleachmod.client.ClientVisualConfig.RYUJIN_FIRE_DETAIL.get().name());
+            report.addProperty("smoke_v21_enabled",com.bleachmod.client.model.RyujinSmokeV21Material.active());
             report.addProperty("samples",steady.length);
             report.addProperty("p50_ms",percentile(steady,.5));report.addProperty("p95_ms",percentile(steady,.95));report.addProperty("p99_ms",percentile(steady,.99));
             var phases=new com.google.gson.JsonObject();
@@ -62,6 +66,9 @@ final class RyujinFrameProfiler {
             report.addProperty("video_capture",Boolean.getBoolean("bleachmod.ryujinQaVideo"));
             report.addProperty("solar_pose_pilot",com.bleachmod.common.visual.RyujinSolarPose.pilot());
             report.addProperty("solar_shader",com.bleachmod.client.model.RyujinSolarShader.status());
+            report.addProperty("skull_material",com.bleachmod.client.model.RyujinSkullMaterial.status());
+            report.addProperty("skull_flow_enabled",com.bleachmod.common.visual.RyujinSkullFlow.enabled());
+            report.addProperty("skull_veil_enabled",com.bleachmod.common.visual.RyujinSkullVeil.enabled());
             report.addProperty("visual_v14",com.bleachmod.common.visual.RyujinSealFlow.enabled());
             report.addProperty("light_backend",RyujinSolarLight.backend());
             report.addProperty("solar_light_enabled",com.bleachmod.client.ClientVisualConfig.RYUJIN_SOLAR_LIGHTS.get()&&!Boolean.getBoolean("bleachmod.ryujinLightOff"));

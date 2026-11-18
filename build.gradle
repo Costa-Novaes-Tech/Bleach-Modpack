@@ -89,6 +89,13 @@ minecraft {
         }
 
         client {
+            if (providers.gradleProperty('ryujinManualV21').map { it.toBoolean() }.getOrElse(false)) {
+                // Interactive playtest in the existing run/ worlds; no QA scene or automatic transformation.
+                property 'bleachmod.ryujinSmokeV21', 'true'
+                property 'bleachmod.ryujinV14Pilot', 'true'
+                property 'bleachmod.ryujinSolarPosePilot', 'true'
+                property 'bleachmod.ryujinContinuousSolar', 'true'
+            }
             if (providers.gradleProperty('storyQuestQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/story-quest-qa')
                 property 'bleachmod.storyQuestQa', 'true'
@@ -129,7 +136,7 @@ minecraft {
                     if (!(visualProfile ==~ /[a-z0-9-]{1,40}/)) throw new GradleException('Invalid visual QA profile')
                     workingDirectory project.file('run-benihime-qa/visual-' + visualProfile)
                 }
-                for (key in ['ryujinLightOff','ryujinLightProbe','qaNoScreenshots','ryujinQaReload','ryujinSolarPosePilot','ryujinV14Pilot','ryujinQaNoBackdropSmoke','ryujinQaMusicProbe'])
+                for (key in ['ryujinLightOff','ryujinLightProbe','qaNoScreenshots','ryujinQaReload','ryujinSolarPosePilot','ryujinV14Pilot','ryujinQaNoBackdropSmoke','ryujinQaMusicProbe','ryujinSmokeV21'])
                     property 'bleachmod.'+key,providers.gradleProperty(key).getOrElse('false')
                 property 'bleachmod.ryujinFireDetail',providers.gradleProperty('ryujinFireDetail').getOrElse('HIGH')
                 property 'bleachmod.ryujinQaRepeats',providers.gradleProperty('ryujinQaRepeats').getOrElse('1')

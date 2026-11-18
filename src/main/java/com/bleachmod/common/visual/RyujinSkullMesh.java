@@ -7,7 +7,7 @@ import java.util.*;
 /** Strict subset of the native Blockbench OBJ export. Never resolves MTL paths,
  * downloads resources or interprets arbitrary OBJ commands. Positions are pixels. */
 public final class RyujinSkullMesh {
-    public record Vertex(Vec3 at,float u,float v,Vec3 normal) { }
+    public record Vertex(Vec3 at,float u,float v,Vec3 normal,float smokeMask) { }
     public record Triangle(String part,Vertex a,Vertex b,Vertex c) { }
     private final List<Triangle> triangles;
     private RyujinSkullMesh(List<Triangle> triangles){
@@ -48,7 +48,7 @@ public final class RyujinSkullMesh {
         String[] ids=token.split("/",-1);exact(ids,3);
         Vec3 at=positions.get(index(ids[0],positions.size())),normal=normals.get(index(ids[2],normals.size()));
         float[] tex=uv.get(index(ids[1],uv.size()));
-        return new Vertex(at,tex[0],tex[1],normal);
+        return new Vertex(at,tex[0],tex[1],normal,RyujinSkullFlow.mask(tex[0],tex[1]));
     }
     private static int index(String text,int size){int i=Integer.parseInt(text);if(i<=0||i>size)throw new IllegalArgumentException("Invalid index");return i-1;}
     private static void exact(String[] tokens,int size){if(tokens.length!=size)throw new IllegalArgumentException("Unexpected field count");}
@@ -75,5 +75,11 @@ public final class RyujinSkullMesh {
             return new Vec3(p.x,center+(p.y-9)/7*half,p.z+depth*2*open);
         }
         return p.add(0,8+14*open,0);
+    }
+    /** Exact world transform of the v19 mesh (pixels, not block units). */
+    public static Vec3 world(Vec3 anchor,Vec3 forward,Vec3 posed){
+        Vec3 side=new Vec3(forward.z,0,-forward.x);
+        return anchor.subtract(side.scale(posed.x*1.25)).subtract(forward.scale(26+posed.z))
+                .add(0,posed.y*.625-2,0);
     }
 }
