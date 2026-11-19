@@ -1,0 +1,29 @@
+{
+  "scenario": "S1_no_animation",
+  "qa_version": "v11",
+  "skinlayers3d_loaded": false,
+  "warmup_ticks": 120,
+  "measure_ticks": 200,
+  "gecko_entity_count": 0,
+  "wall_duration_s": 10.2039,
+  "render_frame_intervals": 947,
+  "render_frames_total": 948,
+  "jvm_rendertick_frame_time_ms": {
+    "mean": 10.457,
+    "p50": 1.191,
+    "p95": 56.810,
+    "p99": 109.010,
+    "min": 0.422,
+    "max": 394.163,
+    "stddev": 30.081
+  },
+  "process_cpu_pct_mean": 11.84,
+  "process_cpu_pct_max": 21.19,
+  "process_cpu_time_ms_delta": 14843.75,
+  "heap_used_mb_mean": 580.27,
+  "heap_used_mb_max": 837.87,
+  "heap_committed_mb_max": 1064.00,
+  "non_heap_mb_max": 182.43,
+  "gc_count_delta": 3,
+  "gc_time_ms_delta": 27
+}

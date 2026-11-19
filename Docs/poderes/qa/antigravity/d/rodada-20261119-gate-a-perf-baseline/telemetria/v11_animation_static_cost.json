@@ -1,0 +1,101 @@
+{
+  "geo_bones": 23,
+  "geo_cubes": 126,
+  "geo_bytes": 50269,
+  "anim_bytes": 726210,
+  "total_keyframes_all_15_clips": 6930,
+  "strictly_collinear_le_0_001": 4,
+  "collinear_pct": 0.06,
+  "clips": {
+    "spear_guard_idle": {
+      "length_s": 2.0,
+      "animated_bones": 18,
+      "total_keyframes": 708,
+      "collinear_le_0_001_deg": 3
+    },
+    "spear_combo_1_thrust": {
+      "length_s": 0.8,
+      "animated_bones": 19,
+      "total_keyframes": 292,
+      "collinear_le_0_001_deg": 0
+    },
+    "spear_combo_2_spin_downcut": {
+      "length_s": 1.2,
+      "animated_bones": 19,
+      "total_keyframes": 415,
+      "collinear_le_0_001_deg": 0
+    },
+    "spear_combo_3_rising_cut": {
+      "length_s": 0.9,
+      "animated_bones": 18,
+      "total_keyframes": 311,
+      "collinear_le_0_001_deg": 0
+    },
+    "spear_combo_4_tornado": {
+      "length_s": 1.0,
+      "animated_bones": 18,
+      "total_keyframes": 331,
+      "collinear_le_0_001_deg": 0
+    },
+    "spear_combo_5_overhead_slam": {
+      "length_s": 1.4,
+      "animated_bones": 18,
+      "total_keyframes": 465,
+      "collinear_le_0_001_deg": 0
+    },
+    "spear_combo_2_to_4_preview": {
+      "length_s": 3.1,
+      "animated_bones": 19,
+      "total_keyframes": 1014,
+      "collinear_le_0_001_deg": 0
+    },
+    "spear_combo_1_to_5_preview": {
+      "length_s": 5.8,
+      "animated_bones": 19,
+      "total_keyframes": 1881,
+      "collinear_le_0_001_deg": 1
+    },
+    "run_start": {
+      "length_s": 0.3,
+      "animated_bones": 18,
+      "total_keyframes": 124,
+      "collinear_le_0_001_deg": 0
+    },
+    "run_loop": {
+      "length_s": 0.6,
+      "animated_bones": 17,
+      "total_keyframes": 225,
+      "collinear_le_0_001_deg": 0
+    },
+    "run_stop": {
+      "length_s": 0.4,
+      "animated_bones": 18,
+      "total_keyframes": 163,
+      "collinear_le_0_001_deg": 0
+    },
+    "spear_run_chain_preview": {
+      "length_s": 1.6,
+      "animated_bones": 18,
+      "total_keyframes": 578,
+      "collinear_le_0_001_deg": 0
+    },
+    "jump_start": {
+      "length_s": 0.35,
+      "animated_bones": 17,
+      "total_keyframes": 127,
+      "collinear_le_0_001_deg": 0
+    },
+    "fall_loop": {
+      "length_s": 0.6,
+      "animated_bones": 17,
+      "total_keyframes": 167,
+      "collinear_le_0_001_deg": 0
+    },
+    "land": {
+      "length_s": 0.35,
+      "animated_bones": 17,
+      "total_keyframes": 129,
+      "collinear_le_0_001_deg": 0
+    }
+  }
+}
