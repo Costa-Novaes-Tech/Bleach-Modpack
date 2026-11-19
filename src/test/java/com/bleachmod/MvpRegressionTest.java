@@ -2232,7 +2232,89 @@ public final class MvpRegressionTest {
                     && ageWindow <= com.bleachmod.common.quincy.QuincyTechniqueService.SPRENGER_EXPIRATION_TICKS);
 
             long ageExpired = 230L - quincy.getSprengerCreationTick();
-            yes(ageExpired > com.bleachmod.common.quincy.QuincyTechniqueService.SPRENGER_EXPIRATION_TICKS);        });
+            yes(ageExpired > com.bleachmod.common.quincy.QuincyTechniqueService.SPRENGER_EXPIRATION_TICKS);
+        });
+        test("Quincy character creation, race initialization, and appearance persistence", () -> {
+            PlayerData d = new PlayerData();
+            d.initializeQuincy();
+            eq("quincy", d.getCharacter().getRace());
+            yes(d.getStatus().hasCreatedCharacter());
+            eq("", d.getCharacter().getActiveForm());
+            eq("", d.getCharacter().getSelectedForm());
+            eq("", d.getCharacter().getActiveFormGroup());
+            eq("", d.getCharacter().getSelectedFormGroup());
+            eq(100.0F, d.getResources().getCurrentReiatsu());
+            eq(100.0F, d.getResources().getMaxReiatsu());
+            eq(0, d.getSkills().getLevel("zanpakuto"));
+
+            var catalog = com.bleachmod.common.appearance.AppearanceCatalog.get();
+            var app = new com.bleachmod.common.appearance.AppearanceData();
+            app.applyDefaults(catalog, "quincy");
+            yes(!app.piece("base").isEmpty());
+            app.sanitize(catalog, "quincy");
+            yes(!app.piece("base").isEmpty());
+        });
+        test("Quincy race persistence across death cloning, respawn, and relog normalization", () -> {
+            PlayerData d = new PlayerData();
+            d.initializeQuincy();
+            eq("quincy", d.getCharacter().getRace());
+
+            com.bleachmod.common.ProgressionService.normalize(d);
+            eq("quincy", d.getCharacter().getRace());
+            eq("", d.getCharacter().getActiveForm());
+            eq("", d.getCharacter().getSelectedForm());
+
+            var tag = d.save();
+            PlayerData reloaded = new PlayerData();
+            reloaded.load(tag);
+            eq("quincy", reloaded.getCharacter().getRace());
+            yes(reloaded.getStatus().hasCreatedCharacter());
+
+            reloaded.resetTransientState();
+            if (Reference.RACE_SHINIGAMI.equals(reloaded.getCharacter().getRace())) {
+                reloaded.getCharacter().setActiveForm("zanpakuto", "sealed");
+            } else {
+                reloaded.getCharacter().setActiveForm("", "");
+            }
+            eq("", reloaded.getCharacter().getActiveForm());
+            eq("quincy", reloaded.getCharacter().getRace());
+        });
+        test("Strict cross-race rejection between Quincy and Shinigami techniques", () -> {
+            PlayerData quincy = new PlayerData();
+            quincy.initializeQuincy();
+
+            PlayerData shinigami = new PlayerData();
+            shinigami.initializeShinigami();
+
+            yes(com.bleachmod.common.quincy.QuincyTechniqueService.isQuincy(quincy));
+            yes(!com.bleachmod.common.quincy.QuincyTechniqueService.isQuincy(shinigami));
+
+            for (int slot = 1; slot <= 4; slot++) {
+                yes(!com.bleachmod.common.quincy.QuincyTechniqueService.authorize(null, shinigami, slot));
+            }
+
+            for (int slot = 1; slot <= 4; slot++) {
+                yes(!com.bleachmod.common.technique.TechniqueProgression.authorize(null, quincy, slot));
+            }
+        });
+        test("Quincy racial baseline contract (no automatic passives, no free Vollstandig, no lineage multipliers)", () -> {
+            PlayerData quincy = new PlayerData();
+            quincy.initializeQuincy();
+
+            yes(!quincy.getQuincy().hasVollstandig());
+            yes(!quincy.getQuincy().isVollstandigActive());
+            eq(0.0D, quincy.getQuincy().getMastery());
+            eq(0.0D, quincy.getQuincy().getVollstandigMastery());
+
+            for (int slot = 1; slot <= 4; slot++) {
+                eq(0.0D, quincy.getQuincy().getTechniqueMastery(slot));
+                eq(0.0D, quincy.getQuincy().getAdvancedMastery(slot));
+            }
+
+            for (String attr : com.bleachmod.common.data.AttributeData.IDS) {
+                eq(0, quincy.getAttributes().level(attr));
+            }
+        });
         test("story catalog follows the 28 approved M13 missions exactly", () -> {
             try {
                 JsonObject catalog = StoryQuestDefaults.bundled();

@@ -61,12 +61,12 @@ public class ConfirmRaceScreen extends Screen {
         private ClassCard(int x, int y, int width, int height, int index) {
             super(x, y, width, height, Component.translatable("screen.bleachmod.class_select." + CLASSES[index]));
             this.index = index;
-            active = index == 0;
+            active = index == 0 || index == 2;
         }
 
         @Override
         public void onPress() {
-            if (active) minecraft.setScreen(new CharacterAppearanceScreen(Reference.RACE_SHINIGAMI, true));
+            if (active) minecraft.setScreen(new CharacterAppearanceScreen(CLASSES[index], true));
         }
 
         @Override

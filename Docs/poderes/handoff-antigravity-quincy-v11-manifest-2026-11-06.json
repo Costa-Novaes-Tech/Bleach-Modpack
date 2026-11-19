@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-06",
+  "source_checkout": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack",
+  "target_checkout": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-quincy-refino-v11",
+  "source_branch": "Feature-Poderes-bankais",
+  "target_branch": "codex/quincy-vollstandig-refino-v11",
+  "base_commit": "9eb6a057b757e6b3e477ebaff447d8379922ffa1",
+  "scope": "Selected documentation/references/skills only; no uncommitted Ryujin code or private saves copied.",
+  "note": "This is a partial handoff, not a merge. Other documentation linked by global continuity may be absent; the required Quincy plan/storyboards are already tracked in the base commit. Preserve copied context and attribute separately from new feature edits.",
+  "files": [
+    {
+      "file": "Docs/poderes/00-CONTINUIDADE-CODEX.md",
+      "sha256": "8476512e13054fef41c53a70dfdd073884ac3ee2ed29579437ba1942d9365ae9",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/roadmap-revisao-progressao-lore-2026-11-05.md",
+      "sha256": "a3f7d4586a56295b6564ac924af87132f14a6f0a32eb40a2a86cd0f396813459",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/divisao-frentes-v11-2026-11-06.md",
+      "sha256": "438f97206a42913c3f5cc58ab9e280df72d4cd92876b9acc2bab9911c4a49956",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/prompt-antigravity-v11-quincy-vollstandig-refino-2026-11-06.md",
+      "sha256": "fe21c92b254ba4793043916cd13e9cce43e1328e2632d3098173ef6e19b3319d",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/prompt-antigravity-v11-p0-rukia-fixtures-2026-11-06.md",
+      "sha256": "c7a163c2f42475039a36ac7854140b7103fea274dae7102f516266201ff6755d",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md",
+      "sha256": "1c90343f5d9ec133c974bae83a2f5f9a55802e8f0de866fa07684fc498115c6b",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/quincy-pranchas-modelagem-2026-11-05.md",
+      "sha256": "c67e5458daafca639756fb99b2924ae03c43848bd9d40c41ba22d238c5d8b3ab",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/plano-poses-storyboards-modelagem-2026-11-05.md",
+      "sha256": "2a9f060b9785bf2f4097ef2e24633f773b5ba39552501983d6e61080b939d5c8",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": ".agents/skills/bleach-model-pipeline/SKILL.md",
+      "sha256": "fd75b547e06a4c0178fb3dbcaa008c239e9a4871b934091813c9e2f78c4b05c4",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": ".agents/skills/bleach-mod-dev/SKILL.md",
+      "sha256": "be891b94b09d00cda8c8699c219fd935c84a55f17577a1451ddf11a3b0a42367",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/media/quincy-model-sheets-20261105/ishida-base-multivistas-liso-blocos-v1.png",
+      "sha256": "ced072dbb325ffa00459feb03021baa43fa092532c17d68e20e35f14a270606a",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/media/quincy-model-sheets-20261105/ishida-vollstandig-multivistas-liso-blocos-v1.png",
+      "sha256": "cf1d7b2e8ff75d370c4e4965fab62f2b120cba4c66c1612fa2183f84c11ac16e",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/media/quincy-model-sheets-20261105/prompts-proveniencia.json",
+      "sha256": "58c9a274cf896b2185cd96613b7eb0fcf4cb7bda0b6ec89af26a5fb21f18bfc9",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "Docs/poderes/media/quincy-model-sheets-20261105/quincy-asas-estrelas-construcao-v2.png",
+      "sha256": "4cbe66d8053bc126158bd799ae2d764d3ae8d1e5c853713186fc6ca546acc02e",
+      "kind": "copied-context-reference-or-skill"
+    },
+    {
+      "file": "GEMINI.md",
+      "sha256": "200848bf697ead5326932c329925014d1169ac3c013fef74f973208ed11f43aa",
+      "kind": "branch-local-instructions-with-original-preserved"
+    }
+  ]
+}

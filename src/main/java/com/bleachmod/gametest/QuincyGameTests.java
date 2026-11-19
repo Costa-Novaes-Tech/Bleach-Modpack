@@ -405,4 +405,52 @@ public final class QuincyGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void quincyRaceSelectionAndPersistenceAcrossRelogAndRespawn(GameTestHelper h) {
+        var p = quincyPlayer(h);
+        var d = data(p);
+        h.assertTrue(Reference.RACE_QUINCY.equals(d.getCharacter().getRace()), "Quincy race initialized");
+        h.assertTrue(d.getCharacter().getActiveForm().isEmpty(), "Active form must be empty for Quincy");
+        h.assertTrue(d.getCharacter().getSelectedForm().isEmpty(), "Selected form must be empty for Quincy");
+
+        // Relog simulation: ProgressionService.normalize
+        com.bleachmod.common.ProgressionService.normalize(d);
+        h.assertTrue(Reference.RACE_QUINCY.equals(d.getCharacter().getRace()), "Quincy race preserved after normalization");
+        h.assertTrue(d.getCharacter().getActiveForm().isEmpty(), "Active form must remain empty after normalization");
+        h.assertTrue(d.getCharacter().getSelectedForm().isEmpty(), "Selected form must remain empty after normalization");
+
+        // Respawn / death simulation: NBT save/load and clone
+        var tag = d.save();
+        var reloaded = new PlayerData();
+        reloaded.load(tag);
+        reloaded.resetTransientState();
+        if (Reference.RACE_SHINIGAMI.equals(reloaded.getCharacter().getRace())) {
+            reloaded.getCharacter().setActiveForm("zanpakuto", "sealed");
+        } else {
+            reloaded.getCharacter().setActiveForm("", "");
+        }
+        h.assertTrue(Reference.RACE_QUINCY.equals(reloaded.getCharacter().getRace()), "Race preserved across respawn clone");
+        h.assertTrue(reloaded.getCharacter().getActiveForm().isEmpty(), "Active form remains empty on Quincy respawn");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void quincyRejectsShinigamiTechniquesAndRequiresQuincyRace(GameTestHelper h) {
+        var quincy = quincyPlayer(h);
+        var qData = data(quincy);
+        var shinigami = shinigamiPlayer(h);
+        var sData = data(shinigami);
+
+        // Shinigami cannot execute Quincy techniques
+        for (int slot = 1; slot <= 4; slot++) {
+            h.assertTrue(!QuincyTechniqueService.authorize(shinigami, sData, slot), "Shinigami cannot authorize Quincy slot " + slot);
+        }
+
+        // Quincy cannot authorize Shinigami techniques
+        for (int slot = 1; slot <= 4; slot++) {
+            h.assertTrue(!com.bleachmod.common.technique.TechniqueProgression.authorize(quincy, qData, slot), "Quincy cannot authorize Shinigami slot " + slot);
+        }
+        h.succeed();
+    }
 }

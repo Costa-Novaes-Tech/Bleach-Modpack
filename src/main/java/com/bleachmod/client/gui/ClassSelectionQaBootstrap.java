@@ -74,8 +74,9 @@ public final class ClassSelectionQaBootstrap {
         if (ticks == 75) screen.pointer = 1;
         if (ticks == 95) {
             var widgets = cards();
-            require(widgets.size() == 4 && widgets.get(0).active, "four cards; Shinigami enabled");
-            for (int i = 1; i < widgets.size(); i++) {
+            require(widgets.size() == 4 && widgets.get(0).active && widgets.get(2).active, "four cards; Shinigami and Quincy enabled");
+            for (int i = 0; i < widgets.size(); i++) {
+                if (i == 0 || i == 2) continue;
                 var card = widgets.get(i);
                 require(!card.active, "locked class " + i);
                 screen.mouseClicked(card.getX() + card.getWidth() / 2., card.getY() + 10, 0);

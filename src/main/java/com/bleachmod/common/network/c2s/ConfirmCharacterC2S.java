@@ -30,10 +30,13 @@ public record ConfirmCharacterC2S(String race, net.minecraft.nbt.CompoundTag app
                 if (data.getStatus().hasCreatedCharacter()) {
                     return;
                 }
-                if (!Reference.RACE_SHINIGAMI.equalsIgnoreCase(msg.race)) {
+                if (Reference.RACE_SHINIGAMI.equalsIgnoreCase(msg.race)) {
+                    data.initializeShinigami();
+                } else if (Reference.RACE_QUINCY.equalsIgnoreCase(msg.race)) {
+                    data.initializeQuincy();
+                } else {
                     return;
                 }
-                data.initializeShinigami();
                 com.bleachmod.common.appearance.AppearanceService.apply(player, data, msg.appearance);
                 SyncHelper.full(player);
             });

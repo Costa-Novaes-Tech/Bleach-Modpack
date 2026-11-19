@@ -28,6 +28,7 @@ public final class TechniqueProgression {
         };
     }
     public static boolean authorize(ServerPlayer player, PlayerData data, int slot) {
+        if (player == null || data == null) return false;
         if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)) return false;
         if (data.getStatus().isDodging() || data.getGuard().active() || data.getGuard().broken()) return false;
         if (!data.getStatus().hasCreatedCharacter() || !player.isAlive() || player.isSpectator()

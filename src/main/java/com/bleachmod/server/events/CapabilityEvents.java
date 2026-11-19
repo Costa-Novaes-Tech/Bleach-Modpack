@@ -45,7 +45,11 @@ public final class CapabilityEvents {
             event.getEntity().getCapability(PlayerCapability.INSTANCE).ifPresent(data -> {
                 if (!saved.isEmpty()) data.load(saved);
                 data.resetTransientState();
-                data.getCharacter().setActiveForm("zanpakuto", "sealed");
+                if (Reference.RACE_SHINIGAMI.equals(data.getCharacter().getRace())) {
+                    data.getCharacter().setActiveForm("zanpakuto", "sealed");
+                } else {
+                    data.getCharacter().setActiveForm("", "");
+                }
             });
         }
 

@@ -170,6 +170,7 @@ minecraft {
                 property 'bleachmod.devCommandsQa', providers.gradleProperty('devCommandsQa').getOrElse('false')
                 property 'bleachmod.qaAutoExit', providers.gradleProperty('qaAutoExit').getOrElse('false')
                 property 'bleachmod.cinematicQaFast', providers.gradleProperty('cinematicQaFast').getOrElse('false')
+                property 'bleachmod.quincyQaOutputDir', providers.gradleProperty('quincyQaOutputDir').getOrElse('quincy-a7-qa')
                 property 'bleachmod.benihimeStageQa', providers.gradleProperty('benihimeStageQa').getOrElse('false')
                 args '--width', '1280', '--height', '720'
             }
