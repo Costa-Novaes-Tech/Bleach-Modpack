@@ -1,0 +1,54 @@
+{
+  "verified": true,
+  "classification": "Forge Server-Side Headless Two-Process Lifecycle (GameTestServer). Does NOT assert GUI/client GLFW or multi-client TCP.",
+  "candidate_jar": {
+    "path": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\build\\libs\\bleachmod-0.2.0.jar",
+    "size_bytes": 19240137,
+    "sha256": "1F62560B395045BE43477CFCBAFDDC92721215E6AFA420885E70BBDCAD7F43E0"
+  },
+  "world_isolation": {
+    "original_world": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\run-gametest\\base\\world",
+    "original_world_files": 87,
+    "original_preserved_untouched": true,
+    "isolated_world_name": "world_p0_lifecycle_20261110_100226",
+    "isolated_world_dir": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\run-gametest\\base\\world_p0_lifecycle_20261110_100226",
+    "isolated_world_preserved": true
+  },
+  "phase1": {
+    "pid": 18388,
+    "timestamp_start_utc": "2026-11-10T13:02:26.696989+00:00",
+    "timestamp_end_utc": "2026-11-10T13:05:58.604419+00:00",
+    "duration_s": 211.9,
+    "exit_code": 0,
+    "command": "cmd.exe /c gradlew.bat runGameTestServer",
+    "stdout_log": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\qa\\antigravity_p0\\logs\\phase1_stdout.log",
+    "stderr_log": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\qa\\antigravity_p0\\logs\\phase1_stderr.log",
+    "player_uuid": "ba5e0001-0000-4000-8000-000000000001",
+    "asauchi_ground_entity_uuid": "e30c284c-2dad-4387-b5c4-638f22a8e3a7",
+    "asauchi_ground_pos": [
+      36.5,
+      -55.68000000715256,
+      97.5
+    ],
+    "quest_completed": true,
+    "sp_balance": 150.0
+  },
+  "phase2": {
+    "pid": 26540,
+    "timestamp_start_utc": "2026-11-10T13:06:03.630939+00:00",
+    "timestamp_end_utc": "2026-11-10T13:08:49.010980+00:00",
+    "duration_s": 165.4,
+    "exit_code": 0,
+    "command": "cmd.exe /c gradlew.bat runGameTestServer",
+    "stdout_log": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\qa\\antigravity_p0\\logs\\phase2_stdout.log",
+    "stderr_log": "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack-design\\tools\\qa\\antigravity_p0\\logs\\phase2_stderr.log",
+    "player_uuid": "ba5e0001-0000-4000-8000-000000000001"
+  },
+  "assertions": {
+    "distinct_jvm_processes": true,
+    "inventory_delta": 0,
+    "ground_delta": 0,
+    "control_delta": 0,
+    "status": "PHASE_2_COMPLETED_SUCCESS"
+  }
+}

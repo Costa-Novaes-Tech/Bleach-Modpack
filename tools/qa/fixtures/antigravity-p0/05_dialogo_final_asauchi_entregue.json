@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 9,
+  "character": {
+    "race": "shinigami",
+    "zanpakutoIdentity": "asauchi",
+    "selectedFormGroup": "zanpakuto",
+    "selectedForm": "sealed",
+    "activeFormGroup": "zanpakuto",
+    "activeForm": "sealed",
+    "unlockedForms": [
+      "sealed"
+    ],
+    "unlockedTechniques": [],
+    "formMasteries": {},
+    "techniqueMasteries": {},
+    "senbonBlade": 0,
+    "iceArmorVisual": false,
+    "carryState": 0
+  },
+  "resources": {
+    "maxReiatsu": 100.0,
+    "currentReiatsu": 100.0,
+    "stamina": 100.0,
+    "maxStamina": 100.0,
+    "trainingPoints": 0
+  },
+  "skills": {
+    "skills": {
+      "zanpakuto": {
+        "level": 0,
+        "maxLevel": 2
+      }
+    }
+  },
+  "attributes": {
+    "zanjutsu": 0,
+    "hakuda": 0,
+    "vitality": 0,
+    "resistance": 0,
+    "kidou": 0,
+    "reserve": 0,
+    "control": 0
+  },
+  "quincy": {
+    "profileMastery": 0.0,
+    "vollstandigLearned": false,
+    "antithesisBound": false,
+    "vollstandigActive": false,
+    "vollstandigMastery": 0.0,
+    "masteries": {},
+    "advancedMasteries": {}
+  },
+  "guard": {
+    "posture": 100.0,
+    "broken": false
+  },
+  "status": {
+    "hasCreatedCharacter": true
+  },
+  "appearance": {
+    "skinType": "default",
+    "slim": false,
+    "pieces": {}
+  },
+  "playerQuestData": {
+    "quests": {
+      "shinigami_substitute:1": {
+        "questId": "shinigami_substitute:1",
+        "status": "SUCCESS",
+        "encounterStarted": true,
+        "starterAsauchiGranted": true,
+        "failureCount": 0,
+        "definition": "",
+        "objectives": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "objectiveRequirements": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "rewards": {},
+        "attemptId": "11111111-2222-3333-4444-555555555555",
+        "storyTargetUuid": "e5b8d810-7e3f-42a1-b844-0c2d385bb120"
+      }
+    },
+    "sagaUnlocks": {},
+    "trackedQuestId": "shinigami_substitute:2",
+    "waypoints": {}
+  }
+}

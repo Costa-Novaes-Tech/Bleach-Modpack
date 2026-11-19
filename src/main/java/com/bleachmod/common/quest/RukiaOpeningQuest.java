@@ -5,6 +5,7 @@ import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.entity.QuestNpcEntity;
 import com.bleachmod.init.ModItems;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 
 /** The opening has three server-owned stages: introduction, boss, return dialogue. */
@@ -38,6 +39,25 @@ public final class RukiaOpeningQuest {
     public static boolean isRetryPending(QuestProgress p) {
         return p != null && p.getStatus() == QuestStatus.ACCEPTED && stage(p) == 1 && !p.isEncounterStarted();
     }
+    /**
+     * Duração recomendada para a proteção do drop inicial da Asauchi em ticks.
+     * Proposta técnica (B0/M13): 12.000 ticks (600s / 10 minutos).
+     * Equivale à constante setExtendedLifetime() da Mojang (2x o padrão vanilla de 5 min).
+     * Evita estouro de 16-bit short NBT de Minecraft (onde valores > 32.767 causam overflow
+     * e despawn imediato ao recarregar).
+     * Mantido isolado para revisão humana de Game Design.
+     */
+    public static final int STARTER_ASAUCHI_PROTECTION_TICKS = 12000;
+
+    public static void applyStarterDropProtection(ItemEntity dropped, ServerPlayer player) {
+        if (dropped == null) return;
+        dropped.setExtendedLifetime();
+        // Nota multiplayer: se desejado bloqueio anti-furto exclusivo no futuro, ativar:
+        // dropped.setTarget(player.getUUID());
+        // No modo cooperativo permissivo atual (sem target), aliados podem resgatar o drop
+        // sem vazamento de progresso de quest para o aliado (auditado em P0RukiaPersistenceGameTests).
+    }
+
     public static void retry(ServerPlayer player) {
         var data = PlayerCapability.get(player).orElse(null);
         if (data != null && isRetryPending(data.getPlayerQuestData().getProgress(KEY)))
@@ -103,8 +123,12 @@ public final class RukiaOpeningQuest {
             QuestService.incrementObjective(player, data, KEY, q, 2, 1);
             if (data.getPlayerQuestData().isCompleted(KEY) && !p.isStarterAsauchiGranted()) {
                 ItemStack sword = new ItemStack(ModItems.ASAUCHI.get());
-                if (player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0 && !player.getOffhandItem().is(ModItems.ASAUCHI.get()))
-                    if (!player.getInventory().add(sword)) player.drop(sword, false);
+                if (player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0 && !player.getOffhandItem().is(ModItems.ASAUCHI.get())) {
+                    if (!player.getInventory().add(sword)) {
+                        ItemEntity dropped = player.drop(sword, false);
+                        applyStarterDropProtection(dropped, player);
+                    }
+                }
                 p.markStarterAsauchiGranted();
                 SyncHelper.progression(player);
             }
