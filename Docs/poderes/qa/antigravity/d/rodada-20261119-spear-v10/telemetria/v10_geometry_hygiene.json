@@ -1,11 +1,11 @@
 {
   "file": "ag_d_v10_spear.bbmodel",
-  "bytes": 3123464,
+  "bytes": 3130224,
   "cube_count": 126,
   "meets_complexity_floor_80": true,
   "group_count": 23,
   "duplicate_groups": 0,
-  "keyframe_count": 6914,
+  "keyframe_count": 6930,
   "degenerate_cubes": 0,
   "bad_uv_faces": 0,
   "same_bone_coplanar_pairs": 0,

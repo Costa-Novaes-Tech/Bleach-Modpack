@@ -321,32 +321,88 @@ def _apply_spear_loco_2h_v10(
     return unwrap_frames(out)
 
 
+def _solve_legs_grounded_step_v10(
+    rr: dict[str, list[float]],
+    pp: dict[str, list[float]],
+    ankle_l_tgt: np.ndarray | None = None,
+    ankle_r_tgt: np.ndarray | None = None,
+    left_override: tuple[list[float], list[float], list[float]] | None = None,
+    right_override: tuple[list[float], list[float], list[float]] | None = None,
+) -> None:
+    """Solve IK feet / override swing legs and clamp sole height to y=0 without horizontal drift."""
+    for _ in range(2):
+        fk_b = fk_solve(rr, pp)
+        hr_tuple = (float(rr["hips"][0]), float(rr["hips"][1]), float(rr["hips"][2]))
+        if left_override is not None:
+            rr["leg_upper_left"], rr["leg_lower_left"], rr["foot_left"] = [list(v) for v in left_override]
+        elif ankle_l_tgt is not None:
+            lu_l, ll_l, ft_l = solve_leg_pose_to_foot_world(fk_b["leg_upper_left"][0], ankle_l_tgt, hr_tuple)
+            rr["leg_upper_left"], rr["leg_lower_left"], rr["foot_left"] = lu_l, ll_l, ft_l
+        if right_override is not None:
+            rr["leg_upper_right"], rr["leg_lower_right"], rr["foot_right"] = [list(v) for v in right_override]
+        elif ankle_r_tgt is not None:
+            lu_r, ll_r, ft_r = solve_leg_pose_to_foot_world(fk_b["leg_upper_right"][0], ankle_r_tgt, hr_tuple)
+            rr["leg_upper_right"], rr["leg_lower_right"], rr["foot_right"] = lu_r, ll_r, ft_r
+        yr, yl = compute_sole_contact_y(rr, pp)
+        y_min = min(yr, yl)
+        if abs(y_min) > 1e-3:
+            pp["hips"][1] = round(float(pp["hips"][1]) - y_min, 3)
+
+
 def build_armed_run_start_v10(duration: float = 0.30, n_frames: int = 7) -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
     guard0 = build_spear_guard_idle_v10(2.00, 41)[0]
-    run_frames = _apply_spear_loco_2h_v10(_extract_frames_from_v4_dict(build_run_loop_v4("spear")), "run_loop", 0.60)
-    run0 = run_frames[0]
+    run0 = _apply_spear_loco_2h_v10(_extract_frames_from_v4_dict(build_run_loop_v4("spear")), "run_loop", 0.60)[0]
 
-    raw_start = _apply_spear_loco_2h_v10(_extract_frames_from_v4_dict(build_run_start_v4("spear")), "run_start", 0.30)
+    l_guard_ank = np.array([-2.3, 1.5, -2.5])
+    r_guard_ank = np.array([+2.5, 1.5, +2.2])
+    r_run0_ank = np.array([+2.1, 1.5, -2.2])
+
     out_locked = []
-    for i, (t, r, p) in enumerate(raw_start):
+    phase_l_takeoff = None
+    for i in range(n_frames):
+        t = round(i * (duration / (n_frames - 1)), 4)
         if i == 0:
             out_locked.append((0.0, copy.deepcopy(guard0[1]), copy.deepcopy(guard0[2])))
             continue
-        if i == len(raw_start) - 1:
+        if i == n_frames - 1:
             out_locked.append((duration, copy.deepcopy(run0[1]), copy.deepcopy(run0[2])))
             continue
-        rr = copy.deepcopy(r)
-        pp = copy.deepcopy(p)
-        u = t / duration
-        # Blend ONLY upper body torso smoothly from guard0 while keeping v4's planted-foot leg IK!
-        w_start = max(0.0, 1.0 - u / 0.35) ** 1.3
-        w_end = max(0.0, (u - 0.60) / 0.40) ** 1.3
-        for b in ("spine", "chest", "neck", "head"):
-            cur_v = rr.get(b, [0.0, 0.0, 0.0])
-            if w_start > 0:
-                rr[b] = lerp_angle_dict({b: cur_v}, {b: guard0[1].get(b, [0.0, 0.0, 0.0])}, w_start)[b]
-            elif w_end > 0:
-                rr[b] = lerp_angle_dict({b: cur_v}, {b: run0[1].get(b, [0.0, 0.0, 0.0])}, w_end)[b]
+
+        u = i / (n_frames - 1)
+        a = smoothstep01(u)
+        rr = lerp_angle_dict(guard0[1], run0[1], a)
+        pp = {
+            "hips": [
+                guard0[2]["hips"][k] * (1.0 - a) + run0[2]["hips"][k] * a
+                for k in range(3)
+            ]
+        }
+        pp["hips"][1] -= 0.55 * math.sin(u * math.pi)
+
+        if i <= 3:
+            # Left stance stays planted stationary at guard0 (-2.3, 1.5, -2.5); right swings forward with clear sole lift.
+            su_r = smoothstep01(i / 4.0)
+            lift_r = 1.85 * math.sin((i / 4.0) * math.pi)
+            ank_r = r_guard_ank * (1.0 - su_r) + r_run0_ank * su_r + np.array([0.0, lift_r, 0.0])
+            _solve_legs_grounded_step_v10(rr, pp, ankle_l_tgt=l_guard_ank, ankle_r_tgt=ank_r)
+            if i == 3:
+                phase_l_takeoff = copy.deepcopy(rr)
+        else:
+            # Right plants stationary at run0 touchdown (+2.1, 1.5, -2.2) while left swings smoothly into run0 swing pose.
+            assert phase_l_takeoff is not None
+            su_l = (i - 3) / 3.0
+            su_hip = su_l ** 1.5
+            su_kn = smoothstep01(su_l)
+            l_hip = [phase_l_takeoff["leg_upper_left"][j] * (1.0 - su_hip) + run0[1]["leg_upper_left"][j] * su_hip for j in range(3)]
+            l_kn = [phase_l_takeoff["leg_lower_left"][j] * (1.0 - su_kn) + run0[1]["leg_lower_left"][j] * su_kn for j in range(3)]
+            l_ft = [phase_l_takeoff["foot_left"][j] * (1.0 - su_kn) + run0[1]["foot_left"][j] * su_kn for j in range(3)]
+            # Lift knee/ankle cleanly into sprint swing so left sole clears floor without toe-drag (`yl > 0.6 BB`).
+            lift_arc = math.sin(su_l * math.pi)
+            l_hip[0] -= 10.0 * lift_arc
+            l_kn[0] -= 32.0 * lift_arc
+            l_ft[0] -= 16.0 * lift_arc
+            _solve_legs_grounded_step_v10(rr, pp, ankle_r_tgt=r_run0_ank, left_override=(l_hip, l_kn, l_ft))
+
         chry = float(rr["chest"][1])
         rr["shoulder_right"] = [round(2.5 + 2.0 * math.sin(u * math.pi), 3), round(14.0 - 0.30 * chry, 3), round(6.5 + 1.5 * math.sin(u * math.pi), 3)]
         rr["shoulder_left"] = [round(1.5 - 2.0 * math.sin(u * math.pi), 3), round(-18.0 - 0.30 * chry, 3), round(-7.5 - 1.5 * math.sin(u * math.pi), 3)]
@@ -363,34 +419,57 @@ def build_armed_run_loop_v10(duration: float = 0.60) -> list[tuple[float, dict[s
     return _apply_spear_loco_2h_v10(raw, "run_loop", duration)
 
 
-def build_armed_run_stop_v10(duration: float = 0.40) -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
+def build_armed_run_stop_v10(duration: float = 0.40, n_frames: int = 9) -> list[tuple[float, dict[str, list[float]], dict[str, list[float]]]]:
     guard0 = build_spear_guard_idle_v10(2.00, 41)[0]
     run_mid = _apply_spear_loco_2h_v10(_extract_frames_from_v4_dict(build_run_loop_v4("spear")), "run_loop", 0.60)[6]
-    raw_stop = _apply_spear_loco_2h_v10(_extract_frames_from_v4_dict(build_run_stop_v4("spear")), "run_stop", duration)
+
+    l_mid_ank = np.array([-2.1, 1.5, -2.2])
+    l_guard_ank = np.array([-2.3, 1.5, -2.5])
+    r_guard_ank = np.array([+2.5, 1.5, +2.2])
+    fk_rm = fk_solve(run_mid[1], run_mid[2])
+    r_mid_ank = np.array([float(fk_rm["foot_right"][0][0]), max(2.2, float(fk_rm["foot_right"][0][1])), float(fk_rm["foot_right"][0][2])])
 
     frames = []
-    for i, (t, r, p) in enumerate(raw_stop):
+    for i in range(n_frames):
+        t = round(i * (duration / (n_frames - 1)), 4)
         if i == 0:
             frames.append((0.0, copy.deepcopy(run_mid[1]), copy.deepcopy(run_mid[2])))
             continue
-        if i == len(raw_stop) - 1:
+        if i == n_frames - 1:
             frames.append((duration, copy.deepcopy(guard0[1]), copy.deepcopy(guard0[2])))
             continue
-        rr = copy.deepcopy(r)
-        pp = copy.deepcopy(p)
-        u = t / duration
-        # Blend ONLY upper body smoothly while preserving v4 planted braking legs (`slide <= 0.01`)!
-        w_start = max(0.0, 1.0 - u / 0.25) ** 1.3
-        w_end = max(0.0, (u - 0.70) / 0.30) ** 1.3
-        for b in ("spine", "chest", "neck", "head"):
-            cur_v = rr.get(b, [0.0, 0.0, 0.0])
-            if w_start > 0:
-                rr[b] = lerp_angle_dict({b: cur_v}, {b: run_mid[1].get(b, [0.0, 0.0, 0.0])}, w_start)[b]
-            elif w_end > 0:
-                rr[b] = lerp_angle_dict({b: cur_v}, {b: guard0[1].get(b, [0.0, 0.0, 0.0])}, w_end)[b]
-        chry = float(rr["chest"][1])
-        # Keep chest upright enough to clear head/pauldron and reach 2H cleanly
+
+        u = i / (n_frames - 1)
+        a = smoothstep01(u)
+        rr = lerp_angle_dict(run_mid[1], guard0[1], a)
+        pp = {
+            "hips": [
+                run_mid[2]["hips"][k] * (1.0 - a) + guard0[2]["hips"][k] * a
+                for k in range(3)
+            ]
+        }
+        pp["hips"][1] -= 0.65 * math.sin(u * math.pi)
         rr["chest"][0] = round(max(-4.5, float(rr["chest"][0])), 3)
+
+        if i <= 2:
+            # Left stance stays planted stationary at run_mid (-2.1, 1.5, -2.2); right leg lowers from swing toward back anchor.
+            su_r = smoothstep01(i / 3.0)
+            ank_r = r_mid_ank * (1.0 - su_r) + r_guard_ank * su_r + np.array([0.0, 1.25 * math.sin((i / 3.0) * math.pi), 0.0])
+            _solve_legs_grounded_step_v10(rr, pp, ankle_l_tgt=l_mid_ank, ankle_r_tgt=ank_r)
+        elif i == 3:
+            # Double-support braking handoff before micro-step left settling.
+            _solve_legs_grounded_step_v10(rr, pp, ankle_l_tgt=l_mid_ank, ankle_r_tgt=r_guard_ank)
+        elif i <= 5:
+            # Right stance stays planted stationary at guard0 (+2.5, 1.5, +2.2); left takes a crisp 2-tick lifted settling step.
+            su_l = smoothstep01((i - 3) / 3.0)
+            lift_l = 1.25 * math.sin(((i - 3) / 3.0) * math.pi)
+            ank_l = l_mid_ank * (1.0 - su_l) + l_guard_ank * su_l + np.array([0.0, lift_l, 0.0])
+            _solve_legs_grounded_step_v10(rr, pp, ankle_l_tgt=ank_l, ankle_r_tgt=r_guard_ank)
+        else:
+            # Both feet planted stationary at guard0 while torso & spear settle smoothly.
+            _solve_legs_grounded_step_v10(rr, pp, ankle_l_tgt=l_guard_ank, ankle_r_tgt=r_guard_ank)
+
+        chry = float(rr["chest"][1])
         rr["shoulder_right"] = [round(2.5 + 2.0 * math.sin(u * math.pi), 3), round(14.0 - 0.30 * chry, 3), round(6.5 + 1.5 * math.sin(u * math.pi), 3)]
         rr["shoulder_left"] = [round(1.5 - 2.0 * math.sin(u * math.pi), 3), round(-18.0 - 0.30 * chry, 3), round(-6.5 - 1.5 * math.sin(u * math.pi), 3)]
         fk_b = fk_solve(rr, pp)

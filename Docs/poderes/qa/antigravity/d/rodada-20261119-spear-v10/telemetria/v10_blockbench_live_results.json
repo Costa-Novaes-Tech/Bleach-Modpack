@@ -1,0 +1,595 @@
+{
+  "blockbench_version": "5.2.2",
+  "check_model": {
+    "cubes": 126,
+    "groups": 23,
+    "textures": 1,
+    "texture_size": [
+      64,
+      128
+    ],
+    "animation_format": true,
+    "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+    "issue_count": 0,
+    "by_type": {},
+    "issues": []
+  },
+  "check_rig": {
+    "rig": {
+      "kind": "humanoid",
+      "root": "root",
+      "hips": "hips",
+      "spine": [
+        "spine"
+      ],
+      "chest": "chest",
+      "neck": [
+        "neck"
+      ],
+      "head": "head",
+      "jaw": null,
+      "tail": [],
+      "arms": {
+        "left": {
+          "bones": [
+            "shoulder_left",
+            "arm_upper_left",
+            "arm_lower_left",
+            "hand_left",
+            "socket_weapon_left"
+          ],
+          "segments": 4,
+          "bendable": true,
+          "upper": "arm_upper_left",
+          "lower": "arm_lower_left",
+          "extremity": "hand_left",
+          "side": "left"
+        },
+        "right": {
+          "bones": [
+            "shoulder_right",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "socket_weapon_right"
+          ],
+          "segments": 4,
+          "bendable": true,
+          "upper": "arm_upper_right",
+          "lower": "arm_lower_right",
+          "extremity": "hand_right",
+          "side": "right"
+        }
+      },
+      "legs": {
+        "left": {
+          "bones": [
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "segments": 3,
+          "bendable": true,
+          "upper": "leg_upper_left",
+          "lower": "leg_lower_left",
+          "extremity": "foot_left",
+          "side": "left"
+        },
+        "right": {
+          "bones": [
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right"
+          ],
+          "segments": 3,
+          "bendable": true,
+          "upper": "leg_upper_right",
+          "lower": "leg_lower_right",
+          "extremity": "foot_right",
+          "side": "right"
+        }
+      }
+    },
+    "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+    "bone_count": 23,
+    "issue_count": 0,
+    "by_type": {},
+    "issues": [],
+    "ready_to_animate": true,
+    "verdict": "Rig looks good.",
+    "right_axis": "+x"
+  },
+  "audit_complexity": {
+    "verdict": "acceptable",
+    "ready_for_texturing": true,
+    "target": "character",
+    "budget": {
+      "target": "character",
+      "minimum": 80,
+      "acceptable_from": 100,
+      "high_detail_from": 180,
+      "label": "standard mob / NPC"
+    },
+    "cubes": 126,
+    "groups": 23,
+    "rig_kind": "humanoid",
+    "metrics": {
+      "micro_cubes": 25,
+      "micro_pct": 20,
+      "small_cubes": 71,
+      "overlapping_cubes": 115,
+      "overlapping_pct": 91,
+      "overlapping_pairs": 226,
+      "rotated_elements": 8,
+      "inflated_cubes": 0,
+      "bone_depth": 9,
+      "cubes_per_bone": 5.478,
+      "largest_cube_share_pct": 17,
+      "total_cube_volume": 2928.753,
+      "pairwise_analysis": true
+    },
+    "monoliths": [],
+    "issue_count": 0,
+    "issues": [],
+    "recommendations": [
+      "Density looks good \u2014 run check_model for z-fighting and untextured faces, then pack_uv and texture."
+    ],
+    "note": "Density is necessary, not sufficient: a high cube count with no layering still looks flat. Pair this with compare_reference (silhouette) and check_model (z-fighting, untextured faces)."
+  },
+  "export_geckolib_ok": true,
+  "export_geo_bytes": 50269,
+  "export_geo_sha256": "15b93def303521afe383c62e27684a4845b5e8992c2b78f4e46e65dcf21f48d8",
+  "export_geo_bones": 23,
+  "export_geo_cubes": 126,
+  "roundtrip_import_ok": true,
+  "roundtrip_check_model": {
+    "cubes": 126,
+    "groups": 23,
+    "textures": 1,
+    "texture_size": [
+      64,
+      128
+    ],
+    "animation_format": true,
+    "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+    "issue_count": 0,
+    "by_type": {},
+    "issues": []
+  },
+  "roundtrip_check_rig": {
+    "rig": {
+      "kind": "humanoid",
+      "root": "root",
+      "hips": "hips",
+      "spine": [
+        "spine"
+      ],
+      "chest": "chest",
+      "neck": [
+        "neck"
+      ],
+      "head": "head",
+      "jaw": null,
+      "tail": [],
+      "arms": {
+        "left": {
+          "bones": [
+            "shoulder_left",
+            "arm_upper_left",
+            "arm_lower_left",
+            "hand_left",
+            "socket_weapon_left"
+          ],
+          "segments": 4,
+          "bendable": true,
+          "upper": "arm_upper_left",
+          "lower": "arm_lower_left",
+          "extremity": "hand_left",
+          "side": "left"
+        },
+        "right": {
+          "bones": [
+            "shoulder_right",
+            "arm_upper_right",
+            "arm_lower_right",
+            "hand_right",
+            "socket_weapon_right"
+          ],
+          "segments": 4,
+          "bendable": true,
+          "upper": "arm_upper_right",
+          "lower": "arm_lower_right",
+          "extremity": "hand_right",
+          "side": "right"
+        }
+      },
+      "legs": {
+        "left": {
+          "bones": [
+            "leg_upper_left",
+            "leg_lower_left",
+            "foot_left"
+          ],
+          "segments": 3,
+          "bendable": true,
+          "upper": "leg_upper_left",
+          "lower": "leg_lower_left",
+          "extremity": "foot_left",
+          "side": "left"
+        },
+        "right": {
+          "bones": [
+            "leg_upper_right",
+            "leg_lower_right",
+            "foot_right"
+          ],
+          "segments": 3,
+          "bendable": true,
+          "upper": "leg_upper_right",
+          "lower": "leg_lower_right",
+          "extremity": "foot_right",
+          "side": "right"
+        }
+      }
+    },
+    "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+    "bone_count": 23,
+    "issue_count": 0,
+    "by_type": {},
+    "issues": [],
+    "ready_to_animate": true,
+    "verdict": "Rig looks good.",
+    "right_axis": "+x"
+  },
+  "roundtrip_animations": [
+    {
+      "name": "animation.combatant.spear_guard_idle",
+      "length": 2,
+      "loop": "loop"
+    },
+    {
+      "name": "animation.combatant.spear_combo_1_thrust",
+      "length": 0.8,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.spear_combo_2_spin_downcut",
+      "length": 1.2,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.spear_combo_3_rising_cut",
+      "length": 0.9,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.spear_combo_4_tornado",
+      "length": 1,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.spear_combo_5_overhead_slam",
+      "length": 1.4,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.spear_combo_2_to_4_preview",
+      "length": 3.1,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.spear_combo_1_to_5_preview",
+      "length": 5.8,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.run_start",
+      "length": 0.3,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.run_loop",
+      "length": 0.6,
+      "loop": "loop"
+    },
+    {
+      "name": "animation.combatant.run_stop",
+      "length": 0.4,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.spear_run_chain_preview",
+      "length": 1.6,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.jump_start",
+      "length": 0.35,
+      "loop": "once"
+    },
+    {
+      "name": "animation.combatant.fall_loop",
+      "length": 0.6,
+      "loop": "loop"
+    },
+    {
+      "name": "animation.combatant.land",
+      "length": 0.35,
+      "loop": "once"
+    }
+  ],
+  "sheets_count": 41,
+  "sheets": [
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\board_combo_1_biomechanics_v10.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\board_combo_2_biomechanics_v10.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\board_combo_3_biomechanics_v10.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\board_combo_4_biomechanics_v10.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_guard_idle_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_guard_idle_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_guard_idle_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_1_all_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_1_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_1_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_2_all_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_2_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_2_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_2_all_top.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_3_all_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_3_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_3_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_4_all_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_4_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_4_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_4_all_top.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_5_all_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_5_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_5_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_start_all_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_start_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_start_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_loop_all_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_loop_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_loop_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_stop_all_front.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_stop_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_run_stop_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_spear_run_chain_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_spear_run_chain_all_front_right.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_2_to_4_all.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_combo_1_to_5_preview.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f1_animacoes_combate\\sheet_spear_transitions_all_v10.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_jump_start_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_fall_loop_all_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f2_locomocao_e_regressao\\sheet_land_all_left.png"
+  ],
+  "comparisons_count": 4,
+  "comparisons": [
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\comparacao_v9_vs_v10\\comparacao_v9_vs_v10_run_loop_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\comparacao_v9_vs_v10\\comparacao_v9_vs_v10_guard_idle.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\comparacao_v9_vs_v10\\comparacao_v9_vs_v10_combo_1_left.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\comparacao_v9_vs_v10\\comparacao_v9_vs_v10_combo_4.png"
+  ],
+  "videos_count": 16,
+  "videos": [
+    {
+      "file": "spear_guard_idle.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_guard_idle.mp4",
+      "bytes": 127766,
+      "sha256": "e1e2bc29134e069630713f747c8cc5a33878dd0431a8c99c4e9a8b85808bb848",
+      "frames": 41,
+      "fps": 20,
+      "duration_s": 2.05,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "spear_combo_1_thrust.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_combo_1_thrust.mp4",
+      "bytes": 133043,
+      "sha256": "1ec3a354e5c5f80424251ad6b82f6938763453e1de1d274cb7ed867cc361bfc0",
+      "frames": 17,
+      "fps": 20,
+      "duration_s": 0.85,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "spear_combo_2_spin_downcut.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_combo_2_spin_downcut.mp4",
+      "bytes": 168238,
+      "sha256": "7a5fdd2800b1186b64e38fc516c687771eccffa4c4b244496b6bd811ca3ed5de",
+      "frames": 25,
+      "fps": 20,
+      "duration_s": 1.25,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "spear_combo_3_rising_cut.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_combo_3_rising_cut.mp4",
+      "bytes": 116081,
+      "sha256": "3217efb60f3a08810a188ecdfa370e24d99ce193ad81d6f72b164e173c8d5cae",
+      "frames": 19,
+      "fps": 20,
+      "duration_s": 0.95,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "spear_combo_4_tornado.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_combo_4_tornado.mp4",
+      "bytes": 177475,
+      "sha256": "354459aa45f26cd6c0c0028f102bb513f08adbd1b560c2a600a2feee1289aac6",
+      "frames": 21,
+      "fps": 20,
+      "duration_s": 1.05,
+      "views": [
+        "front",
+        "top",
+        "front_right"
+      ]
+    },
+    {
+      "file": "spear_combo_5_overhead_slam.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_combo_5_overhead_slam.mp4",
+      "bytes": 183255,
+      "sha256": "f90616f66f0f1fd6e80ef44a114aeb93e0554bd0c034057d3246c25b10b7bd67",
+      "frames": 29,
+      "fps": 20,
+      "duration_s": 1.45,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "spear_combo_2_to_4_transitions.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_combo_2_to_4_transitions.mp4",
+      "bytes": 413917,
+      "sha256": "e8c93495c23ff1f3f460c4008f5a716332431f185d7c253915478aa219a92426",
+      "frames": 63,
+      "fps": 20,
+      "duration_s": 3.15,
+      "views": [
+        "front_right",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "file": "spear_combo_1_to_5_preview.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_combo_1_to_5_preview.mp4",
+      "bytes": 706733,
+      "sha256": "31492571bd567cc1f7013a24a20cfc127b6ddb93cdf9182fa39bd8e31dbb11b7",
+      "frames": 117,
+      "fps": 20,
+      "duration_s": 5.85,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "spear_combo_1_to_5_preview_slowmo_033x.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_combo_1_to_5_preview_slowmo_033x.mp4",
+      "bytes": 820979,
+      "sha256": "4de45b045de6935a4d7a28ad6396413e85ef4888d8b997c939fa3c202bf169e9",
+      "frames": 351,
+      "fps": 20,
+      "duration_s": 17.55,
+      "views": [
+        "front_right",
+        "left"
+      ]
+    },
+    {
+      "file": "run_start.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\run_start.mp4",
+      "bytes": 59416,
+      "sha256": "876d7d55d87cbf312490538e79a5f9a2265761315868b1ede400a94207bb8a7d",
+      "frames": 7,
+      "fps": 20,
+      "duration_s": 0.35,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "run_loop.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\run_loop.mp4",
+      "bytes": 237726,
+      "sha256": "1ff16bcbd319cd152ca164b06f0d9bea518b43d420a283025d133d1266551e0f",
+      "frames": 39,
+      "fps": 20,
+      "duration_s": 1.95,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "run_stop.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\run_stop.mp4",
+      "bytes": 71466,
+      "sha256": "92ba036c1023a1690c30f8b2277bfbae9bd2d2a9eef218276262a138c82ca8cf",
+      "frames": 9,
+      "fps": 20,
+      "duration_s": 0.45,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "spear_run_chain_transitions.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\spear_run_chain_transitions.mp4",
+      "bytes": 212906,
+      "sha256": "4f668de33ce495a17bb75688ff34c2caf47e1e785c283e1cb64f40225d4dc485",
+      "frames": 33,
+      "fps": 20,
+      "duration_s": 1.65,
+      "views": [
+        "front",
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "jump_start.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\jump_start.mp4",
+      "bytes": 51412,
+      "sha256": "dcbbb468b8178520190a2194a67a2d9d61a929d17b4282ef714dbc383bf4e7e8",
+      "frames": 8,
+      "fps": 20,
+      "duration_s": 0.4,
+      "views": [
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "fall_loop.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\fall_loop.mp4",
+      "bytes": 93522,
+      "sha256": "5e3ca60cde03bc49ed6d0e75286c30afba8fdd3c581054f22be3af936a02f0ae",
+      "frames": 26,
+      "fps": 20,
+      "duration_s": 1.3,
+      "views": [
+        "left",
+        "front_right"
+      ]
+    },
+    {
+      "file": "land.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v10\\f3_videos_20fps\\land.mp4",
+      "bytes": 50136,
+      "sha256": "029c39eab11b0fb973712cb0cd4d6926153d5115cc81b04b3cd6e979c80924c8",
+      "frames": 8,
+      "fps": 20,
+      "duration_s": 0.4,
+      "views": [
+        "left",
+        "front_right"
+      ]
+    }
+  ]
+}

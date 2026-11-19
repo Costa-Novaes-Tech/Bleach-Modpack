@@ -119,10 +119,10 @@
       "obb_min_clr_bb": -2.788
     },
     "v10": {
-      "grip_blk": 0.0002,
-      "slide_blk": 0.1865,
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0002,
       "obb_hits": 0,
-      "obb_min_clr_bb": -0.121
+      "obb_min_clr_bb": -0.095
     }
   },
   "animation.combatant.run_loop": {
@@ -147,10 +147,10 @@
       "obb_min_clr_bb": -2.961
     },
     "v10": {
-      "grip_blk": 0.0036,
-      "slide_blk": 0.1282,
+      "grip_blk": 0.0001,
+      "slide_blk": 0.0001,
       "obb_hits": 0,
-      "obb_min_clr_bb": -0.171
+      "obb_min_clr_bb": -0.095
     }
   },
   "animation.combatant.jump_start": {
