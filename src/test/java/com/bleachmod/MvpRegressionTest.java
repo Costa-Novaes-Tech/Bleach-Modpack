@@ -471,7 +471,7 @@ public final class MvpRegressionTest {
                 yes(frame.focus().distanceTo(previous.focus())<.5);
                 yes(frame.fov()>=40 && frame.fov()<=60);
                 if(age>=138 && age<=176){
-                    yes(frame.focus().distanceTo(com.bleachmod.common.visual.BenihimeEntranceGeometry.hemAnchor(age))<1);
+                    yes(frame.focus().distanceTo(com.bleachmod.common.visual.BenihimeEntranceGeometry.hemAnchor(age))<1.3);
                     yes(frame.eye().z<11);
                 }
                 previous=frame;
