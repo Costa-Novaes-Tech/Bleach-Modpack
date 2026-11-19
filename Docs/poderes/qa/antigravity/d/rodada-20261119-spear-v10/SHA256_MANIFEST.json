@@ -1,0 +1,72 @@
+[
+  {
+    "path": "f0_rig_modelos/ag_d_combatant_v10_spear_texture.png",
+    "bytes": 1229,
+    "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e"
+  },
+  {
+    "path": "f0_rig_modelos/ag_d_v10_spear.animation.json",
+    "bytes": 724682,
+    "sha256": "78ef84ab7c1801a15e527bd408e0a4031b0f33877c9a30eebc3d0ddc7b282568"
+  },
+  {
+    "path": "f0_rig_modelos/ag_d_v10_spear.bbmodel",
+    "bytes": 3123464,
+    "sha256": "40265873c91c18237b76302538605ad29e5353398dc1d27fa94e500a769db98b"
+  },
+  {
+    "path": "f1_animacoes_combate/board_combo_1_biomechanics_v10.png",
+    "bytes": 52649,
+    "sha256": "0612092c6e742a7b30b8da135f832b06054984fa26bd3090f7aac38f6a79cad5"
+  },
+  {
+    "path": "f1_animacoes_combate/board_combo_2_biomechanics_v10.png",
+    "bytes": 55775,
+    "sha256": "0d4c5bea5ee53961af3de79b48d472e79d1498210f51905d4b61086eaf4516b8"
+  },
+  {
+    "path": "f1_animacoes_combate/board_combo_3_biomechanics_v10.png",
+    "bytes": 50250,
+    "sha256": "9d34e8f93428e75f9ed6623a43e23a1fffe50bbe537d95d1a828c5f6ad76cd79"
+  },
+  {
+    "path": "f1_animacoes_combate/board_combo_4_biomechanics_v10.png",
+    "bytes": 57818,
+    "sha256": "052ba2e8210bcae61dc4173936235b2d13258beac177c4dd7efdb549915256ab"
+  },
+  {
+    "path": "f1_animacoes_combate/v10_tip_trajectory_chart.png",
+    "bytes": 38495,
+    "sha256": "c5fdfb37ce72945c0c62b36af1aae5f41fad0ca1e6c7f1287ef0f3ef6af165e2"
+  },
+  {
+    "path": "relatorio-fase0-fase1-spear-v10.md",
+    "bytes": 11538,
+    "sha256": "1acc405ea6c734ed0b331744dad707670f0e64d998f8f12145d9f1b7e7b5e376"
+  },
+  {
+    "path": "telemetria/v10_fk_telemetry.json",
+    "bytes": 15023,
+    "sha256": "95e1aab27f73d8382c3735f25c838915e304da9cdb08d90a0e78ee9d5a040005"
+  },
+  {
+    "path": "telemetria/v10_geometry_hygiene.json",
+    "bytes": 428,
+    "sha256": "3d1563ba6607679fff16ccca4170e6804a2467089883b0ca0390b79ce36d3175"
+  },
+  {
+    "path": "telemetria/v10_obb_telemetry.json",
+    "bytes": 22459,
+    "sha256": "62deaab4c5a33b8e63d88bb390ae1315a4dde9405fd58866e58271cd80d0654c"
+  },
+  {
+    "path": "telemetria/v10_specific_metrics.json",
+    "bytes": 69398,
+    "sha256": "a4ef2bf571a743427986a6f59ee7cf484e57fdd8f2dd974d121b7d165ff73866"
+  },
+  {
+    "path": "telemetria/v10_vs_v9_metrics_delta.json",
+    "bytes": 4362,
+    "sha256": "d2c154a2ae74c87ba467c014a8f8189686111253b8c2820234c0946bd87bf541"
+  }
+]

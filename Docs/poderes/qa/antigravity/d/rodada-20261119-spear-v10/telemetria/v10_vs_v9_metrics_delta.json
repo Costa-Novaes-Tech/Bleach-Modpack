@@ -1,0 +1,198 @@
+{
+  "animation.combatant.spear_guard_idle": {
+    "v9": {
+      "grip_blk": 0.0011,
+      "slide_blk": 0.0009,
+      "obb_hits": 328,
+      "obb_min_clr_bb": -1.404
+    },
+    "v10": {
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0002,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.1
+    }
+  },
+  "animation.combatant.spear_combo_1_thrust": {
+    "v9": {
+      "grip_blk": 0.0,
+      "slide_blk": 0.0063,
+      "obb_hits": 39,
+      "obb_min_clr_bb": -1.404
+    },
+    "v10": {
+      "grip_blk": 0.0,
+      "slide_blk": 0.0063,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.129
+    }
+  },
+  "animation.combatant.spear_combo_2_spin_downcut": {
+    "v9": {
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0001,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.202
+    },
+    "v10": {
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0001,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.202
+    }
+  },
+  "animation.combatant.spear_combo_3_rising_cut": {
+    "v9": {
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0002,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.047
+    },
+    "v10": {
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0002,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.047
+    }
+  },
+  "animation.combatant.spear_combo_4_tornado": {
+    "v9": {
+      "grip_blk": 0.0007,
+      "slide_blk": 0.0003,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.189
+    },
+    "v10": {
+      "grip_blk": 0.0007,
+      "slide_blk": 0.0003,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.189
+    }
+  },
+  "animation.combatant.spear_combo_5_overhead_slam": {
+    "v9": {
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0646,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.181
+    },
+    "v10": {
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0646,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.181
+    }
+  },
+  "animation.combatant.spear_combo_2_to_4_preview": {
+    "v9": {
+      "grip_blk": 0.0007,
+      "slide_blk": 0.0003,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.202
+    },
+    "v10": {
+      "grip_blk": 0.0007,
+      "slide_blk": 0.0003,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.202
+    }
+  },
+  "animation.combatant.spear_combo_1_to_5_preview": {
+    "v9": {
+      "grip_blk": 0.0007,
+      "slide_blk": 0.0646,
+      "obb_hits": 19,
+      "obb_min_clr_bb": -1.265
+    },
+    "v10": {
+      "grip_blk": 0.0007,
+      "slide_blk": 0.0646,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.202
+    }
+  },
+  "animation.combatant.run_start": {
+    "v9": {
+      "grip_blk": 0.0001,
+      "slide_blk": 0.059,
+      "obb_hits": 137,
+      "obb_min_clr_bb": -2.788
+    },
+    "v10": {
+      "grip_blk": 0.0002,
+      "slide_blk": 0.1865,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.121
+    }
+  },
+  "animation.combatant.run_loop": {
+    "v9": {
+      "grip_blk": 0.0005,
+      "slide_blk": 0.3427,
+      "obb_hits": 218,
+      "obb_min_clr_bb": -2.12
+    },
+    "v10": {
+      "grip_blk": 0.0002,
+      "slide_blk": 0.3427,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.206
+    }
+  },
+  "animation.combatant.run_stop": {
+    "v9": {
+      "grip_blk": 0.0013,
+      "slide_blk": 0.0035,
+      "obb_hits": 179,
+      "obb_min_clr_bb": -2.961
+    },
+    "v10": {
+      "grip_blk": 0.0036,
+      "slide_blk": 0.1282,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.171
+    }
+  },
+  "animation.combatant.jump_start": {
+    "v9": {
+      "grip_blk": 0.0002,
+      "slide_blk": 0.0002,
+      "obb_hits": 136,
+      "obb_min_clr_bb": -1.75
+    },
+    "v10": {
+      "grip_blk": 0.0002,
+      "slide_blk": 0.0002,
+      "obb_hits": 0,
+      "obb_min_clr_bb": 0.09
+    }
+  },
+  "animation.combatant.fall_loop": {
+    "v9": {
+      "grip_blk": 0.0005,
+      "slide_blk": 0.0,
+      "obb_hits": 246,
+      "obb_min_clr_bb": -1.389
+    },
+    "v10": {
+      "grip_blk": 0.0002,
+      "slide_blk": 0.0,
+      "obb_hits": 0,
+      "obb_min_clr_bb": -0.143
+    }
+  },
+  "animation.combatant.land": {
+    "v9": {
+      "grip_blk": 0.0004,
+      "slide_blk": 0.0001,
+      "obb_hits": 109,
+      "obb_min_clr_bb": -1.71
+    },
+    "v10": {
+      "grip_blk": 0.0003,
+      "slide_blk": 0.0001,
+      "obb_hits": 0,
+      "obb_min_clr_bb": 0.086
+    }
+  }
+}

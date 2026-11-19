@@ -55,3 +55,19 @@ MCP `bleach-design-runtime`: start_design_task(mode=Check|GameTests|ClientQa) e 
 ## Laboratório Photon 2 / Frente F (Atualização 17/11/2026)
 - Para ensaios isolados de VFX/iluminação dinâmica em `NeoForge 1.21.1 + Photon 2.2.11` (`build/visual-lab/profiles/photon2`), consulte [frente-f-photon-lab.md](references/frente-f-photon-lab.md): segregação estrita da Trilha A (`Forge 1.20.1 + Shimmer/Oculus`), separação causal entre `LightObject` vs partícula emissiva vs `litParticles`, eixo padrão `(0, -1, 0)` de `Spot`, movimento determinístico sem `Marker:1b` + `Motion`, fechamento seguro via `WM_CLOSE`, colunas reais de `process_metrics.csv` (`cpu_pct_total_cores`), proibição de medir FPS/GPU sem `PresentMon` validado e handoff solar/folhas/água direcionado a **G4/G5**.
 
+## Governança Operacional, Segurança de Máquina e Autorização Temporária Blockbench (Atualização 19/11/2026)
+1. **Autorização temporária “Allow Once” no MCP do Blockbench (escopo estrito de sessão):**
+   - Só clique em **“Allow Once”** quando o prompt visível for claramente do MCP do Blockbench e corresponder à operação esperada na cópia de trabalho autorizada desta Frente D.
+   - **Proibido** selecionar “Always Allow”, “Allow All”, autorização permanente ou equivalente, e **proibido** clicar em diálogos de sistema operacional, instalação, rede, credenciais, terminal ou permissões globais.
+   - Antes de aprovar, confirme ferramenta solicitada, projeto/arquivo ativo (`get_status`) e caminho da cópia D. Se houver nova solicitação fora do escopo ou com alvo ambíguo, **não clique** — pare e reporte. Após aprovar, confirme conexão ao projeto esperado; aprovação de diálogo não comprova edição nem validação.
+2. **Preflight obrigatório de máquina, conexões e dependências:**
+   - **Alvo e reversibilidade:** confira caminho absoluto do worktree, `branch`, `HEAD` e `git status --short --branch` antes e depois dos testes; opere somente em cópias versionadas (`ag_d_v*`, preservando fontes, exports, saves e evidências anteriores); nunca execute `reset`, `clean`, `stash`, exclusões em massa ou escrita em perfis/mundos pessoais.
+   - **Processos e portas:** verifique processos ativos de Minecraft, Java, Gradle e Blockbench (`8787` Antigravity; preservar `8788` Codex); execute no máximo um build ou cliente Forge por vez, encerrando normalmente antes do próximo ensaio.
+   - **Recursos locais:** registre versões reais (Minecraft, Forge, Java, GeckoLib, Blockbench) e espaço em disco antes de builds/clientes pesados; não instale ferramentas, plugins ou dependências globais nem apague caches de usuário para liberar espaço.
+3. **Estimativa honesta de riscos (sem falsa precisão):**
+   - Avalie separadamente probabilidade de falha técnica, risco de perda de dados e risco de incompatibilidade, junto de gravidade e reversibilidade.
+   - Só apresente percentuais/intervalos numéricos quando houver amostra, método e limites explícitos. Sem base quantitativa suficiente, declare *“não quantificável com a evidência disponível”*, adote classificação conservadora e escolha a alternativa reversível. Compare risco previsto vs resultado observado após cada teste.
+4. **Higiene pós-teste:**
+   - Capture comando, estado inicial, exit code, logs e hashes; faça conferência explícita do Git (`git status --short --branch`, `git diff`) após cada ensaio para detectar arquivos não previstos e garanta staging explícito somente da Frente D.
+
+
