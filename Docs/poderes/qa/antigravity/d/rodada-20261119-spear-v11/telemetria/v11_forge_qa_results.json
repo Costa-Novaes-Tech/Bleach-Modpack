@@ -1,0 +1,162 @@
+{
+  "classification": "Isolated Harness ONLY (labdspearqa \u2014 NOT full mod integration)",
+  "minecraft_version": "1.20.1",
+  "forge_version": "47.4.10",
+  "geckolib_version": "4.8.4",
+  "assets": {
+    "geo": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\geo\\ag_d_v11_spear.geo.json",
+      "sha256": "ec6ad0f2f69e7616312feb3ba41a6651cfa8c5b7bed6ba858a466f3f22dc2f3d",
+      "bytes": 50269
+    },
+    "animation": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\animations\\ag_d_v11_spear.animation.json",
+      "sha256": "b6a10d8e19e2470f514f04f82f767e10168e1437993a279f9469ce0be060ef5c",
+      "bytes": 726210
+    },
+    "texture": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\textures\\entity\\ag_d_combatant_v11_spear.png",
+      "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e",
+      "bytes": 1229
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 380801,
+    "jar_sha256": "692df9d78ba51efc3fab90ded88e858a58195b68d82b5c57245de6c51586162c",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "LabDSpearQaMod.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 56.5,
+    "captured_frames": 129,
+    "telemetry_rows": 129,
+    "real_mod_exception_in_log": true,
+    "completed_marker_in_log": true
+  },
+  "played_clips": {
+    "animation.combatant.fall_loop": {
+      "captured_frames": 3,
+      "tick_min": 203,
+      "tick_max": 207,
+      "cams": [
+        "profile_left"
+      ]
+    },
+    "animation.combatant.jump_start": {
+      "captured_frames": 4,
+      "tick_min": 194,
+      "tick_max": 200,
+      "cams": [
+        "profile_left"
+      ]
+    },
+    "animation.combatant.land": {
+      "captured_frames": 6,
+      "tick_min": 209,
+      "tick_max": 218,
+      "cams": [
+        "front_right_3_4",
+        "profile_left"
+      ]
+    },
+    "animation.combatant.run_loop": {
+      "captured_frames": 8,
+      "tick_min": 170,
+      "tick_max": 184,
+      "cams": [
+        "profile_left"
+      ]
+    },
+    "animation.combatant.run_start": {
+      "captured_frames": 3,
+      "tick_min": 164,
+      "tick_max": 168,
+      "cams": [
+        "front_right_3_4",
+        "profile_left"
+      ]
+    },
+    "animation.combatant.run_stop": {
+      "captured_frames": 4,
+      "tick_min": 186,
+      "tick_max": 192,
+      "cams": [
+        "profile_left"
+      ]
+    },
+    "animation.combatant.spear_combo_1_thrust": {
+      "captured_frames": 6,
+      "tick_min": 44,
+      "tick_max": 58,
+      "cams": [
+        "front_right_3_4",
+        "profile_left"
+      ]
+    },
+    "animation.combatant.spear_combo_2_spin_downcut": {
+      "captured_frames": 15,
+      "tick_min": 60,
+      "tick_max": 239,
+      "cams": [
+        "front_right_3_4"
+      ]
+    },
+    "animation.combatant.spear_combo_3_rising_cut": {
+      "captured_frames": 9,
+      "tick_min": 82,
+      "tick_max": 98,
+      "cams": [
+        "front_right_3_4"
+      ]
+    },
+    "animation.combatant.spear_combo_4_tornado": {
+      "captured_frames": 11,
+      "tick_min": 99,
+      "tick_max": 119,
+      "cams": [
+        "front_right_3_4",
+        "profile_left"
+      ]
+    },
+    "animation.combatant.spear_combo_5_overhead_slam": {
+      "captured_frames": 14,
+      "tick_min": 121,
+      "tick_max": 147,
+      "cams": [
+        "front_right_3_4",
+        "profile_left"
+      ]
+    },
+    "animation.combatant.spear_guard_idle": {
+      "captured_frames": 46,
+      "tick_min": 1,
+      "tick_max": 275,
+      "cams": [
+        "back",
+        "f5_third_person_back",
+        "f5_third_person_front",
+        "front",
+        "front_right_3_4",
+        "profile_left"
+      ]
+    }
+  },
+  "mp4": {
+    "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v11\\f4_forge_qa_runtime\\forge_spear_v11_qa_20fps.mp4",
+    "bytes": 2322230,
+    "sha256": "d0029e963fd61ed33bbc956ef984ab8deeb69e4721d50a3e30c6a8e44d093790",
+    "frames": 129,
+    "fps": 20,
+    "duration_s": 6.45
+  },
+  "standardized_sheet": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v11\\f4_forge_qa_runtime\\forge_v11_vistas_padronizadas_sem_obstrucao.png",
+  "f5_separate_sheet": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v11\\f4_forge_qa_runtime\\forge_v11_f5_terceira_pessoa_separada.png"
+}
