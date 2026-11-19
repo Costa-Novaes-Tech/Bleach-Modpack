@@ -1,0 +1,42 @@
+{
+  "f4_forge_revisado/forge_latest.log": {
+    "bytes": 19609,
+    "sha256": "af6070437ec608f227af14abdfdfc3158cf2839060f9161c22c8c4b2ebd8fbca"
+  },
+  "f4_forge_revisado/forge_qa_telemetry.jsonl": {
+    "bytes": 28711,
+    "sha256": "dc286efebae014fb0c381630df5ac7d98cc473832eedeec6092d757cd1750c0c"
+  },
+  "f4_forge_revisado/forge_v10_f5_terceira_pessoa_separada.png": {
+    "bytes": 233449,
+    "sha256": "9c3cd019822bc0e85cda7f16363bc65bc45b7b4eea58fc41013e8905f7b0a0eb"
+  },
+  "f4_forge_revisado/forge_v10_vistas_padronizadas_sem_obstrucao.png": {
+    "bytes": 1134674,
+    "sha256": "f1f4e4be753e3906a8a16755f9e04bd6be1962fed9fdfe3e0ce99e82d35eff29"
+  },
+  "f4_forge_revisado/rev_forge_v10_isolado_20fps.mp4": {
+    "bytes": 2197614,
+    "sha256": "39e3823111b42ca9234052d6538fa22b7e0e37b67242ab0f3bb325c2d7027765"
+  },
+  "relatorio-auditoria-revisao-v10-gate1.md": {
+    "bytes": 9912,
+    "sha256": "b5a998e1981cd84bd5607ef8e7c74b6025ea898c46d197b2b0e659e1c017f89c"
+  },
+  "telemetria/audit_slide_methodology_and_results.json": {
+    "bytes": 45843,
+    "sha256": "7be2ad07f30e42f9fb6bd09283c1c81d426aaacb860a61e60f4d4b6ff7e11259"
+  },
+  "telemetria/hashes_antes_revisao.json": {
+    "bytes": 1661,
+    "sha256": "a877cfb2b677a383e23c3e556e0edae00a6fbb002ae707d994288727689a37d7"
+  },
+  "telemetria/hashes_antes_vs_depois.json": {
+    "bytes": 3057,
+    "sha256": "45a65ae28c47a6b6cea429dccd585e6c6b9ac0710b106c1fff7108901baafd29"
+  },
+  "telemetria/revisao_gate1_summary.json": {
+    "bytes": 4704,
+    "sha256": "b8f527184694ba995f9ba456d967d7981235968103d24d94c0304f260d1b06e1"
+  }
+}

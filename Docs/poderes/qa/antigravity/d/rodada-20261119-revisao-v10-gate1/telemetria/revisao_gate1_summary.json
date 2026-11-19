@@ -1,0 +1,150 @@
+{
+  "blockbench_recapture": {
+    "status": "PENDENTE_BLOQUEADO",
+    "reason": "Blockbench 5.2.2 (127.0.0.1:8787, PID 1672, MainWindowHandle=0) timed out on load_project(ag_d_v10_spear.bbmodel) after 240s and subsequent get_status timed out after 61000ms."
+  },
+  "forge_recapture": {
+    "classification": "Isolated Harness ONLY (labdspearqa \u2014 NOT full mod integration)",
+    "minecraft_version": "1.20.1",
+    "forge_version": "47.4.10",
+    "geckolib_version": "4.8.4",
+    "mod_jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "mod_jar_bytes": 310535,
+    "mod_jar_sha256": "8091fc0c22feda3c747f35f3dd9c06d8b9b77488f56799d3ca2d0cf3f76bf69c",
+    "cmd_summary": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.20.101-hotspot\\bin\\java.EXE ... -Dlabd.spearQa.auto=true -Dlabd.spearQa.version=v10 --launchTarget forgeclientuserdev --fml.forgeVersion 47.4.10 --fml.mcVersion 1.20.1",
+    "returncode": 0,
+    "elapsed_s": 54.64,
+    "captured_frames": 121,
+    "telemetry_rows": 121,
+    "had_exception_in_log": true,
+    "completed_marker_in_log": true,
+    "played_clips": {
+      "animation.combatant.fall_loop": {
+        "captured_frames": 3,
+        "tick_min": 203,
+        "tick_max": 207,
+        "cams": [
+          "profile_left"
+        ]
+      },
+      "animation.combatant.jump_start": {
+        "captured_frames": 4,
+        "tick_min": 195,
+        "tick_max": 201,
+        "cams": [
+          "profile_left"
+        ]
+      },
+      "animation.combatant.land": {
+        "captured_frames": 6,
+        "tick_min": 209,
+        "tick_max": 219,
+        "cams": [
+          "front_right_3_4",
+          "profile_left"
+        ]
+      },
+      "animation.combatant.run_loop": {
+        "captured_frames": 8,
+        "tick_min": 170,
+        "tick_max": 185,
+        "cams": [
+          "profile_left"
+        ]
+      },
+      "animation.combatant.run_start": {
+        "captured_frames": 2,
+        "tick_min": 166,
+        "tick_max": 168,
+        "cams": [
+          "front_right_3_4",
+          "profile_left"
+        ]
+      },
+      "animation.combatant.run_stop": {
+        "captured_frames": 4,
+        "tick_min": 187,
+        "tick_max": 193,
+        "cams": [
+          "profile_left"
+        ]
+      },
+      "animation.combatant.spear_combo_1_thrust": {
+        "captured_frames": 6,
+        "tick_min": 43,
+        "tick_max": 56,
+        "cams": [
+          "front_right_3_4",
+          "profile_left"
+        ]
+      },
+      "animation.combatant.spear_combo_2_spin_downcut": {
+        "captured_frames": 15,
+        "tick_min": 59,
+        "tick_max": 238,
+        "cams": [
+          "front_right_3_4"
+        ]
+      },
+      "animation.combatant.spear_combo_3_rising_cut": {
+        "captured_frames": 9,
+        "tick_min": 82,
+        "tick_max": 100,
+        "cams": [
+          "front_right_3_4"
+        ]
+      },
+      "animation.combatant.spear_combo_4_tornado": {
+        "captured_frames": 8,
+        "tick_min": 102,
+        "tick_max": 118,
+        "cams": [
+          "front_right_3_4",
+          "profile_left"
+        ]
+      },
+      "animation.combatant.spear_combo_5_overhead_slam": {
+        "captured_frames": 14,
+        "tick_min": 121,
+        "tick_max": 148,
+        "cams": [
+          "front_right_3_4",
+          "profile_left"
+        ]
+      },
+      "animation.combatant.spear_guard_idle": {
+        "captured_frames": 42,
+        "tick_min": 0,
+        "tick_max": 275,
+        "cams": [
+          "back",
+          "f5_third_person_back",
+          "f5_third_person_front",
+          "front",
+          "front_right_3_4",
+          "profile_left"
+        ]
+      }
+    },
+    "mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-revisao-v10-gate1\\f4_forge_revisado\\rev_forge_v10_isolado_20fps.mp4",
+      "bytes": 2197614,
+      "sha256": "39e3823111b42ca9234052d6538fa22b7e0e37b67242ab0f3bb325c2d7027765",
+      "frames": 121,
+      "fps": 20,
+      "duration_s": 6.05
+    },
+    "standardized_sheet": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-revisao-v10-gate1\\f4_forge_revisado\\forge_v10_vistas_padronizadas_sem_obstrucao.png",
+    "f5_separate_sheet": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-revisao-v10-gate1\\f4_forge_revisado\\forge_v10_f5_terceira_pessoa_separada.png"
+  },
+  "verification": {
+    "asset_hash_comparison_all_unchanged": true,
+    "manifest_validation": {
+      "manifest_entries": 8,
+      "verified_ok": 8,
+      "error_count": 0,
+      "errors": [],
+      "all_valid": true
+    }
+  }
+}

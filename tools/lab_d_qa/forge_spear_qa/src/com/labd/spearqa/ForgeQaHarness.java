@@ -138,6 +138,7 @@ public final class ForgeQaHarness {
             scenarioInitialized = true;
             initOutputDirs(mc);
             mc.options.hideGui = true;
+            mc.options.fov().set(50);
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.player.setInvisible(true);
             mc.player.getAbilities().mayfly = true;
@@ -150,7 +151,7 @@ public final class ForgeQaHarness {
                 overworld.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, server);
                 overworld.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(false, server);
 
-                // Clear floor & place target dummy post 2.75 blocks ahead (at z = -3)
+                // Clear floor cleanly; target post will be toggled on ONLY for lateral/3-4 combat shots so front & run views stay 100% unobstructed
                 for (int dx = -8; dx <= 8; dx++) {
                     for (int dz = -10; dz <= 6; dz++) {
                         overworld.setBlockAndUpdate(new BlockPos(dx, -61, dz), Blocks.SMOOTH_STONE.defaultBlockState());
@@ -159,9 +160,6 @@ public final class ForgeQaHarness {
                         }
                     }
                 }
-                // Visual Target Dummy Pillar at (0, -60..-59, -4)
-                overworld.setBlockAndUpdate(new BlockPos(0, -60, -4), Blocks.CRIMSON_PLANKS.defaultBlockState());
-                overworld.setBlockAndUpdate(new BlockPos(0, -59, -4), Blocks.GOLD_BLOCK.defaultBlockState());
 
                 SpearDummyEntity dummy = LabDSpearQaMod.SPEAR_DUMMY.get().create(overworld);
                 if (dummy != null) {
@@ -197,6 +195,15 @@ public final class ForgeQaHarness {
             ent.setYRot(180.0f);
             ent.setYBodyRot(180.0f);
             ent.setYHeadRot(180.0f);
+
+            // Toggle target post ONLY during combat combos (side/3-4 views) so front guard & locomotion never sit behind the pillar
+            if (tickNow == 39) {
+                overworld.setBlockAndUpdate(new BlockPos(0, -60, -4), Blocks.CRIMSON_PLANKS.defaultBlockState());
+                overworld.setBlockAndUpdate(new BlockPos(0, -59, -4), Blocks.GOLD_BLOCK.defaultBlockState());
+            } else if (tickNow == 165 + C4_EXTRA) {
+                overworld.setBlockAndUpdate(new BlockPos(0, -60, -4), Blocks.AIR.defaultBlockState());
+                overworld.setBlockAndUpdate(new BlockPos(0, -59, -4), Blocks.AIR.defaultBlockState());
+            }
 
             if (tickNow < 40) {
                 currentPhase = "guard_idle_angles";
@@ -266,45 +273,60 @@ public final class ForgeQaHarness {
             ent.setClipKey(currentClip);
         });
 
-        // Position spectator camera cleanly on client around entity
+        // Position spectator camera cleanly on client around entity with constant standardized framing (FOV=50, R=3.80m)
         SpearDummyEntity clientEnt = findClientDummy(mc);
         if (clientEnt != null && mc.player != null) {
             Vec3 base = clientEnt.position();
             if (tickNow >= 262 + C4_EXTRA) {
-                // Real F5 camera perspective test
+                // Separate F5 camera perspective check (own framing, NOT mixed into standardized full-body grid)
                 mc.options.setCameraType((tickNow < 271 + C4_EXTRA) ? CameraType.THIRD_PERSON_BACK : CameraType.THIRD_PERSON_FRONT);
                 currentCam = (tickNow < 271 + C4_EXTRA) ? "f5_third_person_back" : "f5_third_person_front";
-                mc.player.setPos(base.x, base.y + 0.2, base.z + 2.2);
+                double fx = base.x;
+                double fy = base.y + 0.15;
+                double fz = base.z + 1.05;
+                mc.player.setPos(fx, fy, fz);
+                mc.player.xo = fx; mc.player.yo = fy; mc.player.zo = fz;
                 mc.player.setYRot(180.0f);
-                mc.player.setXRot(12.0f);
+                mc.player.yRotO = 180.0f;
+                mc.player.yHeadRot = 180.0f;
+                mc.player.yHeadRotO = 180.0f;
+                mc.player.setXRot(8.0f);
+                mc.player.xRotO = 8.0f;
             } else {
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 double cx, cy, cz;
+                double lx = base.x;
+                double ly = base.y + 1.00;
+                double lz = base.z - 0.35;
+                cy = base.y + 1.18;
                 if (tickNow >= 10 && tickNow < 20) {
                     currentCam = "front";
-                    cx = base.x; cy = base.y + 1.45; cz = base.z - 4.2;
+                    cx = lx; cz = lz - 3.80;
                 } else if ((tickNow >= 20 && tickNow < 30) || (tickNow >= 40 && tickNow < 56) || (tickNow >= 122 + C4_EXTRA && tickNow < 151 + C4_EXTRA) || (tickNow >= 171 + C4_EXTRA && tickNow < 222 + C4_EXTRA)) {
                     currentCam = "profile_left";
-                    cx = base.x - 4.4; cy = base.y + 1.35; cz = base.z - 0.8;
+                    cx = lx - 3.80; cz = lz;
                 } else if (tickNow >= 30 && tickNow < 40) {
                     currentCam = "back";
-                    cx = base.x; cy = base.y + 1.55; cz = base.z + 3.8;
+                    cx = lx; cz = lz + 3.80;
                 } else {
                     currentCam = "front_right_3_4";
-                    cx = base.x + 3.2; cy = base.y + 1.75; cz = base.z - 3.6;
+                    cx = lx + 2.68; cz = lz - 2.68;
                 }
-                Vec3 lookAt = new Vec3(base.x, base.y + 1.05, base.z - 0.8);
-                double dx = lookAt.x - cx;
-                double dy = lookAt.y - cy;
-                double dz = lookAt.z - cz;
+                double dx = lx - cx;
+                double dy = ly - cy;
+                double dz = lz - cz;
                 double hdist = Math.hypot(dx, dz);
                 float yaw = (float) (Math.atan2(-dx, dz) * 180.0 / Math.PI);
                 float pitch = (float) (-Math.atan2(dy, hdist) * 180.0 / Math.PI);
                 mc.player.setPos(cx, cy, cz);
                 mc.player.setPosRaw(cx, cy, cz);
+                mc.player.xo = cx; mc.player.yo = cy; mc.player.zo = cz;
                 mc.player.setYRot(yaw);
+                mc.player.yRotO = yaw;
                 mc.player.setYHeadRot(yaw);
+                mc.player.yHeadRotO = yaw;
                 mc.player.setXRot(pitch);
+                mc.player.xRotO = pitch;
             }
         }
         capturePending = true;
