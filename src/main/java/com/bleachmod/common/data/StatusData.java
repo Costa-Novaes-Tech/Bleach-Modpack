@@ -87,11 +87,13 @@ public class StatusData {
         techniqueSlot2CooldownTicks = 0;
         techniqueSlot3CooldownTicks = 0;
         techniqueSlot4CooldownTicks = 0; benihimePathUses=0;
+        shunpoCooldownTicks = 0;
     }
     private int techniqueSlot1CooldownTicks;
     private int techniqueSlot2CooldownTicks;
     private int techniqueSlot3CooldownTicks;
     private int techniqueSlot4CooldownTicks;
+    private int shunpoCooldownTicks;
     private int flameDashTicks;
     private boolean ignitionActive;
     private final Set<UUID> flameDashHitEntities = new HashSet<>();
@@ -175,14 +177,23 @@ public class StatusData {
         int slot1 = techniqueSlot1CooldownTicks;
         int slot2 = techniqueSlot2CooldownTicks;
         int slot3 = techniqueSlot3CooldownTicks;
-        int slot4 = techniqueSlot4CooldownTicks, pathUses=benihimePathUses;
+        int slot4 = techniqueSlot4CooldownTicks, pathUses=benihimePathUses, shunpo = shunpoCooldownTicks;
         clearTransientState();
         nextDodgeTick = dodgeCooldown;
         combatTicks = combat; hudCombatTicks = hudCombat;
         techniqueSlot1CooldownTicks = slot1;
         techniqueSlot2CooldownTicks = slot2;
         techniqueSlot3CooldownTicks = slot3;
-        techniqueSlot4CooldownTicks = slot4; benihimePathUses=pathUses;
+        techniqueSlot4CooldownTicks = slot4; benihimePathUses=pathUses; shunpoCooldownTicks = shunpo;
+    }
+
+
+    public int getShunpoCooldownTicks() {
+        return shunpoCooldownTicks;
+    }
+
+    public void setShunpoCooldownTicks(int ticks) {
+        shunpoCooldownTicks = cooldownsDisabled ? 0 : Math.max(0, ticks);
     }
 
     public void setTechniqueSlot4CooldownTicks(int ticks) {
@@ -259,6 +270,7 @@ public class StatusData {
         techniqueSlot2CooldownTicks = 0;
         techniqueSlot3CooldownTicks = 0;
         techniqueSlot4CooldownTicks = 0; benihimePathUses=0;
+        shunpoCooldownTicks = 0;
         flameDashTicks = 0;
         flameDashHitEntities.clear();
         flameBarrageGroundTicks = 0;
@@ -281,6 +293,9 @@ public class StatusData {
         }
         if (techniqueSlot4CooldownTicks > 0) {
             techniqueSlot4CooldownTicks--;
+        }
+        if (shunpoCooldownTicks > 0) {
+            shunpoCooldownTicks--;
         }
         if (flameBarrageGroundTicks > 0) {
             flameBarrageGroundTicks--;
@@ -305,6 +320,7 @@ public class StatusData {
         techniqueSlot2CooldownTicks = 0;
         techniqueSlot3CooldownTicks = 0;
         techniqueSlot4CooldownTicks = 0; benihimePathUses=0;
+        shunpoCooldownTicks = 0;
         flameBarrageGroundTicks = 0;
         flameBarrageGroundPositions.clear();
         flameFanGroundTicks = 0;
@@ -339,6 +355,7 @@ public class StatusData {
         techniqueSlot2CooldownTicks = 0;
         techniqueSlot3CooldownTicks = 0;
         techniqueSlot4CooldownTicks = 0; benihimePathUses=0;
+        shunpoCooldownTicks = 0;
         flameBarrageGroundTicks = 0;
         flameBarrageGroundPositions.clear();
         flameFanGroundTicks = 0;

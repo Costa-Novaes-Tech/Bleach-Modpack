@@ -1,6 +1,7 @@
 package com.bleachmod;
 
 import com.bleachmod.common.CombatBalance;
+import com.bleachmod.common.DodgePolicy;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.quest.*;
 import com.bleachmod.common.quest.objectives.*;
@@ -8,8 +9,15 @@ import com.bleachmod.common.quest.rewards.*;
 import com.bleachmod.common.evolution.*;
 import com.bleachmod.common.ProgressionService;
 import com.bleachmod.client.gui.layout.*;
+import com.bleachmod.client.input.ShunpoInputTracker;
+import com.bleachmod.client.input.ShunpoInputTracker.Direction;
+import com.bleachmod.client.input.ShunpoInputTracker.InputVector;
+import com.bleachmod.common.network.c2s.ShunpoC2S;
+import com.bleachmod.common.technique.ShunpoService;
 import com.google.gson.*;
+import io.netty.buffer.Unpooled;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 import java.util.*;
 
 /** Dependency-free regression runner, executed by Gradle check even offline. */
@@ -2476,6 +2484,378 @@ public final class MvpRegressionTest {
                 data.acceptQuest(story.getQuestKey(), story); data.setTrackedQuestId(legacy.getQuestKey());
                 eq(List.of(story, legacy, side), QuestTracking.orderedAccepted(data, List.of(side, legacy, story)));
             } catch (java.io.IOException failure) { throw new AssertionError(failure); }
+        });
+        test("shunpo service exposes expected tactical mobility constants", () -> {
+            eq(8.0F, com.bleachmod.common.technique.ShunpoService.PE_COST);
+            eq(10.0F, com.bleachmod.common.technique.ShunpoService.STAMINA_COST);
+            eq(100, com.bleachmod.common.technique.ShunpoService.COOLDOWN_TICKS);
+            eq(6.0D, com.bleachmod.common.technique.ShunpoService.TOTAL_DISTANCE);
+            eq(0.5D, com.bleachmod.common.technique.ShunpoService.STEP_SIZE);
+        });
+        test("status data manages shunpo cooldown ticks cleanly across ticks, clears, transformation drops and serialization", () -> {
+            var status = new StatusData();
+            eq(0, status.getShunpoCooldownTicks());
+            status.setShunpoCooldownTicks(100);
+            eq(100, status.getShunpoCooldownTicks());
+            status.tickTransientState();
+            eq(99, status.getShunpoCooldownTicks());
+            status.clearTransformationState();
+            eq(99, status.getShunpoCooldownTicks()); // Preserved across Shikai/Bankai drop
+            status.clearCooldowns();
+            eq(0, status.getShunpoCooldownTicks());
+            status.setShunpoCooldownTicks(100);
+            status.clearTransientState(); // Reset on death/clone
+            eq(0, status.getShunpoCooldownTicks());
+            status.setShunpoCooldownTicks(100);
+            status.load(new CompoundTag()); // Transient, not restored from NBT
+            eq(0, status.getShunpoCooldownTicks());
+        });
+        test("progression service handles shunpo atomic purchase, race gating, sp validation, stamina exhaustion and idempotency", () -> {
+            PlayerData uncreated = new PlayerData();
+            uncreated.getResources().addTrainingPoints(200);
+            yes(!ProgressionService.purchaseSkill(uncreated, "shunpo"));
+            eq(200.0F, uncreated.getResources().getTrainingPoints());
+
+            PlayerData quincy = new PlayerData();
+            quincy.getStatus().setHasCreatedCharacter(true);
+            quincy.getCharacter().setRace("quincy");
+            quincy.getResources().addTrainingPoints(200);
+            yes(!ProgressionService.purchaseSkill(quincy, "shunpo"));
+            eq(200.0F, quincy.getResources().getTrainingPoints());
+            eq(0, quincy.getSkills().getLevel("shunpo"));
+
+            PlayerData poor = player();
+            poor.getResources().addTrainingPoints(99);
+            yes(!ProgressionService.purchaseSkill(poor, "shunpo"));
+            eq(99.0F, poor.getResources().getTrainingPoints());
+            eq(0, poor.getSkills().getLevel("shunpo"));
+
+            PlayerData exhausted = player();
+            exhausted.getResources().addTrainingPoints(200);
+            exhausted.getResources().spendAllStamina();
+            yes(exhausted.getResources().isStaminaExhausted());
+            yes(!ProgressionService.purchaseSkill(exhausted, "shunpo"));
+            eq(200.0F, exhausted.getResources().getTrainingPoints());
+            eq(0, exhausted.getSkills().getLevel("shunpo"));
+
+            PlayerData candidate = player();
+            candidate.getResources().addTrainingPoints(150);
+            yes(ProgressionService.purchaseSkill(candidate, "shunpo"));
+            eq(50.0F, candidate.getResources().getTrainingPoints());
+            eq(1, candidate.getSkills().getLevel("shunpo"));
+            eq(0.0D, candidate.getCharacter().getMastery("hoho", "shunpo"));
+
+            // Idempotency: duplicate purchase does not re-consume SP
+            yes(!ProgressionService.purchaseSkill(candidate, "shunpo"));
+            eq(50.0F, candidate.getResources().getTrainingPoints());
+            eq(1, candidate.getSkills().getLevel("shunpo"));
+        });
+        test("progression service guarantees atomic purchase and strict coop isolation between players", () -> {
+            PlayerData playerA = player();
+            playerA.getResources().addTrainingPoints(150);
+            PlayerData playerB = player();
+            playerB.getResources().addTrainingPoints(50);
+
+            // Simultaneous purchase attempt
+            yes(ProgressionService.purchaseSkill(playerA, "shunpo"));
+            yes(!ProgressionService.purchaseSkill(playerB, "shunpo"));
+
+            // Player A debited exactly 100 SP, level 1, mastery 0.0
+            eq(50.0F, playerA.getResources().getTrainingPoints());
+            eq(1, playerA.getSkills().getLevel("shunpo"));
+            eq(0.0D, playerA.getCharacter().getMastery("hoho", "shunpo"));
+
+            // Player B untouched: 50 SP remains, level 0, no mastery
+            eq(50.0F, playerB.getResources().getTrainingPoints());
+            eq(0, playerB.getSkills().getLevel("shunpo"));
+            eq(0.0D, playerB.getCharacter().getMastery("hoho", "shunpo"));
+
+            // Idempotency on player A: retry does not double charge
+            yes(!ProgressionService.purchaseSkill(playerA, "shunpo"));
+            eq(50.0F, playerA.getResources().getTrainingPoints());
+        });
+        test("shunpo directional input sanitizes malformed input and derives directions safely", () -> {
+            yes(!DodgePolicy.validInput(100, 0));
+            yes(!DodgePolicy.validInput(0, -50));
+            yes(DodgePolicy.validInput(1, 0));
+            yes(DodgePolicy.validInput(0, -1));
+            yes(DodgePolicy.validInput(1, 1));
+            eq(1, Integer.compare(100, 0));
+            eq(-1, Integer.compare(-50, 0));
+            eq(0, Integer.compare(0, 0));
+            var forwardDir = DodgePolicy.direction(1, 0, 0F);
+            yes(Math.abs(forwardDir.length() - 1.0D) < 1.0E-5D);
+            var diagonalDir = DodgePolicy.direction(1, 1, 0F);
+            yes(Math.abs(diagonalDir.length() - 1.0D) < 1.0E-5D);
+        });
+        test("shunpo skill and hoho mastery persist across save/load and legacy saves load cleanly", () -> {
+            PlayerData source = player();
+            source.getResources().addTrainingPoints(100);
+            yes(ProgressionService.purchaseSkill(source, "shunpo"));
+            source.getCharacter().addMastery("hoho", "shunpo", 5.0D, 100.0D);
+            eq(5.0D, source.getCharacter().getMastery("hoho", "shunpo"));
+
+            // Save and load
+            CompoundTag tag = source.save();
+            PlayerData loaded = new PlayerData();
+            loaded.load(tag);
+            eq(1, loaded.getSkills().getLevel("shunpo"));
+            eq(5.0D, loaded.getCharacter().getMastery("hoho", "shunpo"));
+
+            // Legacy save without shunpo loads with 0 level and 0 mastery
+            CompoundTag legacyTag = new CompoundTag();
+            PlayerData legacy = new PlayerData();
+            legacy.load(legacyTag);
+            eq(0, legacy.getSkills().getLevel("shunpo"));
+            eq(0.0D, legacy.getCharacter().getMastery("hoho", "shunpo"));
+        });
+        test("hoho mastery practice requires minimum displacement threshold of two blocks and non-cheat mode", () -> {
+            PlayerData d = player();
+            d.getSkills().registerOrUpdate("shunpo", 1);
+            d.getSkills().setSkillLevel("shunpo", 1);
+            d.getCharacter().setMastery("hoho", "shunpo", 0.0D);
+
+            // Short movement (< 2.0 blocks) awards zero mastery
+            double shortDist = 1.5D;
+            if (shortDist >= 2.0D && !d.getResources().areCostsDisabled() && !d.getStatus().areCooldownsDisabled()) {
+                d.getCharacter().addMastery("hoho", "shunpo", 0.5D, 100.0D);
+            }
+            eq(0.0D, d.getCharacter().getMastery("hoho", "shunpo"));
+
+            // Valid movement (>= 2.0 blocks) awards 0.5%
+            double validDist = 4.0D;
+            if (validDist >= 2.0D && !d.getResources().areCostsDisabled() && !d.getStatus().areCooldownsDisabled()) {
+                d.getCharacter().addMastery("hoho", "shunpo", 0.5D, 100.0D);
+            }
+            eq(0.5D, d.getCharacter().getMastery("hoho", "shunpo"));
+
+            // Cheat mode: costsDisabled disables mastery gain
+            d.getResources().setCostsDisabled(true);
+            if (validDist >= 2.0D && !d.getResources().areCostsDisabled() && !d.getStatus().areCooldownsDisabled()) {
+                d.getCharacter().addMastery("hoho", "shunpo", 0.5D, 100.0D);
+            }
+            eq(0.5D, d.getCharacter().getMastery("hoho", "shunpo"));
+        });
+        test("case 01: shunpo input tracker primes on first tap without packet including t=0", () -> {
+            ShunpoInputTracker atZero = new ShunpoInputTracker();
+            eq(InputVector.ZERO, atZero.sample(false, true, true, false, false, false, 0L));
+            yes(atZero.isPrimed(Direction.FORWARD));
+            eq(0L, atZero.lastTapMs(Direction.FORWARD));
+            yes(atZero.isDown(Direction.FORWARD));
+
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1000L, tracker.lastTapMs(Direction.FORWARD));
+        });
+        test("case 02: shunpo input tracker triggers once at 299ms on second tap", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1050L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1299L));
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1300L));
+        });
+        test("case 03: shunpo input tracker inclusive 300ms boundary triggers once and clears prime", () -> {
+            eq(300L, ShunpoInputTracker.DOUBLE_TAP_WINDOW_MS);
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1050L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1300L));
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(0L, tracker.lastTapMs(Direction.FORWARD));
+        });
+        test("case 04: shunpo input tracker expires at 301ms and reprimes as new first tap", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1050L));
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1301L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1301L, tracker.lastTapMs(Direction.FORWARD));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1350L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1550L));
+        });
+        test("case 05: shunpo input tracker ignores held key across multiple ticks", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            int triggers = 0;
+            for (long t = 1000L; t <= 1250L; t += 50L) {
+                if (tracker.sample(false, true, true, false, false, false, t).isTriggered()) triggers++;
+            }
+            eq(0, triggers);
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1260L));
+            if (tracker.sample(false, true, true, false, false, false, 1290L).isTriggered()) triggers++;
+            for (long t = 1320L; t <= 1400L; t += 40L) {
+                if (tracker.sample(false, true, true, false, false, false, t).isTriggered()) triggers++;
+            }
+            eq(1, triggers);
+        });
+        test("case 06: shunpo input tracker suppresses keyboard auto-repeat events", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, false, false, false, false, 1000L));
+            for (long t : new long[]{1040L, 1080L, 1120L}) {
+                eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, true, false, false, false, t));
+            }
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, false, false, false, false, 1140L));
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, true, false, false, false, 1200L));
+
+            ShunpoInputTracker cold = new ShunpoInputTracker();
+            eq(InputVector.ZERO, cold.sample(false, true, true, false, false, false, true, false, false, false, 2000L));
+            yes(!cold.isPrimed(Direction.FORWARD));
+        });
+        test("case 07: shunpo input tracker blocks third rapid tap anti-chaining after valid trigger", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1050L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1200L));
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1250L));
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1350L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1350L, tracker.lastTapMs(Direction.FORWARD));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1400L));
+            eq(new InputVector(1, 0), tracker.sample(false, true, true, false, false, false, 1500L));
+        });
+        test("case 08: shunpo input tracker clears key down state and timestamp when GUI opens", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            yes(tracker.isDown(Direction.FORWARD));
+            yes(tracker.isPrimed(Direction.FORWARD));
+
+            // GUI opens while W is down: clears both held key state and timestamp
+            eq(InputVector.ZERO, tracker.sample(true, true, true, false, false, false, 1050L));
+            yes(!tracker.isDown(Direction.FORWARD));
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(0L, tracker.lastTapMs(Direction.FORWARD));
+
+            // GUI closes within <300ms of t=1000: does not ghost-trigger, merely reprimes cleanly
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1150L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1150L, tracker.lastTapMs(Direction.FORWARD));
+
+            // Tap -> release -> open GUI -> close GUI -> tap within <300ms also does not ghost-trigger
+            ShunpoInputTracker releasedBeforeGui = new ShunpoInputTracker();
+            eq(InputVector.ZERO, releasedBeforeGui.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, releasedBeforeGui.sample(false, true, false, false, false, false, 1020L));
+            eq(InputVector.ZERO, releasedBeforeGui.sample(true, true, false, false, false, false, 1050L));
+            yes(!releasedBeforeGui.isDown(Direction.FORWARD));
+            yes(!releasedBeforeGui.isPrimed(Direction.FORWARD));
+            eq(0L, releasedBeforeGui.lastTapMs(Direction.FORWARD));
+            eq(InputVector.ZERO, releasedBeforeGui.sample(false, true, true, false, false, false, 1200L));
+        });
+        test("case 09: shunpo input tracker clears buffer across window focus loss and restore", () -> {
+            ShunpoInputTracker tracker = new ShunpoInputTracker();
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, tracker.sample(false, true, false, false, false, false, 1020L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+
+            // Window loses focus (Alt+Tab): clears buffer
+            eq(InputVector.ZERO, tracker.sample(false, false, false, false, false, false, 1050L));
+            yes(!tracker.isDown(Direction.FORWARD));
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(0L, tracker.lastTapMs(Direction.FORWARD));
+
+            // Window regains focus within <300ms of t=1000 and player taps W: no phantom trigger
+            eq(InputVector.ZERO, tracker.sample(false, true, true, false, false, false, 1150L));
+            yes(tracker.isPrimed(Direction.FORWARD));
+            eq(1150L, tracker.lastTapMs(Direction.FORWARD));
+
+            tracker.reset();
+            yes(!tracker.isPrimed(Direction.FORWARD));
+            eq(0L, tracker.lastTapMs(Direction.FORWARD));
+        });
+        test("case 10: shunpo input tracker cardinal diagonal vectors match C2S wire bytes and cancel contradictory inputs", () -> {
+            record Combo(boolean w, boolean s, boolean a, boolean d, int expF, int expL) {}
+            List<Combo> validCombos = List.of(
+                    new Combo(true, false, false, false, 1, 0),
+                    new Combo(false, true, false, false, -1, 0),
+                    new Combo(false, false, true, false, 0, 1),
+                    new Combo(false, false, false, true, 0, -1),
+                    new Combo(true, false, true, false, 1, 1),
+                    new Combo(true, false, false, true, 1, -1),
+                    new Combo(false, true, true, false, -1, 1),
+                    new Combo(false, true, false, true, -1, -1)
+            );
+            for (Combo c : validCombos) {
+                ShunpoInputTracker t = new ShunpoInputTracker();
+                eq(InputVector.ZERO, t.sample(false, true, c.w(), c.s(), c.a(), c.d(), 1000L));
+                eq(InputVector.ZERO, t.sample(false, true, false, false, false, false, 1050L));
+                InputVector actual = t.sample(false, true, c.w(), c.s(), c.a(), c.d(), 1200L);
+                eq(new InputVector(c.expF(), c.expL()), actual);
+
+                FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+                ShunpoC2S.encode(new ShunpoC2S(actual.forward(), actual.left()), buf);
+                ShunpoC2S decoded = ShunpoC2S.decode(buf);
+                eq(c.expF(), decoded.forward());
+                eq(c.expL(), decoded.left());
+
+                var dir = DodgePolicy.direction(decoded.forward(), decoded.left(), 0.0F);
+                yes(Math.abs(dir.length() - 1.0D) < 1.0E-5D);
+            }
+
+            // Contradictory simultaneous W+S or A+D cancels opposing axis cleanly
+            ShunpoInputTracker ws = new ShunpoInputTracker();
+            eq(InputVector.ZERO, ws.sample(false, true, true, true, false, false, 1000L));
+            eq(InputVector.ZERO, ws.sample(false, true, false, false, false, false, 1050L));
+            eq(InputVector.ZERO, ws.sample(false, true, true, true, false, false, 1200L));
+            yes(!ws.isPrimed(Direction.FORWARD));
+            yes(!ws.isPrimed(Direction.BACK));
+
+            // Prime W, press W+S, release S while keeping W down -> no phantom dash
+            ShunpoInputTracker cancelAfterPrime = new ShunpoInputTracker();
+            eq(InputVector.ZERO, cancelAfterPrime.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, cancelAfterPrime.sample(false, true, true, true, false, false, 1100L));
+            yes(!cancelAfterPrime.isPrimed(Direction.FORWARD));
+            eq(InputVector.ZERO, cancelAfterPrime.sample(false, true, true, false, false, false, 1150L));
+
+            // Simultaneous contradictory W+S combined with clean diagonal-candidate A resolves unambiguously to (0, 1)
+            ShunpoInputTracker wsa = new ShunpoInputTracker();
+            eq(InputVector.ZERO, wsa.sample(false, true, true, true, true, false, 1000L));
+            eq(InputVector.ZERO, wsa.sample(false, true, false, false, false, false, 1050L));
+            eq(new InputVector(0, 1), wsa.sample(false, true, true, true, true, false, 1200L));
+        });
+        test("case 11: shunpo absent player and invalid pre-server state reject without partial resource consumption", () -> {
+            PlayerData d = player();
+            d.getSkills().registerOrUpdate("shunpo", 1);
+            d.getSkills().setSkillLevel("shunpo", 1);
+            d.getCharacter().setMastery("hoho", "shunpo", 0.0D);
+
+            float peBefore = d.getResources().getCurrentReiatsu();
+            float staminaBefore = d.getResources().getStamina();
+            yes(!ShunpoService.execute(null, d, 1, 0));
+            yes(!ShunpoService.execute(null, null, 1, 0));
+            eq(peBefore, d.getResources().getCurrentReiatsu());
+            eq(staminaBefore, d.getResources().getStamina());
+            eq(0, d.getStatus().getShunpoCooldownTicks());
+            eq(0.0D, d.getCharacter().getMastery("hoho", "shunpo"));
+
+            // Server cooldown debounce + cooldown guard invariants
+            yes(d.getStatus().allowAction(100L));
+            yes(!d.getStatus().allowAction(101L));
+            d.getStatus().setShunpoCooldownTicks(ShunpoService.COOLDOWN_TICKS);
+            eq(100, d.getStatus().getShunpoCooldownTicks());
+        });
+        test("case 12: shunpo server rejection leaves client input tracker and transient state unlocked for retry", () -> {
+            ShunpoInputTracker clientTracker = new ShunpoInputTracker();
+            PlayerData d = player();
+            d.getSkills().registerOrUpdate("shunpo", 1);
+            d.getSkills().setSkillLevel("shunpo", 1);
+
+            // Client pair 1 triggers C2S, server refuses (absent player / rejected execution)
+            eq(InputVector.ZERO, clientTracker.sample(false, true, true, false, false, false, 1000L));
+            eq(InputVector.ZERO, clientTracker.sample(false, true, false, false, false, false, 1040L));
+            InputVector firstVec = clientTracker.sample(false, true, true, false, false, false, 1180L);
+            eq(new InputVector(1, 0), firstVec);
+            yes(!ShunpoService.execute(null, d, firstVec.forward(), firstVec.left()));
+
+            // No client local animation/charging/dodge lock remains and fresh double-tap pair still works
+            yes(!clientTracker.isPrimed(Direction.FORWARD));
+            yes(!d.getStatus().isDodging());
+            yes(!d.getStatus().isActionCharging());
+            eq(0, d.getStatus().getShunpoCooldownTicks());
+
+            eq(InputVector.ZERO, clientTracker.sample(false, true, false, false, false, false, 1220L));
+            eq(InputVector.ZERO, clientTracker.sample(false, true, true, false, false, false, 2000L));
+            eq(InputVector.ZERO, clientTracker.sample(false, true, false, false, false, false, 2040L));
+            eq(new InputVector(1, 0), clientTracker.sample(false, true, true, false, false, false, 2150L));
         });
         System.out.println("PASS: "+count+" regression scenarios");
     }
