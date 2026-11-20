@@ -1,0 +1,54 @@
+{
+  "clipes_individuais/01_silhueta_v4_025x.mp4": {
+    "bytes": 414676,
+    "sha256": "25e0facd00ced860dbd87d8b6cb11c6454c27987fbe7428e8d32b7fd6349d637"
+  },
+  "clipes_individuais/02_comer_e_beber_v4_025x.mp4": {
+    "bytes": 1547936,
+    "sha256": "80e3bd37b29953697b52cb771e833e0a06415a339bb5555c28c80de8128d91db"
+  },
+  "clipes_individuais/03_socar_ferramentas_interagir_025x.mp4": {
+    "bytes": 1686544,
+    "sha256": "0f4f888d463fd1055c9bd0bae92b2a7d608268b80de1751d578b4038b05aaf50"
+  },
+  "clipes_individuais/04_combate_basico_v4_025x.mp4": {
+    "bytes": 1845353,
+    "sha256": "1796288451f4a77121ad49ee23d66779f08db2af0270f70052d02e64450f229c"
+  },
+  "forge_latest.log": {
+    "bytes": 19456,
+    "sha256": "03e2cc851a5ad6e9958737767a7c6028d6f39b11f409ed8f78cb3577df259903"
+  },
+  "gate_c3_humanoid_v4_in_game_realtime_1x.mp4": {
+    "bytes": 2858571,
+    "sha256": "8b46840022d7b435295d1e69a8ae0e65b280cdc8e0ea64eb45bce0c26ff1f446"
+  },
+  "gate_c3_humanoid_v4_in_game_slow_025x.mp4": {
+    "bytes": 5645184,
+    "sha256": "6e748b4ca76bef30eded80195a3184673e360ae0f2a6608d5449b0d0a6b16a85"
+  },
+  "gate_c3_qa_summary.json": {
+    "bytes": 10401,
+    "sha256": "bab005945701f27c2e1d975b914a76ed31946515a31f9f83fb7a1cffadb5beb2"
+  },
+  "prancha_01_silhueta_comer_beber.png": {
+    "bytes": 738772,
+    "sha256": "5e79ae2feb76dcd510ccab51e31d97f2d25e24478377b1ee93a80305af6be46a"
+  },
+  "prancha_02_socar_picareta_machado_interagir.png": {
+    "bytes": 629746,
+    "sha256": "9bd84da0ddc5ef3cfbf10636c83a47d67737e009f2b752cace35a61a44a21a84"
+  },
+  "prancha_03_combate_basico_espada_tridente.png": {
+    "bytes": 503076,
+    "sha256": "7095e62c89b5d61b63741366483a11aba8f56aec10599b106c0cd368a21defb1"
+  },
+  "relatorio-gate-c3-humanoide-v4.md": {
+    "bytes": 8575,
+    "sha256": "0fbdbee0bde949db7fa36093541dee3050963d493244ea0af61988deb07019e6"
+  },
+  "telemetria_gate_c3.jsonl": {
+    "bytes": 403429,
+    "sha256": "efb35c214f51d38fc76cbfcc0934ce275ba502caf813f63c8a10254732ad6532"
+  }
+}
