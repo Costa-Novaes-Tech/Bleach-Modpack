@@ -2614,6 +2614,31 @@ public final class MvpRegressionTest {
             eq(InputVector.ZERO, clientTracker.sample(false, true, false, false, false, false, 2040L));
             eq(new InputVector(1, 0), clientTracker.sample(false, true, true, false, false, false, 2150L));
         });
+        test("shunpo 3-phase animation asset and vanish/fov cycle behave deterministically", () -> {
+            try {
+                var json = JsonParser.parseString(java.nio.file.Files.readString(
+                        java.nio.file.Path.of("src/main/resources/assets/bleachmod/player_animation/shunpo_step.json"))).getAsJsonObject();
+                var anim = json.getAsJsonObject("animations").getAsJsonObject("shunpo_step");
+                eq(0.5D, anim.get("animation_length").getAsDouble());
+                yes(!anim.get("loop").getAsBoolean());
+                var bones = anim.getAsJsonObject("bones");
+                for (String bone : List.of("body", "torso", "head", "rightLeg", "leftLeg", "rightArm", "leftArm")) {
+                    yes(bones.has(bone));
+                }
+            } catch (java.io.IOException failure) {
+                throw new AssertionError(failure);
+            }
+            // Preparation (0..2t): visible; Execution (2..5t): vanished; Reappearance (5..10t): visible
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(0.0F, 10));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(1.5F, 10));
+            yes(com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(2.0F, 10));
+            yes(com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(3.5F, 10));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(5.0F, 10));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(9.5F, 10));
+
+            yes(com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(3.5F, 10) > 8.0D);
+            eq(0.0D, com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(10.0F, 10));
+        });
         System.out.println("PASS: "+count+" regression scenarios");
     }
     private static Map<String,com.bleachmod.server.world.HistoryWorld.Destination> historyManifest(String json){try{var f=java.nio.file.Files.createTempFile("maps",".json");try{java.nio.file.Files.writeString(f,json);return com.bleachmod.server.world.HistoryWorld.parse(f);}finally{java.nio.file.Files.deleteIfExists(f);}}catch(java.io.IOException e){throw new IllegalArgumentException(e);}}

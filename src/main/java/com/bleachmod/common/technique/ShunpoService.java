@@ -148,17 +148,35 @@ public final class ShunpoService {
         player.resetFallDistance();
         player.hurtMarked = true;
 
-        // Visual effects: swift cloud particles along displacement path
+        // Visual & audio effects: sharp wind-step trail and 3-phase client animation/vanish broadcast
         double dist = current.distanceTo(start);
-        int particleCount = (int) (dist * 4);
+        int particleCount = Math.max(4, (int) (dist * 3));
         for (int p = 0; p <= particleCount; p++) {
             double frac = (double) p / particleCount;
             Vec3 pPos = start.lerp(current, frac);
-            level.sendParticles(ParticleTypes.CLOUD, pPos.x, pPos.y + 0.1, pPos.z, 1, 0.05, 0.05, 0.05, 0.01);
-            level.sendParticles(ParticleTypes.POOF, pPos.x, pPos.y + 0.2, pPos.z, 1, 0.05, 0.05, 0.05, 0.01);
+            level.sendParticles(ParticleTypes.CLOUD, pPos.x, pPos.y + 0.1, pPos.z, 1, 0.04, 0.04, 0.04, 0.01);
+            if (p % 2 == 0) {
+                level.sendParticles(ParticleTypes.END_ROD, pPos.x, pPos.y + 0.9, pPos.z, 1, 0.02, 0.04, 0.02, 0.005);
+            }
         }
 
-        level.playSound(null, current.x, current.y, current.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7F, 1.6F);
+        level.playSound(null, start.x, start.y, start.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.55F, 1.9F);
+        level.playSound(null, current.x, current.y, current.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.45F, 1.65F);
+
+        var shunpoTag = new net.minecraft.nbt.CompoundTag();
+        shunpoTag.putDouble("sx", start.x);
+        shunpoTag.putDouble("sy", start.y);
+        shunpoTag.putDouble("sz", start.z);
+        shunpoTag.putDouble("ex", current.x);
+        shunpoTag.putDouble("ey", current.y);
+        shunpoTag.putDouble("ez", current.z);
+        shunpoTag.putInt("forward", f);
+        shunpoTag.putInt("left", l);
+        shunpoTag.putInt("duration", 10);
+        var syncTag = new net.minecraft.nbt.CompoundTag();
+        syncTag.put("shunpoView", shunpoTag);
+        com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                new com.bleachmod.common.network.s2c.AppearanceSyncS2C(player.getId(), syncTag), player);
 
         // Hohō Practice: only awarded on effective displacement (> 2b) and non-cheat mode
         if (dist >= 2.0D && !resources.areCostsDisabled() && !data.getStatus().areCooldownsDisabled()) {

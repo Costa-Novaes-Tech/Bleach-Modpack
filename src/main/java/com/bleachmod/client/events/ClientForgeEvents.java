@@ -38,6 +38,7 @@ public class ClientForgeEvents {
         if (mc.player == null) {
             guardHeld = false;
             com.bleachmod.client.model.ZanpakutoMotion.clear();
+            com.bleachmod.client.model.ShunpoVisuals.clear();
             com.bleachmod.client.berserk.BerserkSkins.clear();
             com.bleachmod.client.appearance.SkinCompositor.clear();
             lastCharging = false;
@@ -131,6 +132,7 @@ public class ClientForgeEvents {
         lastCharging = false;
         instantHeld = false;
         dodgeHeld = false;
+        com.bleachmod.client.model.ShunpoVisuals.clear();
         com.bleachmod.client.gui.StoryToastManager.clear();
         com.bleachmod.common.quest.QuestRegistry.clearClient();
         com.bleachmod.common.evolution.FormRegistry.clearClient();
