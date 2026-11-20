@@ -1,0 +1,99 @@
+package com.labd.spearqa;
+
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
+    private static final EntityDataAccessor<String> CLIP_KEY =
+            SynchedEntityData.defineId(HumanoidDummyEntity.class, EntityDataSerializers.STRING);
+
+    private static final double QA_ANIM_SPEED = Double.parseDouble(System.getProperty("labd.humanoidQa.animSpeed", "0.25"));
+
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+
+    private static final RawAnimation ANIM_CALIB_NEUTRAL = RawAnimation.begin().thenLoop("animation.humanoid.calib_neutral");
+    private static final RawAnimation ANIM_CALIB_TORSO = RawAnimation.begin().thenPlayAndHold("animation.humanoid.calib_torso_fwd");
+    private static final RawAnimation ANIM_CALIB_KNEE = RawAnimation.begin().thenPlayAndHold("animation.humanoid.calib_knee_bend");
+    private static final RawAnimation ANIM_CALIB_ELBOW = RawAnimation.begin().thenPlayAndHold("animation.humanoid.calib_elbow_bend");
+    private static final RawAnimation ANIM_CALIB_ABDUCT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.calib_abduct_yaw");
+
+    private static final RawAnimation ANIM_IDLE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_idle");
+    private static final RawAnimation ANIM_WALK = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_walk_loop");
+    private static final RawAnimation ANIM_RUN_START = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_run_start");
+    private static final RawAnimation ANIM_RUN_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_run_loop");
+    private static final RawAnimation ANIM_RUN_STOP = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_run_stop");
+
+    public HumanoidDummyEntity(EntityType<? extends PathfinderMob> type, Level level) {
+        super(type, level);
+        this.setPersistenceRequired();
+        this.setInvulnerable(true);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 40.0)
+                .add(Attributes.MOVEMENT_SPEED, 0.30);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(CLIP_KEY, "calib_neutral");
+    }
+
+    @Override
+    protected void registerGoals() {
+        // Controlled deterministically by HumanoidGateBQaHarness
+    }
+
+    public void setClipKey(String key) {
+        this.entityData.set(CLIP_KEY, key);
+    }
+
+    public String getClipKey() {
+        return this.entityData.get(CLIP_KEY);
+    }
+
+    private String lastHandledClip = "calib_neutral";
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "humanoid_state_controller", 0, state -> {
+            String key = this.getClipKey();
+            if (!key.equals(this.lastHandledClip)) {
+                this.lastHandledClip = key;
+                state.getController().forceAnimationReset();
+            }
+            RawAnimation target = switch (key) {
+                case "calib_torso_fwd" -> ANIM_CALIB_TORSO;
+                case "calib_knee_bend" -> ANIM_CALIB_KNEE;
+                case "calib_elbow_bend" -> ANIM_CALIB_ELBOW;
+                case "calib_abduct_yaw" -> ANIM_CALIB_ABDUCT;
+                case "idle" -> ANIM_IDLE;
+                case "walk_loop" -> ANIM_WALK;
+                case "run_start" -> ANIM_RUN_START;
+                case "run_loop" -> ANIM_RUN_LOOP;
+                case "run_stop" -> ANIM_RUN_STOP;
+                default -> ANIM_CALIB_NEUTRAL;
+            };
+            return state.setAndContinue(target);
+        }).setAnimationSpeed(QA_ANIM_SPEED));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
+    }
+}

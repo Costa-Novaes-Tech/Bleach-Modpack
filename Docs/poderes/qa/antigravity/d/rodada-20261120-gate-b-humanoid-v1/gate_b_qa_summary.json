@@ -1,0 +1,187 @@
+{
+  "assets_build": {
+    "model": {
+      "geo_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_b_humanoid_v1\\ag_d_gate_b_humanoid_v1.geo.json",
+      "bbmodel_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_b_humanoid_v1\\ag_d_gate_b_humanoid_v1.bbmodel",
+      "texture_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_b_humanoid_v1\\ag_d_gate_b_humanoid_v1.png",
+      "bones": 20,
+      "cubes": 23,
+      "height_px": 32.3,
+      "uv_errors": 0
+    },
+    "anim_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_b_humanoid_v1\\ag_d_gate_b_humanoid_v1.animation.json",
+    "anim_bytes": 275592,
+    "clips": {
+      "calib_neutral": {
+        "length_s": 1.0,
+        "loop": true,
+        "animated_bones": 0,
+        "keyframes": 0
+      },
+      "calib_torso_fwd": {
+        "length_s": 1.0,
+        "loop": false,
+        "animated_bones": 8,
+        "keyframes": 189
+      },
+      "calib_knee_bend": {
+        "length_s": 1.0,
+        "loop": false,
+        "animated_bones": 12,
+        "keyframes": 273
+      },
+      "calib_elbow_bend": {
+        "length_s": 1.0,
+        "loop": false,
+        "animated_bones": 13,
+        "keyframes": 273
+      },
+      "calib_abduct_yaw": {
+        "length_s": 1.0,
+        "loop": false,
+        "animated_bones": 7,
+        "keyframes": 147
+      },
+      "humanoid_idle": {
+        "length_s": 2.4,
+        "loop": true,
+        "animated_bones": 17,
+        "keyframes": 882
+      },
+      "humanoid_walk_loop": {
+        "length_s": 0.9,
+        "loop": true,
+        "animated_bones": 17,
+        "keyframes": 342
+      },
+      "humanoid_run_start": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 17,
+        "keyframes": 144
+      },
+      "humanoid_run_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "animated_bones": 17,
+        "keyframes": 234
+      },
+      "humanoid_run_stop": {
+        "length_s": 0.4,
+        "loop": false,
+        "animated_bones": 17,
+        "keyframes": 162
+      }
+    },
+    "anatomical_sanity_assertions": "PASS (0 reversed knees, 0 backward elbows, 0 backward run lean)"
+  },
+  "synced": {
+    "ag_d_gate_b_humanoid_v1.geo.json": {
+      "bytes": 45079,
+      "sha256": "11e26c02b33ba925d6a9514090288c7367f5d509ee5f22234ae7ed41fb16b6b3"
+    },
+    "ag_d_gate_b_humanoid_v1.animation.json": {
+      "bytes": 275592,
+      "sha256": "2f21ed0fac7a3518f0ef6d9670c8a63aeb4f8d9dc6fa682baf4fd13a2bbd3ca5"
+    },
+    "ag_d_gate_b_humanoid_v1.png": {
+      "bytes": 824,
+      "sha256": "db88d0275e84430d863df3935abe0ee1db51deedb43401be9e1a3f74a194d19b"
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 440992,
+    "jar_sha256": "0974ff900a2cb52200b78b6fd1aa0a6d18b8e600ec880483c9a244b4c8b1ed27",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "HumanoidDummyEntity.java",
+      "HumanoidDummyRenderer.java",
+      "HumanoidGateBQaHarness.java",
+      "LabDSpearQaMod.java",
+      "PerfBenchHarness.java",
+      "SlowVideoQaHarness.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 95.68
+  },
+  "package": {
+    "master_slow_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\gate_b_humanoid_v1_in_game_slow_025x.mp4",
+      "bytes": 13463424,
+      "sha256": "13b6dda55dde38c62e464f9ea6e20f365a5e06b4f6c7f9c8c7e46655d46efc74",
+      "frames": 1160,
+      "fps": 20,
+      "duration_s": 58.0
+    },
+    "master_realtime_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\gate_b_humanoid_v1_in_game_realtime_1x.mp4",
+      "bytes": 4761295,
+      "sha256": "324d2d63bb5171d3946782b24aba92b60d7eb24ca3145cae265662bd81c32aa8",
+      "frames": 198,
+      "fps": 20,
+      "duration_s": 9.9
+    },
+    "sheet_calibration": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\prancha_01_modelo_360_e_calibracao_eixos.png",
+    "sheet_locomotion": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\prancha_02_locomocao_desarmada_closeups.png",
+    "chapters": [
+      {
+        "chapter_id": "01_modelo_360",
+        "title": "01. Modelo 3D Humanoide Base (Neutro)",
+        "frames": 112,
+        "master_start_s": 0.0,
+        "master_end_s": 6.4,
+        "master_ts": "00:00",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\clipes_individuais\\01_modelo_360_025x.mp4",
+        "clip_bytes": 460594
+      },
+      {
+        "chapter_id": "02_calibracao_eixos",
+        "title": "02a. Calibracao: Tronco Inclinado p/ FRENTE (+X)",
+        "frames": 176,
+        "master_start_s": 6.4,
+        "master_end_s": 16.0,
+        "master_ts": "00:06",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\clipes_individuais\\02_calibracao_eixos_025x.mp4",
+        "clip_bytes": 497999
+      },
+      {
+        "chapter_id": "03_idle",
+        "title": "03. Idle Desarmado (humanoid_idle)",
+        "frames": 192,
+        "master_start_s": 16.0,
+        "master_end_s": 26.4,
+        "master_ts": "00:16",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\clipes_individuais\\03_idle_025x.mp4",
+        "clip_bytes": 428014
+      },
+      {
+        "chapter_id": "04_caminhada",
+        "title": "04. Caminhada Desarmada (humanoid_walk_loop)",
+        "frames": 288,
+        "master_start_s": 26.4,
+        "master_end_s": 41.6,
+        "master_ts": "00:26",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\clipes_individuais\\04_caminhada_025x.mp4",
+        "clip_bytes": 5308594
+      },
+      {
+        "chapter_id": "05_corrida",
+        "title": "05. Corrida: Inicio (run_start)",
+        "frames": 312,
+        "master_start_s": 41.6,
+        "master_end_s": 58.0,
+        "master_ts": "00:41",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-b-humanoid-v1\\clipes_individuais\\05_corrida_025x.mp4",
+        "clip_bytes": 6606503
+      }
+    ],
+    "unexpected_log_errors": []
+  }
+}

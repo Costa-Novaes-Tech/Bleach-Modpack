@@ -29,6 +29,15 @@ public final class LabDSpearQaMod {
                     .build("spear_dummy")
     );
 
+    public static final RegistryObject<EntityType<HumanoidDummyEntity>> HUMANOID_DUMMY = ENTITIES.register(
+            "humanoid_dummy",
+            () -> EntityType.Builder.<HumanoidDummyEntity>of(HumanoidDummyEntity::new, MobCategory.MISC)
+                    .sized(0.60f, 1.85f)
+                    .clientTrackingRange(12)
+                    .updateInterval(1)
+                    .build("humanoid_dummy")
+    );
+
     public LabDSpearQaMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ENTITIES.register(bus);
@@ -37,6 +46,7 @@ public final class LabDSpearQaMod {
 
     private void onAttributes(EntityAttributeCreationEvent event) {
         event.put(SPEAR_DUMMY.get(), SpearDummyEntity.createAttributes().build());
+        event.put(HUMANOID_DUMMY.get(), HumanoidDummyEntity.createAttributes().build());
     }
 
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -44,6 +54,7 @@ public final class LabDSpearQaMod {
         @SubscribeEvent
         public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(SPEAR_DUMMY.get(), SpearDummyRenderer::new);
+            event.registerEntityRenderer(HUMANOID_DUMMY.get(), HumanoidDummyRenderer::new);
         }
     }
 }
