@@ -15,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -132,8 +133,36 @@ public final class ShunpoVisuals {
 
     @SubscribeEvent
     public static void onRenderPlayerPre(RenderPlayerEvent.Pre event) {
-        View view = activeView(event.getEntity(), event.getPartialTick());
-        if (view != null && isVanishedAt(age(view, event.getPartialTick()), view.duration())) {
+        Player entity = event.getEntity();
+        float partial = event.getPartialTick();
+        View view = activeView(entity, partial);
+        if (view == null) {
+            return;
+        }
+        float a = age(view, partial);
+        if (isVanishedAt(a, view.duration())) {
+            event.setCanceled(true);
+            return;
+        }
+        // During Phase 1 (preparation crouch 0..2t), keep the 3D model visually anchored at the launch origin
+        // so observers see: crouch at A -> vanish + flash trail -> reappear landing at B.
+        if (a < VANISH_START_TICK) {
+            double px = Mth.lerp(partial, entity.xo, entity.getX());
+            double py = Mth.lerp(partial, entity.yo, entity.getY());
+            double pz = Mth.lerp(partial, entity.zo, entity.getZ());
+            event.getPoseStack().translate(view.start().x - px, view.start().y - py, view.start().z - pz);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderHand(RenderHandEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {
+            return;
+        }
+        float partial = event.getPartialTick();
+        View view = activeView(mc.player, partial);
+        if (view != null && isVanishedAt(age(view, partial), view.duration())) {
             event.setCanceled(true);
         }
     }
