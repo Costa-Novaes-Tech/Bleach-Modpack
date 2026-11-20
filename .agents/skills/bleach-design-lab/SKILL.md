@@ -70,4 +70,20 @@ MCP `bleach-design-runtime`: start_design_task(mode=Check|GameTests|ClientQa) e 
 4. **Higiene pós-teste:**
    - Capture comando, estado inicial, exit code, logs e hashes; faça conferência explícita do Git (`git status --short --branch`, `git diff`) após cada ensaio para detectar arquivos não previstos e garanta staging explícito somente da Frente D.
 
+## Lições de Engenharia da Frente D — GeckoLib 4.8.4, Baseline e Captura Lenta em Jogo (Atualização 20/11/2026)
+1. **Convenção exata de eixos no GeckoLib `4.8.4` (validada por bytecode e prova visual em Forge `1.20.1`):**
+   - Em `BakedAnimationsAdapter.buildKeyframeStack`, `rotX` e `rotY` do `.animation.json` sofrem `dneg` antes de `Math.toRadians`; em `RenderUtils.translateMatrixToBone`, `posX` sofre `fneg`; `rotZ` não é negado (enquanto `GeoBone` espelha `X`).
+   - Mapa anatômico validado em jogo (`prancha_01` do Gate B v1): **tronco para frente** = `+X`; **coxa/braço para frente** = `-X` (para trás = `+X`); **joelho anatômico (canela para trás)** = `+X` (asserção dura `>= 0°` sempre); **cotovelo anatômico (antebraço para frente)** = `-X` (asserção dura `<= 0°` sempre); **abdução lateral de braços** = direito `+Z`, esquerdo `-Z`; **ponta do pé para cima** = `-X`, para baixo = `+X`.
+   - **Proibição de falso PASS offline:** nunca aprovar animações apenas por preview/métricas Python (o bug de inversão `X/Y/posX` passou em `v4`–`v11` porque o solver e o QA compartilhavam a mesma matriz errada). Sempre executar prova visual de calibração de juntas (`calib_torso_fwd`, `calib_knee_bend`, `calib_elbow_bend`, `calib_abduct_yaw`) no cliente Forge real antes de expandir ciclos.
+2. **Protocolo de captura de vídeo detalhada em Forge (`0.25x` + `1.0x`):**
+   - Para inspeção minuciosa em jogo, usar velocidade nativa `AnimationController.setAnimationSpeed(0.25)` com deslocamento horizontal/parabólico escalado por `0.25` (80 amostras interpoladas/s real) e entregar também versão `1.0x` (tempo real) lado a lado.
+   - Offload obrigatório de `NativeImage.writeToFile(...)` para `ExecutorService` (2 threads daemon) após `Screenshot.takeScreenshot(...)` na thread GL — evita queda de ~50% dos ticks por I/O síncrono de PNG.
+   - Warmup mínimo de `35` ticks antes do frame `0` (evita pop-in de chunks/horizonte no início do vídeo).
+   - Compensação obrigatória da altura dos olhos do jogador na câmera espectadora (`playerFeetY = eyeY - 1.62`, `dy = ly - eyeY`), garantindo corpo inteiro (cabeça aos pés + sombra) centralizado sem cortar tornozelos.
+3. **Orçamento geométrico, baseline e Skin Layers 3D (Gate A + Gate B):**
+   - Escala multi-entidade em `Intel Iris Xe`: `126` cubos × `16` entidades levaram `p50` de `2.3 ms` para `41.1 ms` (`+~2.48 ms/entidade`), enquanto textura (`1.2 KB`) e keyframes colineares (`0.06%`) tiveram impacto nulo. O rig humanoide base do jogador deve permanecer enxuto (~`20`–`40` cubos; `ag_d_gate_b_humanoid_v1` usa `20` bones / `23` cubos) com acessórios/armaduras modulares opt-in.
+   - `PresentMon` exige `SeSystemProfilePrivilege` (indisponível em sessão Windows não elevada); não reportar FPS/GPU de hardware sem validação real. Em Windows 11, janelas OpenGL secundárias sofrem throttling DWM (`p95`/`rep2` > `300 ms` com CPU plana `~12%` e GC `0–27 ms`); medir sempre em `>= 3` repetições com mediana e sinalização de outliers `> 20%`.
+   - `skinlayers3d-forge-1.11.4-mc1.20.1.jar` carrega `TRansition-1.0.27` e `TRender-1.0.17` via JarInJar, mas falha `3/3` no boot em `forgeclientuserdev` (`InvalidMixinException: NativeImageMixin -> @Shadow f_84964_` ausente de `skinlayers3d.refmap.mixins.json`). Compatibilidade real depende de ensaio em ambiente SRG (Gate E).
+
+
 

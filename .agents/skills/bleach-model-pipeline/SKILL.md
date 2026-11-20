@@ -211,3 +211,11 @@ Antes de concluir qualquer entrega de design ou modelo:
 - Quando a fumaça também mascara um prop luminoso, separar o fluxo de cor da cobertura/depth canônica e proteger cavidades/dentes. Validar o programa no cliente real; compilar Java não prova GLSL.
 - Faixas curvas precisam de prova frontal e em ¾: joins corretos e orçamento baixo não impedem a aparência de aletas soltas. Sobrepor a borda interna atrás da máscara pode integrar a neblina sem encobrir o rosto.
 - Manter comparações de custo com o mesmo JAR e controles locais, sem captura. Reload gráfico bem-sucedido não comprova áudio íntegro: registrar erros de streams separadamente. [Prova, correção e limites da v20](../../../Docs/poderes/ryujin-v20-rosto-fumaca-neblina-2026-11-17.md).
+
+## 9. Convenção GeckoLib 4.8.4, Rig Humanoide Base e Prova em Câmera Lenta (Atualização 20/11/2026)
+
+- **Alinhamento estrito de sinais com o runtime GeckoLib `4.8.4`:** `BakedAnimationsAdapter.buildKeyframeStack` aplica `dneg` em `rotX` e `rotY` (mantendo `+rotZ`) e `RenderUtils.translateMatrixToBone` aplica `fneg` em `posX`. Todo solver FK/IK em Python deve usar `R = Rz(+rz) @ Ry(-ry) @ Rx(-rx)` e `dp = (-px, +py, +pz)` (referência validada: `tools/lab_d_qa/d21_gecko_math_and_humanoid_rig.py`).
+- **Asserções anatômicas obrigatórias antes de exportar:** impor `leg_lower.x >= 0°` (joelho sempre dobra para trás), `arm_lower.x <= 0°` (cotovelo sempre dobra para frente), `torso_pitch >= 0°` em caminhada/corrida e apoio de solo via FK real no pé de suporte.
+- **Orçamento enxuto para humanoides (`Gate B`):** manter o corpo humanoide articulado em proporção Minecraft (`32 px` / `2.0` blocos) com baixa contagem base (~`20` bones / `23` cubos em `ag_d_gate_b_humanoid_v1`, `5.5x` menos que os `126` cubos do protótipo `v11`), sobreposições seladas em cotovelos/joelhos e zero vãos neutros entre `hips`/`spine`/`chest`.
+- **Gate visual obrigatório em Forge real:** validar cada entrega nova em cliente Forge `1.20.1` real com vídeo `0.25x` (`AnimationController.setAnimationSpeed(0.25)`) + `1.0x`, gravação PNG assíncrona, warmup `>= 35` ticks e compensação `eyeY - 1.62` na câmera para corpo inteiro sem cortes. Referência de estado e próximos gates: [frente-d-estado-atual-gate-b-e-plano-gate-c-2026-11-20.md](../../../Docs/poderes/frente-d-estado-atual-gate-b-e-plano-gate-c-2026-11-20.md).
+
