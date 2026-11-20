@@ -40,6 +40,14 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation ANIM_WATER_TREAD = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_water_tread");
     private static final RawAnimation ANIM_SWIM_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_swim_loop");
     private static final RawAnimation ANIM_WALL_PUSH = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_wall_push");
+    private static final RawAnimation ANIM_HOLD_ITEM = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_hold_item");
+    private static final RawAnimation ANIM_EAT = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_eat");
+    private static final RawAnimation ANIM_DRINK_POTION = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_drink_potion");
+    private static final RawAnimation ANIM_PUNCH_MINE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_punch_mine");
+    private static final RawAnimation ANIM_INTERACT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_interact");
+    private static final RawAnimation ANIM_BASIC_SWORD_IDLE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_basic_sword_idle");
+    private static final RawAnimation ANIM_BASIC_SWORD_SWING = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_basic_sword_swing");
+    private static final RawAnimation ANIM_BASIC_TRIDENT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_basic_trident");
 
     public HumanoidDummyEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -98,6 +106,14 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
                 case "water_tread" -> ANIM_WATER_TREAD;
                 case "swim_loop" -> ANIM_SWIM_LOOP;
                 case "wall_push" -> ANIM_WALL_PUSH;
+                case "hold_item" -> ANIM_HOLD_ITEM;
+                case "eat" -> ANIM_EAT;
+                case "drink_potion" -> ANIM_DRINK_POTION;
+                case "punch_mine" -> ANIM_PUNCH_MINE;
+                case "interact" -> ANIM_INTERACT;
+                case "basic_sword_idle" -> ANIM_BASIC_SWORD_IDLE;
+                case "basic_sword_swing" -> ANIM_BASIC_SWORD_SWING;
+                case "basic_trident" -> ANIM_BASIC_TRIDENT;
                 default -> ANIM_CALIB_NEUTRAL;
             };
             return state.setAndContinue(target);
