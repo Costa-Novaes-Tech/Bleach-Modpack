@@ -28,37 +28,36 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Matrix4f;
 
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Fast 3-phase Shunpo presentation: brief launch crouch (0-1.5t), instant vanish with anime-style
- * vertical glitch/warp streaks at origin and destination (no lingering smoke trail), and snappy landing settle.
+ * Fast, low-overhead 3-phase Shunpo presentation: launch crouch (0-1.5t), vanish (1.5-4.5t),
+ * black-and-white vertical warp streaks with brief origin residue (0.5-5.5t), and landing settle.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class ShunpoVisuals {
     public static final int DEFAULT_DURATION_TICKS = 8;
     public static final float VANISH_START_TICK = 1.5F;
     public static final float VANISH_END_TICK = 4.5F;
+    public static final float ORIGIN_RESIDUE_END_TICK = 5.5F;
+    public static final float ARRIVAL_END_TICK = 6.8F;
 
     private static final ResourceLocation WHITE = new ResourceLocation("minecraft", "textures/misc/white.png");
 
-    // Precomputed vertical glitch-streak descriptors (xOffset, zOffset, yMin, yMax, width, darkStreak)
-    private static final float[][] STREAKS = {
+    // 10 lean black-and-white vertical glitch streaks (xOffset, zOffset, yMin, yMax, width, blackFlag)
+    public static final float[][] STREAKS = {
             {-0.38F, -0.10F, 0.15F, 1.85F, 0.032F, 1.0F},
-            {-0.29F,  0.14F, 0.05F, 1.35F, 0.040F, 0.0F},
-            {-0.22F, -0.18F, 0.70F, 1.92F, 0.024F, 1.0F},
-            {-0.14F,  0.22F, 0.10F, 1.60F, 0.036F, 0.0F},
-            {-0.06F, -0.24F, 0.40F, 1.95F, 0.028F, 1.0F},
-            { 0.02F,  0.16F, 0.00F, 1.25F, 0.044F, 0.0F},
-            { 0.08F, -0.12F, 0.85F, 1.90F, 0.026F, 1.0F},
-            { 0.15F,  0.24F, 0.20F, 1.72F, 0.038F, 0.0F},
-            { 0.23F, -0.19F, 0.05F, 1.48F, 0.030F, 1.0F},
-            { 0.31F,  0.11F, 0.55F, 1.88F, 0.034F, 0.0F},
-            { 0.39F, -0.08F, 0.12F, 1.65F, 0.025F, 1.0F},
-            {-0.34F,  0.04F, 1.15F, 1.96F, 0.022F, 0.0F},
-            { 0.27F, -0.02F, 1.05F, 1.94F, 0.022F, 1.0F},
-            { 0.00F,  0.00F, 0.30F, 1.75F, 0.048F, 0.0F}
+            {-0.28F,  0.14F, 0.05F, 1.38F, 0.042F, 0.0F},
+            {-0.18F, -0.18F, 0.68F, 1.92F, 0.026F, 1.0F},
+            {-0.09F,  0.22F, 0.12F, 1.64F, 0.038F, 0.0F},
+            {-0.01F, -0.22F, 0.38F, 1.94F, 0.030F, 1.0F},
+            { 0.06F,  0.16F, 0.02F, 1.28F, 0.044F, 0.0F},
+            { 0.14F, -0.14F, 0.78F, 1.90F, 0.028F, 1.0F},
+            { 0.22F,  0.22F, 0.20F, 1.72F, 0.036F, 0.0F},
+            { 0.31F, -0.10F, 0.10F, 1.55F, 0.030F, 1.0F},
+            { 0.37F,  0.08F, 0.52F, 1.88F, 0.034F, 0.0F}
     };
 
     public record View(Vec3 start, Vec3 end, int forward, int left, int duration, long startTick) { }
@@ -79,6 +78,10 @@ public final class ShunpoVisuals {
 
     public static void cancel(int ownerId) {
         VIEWS.remove(ownerId);
+    }
+
+    public static int activeCount() {
+        return VIEWS.size();
     }
 
     public static void accept(int ownerId, CompoundTag tag) {
@@ -119,6 +122,7 @@ public final class ShunpoVisuals {
         }
         float a = age(view, partial);
         if (a < 0.0F || a >= view.duration()) {
+            VIEWS.remove(player.getId());
             return null;
         }
         return view;
@@ -126,6 +130,27 @@ public final class ShunpoVisuals {
 
     public static boolean isVanishedAt(float age, int duration) {
         return duration > 0 && age >= VANISH_START_TICK && age < Math.min(VANISH_END_TICK, duration - 1.0F);
+    }
+
+    public static float departureIntensityAt(float age) {
+        if (age < 0.5F || age >= ORIGIN_RESIDUE_END_TICK) {
+            return 0.0F;
+        }
+        if (age < 1.5F) {
+            return age - 0.5F;
+        }
+        // Leaves a brief, fast-fading origin residue until 5.5 ticks
+        return Mth.clamp(1.0F - (age - 1.5F) / (ORIGIN_RESIDUE_END_TICK - 1.5F), 0.0F, 1.0F);
+    }
+
+    public static float arrivalIntensityAt(float age) {
+        if (age < 3.8F || age >= ARRIVAL_END_TICK) {
+            return 0.0F;
+        }
+        if (age < 4.5F) {
+            return (age - 3.8F) / 0.7F;
+        }
+        return Mth.clamp(1.0F - (age - 4.5F) / (ARRIVAL_END_TICK - 4.5F), 0.0F, 1.0F);
     }
 
     public static double fovBoostAt(float age, int duration) {
@@ -195,7 +220,7 @@ public final class ShunpoVisuals {
 
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || VIEWS.isEmpty()) {
+        if (VIEWS.isEmpty() || event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -205,34 +230,40 @@ public final class ShunpoVisuals {
         float partial = event.getPartialTick();
         Vec3 camPos = event.getCamera().getPosition();
         PoseStack poseStack = event.getPoseStack();
-        var buffers = mc.renderBuffers().bufferSource();
-        VertexConsumer consumer = buffers.getBuffer(RenderType.entityTranslucentEmissive(WHITE));
+        VertexConsumer consumer = null;
+        net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers = null;
 
-        for (View view : VIEWS.values()) {
+        Iterator<Map.Entry<Integer, View>> it = VIEWS.entrySet().iterator();
+        while (it.hasNext()) {
+            View view = it.next().getValue();
             float a = age(view, partial);
             if (a < 0.0F || a >= view.duration()) {
+                it.remove();
                 continue;
             }
-            // Departure warp streaks: snap in as body vanishes (0.5 .. 4.5 ticks)
-            if (a >= 0.5F && a < 4.5F) {
-                float alpha = a < 1.5F ? (a - 0.5F) : 1.0F - (a - 1.5F) / 3.0F;
-                renderWarpStreaks(poseStack, consumer, camPos, view.start(), Mth.clamp(alpha, 0.0F, 1.0F), a);
+            float depAlpha = departureIntensityAt(a);
+            float arrAlpha = arrivalIntensityAt(a);
+            if (depAlpha <= 0.02F && arrAlpha <= 0.02F) {
+                continue;
             }
-            // Arrival warp streaks: snap in as body rematerializes (3.8 .. 7.5 ticks)
-            if (a >= 3.8F && a < 7.5F) {
-                float alpha = a < 4.6F ? (a - 3.8F) / 0.8F : 1.0F - (a - 4.6F) / 2.9F;
-                renderWarpStreaks(poseStack, consumer, camPos, view.end(), Mth.clamp(alpha, 0.0F, 1.0F), a + 1.7F);
+            if (consumer == null) {
+                buffers = mc.renderBuffers().bufferSource();
+                consumer = buffers.getBuffer(RenderType.entityTranslucentEmissive(WHITE));
+            }
+            if (depAlpha > 0.02F) {
+                renderWarpStreaks(poseStack, consumer, camPos, view.start(), depAlpha, a);
+            }
+            if (arrAlpha > 0.02F) {
+                renderWarpStreaks(poseStack, consumer, camPos, view.end(), arrAlpha, a + 1.7F);
             }
         }
-        buffers.endBatch(RenderType.entityTranslucentEmissive(WHITE));
+        if (buffers != null) {
+            buffers.endBatch(RenderType.entityTranslucentEmissive(WHITE));
+        }
     }
 
     private static void renderWarpStreaks(PoseStack poseStack, VertexConsumer consumer, Vec3 camPos,
                                           Vec3 center, float intensity, float animTick) {
-        if (intensity <= 0.02F) {
-            return;
-        }
-        // Horizontal billboard right vector facing camera so thin vertical slices read cleanly from all angles
         double dx = camPos.x - center.x;
         double dz = camPos.z - center.z;
         double len = Math.sqrt(dx * dx + dz * dz);
@@ -245,7 +276,6 @@ public final class ShunpoVisuals {
 
         for (int i = 0; i < STREAKS.length; i++) {
             float[] s = STREAKS[i];
-            // Subtle vertical jitter ("glitch" break) per tick
             float jitter = ((int) (animTick * 2.0F + i * 3) % 3 - 1) * 0.07F;
             float y0 = Math.max(0.0F, s[2] + jitter);
             float y1 = Math.min(2.05F, s[3] + jitter);
@@ -253,15 +283,15 @@ public final class ShunpoVisuals {
             float cx = s[0];
             float cz = s[1];
 
-            int r, g, b, a;
+            int rgb, a;
             if (s[5] > 0.5F) {
-                // Dark residual silhouette slices (DBZ black speed lines)
-                r = 18; g = 22; b = 34;
-                a = (int) (215 * intensity);
+                // Pure black/charcoal residual slices
+                rgb = 16;
+                a = (int) (220 * intensity);
             } else {
-                // Bright cyan-white flash slices
-                r = 145; g = 225; b = 255;
-                a = (int) (230 * intensity);
+                // Crisp pure white flash slices (no blue tint)
+                rgb = 248;
+                a = (int) (235 * intensity);
             }
 
             float x0 = (float) (cx - rx * halfW);
@@ -269,16 +299,11 @@ public final class ShunpoVisuals {
             float x1 = (float) (cx + rx * halfW);
             float z1 = (float) (cz + rz * halfW);
 
-            // Front & back quad vertices
-            consumer.vertex(mat, x0, y0, z0).color(r, g, b, a).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-            consumer.vertex(mat, x1, y0, z1).color(r, g, b, a).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-            consumer.vertex(mat, x1, y1, z1).color(r, g, b, a).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-            consumer.vertex(mat, x0, y1, z0).color(r, g, b, a).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-
-            consumer.vertex(mat, x1, y0, z1).color(r, g, b, a).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-            consumer.vertex(mat, x0, y0, z0).color(r, g, b, a).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-            consumer.vertex(mat, x0, y1, z0).color(r, g, b, a).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
-            consumer.vertex(mat, x1, y1, z1).color(r, g, b, a).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+            // Single camera-facing quad (4 vertices per streak -> 40 vertices total per point)
+            consumer.vertex(mat, x0, y0, z0).color(rgb, rgb, rgb, a).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+            consumer.vertex(mat, x1, y0, z1).color(rgb, rgb, rgb, a).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+            consumer.vertex(mat, x1, y1, z1).color(rgb, rgb, rgb, a).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+            consumer.vertex(mat, x0, y1, z0).color(rgb, rgb, rgb, a).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
         }
         poseStack.popPose();
     }
@@ -318,7 +343,6 @@ public final class ShunpoVisuals {
             float leanSign = view.forward() < 0 ? -1.0F : 1.0F;
             float sideLean = view.left() * 0.22F;
 
-            // Phase 1 (0..1.5t): Quick launch crouch
             if (a < VANISH_START_TICK) {
                 float w = Mth.clamp(a / VANISH_START_TICK, 0.0F, 1.0F);
                 if (type == TransformType.POSITION && part.equals("body")) {
@@ -339,7 +363,6 @@ public final class ShunpoVisuals {
                 return value;
             }
 
-            // Phase 3 (4.5..8t): Snappy landing brace -> settle to idle
             float settleT = Mth.clamp((a - VANISH_END_TICK) / Math.max(1.0F, dur - VANISH_END_TICK), 0.0F, 1.0F);
             float w = 1.0F - settleT * settleT;
             if (type == TransformType.POSITION && part.equals("body")) {

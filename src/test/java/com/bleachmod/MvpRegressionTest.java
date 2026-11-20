@@ -2638,6 +2638,14 @@ public final class MvpRegressionTest {
 
             yes(com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(3.0F, 8) > 8.0D);
             eq(0.0D, com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(8.0F, 8));
+
+            // Efficiency & residue invariants: lean B&W streak budget (<= 10 quads / 40 vertices per anchor)
+            yes(com.bleachmod.client.model.ShunpoVisuals.STREAKS.length <= 10);
+            yes(com.bleachmod.client.model.ShunpoVisuals.departureIntensityAt(1.5F) > 0.9F);
+            yes(com.bleachmod.client.model.ShunpoVisuals.departureIntensityAt(4.8F) > 0.0F);
+            eq(0.0F, com.bleachmod.client.model.ShunpoVisuals.departureIntensityAt(5.6F));
+            yes(com.bleachmod.client.model.ShunpoVisuals.arrivalIntensityAt(4.5F) > 0.9F);
+            eq(0.0F, com.bleachmod.client.model.ShunpoVisuals.arrivalIntensityAt(7.0F));
         });
         System.out.println("PASS: "+count+" regression scenarios");
     }
