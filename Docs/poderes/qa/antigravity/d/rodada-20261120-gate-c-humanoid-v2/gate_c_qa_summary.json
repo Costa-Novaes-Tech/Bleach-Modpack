@@ -1,0 +1,198 @@
+{
+  "assets_build": {
+    "geo_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_c_humanoid_v2\\ag_d_gate_c_humanoid_v2.geo.json",
+    "bbmodel_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_c_humanoid_v2\\ag_d_gate_c_humanoid_v2.bbmodel",
+    "anim_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_c_humanoid_v2\\ag_d_gate_c_humanoid_v2.animation.json",
+    "texture_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_c_humanoid_v2\\ag_d_gate_c_humanoid_v2.png",
+    "bones": 20,
+    "cubes": 23,
+    "uv_audit": {
+      "uv_oob": 0,
+      "uv_zone_overlaps": 0,
+      "occupied_texels": 2142
+    },
+    "recommended_stride_blocks_per_tick": {
+      "walk_loop": 0.0744,
+      "run_loop": 0.1559
+    },
+    "clips": {
+      "calib_neutral": {
+        "length_s": 1.0,
+        "loop": true,
+        "animated_bones": 0,
+        "keyframes": 0
+      },
+      "humanoid_idle": {
+        "length_s": 2.4,
+        "loop": true,
+        "animated_bones": 17,
+        "keyframes": 882
+      },
+      "humanoid_walk_loop": {
+        "length_s": 0.9,
+        "loop": true,
+        "animated_bones": 17,
+        "keyframes": 342
+      },
+      "humanoid_run_start": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 17,
+        "keyframes": 144
+      },
+      "humanoid_run_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "animated_bones": 17,
+        "keyframes": 234
+      },
+      "humanoid_run_stop": {
+        "length_s": 0.4,
+        "loop": false,
+        "animated_bones": 17,
+        "keyframes": 162
+      },
+      "humanoid_jump_start": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 15,
+        "keyframes": 128
+      },
+      "humanoid_fall_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "animated_bones": 15,
+        "keyframes": 208
+      },
+      "humanoid_land": {
+        "length_s": 0.4,
+        "loop": false,
+        "animated_bones": 17,
+        "keyframes": 156
+      },
+      "humanoid_water_tread": {
+        "length_s": 1.2,
+        "loop": true,
+        "animated_bones": 15,
+        "keyframes": 400
+      },
+      "humanoid_swim_loop": {
+        "length_s": 0.8,
+        "loop": true,
+        "animated_bones": 15,
+        "keyframes": 272
+      },
+      "humanoid_wall_push": {
+        "length_s": 0.8,
+        "loop": true,
+        "animated_bones": 17,
+        "keyframes": 306
+      }
+    },
+    "anatomical_assertions": "PASS (0 reversed knees, 0 backward elbows, 0 backward fall/run lean)"
+  },
+  "synced": {
+    "ag_d_gate_c_humanoid_v2.geo.json": {
+      "bytes": 45079,
+      "sha256": "bffc95272e95be45e95427aff4ca029d828042cfd9570e0e5364a568803402fb"
+    },
+    "ag_d_gate_c_humanoid_v2.animation.json": {
+      "bytes": 339732,
+      "sha256": "33d910ddbf78961a6d532dd87aa5db89554caa9e3d250a01aed59aa30363aa5a"
+    },
+    "ag_d_gate_c_humanoid_v2.png": {
+      "bytes": 837,
+      "sha256": "cd310453281ec675f93d24258d1dbb640564124fa89be2955c21fefe95f95f6b"
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 479882,
+    "jar_sha256": "7ab9e9a4a4abdfce501c2208b4ed3288f468d847da92a0894d22cba0dfce03de",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "HumanoidDummyEntity.java",
+      "HumanoidDummyRenderer.java",
+      "HumanoidGateBQaHarness.java",
+      "HumanoidGateCQaHarness.java",
+      "LabDSpearQaMod.java",
+      "PerfBenchHarness.java",
+      "SlowVideoQaHarness.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 111.2
+  },
+  "package": {
+    "master_slow_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c-humanoid-v2\\gate_c_humanoid_v2_in_game_slow_025x.mp4",
+      "bytes": 13518844,
+      "sha256": "b9ed6c49224a6b61e1815c696b5c9fa05aeda65b4c92fe07e53b7c5ce864977f",
+      "frames": 1220,
+      "fps": 20,
+      "duration_s": 61.0
+    },
+    "master_realtime_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c-humanoid-v2\\gate_c_humanoid_v2_in_game_realtime_1x.mp4",
+      "bytes": 5481756,
+      "sha256": "af4d45637c11857f62b7f7550ab007fc7482319d475ad8fec1c74a118daeb5e5",
+      "frames": 289,
+      "fps": 20,
+      "duration_s": 14.45
+    },
+    "sheet_jump_polishes": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c-humanoid-v2\\prancha_01_polimentos_e_salto_pouso.png",
+    "sheet_water_wall": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c-humanoid-v2\\prancha_02_agua_e_colisao_parede.png",
+    "chapters": [
+      {
+        "chapter_id": "01_polimentos_v2",
+        "title": "01a. Polimento Gola Traseira (Costas)",
+        "frames": 284,
+        "master_start_s": 0.0,
+        "master_end_s": 15.0,
+        "master_ts": "00:00",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c-humanoid-v2\\clipes_individuais\\01_polimentos_v2_025x.mp4",
+        "clip_bytes": 3635861
+      },
+      {
+        "chapter_id": "02_salto_queda_pouso",
+        "title": "02. Salto: Impulso (jump_start)",
+        "frames": 224,
+        "master_start_s": 15.0,
+        "master_end_s": 27.0,
+        "master_ts": "00:15",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c-humanoid-v2\\clipes_individuais\\02_salto_queda_pouso_025x.mp4",
+        "clip_bytes": 2703769
+      },
+      {
+        "chapter_id": "03_agua_nado",
+        "title": "03a. Agua: Flutuacao (water_tread)",
+        "frames": 384,
+        "master_start_s": 27.0,
+        "master_end_s": 47.0,
+        "master_ts": "00:27",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c-humanoid-v2\\clipes_individuais\\03_agua_nado_025x.mp4",
+        "clip_bytes": 6270001
+      },
+      {
+        "chapter_id": "04_colisao_parede",
+        "title": "04a. Parede: Aproximacao Walk -> Contato",
+        "frames": 264,
+        "master_start_s": 47.0,
+        "master_end_s": 61.0,
+        "master_ts": "00:47",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c-humanoid-v2\\clipes_individuais\\04_colisao_parede_025x.mp4",
+        "clip_bytes": 853734
+      }
+    ],
+    "telemetry_checks": {
+      "water_chapter_in_water_pct": 100.0,
+      "wall_chapter_min_z": -10.7
+    },
+    "unexpected_log_errors": []
+  }
+}

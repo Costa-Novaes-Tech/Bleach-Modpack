@@ -8,9 +8,10 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class HumanoidDummyRenderer extends GeoEntityRenderer<HumanoidDummyEntity> {
     public HumanoidDummyRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new GeoModel<>() {
-            private final ResourceLocation model = new ResourceLocation(LabDSpearQaMod.MOD_ID, "geo/ag_d_gate_b_humanoid_v1.geo.json");
-            private final ResourceLocation tex = new ResourceLocation(LabDSpearQaMod.MOD_ID, "textures/entity/ag_d_gate_b_humanoid_v1.png");
-            private final ResourceLocation anim = new ResourceLocation(LabDSpearQaMod.MOD_ID, "animations/ag_d_gate_b_humanoid_v1.animation.json");
+            private final String modelVer = System.getProperty("labd.humanoidQa.version", "gate_b_humanoid_v1");
+            private final ResourceLocation model = new ResourceLocation(LabDSpearQaMod.MOD_ID, "geo/ag_d_" + modelVer + ".geo.json");
+            private final ResourceLocation tex = new ResourceLocation(LabDSpearQaMod.MOD_ID, "textures/entity/ag_d_" + modelVer + ".png");
+            private final ResourceLocation anim = new ResourceLocation(LabDSpearQaMod.MOD_ID, "animations/ag_d_" + modelVer + ".animation.json");
 
             @Override
             public ResourceLocation getModelResource(HumanoidDummyEntity animatable) {

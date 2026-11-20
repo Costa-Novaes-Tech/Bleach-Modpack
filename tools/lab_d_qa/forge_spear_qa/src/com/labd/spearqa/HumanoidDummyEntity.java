@@ -34,6 +34,12 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation ANIM_RUN_START = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_run_start");
     private static final RawAnimation ANIM_RUN_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_run_loop");
     private static final RawAnimation ANIM_RUN_STOP = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_run_stop");
+    private static final RawAnimation ANIM_JUMP_START = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_jump_start");
+    private static final RawAnimation ANIM_FALL_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_fall_loop");
+    private static final RawAnimation ANIM_LAND = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_land");
+    private static final RawAnimation ANIM_WATER_TREAD = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_water_tread");
+    private static final RawAnimation ANIM_SWIM_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_swim_loop");
+    private static final RawAnimation ANIM_WALL_PUSH = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_wall_push");
 
     public HumanoidDummyEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -86,6 +92,12 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
                 case "run_start" -> ANIM_RUN_START;
                 case "run_loop" -> ANIM_RUN_LOOP;
                 case "run_stop" -> ANIM_RUN_STOP;
+                case "jump_start" -> ANIM_JUMP_START;
+                case "fall_loop" -> ANIM_FALL_LOOP;
+                case "land" -> ANIM_LAND;
+                case "water_tread" -> ANIM_WATER_TREAD;
+                case "swim_loop" -> ANIM_SWIM_LOOP;
+                case "wall_push" -> ANIM_WALL_PUSH;
                 default -> ANIM_CALIB_NEUTRAL;
             };
             return state.setAndContinue(target);
