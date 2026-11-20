@@ -148,18 +148,8 @@ public final class ShunpoService {
         player.resetFallDistance();
         player.hurtMarked = true;
 
-        // Visual & audio effects: sharp wind-step trail and 3-phase client animation/vanish broadcast
+        // Audio & 3-phase warp-streak S2C broadcast (no lingering smoke trail)
         double dist = current.distanceTo(start);
-        int particleCount = Math.max(4, (int) (dist * 3));
-        for (int p = 0; p <= particleCount; p++) {
-            double frac = (double) p / particleCount;
-            Vec3 pPos = start.lerp(current, frac);
-            level.sendParticles(ParticleTypes.CLOUD, pPos.x, pPos.y + 0.1, pPos.z, 1, 0.04, 0.04, 0.04, 0.01);
-            if (p % 2 == 0) {
-                level.sendParticles(ParticleTypes.END_ROD, pPos.x, pPos.y + 0.9, pPos.z, 1, 0.02, 0.04, 0.02, 0.005);
-            }
-        }
-
         level.playSound(null, start.x, start.y, start.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.55F, 1.9F);
         level.playSound(null, current.x, current.y, current.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.45F, 1.65F);
 
@@ -172,7 +162,7 @@ public final class ShunpoService {
         shunpoTag.putDouble("ez", current.z);
         shunpoTag.putInt("forward", f);
         shunpoTag.putInt("left", l);
-        shunpoTag.putInt("duration", 10);
+        shunpoTag.putInt("duration", 8);
         var syncTag = new net.minecraft.nbt.CompoundTag();
         syncTag.put("shunpoView", shunpoTag);
         com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(

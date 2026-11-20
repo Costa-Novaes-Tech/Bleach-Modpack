@@ -2628,16 +2628,16 @@ public final class MvpRegressionTest {
             } catch (java.io.IOException failure) {
                 throw new AssertionError(failure);
             }
-            // Preparation (0..2t): visible; Execution (2..5t): vanished; Reappearance (5..10t): visible
-            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(0.0F, 10));
-            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(1.5F, 10));
-            yes(com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(2.0F, 10));
-            yes(com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(3.5F, 10));
-            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(5.0F, 10));
-            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(9.5F, 10));
+            // Preparation (0..1.5t): visible; Execution (1.5..4.5t): vanished; Reappearance (4.5..8t): visible
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(0.0F, 8));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(1.0F, 8));
+            yes(com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(1.5F, 8));
+            yes(com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(3.0F, 8));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(4.5F, 8));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(7.5F, 8));
 
-            yes(com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(3.5F, 10) > 8.0D);
-            eq(0.0D, com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(10.0F, 10));
+            yes(com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(3.0F, 8) > 8.0D);
+            eq(0.0D, com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(8.0F, 8));
         });
         System.out.println("PASS: "+count+" regression scenarios");
     }
