@@ -1,0 +1,124 @@
+{
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 404763,
+    "jar_sha256": "1153e754c9b4ef1d393b8fd4f43e4d0db308ecb45b809263217b00f9ec641045",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "LabDSpearQaMod.java",
+      "PerfBenchHarness.java",
+      "SlowVideoQaHarness.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 143.1
+  },
+  "video_package": {
+    "master_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\v11_in_game_slow_025x_completo.mp4",
+      "bytes": 19122656,
+      "sha256": "5d23692b9b21a543463d9b9a77d52872455deb94524b78f8a09875811f00bc0f",
+      "frames": 2176,
+      "fps": 20,
+      "duration_s": 108.8
+    },
+    "index_sheet": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\indice_visual_captura_lenta.png",
+    "chapters": [
+      {
+        "chapter_id": "01_guard_idle",
+        "title": "01. Guarda / Idle (spear_guard_idle)",
+        "frames": 180,
+        "master_start_s": 0.0,
+        "master_end_s": 9.8,
+        "master_ts": "00:00",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\01_guard_idle_025x.mp4",
+        "clip_bytes": 660846
+      },
+      {
+        "chapter_id": "02_combo_1",
+        "title": "02. Combo 1: Estocada (combo_1_thrust)",
+        "frames": 144,
+        "master_start_s": 9.8,
+        "master_end_s": 17.8,
+        "master_ts": "00:09",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\02_combo_1_025x.mp4",
+        "clip_bytes": 942848
+      },
+      {
+        "chapter_id": "03_combo_2",
+        "title": "03. Combo 2: Giro Descendente (combo_2_spin_downcut)",
+        "frames": 208,
+        "master_start_s": 17.8,
+        "master_end_s": 29.0,
+        "master_ts": "00:17",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\03_combo_2_025x.mp4",
+        "clip_bytes": 1083785
+      },
+      {
+        "chapter_id": "04_combo_3",
+        "title": "04. Combo 3: Corte Ascendente (combo_3_rising_cut)",
+        "frames": 160,
+        "master_start_s": 29.0,
+        "master_end_s": 37.8,
+        "master_ts": "00:29",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\04_combo_3_025x.mp4",
+        "clip_bytes": 849828
+      },
+      {
+        "chapter_id": "05_combo_4",
+        "title": "05. Combo 4: Tornado / Varredura (combo_4_tornado)",
+        "frames": 176,
+        "master_start_s": 37.8,
+        "master_end_s": 47.4,
+        "master_ts": "00:37",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\05_combo_4_025x.mp4",
+        "clip_bytes": 1201141
+      },
+      {
+        "chapter_id": "06_combo_5",
+        "title": "06. Combo 5: Golpe Vertical (combo_5_overhead_slam)",
+        "frames": 240,
+        "master_start_s": 47.4,
+        "master_end_s": 60.2,
+        "master_ts": "00:47",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\06_combo_5_025x.mp4",
+        "clip_bytes": 1258684
+      },
+      {
+        "chapter_id": "07_combo_chain",
+        "title": "07. Sequencia Continua Combo 1 -> 5",
+        "frames": 436,
+        "master_start_s": 60.2,
+        "master_end_s": 82.8,
+        "master_ts": "01:00",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\07_combo_chain_025x.mp4",
+        "clip_bytes": 2168532
+      },
+      {
+        "chapter_id": "08_corrida",
+        "title": "08. Corrida: Inicio (run_start)",
+        "frames": 304,
+        "master_start_s": 82.8,
+        "master_end_s": 98.8,
+        "master_ts": "01:22",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\08_corrida_025x.mp4",
+        "clip_bytes": 7441348
+      },
+      {
+        "chapter_id": "09_salto_pouso",
+        "title": "09. Salto (jump_start)",
+        "frames": 184,
+        "master_start_s": 98.8,
+        "master_end_s": 108.8,
+        "master_ts": "01:38",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-spear-v11-slow-video\\clipes_individuais\\09_salto_pouso_025x.mp4",
+        "clip_bytes": 3124730
+      }
+    ]
+  }
+}

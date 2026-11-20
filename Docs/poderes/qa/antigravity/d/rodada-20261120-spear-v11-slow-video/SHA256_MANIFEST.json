@@ -1,0 +1,58 @@
+{
+  "clipes_individuais/01_guard_idle_025x.mp4": {
+    "bytes": 660846,
+    "sha256": "17ac07432490b66c88d20e5fd109a7c90d66b462d00c8b2ec2a5638a2df05b7f"
+  },
+  "clipes_individuais/02_combo_1_025x.mp4": {
+    "bytes": 942848,
+    "sha256": "09e6547e943124a091f9d28653f6b5baafd919584b400e8aa799633b03d555ba"
+  },
+  "clipes_individuais/03_combo_2_025x.mp4": {
+    "bytes": 1083785,
+    "sha256": "b83288e1a420172d6e58d23bae38279852a19d2a2571ddfa4eb8d8665389e976"
+  },
+  "clipes_individuais/04_combo_3_025x.mp4": {
+    "bytes": 849828,
+    "sha256": "5797cfa276fa04237e588c3cbee44577e4a9fc87338ec8cf8a5de9345cbbf4b2"
+  },
+  "clipes_individuais/05_combo_4_025x.mp4": {
+    "bytes": 1201141,
+    "sha256": "56587c6eda8033774c5e12b6f889ba9cdaea128a8119d8dab8791c685ad49684"
+  },
+  "clipes_individuais/06_combo_5_025x.mp4": {
+    "bytes": 1258684,
+    "sha256": "3bbe74b9d11a6f1eb2f7301ed78d894d161b421423afbc00e7dfad0142442f6c"
+  },
+  "clipes_individuais/07_combo_chain_025x.mp4": {
+    "bytes": 2168532,
+    "sha256": "6f50668ac314aa4b70b9800d28ba4df1cbb48df376add6d7ae8b97211cc397ee"
+  },
+  "clipes_individuais/08_corrida_025x.mp4": {
+    "bytes": 7441348,
+    "sha256": "b77976bacaee63392211d68ecaecdf8d9f59366f8501dea20adc40ac952bfc2a"
+  },
+  "clipes_individuais/09_salto_pouso_025x.mp4": {
+    "bytes": 3124730,
+    "sha256": "7262c94c5e8b8804cc291245dbe3e44766edf15a6cd94f67d16f09600fdec486"
+  },
+  "forge_latest.log": {
+    "bytes": 19256,
+    "sha256": "14ab53b86e831a71a58dc1d06cf8c260e25ea155d861f8ba828ad4dbcde7e6c5"
+  },
+  "indice_visual_captura_lenta.png": {
+    "bytes": 787938,
+    "sha256": "7459bcd74db1b763b1ee5f617ebb6bd85a7bfa597ece2dae94684b1923c99493"
+  },
+  "slow_capture_summary.json": {
+    "bytes": 5017,
+    "sha256": "79077415aea87858b2ab43a23777c5334fb489b07e6145b10eff6880894d5c48"
+  },
+  "telemetria_captura_lenta.jsonl": {
+    "bytes": 764441,
+    "sha256": "a5763e5d3ddee40fb5eb5c674d906b2492c1ad8d2d024566eaf78b5687f75fdf"
+  },
+  "v11_in_game_slow_025x_completo.mp4": {
+    "bytes": 19122656,
+    "sha256": "5d23692b9b21a543463d9b9a77d52872455deb94524b78f8a09875811f00bc0f"
+  }
+}

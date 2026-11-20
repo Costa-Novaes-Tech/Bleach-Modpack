@@ -72,6 +72,7 @@ public class SpearDummyEntity extends PathfinderMob implements GeoEntity {
         return this.entityData.get(CLIP_KEY);
     }
 
+    private static final double QA_ANIM_SPEED = Double.parseDouble(System.getProperty("labd.spearQa.animSpeed", "1.0"));
     private String lastHandledClip = "guard_idle";
 
     @Override
@@ -99,7 +100,7 @@ public class SpearDummyEntity extends PathfinderMob implements GeoEntity {
                 default -> ANIM_GUARD_IDLE;
             };
             return state.setAndContinue(target);
-        }));
+        }).setAnimationSpeed(QA_ANIM_SPEED));
     }
 
     @Override
