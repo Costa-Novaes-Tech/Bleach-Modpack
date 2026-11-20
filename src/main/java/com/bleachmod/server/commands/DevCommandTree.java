@@ -41,6 +41,12 @@ public final class DevCommandTree {
                     if(!com.bleachmod.common.quincy.QuincyTechniqueService.isQuincy(d))throw new IllegalArgumentException("Selecione kit Quincy primeiro.");
                     d.getQuincy().grantVollstandig();
                 }))
+                .then(targets(literal("shunpo"),(ctx,p,d)->{
+                    if(!"shinigami".equals(d.getCharacter().getRace()))throw new IllegalArgumentException("Shunpo exige kit Shinigami.");
+                    d.getSkills().registerOrUpdate("shunpo",1);
+                    d.getSkills().get("shunpo").setLevel(1);
+                    if(d.getCharacter().getMastery("hoho","shunpo")<=0.0D) d.getCharacter().setMastery("hoho","shunpo",0.0D);
+                }))
                 .then(targets(literal("max"), (ctx, p, d) -> DevKitService.maximize(d)))
                 .then(literal("points").then(targets(argument("amount", IntegerArgumentType.integer(1, 1_000_000)),
                     (ctx, p, d) -> d.getResources().addTrainingPoints(IntegerArgumentType.getInteger(ctx, "amount")))))

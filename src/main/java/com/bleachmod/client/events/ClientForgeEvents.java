@@ -4,7 +4,6 @@ import com.bleachmod.Reference;
 import com.bleachmod.client.gui.ConfirmRaceScreen;
 import com.bleachmod.client.gui.JournalScreen;
 import com.bleachmod.client.input.ModKeybinds;
-import com.bleachmod.client.input.ShunpoInputTracker;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.evolution.TransformationsHelper;
 import com.bleachmod.common.network.NetworkHandler;
@@ -27,7 +26,6 @@ public class ClientForgeEvents {
     private static boolean instantHeld;
     private static boolean dodgeHeld;
     private static boolean guardHeld;
-    private static final ShunpoInputTracker SHUNPO_INPUT_TRACKER = new ShunpoInputTracker();
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -44,7 +42,7 @@ public class ClientForgeEvents {
             com.bleachmod.client.appearance.SkinCompositor.clear();
             lastCharging = false;
             instantHeld = false;
-            SHUNPO_INPUT_TRACKER.reset();
+            dodgeHeld = false;
             return;
         }
 
@@ -70,7 +68,6 @@ public class ClientForgeEvents {
                 NetworkHandler.sendToServer(new UpdateStatC2S(UpdateStatC2S.StatAction.ACTION_CHARGE, false));
                 lastCharging = false;
             }
-            SHUNPO_INPUT_TRACKER.reset();
             return;
         }
 
@@ -83,37 +80,12 @@ public class ClientForgeEvents {
             if (lastCharging) NetworkHandler.sendToServer(new UpdateStatC2S(UpdateStatC2S.StatAction.ACTION_CHARGE, false));
             lastCharging = false;
             instantHeld = false;
-            SHUNPO_INPUT_TRACKER.reset();
             return;
         }
         if (dodgePressed && mc.player.isAlive()) {
             int forward = (mc.options.keyUp.isDown() ? 1 : 0) - (mc.options.keyDown.isDown() ? 1 : 0);
             int left = (mc.options.keyLeft.isDown() ? 1 : 0) - (mc.options.keyRight.isDown() ? 1 : 0);
             NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.DodgeC2S(forward, left));
-        }
-
-        if (!mc.player.isAlive()) {
-            SHUNPO_INPUT_TRACKER.reset();
-        } else {
-            ShunpoInputTracker.InputVector shunpoVector = SHUNPO_INPUT_TRACKER.sample(
-                    mc.screen != null,
-                    mc.isWindowActive(),
-                    mc.options.keyUp.isDown(),
-                    mc.options.keyDown.isDown(),
-                    mc.options.keyLeft.isDown(),
-                    mc.options.keyRight.isDown(),
-                    System.currentTimeMillis()
-            );
-            if (shunpoVector.isTriggered()) {
-                PlayerCapability.get(mc.player).ifPresent(data -> {
-                    if ("shinigami".equals(data.getCharacter().getRace()) && data.getSkills().getLevel("shunpo") >= 1) {
-                        NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.ShunpoC2S(
-                                shunpoVector.forward(),
-                                shunpoVector.left()
-                        ));
-                    }
-                });
-            }
         }
         while (ModKeybinds.CYCLE_FORM.consumeClick()) {
             cycleForm(mc);
@@ -158,7 +130,7 @@ public class ClientForgeEvents {
     public static void logout(net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
         lastCharging = false;
         instantHeld = false;
-        SHUNPO_INPUT_TRACKER.reset();
+        dodgeHeld = false;
         com.bleachmod.client.gui.StoryToastManager.clear();
         com.bleachmod.common.quest.QuestRegistry.clearClient();
         com.bleachmod.common.evolution.FormRegistry.clearClient();

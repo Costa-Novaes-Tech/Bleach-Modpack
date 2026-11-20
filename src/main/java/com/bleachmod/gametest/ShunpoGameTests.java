@@ -658,4 +658,32 @@ public final class ShunpoGameTests {
 
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void shunpoUpgradesAltDodgeWhenLearnedAndFallsBackToDodgeWhenUnlearned(GameTestHelper h) {
+        var p = shinigamiNovice(h);
+        Vec3 start = p.position();
+        var d = data(p);
+
+        // 1. Without Shunpo learned: Alt (DodgeC2S) runs physical Dodge
+        h.assertTrue(com.bleachmod.common.network.c2s.DodgeC2S.dispatch(p, d, 1, 0), "Unlearned Alt dash must fall back to DodgeService");
+        h.assertTrue(d.getStatus().isDodging(), "Fallback must start physical dodge");
+        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 0, "Fallback must not set Shunpo cooldown");
+        h.assertTrue(d.getResources().getCurrentReiatsu() == 100.0F, "Fallback must not spend Reiatsu");
+
+        // 2. With Shunpo learned: Alt (DodgeC2S) upgrades to ShunpoService
+        var p2 = shinigamiPractitioner(h);
+        Vec3 start2 = p2.position();
+        var d2 = data(p2);
+
+        h.assertTrue(com.bleachmod.common.network.c2s.DodgeC2S.dispatch(p2, d2, 1, 0), "Learned Alt dash must upgrade to ShunpoService");
+        h.assertTrue(!d2.getStatus().isDodging(), "Upgraded Shunpo must not activate physical dodge");
+        h.assertTrue(d2.getStatus().getShunpoCooldownTicks() == ShunpoService.COOLDOWN_TICKS, "Shunpo cooldown must be active");
+        h.assertTrue(Math.abs(p2.position().distanceTo(start2) - 6.0D) < 0.05D, "Upgraded Alt dash must teleport 6 blocks");
+        h.assertTrue(Math.abs(d2.getResources().getCurrentReiatsu() - 92.0F) < 0.01F, "Shunpo must spend 8 PE");
+        h.assertTrue(Math.abs(d2.getResources().getStamina() - 90.0F) < 0.01F, "Shunpo must spend 10 Stamina");
+        h.assertTrue(d2.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Shunpo must award +0.5% Hoho mastery");
+
+        h.succeed();
+    }
 }
