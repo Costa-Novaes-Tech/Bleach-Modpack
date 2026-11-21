@@ -60,7 +60,7 @@ public final class ShunpoVisuals {
             { 0.37F,  0.08F, 0.52F, 1.88F, 0.034F, 0.0F}
     };
 
-    public record View(Vec3 start, Vec3 end, int forward, int left, int duration, long startTick) { }
+    public record View(Vec3 start, Vec3 end, int forward, int left, int duration, long startTick, boolean utsusemi) { }
 
     private static final Map<Integer, View> VIEWS = new LinkedHashMap<>();
     private static ClientLevel world;
@@ -99,13 +99,14 @@ public final class ShunpoVisuals {
         int duration = Mth.clamp(tag.getInt("duration"), 6, 20);
         int forward = Integer.compare(tag.getInt("forward"), 0);
         int left = Integer.compare(tag.getInt("left"), 0);
+        boolean utsusemi = tag.getBoolean("utsusemi");
         if (!Double.isFinite(start.lengthSqr()) || !Double.isFinite(end.lengthSqr())) {
             return;
         }
         if (VIEWS.size() >= 24 && !VIEWS.containsKey(ownerId)) {
             VIEWS.remove(VIEWS.keySet().iterator().next());
         }
-        VIEWS.put(ownerId, new View(start, end, forward, left, duration, level.getGameTime()));
+        VIEWS.put(ownerId, new View(start, end, forward, left, duration, level.getGameTime(), utsusemi));
     }
 
     static float age(View view, float partial) {
@@ -252,6 +253,9 @@ public final class ShunpoVisuals {
             }
             if (depAlpha > 0.02F) {
                 renderWarpStreaks(poseStack, consumer, camPos, view.start(), depAlpha, a);
+                if (view.utsusemi() && a >= VANISH_START_TICK) {
+                    renderUtsusemiSilhouette(poseStack, consumer, camPos, view.start(), depAlpha);
+                }
             }
             if (arrAlpha > 0.02F) {
                 renderWarpStreaks(poseStack, consumer, camPos, view.end(), arrAlpha, a + 1.7F);
@@ -304,6 +308,45 @@ public final class ShunpoVisuals {
             consumer.vertex(mat, x1, y0, z1).color(rgb, rgb, rgb, a).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
             consumer.vertex(mat, x1, y1, z1).color(rgb, rgb, rgb, a).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
             consumer.vertex(mat, x0, y1, z0).color(rgb, rgb, rgb, a).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+        }
+        poseStack.popPose();
+    }
+
+    /** Utsusemi (Hoho >= 75%): ultra-lightweight translucent silhouette shell left at origin. */
+    private static void renderUtsusemiSilhouette(PoseStack poseStack, VertexConsumer consumer, Vec3 camPos,
+                                                 Vec3 center, float intensity) {
+        double dx = camPos.x - center.x;
+        double dz = camPos.z - center.z;
+        double len = Math.sqrt(dx * dx + dz * dz);
+        double rx = len > 1.0E-4D ? -dz / len : 1.0D;
+        double rz = len > 1.0E-4D ? dx / len : 0.0D;
+
+        int alpha = (int) (115 * intensity);
+        if (alpha <= 4) {
+            return;
+        }
+        poseStack.pushPose();
+        poseStack.translate(center.x - camPos.x, center.y - camPos.y, center.z - camPos.z);
+        Matrix4f mat = poseStack.last().pose();
+
+        // Torso + Head + Legs stylized ghostly silhouette (3 lean camera-facing quads)
+        float[][] parts = {
+                {0.24F, 0.00F, 0.75F}, // legs
+                {0.34F, 0.75F, 1.48F}, // torso + shoulders
+                {0.22F, 1.48F, 1.90F}  // head
+        };
+        for (float[] part : parts) {
+            float hw = part[0];
+            float y0 = part[1];
+            float y1 = part[2];
+            float x0 = (float) (-rx * hw);
+            float z0 = (float) (-rz * hw);
+            float x1 = (float) (rx * hw);
+            float z1 = (float) (rz * hw);
+            consumer.vertex(mat, x0, y0, z0).color(220, 225, 235, alpha).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+            consumer.vertex(mat, x1, y0, z1).color(220, 225, 235, alpha).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+            consumer.vertex(mat, x1, y1, z1).color(220, 225, 235, alpha).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
+            consumer.vertex(mat, x0, y1, z0).color(220, 225, 235, alpha).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0).endVertex();
         }
         poseStack.popPose();
     }

@@ -2647,6 +2647,52 @@ public final class MvpRegressionTest {
             yes(com.bleachmod.client.model.ShunpoVisuals.arrivalIntensityAt(4.5F) > 0.9F);
             eq(0.0F, com.bleachmod.client.model.ShunpoVisuals.arrivalIntensityAt(7.0F));
         });
+        test("shunpo 2-charge recharge and hoho mastery distance/recharge scaling behave deterministically", () -> {
+            eq(6.0D, ShunpoService.effectiveDistance(0.0D));
+            eq(7.0D, ShunpoService.effectiveDistance(50.0D));
+            eq(8.0D, ShunpoService.effectiveDistance(100.0D));
+            eq(80, ShunpoService.effectiveRechargeTicks(0.0D));
+            eq(60, ShunpoService.effectiveRechargeTicks(50.0D));
+            eq(40, ShunpoService.effectiveRechargeTicks(100.0D));
+
+            StatusData status = new StatusData();
+            eq(2, status.getShunpoCharges());
+            yes(status.canUseShunpo());
+            status.consumeShunpoCharge(40);
+            eq(1, status.getShunpoCharges());
+            yes(status.canUseShunpo());
+            status.consumeShunpoCharge(40);
+            eq(0, status.getShunpoCharges());
+            yes(!status.canUseShunpo());
+
+            status.clearTransformationState(); // Preserves Shunpo charges across form drops
+            eq(0, status.getShunpoCharges());
+            yes(!status.canUseShunpo());
+
+            for (int i = 0; i < 40; i++) {
+                status.tickTransientState();
+            }
+            eq(1, status.getShunpoCharges());
+            yes(status.canUseShunpo());
+            for (int i = 0; i < 40; i++) {
+                status.tickTransientState();
+            }
+            eq(2, status.getShunpoCharges());
+        });
+        test("dodge practice counter caps at 3 and persists across save/load", () -> {
+            StatusData status = new StatusData();
+            eq(0, status.getDodgePracticeCount());
+            yes(status.recordValidDodge());
+            yes(status.recordValidDodge());
+            yes(status.recordValidDodge());
+            yes(!status.recordValidDodge());
+            eq(StatusData.SHUNPO_REQUIRED_DODGES, status.getDodgePracticeCount());
+
+            CompoundTag saved = status.save();
+            StatusData reloaded = new StatusData();
+            reloaded.load(saved);
+            eq(StatusData.SHUNPO_REQUIRED_DODGES, reloaded.getDodgePracticeCount());
+        });
         System.out.println("PASS: "+count+" regression scenarios");
     }
     private static Map<String,com.bleachmod.server.world.HistoryWorld.Destination> historyManifest(String json){try{var f=java.nio.file.Files.createTempFile("maps",".json");try{java.nio.file.Files.writeString(f,json);return com.bleachmod.server.world.HistoryWorld.parse(f);}finally{java.nio.file.Files.deleteIfExists(f);}}catch(java.io.IOException e){throw new IllegalArgumentException(e);}}

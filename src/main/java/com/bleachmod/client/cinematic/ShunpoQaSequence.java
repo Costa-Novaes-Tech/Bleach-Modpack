@@ -97,6 +97,7 @@ public final class ShunpoQaSequence {
                     dispatcher.execute("bleachdev cheats off", source);
                     dispatcher.execute("bleachdev progress shunpo", source);
                     var d = SyncHelper.require(p);
+                    d.getCharacter().setMastery("hoho", "shunpo", 80.0D);
                     d.getResources().fillReiatsu();
                     d.getStatus().clearCooldowns();
                     p.setYRot(0.0F);
@@ -115,7 +116,7 @@ public final class ShunpoQaSequence {
 
         if (phase == 1) {
             wait++;
-            if (!setupDone || wait < 20) return;
+            if (!setupDone || wait < 60) return;
             mc.gui.getChat().clearMessages(false);
             mc.player.setYRot(0.0F);
             mc.player.setXRot(18.0F);

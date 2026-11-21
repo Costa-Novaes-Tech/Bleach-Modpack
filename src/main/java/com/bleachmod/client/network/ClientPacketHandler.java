@@ -69,6 +69,10 @@ public final class ClientPacketHandler {
     }
 
     public static void handleOpenNpcQuestScreen(OpenNpcQuestScreenS2C msg) {
+        if ("yoruichi".equals(msg.npcId())) {
+            Minecraft.getInstance().setScreen(new com.bleachmod.client.gui.ShunpoMentorScreen(msg.npcId(), msg.entityId()));
+            return;
+        }
         Minecraft.getInstance().setScreen(new NpcQuestScreen(msg.npcId(), msg.entityId()));
     }
 

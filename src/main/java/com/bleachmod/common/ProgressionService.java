@@ -13,9 +13,19 @@ public final class ProgressionService {
     private static final UUID VITALITY_MODIFIER_ID = UUID.fromString("3a62a536-8846-4b19-b3ce-31f76d1ddd18");
     private ProgressionService() {}
     public static boolean purchaseSkill(ServerPlayer player, PlayerData data, String id, int mentorEntityId) {
+        com.bleachmod.entity.QuestNpcEntity npc = null;
         if (mentorEntityId != -1) {
             net.minecraft.world.entity.Entity entity = player.level().getEntity(mentorEntityId);
-            if (!(entity instanceof com.bleachmod.entity.QuestNpcEntity npc) || player.distanceToSqr(npc) > 36.0D) {
+            if (!(entity instanceof com.bleachmod.entity.QuestNpcEntity questNpc) || player.distanceToSqr(questNpc) > 36.0D) {
+                return false;
+            }
+            npc = questNpc;
+        }
+        if ("shunpo".equals(id)) {
+            if (npc == null || !"yoruichi".equals(npc.getNpcId())) {
+                return false;
+            }
+            if (data.getStatus().getDodgePracticeCount() < StatusData.SHUNPO_REQUIRED_DODGES) {
                 return false;
             }
         }

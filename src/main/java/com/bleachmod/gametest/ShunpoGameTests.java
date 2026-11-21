@@ -138,22 +138,35 @@ public final class ShunpoGameTests {
         boolean executed = ShunpoService.execute(p, d, 1, 0);
         h.assertTrue(executed, "Shunpo should execute successfully on flat runway");
 
-        // Post-conditions: displacement within 6.0b, charges 8 PE and 10 Stamina once
+        // Post-conditions: displacement within 6.0b, charges 8 PE and 10 Stamina once, consumes 1 of 2 charges
         double displaced = p.getZ() - startZ;
         h.assertTrue(displaced >= 2.0D && displaced <= 6.001D, "Displacement must be between 2.0b and 6.0b");
         h.assertTrue(d.getResources().getCurrentReiatsu() == 92.0F, "Consumed exactly 8 PE (100 -> 92)");
         h.assertTrue(d.getResources().getStamina() == 90.0F, "Consumed exactly 10 Stamina (100 -> 90)");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "Cooldown set to 100 ticks (5.0s)");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1, "1 of 2 charges remaining");
+        h.assertTrue(d.getStatus().getShunpoRechargeTicks() == ShunpoService.BASE_RECHARGE_TICKS, "Recharge timer started at 80t");
         h.assertTrue(d.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Mastery increased by 0.5% (0.0 -> 0.5)");
 
-        // Retry within active cooldown must be refused with zero additional delta
+        // 2nd rapid charge succeeds (2-charge system); 3rd must be refused with zero additional delta
+        for (int x = 1; x <= 4; x++) {
+            for (int z = 11; z <= 18; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                h.setBlock(new BlockPos(x, 2, z), Blocks.AIR);
+                h.setBlock(new BlockPos(x, 3, z), Blocks.AIR);
+            }
+        }
+        boolean secondExecuted = ShunpoService.execute(p, d, 1, 0);
+        h.assertTrue(secondExecuted, "Second Shunpo charge must succeed");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 0, "0 charges remaining after 2 uses");
+        h.assertTrue(d.getStatus().getShunpoCooldownTicks() > 0, "Cooldown active when 0 charges remain");
+
         Vec3 intermediatePos = p.position();
         boolean retryExecuted = ShunpoService.execute(p, d, 1, 0);
-        h.assertTrue(!retryExecuted, "Repeated Shunpo within active cooldown must be refused");
-        h.assertTrue(p.position().equals(intermediatePos), "Position must not change on refused retry");
-        h.assertTrue(d.getResources().getCurrentReiatsu() == 92.0F, "PE must not be charged again");
-        h.assertTrue(d.getResources().getStamina() == 90.0F, "Stamina must not be charged again");
-        h.assertTrue(d.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Mastery must not change on refused retry");
+        h.assertTrue(!retryExecuted, "3rd Shunpo within empty charges must be refused");
+        h.assertTrue(p.position().equals(intermediatePos), "Position must not change on refused 3rd attempt");
+        h.assertTrue(d.getResources().getCurrentReiatsu() == 84.0F, "PE must not be charged on 3rd attempt");
+        h.assertTrue(d.getResources().getStamina() == 80.0F, "Stamina must not be charged on 3rd attempt");
+        h.assertTrue(d.getCharacter().getMastery("hoho", "shunpo") == 1.0D, "Mastery must not change on refused 3rd attempt");
         h.succeed();
     }
 
@@ -322,7 +335,7 @@ public final class ShunpoGameTests {
         h.assertTrue(displaced >= 2.0D && displaced <= 3.5D, "Displacement must stop before wall: got " + displaced);
         h.assertTrue(d.getResources().getCurrentReiatsu() == 92.0F, "Charged 8 PE");
         h.assertTrue(d.getResources().getStamina() == 90.0F, "Charged 10 Stamina");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "Cooldown set to 100t");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1 && d.getStatus().getShunpoRechargeTicks() > 0, "Consumed 1 Shunpo charge and started recharge");
         h.assertTrue(d.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Mastery awarded for displacement >= 2.0b");
         h.succeed();
     }
@@ -394,7 +407,7 @@ public final class ShunpoGameTests {
         h.assertTrue(displaced >= 0.5D && displaced < 2.0D, "Displacement must be short (< 2.0b): " + displaced);
         h.assertTrue(d.getResources().getCurrentReiatsu() == 92.0F, "PE charged");
         h.assertTrue(d.getResources().getStamina() == 90.0F, "Stamina charged");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "Cooldown set to 100");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1 && d.getStatus().getShunpoRechargeTicks() > 0, "Consumed 1 Shunpo charge and started recharge");
         h.assertTrue(d.getCharacter().getMastery("hoho", "shunpo") == 0.0D, "Mastery must NOT be awarded for short displacement (< 2.0b)");
         h.succeed();
     }
@@ -404,29 +417,32 @@ public final class ShunpoGameTests {
         var p = shinigamiPractitioner(h);
         var d = data(p);
 
-        // 1. Shikai active: costs and cooldown apply normally
+        // 1. Shikai active: costs and charges apply normally
         d.getCharacter().setActiveForm(Reference.GROUP_ZANPAKUTO, Reference.FORM_SHIKAI);
         boolean executedShikai = ShunpoService.execute(p, d, 1, 0);
         h.assertTrue(executedShikai, "Shunpo should execute while Shikai is active");
         h.assertTrue(d.getResources().getCurrentReiatsu() == 92.0F, "8 PE charged under Shikai");
         h.assertTrue(d.getResources().getStamina() == 90.0F, "10 Stamina charged under Shikai");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "100t cooldown under Shikai");
-        h.assertTrue(!ShunpoService.execute(p, d, 1, 0), "Shikai does not bypass cooldown");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1 && d.getStatus().getShunpoRechargeTicks() > 0, "1 charge consumed under Shikai");
+        h.assertTrue(ShunpoService.execute(p, d, -1, 0), "Second rapid Shunpo charge executes under Shikai");
+        h.assertTrue(!ShunpoService.execute(p, d, 1, 0), "Shikai does not bypass charge exhaustion");
         d.getCharacter().setActiveForm(Reference.GROUP_ZANPAKUTO, Reference.FORM_SEALED);
 
         // Reset for Bankai test
-        d.getStatus().setShunpoCooldownTicks(0);
+        d.getStatus().clearCooldowns();
         d.getResources().setCurrentReiatsu(100.0F);
         d.getResources().fillStamina();
+        p.setPos(h.absoluteVec(new Vec3(2.5, 2.0, 2.5)));
 
-        // 2. Bankai active: costs and cooldown apply normally
+        // 2. Bankai active: costs and charges apply normally
         d.getCharacter().setActiveForm(Reference.GROUP_ZANPAKUTO, Reference.FORM_BANKAI);
         boolean executedBankai = ShunpoService.execute(p, d, 1, 0);
         h.assertTrue(executedBankai, "Shunpo should execute while Bankai is active");
         h.assertTrue(d.getResources().getCurrentReiatsu() == 92.0F, "8 PE charged under Bankai");
         h.assertTrue(d.getResources().getStamina() == 90.0F, "10 Stamina charged under Bankai");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "100t cooldown under Bankai");
-        h.assertTrue(!ShunpoService.execute(p, d, 1, 0), "Bankai does not bypass cooldown");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1 && d.getStatus().getShunpoRechargeTicks() > 0, "1 charge consumed under Bankai");
+        h.assertTrue(ShunpoService.execute(p, d, -1, 0), "Second rapid Shunpo charge executes under Bankai");
+        h.assertTrue(!ShunpoService.execute(p, d, 1, 0), "Bankai does not bypass charge exhaustion");
         d.getCharacter().setActiveForm(Reference.GROUP_ZANPAKUTO, Reference.FORM_SEALED);
 
         h.succeed();
@@ -439,7 +455,7 @@ public final class ShunpoGameTests {
 
         boolean executed = ShunpoService.execute(p, d, 1, 0);
         h.assertTrue(executed, "Shunpo should execute");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "Cooldown active");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1 && d.getStatus().getShunpoRechargeTicks() > 0, "Charge consumed and recharge active");
         h.assertTrue(d.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Mastery gained");
 
         // Serialize capability to NBT (save)
@@ -478,7 +494,7 @@ public final class ShunpoGameTests {
         // Client sends malformed coordinates (100, -50)
         boolean executed = ShunpoService.execute(p, d, 100, -50);
         h.assertTrue(executed, "Malformed input should be sanitized to valid directional step");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "Cooldown applied normally");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1 && d.getStatus().getShunpoRechargeTicks() > 0, "Charge consumed normally");
         h.succeed();
     }
 
@@ -518,7 +534,7 @@ public final class ShunpoGameTests {
         h.assertTrue(displacedA >= 2.0D && displacedA <= 6.001D, "Alice displaced");
         h.assertTrue(dataA.getResources().getCurrentReiatsu() == 92.0F, "Alice charged 8 PE");
         h.assertTrue(dataA.getResources().getStamina() == 90.0F, "Alice charged 10 Stamina");
-        h.assertTrue(dataA.getStatus().getShunpoCooldownTicks() == 100, "Alice cooldown 100t");
+        h.assertTrue(dataA.getStatus().getShunpoCharges() == 1 && dataA.getStatus().getShunpoRechargeTicks() > 0, "Alice charge consumed");
         h.assertTrue(dataA.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Alice mastery +0.5%");
 
         // Verify Bob is 100% untouched
@@ -535,13 +551,13 @@ public final class ShunpoGameTests {
         h.assertTrue(displacedB >= 2.0D && displacedB <= 6.001D, "Bob displaced");
         h.assertTrue(dataB.getResources().getCurrentReiatsu() == 92.0F, "Bob charged 8 PE");
         h.assertTrue(dataB.getResources().getStamina() == 90.0F, "Bob charged 10 Stamina");
-        h.assertTrue(dataB.getStatus().getShunpoCooldownTicks() == 100, "Bob cooldown 100t");
+        h.assertTrue(dataB.getStatus().getShunpoCharges() == 1 && dataB.getStatus().getShunpoRechargeTicks() > 0, "Bob charge consumed");
         h.assertTrue(dataB.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Bob mastery +0.5%");
 
         // Verify Alice state was not polluted by Bob's execution
         h.assertTrue(dataA.getResources().getCurrentReiatsu() == 92.0F, "Alice PE remains 92");
         h.assertTrue(dataA.getResources().getStamina() == 90.0F, "Alice Stamina remains 90");
-        h.assertTrue(dataA.getStatus().getShunpoCooldownTicks() == 100, "Alice cooldown remains 100");
+        h.assertTrue(dataA.getStatus().getShunpoCharges() == 1 && dataA.getStatus().getShunpoRechargeTicks() > 0, "Alice charge remains 1");
         h.assertTrue(dataA.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Alice mastery remains 0.5%");
 
         h.succeed();
@@ -557,29 +573,30 @@ public final class ShunpoGameTests {
         h.assertTrue(d.getStatus().allowAction(tick), "First action must pass debounce filter");
         boolean firstExec = ShunpoService.execute(p, d, 1, 0);
         h.assertTrue(firstExec, "First Shunpo must succeed");
-        Vec3 posAfterFirst = p.position();
         h.assertTrue(d.getResources().getCurrentReiatsu() == 92.0F, "8 PE charged");
         h.assertTrue(d.getResources().getStamina() == 90.0F, "10 Stamina charged");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "100t cooldown set");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1, "1 charge remaining");
 
         // 2. Burst/duplicate packet within debounce window (tick + 1)
         boolean debounceAllowed = d.getStatus().allowAction(tick + 1);
         h.assertTrue(!debounceAllowed, "Burst packet at tick+1 must be rejected by 4-tick debounce window");
 
-        // 3. Even if packet bypassed network debounce, service rejects it due to active cooldown
+        // 3. Exhaust remaining charge, then service rejects 3rd attempt even if debounce bypassed
+        d.getStatus().consumeShunpoCharge(80);
+        Vec3 posAfterExhausted = p.position();
         boolean directBurstExec = ShunpoService.execute(p, d, 1, 0);
-        h.assertTrue(!directBurstExec, "Direct burst execution must be rejected by service cooldown");
-        h.assertTrue(p.position().equals(posAfterFirst), "Position must not duplicate");
+        h.assertTrue(!directBurstExec, "Direct burst execution when out of charges must be rejected");
+        h.assertTrue(p.position().equals(posAfterExhausted), "Position must not duplicate");
         h.assertTrue(d.getResources().getCurrentReiatsu() == 92.0F, "PE must not be charged twice");
         h.assertTrue(d.getResources().getStamina() == 90.0F, "Stamina must not be charged twice");
         h.assertTrue(d.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Mastery must not duplicate");
 
         // 4. Client sending out-of-range direction bytes (e.g. 127, -128)
-        d.getStatus().setShunpoCooldownTicks(0);
+        d.getStatus().clearCooldowns();
         d.getStatus().allowAction(tick + 10);
         boolean malformedExec = ShunpoService.execute(p, d, 127, -128);
         h.assertTrue(malformedExec, "Malformed coordinates must be safely clamped server-side");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "Cooldown applied normally");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1, "Charge consumed normally");
 
         h.succeed();
     }
@@ -592,7 +609,7 @@ public final class ShunpoGameTests {
         // Execute Shunpo to establish non-trivial state
         boolean executed = ShunpoService.execute(p, d, 1, 0);
         h.assertTrue(executed, "Shunpo should execute");
-        h.assertTrue(d.getStatus().getShunpoCooldownTicks() == 100, "Cooldown active");
+        h.assertTrue(d.getStatus().getShunpoCharges() == 1 && d.getStatus().getShunpoRechargeTicks() > 0, "Charge consumed and recharge active");
         h.assertTrue(d.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Mastery gained");
 
         // 1. Real disk persistence with disposable temporary file
@@ -678,11 +695,88 @@ public final class ShunpoGameTests {
 
         h.assertTrue(com.bleachmod.common.network.c2s.DodgeC2S.dispatch(p2, d2, 1, 0), "Learned Alt dash must upgrade to ShunpoService");
         h.assertTrue(!d2.getStatus().isDodging(), "Upgraded Shunpo must not activate physical dodge");
-        h.assertTrue(d2.getStatus().getShunpoCooldownTicks() == ShunpoService.COOLDOWN_TICKS, "Shunpo cooldown must be active");
+        h.assertTrue(d2.getStatus().getShunpoCharges() == 1, "Shunpo charge must be consumed");
         h.assertTrue(Math.abs(p2.position().distanceTo(start2) - 6.0D) < 0.05D, "Upgraded Alt dash must teleport 6 blocks");
         h.assertTrue(Math.abs(d2.getResources().getCurrentReiatsu() - 92.0F) < 0.01F, "Shunpo must spend 8 PE");
         h.assertTrue(Math.abs(d2.getResources().getStamina() - 90.0F) < 0.01F, "Shunpo must spend 10 Stamina");
         h.assertTrue(d2.getCharacter().getMastery("hoho", "shunpo") == 0.5D, "Shunpo must award +0.5% Hoho mastery");
+
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void shunpoStepsUpOneBlockLedgeAndScalesDistanceWithHohoMastery(GameTestHelper h) {
+        var p = shinigamiPractitioner(h);
+        var d = data(p);
+        for (int x = 1; x <= 4; x++) {
+            for (int z = 1; z <= 12; z++) {
+                h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                if (z >= 5) {
+                    h.setBlock(new BlockPos(x, 2, z), Blocks.STONE); // 1-block elevated ledge starting at z=5
+                    h.setBlock(new BlockPos(x, 3, z), Blocks.AIR);
+                    h.setBlock(new BlockPos(x, 4, z), Blocks.AIR);
+                }
+            }
+        }
+        d.getCharacter().setMastery("hoho", "shunpo", 100.0D);
+        double startY = p.getY();
+        double startZ = p.getZ();
+
+        h.assertTrue(ShunpoService.execute(p, d, 1, 0), "Shunpo must step up 1-block ledge cleanly");
+        h.assertTrue(p.getY() >= startY + 0.9D, "Player Y must rise onto 1-block ledge");
+        h.assertTrue(p.getZ() - startZ >= 7.5D, "100% Hoho mastery must extend range toward 8.0 blocks");
+        h.assertTrue(d.getStatus().getShunpoRechargeTicks() == ShunpoService.MIN_RECHARGE_TICKS, "100% mastery must use 40t recharge");
+
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void shunpoMentorRequiresThreeDodgesAndUnlocksViaYoruichiPost(GameTestHelper h) {
+        var p = shinigamiNovice(h);
+        var d = data(p);
+        d.getResources().addTrainingPoints(100.0F);
+        d.getResources().fillStamina();
+
+        var yoruichi = com.bleachmod.registry.ModEntities.questNpcs().get("yoruichi").get().create(h.getLevel());
+        h.assertTrue(yoruichi != null, "Yoruichi NPC entity type must exist");
+        yoruichi.moveTo(p.getX() + 2.0D, p.getY(), p.getZ());
+        h.getLevel().addFreshEntity(yoruichi);
+
+        // Stationary post check
+        yoruichi.travel(new Vec3(1.0D, 0.0D, 1.0D));
+        h.assertTrue(yoruichi.getDeltaMovement().equals(Vec3.ZERO), "Mentor NPC must remain stationary at post");
+
+        // Blocked before 3 dodges
+        h.assertTrue(!com.bleachmod.common.ProgressionService.purchaseSkill(p, d, "shunpo", yoruichi.getId()),
+                "Cannot learn Shunpo before 3 practiced dodges");
+
+        // Perform 3 valid ground dodges
+        for (int i = 0; i < 3; i++) {
+            d.getResources().fillStamina();
+            d.getStatus().stopDodge();
+            d.getStatus().clearCooldowns();
+            p.setOnGround(true);
+            h.assertTrue(com.bleachmod.common.DodgeService.request(p, d, 1, 0), "Valid dodge #" + (i + 1) + " must succeed");
+        }
+        h.assertTrue(d.getStatus().getDodgePracticeCount() == 3, "Dodge practice count must reach 3");
+
+        // Blocked without mentor or with wrong NPC
+        h.assertTrue(!com.bleachmod.common.ProgressionService.purchaseSkill(p, d, "shunpo", -1),
+                "Cannot purchase Shunpo without mentor NPC");
+
+        // Unlocks via Yoruichi for 100 SP
+        h.assertTrue(com.bleachmod.common.ProgressionService.purchaseSkill(p, d, "shunpo", yoruichi.getId()),
+                "Yoruichi must teach Shunpo after 3 dodges and 100 SP");
+        h.assertTrue(d.getSkills().getLevel("shunpo") == 1, "Shunpo skill must be unlocked");
+        h.assertTrue(d.getResources().getTrainingPoints() == 0.0F, "100 SP must be consumed");
+
+        // Immediate Alt-dodge dispatch now executes Shunpo
+        d.getStatus().stopDodge();
+        d.getResources().fillStamina();
+        double startZ = p.getZ();
+        h.assertTrue(com.bleachmod.common.network.c2s.DodgeC2S.dispatch(p, d, 1, 0),
+                "Alt-dodge must immediately execute Shunpo after mentor purchase");
+        h.assertTrue(p.getZ() - startZ >= 5.0D, "Shunpo displacement expected after mentor unlock");
 
         h.succeed();
     }
