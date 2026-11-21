@@ -82,9 +82,14 @@ public class HumanoidDummyRenderer extends GeoEntityRenderer<HumanoidDummyEntity
                     // Vanilla trident_in_hand points +Y (same upright axis as iron_sword); -90 XP aligns prongs forward!
                     poseStack.translate(0.0, 0.14, -0.04);
                 } else if (stack.is(Items.POTION)) {
-                    // Slightly protrude & tilt Healing Potion flask so glass + red liquid stay clearly visible by the lips
-                    poseStack.translate(0.0, 0.15, -0.08);
-                    poseStack.mulPose(Axis.XP.rotationDegrees(24.0f));
+                    // Keep Healing Potion upright in palm & rotated 35 deg Y so glass + red liquid stay wide & clearly visible in BOTH 3/4 and profile!
+                    poseStack.translate(0.0, 0.11, -0.04);
+                    poseStack.mulPose(Axis.XP.rotationDegrees(18.0f));
+                    poseStack.mulPose(Axis.YP.rotationDegrees(35.0f));
+                } else if (stack.isEdible()) {
+                    // Angle flat food sprite (Apple/Steak) 35 deg Y so the icon itself is readable from BOTH 3/4 and profile right at the mouth!
+                    poseStack.translate(0.0, 0.08, -0.02);
+                    poseStack.mulPose(Axis.YP.rotationDegrees(35.0f));
                 } else if (stack.getItem() instanceof BlockItem) {
                     poseStack.translate(0.0, 0.08, -0.05);
                 } else {

@@ -1,0 +1,54 @@
+{
+  "clipes_individuais/01_comer_beber_v5_025x.mp4": {
+    "bytes": 1649450,
+    "sha256": "4cbf898784e8812c2834c250e2d962da02a3a6dcc1bf59d8836a34c3f5307730"
+  },
+  "clipes_individuais/02_socar_boxeador_v5_025x.mp4": {
+    "bytes": 756087,
+    "sha256": "49673c9b03fb7262cf00bd9e2de23d3368751ddd3a842c5eb1f9f685d456fe2d"
+  },
+  "clipes_individuais/03_pa_e_enxada_v5_025x.mp4": {
+    "bytes": 824765,
+    "sha256": "d196a4fc5ae2abd4ca0aea33af43852e05defa6440fea566c0a874ec1ca6a738"
+  },
+  "clipes_individuais/04_espada_combo_2_golpes_v5_025x.mp4": {
+    "bytes": 1142541,
+    "sha256": "9d94a09fbbbfe1c7f3303ce1228252453785e75ff12b026702f8a455bacb6e36"
+  },
+  "forge_latest.log": {
+    "bytes": 19598,
+    "sha256": "c7f5905374683167d7603d072d7a76d39c688904ce633e04528b2f49cb79ccdb"
+  },
+  "gate_c4_humanoid_v5_in_game_realtime_1x.mp4": {
+    "bytes": 2171719,
+    "sha256": "741f6e7c00fbc403f6c34eba201fbd1c6be0cd2318105699a64f0021cea2d08f"
+  },
+  "gate_c4_humanoid_v5_in_game_slow_025x.mp4": {
+    "bytes": 4530415,
+    "sha256": "65af27ca6c049a23e3668770f9fde26b0413121bd73bf98467f13706a62c1b78"
+  },
+  "gate_c4_qa_summary.json": {
+    "bytes": 11737,
+    "sha256": "6727b28a59c2d9c6bce9774dfc5c070b9f0ef56cd26b8a9bc9c182c324b793f6"
+  },
+  "prancha_01_comer_e_beber_item_na_boca.png": {
+    "bytes": 513650,
+    "sha256": "22862ddbc9dc41217fe5bb6edb78c954a071d43a137ccb3bb2d77c7a893e2c81"
+  },
+  "prancha_02_boxe_pa_enxada.png": {
+    "bytes": 606713,
+    "sha256": "d3d987b58d0ee38d644f8125f1b1ea01c5db0a8922669f134e71153dc786a087"
+  },
+  "prancha_03_espada_combo_2_golpes.png": {
+    "bytes": 450112,
+    "sha256": "39a9dbc06f5456e33c9d1e9040f836e5034f228b3b9f3426484ec5c95b9747ad"
+  },
+  "relatorio-gate-c4-humanoide-v5.md": {
+    "bytes": 6473,
+    "sha256": "9233d710aa337f44b84979fda29cd503f72c636b424b6f33e873f5ac8b929856"
+  },
+  "telemetria_gate_c4.jsonl": {
+    "bytes": 311566,
+    "sha256": "f6cf8337e5b61a129eea0d99fb2d8c2ed23d2985e2565f4b35de472ba9a1631d"
+  }
+}

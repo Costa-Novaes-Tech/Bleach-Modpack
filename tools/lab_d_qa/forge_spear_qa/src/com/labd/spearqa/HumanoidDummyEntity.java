@@ -47,9 +47,12 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation ANIM_PUNCH_BARE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_punch_bare");
     private static final RawAnimation ANIM_MINE_PICKAXE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_mine_pickaxe");
     private static final RawAnimation ANIM_CHOP_AXE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_chop_axe");
+    private static final RawAnimation ANIM_DIG_SHOVEL = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_dig_shovel");
+    private static final RawAnimation ANIM_TILL_HOE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_till_hoe");
     private static final RawAnimation ANIM_INTERACT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_interact");
     private static final RawAnimation ANIM_BASIC_SWORD_IDLE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_basic_sword_idle");
     private static final RawAnimation ANIM_BASIC_SWORD_SWING = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_basic_sword_swing");
+    private static final RawAnimation ANIM_BASIC_SWORD_SWING_2 = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_basic_sword_swing_2");
     private static final RawAnimation ANIM_BASIC_TRIDENT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_basic_trident");
     private static final RawAnimation ANIM_BASIC_TRIDENT_IDLE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_basic_trident_idle");
     private static final RawAnimation ANIM_BASIC_TRIDENT_THROW = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_basic_trident_throw");
@@ -118,9 +121,12 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
                 case "punch_bare" -> ANIM_PUNCH_BARE;
                 case "mine_pickaxe" -> ANIM_MINE_PICKAXE;
                 case "chop_axe" -> ANIM_CHOP_AXE;
+                case "dig_shovel" -> ANIM_DIG_SHOVEL;
+                case "till_hoe" -> ANIM_TILL_HOE;
                 case "interact" -> ANIM_INTERACT;
                 case "basic_sword_idle" -> ANIM_BASIC_SWORD_IDLE;
                 case "basic_sword_swing" -> ANIM_BASIC_SWORD_SWING;
+                case "basic_sword_swing_2" -> ANIM_BASIC_SWORD_SWING_2;
                 case "basic_trident" -> ANIM_BASIC_TRIDENT;
                 case "basic_trident_idle" -> ANIM_BASIC_TRIDENT_IDLE;
                 case "basic_trident_throw" -> ANIM_BASIC_TRIDENT_THROW;
