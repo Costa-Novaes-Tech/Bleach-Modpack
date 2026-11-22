@@ -70,6 +70,20 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation ANIM_SHUNPO_ARRIVE_LEFT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_left");
     private static final RawAnimation ANIM_SHUNPO_ARRIVE_RIGHT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_right");
     private static final RawAnimation ANIM_ELYTRA_GLIDE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_elytra_glide");
+    // Gate D: Armed Shinigami Yari Spear Clips (13 clips on v7 humanoid base!)
+    private static final RawAnimation ANIM_SPEAR_GUARD_IDLE = RawAnimation.begin().thenLoop("animation.humanoid.spear_guard_idle");
+    private static final RawAnimation ANIM_SPEAR_WALK_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.spear_walk_loop");
+    private static final RawAnimation ANIM_SPEAR_RUN_START = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_run_start");
+    private static final RawAnimation ANIM_SPEAR_RUN_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.spear_run_loop");
+    private static final RawAnimation ANIM_SPEAR_RUN_STOP = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_run_stop");
+    private static final RawAnimation ANIM_SPEAR_JUMP_START = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_jump_start");
+    private static final RawAnimation ANIM_SPEAR_FALL_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.spear_fall_loop");
+    private static final RawAnimation ANIM_SPEAR_LAND = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_land");
+    private static final RawAnimation ANIM_SPEAR_COMBO_1 = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_combo_1_thrust");
+    private static final RawAnimation ANIM_SPEAR_COMBO_2 = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_combo_2_sweep_cut");
+    private static final RawAnimation ANIM_SPEAR_COMBO_3 = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_combo_3_rising_cut");
+    private static final RawAnimation ANIM_SPEAR_COMBO_4 = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_combo_4_tornado");
+    private static final RawAnimation ANIM_SPEAR_COMBO_5 = RawAnimation.begin().thenPlayAndHold("animation.humanoid.spear_combo_5_overhead_slam");
 
     public HumanoidDummyEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -158,6 +172,19 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
                 case "shunpo_arrive_left" -> ANIM_SHUNPO_ARRIVE_LEFT;
                 case "shunpo_arrive_right" -> ANIM_SHUNPO_ARRIVE_RIGHT;
                 case "elytra_glide" -> ANIM_ELYTRA_GLIDE;
+                case "spear_guard_idle" -> ANIM_SPEAR_GUARD_IDLE;
+                case "spear_walk_loop" -> ANIM_SPEAR_WALK_LOOP;
+                case "spear_run_start" -> ANIM_SPEAR_RUN_START;
+                case "spear_run_loop" -> ANIM_SPEAR_RUN_LOOP;
+                case "spear_run_stop" -> ANIM_SPEAR_RUN_STOP;
+                case "spear_jump_start" -> ANIM_SPEAR_JUMP_START;
+                case "spear_fall_loop" -> ANIM_SPEAR_FALL_LOOP;
+                case "spear_land" -> ANIM_SPEAR_LAND;
+                case "spear_combo_1_thrust" -> ANIM_SPEAR_COMBO_1;
+                case "spear_combo_2_sweep_cut" -> ANIM_SPEAR_COMBO_2;
+                case "spear_combo_3_rising_cut" -> ANIM_SPEAR_COMBO_3;
+                case "spear_combo_4_tornado" -> ANIM_SPEAR_COMBO_4;
+                case "spear_combo_5_overhead_slam" -> ANIM_SPEAR_COMBO_5;
                 default -> ANIM_CALIB_NEUTRAL;
             };
             return state.setAndContinue(target);

@@ -1,0 +1,286 @@
+{
+  "assets_build": {
+    "geo_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_d_spear_humanoid_v1\\ag_d_gate_d_spear_humanoid_v1.geo.json",
+    "bbmodel_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_d_spear_humanoid_v1\\ag_d_gate_d_spear_humanoid_v1.bbmodel",
+    "anim_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_d_spear_humanoid_v1\\ag_d_gate_d_spear_humanoid_v1.animation.json",
+    "texture_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_d_spear_humanoid_v1\\ag_d_gate_d_spear_humanoid_v1.png",
+    "bones": 21,
+    "cubes": 33,
+    "uv_audit": {
+      "tex_size": [
+        128,
+        64
+      ],
+      "body_uv": {
+        "uv_oob": 0,
+        "uv_zone_overlaps": 0,
+        "occupied_texels": 2142
+      },
+      "spear_uv_oob": 0,
+      "spear_uv_overlaps": 0,
+      "spear_occupied_texels": 1040
+    },
+    "total_clips": 14,
+    "clips": {
+      "calib_neutral": {
+        "length_s": 1.0,
+        "loop": true,
+        "max_2h_shaft_lock_err_px": null,
+        "min_torso_head_clearance_px": null,
+        "grip_span_range_px": null
+      },
+      "spear_guard_idle": {
+        "length_s": 2.0,
+        "loop": true,
+        "max_2h_shaft_lock_err_px": 0.00102,
+        "min_torso_head_clearance_px": 1.603,
+        "grip_span_range_px": [
+          8.64,
+          8.68
+        ]
+      },
+      "spear_walk_loop": {
+        "length_s": 0.9,
+        "loop": true,
+        "max_2h_shaft_lock_err_px": 0.00088,
+        "min_torso_head_clearance_px": 1.633,
+        "grip_span_range_px": [
+          8.38,
+          8.55
+        ]
+      },
+      "spear_run_start": {
+        "length_s": 0.3,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00086,
+        "min_torso_head_clearance_px": 1.856,
+        "grip_span_range_px": [
+          8.59,
+          8.8
+        ]
+      },
+      "spear_run_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "max_2h_shaft_lock_err_px": 0.00099,
+        "min_torso_head_clearance_px": 1.29,
+        "grip_span_range_px": [
+          8.64,
+          8.87
+        ]
+      },
+      "spear_run_stop": {
+        "length_s": 0.35,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00076,
+        "min_torso_head_clearance_px": 1.859,
+        "grip_span_range_px": [
+          8.6,
+          8.8
+        ]
+      },
+      "spear_jump_start": {
+        "length_s": 0.3,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00102,
+        "min_torso_head_clearance_px": 2.216,
+        "grip_span_range_px": [
+          8.4,
+          8.48
+        ]
+      },
+      "spear_fall_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "max_2h_shaft_lock_err_px": 0.00085,
+        "min_torso_head_clearance_px": 2.531,
+        "grip_span_range_px": [
+          8.36,
+          8.44
+        ]
+      },
+      "spear_land": {
+        "length_s": 0.35,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00105,
+        "min_torso_head_clearance_px": 1.717,
+        "grip_span_range_px": [
+          8.57,
+          8.67
+        ]
+      },
+      "spear_combo_1_thrust": {
+        "length_s": 0.55,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00123,
+        "min_torso_head_clearance_px": 1.099,
+        "grip_span_range_px": [
+          8.24,
+          8.66
+        ]
+      },
+      "spear_combo_2_sweep_cut": {
+        "length_s": 0.65,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00097,
+        "min_torso_head_clearance_px": 1.152,
+        "grip_span_range_px": [
+          7.02,
+          8.66
+        ]
+      },
+      "spear_combo_3_rising_cut": {
+        "length_s": 0.65,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00096,
+        "min_torso_head_clearance_px": 1.313,
+        "grip_span_range_px": [
+          7.13,
+          8.66
+        ]
+      },
+      "spear_combo_4_tornado": {
+        "length_s": 0.85,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00089,
+        "min_torso_head_clearance_px": 1.618,
+        "grip_span_range_px": [
+          8.17,
+          8.38
+        ]
+      },
+      "spear_combo_5_overhead_slam": {
+        "length_s": 0.95,
+        "loop": false,
+        "max_2h_shaft_lock_err_px": 0.00105,
+        "min_torso_head_clearance_px": 1.006,
+        "grip_span_range_px": [
+          6.43,
+          8.66
+        ]
+      }
+    },
+    "anatomical_assertions": "PASS (0 reversed knees, 0 backward elbows, 0 torso penetrations, <0.01px 2H shaft lock across all 13 spear clips)"
+  },
+  "synced": {
+    "ag_d_gate_d_spear_humanoid_v1.geo.json": {
+      "bytes": 63039,
+      "sha256": "60d0baf8aa9ff13de4f87cf75a0d03ea9383ffe7856478fc84ffba888e23645a"
+    },
+    "ag_d_gate_d_spear_humanoid_v1.animation.json": {
+      "bytes": 584318,
+      "sha256": "4385c17bd5c4afa6a356cb4f51057f6873b3aa6368ca1fcf79efb1433370af78"
+    },
+    "ag_d_gate_d_spear_humanoid_v1.png": {
+      "bytes": 1217,
+      "sha256": "705741a78061627c64a7067934698bbaf2bfe96acf6288987d19a8f02f6aac3a"
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 961891,
+    "jar_sha256": "483be43f7b1843963729ef2babec594363c268fd6102b040b13a0924c2eee010",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "HumanoidDummyEntity.java",
+      "HumanoidDummyRenderer.java",
+      "HumanoidGateBQaHarness.java",
+      "HumanoidGateC2QaHarness.java",
+      "HumanoidGateC3QaHarness.java",
+      "HumanoidGateC4QaHarness.java",
+      "HumanoidGateC5QaHarness.java",
+      "HumanoidGateC6QaHarness.java",
+      "HumanoidGateCQaHarness.java",
+      "HumanoidGateDQaHarness.java",
+      "LabDSpearQaMod.java",
+      "PerfBenchHarness.java",
+      "SlowVideoQaHarness.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 89.15
+  },
+  "package": {
+    "master_slow_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-d-spear-humanoid-v1\\gate_d_spear_humanoid_v1_in_game_slow_025x.mp4",
+      "bytes": 11348459,
+      "sha256": "219c885026008840cf225e9d1690a57c619ba14aea56bd892787ae26d6de3dba",
+      "frames": 1078,
+      "fps": 20,
+      "duration_s": 53.9
+    },
+    "master_realtime_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-d-spear-humanoid-v1\\gate_d_spear_humanoid_v1_in_game_realtime_1x.mp4",
+      "bytes": 4472333,
+      "sha256": "561ee3e3abcaa7204723afa47e17b627c937d0e0a120659c889614d86124546f",
+      "frames": 258,
+      "fps": 20,
+      "duration_s": 12.9
+    },
+    "sheets": [
+      "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-d-spear-humanoid-v1\\prancha_01_lanca_guarda_e_locomocao.png",
+      "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-d-spear-humanoid-v1\\prancha_02_lanca_combo_1_a_5.png",
+      "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-d-spear-humanoid-v1\\prancha_03_lanca_armadura_ferro_e_detalhes.png"
+    ],
+    "chapters": [
+      {
+        "chapter_id": "01_lanca_guarda_e_locomocao_d1",
+        "title": "01a. Guarda Armada com Lanca (3/4 Direito)",
+        "frames": 384,
+        "master_start_s": 0.0,
+        "master_end_s": 20.0,
+        "master_ts": "00:00",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-d-spear-humanoid-v1\\clipes_individuais\\01_lanca_guarda_e_locomocao_d1_025x.mp4",
+        "clip_bytes": 6878679
+      },
+      {
+        "chapter_id": "02_lanca_combo_1_a_5_d1",
+        "title": "02a. Combo 1: Estocada Frontal (3/4)",
+        "frames": 432,
+        "master_start_s": 20.0,
+        "master_end_s": 42.4,
+        "master_ts": "00:20",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-d-spear-humanoid-v1\\clipes_individuais\\02_lanca_combo_1_a_5_d1_025x.mp4",
+        "clip_bytes": 2157409
+      },
+      {
+        "chapter_id": "03_lanca_com_armadura_ferro_d1",
+        "title": "03a. Lanca + Armadura Ferro (Guarda 3/4)",
+        "frames": 214,
+        "master_start_s": 42.4,
+        "master_end_s": 53.9,
+        "master_ts": "00:42",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-d-spear-humanoid-v1\\clipes_individuais\\03_lanca_com_armadura_ferro_d1_025x.mp4",
+        "clip_bytes": 2187093
+      }
+    ],
+    "telemetry_checks": {
+      "gecko_anims_seen": [
+        "animation.humanoid.spear_combo_1_thrust",
+        "animation.humanoid.spear_combo_2_sweep_cut",
+        "animation.humanoid.spear_combo_3_rising_cut",
+        "animation.humanoid.spear_combo_4_tornado",
+        "animation.humanoid.spear_combo_5_overhead_slam",
+        "animation.humanoid.spear_fall_loop",
+        "animation.humanoid.spear_guard_idle",
+        "animation.humanoid.spear_jump_start",
+        "animation.humanoid.spear_land",
+        "animation.humanoid.spear_run_loop",
+        "animation.humanoid.spear_run_start",
+        "animation.humanoid.spear_run_stop",
+        "animation.humanoid.spear_walk_loop"
+      ],
+      "kits_seen": [
+        "iron",
+        "none"
+      ],
+      "total_rows": 1068
+    },
+    "unexpected_log_errors": []
+  }
+}

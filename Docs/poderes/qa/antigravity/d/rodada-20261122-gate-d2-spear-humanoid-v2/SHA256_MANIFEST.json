@@ -1,0 +1,50 @@
+{
+  "clipes_individuais/01_lanca_guarda_e_locomocao_d2_025x.mp4": {
+    "bytes": 6906085,
+    "sha256": "8083048af30e6514fc7fb09d4bbdc3ba9c55f418418bf051babefe6b853e588f"
+  },
+  "clipes_individuais/02_lanca_combo_1_a_5_d2_025x.mp4": {
+    "bytes": 2175716,
+    "sha256": "6278f99ff6b337c87ed186586804b98f872c1f3f830a5118021b7039234a77c1"
+  },
+  "clipes_individuais/03_lanca_com_armadura_ferro_d2_025x.mp4": {
+    "bytes": 2196685,
+    "sha256": "57ac697904a532c704d7620f6d50482d482055f4b164f49c499d454943e3f0ab"
+  },
+  "forge_latest.log": {
+    "bytes": 19415,
+    "sha256": "987bb3d31831ac7a5a20f8d53e0d8bf5bd3945b2d6bbb95ca246d35e2db3e1ab"
+  },
+  "gate_d2_qa_summary.json": {
+    "bytes": 12352,
+    "sha256": "a95dd37d3ae3c6daec52e9d17be87f2912e6ef078701ac614a6e3df917b3d24b"
+  },
+  "gate_d2_spear_humanoid_v2_in_game_realtime_1x.mp4": {
+    "bytes": 4493354,
+    "sha256": "bcccd56487a542d34c41e8770dc7f9d65623c869ca10afe4ee65a0ec8e4ba966"
+  },
+  "gate_d2_spear_humanoid_v2_in_game_slow_025x.mp4": {
+    "bytes": 11409162,
+    "sha256": "7692b1e476e63a671bab26db9938a933562883f98e90399a033e2720f1715023"
+  },
+  "prancha_01_lanca_v2_guarda_e_locomocao.png": {
+    "bytes": 841536,
+    "sha256": "e3263665a4a1f88b648baf074c9a67b2d497b6a46bd20beae05aaf1bc35fffdb"
+  },
+  "prancha_02_lanca_v2_combo_corrigido.png": {
+    "bytes": 513168,
+    "sha256": "afe46aa5880653dd45870c36942cadcba9c8e7fafc7c0adb2724072dc498ee43"
+  },
+  "prancha_03_lanca_v2_armadura_ferro_e_c5_suave.png": {
+    "bytes": 460069,
+    "sha256": "7dc60eec2704246cb8903b32ab4d52fcd77ccc49832a6888f9b9d218f5392a3c"
+  },
+  "relatorio-gate-d2-lanca-humanoide-v2.md": {
+    "bytes": 5247,
+    "sha256": "a5918e3b02a09767a313300975d56211cffa34d09b2437898007c810eb229449"
+  },
+  "telemetria_gate_d2.jsonl": {
+    "bytes": 359582,
+    "sha256": "a5464db867c614e83020e84982c2b6412d9c578e66e348b480c6248850b5a3e0"
+  }
+}
