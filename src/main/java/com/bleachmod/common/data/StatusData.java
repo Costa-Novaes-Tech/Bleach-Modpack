@@ -8,6 +8,8 @@ import java.util.Set;
 import java.util.UUID;
 
 public class StatusData {
+    public static final int SHUNPO_REQUIRED_DODGES = 3;
+    private int dodgePracticeCount;
     private int benihimePathUses;
     public int getBenihimePathCharges(){if(benihimePathUses>=3 && techniqueSlot3CooldownTicks==0)benihimePathUses=0;return 3-benihimePathUses;}
     public void useBenihimePath(){if(!cooldownsDisabled)benihimePathUses=Math.min(3,benihimePathUses+1);}
@@ -82,16 +84,27 @@ public class StatusData {
         cooldownsDisabled = disabled;
         clearCooldowns();
     }
+    public static final int MAX_SHUNPO_CHARGES = 2;
+
     public void clearCooldowns() {
         techniqueSlot1CooldownTicks = 0;
         techniqueSlot2CooldownTicks = 0;
         techniqueSlot3CooldownTicks = 0;
         techniqueSlot4CooldownTicks = 0; benihimePathUses=0;
+        shunpoCooldownTicks = 0;
+        shunpoCharges = MAX_SHUNPO_CHARGES;
+        shunpoRechargeTicks = 0;
+        shunpoRechargeIntervalTicks = 0;
+        nextDodgeTick = Long.MIN_VALUE;
     }
     private int techniqueSlot1CooldownTicks;
     private int techniqueSlot2CooldownTicks;
     private int techniqueSlot3CooldownTicks;
     private int techniqueSlot4CooldownTicks;
+    private int shunpoCooldownTicks;
+    private int shunpoCharges = MAX_SHUNPO_CHARGES;
+    private int shunpoRechargeTicks;
+    private int shunpoRechargeIntervalTicks;
     private int flameDashTicks;
     private boolean ignitionActive;
     private final Set<UUID> flameDashHitEntities = new HashSet<>();
@@ -175,14 +188,52 @@ public class StatusData {
         int slot1 = techniqueSlot1CooldownTicks;
         int slot2 = techniqueSlot2CooldownTicks;
         int slot3 = techniqueSlot3CooldownTicks;
-        int slot4 = techniqueSlot4CooldownTicks, pathUses=benihimePathUses;
+        int slot4 = techniqueSlot4CooldownTicks, pathUses=benihimePathUses, shunpo = shunpoCooldownTicks;
+        int charges = shunpoCharges, recharge = shunpoRechargeTicks, rechargeInterval = shunpoRechargeIntervalTicks;
         clearTransientState();
         nextDodgeTick = dodgeCooldown;
         combatTicks = combat; hudCombatTicks = hudCombat;
         techniqueSlot1CooldownTicks = slot1;
         techniqueSlot2CooldownTicks = slot2;
         techniqueSlot3CooldownTicks = slot3;
-        techniqueSlot4CooldownTicks = slot4; benihimePathUses=pathUses;
+        techniqueSlot4CooldownTicks = slot4; benihimePathUses=pathUses; shunpoCooldownTicks = shunpo;
+        shunpoCharges = charges; shunpoRechargeTicks = recharge; shunpoRechargeIntervalTicks = rechargeInterval;
+    }
+
+
+    public int getShunpoCooldownTicks() {
+        return shunpoCooldownTicks;
+    }
+
+    public void setShunpoCooldownTicks(int ticks) {
+        shunpoCooldownTicks = cooldownsDisabled ? 0 : Math.max(0, ticks);
+    }
+
+    public int getShunpoCharges() {
+        return cooldownsDisabled ? MAX_SHUNPO_CHARGES : shunpoCharges;
+    }
+
+    public int getShunpoRechargeTicks() {
+        return shunpoRechargeTicks;
+    }
+
+    public boolean canUseShunpo() {
+        return shunpoCooldownTicks <= 0 && (cooldownsDisabled || shunpoCharges > 0);
+    }
+
+    public void consumeShunpoCharge(int rechargeTicks) {
+        if (cooldownsDisabled) {
+            return;
+        }
+        int interval = Math.max(1, rechargeTicks);
+        shunpoCharges = Math.max(0, shunpoCharges - 1);
+        shunpoRechargeIntervalTicks = interval;
+        if (shunpoRechargeTicks <= 0) {
+            shunpoRechargeTicks = interval;
+        }
+        if (shunpoCharges == 0) {
+            shunpoCooldownTicks = shunpoRechargeTicks;
+        }
     }
 
     public void setTechniqueSlot4CooldownTicks(int ticks) {
@@ -259,6 +310,7 @@ public class StatusData {
         techniqueSlot2CooldownTicks = 0;
         techniqueSlot3CooldownTicks = 0;
         techniqueSlot4CooldownTicks = 0; benihimePathUses=0;
+        shunpoCooldownTicks = 0;
         flameDashTicks = 0;
         flameDashHitEntities.clear();
         flameBarrageGroundTicks = 0;
@@ -281,6 +333,23 @@ public class StatusData {
         }
         if (techniqueSlot4CooldownTicks > 0) {
             techniqueSlot4CooldownTicks--;
+        }
+        if (shunpoCooldownTicks > 0) {
+            shunpoCooldownTicks--;
+        }
+        if (shunpoCharges < MAX_SHUNPO_CHARGES) {
+            if (shunpoRechargeTicks > 0) {
+                shunpoRechargeTicks--;
+            }
+            if (shunpoRechargeTicks <= 0) {
+                shunpoCharges++;
+                shunpoCooldownTicks = 0;
+                if (shunpoCharges < MAX_SHUNPO_CHARGES && shunpoRechargeIntervalTicks > 0) {
+                    shunpoRechargeTicks = shunpoRechargeIntervalTicks;
+                } else {
+                    shunpoRechargeTicks = 0;
+                }
+            }
         }
         if (flameBarrageGroundTicks > 0) {
             flameBarrageGroundTicks--;
@@ -305,6 +374,10 @@ public class StatusData {
         techniqueSlot2CooldownTicks = 0;
         techniqueSlot3CooldownTicks = 0;
         techniqueSlot4CooldownTicks = 0; benihimePathUses=0;
+        shunpoCooldownTicks = 0;
+        shunpoCharges = MAX_SHUNPO_CHARGES;
+        shunpoRechargeTicks = 0;
+        shunpoRechargeIntervalTicks = 0;
         flameBarrageGroundTicks = 0;
         flameBarrageGroundPositions.clear();
         flameFanGroundTicks = 0;
@@ -319,7 +392,20 @@ public class StatusData {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("hasCreatedCharacter", hasCreatedCharacter);
         tag.putBoolean("actionCharging", actionCharging);
+        tag.putInt("dodgePracticeCount", dodgePracticeCount);
         return tag;
+    }
+
+    public int getDodgePracticeCount() {
+        return dodgePracticeCount;
+    }
+
+    public boolean recordValidDodge() {
+        if (dodgePracticeCount >= SHUNPO_REQUIRED_DODGES) {
+            return false;
+        }
+        dodgePracticeCount++;
+        return true;
     }
 
     public void load(CompoundTag tag) {
@@ -334,11 +420,16 @@ public class StatusData {
         if (tag.contains("actionCharging")) {
             actionCharging = tag.getBoolean("actionCharging");
         }
+        dodgePracticeCount = Math.max(0, Math.min(SHUNPO_REQUIRED_DODGES, tag.getInt("dodgePracticeCount")));
         // Cooldowns, contact targets and temporary flame visuals are intentionally transient and are not loaded from NBT.
         techniqueSlot1CooldownTicks = 0;
         techniqueSlot2CooldownTicks = 0;
         techniqueSlot3CooldownTicks = 0;
         techniqueSlot4CooldownTicks = 0; benihimePathUses=0;
+        shunpoCooldownTicks = 0;
+        shunpoCharges = MAX_SHUNPO_CHARGES;
+        shunpoRechargeTicks = 0;
+        shunpoRechargeIntervalTicks = 0;
         flameBarrageGroundTicks = 0;
         flameBarrageGroundPositions.clear();
         flameFanGroundTicks = 0;

@@ -667,5 +667,19 @@
   "entity.bleachmod.story_tosen": "Tosen",
   "entity.bleachmod.story_komamura": "Komamura",
   "entity.bleachmod.story_soifon": "Soifon",
-  "entity.bleachmod.story_byakuya": "Byakuya"
+  "entity.bleachmod.story_byakuya": "Byakuya",
+  "ability.bleachmod.shunpo": "Shunpo",
+  "message.bleachmod.shunpo.low_reiatsu": "Energia espiritual insuficiente (PE) para Shunpo.",
+  "message.bleachmod.shunpo.low_stamina": "Stamina insuficiente para Shunpo.",
+  "message.bleachmod.mentor.recusal_race": "Apenas candidatos Shinigami podem aprender esta disciplina da Academia.",
+  "message.bleachmod.mentor.already_learned": "Você já domina os fundamentos desta técnica.",
+  "message.bleachmod.mentor.purchased": "Técnica adquirida com sucesso! Pratique em combate para elevar sua maestria.",
+  "screen.bleachmod.shunpo_mentor.title": "Yoruichi - Treinamento de Shunpo",
+  "screen.bleachmod.shunpo_mentor.subtitle": "Disciplina de Hoho (Posto da Academia)",
+  "screen.bleachmod.shunpo_mentor.race_req": "Requisito: Shinigami",
+  "screen.bleachmod.shunpo_mentor.dodges": "Esquivas válidas praticadas (Alt Esq.): %s / %s",
+  "screen.bleachmod.shunpo_mentor.cost": "Custo do treinamento: %s SP (Disponível: %s SP)",
+  "screen.bleachmod.shunpo_mentor.learned": "Shunpo aprendido! Maestria em Hoho: %s%%",
+  "screen.bleachmod.shunpo_mentor.hint": "Pratique 3 esquivas no solo antes de aprender o Shunpo. Após aprender, Alt Esquerdo ativa o Shunpo diretamente.",
+  "screen.bleachmod.shunpo_mentor.learn": "Aprender Shunpo (%s SP)"
 }

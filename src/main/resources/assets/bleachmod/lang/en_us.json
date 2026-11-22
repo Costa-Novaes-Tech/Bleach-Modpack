@@ -667,5 +667,19 @@
   "entity.bleachmod.story_tosen": "Tosen",
   "entity.bleachmod.story_komamura": "Komamura",
   "entity.bleachmod.story_soifon": "Soifon",
-  "entity.bleachmod.story_byakuya": "Byakuya"
+  "entity.bleachmod.story_byakuya": "Byakuya",
+  "ability.bleachmod.shunpo": "Shunpo",
+  "message.bleachmod.shunpo.low_reiatsu": "Insufficient spiritual energy (PE) for Shunpo.",
+  "message.bleachmod.shunpo.low_stamina": "Insufficient stamina for Shunpo.",
+  "message.bleachmod.mentor.recusal_race": "Only Shinigami candidates may learn this Academy discipline.",
+  "message.bleachmod.mentor.already_learned": "You have already mastered the fundamentals of this technique.",
+  "message.bleachmod.mentor.purchased": "Technique acquired successfully! Practice in combat to hone your mastery.",
+  "screen.bleachmod.shunpo_mentor.title": "Yoruichi - Shunpo Training",
+  "screen.bleachmod.shunpo_mentor.subtitle": "Hoho Discipline (Academy Post)",
+  "screen.bleachmod.shunpo_mentor.race_req": "Requirement: Shinigami",
+  "screen.bleachmod.shunpo_mentor.dodges": "Valid dodges practiced (Left Alt): %s / %s",
+  "screen.bleachmod.shunpo_mentor.cost": "Training cost: %s SP (Available: %s SP)",
+  "screen.bleachmod.shunpo_mentor.learned": "Shunpo learned! Hoho Mastery: %s%%",
+  "screen.bleachmod.shunpo_mentor.hint": "Practice 3 ground dodges before learning Shunpo. Once learned, Left Alt triggers Shunpo directly.",
+  "screen.bleachmod.shunpo_mentor.learn": "Learn Shunpo (%s SP)"
 }

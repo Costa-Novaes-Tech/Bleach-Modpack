@@ -39,10 +39,15 @@ public final class DodgeService {
         if (direction.lengthSqr() == 0 || !pathFree(p, direction.scale(DodgePolicy.SPEED))
                 || !data.getResources().trySpendDodgeStamina()) return false;
         state.beginDodge(direction, p.level().getGameTime());
+        boolean recordedPractice = data.getSkills().getLevel("shunpo") < 1 && state.recordValidDodge();
         p.setSprinting(false);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP,
                 p.getSoundSource(), .35F, 1.4F);
-        SyncHelper.resources(p);
+        if (recordedPractice) {
+            SyncHelper.full(p);
+        } else {
+            SyncHelper.resources(p);
+        }
         return true;
     }
 

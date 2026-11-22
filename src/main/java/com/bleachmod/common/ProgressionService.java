@@ -12,8 +12,39 @@ import java.util.UUID;
 public final class ProgressionService {
     private static final UUID VITALITY_MODIFIER_ID = UUID.fromString("3a62a536-8846-4b19-b3ce-31f76d1ddd18");
     private ProgressionService() {}
+    public static boolean purchaseSkill(ServerPlayer player, PlayerData data, String id, int mentorEntityId) {
+        com.bleachmod.entity.QuestNpcEntity npc = null;
+        if (mentorEntityId != -1) {
+            net.minecraft.world.entity.Entity entity = player.level().getEntity(mentorEntityId);
+            if (!(entity instanceof com.bleachmod.entity.QuestNpcEntity questNpc) || player.distanceToSqr(questNpc) > 36.0D) {
+                return false;
+            }
+            npc = questNpc;
+        }
+        if ("shunpo".equals(id)) {
+            if (npc == null || !"yoruichi".equals(npc.getNpcId())) {
+                return false;
+            }
+            if (data.getStatus().getDodgePracticeCount() < StatusData.SHUNPO_REQUIRED_DODGES) {
+                return false;
+            }
+        }
+        return purchaseSkill(data, id);
+    }
+
     public static boolean purchaseSkill(PlayerData data, String id) {
-        if (!data.getStatus().hasCreatedCharacter() || !"zanpakuto".equals(id)) return false;
+        if (!data.getStatus().hasCreatedCharacter()) return false;
+        if ("shunpo".equals(id)) {
+            if (!"shinigami".equals(data.getCharacter().getRace())) return false;
+            if (data.getSkills().getLevel("shunpo") >= 1) return false;
+            if (data.getResources().isStaminaExhausted()) return false;
+            if (!data.getResources().consumeTrainingPoints(100)) return false;
+            data.getSkills().registerOrUpdate("shunpo", 1);
+            data.getSkills().setSkillLevel("shunpo", 1);
+            data.getCharacter().setMastery("hoho", "shunpo", 0.0D);
+            return true;
+        }
+        if (!"zanpakuto".equals(id)) return false;
         int next=data.getSkills().getLevel(id)+1;
         if (!data.getCharacter().isFormDiscovered(next==1?"shikai":"bankai")) return false;
         return data.getSkills().tryPurchase(id,data.getResources());
