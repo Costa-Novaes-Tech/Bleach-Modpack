@@ -56,6 +56,19 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation ANIM_BASIC_TRIDENT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_basic_trident");
     private static final RawAnimation ANIM_BASIC_TRIDENT_IDLE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_basic_trident_idle");
     private static final RawAnimation ANIM_BASIC_TRIDENT_THROW = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_basic_trident_throw");
+    private static final RawAnimation ANIM_CROUCH_ENTER = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_crouch_enter");
+    private static final RawAnimation ANIM_CROUCH_IDLE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_crouch_idle");
+    private static final RawAnimation ANIM_CROUCH_WALK = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_crouch_walk");
+    private static final RawAnimation ANIM_CROUCH_EXIT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_crouch_exit");
+    private static final RawAnimation ANIM_SLIDE_START = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_slide_start");
+    private static final RawAnimation ANIM_SLIDE_LOOP = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_slide_loop");
+    private static final RawAnimation ANIM_SLIDE_EXIT_CROUCH = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_slide_exit_crouch");
+    private static final RawAnimation ANIM_SLIDE_EXIT_RUN = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_slide_exit_run");
+    private static final RawAnimation ANIM_SHUNPO_LAUNCH = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_launch");
+    private static final RawAnimation ANIM_SHUNPO_ARRIVE_FWD = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_fwd");
+    private static final RawAnimation ANIM_SHUNPO_ARRIVE_BACK = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_back");
+    private static final RawAnimation ANIM_SHUNPO_ARRIVE_LEFT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_left");
+    private static final RawAnimation ANIM_SHUNPO_ARRIVE_RIGHT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_right");
 
     public HumanoidDummyEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -130,6 +143,19 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
                 case "basic_trident" -> ANIM_BASIC_TRIDENT;
                 case "basic_trident_idle" -> ANIM_BASIC_TRIDENT_IDLE;
                 case "basic_trident_throw" -> ANIM_BASIC_TRIDENT_THROW;
+                case "crouch_enter" -> ANIM_CROUCH_ENTER;
+                case "crouch_idle" -> ANIM_CROUCH_IDLE;
+                case "crouch_walk" -> ANIM_CROUCH_WALK;
+                case "crouch_exit" -> ANIM_CROUCH_EXIT;
+                case "slide_start" -> ANIM_SLIDE_START;
+                case "slide_loop" -> ANIM_SLIDE_LOOP;
+                case "slide_exit_crouch" -> ANIM_SLIDE_EXIT_CROUCH;
+                case "slide_exit_run" -> ANIM_SLIDE_EXIT_RUN;
+                case "shunpo_launch" -> ANIM_SHUNPO_LAUNCH;
+                case "shunpo_arrive_fwd" -> ANIM_SHUNPO_ARRIVE_FWD;
+                case "shunpo_arrive_back" -> ANIM_SHUNPO_ARRIVE_BACK;
+                case "shunpo_arrive_left" -> ANIM_SHUNPO_ARRIVE_LEFT;
+                case "shunpo_arrive_right" -> ANIM_SHUNPO_ARRIVE_RIGHT;
                 default -> ANIM_CALIB_NEUTRAL;
             };
             return state.setAndContinue(target);

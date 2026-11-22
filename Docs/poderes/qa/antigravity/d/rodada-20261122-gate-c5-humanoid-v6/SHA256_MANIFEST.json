@@ -1,0 +1,50 @@
+{
+  "clipes_individuais/01_agachar_tatico_v6_025x.mp4": {
+    "bytes": 3255588,
+    "sha256": "45b1db6152b8756a43f095368d0b8af80146aea8004661d237ae7e242948b19f"
+  },
+  "clipes_individuais/02_deslizar_corrida_v6_025x.mp4": {
+    "bytes": 6290594,
+    "sha256": "7832625188e2e71e90ac3cf27739e4dab6edf700725a8b8435fdde7818d72502"
+  },
+  "clipes_individuais/03_shunpo_4_direcoes_v6_025x.mp4": {
+    "bytes": 1224392,
+    "sha256": "429c42b6d7b336131b1cefcd50724b3487541fa8118fcc5a7e6ebf99ec7d08e7"
+  },
+  "forge_latest.log": {
+    "bytes": 20729,
+    "sha256": "acb4db012227ed9aea4fd89e59fee9d575d0e656c50251a417811cd6b56bc7fd"
+  },
+  "gate_c5_humanoid_v6_in_game_realtime_1x.mp4": {
+    "bytes": 4645097,
+    "sha256": "2f24e0f1eb20e0640379ab953a14aad904b20761f99b744569273287dbd1dd2f"
+  },
+  "gate_c5_humanoid_v6_in_game_slow_025x.mp4": {
+    "bytes": 10875035,
+    "sha256": "8df263439f1becd2ff54f2c770c79e27f3dac554040fcd9e944cc229c94fab61"
+  },
+  "gate_c5_qa_summary.json": {
+    "bytes": 11395,
+    "sha256": "cf7170d9c919b4dfd5eff21270f5d824878356ea33c597a7405b2721ea5a025c"
+  },
+  "prancha_01_agachar_tatico.png": {
+    "bytes": 648140,
+    "sha256": "73000eae0e628d8a8820a403432f1598a65db0820a3f3ca78cd204620295cadc"
+  },
+  "prancha_02_deslizar_na_corrida.png": {
+    "bytes": 657138,
+    "sha256": "e8359efea1576e84f4e55fbd844038e7be07103a04e1d6b9c86f006191947d72"
+  },
+  "prancha_03_shunpo_4_direcoes_tiras_pb.png": {
+    "bytes": 488632,
+    "sha256": "b26070ad379053c4284910e8b18d2f651142fd1433310acd634ad8c366a1cc2d"
+  },
+  "relatorio-gate-c5-humanoide-v6.md": {
+    "bytes": 5855,
+    "sha256": "b68ddccd37660a61877a5a176163e7ae9e0edd8f9f61d215542838a0cc857e3f"
+  },
+  "telemetria_gate_c5.jsonl": {
+    "bytes": 352188,
+    "sha256": "aed99d5e58016eafec1922ec96f0f6f75a795820d833aef18a55317b73722fb4"
+  }
+}
