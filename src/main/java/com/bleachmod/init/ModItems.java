@@ -3,6 +3,7 @@ package com.bleachmod.init;
 import com.bleachmod.Reference;
 import com.bleachmod.registry.ModEntities;
 import net.minecraft.world.item.Item;
+import com.bleachmod.common.item.ShinigamiYariItem;
 import com.bleachmod.common.item.WorldTravelItem;
 import com.bleachmod.common.item.ZanpakutoItem;
 import com.bleachmod.server.world.HistoryWorld;
@@ -33,6 +34,10 @@ public final class ModItems {
     /** Zaraki Kenpachi's notched blade; its Shikai becomes the oversized Nozarashi cleaver. */
     public static final RegistryObject<Item> NOZARASHI = ITEMS.register("nozarashi",
             ZanpakutoItem::new);
+
+    /** Unique craftable Shinigami Yari polearm (Gate D). */
+    public static final RegistryObject<Item> SHINIGAMI_YARI = ITEMS.register("shinigami_yari",
+            ShinigamiYariItem::new);
 
     public static final RegistryObject<Item> QUINCY_BOW = ITEMS.register("quincy_bow",
             com.bleachmod.common.quincy.QuincyBowItem::new);

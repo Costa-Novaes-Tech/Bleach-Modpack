@@ -13,6 +13,8 @@
   "hud.bleachmod.quests.automatic": "Automatic",
   "hud.bleachmod.benihime.path_charges": "Path: %s/3 charges",
   "item.bleachmod.benihime": "Benihime",
+  "item.bleachmod.shinigami_yari": "Shinigami Yari Spear",
+  "tooltip.bleachmod.shinigami_yari": "Unique polearm · Reach +1.25",
   "message.bleachmod.benihime.sealed": "Sealed Benihime: train with your sword to discover Shikai.",
   "message.bleachmod.benihime.busy": "Finish your current technique first.",
   "message.bleachmod.benihime.cooldown": "Benihime technique is cooling down.",

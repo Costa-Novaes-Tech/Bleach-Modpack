@@ -13,6 +13,8 @@
   "hud.bleachmod.quests.automatic": "Automático",
   "hud.bleachmod.benihime.path_charges": "Caminho: %s/3 cargas",
   "item.bleachmod.benihime": "Benihime",
+  "item.bleachmod.shinigami_yari": "Lança Yari Shinigami",
+  "tooltip.bleachmod.shinigami_yari": "Arma de haste única · Alcance +1,25",
   "message.bleachmod.benihime.sealed": "Benihime selada: treine com a espada para descobrir a Shikai.",
   "message.bleachmod.benihime.busy": "Conclua a técnica atual antes de iniciar outra.",
   "message.bleachmod.benihime.cooldown": "Técnica da Benihime em recarga.",
