@@ -18,7 +18,8 @@
 | **Gate C.2 v3** | `66672850` | Silhueta robusta em A-stance + lateralidade real `-X = direita` comprovada em jogo + itens/blocos vanilla reais via `BlockAndItemGeoLayer` + primeira versão das ações básicas | `Docs/poderes/qa/antigravity/d/rodada-20261120-gate-c2-humanoid-v3/` |
 | **Gate C.3 v4** | `fdd426a4` | Ajuste `-5%` nos braços (`±6.15`, `±12.5° Z`) + reconstrução de `eat`, `drink_potion`, `punch_bare`, `mine_pickaxe`, `chop_axe`, `basic_sword` e `basic_trident` | `Docs/poderes/qa/antigravity/d/rodada-20261120-gate-c3-humanoid-v4/` |
 | **Gate C.4 v5** | `9edbf288` | `eat` e `drink_potion` resolvidos por FK da ponta/ícone (`+35° Y`, poção `43°` direto na boca), boxeador Esq-Dir na altura dos ombros, Pá (`dig_shovel`), Enxada (`till_hoe`) e combo 2 golpes na espada (`basic_sword_swing` + `basic_sword_swing_2`) | `Docs/poderes/qa/antigravity/d/rodada-20261120-gate-c4-humanoid-v5/` |
-| **Gate C.5 v6** | *(commit desta etapa)* | **Base humanoide promovida (`39` clipes):** Agachar Tático Shinigami (`4` clipes, walk FK `0.0309`), Deslize Atlético na Corrida (`4` clipes, `head_y=14.9 px`, `min_y=0.0`, saídas para agachar e corrida) e Shunpo 4 Direções (`5` clipes sincronizados aos `8` ticks reais + `10` tiras P&B de `ShunpoVisuals`) | `Docs/poderes/qa/antigravity/d/rodada-20261122-gate-c5-humanoid-v6/` |
+| **Gate C.5 v6** | `4fdc9c79` | Agachar Tático Shinigami (`4` clipes, walk FK `0.0309`), Deslize Atlético na Corrida (`4` clipes) e Shunpo 4 Direções (`5` clipes + `10` tiras P&B de `ShunpoVisuals`) | `Docs/poderes/qa/antigravity/d/rodada-20261122-gate-c5-humanoid-v6/` |
+| **Gate C.6 v7** | *(aprovado e commitado)* | **Base humanoide promovida (`40` clipes + Equipamentos Vanilla completos):** Slide lateral 4-pontos no quadril (`hips 0.97 px`, `hand_left 0.39 px`, `foot_right Z=-11.13 px`, SLERP nas transições, auditado 360°), Shunpo lateral nos 2 pés (`diff=0.15 px`), **Armaduras Vanilla articuladas** (Ferro/Diamante/Netherite/Ouro/Couro via `VanillaArmorAndElytraLayer`) e **Elytra** (dobrada + voo aberto `elytra_glide`) | `Docs/poderes/qa/antigravity/d/rodada-20261122-gate-c6-humanoid-v7/` |
 
 ---
 
@@ -71,11 +72,11 @@ Referência funcional: `tools/lab_d_qa/forge_spear_qa/src/com/labd/spearqa/Human
 
 ---
 
-## 3. Próximos Passos Planejados (Aguardando Aprovação Humana do Gate C.2)
+## 3. Próximos Passos Planejados (Gate C.6 v7 Aprovado -> Avançando para Gate D)
 
-1. **Gate D — Integração Armada da Lança sobre a Base Humanoide v3:**
-   - Trazer a lança (modelo enxuto e proporcional) para `socket_weapon_right` do rig `v3` (`20` bones / `23` cubos), construindo pose armada, corrida armada e o caso de verificação do combo sem herdar o antigo rig robótico `v11` (`126` cubos) nem seus sinais invertidos.
-   - Validar com vídeos `0.25x` + `1.0x`, zero atravessamento da haste no tronco/ombro e encaixe contínuo das duas mãos.
+1. **Gate D — Integração Armada da Lança sobre a Base Humanoide v7:**
+   - Trazer a lança (modelo voxel enxuto e proporcional, estilo Shinigami/Yari) para `socket_weapon_right` do rig `v7` (`20` bones / `23` cubos + armaduras/Elytra já compatíveis), construindo locomoção armada (`idle`, `walk`, `run`), guarda/defesa, estocadas e combo de 3 golpes com encaixe real das duas mãos (`2H IK/FK`) sem herdar o antigo rig robótico `v11` (`126` cubos) nem seus sinais invertidos.
+   - Validar em Forge `1.20.1` + GeckoLib `4.8.4` com vídeos `0.25x` + `1.0x`, pranchas multiframe, zero atravessamento da haste no tronco/ombro e teste com Armadura de Ferro vestida.
 2. **Gate E — Protótipo Skin Layers 3D Opcional (Ambiente SRG):**
    - Executar matriz completa (mod ausente, presente ativo, camada 3D desligada por peça, slim/classic e futuras variações de gênero/silhueta) em ambiente SRG compatível com `skinlayers3d-forge-1.11.4-mc1.20.1.jar`, mantendo integração estritamente opt-in.
 3. **Somente após revisão humana completa do piloto do jogador:** integrar ao `bleachmod` e expandir a biblioteca para NPCs e Hollows.

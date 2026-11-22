@@ -69,6 +69,7 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
     private static final RawAnimation ANIM_SHUNPO_ARRIVE_BACK = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_back");
     private static final RawAnimation ANIM_SHUNPO_ARRIVE_LEFT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_left");
     private static final RawAnimation ANIM_SHUNPO_ARRIVE_RIGHT = RawAnimation.begin().thenPlayAndHold("animation.humanoid.humanoid_shunpo_arrive_right");
+    private static final RawAnimation ANIM_ELYTRA_GLIDE = RawAnimation.begin().thenLoop("animation.humanoid.humanoid_elytra_glide");
 
     public HumanoidDummyEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -156,6 +157,7 @@ public class HumanoidDummyEntity extends PathfinderMob implements GeoEntity {
                 case "shunpo_arrive_back" -> ANIM_SHUNPO_ARRIVE_BACK;
                 case "shunpo_arrive_left" -> ANIM_SHUNPO_ARRIVE_LEFT;
                 case "shunpo_arrive_right" -> ANIM_SHUNPO_ARRIVE_RIGHT;
+                case "elytra_glide" -> ANIM_ELYTRA_GLIDE;
                 default -> ANIM_CALIB_NEUTRAL;
             };
             return state.setAndContinue(target);
