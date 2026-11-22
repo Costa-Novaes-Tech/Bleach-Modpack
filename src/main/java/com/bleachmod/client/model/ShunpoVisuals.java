@@ -388,41 +388,35 @@ public final class ShunpoVisuals {
 
             if (a < VANISH_START_TICK) {
                 float w = Mth.clamp(a / VANISH_START_TICK, 0.0F, 1.0F);
-                if (type == TransformType.POSITION && part.equals("body")) {
-                    return mix(value, 0.0F, -2.4F, 0.0F, w);
-                }
                 if (type == TransformType.ROTATION) {
-                    if (part.equals("torso") || part.equals("body")) return mix(value, 0.38F * leanSign, 0.0F, sideLean, w);
-                    if (part.equals("head")) return mix(value, -0.32F * leanSign, 0.0F, 0.0F, w);
-                    if (part.equals("rightLeg")) return mix(value, -0.58F, 0.0F, 0.05F, w);
-                    if (part.equals("leftLeg")) return mix(value, 0.64F, 0.0F, -0.05F, w);
-                    if (part.equals("rightArm")) return mix(value, 0.62F, 0.0F, 0.18F, w);
-                    if (part.equals("leftArm")) return mix(value, 0.52F, 0.0F, -0.18F, w);
+                    if (part.equals("torso") || part.equals("body")) return mix(value, 0.32F * leanSign, 0.0F, sideLean, w);
+                    if (part.equals("head")) return mix(value, -0.26F * leanSign, 0.0F, 0.0F, w);
+                    if (part.equals("rightLeg")) return mix(value, -0.45F, 0.0F, 0.04F, w);
+                    if (part.equals("leftLeg")) return mix(value, 0.50F, 0.0F, -0.04F, w);
+                    if (part.equals("rightArm")) return mix(value, 0.55F, 0.0F, 0.16F, w);
+                    if (part.equals("leftArm")) return mix(value, 0.45F, 0.0F, -0.16F, w);
                 }
                 if (type == TransformType.BEND) {
-                    if (part.equals("rightLeg") || part.equals("leftLeg")) return mix(value, 0.85F, 0.0F, 0.0F, w);
-                    if (part.equals("rightArm") || part.equals("leftArm")) return mix(value, 0.35F, 0.0F, 0.0F, w);
+                    if (part.equals("rightLeg") || part.equals("leftLeg")) return mix(value, 0.40F, 0.0F, 0.0F, w);
+                    if (part.equals("rightArm") || part.equals("leftArm")) return mix(value, 0.30F, 0.0F, 0.0F, w);
                 }
                 return value;
             }
 
             float settleT = Mth.clamp((a - VANISH_END_TICK) / Math.max(1.0F, dur - VANISH_END_TICK), 0.0F, 1.0F);
             float w = 1.0F - settleT * settleT;
-            if (type == TransformType.POSITION && part.equals("body")) {
-                return mix(value, 0.0F, -1.6F, 0.0F, w);
-            }
             if (type == TransformType.ROTATION) {
-                if (part.equals("torso") || part.equals("body")) return mix(value, 0.42F * leanSign, 0.18F, sideLean, w);
-                if (part.equals("head")) return mix(value, -0.36F * leanSign, -0.15F, 0.0F, w);
-                if (part.equals("leftLeg")) return mix(value, -0.70F, 0.0F, -0.06F, w);
-                if (part.equals("rightLeg")) return mix(value, 0.46F, 0.0F, 0.06F, w);
-                if (part.equals("rightArm")) return mix(value, -0.40F, 0.0F, 0.22F, w);
-                if (part.equals("leftArm")) return mix(value, 0.55F, 0.0F, -0.22F, w);
+                if (part.equals("torso") || part.equals("body")) return mix(value, 0.34F * leanSign, 0.14F, sideLean, w);
+                if (part.equals("head")) return mix(value, -0.28F * leanSign, -0.12F, 0.0F, w);
+                if (part.equals("leftLeg")) return mix(value, -0.52F, 0.0F, -0.05F, w);
+                if (part.equals("rightLeg")) return mix(value, 0.38F, 0.0F, 0.05F, w);
+                if (part.equals("rightArm")) return mix(value, -0.35F, 0.0F, 0.20F, w);
+                if (part.equals("leftArm")) return mix(value, 0.48F, 0.0F, -0.20F, w);
             }
             if (type == TransformType.BEND) {
-                if (part.equals("leftLeg")) return mix(value, 0.85F, 0.0F, 0.0F, w);
-                if (part.equals("rightLeg")) return mix(value, 0.35F, 0.0F, 0.0F, w);
-                if (part.equals("rightArm") || part.equals("leftArm")) return mix(value, 0.30F, 0.0F, 0.0F, w);
+                if (part.equals("leftLeg")) return mix(value, 0.45F, 0.0F, 0.0F, w);
+                if (part.equals("rightLeg")) return mix(value, 0.25F, 0.0F, 0.0F, w);
+                if (part.equals("rightArm") || part.equals("leftArm")) return mix(value, 0.25F, 0.0F, 0.0F, w);
             }
             return value;
         }
