@@ -1,0 +1,56 @@
+{
+  "assets": {
+    "classic_overlay_skin_64": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_e_skinlayers3d_v1\\ag_d_gate_e_skin_classic_64.png",
+    "slim_overlay_skin_64": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_e_skinlayers3d_v1\\ag_d_gate_e_skin_slim_64.png",
+    "slim_geo": {
+      "geo_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_e_skinlayers3d_v1\\ag_d_gate_e_humanoid_slim_v1.geo.json",
+      "bones": 20,
+      "cubes": 23,
+      "arm_width_px": 3.0
+    },
+    "shared_v7_clips": 40
+  },
+  "synced": {
+    "ag_d_gate_e_skin_classic_64.png": {
+      "bytes": 386,
+      "sha256": "1fe886df56ee7164a0b1acd6fd4d1adb95e8698f7e5f4411c3f1a0c6d4b6f5e7"
+    },
+    "ag_d_gate_e_skin_slim_64.png": {
+      "bytes": 401,
+      "sha256": "f4b32caade487e535911dd5194a0a96dd2fd91085388ee51962f2e64255a4fef"
+    },
+    "ag_d_gate_e_humanoid_slim_v1.geo.json": {
+      "bytes": 45101,
+      "sha256": "208be6a9e94fb865151fa97ad59ef17ed9293858301a7c98d8a4703adfbb0e76"
+    },
+    "ag_d_gate_e_humanoid_slim_v1.animation.json": {
+      "bytes": 1341140,
+      "sha256": "8f475dbbe1d16c8886a0fced8d99096087595adadf0853a8929e64a15d84e2b5"
+    },
+    "ag_d_gate_e_humanoid_slim_v1.png": {
+      "bytes": 837,
+      "sha256": "cd310453281ec675f93d24258d1dbb640564124fa89be2955c21fefe95f95f6b"
+    }
+  },
+  "runs": {
+    "classic": {
+      "returncode": 0,
+      "elapsed_s": 74.43
+    },
+    "slim": {
+      "returncode": 0,
+      "elapsed_s": 61.09
+    }
+  },
+  "slow_mp4": {
+    "frames": 420,
+    "duration_s": 21.0,
+    "bytes": 4314974
+  },
+  "rt_mp4": {
+    "frames": 106,
+    "duration_s": 5.3,
+    "bytes": 1923857
+  },
+  "unexpected_log_errors": []
+}

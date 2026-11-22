@@ -117,6 +117,9 @@ public class HumanoidDummyRenderer extends GeoEntityRenderer<HumanoidDummyEntity
 
         // 2. Segmented Vanilla Armor (Iron, Diamond, Netherite, Gold, Leather) & Elytra GeoRenderLayer tailored to the 20-bone articulated rig!
         addRenderLayer(new VanillaArmorAndElytraLayer(this));
+
+        // 3. Opt-In Articulated Skin Layers 3D Layer for Gate E (Classic 4px / Slim 3px, per-piece toggles, auto-armor suppression!)
+        addRenderLayer(new ArticulatedSkinLayers3DLayer(this));
     }
 
     private static final class VanillaArmorAndElytraLayer extends GeoRenderLayer<HumanoidDummyEntity> {

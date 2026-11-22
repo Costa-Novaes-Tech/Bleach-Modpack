@@ -1,0 +1,34 @@
+{
+  "forge_classic_latest.log": {
+    "bytes": 19620,
+    "sha256": "052304a0fdbee35f82ce8568e2f8d2e62392b8f46d9e651a7a1b8dfc6fe58deb"
+  },
+  "forge_slim_latest.log": {
+    "bytes": 19463,
+    "sha256": "f8f015b819ecde3b44f57986bd7241f71a4421fecd66a8c0436b6987dc8a959e"
+  },
+  "gate_e_qa_summary.json": {
+    "bytes": 2051,
+    "sha256": "cef8297d117f87ab47c4d532e7cb8ccb8f8badd9b6edebb1c4f0deabac91b6c4"
+  },
+  "gate_e_skinlayers3d_v1_in_game_realtime_1x.mp4": {
+    "bytes": 1923857,
+    "sha256": "6f8fb12e80f6ac73f5842e13e969b28428a36b531ce734d3b6ddf565e4a74f2f"
+  },
+  "gate_e_skinlayers3d_v1_in_game_slow_025x.mp4": {
+    "bytes": 4314974,
+    "sha256": "6df1139f63996e896061d3d3bf250d06c7d5675cf9765dc9ba79240e3dc17269"
+  },
+  "prancha_01_skin3d_classic_matriz.png": {
+    "bytes": 585580,
+    "sha256": "f972052a29251c00eca58e5787bbb3736a5162bc52bed8df0a2b06cae7e0fc01"
+  },
+  "prancha_02_skin3d_slim_3px.png": {
+    "bytes": 382320,
+    "sha256": "0c8cf3c3038cb43b673f09f712b185e2d963876aa3bf8fec37081afad8052364"
+  },
+  "relatorio-gate-e-skinlayers3d-v1.md": {
+    "bytes": 4383,
+    "sha256": "e02dcf026ec3f8b3405f511c9f93e122d39cedf6bb7ce5d5b299efc1dac2c2ef"
+  }
+}
