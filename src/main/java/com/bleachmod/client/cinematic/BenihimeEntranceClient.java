@@ -1,7 +1,10 @@
 package com.bleachmod.client.cinematic;
 
 import com.bleachmod.Reference;
+import com.bleachmod.client.model.BenihimeMarionetteAnimatable;
+import com.bleachmod.client.model.BenihimeMarionetteRenderer;
 import com.bleachmod.common.visual.BenihimeEntranceGeometry;
+import com.bleachmod.common.visual.BenihimeEntranceTimeline;
 import com.bleachmod.common.visual.BenihimeStage;
 import com.mojang.blaze3d.vertex.*;
 import dev.kosmx.playerAnim.api.TransformType;
@@ -11,7 +14,9 @@ import dev.kosmx.playerAnim.core.util.Vec3f;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationFactory;
 import net.minecraft.client.*;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -32,6 +37,7 @@ import com.mojang.brigadier.arguments.*;
 public final class BenihimeEntranceClient {
     private record Scene(long start,Vec3 anchor,Vec3 forward,Vec3 actorForward,boolean bench){ }
     private static final Map<Integer,Scene> SCENES=new HashMap<>();
+    private static final Map<Integer,BenihimeMarionetteAnimatable> MARIONETTES=new HashMap<>();
     private static net.minecraft.client.multiplayer.ClientLevel world;
     private static CameraType previous;
     private static java.lang.reflect.Method cameraPosition;
@@ -73,7 +79,7 @@ public final class BenihimeEntranceClient {
         if(fresh&&mc.player!=null&&mc.player.getId()==id&&age<20)cameraEnabled=true;
     }
     private static double age(Scene s,float partial){return s.bench?(paused>=0?paused:benchTicks+partial):world.getGameTime()-s.start+partial;}
-    private static void finish(int id){var s=SCENES.remove(id);BenihimeEntranceAudio.stop(id);if(s!=null&&!s.bench&&age(s,0)>=520)com.bleachmod.client.particle.BenihimeRenderer.beginFollowing(id,s.anchor,s.forward);}
+    private static void finish(int id){var s=SCENES.remove(id);MARIONETTES.remove(id);BenihimeEntranceAudio.stop(id);if(s!=null&&!s.bench&&age(s,0)>=520)com.bleachmod.client.particle.BenihimeRenderer.beginFollowing(id,s.anchor,s.forward);}
     private static Scene local(){var mc=Minecraft.getInstance();return mc.player==null?null:SCENES.get(mc.player.getId());}
     private static boolean following(Scene s){return s!=null&&s.bench&&paused<0&&benchTicks>=560;}
     public static boolean benchFollowing(){return following(local());}
@@ -82,7 +88,7 @@ public final class BenihimeEntranceClient {
     public static void endRecording(){if(dev()){recording=0;pendingCapture=null;}}
     private static boolean cameraActive(){var mc=Minecraft.getInstance();return local()!=null&&!following(local())&&(local().bench||com.bleachmod.client.ClientVisualConfig.BENIHIME_CAMERA.get())&&cameraEnabled&&!CinematicDirector.localActive()&&mc.screen==null&&mc.getCameraEntity()==mc.player;}
     private static void restore(){var mc=Minecraft.getInstance();if(previous!=null&&mc.options.getCameraType()==CameraType.THIRD_PERSON_BACK)mc.options.setCameraType(previous);previous=null;}
-    private static void clear(){restore();BenihimeEntranceAudio.clear();SCENES.clear();world=null;paused=-1;recording=0;lastCapture=-1;pendingCapture=null;benchTicks=0;captureSerial=0;inspection=-1;autoInspect=false;benchFollow=null;}
+    private static void clear(){restore();BenihimeEntranceAudio.clear();SCENES.clear();MARIONETTES.clear();world=null;paused=-1;recording=0;lastCapture=-1;pendingCapture=null;benchTicks=0;captureSerial=0;inspection=-1;autoInspect=false;benchFollow=null;}
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e){clear();}
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
         if(e.phase!=TickEvent.Phase.END)return;var mc=Minecraft.getInstance();
@@ -120,34 +126,159 @@ public final class BenihimeEntranceClient {
                 for(var v:List.of(q.a(),q.b(),q.c(),q.d())){int c=q.color();floor.vertex(matrix,(float)v.x,(float)v.y,(float)v.z).color(c>>>24,(c>>>16)&255,(c>>>8)&255,c&255).endVertex();}
         }
         buffer.endBatch(Types.FLOOR);
-        var vertices=buffer.getBuffer(Types.SCENE);
+        var poseStack=e.getPoseStack();
+        var cameraPos=e.getCamera().getPosition();
+        var renderer=BenihimeMarionetteRenderer.shared();
         for(var entry:SCENES.entrySet()){
             var s=entry.getValue();if(mc.player.distanceToSqr(s.anchor)>96*96)continue;
-            var origin=s.anchor.subtract(e.getCamera().getPosition());var forward=s.forward;boolean idle=following(s);
-            if(idle){double now=benchTicks+e.getPartialTick();if(benchFollow==null){benchFollow=new com.bleachmod.common.visual.BenihimeFollowMotion.Pose(s.anchor,(float)Math.toDegrees(Math.atan2(-s.forward.x,s.forward.z)));followTime=now;}benchFollow=com.bleachmod.common.visual.BenihimeFollowMotion.advance(benchFollow,mc.player.getPosition(e.getPartialTick()),mc.player.getYRot(),now-followTime);followTime=now;origin=benchFollow.anchor().subtract(e.getCamera().getPosition());forward=benchFollow.forward();}
-            var terrain=BenihimeTerrain.sample(origin.add(e.getCamera().getPosition()),forward);
-            double plane=idle?0:BenihimeStage.floorWeight(age(s,e.getPartialTick()));
-            BenihimeEntranceGeometry.Ground ground=(x,z)->terrain.height(x,z)*(1-plane);
-            var geometry=idle?BenihimeEntranceGeometry.buildIdle(origin,forward,age(s,e.getPartialTick())-560,0,ground):BenihimeEntranceGeometry.build(origin,forward,Math.min(560,age(s,e.getPartialTick())),ground);
-            for(var q:geometry)for(var v:List.of(q.a(),q.b(),q.c(),q.d())){
-                int c=q.color();vertices.vertex(matrix,(float)v.x,(float)v.y,(float)v.z).color(c>>>24,(c>>>16)&255,(c>>>8)&255,c&255).endVertex();
+            double sceneAge=age(s,e.getPartialTick());
+            boolean idle=following(s);
+            if(!idle&&sceneAge<68.0)continue;
+            var worldAnchor=s.anchor;
+            var forward=s.forward;
+            if(idle){
+                double now=benchTicks+e.getPartialTick();
+                if(benchFollow==null){benchFollow=new com.bleachmod.common.visual.BenihimeFollowMotion.Pose(s.anchor,(float)Math.toDegrees(Math.atan2(-s.forward.x,s.forward.z)));followTime=now;}
+                benchFollow=com.bleachmod.common.visual.BenihimeFollowMotion.advance(benchFollow,mc.player.getPosition(e.getPartialTick()),mc.player.getYRot(),now-followTime);
+                followTime=now;
+                worldAnchor=benchFollow.anchor();
+                forward=benchFollow.forward();
+            }
+            double backOffset=idle?BenihimeMarionetteRenderer.COMBAT_BACK_OFFSET:BenihimeMarionetteRenderer.ENTRANCE_BACK_OFFSET;
+            Vec3 marionetteWorld=worldAnchor.add(forward.scale(-backOffset));
+            var animatable=MARIONETTES.computeIfAbsent(entry.getKey(),k->new BenihimeMarionetteAnimatable());
+            if(idle){
+                animatable.setClip(BenihimeMarionetteAnimatable.CLIP_IDLE);
+                animatable.setTick(Math.max(0.0,sceneAge-560.0));
+            }else{
+                animatable.setClip(BenihimeMarionetteAnimatable.CLIP_ENTRANCE);
+                animatable.setTick(Math.min(560.0,Math.max(0.0,sceneAge)));
+            }
+            float riseGrowth=idle?1.0F:(float)BenihimeEntranceTimeline.progress(sceneAge,68.0,108.0);
+            int packedLight=LevelRenderer.getLightColor(mc.level,BlockPos.containing(marionetteWorld.add(0,3.0,0)));
+            renderer.renderMarionette(poseStack,animatable,buffer,marionetteWorld.subtract(cameraPos),forward,BenihimeMarionetteRenderer.DEFAULT_SCALE,riseGrowth,packedLight);
+
+            // Luminous crimson surgical threads linking Benihime's hands to the caster during suture (t=340..448) and final manga bond (t=448..555)
+            if(!idle&&sceneAge>=340.0&&sceneAge<=556.0){
+                emitEntranceThreads(buffer,matrix,s,cameraPos,sceneAge);
             }
         }
-        buffer.endBatch(Types.SCENE);
+    }
+    private static void emitEntranceThreads(net.minecraft.client.renderer.MultiBufferSource.BufferSource buffer,
+                                            org.joml.Matrix4f matrix, Scene s, Vec3 cameraPos, double age){
+        double fadeIn=BenihimeEntranceTimeline.progress(age,340.0,362.0);
+        double fadeOut=1.0-BenihimeEntranceTimeline.progress(age,538.0,556.0);
+        double alphaScale=Mth.clamp(fadeIn*fadeOut,0.0,1.0);
+        if(alphaScale<=0.02)return;
+
+        Vec3 base=s.anchor.subtract(cameraPos);
+        Vec3 left=com.bleachmod.common.visual.SenbonGeometry.left(s.forward);
+        Vec3 behind=s.forward.scale(-1.0);
+        // Smooth blend from active suture hand positions (340..448) to grounded manga-pose fingertips (448..556)
+        double settle=BenihimeEntranceTimeline.progress(age,442.0,474.0);
+        double osc=Math.sin(age*0.32)*0.16*(1.0-settle);
+        double lift=Math.cos(age*0.28)*0.12*(1.0-settle);
+
+        Vec3 sutureL=base.add(left.scale(0.45+osc*0.35)).add(0,1.25-lift*0.5,0).add(behind.scale(0.10));
+        Vec3 sutureR=base.add(left.scale(-0.48-osc)).add(0,1.35+lift,0).add(behind.scale(0.05));
+        Vec3 groundL=base.add(left.scale(1.35)).add(0,0.20,0).add(behind.scale(0.95));
+        Vec3 groundR=base.add(left.scale(-1.35)).add(0,0.20,0).add(behind.scale(0.95));
+        Vec3 handL=sutureL.lerp(groundL,settle);
+        Vec3 handR=sutureR.lerp(groundR,settle);
+
+        // Player suture anchor points (kneeling torso/shoulders/arms/collar)
+        double bodyDrop=com.bleachmod.common.visual.BenihimePlayerPose.bodyOffset(age)/16.0;
+        double shoulderY=Math.max(0.75,1.26+bodyDrop);
+        double wristY=Math.max(0.45,0.88+bodyDrop);
+        Vec3 pShoulderL=base.add(left.scale(0.32)).add(0,shoulderY,0).add(behind.scale(-0.04));
+        Vec3 pShoulderR=base.add(left.scale(-0.32)).add(0,shoulderY,0).add(behind.scale(-0.04));
+        Vec3 pCollar=base.add(0,shoulderY+0.12,0).add(behind.scale(-0.10));
+        Vec3 pWristL=base.add(left.scale(0.42)).add(0,wristY,0).add(behind.scale(-0.18));
+        Vec3 pWristR=base.add(left.scale(-0.42)).add(0,wristY,0).add(behind.scale(-0.18));
+
+        int mainAlpha=(int)(210*alphaScale);
+        int softAlpha=(int)(145*alphaScale);
+        int coreColor=(0xE62248<<8)|mainAlpha;
+        int fineColor=(0xFF4F72<<8)|softAlpha;
+
+        var vc=buffer.getBuffer(Types.FLOOR);
+        BenihimeMarionetteRenderer.emitSurgicalThread(vc,matrix,handL,pShoulderL,0.016,coreColor,0.12+0.14*settle,7);
+        BenihimeMarionetteRenderer.emitSurgicalThread(vc,matrix,handR,pShoulderR,0.016,coreColor,0.12+0.14*settle,7);
+        BenihimeMarionetteRenderer.emitSurgicalThread(vc,matrix,handL,pWristL,0.013,fineColor,0.10+0.18*settle,6);
+        BenihimeMarionetteRenderer.emitSurgicalThread(vc,matrix,handR,pWristR,0.013,fineColor,0.10+0.18*settle,6);
+        if(settle<0.92){
+            int stitchAlpha=(int)(195*alphaScale*(1.0-settle));
+            int stitchColor=(0xFF335C<<8)|stitchAlpha;
+            BenihimeMarionetteRenderer.emitSurgicalThread(vc,matrix,handR,pCollar,0.014,stitchColor,0.06,5);
+            BenihimeMarionetteRenderer.emitSurgicalThread(vc,matrix,handL,pCollar,0.012,stitchColor,0.06,5);
+        }
+        buffer.endBatch(Types.FLOOR);
     }
     private record Shot(Vec3 eye,Vec3 focus,float fov){ }
+    private static double quintEase(double age,double from,double to){
+        double t=Mth.clamp((age-from)/(to-from),0,1);
+        return t*t*t*(t*(t*6-15)+10);
+    }
+    private static Shot blendShot(Shot a,Shot b,double t){
+        return new Shot(a.eye.lerp(b.eye,t),a.focus.lerp(b.focus,t),(float)Mth.lerp(t,a.fov,b.fov));
+    }
+    /**
+     * Pass 8 entrance camera calibrated to ENTRANCE_BACK_OFFSET = 13.5 (curtain at Z_behind = +9.09):
+     * NEVER clips behind the curtain; frames left-hand hem grip -> 9.5-block long crawl -> low suture -> tight manga close-up!
+     */
+    private static Shot marionetteShot(Scene s,double age){
+        Vec3 a=s.anchor,f=s.forward;
+        Vec3 left=com.bleachmod.common.visual.SenbonGeometry.left(f),behind=f.scale(-1.0);
+        // Stage-relative helper: x = +left, y = up, z = +behind player
+        java.util.function.Function<Vec3,Vec3> pt=v->a.add(left.scale(v.x)).add(0,v.y,0).add(behind.scale(v.z));
+
+        Shot wideCurtain=new Shot(pt.apply(new Vec3(0.8,2.1,-4.8)),pt.apply(new Vec3(0.0,3.2,8.8)),52F);
+        // Left-hand curtain emergence & delicate wrist-twist close-up (Z_behind = +4.4 is 4.69 blocks IN FRONT of curtain +9.09!)
+        double pullT=quintEase(age,172.0,218.0);
+        Shot curtainGrip=new Shot(
+                pt.apply(new Vec3(Mth.lerp(pullT,2.10,3.05),Mth.lerp(pullT,2.75,2.95),Mth.lerp(pullT,4.40,1.60))),
+                pt.apply(new Vec3(Mth.lerp(pullT,0.15,0.65),Mth.lerp(pullT,2.70,3.45),Mth.lerp(pullT,8.75,9.30))),
+                (float)Mth.lerp(pullT,38.0,48.0));
+        // Dynamic 3/4 tracking shot following Benihime's 4 full crawl strides (9.5 blocks) out of the curtain up to the player!
+        double crawlT=quintEase(age,222.0,348.0);
+        Shot crawlTrack=new Shot(
+                pt.apply(new Vec3(Mth.lerp(crawlT,-3.40,-2.85),Mth.lerp(crawlT,2.55,2.05),Mth.lerp(crawlT,-1.80,-4.20))),
+                pt.apply(new Vec3(0.0,Mth.lerp(crawlT,2.50,1.95),Mth.lerp(crawlT,7.80,1.90))),
+                50F);
+        // Intimate low 3/4 surgical suture right behind the player with glowing crimson threads
+        double sutPan=quintEase(age,356.0,442.0);
+        Shot sutureClose=new Shot(
+                pt.apply(new Vec3(Mth.lerp(sutPan,-2.15,-1.40),Mth.lerp(sutPan,1.68,1.52),Mth.lerp(sutPan,-2.55,-2.95))),
+                pt.apply(new Vec3(0.0,1.62,0.65)),
+                42F);
+        // TIGHT SYMMETRIC MANGA FINAL CLOSE-UP (media_1795374876144_2aa99e88.jpg) during "Kannonbiraki Benihime Aratame" (461..545)!
+        double heroZoom=quintEase(age,462.0,524.0);
+        Shot mangaFinal=new Shot(
+                pt.apply(new Vec3(0.0,Mth.lerp(heroZoom,1.32,1.26),Mth.lerp(heroZoom,-3.90,-3.52))),
+                pt.apply(new Vec3(0.0,Mth.lerp(heroZoom,2.24,2.16),1.00)),
+                (float)Mth.lerp(heroZoom,44.0,41.0));
+
+        if(age<116.0)return wideCurtain;
+        if(age<136.0)return blendShot(wideCurtain,curtainGrip,quintEase(age,116.0,136.0));
+        if(age<216.0)return curtainGrip;
+        if(age<244.0)return blendShot(curtainGrip,crawlTrack,quintEase(age,216.0,244.0));
+        if(age<344.0)return crawlTrack;
+        if(age<364.0)return blendShot(crawlTrack,sutureClose,quintEase(age,344.0,364.0));
+        if(age<444.0)return sutureClose;
+        if(age<466.0)return blendShot(sutureClose,mangaFinal,quintEase(age,444.0,466.0));
+        return mangaFinal;
+    }
     private static Shot shot(Scene s,double age){
         Vec3 a=s.anchor,f=s.forward,right=new Vec3(-f.z,0,f.x);Vec3 eye,focus;float fov=55;
-        if(s.bench&&angle.equals("hand")){eye=a.add(f.scale(-7)).add(right.scale(4)).add(0,5,0);focus=a.add(f.scale(-12)).add(right.scale(.5)).add(0,4.6,0);fov=45;}
-        else if(s.bench&&angle.equals("side")){eye=a.add(right.scale(19)).add(f.scale(-5)).add(0,6,0);focus=a.add(f.scale(-10)).add(0,4.8,0);}
+        if(s.bench&&angle.equals("hand")){eye=a.add(f.scale(-0.6)).add(right.scale(-2.0)).add(0,2.55,0);focus=a.add(f.scale(-4.35)).add(right.scale(-0.15)).add(0,2.55,0);fov=40;}
+        else if(s.bench&&angle.equals("side")){eye=a.add(right.scale(9.5)).add(f.scale(-2.5)).add(0,3.2,0);focus=a.add(f.scale(-4.5)).add(0,2.4,0);fov=50;}
         else if(age<72&&!s.bench){double t=Mth.clamp(age/50,0,1);double face=com.bleachmod.common.visual.BenihimePlayerPose.faceHeight(age);eye=a.add(s.actorForward.scale(2.3-.7*t)).add(0,face+.12,0);focus=a.add(0,face,0);fov=42;}
-        else if(s.bench){double t=1;double lateral=2*t*(1-com.bleachmod.common.visual.BenihimeEntranceTimeline.progress(age,340,450));eye=a.add(f.scale(3+5*t)).add(right.scale(lateral)).add(0,1.5+1.6*t,0);focus=a.add(f.scale(-8*t)).add(0,1+2.5*t,0);fov=58;}
+        else if(s.bench){var ms=marionetteShot(s,Math.max(108,age));eye=ms.eye;focus=ms.focus;fov=ms.fov;}
         else{
-            var frame=com.bleachmod.common.visual.BenihimeEntranceCamera.sample(Math.max(108,age));
-            Vec3 across=com.bleachmod.common.visual.SenbonGeometry.left(f),behind=f.scale(-1);
-            eye=a.add(across.scale(frame.eye().x)).add(0,frame.eye().y,0).add(behind.scale(frame.eye().z));
-            focus=a.add(across.scale(frame.focus().x)).add(0,frame.focus().y,0).add(behind.scale(frame.focus().z));
-            fov=frame.fov();
+            var frame=marionetteShot(s,Math.max(108,age));
+            eye=frame.eye;
+            focus=frame.focus;
+            fov=frame.fov;
             if(age<108){
                 double t=com.bleachmod.common.visual.BenihimeEntranceTimeline.progress(age,72,108);
                 double faceHeight=com.bleachmod.common.visual.BenihimePlayerPose.faceHeight(age);
