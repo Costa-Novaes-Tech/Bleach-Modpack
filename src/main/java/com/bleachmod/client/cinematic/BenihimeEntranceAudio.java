@@ -39,6 +39,7 @@ final class BenihimeEntranceAudio {
         }
         for(var cue:BenihimeAudioTimeline.Cue.values()){
             if(!BenihimeAudioTimeline.due(state.lastAge,age,cue)||!state.fired.add(cue))continue;
+            if(cue==BenihimeAudioTimeline.Cue.THREADS&&!Boolean.getBoolean("bleachmod.benihimeEntranceSuture"))continue;
             if(cue.voice&&(!ClientVisualConfig.BENIHIME_VOICE.get()||(local&&state.combined)))continue;
             Vec3 source=cue.voice?position:stage;
             var sound=new SimpleSoundInstance(Reference.id(cue.event),cue.voice?SoundSource.VOICE:SoundSource.PLAYERS,

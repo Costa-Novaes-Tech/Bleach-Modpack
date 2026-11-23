@@ -158,8 +158,8 @@ public final class BenihimeEntranceClient {
             int packedLight=LevelRenderer.getLightColor(mc.level,BlockPos.containing(marionetteWorld.add(0,3.0,0)));
             renderer.renderMarionette(poseStack,animatable,buffer,marionetteWorld.subtract(cameraPos),forward,BenihimeMarionetteRenderer.DEFAULT_SCALE,riseGrowth,packedLight);
 
-            // Luminous crimson surgical threads linking Benihime's hands to the caster during suture (t=340..448) and final manga bond (t=448..555)
-            if(!idle&&sceneAge>=340.0&&sceneAge<=556.0){
+            // Luminous crimson surgical threads linking Benihime's hands to the caster during suture (temporarily disabled by default)
+            if(Boolean.getBoolean("bleachmod.benihimeEntranceSuture")&&!idle&&sceneAge>=340.0&&sceneAge<=556.0){
                 emitEntranceThreads(buffer,matrix,s,cameraPos,sceneAge);
             }
         }
@@ -245,6 +245,23 @@ public final class BenihimeEntranceClient {
                 pt.apply(new Vec3(Mth.lerp(crawlT,-3.40,-2.85),Mth.lerp(crawlT,2.55,2.05),Mth.lerp(crawlT,-1.80,-4.20))),
                 pt.apply(new Vec3(0.0,Mth.lerp(crawlT,2.50,1.95),Mth.lerp(crawlT,7.80,1.90))),
                 50F);
+        boolean sutureEnabled=Boolean.getBoolean("bleachmod.benihimeEntranceSuture");
+        if(!sutureEnabled){
+            // Wide frontal symmetric finale: pulls back frontally so the centered player and Benihime
+            // behind him are framed together in the faithful anime/manga pose.
+            double heroPull=quintEase(age,388.0,524.0);
+            Shot mangaFinal=new Shot(
+                    pt.apply(new Vec3(0.0,Mth.lerp(heroPull,2.30,2.50),Mth.lerp(heroPull,-7.60,-9.00))),
+                    pt.apply(new Vec3(0.0,Mth.lerp(heroPull,2.00,2.10),2.20)),
+                    (float)Mth.lerp(heroPull,52.0,50.0));
+            if(age<116.0)return wideCurtain;
+            if(age<136.0)return blendShot(wideCurtain,curtainGrip,quintEase(age,116.0,136.0));
+            if(age<216.0)return curtainGrip;
+            if(age<244.0)return blendShot(curtainGrip,crawlTrack,quintEase(age,216.0,244.0));
+            if(age<344.0)return crawlTrack;
+            if(age<388.0)return blendShot(crawlTrack,mangaFinal,quintEase(age,344.0,388.0));
+            return mangaFinal;
+        }
         // Intimate low 3/4 surgical suture right behind the player with glowing crimson threads
         double sutPan=quintEase(age,356.0,442.0);
         Shot sutureClose=new Shot(

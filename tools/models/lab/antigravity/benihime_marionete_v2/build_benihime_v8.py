@@ -42,6 +42,10 @@ OUT_PNG = os.path.join(BASE_DIR, "benihime_v8_atlas.png")
 TEX_W = 512
 TEX_H = 512
 
+# Temporary switch: disable entrance facial/body suture so entrance_560t settles directly
+# from crawl into the faithful anime/manga pose behind the centered player.
+ENTRANCE_SUTURE_ENABLED = False
+
 UV = {
     "face_front":  [4,   4,   188, 188],
     "porcelain":   [198, 6,   314, 122],
@@ -1099,18 +1103,132 @@ def build_model():
         (10.8, [0, -36, 0], "catmullrom"), (11.6, [0, -4, 0], "catmullrom"),
     ]}
 
-    ent_tr["suture_thread_rig"] = {"scale": [
-        (0.0, [0, 0, 0], "linear"), (17.2, [0, 0, 0], "linear"),
-        (17.6, [1, 1, 1], "catmullrom"), (22.0, [1, 1, 1], "catmullrom"), (22.6, [0, 0, 0], "catmullrom"),
-    ]}
-    ent_tr["suture_stitch_1"] = {"scale": [(0.0, [0, 0, 0], "linear"), (18.2, [0, 0, 0], "linear"), (18.7, [1, 1, 1], "catmullrom"), (22.5, [1, 1, 1], "linear")]}
-    ent_tr["suture_stitch_2"] = {"scale": [(0.0, [0, 0, 0], "linear"), (19.2, [0, 0, 0], "linear"), (19.7, [1, 1, 1], "catmullrom"), (22.5, [1, 1, 1], "linear")]}
-    ent_tr["suture_stitch_3"] = {"scale": [(0.0, [0, 0, 0], "linear"), (20.2, [0, 0, 0], "linear"), (20.7, [1, 1, 1], "catmullrom"), (22.5, [1, 1, 1], "linear")]}
-    ent_tr["suture_stitch_4"] = {"scale": [(0.0, [0, 0, 0], "linear"), (21.2, [0, 0, 0], "linear"), (21.7, [1, 1, 1], "catmullrom"), (22.5, [1, 1, 1], "linear")]}
-    ent_tr["suture_thread_needle"] = {"position": [
-        (17.6, [-4, 1, 0], "catmullrom"), (18.6, [-6, 0, -1], "catmullrom"),
-        (19.6, [ 4, 4, 1], "catmullrom"), (20.6, [-2, 0, -1], "catmullrom"), (21.6, [ 6, 4, 1], "catmullrom"),
-    ]}
+    if ENTRANCE_SUTURE_ENABLED:
+        ent_tr["suture_thread_rig"] = {"scale": [
+            (0.0, [0, 0, 0], "linear"), (17.2, [0, 0, 0], "linear"),
+            (17.6, [1, 1, 1], "catmullrom"), (22.0, [1, 1, 1], "catmullrom"), (22.6, [0, 0, 0], "catmullrom"),
+        ]}
+        ent_tr["suture_stitch_1"] = {"scale": [(0.0, [0, 0, 0], "linear"), (18.2, [0, 0, 0], "linear"), (18.7, [1, 1, 1], "catmullrom"), (22.5, [1, 1, 1], "linear")]}
+        ent_tr["suture_stitch_2"] = {"scale": [(0.0, [0, 0, 0], "linear"), (19.2, [0, 0, 0], "linear"), (19.7, [1, 1, 1], "catmullrom"), (22.5, [1, 1, 1], "linear")]}
+        ent_tr["suture_stitch_3"] = {"scale": [(0.0, [0, 0, 0], "linear"), (20.2, [0, 0, 0], "linear"), (20.7, [1, 1, 1], "catmullrom"), (22.5, [1, 1, 1], "linear")]}
+        ent_tr["suture_stitch_4"] = {"scale": [(0.0, [0, 0, 0], "linear"), (21.2, [0, 0, 0], "linear"), (21.7, [1, 1, 1], "catmullrom"), (22.5, [1, 1, 1], "linear")]}
+        ent_tr["suture_thread_needle"] = {"position": [
+            (17.6, [-4, 1, 0], "catmullrom"), (18.6, [-6, 0, -1], "catmullrom"),
+            (19.6, [ 4, 4, 1], "catmullrom"), (20.6, [-2, 0, -1], "catmullrom"), (21.6, [ 6, 4, 1], "catmullrom"),
+        ]}
+    else:
+        # Entrance suture temporarily removed: settle smoothly from crawl (17.4s) straight into
+        # the faithful anime/manga grounded pose behind the centered player (18.6..28.0s).
+        ent_tr["pelvis"] = {"position": [
+            (0.0,  [ 0.0, 0.0,   14.0], "catmullrom"),
+            (6.0,  [ 0.0, 0.0,   14.0], "catmullrom"),
+            (8.6,  [ 0.0, 0.0,   12.5], "catmullrom"),
+            (10.8, [ 0.0, 0.0,    7.5], "catmullrom"),
+            (12.2, [-2.2, 0.5,  -16.0], "catmullrom"),
+            (13.6, [ 2.2, 0.5,  -46.0], "catmullrom"),
+            (15.0, [-2.2, 0.5,  -76.0], "catmullrom"),
+            (16.4, [ 2.0, 0.4,  -98.0], "catmullrom"),
+            (17.4, [ 0.0, 0.0, -106.0], "catmullrom"),
+            (19.2, [ 0.0, 0.0, -108.0], "catmullrom"),
+            (28.0, [ 0.0, 0.0, -108.0], "catmullrom"),
+        ]}
+        ent_tr["torso_lower"] = {"rotation": [
+            (0.0,  [-38.0,  0,  0], "catmullrom"), (6.0,  [-38.0,  0,  0], "catmullrom"),
+            (8.6,  [-38.0,  0,  0], "catmullrom"), (9.8,  [-38.0,  6,  2], "catmullrom"),
+            (10.8, [-39.0, 10,  3], "catmullrom"), (11.6, [-51.5,  0,  0], "catmullrom"),
+            (12.4, [-52.5, -6,  4], "catmullrom"), (13.8, [-52.5,  6, -4], "catmullrom"),
+            (15.2, [-52.5, -6,  4], "catmullrom"), (16.6, [-52.5,  5, -3], "catmullrom"),
+            (18.4, [-51.5,  0,  0], "catmullrom"), (22.0, [-50.5,  0,  0], "catmullrom"),
+            (25.2, [-51.5,  0,  0], "catmullrom"), (28.0, [-51.5,  0,  0], "catmullrom"),
+        ]}
+        ent_tr["torso_upper"] = {"rotation": [
+            (0.0,  [-18.0,  0,  0], "catmullrom"), (6.0,  [-18.0,  0,  0], "catmullrom"),
+            (8.6,  [-18.0,  0,  0], "catmullrom"), (9.8,  [-18.0,  5,  2], "catmullrom"),
+            (10.8, [-19.0,  9,  3], "catmullrom"), (11.6, [-22.0,  0,  0], "catmullrom"),
+            (12.4, [-22.5, -5,  3], "catmullrom"), (13.8, [-22.5,  5, -3], "catmullrom"),
+            (15.2, [-22.5, -5,  3], "catmullrom"), (16.6, [-22.5,  4, -2], "catmullrom"),
+            (18.4, [-22.0,  0,  0], "catmullrom"), (22.0, [-21.0,  0,  0], "catmullrom"),
+            (25.2, [-22.0,  0,  0], "catmullrom"), (28.0, [-22.0,  0,  0], "catmullrom"),
+        ]}
+        ent_tr["neck"] = {"rotation": [
+            (0.0,  [10, 0, 0], "catmullrom"), (8.6, [10, -4, 0], "catmullrom"),
+            (10.8, [12, 4, 0], "catmullrom"), (12.4, [23, 4, -3], "catmullrom"),
+            (13.8, [23, -4, 3], "catmullrom"), (15.2, [23, 4, -3], "catmullrom"),
+            (18.4, [28, 0, 0], "catmullrom"), (28.0, [28, 0, 0], "catmullrom"),
+        ]}
+        ent_tr["head"] = {"rotation": [
+            (0.0,  [28,  0,  0], "catmullrom"), (8.4,  [26, -8,  2], "catmullrom"),
+            (10.8, [28,  4, -2], "catmullrom"), (12.4, [31,  5, -3], "catmullrom"),
+            (13.8, [31, -5,  3], "catmullrom"), (15.2, [31,  5, -3], "catmullrom"),
+            (16.6, [31, -4,  2], "catmullrom"), (18.4, [30,  0,  0], "catmullrom"),
+            (22.0, [28,  0,  1], "catmullrom"), (25.2, [30,  0, -1], "catmullrom"),
+            (28.0, [30,  0,  0], "catmullrom"),
+        ]}
+        ent_tr["clavicle_left"] = {"rotation": [
+            (0.0, [0, 0, 4], "catmullrom"), (6.0, [0, 0, 4], "catmullrom"),
+            (7.0, [8, -6, 6], "catmullrom"), (8.6, [10, -8, 8], "catmullrom"),
+            (9.8, [6, 8, 12], "catmullrom"), (10.8, [4, 16, 16], "catmullrom"),
+            (11.6, [0, 0, 4], "catmullrom"), (13.8, [8, -4, 10], "catmullrom"),
+            (16.6, [8, -4, 10], "catmullrom"), (17.4, [0, 0, 4], "catmullrom"),
+            (28.0, [0, 0, 4], "catmullrom"),
+        ]}
+        ent_tr["shoulder_left"] = {"rotation": [
+            (0.0,  [48,  0,  14], "catmullrom"), (6.0,  [64, -4,  -6], "catmullrom"),
+            (6.8,  [101, -10, -4], "catmullrom"), (7.8,  [103, -10, -4], "catmullrom"),
+            (8.6,  [103, -10, -4], "catmullrom"), (9.6,  [97,    4,  8], "catmullrom"),
+            (10.8, [87,   24, 18], "catmullrom"), (11.6, [76,    0, 18], "catmullrom"),
+            (12.8, [68,    0, 18], "catmullrom"), (13.8, [96,    8, 16], "catmullrom"),
+            (14.5, [78,    0, 18], "catmullrom"), (15.6, [68,    0, 18], "catmullrom"),
+            (16.6, [94,    8, 16], "catmullrom"), (17.3, [76,    0, 18], "catmullrom"),
+            (28.0, [76,    0, 18], "catmullrom"),
+        ]}
+        ent_tr["elbow_left"] = {"rotation": [
+            (0.0,  [14, 0, 0], "catmullrom"), (6.0, [28, 0, 0], "catmullrom"),
+            (6.8,  [18, 0, 0], "catmullrom"), (8.6, [26, 0, 0], "catmullrom"),
+            (9.6,  [26, 0, 0], "catmullrom"), (10.8, [32, 0, 0], "catmullrom"),
+            (11.6, [28, 0, 0], "catmullrom"), (12.8, [28, 0, 0], "catmullrom"),
+            (13.8, [42, 0, 0], "catmullrom"), (14.5, [26, 0, 0], "catmullrom"),
+            (15.6, [28, 0, 0], "catmullrom"), (16.6, [42, 0, 0], "catmullrom"),
+            (17.3, [28, 0, 0], "catmullrom"), (28.0, [28, 0, 0], "catmullrom"),
+        ]}
+        ent_tr["wrist_left"] = {"rotation": [
+            (0.0,  [108.0, -22.0, -94.0], "catmullrom"), (6.0, [0, -40, -10], "catmullrom"),
+            (6.8,  [0,  -8,   4], "catmullrom"), (7.4,  [0, -86,  -2], "catmullrom"),
+            (8.0,  [0, -158, -6], "catmullrom"), (8.6,  [0, -162,  6], "catmullrom"),
+            (10.8, [0, -142,  8], "catmullrom"), (11.6, [108.0, -22.0, -94.0], "catmullrom"),
+            (12.8, [110.0, -22.0, -94.0], "catmullrom"), (13.8, [26, 0, -90], "catmullrom"),
+            (14.5, [108.0, -22.0, -94.0], "catmullrom"), (15.6, [110.0, -22.0, -94.0], "catmullrom"),
+            (16.6, [26, 0, -90], "catmullrom"), (17.3, [108.0, -22.0, -94.0], "catmullrom"),
+            (28.0, [108.0, -22.0, -94.0], "catmullrom"),
+        ]}
+        ent_tr["clavicle_right"] = {"rotation": [
+            (0.0, [0, 0, -4], "catmullrom"), (11.6, [0, 0, -4], "catmullrom"),
+            (12.4, [8, 4, -10], "catmullrom"), (13.8, [-2, -2, -4], "catmullrom"),
+            (15.2, [8, 4, -10], "catmullrom"), (16.6, [-2, -2, -4], "catmullrom"),
+            (17.4, [0, 0, -4], "catmullrom"), (28.0, [0, 0, -4], "catmullrom"),
+        ]}
+        ent_tr["shoulder_right"] = {"rotation": [
+            (0.0,  [48,  0, -14], "catmullrom"), (10.8, [49,  0, -14], "catmullrom"),
+            (11.6, [76,  0, -18], "catmullrom"), (12.4, [96, -8, -16], "catmullrom"),
+            (13.1, [78,  0, -18], "catmullrom"), (14.3, [68,  0, -18], "catmullrom"),
+            (15.2, [96, -8, -16], "catmullrom"), (15.9, [78,  0, -18], "catmullrom"),
+            (17.2, [76,  0, -18], "catmullrom"), (28.0, [76,  0, -18], "catmullrom"),
+        ]}
+        ent_tr["elbow_right"] = {"rotation": [
+            (0.0,  [14, 0, 0], "catmullrom"), (10.8, [14, 0, 0], "catmullrom"),
+            (11.6, [28, 0, 0], "catmullrom"), (12.4, [42, 0, 0], "catmullrom"),
+            (13.1, [26, 0, 0], "catmullrom"), (14.3, [28, 0, 0], "catmullrom"),
+            (15.2, [42, 0, 0], "catmullrom"), (15.9, [26, 0, 0], "catmullrom"),
+            (17.2, [28, 0, 0], "catmullrom"), (28.0, [28, 0, 0], "catmullrom"),
+        ]}
+        ent_tr["wrist_right"] = {"rotation": [
+            (0.0,  [108.0, 22.0, 94.0], "catmullrom"), (10.8, [108.0, 22.0, 94.0], "catmullrom"),
+            (11.6, [108.0, 22.0, 94.0], "catmullrom"), (12.4, [26, 0, 90], "catmullrom"),
+            (13.1, [108.0, 22.0, 94.0], "catmullrom"), (14.3, [110.0, 22.0, 94.0], "catmullrom"),
+            (15.2, [26, 0, 90], "catmullrom"), (15.9, [108.0, 22.0, 94.0], "catmullrom"),
+            (17.2, [108.0, 22.0, 94.0], "catmullrom"), (28.0, [108.0, 22.0, 94.0], "catmullrom"),
+        ]}
+        ent_tr["suture_thread_rig"] = hide_track(28.0)
 
     ent_tr.update(make_finger_tracks("left", [
         (0.0,   4,  6,  8, 10,  4),
@@ -1126,8 +1244,7 @@ def build_model():
         (12.2,  0,  2,  4,  6,  2),   # Flat on floor!
         (14.3, 26, 30, 34, 38, 14),   # Aerial crawl
         (15.2,  0,  2,  4,  6,  2),   # Flat on floor!
-        (17.8, 52, 18, 22, 26, 50),   # Delicate suture tension
-        (21.6, 54, 18, 22, 26, 52),
+        *([(17.8, 52, 18, 22, 26, 50), (21.6, 54, 18, 22, 26, 52)] if ENTRANCE_SUTURE_ENABLED else [(17.3, 2, 4, 6, 8, 2)]),
         (23.4,  2,  4,  6,  8,  2),   # Final manga pose flat splayed on floor!
         (28.0,  2,  4,  6,  8,  2),
     ]))
@@ -1138,12 +1255,7 @@ def build_model():
         (13.6,  0,  2,  4,  6,  2),   # Flat on floor!
         (15.8, 26, 30, 34, 38, 14),
         (16.6,  0,  2,  4,  6,  2),
-        # Meticulous surgical pinch
-        (17.6, 58, 16, 20, 24, 56),
-        (18.6, 64, 18, 22, 26, 60),
-        (19.6, 54, 14, 18, 22, 52),
-        (20.6, 64, 18, 22, 26, 60),
-        (21.6, 54, 14, 18, 22, 52),
+        *([(17.6, 58, 16, 20, 24, 56), (18.6, 64, 18, 22, 26, 60), (19.6, 54, 14, 18, 22, 52), (20.6, 64, 18, 22, 26, 60), (21.6, 54, 14, 18, 22, 52)] if ENTRANCE_SUTURE_ENABLED else [(17.2, 2, 4, 6, 8, 2)]),
         (23.4,  2,  4,  6,  8,  2),   # Final manga pose flat splayed on floor!
         (28.0,  2,  4,  6,  8,  2),
     ]))
