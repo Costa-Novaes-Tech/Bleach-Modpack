@@ -1,0 +1,187 @@
+param(
+    [Parameter(Mandatory = $true)][string]$QueueDir,
+    [int]$MaxRuntimeMinutes = 90
+)
+
+$ErrorActionPreference = "Stop"
+$PresentMon = "C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack\build\visual-lab\tools\presentmon\2.6.0\PresentMon-2.6.0-x64.exe"
+$ReqFile = Join-Path $QueueDir "capture_request.json"
+$RespFile = Join-Path $QueueDir "capture_response.json"
+$StopFlag = Join-Path $QueueDir "suite_finished.flag"
+$ReadyFlag = Join-Path $QueueDir "helper_ready.flag"
+$LogFile = Join-Path $QueueDir "helper.log"
+
+function Write-HLog([string]$msg) {
+    $line = "$(Get-Date -Format o) | $msg"
+    Add-Content -Path $LogFile -Value $line -Encoding UTF8
+    Write-Host $line
+}
+
+function Validate-Csv([string]$CsvPath, [int]$TargetPid, [double]$MinDurS, [double]$MaxDurS) {
+    $res = @{
+        status         = "FAILED"
+        reason         = $null
+        csv_exists     = $false
+        csv_bytes      = 0
+        total_rows     = 0
+        all_pid_match  = $false
+        pid_mismatches = 0
+        duration_s     = $null
+        pres_valid     = 0
+        pres_cov_pct   = 0.0
+    }
+    if (!(Test-Path $CsvPath)) {
+        $res.reason = "CSV_NOT_CREATED"
+        return $res
+    }
+    $res.csv_exists = $true
+    $res.csv_bytes = (Get-Item $CsvPath).Length
+    if ($res.csv_bytes -le 0) {
+        $res.reason = "CSV_EMPTY"
+        return $res
+    }
+
+    $Inv = [System.Globalization.CultureInfo]::InvariantCulture
+    $reader = [System.IO.StreamReader]::new($CsvPath, [System.Text.Encoding]::UTF8)
+    try {
+        $hdr = $reader.ReadLine()
+        $cols = if ($hdr) { $hdr.Split(",") } else { @() }
+        $idxPid = [Array]::IndexOf($cols, "ProcessID")
+        $idxTime = [Array]::IndexOf($cols, "TimeInMs")
+        $idxPres = [Array]::IndexOf($cols, "MsBetweenPresents")
+        $idxGpu = [Array]::IndexOf($cols, "MsGPUTime")
+        if ($idxPid -lt 0 -or $idxTime -lt 0 -or $idxPres -lt 0 -or $idxGpu -lt 0) {
+            $res.reason = "MISSING_REQUIRED_COLUMNS"
+            return $res
+        }
+        $minT = [double]::PositiveInfinity
+        $maxT = [double]::NegativeInfinity
+        while ($null -ne ($ln = $reader.ReadLine())) {
+            if ([string]::IsNullOrWhiteSpace($ln)) { continue }
+            $parts = $ln.Split(",")
+            if ($parts.Length -le [Math]::Max($idxPid, [Math]::Max($idxTime, $idxPres))) { continue }
+            $res.total_rows++
+            $rp = 0
+            if (-not [int]::TryParse($parts[$idxPid], [ref]$rp) -or ($rp -ne $TargetPid)) {
+                $res.pid_mismatches++
+            }
+            $tv = 0.0
+            if ([double]::TryParse($parts[$idxTime], [System.Globalization.NumberStyles]::Float, $Inv, [ref]$tv)) {
+                if ($tv -lt $minT) { $minT = $tv }
+                if ($tv -gt $maxT) { $maxT = $tv }
+            }
+            $pv = 0.0
+            if ([double]::TryParse($parts[$idxPres], [System.Globalization.NumberStyles]::Float, $Inv, [ref]$pv)) {
+                $res.pres_valid++
+            }
+        }
+        $res.all_pid_match = ($res.total_rows -gt 0) -and ($res.pid_mismatches -eq 0)
+        if ($res.total_rows -gt 0 -and -not [double]::IsInfinity($minT) -and -not [double]::IsInfinity($maxT)) {
+            $res.duration_s = [Math]::Round(($maxT - $minT) / 1000.0, 3)
+        }
+        if ($res.total_rows -gt 0) {
+            $res.pres_cov_pct = [Math]::Round(100.0 * $res.pres_valid / $res.total_rows, 2)
+        }
+        if ($res.total_rows -lt 10) {
+            $res.reason = "TOO_FEW_ROWS ($($res.total_rows))"
+        } elseif (-not $res.all_pid_match) {
+            $res.reason = "PID_MISMATCH ($($res.pid_mismatches) rows)"
+        } elseif ($null -eq $res.duration_s -or $res.duration_s -lt $MinDurS -or $res.duration_s -gt $MaxDurS) {
+            $res.reason = "DURATION_OUT_OF_RANGE ($($res.duration_s)s not in [$MinDurS, $MaxDurS])"
+        } elseif ($res.pres_cov_pct -lt 95.0) {
+            $res.reason = "LOW_PRESENT_COVERAGE ($($res.pres_cov_pct)%)"
+        } else {
+            $res.status = "SUCCESS"
+        }
+        return $res
+    }
+    finally {
+        $reader.Dispose()
+    }
+}
+
+try {
+    New-Item -ItemType Directory -Force -Path $QueueDir | Out-Null
+    if (!(Test-Path $PresentMon)) { throw "PresentMon not found: $PresentMon" }
+
+    Set-Content -Path $ReadyFlag -Value "READY $(Get-Date -Format o)" -Encoding UTF8
+    Write-HLog "Elevated PresentMon helper ready. Watching $QueueDir"
+
+    $deadline = (Get-Date).AddMinutes($MaxRuntimeMinutes)
+    while (-not (Test-Path $StopFlag)) {
+        if ((Get-Date) -gt $deadline) {
+            Write-HLog "Max runtime reached ($MaxRuntimeMinutes min); exiting."
+            break
+        }
+        if (Test-Path $ReqFile) {
+            $req = Get-Content $ReqFile -Raw | ConvertFrom-Json
+            $targetPid = [int]$req.pid
+            $timedS = [int]$req.timed_s
+            $csvPath = [string]$req.csv_path
+            $outPath = [string]$req.stdout_path
+            $errPath = [string]$req.stderr_path
+            $sessionName = [string]$req.session_name
+
+            $resp = @{
+                request_id     = $req.request_id
+                status         = "FAILED"
+                reason         = $null
+                exit_code      = $null
+                effective_args = $null
+                started_at     = (Get-Date -Format o)
+                finished_at    = $null
+            }
+
+            try {
+                $ProcInfo = Get-CimInstance Win32_Process -Filter "ProcessId = $targetPid" -ErrorAction Stop
+                if ($null -eq $ProcInfo -or $ProcInfo.Name -notin @("java.exe", "javaw.exe") -or ($ProcInfo.CommandLine -notmatch "g3-presentmon-profile")) {
+                    throw "Invalid target PID $targetPid ($($ProcInfo.Name))"
+                }
+
+                $csvDir = Split-Path -Parent $csvPath
+                New-Item -ItemType Directory -Force -Path $csvDir | Out-Null
+                if (Test-Path $csvPath) { Remove-Item $csvPath -Force }
+
+                $ArgsArray = @(
+                    "--process_id", "$targetPid",
+                    "--session_name", $sessionName,
+                    "--timed", "$timedS",
+                    "--terminate_after_timed",
+                    "--no_console_stats",
+                    "--output_file", $csvPath
+                )
+                $resp.effective_args = ($ArgsArray -join " ")
+                Write-HLog "Capturing $($req.request_id) PID=$targetPid timed=${timedS}s"
+
+                $p = Start-Process -FilePath $PresentMon -ArgumentList $ArgsArray -Wait -PassThru -NoNewWindow `
+                    -RedirectStandardOutput $outPath -RedirectStandardError $errPath
+                $resp.exit_code = $p.ExitCode
+                $resp.finished_at = (Get-Date -Format o)
+
+                if ($p.ExitCode -ne 0) {
+                    $resp.reason = "PresentMon exit code $($p.ExitCode)"
+                } else {
+                    $minD = [double]$timedS - 5.0
+                    $maxD = [double]$timedS + 5.0
+                    $val = Validate-Csv -CsvPath $csvPath -TargetPid $targetPid -MinDurS $minD -MaxDurS $maxD
+                    foreach ($k in $val.Keys) { $resp[$k] = $val[$k] }
+                }
+            }
+            catch {
+                $resp.status = "FAILED"
+                $resp.reason = $_.Exception.Message
+                $resp.finished_at = (Get-Date -Format o)
+            }
+
+            Remove-Item $ReqFile -Force -ErrorAction SilentlyContinue
+            $resp | ConvertTo-Json -Depth 4 | Set-Content -Path $RespFile -Encoding UTF8
+            Write-HLog "Response $($req.request_id): status=$($resp.status) rows=$($resp.total_rows) dur=$($resp.duration_s)s reason=$($resp.reason)"
+        }
+        Start-Sleep -Milliseconds 400
+    }
+    Write-HLog "Helper stopping cleanly."
+}
+catch {
+    Write-HLog "FATAL: $($_.Exception.Message)"
+    throw
+}

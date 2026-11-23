@@ -1,0 +1,23 @@
+{
+  "ffmpeg": "C:\\Users\\joaop\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+  "video": {
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\longsword_quarter\\longsword_quarter.mp4",
+    "sha256": "fc3779f2ec57f775d15f14c2d81607007183e5c83625bb6b0df0dcfcb4c6794a",
+    "duration_seconds": 2.0,
+    "streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 284 kb/s, 20 fps, 20 tbr, 10240 tbn (default)"
+    ],
+    "has_video": true,
+    "has_audio": false,
+    "seconds": [
+      0.29,
+      0.57,
+      0.86,
+      1.14,
+      1.43
+    ],
+    "frames": 5,
+    "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d2_motion_library\\longsword_quarter\\qa\\contact-sheet.png"
+  },
+  "audio": []
+}

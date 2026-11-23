@@ -1,0 +1,6 @@
+﻿2026-11-17T20:48:11.9166884-03:00 | Elevated PresentMon helper ready. Queue=C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_full\preflight_20261117_204806\ipc Raw=C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_full\preflight_20261117_204806\raw
+2026-11-17T20:49:45.3774136-03:00 | Capturing preflight_01_vanilla_oculus_off_A_vila_dia_rep1 PID=9428 timed=10s
+2026-11-17T20:49:58.0977528-03:00 | Response preflight_01_vanilla_oculus_off_A_vila_dia_rep1_1794959383271: status=SUCCESS rows=3293 dur=9.99s reason=
+2026-11-17T20:51:37.4711918-03:00 | Capturing preflight_04_g2_light_A_vila_dia_rep1 PID=13892 timed=10s
+2026-11-17T20:51:48.9327044-03:00 | Response preflight_04_g2_light_A_vila_dia_rep1_1794959496717: status=SUCCESS rows=2507 dur=9.967s reason=
+2026-11-17T20:51:56.7114076-03:00 | Helper stopping cleanly.

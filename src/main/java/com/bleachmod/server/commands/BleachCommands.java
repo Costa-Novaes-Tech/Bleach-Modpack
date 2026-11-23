@@ -65,6 +65,14 @@ public final class BleachCommands {
                 d.getSkills().get("zanpakuto").setLevel(level);
                 if(level>=1)d.getCharacter().unlockForm("shikai");
                 if(level>=2)d.getCharacter().unlockForm("bankai");
+            }))))
+            .then(literal("shunpo").then(argument("level",IntegerArgumentType.integer(0,1)).executes(ctx->mutate(ctx,(p,d)->{
+                int level=IntegerArgumentType.getInteger(ctx,"level");
+                d.getSkills().registerOrUpdate("shunpo",1);
+                d.getSkills().get("shunpo").setLevel(level);
+                if(level>=1 && d.getCharacter().getMastery("hoho","shunpo")<=0.0D) {
+                    d.getCharacter().setMastery("hoho","shunpo",0.0D);
+                }
             })))))));
         root.then(literal("mastery").executes(DevCommandTree::help).then(literal("set").then(argument("player",EntityArgument.player())
             .then(literal("zanpakuto").then(argument("form",StringArgumentType.word())

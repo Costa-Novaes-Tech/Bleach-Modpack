@@ -1,0 +1,54 @@
+{
+  "auditoria-forense-gate-d-v1.md": {
+    "bytes": 3881,
+    "sha256": "504de7dcd44461390f608383ad79cf20a0011e06f0adee0e5a6e60fb9d45f196"
+  },
+  "clipes_individuais/01_lanca_guarda_e_locomocao_d1_025x.mp4": {
+    "bytes": 6878679,
+    "sha256": "a65e7d2fa99a42a92afaf69dc86d954774a47f4eea8bfea23bd732d08b3e3d16"
+  },
+  "clipes_individuais/02_lanca_combo_1_a_5_d1_025x.mp4": {
+    "bytes": 2157409,
+    "sha256": "8bcaffdbe658d25ec3a9ea170d30c1259ee8a7fd791c9a559ce96f09ec4f408c"
+  },
+  "clipes_individuais/03_lanca_com_armadura_ferro_d1_025x.mp4": {
+    "bytes": 2187093,
+    "sha256": "09c887af2469a41843b6c9b73fea796c01bad7be729218b93e488760df76f265"
+  },
+  "forge_latest.log": {
+    "bytes": 19408,
+    "sha256": "4b47188b91cff31b1c7b78599686727233a7bf36f1a956a16ba74eb7a819bb4f"
+  },
+  "gate_d_qa_summary.json": {
+    "bytes": 10168,
+    "sha256": "860b562c657dedd27466b33992df2daf2e3529de5f8486d26f55562d41cd9412"
+  },
+  "gate_d_spear_humanoid_v1_in_game_realtime_1x.mp4": {
+    "bytes": 4472333,
+    "sha256": "561ee3e3abcaa7204723afa47e17b627c937d0e0a120659c889614d86124546f"
+  },
+  "gate_d_spear_humanoid_v1_in_game_slow_025x.mp4": {
+    "bytes": 11348459,
+    "sha256": "219c885026008840cf225e9d1690a57c619ba14aea56bd892787ae26d6de3dba"
+  },
+  "prancha_01_lanca_guarda_e_locomocao.png": {
+    "bytes": 837452,
+    "sha256": "67f4b537c66e1d7b61a207b569901a1d527d45e3c7d791826714cc7fd8d78a5e"
+  },
+  "prancha_02_lanca_combo_1_a_5.png": {
+    "bytes": 510460,
+    "sha256": "5268902c4c5cd4618c126f83864d84e6add19972d816f06caecb3ecd0857b77a"
+  },
+  "prancha_03_lanca_armadura_ferro_e_detalhes.png": {
+    "bytes": 447817,
+    "sha256": "22bc41ff5eee5067643b8ef6c0dbe31f22e3f6ab6a6c4de9de2891b30c7cc9b4"
+  },
+  "relatorio-gate-d-lanca-humanoide-v1.md": {
+    "bytes": 6819,
+    "sha256": "6955895fa6f603bcec514e3cc8652a2f025f34fd7980459bfd220b7328361f72"
+  },
+  "telemetria_gate_d.jsonl": {
+    "bytes": 359582,
+    "sha256": "031d68c121a79a30814ac3a30f700b16834f55383f1f2da684fde52e9e052995"
+  }
+}

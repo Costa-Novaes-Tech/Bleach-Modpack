@@ -1,0 +1,236 @@
+{
+  "bbmodel_reviews": [
+    {
+      "name": "ag_d_combatant_longsword_v1_flawed.bbmodel",
+      "sha256": "fb8fb01966acd7fa2d60f6c791ff08343829f4f73bc4923f6ce55bd77aabb975",
+      "size_bytes": 49237,
+      "format_version": "5.0",
+      "model_format": "geckolib_model",
+      "box_uv": true,
+      "element_count": 29,
+      "outliner_count": 1,
+      "animation_names": [
+        "animation.combatant.loco_slash_guard_v1_flawed"
+      ],
+      "tool_used": "Blockbench 5.2.2 Desktop via bleach-blockbench MCP (live session)",
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "name": "ag_d_combatant_longsword_v2_fixed.bbmodel",
+      "sha256": "49ea184fa9640285e99098a4c1ce249394953e15cfd78527a8daa3496b353ddd",
+      "size_bytes": 102942,
+      "format_version": "5.0",
+      "model_format": "geckolib_model",
+      "box_uv": true,
+      "element_count": 29,
+      "outliner_count": 1,
+      "animation_names": [
+        "animation.combatant.loco_slash_guard_v1_flawed",
+        "animation.combatant.loco_slash_guard_v2_fixed",
+        "animation.combatant.combo_cancel_v1_flawed",
+        "animation.combatant.combo_cancel_v2_fixed"
+      ],
+      "tool_used": "Blockbench 5.2.2 Desktop via bleach-blockbench MCP (live session)",
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "name": "ag_d_combatant_spear_v1_flawed.bbmodel",
+      "sha256": "59092a2b651d04d5c775dd5ba536a405ef621f665d80e81fb3cb7dc2e9deee01",
+      "size_bytes": 41750,
+      "format_version": "5.0",
+      "model_format": "geckolib_model",
+      "box_uv": true,
+      "element_count": 26,
+      "outliner_count": 1,
+      "animation_names": [
+        "animation.combatant.spear_lunge_v1_flawed"
+      ],
+      "tool_used": "Blockbench 5.2.2 Desktop via bleach-blockbench MCP (live session)",
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "name": "ag_d_combatant_spear_v2_fixed.bbmodel",
+      "sha256": "aa79595135a99ca8e81025e0ee3659b9618a35080b240a4e668cc8dcec43a711",
+      "size_bytes": 57298,
+      "format_version": "5.0",
+      "model_format": "geckolib_model",
+      "box_uv": true,
+      "element_count": 26,
+      "outliner_count": 1,
+      "animation_names": [
+        "animation.combatant.spear_lunge_v1_flawed",
+        "animation.combatant.spear_lunge_v2_fixed"
+      ],
+      "tool_used": "Blockbench 5.2.2 Desktop via bleach-blockbench MCP (live session)",
+      "evidence_category": "REAL \u2014 Blockbench"
+    },
+    {
+      "name": "ag_d_hollow_stalker.bbmodel",
+      "sha256": "1950470af5ceff22d8fd74960d52ec5fadb40d0cb106126be39756d8fca1ed1d",
+      "size_bytes": 48210,
+      "format_version": "5.0",
+      "model_format": "geckolib_model",
+      "box_uv": true,
+      "element_count": 26,
+      "outliner_count": 1,
+      "animation_names": [
+        "animation.hollow_stalker.pounce_bite"
+      ],
+      "tool_used": "Blockbench 5.2.2 Desktop via bleach-blockbench MCP (live session)",
+      "evidence_category": "REAL \u2014 Blockbench"
+    }
+  ],
+  "gltf_reviews": [
+    {
+      "name": "ag_d_combatant_longsword_v1_flawed.gltf",
+      "sha256": "d4f33975323b62db1615789c6ff1ccda95db0dbce4775c9cf324759022b57d38",
+      "size_bytes": 6083,
+      "node_count": 22,
+      "mesh_count": 0,
+      "has_primitives": false,
+      "geometry_status": "POC de hierarquia sem geometria",
+      "evidence_category": "EST\u00c1TICO"
+    },
+    {
+      "name": "ag_d_combatant_longsword_v2_fixed.gltf",
+      "sha256": "547c299986c5d31c02bf778a912774c6f674be47a59c08285b5ece86a80acf4c",
+      "size_bytes": 6242,
+      "node_count": 22,
+      "mesh_count": 0,
+      "has_primitives": false,
+      "geometry_status": "POC de hierarquia sem geometria",
+      "evidence_category": "EST\u00c1TICO"
+    },
+    {
+      "name": "ag_d_combatant_spear_v1_flawed.gltf",
+      "sha256": "357b73b70b1507573e933431a3fefce5ca4799ee3dec47bb713dac932a687bf1",
+      "size_bytes": 6058,
+      "node_count": 22,
+      "mesh_count": 0,
+      "has_primitives": false,
+      "geometry_status": "POC de hierarquia sem geometria",
+      "evidence_category": "EST\u00c1TICO"
+    },
+    {
+      "name": "ag_d_combatant_spear_v2_fixed.gltf",
+      "sha256": "1171e82b80830d0346d73db9b7e6cbc18334eaa664052dcb2b56282d540a3460",
+      "size_bytes": 6107,
+      "node_count": 22,
+      "mesh_count": 0,
+      "has_primitives": false,
+      "geometry_status": "POC de hierarquia sem geometria",
+      "evidence_category": "EST\u00c1TICO"
+    },
+    {
+      "name": "ag_d_hollow_stalker.gltf",
+      "sha256": "81ed1f4c669d362d0f5c4aadcd7921dd8671008058edf89a1eb575a945b0cd85",
+      "size_bytes": 6161,
+      "node_count": 22,
+      "mesh_count": 0,
+      "has_primitives": false,
+      "geometry_status": "POC de hierarquia sem geometria",
+      "evidence_category": "EST\u00c1TICO"
+    }
+  ],
+  "mp4_reviews": [
+    {
+      "name": "ex1_longsword_v1_flawed_3angles_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f1_blockbench_pipeline\\videos_20fps\\ex1_longsword_v1_flawed_3angles_20fps.mp4",
+      "sha256": "0bd2abb4906d52c97b29d1bebeee1fb47c6e3994e177f4b772e118b63aa5e2af",
+      "size_bytes": 420507,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "ex1_longsword_v2_fixed_gate_f1_3angles_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f1_blockbench_pipeline\\videos_20fps\\ex1_longsword_v2_fixed_gate_f1_3angles_20fps.mp4",
+      "sha256": "f8f3cf6d00216bcf80364362c34ad99fe88825c8ff31c3ecc877569627c2c53c",
+      "size_bytes": 392625,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "ex2_combo_v1_flawed_3angles_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f1_blockbench_pipeline\\videos_20fps\\ex2_combo_v1_flawed_3angles_20fps.mp4",
+      "sha256": "886de93db46416761994bbcd3865dda53d25ceca3a50853d6598acc03ad04989",
+      "size_bytes": 330759,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "ex2_combo_v2_fixed_3angles_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f1_blockbench_pipeline\\videos_20fps\\ex2_combo_v2_fixed_3angles_20fps.mp4",
+      "sha256": "2ba5a530601314bc7925f001aa8b69b138473710cb5a630574ad767d4cfb3cda",
+      "size_bytes": 325162,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "ex3_spear_v1_flawed_3angles_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f1_blockbench_pipeline\\videos_20fps\\ex3_spear_v1_flawed_3angles_20fps.mp4",
+      "sha256": "fe0b62e7a96cd915c3d39f983cb1c1f0acdda92670e8c11ee6adeb7024091763",
+      "size_bytes": 377921,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "ex3_spear_v2_fixed_3angles_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f1_blockbench_pipeline\\videos_20fps\\ex3_spear_v2_fixed_3angles_20fps.mp4",
+      "sha256": "658d54d35881d26e8689f24e94e8267598703442b2b1a890a90ed852a0c762ee",
+      "size_bytes": 371642,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "hollow_stalker_pounce_bite_3angles_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f1_blockbench_pipeline\\videos_20fps\\hollow_stalker_pounce_bite_3angles_20fps.mp4",
+      "sha256": "113b84d89804648f5d88869f199636f0ca33dcc8e0f16c3588e5ec82f6dedfa3",
+      "size_bytes": 330903,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "percurso1_reta_frenagem_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f2_arena_runtime\\videos_20fps\\percurso1_reta_frenagem_20fps.mp4",
+      "sha256": "7499dede9dc9292798d7a2c1cf2111606dcebf262ad43da1f29e55c9e979b3ee",
+      "size_bytes": 78585,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "percurso2_giro_90_180_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f2_arena_runtime\\videos_20fps\\percurso2_giro_90_180_20fps.mp4",
+      "sha256": "693cf62ee1ed8d6f0792ca6a00718ae7974bd34bf40cbde49d53891de257ef00",
+      "size_bytes": 78534,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "percurso3_combate_melee_separacao_camadas_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f2_arena_runtime\\videos_20fps\\percurso3_combate_melee_separacao_camadas_20fps.mp4",
+      "sha256": "95909e3fc3ef9571ba04089286c2a7ee9e41ffb2065e2c46d5790df0159e1f8e",
+      "size_bytes": 80297,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    },
+    {
+      "name": "percurso4_hollow_quadrupede_investida_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261109-1906-2206Z\\f2_arena_runtime\\videos_20fps\\percurso4_hollow_quadrupede_investida_20fps.mp4",
+      "sha256": "29c9623eaa3e3b9997c5a45159fccd5eeed70fa25a93b0458baac66e565d688e",
+      "size_bytes": 83240,
+      "generator": "Python PIL + imageio_ffmpeg (esquem\u00e1tico 20 FPS)",
+      "evidence_category": "SIMULADO",
+      "note": "V\u00eddeo esquem\u00e1tico gerado por script Python; N\u00c3O constitui captura do Minecraft nem do Blockbench real."
+    }
+  ]
+}

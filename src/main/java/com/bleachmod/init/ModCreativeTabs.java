@@ -21,6 +21,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.HYORINMARU.get());
                 output.accept(ModItems.SENBONZAKURA.get()); output.accept(ModItems.BENIHIME.get());
                 output.accept(ModItems.NOZARASHI.get());
+                output.accept(ModItems.SHINIGAMI_YARI.get());
                 output.accept(ModItems.TRAVEL_HUMAN_WORLD.get());
                 output.accept(ModItems.TRAVEL_SOUL_SOCIETY.get());
                 output.accept(ModItems.TRAVEL_HUECO_MUNDO.get());

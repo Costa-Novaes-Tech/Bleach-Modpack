@@ -1,0 +1,81 @@
+--- v1/run_g3_bench.py
++++ v3/run_g3_bench.py
+@@ -244,7 +244,7 @@
+         "GameType": (I, 1),
+         "allowCommands": (B, 1),
+         "hardcore": (B, 0),
+-        "Difficulty": (B, 0),
++        "Difficulty": (B, 1),
+         "initialized": (B, 1),
+         "SpawnX": (I, 0),
+         "SpawnY": (I, -60),
+@@ -418,6 +418,7 @@
+ 
+ BUILD_COMMANDS = [
+     # Scenario A: Vila / Arquitetura, Dia (x=0, z=0)
++    "/tp @s 0.5 -57 0.5 0 8",
+     "/fill -16 -60 10 16 -50 40 minecraft:air",
+     "/fill -14 -61 8 14 -61 38 minecraft:cobblestone",
+     "/fill -10 -60 12 -4 -55 18 minecraft:oak_planks",
+@@ -434,6 +435,7 @@
+     "/fill 11 -56 24 15 -54 28 minecraft:oak_leaves[persistent=true]",
+ 
+     # Scenario B: Floresta, Noite (x=200, z=0)
++    "/tp @s 200.5 -58 2.5 0 6",
+     "/fill 185 -60 8 215 -50 38 minecraft:air",
+     "/fill 188 -60 12 188 -55 12 minecraft:oak_log",
+     "/fill 186 -55 10 190 -53 14 minecraft:oak_leaves[persistent=true]",
+@@ -450,13 +452,15 @@
+     "/setblock 200 -59 20 minecraft:lantern",
+ 
+     # Scenario C: Agua e Chuva (x=400, z=0)
+-    "/fill 384 -61 8 416 -59 38 minecraft:stone_bricks",
++    "/tp @s 400.5 -55 2.5 0 18",
++    "/fill 384 -61 8 416 -60 38 minecraft:stone_bricks",
+     "/fill 386 -61 10 414 -60 36 minecraft:water",
+     "/fill 398 -60 8 402 -60 18 minecraft:oak_planks",
+     "/fill 397 -59 10 397 -57 14 minecraft:glass_pane",
+     "/fill 403 -59 10 403 -57 14 minecraft:glass_pane",
+ 
+     # Scenario D: Combate Comum (x=600, z=0)
++    "/tp @s 600.5 -57 2.5 0 12",
+     "/fill 590 -60 8 610 -54 24 minecraft:stone_bricks",
+     "/fill 591 -60 9 609 -55 23 minecraft:air",
+     "/fill 591 -60 8 609 -57 8 minecraft:air",
+@@ -485,16 +489,16 @@
+         "particle": None,
+     },
+     {
++        "id": "D_combate_comum",
++        "tp": "/tp @s 600.5 -57 2.5 0 12",
++        "setup": ["/time set 6000", "/weather clear"],
++        "particle": "/particle minecraft:flame 600 -59 15 3.5 0.6 2.5 0.01 80 force",
++    },
++    {
+         "id": "C_agua_chuva",
+         "tp": "/tp @s 400.5 -55 2.5 0 18",
+         "setup": ["/time set 6000", "/weather rain"],
+         "particle": None,
+-    },
+-    {
+-        "id": "D_combate_comum",
+-        "tp": "/tp @s 600.5 -57 2.5 0 12",
+-        "setup": ["/time set 6000", "/weather clear"],
+-        "particle": "/particle minecraft:flame 600 -59 15 3.5 0.6 2.5 0.01 80 force",
+     },
+ ]
+ 
+@@ -599,10 +603,12 @@
+     stop_evt = threading.Event()
+     sampler_th = start_pid_sampler(proc.pid, pid_samples, stop_evt)
+ 
+-    # Warmup & scene construction
++    # Warmup & scene construction (wait 1.5s after each /tp so target chunks load)
+     time.sleep(8.0)
+     for c in BUILD_COMMANDS + SPAWN_D_ENTITIES:
+         send_command(hwnd, c, proc.pid)
++        if c.startswith("/tp "):
++            time.sleep(1.8)
+ 
+     # Explicit warmup pass across all 4 scenarios before any measured repetition
+     for sc in SCENARIOS:

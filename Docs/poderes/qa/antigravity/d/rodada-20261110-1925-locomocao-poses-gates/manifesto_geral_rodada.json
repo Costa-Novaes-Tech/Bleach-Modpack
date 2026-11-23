@@ -1,0 +1,849 @@
+{
+  "round": "rodada-20261110-1925-locomocao-poses-gates",
+  "timestamp": "2026-11-10T19:38:00-03:00",
+  "branch": "antigravity_lab_qa_modpack",
+  "files_count": 210,
+  "total_bytes": 5427552,
+  "files": {
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f1_blockbench_locomocao_poses/ag_d_humanoid_locomotion_master.animation.json": {
+      "size": 39168,
+      "sha256": "9a92ff151d099a3739ca03c8f6daff31fa91bff1ac80a926cff759d73206ecc7"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f1_blockbench_locomocao_poses/ag_d_humanoid_locomotion_master.bbmodel": {
+      "size": 214406,
+      "sha256": "3275877532ecf3b3fff1576f337da54962c87942cfe41de7ff1efe29326adca2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f1_blockbench_locomocao_poses/ag_d_humanoid_locomotion_master.geo.json": {
+      "size": 101802,
+      "sha256": "d83631b5e08d3c2aa83aba60ba0ac2d0519a6d6034a4e7833d088f373b69a8cc"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f1_blockbench_locomocao_poses/blockbench_mcp_qa_results.json": {
+      "size": 20210,
+      "sha256": "30b98fdfbe819468fd3f2f5ba999c576d28fea9d17df0c38eaf8d22f78391a4e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_idle_breathing.png": {
+      "size": 69508,
+      "sha256": "043031d983606b53d87574968062c3f142d8e0e33d023776e8ed76c8ed83d71e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_jump_fall_land.png": {
+      "size": 81915,
+      "sha256": "426e777106bf1b2ccfac9d852973d6417b6159be600ca1279a96429a531c7623"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_pose_kanabo.png": {
+      "size": 52353,
+      "sha256": "ce363862e90dc90fafa155236ba238a2dd63d7bf3fcaca98c6a5ec910737edea"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_pose_longsword.png": {
+      "size": 52614,
+      "sha256": "e1563daab1706c059f4eaf7d6ab569f7a9fcb94d489b3390bad155a20ed8d432"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_pose_offhand_item.png": {
+      "size": 51783,
+      "sha256": "0b6e60a6174e0c1aff8c53b3be4d94052e12f3bab578dedc2ad159f04d751203"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_pose_spear.png": {
+      "size": 53122,
+      "sha256": "5b22d1f8a60e20e61a973a55f9dddace2d1e519e7e56de54b74b487ed2fb8a56"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_run_loop.png": {
+      "size": 79929,
+      "sha256": "d18cd7f14bdece9dc044f14bb45b1c19633b8bc3b78242e458c5c971ee53dbda"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_weapon_families.png": {
+      "size": 84640,
+      "sha256": "aaa01eceb3140c950816547fb8cd1ccc90245f181a8010b289ff7f517099b8e8"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/contact_sheet_weapon_swap.png": {
+      "size": 66173,
+      "sha256": "415839bd8f28e23dbaedb94583f4d3ecdba0d6fda506c8f8b9d55b7b6bcad251"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_000.png": {
+      "size": 21191,
+      "sha256": "ff6120478c0fe498c42cd058bef07b1b67c77c6feb7ff7c1d3c0ebea8704a0a2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_001.png": {
+      "size": 21312,
+      "sha256": "8bdd6feaea90cf1fd5ae6a3f29166b1d591b3a1a1663636bea375b498f2fc77d"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_002.png": {
+      "size": 21229,
+      "sha256": "e763ddad5ff0598f139bee30a9d50b1f7f135260c573b2398b73e8c2331bf9d9"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_003.png": {
+      "size": 21354,
+      "sha256": "603304d0e9fbd1b741571773b0fa26cca52df07312a63c47e1c34c1c8b005ca2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_004.png": {
+      "size": 21205,
+      "sha256": "ba3dd70075eedc7dee0354aee1f615e1ccc26aff7605e1885baa42d721066260"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_005.png": {
+      "size": 21318,
+      "sha256": "e67a216feac3df9953363a950ab3900f2fc33071a6159d0649fc1581ab954da3"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_006.png": {
+      "size": 21198,
+      "sha256": "8233d16a70b5b709383ce733005b69e053c274c77ae929d2de1df8f97770103f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_007.png": {
+      "size": 21369,
+      "sha256": "93e9493171eeda8e20e8281d67de0d43bb0c91ab5676f08056e28f55f72cb9f4"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_008.png": {
+      "size": 21125,
+      "sha256": "c0bb6f5b7b90898dea3db58872a362e9d05b2eef7fdb379d7dbff514fc3c84e0"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_009.png": {
+      "size": 21365,
+      "sha256": "1c668d0d0ba601a2d923396b4e304fd29ca4ebb267fc2d719eccb76d772be39a"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_010.png": {
+      "size": 21300,
+      "sha256": "22559a79e3bf2bbe947f65f0552a38d8fc27fdba13093bf58a8aad8059000c6f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_011.png": {
+      "size": 21329,
+      "sha256": "9f604086df7347c5306d4cdd883f27955aba23293042ac94d90b0a607d78563e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_012.png": {
+      "size": 21340,
+      "sha256": "b9dc9375003db8483ae05dac1fa699873a3c2df71a872f149cfcb80c0dc929c7"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_013.png": {
+      "size": 21461,
+      "sha256": "5eb893b5c1e9b8d3d54054e4aa68f616e21edb3e5e164f7647ef8f427015762f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_014.png": {
+      "size": 21252,
+      "sha256": "b16a0f01122a244c582aba712deb807db29fbe3de6461fd3e3d3ab3804a3483e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_015.png": {
+      "size": 21448,
+      "sha256": "66896d4615c3a368c15d18aa1067d7b4d8aaef858ff47d85c0a841e07b78ab59"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_016.png": {
+      "size": 21278,
+      "sha256": "62dfbbdcc00b897a8cff03af527027c60fd08ec77708a19d82de061ae5eda078"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_017.png": {
+      "size": 21478,
+      "sha256": "2af8b94909cd3693b011c2507a95459d08adff4deca6977f68688930efb1d494"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_018.png": {
+      "size": 21344,
+      "sha256": "8322bf55acb3036e8a2137d0a06456d42b2d4010e7a990c5f2775a01f06c8f5a"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_019.png": {
+      "size": 21424,
+      "sha256": "a7c52436acf81be721d2d16b1a89d242ce231a07edab53de48195eb7c28e42be"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_020.png": {
+      "size": 21218,
+      "sha256": "a6dac387e50ee0ee6966a279d46c1f5596447db08b257d10f9d39039722e2998"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_021.png": {
+      "size": 21332,
+      "sha256": "1620c628288b998232b43176350908e28a3d910853b5a8f633201c418c1d0cb6"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_022.png": {
+      "size": 21194,
+      "sha256": "8e7f4fe8165975d6bc6930007c13706c1e29ce19b84df64337ce5ebc9cc49247"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_023.png": {
+      "size": 21302,
+      "sha256": "29515d09b3c319bfa54d4898fd470d9ebf048e295d191046fbc16bf969c2ee7d"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_024.png": {
+      "size": 21197,
+      "sha256": "9c9914a8fd55ae8774a319fbcc5f53706d8cadcd6834ab37434508c8fc87bde4"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_025.png": {
+      "size": 21328,
+      "sha256": "4fb4451abfc6dea3e98a78b472196bf5a36744bcbedbda174617bb58c386d314"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_026.png": {
+      "size": 21240,
+      "sha256": "59cfb8b9a6a6f619ec6d42480debf6c892764a884f145b194e2c636871777917"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_027.png": {
+      "size": 21344,
+      "sha256": "d97fc29d6b312f02c0f3711713dbcf71bcba6d75364a414542bf3c1af6951cd5"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_028.png": {
+      "size": 21185,
+      "sha256": "3382fb272e511014a286434b624115c61e180ac3046ab456372eb597330c9d37"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_029.png": {
+      "size": 21288,
+      "sha256": "1fae3f81f604b32edffaf1f9742d7e8ee6a08d7547238357d8746bda5bcdcac3"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_030.png": {
+      "size": 21298,
+      "sha256": "b90f02dde1e4f94f0fd3c8075c873f0ac4cddec3224d47334fa4e3c29a3c2512"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_031.png": {
+      "size": 21291,
+      "sha256": "70e1a14409792aea04a8863709a1e23591d043539c391277b72b6fe667355335"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_032.png": {
+      "size": 21296,
+      "sha256": "58c63d6951b367603a62a143a575c1f93a576a124c7676a231eddafd24b4ee22"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_033.png": {
+      "size": 21416,
+      "sha256": "ae09ba5c0a7a6e94c9918b381bd47e9803b03109e2e8f9196ea7da7281dfe2ac"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_034.png": {
+      "size": 21295,
+      "sha256": "7fbe30458164a421ded53935bb78dc0ed44de952759a3ab7c5480bb9055d0128"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_035.png": {
+      "size": 21367,
+      "sha256": "b3a8be7219ab1254fd45169edc50d2fd772a5cf16c0552f995490a81d3e069ae"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_036.png": {
+      "size": 21335,
+      "sha256": "7d763a1c0c14f8bb5ebef8e68747cc425ef316002a6cd7764b97f039d960e38c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_037.png": {
+      "size": 21417,
+      "sha256": "f3f3a3804611ee0ef4b06257de0eb20721fb8a98f14b0ace8a370b3e9467a327"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_038.png": {
+      "size": 21335,
+      "sha256": "2fe1d5e9ba58290968cdf44d5d8b5c4c80e4d365302a1f96c25ff345a6e8e4fe"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_039.png": {
+      "size": 21415,
+      "sha256": "da31cac18edc6a196d219c9620a395592ad62e612b7c58052bfd9ff750743e3e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_040.png": {
+      "size": 21149,
+      "sha256": "52093a5007c1acd2efeb6eaee2c5a1d71b91e88674ef4a5e859749828dd8aa4e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_041.png": {
+      "size": 21260,
+      "sha256": "e9ed9b97ea0f0e796e15baee45318c0166dc5657ddb9a2de07bc77266a23fe05"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_042.png": {
+      "size": 21183,
+      "sha256": "53392d9c50c62850b59b5c9967cc080a5ed9c47529adba53fe9bc70a380ddc60"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_043.png": {
+      "size": 21286,
+      "sha256": "018b7ada56969e3c374fd2787527f535569d3f405ff1ccae60be75619495ac8f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_044.png": {
+      "size": 21174,
+      "sha256": "ef57c02ca10793d516250692e58add6880e077e3f5cdf6d7c9629173a6eac495"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_045.png": {
+      "size": 21323,
+      "sha256": "6334308ad10936bbbad3224aa4fcd975008d84eabd5af8efcb89684d2ba9426c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_046.png": {
+      "size": 21202,
+      "sha256": "ac2c6c0dccf2c63df69a90f9dea15b849d7e25b0e5d51329df191ce62a6a61d6"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/idle_breathing_persp_047.png": {
+      "size": 21283,
+      "sha256": "ca1250be2fba49cc63e42db62387ac09dad9a948c58269a1fafbe481a59fdfff"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_000.png": {
+      "size": 21726,
+      "sha256": "86495f75e9f71bfc97c5c5efe7fcc559d8e984f5595a44a57a621c632405e6c4"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_001.png": {
+      "size": 22103,
+      "sha256": "4027d91ae814fcb3b3f3bb330f7d2be59c58cdb86310d03e1c0cec266908f7f6"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_002.png": {
+      "size": 21082,
+      "sha256": "a81c659f695df9c8692e8341660792c168c99acf5d070140feb148a14d2b4a85"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_003.png": {
+      "size": 21226,
+      "sha256": "5e3d012a7905f65bdeb0cba8aca6008ebc3effd0a4bde8c854c7132d33e4f1f9"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_004.png": {
+      "size": 21030,
+      "sha256": "6755e50c766bf453a88c4d0cf42c84c76d5fcda2e0fa82a9278a08fb1a130eaa"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_005.png": {
+      "size": 21338,
+      "sha256": "9131e6ee5f5a891b3bb5e10bf9cc03ebefb33783e774d7d3e9b681d2ffe6f475"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_006.png": {
+      "size": 21142,
+      "sha256": "1f331fa3f36c5d5e2891363bb2651efe6f3e74ec4f586f0c57afafad11abc614"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_007.png": {
+      "size": 21091,
+      "sha256": "6b43c67bc61bc22b8c896ab97b740f7c77a169a6bdfc939b7f4d5c9e0081e7e2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_008.png": {
+      "size": 20967,
+      "sha256": "ce601487adf37f17a4e67a327b7aeeae959eeeb8f3dc8605622ca19e891c343c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_009.png": {
+      "size": 21152,
+      "sha256": "d0cc6b1281704ba3def3b1385fe33285e8d937176ca5c40c3fe40f78582ece67"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_010.png": {
+      "size": 21234,
+      "sha256": "dcbb8d18762878a1bccac301aec37b6a6c69e92c125bc9af9cb3b5dbed080203"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_011.png": {
+      "size": 21292,
+      "sha256": "8de31c24a8ecfb5aeb115db7f2ef55f2828ee9c63f7d0b1debbdeb72405b6012"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_012.png": {
+      "size": 21305,
+      "sha256": "07c4f046fd8aeedd1c1e86b3f7cfbee092321918ac28906231db976d41e43fe1"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_013.png": {
+      "size": 21397,
+      "sha256": "17a80bfd04c41bdc3d76ea28842503fbc6b643f5015ba75f0915f47a613ca048"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_014.png": {
+      "size": 21179,
+      "sha256": "2ad37eee6e5f7532be92d6516a5992c82c75b7e5f85a74f274c0c64a9ac01714"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_015.png": {
+      "size": 21272,
+      "sha256": "cac0e9abdb1f2e26ad62418a61ab4e93fae9769882c3e9547580cb6eb674c35e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_016.png": {
+      "size": 21131,
+      "sha256": "fb34614a001ce115ac1def9cbed8efabc6102f550270881087a94590cb1b22ef"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_017.png": {
+      "size": 21244,
+      "sha256": "107fb25fe3c387a1e9524e34c9e3778abeb161a131b9de4a57a2ade3519eb855"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_018.png": {
+      "size": 21222,
+      "sha256": "31a48798a6716c261f36a5975014a90c0dc73af44d3534d40e5334fb1d4c8e84"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_019.png": {
+      "size": 21366,
+      "sha256": "7661220cb5004cf8136a63139154430b2f89cd05acc13e8d6242f771535554ee"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_020.png": {
+      "size": 21985,
+      "sha256": "b61c8d1f2218b22b29c2f843440c87beecff7ce756056da705ae0d2bd0648da8"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_021.png": {
+      "size": 22178,
+      "sha256": "e39cf74b9bed649b86bca4027280f0ec6fb5197bdae05c1721bbdb70c6a1218b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_022.png": {
+      "size": 21881,
+      "sha256": "58403da8b6a98ad01dda4bada5599c72260229ad6bd630c69a9d3968c65c388b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/jump_fall_land_persp_023.png": {
+      "size": 22037,
+      "sha256": "c29f188d8d3fcb2fd3496b2da155da6c3fa6097d55350786e149c03493a53470"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_000.png": {
+      "size": 21296,
+      "sha256": "1e38df29c35379ef9a424c573ba54c2d795ee9ccd978c3655a66a11e10903d07"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_001.png": {
+      "size": 21429,
+      "sha256": "3691ebc68f0f5dfbc6f5b8706904d04eb988d9080c759a4317655cbeb98f75eb"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_002.png": {
+      "size": 21310,
+      "sha256": "e4129de25dfd7e77fdd1e673d40519ead5c95db37c5dc4906ee7940f861cc623"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_003.png": {
+      "size": 21439,
+      "sha256": "ad150fbaf770f8538164b73262ca56128483dae4d5e7af04abed5c9166d5e6b8"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_004.png": {
+      "size": 21433,
+      "sha256": "062341b81ba9c6f74132f3583fc7b5fa6b8c01437305ab6625704945a11306f7"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_005.png": {
+      "size": 21561,
+      "sha256": "f779817f77b5b4aa22f5a8cddcee47b71af95434bbed45b509a4f4903414b052"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_006.png": {
+      "size": 21326,
+      "sha256": "f35dfa561ac1fd382b86b673432bbb894aa0f445aa63bc94b2ff4299f7649ff2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_007.png": {
+      "size": 21452,
+      "sha256": "0c64f81be84afb5945ff18adbf4f06d40721fa609806aff4fce645ff89121f56"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_008.png": {
+      "size": 21329,
+      "sha256": "8bd5473cd431140c8fc0cf462466f5fa6bfaec7dc05de5a1d7288a4125d85f53"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_009.png": {
+      "size": 21453,
+      "sha256": "90640d0070223e3f99334c16906150a3a19b1513cfeb6f2c43946ca44fc4756c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_010.png": {
+      "size": 21427,
+      "sha256": "6834923b8ecbdf1b1d7e56f1eb3e942778cc8f7164cfe7a2b6602d54cef11616"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_011.png": {
+      "size": 21443,
+      "sha256": "7d72c3a710360fa6aec093e26d12ff42b7df985452f38b5cd18c9e04c68e529f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_012.png": {
+      "size": 21444,
+      "sha256": "1c22f8e3199494f819dd27ca9a7b291f4ba9ae378236c9d68e3ab320ae84ce93"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_013.png": {
+      "size": 21566,
+      "sha256": "2c6f4ff0b3c0aac3c7dae5acdf85f7afed052926040d75da5fec61cc3779a9de"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_014.png": {
+      "size": 21395,
+      "sha256": "4cedd715ce527df5b37a005d8d5a916fa411d8bea573d148244aa68d00ff9873"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_015.png": {
+      "size": 21523,
+      "sha256": "68f5aced7e792d9e919c285f2f7100f0327be2e78d939695c3157f9a60b2ff5a"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_016.png": {
+      "size": 21447,
+      "sha256": "cebd740a6eb495d9e3fd21ae06775ec3ab9ea3840ee440cd40b2f1ded2169940"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_017.png": {
+      "size": 21576,
+      "sha256": "103d478320cd0cfe46c7e7e69e455cbb2a2a632096c4e7c1dd56c014f015ba72"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_018.png": {
+      "size": 21446,
+      "sha256": "31f16ec3082a76b99a7c369b9eb851eb07a9c16b52eb6be99a05d3e918079237"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_kanabo_persp_019.png": {
+      "size": 21570,
+      "sha256": "190c4b37afdc7652d73fe319428eb8a5b432bc430e2a3ad6684f6138b5d28d65"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_000.png": {
+      "size": 21332,
+      "sha256": "705f476d32749017d871803d74c012832b02b1ff707694b1e30bc710e524f09e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_001.png": {
+      "size": 21464,
+      "sha256": "a651171104082b14860309cdfe519d186e13c95ee05324dd860a8c7165cb8a83"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_002.png": {
+      "size": 21347,
+      "sha256": "a263007f4c66ea7c50eb5702f365662750aa499535a7033d5b749e13310242bd"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_003.png": {
+      "size": 21474,
+      "sha256": "4b0690c845ccdfd01a1c479372d59e57ae80f02d656d6acdd3d82ee533b842ca"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_004.png": {
+      "size": 21467,
+      "sha256": "84ed6fc6ab18ab7d25873ef2cb5b352d7127c53aac0da3fd4f46f9233b89acf4"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_005.png": {
+      "size": 21594,
+      "sha256": "5ad288c4412eade94bcb446b15cd8f3d67ac21ec3ca9e3a40a03e079e7bc92e2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_006.png": {
+      "size": 21363,
+      "sha256": "2d4703c6a0271084eba432121a1443e0c3fed79fd1e6c7e380f4a45accc07f86"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_007.png": {
+      "size": 21486,
+      "sha256": "9df29743d2599449a55cd13591b5e5a938fbfc6a5384eb42395be073bf8900cf"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_008.png": {
+      "size": 21365,
+      "sha256": "58c81a4fe1cd19bd4d2ded5dc9039ca9d9b113f828be61f9697abeb4356ac9bf"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_009.png": {
+      "size": 21491,
+      "sha256": "371375d484afa789ae1ca2701a8cdfb2fcd587f05062fb2991d71935ba1f4ff4"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_010.png": {
+      "size": 21464,
+      "sha256": "d7fdf66330ed0e43d2bf6a20155f05981fbc28e859a3b21f85c21f14cb83a434"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_011.png": {
+      "size": 21480,
+      "sha256": "0d53095857b669a3f6c097ce3fc1d0e6208f457caf153ebc3a4eb544d0993595"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_012.png": {
+      "size": 21482,
+      "sha256": "2d67be68688a470d9e6824dcda79b731ef57aaff6a09770934074dd6afa13ca6"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_013.png": {
+      "size": 21602,
+      "sha256": "1bef6d8c2a9e3ee1e84f30e5cd7e034354eb7b6d477f1e0dc0ed2fdc135282c0"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_014.png": {
+      "size": 21431,
+      "sha256": "34dd433ccfcd1ce08d1fac7f4e11e8155587a7a494d5badd4ca48135fd48c2ca"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_015.png": {
+      "size": 21560,
+      "sha256": "d8ca970c2e68764179ab34a272446b3adf125b4a31097b710e200a569c50e664"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_016.png": {
+      "size": 21485,
+      "sha256": "385452832ddfe8b832474205f0062b35e0f6f6f0da1691a64f2ca7fe8784b989"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_017.png": {
+      "size": 21612,
+      "sha256": "8c452db4a71ea0759e816c408face4d00c890d3b2b9f891409a51c199e39799b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_018.png": {
+      "size": 21483,
+      "sha256": "f629125118531b54884a89e2b302a0f06f3fcd724274a9ff2d2895f2bd3f0e27"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_longsword_persp_019.png": {
+      "size": 21606,
+      "sha256": "497b9235bb91de19768bec995615d043ff421c6af41c6d5574ed848a13504801"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_000.png": {
+      "size": 21076,
+      "sha256": "67f0d24a7fabcb1e180b2318d3289441735f9a60600b8ebd7738354a94bcfa1f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_001.png": {
+      "size": 21211,
+      "sha256": "37f241d3c515cb9603a1396196ee381aada073e9afae51f304b6ab700534f943"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_002.png": {
+      "size": 21093,
+      "sha256": "1e41081219381c6fd136f2d8d75324a3bf60ff8b331758bc3ec6db181f518d2b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_003.png": {
+      "size": 21220,
+      "sha256": "fbf8b9c96ed2cf306b596cf71fe3d335878c71ad2bf1b37df341bc960e5978ad"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_004.png": {
+      "size": 21215,
+      "sha256": "8bc72c494a24f5a03523b3aec6722a5e997c04cc52b9ece4e9a93c5c05868a6e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_005.png": {
+      "size": 21342,
+      "sha256": "0901e7385796f1be2d3026cf55f5bd91eaf5f0476e8889462ad0de95139f9a81"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_006.png": {
+      "size": 21107,
+      "sha256": "0ccf9cdc1a68904afb9a7f8353bc63e78f502a9c8323e495b2735e15b77436ab"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_007.png": {
+      "size": 21233,
+      "sha256": "4fe757ee106d1f78f3c66ee8d3d5fe3b9a5d1d7382324acb1d52df74cfd5f5bd"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_008.png": {
+      "size": 21112,
+      "sha256": "201b1633dd959350ad8de56454c7c467d7c7d522a986dab543b391db2fbab966"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_009.png": {
+      "size": 21237,
+      "sha256": "44d10d7ff47bab3ea38338ad0d8d92727fbe145f657a3c4de4451de222e94bb8"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_010.png": {
+      "size": 21211,
+      "sha256": "132fecd9a9d10f5d16740b89a8327a8add3019ff3a7749df76696c5c9c931aa7"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_011.png": {
+      "size": 21224,
+      "sha256": "00f8470cd4281191de41016fe595be530b823f518067ea2421be048a064d0a0a"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_012.png": {
+      "size": 21229,
+      "sha256": "3eab624f706f7d165dffc872fa22e89cdb4979ebb13d9ffe261818ee21a645fb"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_013.png": {
+      "size": 21347,
+      "sha256": "7f4c984396ab3bde7ad65cce68a87f7ee5811eaaf2ac2d802cc01c0ce156420f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_014.png": {
+      "size": 21178,
+      "sha256": "7ddfe9c2477e62bcc7bdfac0108db2e6fac0684b925840261dd39ddb2d576bf2"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_015.png": {
+      "size": 21305,
+      "sha256": "5460f0d50fe8e5eec934a7a54da70cf25339337fbbd33c14878c9c328e568a2d"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_016.png": {
+      "size": 21230,
+      "sha256": "e36cef6b0cd14b8a18a1f6abb88e50cdaf229e58a0d510b23a94791131698c60"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_017.png": {
+      "size": 21357,
+      "sha256": "8671bd1f51d784a045e556cc42c0258bcaae69c118b13a817bce5f7d34240d62"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_018.png": {
+      "size": 21229,
+      "sha256": "690efb734ff0e04fcf6b9f70dba355dc00e48b4c71cd3ee78185b21f345205ab"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_offhand_item_persp_019.png": {
+      "size": 21352,
+      "sha256": "9a798ea5d3fdf0533f71a57ee0d24b7011cfa640ea8e2d856062d92d6bffecb0"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_000.png": {
+      "size": 21365,
+      "sha256": "a82bfdd4cede67fee6b9dfb4ef0beba2f37121141a687708565f704f1085613a"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_001.png": {
+      "size": 21499,
+      "sha256": "af37f753bd3dcd6a14a513e8caa5aba68487f930c88a1ae2be857d9193bd1f83"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_002.png": {
+      "size": 21383,
+      "sha256": "548e803159e2736e2a80e35e72ede73f0fdbb5508d105d79abfba2b43a334791"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_003.png": {
+      "size": 21509,
+      "sha256": "83dd58c8c81afd1554ebc2fe7e65d6cbaf8d972ad570f658f276eb8193c1d4a7"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_004.png": {
+      "size": 21502,
+      "sha256": "e73198a5189617fbd72758114cc6f4f458900ae71e5099cc13650914d04570ce"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_005.png": {
+      "size": 21631,
+      "sha256": "ed10f9978a1243566ef666cce8cc0b48808cb3c380757e722a12ed9590154d0a"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_006.png": {
+      "size": 21397,
+      "sha256": "dbb3bd898b6901f47394e197053e3c410437621b732bf96ed05ebf4d00f3572c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_007.png": {
+      "size": 21521,
+      "sha256": "9b6c9c9a00462cb6d5d9ee244626d6e25842bf6209a11137b120d9ec28e29eda"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_008.png": {
+      "size": 21401,
+      "sha256": "3a4824a71f44c0e391c98c2f33c2f89e7b08993baf269f37d4c77b89bc3a719f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_009.png": {
+      "size": 21524,
+      "sha256": "46b92d2c4669e13e7be8b4dc966daaa0eb119dd5d28b91425e115209f10f183a"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_010.png": {
+      "size": 21501,
+      "sha256": "ab5232b7d1151bb90e7b176b0b8193a0bb58a9c83f3323b5b0b2b188114f8c5c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_011.png": {
+      "size": 21511,
+      "sha256": "3aa8e0681b441ba5781dd0fb86b2d16ff68351856d12c2eb0c4644f344274999"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_012.png": {
+      "size": 21517,
+      "sha256": "d90583026d530160d6224e446bc440aff02061b98dc0697915fb921d5f7675c5"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_013.png": {
+      "size": 21636,
+      "sha256": "bd7ab71b8a22f21eba0be7cdc182e23f77026151f9a49c4baa5ec20f5219c0ab"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_014.png": {
+      "size": 21465,
+      "sha256": "4505ce42d1744bbec3c81f477a91bce96baac628f0a1b3869c954c3fd825507f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_015.png": {
+      "size": 21594,
+      "sha256": "fd91a1f0db4f8c515ff7708f07a02e613e5923a0b3c1b77b23037d15087fdd34"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_016.png": {
+      "size": 21520,
+      "sha256": "93a85418d68a0b620b44288de0442e6072370778933ff0fb8225d436092a8e5e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_017.png": {
+      "size": 21648,
+      "sha256": "848e05a76c8f4114e28dab7ec0da410333a67b209ae6fdd2a8442c0a70498182"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_018.png": {
+      "size": 21520,
+      "sha256": "6386fe8010b856c6799a59ee023a458a0a326297538c6a08282fcb3d3eed31f6"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/pose_spear_persp_019.png": {
+      "size": 21640,
+      "sha256": "51aaccc40a9c8a53dbe9c50fc110f95daef85bd7ca8e86e5bac03a2fdac8e9b6"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_000.png": {
+      "size": 21073,
+      "sha256": "0f0544de1d39a439dcac72b6c34ac3624007a0f9bc643073b83e5012439e73e8"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_001.png": {
+      "size": 22382,
+      "sha256": "3e4d4054f45a2303d0219542c34d53876a2cd26e360a3866f22f37b29c27508e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_002.png": {
+      "size": 22184,
+      "sha256": "a2a94ecc1a73438d278b1881586ef6c0e294a846ac26a83172da6cb3be4b5a9b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_003.png": {
+      "size": 21513,
+      "sha256": "0357ed09cb10a8c8ae0ac3c818a618eaaccb5af28f98ea898f10ee8ce64eb625"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_004.png": {
+      "size": 21381,
+      "sha256": "c4e65e42b914fe06d5b69a372026f7cd27b0df2729f21c150b32411e889db4f7"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_005.png": {
+      "size": 21398,
+      "sha256": "5189ed3c99dc6c56ccf3160d886d36c4a2d74522b4dabf74ffb9109513dc596b"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_006.png": {
+      "size": 21111,
+      "sha256": "5954e020d2f7c75969e4358fe263c6b2961709e09ceb936e068974d791d2e02c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_007.png": {
+      "size": 21331,
+      "sha256": "cc0298ca0fc1f422ee8165a87c1112122082084c3fb19c2323371359bd0ecd24"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_008.png": {
+      "size": 21164,
+      "sha256": "3eff30ffed8d2413fa68f86b4317a32b4b54c539d20f4429c440c8f099be0045"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_009.png": {
+      "size": 22306,
+      "sha256": "c46f2fd598b79b4ec560c7d336f5d8555e998eccc7cf1949fe0d327d4c412390"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_010.png": {
+      "size": 21903,
+      "sha256": "a45f0864d0dd5d809be89b21b6a24d56f1d0e214bab49b5b8d6c58fe8dd2c12f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_011.png": {
+      "size": 20834,
+      "sha256": "390db312d597a038da258ea14acf9febcb6c1f8ec1b16ef56d05271dc4390c45"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_012.png": {
+      "size": 20923,
+      "sha256": "dd03d69ca8fd35e33635b04ff35c6d895eec1de81ea41e2e740e851e00aa4767"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_013.png": {
+      "size": 21051,
+      "sha256": "7cb9610393f0525dce045b6480188727f6bca2dd2eec2d8c3b87711c05a51660"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_014.png": {
+      "size": 21019,
+      "sha256": "da924efab6549d5956769127f0cffe2fe48c2b91d6bbdafc473ecd468d5cc71f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/run_loop_persp_015.png": {
+      "size": 21152,
+      "sha256": "31a82f4154b48de8702322ab9e8917d3e773d6961d5a80c03dfbfdce878cdfa7"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_000.png": {
+      "size": 22028,
+      "sha256": "6d57e59906fc443289249a7d9202686201cd38ad6231396d95eaf820cd65be69"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_001.png": {
+      "size": 22126,
+      "sha256": "5e0a9bb8459f005132197c764ccd2719807a99d5d3a84ee62f2f403fe7c5e6c4"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_002.png": {
+      "size": 21979,
+      "sha256": "3ce9ebdf5836b786b82a83ce1bb54eb8e59226906abc8f5cffd1ba0bd0f1fa07"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_003.png": {
+      "size": 22026,
+      "sha256": "0fef64908f542225b6f4d825b2e206c9e66e0b582101e193bbbefcd8d305523d"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_004.png": {
+      "size": 21972,
+      "sha256": "263497af1625d321ec4fb0b232f12b6139c1444b2bfbe45d101682944ce23880"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_005.png": {
+      "size": 22107,
+      "sha256": "15a0d6b31ee707a4d2ce68a17985de3db679c95b40b00449a2aec62fd429e59c"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_006.png": {
+      "size": 21890,
+      "sha256": "956fca61f180f6f7b9f11f8f9a561b46ecb5ddeb940b2d8a7b5aa0913d563358"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_007.png": {
+      "size": 22028,
+      "sha256": "843a986fa46a6f23d502b9c12ca68225a9bc1367921966de3e4d13de5c062cd3"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_008.png": {
+      "size": 21887,
+      "sha256": "d0427a2390789c4e5076fc586def1c4f0d21c08aa0385f94bd0d10b009f9718e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_009.png": {
+      "size": 22103,
+      "sha256": "a892bb13169d281fccf26a445806d82ffb53cf3522e9e1e202cd1312ded78691"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_010.png": {
+      "size": 22050,
+      "sha256": "0bfab75f6f50c8961403821bd317bb864b08f0f099166afd47e85bdbb9e33145"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_011.png": {
+      "size": 22072,
+      "sha256": "8fd3d6a3a9de12fedb4fd749891cc392469794a101217a808d9530355b8d1215"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_012.png": {
+      "size": 22004,
+      "sha256": "0ee4d4ce78b93466c374ab85a60acd4e4dc2bd8f8cd07bc0e03055be2e5418b4"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_013.png": {
+      "size": 22158,
+      "sha256": "e26ae6e2f3d8ddba2fb7c61dc6ad03f647c908ae88a4592c3322c55f4937376f"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_014.png": {
+      "size": 21932,
+      "sha256": "85b2a6c0631fda038cc60e4f94823acb83b7c0eb7c49c91c2bb7fd34ab7232a8"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/frames/weapon_swap_persp_015.png": {
+      "size": 22060,
+      "sha256": "6f29ab8bc8606f55d4a10deac751ae2624d885824700fc3b27758febc0923794"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/telemetry_locomotion_poses.json": {
+      "size": 3514,
+      "sha256": "2240d5dc136602c777dc680cf4eed2a1bde21a288585d72b99602ba24c476307"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/videos/video_idle_breathing_20fps.mp4": {
+      "size": 52957,
+      "sha256": "47d4c9a292fa02cd4c106386eed4eeac7ebff8cd25e9430bd3891e7392e83cb9"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/videos/video_jump_fall_land_20fps.mp4": {
+      "size": 55666,
+      "sha256": "24ee9bebddbdb3392dfd19a83d3dc58ca785178cf0a7d9f0bfee4e45a11801d7"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/videos/video_pose_kanabo_20fps.mp4": {
+      "size": 28150,
+      "sha256": "b90958de64ecd283427f1cf14c6f319aba5a4861ef398906f50ce1a4e66042fe"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/videos/video_pose_longsword_20fps.mp4": {
+      "size": 28051,
+      "sha256": "b100de071c6296261741ccc42bd29b34a0b3c53aac393aa78ffd47b562bb9874"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/videos/video_pose_offhand_item_20fps.mp4": {
+      "size": 28319,
+      "sha256": "295cd3319818c12d58bcfd8b72c50d583d771706c0e067bc4bdd24d9c1c45a68"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/videos/video_pose_spear_20fps.mp4": {
+      "size": 28599,
+      "sha256": "bfd2ada6f35bc989494b7aadb84ca0998e0a320b162bfd0ab9350b935d94fb95"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/videos/video_run_loop_20fps.mp4": {
+      "size": 134501,
+      "sha256": "8d922de50cb3f7bb0125a2b5aee4914335b802ffa6390a65e2d7d8430e23925e"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f2_analise_cinematica_telemetria/videos/video_weapon_swap_20fps.mp4": {
+      "size": 25240,
+      "sha256": "15fbcdb02a2cdc8a4fee5ab2e985d91351d016ba6f67dc0c5ed4b9daad824385"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f3_diagnostico_forge_player_animator/contact_sheet_armor_locomotion_clipping.png": {
+      "size": 50895,
+      "sha256": "249f22eea8e4dd23799142ddd16da747ce105f0423e6b53da38f23ae84ba6254"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/f3_diagnostico_forge_player_animator/diagnostico_forge_player_animator_gates.json": {
+      "size": 6493,
+      "sha256": "15d57f0082ece6f85f60a5a15eed25d898b256b86cce7eca85607877142961db"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/manifesto_geral_rodada.json": {
+      "size": 55311,
+      "sha256": "b1c20d1a50e33cde6dceb1470d754bc0f7ebc17e17a626d223ebf6b591fb3980"
+    },
+    "Docs/poderes/qa/antigravity/d/rodada-20261110-1925-locomocao-poses-gates/relatorio-locomocao-poses-gates-frente-d.md": {
+      "size": 17988,
+      "sha256": "b6b9acc843b437268a721db7293fbece96b9d8a9932c67855d8a44a975f20f99"
+    }
+  }
+}

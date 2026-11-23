@@ -1,0 +1,89 @@
+{
+  "assets": {
+    "geo": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\geo\\ag_d_v9_spear.geo.json",
+      "sha256": "fcbde00a4bfa75438f657e14b42e013d903169e8538147d051b28c8250ba6a65",
+      "bytes": 50268
+    },
+    "animation": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\animations\\ag_d_v9_spear.animation.json",
+      "sha256": "f021dc35948b1530192a51277a2ef5a7af48703d11bd853282eaf1d9b56506b8",
+      "bytes": 612040
+    },
+    "texture": {
+      "path": "tools\\lab_d_qa\\forge_spear_qa\\resources\\assets\\labdspearqa\\textures\\entity\\ag_d_combatant_v9_spear.png",
+      "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e",
+      "bytes": 1229
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 239807,
+    "jar_sha256": "a26e86ef0dde1abd5a5c545c6b94b7910486143921b0dc7a97bdf20cdd11cb59",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "LabDSpearQaMod.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 70.7,
+    "stdout_tail": "</html>\n\n\tat com.mojang.authlib.minecraft.client.ObjectMapper.readValue(ObjectMapper.java:32) ~[authlib-4.0.43.jar%23106!/:?] {}\n\tat com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:97) ~[authlib-4.0.43.jar%23106!/:?] {}\n\t... 21 more\nCaused by: com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 1 path $\n\tat com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.read(ReflectiveTypeAdapterFactory.java:395) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.Gson.fromJson(Gson.java:1214) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.Gson.fromJson(Gson.java:1124) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.Gson.fromJson(Gson.java:1034) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.Gson.fromJson(Gson.java:969) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.mojang.authlib.minecraft.client.ObjectMapper.readValue(ObjectMapper.java:30) ~[authlib-4.0.43.jar%23106!/:?] {}\n\tat com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:97) ~[authlib-4.0.43.jar%23106!/:?] {}\n\t... 21 more\nCaused by: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 1 path $\n\tat com.google.gson.stream.JsonReader.beginObject(JsonReader.java:393) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.read(ReflectiveTypeAdapterFactory.java:384) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.Gson.fromJson(Gson.java:1214) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.Gson.fromJson(Gson.java:1124) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.Gson.fromJson(Gson.java:1034) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.google.gson.Gson.fromJson(Gson.java:969) ~[gson-2.10.jar%23134!/:?] {}\n\tat com.mojang.authlib.minecraft.client.ObjectMapper.readValue(ObjectMapper.java:30) ~[authlib-4.0.43.jar%23106!/:?] {}\n\tat com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.makeRequest(YggdrasilAuthenticationService.java:97) ~[authlib-4.0.43.jar%23106!/:?] {}\n\t... 21 more\n[16:13:27] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements\n[16:13:42] [Render thread/INFO] [co.la.sp.ForgeQaHarness/]: LabD Spear QA: Completed all 281 ticks cleanly. Stopping client.\n[16:13:42] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server\n[16:13:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players\n[16:13:42] [Render thread/INFO] [minecraft/Minecraft]: Stopping!\n[16:13:42] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected\n[16:13:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game\n[16:13:42] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out\n[16:13:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds\n[16:13:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794942798238]'/minecraft:overworld\n[16:13:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794942798238]'/minecraft:the_end\n[16:13:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[labd_spear_qa_1794942798238]'/minecraft:the_nether\n[16:13:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (labd_spear_qa_1794942798238): All chunks are saved\n[16:13:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved\n[16:13:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved\n[16:13:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "stderr_tail": "",
+    "run_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\run\\spear-qa"
+  },
+  "evidence": {
+    "returncode": 0,
+    "elapsed_s": 70.7,
+    "captured_frames": 93,
+    "telemetry_rows": 93,
+    "unique_gecko_anims_played": [
+      "animation.combatant.fall_loop",
+      "animation.combatant.jump_start",
+      "animation.combatant.land",
+      "animation.combatant.run_loop",
+      "animation.combatant.run_start",
+      "animation.combatant.run_stop",
+      "animation.combatant.spear_combo_1_thrust",
+      "animation.combatant.spear_combo_2_spin_downcut",
+      "animation.combatant.spear_combo_3_rising_cut",
+      "animation.combatant.spear_combo_4_tornado",
+      "animation.combatant.spear_combo_5_overhead_slam",
+      "animation.combatant.spear_guard_idle"
+    ],
+    "phases_observed": [
+      "combo_1_thrust",
+      "combo_2_spin_downcut",
+      "combo_3_rising_cut",
+      "combo_4_tornado",
+      "combo_5_overhead_slam",
+      "f5_third_person_check",
+      "guard_idle_angles",
+      "interrupt_mid_combo2",
+      "interrupt_recovery_guard",
+      "loco_fall_loop",
+      "loco_jump_start",
+      "loco_land",
+      "loco_land_settle",
+      "loco_run_loop",
+      "loco_run_start",
+      "loco_run_stop",
+      "post_combo_guard"
+    ],
+    "mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f4_forge_qa_runtime\\forge_spear_v9_qa_20fps.mp4",
+      "bytes": 2083448,
+      "sha256": "c8f3c902068a2f1109654ee039c2d41ed7c54e5c3f9bf16d126807b8a60f2997",
+      "frames": 93,
+      "fps": 20,
+      "duration_s": 4.65
+    },
+    "contact_sheet": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261117-spear-v9\\f4_forge_qa_runtime\\forge_spear_v9_contact_sheet.png",
+    "had_exception_in_log": false,
+    "completed_marker_in_log": true
+  }
+}

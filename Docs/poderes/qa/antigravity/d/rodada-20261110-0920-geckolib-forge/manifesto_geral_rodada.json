@@ -1,0 +1,2130 @@
+{
+  "round_id": "rodada-20261110-0920-geckolib-forge",
+  "timestamp": "2026-11-10T09:53:00-03:00",
+  "base_directory": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge",
+  "files_count": 302,
+  "total_bytes": 67757716,
+  "categories": {
+    "f0_preflight": 1,
+    "f1_blockbench_roundtrip": 37,
+    "f2_geckolib_forge_runtime": 194,
+    "f3_transfer_exercise": 69,
+    "reports": 1
+  },
+  "files": [
+    {
+      "path": "relatorio-geckolib-forge-frente-d.md",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\relatorio-geckolib-forge-frente-d.md",
+      "size_bytes": 16751,
+      "sha256": "0dfa50ee5ce11017cf1ae6cd11b918f98d87b8646884910ed5260a2e80283a5f",
+      "category": "reports"
+    },
+    {
+      "path": "f0_preflight\\preflight_inventory.json",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f0_preflight\\preflight_inventory.json",
+      "size_bytes": 2680,
+      "sha256": "e2c52a8364c9ab980c995dc9ea1235a9cd6c41227de46f647e982f7fd9c22adc",
+      "category": "f0_preflight"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\ag_roundtrip_longsword_exported.geo.json",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\ag_roundtrip_longsword_exported.geo.json",
+      "size_bytes": 102943,
+      "sha256": "dc5b98e51e21413d062d18fbedd84331972f22812153039efca04d1c7319a903",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\ag_roundtrip_longsword_reloaded.bbmodel",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\ag_roundtrip_longsword_reloaded.bbmodel",
+      "size_bytes": 102945,
+      "sha256": "52825f2d04ba317571c817da98b39a2da5178d24f8780a71507af9b33df7aa84",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\f1_roundtrip_report.json",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\f1_roundtrip_report.json",
+      "size_bytes": 7822,
+      "sha256": "8166d9f6bf05f554f42fa5daeaad5f90a816ae65175aea3208a5a0591881387c",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_000.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_000.png",
+      "size_bytes": 37847,
+      "sha256": "1c59deb2c6f2ad44286db0b49563a874c2313d185d0ea365feb9cb8863a8e05b",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_001.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_001.png",
+      "size_bytes": 36753,
+      "sha256": "0dd35528ea818d7dc53993c2e66cb840cc57a112b764df14ef4b66f4555b82cb",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_002.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_002.png",
+      "size_bytes": 38023,
+      "sha256": "6156c6091bc3f191507377f2165561b34437e115e64c7a4e4173d16c052e329f",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_003.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_003.png",
+      "size_bytes": 40446,
+      "sha256": "5f1b1ce29d23fee67de1d379c12137bec59db428e0d2cc8222f94a00d4ea162f",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_004.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_004.png",
+      "size_bytes": 42904,
+      "sha256": "868afe43fba25d96755fb5bbbcd6ec8c67543debc7a12734511304026321eb9d",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_005.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_005.png",
+      "size_bytes": 40371,
+      "sha256": "91424986b9a300645ef909604249b4851d5013726cc0732d11dfc36cdd2addbf",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_006.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_006.png",
+      "size_bytes": 44964,
+      "sha256": "ffd9a65618a13a897eb9ae61a19fecc5b7590bfd6ab9760f2350114261460849",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_007.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_007.png",
+      "size_bytes": 41363,
+      "sha256": "a4425f9cac4003ed9b3a05e2e45ff8034be6062324cc5122acdbdb8d891105db",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_008.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_008.png",
+      "size_bytes": 42299,
+      "sha256": "c1e20ae9aecd80f21081f110b2917fddd7340ea86dccd07087370328e73a32fd",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_009.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_009.png",
+      "size_bytes": 47110,
+      "sha256": "122bab7ead87d240113ad59df416f5dd0559f3d622d6ca125452be1f3022755e",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_010.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_010.png",
+      "size_bytes": 43421,
+      "sha256": "9c670781fc278496e9db1277c36a745702bd9c1d684cf53700b889e4e463f626",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_011.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_011.png",
+      "size_bytes": 41923,
+      "sha256": "190690342b20c6fd70391d0d37231c8c7aead5fa6cdb746b83a77ed3df543dd7",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_012.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_012.png",
+      "size_bytes": 46040,
+      "sha256": "68878916f7226d95cf2ccdb0286c8e214f19d6067dc0059c2e0a21ebb88d5c0e",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_013.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_013.png",
+      "size_bytes": 43774,
+      "sha256": "1159f084f09b660afa2e1a3678fc5add9e3d87cba91a9bfd5b0b8a2016a0af52",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_014.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_014.png",
+      "size_bytes": 43611,
+      "sha256": "f03af6b97f32eca3e277191d34aedee745277fb59064418360a90c594b81f5db",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_015.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_015.png",
+      "size_bytes": 44815,
+      "sha256": "4039c49649291a42b74d46b76ce7da4303f3b47ae94be9c40310c261e81e32d5",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_016.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_016.png",
+      "size_bytes": 46306,
+      "sha256": "e752d90177bf64a3c73474491e4b82e02d2966f0aa2edb9d6d710ab5ef9bfdd0",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_017.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_017.png",
+      "size_bytes": 48596,
+      "sha256": "eb60c5e116d6c6a425fc25cd462d0de4728a83c9222f063daf475166a6532107",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_018.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_018.png",
+      "size_bytes": 46264,
+      "sha256": "c1612209ecd601d1a0e57bc9411f33ca404660ad5b2f048f1607c43d4d714415",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_019.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_019.png",
+      "size_bytes": 46159,
+      "sha256": "b17e9d3ffd25e9e65aae0444054a7ab3756680cfb43f9690f6c1703725d77552",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_020.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_020.png",
+      "size_bytes": 47551,
+      "sha256": "4350bc5e8468204dfd6e87a5fd0bde8b87e584e61f4789e330422e156311b561",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_021.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_021.png",
+      "size_bytes": 47574,
+      "sha256": "f7613041d5e5aac69cb5b15569ca40e826607557c9a87d6176e60a0ef3ae3429",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_022.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_022.png",
+      "size_bytes": 46059,
+      "sha256": "ef28405bbca0d0db30a0df3be96635e06c10c3b894eeb8057f928d1ba1dbb224",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_023.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_023.png",
+      "size_bytes": 42419,
+      "sha256": "284ad63501217684ab431cab51722deafdf0307280d7ae7d7fc47891b2bfbffe",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_024.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_024.png",
+      "size_bytes": 44493,
+      "sha256": "97494fb409c2c0d5d49844dcb8fabcc0016e251fe5c0ef7bde6b16e04a41a85f",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_025.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_025.png",
+      "size_bytes": 43373,
+      "sha256": "976f3275b0ee6574903b16dc4b4f174861fe1f753423d24b0292e8e3639ffd22",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_026.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_026.png",
+      "size_bytes": 44402,
+      "sha256": "1d1ad1f5cddb6dd996602311a21b2cc21063513170124a15abe79232c466a306",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_027.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_027.png",
+      "size_bytes": 45315,
+      "sha256": "789bfaa3d83b74699954f7a2f3640bf506532ce843381d44cf9d5ca5af5d5e40",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_028.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_028.png",
+      "size_bytes": 44490,
+      "sha256": "3a3dce379c106efd99038f1d249fa5641518fd6a1ff02e9c37c494d47bd317a2",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_029.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_029.png",
+      "size_bytes": 45429,
+      "sha256": "f00e249546c03f7a8770277581c477f3fee24f29bc8d0019cf4d755fa83924f7",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_030.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_030.png",
+      "size_bytes": 39021,
+      "sha256": "47dcdb5a9996211528da6112860c094b89961920a4df6b8448aa47e1c0186ba0",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_031.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_031.png",
+      "size_bytes": 47171,
+      "sha256": "c58655bd871f5efa497c2460602acc52c1d2a237e2fc7ef26caffab6a74c0616",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_032.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\screenshots\\anim_frames\\frame_032.png",
+      "size_bytes": 42635,
+      "sha256": "77ea0f2a91078f49d07f69f829618fffa10446d453b7e9738e450a6ab5cc2e02",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\videos\\ag_longsword_v2_fixed_3angles_20fps.mp4",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f1_blockbench_roundtrip\\videos\\ag_longsword_v2_fixed_3angles_20fps.mp4",
+      "size_bytes": 107082,
+      "sha256": "1d2d06a3ac5bff3a51c94773758273801426be8722dd072b1d821541e0de6574",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\combat.jsonl",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\combat.jsonl",
+      "size_bytes": 65510,
+      "sha256": "e5da2f581d68588d8ca2ce40b4442bdcb8b3d1db9b798275e63728a17f4e81b9",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\f2_client_runtime_report.json",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\f2_client_runtime_report.json",
+      "size_bytes": 1996,
+      "sha256": "40a5970a783425abd55a5acae7df2de27a13573016bbf81d45c0b7d9032d67e3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\frames.jsonl",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\frames.jsonl",
+      "size_bytes": 30259,
+      "sha256": "531803021dbc5ae794083af821a4db35053b7a29ae0fc54e0e5c3c34266ce070",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\logs\\client_debug.log",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\logs\\client_debug.log",
+      "size_bytes": 232181,
+      "sha256": "37436d3d15084cc1d3c03a841a4694756c942d78cd2d99156949390e2fe8d5eb",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\logs\\client_latest.log",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\logs\\client_latest.log",
+      "size_bytes": 47136,
+      "sha256": "5868dd606ff53f3faa6ec584ad7167b998cec513aa54bee6b6bbd0b347a03851",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-200.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-200.png",
+      "size_bytes": 206672,
+      "sha256": "094addf72922fd1b240d7b5af69741aa7a4f2bb0c6b91c2b2dccd1d4ab4eba85",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-202.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-202.png",
+      "size_bytes": 365540,
+      "sha256": "30b14ce879de14147c2d4362ee2680cdb0af603a3acebd6a4af0416e1af43379",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-204.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-204.png",
+      "size_bytes": 364602,
+      "sha256": "3786b836a7a6ff6e4447172203eec8372326aad8e34a13f90b3cc7ffff67e940",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-208.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-208.png",
+      "size_bytes": 365387,
+      "sha256": "84ad7439c65253326bc10ce721443db48cfb56fe88f65e59faa7109672c2177f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-210.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-210.png",
+      "size_bytes": 363613,
+      "sha256": "5f853ca1e9d061d04705ea02fb1899d2c9238d4d7caebfe9cd014c381cb796e1",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-212.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-212.png",
+      "size_bytes": 363416,
+      "sha256": "bfb613ce5602feb6acd080680d5cb3b25a74ac54713c5829fe1298d6b41748bd",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-216.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-216.png",
+      "size_bytes": 366124,
+      "sha256": "aae26f8af89e2149b2d060160d520e01b3689fe1f34a1afa826828db943b6700",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-218.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-218.png",
+      "size_bytes": 363842,
+      "sha256": "9f0074a99acfe7c5b278b713622cb409e842031c586ba601c13d7f386b263700",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-220.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-220.png",
+      "size_bytes": 363670,
+      "sha256": "dbcce61c3a978d1445416a5f6ee441a88de7708d1243f9ab4813752cb6aaf34a",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-222.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-222.png",
+      "size_bytes": 364695,
+      "sha256": "be748b4af3aa472922dfeb5ba3dbd7d37451f0f250b844f689de64da4ed6f76f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-226.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-226.png",
+      "size_bytes": 364408,
+      "sha256": "745a9253dd84d7e5439c9252bd0f5dd3ab057313652bd45b0f762568ec5f983e",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-228.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-228.png",
+      "size_bytes": 363710,
+      "sha256": "20355f1780b39d032d6ac1354e0723732c07ca439f6449f27f04178ec127cfc6",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-230.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-230.png",
+      "size_bytes": 363513,
+      "sha256": "0563ffd7728e9aecd5330cc97f2ea1c0d0d143a739f5c2c7db1f89cd0cce8a7c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-234.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-234.png",
+      "size_bytes": 362921,
+      "sha256": "34a9aa3f68d11cbc5aa26bb49c072637c1df5b23898a858ac12f7bd7a7173eda",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-236.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-236.png",
+      "size_bytes": 359865,
+      "sha256": "914e30ee5f11b85a492a1860ed62a8e48c6d6ead77f9ac73a2a2c259bb29de60",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-238.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-238.png",
+      "size_bytes": 361495,
+      "sha256": "f8a7b77b4f92ce6b29c364fb14b844d717017d20454d1ffb9dfb6fd48d3b1deb",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-240.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-240.png",
+      "size_bytes": 360801,
+      "sha256": "f9f1bf178d94526d4a13af5d18337bf20a80915c5f9d0d2109609a7f59ade29f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-242.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-242.png",
+      "size_bytes": 362719,
+      "sha256": "a7c3618319eaf4d3a18e0a5c0a184e396953d59d384e5b7c87728db4539df705",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-244.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-244.png",
+      "size_bytes": 359861,
+      "sha256": "c2db12777482a5128d4d382a9b46b4eebc50474d8ff966cc3cb2083939daaeb2",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-246.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-246.png",
+      "size_bytes": 361750,
+      "sha256": "dedfca1023764d54dfa8cfed32ce09d9785b0ff6d028ce1ebcba78ee2fc0a879",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-248.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-248.png",
+      "size_bytes": 366013,
+      "sha256": "f967c192acc8255cc82ea1a8bedb6a33c5a92af415568c67fb5a31c90838e7e4",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-250.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-250.png",
+      "size_bytes": 362302,
+      "sha256": "4d737d81a2c4a391fecd28c25397e3ced2dc2998daa863d1f676d2ccecf6680a",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-252.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-252.png",
+      "size_bytes": 361914,
+      "sha256": "edecb24b01acc18abd66f90964eb150f977161b0c1ac3a8cc461fb9ea677abbc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-254.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-254.png",
+      "size_bytes": 362910,
+      "sha256": "a58365c0928cbcf19edf6d44fff064dd8c1449ad547d39825774ae34a8527672",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-256.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-256.png",
+      "size_bytes": 363249,
+      "sha256": "f1ec98ff7f5e02799212066d19157030e4b1f3bf3d4f5171f755301d8f9e650c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-258.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-258.png",
+      "size_bytes": 364681,
+      "sha256": "1f257d44508c4e533b35db3f02b8df757930d4184b6051e8c18799b754fce8d3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-260.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-260.png",
+      "size_bytes": 364562,
+      "sha256": "8b1ec0bfd1ce8b71cf67a0ef02dd6a107786cf8df10c6a67a609bb01d2f1d5ee",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-262.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-262.png",
+      "size_bytes": 363646,
+      "sha256": "4dfc0424a6c26994258a468f32d882b1d720ac0d4cdc2e8f601a39864449f4e3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-264.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-264.png",
+      "size_bytes": 365669,
+      "sha256": "2a829fa9aca080cc5fe1a14ab06b3cc6aa9e63f022a15ff35f7704b770c006f5",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-266.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-266.png",
+      "size_bytes": 365212,
+      "sha256": "8c7d149dca8913a0459a2fbab7cda4009f673afb85c8b0835d851510b3c3d7d3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-268.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-268.png",
+      "size_bytes": 362853,
+      "sha256": "415a12ceec8b5cecdb4c8cbd0e26183a7736552a85afabf1592168eccbe542c0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-270.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-270.png",
+      "size_bytes": 365045,
+      "sha256": "76fcf8087d4a1613f6212333b770ab13fb0650d4c5b458378c33e32d9999ae3c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-272.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-272.png",
+      "size_bytes": 366493,
+      "sha256": "bb7d7bc8f9931b45c79a84333de80300cdb4066c45aa31e33c24aee663d24f3b",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-274.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-274.png",
+      "size_bytes": 366706,
+      "sha256": "c3f2ca83c0824581f0e7eb23966bd62f44474911274b7f7d9063627cca3128d8",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-276.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-276.png",
+      "size_bytes": 365789,
+      "sha256": "e9222e206f4ef5a906e93d3d44312075589ff01efc25f206bbf18339c7883cdd",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-278.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-278.png",
+      "size_bytes": 366643,
+      "sha256": "72c45696845dd2942513a17473aa10f96cba5eebcf13b2aff0bd78c39ae16931",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-280.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-280.png",
+      "size_bytes": 365595,
+      "sha256": "f017094c05b507a454430023401386e62a6cc0ae174e3b9e0b7d897d398911aa",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-282.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-282.png",
+      "size_bytes": 365021,
+      "sha256": "5f767c93ca5157c9354f0c4f28aa62fede2659bd6325a935914b7f314ac49ad4",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-284.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-284.png",
+      "size_bytes": 364976,
+      "sha256": "89ccecb6c1998e2d136a4c34f16512d556142bebfec534d22b638d3ad4fa2614",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-286.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-286.png",
+      "size_bytes": 364822,
+      "sha256": "d78c018ba987306e28f8cec608a1b83d1ea6420eaee9664102d60c177a074193",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-288.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-288.png",
+      "size_bytes": 364357,
+      "sha256": "b7d108a54155b7a1e9e4c0e19e0f02b0fc4711626a0ea92310907c213a1b34c6",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-290.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-290.png",
+      "size_bytes": 363318,
+      "sha256": "8a7e8417ee287fb57b8cb7becb3a8519432345dc9b357773f23b281e607853b3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-292.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-292.png",
+      "size_bytes": 362140,
+      "sha256": "a64fb3b0ad5c14663f4c25833ef6feafa926c6e7b9f48a9c557326a5cfd2448c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-294.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-294.png",
+      "size_bytes": 363459,
+      "sha256": "8bdc622371e9d1a986b2f8130de863d4e2dc226a5b3513b7789be6e447e1b12c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-296.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-296.png",
+      "size_bytes": 364149,
+      "sha256": "a989ce43227ca53ec9109251e816b31ab3d487375c534d63582c4084c891208e",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-298.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-298.png",
+      "size_bytes": 364570,
+      "sha256": "a239a9a014741cdfb0a420921a3eb1703c93800e7dd83c80733d6736559d3ecf",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-300.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-300.png",
+      "size_bytes": 364834,
+      "sha256": "c366c5438650d857014a16d986986083798dd5ae6fbae402215fd322e9c826ca",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-302.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-302.png",
+      "size_bytes": 365516,
+      "sha256": "10cbe2fa4e328599d1564b488352799089cd207b89b7aac0b12b0765179f3fc6",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-304.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-304.png",
+      "size_bytes": 363731,
+      "sha256": "b0b9e5ac53a5e0415f96e43ce705cd8f006b945e58e0f51fe295fd1bf0b8d33e",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-306.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-306.png",
+      "size_bytes": 363309,
+      "sha256": "fc7a79fb67de83f65e5b2ef86210de55cdbd19c7500256349cc3258d9b451754",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-308.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-308.png",
+      "size_bytes": 363006,
+      "sha256": "752be3eed13682246abd9b2325170d13fdf380e62e574dd384f5d2ebc38de227",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-310.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-310.png",
+      "size_bytes": 361315,
+      "sha256": "5116fdc88611db059455565c0fb17df34da16c8ea02debe7a037f259f492d3bc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-312.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-312.png",
+      "size_bytes": 361966,
+      "sha256": "2a1b6ed6d06bd6d6db989de261d71943665bd92478d26acde18149eea8c9f9f1",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-314.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-314.png",
+      "size_bytes": 360211,
+      "sha256": "2b346e78f012a636b3bae8b83380625d8ec724ba0eb7014620e8439d4948dac3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-316.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-316.png",
+      "size_bytes": 360951,
+      "sha256": "0bf5122de0a40b5e29ba89f52f2b4e25695c326b25782dba34c97f8717ede904",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-318.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-318.png",
+      "size_bytes": 358392,
+      "sha256": "17d4bba8a3eba5430ab3ddd6287d1465b875d271f15fce45164295b352fe6ca0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-320.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-320.png",
+      "size_bytes": 359342,
+      "sha256": "1013ff2b8cc7765ac18a9511f67578ae3d471277ae0274f293e787463bb42324",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-322.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-322.png",
+      "size_bytes": 359487,
+      "sha256": "6fd24f87f88783069f4f3ca9149acb3f5d751edaa1e1ed9b4a09e7bad17ec834",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-324.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-324.png",
+      "size_bytes": 359442,
+      "sha256": "44c3d5167ed637d4655242434350b2825a5a726384f96ff8c7ce44cf461e9c67",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-326.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-326.png",
+      "size_bytes": 360159,
+      "sha256": "9867d1a2c74af0b4afaed10c6fee213dbb98fdad3e4e639e27649ee929faf8fa",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-328.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-328.png",
+      "size_bytes": 360698,
+      "sha256": "7fa2ef9958d97a2797a88a7267eab3c5158ff9b34678e6bf6034d251bb31a9fc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-330.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-330.png",
+      "size_bytes": 361731,
+      "sha256": "ec0c0a49531ec4a7d75035e236720b2bcf6fd38b1e95098defeaa01146ff1f7f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-332.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-332.png",
+      "size_bytes": 360282,
+      "sha256": "b38944d8468f63a8f44419be4d467f9cbeba5422f2c463d99c9af49af8d6e9e5",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-334.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-334.png",
+      "size_bytes": 357605,
+      "sha256": "d8402d1fa31ed5d013a31bda72209f7ffc19a77da16236d6f390e6d2dfb86d59",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-336.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-336.png",
+      "size_bytes": 358159,
+      "sha256": "3821836854889e6a88f5fb5762c0808c87b271fd7f5a6197a788631382273f23",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-338.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-338.png",
+      "size_bytes": 358217,
+      "sha256": "f8adfd2b157db42d386a21309ca0132be4b270471c0a34509dd670f245b04a0c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-340.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-340.png",
+      "size_bytes": 357397,
+      "sha256": "1aaaa9a61f7a1dd5918e2ece6e050756032b5160361c430d83db19a77a4c5bd2",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-342.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-342.png",
+      "size_bytes": 357210,
+      "sha256": "d3d6a9478e8d5410df6e53bca71871c96a55c8c76bc5dfaf4010f3ead6496566",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-344.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-344.png",
+      "size_bytes": 358382,
+      "sha256": "c384527b2f8305a3132a585c272427b2f3a14726782cf6506341233b559b5293",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-346.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-346.png",
+      "size_bytes": 358669,
+      "sha256": "d750b752db71b2a1427eee103b2643a2e73b6ab0f878f088668830734f0ad266",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-front-348.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-front-348.png",
+      "size_bytes": 357153,
+      "sha256": "d4b0c96d3f004bcbc4f333c5a1c49512617239ffd01134127e6f37f2cb713571",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-350.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-350.png",
+      "size_bytes": 358900,
+      "sha256": "37d0f4d738fa57803d098d38b9361409b4cc8ed8b65b42f3958a4533e94911ae",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-352.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-352.png",
+      "size_bytes": 350378,
+      "sha256": "2a9e934b987b9cf835ebe049ed8d0f4c5eb17e746f30ff60c49adab886db939f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-354.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-354.png",
+      "size_bytes": 350167,
+      "sha256": "7591642e5f625e09de01b962c930496932c44ac7aa98f048cd7f9cc98752d244",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-356.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-356.png",
+      "size_bytes": 351920,
+      "sha256": "2f61aa7f57db6bf1be7f38a93ec96bc7fb75ac782902b19503d0aa7d692da4d4",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-358.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-358.png",
+      "size_bytes": 351043,
+      "sha256": "96be99d1bd747cc0a7b215d231a50e6072fe571813ae6267e805b92e96c7bcb8",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-360.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-360.png",
+      "size_bytes": 350375,
+      "sha256": "ddf4c0a37372886f464eee28f4fc176acfaabaf5ef71c2c8e55bd57d609bab4d",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-362.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-362.png",
+      "size_bytes": 349395,
+      "sha256": "dab3fc522bd568e88eeb516aa0927ae0ff51f91c2a049b5303474384039d06a5",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-364.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-364.png",
+      "size_bytes": 350370,
+      "sha256": "1f263f8ae5ed2be40d094a0bf28c46cbffb7e9d93e5fdd1d7408da38ee2b0721",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-366.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-366.png",
+      "size_bytes": 351205,
+      "sha256": "1dd690bdf5dad0e1274570d36fb10adcfb93ba3ea3a63ecb0c0720727ca517ef",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-370.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-370.png",
+      "size_bytes": 351017,
+      "sha256": "a9f596234d2e3fb3a407d8816cc24851b92d7d21e4f55ffde5b93cc67e36b475",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-372.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-372.png",
+      "size_bytes": 350874,
+      "sha256": "ff9d9da286435af91c5044caae10b5329c754566ca21a5699a41aa004c0850cc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-374.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-374.png",
+      "size_bytes": 351540,
+      "sha256": "d61a0da2fdc2443757085a9568ad7c13acaedd8b64ac18684a4888451e074968",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-376.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-376.png",
+      "size_bytes": 350468,
+      "sha256": "61f3fd1dfd1a7af5ee88aa18bffdbe63b349667110be28e2cad6b8bceb2e148d",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-378.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-378.png",
+      "size_bytes": 357405,
+      "sha256": "7dae2abeebc2361153776bdccddb829b84f48cc6452bf00d135949101731acb6",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-380.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-380.png",
+      "size_bytes": 357389,
+      "sha256": "e001c410c20cb2b840e2278d832be16252718d528d0f4bf6f0edb94940742149",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-382.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-382.png",
+      "size_bytes": 355557,
+      "sha256": "beeb32ab1466d7ea96b7bee91b41a3718d4cf6c1241e27a0c3d1b05ad4589abc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-384.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-384.png",
+      "size_bytes": 353971,
+      "sha256": "581cdc769921ae1f9f0adfb36dd78778f288c9b01e166511ef7c8bb57ed6f3e0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-386.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-386.png",
+      "size_bytes": 345231,
+      "sha256": "074e071901518b489bd091dc66adf171afa6a773b7ab551773edd975f94bc655",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-388.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-388.png",
+      "size_bytes": 347771,
+      "sha256": "12afbcc06ddc38ab4bada8b04965544629532ab04c35c89e03786da9f1ce9ae1",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-390.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-390.png",
+      "size_bytes": 349689,
+      "sha256": "64677d25af51d92a5a3ec5621d16bd729f4a4b8b79ed38c99a08875afead019b",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-392.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-392.png",
+      "size_bytes": 352362,
+      "sha256": "7907b645d88497b142e9f80cdb6196ec059fd83db2c4fb44f4e0cb8dfb16a956",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-394.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-394.png",
+      "size_bytes": 352954,
+      "sha256": "d3c2fa9b777fdf2e99d59d54587464299e2c0f580f2019a35f2099c9d2713a4a",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-396.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-396.png",
+      "size_bytes": 349756,
+      "sha256": "49b5960c194fcbd65918ec59bf02aa83ec2a308f631ab38495b9f56f5534d099",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-398.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-398.png",
+      "size_bytes": 349027,
+      "sha256": "0bb6a5920825454926c9ae3763de8ad62564e736308d93d6e5fc35b6665366fc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-400.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-400.png",
+      "size_bytes": 350724,
+      "sha256": "5472f6d8c0d929761a431008e408875532efd1947d798f2072e701564dee412a",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-402.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-402.png",
+      "size_bytes": 352165,
+      "sha256": "f2999f1bcb60898cdd18f6ebd235810d8fd7b6df4390374eb02c303e7e9f5446",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-404.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-404.png",
+      "size_bytes": 353776,
+      "sha256": "c7ffa0f10d6df3b3e4a66528adb54b2a56c58637345025d3fdc707a2b23c57d8",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-406.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-406.png",
+      "size_bytes": 352679,
+      "sha256": "a593b787a5bbf85508c8e19034f86466d53125aa11c97d42c35c9f37562d507a",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-408.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-408.png",
+      "size_bytes": 351571,
+      "sha256": "ef15cae891bbbf2c531e55d5577b184511a761123656791b545ee99043e7baa7",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-410.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-410.png",
+      "size_bytes": 351335,
+      "sha256": "747851934f4ac17070bee1288951fa9b3f1d8b04f3a53fb1c09e75d6778d0022",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-412.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-412.png",
+      "size_bytes": 349214,
+      "sha256": "6284a1fe8d8bb082f7d918f262844cdae4568192db080ccdf0edd7aa2ef4cc4c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-414.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-414.png",
+      "size_bytes": 351077,
+      "sha256": "9bb734dbbe534eb5b3806af9547506bed739ca5138991d180e10d63e1165a3b3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-416.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-416.png",
+      "size_bytes": 350473,
+      "sha256": "7f1f394836617a32c38bcd0a24026da4a901bcfc9d75bf21d8f60fbc03dfe7f0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-420.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-420.png",
+      "size_bytes": 351548,
+      "sha256": "5906fcf36afd2b92c81aa2066ab34419e3e87773e851b3815501001bace76b40",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-422.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-422.png",
+      "size_bytes": 351714,
+      "sha256": "d5a9782b6e5c9d0283f68d4c0c0f64158230b30b6eb154de6619c41eb34c8036",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-424.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-424.png",
+      "size_bytes": 351116,
+      "sha256": "785abc5d9879b2c48556190e93f1bfda397d7716b4775855e73675cfcde0e216",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-426.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-426.png",
+      "size_bytes": 351129,
+      "sha256": "0194b894c62351a0ac7379ccf97cbdda6ec69d2a8f60def0a4170698f5d1dde6",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-428.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-428.png",
+      "size_bytes": 351732,
+      "sha256": "cce58f0b05c789ca9fd3bf0148490d005c9d9e8e80f21fa66acf4989954b2857",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-430.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-430.png",
+      "size_bytes": 352244,
+      "sha256": "cc60a43cd0218296f4fecbf3d6fa7c610b84de20efce2e0e4900e8d7f5b4c5be",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-432.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-432.png",
+      "size_bytes": 351201,
+      "sha256": "142807f2df7c3d8f2789f7b9ef8de3e43d14b90dfb5c8412872b43ddd2bd6f3f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-434.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-434.png",
+      "size_bytes": 351265,
+      "sha256": "17fba42d05413a6bbc120408dede63358774851719da769528322391bb5b808d",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-436.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-436.png",
+      "size_bytes": 349999,
+      "sha256": "0a821b6675a0f699375b845a5c1c25f00d1794490270bc8b4a38c7c662f1c6f7",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-440.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-440.png",
+      "size_bytes": 348726,
+      "sha256": "2b924a43910d55c4694d232f1071fb097e52c7de9cd0a152b1ab466e96cb9eb8",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-442.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-442.png",
+      "size_bytes": 348635,
+      "sha256": "00a2da4ec242c56dfa51a4b516ea4f0d989843e2c96ef58211479d758dda0906",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-444.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-444.png",
+      "size_bytes": 348155,
+      "sha256": "1ec20561c96352f60cdf97a376d1036604728b23b3f5618c88acce386ba8dc4b",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-446.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-446.png",
+      "size_bytes": 348337,
+      "sha256": "ac37280e119ef19953c7423638dfc45bf6e1ccf45d7c949e3c1851b0a0bd68de",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-448.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-448.png",
+      "size_bytes": 348504,
+      "sha256": "29aadfb7c404ad1bab4a72d0eaedd8120e7858768286aa2ddf1cbf0f281fc0a4",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-450.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-450.png",
+      "size_bytes": 347003,
+      "sha256": "7d58108671c0ff46fc639c403f1c688e2966c4e243313c84cdc7ccdb790b53c9",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-452.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-452.png",
+      "size_bytes": 348025,
+      "sha256": "c09a660666fe2803b99e84e12b2bfae1db67221b330489e75d3c09e7a689418c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-454.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-454.png",
+      "size_bytes": 348771,
+      "sha256": "d80cff468c0b7eb1975d2d16518f19a42cd342e780b15fa60316e7acac1864ac",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-456.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-456.png",
+      "size_bytes": 349047,
+      "sha256": "76f8de5173b398b62d878cc65e60d67648ef3e297107221455990a5c600310e9",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-458.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-458.png",
+      "size_bytes": 349097,
+      "sha256": "dbf393a98c84b9eebfe7e5087a720230cc44d022b67431fcba2d009bab0110d3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-460.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-460.png",
+      "size_bytes": 347916,
+      "sha256": "87e7a37b379a69d1440ed8e71f3f26ff406beb174838ead628a1f5f6ecd114f5",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-462.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-462.png",
+      "size_bytes": 346759,
+      "sha256": "c8cfda0354981ce4fc5d7bd5a29bb7c4e7c25ff877f50e8aa5746d26abb2a08d",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-464.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-464.png",
+      "size_bytes": 347192,
+      "sha256": "98d4d5fcd3d4990df02f8ad2d58bcaeab7e6087ba670d9161a4ec8143e663f0f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-466.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-466.png",
+      "size_bytes": 346211,
+      "sha256": "d4016e33d4a53aa7b24ea3e2431799ba8d05cf958d85b37a90176aae8378ec88",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-468.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-468.png",
+      "size_bytes": 346825,
+      "sha256": "be735e5283b7617549ca2b8106c8e837230212b6963aeee4a014803b6acefe58",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-470.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-470.png",
+      "size_bytes": 347258,
+      "sha256": "939c40249c6c4a51594b948b8a50d43867f7090c7ffe1ad04a9cb4f8fb39a080",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-472.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-472.png",
+      "size_bytes": 346726,
+      "sha256": "f0d41551874d271b39655ba6799686521170160d2525ba98fdf9e4f4110511e0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-474.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-474.png",
+      "size_bytes": 347722,
+      "sha256": "b77e606866338df32becec5fe595039b036967cc70313f6f55057f1762cd8e34",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-476.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-476.png",
+      "size_bytes": 348336,
+      "sha256": "2626206b91cce15fdbbadff337de87120e624e8b740c12abe507bb2ebe7f5337",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-478.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-478.png",
+      "size_bytes": 347318,
+      "sha256": "52a16cbc19c03451e700dcf4439ebd536e85963ec5175b83b0ea229a14af6754",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-480.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-480.png",
+      "size_bytes": 346997,
+      "sha256": "e7cdf608ebd749fbb30c1afefcf731d62933f47b608995b98e7bc63bc3c2e4fd",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-482.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-482.png",
+      "size_bytes": 347273,
+      "sha256": "150676e2089f2a1e2483b7b00d839849a78301944d2b4e4b47743b9646ad44f5",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-484.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-484.png",
+      "size_bytes": 348984,
+      "sha256": "d9afc19563a88ccb51dacae2f157dd69778f1893c892856dfe728c890cb7b1c7",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-486.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-486.png",
+      "size_bytes": 348555,
+      "sha256": "97942f8d47cfbfeee3853c852e683e61b07657c859e37021e6967e06b855fff9",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-488.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-488.png",
+      "size_bytes": 350049,
+      "sha256": "4f68a7d06b30c774ee4b220551aef101b1d547dd5fce62c3c913f8c2fae6c65a",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-rear-490.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-rear-490.png",
+      "size_bytes": 348823,
+      "sha256": "611ec9bcd0ee0772eeb5c44a51696e9f072e446d3efc85615cf9ab1ca62e4a5e",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-100.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-100.png",
+      "size_bytes": 230409,
+      "sha256": "6de7c2236471d04f574e2e7d4c4c1ed8dd77753e9ee5aff92baf3a62a44234cd",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-102.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-102.png",
+      "size_bytes": 227627,
+      "sha256": "01b33effe2cfa7ff33777c2a4f0e679428f1d88da9ac09357baa7f8c802f8bbc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-104.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-104.png",
+      "size_bytes": 227145,
+      "sha256": "e3302e8fd42a32bd4c8bc972f9927d3b66e0839aae3f7163d5e2a3724d75dd9d",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-108.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-108.png",
+      "size_bytes": 228969,
+      "sha256": "c7d223edf8781f0c8b7da9c2a8a097e90c57be5cac94301877fcc0f7d9f0f70b",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-110.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-110.png",
+      "size_bytes": 229817,
+      "sha256": "df7f45599c0b3feef2f597b080c7e1a133efd7503254943349d9780b09759819",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-112.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-112.png",
+      "size_bytes": 229246,
+      "sha256": "e823116ea12c87a90a2bddefc1845f55e1fec5fed3929212da7598114634331e",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-114.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-114.png",
+      "size_bytes": 227548,
+      "sha256": "0eebd9dfd9318d96e4bf0b01851d5e8397ad1628e167eff6074fb8be154076d0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-118.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-118.png",
+      "size_bytes": 228706,
+      "sha256": "42c16cee6679a9e9a5486e9eb948e943892081a7e88a1a6dca51fc75f80d2492",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-120.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-120.png",
+      "size_bytes": 232337,
+      "sha256": "0dbdf041c785e92d3954d5b01d5d69f571d0b54d307ae3493a7a7a95c06ec205",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-122.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-122.png",
+      "size_bytes": 230940,
+      "sha256": "be4cf69dce30dc8ecdcaf59e502bd2e8f91b090cea879e715dd46e3d242254de",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-126.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-126.png",
+      "size_bytes": 226107,
+      "sha256": "9cc918a3a0620c7d6b4cf051f9fda018bb81dbbcfbae21e41be9d1ca728f11d4",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-128.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-128.png",
+      "size_bytes": 218834,
+      "sha256": "fb0a3f2ec9d0cf3423a9197bc9f0179896b1769a9202502abb8d6fd7aa4758ea",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-130.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-130.png",
+      "size_bytes": 212738,
+      "sha256": "e920e4599e3a3444b5dd0cf40c18f00d692e688e828050312bd58d938da9758a",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-134.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-134.png",
+      "size_bytes": 208024,
+      "sha256": "e368b23b551259164bc70b9801597e75c96d4e9422a12dab2af2415a860b8fb0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-136.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-136.png",
+      "size_bytes": 204097,
+      "sha256": "d384fcacab56b0a660965423a593ea4c7692bb8d1760a802a62b2faa54ad8eb4",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-138.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-138.png",
+      "size_bytes": 203071,
+      "sha256": "fd5fe7fa3cd5a09e5e6cce627784682c512e86354d88ffa929283ce9aa70fdc3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-140.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-140.png",
+      "size_bytes": 201790,
+      "sha256": "d7edf97d5c2a6f0859b00eb15406646fa0c9d6e76700adfeb55a22abdf03deea",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-142.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-142.png",
+      "size_bytes": 199004,
+      "sha256": "2874eaf8ddbc56bcfb7f19b7b02825d547d475442351b50eb6e1d26c6b7c0709",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-146.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-146.png",
+      "size_bytes": 202276,
+      "sha256": "72db7d69e37d11f27a9a87554def7cd913e93bcbb19a0e5fc42232dc8791eead",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-148.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-148.png",
+      "size_bytes": 203984,
+      "sha256": "3a75964c21a2630c11045b5159072d790802ef63580dee27e13ea513248b478b",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-152.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-152.png",
+      "size_bytes": 203642,
+      "sha256": "e40a436d591f98ae92bc47661977fc1d4ad565b339af428e190e98e2831ffd67",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-154.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-154.png",
+      "size_bytes": 201702,
+      "sha256": "417d5791423c4e96eb2a5af3d61398f6d2f867843dabaa1fc2787518d5a01f15",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-156.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-156.png",
+      "size_bytes": 199041,
+      "sha256": "d5945e3b0cae17ff2d04e9887b77a07f2f8e4af219306f3ce9ada677646b27f0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-160.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-160.png",
+      "size_bytes": 201908,
+      "sha256": "976e373b4011a58cb6f4b4b38904039ac53aebe9fba9e9ea2bf1f9db769eb9c7",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-162.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-162.png",
+      "size_bytes": 202113,
+      "sha256": "1d30a24a32989cd664113b81e5acbc597cab6b45b5ec616ff8fe3f6c6de345e4",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-164.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-164.png",
+      "size_bytes": 202415,
+      "sha256": "945e4f067209faed6323113eb06ab3431363be367c1d24a4969226176310bcdf",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-166.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-166.png",
+      "size_bytes": 201000,
+      "sha256": "d3d27ab7593154c4f78e1c65dd43320ffe5f5191d13d221019b8f8fd56845de5",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-168.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-168.png",
+      "size_bytes": 199738,
+      "sha256": "62b6f34604073eebb1d1ecd637e6ee0653c89d75f37674c06d6f9938a6b36f9f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-170.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-170.png",
+      "size_bytes": 201212,
+      "sha256": "bd92e32768b57f96f643ece3d8266d6cd9bc66ab16163c6e683098e4181a22a0",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-172.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-172.png",
+      "size_bytes": 203868,
+      "sha256": "cfbf9265e6cce2395e168175ffd98b636641b3c17e225d36f3d9efbbd106ea55",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-174.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-174.png",
+      "size_bytes": 204785,
+      "sha256": "debd7430f926a74b7dcf6e097ef1e86b5cbc371e3a2661fccab80efa26f8ab2e",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-176.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-176.png",
+      "size_bytes": 203557,
+      "sha256": "0c617f65bd55b8eebb49b806e1422c8bf5c8a3362ec80056fe7871df32c2596c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-178.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-178.png",
+      "size_bytes": 200997,
+      "sha256": "0a62ab09f2617e4cd514ff105b2b8bb1cc10007f11b6f2e1446331351524cd19",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-180.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-180.png",
+      "size_bytes": 199762,
+      "sha256": "f8f8af0159f636669aada0442623e1856c89b7d3a5971ab78003acfa8d470afc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-182.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-182.png",
+      "size_bytes": 198957,
+      "sha256": "cfb9132dd7aadd3c699f6148bac4bcb7c3282970c8f366b261f623d4a2299b75",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-184.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-184.png",
+      "size_bytes": 200822,
+      "sha256": "fb77a7c630466a799cdc8fe43ed40c07a60f77d823415a223492e027a0069248",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-186.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-186.png",
+      "size_bytes": 201681,
+      "sha256": "1da8766e975509bbb32d523d44e087bf198304f0bf56ba284e3aabbec9f1782b",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-188.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-188.png",
+      "size_bytes": 202024,
+      "sha256": "c0bd5abeccdfafef0010ae501be92ff6e5d1dc1f9b9761bb46c98e297fa3d37f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-190.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-190.png",
+      "size_bytes": 202607,
+      "sha256": "d02642a1de6ca4e08267a7bfabfbaefbe47aaf92dc23ce2c6da7be94a108b505",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-192.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-192.png",
+      "size_bytes": 200832,
+      "sha256": "5b724a0eb294702bcdec78ab4c25dcff6d6e8e4bd962bf238725bfff95a60b6f",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-194.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-194.png",
+      "size_bytes": 202138,
+      "sha256": "31abcdf5422db4ec439a95d44ca33743826f30da32d66b2f3b63cc928a93a72b",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-196.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-196.png",
+      "size_bytes": 205779,
+      "sha256": "13f9a636f72f6594b48503b860ea4d0b30c60908a49a9b206c019fcf66aa4efc",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-198.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-198.png",
+      "size_bytes": 205632,
+      "sha256": "92b3c2f50b89d260b8b623c38d5727ddf9c1ad6d5de3a1e8a8136f9359d403cb",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-80.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-80.png",
+      "size_bytes": 241857,
+      "sha256": "af4fb8bf8ff2cdda2942da87ad24947f8cb03475e3feaa01ae392fe5808ea9b3",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-84.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-84.png",
+      "size_bytes": 227072,
+      "sha256": "fbb14696181b7688afcd77b1451f71791e8816766648d2b6c1d52a3ee3058dc2",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-88.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-88.png",
+      "size_bytes": 226311,
+      "sha256": "fdd045d8753d0ff1dab62fb6ea3e8403c2b041d52b52522c4161dd645dc6329c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-90.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-90.png",
+      "size_bytes": 238281,
+      "sha256": "4828d9b0fd3e19fbde8baff41c0b2b390025df08cdf032cbfb3caead6f61b41a",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-94.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-94.png",
+      "size_bytes": 233374,
+      "sha256": "bf34a36cfca1cbcde19054580d181dd8b7c8211cffe14cedc07982550c503d5c",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\screenshots\\gait-side-96.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\screenshots\\gait-side-96.png",
+      "size_bytes": 231045,
+      "sha256": "fac05fc64aa0268ea78820b6caf4db5b42a072c91f9d4d94306b8311d215cab7",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f2_geckolib_forge_runtime\\videos\\mc_forge_client_hollow_gait_20fps.mp4",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f2_geckolib_forge_runtime\\videos\\mc_forge_client_hollow_gait_20fps.mp4",
+      "size_bytes": 3140999,
+      "sha256": "4684e12ffee03f4aad4707212ad7e3905f288a2dbda8601f61680ffd192d0b25",
+      "category": "f2_geckolib_forge_runtime"
+    },
+    {
+      "path": "f3_transfer_exercise\\ag_roundtrip_spear_exported.geo.json",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\ag_roundtrip_spear_exported.geo.json",
+      "size_bytes": 57298,
+      "sha256": "b9fad67a4cbd681977f5dd596a2d8f0ef9cdb0a5a2250d361aaf39f80760708a",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\f3_transfer_exercise_report.json",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\f3_transfer_exercise_report.json",
+      "size_bytes": 5515,
+      "sha256": "b7e88cf63aaf3e4e4cf76cbf8389b1a172de260ab95eba153f991508f4bae91b",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\spear_comparison_meta.json",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\spear_comparison_meta.json",
+      "size_bytes": 335,
+      "sha256": "da34f3210075f78290b2045583989ed2e0745151a925cd3ed32d7f81f32b5ea1",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_000.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_000.png",
+      "size_bytes": 27320,
+      "sha256": "51880780faf1973d0c7214ab67d69afc6fac797b9aa9fc25aec9c006f4d1aa63",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_001.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_001.png",
+      "size_bytes": 29974,
+      "sha256": "fe0ec1bc20b37e21f888534d77d1712bf5737a7e2c3919d1a5e37f6b39ba62ea",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_002.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_002.png",
+      "size_bytes": 34706,
+      "sha256": "0fff9b5753e10392b04157bd155d4c7295e1bda5584f9326c41d2a790c3a8cd7",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_003.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_003.png",
+      "size_bytes": 27873,
+      "sha256": "431aac2c3ca04f361c213abc4bb070bb368e7ec7ec1a23315ee5207cc383120d",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_004.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_004.png",
+      "size_bytes": 35214,
+      "sha256": "fbc7b755cc8c5e102ebba8d7ab6e3b9f2c22a8d758daaa573d95b2cf0b49c7e1",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_005.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_005.png",
+      "size_bytes": 30506,
+      "sha256": "2bc005cbc2527b5090b0907142fbcad1e27cfb2fc49ed47a68794ea8ecd7d53c",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_006.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_006.png",
+      "size_bytes": 35941,
+      "sha256": "7942ec53a0e789257abb9023665be546b6bfe6d953d939b780a7764ee87a1876",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_007.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_007.png",
+      "size_bytes": 30563,
+      "sha256": "65a3994c1d630fdd60a79baf388fd390e0dcac79ca2b41a0e5b31b94cea9d52e",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_008.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_008.png",
+      "size_bytes": 32491,
+      "sha256": "6a159f7c1a623e3cfb1546e65cb7761062da04ed1dc5e1084cdbee7c26ad27e7",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_009.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_009.png",
+      "size_bytes": 31709,
+      "sha256": "42de41acdb69f5d1b169df9c2edbaf19aafad28d709b2c5dd5da1009b3757fed",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_010.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_010.png",
+      "size_bytes": 34365,
+      "sha256": "d657254c0e244f6187fd1efa47e99baed852e4cd0789463d642f3e5b05f23c6e",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_011.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_011.png",
+      "size_bytes": 27271,
+      "sha256": "280ecc05419eaf84df7c25ed722a5e230360d236ea40f07f38661656740cd17f",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_012.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_012.png",
+      "size_bytes": 29788,
+      "sha256": "b83e8f79f569440aae5992a94b6426cf865942371a9706a3328285939796ae87",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_013.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_013.png",
+      "size_bytes": 30275,
+      "sha256": "1678a3fcb49fe574da69a0845b181c9620893e3ab2a8545653609bdb2cbb0c1a",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_014.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_014.png",
+      "size_bytes": 27426,
+      "sha256": "7a872cf031252740b4e910e3279479d164a78590ee5a8fd772d65b33f0aab4b0",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_015.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_015.png",
+      "size_bytes": 31698,
+      "sha256": "d1c3aa36407dec74da97b1d1dcf4af362ee031fc6e46e8267c6bc1cec0d36bd1",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_016.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_016.png",
+      "size_bytes": 25991,
+      "sha256": "3cd5b0f1ce7d96b56464db7c6fe9199d4bf2f8eebdc83898956eb4809139b54e",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_017.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_017.png",
+      "size_bytes": 29341,
+      "sha256": "6c0fc21247853e2177e2726cc33c8f8b486118d995c0d7e071407f1c0f6dfc3f",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_018.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_018.png",
+      "size_bytes": 28383,
+      "sha256": "2c150fb6183077eddbada1ec32eb5f281560eee8883854a68e2d398e85a9bc43",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_019.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_019.png",
+      "size_bytes": 30090,
+      "sha256": "c27bf300243444d7da9c83c9a1a48ea2ca5450d598d18367afafdce434dfbfdb",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_020.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_020.png",
+      "size_bytes": 29414,
+      "sha256": "ca7ad0cd3c7a702fedebec0a81ef9a252fcba3d1e446eaac1550ae87f3e957ba",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_021.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_021.png",
+      "size_bytes": 31100,
+      "sha256": "2555e0566420e57403bb16b470631fb40014580e11c78b30bf3bff9b306fe01d",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_022.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_022.png",
+      "size_bytes": 29981,
+      "sha256": "594520af2298a3d22344568216995a8a49c154c3a756186ac26047e75180cb66",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_023.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_023.png",
+      "size_bytes": 32818,
+      "sha256": "7cd57bfd4c8eb5ef343b1a8ebf5192d3f3276db646ac1ef3635fd90248aeaaa5",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_024.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_024.png",
+      "size_bytes": 34702,
+      "sha256": "0d399c16fe5c4d676f7187595ea1353b60f9fd730be39dc6e3f967455d5a6fcc",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_025.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_025.png",
+      "size_bytes": 28476,
+      "sha256": "58e7623def28a931f62ddfc98acb5454df7f5a2bb46593834862776b1f3ef30f",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_026.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_026.png",
+      "size_bytes": 32127,
+      "sha256": "c4548e9163c2aaedcaad8e3e3daf1171fcf0552184b01c08db03b03de694abc5",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_027.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_027.png",
+      "size_bytes": 31950,
+      "sha256": "98770d1c9baa53ef81d4036574f754f399d2e4efbe2fdbae66f75f7b4b7e5312",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_028.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_028.png",
+      "size_bytes": 36172,
+      "sha256": "187ce62a45ffddc2be7034f879ec76cabd649ce476d46918f7143e9c86435d15",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_029.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_029.png",
+      "size_bytes": 33449,
+      "sha256": "939f983f3ca57f059a78dc267557aaf8ef21dd5c6b8bd08ce74b644c98ac70fc",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_030.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_030.png",
+      "size_bytes": 32283,
+      "sha256": "f7fa9f1b0a6bc59f3c7e65ea531bf04ed5369c56dcb0d3e2c24433f61446b852",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_031.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_comparison_frames\\frame_031.png",
+      "size_bytes": 25815,
+      "sha256": "745c54b8c53a85bc20a3563b226f51360f04081d4d77869f69e57a35d7431185",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_000.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_000.png",
+      "size_bytes": 46860,
+      "sha256": "9aa2979b3165365afe9d9cf9c67d66d636dc878c99d9010b19d0fa95e4d90534",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_001.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_001.png",
+      "size_bytes": 45858,
+      "sha256": "bb9f17dfb7caca730c601911441d0cc552068d1a7765d3421f0ac925b2f75729",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_002.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_002.png",
+      "size_bytes": 45457,
+      "sha256": "431c32bf3b00310f3bbb733a89cf38680afd350531368b5f4f58c93c8f4a0697",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_003.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_003.png",
+      "size_bytes": 46770,
+      "sha256": "d42ada408982f511cca70d0a6c799382b4d382a8565c5168be61820a29e1244e",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_004.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_004.png",
+      "size_bytes": 43228,
+      "sha256": "8df09aa7462343f75755942f6f231e1b293c3ae17db11f16e21b74054416072d",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_005.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_005.png",
+      "size_bytes": 46013,
+      "sha256": "44f283773e4f5b74026243c963d67c89c83629640ebb0490e4a5baa472947032",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_006.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_006.png",
+      "size_bytes": 47982,
+      "sha256": "5a62d098b186e063b90cd280bb2f26b909a3079928cff8d05c067197467ebb1c",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_007.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_007.png",
+      "size_bytes": 40412,
+      "sha256": "ec8edea422016ce1d1f952ee4c0bb1acc775f3b68d9ded039659b8a8f94bb0b6",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_008.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_008.png",
+      "size_bytes": 44610,
+      "sha256": "36477f07e7452a2353030d89f4b20841c6b2de81af559c9acd9e044bb2ab7d53",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_009.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_009.png",
+      "size_bytes": 42870,
+      "sha256": "58e96e427aa6056a789edcdda6651661aca82fa607d62949f065c6cbf254db0d",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_010.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_010.png",
+      "size_bytes": 46188,
+      "sha256": "adb1541de9389c877b3bc77accf7555c680e3572f63a0e6cdb6be6f2ccf8e8a0",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_011.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_011.png",
+      "size_bytes": 39239,
+      "sha256": "6ff31b4dca04c5c808ef9652feb6e3b8eea1fda32a6c7b10681f8ab1113f746b",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_012.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_012.png",
+      "size_bytes": 39534,
+      "sha256": "94d6ddf8586daef8e19aa9afaeeaad7f318e7e793730b10d3d030223a1c5e9c5",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_013.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_013.png",
+      "size_bytes": 43158,
+      "sha256": "f6fcb301cf3d5cc70fd267f425f3351bb10610b37d3f5346a971768706107b4a",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_014.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_014.png",
+      "size_bytes": 39272,
+      "sha256": "14936772864b0a183f54bcf9e6681ec103e2bb91709b905fead3a6f48517986b",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_015.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_015.png",
+      "size_bytes": 46828,
+      "sha256": "705467ad646349ee14b10e20dd88e2c3472ff5d4cf4e5f5daec6649769003f9a",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_016.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_016.png",
+      "size_bytes": 43186,
+      "sha256": "dc3f25c94e656a546ea8bbc72dd0143de9734eef104af0d8ebde6c47a2766052",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_017.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_017.png",
+      "size_bytes": 43911,
+      "sha256": "22a87addf1afe5ebabcd8ed4aaff28b40fa0bb8572790b24107a703c2f290aa8",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_018.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_018.png",
+      "size_bytes": 43731,
+      "sha256": "709fd989e616bac4569638c8f0d963df5335c61506b9bfdadcc5852ee75688e4",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_019.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_019.png",
+      "size_bytes": 45722,
+      "sha256": "cc1e1ebacc559141e5dde9c2d34f748e1a0770da33b4abb4ce675b1c4b44d091",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_020.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_020.png",
+      "size_bytes": 41095,
+      "sha256": "8163299ab0b2995579b67312145a5979ccd4a2f81680ae3143758baf2e9ee613",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_021.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_021.png",
+      "size_bytes": 47338,
+      "sha256": "922b499fba9aceec88c658cc480078353ddda26aff2d3245c22c15b90acb3be9",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_022.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_022.png",
+      "size_bytes": 44614,
+      "sha256": "da60f43d2ccda90689db5ffafc93b1e7f9af16ba17588109285cb30a46d9b9df",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_023.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_023.png",
+      "size_bytes": 41842,
+      "sha256": "cac53c21bc76ae42a589fa43d6a7b4691bc604da7c9828cce0e21941daf5ccf3",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_024.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_024.png",
+      "size_bytes": 42653,
+      "sha256": "a4dde86f09b7fb1af60733142b38c5d4c6a7ec826023f70b6ffe4297b6dcc451",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_025.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_025.png",
+      "size_bytes": 43081,
+      "sha256": "38630aeaae127524ab7bee36995615ab8711b9838566899928e73a8f53dfebad",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_026.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_026.png",
+      "size_bytes": 41055,
+      "sha256": "1f977ef22d583e72bef235911b7bf6623bd33fa805854cb6bacffe2913151dcc",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_027.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_027.png",
+      "size_bytes": 43360,
+      "sha256": "fc730c8ba4ca811bd1dbb9a27f39d003ca19496a9245dfe39355a238d2c93207",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_028.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_028.png",
+      "size_bytes": 44505,
+      "sha256": "6033f505911060e4cb5502819e6f030ce421d6e6763a5c913e960e545e117471",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_029.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_029.png",
+      "size_bytes": 42765,
+      "sha256": "adbeab3cbd08d2fe6358514f8b6c57d8c0c7c2fb2a44b1f4db24fda0cec747f0",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_030.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_030.png",
+      "size_bytes": 43293,
+      "sha256": "4524196ff8cbb53b0a32a106ed4d6dd08c0f3e69cc398e9dd42d9c17267ac098",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\screenshots\\spear_frames\\frame_031.png",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\screenshots\\spear_frames\\frame_031.png",
+      "size_bytes": 43814,
+      "sha256": "f86640a567f72fcd638bda0c6ff3349a76d8fc2f90a743f27d3e7b4ee3d41a69",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\videos\\ag_spear_baseline_vs_fixed_comparison_20fps.mp4",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\videos\\ag_spear_baseline_vs_fixed_comparison_20fps.mp4",
+      "size_bytes": 78059,
+      "sha256": "2eded0a184ebd470b0633d1dbf927b9dcb21a7d7c5242e0a138ca662743a2a29",
+      "category": "f3_transfer_exercise"
+    },
+    {
+      "path": "f3_transfer_exercise\\videos\\ag_spear_v2_fixed_3angles_20fps.mp4",
+      "full_relative_path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261110-0920-geckolib-forge\\f3_transfer_exercise\\videos\\ag_spear_v2_fixed_3angles_20fps.mp4",
+      "size_bytes": 106175,
+      "sha256": "893402f3d5914930ebee7be79dd647b91963242412da0b3248153e4e94203e2b",
+      "category": "f3_transfer_exercise"
+    }
+  ]
+}

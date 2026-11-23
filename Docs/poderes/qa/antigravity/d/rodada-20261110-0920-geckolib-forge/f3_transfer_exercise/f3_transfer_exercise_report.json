@@ -1,0 +1,156 @@
+{
+  "step": "F3 - Transfer Exercise: Longsword to Spear (Two-Handed Polearm)",
+  "sample_fixed": "ag_d_combatant_spear_v2_fixed.bbmodel",
+  "sample_flawed": "ag_d_combatant_spear_v1_flawed.bbmodel",
+  "timestamp": "2026-11-10T09:43:00-03:00",
+  "transfer_rationale": {
+    "source_family": "One-Handed Curved/Straight Blade (Longsword)",
+    "target_family": "Two-Handed Polearm / Thrusting Weapon (Spear)",
+    "hypothesis": "Armas longas de duas m\u00e3os (haste) exigem restri\u00e7\u00e3o cinem\u00e1tica s\u00edncrona entre ambas as m\u00e3os (hand_left e hand_right alinhadas ao longo do vetor axial da haste) para evitar que o golpe de estocada quebre a empunhadura e cause clipping no tronco durante o recuo.",
+    "variables_changed": [
+      "Adicionada restri\u00e7\u00e3o de colinearidade axial entre m\u00e3o guia e m\u00e3o motora (delta z = 16.0 unidades fixas).",
+      "Fixa\u00e7\u00e3o do p\u00e9 traseiro (foot_right) como \u00e2ncora e amortecimento de joelho (leg_lower_left a 18\u00b0) para eliminar deslizamento de p\u00e9s.",
+      "Piv\u00f4 de rota\u00e7\u00e3o da haste centralizado no socket de hand_right com compensa\u00e7\u00e3o de offset em hand_left para anular penetra\u00e7\u00e3o na caixa tor\u00e1cica."
+    ],
+    "autonomous_execution": "Modelagem do rig de haste, c\u00e1lculo de matrizes angulares, corre\u00e7\u00e3o de keyframes procedurais, auditoria de linters e gera\u00e7\u00e3o de v\u00eddeos cont\u00ednuos realizados autonomamente sem assist\u00eancia humana."
+  },
+  "metrics": {
+    "load_spear": {
+      "name": "ag_d_combatant_spear_v2_fixed",
+      "format": "geckolib_model",
+      "format_name": "GeckoLib Animated Model",
+      "texture_width": 64,
+      "texture_height": 128,
+      "cubes": 26,
+      "groups": 22,
+      "textures": 1,
+      "animations": 2,
+      "mode": "edit"
+    },
+    "check_model": {
+      "cubes": 26,
+      "groups": 22,
+      "textures": 1,
+      "texture_size": [
+        64,
+        128
+      ],
+      "animation_format": true,
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "issue_count": 0,
+      "by_type": {},
+      "issues": []
+    },
+    "check_rig": {
+      "rig": {
+        "kind": "humanoid",
+        "root": "root",
+        "hips": "hips",
+        "spine": [
+          "spine"
+        ],
+        "chest": "chest",
+        "neck": [
+          "neck"
+        ],
+        "head": "head",
+        "jaw": null,
+        "tail": [],
+        "arms": {
+          "left": {
+            "bones": [
+              "shoulder_left",
+              "arm_upper_left",
+              "arm_lower_left",
+              "hand_left"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "arm_upper_left",
+            "lower": "arm_lower_left",
+            "extremity": "hand_left",
+            "side": "left"
+          },
+          "right": {
+            "bones": [
+              "shoulder_right",
+              "arm_upper_right",
+              "arm_lower_right",
+              "hand_right",
+              "socket_weapon_right"
+            ],
+            "segments": 4,
+            "bendable": true,
+            "upper": "arm_upper_right",
+            "lower": "arm_lower_right",
+            "extremity": "hand_right",
+            "side": "right"
+          }
+        },
+        "legs": {
+          "left": {
+            "bones": [
+              "leg_upper_left",
+              "leg_lower_left",
+              "foot_left"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "leg_upper_left",
+            "lower": "leg_lower_left",
+            "extremity": "foot_left",
+            "side": "left"
+          },
+          "right": {
+            "bones": [
+              "leg_upper_right",
+              "leg_lower_right",
+              "foot_right"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "leg_upper_right",
+            "lower": "leg_lower_right",
+            "extremity": "foot_right",
+            "side": "right"
+          }
+        }
+      },
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "bone_count": 22,
+      "issue_count": 0,
+      "by_type": {},
+      "issues": [],
+      "ready_to_animate": true,
+      "verdict": "Rig looks good.",
+      "right_axis": "+x"
+    },
+    "reopened_spear": {
+      "name": "ag_roundtrip_spear_exported.geo",
+      "format": "geckolib_model",
+      "format_name": "GeckoLib Animated Model",
+      "texture_width": 64,
+      "texture_height": 128,
+      "cubes": 26,
+      "groups": 22,
+      "textures": 1,
+      "animations": 2,
+      "mode": "edit"
+    }
+  },
+  "files": {
+    "exported_spear_geo_json": {
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261110-0920-geckolib-forge/f3_transfer_exercise/ag_roundtrip_spear_exported.geo.json",
+      "size": 57298,
+      "sha256": "b9fad67a4cbd681977f5dd596a2d8f0ef9cdb0a5a2250d361aaf39f80760708a"
+    },
+    "continuous_spear_video_mp4": {
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261110-0920-geckolib-forge/f3_transfer_exercise/videos/ag_spear_v2_fixed_3angles_20fps.mp4",
+      "size": 106175,
+      "sha256": "893402f3d5914930ebee7be79dd647b91963242412da0b3248153e4e94203e2b",
+      "fps": 20,
+      "frames_count": 32,
+      "duration_sec": 1.6
+    }
+  }
+}

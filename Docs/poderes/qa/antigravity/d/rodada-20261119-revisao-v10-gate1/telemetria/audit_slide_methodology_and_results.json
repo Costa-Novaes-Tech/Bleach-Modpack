@@ -1,0 +1,1850 @@
+{
+  "methodology": {
+    "sole_offsets_r_bb": [
+      [
+        -1.65,
+        -1.5,
+        -3.4
+      ],
+      [
+        1.65,
+        -1.5,
+        -3.4
+      ],
+      [
+        -1.65,
+        -1.5,
+        1.6
+      ],
+      [
+        1.65,
+        -1.5,
+        1.6
+      ],
+      [
+        0.0,
+        -1.5,
+        -1.2
+      ]
+    ],
+    "sole_offsets_l_bb": [
+      [
+        -1.65,
+        -1.5,
+        -3.4
+      ],
+      [
+        1.65,
+        -1.5,
+        -3.4
+      ],
+      [
+        -1.65,
+        -1.5,
+        1.6
+      ],
+      [
+        1.65,
+        -1.5,
+        1.6
+      ],
+      [
+        0.0,
+        -1.5,
+        -1.2
+      ]
+    ],
+    "bb_per_block": 16.0,
+    "sample_dt_s": 0.05,
+    "contact_rule": "min_sole_y <= 0.15 BB at consecutive ticks k-1 and k",
+    "acceptance_limit_blk": 0.05,
+    "d12_defect_root_cause": "d12_qa_spear_v6.py line 142/148 sets forward_bb_tick = +3.68 BB/tick and evaluates hypot(df[0], df[2] + forward_bb_tick) on run_loop where df[2] is already +1.80 BB/tick backward, double-counting displacement (+5.48 BB = 0.3427 blk) instead of subtracting stance speed."
+  },
+  "sanity_tests": {
+    "test_1_planted_stationary": {
+      "expected": "max_slide_blk <= 0.005 (PASS)",
+      "observed_max_slide_blk": 0.0,
+      "grounded_pairs": 8,
+      "pass": true
+    },
+    "test_2_translating_run_zero_world_slip": {
+      "expected": "max_tick_step_world_blk <= 0.005 @ 2.250 blk/s (PASS)",
+      "observed_max_step_blk": 0.0,
+      "observed_chunk_dev_blk": 0.0,
+      "observed_stance_bps": 2.2375,
+      "pass": true
+    },
+    "test_3_swing_leg_off_ground": {
+      "expected": "left foot never counted; right planted slide <= 0.005 (PASS)",
+      "observed_max_slide_blk": 0.0,
+      "left_events_count": 0,
+      "min_left_sole_bb": 2.299,
+      "pass": true
+    },
+    "test_4_negative_synthetic_slip_0_12_blk": {
+      "expected": "detects ~0.1200 blk > 0.05 blk (FLAGGED = True)",
+      "observed_max_slide_blk": 0.12,
+      "flagged_count": 4,
+      "pass": true
+    }
+  },
+  "clips": [
+    {
+      "clip": "animation.combatant.spear_guard_idle",
+      "duration_s": 2.0,
+      "ticks_total": 40,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0002,
+      "audited_ankle_slide_blk": 0.0002,
+      "audited_ball_slide_blk": 0.0003,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (80 pares em contato): ankle=0.0002 blk, ball_center=0.0003 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 80,
+          "max_slide_blk": 0.0002,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 6,
+            "tick_curr": 7,
+            "t_prev": 0.3,
+            "t_curr": 0.35,
+            "dxz_blk": 0.0002,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 80,
+          "max_slide_blk": 0.0003,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 6,
+            "tick_curr": 7,
+            "t_prev": 0.3,
+            "t_curr": 0.35,
+            "dxz_blk": 0.0003,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0009,
+        "audited_ankle_slide_blk": 0.0009,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.spear_combo_1_thrust",
+      "duration_s": 0.8,
+      "ticks_total": 16,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0063,
+      "audited_ankle_slide_blk": 0.0063,
+      "audited_ball_slide_blk": 0.0105,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (28 pares em contato): ankle=0.0063 blk, ball_center=0.0105 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 28,
+          "max_slide_blk": 0.0063,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 0,
+            "tick_curr": 1,
+            "t_prev": 0.0,
+            "t_curr": 0.05,
+            "dxz_blk": 0.0063,
+            "yl_prev_bb": 0.063,
+            "yl_curr_bb": 0.11
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 28,
+          "max_slide_blk": 0.0105,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 4,
+            "tick_curr": 5,
+            "t_prev": 0.2,
+            "t_curr": 0.25,
+            "dxz_blk": 0.0105,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": -0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0063,
+        "audited_ankle_slide_blk": 0.0063,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.spear_combo_2_spin_downcut",
+      "duration_s": 1.2,
+      "ticks_total": 24,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0001,
+      "audited_ankle_slide_blk": 0.0001,
+      "audited_ball_slide_blk": 0.0073,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (22 pares em contato): ankle=0.0001 blk, ball_center=0.0073 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "contact_ticks_left": [
+        1,
+        2
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 22,
+          "max_slide_blk": 0.0001,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 1,
+            "tick_curr": 2,
+            "t_prev": 0.05,
+            "t_curr": 0.1,
+            "dxz_blk": 0.0001,
+            "yl_prev_bb": -0.0,
+            "yl_curr_bb": -0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 22,
+          "max_slide_blk": 0.0073,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 14,
+            "tick_curr": 15,
+            "t_prev": 0.7,
+            "t_curr": 0.75,
+            "dxz_blk": 0.0073,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": -0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0001,
+        "audited_ankle_slide_blk": 0.0001,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.spear_combo_3_rising_cut",
+      "duration_s": 0.9,
+      "ticks_total": 18,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0002,
+      "audited_ankle_slide_blk": 0.0002,
+      "audited_ball_slide_blk": 0.005,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (19 pares em contato): ankle=0.0002 blk, ball_center=0.0050 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "contact_ticks_left": [
+        8,
+        9
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 19,
+          "max_slide_blk": 0.0002,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 4,
+            "tick_curr": 5,
+            "t_prev": 0.2,
+            "t_curr": 0.25,
+            "dxz_blk": 0.0002,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": -0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 19,
+          "max_slide_blk": 0.005,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 6,
+            "tick_curr": 7,
+            "t_prev": 0.3,
+            "t_curr": 0.35,
+            "dxz_blk": 0.005,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": -0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0002,
+        "audited_ankle_slide_blk": 0.0002,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.spear_combo_4_tornado",
+      "duration_s": 1.0,
+      "ticks_total": 20,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0003,
+      "audited_ankle_slide_blk": 0.0003,
+      "audited_ball_slide_blk": 0.0277,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (18 pares em contato): ankle=0.0003 blk, ball_center=0.0277 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "contact_ticks_left": [
+        1,
+        4,
+        5,
+        9,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 18,
+          "max_slide_blk": 0.0003,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 6,
+            "tick_curr": 7,
+            "t_prev": 0.3,
+            "t_curr": 0.35,
+            "dxz_blk": 0.0003,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": -0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 18,
+          "max_slide_blk": 0.0277,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 10,
+            "tick_curr": 11,
+            "t_prev": 0.5,
+            "t_curr": 0.55,
+            "dxz_blk": 0.0277,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0003,
+        "audited_ankle_slide_blk": 0.0003,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.spear_combo_5_overhead_slam",
+      "duration_s": 1.4,
+      "ticks_total": 28,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0646,
+      "audited_ankle_slide_blk": 0.0646,
+      "audited_ball_slide_blk": 0.0653,
+      "limit_blk": 0.05,
+      "verdict": "FAIL",
+      "rationale": "VIOLACAO CONFIRMADA (> 0.05 blk) no referencial estacionario: ankle max=0.0646 blk, ball_center max=0.0653 blk. Pior trecho: pe left tick 22->23 (t=1.10->1.15s) mantendo sola em contato (y=0.0->0.0 BB). Mantido intacto nesta revisao para decisao humana no Gate Visual 1.",
+      "contact_ticks_right": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        26,
+        27,
+        28
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 46,
+          "max_slide_blk": 0.0646,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 22,
+            "tick_curr": 23,
+            "t_prev": 1.1,
+            "t_curr": 1.15,
+            "dxz_blk": 0.0646,
+            "yl_prev_bb": 0.0,
+            "yl_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 4,
+          "flagged_events": [
+            {
+              "foot": "left",
+              "tick_prev": 16,
+              "tick_curr": 17,
+              "t_prev": 0.8,
+              "t_curr": 0.85,
+              "dxz_blk": 0.0539,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 17,
+              "tick_curr": 18,
+              "t_prev": 0.85,
+              "t_curr": 0.9,
+              "dxz_blk": 0.0539,
+              "yl_prev_bb": -0.0,
+              "yl_curr_bb": 0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 22,
+              "tick_curr": 23,
+              "t_prev": 1.1,
+              "t_curr": 1.15,
+              "dxz_blk": 0.0646,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": 0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 23,
+              "tick_curr": 24,
+              "t_prev": 1.15,
+              "t_curr": 1.2,
+              "dxz_blk": 0.0646,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            }
+          ]
+        },
+        "ball_center": {
+          "grounded_pair_count": 46,
+          "max_slide_blk": 0.0653,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 22,
+            "tick_curr": 23,
+            "t_prev": 1.1,
+            "t_curr": 1.15,
+            "dxz_blk": 0.0653,
+            "yl_prev_bb": 0.0,
+            "yl_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 4,
+          "flagged_events": [
+            {
+              "foot": "left",
+              "tick_prev": 16,
+              "tick_curr": 17,
+              "t_prev": 0.8,
+              "t_curr": 0.85,
+              "dxz_blk": 0.054,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 17,
+              "tick_curr": 18,
+              "t_prev": 0.85,
+              "t_curr": 0.9,
+              "dxz_blk": 0.0539,
+              "yl_prev_bb": -0.0,
+              "yl_curr_bb": 0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 22,
+              "tick_curr": 23,
+              "t_prev": 1.1,
+              "t_curr": 1.15,
+              "dxz_blk": 0.0653,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": 0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 23,
+              "tick_curr": 24,
+              "t_prev": 1.15,
+              "t_curr": 1.2,
+              "dxz_blk": 0.065,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            }
+          ]
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0646,
+        "audited_ankle_slide_blk": 0.0646,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "clip": "animation.combatant.spear_combo_2_to_4_preview",
+      "duration_s": 3.1,
+      "ticks_total": 62,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0003,
+      "audited_ankle_slide_blk": 0.0003,
+      "audited_ball_slide_blk": 0.0277,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (59 pares em contato): ankle=0.0003 blk, ball_center=0.0277 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "contact_ticks_left": [
+        1,
+        2,
+        32,
+        33,
+        43,
+        46,
+        47,
+        51,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 59,
+          "max_slide_blk": 0.0003,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 48,
+            "tick_curr": 49,
+            "t_prev": 2.4,
+            "t_curr": 2.45,
+            "dxz_blk": 0.0003,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": -0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 59,
+          "max_slide_blk": 0.0277,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 52,
+            "tick_curr": 53,
+            "t_prev": 2.6,
+            "t_curr": 2.65,
+            "dxz_blk": 0.0277,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0003,
+        "audited_ankle_slide_blk": 0.0003,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.spear_combo_1_to_5_preview",
+      "duration_s": 5.8,
+      "ticks_total": 116,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0646,
+      "audited_ankle_slide_blk": 0.0646,
+      "audited_ball_slide_blk": 0.1013,
+      "limit_blk": 0.05,
+      "verdict": "FAIL",
+      "rationale": "VIOLACAO CONFIRMADA (> 0.05 blk) no referencial estacionario: ankle max=0.0646 blk, ball_center max=0.1013 blk. Pior trecho: pe right tick 110->111 (t=5.50->5.55s) mantendo sola em contato (y=-0.0->0.083 BB). Mantido intacto nesta revisao para decisao humana no Gate Visual 1.",
+      "contact_ticks_right": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        48,
+        49,
+        59,
+        62,
+        63,
+        67,
+        71,
+        72,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        111,
+        115,
+        116
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 143,
+          "max_slide_blk": 0.0646,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 100,
+            "tick_curr": 101,
+            "t_prev": 5.0,
+            "t_curr": 5.05,
+            "dxz_blk": 0.0646,
+            "yl_prev_bb": 0.0,
+            "yl_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 4,
+          "flagged_events": [
+            {
+              "foot": "left",
+              "tick_prev": 94,
+              "tick_curr": 95,
+              "t_prev": 4.7,
+              "t_curr": 4.75,
+              "dxz_blk": 0.0539,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 95,
+              "tick_curr": 96,
+              "t_prev": 4.75,
+              "t_curr": 4.8,
+              "dxz_blk": 0.0539,
+              "yl_prev_bb": -0.0,
+              "yl_curr_bb": 0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 100,
+              "tick_curr": 101,
+              "t_prev": 5.0,
+              "t_curr": 5.05,
+              "dxz_blk": 0.0646,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": 0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 101,
+              "tick_curr": 102,
+              "t_prev": 5.05,
+              "t_curr": 5.1,
+              "dxz_blk": 0.0646,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            }
+          ]
+        },
+        "ball_center": {
+          "grounded_pair_count": 143,
+          "max_slide_blk": 0.1013,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 110,
+            "tick_curr": 111,
+            "t_prev": 5.5,
+            "t_curr": 5.55,
+            "dxz_blk": 0.1013,
+            "yr_prev_bb": -0.0,
+            "yr_curr_bb": 0.083
+          },
+          "flagged_ge_0_05_count": 12,
+          "flagged_events": [
+            {
+              "foot": "left",
+              "tick_prev": 94,
+              "tick_curr": 95,
+              "t_prev": 4.7,
+              "t_curr": 4.75,
+              "dxz_blk": 0.054,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 95,
+              "tick_curr": 96,
+              "t_prev": 4.75,
+              "t_curr": 4.8,
+              "dxz_blk": 0.0539,
+              "yl_prev_bb": -0.0,
+              "yl_curr_bb": 0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 100,
+              "tick_curr": 101,
+              "t_prev": 5.0,
+              "t_curr": 5.05,
+              "dxz_blk": 0.0653,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": 0.0
+            },
+            {
+              "foot": "left",
+              "tick_prev": 101,
+              "tick_curr": 102,
+              "t_prev": 5.05,
+              "t_curr": 5.1,
+              "dxz_blk": 0.065,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            },
+            {
+              "foot": "right",
+              "tick_prev": 107,
+              "tick_curr": 108,
+              "t_prev": 5.35,
+              "t_curr": 5.4,
+              "dxz_blk": 0.0528,
+              "yr_prev_bb": -0.001,
+              "yr_curr_bb": 0.0
+            },
+            {
+              "foot": "right",
+              "tick_prev": 108,
+              "tick_curr": 109,
+              "t_prev": 5.4,
+              "t_curr": 5.45,
+              "dxz_blk": 0.0657,
+              "yr_prev_bb": 0.0,
+              "yr_curr_bb": -0.0
+            },
+            {
+              "foot": "right",
+              "tick_prev": 109,
+              "tick_curr": 110,
+              "t_prev": 5.45,
+              "t_curr": 5.5,
+              "dxz_blk": 0.0759,
+              "yr_prev_bb": -0.0,
+              "yr_curr_bb": -0.0
+            },
+            {
+              "foot": "right",
+              "tick_prev": 110,
+              "tick_curr": 111,
+              "t_prev": 5.5,
+              "t_curr": 5.55,
+              "dxz_blk": 0.1013,
+              "yr_prev_bb": -0.0,
+              "yr_curr_bb": 0.083
+            },
+            {
+              "foot": "right",
+              "tick_prev": 111,
+              "tick_curr": 112,
+              "t_prev": 5.55,
+              "t_curr": 5.6,
+              "dxz_blk": 0.0993,
+              "yr_prev_bb": 0.083,
+              "yr_curr_bb": 0.001
+            },
+            {
+              "foot": "right",
+              "tick_prev": 112,
+              "tick_curr": 113,
+              "t_prev": 5.6,
+              "t_curr": 5.65,
+              "dxz_blk": 0.0782,
+              "yr_prev_bb": 0.001,
+              "yr_curr_bb": -0.0
+            },
+            {
+              "foot": "right",
+              "tick_prev": 113,
+              "tick_curr": 114,
+              "t_prev": 5.65,
+              "t_curr": 5.7,
+              "dxz_blk": 0.0724,
+              "yr_prev_bb": -0.0,
+              "yr_curr_bb": -0.0
+            },
+            {
+              "foot": "right",
+              "tick_prev": 114,
+              "tick_curr": 115,
+              "t_prev": 5.7,
+              "t_curr": 5.75,
+              "dxz_blk": 0.0553,
+              "yr_prev_bb": -0.0,
+              "yr_curr_bb": 0.0
+            }
+          ]
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0646,
+        "audited_ankle_slide_blk": 0.0646,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "clip": "animation.combatant.run_start",
+      "duration_s": 0.3,
+      "ticks_total": 6,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0002,
+      "audited_ankle_slide_blk": 0.0002,
+      "audited_ball_slide_blk": 0.0009,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (5 pares em contato): ankle=0.0002 blk, ball_center=0.0009 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        4,
+        5,
+        6
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 5,
+          "max_slide_blk": 0.0002,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 4,
+            "tick_curr": 5,
+            "t_prev": 0.2,
+            "t_curr": 0.25,
+            "dxz_blk": 0.0002,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 5,
+          "max_slide_blk": 0.0009,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 2,
+            "tick_curr": 3,
+            "t_prev": 0.1,
+            "t_curr": 0.15,
+            "dxz_blk": 0.0009,
+            "yl_prev_bb": 0.0,
+            "yl_curr_bb": -0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.059,
+        "audited_ankle_slide_blk": 0.059,
+        "verdict": "FAIL"
+      }
+    },
+    {
+      "clip": "animation.combatant.run_loop",
+      "duration_s": 0.6,
+      "ticks_total": 12,
+      "method": "world_root_compensated_cruise",
+      "d12_legacy_slide_blk": 0.3427,
+      "audited_ankle_slide_blk": 0.0,
+      "audited_ball_slide_blk": 0.0017,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "d12 antigo somou +3.68 BB/tk ao passo positivo (+1.80 BB/tk), contando o avanco 2x (0.3427 blk). Com desconto unico da velocidade de apoio (2.2538 blk/s) nos trechos em contato (2 janelas), o deslizamento real relativo ao mundo e ankle=0.0000 blk / ball_center=0.0017 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        1,
+        12
+      ],
+      "contact_ticks_left": [
+        6,
+        7
+      ],
+      "detail": {
+        "ankle": {
+          "stance_speed_bps": 2.2538,
+          "v_stance_bb_s": 36.06,
+          "max_tick_step_world_blk": 0.0,
+          "max_chunk_dev_blk": 0.0,
+          "chunks": [
+            {
+              "foot": "right",
+              "ticks": [
+                0,
+                1
+              ],
+              "t_span": [
+                0.0,
+                0.05
+              ],
+              "max_step_world_blk": 0.0,
+              "max_chunk_dev_blk": 0.0
+            },
+            {
+              "foot": "left",
+              "ticks": [
+                6,
+                7
+              ],
+              "t_span": [
+                0.3,
+                0.35
+              ],
+              "max_step_world_blk": 0.0,
+              "max_chunk_dev_blk": 0.0
+            }
+          ]
+        },
+        "ball_center": {
+          "stance_speed_bps": 2.2441,
+          "v_stance_bb_s": 35.905,
+          "max_tick_step_world_blk": 0.0017,
+          "max_chunk_dev_blk": 0.0009,
+          "chunks": [
+            {
+              "foot": "right",
+              "ticks": [
+                0,
+                1
+              ],
+              "t_span": [
+                0.0,
+                0.05
+              ],
+              "max_step_world_blk": 0.0017,
+              "max_chunk_dev_blk": 0.0009
+            },
+            {
+              "foot": "left",
+              "ticks": [
+                6,
+                7
+              ],
+              "t_span": [
+                0.3,
+                0.35
+              ],
+              "max_step_world_blk": 0.0017,
+              "max_chunk_dev_blk": 0.0009
+            }
+          ]
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.3427,
+        "audited_ankle_slide_blk": 0.0,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.run_stop",
+      "duration_s": 0.4,
+      "ticks_total": 8,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0001,
+      "audited_ankle_slide_blk": 0.0001,
+      "audited_ball_slide_blk": 0.0011,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (10 pares em contato): ankle=0.0001 blk, ball_center=0.0011 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 10,
+          "max_slide_blk": 0.0001,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 0,
+            "tick_curr": 1,
+            "t_prev": 0.0,
+            "t_curr": 0.05,
+            "dxz_blk": 0.0001,
+            "yl_prev_bb": 0.028,
+            "yl_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 10,
+          "max_slide_blk": 0.0011,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 2,
+            "tick_curr": 3,
+            "t_prev": 0.1,
+            "t_curr": 0.15,
+            "dxz_blk": 0.0011,
+            "yl_prev_bb": 0.0,
+            "yl_curr_bb": 0.011
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0035,
+        "audited_ankle_slide_blk": 0.0035,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.spear_run_chain_preview",
+      "duration_s": 1.6,
+      "ticks_total": 32,
+      "method": "piecewise_stationary_plus_cruise_run",
+      "d12_legacy_slide_blk": 0.1127,
+      "audited_ankle_slide_blk": 0.0002,
+      "audited_ball_slide_blk": 0.0017,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "d12 antigo aplicou referencial estacionario ao trecho interno de corrida 0.30..1.20s (0.1127 blk). Por trechos (run_start estacionario=0.0002, run_loop mundo=0.0000, run_stop estacionario=0.0001), o maximo real e ankle=0.0002 blk / ball_center=0.0017 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        18,
+        19,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        24,
+        25,
+        26,
+        27,
+        30,
+        31,
+        32
+      ],
+      "detail": {
+        "ankle": {
+          "segment_1_run_start_stationary": {
+            "grounded_pair_count": 5,
+            "max_slide_blk": 0.0002,
+            "worst_event": {
+              "foot": "right",
+              "tick_prev": 4,
+              "tick_curr": 5,
+              "t_prev": 0.2,
+              "t_curr": 0.25,
+              "dxz_blk": 0.0002,
+              "yr_prev_bb": 0.0,
+              "yr_curr_bb": 0.0
+            },
+            "flagged_ge_0_05_count": 0,
+            "flagged_events": []
+          },
+          "segment_2_run_loop_translating": {
+            "stance_speed_bps": 2.2538,
+            "v_stance_bb_s": 36.06,
+            "max_tick_step_world_blk": 0.0,
+            "max_chunk_dev_blk": 0.0,
+            "chunks": [
+              {
+                "foot": "right",
+                "ticks": [
+                  6,
+                  7
+                ],
+                "t_span": [
+                  0.3,
+                  0.35
+                ],
+                "max_step_world_blk": 0.0,
+                "max_chunk_dev_blk": 0.0
+              },
+              {
+                "foot": "right",
+                "ticks": [
+                  18,
+                  19
+                ],
+                "t_span": [
+                  0.9,
+                  0.95
+                ],
+                "max_step_world_blk": 0.0,
+                "max_chunk_dev_blk": 0.0
+              },
+              {
+                "foot": "left",
+                "ticks": [
+                  12,
+                  13
+                ],
+                "t_span": [
+                  0.6,
+                  0.65
+                ],
+                "max_step_world_blk": 0.0,
+                "max_chunk_dev_blk": 0.0
+              }
+            ]
+          },
+          "segment_3_run_stop_stationary": {
+            "grounded_pair_count": 10,
+            "max_slide_blk": 0.0001,
+            "worst_event": {
+              "foot": "left",
+              "tick_prev": 24,
+              "tick_curr": 25,
+              "t_prev": 1.2,
+              "t_curr": 1.25,
+              "dxz_blk": 0.0001,
+              "yl_prev_bb": 0.028,
+              "yl_curr_bb": 0.0
+            },
+            "flagged_ge_0_05_count": 0,
+            "flagged_events": []
+          },
+          "piecewise_max_slide_blk": 0.0002
+        },
+        "ball_center": {
+          "segment_1_run_start_stationary": {
+            "grounded_pair_count": 5,
+            "max_slide_blk": 0.0009,
+            "worst_event": {
+              "foot": "left",
+              "tick_prev": 2,
+              "tick_curr": 3,
+              "t_prev": 0.1,
+              "t_curr": 0.15,
+              "dxz_blk": 0.0009,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": -0.0
+            },
+            "flagged_ge_0_05_count": 0,
+            "flagged_events": []
+          },
+          "segment_2_run_loop_translating": {
+            "stance_speed_bps": 2.2441,
+            "v_stance_bb_s": 35.905,
+            "max_tick_step_world_blk": 0.0017,
+            "max_chunk_dev_blk": 0.0009,
+            "chunks": [
+              {
+                "foot": "right",
+                "ticks": [
+                  6,
+                  7
+                ],
+                "t_span": [
+                  0.3,
+                  0.35
+                ],
+                "max_step_world_blk": 0.0017,
+                "max_chunk_dev_blk": 0.0009
+              },
+              {
+                "foot": "right",
+                "ticks": [
+                  18,
+                  19
+                ],
+                "t_span": [
+                  0.9,
+                  0.95
+                ],
+                "max_step_world_blk": 0.0017,
+                "max_chunk_dev_blk": 0.0009
+              },
+              {
+                "foot": "left",
+                "ticks": [
+                  12,
+                  13
+                ],
+                "t_span": [
+                  0.6,
+                  0.65
+                ],
+                "max_step_world_blk": 0.0017,
+                "max_chunk_dev_blk": 0.0009
+              }
+            ]
+          },
+          "segment_3_run_stop_stationary": {
+            "grounded_pair_count": 10,
+            "max_slide_blk": 0.0011,
+            "worst_event": {
+              "foot": "left",
+              "tick_prev": 26,
+              "tick_curr": 27,
+              "t_prev": 1.3,
+              "t_curr": 1.35,
+              "dxz_blk": 0.0011,
+              "yl_prev_bb": 0.0,
+              "yl_curr_bb": 0.011
+            },
+            "flagged_ge_0_05_count": 0,
+            "flagged_events": []
+          },
+          "piecewise_max_slide_blk": 0.0017
+        }
+      }
+    },
+    {
+      "clip": "animation.combatant.jump_start",
+      "duration_s": 0.35,
+      "ticks_total": 7,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0002,
+      "audited_ankle_slide_blk": 0.0002,
+      "audited_ball_slide_blk": 0.0024,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (6 pares em contato): ankle=0.0002 blk, ball_center=0.0024 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 6,
+          "max_slide_blk": 0.0002,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 0,
+            "tick_curr": 1,
+            "t_prev": 0.0,
+            "t_curr": 0.05,
+            "dxz_blk": 0.0002,
+            "yr_prev_bb": 0.0,
+            "yr_curr_bb": 0.005
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 6,
+          "max_slide_blk": 0.0024,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 1,
+            "tick_curr": 2,
+            "t_prev": 0.05,
+            "t_curr": 0.1,
+            "dxz_blk": 0.0024,
+            "yr_prev_bb": 0.005,
+            "yr_curr_bb": 0.027
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0002,
+        "audited_ankle_slide_blk": 0.0002,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.fall_loop",
+      "duration_s": 0.6,
+      "ticks_total": 12,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0,
+      "audited_ankle_slide_blk": 0.0,
+      "audited_ball_slide_blk": 0.0,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (0 pares em contato): ankle=0.0000 blk, ball_center=0.0000 blk (< 0.05 blk).",
+      "contact_ticks_right": [],
+      "contact_ticks_left": [],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 0,
+          "max_slide_blk": 0.0,
+          "worst_event": null,
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 0,
+          "max_slide_blk": 0.0,
+          "worst_event": null,
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0,
+        "audited_ankle_slide_blk": 0.0,
+        "verdict": "PASS"
+      }
+    },
+    {
+      "clip": "animation.combatant.land",
+      "duration_s": 0.35,
+      "ticks_total": 7,
+      "method": "stationary_grounded_consecutive_ticks",
+      "d12_legacy_slide_blk": 0.0001,
+      "audited_ankle_slide_blk": 0.0001,
+      "audited_ball_slide_blk": 0.0025,
+      "limit_blk": 0.05,
+      "verdict": "PASS",
+      "rationale": "Referencial estacionario direto (14 pares em contato): ankle=0.0001 blk, ball_center=0.0025 blk (< 0.05 blk).",
+      "contact_ticks_right": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "contact_ticks_left": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "detail": {
+        "ankle": {
+          "grounded_pair_count": 14,
+          "max_slide_blk": 0.0001,
+          "worst_event": {
+            "foot": "left",
+            "tick_prev": 1,
+            "tick_curr": 2,
+            "t_prev": 0.05,
+            "t_curr": 0.1,
+            "dxz_blk": 0.0001,
+            "yl_prev_bb": -0.001,
+            "yl_curr_bb": 0.0
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        },
+        "ball_center": {
+          "grounded_pair_count": 14,
+          "max_slide_blk": 0.0025,
+          "worst_event": {
+            "foot": "right",
+            "tick_prev": 1,
+            "tick_curr": 2,
+            "t_prev": 0.05,
+            "t_curr": 0.1,
+            "dxz_blk": 0.0025,
+            "yr_prev_bb": 0.015,
+            "yr_curr_bb": 0.046
+          },
+          "flagged_ge_0_05_count": 0,
+          "flagged_events": []
+        }
+      },
+      "v9_comparison": {
+        "d12_legacy_slide_blk": 0.0001,
+        "audited_ankle_slide_blk": 0.0001,
+        "verdict": "PASS"
+      }
+    }
+  ]
+}

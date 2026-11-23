@@ -4,9 +4,15 @@ import {ListToolsRequestSchema,CallToolRequestSchema} from '@modelcontextprotoco
 import {spawn,execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-const root=fs.realpathSync(process.env.BLEACH_DESIGN_ROOT);
-const expected='C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-design';
-if(root.replaceAll('\\','/').toLowerCase()!==expected.toLowerCase())throw Error('Unexpected design root');
+const rootCandidate=process.env.BLEACH_DESIGN_ROOT||path.resolve(path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/i,'$1')),'../..'));
+const root=fs.realpathSync(rootCandidate);
+const ALLOWED_TARGETS=new Map([
+  ['c:/users/joaop/downloads/projeto_programacao_bleachmod/bleach-modpack-design',new Set(['codex/design-poderes-criaturas','codex/uryu-arqueiro-tradicional','codex/quincy-correcao-integracao'])],
+  ['c:/users/joaop/.gemini/antigravity/worktrees/bleach-modpack-design/antigravity_lab_qa_modpack',new Set(['antigravity_lab_qa_modpack'])]
+]);
+const rootNorm=root.replaceAll('\\','/').toLowerCase();
+if(!ALLOWED_TARGETS.has(rootNorm))throw Error('Unexpected design root: '+root);
+const allowedBranches=ALLOWED_TARGETS.get(rootNorm);
 const out=path.join(root,'Docs/poderes/qa/antigravity/runtime-mcp');fs.mkdirSync(out,{recursive:true});
 const tasks=new Set(['Check','GameTests','ClientQa']);
 const jobs=new Map();
@@ -21,7 +27,7 @@ server.setRequestHandler(CallToolRequestSchema,async req=>{
    if(!tasks.has(args.mode))throw Error('Unsupported task');
    if([...jobs.values()].some(j=>j.state==='running'))throw Error('Another MCP task is active');
    const branch=execFileSync('git',['-C',root,'branch','--show-current'],{encoding:'utf8',windowsHide:true}).trim();
-   if(branch!=='codex/design-poderes-criaturas' && branch!=='codex/uryu-arqueiro-tradicional' && branch!=='codex/quincy-correcao-integracao')throw Error('Wrong branch');
+   if(!allowedBranches.has(branch))throw Error(`Wrong branch '${branch}' for root '${rootNorm}'`);
    const id=new Date().toISOString().replaceAll(/[:.]/g,'-')+'-'+args.mode;
    const log=path.join(out,id+'.log');const fd=fs.openSync(log,'wx');
    const shell=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');

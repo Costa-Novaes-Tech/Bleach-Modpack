@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "bleachmod:item/shinigami_yari"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [0, -90, 55],
+      "translation": [0, 7.5, 1.5],
+      "scale": [1.55, 1.55, 0.85]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [0, 90, -55],
+      "translation": [0, 7.5, 1.5],
+      "scale": [1.55, 1.55, 0.85]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, -90, 35],
+      "translation": [1.25, 4.5, 0.75],
+      "scale": [1.15, 1.15, 0.68]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 90, -35],
+      "translation": [1.25, 4.5, 0.75],
+      "scale": [1.15, 1.15, 0.68]
+    },
+    "gui": {
+      "scale": [1.05, 1.05, 1.05]
+    }
+  }
+}

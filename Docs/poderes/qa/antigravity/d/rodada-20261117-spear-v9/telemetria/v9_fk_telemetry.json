@@ -1,0 +1,589 @@
+[
+  {
+    "clip": "animation.combatant.spear_guard_idle",
+    "duration_s": 2.0,
+    "ticks": 40,
+    "loop": true,
+    "locked_max_grip_blk": 0.0011,
+    "all_frames_max_grip_blk": 0.0011,
+    "min_sole_bb": -0.007,
+    "max_foot_slide_blk": 0.0009,
+    "min_tip_y_bb": 22.13,
+    "max_tip_y_bb": 24.13,
+    "min_tip_x_bb": -12.47,
+    "max_tip_x_bb": -12.21,
+    "min_tip_z_bb": -32.18,
+    "min_butt_y_bb": 9.78,
+    "yaw_range_deg": [
+      -8.5,
+      -7.5
+    ],
+    "max_step_yaw_jump_deg": 0.1,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0174,
+    "locked_max_grip_blocks": 0.00109,
+    "grip_within_001bb": false,
+    "bad_grip_frames_gt_001bb": [
+      {
+        "tick": 4,
+        "t": 0.2,
+        "grip_bb": 0.0174
+      },
+      {
+        "tick": 9,
+        "t": 0.45,
+        "grip_bb": 0.01
+      },
+      {
+        "tick": 21,
+        "t": 1.05,
+        "grip_bb": 0.011
+      },
+      {
+        "tick": 22,
+        "t": 1.1,
+        "grip_bb": 0.0108
+      },
+      {
+        "tick": 25,
+        "t": 1.25,
+        "grip_bb": 0.0143
+      },
+      {
+        "tick": 30,
+        "t": 1.5,
+        "grip_bb": 0.0117
+      }
+    ],
+    "full_spear_shaft_min_clearance_bb": 5.513
+  },
+  {
+    "clip": "animation.combatant.spear_combo_1_thrust",
+    "duration_s": 0.8,
+    "ticks": 16,
+    "loop": false,
+    "locked_max_grip_blk": 0.0,
+    "all_frames_max_grip_blk": 1.575,
+    "min_sole_bb": -0.0,
+    "max_foot_slide_blk": 0.0063,
+    "min_tip_y_bb": 16.11,
+    "max_tip_y_bb": 23.15,
+    "min_tip_x_bb": -12.33,
+    "max_tip_x_bb": 4.36,
+    "min_tip_z_bb": -46.3,
+    "min_butt_y_bb": 9.86,
+    "yaw_range_deg": [
+      -26.0,
+      10.0
+    ],
+    "max_step_yaw_jump_deg": 12.4,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {
+      "mode": "1H_thrust",
+      "max_tip_reach_z_bb": -46.3,
+      "left_arm_max_sep_blk": 1.575
+    },
+    "locked_max_grip_bb": 0.0,
+    "locked_max_grip_blocks": 0.0,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 2.015
+  },
+  {
+    "clip": "animation.combatant.spear_combo_2_spin_downcut",
+    "duration_s": 1.2,
+    "ticks": 24,
+    "loop": false,
+    "locked_max_grip_blk": 0.0003,
+    "all_frames_max_grip_blk": 1.1749,
+    "min_sole_bb": -0.0,
+    "max_foot_slide_blk": 0.0001,
+    "min_tip_y_bb": 6.13,
+    "max_tip_y_bb": 35.9,
+    "min_tip_x_bb": -14.95,
+    "max_tip_x_bb": 41.62,
+    "min_tip_z_bb": -38.8,
+    "min_butt_y_bb": 10.21,
+    "yaw_range_deg": [
+      -14.0,
+      7.0
+    ],
+    "max_step_yaw_jump_deg": 5.7,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {
+      "free_min_tip_y_bb": 8.36,
+      "regrip_grips_blk": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "locked_max_grip_blk": 0.0003
+    },
+    "locked_max_grip_bb": 0.0049,
+    "locked_max_grip_blocks": 0.00031,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 1.383
+  },
+  {
+    "clip": "animation.combatant.spear_combo_3_rising_cut",
+    "duration_s": 0.9,
+    "ticks": 18,
+    "loop": false,
+    "locked_max_grip_blk": 0.0003,
+    "all_frames_max_grip_blk": 0.0003,
+    "min_sole_bb": -0.0,
+    "max_foot_slide_blk": 0.0002,
+    "min_tip_y_bb": 4.24,
+    "max_tip_y_bb": 34.19,
+    "min_tip_x_bb": -14.81,
+    "max_tip_x_bb": 4.23,
+    "min_tip_z_bb": -38.11,
+    "min_butt_y_bb": 10.99,
+    "yaw_range_deg": [
+      -4.0,
+      10.0
+    ],
+    "max_step_yaw_jump_deg": 4.3,
+    "face_occlusion_pct": 5.3,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0049,
+    "locked_max_grip_blocks": 0.00031,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 3.021
+  },
+  {
+    "clip": "animation.combatant.spear_combo_4_tornado",
+    "duration_s": 1.0,
+    "ticks": 20,
+    "loop": false,
+    "locked_max_grip_blk": 0.0007,
+    "all_frames_max_grip_blk": 0.0007,
+    "min_sole_bb": -0.001,
+    "max_foot_slide_blk": 0.0003,
+    "min_tip_y_bb": 15.02,
+    "max_tip_y_bb": 33.79,
+    "min_tip_x_bb": -35.11,
+    "max_tip_x_bb": 35.55,
+    "min_tip_z_bb": -36.04,
+    "min_butt_y_bb": 11.31,
+    "yaw_range_deg": [
+      -24.0,
+      360.0
+    ],
+    "max_step_yaw_jump_deg": 40.0,
+    "face_occlusion_pct": 4.8,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0116,
+    "locked_max_grip_blocks": 0.00072,
+    "grip_within_001bb": false,
+    "bad_grip_frames_gt_001bb": [
+      {
+        "tick": 4,
+        "t": 0.2,
+        "grip_bb": 0.0116
+      },
+      {
+        "tick": 6,
+        "t": 0.3,
+        "grip_bb": 0.0102
+      },
+      {
+        "tick": 12,
+        "t": 0.6,
+        "grip_bb": 0.0101
+      }
+    ],
+    "full_spear_shaft_min_clearance_bb": 3.001
+  },
+  {
+    "clip": "animation.combatant.spear_combo_5_overhead_slam",
+    "duration_s": 1.4,
+    "ticks": 28,
+    "loop": false,
+    "locked_max_grip_blk": 0.0003,
+    "all_frames_max_grip_blk": 0.0003,
+    "min_sole_bb": -0.0,
+    "max_foot_slide_blk": 0.0646,
+    "min_tip_y_bb": 0.9,
+    "max_tip_y_bb": 36.65,
+    "min_tip_x_bb": -8.29,
+    "max_tip_x_bb": 1.41,
+    "min_tip_z_bb": -40.62,
+    "min_butt_y_bb": 10.85,
+    "yaw_range_deg": [
+      -8.0,
+      0.0
+    ],
+    "max_step_yaw_jump_deg": 1.9,
+    "face_occlusion_pct": 51.7,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0053,
+    "locked_max_grip_blocks": 0.00033,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 3.069
+  },
+  {
+    "clip": "animation.combatant.spear_combo_2_to_4_preview",
+    "duration_s": 3.1,
+    "ticks": 62,
+    "loop": false,
+    "locked_max_grip_blk": 0.0007,
+    "all_frames_max_grip_blk": 1.1749,
+    "min_sole_bb": -0.001,
+    "max_foot_slide_blk": 0.0003,
+    "min_tip_y_bb": 4.24,
+    "max_tip_y_bb": 35.9,
+    "min_tip_x_bb": -35.11,
+    "max_tip_x_bb": 41.62,
+    "min_tip_z_bb": -38.8,
+    "min_butt_y_bb": 10.21,
+    "yaw_range_deg": [
+      -24.0,
+      360.0
+    ],
+    "max_step_yaw_jump_deg": 40.0,
+    "face_occlusion_pct": 3.2,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {
+      "free_min_tip_y_bb": 8.36,
+      "regrip_grips_blk": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "locked_max_grip_blk": 0.0007
+    },
+    "locked_max_grip_bb": 18.7991,
+    "locked_max_grip_blocks": 1.17494,
+    "grip_within_001bb": false,
+    "bad_grip_frames_gt_001bb": [
+      {
+        "tick": 0,
+        "t": 0.0,
+        "grip_bb": 13.4232
+      },
+      {
+        "tick": 1,
+        "t": 0.05,
+        "grip_bb": 16.2853
+      },
+      {
+        "tick": 2,
+        "t": 0.1,
+        "grip_bb": 17.3807
+      },
+      {
+        "tick": 3,
+        "t": 0.15,
+        "grip_bb": 18.44
+      },
+      {
+        "tick": 4,
+        "t": 0.2,
+        "grip_bb": 18.7991
+      },
+      {
+        "tick": 5,
+        "t": 0.25,
+        "grip_bb": 18.3079
+      },
+      {
+        "tick": 6,
+        "t": 0.3,
+        "grip_bb": 17.7105
+      },
+      {
+        "tick": 7,
+        "t": 0.35,
+        "grip_bb": 17.1866
+      },
+      {
+        "tick": 8,
+        "t": 0.4,
+        "grip_bb": 16.9826
+      },
+      {
+        "tick": 9,
+        "t": 0.45,
+        "grip_bb": 6.586
+      },
+      {
+        "tick": 10,
+        "t": 0.5,
+        "grip_bb": 3.9391
+      },
+      {
+        "tick": 46,
+        "t": 2.3,
+        "grip_bb": 0.0116
+      },
+      {
+        "tick": 48,
+        "t": 2.4,
+        "grip_bb": 0.0102
+      },
+      {
+        "tick": 54,
+        "t": 2.7,
+        "grip_bb": 0.0101
+      }
+    ],
+    "full_spear_shaft_min_clearance_bb": 1.383
+  },
+  {
+    "clip": "animation.combatant.spear_combo_1_to_5_preview",
+    "duration_s": 5.8,
+    "ticks": 116,
+    "loop": false,
+    "locked_max_grip_blk": 0.0007,
+    "all_frames_max_grip_blk": 1.575,
+    "min_sole_bb": -0.001,
+    "max_foot_slide_blk": 0.0646,
+    "min_tip_y_bb": 0.9,
+    "max_tip_y_bb": 36.65,
+    "min_tip_x_bb": -35.11,
+    "max_tip_x_bb": 41.62,
+    "min_tip_z_bb": -46.3,
+    "min_butt_y_bb": 9.88,
+    "yaw_range_deg": [
+      -26.0,
+      360.0
+    ],
+    "max_step_yaw_jump_deg": 40.0,
+    "face_occlusion_pct": 23.1,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {
+      "locked_segments_max_grip_blk": 0.0007,
+      "final_recovery_min_sole_bb": -0.001
+    },
+    "locked_max_grip_bb": 0.0116,
+    "locked_max_grip_blocks": 0.00072,
+    "grip_within_001bb": false,
+    "bad_grip_frames_gt_001bb": [
+      {
+        "tick": 62,
+        "t": 3.1,
+        "grip_bb": 0.0116
+      },
+      {
+        "tick": 64,
+        "t": 3.2,
+        "grip_bb": 0.0102
+      },
+      {
+        "tick": 70,
+        "t": 3.5,
+        "grip_bb": 0.0101
+      }
+    ],
+    "full_spear_shaft_min_clearance_bb": 1.383
+  },
+  {
+    "clip": "animation.combatant.run_start",
+    "duration_s": 0.3,
+    "ticks": 6,
+    "loop": false,
+    "locked_max_grip_blk": 0.0001,
+    "all_frames_max_grip_blk": 0.0001,
+    "min_sole_bb": -0.011,
+    "max_foot_slide_blk": 0.059,
+    "min_tip_y_bb": 23.28,
+    "max_tip_y_bb": 24.74,
+    "min_tip_x_bb": -15.87,
+    "max_tip_x_bb": -15.66,
+    "min_tip_z_bb": -35.16,
+    "min_butt_y_bb": 12.88,
+    "yaw_range_deg": [
+      -5.0,
+      0.0
+    ],
+    "max_step_yaw_jump_deg": 1.2,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0015,
+    "locked_max_grip_blocks": 9e-05,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 2.607
+  },
+  {
+    "clip": "animation.combatant.run_loop",
+    "duration_s": 0.6,
+    "ticks": 12,
+    "loop": true,
+    "locked_max_grip_blk": 0.0005,
+    "all_frames_max_grip_blk": 0.0005,
+    "min_sole_bb": 0.0,
+    "max_foot_slide_blk": 0.3427,
+    "min_tip_y_bb": 21.3,
+    "max_tip_y_bb": 25.39,
+    "min_tip_x_bb": -15.88,
+    "max_tip_x_bb": -14.27,
+    "min_tip_z_bb": -36.48,
+    "min_butt_y_bb": 12.6,
+    "yaw_range_deg": [
+      -8.5,
+      8.5
+    ],
+    "max_step_yaw_jump_deg": 4.2,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0086,
+    "locked_max_grip_blocks": 0.00054,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 3.101
+  },
+  {
+    "clip": "animation.combatant.run_stop",
+    "duration_s": 0.4,
+    "ticks": 8,
+    "loop": false,
+    "locked_max_grip_blk": 0.0013,
+    "all_frames_max_grip_blk": 0.0013,
+    "min_sole_bb": -0.016,
+    "max_foot_slide_blk": 0.0035,
+    "min_tip_y_bb": 22.84,
+    "max_tip_y_bb": 24.74,
+    "min_tip_x_bb": -16.1,
+    "max_tip_x_bb": -15.87,
+    "min_tip_z_bb": -35.1,
+    "min_butt_y_bb": 12.44,
+    "yaw_range_deg": [
+      -5.0,
+      0.0
+    ],
+    "max_step_yaw_jump_deg": 1.2,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0208,
+    "locked_max_grip_blocks": 0.0013,
+    "grip_within_001bb": false,
+    "bad_grip_frames_gt_001bb": [
+      {
+        "tick": 6,
+        "t": 0.3,
+        "grip_bb": 0.0208
+      }
+    ],
+    "full_spear_shaft_min_clearance_bb": 2.119
+  },
+  {
+    "clip": "animation.combatant.jump_start",
+    "duration_s": 0.35,
+    "ticks": 7,
+    "loop": false,
+    "locked_max_grip_blk": 0.0002,
+    "all_frames_max_grip_blk": 0.0002,
+    "min_sole_bb": 0.0,
+    "max_foot_slide_blk": 0.0002,
+    "min_tip_y_bb": 15.64,
+    "max_tip_y_bb": 34.19,
+    "min_tip_x_bb": -14.63,
+    "max_tip_x_bb": -14.48,
+    "min_tip_z_bb": -36.13,
+    "min_butt_y_bb": 10.18,
+    "yaw_range_deg": [
+      -5.0,
+      5.0
+    ],
+    "max_step_yaw_jump_deg": 2.4,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0028,
+    "locked_max_grip_blocks": 0.00018,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 2.776
+  },
+  {
+    "clip": "animation.combatant.fall_loop",
+    "duration_s": 0.6,
+    "ticks": 12,
+    "loop": true,
+    "locked_max_grip_blk": 0.0005,
+    "all_frames_max_grip_blk": 0.0005,
+    "min_sole_bb": 4.339,
+    "max_foot_slide_blk": 0.0,
+    "min_tip_y_bb": 27.21,
+    "max_tip_y_bb": 32.33,
+    "min_tip_x_bb": -14.07,
+    "max_tip_x_bb": -13.95,
+    "min_tip_z_bb": -35.91,
+    "min_butt_y_bb": 17.88,
+    "yaw_range_deg": [
+      2.0,
+      2.0
+    ],
+    "max_step_yaw_jump_deg": 0.0,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.0081,
+    "locked_max_grip_blocks": 0.00051,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 2.323
+  },
+  {
+    "clip": "animation.combatant.land",
+    "duration_s": 0.35,
+    "ticks": 7,
+    "loop": false,
+    "locked_max_grip_blk": 0.0004,
+    "all_frames_max_grip_blk": 0.0004,
+    "min_sole_bb": -0.001,
+    "max_foot_slide_blk": 0.0001,
+    "min_tip_y_bb": 15.86,
+    "max_tip_y_bb": 24.35,
+    "min_tip_x_bb": -14.45,
+    "max_tip_x_bb": -14.21,
+    "min_tip_z_bb": -35.83,
+    "min_butt_y_bb": 10.75,
+    "yaw_range_deg": [
+      -5.0,
+      -2.6
+    ],
+    "max_step_yaw_jump_deg": 1.4,
+    "face_occlusion_pct": 0.0,
+    "loop_pos_gap_blk": 0.0,
+    "loop_rot_gap_deg": 0.0,
+    "phase_detail": {},
+    "locked_max_grip_bb": 0.007,
+    "locked_max_grip_blocks": 0.00044,
+    "grip_within_001bb": true,
+    "bad_grip_frames_gt_001bb": [],
+    "full_spear_shaft_min_clearance_bb": 2.965
+  }
+]

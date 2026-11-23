@@ -1,0 +1,2221 @@
+{
+  "round_id": "rodada-20261109-2018-2318Z",
+  "timestamp": "2026-11-09T20:49:35-03:00",
+  "base_directory": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z",
+  "files_count": 315,
+  "total_bytes": 66976436,
+  "categories": {
+    "f0_preflight": 1,
+    "f1_blockbench_real": 99,
+    "f2_forge_client_arena": 212,
+    "f3_opensource_sources": 2,
+    "reports": 1
+  },
+  "files": [
+    {
+      "path": "relatorio-corretivo-frente-d.md",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/relatorio-corretivo-frente-d.md",
+      "size_bytes": 22747,
+      "sha256": "68b28d4f0b4fb37ded407d4f2bbb639e280cb96721759c43acc0e1e25a33d0d9",
+      "category": "reports"
+    },
+    {
+      "path": "f0_preflight/f0_preflight_inventory.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f0_preflight/f0_preflight_inventory.json",
+      "size_bytes": 1144,
+      "sha256": "ad90c332f6b32cf5040abeb149cc39510d57cbff4f7b676adc1d316c68ef8ef2",
+      "category": "f0_preflight"
+    },
+    {
+      "path": "f1_blockbench_real/archive_and_export_f1.py",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/archive_and_export_f1.py",
+      "size_bytes": 13452,
+      "sha256": "3c3bdb6f4e859122957792afa023e03b375222ba6d5502d66725bc92f4e8e1a9",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/artefatos_revisao_anterior.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/artefatos_revisao_anterior.json",
+      "size_bytes": 11558,
+      "sha256": "bd082f076c9e6d9398bc46612d74e0798751f3ebfd2e7c008d88d48825edf71b",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/build_dagger_greatsword.py",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/build_dagger_greatsword.py",
+      "size_bytes": 23310,
+      "sha256": "68979790763a0f4d7181cc08c67ab88fef414187e77dcdd3ac7dc43aa2fe59d7",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/f1_all_5_rigs_manifest.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/f1_all_5_rigs_manifest.json",
+      "size_bytes": 36268,
+      "sha256": "d724244cd0ba8ba919c92dc69b4be7456e1dc9cfe5f08aa0f1bfba65936e0637",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_dagger.animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_dagger.animation.json",
+      "size_bytes": 182,
+      "sha256": "0aea8984b542a8c9eef5e6576de262e54f3c784b0cae8772b6f6b0c1cbba05c1",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_dagger.geo.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_dagger.geo.json",
+      "size_bytes": 16086,
+      "sha256": "cee6276183a13b092a79ebec879ca144d6fa864f87bc658484a555e34e6eb2ae",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_dagger.player_animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_dagger.player_animation.json",
+      "size_bytes": 195,
+      "sha256": "849a57d3dbbc2817256319bda27a70aa075217d03f74d7a3877dc511a3812567",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.animation.json",
+      "size_bytes": 4596,
+      "sha256": "b7f705ac26e49315596bb59f128630003b63c5588d367a1e599fb0a65a85d204",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.geo.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.geo.json",
+      "size_bytes": 16462,
+      "sha256": "cca198ed8d85e8237adb0d0b6e72d3da2d09f54769f3e92e7ca1e7511daaa93a",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.player_animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_heavy_greatsword.player_animation.json",
+      "size_bytes": 6906,
+      "sha256": "0933c13813e5db9fce831ea2fbb3b6f86c068763acf4c2f213eb07c564c5fad0",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.animation.json",
+      "size_bytes": 599,
+      "sha256": "77543f0c08bb37ead2a21977432c8df22b40927201b0b56d98f9894972141786",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.geo.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.geo.json",
+      "size_bytes": 16471,
+      "sha256": "39f57352005cbc00d162184dac67616fab946505a3068167353a2b234a0a2410",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.player_animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_longsword_v2_fixed.player_animation.json",
+      "size_bytes": 636,
+      "sha256": "c537c959a1d06cc327954f6e661d466f5474835836bd76cce5f1548b8f5a1fc5",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.animation.json",
+      "size_bytes": 322,
+      "sha256": "bb0cf2c8d9d655794bd7fd9b14f13dd063a296f06e931a378e7b08fb9b3477f7",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.geo.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.geo.json",
+      "size_bytes": 15447,
+      "sha256": "f936fc7c309af4c0edf2e4c7183e1b035dfcc0eabc4a1393315a0a3492eea3d7",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.player_animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_combatant_spear_v2_fixed.player_animation.json",
+      "size_bytes": 343,
+      "sha256": "d8fdfa40ca7d72f2a62884427b9ca4c72b44a01058d8ce1626bc9d0e2667f6f6",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_hollow_stalker.animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_hollow_stalker.animation.json",
+      "size_bytes": 185,
+      "sha256": "8feb1d39ff2f001906bbb3c3075d62fbf4b2ccfb2ffd65a109f14e1186a9b6ca",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_hollow_stalker.geo.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_hollow_stalker.geo.json",
+      "size_bytes": 15780,
+      "sha256": "5def48a897d82b47dd3c3363129cc226871dbbfeb70768d1a62d84bd7761428a",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/exports/ag_d_hollow_stalker.player_animation.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/exports/ag_d_hollow_stalker.player_animation.json",
+      "size_bytes": 192,
+      "sha256": "1c02a903fd45ce83cd3e65b740a3bb919193bcb3138a8281d12d7c7797c83df9",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/models/ag_d_combatant_dagger.bbmodel",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_combatant_dagger.bbmodel",
+      "size_bytes": 28251,
+      "sha256": "2680aacf852e5f1bab04a7845a135202bd9e1c86490d4a5542a4514bd31c17e9",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/models/ag_d_combatant_heavy_greatsword.bbmodel",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_combatant_heavy_greatsword.bbmodel",
+      "size_bytes": 78104,
+      "sha256": "16f888383d92e3532bb7352d8d415f5c6479d97a9742000d71610bd8a2a90185",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/models/ag_d_combatant_longsword_v2_fixed.bbmodel",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_combatant_longsword_v2_fixed.bbmodel",
+      "size_bytes": 102942,
+      "sha256": "49ea184fa9640285e99098a4c1ce249394953e15cfd78527a8daa3496b353ddd",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/models/ag_d_combatant_spear_v2_fixed.bbmodel",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_combatant_spear_v2_fixed.bbmodel",
+      "size_bytes": 57298,
+      "sha256": "aa79595135a99ca8e81025e0ee3659b9618a35080b240a4e668cc8dcec43a711",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/models/ag_d_hollow_stalker.bbmodel",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/models/ag_d_hollow_stalker.bbmodel",
+      "size_bytes": 48210,
+      "sha256": "1950470af5ceff22d8fd74960d52ec5fadb40d0cb106126be39756d8fca1ed1d",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t02_anticip_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t02_anticip_front.png",
+      "size_bytes": 16162,
+      "sha256": "48cc0877e3f86baabdc448351b3df8ebd2b1c375fe66c33fba76249ae1a465c5",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t02_anticip_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t02_anticip_front_right.png",
+      "size_bytes": 21392,
+      "sha256": "cbddfa8c90af186eb6bd92ec4d9f5899e9c5f640e4141118ac439ee2d6140536",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t02_anticip_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t02_anticip_left.png",
+      "size_bytes": 14452,
+      "sha256": "6304f8bc0dab0f11a693244ba7989b2039f0d917f729e0bb79a521ff493503ae",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t05_flurry_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t05_flurry_front.png",
+      "size_bytes": 16150,
+      "sha256": "14d05d16167b59048c22fd229caf1c64d426daffa3606ff4e0d93312ffd757a9",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t05_flurry_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t05_flurry_front_right.png",
+      "size_bytes": 21375,
+      "sha256": "5b2e6e2023c669ce8c8a302769b05fb9c2b319c42e346a239ed3212361d342ea",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t05_flurry_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t05_flurry_left.png",
+      "size_bytes": 14434,
+      "sha256": "4e8d1c51f19224920792c95e462b5a1183af9f80805175d36c8ef267fe7cf3f9",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t0_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t0_front.png",
+      "size_bytes": 16192,
+      "sha256": "e7cb046b3636fdb2af711c64bd6a0b249db3839892cc88b849e7671c180f96da",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t0_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t0_front_right.png",
+      "size_bytes": 21422,
+      "sha256": "ae57fe097218eb8c758ae7f2afe347c4b684246e40de0fdb204caeb445f6d25b",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t0_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t0_left.png",
+      "size_bytes": 14489,
+      "sha256": "05735651fbb125cee06cd68594690b6f5547a798a579fb801617271c706e9b59",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t12_recovery_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t12_recovery_front.png",
+      "size_bytes": 16109,
+      "sha256": "f90c6bee143c56213e039a184514b19c51b526afacd34e02350890200fa01688",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t12_recovery_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t12_recovery_front_right.png",
+      "size_bytes": 21341,
+      "sha256": "6e981490f8e6ae9476727491f9c443edd6b74e57b7064834c47a7e3119ab2bed",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_anim_t12_recovery_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_anim_t12_recovery_left.png",
+      "size_bytes": 14396,
+      "sha256": "4a01906dfc382b56ea7ce2b87b195ad9fdd00394f09f22d6339962bff56b5c09",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_views_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_views_front.png",
+      "size_bytes": 9784,
+      "sha256": "89ea8fef909001cb521105b57557631e64e3628a1966956dede6e547beb37c08",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_views_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_views_front_right.png",
+      "size_bytes": 18355,
+      "sha256": "10943f1860887893b1749581e97c7657f0bb52accec748db6399580268b99715",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/dagger_views_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/dagger_views_left.png",
+      "size_bytes": 11947,
+      "sha256": "51dc440b6af49a323dc84685bd5b7842aaf623a518e747e60ddcb7566f8ebdef",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t09_lift_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t09_lift_front.png",
+      "size_bytes": 15334,
+      "sha256": "f27d8a99a5c63f389d47e8a17af729175586303f8993e01b31c0ede83bded0ca",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t09_lift_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t09_lift_front_right.png",
+      "size_bytes": 21787,
+      "sha256": "66265ca92a512954fa6a82b8f30b6e4b5eba359f67a2f1e01b7653ad321ac677",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t09_lift_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t09_lift_left.png",
+      "size_bytes": 13247,
+      "sha256": "cfd738f654bb0b7b4af856f870b84d82a5c8cafc6437c02f1e84b4ed3dd595f7",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t0_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t0_front.png",
+      "size_bytes": 15333,
+      "sha256": "517a70cd07797f94c46bc5d71f46020f40f2d4b4c4bbc225eda5570f59ed900f",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t0_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t0_front_right.png",
+      "size_bytes": 21785,
+      "sha256": "4f509cca8e67d50d43630f984b7bc467c7e15bda836e368aab53e39c2b0fca48",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t0_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t0_left.png",
+      "size_bytes": 13254,
+      "sha256": "8aee071f298a4a3cd654f135fec61255174a5f0218a0188513b5cdebb3183697",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t16_smash_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t16_smash_front.png",
+      "size_bytes": 15275,
+      "sha256": "3614965268615abae2f3ee54a47117a9cb7ba7ac5b6b493a3ea9c98f33f7b037",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t16_smash_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t16_smash_front_right.png",
+      "size_bytes": 21730,
+      "sha256": "f5031acac109129ec250938615981abeafaaf64133ffa766e140fe5f8cd8fcf1",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t16_smash_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t16_smash_left.png",
+      "size_bytes": 13180,
+      "sha256": "4fcb9fa6fcebb540d65962d4c92b0457900970d081d98665c808f23c36395f5a",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_front.png",
+      "size_bytes": 15304,
+      "sha256": "b68f40c357ba051413c4bf83691ec05d9cdf75cfbf81880e7146c40ef79cb287",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_front_right.png",
+      "size_bytes": 21753,
+      "sha256": "33512a1e6d85076f023775b500cd9606d3486cb5ce4b24ae6c578b5c33553b99",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_anim_t23_recovery_left.png",
+      "size_bytes": 13220,
+      "sha256": "878e97fcf465ace70e90de23720d4c569c1a57cfafbec988ad9b82737d8492aa",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_views_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_views_front.png",
+      "size_bytes": 6802,
+      "sha256": "c0d854efb8aee6178361705cf0dc0c5a2875ddaf3e2c78aab09f6a80f1c17c1c",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_views_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_views_front_right.png",
+      "size_bytes": 16032,
+      "sha256": "ed081cd530d56ef154a772f5c5962ccb40746d40fd2b0ab5be3b3a1dc1e0773a",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/greatsword_views_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/greatsword_views_left.png",
+      "size_bytes": 11101,
+      "sha256": "0be163f708fe4befcf7f7d3ef6047e8058880f65c9edfa20837c52a20c27e0dc",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t05_compress_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t05_compress_front.png",
+      "size_bytes": 16163,
+      "sha256": "8610f3e2c0b474004204d34d63e24b7ad182ea822afd32b60beadca441d1fb99",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t05_compress_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t05_compress_front_right.png",
+      "size_bytes": 24144,
+      "sha256": "a6ef29625e437f59b182f039d2bc2d3d34eaa4c180d602c63759f93f8537f8a7",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t05_compress_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t05_compress_left.png",
+      "size_bytes": 20838,
+      "sha256": "b8257a4504b2f2fe29fd875d976df9940dc327b0a57205268ad0df7f4b7356a8",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t0_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t0_front.png",
+      "size_bytes": 15633,
+      "sha256": "5b58a18adf6b30ec3542dc2ec6c09177761d48803972693dd5703d74377a1d56",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t0_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t0_front_right.png",
+      "size_bytes": 24028,
+      "sha256": "685ac035eceb3c7b2d15eea6b5ed298dde4588f05bc208f868ebb4e9cae657fb",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t0_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t0_left.png",
+      "size_bytes": 13255,
+      "sha256": "c837cf19a33d1c44a22d19bbfd7fbb0747a8d669983dcf61df6022fac1320a14",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t10_pounce_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t10_pounce_front.png",
+      "size_bytes": 19822,
+      "sha256": "01d3b43a0806877387e78e81a694f033a70b3ed10717d8139f955fe8eafc3a59",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t10_pounce_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t10_pounce_front_right.png",
+      "size_bytes": 26127,
+      "sha256": "a89b6392dbe2906cb74f46270490b1dd5e8cc29f899285a9d62a2dfe54a8d9cc",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t10_pounce_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t10_pounce_left.png",
+      "size_bytes": 17921,
+      "sha256": "43a1c9dedcc1cc813d966b0d58f1f3c97bea00ed6bddd23cc3b6d24d40207833",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_front.png",
+      "size_bytes": 17748,
+      "sha256": "136c73baf481f3f7398f42565c0a910806e2569699e22c15ef0070d25c551b92",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_front_right.png",
+      "size_bytes": 25081,
+      "sha256": "f61a6461ba08ad14e87c1dadc0216f2dd7edc6a754ef8d5f0a748e91770a0a4e",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_anim_t20_tailwhip_left.png",
+      "size_bytes": 20205,
+      "sha256": "c9ada149d0fca10dc5154f3926e120b32368b161941d0e617113b0dd55b30819",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_views_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_views_front.png",
+      "size_bytes": 6706,
+      "sha256": "d05cb9f95a4d2b96e77e0f8db9d889328668440c892f95603c937431ece7c06b",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_views_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_views_front_right.png",
+      "size_bytes": 18507,
+      "sha256": "57c30e6f8333c79e1a78446bd0921f492cfdb3c7800fd6a6641c78b9eee3b617",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/hollow_views_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/hollow_views_left.png",
+      "size_bytes": 10190,
+      "sha256": "e97399dd2a597bdde38bc75ce450296591c6344bf90385a9b8db8579bd40c671",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t08_anticip_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t08_anticip_front.png",
+      "size_bytes": 27509,
+      "sha256": "fc7d9b11b328349b3b6bfb078a747a52e0b2331516422354b66142f5dfdd36e9",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t08_anticip_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t08_anticip_front_right.png",
+      "size_bytes": 21013,
+      "sha256": "b14e4096e8339145b90649297093626d54fc818aa8de92a98e0bb27c6b664b85",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t08_anticip_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t08_anticip_left.png",
+      "size_bytes": 19876,
+      "sha256": "fe2053f3529a00bc81df9184218934b82d34f8a466470f047fcc14f6f6ad1a32",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t0_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t0_front.png",
+      "size_bytes": 18054,
+      "sha256": "a7fd12ef638af62669a3a365cc42047d68abb5fcb9e49f9e45f160c7a8a77536",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t0_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t0_front_right.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t0_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t0_left.png",
+      "size_bytes": 19811,
+      "sha256": "d106208602cc778519b496977333d53bc22edf36e290ff77eb5b26dff62e34fd",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t18_contact_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t18_contact_front.png",
+      "size_bytes": 21246,
+      "sha256": "c694276b197d3826db3f3cfa07e27467c8079e245f92aed3f25ef9bb447526ec",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t18_contact_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t18_contact_front_right.png",
+      "size_bytes": 27135,
+      "sha256": "d7da07b45054d6fa2a89c08f7e4ac7312bc606b274332833e9b3350e002e1af2",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t18_contact_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t18_contact_left.png",
+      "size_bytes": 26094,
+      "sha256": "af01884bce65e6220d5433a8de748c721df62d1c06b7a2d431cc927ab0fa9955",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t30_recovery_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t30_recovery_front.png",
+      "size_bytes": 20194,
+      "sha256": "ba0a19551dd7dc4f3733219cd7fec4d2abeba9cdc568ac7b6b8bd451cbc10a28",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t30_recovery_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t30_recovery_front_right.png",
+      "size_bytes": 23982,
+      "sha256": "20324bd69e8d53553e36ff9768f62862f7c676262312af6e2a6f98ced6dcf978",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_anim_t30_recovery_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_anim_t30_recovery_left.png",
+      "size_bytes": 19746,
+      "sha256": "5467715471f6303b6d8f22864f28a066c60506dda3a45cc1ad4ee0dfdba9d118",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_views_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_views_front.png",
+      "size_bytes": 7248,
+      "sha256": "2a65b3e1b0a888141fd4156a6397074ef89ae3249a01d39abca32423e7e2f997",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_views_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_views_front_right.png",
+      "size_bytes": 16105,
+      "sha256": "fc65897c36fe9ee087239fa3f1bb52b3d42b480940bf7b2decdea348b0346c1b",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/longsword_views_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/longsword_views_left.png",
+      "size_bytes": 11406,
+      "sha256": "507132deab87c11c18ddb6853274dcb77a1e486e52560c5a7b3c9ba42cea7ff1",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t07_anticip_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t07_anticip_front.png",
+      "size_bytes": 22442,
+      "sha256": "c3dd79b85e48cc358f3ce6461d9325b5315eeab216eee8f2e65db67391fb4726",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t07_anticip_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t07_anticip_front_right.png",
+      "size_bytes": 23043,
+      "sha256": "91f0ebbb64c588a1c06fe1824933a00c73d252e3d979cd48560cdf8fdfa5b107",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t07_anticip_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t07_anticip_left.png",
+      "size_bytes": 19436,
+      "sha256": "eedaaec05641443676407e57a2523219010e2dc891d4d2235e09a9a59c18796b",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t0_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t0_front.png",
+      "size_bytes": 23710,
+      "sha256": "b61ce75f7dfd0c1c43c7859a781e910c579b8529cfd25164205f4091bfa2be26",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t0_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t0_front_right.png",
+      "size_bytes": 27758,
+      "sha256": "d9a0193345904e53128139b5d4617224d864785384a173c47f85291a9f0c72c4",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t0_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t0_left.png",
+      "size_bytes": 22906,
+      "sha256": "8e1ae835dd53f372708fec7dd8e17e861996a5998525205847903d70b6fcdb18",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t14_thrust_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t14_thrust_front.png",
+      "size_bytes": 20550,
+      "sha256": "a2ba18c745c91d51bc8d9697a28ae8ce2d7b54b89c9a8e2f399c0d1f960294df",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t14_thrust_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t14_thrust_front_right.png",
+      "size_bytes": 22405,
+      "sha256": "eb5faa4705a08f7e6d33d9895932de6cdedc9aea7981df71041a61142be18cd2",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t14_thrust_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t14_thrust_left.png",
+      "size_bytes": 20628,
+      "sha256": "d307bd1c86d4a4a05e24e971079c9926327043115c5f9cbe6371f99c91e2fb22",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t29_recovery_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t29_recovery_front.png",
+      "size_bytes": 23411,
+      "sha256": "34735998900fbc4f3bda5ca43c99a41f168825ee3cc2603b5f8bc240bf1a54f8",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t29_recovery_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t29_recovery_front_right.png",
+      "size_bytes": 25710,
+      "sha256": "8b847435dd398ebde4d0519db901519d89867f9e2d89f360fe20ed77641e3c06",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_anim_t29_recovery_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_anim_t29_recovery_left.png",
+      "size_bytes": 17784,
+      "sha256": "609bbe30829c1fe934015d8656c43a0e6fc8af942c10576ca7479bda921efc04",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_views_front.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_views_front.png",
+      "size_bytes": 11308,
+      "sha256": "0066d712f1387d697516526002cb28a06e24f6d24219578c870f644aaceb99c0",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_views_front_right.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_views_front_right.png",
+      "size_bytes": 13027,
+      "sha256": "1be731a2efe5a179716cf986ef4525cc36bdf5d5ed3f9bcb30b4adfc112dfd0e",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f1_blockbench_real/screenshots/spear_views_left.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f1_blockbench_real/screenshots/spear_views_left.png",
+      "size_bytes": 12083,
+      "sha256": "e82accb55eda6cc46dc3b1abbad9d779bace6708e5db9d3a13650e7e96ea8716",
+      "category": "f1_blockbench_real"
+    },
+    {
+      "path": "f2_forge_client_arena/f2_client_execution_summary.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/f2_client_execution_summary.json",
+      "size_bytes": 1790,
+      "sha256": "45e48d92d119acbe3c68c24ecae32e44e8e1dd0da673089bdce54f1e9e626030",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/matriz_c1_c10_status.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/matriz_c1_c10_status.json",
+      "size_bytes": 9870,
+      "sha256": "0d7225e1b237c386aa8b856bdb35f02ca908dad28bb74aafcf18c8ccdf68e431",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/test_runtime_mcp_security.mjs",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/test_runtime_mcp_security.mjs",
+      "size_bytes": 4106,
+      "sha256": "70fe6fb979559b3526d05318d041a382f50c2686ce1bfdd5fcc9b2de5c1bd03f",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/arena_data/combat.jsonl",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/arena_data/combat.jsonl",
+      "size_bytes": 65559,
+      "sha256": "f755977f7407db864dd5883f85bb3a38d26cd0122f08acbcd39cbb61de155691",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/arena_data/frames.jsonl",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/arena_data/frames.jsonl",
+      "size_bytes": 33047,
+      "sha256": "e525035873f86c2f0338db39829b8dc735c848a68b75cc16f5c614da752239e7",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/logs/client_debug.log",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/logs/client_debug.log",
+      "size_bytes": 232804,
+      "sha256": "fc9784e8d8b1eddf78f91666c80ac199279ce50f077cadf2aad6e028d87a7e07",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/logs/client_latest.log",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/logs/client_latest.log",
+      "size_bytes": 48678,
+      "sha256": "61c9b0d21f19bd7e1dbe6258941579f1fc65eacfbb2be9ee224f89ff0d0c86a6",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-200.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-200.png",
+      "size_bytes": 200464,
+      "sha256": "fd4fe68ce78437e5dae2986988318786c46da24ddc33a71a377ae207caeed6c4",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-202.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-202.png",
+      "size_bytes": 364403,
+      "sha256": "08deaf634119755d7d721f83f84ad6ba7d594812110b426a1ebbb12559ae1b18",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-204.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-204.png",
+      "size_bytes": 364323,
+      "sha256": "3ccf6cf9de3e5a6a4aa62c3126876298858112b69b0bb9ab08890dd187dd8c8c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-206.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-206.png",
+      "size_bytes": 363125,
+      "sha256": "9a4b58b6ba0c9eb129c952c01d3112b7b516873a69f7d2ccbdf67f656fe3df06",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-208.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-208.png",
+      "size_bytes": 364195,
+      "sha256": "60c4feeaec7d2db87f94ec2aecaf009bb1c257ee9e138025091af17b814092ad",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-210.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-210.png",
+      "size_bytes": 363341,
+      "sha256": "18ee09a15e8afe533e7cbf2b241e31383441cfefc60e526315e92613cb73571b",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-212.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-212.png",
+      "size_bytes": 366912,
+      "sha256": "ce4ad45528e61768ba3662dd1e49ac76a61e8ab10d35c6f5642e5a112b60fce1",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-214.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-214.png",
+      "size_bytes": 365176,
+      "sha256": "ae6056e59cf1102c1db4d5e1132450aa48589a36b8c0777f38d7971aeb0131f3",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-216.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-216.png",
+      "size_bytes": 365508,
+      "sha256": "c37e7afc8c46ed5ea00fd846de5f13f8e558121293a5452393dc0b4fe02fbb11",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-218.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-218.png",
+      "size_bytes": 365840,
+      "sha256": "a86b966fe33fb8f48e29554b995388d234d0c399ba9e45633272c4c30ec69bbd",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-220.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-220.png",
+      "size_bytes": 365248,
+      "sha256": "bff94a4440d84ece01f23b1348d6c7b9fd16ed2cd370c8288671b7f6a01ba0f0",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-222.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-222.png",
+      "size_bytes": 364323,
+      "sha256": "7943bb96546e24b69b8fe51af4424f67135b69abd7e8bc8840e8236a3af5d189",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-224.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-224.png",
+      "size_bytes": 363590,
+      "sha256": "a39566098808d60955f370397ec38ae990a7054af8e976a7faa542bfc494fb26",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-226.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-226.png",
+      "size_bytes": 362775,
+      "sha256": "64d1f5208e35f7665aa03e5301301a400da7b91da6b1f2d16ed8e9cc806a659a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-228.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-228.png",
+      "size_bytes": 363084,
+      "sha256": "dd0bea9d15d1ed024e3d95b42ae955372c4df296e65c58e207ee18425c9bcd5e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-230.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-230.png",
+      "size_bytes": 363433,
+      "sha256": "d5c77b7428b815dad713fc2dd5116a28c0948e9439c3fe5479699e4efccbdea6",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-232.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-232.png",
+      "size_bytes": 359928,
+      "sha256": "18885dfd40eda5846520c701da7fbfc379e6e3ddeaca9c407738385caf6c5f04",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-234.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-234.png",
+      "size_bytes": 360396,
+      "sha256": "1ecfe6acc63954a3753b0f039748ae63e7982c64ed2abb5f1122acb6915ba9c2",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-236.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-236.png",
+      "size_bytes": 360287,
+      "sha256": "99e1f7c9d2f54808d47b29c35537235fb5721b6bef8d5ffa4b2f808381c824ff",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-238.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-238.png",
+      "size_bytes": 361541,
+      "sha256": "d562e97231c2954bb7d10834d97973296d380847f771ce593d08ad6ba34f4053",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-240.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-240.png",
+      "size_bytes": 363109,
+      "sha256": "eee0091ab2c4b5ae3d29be3420691fabebe5424f9ef25d06ae6d69e181bac37e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-242.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-242.png",
+      "size_bytes": 361375,
+      "sha256": "0dd5c10324a0f6e2045cd32388e2aaaf605d3b105e5494e57bf023964daf4bd6",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-244.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-244.png",
+      "size_bytes": 364341,
+      "sha256": "3e7bd7b01c0e1a7b20897e3f8762f87a274c4cb1ae12f20eb227228243bdfa4a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-246.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-246.png",
+      "size_bytes": 364627,
+      "sha256": "6f7fb111d4204b12399a020dae634c5acf1191b3e21aa37fb151efdf831ef704",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-248.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-248.png",
+      "size_bytes": 363176,
+      "sha256": "59e7e8efed966a57cda98d10e87a9e4e1c3b355c7b34bb0184603da6e38e02a8",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-250.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-250.png",
+      "size_bytes": 364091,
+      "sha256": "02691cb249389ef1d021158e6f3e61752cbadb8be04baf89677a972b535baff7",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-252.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-252.png",
+      "size_bytes": 363472,
+      "sha256": "e601d912897944168916cbe623a712d5706fe4e27e1471098688912ba7500796",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-254.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-254.png",
+      "size_bytes": 362000,
+      "sha256": "75c82da7a399c2df7cfc6602eed0616dc036b5977bb7ba1c51891c861743d7e5",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-256.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-256.png",
+      "size_bytes": 362648,
+      "sha256": "f94c0a974e24abe7416906f6211f33616f75e3a9cdca798de6a7e4e54d81fbba",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-258.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-258.png",
+      "size_bytes": 361901,
+      "sha256": "d7511b0a49c2a666fadb2eb53baf465f7af102acb4a3b87bee25112eef58b8eb",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-260.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-260.png",
+      "size_bytes": 362982,
+      "sha256": "02f1324f8b9fe93090e767a9ed43ce27d9093a8b1a28dbe2c6aecb352e01d313",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-262.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-262.png",
+      "size_bytes": 364901,
+      "sha256": "c21dee8253df47427b17a984e1055d4bc1a1b3fc7260de91ea6635a5945d8e8e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-264.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-264.png",
+      "size_bytes": 364094,
+      "sha256": "e58281c73a585920b51af1aac7a4e9f3331fa9dee2af7d85c932907036c0dd28",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-266.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-266.png",
+      "size_bytes": 364600,
+      "sha256": "e0258305dd55094082c047de676ff348e5c598e3579355b997fa74fff78b43a0",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-268.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-268.png",
+      "size_bytes": 366053,
+      "sha256": "dc5b40cb32c70cd524b4017038835d185cba6b8b19661ef3680babff8fd6b572",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-270.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-270.png",
+      "size_bytes": 364961,
+      "sha256": "39debcd0d54bf38131d3975b66bf42afa5eebcdec541969c954f393249e55ea6",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-272.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-272.png",
+      "size_bytes": 365224,
+      "sha256": "3e8fad64f70246c11dc072c11ba81de71ca045e88db9f450bd1ef93bf0cfd4bb",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-274.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-274.png",
+      "size_bytes": 363874,
+      "sha256": "62cdf94e96e17daf52e5abc91bf16a010c2e3d1aa68d009139cf1a679dfa0cfe",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-276.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-276.png",
+      "size_bytes": 365500,
+      "sha256": "6b3120ece7952d3bb7036aaa337afe44d5ed6b9f684608a8c8164213ef8358b9",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-278.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-278.png",
+      "size_bytes": 363949,
+      "sha256": "116e0e856889ccdda9f7bab93001278dc443020b9e65221fca7c6c0170b4a3a4",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-280.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-280.png",
+      "size_bytes": 363182,
+      "sha256": "8627eb515921769470f6fa851a232c8dbc731eaaaa6f0cc333c0cebfbeaaa95c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-282.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-282.png",
+      "size_bytes": 362810,
+      "sha256": "7b1b8c54611f7d686871f9aca17d996285b19de4bc3cb8bf7918b7b1f666ed38",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-284.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-284.png",
+      "size_bytes": 364053,
+      "sha256": "0fe057433c074dd005a5d1ef1238d1f7c07b8a0365b3ca1d30e6825f1353cdc1",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-286.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-286.png",
+      "size_bytes": 362748,
+      "sha256": "612d92396b7e44599fea42821a4545d71f3ff9c123dc15effeb7bb111be96e2d",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-288.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-288.png",
+      "size_bytes": 361037,
+      "sha256": "6f221c9835114156d038d49ae0c89128bc01fd3d0d56e9c0feb993d4cad18717",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-290.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-290.png",
+      "size_bytes": 359854,
+      "sha256": "d93ffce252f64c20c58f9c74e698bb85cd14da3facd910cdc64feae2dd2b7334",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-292.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-292.png",
+      "size_bytes": 360205,
+      "sha256": "f93790da16b220a44aa1400fd95a9f646ac46720c3097474a911a1c26c48c91e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-294.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-294.png",
+      "size_bytes": 362323,
+      "sha256": "3be651d49c0643845b485068a5fe49ceab1511999060810894312f505c8ed1f9",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-296.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-296.png",
+      "size_bytes": 362841,
+      "sha256": "7e34b0f71068406e5cadb34630c9bcbaa40a41ed2d99bde2fefc57577a46cb13",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-298.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-298.png",
+      "size_bytes": 362969,
+      "sha256": "05a893899efe45b9fc210518bd3d77629a1080774cc991f463c7f77f639e5860",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-300.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-300.png",
+      "size_bytes": 364244,
+      "sha256": "82f537129b5c9b07a07a2e3b18ec23edda456f81bd852d104f52cb34c0f72ce8",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-302.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-302.png",
+      "size_bytes": 364549,
+      "sha256": "2c9a8d18383d607ec0378c2a1e5ca97adb8ed64f69eaa4ea71013a3cdc4f475f",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-304.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-304.png",
+      "size_bytes": 364465,
+      "sha256": "f9fd58793509e27476fd34edf321ba2de7e90ccd18d8c4e00f793ed3b5b98ff5",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-306.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-306.png",
+      "size_bytes": 362875,
+      "sha256": "04cd927c180ac456a826e27a0e1118804dafc51a956a42fac03652b8f3abb2b0",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-308.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-308.png",
+      "size_bytes": 361544,
+      "sha256": "399c34386398c2fd8c882ce3ef9de6c1a6a5f363a73b3660bb5b8b0f9bcbb381",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-310.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-310.png",
+      "size_bytes": 361801,
+      "sha256": "bc0d3437f15b7bab9fe911a513f4e8652d02bab38abd4e58ef739729914d352a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-312.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-312.png",
+      "size_bytes": 361388,
+      "sha256": "234d8513ec16a249f917d51b0ab4c502f6f882971d2f715ba0ab345ba8812d23",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-314.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-314.png",
+      "size_bytes": 360466,
+      "sha256": "503099eafc967af5db1c012aec9b45d1c3166052dc9ce4b7572560a75fd9e09a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-316.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-316.png",
+      "size_bytes": 360240,
+      "sha256": "09dcd0ff5bba54a698ce54e5f6bf0a9870e8a7e5ab3da046562d4e8f07fd5ab2",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-318.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-318.png",
+      "size_bytes": 360781,
+      "sha256": "1b54deb8ec7af60208557e5764ac5a90f653a7883a8c51931e1753d82ad94c24",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-320.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-320.png",
+      "size_bytes": 361893,
+      "sha256": "189ff627d99cd5c38c52a8d25b5c6cce4fe47ba1d47e7603bbfa91f59911bf17",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-322.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-322.png",
+      "size_bytes": 360392,
+      "sha256": "4029385270ec94a11be2911ef1d355cc227a8f1bfcc13fb1def4d1654aced05c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-324.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-324.png",
+      "size_bytes": 359675,
+      "sha256": "be81d7a4508fbbdd17998378685bc8c98f9bfd774f856dd20113337c714f551f",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-326.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-326.png",
+      "size_bytes": 360698,
+      "sha256": "bfc8dca26f5b78f3a3d545c1bdfaaccd5bf58f61c0da50d2dd8a85550dc2b69a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-328.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-328.png",
+      "size_bytes": 359954,
+      "sha256": "3dfaf73b38f560d0a42d980d5e2282d79435dd149b97116fdabf6e11fcfe0c0f",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-330.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-330.png",
+      "size_bytes": 357210,
+      "sha256": "273718266b7f2911ae6c3d539dddf71458b78fd235ec81ea71e80419e2b99c15",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-332.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-332.png",
+      "size_bytes": 358431,
+      "sha256": "ead666452174809c452b4f869ce49559b0e4187ac507cea80746760be3810df0",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-334.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-334.png",
+      "size_bytes": 356593,
+      "sha256": "e85477ba3f48bc562543d817d686d8b8b59ed3249ee74194933f80203883813a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-336.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-336.png",
+      "size_bytes": 357768,
+      "sha256": "6c99200fd7096f7c70d711d39923e70c6d497b76bbb51c05df868c325e10a5c4",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-338.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-338.png",
+      "size_bytes": 357916,
+      "sha256": "ff94f2ac4628a33f0f25e907cdb540dc9ed73a3dabbbe55408f1f4b5c3fe99c9",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-340.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-340.png",
+      "size_bytes": 357517,
+      "sha256": "71fa27cc4176e06be0ac9777116de44e17e96c3849f16bca5ad7f9784348703a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-342.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-342.png",
+      "size_bytes": 359489,
+      "sha256": "519e68bc539f59f1308981d7ee456689ff62865870adba760dc6b6e1ce9b4101",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-344.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-344.png",
+      "size_bytes": 360218,
+      "sha256": "ace7bf2022b2c8b639cb082e2b644a7b187b851dd4c67db938a46ef7e05701f3",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-346.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-346.png",
+      "size_bytes": 359397,
+      "sha256": "49bfb4fe677a8188cf2db6165be6cbd77a369c9874e395b1b79bd3b9680029b6",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-front-348.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-front-348.png",
+      "size_bytes": 359242,
+      "sha256": "452252faecacea00acb2557d485a647e6ab5a27239f170e0fb7127e0b21aad74",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-350.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-350.png",
+      "size_bytes": 359463,
+      "sha256": "5cd44f3a3d17198ef58d15fd4f9f38247e488dff8d093bb9e53ac7a1a84d2731",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-352.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-352.png",
+      "size_bytes": 348230,
+      "sha256": "34e8dcbae44e67e764d117247004a1075a7e4727f83c15d432c55bca8b5a835b",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-354.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-354.png",
+      "size_bytes": 347783,
+      "sha256": "1294528e8b2f008f0234511a598559933b77ec14113f8be64150e3f5f8754ec8",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-356.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-356.png",
+      "size_bytes": 350059,
+      "sha256": "83d1221fcfc30392186fed396842c8931b1d0e4a1cdd71725101a2dc8ef26b16",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-358.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-358.png",
+      "size_bytes": 347760,
+      "sha256": "10c588c7f82dd93200226b0f1437501e89a054b016286508722b1323ae9543de",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-360.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-360.png",
+      "size_bytes": 350165,
+      "sha256": "c77c18064ac2af0a8697bdfc1e1ed1d342ec283e27c914ef8aeb24e8df93d4e0",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-362.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-362.png",
+      "size_bytes": 350765,
+      "sha256": "52586a48fc86a2c8abc6e9292f3dded783e2419b45a2b1b6b33a8e5dc8bda95b",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-364.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-364.png",
+      "size_bytes": 349690,
+      "sha256": "81a40170a9c6a6471fe9bb719fca7d0b81712c93551a740ee9a4192f622695d9",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-366.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-366.png",
+      "size_bytes": 351636,
+      "sha256": "0378b02473df9e47b414dceebf97458ab5d90da26b8a6141ee34912d3d04152c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-368.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-368.png",
+      "size_bytes": 352267,
+      "sha256": "3b0af0084823f10e8e61fe3933e2a5b789b075a4c42578d0ff2ab57227bc064c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-370.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-370.png",
+      "size_bytes": 352398,
+      "sha256": "9f3fb92c78acb2d4743ebfa523e5f3d9cbb5a02aed111b9d9a09f54bb2f20653",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-372.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-372.png",
+      "size_bytes": 352658,
+      "sha256": "bd5d2881e91eb36d835c70eef75538bfb1256db9f4aceb31109319a2a7b0157f",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-374.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-374.png",
+      "size_bytes": 352051,
+      "sha256": "f19d11bee6c23f96567a58ccf731c135835836b9b7a58b91b4f1f1532abc8c9d",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-376.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-376.png",
+      "size_bytes": 351339,
+      "sha256": "853b4c717a01bd6105cb378d4e7dea94a37675a58700e3fbe3a91b43df5bae57",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-378.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-378.png",
+      "size_bytes": 349229,
+      "sha256": "68973c4034e2b2b01ac9386269eb483959e3cbafa7e01fce1165e350a16f0287",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-380.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-380.png",
+      "size_bytes": 350048,
+      "sha256": "5d55a15d1bc5fccd8a8e2ea3d0ffb8b9a4e12f08015472392e4abb3ce46d77b1",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-382.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-382.png",
+      "size_bytes": 349461,
+      "sha256": "d807aebb4daa2bc132fbffe20b2256840a66b71820385448d35ffa628ca53865",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-384.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-384.png",
+      "size_bytes": 350503,
+      "sha256": "2b4dcf3772b518dae310b8a6f4c4985c56392c6616e8f196ff8fd9573718933d",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-386.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-386.png",
+      "size_bytes": 350511,
+      "sha256": "100a4fb3d7199f3f4cdc6bd58b8397fa618470a37e0f7b27b43405d4c0666058",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-388.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-388.png",
+      "size_bytes": 351008,
+      "sha256": "ba53ed635ed3cf8678bfc7333193410e736ba31732b6ff9d10653841c00d58af",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-390.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-390.png",
+      "size_bytes": 349893,
+      "sha256": "e243cdbdfe85c096458d78a59f33a6a4cc5630e33be8447197386f42817afff8",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-392.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-392.png",
+      "size_bytes": 351136,
+      "sha256": "2247350612d733f89ee287b1387c6b5154c2438cf6b97fe22ca9c0f727d68eb0",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-394.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-394.png",
+      "size_bytes": 352926,
+      "sha256": "e7f9778057b621c81b91888b67e30fad39e87b0245b63d2e8fe97a5680b27b43",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-396.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-396.png",
+      "size_bytes": 353904,
+      "sha256": "8f271c75fecc4fb493f4b49ec36b607dcb0ae4507c7987995942f91e45ffe089",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-398.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-398.png",
+      "size_bytes": 352515,
+      "sha256": "7d2037594dc9a6de1b52445da5022bbb023b97314c10752f5b01998237ba09da",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-400.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-400.png",
+      "size_bytes": 351314,
+      "sha256": "414bdeb798bdbc5cd8cc413797e6767941fd7391300d25e1716c7bae5dab3f43",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-402.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-402.png",
+      "size_bytes": 351012,
+      "sha256": "ea4657983fa10dbdc09d2ecbde356f1d81742a8b3fc1e01dc6f416d6b326b644",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-404.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-404.png",
+      "size_bytes": 350071,
+      "sha256": "cb3daa392b975c5810d3e95fa879b8de80257bd76d24c9213671c636897a14da",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-406.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-406.png",
+      "size_bytes": 352238,
+      "sha256": "62b8c96d5a92dda6c0a4ff55e86882a182ae3a23ae665de57ac0acb2ce6eed9e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-408.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-408.png",
+      "size_bytes": 351467,
+      "sha256": "53a312dc03453e02ff78c8498b4248efd436a1a129e71fe88abbfb367c9d1383",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-410.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-410.png",
+      "size_bytes": 349901,
+      "sha256": "7460dc3b33f3968ef42c9d9df72236a8daeb78ec60a671ffca801b36c5632a3a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-412.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-412.png",
+      "size_bytes": 349807,
+      "sha256": "83d1f73616d04047dbc689876873610a69376272bd1a880572ff89b20395d2ad",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-414.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-414.png",
+      "size_bytes": 349894,
+      "sha256": "1fa9ce253a1980df5ab4c637b88c3afa6c37ed151804a45950859e78ebac8add",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-416.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-416.png",
+      "size_bytes": 349891,
+      "sha256": "8b30631a7ffd0a3bf570ea7c2b55f5888dc595d4dbe1c65d93e7806006bc4c72",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-418.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-418.png",
+      "size_bytes": 350926,
+      "sha256": "8e5ceb7290b54dfb864f687848d20286baa22a40a4e61430aa1a38cd213a3f0e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-420.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-420.png",
+      "size_bytes": 351041,
+      "sha256": "c0b90fb73027803bf00e32122db347969e36988464cf8ee791d206949ad5f77c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-422.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-422.png",
+      "size_bytes": 352110,
+      "sha256": "92b7a7e17cc624bf674e13d1cc65d0dfdf5aa6684242505d2b02d051ac08b4f2",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-424.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-424.png",
+      "size_bytes": 352387,
+      "sha256": "78e9dbb2d8a8423b93cb4ff863f975193bb0b114950d62257d12b239783199e1",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-426.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-426.png",
+      "size_bytes": 350003,
+      "sha256": "201fc073116a8104e2b46987ab8a98d3a98bf7b3c3068374615f4f99acf32b86",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-428.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-428.png",
+      "size_bytes": 347272,
+      "sha256": "5a4736ebe6041693a4c7142d965416d263051896c778f9bf775f08b1eec8fd89",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-430.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-430.png",
+      "size_bytes": 347912,
+      "sha256": "cb7bccdd2b9f8f227d7fcebd23c5c54972b4bfccff200f972296fd63c51eed5c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-432.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-432.png",
+      "size_bytes": 347624,
+      "sha256": "6215614980a46ad7d63dbb5e676cf18c10cb3df37479c8d97fff7e40cf5d7e76",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-434.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-434.png",
+      "size_bytes": 348036,
+      "sha256": "fe924dcf672a0efe4aece92254a469cf4ac87c93ec8d06436c1e12c75c68120c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-436.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-436.png",
+      "size_bytes": 347409,
+      "sha256": "78c878209c892c900ed690d3cc28daa41881098e0b7338e591b18224cf4f709d",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-438.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-438.png",
+      "size_bytes": 348077,
+      "sha256": "1d25034d732b23daf64991a3f23f13facc7bdb9f1b1d823f8a3444d78d6ed1f4",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-440.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-440.png",
+      "size_bytes": 347924,
+      "sha256": "553c057228dcc50e7abcf797035981c2e8c5baaccff59595f6051444907fa3a2",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-442.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-442.png",
+      "size_bytes": 348315,
+      "sha256": "796a75a680df338dda89b7d3c5b7979b31e739dbc88abede42cdc7e26b2cf7c6",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-444.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-444.png",
+      "size_bytes": 348641,
+      "sha256": "f7f55060f879070601dae255d9f74b9a9eaf1f3cdbbcf710f89475e1dd3b313e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-446.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-446.png",
+      "size_bytes": 348328,
+      "sha256": "53f4c92a7732ccd11fbafe65d539626c8a9eb057f31d8b281e4615b98c68b177",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-448.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-448.png",
+      "size_bytes": 349313,
+      "sha256": "2230624636872fb56632cae78e4d6918b2780c990ba6b97a6b8e531a9adecf65",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-450.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-450.png",
+      "size_bytes": 347589,
+      "sha256": "9ee573290198e08295ef10b2982556015f3a2591b08d606abbf73d117eefc8da",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-452.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-452.png",
+      "size_bytes": 348083,
+      "sha256": "51867e82cdd1ff43b89c2b79b4b1308ee278cbb39c4332cadd6ec3c9c9ded979",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-454.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-454.png",
+      "size_bytes": 346945,
+      "sha256": "58a335181d817084bbd2b3477ee4dd6b0a6c9506b61b16114a4ab5a665bb93f8",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-456.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-456.png",
+      "size_bytes": 347963,
+      "sha256": "726252d2fca213241808dbba6edc4a03bf1908b6071a16a66859715be40cabed",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-458.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-458.png",
+      "size_bytes": 347172,
+      "sha256": "b4c89ee62f1f6bf1c41bfd1c970f42be4d9603ccfbc68dd8862453af606e729f",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-460.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-460.png",
+      "size_bytes": 346873,
+      "sha256": "8e910b718bce597a095c4ba3254964bca604bb4dccc6f5272e4d8ab48fed7dd7",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-462.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-462.png",
+      "size_bytes": 346518,
+      "sha256": "e3d490197f030fee9fcf167078a776cd440191e083512df5a1ad224e609ae261",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-464.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-464.png",
+      "size_bytes": 346479,
+      "sha256": "bd777a32dc351c513af45bade2857aab73debc72d9c940acc974d0ec9d8feaaf",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-466.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-466.png",
+      "size_bytes": 346411,
+      "sha256": "b70f9499872c789377f3f7d5fe0846c3c571a4e392595e1e5a19bb69db4f78e8",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-468.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-468.png",
+      "size_bytes": 346414,
+      "sha256": "e73a4e3a9e285fa262b2244826d6d6bef73fb7cdd2716b582c87c5ac284db156",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-470.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-470.png",
+      "size_bytes": 347416,
+      "sha256": "318df9bc435abb97405e7f79cf257ffe7f560a47d41f5ba4184d5c893e43221e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-472.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-472.png",
+      "size_bytes": 348365,
+      "sha256": "bcb50ad69d502171fa71ff2244d7bfa86a0101ba0acd72d0f5bb8c8bf0e9c551",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-474.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-474.png",
+      "size_bytes": 349876,
+      "sha256": "b64a099c7045d072b694a7787dbf7e216e4429f08bb86a319274069f9c41a3e9",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-476.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-476.png",
+      "size_bytes": 351716,
+      "sha256": "aba5330e7069fa7358323ccf219cafcbbe053d3191492ccb69ae6c0107330099",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-478.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-478.png",
+      "size_bytes": 352026,
+      "sha256": "8ef330241fe8a5ad615621e27e0a814bf0d1bfcd5326fe66cd96a30660fd3829",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-480.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-480.png",
+      "size_bytes": 349298,
+      "sha256": "df123d1322abd9b71f61e1c4e336818b45905db4e5a7f938a79e9d36cb494c6a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-482.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-482.png",
+      "size_bytes": 350401,
+      "sha256": "3ba8b383ce0df77401807f98b98aa9a985e217f6955d1ee15b5943badbe9f0c5",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-484.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-484.png",
+      "size_bytes": 351007,
+      "sha256": "1297c7c832e67d3fb11c3a72cdeb9dbba6d1c67d8eafe185ad27845aafb57cde",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-486.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-486.png",
+      "size_bytes": 351151,
+      "sha256": "2b45d91ac6027992ab004c918053d264166b8ffcfd58c495510ad5cb26effce3",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-488.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-488.png",
+      "size_bytes": 349077,
+      "sha256": "61a1e9445a85d69838389ba753f681f9ce8fed274f4fd9e53eb07632906e83b7",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-rear-490.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-rear-490.png",
+      "size_bytes": 346390,
+      "sha256": "48f47164d2e6933a01fe3cea5f4edc499496babd118fa982d18790ba3a6ef8dd",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-100.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-100.png",
+      "size_bytes": 253514,
+      "sha256": "4da80d7a356678335d52559af06e57be9b200bb8045d3761c3283e2a5211de65",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-102.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-102.png",
+      "size_bytes": 254440,
+      "sha256": "7d24950a3ae5f9cafff23100ef18cfffdcc4650b1f01febbec003b9fa9039722",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-104.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-104.png",
+      "size_bytes": 247280,
+      "sha256": "52d01e2ac0f8f7c7f311b6c1f58f7b311e6334e668ffc93523343107ca4a51e5",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-106.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-106.png",
+      "size_bytes": 250908,
+      "sha256": "a3e30fea4b6fb337db3aa33dee7e7a64c7700515df9ee8123b18d30416556acb",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-108.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-108.png",
+      "size_bytes": 247857,
+      "sha256": "487fbe2314c0cbd077523fb5e235f406ce7b6a65be2d4b693a7f32ab632bc4ca",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-110.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-110.png",
+      "size_bytes": 246562,
+      "sha256": "18c0ed24d66844c38b4f61edae24d1a2c2dfbb9a7de712882598c78c0de5efd2",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-112.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-112.png",
+      "size_bytes": 244956,
+      "sha256": "0eb04ccdaed840b26fede4e43909860cf64597f4567bf907beeceea14999e9e5",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-114.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-114.png",
+      "size_bytes": 245858,
+      "sha256": "56d09417c93e2a02d1054213b575e706289b28561a364cb6271b75e87c377378",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-116.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-116.png",
+      "size_bytes": 245430,
+      "sha256": "351f98af57e898bc736369974d33c737fcdafb9643e658c16910697d414745ca",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-118.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-118.png",
+      "size_bytes": 240404,
+      "sha256": "62c87ecae40460980c8031cdb28c5ee65a262d1fba82ef3b568f0cb770edc4ad",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-120.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-120.png",
+      "size_bytes": 234380,
+      "sha256": "fcf829e955f82b272011c18bfa87619a5269651596ddd72b8a6f6376685607cc",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-122.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-122.png",
+      "size_bytes": 230953,
+      "sha256": "802f5ef2e070a1576d97311c16bd328adac96010190cef82dcf9e2e722ada655",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-124.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-124.png",
+      "size_bytes": 225634,
+      "sha256": "5ed41aab7bb3678559c240f39cd156683000de567be327050683ba9a99c0027e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-126.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-126.png",
+      "size_bytes": 220642,
+      "sha256": "a6cf81d7e0dd049421123667c904b938acd285baca30ea75c0d2e3a575266812",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-128.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-128.png",
+      "size_bytes": 217586,
+      "sha256": "4002f367c648819f8b29f9cc91443ce0be9b902f478c211ee96c61218cd4c363",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-130.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-130.png",
+      "size_bytes": 215028,
+      "sha256": "defe7d63535626c59a09a111c15966534e88b8993e514210166b3e8ea8a1f187",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-132.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-132.png",
+      "size_bytes": 208487,
+      "sha256": "a56c64ad5955f29f45489780f954e023380758af79cc63f2da8621d0943ea653",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-134.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-134.png",
+      "size_bytes": 205273,
+      "sha256": "3a8e80fec699ec54de996f03167d96b0cf6d8718216bc894a50af1227f7e6ad4",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-136.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-136.png",
+      "size_bytes": 201156,
+      "sha256": "05c0331b9d334f142dc4e583e0c4e49520cc1175a30b70bc53cb53e24e700150",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-138.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-138.png",
+      "size_bytes": 205718,
+      "sha256": "5ed61d0024d7d6fc4a64c9150029774d2b3b5069d70c3acdb018e63dc720bc9e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-140.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-140.png",
+      "size_bytes": 207376,
+      "sha256": "90efe20104ef648cc51922d179e85163c215b918ed9a5671b5129995bbb521f7",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-142.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-142.png",
+      "size_bytes": 205570,
+      "sha256": "b3f376931e9e593ab9925604f3787f8039b71beea863b7f9c6151975ea6b2785",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-144.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-144.png",
+      "size_bytes": 203329,
+      "sha256": "a3c60c7ec19a4d716a1737e5830ce3896ab0ed5912bb7970a8c8b34267210069",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-146.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-146.png",
+      "size_bytes": 201938,
+      "sha256": "54fb99b4e32ba651e378297668e25bdd39bda1a6f4a8a6f8cdec39f1665e14af",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-148.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-148.png",
+      "size_bytes": 201015,
+      "sha256": "33f0e70b2de53b9a5c59e345517df63627ae9b289c6f38f33c8d4c3f6e50cad2",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-150.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-150.png",
+      "size_bytes": 199696,
+      "sha256": "be8306e6f456a5a0f761dbd732cf35be5cd8c3c44fb077e425acc8760c9c47db",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-152.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-152.png",
+      "size_bytes": 200776,
+      "sha256": "7a8ff904bc9dce19ac3f7b528b2fe7d514df8f25e5febbe914f27db03f6caf7b",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-154.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-154.png",
+      "size_bytes": 200525,
+      "sha256": "682987c0266d8cc7fce5d71b8425e8a8ad8ec20fc705ab79f1d90325d27d5214",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-156.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-156.png",
+      "size_bytes": 201519,
+      "sha256": "831f1b88407584d6826ac887d3a86c2fd96f5f0372e0e406eebd5ba65f89f705",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-158.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-158.png",
+      "size_bytes": 201485,
+      "sha256": "a09888f3648f6d4c39cafbe6f169279ee76e546d69915fe22aeae67c1b355522",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-160.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-160.png",
+      "size_bytes": 201092,
+      "sha256": "cda8c38d3ea436f8f5c64528fde302e0e989c799018c9fdd29c2efb0db14c13e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-162.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-162.png",
+      "size_bytes": 199414,
+      "sha256": "f3634b812841368e81c534cfd6ca6ef2333a19be9a568637bebf57be24d9e25e",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-164.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-164.png",
+      "size_bytes": 201385,
+      "sha256": "a7869726dbf5bf87f9dd457583bbf925eb15e38d448d9976f4daa208267fe422",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-166.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-166.png",
+      "size_bytes": 204895,
+      "sha256": "cf080e78d82c252027d9344e7af3e9c4aa15ae3f4b05fd6ba5399e7e162004a6",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-168.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-168.png",
+      "size_bytes": 202776,
+      "sha256": "549a99aa6ae07a24597851a112b44905b64cd93cc43b0d10d588e1d15084b0a0",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-170.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-170.png",
+      "size_bytes": 202705,
+      "sha256": "e898e7d7c1e4a9351263dc9b9b9e0f61f2508c814a04600a1a2c9753302ab9ed",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-172.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-172.png",
+      "size_bytes": 201786,
+      "sha256": "646b7a33817e7ada66d3e0cc5be8af6ed2d0cd7b312659acd01496c38ed7ae09",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-174.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-174.png",
+      "size_bytes": 200001,
+      "sha256": "82b3ae780a30d56278e029831fa8136555ab2e0894d14226a5d96b3d6ba82bf6",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-176.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-176.png",
+      "size_bytes": 201875,
+      "sha256": "8d9f7b83405855181b41becd7c62027e3d4fc347e315174a2a06f352d1fc305a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-178.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-178.png",
+      "size_bytes": 200444,
+      "sha256": "58bbc3d0921df68b5fd9671d2857697e550742f4e4fd09db4b2eb48c4375db60",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-180.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-180.png",
+      "size_bytes": 200999,
+      "sha256": "bf6b7592826d478055656c41836084eff30982f9af0f7648d843a4ae3114b4e4",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-182.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-182.png",
+      "size_bytes": 201972,
+      "sha256": "27779929819cf92a70c172b69111a3e0da98f9b37efa74c8497f2afe0726c975",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-184.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-184.png",
+      "size_bytes": 203239,
+      "sha256": "a06b88a28160fe39e9af5f990cb8084f146cf66425ab2fbfb0e02e76e830149d",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-186.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-186.png",
+      "size_bytes": 200729,
+      "sha256": "b8907b8fb6fd650446078107cb9064fc2732dc223189bdc4f2385fee573bed94",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-188.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-188.png",
+      "size_bytes": 199790,
+      "sha256": "09fab56b3cffacc26a4fefa1e6454e5b5a4e31c34b49478497b271f14b363991",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-190.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-190.png",
+      "size_bytes": 204069,
+      "sha256": "cdab6c3423d029ed229055ab999d898a0919ed4d29611b72744667e8f6c56cd4",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-192.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-192.png",
+      "size_bytes": 204260,
+      "sha256": "0205d09f3ad43883f61ed7f1a25aa5faae26041ac3938bd963a327f3c586e485",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-194.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-194.png",
+      "size_bytes": 205857,
+      "sha256": "3f171ef566c6f183f89ca31c9a48ea9293094a356df231ab7c841376aa770ecf",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-196.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-196.png",
+      "size_bytes": 204540,
+      "sha256": "a6a04be89c9e9349986b42c6facb0e5303bfcbe17ec9766800ea9cb42911e915",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-198.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-198.png",
+      "size_bytes": 203224,
+      "sha256": "01d50b99a6f6f4e562a8962252a47a057f265862249efb2e74d3af6a320f64ea",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-80.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-80.png",
+      "size_bytes": 227501,
+      "sha256": "193eceb0bcacbd12a4ab8d37b6a42d7e1d519b34f323e01ddaf911535d6a763a",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-84.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-84.png",
+      "size_bytes": 225377,
+      "sha256": "e813e9cb9da738aef303124dcedc24cb195f114f92a3ea151de0c3b55f64882b",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-86.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-86.png",
+      "size_bytes": 235679,
+      "sha256": "73abd4a85ea0c66e9215197ff208513d0e92a7a695a21f599806bc73441d2294",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-88.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-88.png",
+      "size_bytes": 232761,
+      "sha256": "ae9c19e1b9fe56b753d51aef6c451fd50dc00b78b7adae79a5b956f5efde6025",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-90.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-90.png",
+      "size_bytes": 234759,
+      "sha256": "1e920497437d4831728ced184a7bf465f9aeedf5b1b58fa6b539939526055a65",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-92.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-92.png",
+      "size_bytes": 235812,
+      "sha256": "36dc921da6347fd46fe74a94fdd952c61674db19df036c02419244e93baf6da9",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-94.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-94.png",
+      "size_bytes": 238741,
+      "sha256": "3cbc8cc2fb6588bf97b60da7a855557d63b6d195919f5d86ded98a173a235616",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-96.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-96.png",
+      "size_bytes": 238630,
+      "sha256": "b19b2c34e3761ab8b5d66e2ce909a9f451bbbdce5a5015b1cd4904d1379f8d43",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f2_forge_client_arena/screenshots/gait-side-98.png",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f2_forge_client_arena/screenshots/gait-side-98.png",
+      "size_bytes": 241981,
+      "sha256": "879099aa1efbc0dfb4997da4600600937a989db241bb014537d7c651a74d307c",
+      "category": "f2_forge_client_arena"
+    },
+    {
+      "path": "f3_opensource_sources/build_f3_matrix.py",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f3_opensource_sources/build_f3_matrix.py",
+      "size_bytes": 11088,
+      "sha256": "40c895b7089ddb052bfe12fce48e8b1aa485b085d3d49bf7bea90a966a2e6afd",
+      "category": "f3_opensource_sources"
+    },
+    {
+      "path": "f3_opensource_sources/f3_opensource_evaluation_matrix.json",
+      "full_relative_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-2018-2318Z/f3_opensource_sources/f3_opensource_evaluation_matrix.json",
+      "size_bytes": 9993,
+      "sha256": "fdcb251ccccb38c9662021091c3e7bd328893d5093faa7c795c8b0a97b4c2119",
+      "category": "f3_opensource_sources"
+    }
+  ]
+}

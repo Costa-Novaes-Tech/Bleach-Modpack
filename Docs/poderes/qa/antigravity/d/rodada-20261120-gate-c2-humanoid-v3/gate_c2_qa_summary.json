@@ -1,0 +1,254 @@
+{
+  "assets_build": {
+    "geo_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_c2_humanoid_v3\\ag_d_gate_c2_humanoid_v3.geo.json",
+    "bbmodel_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_c2_humanoid_v3\\ag_d_gate_c2_humanoid_v3.bbmodel",
+    "anim_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_c2_humanoid_v3\\ag_d_gate_c2_humanoid_v3.animation.json",
+    "texture_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261120_gate_c2_humanoid_v3\\ag_d_gate_c2_humanoid_v3.png",
+    "bones": 20,
+    "cubes": 23,
+    "uv_audit": {
+      "uv_oob": 0,
+      "uv_zone_overlaps": 0,
+      "occupied_texels": 2142
+    },
+    "total_clips": 20,
+    "clips": {
+      "calib_neutral": {
+        "length_s": 1.0,
+        "loop": true,
+        "animated_bones": 0
+      },
+      "humanoid_idle": {
+        "length_s": 2.4,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_walk_loop": {
+        "length_s": 0.9,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_run_start": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_run_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_run_stop": {
+        "length_s": 0.4,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_jump_start": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 15
+      },
+      "humanoid_fall_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "animated_bones": 15
+      },
+      "humanoid_land": {
+        "length_s": 0.4,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_water_tread": {
+        "length_s": 1.2,
+        "loop": true,
+        "animated_bones": 15
+      },
+      "humanoid_swim_loop": {
+        "length_s": 0.8,
+        "loop": true,
+        "animated_bones": 15
+      },
+      "humanoid_wall_push": {
+        "length_s": 0.8,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_hold_item": {
+        "length_s": 1.6,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_eat": {
+        "length_s": 1.2,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_drink_potion": {
+        "length_s": 1.4,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_punch_mine": {
+        "length_s": 0.5,
+        "loop": true,
+        "animated_bones": 16
+      },
+      "humanoid_interact": {
+        "length_s": 0.45,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_basic_sword_idle": {
+        "length_s": 1.8,
+        "loop": true,
+        "animated_bones": 16
+      },
+      "humanoid_basic_sword_swing": {
+        "length_s": 0.45,
+        "loop": false,
+        "animated_bones": 16
+      },
+      "humanoid_basic_trident": {
+        "length_s": 0.95,
+        "loop": false,
+        "animated_bones": 16
+      }
+    },
+    "anatomical_assertions": "PASS (0 reversed knees, 0 backward elbows across all 20 clips)"
+  },
+  "synced": {
+    "ag_d_gate_c2_humanoid_v3.geo.json": {
+      "bytes": 45092,
+      "sha256": "9bc3b094f3b4e601820303e04506e5afd5a0a72cb2710a387ae2bec7ba28b4bd"
+    },
+    "ag_d_gate_c2_humanoid_v3.animation.json": {
+      "bytes": 666864,
+      "sha256": "ba50832a34d8bf5fe8bd010950550d698049a1f1b0bdd08d54e72ab6da025c02"
+    },
+    "ag_d_gate_c2_humanoid_v3.png": {
+      "bytes": 837,
+      "sha256": "cd310453281ec675f93d24258d1dbb640564124fa89be2955c21fefe95f95f6b"
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 539483,
+    "jar_sha256": "97406726ceda80e486876652602f531137bc8515bf8f1724b6a3a99bab48a88e",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "HumanoidDummyEntity.java",
+      "HumanoidDummyRenderer.java",
+      "HumanoidGateBQaHarness.java",
+      "HumanoidGateC2QaHarness.java",
+      "HumanoidGateCQaHarness.java",
+      "LabDSpearQaMod.java",
+      "PerfBenchHarness.java",
+      "SlowVideoQaHarness.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 102.57
+  },
+  "package": {
+    "master_slow_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\gate_c2_humanoid_v3_in_game_slow_025x.mp4",
+      "bytes": 5050645,
+      "sha256": "3df0a18ae37fa09cec200237d8ed4369eca626d8b18ead93a3ee5ede841f6fcd",
+      "frames": 1155,
+      "fps": 20,
+      "duration_s": 57.75
+    },
+    "master_realtime_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\gate_c2_humanoid_v3_in_game_realtime_1x.mp4",
+      "bytes": 2671477,
+      "sha256": "fb4df93698f190a061263b1c19b34bcad324c24b52d227d7da956ddd2266160f",
+      "frames": 269,
+      "fps": 20,
+      "duration_s": 13.45
+    },
+    "sheet_silhouette_items_eat": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\prancha_01_silhueta_itens_comer_beber.png",
+    "sheet_punch_interact_combat": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\prancha_02_socar_interagir_combate_basico.png",
+    "chapters": [
+      {
+        "chapter_id": "01_silhueta_a_stance",
+        "title": "01a. Silhueta A-Stance Robusta (Frente)",
+        "frames": 144,
+        "master_start_s": 0.0,
+        "master_end_s": 8.0,
+        "master_ts": "00:00",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\clipes_individuais\\01_silhueta_a_stance_025x.mp4",
+        "clip_bytes": 550813
+      },
+      {
+        "chapter_id": "02_itens_blocos_mao",
+        "title": "02a. Bloco na Mao (Stone Bricks)",
+        "frames": 136,
+        "master_start_s": 8.0,
+        "master_end_s": 15.6,
+        "master_ts": "00:08",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\clipes_individuais\\02_itens_blocos_mao_025x.mp4",
+        "clip_bytes": 616079
+      },
+      {
+        "chapter_id": "03_comer_e_beber",
+        "title": "03a. Comer Item (Maca / Eat)",
+        "frames": 240,
+        "master_start_s": 15.6,
+        "master_end_s": 28.4,
+        "master_ts": "00:15",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\clipes_individuais\\03_comer_e_beber_025x.mp4",
+        "clip_bytes": 1026327
+      },
+      {
+        "chapter_id": "04_socar_e_interagir",
+        "title": "04a. Socar / Coletar (Mao Nua)",
+        "frames": 256,
+        "master_start_s": 28.4,
+        "master_end_s": 42.0,
+        "master_ts": "00:28",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\clipes_individuais\\04_socar_e_interagir_025x.mp4",
+        "clip_bytes": 1125776
+      },
+      {
+        "chapter_id": "05_combate_basico",
+        "title": "05a. Espada Basica (Guarda Vanilla)",
+        "frames": 299,
+        "master_start_s": 42.0,
+        "master_end_s": 57.75,
+        "master_ts": "00:42",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261120-gate-c2-humanoid-v3\\clipes_individuais\\05_combate_basico_025x.mp4",
+        "clip_bytes": 1585007
+      }
+    ],
+    "telemetry_checks": {
+      "gecko_anims_seen": [
+        "animation.humanoid.humanoid_basic_sword_idle",
+        "animation.humanoid.humanoid_basic_sword_swing",
+        "animation.humanoid.humanoid_basic_trident",
+        "animation.humanoid.humanoid_drink_potion",
+        "animation.humanoid.humanoid_eat",
+        "animation.humanoid.humanoid_hold_item",
+        "animation.humanoid.humanoid_idle",
+        "animation.humanoid.humanoid_interact",
+        "animation.humanoid.humanoid_punch_mine"
+      ],
+      "items_seen": [
+        "apple",
+        "diamond",
+        "empty",
+        "iron_sword",
+        "pickaxe",
+        "potion",
+        "stone_bricks",
+        "trident"
+      ],
+      "total_rows": 1135
+    },
+    "unexpected_log_errors": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "kanabo_matrix": {
+    "01_kanabo_baseline_both_flaws": {
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\01_kanabo_baseline_both_flaws\\01_kanabo_baseline_both_flaws.mp4",
+      "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\01_kanabo_baseline_both_flaws\\qa\\contact-sheet.png",
+      "ground_clipping_flaw": true,
+      "socket_drift_flaw": true
+    },
+    "02_kanabo_control_socket_fixed": {
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\02_kanabo_control_socket_fixed\\02_kanabo_control_socket_fixed.mp4",
+      "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\02_kanabo_control_socket_fixed\\qa\\contact-sheet.png",
+      "ground_clipping_flaw": true,
+      "socket_drift_flaw": false
+    },
+    "03_kanabo_control_collision_fixed": {
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\03_kanabo_control_collision_fixed\\03_kanabo_control_collision_fixed.mp4",
+      "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\03_kanabo_control_collision_fixed\\qa\\contact-sheet.png",
+      "ground_clipping_flaw": false,
+      "socket_drift_flaw": true
+    },
+    "04_kanabo_integrated_pass": {
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\04_kanabo_integrated_pass\\04_kanabo_integrated_pass.mp4",
+      "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\04_kanabo_integrated_pass\\qa\\contact-sheet.png",
+      "ground_clipping_flaw": false,
+      "socket_drift_flaw": false
+    }
+  },
+  "spear_transfer": {
+    "05_spear_transfer_flawed": {
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\05_spear_transfer_flawed\\05_spear_transfer_flawed.mp4",
+      "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\05_spear_transfer_flawed\\qa\\contact-sheet.png",
+      "root_pop_flaw": true,
+      "knee_clip_flaw": true
+    },
+    "06_spear_transfer_corrected": {
+      "video": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\06_spear_transfer_corrected\\06_spear_transfer_corrected.mp4",
+      "contact_sheet": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\output\\d3_diagnostics\\06_spear_transfer_corrected\\qa\\contact-sheet.png",
+      "root_pop_flaw": false,
+      "knee_clip_flaw": false
+    }
+  }
+}

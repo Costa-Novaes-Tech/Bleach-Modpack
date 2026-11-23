@@ -1,0 +1,205 @@
+[
+  {
+    "t_wall": 1794849069.568,
+    "kind": "world_reuse",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\saves\\F2-Photon2-Matrix-20261116"
+  },
+  {
+    "t_wall": 1794849069.858,
+    "kind": "client_launched",
+    "pid": 1320,
+    "java": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\jdk-21\\jdk-21.0.13+9\\bin\\java.exe",
+    "version": "neoforge-21.1.265",
+    "mode": "shadow-ab",
+    "shadow_mode": "SCREEN"
+  },
+  {
+    "t_wall": 1794849100.217,
+    "kind": "world_joined",
+    "seconds": 30.4
+  },
+  {
+    "t_wall": 1794849106.218,
+    "kind": "window",
+    "hwnd": 12847196,
+    "title": "Minecraft NeoForge* 1.21.1 - Singleplayer",
+    "pid": 1320
+  },
+  {
+    "t_wall": 1794849107.465,
+    "kind": "command",
+    "label": "setup_00",
+    "command": "/gamemode creative @p"
+  },
+  {
+    "t_wall": 1794849108.655,
+    "kind": "command",
+    "label": "setup_01",
+    "command": "/time set 18000"
+  },
+  {
+    "t_wall": 1794849109.839,
+    "kind": "command",
+    "label": "setup_02",
+    "command": "/weather clear"
+  },
+  {
+    "t_wall": 1794849111.168,
+    "kind": "command",
+    "label": "setup_03",
+    "command": "/gamerule doDaylightCycle false"
+  },
+  {
+    "t_wall": 1794849112.479,
+    "kind": "command",
+    "label": "setup_04",
+    "command": "/gamerule doMobSpawning false"
+  },
+  {
+    "t_wall": 1794849113.816,
+    "kind": "command",
+    "label": "setup_05",
+    "command": "/kill @e[type=!minecraft:player]"
+  },
+  {
+    "t_wall": 1794849115.298,
+    "kind": "command",
+    "label": "setup_06",
+    "command": "/fill -6 -61 -7 9 -52 7 minecraft:obsidian hollow"
+  },
+  {
+    "t_wall": 1794849116.678,
+    "kind": "command",
+    "label": "setup_07",
+    "command": "/fill -5 -60 -6 8 -53 6 minecraft:air"
+  },
+  {
+    "t_wall": 1794849118.154,
+    "kind": "command",
+    "label": "setup_08",
+    "command": "/fill -5 -61 -5 8 -61 5 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794849119.6,
+    "kind": "command",
+    "label": "setup_09",
+    "command": "/fill 8 -60 -5 8 -53 5 minecraft:stone_bricks"
+  },
+  {
+    "t_wall": 1794849121.02,
+    "kind": "command",
+    "label": "setup_10",
+    "command": "/fill 4 -60 -2 4 -58 -2 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794849122.43,
+    "kind": "command",
+    "label": "setup_11",
+    "command": "/fill 4 -60 0 4 -59 0 minecraft:oak_fence"
+  },
+  {
+    "t_wall": 1794849123.963,
+    "kind": "command",
+    "label": "setup_12",
+    "command": "/setblock 4 -59 1 minecraft:oak_leaves[persistent=true]"
+  },
+  {
+    "t_wall": 1794849125.34,
+    "kind": "command",
+    "label": "setup_13",
+    "command": "/fill 4 -60 2 4 -59 2 minecraft:glass"
+  },
+  {
+    "t_wall": 1794849126.763,
+    "kind": "command",
+    "label": "setup_14",
+    "command": "/setblock 4 -61 3 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794849128.11,
+    "kind": "command",
+    "label": "setup_15",
+    "command": "/setblock 4 -60 3 minecraft:water"
+  },
+  {
+    "t_wall": 1794849129.499,
+    "kind": "command",
+    "label": "setup_16",
+    "command": "/setblock -4 -60 -1 minecraft:obsidian"
+  },
+  {
+    "t_wall": 1794849130.871,
+    "kind": "command",
+    "label": "setup_17",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794849132.186,
+    "kind": "command",
+    "label": "setup_18",
+    "command": "/tp @p -3.5 -59.0 -0.5 -88 10"
+  },
+  {
+    "t_wall": 1794849132.868,
+    "kind": "framebuffer_screenshot",
+    "label": "00_dark_off",
+    "source": "2026-11-16_14.12.12.png",
+    "file": "00_00_dark_off.png",
+    "bytes": 265220,
+    "sha256": "85c9110aba3b80307a41dba6bca1606b5b7d398b735db0b0857848c0de09e099"
+  },
+  {
+    "t_wall": 1794849134.411,
+    "kind": "command",
+    "label": "shadow_light_on",
+    "command": "/photon fx photon:fx_f2m_light_only_amber block 2 -59 -1"
+  },
+  {
+    "t_wall": 1794849135.486,
+    "kind": "framebuffer_screenshot",
+    "label": "01_shadow_screen_light_only",
+    "source": "2026-11-16_14.12.15.png",
+    "file": "01_01_shadow_screen_light_only.png",
+    "bytes": 454245,
+    "sha256": "1166278daab3c703fb78fccde88268b40269860e8cb85205a9f604fbefb2d517"
+  },
+  {
+    "t_wall": 1794849135.837,
+    "kind": "toggle_f3",
+    "label": "f3_on"
+  },
+  {
+    "t_wall": 1794849136.091,
+    "kind": "framebuffer_screenshot",
+    "label": "02_f3_shadow_screen",
+    "source": "2026-11-16_14.12.15_2.png",
+    "file": "02_02_f3_shadow_screen.png",
+    "bytes": 468607,
+    "sha256": "638b5b9b4e1de19b4c4e8287664e426445f72a2fdf570928f4abb227b4ab4e20"
+  },
+  {
+    "t_wall": 1794849136.442,
+    "kind": "toggle_f3",
+    "label": "f3_off"
+  },
+  {
+    "t_wall": 1794849137.823,
+    "kind": "command",
+    "label": "shadow_light_off",
+    "command": "/photon fx remove block 2 -59 -1 true"
+  },
+  {
+    "t_wall": 1794849138.547,
+    "kind": "framebuffer_screenshot",
+    "label": "03_post_cleanup_off",
+    "source": "2026-11-16_14.12.18.png",
+    "file": "03_03_post_cleanup_off.png",
+    "bytes": 262505,
+    "sha256": "4f93e2d18bbd38e8f96e0a75c1fb9020c874e4f124012aef0b100a3271e8d33c"
+  },
+  {
+    "t_wall": 1794849140.369,
+    "kind": "client_stopped",
+    "code": 0
+  }
+]

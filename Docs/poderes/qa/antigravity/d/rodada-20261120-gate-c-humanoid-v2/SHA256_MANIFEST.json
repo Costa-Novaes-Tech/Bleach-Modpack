@@ -1,0 +1,50 @@
+{
+  "clipes_individuais/01_polimentos_v2_025x.mp4": {
+    "bytes": 3635861,
+    "sha256": "c3a07a920ce8f578962fc79056801ff3494b48e1c2b8541a29acc69403de9837"
+  },
+  "clipes_individuais/02_salto_queda_pouso_025x.mp4": {
+    "bytes": 2703769,
+    "sha256": "6fe88983472c21e48e99fac5d97b7d8bbaf934e9164930c11d17269e6dea1b11"
+  },
+  "clipes_individuais/03_agua_nado_025x.mp4": {
+    "bytes": 6270001,
+    "sha256": "db1b6ca4ed50b4e3097748103df9cbea563b2f98244db403e42452f1b4f05d36"
+  },
+  "clipes_individuais/04_colisao_parede_025x.mp4": {
+    "bytes": 853734,
+    "sha256": "55437d0ab1a000549312d658766ba5cbd074f6c22b1bc9de2ee11abdd9d7e840"
+  },
+  "forge_latest.log": {
+    "bytes": 19296,
+    "sha256": "2301febdeb4b35cd7567967db7f66bdf1aaeb18bd1d178c6e010fe54300b18ed"
+  },
+  "gate_c_humanoid_v2_in_game_realtime_1x.mp4": {
+    "bytes": 5481756,
+    "sha256": "af4d45637c11857f62b7f7550ab007fc7482319d475ad8fec1c74a118daeb5e5"
+  },
+  "gate_c_humanoid_v2_in_game_slow_025x.mp4": {
+    "bytes": 13518844,
+    "sha256": "b9ed6c49224a6b61e1815c696b5c9fa05aeda65b4c92fe07e53b7c5ce864977f"
+  },
+  "gate_c_qa_summary.json": {
+    "bytes": 7341,
+    "sha256": "ebe4fdebf8c7b0ae7f3f619f8463b4b2177d54b9b3ecd15f4b15be0bd02bc900"
+  },
+  "prancha_01_polimentos_e_salto_pouso.png": {
+    "bytes": 891834,
+    "sha256": "b246c4e1fba12c25f02cfd22ec4e15f8edbbd977be7a59c41dca149c9140a2bd"
+  },
+  "prancha_02_agua_e_colisao_parede.png": {
+    "bytes": 935217,
+    "sha256": "936e40682ec3197310a17f4e7af1ab7e331d8d01868e62be7be7e96915e7888a"
+  },
+  "relatorio-gate-c-humanoide-v2.md": {
+    "bytes": 7209,
+    "sha256": "65d08f61e77d9f7e2a84e2b01523ae595916865013a5a373b1741cbc5096cbc0"
+  },
+  "telemetria_gate_c.jsonl": {
+    "bytes": 447724,
+    "sha256": "7a86710320c2e00a7d5df45f6f7f52b177bb6144969a46ef76f8ab0dcf0ce325"
+  }
+}

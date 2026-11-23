@@ -21,11 +21,40 @@ import net.minecraft.world.phys.Vec3;
 public final class ShunpoService {
     public static final float PE_COST = 8.0F;
     public static final float STAMINA_COST = 10.0F;
-    public static final int COOLDOWN_TICKS = 100; // 5.0s
-    public static final double TOTAL_DISTANCE = 6.0D;
+    public static final int COOLDOWN_TICKS = 100; // Legacy ceiling constant
+    public static final int BASE_RECHARGE_TICKS = 80; // 4.0s per charge at 0% mastery
+    public static final int MIN_RECHARGE_TICKS = 40;  // 2.0s per charge at 100% mastery
+    public static final double TOTAL_DISTANCE = 6.0D; // Base distance at 0% mastery
+    public static final double MAX_DISTANCE = 8.0D;   // Max distance at 100% mastery
     public static final double STEP_SIZE = 0.5D;
+    public static final double UTUSEMI_MASTERY_THRESHOLD = 75.0D;
 
     private ShunpoService() { }
+
+    public static double effectiveDistance(double mastery) {
+        double ratio = Math.max(0.0D, Math.min(1.0D, mastery / 100.0D));
+        return TOTAL_DISTANCE + (MAX_DISTANCE - TOTAL_DISTANCE) * ratio;
+    }
+
+    public static int effectiveRechargeTicks(double mastery) {
+        double ratio = Math.max(0.0D, Math.min(1.0D, mastery / 100.0D));
+        return (int) Math.round(BASE_RECHARGE_TICKS - (BASE_RECHARGE_TICKS - MIN_RECHARGE_TICKS) * ratio);
+    }
+
+    private static boolean hasGroundSupport(ServerLevel level, Vec3 candidate) {
+        BlockPos groundProbe = BlockPos.containing(candidate.x, candidate.y - 0.2, candidate.z);
+        for (int dy = 0; dy <= 3; dy++) {
+            BlockPos check = groundProbe.below(dy);
+            BlockState state = level.getBlockState(check);
+            if (state.liquid()) {
+                return false;
+            }
+            if (state.isSolid() || !state.getCollisionShape(level, check).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     public static boolean execute(ServerPlayer player, PlayerData data, int forward, int left) {
         if (player == null || data == null) {
@@ -59,8 +88,8 @@ public final class ShunpoService {
             return false;
         }
 
-        // Check cooldown
-        if (data.getStatus().getShunpoCooldownTicks() > 0) {
+        // Check charges & cooldown
+        if (!data.getStatus().canUseShunpo()) {
             return false;
         }
 
@@ -96,38 +125,37 @@ public final class ShunpoService {
             return false;
         }
 
+        double mastery = data.getCharacter().getMastery("hoho", "shunpo");
+        double targetDistance = effectiveDistance(mastery);
         ServerLevel level = player.serverLevel();
         Vec3 start = player.position();
         Vec3 current = start;
         AABB currentBox = player.getBoundingBox();
 
-        int maxSteps = (int) Math.round(TOTAL_DISTANCE / STEP_SIZE);
+        int maxSteps = (int) Math.round(targetDistance / STEP_SIZE);
         for (int i = 1; i <= maxSteps; i++) {
-            Vec3 candidate = start.add(dir.scale(i * STEP_SIZE));
-            AABB candidateBox = player.getBoundingBox().move(candidate.subtract(start));
+            Vec3 candidate = current.add(dir.scale(STEP_SIZE));
+            AABB candidateBox = currentBox.move(candidate.subtract(current));
             AABB sweepBox = currentBox.minmax(candidateBox);
 
-            // Swept volume collision check
+            // Swept volume collision check, with 1-block step-up support if headroom and support allow
             if (!level.noCollision(player, sweepBox) || !level.getWorldBorder().isWithinBounds(candidateBox)) {
-                break;
-            }
-
-            // Real ground support and precipice check
-            BlockPos groundProbe = BlockPos.containing(candidate.x, candidate.y - 0.2, candidate.z);
-            boolean safeGround = false;
-            for (int dy = 0; dy <= 3; dy++) {
-                BlockPos check = groundProbe.below(dy);
-                BlockState state = level.getBlockState(check);
-                if (state.liquid()) {
+                Vec3 stepCandidate = candidate.add(0.0D, 1.0D, 0.0D);
+                AABB stepBox = currentBox.move(stepCandidate.subtract(current));
+                AABB verticalLift = currentBox.expandTowards(0.0D, 1.0D, 0.0D);
+                AABB elevatedSweep = currentBox.move(0.0D, 1.0D, 0.0D).minmax(stepBox);
+                boolean canStepUp = level.noCollision(player, verticalLift)
+                        && level.noCollision(player, elevatedSweep)
+                        && level.getWorldBorder().isWithinBounds(stepBox)
+                        && (hasGroundSupport(level, stepCandidate) || player.getAbilities().flying);
+                if (!canStepUp) {
                     break;
                 }
-                if (state.isSolid() || !state.getCollisionShape(level, check).isEmpty()) {
-                    safeGround = true;
-                    break;
-                }
+                candidate = stepCandidate;
+                candidateBox = stepBox;
             }
 
-            if (!safeGround && !player.getAbilities().flying) {
+            if (!hasGroundSupport(level, candidate) && !player.getAbilities().flying) {
                 break;
             }
 
@@ -141,24 +169,33 @@ public final class ShunpoService {
 
         resources.consumeReiatsu(PE_COST);
         resources.spendStamina(STAMINA_COST);
-        data.getStatus().setShunpoCooldownTicks(COOLDOWN_TICKS);
+        data.getStatus().consumeShunpoCharge(effectiveRechargeTicks(mastery));
 
         player.teleportTo(current.x, current.y, current.z);
         player.setPos(current.x, current.y, current.z);
         player.resetFallDistance();
         player.hurtMarked = true;
 
-        // Visual effects: swift cloud particles along displacement path
+        // Audio & 3-phase warp-streak S2C broadcast (no lingering smoke trail)
         double dist = current.distanceTo(start);
-        int particleCount = (int) (dist * 4);
-        for (int p = 0; p <= particleCount; p++) {
-            double frac = (double) p / particleCount;
-            Vec3 pPos = start.lerp(current, frac);
-            level.sendParticles(ParticleTypes.CLOUD, pPos.x, pPos.y + 0.1, pPos.z, 1, 0.05, 0.05, 0.05, 0.01);
-            level.sendParticles(ParticleTypes.POOF, pPos.x, pPos.y + 0.2, pPos.z, 1, 0.05, 0.05, 0.05, 0.01);
-        }
+        level.playSound(null, start.x, start.y, start.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.55F, 1.9F);
+        level.playSound(null, current.x, current.y, current.z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.45F, 1.65F);
 
-        level.playSound(null, current.x, current.y, current.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7F, 1.6F);
+        var shunpoTag = new net.minecraft.nbt.CompoundTag();
+        shunpoTag.putDouble("sx", start.x);
+        shunpoTag.putDouble("sy", start.y);
+        shunpoTag.putDouble("sz", start.z);
+        shunpoTag.putDouble("ex", current.x);
+        shunpoTag.putDouble("ey", current.y);
+        shunpoTag.putDouble("ez", current.z);
+        shunpoTag.putInt("forward", f);
+        shunpoTag.putInt("left", l);
+        shunpoTag.putInt("duration", 8);
+        shunpoTag.putBoolean("utsusemi", mastery >= UTUSEMI_MASTERY_THRESHOLD);
+        var syncTag = new net.minecraft.nbt.CompoundTag();
+        syncTag.put("shunpoView", shunpoTag);
+        com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                new com.bleachmod.common.network.s2c.AppearanceSyncS2C(player.getId(), syncTag), player);
 
         // Hohō Practice: only awarded on effective displacement (> 2b) and non-cheat mode
         if (dist >= 2.0D && !resources.areCostsDisabled() && !data.getStatus().areCooldownsDisabled()) {

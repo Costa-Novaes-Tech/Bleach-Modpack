@@ -1,0 +1,120 @@
+{
+  "out_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\Docs\\poderes\\qa\\antigravity\\f\\rodada-20261116-f2cenarios\\f2_cenarios",
+  "world": "F2-Photon2-Scenarios-20261116",
+  "fx_load_errors_count": 0,
+  "fx_load_errors": [],
+  "screenshots": {
+    "00_hall_dark_off.png": {
+      "mean_luma": 11.443,
+      "mean_rgb": [
+        11.45,
+        11.41,
+        11.57
+      ]
+    },
+    "01_vanilla_torch_lantern_only.png": {
+      "mean_luma": 33.579,
+      "mean_rgb": [
+        37.69,
+        32.75,
+        27.07
+      ]
+    },
+    "02_f3_vanilla_torch_lantern.png": {
+      "mean_luma": 54.556,
+      "mean_rgb": [
+        58.38,
+        53.86,
+        48.09
+      ]
+    },
+    "03_photon_torch_prop_only.png": {
+      "mean_luma": 34.559,
+      "mean_rgb": [
+        38.49,
+        33.79,
+        28.19
+      ]
+    },
+    "04_photon_soul_lantern_prop_only.png": {
+      "mean_luma": 41.349,
+      "mean_rgb": [
+        32.96,
+        44.6,
+        46.6
+      ]
+    },
+    "05_photon_torch_plus_soul_lantern.png": {
+      "mean_luma": 64.636,
+      "mean_rgb": [
+        61.34,
+        66.51,
+        63.6
+      ]
+    },
+    "06_conflict_vanilla_plus_photon_props_plus_trail.png": {
+      "mean_luma": 89.799,
+      "mean_rgb": [
+        89.77,
+        90.69,
+        85.29
+      ]
+    },
+    "07_f3_conflict_multi_light.png": {
+      "mean_luma": 102.961,
+      "mean_rgb": [
+        105.11,
+        103.24,
+        95.87
+      ]
+    },
+    "08_daylight_off.png": {
+      "mean_luma": 99.124,
+      "mean_rgb": [
+        93.73,
+        100.86,
+        104.32
+      ]
+    },
+    "09_daylight_photon_props_and_aura_on.png": {
+      "mean_luma": 171.944,
+      "mean_rgb": [
+        165.02,
+        174.78,
+        175.52
+      ]
+    },
+    "10_f3_daylight_photon_on.png": {
+      "mean_luma": 166.49,
+      "mean_rgb": [
+        162.41,
+        168.38,
+        167.43
+      ]
+    },
+    "11_dusk_rain_off.png": {
+      "mean_luma": 72.998,
+      "mean_rgb": [
+        67.64,
+        72.83,
+        87.94
+      ]
+    },
+    "12_dusk_rain_photon_props_on.png": {
+      "mean_luma": 113.143,
+      "mean_rgb": [
+        107.02,
+        113.68,
+        126.46
+      ]
+    },
+    "13_post_cleanup_dark_off.png": {
+      "mean_luma": 11.009,
+      "mean_rgb": [
+        11.01,
+        10.99,
+        11.13
+      ]
+    }
+  }
+}

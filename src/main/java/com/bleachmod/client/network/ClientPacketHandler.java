@@ -37,6 +37,7 @@ public final class ClientPacketHandler {
     public static void handleAppearanceSync(AppearanceSyncS2C msg) {
         if (msg.nbt()!=null && msg.nbt().getBoolean("devCombatReset")) {
             com.bleachmod.client.model.HigashiExecutionVisuals.cancelOwnerPresentation(msg.playerId());
+            com.bleachmod.client.model.ShunpoVisuals.cancel(msg.playerId());
             return;
         }
         apply(msg.playerId(), msg.nbt());
@@ -68,6 +69,10 @@ public final class ClientPacketHandler {
     }
 
     public static void handleOpenNpcQuestScreen(OpenNpcQuestScreenS2C msg) {
+        if ("yoruichi".equals(msg.npcId())) {
+            Minecraft.getInstance().setScreen(new com.bleachmod.client.gui.ShunpoMentorScreen(msg.npcId(), msg.entityId()));
+            return;
+        }
         Minecraft.getInstance().setScreen(new NpcQuestScreen(msg.npcId(), msg.entityId()));
     }
 
@@ -85,6 +90,7 @@ public final class ClientPacketHandler {
         if(nbt.contains("signatureView")) com.bleachmod.client.model.SignatureActionVisuals.accept(playerId,nbt.getCompound("signatureView"));
         if (nbt.contains("releaseView")) com.bleachmod.client.model.ZanpakutoReleaseAnimation.accept(playerId, nbt.getCompound("releaseView"));
         if (nbt.contains("elementalView")) com.bleachmod.client.model.ElementalActionVisuals.accept(playerId, nbt.getCompound("elementalView"));
+        if (nbt.contains("shunpoView")) com.bleachmod.client.model.ShunpoVisuals.accept(playerId, nbt.getCompound("shunpoView"));
         if (entity instanceof Player player) {
             PlayerCapability.get(player).ifPresent(data -> {
                 data.load(nbt);

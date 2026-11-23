@@ -1,0 +1,107 @@
+--- v2/presentmon_helper_full.ps1
++++ v3/presentmon_helper_full.ps1
+@@ -8,21 +8,64 @@
+ $AllowedRoot = [System.IO.Path]::GetFullPath("C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_full")
+ $PresentMon = "C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack\build\visual-lab\tools\presentmon\2.6.0\PresentMon-2.6.0-x64.exe"
+ 
+-function Assert-SafeDirectory([string]$DirPath, [string]$BaseRoot) {
+-    New-Item -ItemType Directory -Force -Path $DirPath | Out-Null
+-    $resolved = [System.IO.Path]::GetFullPath($DirPath).TrimEnd('\')
+-    $baseClean = $BaseRoot.TrimEnd('\')
+-    if (-not $resolved.StartsWith($baseClean + [System.IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
+-        throw "Directory '$resolved' escapes allowed root '$baseClean'"
+-    }
+-    # Walk from BaseRoot to resolved verifying zero ReparsePoint (symlink/junction) segments
+-    $cur = $baseClean
+-    $rel = $resolved.Substring($baseClean.Length).TrimStart('\')
++function Assert-NoReparsePointsInPrefix([string]$FullPath) {
++    $root = [System.IO.Path]::GetPathRoot($FullPath)
++    if ([string]::IsNullOrWhiteSpace($root)) {
++        throw "Path has no drive root: $FullPath"
++    }
++    $rel = $FullPath.Substring($root.Length).TrimStart('\')
++    $cur = $root.TrimEnd('\')
+     foreach ($seg in $rel.Split('\', [System.StringSplitOptions]::RemoveEmptyEntries)) {
+         $cur = Join-Path $cur $seg
+-        $item = Get-Item -LiteralPath $cur -Force
+-        if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+-            throw "ReparsePoint/link detected in path component: $cur"
++        if (Test-Path -LiteralPath $cur) {
++            $item = Get-Item -LiteralPath $cur -Force
++            if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
++                throw "ReparsePoint/link detected in path component: $cur"
++            }
++        } else {
++            break
++        }
++    }
++}
++
++function Assert-SafeDirectory([string]$DirPath, [string]$BaseRoot) {
++    if ([string]::IsNullOrWhiteSpace($DirPath)) {
++        throw "Directory path cannot be empty"
++    }
++    if (-not [System.IO.Path]::IsPathRooted($DirPath)) {
++        throw "Directory path must be rooted/absolute: '$DirPath'"
++    }
++    $resolved = [System.IO.Path]::GetFullPath($DirPath).TrimEnd('\')
++    $baseClean = [System.IO.Path]::GetFullPath($BaseRoot).TrimEnd('\')
++    $prefix = $baseClean + [System.IO.Path]::DirectorySeparatorChar
++    if (-not $resolved.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) {
++        throw "Directory '$resolved' escapes allowed root '$baseClean'"
++    }
++    if (-not (Test-Path -LiteralPath $baseClean)) {
++        throw "Allowed root does not exist: '$baseClean'"
++    }
++
++    # Check every existing component from drive root down BEFORE creating any directory
++    Assert-NoReparsePointsInPrefix -FullPath $resolved
++
++    # Create missing leaf segments one by one while keeping reparse-point invariant
++    $rel = $resolved.Substring($baseClean.Length).TrimStart('\')
++    $cur = $baseClean
++    foreach ($seg in $rel.Split('\', [System.StringSplitOptions]::RemoveEmptyEntries)) {
++        if ($seg -eq "." -or $seg -eq "..") {
++            throw "Invalid path segment '$seg' in '$DirPath'"
++        }
++        $cur = Join-Path $cur $seg
++        if (Test-Path -LiteralPath $cur) {
++            $item = Get-Item -LiteralPath $cur -Force
++            if (($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
++                throw "ReparsePoint/link detected in existing segment: $cur"
++            }
++            if (-not $item.PSIsContainer) {
++                throw "Expected directory but found file at: $cur"
++            }
++        } else {
++            $null = New-Item -ItemType Directory -Path $cur -ErrorAction Stop
+         }
+     }
+     return $resolved
+@@ -41,11 +84,23 @@
+ }
+ 
+ function Publish-AtomicJson([string]$TargetPath, [object]$Obj) {
++    if (Test-Path -LiteralPath $TargetPath) {
++        throw "IPC_RESPONSE_COLLISION: refusing to overwrite existing '$TargetPath'"
++    }
+     $dir = Split-Path -Parent $TargetPath
+-    $tmp = Join-Path $dir ("$(Split-Path -Leaf $TargetPath).tmp.$PID")
++    $tmp = Join-Path $dir ("$(Split-Path -Leaf $TargetPath).tmp.$PID.$([Guid]::NewGuid().ToString('N').Substring(0,8))")
+     $json = $Obj | ConvertTo-Json -Depth 6
+-    [System.IO.File]::WriteAllText($tmp, $json, [System.Text.UTF8Encoding]::new($false))
+-    [System.IO.File]::Move($tmp, $TargetPath, $true)
++    try {
++        [System.IO.File]::WriteAllText($tmp, $json, [System.Text.UTF8Encoding]::new($false))
++        # 2-argument File.Move is compatible with Windows PowerShell 5.1 (.NET Framework) and fails on collision
++        [System.IO.File]::Move($tmp, $TargetPath)
++    }
++    catch {
++        if (Test-Path -LiteralPath $tmp) {
++            Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
++        }
++        throw
++    }
+ }
+ 
+ $SafeQueueDir = Assert-SafeDirectory -DirPath $QueueDir -BaseRoot $AllowedRoot

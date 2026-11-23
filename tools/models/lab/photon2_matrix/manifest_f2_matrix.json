@@ -1,0 +1,90 @@
+{
+  "format": "photon_2_nbt_gzip",
+  "photon_target_version": "2.2.11",
+  "mc_target_version": "1.21.1",
+  "neoforge_target_version": "21.1.265",
+  "repo_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\photon2_matrix",
+  "runtime_fx_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\ldlib2\\assets\\photon\\fx",
+  "effects": {
+    "fx_f2m_sprite_only_amber": {
+      "resource_location": "photon:fx_f2m_sprite_only_amber",
+      "fx_bytes": 934,
+      "fx_sha256": "e9ad2c17a96336a392a2625953cf7ddcb0b5b3588de306b180a205b4e3cb0bac",
+      "fxproj_bytes": 988,
+      "fxproj_sha256": "eb98532574187ee95e76e1bfa8108b630884153ff33f0d92208f4eb2fec36e4c",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_light_only_amber": {
+      "resource_location": "photon:fx_f2m_light_only_amber",
+      "fx_bytes": 1127,
+      "fx_sha256": "146c77daea4a27291164341ce8ddb078cab20a59dff97fcd2dc4ff9529b0e1fe",
+      "fxproj_bytes": 1174,
+      "fxproj_sha256": "e6c7cacef419b8fb4712b0ba54a7a8eeeb2d4bfffe9e451d544b9e7b57e42bfe",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_lit_particle_nolight": {
+      "resource_location": "photon:fx_f2m_lit_particle_nolight",
+      "fx_bytes": 923,
+      "fx_sha256": "45da22f035b0e934c0adf98369328e997f5f8dd202b6e0da1d1ba042d89e9ce7",
+      "fxproj_bytes": 977,
+      "fxproj_sha256": "b2355d99695b495aa0f18fee39047b708d683a04f17731321545a12df158d783",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_lit_particle_compact": {
+      "resource_location": "photon:fx_f2m_lit_particle_compact",
+      "fx_bytes": 936,
+      "fx_sha256": "8b2e89b7601ce198702783068f19be9e0f6cc7102b2f8800391d825c23b8d5c3",
+      "fxproj_bytes": 989,
+      "fxproj_sha256": "1897d991a0fa692a33efaa3fc6bb0e0608b4e82d1bffda9a8722a7dbfe8b6b12",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_combined_amber": {
+      "resource_location": "photon:fx_f2m_combined_amber",
+      "fx_bytes": 1119,
+      "fx_sha256": "1ad5f46b486a49bec3ce1214b5512594ba455c4feaac822f1b7ea3c9d840a621",
+      "fxproj_bytes": 1173,
+      "fxproj_sha256": "be407e4c3f54408b9e82b31d97fc39a04e321016e81ae07c56c140036987099b",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_combined_gold": {
+      "resource_location": "photon:fx_f2m_combined_gold",
+      "fx_bytes": 1116,
+      "fx_sha256": "981adc295db2e7440cc86b9a8f36342879f0a853cc85f954dc7f38063dc8b56c",
+      "fxproj_bytes": 1170,
+      "fxproj_sha256": "ad8cdd4e03990528179e5b94f0a1990c947552f8f2893ed3d59b4eef2e28b46c",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_combined_cyan": {
+      "resource_location": "photon:fx_f2m_combined_cyan",
+      "fx_bytes": 1117,
+      "fx_sha256": "2989198a09dcaf6acad7977fd44c6b98a4f8dbbd0e431fe190cf0caac0216a6a",
+      "fxproj_bytes": 1172,
+      "fxproj_sha256": "cb1626954b5451e0177690410643f807ca7ccffe183b51825d3aca3d4ed9b3a7",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_combined_neutral": {
+      "resource_location": "photon:fx_f2m_combined_neutral",
+      "fx_bytes": 1122,
+      "fx_sha256": "0ff13f991815b6e7714c21b0a3f492f1bbf8ad6d48e68421ea39285518b23f2a",
+      "fxproj_bytes": 1173,
+      "fxproj_sha256": "40d8ac5e66ed1ccbe1b9f8726477d1993d6c4d3bf6d92c1b56eada5ab448ac5c",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_combined_red": {
+      "resource_location": "photon:fx_f2m_combined_red",
+      "fx_bytes": 1117,
+      "fx_sha256": "356ff3550aed5f714e5f25bfaf56e487dd4e84d08429b76526c8148263b48f90",
+      "fxproj_bytes": 1170,
+      "fxproj_sha256": "9bef27b732887cb3a3ede7344f8f2c93153314908f278e96b8eea52db7b20883",
+      "roundtrip_ok": true
+    },
+    "fx_f2m_combined_violet": {
+      "resource_location": "photon:fx_f2m_combined_violet",
+      "fx_bytes": 1120,
+      "fx_sha256": "a860d6c4e8e1cda0f13bb175f05519d46af5900a2bf9355f9afc5d5ad652064c",
+      "fxproj_bytes": 1173,
+      "fxproj_sha256": "700eca87bea570f065659d35b03b30667ac6a1696e0da44ce0af53b3606df4f6",
+      "roundtrip_ok": true
+    }
+  }
+}

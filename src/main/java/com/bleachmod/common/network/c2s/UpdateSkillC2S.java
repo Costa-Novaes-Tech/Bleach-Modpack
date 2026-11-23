@@ -11,7 +11,11 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public record UpdateSkillC2S(String skill, SkillAction action) {
+public record UpdateSkillC2S(String skill, SkillAction action, int mentorEntityId) {
+    public UpdateSkillC2S(String skill, SkillAction action) {
+        this(skill, action, -1);
+    }
+
     public enum SkillAction {
         PURCHASE
     }
@@ -19,10 +23,11 @@ public record UpdateSkillC2S(String skill, SkillAction action) {
     public static void encode(UpdateSkillC2S msg, FriendlyByteBuf buf) {
         buf.writeUtf(msg.skill);
         buf.writeEnum(msg.action);
+        buf.writeInt(msg.mentorEntityId);
     }
 
     public static UpdateSkillC2S decode(FriendlyByteBuf buf) {
-        return new UpdateSkillC2S(buf.readUtf(), buf.readEnum(SkillAction.class));
+        return new UpdateSkillC2S(buf.readUtf(), buf.readEnum(SkillAction.class), buf.readInt());
     }
 
     public static void handle(UpdateSkillC2S msg, Supplier<NetworkEvent.Context> ctx) {
@@ -33,7 +38,7 @@ public record UpdateSkillC2S(String skill, SkillAction action) {
             }
             PlayerCapability.get(player).ifPresent(data -> {
                 if (!data.getStatus().hasCreatedCharacter() || !player.isAlive() || !data.getStatus().allowUiAction(player.level().getGameTime())) return;
-                if (msg.action == SkillAction.PURCHASE && com.bleachmod.common.ProgressionService.purchaseSkill(data, msg.skill)) {
+                if (msg.action == SkillAction.PURCHASE && com.bleachmod.common.ProgressionService.purchaseSkill(player, data, msg.skill, msg.mentorEntityId)) {
                     SyncHelper.full(player);
                 } else {
                     NetworkHandler.sendToPlayer(ActionFeedbackS2C.of(Component.translatable("message.bleachmod.skill.cannot_purchase")), player);

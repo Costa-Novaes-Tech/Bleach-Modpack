@@ -1,0 +1,137 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ag_training_bokken",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1.0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "handle_grip",
+          "parent": "root",
+          "pivot": [
+            0,
+            2.0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.75,
+                0,
+                -1
+              ],
+              "size": [
+                1.5,
+                6,
+                2
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tsuba_guard",
+          "parent": "handle_grip",
+          "pivot": [
+            0,
+            6,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                6,
+                -2
+              ],
+              "size": [
+                3,
+                0.75,
+                4
+              ],
+              "uv": [
+                16,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "blade_body",
+          "parent": "handle_grip",
+          "pivot": [
+            0,
+            6.75,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.6,
+                6.75,
+                -1.2
+              ],
+              "size": [
+                1.2,
+                16,
+                2.4
+              ],
+              "uv": [
+                0,
+                16
+              ]
+            }
+          ]
+        },
+        {
+          "name": "blade_tip",
+          "parent": "blade_body",
+          "pivot": [
+            0,
+            22.75,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                22.75,
+                -1.0
+              ],
+              "size": [
+                1.0,
+                6,
+                2.0
+              ],
+              "uv": [
+                32,
+                16
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

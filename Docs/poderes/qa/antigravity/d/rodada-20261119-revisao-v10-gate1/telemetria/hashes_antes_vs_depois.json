@@ -1,0 +1,61 @@
+{
+  "all_unchanged": true,
+  "files": {
+    "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear.bbmodel": {
+      "before_bytes": 3130224,
+      "after_bytes": 3130224,
+      "before_sha256": "999dab2613d48948f49e4a426b63e5e73d93eafae076a09ff67f51f82dbedc69",
+      "after_sha256": "999dab2613d48948f49e4a426b63e5e73d93eafae076a09ff67f51f82dbedc69",
+      "unchanged": true
+    },
+    "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear.animation.json": {
+      "before_bytes": 726450,
+      "after_bytes": 726450,
+      "before_sha256": "e0c993f4674b20f6c678ee4e8f90e2749c004a22df85ddc62a54932f8b765e33",
+      "after_sha256": "e0c993f4674b20f6c678ee4e8f90e2749c004a22df85ddc62a54932f8b765e33",
+      "unchanged": true
+    },
+    "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear.export.geo.json": {
+      "before_bytes": 50269,
+      "after_bytes": 50269,
+      "before_sha256": "15b93def303521afe383c62e27684a4845b5e8992c2b78f4e46e65dcf21f48d8",
+      "after_sha256": "15b93def303521afe383c62e27684a4845b5e8992c2b78f4e46e65dcf21f48d8",
+      "unchanged": true
+    },
+    "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear.roundtrip.bbmodel": {
+      "before_bytes": 1296271,
+      "after_bytes": 1296271,
+      "before_sha256": "1ce361f9fbcd51e65875aadd405242acccfff1885ff000d54ebb40ffe0acf4b8",
+      "after_sha256": "1ce361f9fbcd51e65875aadd405242acccfff1885ff000d54ebb40ffe0acf4b8",
+      "unchanged": true
+    },
+    "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear_qa_stage.bbmodel": {
+      "before_bytes": 3136803,
+      "after_bytes": 3136803,
+      "before_sha256": "99d35be87eb266f21021306a7ff887240d99fbb92d7d42b6f7b69536d9979bcb",
+      "after_sha256": "99d35be87eb266f21021306a7ff887240d99fbb92d7d42b6f7b69536d9979bcb",
+      "unchanged": true
+    },
+    "tools/lab_d_qa/forge_spear_qa/resources/assets/labdspearqa/geo/ag_d_v10_spear.geo.json": {
+      "before_bytes": 50269,
+      "after_bytes": 50269,
+      "before_sha256": "15b93def303521afe383c62e27684a4845b5e8992c2b78f4e46e65dcf21f48d8",
+      "after_sha256": "15b93def303521afe383c62e27684a4845b5e8992c2b78f4e46e65dcf21f48d8",
+      "unchanged": true
+    },
+    "tools/lab_d_qa/forge_spear_qa/resources/assets/labdspearqa/animations/ag_d_v10_spear.animation.json": {
+      "before_bytes": 726450,
+      "after_bytes": 726450,
+      "before_sha256": "e0c993f4674b20f6c678ee4e8f90e2749c004a22df85ddc62a54932f8b765e33",
+      "after_sha256": "e0c993f4674b20f6c678ee4e8f90e2749c004a22df85ddc62a54932f8b765e33",
+      "unchanged": true
+    },
+    "tools/lab_d_qa/forge_spear_qa/resources/assets/labdspearqa/textures/entity/ag_d_combatant_v10_spear.png": {
+      "before_bytes": 1229,
+      "after_bytes": 1229,
+      "before_sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e",
+      "after_sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e",
+      "unchanged": true
+    }
+  }
+}

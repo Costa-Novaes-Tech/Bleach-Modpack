@@ -1,0 +1,54 @@
+{
+  "clipes_individuais/01_slide_lateral_e_shunpo_v7_025x.mp4": {
+    "bytes": 6435108,
+    "sha256": "1fda7c910c62f50140e7ebfdeb46e9ab26a6f444d5fae72509e88dad7049a9b5"
+  },
+  "clipes_individuais/02_armaduras_vanilla_v7_025x.mp4": {
+    "bytes": 2860742,
+    "sha256": "2cd42dd01f2cd284f40f6596e7aaa2fa1d14da5c45a31dea82c061fe9857c3a7"
+  },
+  "clipes_individuais/03_elytra_vanilla_v7_025x.mp4": {
+    "bytes": 5148770,
+    "sha256": "dddbfd63fdfbb557dac95eeab7e25dfae12ade8458843757b30c857959964202"
+  },
+  "forge_latest.log": {
+    "bytes": 20162,
+    "sha256": "ffb505beea4fa11983f1de273f26dab0e75ba8ac46b1f9f9e51904310465d0c0"
+  },
+  "gate_c6_humanoid_v7_in_game_realtime_1x.mp4": {
+    "bytes": 5699424,
+    "sha256": "e97c8a7d997c4ac7216c0be59e338c952e95261e0ece53dd75f1ab347c496d81"
+  },
+  "gate_c6_humanoid_v7_in_game_slow_025x.mp4": {
+    "bytes": 14554266,
+    "sha256": "d4b6e9bdc31904bff5b7c2dffd932a8edf668d13be926681c2e4bfabd39985dc"
+  },
+  "gate_c6_qa_summary.json": {
+    "bytes": 11974,
+    "sha256": "a91a9193f6e9306d70d44a145a85fda221526462d1caa344a2146305be2c0d71"
+  },
+  "prancha_01_slide_lateral_e_shunpo_2_pes.png": {
+    "bytes": 546586,
+    "sha256": "15d63adef52a201f5b403daa06be214d8f06e0aa9805877b17344eeac45b3775"
+  },
+  "prancha_02_armaduras_vanilla_ferro_dim_netherite.png": {
+    "bytes": 521821,
+    "sha256": "b54b09b6937c92d3872085da466fcca0119f1aeb100dc4773b17400b602fac8a"
+  },
+  "prancha_03_elytra_dobrada_e_voo.png": {
+    "bytes": 718680,
+    "sha256": "2a551069ef684c057a1196f0ff26bd2806ed1e490113c84b0d3fd9f13f173912"
+  },
+  "prancha_04_slide_lateral_auditoria_360.png": {
+    "bytes": 642010,
+    "sha256": "5212bd78e4c29515529efb9e05809e484fd0ac23f2270c5d7729b5af5957a905"
+  },
+  "relatorio-gate-c6-humanoide-v7.md": {
+    "bytes": 7689,
+    "sha256": "94a3b5e7d5c3e19b0c97cd3db645b0eb7400d8959929da9dbdb49d71feaa27d6"
+  },
+  "telemetria_gate_c6.jsonl": {
+    "bytes": 362602,
+    "sha256": "c6605e3047dea6fef3c0af9ac3fb3458c49a8e36d0930830b4511a120c3c09f3"
+  }
+}

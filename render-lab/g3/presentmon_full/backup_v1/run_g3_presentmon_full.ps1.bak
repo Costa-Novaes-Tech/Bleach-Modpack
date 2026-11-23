@@ -1,0 +1,63 @@
+$ErrorActionPreference = "Stop"
+$FullDir = "C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack\antigravity-graphics-lab\render-lab\g3\presentmon_full"
+$Helper = Join-Path $FullDir "presentmon_helper_full.ps1"
+$Launcher = Join-Path $FullDir "launch_g3_profile_mc.py"
+$Analyzer = Join-Path $FullDir "analyze_g3_presentmon_full.py"
+
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if ($isAdmin) {
+    throw "Execute run_g3_presentmon_full.ps1 no PowerShell normal (nao elevado) para manter Python/Minecraft sem elevacao."
+}
+
+$RunId = "g3_full_" + (Get-Date -Format "yyyyMMdd_HHmmss")
+$RunDir = Join-Path $FullDir $RunId
+$QueueDir = Join-Path $RunDir "ipc"
+$ReadyFlag = Join-Path $QueueDir "helper_ready.flag"
+$StopFlag = Join-Path $QueueDir "suite_finished.flag"
+
+New-Item -ItemType Directory -Force -Path $RunDir, $QueueDir | Out-Null
+Write-Host "[$RunId] Output directory: $RunDir"
+Write-Host "[$RunId] Requesting ONE UAC elevation for PresentMon helper (only PresentMon runs elevated)..."
+
+$HelperArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$Helper`" -QueueDir `"$QueueDir`" -MaxRuntimeMinutes 90"
+$HelperProc = Start-Process -FilePath "powershell.exe" -Verb RunAs -ArgumentList $HelperArgs -PassThru
+
+try {
+    $deadline = (Get-Date).AddSeconds(60)
+    while (!(Test-Path $ReadyFlag)) {
+        if ($HelperProc.HasExited) { throw "PresentMon helper exited early with code $($HelperProc.ExitCode)" }
+        if ((Get-Date) -gt $deadline) { throw "Timed out waiting for PresentMon helper ready flag" }
+        Start-Sleep -Milliseconds 500
+    }
+    Write-Host "[$RunId] PresentMon helper ready."
+
+    # Pre-flight: validate real switch between shaders_off and 04_g2_light (10s each on A_vila_dia)
+    Write-Host "[$RunId] Pre-flight check 1/2: 01_vanilla_oculus_off (10s)..."
+    & python "`"$Launcher`"" --run-dir "`"$RunDir`"" --profile "01_vanilla_oculus_off" --timed 10 --scenarios "A_vila_dia" --reps 1 --tag "preflight"
+    if ($LASTEXITCODE -ne 0) { throw "Pre-flight 01_vanilla_oculus_off failed (exit=$LASTEXITCODE)" }
+
+    Start-Sleep -Seconds 5
+    Write-Host "[$RunId] Pre-flight check 2/2: 04_g2_light (10s)..."
+    & python "`"$Launcher`"" --run-dir "`"$RunDir`"" --profile "04_g2_light" --timed 10 --scenarios "A_vila_dia" --reps 1 --tag "preflight"
+    if ($LASTEXITCODE -ne 0) { throw "Pre-flight 04_g2_light failed (exit=$LASTEXITCODE)" }
+
+    Write-Host "[$RunId] Pre-flight PASSED. Starting 4x4x3 (60s) G3 PresentMon matrix..."
+    $Profiles = @("01_vanilla_oculus_off", "02_complementary_potato", "03_g2_minimum", "04_g2_light")
+    foreach ($prof in $Profiles) {
+        Start-Sleep -Seconds 10  # Cooldown pause between profiles
+        Write-Host "[$RunId] Running profile: $prof ..."
+        & python "`"$Launcher`"" --run-dir "`"$RunDir`"" --profile $prof --timed 60 --reps 3
+        if ($LASTEXITCODE -ne 0) {
+            throw "Profile $prof failed with exit code $LASTEXITCODE; aborting suite."
+        }
+    }
+    Write-Host "[$RunId] All 4 profiles completed."
+}
+finally {
+    Set-Content -Path $StopFlag -Value "DONE $(Get-Date -Format o)" -Encoding UTF8
+    if ($null -ne $HelperProc -and -not $HelperProc.HasExited) {
+        $null = $HelperProc.WaitForExit(30000)
+    }
+    & python "`"$Analyzer`"" "`"$RunDir`""
+    Write-Host "[$RunId] Complete. Artifacts saved under $RunDir"
+}

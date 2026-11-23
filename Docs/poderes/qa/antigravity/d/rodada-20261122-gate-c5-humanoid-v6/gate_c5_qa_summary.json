@@ -1,0 +1,345 @@
+{
+  "assets_build": {
+    "geo_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_c5_humanoid_v6\\ag_d_gate_c5_humanoid_v6.geo.json",
+    "bbmodel_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_c5_humanoid_v6\\ag_d_gate_c5_humanoid_v6.bbmodel",
+    "anim_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_c5_humanoid_v6\\ag_d_gate_c5_humanoid_v6.animation.json",
+    "texture_path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\models\\lab\\antigravity\\rodada_20261122_gate_c5_humanoid_v6\\ag_d_gate_c5_humanoid_v6.png",
+    "bones": 20,
+    "cubes": 23,
+    "uv_audit": {
+      "uv_oob": 0,
+      "uv_zone_overlaps": 0,
+      "occupied_texels": 2142
+    },
+    "c5_audit": {
+      "head_pivot_y_px": {
+        "idle": 24.02,
+        "crouch_idle": 21.61,
+        "slide_loop": 14.93,
+        "shunpo_launch": 20.05
+      },
+      "min_body_y_px": {
+        "crouch_idle": 0.0,
+        "slide_loop": -0.0
+      },
+      "crouch_walk_fk_speed_blk_per_tick": 0.0309
+    },
+    "total_clips": 39,
+    "clips": {
+      "calib_neutral": {
+        "length_s": 1.0,
+        "loop": true,
+        "animated_bones": 0
+      },
+      "humanoid_idle": {
+        "length_s": 2.4,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_walk_loop": {
+        "length_s": 0.9,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_run_start": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_run_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_run_stop": {
+        "length_s": 0.4,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_jump_start": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 15
+      },
+      "humanoid_fall_loop": {
+        "length_s": 0.6,
+        "loop": true,
+        "animated_bones": 15
+      },
+      "humanoid_land": {
+        "length_s": 0.4,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_water_tread": {
+        "length_s": 1.2,
+        "loop": true,
+        "animated_bones": 15
+      },
+      "humanoid_swim_loop": {
+        "length_s": 0.8,
+        "loop": true,
+        "animated_bones": 15
+      },
+      "humanoid_wall_push": {
+        "length_s": 0.8,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_hold_item": {
+        "length_s": 1.6,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_eat": {
+        "length_s": 1.4,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_drink_potion": {
+        "length_s": 1.6,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_punch_bare": {
+        "length_s": 0.72,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_mine_pickaxe": {
+        "length_s": 0.75,
+        "loop": true,
+        "animated_bones": 16
+      },
+      "humanoid_chop_axe": {
+        "length_s": 0.7,
+        "loop": true,
+        "animated_bones": 16
+      },
+      "humanoid_dig_shovel": {
+        "length_s": 0.85,
+        "loop": true,
+        "animated_bones": 16
+      },
+      "humanoid_till_hoe": {
+        "length_s": 0.65,
+        "loop": true,
+        "animated_bones": 16
+      },
+      "humanoid_interact": {
+        "length_s": 0.45,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_basic_sword_idle": {
+        "length_s": 1.8,
+        "loop": true,
+        "animated_bones": 16
+      },
+      "humanoid_basic_sword_swing": {
+        "length_s": 0.48,
+        "loop": false,
+        "animated_bones": 16
+      },
+      "humanoid_basic_sword_swing_2": {
+        "length_s": 0.54,
+        "loop": false,
+        "animated_bones": 16
+      },
+      "humanoid_basic_trident_idle": {
+        "length_s": 1.8,
+        "loop": true,
+        "animated_bones": 16
+      },
+      "humanoid_basic_trident_throw": {
+        "length_s": 1.0,
+        "loop": false,
+        "animated_bones": 16
+      },
+      "humanoid_crouch_enter": {
+        "length_s": 0.22,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_crouch_idle": {
+        "length_s": 2.0,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_crouch_walk": {
+        "length_s": 0.95,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_crouch_exit": {
+        "length_s": 0.22,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_slide_start": {
+        "length_s": 0.2,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_slide_loop": {
+        "length_s": 0.4,
+        "loop": true,
+        "animated_bones": 17
+      },
+      "humanoid_slide_exit_crouch": {
+        "length_s": 0.28,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_slide_exit_run": {
+        "length_s": 0.28,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_shunpo_launch": {
+        "length_s": 0.15,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_shunpo_arrive_fwd": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_shunpo_arrive_back": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_shunpo_arrive_left": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 17
+      },
+      "humanoid_shunpo_arrive_right": {
+        "length_s": 0.35,
+        "loop": false,
+        "animated_bones": 17
+      }
+    },
+    "anatomical_assertions": "PASS (0 reversed knees, 0 backward elbows across all 39 clips)"
+  },
+  "synced": {
+    "ag_d_gate_c5_humanoid_v6.geo.json": {
+      "bytes": 45097,
+      "sha256": "83e8178927e1ff1369d751af3d551744fccf9326c988fc6268425a72f5f2c2f9"
+    },
+    "ag_d_gate_c5_humanoid_v6.animation.json": {
+      "bytes": 1284815,
+      "sha256": "103b45c647c3e70d750855e3cb549485c9ade0b7c5f652a496378d28dca3e52f"
+    },
+    "ag_d_gate_c5_humanoid_v6.png": {
+      "bytes": 837,
+      "sha256": "cd310453281ec675f93d24258d1dbb640564124fa89be2955c21fefe95f95f6b"
+    }
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 788292,
+    "jar_sha256": "e85c94a0d960535d31ea11d0159bd09ca07916de64efa4af2ffd72082604944c",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "HumanoidDummyEntity.java",
+      "HumanoidDummyRenderer.java",
+      "HumanoidGateBQaHarness.java",
+      "HumanoidGateC2QaHarness.java",
+      "HumanoidGateC3QaHarness.java",
+      "HumanoidGateC4QaHarness.java",
+      "HumanoidGateC5QaHarness.java",
+      "HumanoidGateCQaHarness.java",
+      "LabDSpearQaMod.java",
+      "PerfBenchHarness.java",
+      "SlowVideoQaHarness.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "run": {
+    "returncode": 0,
+    "elapsed_s": 195.46
+  },
+  "package": {
+    "master_slow_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-c5-humanoid-v6\\gate_c5_humanoid_v6_in_game_slow_025x.mp4",
+      "bytes": 10875035,
+      "sha256": "8df263439f1becd2ff54f2c770c79e27f3dac554040fcd9e944cc229c94fab61",
+      "frames": 992,
+      "fps": 20,
+      "duration_s": 49.6
+    },
+    "master_realtime_mp4": {
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-c5-humanoid-v6\\gate_c5_humanoid_v6_in_game_realtime_1x.mp4",
+      "bytes": 4645097,
+      "sha256": "2f24e0f1eb20e0640379ab953a14aad904b20761f99b744569273287dbd1dd2f",
+      "frames": 236,
+      "fps": 20,
+      "duration_s": 11.8
+    },
+    "sheets": [
+      "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-c5-humanoid-v6\\prancha_01_agachar_tatico.png",
+      "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-c5-humanoid-v6\\prancha_02_deslizar_na_corrida.png",
+      "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-c5-humanoid-v6\\prancha_03_shunpo_4_direcoes_tiras_pb.png"
+    ],
+    "chapters": [
+      {
+        "chapter_id": "01_agachar_tatico_v6",
+        "title": "01a. Agachar: Entrada (Idle -> Crouch)",
+        "frames": 288,
+        "master_start_s": 0.0,
+        "master_end_s": 15.2,
+        "master_ts": "00:00",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-c5-humanoid-v6\\clipes_individuais\\01_agachar_tatico_v6_025x.mp4",
+        "clip_bytes": 3255588
+      },
+      {
+        "chapter_id": "02_deslizar_corrida_v6",
+        "title": "02a. Deslize Completo (Perfil: Correr -> Slide -> Agachar)",
+        "frames": 400,
+        "master_start_s": 15.2,
+        "master_end_s": 36.0,
+        "master_ts": "00:15",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-c5-humanoid-v6\\clipes_individuais\\02_deslizar_corrida_v6_025x.mp4",
+        "clip_bytes": 6290594
+      },
+      {
+        "chapter_id": "03_shunpo_4_direcoes_v6",
+        "title": "03a. Shunpo Frente (Impulso -> Vanish P&B -> Freio)",
+        "frames": 256,
+        "master_start_s": 36.0,
+        "master_end_s": 49.6,
+        "master_ts": "00:36",
+        "clip_mp4": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261122-gate-c5-humanoid-v6\\clipes_individuais\\03_shunpo_4_direcoes_v6_025x.mp4",
+        "clip_bytes": 1224392
+      }
+    ],
+    "telemetry_checks": {
+      "gecko_anims_seen": [
+        "animation.humanoid.humanoid_crouch_enter",
+        "animation.humanoid.humanoid_crouch_exit",
+        "animation.humanoid.humanoid_crouch_idle",
+        "animation.humanoid.humanoid_crouch_walk",
+        "animation.humanoid.humanoid_idle",
+        "animation.humanoid.humanoid_run_loop",
+        "animation.humanoid.humanoid_shunpo_arrive_back",
+        "animation.humanoid.humanoid_shunpo_arrive_fwd",
+        "animation.humanoid.humanoid_shunpo_arrive_left",
+        "animation.humanoid.humanoid_shunpo_arrive_right",
+        "animation.humanoid.humanoid_shunpo_launch",
+        "animation.humanoid.humanoid_slide_exit_crouch",
+        "animation.humanoid.humanoid_slide_exit_run",
+        "animation.humanoid.humanoid_slide_loop",
+        "animation.humanoid.humanoid_slide_start"
+      ],
+      "vanished_frames": 48,
+      "total_rows": 1000
+    },
+    "unexpected_log_errors": []
+  }
+}

@@ -1,0 +1,299 @@
+[10nov.2026 09:47:06.781] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, C:\Users\joaop\.gradle\caches\forge_gradle\assets, --gameDir, ., --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --width, 1280, --height, 720, --mixin.config, bleachmod.mixins.json]
+[10nov.2026 09:47:06.904] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.20.1 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[10nov.2026 09:47:07.878] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[10nov.2026 09:47:08.542] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[10nov.2026 09:47:12.077] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[10nov.2026 09:47:12.673] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: Intel(R) Iris(R) Xe Graphics GL version 4.6.0 - Build 32.0.101.7088, Intel
+[10nov.2026 09:47:12.693] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/joaop/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23132!/ Service=ModLauncher Env=CLIENT
+[10nov.2026 09:47:14.504] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\joaop\.gradle\caches\modules-2\files-2.1\net.minecraftforge\javafmllanguage\1.20.1-47.4.10\ccc533c7dd67e0983217197d7549c8b49e7ab453\javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[10nov.2026 09:47:14.549] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\joaop\.gradle\caches\modules-2\files-2.1\net.minecraftforge\lowcodelanguage\1.20.1-47.4.10\e9a2879fe3612ea34b9728ec2633304a1e67d480\lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[10nov.2026 09:47:14.586] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\joaop\.gradle\caches\modules-2\files-2.1\net.minecraftforge\mclanguage\1.20.1-47.4.10\ec5cefbbc65c67302b8fac317010faab85fa14b9\mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[10nov.2026 09:47:14.634] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\joaop\.gradle\caches\modules-2\files-2.1\net.minecraftforge\fmlcore\1.20.1-47.4.10\94dae566be650566ea9115a1414ab76bfcf5a804\fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[10nov.2026 09:47:15.798] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: Found 3 dependencies adding them to mods collection
+[10nov.2026 09:47:27.276] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[10nov.2026 09:47:27.377] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, C:\Users\joaop\.gradle\caches\forge_gradle\assets, --assetIndex, 5, --width, 1280, --height, 720]
+[10nov.2026 09:47:27.882] [main/WARN] [mixin/]: Reference map 'bleachmod.refmap.json' for bleachmod.mixins.json could not be read. If this is a development environment you can ignore this message
+[10nov.2026 09:47:29.916] [main/INFO] [mixin/]: Remapping refMap geckolib.refmap.json using C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack/build/createSrgToMcp/output.srg
+[10nov.2026 09:47:29.941] [main/INFO] [mixin/]: Remapping refMap player-animation-lib-minecraft_common-refmap.json using C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack/build/createSrgToMcp/output.srg
+[10nov.2026 09:47:29.959] [main/INFO] [mixin/]: Remapping refMap bettercombat-common-common-refmap.json using C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack/build/createSrgToMcp/output.srg
+[10nov.2026 09:47:31.518] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.2.0).
+[10nov.2026 09:47:55.454] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 813 milliseconds
+[10nov.2026 09:48:05.304] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/joaop/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[10nov.2026 09:48:05.305] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/joaop/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[10nov.2026 09:48:05.372] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[10nov.2026 09:48:05.400] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[10nov.2026 09:48:06.143] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[10nov.2026 09:48:07.508] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[10nov.2026 09:48:07.514] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[10nov.2026 09:48:16.595] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [bleachmod]
+[10nov.2026 09:48:19.670] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[10nov.2026 09:48:20.096] [Worker-Main-7/INFO] [com.bleachmod.BleachMod/]: Bleach Common initialized
+[10nov.2026 09:48:20.626] [Worker-Main-4/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[10nov.2026 09:48:20.804] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[10nov.2026 09:48:23.462] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.28
+[10nov.2026 09:48:32.198] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[10nov.2026 09:48:32.199] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[10nov.2026 09:48:35.551] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Altofalantes (Realtek(R) Audio)
+[10nov.2026 09:48:35.558] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[10nov.2026 09:48:36.129] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[10nov.2026 09:48:36.724] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[10nov.2026 09:48:36.735] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[10nov.2026 09:48:36.754] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[10nov.2026 09:48:36.773] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[10nov.2026 09:48:36.915] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[10nov.2026 09:48:36.921] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[10nov.2026 09:48:36.928] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[10nov.2026 09:48:36.939] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[10nov.2026 09:48:37.663] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[10nov.2026 09:48:38.010] [Render thread/INFO] [com.bleachmod.client.model.RyujinSolarShader/]: Ryujin solar shader ready: unlit with alpha discard
+[10nov.2026 09:48:38.144] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[10nov.2026 09:48:38.225] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[10nov.2026 09:48:38.237] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[10nov.2026 09:48:39.122] [Realms Notification Availability checker #1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[10nov.2026 09:48:46.485] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[10nov.2026 09:48:46.983] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1271 advancements
+[10nov.2026 09:48:48.873] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[10nov.2026 09:48:48.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[10nov.2026 09:48:49.135] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file .\saves\Hollow-QA-1794314918823\serverconfig\forge-server.toml is not correct. Correcting
+[10nov.2026 09:48:49.143] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[10nov.2026 09:48:49.145] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[10nov.2026 09:48:49.146] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[10nov.2026 09:48:49.148] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[10nov.2026 09:48:49.148] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[10nov.2026 09:48:49.150] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[10nov.2026 09:48:49.150] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[10nov.2026 09:48:49.150] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[10nov.2026 09:48:49.151] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[10nov.2026 09:48:52.144] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[10nov.2026 09:48:55.547] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[10nov.2026 09:48:55.548] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[10nov.2026 09:48:55.549] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[10nov.2026 09:48:55.549] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[10nov.2026 09:48:55.549] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[10nov.2026 09:48:55.549] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[10nov.2026 09:48:55.550] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[10nov.2026 09:48:55.710] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[10nov.2026 09:48:56.203] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 4%
+[10nov.2026 09:48:56.694] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 10%
+[10nov.2026 09:48:57.197] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 19%
+[10nov.2026 09:48:57.673] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 29%
+[10nov.2026 09:48:58.222] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 42%
+[10nov.2026 09:48:58.673] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 54%
+[10nov.2026 09:48:59.175] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 66%
+[10nov.2026 09:48:59.720] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 83%
+[10nov.2026 09:49:00.198] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 93%
+[10nov.2026 09:49:00.331] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[10nov.2026 09:49:00.363] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 8191 ms
+[10nov.2026 09:49:01.053] [Server thread/INFO] [net.bettercombat.logic.WeaponRegistry/]: Encoded Weapon Attribute registry size: 12088 bytes (uncompressed), 896 bytes (compressed), compression ratio: 92,6% (in 1 string chunks with the size of 10000)
+[10nov.2026 09:49:01.380] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
+[10nov.2026 09:49:01.393] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[10nov.2026 09:49:02.003] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[10nov.2026 09:49:04.717] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[10nov.2026 09:49:05.092] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:a181ed5e] logged in with entity id 1 at (1.5, -60.0, -2.5)
+[10nov.2026 09:49:05.410] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[10nov.2026 09:49:05.725] [Netty Local Client IO #0/INFO] [net.bettercombat.logic.WeaponRegistry/]: Decoded and decompressed Weapon Attribute registry in 1 string chunks
+[10nov.2026 09:49:08.394] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 2 advancements
+[10nov.2026 09:49:09.222] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 12
+[10nov.2026 09:49:12.849] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-80.png
+[10nov.2026 09:49:12.985] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-84.png
+[10nov.2026 09:49:13.195] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-88.png
+[10nov.2026 09:49:13.311] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-90.png
+[10nov.2026 09:49:13.453] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-94.png
+[10nov.2026 09:49:13.563] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-96.png
+[10nov.2026 09:49:13.713] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-100.png
+[10nov.2026 09:49:13.859] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-102.png
+[10nov.2026 09:49:13.994] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-104.png
+[10nov.2026 09:49:14.133] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-108.png
+[10nov.2026 09:49:14.305] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-110.png
+[10nov.2026 09:49:14.478] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-114.png
+[10nov.2026 09:49:14.543] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-112.png
+[10nov.2026 09:49:14.641] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-118.png
+[10nov.2026 09:49:14.753] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-120.png
+[10nov.2026 09:49:14.988] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-126.png
+[10nov.2026 09:49:15.059] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-122.png
+[10nov.2026 09:49:15.166] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-128.png
+[10nov.2026 09:49:15.283] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-130.png
+[10nov.2026 09:49:15.406] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-134.png
+[10nov.2026 09:49:15.531] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-136.png
+[10nov.2026 09:49:15.628] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-138.png
+[10nov.2026 09:49:15.846] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-140.png
+[10nov.2026 09:49:15.857] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-142.png
+[10nov.2026 09:49:16.011] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-146.png
+[10nov.2026 09:49:16.165] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-148.png
+[10nov.2026 09:49:16.342] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-152.png
+[10nov.2026 09:49:16.418] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-154.png
+[10nov.2026 09:49:16.589] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-156.png
+[10nov.2026 09:49:16.730] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-160.png
+[10nov.2026 09:49:16.847] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-162.png
+[10nov.2026 09:49:16.910] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-164.png
+[10nov.2026 09:49:16.988] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-166.png
+[10nov.2026 09:49:17.170] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-168.png
+[10nov.2026 09:49:17.231] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-170.png
+[10nov.2026 09:49:17.358] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-172.png
+[10nov.2026 09:49:17.513] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-176.png
+[10nov.2026 09:49:17.535] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-174.png
+[10nov.2026 09:49:17.619] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-178.png
+[10nov.2026 09:49:17.718] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-180.png
+[10nov.2026 09:49:17.845] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-182.png
+[10nov.2026 09:49:17.928] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-184.png
+[10nov.2026 09:49:18.029] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-186.png
+[10nov.2026 09:49:18.245] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-188.png
+[10nov.2026 09:49:18.252] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-190.png
+[10nov.2026 09:49:18.372] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-192.png
+[10nov.2026 09:49:18.474] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-194.png
+[10nov.2026 09:49:18.574] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-196.png
+[10nov.2026 09:49:18.662] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-side-198.png
+[10nov.2026 09:49:18.759] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-200.png
+[10nov.2026 09:49:18.919] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-202.png
+[10nov.2026 09:49:19.052] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-204.png
+[10nov.2026 09:49:19.193] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-208.png
+[10nov.2026 09:49:19.446] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-212.png
+[10nov.2026 09:49:19.476] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-210.png
+[10nov.2026 09:49:19.610] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-216.png
+[10nov.2026 09:49:19.711] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-218.png
+[10nov.2026 09:49:19.940] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-222.png
+[10nov.2026 09:49:20.013] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-220.png
+[10nov.2026 09:49:20.067] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-226.png
+[10nov.2026 09:49:20.190] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-228.png
+[10nov.2026 09:49:20.458] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-234.png
+[10nov.2026 09:49:20.490] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-230.png
+[10nov.2026 09:49:20.546] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-236.png
+[10nov.2026 09:49:20.666] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-238.png
+[10nov.2026 09:49:20.770] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-240.png
+[10nov.2026 09:49:20.875] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-242.png
+[10nov.2026 09:49:21.051] [IO-Worker-12/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-244.png
+[10nov.2026 09:49:21.053] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-246.png
+[10nov.2026 09:49:21.135] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-248.png
+[10nov.2026 09:49:21.229] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-250.png
+[10nov.2026 09:49:21.445] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-254.png
+[10nov.2026 09:49:21.460] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-252.png
+[10nov.2026 09:49:21.596] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-256.png
+[10nov.2026 09:49:21.689] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-258.png
+[10nov.2026 09:49:21.787] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-260.png
+[10nov.2026 09:49:21.918] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-262.png
+[10nov.2026 09:49:21.965] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-264.png
+[10nov.2026 09:49:22.048] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-266.png
+[10nov.2026 09:49:22.210] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-268.png
+[10nov.2026 09:49:22.229] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-270.png
+[10nov.2026 09:49:22.393] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-272.png
+[10nov.2026 09:49:22.475] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-274.png
+[10nov.2026 09:49:22.571] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-276.png
+[10nov.2026 09:49:22.725] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-278.png
+[10nov.2026 09:49:22.740] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-280.png
+[10nov.2026 09:49:22.844] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-282.png
+[10nov.2026 09:49:22.962] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-284.png
+[10nov.2026 09:49:23.082] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-286.png
+[10nov.2026 09:49:23.180] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-288.png
+[10nov.2026 09:49:23.353] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-290.png
+[10nov.2026 09:49:23.382] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-292.png
+[10nov.2026 09:49:23.490] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-294.png
+[10nov.2026 09:49:23.572] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-296.png
+[10nov.2026 09:49:23.683] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-298.png
+[10nov.2026 09:49:23.828] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-300.png
+[10nov.2026 09:49:23.836] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-302.png
+[10nov.2026 09:49:23.921] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-304.png
+[10nov.2026 09:49:24.094] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-306.png
+[10nov.2026 09:49:24.152] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-308.png
+[10nov.2026 09:49:24.240] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-310.png
+[10nov.2026 09:49:24.387] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-312.png
+[10nov.2026 09:49:24.494] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-314.png
+[10nov.2026 09:49:24.508] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-316.png
+[10nov.2026 09:49:24.665] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-318.png
+[10nov.2026 09:49:24.794] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-320.png
+[10nov.2026 09:49:24.870] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-322.png
+[10nov.2026 09:49:24.953] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-324.png
+[10nov.2026 09:49:25.049] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-326.png
+[10nov.2026 09:49:25.222] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-328.png
+[10nov.2026 09:49:25.226] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-330.png
+[10nov.2026 09:49:25.316] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-332.png
+[10nov.2026 09:49:25.474] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-334.png
+[10nov.2026 09:49:25.602] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-336.png
+[10nov.2026 09:49:25.790] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-340.png
+[10nov.2026 09:49:25.864] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-338.png
+[10nov.2026 09:49:25.901] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-342.png
+[10nov.2026 09:49:25.969] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-344.png
+[10nov.2026 09:49:26.069] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-346.png
+[10nov.2026 09:49:26.133] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-front-348.png
+[10nov.2026 09:49:26.229] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-350.png
+[10nov.2026 09:49:26.454] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-354.png
+[10nov.2026 09:49:26.498] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-352.png
+[10nov.2026 09:49:26.558] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-356.png
+[10nov.2026 09:49:26.669] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-358.png
+[10nov.2026 09:49:26.883] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-362.png
+[10nov.2026 09:49:26.941] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-360.png
+[10nov.2026 09:49:26.993] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-364.png
+[10nov.2026 09:49:27.151] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-366.png
+[10nov.2026 09:49:27.233] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-370.png
+[10nov.2026 09:49:27.395] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-372.png
+[10nov.2026 09:49:27.567] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-374.png
+[10nov.2026 09:49:27.663] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-376.png
+[10nov.2026 09:49:27.760] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-378.png
+[10nov.2026 09:49:27.844] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-380.png
+[10nov.2026 09:49:28.010] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-384.png
+[10nov.2026 09:49:28.018] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-382.png
+[10nov.2026 09:49:28.092] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-386.png
+[10nov.2026 09:49:28.178] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-388.png
+[10nov.2026 09:49:28.345] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-390.png
+[10nov.2026 09:49:28.414] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-392.png
+[10nov.2026 09:49:28.431] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-394.png
+[10nov.2026 09:49:28.557] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-396.png
+[10nov.2026 09:49:28.628] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-398.png
+[10nov.2026 09:49:28.763] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-400.png
+[10nov.2026 09:49:28.946] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-404.png
+[10nov.2026 09:49:28.960] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-402.png
+[10nov.2026 09:49:29.084] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-406.png
+[10nov.2026 09:49:29.162] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-408.png
+[10nov.2026 09:49:29.310] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-410.png
+[10nov.2026 09:49:29.455] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-414.png
+[10nov.2026 09:49:29.461] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-412.png
+[10nov.2026 09:49:29.673] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-416.png
+[10nov.2026 09:49:29.850] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-422.png
+[10nov.2026 09:49:29.908] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-420.png
+[10nov.2026 09:49:30.063] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-426.png
+[10nov.2026 09:49:30.108] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-424.png
+[10nov.2026 09:49:30.141] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-428.png
+[10nov.2026 09:49:30.360] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-432.png
+[10nov.2026 09:49:30.390] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-430.png
+[10nov.2026 09:49:30.461] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-434.png
+[10nov.2026 09:49:30.739] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-440.png
+[10nov.2026 09:49:30.797] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-436.png
+[10nov.2026 09:49:30.854] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-442.png
+[10nov.2026 09:49:30.919] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-444.png
+[10nov.2026 09:49:31.049] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-446.png
+[10nov.2026 09:49:31.223] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-450.png
+[10nov.2026 09:49:31.253] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-448.png
+[10nov.2026 09:49:31.334] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-452.png
+[10nov.2026 09:49:31.517] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-454.png
+[10nov.2026 09:49:31.540] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-456.png
+[10nov.2026 09:49:31.751] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-460.png
+[10nov.2026 09:49:31.798] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-458.png
+[10nov.2026 09:49:31.851] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-462.png
+[10nov.2026 09:49:32.002] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-466.png
+[10nov.2026 09:49:32.058] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-464.png
+[10nov.2026 09:49:32.148] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-468.png
+[10nov.2026 09:49:32.272] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-470.png
+[10nov.2026 09:49:32.323] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-472.png
+[10nov.2026 09:49:32.454] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-474.png
+[10nov.2026 09:49:32.637] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-476.png
+[10nov.2026 09:49:32.770] [IO-Worker-15/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-480.png
+[10nov.2026 09:49:32.776] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-478.png
+[10nov.2026 09:49:32.882] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-482.png
+[10nov.2026 09:49:32.966] [IO-Worker-14/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-484.png
+[10nov.2026 09:49:33.122] [IO-Worker-16/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-486.png
+[10nov.2026 09:49:33.198] [IO-Worker-13/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-490.png
+[10nov.2026 09:49:33.216] [IO-Worker-17/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow QA: Saved screenshot as gait-rear-488.png
+[10nov.2026 09:49:33.899] [Render thread/INFO] [com.bleachmod.client.cinematic.HollowQaBootstrap/]: Hollow gait QA complete: .\hollow-evidence\Hollow-QA-1794314918823
+[10nov.2026 09:49:34.945] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[10nov.2026 09:49:34.966] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[10nov.2026 09:49:34.968] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[10nov.2026 09:49:35.076] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[10nov.2026 09:49:35.155] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[10nov.2026 09:49:35.156] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[10nov.2026 09:49:35.157] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[10nov.2026 09:49:37.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Hollow-QA-1794314918823]'/minecraft:overworld
+[10nov.2026 09:49:41.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Hollow-QA-1794314918823]'/minecraft:the_nether
+[10nov.2026 09:49:41.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Hollow-QA-1794314918823]'/minecraft:the_end
+[10nov.2026 09:49:41.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (Hollow-QA-1794314918823): All chunks are saved
+[10nov.2026 09:49:41.918] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10nov.2026 09:49:41.918] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10nov.2026 09:49:41.918] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

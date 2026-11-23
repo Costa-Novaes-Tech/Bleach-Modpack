@@ -1,0 +1,1577 @@
+{
+  "round_id": "rodada-20261110-1615-roundtrip-hollow-combat",
+  "worktree": "antigravity_lab_qa_modpack",
+  "branch": "antigravity_lab_qa_modpack",
+  "head_commit": "db7ee037907cbcc7581493f05045d68689aef773",
+  "timestamp": "2026-11-10T16:33:00-03:00",
+  "total_files": 261,
+  "total_bytes": 5950015,
+  "files": [
+    {
+      "path": "f1_blockbench_roundtrip\\ag_rt_combatant_longsword_exported.geo.json",
+      "size_bytes": 102942,
+      "sha256": "1967dcc0db9348e6f09b15a4b58671bb5d9da2adc80a8e31c550435121288ef1",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\ag_rt_combatant_longsword_reloaded.bbmodel",
+      "size_bytes": 102947,
+      "sha256": "47133ac1aa4caea40395f8f3e274be27a081e45ab2a52dd3a9ad9ae80ae1e348",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\ag_rt_combatant_longsword_source.bbmodel",
+      "size_bytes": 102942,
+      "sha256": "49ea184fa9640285e99098a4c1ce249394953e15cfd78527a8daa3496b353ddd",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\contact_sheet_roundtrip_timeline.png",
+      "size_bytes": 64686,
+      "sha256": "5edfcf1abf335b739268144bc866f5faf8f5015b3bf354e90e348ad8b7edd141",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_00_t0.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_01_t0.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_02_t0.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_03_t0.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_04_t0.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_05_t1.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_06_t1.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_07_t1.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_08_t1.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_09_t1.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_10_t2.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_11_t2.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_12_t2.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_13_t2.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_14_t2.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_15_t3.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_16_t3.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_00_t0.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_01_t0.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_02_t0.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_03_t0.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_04_t0.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_05_t1.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_06_t1.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_07_t1.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_08_t1.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_09_t1.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_10_t2.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_11_t2.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_12_t2.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_13_t2.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_14_t2.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_15_t3.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_front_right_16_t3.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_00_t0.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_01_t0.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_02_t0.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_03_t0.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_04_t0.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_05_t1.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_06_t1.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_07_t1.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_08_t1.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_09_t1.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_10_t2.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_11_t2.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_12_t2.4s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_13_t2.6s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_14_t2.8s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_15_t3.0s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\frames\\frame_left_16_t3.2s.png",
+      "size_bytes": 24083,
+      "sha256": "c4ccb7f147ffa8b62524f8374f167ed50d284ed27cd2438ccbd46f6f91d25cfa",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\roundtrip_audit.json",
+      "size_bytes": 2526,
+      "sha256": "0cae840e02b9a9e2156d428ddd30687275b42e38be5fc07877e6b8cd17dc76e9",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f1_blockbench_roundtrip\\videos\\ag_longsword_roundtrip_timeline_20fps.mp4",
+      "size_bytes": 10680,
+      "sha256": "836c2235e4d1d42fa4a78d5840bce3165d1fb2193d72a98c5a526417e4ac8218",
+      "category": "f1_blockbench_roundtrip"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\combat_attack_sequence.jsonl",
+      "size_bytes": 32993,
+      "sha256": "8a8550366467cf7fbb078fcaec62c987a5ffc25c69578f93bc8e1dbc749aa3a0",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\contact_sheet_hollow_combat_4phases.png",
+      "size_bytes": 22810,
+      "sha256": "4c0d58590bf1ec4f05bc02ba89be270bfabce87d17c3ea8f3850612d288cccf6",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\f2_combat_attack_summary.json",
+      "size_bytes": 1726,
+      "sha256": "acdd36f32c206458d1cbbbf11bc21d2db2cd461076ae0ce831de1f79ead3e266",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_000_tick360.png",
+      "size_bytes": 23593,
+      "sha256": "45b33b3e6bea9146dd05d384aa6f007c014b6c9c1d16491582cf749b2bc3490a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_001_tick361.png",
+      "size_bytes": 23422,
+      "sha256": "2c914dc5c815775f5ef47860b7273f88dc023133eae2366b8d3920876d81389a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_002_tick362.png",
+      "size_bytes": 23490,
+      "sha256": "5772002a0d2df8617b875cf6bc59cc797b2dd0e3df7f004825110675102f7f54",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_003_tick363.png",
+      "size_bytes": 23289,
+      "sha256": "b84741ba9aa9335bd2dd9a98b4051fe2fdeb005759dc821553dc9fb3ac1bf6fc",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_004_tick364.png",
+      "size_bytes": 23272,
+      "sha256": "316984eb996301bc66b699071abf66a609fc237fc12b6ad579f60d752411d12a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_005_tick365.png",
+      "size_bytes": 23311,
+      "sha256": "3f56d85a660984dcfff55ba72cb1776d5a376362fb5313fe457a480132957060",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_006_tick366.png",
+      "size_bytes": 23031,
+      "sha256": "9bcea45ba1c9532d00d88be77544740ec94a6be20a41154ffbccf681129eec34",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_007_tick367.png",
+      "size_bytes": 23156,
+      "sha256": "92b94b10dcc39fd2faa7d7eeac3db665e0096dc41612642fdc60b8b1c3e40bac",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_008_tick368.png",
+      "size_bytes": 23225,
+      "sha256": "3380475229b00a8c30483917f4898710ee12478ae275c08f66e59b9002c7a636",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_009_tick369.png",
+      "size_bytes": 23295,
+      "sha256": "2e41bf4c18c5a54c227fb3c283ace1e3dffa5223e8325904f786a41ad86fbccc",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_010_tick370.png",
+      "size_bytes": 23017,
+      "sha256": "fc17685d381e09f71b65ca082699125d7150707ef384a0175b4f40973aec6976",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_011_tick371.png",
+      "size_bytes": 22930,
+      "sha256": "a6ac27b94af7eb4112fedfa5a001648f2e3025b4e6a801bea6761961f00a3fce",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_012_tick372.png",
+      "size_bytes": 23041,
+      "sha256": "7a4e77971251052e6a269a2146541311bb04e4e0c9de000c72b3f175aa92f316",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_013_tick373.png",
+      "size_bytes": 23267,
+      "sha256": "2f9438993fee8eb5acdcb7edd2b9ecbd507d7f4e61f62a84b0a3dbd3d1bcaa8d",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_014_tick374.png",
+      "size_bytes": 22918,
+      "sha256": "6f91b6e11cfe880511a1565c478c24b6f684fbd3929f99fe1508d06dfc1ee11f",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_015_tick375.png",
+      "size_bytes": 22767,
+      "sha256": "8bb9fc07f0e06339991d7781b15aaad09560d3f20b86abecc3b6d72b57e116d1",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_016_tick376.png",
+      "size_bytes": 23023,
+      "sha256": "9d1f5919f8ca172f8f6426c2a5975a46a1d6c4f6e4d96aa14568c1324613cc5f",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_017_tick377.png",
+      "size_bytes": 22869,
+      "sha256": "a8cbe3e884484147ed1cc07dd568ae72364c8362c2d0f47c60fc2c682bf4120d",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_018_tick378.png",
+      "size_bytes": 22997,
+      "sha256": "f87ec8c5a41805e997bcb13c9058337fd908367b019e6ce24ff64e8162bec64f",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_019_tick379.png",
+      "size_bytes": 22789,
+      "sha256": "f1c1ae459079ac1d9128abd0f389bf2420429c23612e928934c1fdf20062c802",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_020_tick380.png",
+      "size_bytes": 22855,
+      "sha256": "1dd3099bc4405fecee80785ca6ddf6257eb6484b2aec8c49fada0f08c244bda8",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_021_tick381.png",
+      "size_bytes": 22980,
+      "sha256": "2a76f0f88639a3427103f01700f964fa38ccc74e9d3b2fcda02340c8f1064d88",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_022_tick382.png",
+      "size_bytes": 23041,
+      "sha256": "2d415b21f6bfed94efc0132842b4ba283f9af4d15eb76bda5453af8071e5e8ae",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_023_tick383.png",
+      "size_bytes": 22684,
+      "sha256": "b9e938b545ca114b0a809239496639176cb8bae992289ba60f8345b782a6e056",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_024_tick384.png",
+      "size_bytes": 23998,
+      "sha256": "c847051ba2189b064bd79e1a145b5d417c70edca21e9c2e1666ef69dd5f5438d",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_025_tick385.png",
+      "size_bytes": 23996,
+      "sha256": "fa7a3a1b64ee56958afe37abb00d7411624b7553f3d27f7ce9ea725407c87ec4",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_026_tick386.png",
+      "size_bytes": 24202,
+      "sha256": "cee10d89434c7ae6952aed54eb7c4e5e6acbe8074a06bc2c58ba4d644af0d048",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_027_tick387.png",
+      "size_bytes": 23980,
+      "sha256": "8395fbfcda76695cece71b623ec6580c9bdfed57db7c834a4b77ae9cb418f604",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_028_tick388.png",
+      "size_bytes": 24005,
+      "sha256": "b5d30a5cefd05eb5eb74e529cfe652ba4af4662a4d71af5590f51ee18958fca6",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_029_tick389.png",
+      "size_bytes": 24160,
+      "sha256": "2973149f121ea573852cb28a7cccf3ac6d8008962c046e6d91190313884220f2",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_030_tick390.png",
+      "size_bytes": 24033,
+      "sha256": "d5eab6dcc1333a40568fded45a0935e0cc5e4b030f23e30f46b3d32058bb26c5",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_031_tick391.png",
+      "size_bytes": 23815,
+      "sha256": "2dc62ad16811a9119872b5a0c1f4d3ba781e0b1330158f48e108421287e8b77d",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_032_tick392.png",
+      "size_bytes": 24233,
+      "sha256": "9ce7f203fb179a4733bb9002326bf3b8c281cfd4d349427a0d0a23d82597d075",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_033_tick393.png",
+      "size_bytes": 24044,
+      "sha256": "b70c35b7b42deed73f9233b77cc28cceb73d041a0adf4a96ea563e955a971fa8",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_034_tick394.png",
+      "size_bytes": 24125,
+      "sha256": "7c055a2aaf515f90d01290b5e1901de19f7d2bebea0ba4ac7509f0eef70baf30",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_035_tick395.png",
+      "size_bytes": 24098,
+      "sha256": "8ad4364f854a5590a77542b87b21694341951e6f572bdf48db6b3884844a5e2c",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_036_tick396.png",
+      "size_bytes": 24412,
+      "sha256": "e076cdae56b4f6ffede4c55a0f75df7d5783aca98185c31643070de6a9eff2b4",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_037_tick397.png",
+      "size_bytes": 24222,
+      "sha256": "3022e42fa3d43f53b861d7fda03e6b94814b4cf9d638ec61dd4293c82510b763",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_038_tick398.png",
+      "size_bytes": 24156,
+      "sha256": "e3d86b928367cbe8765c6bb6b1336cc9de121a5a3e7d40d087f42fc67d052653",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_039_tick399.png",
+      "size_bytes": 24015,
+      "sha256": "31afcb16d5be26289f50960d53e1c5c7cfaf3f885a4f2b760b52d4f4d8e509a9",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_040_tick400.png",
+      "size_bytes": 23841,
+      "sha256": "8f0fe3d38c91bdc2398ca8c740ba00100df698fbc45d5ce1035b131570fafe8a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_041_tick401.png",
+      "size_bytes": 23949,
+      "sha256": "52f93644e61462ab7d1b0f4a530160c03be5dc7b03a6e03204bee106ced5fe0f",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_042_tick402.png",
+      "size_bytes": 23818,
+      "sha256": "1d054a0fa5e534f03f5421b68901bb1e3627937b71a796fafc4a3c782aa2a462",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_043_tick403.png",
+      "size_bytes": 23992,
+      "sha256": "15b636d06a132a9a6720d12c9960b6a2b7a1726c6c20188ac31bb1d1b3f0442b",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_044_tick404.png",
+      "size_bytes": 23796,
+      "sha256": "e43c20c940e1057a1d9d3305cd765ba061b41233c4763fca50686c64cdc1214e",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_045_tick405.png",
+      "size_bytes": 23864,
+      "sha256": "da349b3b88bc131f9a99df9b4dbabeb52077a16568f124c9d135b4650d2d3796",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_046_tick406.png",
+      "size_bytes": 24114,
+      "sha256": "cbdbd2faae9c1a34e3828fe51d99c52c356e9af78dfd394a9278c6ff760a227a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_047_tick407.png",
+      "size_bytes": 24018,
+      "sha256": "9e52ede6fca2138832ff97a228cd17e9a2235581f0f70da92499cac34285b96b",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_048_tick408.png",
+      "size_bytes": 23831,
+      "sha256": "e8d824c5771caf18094a4edcd84d2c25fe0996d9b203d89ce17238a31452424b",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_049_tick409.png",
+      "size_bytes": 23957,
+      "sha256": "47b55e1f522f41ca0fabc01b89f7532b7d10518d9923e8515ba3f1cb3e640c36",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_050_tick410.png",
+      "size_bytes": 23807,
+      "sha256": "27c68eca08ffb2f607b61cdd4440e19d5e8d26acda6d9358dacc38f552313b7d",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_051_tick411.png",
+      "size_bytes": 23717,
+      "sha256": "f30390a92b805d1ec311c5ec158c5d07ca6758ad8eca1e6226af38415ddeaa6a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_052_tick412.png",
+      "size_bytes": 23987,
+      "sha256": "833923cee04689282e783bb344e3e5e5fe4b58a1c09d470640dc2ec40b242211",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_053_tick413.png",
+      "size_bytes": 23885,
+      "sha256": "800c8207bd479fba2d2bcc0f7279b5311155206eb6d5458a05626455be88d661",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_054_tick414.png",
+      "size_bytes": 23831,
+      "sha256": "6aa4c12941a6166929d1d6ece05468290fa2e515a47160cc8b6b8864126d61e3",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_055_tick415.png",
+      "size_bytes": 23828,
+      "sha256": "2cd073b747316d4baa8ae39da6720fd52b47758f4091f9fde359a2c68626a63b",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_056_tick416.png",
+      "size_bytes": 24108,
+      "sha256": "5f977802c45a0ae3e7778db132d1f389dda52871df45656c80bfcf5957fedb09",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_057_tick417.png",
+      "size_bytes": 23892,
+      "sha256": "fb347bc2ab0b523e279452a674c7407e09e8edd8c55f74f7363601a969b530a6",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_058_tick418.png",
+      "size_bytes": 23979,
+      "sha256": "99986f084555fd88624af86344b660b3e294f07de669553362fc7b17a8836b1a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_059_tick419.png",
+      "size_bytes": 23855,
+      "sha256": "2b7c9957991ce2f5ffc33619555a22d7f8b897850e0fce5b728c4ac2c9aa9eb9",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_060_tick420.png",
+      "size_bytes": 23930,
+      "sha256": "10233f9f322f6621aeec76b18e4ae3cd1718b35ffa89eea1f2f93a4d4091a0b5",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_061_tick421.png",
+      "size_bytes": 23965,
+      "sha256": "a090c55204fd4f565ace0b2d1c80c4269c291245ddd0546da7910b15b15f030e",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_062_tick422.png",
+      "size_bytes": 23946,
+      "sha256": "ba289071809828e796338eef7ce4d042bf0595e6d86f526e9feaebefc5a02b69",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_063_tick423.png",
+      "size_bytes": 23755,
+      "sha256": "6a61bb8050559da1b9c9877e8f29a372ce5534ff8876062e27ceaa2a3c5f938c",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_064_tick424.png",
+      "size_bytes": 23418,
+      "sha256": "af07d226d5e3a7a6720f50a64d68c88bd704b61607d1a49b78f8c754eb012684",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_065_tick425.png",
+      "size_bytes": 23300,
+      "sha256": "059646e181e27e2a3533c56be50ee5c5d333bf61fee2d30b913ffefbe58123c1",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_066_tick426.png",
+      "size_bytes": 23503,
+      "sha256": "7e925c7811250cc32932060b798bbaea3c44b4bf3f65246475f8285b63bb9382",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_067_tick427.png",
+      "size_bytes": 23361,
+      "sha256": "93aee36553bc6f60eab52d9d3a31bd6f2ceb87a715307ddc34e43fd4ab58f05a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_068_tick428.png",
+      "size_bytes": 23426,
+      "sha256": "9c1bc57b1deb12123f4ff973a7249b1b5329807fc5eea4853f6211650e5c379d",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_069_tick429.png",
+      "size_bytes": 23450,
+      "sha256": "ae6cbabd7c38acab3be16c97fbda3cf4510ec6779a6f7e337032da2f6eb2178a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_070_tick430.png",
+      "size_bytes": 23540,
+      "sha256": "ed3f718781de65045a9e83246dff98321c7db8fd6368278f59e87e405ddc42ec",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_071_tick431.png",
+      "size_bytes": 23518,
+      "sha256": "2e25c686c674499594f0f8b359b4dda836edd5847fd2748e8f3cdaa5fded8572",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_072_tick432.png",
+      "size_bytes": 23522,
+      "sha256": "4e3a9980368559c2e0b05e7b61d0c806cfc30352dab72f5ec1cd15c8d7c21163",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_073_tick433.png",
+      "size_bytes": 23744,
+      "sha256": "8e51c44a99c72a76b7c3db6cda2aa65a75ecf9a5010226717bfb7d05e7045b8e",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_074_tick434.png",
+      "size_bytes": 23954,
+      "sha256": "9a5419b93fdb04aaee271da2ec6abb17904e483625c4f49b433a0660580bd957",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_075_tick435.png",
+      "size_bytes": 23837,
+      "sha256": "e70d5c2b8e5d52563523b6372388a5aaf065827c31f2619b6788e9b568519762",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_076_tick436.png",
+      "size_bytes": 24057,
+      "sha256": "4d14896dda13364f1c2b67611724662b2584cee7d72d248b337aa9a9ed613e47",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_077_tick437.png",
+      "size_bytes": 23848,
+      "sha256": "22487640692cb8a9cd29ddd58a4d4052de77d4a2bac9a28fb96eb836e4c2903a",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_078_tick438.png",
+      "size_bytes": 24115,
+      "sha256": "fc366fa1ae6dcd8f9bdefcc156352737a6c157ae185d11025926c68a5c27d6b6",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_079_tick439.png",
+      "size_bytes": 23874,
+      "sha256": "b2b45e2062e76f676e827087a14748845de3810e6e6d10f5e5b716a0f55b0d46",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_080_tick440.png",
+      "size_bytes": 23602,
+      "sha256": "7b407c62c1fb34062147b516f519e5cb39becc91004dd20f7bd4cead867258a7",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_081_tick441.png",
+      "size_bytes": 23776,
+      "sha256": "fa9492fa8de711d1ea8cf9b74a2868e4b613b052d416481c0ac98604c231c4b9",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_082_tick442.png",
+      "size_bytes": 23682,
+      "sha256": "68f15c7c7ddec3fd79a100a199752db84d228655753998735890a32db1e2d342",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_083_tick443.png",
+      "size_bytes": 23664,
+      "sha256": "c5a5c6cfd6d9278ad446a23ce220d087d6f727880dc3e0076de90948d989d6a7",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_084_tick444.png",
+      "size_bytes": 23759,
+      "sha256": "4c7c6a04091df05a06ce60084371d0c255bfb11d131922b7976285adfaaefa2f",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_085_tick445.png",
+      "size_bytes": 23693,
+      "sha256": "1838ac9c0c6bff41bcfe496c3265d92b26930befb5ae74bbbd4583f0d4f3bee2",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_086_tick446.png",
+      "size_bytes": 24018,
+      "sha256": "cee46723dde02952f165b9826d52a7d66c6e186db14bcefeea28c27b9c8ec825",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_087_tick447.png",
+      "size_bytes": 23783,
+      "sha256": "ffe02749246e8c294d9a75758a5791ea84eae01bc78e6af0460f8d267dfe9ed9",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_088_tick448.png",
+      "size_bytes": 23892,
+      "sha256": "1dea011e1de2c4ff8a0796ec8471a339a1868729fa55fbec8c9f3f7a26674225",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_089_tick449.png",
+      "size_bytes": 23752,
+      "sha256": "d698f17cb2e659bcfaabcd7ad98e58b42394000103195b5314d11c32d63ccae2",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_090_tick450.png",
+      "size_bytes": 23790,
+      "sha256": "c4ac961fb321a7ab6c17d444b7e0b491adbc332ef2fd7ebda98834b9204d34c6",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_091_tick451.png",
+      "size_bytes": 23576,
+      "sha256": "c93948d51daf191b5b4936f2eef3ae4179596d09c0f4d21399af68a8e5754bff",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_092_tick452.png",
+      "size_bytes": 23863,
+      "sha256": "188ffdaf8477363d911da76c4734f744deb8fd8351330a79f6505fc093d76099",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_093_tick453.png",
+      "size_bytes": 23860,
+      "sha256": "61a03fbdb6fa50643018c9ec6f5d768ce786221586e181dc2679d6874fc899c8",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_094_tick454.png",
+      "size_bytes": 23821,
+      "sha256": "d1efe98ff97b9464f49a3b458076d63e760df05d108a9e3a35c5feb9647d9775",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_095_tick455.png",
+      "size_bytes": 23689,
+      "sha256": "c929aa94f4cdf163e443021b9ebebc5ce0e62a14759975cad8417f23dbdf9ab6",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_096_tick456.png",
+      "size_bytes": 23959,
+      "sha256": "0683085697ed952db664d822ad9e18fbdf3326119494bcfae81e3deb90056ac9",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_097_tick457.png",
+      "size_bytes": 23717,
+      "sha256": "f6600984e919014b41753b6982ac6cbac52df6eac95fbd5372e186857426a10e",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_098_tick458.png",
+      "size_bytes": 23982,
+      "sha256": "e02b21bc589307e4a3eda69498a5445af1f536e04f4491af6a02fe0ef855a069",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\frames\\frame_combat_099_tick459.png",
+      "size_bytes": 23715,
+      "sha256": "aebfdc627ef08494f9ddcb8fa5914aac025da1a630465b12cea071713b457b9e",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f2_hollow_forge_combat_telemetry\\videos\\mc_forge_hollow_combat_attack_20fps.mp4",
+      "size_bytes": 56749,
+      "sha256": "4c889ed5b25e2a74c90dc4b009a50d5ac2bd6e552f0694763adb4e86ed6e8147",
+      "category": "f2_hollow_forge_combat_telemetry"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\contact_sheet_d6_armor_3angles.png",
+      "size_bytes": 51387,
+      "sha256": "16aaccb19d0b69ec0886c27a06d36dbc43ed4209ca0dfdfcb1f89c20fa26e585",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\d6_armor_clipping_audit.json",
+      "size_bytes": 2168,
+      "sha256": "ba8d99336e8ad1d9742d46a3850c6c1b0404bdf131005d22245d95aad6cf4df3",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_00_t0.00s.png",
+      "size_bytes": 17547,
+      "sha256": "bd9087de19adcf25f0d8faebf4e9ee87ef24e12fe2082975b531a051d149a3e7",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_01_t0.10s.png",
+      "size_bytes": 18067,
+      "sha256": "cbb9f2c33d6cd3ecd30b53b0bfc74656372d2bf0cb9ef500521d3412e551bcd0",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_02_t0.20s.png",
+      "size_bytes": 18108,
+      "sha256": "50a652d48cfef9f47edc8631cdb1b00ecbf435784458f2f44555ce1bb4cfb2e2",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_03_t0.30s.png",
+      "size_bytes": 18276,
+      "sha256": "2ff9d79d417a92a41114e7a8ae49b194a018e257be8548e97b1b833fdcba8a41",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_04_t0.40s.png",
+      "size_bytes": 18221,
+      "sha256": "2816ee9f676bf7efc7ce2d4ad893cc3a4aee045cb11bea951d95eddbc0a9b8f9",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_05_t0.50s.png",
+      "size_bytes": 17944,
+      "sha256": "0306f3407cfd50f9f45b1b5283285b42741b2bd6d13851bdc3973de4d7bcebb1",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_06_t0.60s.png",
+      "size_bytes": 18114,
+      "sha256": "f1060fef6af68b7029ca681e610c71c3d028f62c381f83e93e6c62a78ebd3a71",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_07_t0.70s.png",
+      "size_bytes": 17992,
+      "sha256": "dc6a553f0ff3a09d370145d3d5e4414742cd4b7fb30f627804d69a7b4ac4cf18",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_08_t0.80s.png",
+      "size_bytes": 18140,
+      "sha256": "bd3ba225cfb65cd9d8a3144dee934eeb6a6fc52752c136316a8ac64d81da130f",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_09_t0.90s.png",
+      "size_bytes": 18021,
+      "sha256": "66924074a0ad72fa01f86eb9f0fb082389c7414c606f2fd29bf206252452a515",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_10_t1.00s.png",
+      "size_bytes": 18280,
+      "sha256": "7e17bc10b312dfaf3ea7e4045e8def217f70d4ae874fef6ad632702e15c68353",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_11_t1.10s.png",
+      "size_bytes": 18051,
+      "sha256": "34782cc8a9763cfc335d76492cbb2a699adea9e4a0fe1525e326aa2e01e0491a",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_12_t1.20s.png",
+      "size_bytes": 18195,
+      "sha256": "93397122f380036801ade47cd397540e60202c2b115b4d33098147a7da75a4cb",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_13_t1.30s.png",
+      "size_bytes": 18081,
+      "sha256": "956a76d34e4ad3c680cb72f81a33ebb65b778993564df28e9d63b6e0d39523bc",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_14_t1.40s.png",
+      "size_bytes": 17925,
+      "sha256": "3eba961cdb276600e9fb1bf00a7c766dfab9678372d456715a767bb0e8d32941",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_15_t1.50s.png",
+      "size_bytes": 18088,
+      "sha256": "c75e1b608457c361cfa1dfc9a0056730ece72155cf6c9150e492595f93469bf2",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_16_t1.60s.png",
+      "size_bytes": 18212,
+      "sha256": "e37534fd5b247159c70a27f7cb0d12e381edde78c02a1ccdad099d3abb52eb63",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_17_t1.70s.png",
+      "size_bytes": 18161,
+      "sha256": "82910746d904ab9ee7e5cbaef071552447577f9ee0035eb18856dd976e22e396",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_18_t1.80s.png",
+      "size_bytes": 18176,
+      "sha256": "7b9be80d7428e67c9bb6af5ff4d9976e9b9f935557ac8322920ae6b8f1095997",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_19_t1.90s.png",
+      "size_bytes": 18216,
+      "sha256": "d7ff2b63689e5197eb5ef4b08a18ba805e3de04199584c2ad68e7df7ae3d48ea",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_20_t2.00s.png",
+      "size_bytes": 18319,
+      "sha256": "e1421051d1451f5afd785a734e3351d27011605dda2eeb5f899a945f678fb03f",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_21_t2.10s.png",
+      "size_bytes": 18360,
+      "sha256": "b2b67aac9277b121117d47177c9fe4ad0369eecb9ad5dd78fd2e50835cb68a12",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_22_t2.20s.png",
+      "size_bytes": 18110,
+      "sha256": "6ed5d50bbe4c7e32ddc5d05a2b0f23f75fea22cd909cb07c7e776a8bb490581f",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_23_t2.30s.png",
+      "size_bytes": 18356,
+      "sha256": "953ee7ea496aa90ef495b1de3f34f7ffeff1e9ce281b213b0bb2ba9a173072c7",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_24_t2.40s.png",
+      "size_bytes": 18211,
+      "sha256": "740eb2875e38d1ed2a2c078f580fe5cbb984a84490e9652aa968bb2ceb8631d5",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_25_t2.50s.png",
+      "size_bytes": 18318,
+      "sha256": "7fbe443e326263cc8f8bcb04e822d42ae55c7a0889af8b829b8293ee3e7d8803",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_26_t2.60s.png",
+      "size_bytes": 18123,
+      "sha256": "6a6c4e4beeaa804893a7a4529f09a372dec076a3719cdcc9a48de4eb199b4e0c",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_27_t2.70s.png",
+      "size_bytes": 18192,
+      "sha256": "063a828e02e07ee5a835e829eee323b7238394631b4ee9bbd1b2ae4620fc6827",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_28_t2.80s.png",
+      "size_bytes": 17825,
+      "sha256": "d7cbfe5c4c5fb067ed0ab58455f9143d6d7c1c39064f017f4debd6f8211eac6d",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_29_t2.90s.png",
+      "size_bytes": 17799,
+      "sha256": "fcc7e808c368bbea13592c1fbcbc88c574f76c62ee59730d0b31b9c064138d74",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_30_t3.00s.png",
+      "size_bytes": 17695,
+      "sha256": "2fe318f22e282f4efc34bde92bc55e714400251614acff40c40e7b1cc1b22a64",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_31_t3.10s.png",
+      "size_bytes": 17847,
+      "sha256": "eec33a4aad1ed8868657552b23b65002a114f5a89e8995fc2bd95fbb7a284088",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_00_t0.00s.png",
+      "size_bytes": 17788,
+      "sha256": "e6ed7efd5c9d58840736353f1c4457273d250b7653375dbe26106e414c7ede88",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_01_t0.10s.png",
+      "size_bytes": 18255,
+      "sha256": "13243b9e0a7735ea3eddd0c3615748118a865155b8dbecd4d7694879efea8e79",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_02_t0.20s.png",
+      "size_bytes": 18329,
+      "sha256": "6755e468ebb300d1dbdf3ccd02ee66229073ecccdcb985431d75741740469d6b",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_03_t0.30s.png",
+      "size_bytes": 18485,
+      "sha256": "ae517210e00e8dcf97970affcec4015434479b818be8879694821af9e14538ae",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_04_t0.40s.png",
+      "size_bytes": 18417,
+      "sha256": "cd637b3b7149133469ca9b2c8e678b5cb40bbfb822dc4727103ea5c7596117b0",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_05_t0.50s.png",
+      "size_bytes": 18115,
+      "sha256": "22c878edeadcfe5b1b4dc794c70a60505cf077a929009ed3755bf894c9f3e0a1",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_06_t0.60s.png",
+      "size_bytes": 18309,
+      "sha256": "59437f066d93d354250229103dfedf5a0a96d185823e300534b7dbd64ca7e05c",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_07_t0.70s.png",
+      "size_bytes": 18173,
+      "sha256": "eb6a6700e2548233f738ef7324b4dbfc561ceb43a2ba82013406910a7115a4a6",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_08_t0.80s.png",
+      "size_bytes": 18309,
+      "sha256": "1ce7ab49d4e8954b36f2cae6babef9db733be13b885d6563fa68e78e858fe253",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_09_t0.90s.png",
+      "size_bytes": 18228,
+      "sha256": "bad66460b8ebf71edef83a887d47080bd3bfc71c22fad186ae81ec94c6d8b042",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_10_t1.00s.png",
+      "size_bytes": 18461,
+      "sha256": "6add43f23370f976175d4aa38d646861b464cb49544fee7f034e700d7d51fb96",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_11_t1.10s.png",
+      "size_bytes": 18215,
+      "sha256": "6acede312a86861d214c091af80488afba4aef33b63644ef6b1e0ea6873c449c",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_12_t1.20s.png",
+      "size_bytes": 18388,
+      "sha256": "f3ec55f6cf1d7b1cfc4e68010f03211390e28576196a5d8d938d64d25089a2ad",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_13_t1.30s.png",
+      "size_bytes": 18324,
+      "sha256": "81883ff2ece66090f181898a212065a0bb1fb82f9fe7a87875bf33b9854a24d5",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_14_t1.40s.png",
+      "size_bytes": 18140,
+      "sha256": "daeb6a64084d97c9edb1cbc2ae74a4eaebc29e7a9981ef11838c923db629ce2b",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_15_t1.50s.png",
+      "size_bytes": 18276,
+      "sha256": "4ec31bed1fe2963e12bf796cd7e158ac9cb24acb4b966688a818a2332d109af7",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_16_t1.60s.png",
+      "size_bytes": 18393,
+      "sha256": "e5837909aba35673df548675501be39e4c063c7a92f0ff1a5ad0d52005f34d98",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_17_t1.70s.png",
+      "size_bytes": 18348,
+      "sha256": "a5aa6599f183a4cddd8d282fbbd28e7f27114bac2fc82a353788259cf94b9256",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_18_t1.80s.png",
+      "size_bytes": 18384,
+      "sha256": "688346a0b0228095f9ba5253b7625b7ecddf56476988230b5f2d4f0bb26591fe",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_19_t1.90s.png",
+      "size_bytes": 18424,
+      "sha256": "90e53317207074177339382402748aa53347328c276e766a445a034b84163f95",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_20_t2.00s.png",
+      "size_bytes": 18513,
+      "sha256": "09d5f3bc596b4e219bffcbfe3c2903dfef47e2d9d6cc7710ffce5edf43e88769",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_21_t2.10s.png",
+      "size_bytes": 18546,
+      "sha256": "f68545c7b7954f3b946eeb156ead6af3e40f9e7c2f04d4de6172f0744b6faded",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_22_t2.20s.png",
+      "size_bytes": 18270,
+      "sha256": "94772a5849080db43587c3255ada25d983dbea6eafd92c1111e16926c2cdc839",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_23_t2.30s.png",
+      "size_bytes": 18523,
+      "sha256": "44c054f2ca64edf098218d4f01f1420011f2887e5dd0213910f3c768f87c0786",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_24_t2.40s.png",
+      "size_bytes": 18388,
+      "sha256": "627df6646c27821e62e6c1f25dd86e9fa70a400d38ff2f87d4fefd347c786697",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_25_t2.50s.png",
+      "size_bytes": 18520,
+      "sha256": "6492e3bed260cbf450ae52db1dea170c45be81d37c875daad0fe51f217ae0ca2",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_26_t2.60s.png",
+      "size_bytes": 18373,
+      "sha256": "d97abba450209cc0f4264e0c15101ffb38d843fdad0687abfd89a199e2d4dde8",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_27_t2.70s.png",
+      "size_bytes": 18441,
+      "sha256": "b02205a1f8674600fb4cdd328ecc8267589da1f35dd5b9a3dedf6de2bab1a0a4",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_28_t2.80s.png",
+      "size_bytes": 18072,
+      "sha256": "47e23cb02ed4a1e670b4718b19e2ee24b439476145bc74c876f9c57fef0bfd37",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_29_t2.90s.png",
+      "size_bytes": 18051,
+      "sha256": "b295be7cef9ac4b642fab7ab0aeee73f6cec893dccbebb3b066959044019a986",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_30_t3.00s.png",
+      "size_bytes": 17943,
+      "sha256": "10d97f11f1f10ba171f02f82272e5afeeec1c49c5f365d71bae6c128f1fdcb65",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_front_right_31_t3.10s.png",
+      "size_bytes": 18099,
+      "sha256": "cb65b9beb294bebc01c9da9d131259aeda9edc5ed8719c60f5b331a59b8606a6",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_00_t0.00s.png",
+      "size_bytes": 17280,
+      "sha256": "e1dab75a306818edbd62c44ac90e9a65f56a9da3640209bca5aab6c76b4509a9",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_01_t0.10s.png",
+      "size_bytes": 17796,
+      "sha256": "a952ce72e04341195970157efa1cdd30c33bfc26dbd700de5e15eb19bca12035",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_02_t0.20s.png",
+      "size_bytes": 17864,
+      "sha256": "d17b66321380ecad23baf133284a40771568cece51095465b862dbb819e2a901",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_03_t0.30s.png",
+      "size_bytes": 18035,
+      "sha256": "8821b58eac1e116ab01287c413c8d4dbbb137b15ee1a5de3374dc86e60346df0",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_04_t0.40s.png",
+      "size_bytes": 17978,
+      "sha256": "64746fbbd2ffc957754f7307c15ac167f77d3d1a646a95b8e703e01df396abca",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_05_t0.50s.png",
+      "size_bytes": 17731,
+      "sha256": "1ea40ff645524d6e792c6adaf9ca5d5ab34340e8028bf5c84abdced6bf696fa2",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_06_t0.60s.png",
+      "size_bytes": 17935,
+      "sha256": "61d05771c70d6af96c63ea9426c1ef17a23cf22490886f890328809004fc656a",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_07_t0.70s.png",
+      "size_bytes": 17833,
+      "sha256": "577b66e83e778849c4a4f36ab3d9e31a23d19f485beb86870937c81c12eb1ff5",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_08_t0.80s.png",
+      "size_bytes": 17985,
+      "sha256": "8c360442a8e47ae0374df614a240fd8d3d0fd4a2546969be500b55a2414ce966",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_09_t0.90s.png",
+      "size_bytes": 17839,
+      "sha256": "10f7b27cc5523cc3408a0e373f4cfb43c6a8eff6800734ec011421a88781f31c",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_10_t1.00s.png",
+      "size_bytes": 18073,
+      "sha256": "a853e85bf211e8a9b9e1c029509252020667349111fb925e9436ebf07760d378",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_11_t1.10s.png",
+      "size_bytes": 17817,
+      "sha256": "af5d2b4b00cc5dce2764832ab8f5a8b9ccbc47c62dff9afe703ef49463e3be88",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_12_t1.20s.png",
+      "size_bytes": 17961,
+      "sha256": "387d77e0f145076823a221d820cd44eaa21f33131925ed53660126111daff95c",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_13_t1.30s.png",
+      "size_bytes": 17831,
+      "sha256": "93bea80af779a0758ea0bfab6c2cb6acde9ce169f83aaaa398e3376aff92f9f0",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_14_t1.40s.png",
+      "size_bytes": 17627,
+      "sha256": "3acef3ec79a28d7e91cbca97e329fa739fcf4e931cefce9c7de3dbc0003a2ddf",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_15_t1.50s.png",
+      "size_bytes": 17781,
+      "sha256": "10f2c6bbce9838113591ad0c577d353719a577f85543a6d69995c2513488337f",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_16_t1.60s.png",
+      "size_bytes": 17918,
+      "sha256": "bc75eee4d64e08b033e9fc3a8cb9c5d9905b727d1e84a0851d464777860bb49a",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_17_t1.70s.png",
+      "size_bytes": 17882,
+      "sha256": "88fc61edd110262ba1f2e41ec93957a1320c60330cec302431ffe5f557c3a3fd",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_18_t1.80s.png",
+      "size_bytes": 17916,
+      "sha256": "5befff71dee2a7e5f26d9b5a4c6da1e82a14070a7bdb68ad776750daf5579958",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_19_t1.90s.png",
+      "size_bytes": 17941,
+      "sha256": "76ae4f1cb74b462702d0231a917acd742f5ef17bf9b65c6f2404a73a34937c2b",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_20_t2.00s.png",
+      "size_bytes": 18030,
+      "sha256": "78c601c22d12579ed42e3ae16928298129c4d1a0dd4caf70296296c68f956c9c",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_21_t2.10s.png",
+      "size_bytes": 18056,
+      "sha256": "c8088f96f4bc37c8a2cb9fee1e62c6907d7ce2c019a4c8343ecc14aaa83f9a39",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_22_t2.20s.png",
+      "size_bytes": 17815,
+      "sha256": "d0603d75cd4a30afc9f6d7accb787f1b1d63e5be88bc8f14b9cc27189816af30",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_23_t2.30s.png",
+      "size_bytes": 18075,
+      "sha256": "a66016676d71364d6e34f3de646fcdfa890a87fd9eed2c041cf008cb87b448ea",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_24_t2.40s.png",
+      "size_bytes": 17917,
+      "sha256": "ebca521d297a9183af22622f6bad80482380295e3adde5f7e1ad0b69e99794fd",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_25_t2.50s.png",
+      "size_bytes": 18047,
+      "sha256": "200b3200ed33c7ec1356134ead9c2796076c533667d096afc43f6864ed3989b6",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_26_t2.60s.png",
+      "size_bytes": 17853,
+      "sha256": "cd65044caeb67e5af4a79e5e7c1dee24469b5bc2531695ca045fb817a25fec7f",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_27_t2.70s.png",
+      "size_bytes": 17920,
+      "sha256": "ca4a2feb22cc06c5af62b0871b803da6e55ec6adfcfc2da0e8caf2875630e201",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_28_t2.80s.png",
+      "size_bytes": 17550,
+      "sha256": "b93cddd56f4da313da8a40d1c8ec706a0b467fec0127d18ea2305271a8efa1ee",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_29_t2.90s.png",
+      "size_bytes": 17531,
+      "sha256": "83eaad8bca135389e749eb49b504b5792dd7291a41ef72e50ec2cb3489b31b83",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_30_t3.00s.png",
+      "size_bytes": 17422,
+      "sha256": "bffa5d2f77ec304a9fdcc1ccba75e9f1c781c0c37fad873d0cb956e1f20b4cd3",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\frames\\frame_left_31_t3.10s.png",
+      "size_bytes": 17577,
+      "sha256": "8a2cf1a744d2413b1a85da9397d3cd92bab419173e42b0f8a14e58ec313a1adc",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "f3_d6_armor_rig_prototype\\videos\\ag_d6_armor_player_rig_20fps.mp4",
+      "size_bytes": 50296,
+      "sha256": "ed6d6367a19b4d2ed0887444a108ca9c2c4ca41a945a84e5ec9db05a18f76eda",
+      "category": "f3_d6_armor_rig_prototype"
+    },
+    {
+      "path": "relatorio-roundtrip-hollow-combat-frente-d.md",
+      "size_bytes": 14163,
+      "sha256": "e2c6ffeaf8e99b3545ffb4832c2e59cf74c0e77b5a3839376d91be125fde9879",
+      "category": "root"
+    }
+  ]
+}

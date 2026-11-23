@@ -2857,6 +2857,85 @@ public final class MvpRegressionTest {
             eq(InputVector.ZERO, clientTracker.sample(false, true, false, false, false, false, 2040L));
             eq(new InputVector(1, 0), clientTracker.sample(false, true, true, false, false, false, 2150L));
         });
+        test("shunpo 3-phase animation asset and vanish/fov cycle behave deterministically", () -> {
+            try {
+                var json = JsonParser.parseString(java.nio.file.Files.readString(
+                        java.nio.file.Path.of("src/main/resources/assets/bleachmod/player_animation/shunpo_step.json"))).getAsJsonObject();
+                var anim = json.getAsJsonObject("animations").getAsJsonObject("shunpo_step");
+                eq(0.5D, anim.get("animation_length").getAsDouble());
+                yes(!anim.get("loop").getAsBoolean());
+                var bones = anim.getAsJsonObject("bones");
+                for (String bone : List.of("body", "torso", "head", "rightLeg", "leftLeg", "rightArm", "leftArm")) {
+                    yes(bones.has(bone));
+                }
+            } catch (java.io.IOException failure) {
+                throw new AssertionError(failure);
+            }
+            // Preparation (0..1.5t): visible; Execution (1.5..4.5t): vanished; Reappearance (4.5..8t): visible
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(0.0F, 8));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(1.0F, 8));
+            yes(com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(1.5F, 8));
+            yes(com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(3.0F, 8));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(4.5F, 8));
+            yes(!com.bleachmod.client.model.ShunpoVisuals.isVanishedAt(7.5F, 8));
+
+            yes(com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(3.0F, 8) > 8.0D);
+            eq(0.0D, com.bleachmod.client.model.ShunpoVisuals.fovBoostAt(8.0F, 8));
+
+            // Efficiency & residue invariants: lean B&W streak budget (<= 10 quads / 40 vertices per anchor)
+            yes(com.bleachmod.client.model.ShunpoVisuals.STREAKS.length <= 10);
+            yes(com.bleachmod.client.model.ShunpoVisuals.departureIntensityAt(1.5F) > 0.9F);
+            yes(com.bleachmod.client.model.ShunpoVisuals.departureIntensityAt(4.8F) > 0.0F);
+            eq(0.0F, com.bleachmod.client.model.ShunpoVisuals.departureIntensityAt(5.6F));
+            yes(com.bleachmod.client.model.ShunpoVisuals.arrivalIntensityAt(4.5F) > 0.9F);
+            eq(0.0F, com.bleachmod.client.model.ShunpoVisuals.arrivalIntensityAt(7.0F));
+        });
+        test("shunpo 2-charge recharge and hoho mastery distance/recharge scaling behave deterministically", () -> {
+            eq(6.0D, ShunpoService.effectiveDistance(0.0D));
+            eq(7.0D, ShunpoService.effectiveDistance(50.0D));
+            eq(8.0D, ShunpoService.effectiveDistance(100.0D));
+            eq(80, ShunpoService.effectiveRechargeTicks(0.0D));
+            eq(60, ShunpoService.effectiveRechargeTicks(50.0D));
+            eq(40, ShunpoService.effectiveRechargeTicks(100.0D));
+
+            StatusData status = new StatusData();
+            eq(2, status.getShunpoCharges());
+            yes(status.canUseShunpo());
+            status.consumeShunpoCharge(40);
+            eq(1, status.getShunpoCharges());
+            yes(status.canUseShunpo());
+            status.consumeShunpoCharge(40);
+            eq(0, status.getShunpoCharges());
+            yes(!status.canUseShunpo());
+
+            status.clearTransformationState(); // Preserves Shunpo charges across form drops
+            eq(0, status.getShunpoCharges());
+            yes(!status.canUseShunpo());
+
+            for (int i = 0; i < 40; i++) {
+                status.tickTransientState();
+            }
+            eq(1, status.getShunpoCharges());
+            yes(status.canUseShunpo());
+            for (int i = 0; i < 40; i++) {
+                status.tickTransientState();
+            }
+            eq(2, status.getShunpoCharges());
+        });
+        test("dodge practice counter caps at 3 and persists across save/load", () -> {
+            StatusData status = new StatusData();
+            eq(0, status.getDodgePracticeCount());
+            yes(status.recordValidDodge());
+            yes(status.recordValidDodge());
+            yes(status.recordValidDodge());
+            yes(!status.recordValidDodge());
+            eq(StatusData.SHUNPO_REQUIRED_DODGES, status.getDodgePracticeCount());
+
+            CompoundTag saved = status.save();
+            StatusData reloaded = new StatusData();
+            reloaded.load(saved);
+            eq(StatusData.SHUNPO_REQUIRED_DODGES, reloaded.getDodgePracticeCount());
+        });
         System.out.println("PASS: "+count+" regression scenarios");
     }
     private static Map<String,com.bleachmod.server.world.HistoryWorld.Destination> historyManifest(String json){try{var f=java.nio.file.Files.createTempFile("maps",".json");try{java.nio.file.Files.writeString(f,json);return com.bleachmod.server.world.HistoryWorld.parse(f);}finally{java.nio.file.Files.deleteIfExists(f);}}catch(java.io.IOException e){throw new IllegalArgumentException(e);}}

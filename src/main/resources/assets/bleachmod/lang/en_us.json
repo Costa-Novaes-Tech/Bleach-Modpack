@@ -13,6 +13,8 @@
   "hud.bleachmod.quests.automatic": "Automatic",
   "hud.bleachmod.benihime.path_charges": "Path: %s/3 charges",
   "item.bleachmod.benihime": "Benihime",
+  "item.bleachmod.shinigami_yari": "Shinigami Yari Spear",
+  "tooltip.bleachmod.shinigami_yari": "Unique polearm · Reach +1.25",
   "message.bleachmod.benihime.sealed": "Sealed Benihime: train with your sword to discover Shikai.",
   "message.bleachmod.benihime.busy": "Finish your current technique first.",
   "message.bleachmod.benihime.cooldown": "Benihime technique is cooling down.",
@@ -673,5 +675,13 @@
   "message.bleachmod.shunpo.low_stamina": "Insufficient stamina for Shunpo.",
   "message.bleachmod.mentor.recusal_race": "Only Shinigami candidates may learn this Academy discipline.",
   "message.bleachmod.mentor.already_learned": "You have already mastered the fundamentals of this technique.",
-  "message.bleachmod.mentor.purchased": "Technique acquired successfully! Practice in combat to hone your mastery."
+  "message.bleachmod.mentor.purchased": "Technique acquired successfully! Practice in combat to hone your mastery.",
+  "screen.bleachmod.shunpo_mentor.title": "Yoruichi - Shunpo Training",
+  "screen.bleachmod.shunpo_mentor.subtitle": "Hoho Discipline (Academy Post)",
+  "screen.bleachmod.shunpo_mentor.race_req": "Requirement: Shinigami",
+  "screen.bleachmod.shunpo_mentor.dodges": "Valid dodges practiced (Left Alt): %s / %s",
+  "screen.bleachmod.shunpo_mentor.cost": "Training cost: %s SP (Available: %s SP)",
+  "screen.bleachmod.shunpo_mentor.learned": "Shunpo learned! Hoho Mastery: %s%%",
+  "screen.bleachmod.shunpo_mentor.hint": "Practice 3 ground dodges before learning Shunpo. Once learned, Left Alt triggers Shunpo directly.",
+  "screen.bleachmod.shunpo_mentor.learn": "Learn Shunpo (%s SP)"
 }

@@ -1,0 +1,1727 @@
+{
+  "gate": "Gate A \u2014 Baseline & Method",
+  "environment": {
+    "mc_version": "1.20.1",
+    "forge_version": "47.4.10",
+    "geckolib_version": "4.8.4",
+    "skinlayers3d_jar": "build\\visual-lab\\downloads\\skinlayers3d-forge-1.11.4-mc1.20.1.jar",
+    "skinlayers3d_jar_sha256": "df839af815c55fff84136136bc02868d93771f4a7fcbbf9a9f9d0e04c0d29904",
+    "resolution": "1280x720",
+    "renderDistance": 6,
+    "simulationDistance": 6,
+    "graphicsMode": "1 (Fancy)",
+    "clouds": false,
+    "maxFps": 260,
+    "enableVsync": false,
+    "fov": 50,
+    "presentmon_hardware_gpu_fps": "INDISPONIVEL (SeSystemProfilePrivilege ausente na sessao nao elevada)",
+    "classification": "Isolated Harness ONLY (labdspearqa \u2014 NOT full mod runtime)"
+  },
+  "mod_build": {
+    "jar_path": "tools\\lab_d_qa\\forge_spear_qa\\build\\labdspearqa.jar",
+    "jar_bytes": 391208,
+    "jar_sha256": "50f5ae36cecf642c61213baa5772deeb804a003c2af27fd1751845e98360e28c",
+    "java_files": [
+      "ForgeQaHarness.java",
+      "LabDSpearQaMod.java",
+      "PerfBenchHarness.java",
+      "SpearDummyEntity.java",
+      "SpearDummyRenderer.java"
+    ],
+    "classes_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\classes",
+    "resources_dir": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\tools\\lab_d_qa\\forge_spear_qa\\resources"
+  },
+  "static_anim_diag": {
+    "geo_bones": 23,
+    "geo_cubes": 126,
+    "geo_bytes": 50269,
+    "anim_bytes": 726210,
+    "total_keyframes_all_15_clips": 6930,
+    "strictly_collinear_le_0_001": 4,
+    "collinear_pct": 0.06,
+    "clips": {
+      "spear_guard_idle": {
+        "length_s": 2.0,
+        "animated_bones": 18,
+        "total_keyframes": 708,
+        "collinear_le_0_001_deg": 3
+      },
+      "spear_combo_1_thrust": {
+        "length_s": 0.8,
+        "animated_bones": 19,
+        "total_keyframes": 292,
+        "collinear_le_0_001_deg": 0
+      },
+      "spear_combo_2_spin_downcut": {
+        "length_s": 1.2,
+        "animated_bones": 19,
+        "total_keyframes": 415,
+        "collinear_le_0_001_deg": 0
+      },
+      "spear_combo_3_rising_cut": {
+        "length_s": 0.9,
+        "animated_bones": 18,
+        "total_keyframes": 311,
+        "collinear_le_0_001_deg": 0
+      },
+      "spear_combo_4_tornado": {
+        "length_s": 1.0,
+        "animated_bones": 18,
+        "total_keyframes": 331,
+        "collinear_le_0_001_deg": 0
+      },
+      "spear_combo_5_overhead_slam": {
+        "length_s": 1.4,
+        "animated_bones": 18,
+        "total_keyframes": 465,
+        "collinear_le_0_001_deg": 0
+      },
+      "spear_combo_2_to_4_preview": {
+        "length_s": 3.1,
+        "animated_bones": 19,
+        "total_keyframes": 1014,
+        "collinear_le_0_001_deg": 0
+      },
+      "spear_combo_1_to_5_preview": {
+        "length_s": 5.8,
+        "animated_bones": 19,
+        "total_keyframes": 1881,
+        "collinear_le_0_001_deg": 1
+      },
+      "run_start": {
+        "length_s": 0.3,
+        "animated_bones": 18,
+        "total_keyframes": 124,
+        "collinear_le_0_001_deg": 0
+      },
+      "run_loop": {
+        "length_s": 0.6,
+        "animated_bones": 17,
+        "total_keyframes": 225,
+        "collinear_le_0_001_deg": 0
+      },
+      "run_stop": {
+        "length_s": 0.4,
+        "animated_bones": 18,
+        "total_keyframes": 163,
+        "collinear_le_0_001_deg": 0
+      },
+      "spear_run_chain_preview": {
+        "length_s": 1.6,
+        "animated_bones": 18,
+        "total_keyframes": 578,
+        "collinear_le_0_001_deg": 0
+      },
+      "jump_start": {
+        "length_s": 0.35,
+        "animated_bones": 17,
+        "total_keyframes": 127,
+        "collinear_le_0_001_deg": 0
+      },
+      "fall_loop": {
+        "length_s": 0.6,
+        "animated_bones": 17,
+        "total_keyframes": 167,
+        "collinear_le_0_001_deg": 0
+      },
+      "land": {
+        "length_s": 0.35,
+        "animated_bones": 17,
+        "total_keyframes": 129,
+        "collinear_le_0_001_deg": 0
+      }
+    }
+  },
+  "summaries": {
+    "S1_no_animation": {
+      "status": "PASS",
+      "ok_reps": 3,
+      "total_reps": 3,
+      "gecko_entity_count": 0,
+      "skinlayers3d_loaded": false,
+      "wall_duration_s": {
+        "values": [
+          10.204,
+          9.988,
+          10.096
+        ],
+        "median": 10.096,
+        "min": 9.988,
+        "max": 10.204,
+        "outliers_gt_20pct": []
+      },
+      "render_frames_total": {
+        "values": [
+          948.0,
+          505.0,
+          549.0
+        ],
+        "median": 549.0,
+        "min": 505.0,
+        "max": 948.0,
+        "outliers_gt_20pct": [
+          948.0
+        ]
+      },
+      "frame_time_p50_ms": {
+        "values": [
+          1.191,
+          1.356,
+          1.591
+        ],
+        "median": 1.356,
+        "min": 1.191,
+        "max": 1.591,
+        "outliers_gt_20pct": []
+      },
+      "frame_time_p95_ms": {
+        "values": [
+          56.81,
+          132.179,
+          54.598
+        ],
+        "median": 56.81,
+        "min": 54.598,
+        "max": 132.179,
+        "outliers_gt_20pct": [
+          132.179
+        ]
+      },
+      "frame_time_p99_ms": {
+        "values": [
+          109.01,
+          388.073,
+          331.214
+        ],
+        "median": 331.214,
+        "min": 109.01,
+        "max": 388.073,
+        "outliers_gt_20pct": [
+          109.01
+        ]
+      },
+      "frame_time_mean_ms": {
+        "values": [
+          10.457,
+          19.62,
+          18.029
+        ],
+        "median": 18.029,
+        "min": 10.457,
+        "max": 19.62,
+        "outliers_gt_20pct": [
+          10.457
+        ]
+      },
+      "cpu_pct_mean": {
+        "values": [
+          11.84,
+          11.97,
+          12.57
+        ],
+        "median": 11.97,
+        "min": 11.84,
+        "max": 12.57,
+        "outliers_gt_20pct": []
+      },
+      "heap_used_max_mb": {
+        "values": [
+          837.87,
+          844.0,
+          804.55
+        ],
+        "median": 837.87,
+        "min": 804.55,
+        "max": 844.0,
+        "outliers_gt_20pct": []
+      },
+      "gc_count_delta": {
+        "values": [
+          3.0,
+          2.0,
+          2.0
+        ],
+        "median": 2.0,
+        "min": 2.0,
+        "max": 3.0,
+        "outliers_gt_20pct": [
+          3.0
+        ]
+      },
+      "gc_time_ms_delta": {
+        "values": [
+          27.0,
+          24.0,
+          25.0
+        ],
+        "median": 25.0,
+        "min": 24.0,
+        "max": 27.0,
+        "outliers_gt_20pct": []
+      },
+      "description": "0 entidades GeckoLib (mundo plano + observador)"
+    },
+    "S2_guard_idle": {
+      "status": "PASS",
+      "ok_reps": 3,
+      "total_reps": 3,
+      "gecko_entity_count": 1,
+      "skinlayers3d_loaded": false,
+      "wall_duration_s": {
+        "values": [
+          9.892,
+          9.662,
+          9.685
+        ],
+        "median": 9.685,
+        "min": 9.662,
+        "max": 9.892,
+        "outliers_gt_20pct": []
+      },
+      "render_frames_total": {
+        "values": [
+          296.0,
+          545.0,
+          183.0
+        ],
+        "median": 296.0,
+        "min": 183.0,
+        "max": 545.0,
+        "outliers_gt_20pct": [
+          545.0,
+          183.0
+        ]
+      },
+      "frame_time_p50_ms": {
+        "values": [
+          2.327,
+          2.318,
+          3.856
+        ],
+        "median": 2.327,
+        "min": 2.318,
+        "max": 3.856,
+        "outliers_gt_20pct": [
+          3.856
+        ]
+      },
+      "frame_time_p95_ms": {
+        "values": [
+          238.169,
+          75.718,
+          273.775
+        ],
+        "median": 238.169,
+        "min": 75.718,
+        "max": 273.775,
+        "outliers_gt_20pct": [
+          75.718
+        ]
+      },
+      "frame_time_p99_ms": {
+        "values": [
+          430.461,
+          269.069,
+          367.929
+        ],
+        "median": 367.929,
+        "min": 269.069,
+        "max": 430.461,
+        "outliers_gt_20pct": [
+          269.069
+        ]
+      },
+      "frame_time_mean_ms": {
+        "values": [
+          32.85,
+          17.653,
+          52.518
+        ],
+        "median": 32.85,
+        "min": 17.653,
+        "max": 52.518,
+        "outliers_gt_20pct": [
+          17.653,
+          52.518
+        ]
+      },
+      "cpu_pct_mean": {
+        "values": [
+          12.45,
+          12.34,
+          11.48
+        ],
+        "median": 12.34,
+        "min": 11.48,
+        "max": 12.45,
+        "outliers_gt_20pct": []
+      },
+      "heap_used_max_mb": {
+        "values": [
+          791.09,
+          748.61,
+          809.9
+        ],
+        "median": 791.09,
+        "min": 748.61,
+        "max": 809.9,
+        "outliers_gt_20pct": []
+      },
+      "gc_count_delta": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "outliers_gt_20pct": []
+      },
+      "gc_time_ms_delta": {
+        "values": [
+          18.0,
+          18.0,
+          7.0
+        ],
+        "median": 18.0,
+        "min": 7.0,
+        "max": 18.0,
+        "outliers_gt_20pct": [
+          7.0
+        ]
+      },
+      "description": "1 entidade v11 em loop continuo spear_guard_idle"
+    },
+    "S3_run_loop": {
+      "status": "PASS",
+      "ok_reps": 3,
+      "total_reps": 3,
+      "gecko_entity_count": 1,
+      "skinlayers3d_loaded": false,
+      "wall_duration_s": {
+        "values": [
+          9.586,
+          9.758,
+          9.692
+        ],
+        "median": 9.692,
+        "min": 9.586,
+        "max": 9.758,
+        "outliers_gt_20pct": []
+      },
+      "render_frames_total": {
+        "values": [
+          387.0,
+          33.0,
+          126.0
+        ],
+        "median": 126.0,
+        "min": 33.0,
+        "max": 387.0,
+        "outliers_gt_20pct": [
+          387.0,
+          33.0
+        ]
+      },
+      "frame_time_p50_ms": {
+        "values": [
+          2.692,
+          307.057,
+          6.397
+        ],
+        "median": 6.397,
+        "min": 2.692,
+        "max": 307.057,
+        "outliers_gt_20pct": [
+          2.692,
+          307.057
+        ]
+      },
+      "frame_time_p95_ms": {
+        "values": [
+          97.387,
+          515.575,
+          365.09
+        ],
+        "median": 365.09,
+        "min": 97.387,
+        "max": 515.575,
+        "outliers_gt_20pct": [
+          97.387,
+          515.575
+        ]
+      },
+      "frame_time_p99_ms": {
+        "values": [
+          180.252,
+          556.593,
+          516.484
+        ],
+        "median": 516.484,
+        "min": 180.252,
+        "max": 556.593,
+        "outliers_gt_20pct": [
+          180.252
+        ]
+      },
+      "frame_time_mean_ms": {
+        "values": [
+          24.208,
+          292.761,
+          76.958
+        ],
+        "median": 76.958,
+        "min": 24.208,
+        "max": 292.761,
+        "outliers_gt_20pct": [
+          24.208,
+          292.761
+        ]
+      },
+      "cpu_pct_mean": {
+        "values": [
+          11.52,
+          11.39,
+          11.51
+        ],
+        "median": 11.51,
+        "min": 11.39,
+        "max": 11.52,
+        "outliers_gt_20pct": []
+      },
+      "heap_used_max_mb": {
+        "values": [
+          750.65,
+          808.8,
+          797.96
+        ],
+        "median": 797.96,
+        "min": 750.65,
+        "max": 808.8,
+        "outliers_gt_20pct": []
+      },
+      "gc_count_delta": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "outliers_gt_20pct": []
+      },
+      "gc_time_ms_delta": {
+        "values": [
+          5.0,
+          4.0,
+          7.0
+        ],
+        "median": 5.0,
+        "min": 4.0,
+        "max": 7.0,
+        "outliers_gt_20pct": [
+          7.0
+        ]
+      },
+      "description": "1 entidade v11 em loop continuo run_loop"
+    },
+    "S4_combo_chain": {
+      "status": "PASS",
+      "ok_reps": 3,
+      "total_reps": 3,
+      "gecko_entity_count": 1,
+      "skinlayers3d_loaded": false,
+      "wall_duration_s": {
+        "values": [
+          9.76,
+          9.995,
+          9.991
+        ],
+        "median": 9.991,
+        "min": 9.76,
+        "max": 9.995,
+        "outliers_gt_20pct": []
+      },
+      "render_frames_total": {
+        "values": [
+          208.0,
+          79.0,
+          181.0
+        ],
+        "median": 181.0,
+        "min": 79.0,
+        "max": 208.0,
+        "outliers_gt_20pct": [
+          79.0
+        ]
+      },
+      "frame_time_p50_ms": {
+        "values": [
+          2.883,
+          36.117,
+          3.076
+        ],
+        "median": 3.076,
+        "min": 2.883,
+        "max": 36.117,
+        "outliers_gt_20pct": [
+          36.117
+        ]
+      },
+      "frame_time_p95_ms": {
+        "values": [
+          207.038,
+          441.995,
+          312.031
+        ],
+        "median": 312.031,
+        "min": 207.038,
+        "max": 441.995,
+        "outliers_gt_20pct": [
+          207.038,
+          441.995
+        ]
+      },
+      "frame_time_p99_ms": {
+        "values": [
+          405.63,
+          632.917,
+          559.078
+        ],
+        "median": 559.078,
+        "min": 405.63,
+        "max": 632.917,
+        "outliers_gt_20pct": [
+          405.63
+        ]
+      },
+      "frame_time_mean_ms": {
+        "values": [
+          45.445,
+          125.198,
+          54.461
+        ],
+        "median": 54.461,
+        "min": 45.445,
+        "max": 125.198,
+        "outliers_gt_20pct": [
+          125.198
+        ]
+      },
+      "cpu_pct_mean": {
+        "values": [
+          11.28,
+          12.54,
+          12.66
+        ],
+        "median": 12.54,
+        "min": 11.28,
+        "max": 12.66,
+        "outliers_gt_20pct": []
+      },
+      "heap_used_max_mb": {
+        "values": [
+          844.82,
+          610.33,
+          780.19
+        ],
+        "median": 780.19,
+        "min": 610.33,
+        "max": 844.82,
+        "outliers_gt_20pct": [
+          610.33
+        ]
+      },
+      "gc_count_delta": {
+        "values": [
+          1.0,
+          2.0,
+          1.0
+        ],
+        "median": 1.0,
+        "min": 1.0,
+        "max": 2.0,
+        "outliers_gt_20pct": [
+          2.0
+        ]
+      },
+      "gc_time_ms_delta": {
+        "values": [
+          2.0,
+          22.0,
+          7.0
+        ],
+        "median": 7.0,
+        "min": 2.0,
+        "max": 22.0,
+        "outliers_gt_20pct": [
+          2.0,
+          22.0
+        ]
+      },
+      "description": "1 entidade v11 em ciclo continuo combo_1..combo_5"
+    },
+    "S5_multi_16": {
+      "status": "PASS",
+      "ok_reps": 3,
+      "total_reps": 3,
+      "gecko_entity_count": 16,
+      "skinlayers3d_loaded": false,
+      "wall_duration_s": {
+        "values": [
+          9.719,
+          10.477,
+          9.813
+        ],
+        "median": 9.813,
+        "min": 9.719,
+        "max": 10.477,
+        "outliers_gt_20pct": []
+      },
+      "render_frames_total": {
+        "values": [
+          119.0,
+          26.0,
+          89.0
+        ],
+        "median": 89.0,
+        "min": 26.0,
+        "max": 119.0,
+        "outliers_gt_20pct": [
+          119.0,
+          26.0
+        ]
+      },
+      "frame_time_p50_ms": {
+        "values": [
+          34.346,
+          392.912,
+          41.065
+        ],
+        "median": 41.065,
+        "min": 34.346,
+        "max": 392.912,
+        "outliers_gt_20pct": [
+          392.912
+        ]
+      },
+      "frame_time_p95_ms": {
+        "values": [
+          313.127,
+          585.64,
+          348.622
+        ],
+        "median": 348.622,
+        "min": 313.127,
+        "max": 585.64,
+        "outliers_gt_20pct": [
+          585.64
+        ]
+      },
+      "frame_time_p99_ms": {
+        "values": [
+          529.801,
+          634.143,
+          514.45
+        ],
+        "median": 529.801,
+        "min": 514.45,
+        "max": 634.143,
+        "outliers_gt_20pct": []
+      },
+      "frame_time_mean_ms": {
+        "values": [
+          78.348,
+          402.661,
+          109.541
+        ],
+        "median": 109.541,
+        "min": 78.348,
+        "max": 402.661,
+        "outliers_gt_20pct": [
+          78.348,
+          402.661
+        ]
+      },
+      "cpu_pct_mean": {
+        "values": [
+          14.54,
+          13.85,
+          13.39
+        ],
+        "median": 13.85,
+        "min": 13.39,
+        "max": 14.54,
+        "outliers_gt_20pct": []
+      },
+      "heap_used_max_mb": {
+        "values": [
+          1005.21,
+          817.79,
+          804.41
+        ],
+        "median": 817.79,
+        "min": 804.41,
+        "max": 1005.21,
+        "outliers_gt_20pct": [
+          1005.21
+        ]
+      },
+      "gc_count_delta": {
+        "values": [
+          1.0,
+          3.0,
+          0.0
+        ],
+        "median": 1.0,
+        "min": 0.0,
+        "max": 3.0,
+        "outliers_gt_20pct": [
+          3.0,
+          0.0
+        ]
+      },
+      "gc_time_ms_delta": {
+        "values": [
+          15.0,
+          26.0,
+          0.0
+        ],
+        "median": 15.0,
+        "min": 0.0,
+        "max": 26.0,
+        "outliers_gt_20pct": [
+          26.0,
+          0.0
+        ]
+      },
+      "description": "16 entidades v11 animadas simultaneamente (368 bones / 2016 cubos)"
+    },
+    "S6_skinlayers_off": {
+      "status": "PASS",
+      "ok_reps": 3,
+      "total_reps": 3,
+      "gecko_entity_count": 0,
+      "skinlayers3d_loaded": false,
+      "wall_duration_s": {
+        "values": [
+          9.762,
+          9.743,
+          9.959
+        ],
+        "median": 9.762,
+        "min": 9.743,
+        "max": 9.959,
+        "outliers_gt_20pct": []
+      },
+      "render_frames_total": {
+        "values": [
+          169.0,
+          207.0,
+          216.0
+        ],
+        "median": 207.0,
+        "min": 169.0,
+        "max": 216.0,
+        "outliers_gt_20pct": []
+      },
+      "frame_time_p50_ms": {
+        "values": [
+          3.203,
+          2.145,
+          2.268
+        ],
+        "median": 2.268,
+        "min": 2.145,
+        "max": 3.203,
+        "outliers_gt_20pct": [
+          3.203
+        ]
+      },
+      "frame_time_p95_ms": {
+        "values": [
+          355.663,
+          283.137,
+          345.037
+        ],
+        "median": 345.037,
+        "min": 283.137,
+        "max": 355.663,
+        "outliers_gt_20pct": []
+      },
+      "frame_time_p99_ms": {
+        "values": [
+          514.05,
+          475.936,
+          578.243
+        ],
+        "median": 514.05,
+        "min": 475.936,
+        "max": 578.243,
+        "outliers_gt_20pct": []
+      },
+      "frame_time_mean_ms": {
+        "values": [
+          55.96,
+          45.851,
+          43.824
+        ],
+        "median": 45.851,
+        "min": 43.824,
+        "max": 55.96,
+        "outliers_gt_20pct": [
+          55.96
+        ]
+      },
+      "cpu_pct_mean": {
+        "values": [
+          13.38,
+          11.27,
+          11.85
+        ],
+        "median": 11.85,
+        "min": 11.27,
+        "max": 13.38,
+        "outliers_gt_20pct": []
+      },
+      "heap_used_max_mb": {
+        "values": [
+          794.84,
+          825.65,
+          772.19
+        ],
+        "median": 794.84,
+        "min": 772.19,
+        "max": 825.65,
+        "outliers_gt_20pct": []
+      },
+      "gc_count_delta": {
+        "values": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "median": 1.0,
+        "min": 0.0,
+        "max": 1.0,
+        "outliers_gt_20pct": [
+          0.0
+        ]
+      },
+      "gc_time_ms_delta": {
+        "values": [
+          0.0,
+          22.0,
+          7.0
+        ],
+        "median": 7.0,
+        "min": 0.0,
+        "max": 22.0,
+        "outliers_gt_20pct": [
+          0.0,
+          22.0
+        ]
+      },
+      "description": "Jogador 3a pessoa visivel com Skin Layers 3D AUSENTE"
+    },
+    "S6_skinlayers_on": {
+      "status": "FAIL",
+      "ok_reps": 0,
+      "total_reps": 3,
+      "errors": [
+        [
+          "[19nov.2026 20:06:45.692] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)",
+          "[19nov.2026 20:07:00.913] [Render thread/FATAL] [mixin/]: Mixin apply failed skinlayers3d.mixins.json:NativeImageMixin -> com.mojang.blaze3d.platform.NativeImage: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json",
+          "org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json"
+        ],
+        [
+          "[19nov.2026 20:07:16.821] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)",
+          "[19nov.2026 20:07:32.398] [Render thread/FATAL] [mixin/]: Mixin apply failed skinlayers3d.mixins.json:NativeImageMixin -> com.mojang.blaze3d.platform.NativeImage: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json",
+          "org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json"
+        ],
+        [
+          "[19nov.2026 20:07:50.588] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)",
+          "[19nov.2026 20:08:13.681] [Render thread/FATAL] [mixin/]: Mixin apply failed skinlayers3d.mixins.json:NativeImageMixin -> com.mojang.blaze3d.platform.NativeImage: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json",
+          "org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json"
+        ]
+      ],
+      "description": "Jogador 3a pessoa visivel com skinlayers3d-1.11.4-mc1.20.1 ATIVO"
+    }
+  },
+  "raw_runs": [
+    {
+      "scenario": "S1_no_animation",
+      "rep": 1,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S1_no_animation_rep1.png",
+      "metrics": {
+        "scenario": "S1_no_animation",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 0,
+        "wall_duration_s": 10.2039,
+        "render_frame_intervals": 947,
+        "render_frames_total": 948,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 10.457,
+          "p50": 1.191,
+          "p95": 56.81,
+          "p99": 109.01,
+          "min": 0.422,
+          "max": 394.163,
+          "stddev": 30.081
+        },
+        "process_cpu_pct_mean": 11.84,
+        "process_cpu_pct_max": 21.19,
+        "process_cpu_time_ms_delta": 14843.75,
+        "heap_used_mb_mean": 580.27,
+        "heap_used_mb_max": 837.87,
+        "heap_committed_mb_max": 1064.0,
+        "non_heap_mb_max": 182.43,
+        "gc_count_delta": 3,
+        "gc_time_ms_delta": 27
+      },
+      "description": "0 entidades GeckoLib (mundo plano + observador)"
+    },
+    {
+      "scenario": "S1_no_animation",
+      "rep": 2,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S1_no_animation_rep2.png",
+      "metrics": {
+        "scenario": "S1_no_animation",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 0,
+        "wall_duration_s": 9.9877,
+        "render_frame_intervals": 504,
+        "render_frames_total": 505,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 19.62,
+          "p50": 1.356,
+          "p95": 132.179,
+          "p99": 388.073,
+          "min": 0.404,
+          "max": 609.425,
+          "stddev": 67.551
+        },
+        "process_cpu_pct_mean": 11.97,
+        "process_cpu_pct_max": 19.73,
+        "process_cpu_time_ms_delta": 14843.75,
+        "heap_used_mb_mean": 713.26,
+        "heap_used_mb_max": 844.0,
+        "heap_committed_mb_max": 1055.0,
+        "non_heap_mb_max": 179.84,
+        "gc_count_delta": 2,
+        "gc_time_ms_delta": 24
+      },
+      "description": "0 entidades GeckoLib (mundo plano + observador)"
+    },
+    {
+      "scenario": "S1_no_animation",
+      "rep": 3,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S1_no_animation_rep3.png",
+      "metrics": {
+        "scenario": "S1_no_animation",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 0,
+        "wall_duration_s": 10.0963,
+        "render_frame_intervals": 548,
+        "render_frames_total": 549,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 18.029,
+          "p50": 1.591,
+          "p95": 54.598,
+          "p99": 331.214,
+          "min": 0.375,
+          "max": 592.434,
+          "stddev": 60.134
+        },
+        "process_cpu_pct_mean": 12.57,
+        "process_cpu_pct_max": 18.93,
+        "process_cpu_time_ms_delta": 15125.0,
+        "heap_used_mb_mean": 706.14,
+        "heap_used_mb_max": 804.55,
+        "heap_committed_mb_max": 992.0,
+        "non_heap_mb_max": 180.13,
+        "gc_count_delta": 2,
+        "gc_time_ms_delta": 25
+      },
+      "description": "0 entidades GeckoLib (mundo plano + observador)"
+    },
+    {
+      "scenario": "S2_guard_idle",
+      "rep": 1,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S2_guard_idle_rep1.png",
+      "metrics": {
+        "scenario": "S2_guard_idle",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.8919,
+        "render_frame_intervals": 295,
+        "render_frames_total": 296,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 32.85,
+          "p50": 2.327,
+          "p95": 238.169,
+          "p99": 430.461,
+          "min": 0.874,
+          "max": 453.589,
+          "stddev": 83.856
+        },
+        "process_cpu_pct_mean": 12.45,
+        "process_cpu_pct_max": 18.41,
+        "process_cpu_time_ms_delta": 15500.0,
+        "heap_used_mb_mean": 643.15,
+        "heap_used_mb_max": 791.09,
+        "heap_committed_mb_max": 1019.0,
+        "non_heap_mb_max": 183.33,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 18
+      },
+      "description": "1 entidade v11 em loop continuo spear_guard_idle"
+    },
+    {
+      "scenario": "S2_guard_idle",
+      "rep": 2,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S2_guard_idle_rep2.png",
+      "metrics": {
+        "scenario": "S2_guard_idle",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.6616,
+        "render_frame_intervals": 544,
+        "render_frames_total": 545,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 17.653,
+          "p50": 2.318,
+          "p95": 75.718,
+          "p99": 269.069,
+          "min": 0.642,
+          "max": 453.33,
+          "stddev": 47.967
+        },
+        "process_cpu_pct_mean": 12.34,
+        "process_cpu_pct_max": 18.58,
+        "process_cpu_time_ms_delta": 14203.13,
+        "heap_used_mb_mean": 606.95,
+        "heap_used_mb_max": 748.61,
+        "heap_committed_mb_max": 1047.0,
+        "non_heap_mb_max": 183.02,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 18
+      },
+      "description": "1 entidade v11 em loop continuo spear_guard_idle"
+    },
+    {
+      "scenario": "S2_guard_idle",
+      "rep": 3,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S2_guard_idle_rep3.png",
+      "metrics": {
+        "scenario": "S2_guard_idle",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.6854,
+        "render_frame_intervals": 182,
+        "render_frames_total": 183,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 52.518,
+          "p50": 3.856,
+          "p95": 273.775,
+          "p99": 367.929,
+          "min": 1.43,
+          "max": 407.322,
+          "stddev": 85.989
+        },
+        "process_cpu_pct_mean": 11.48,
+        "process_cpu_pct_max": 15.62,
+        "process_cpu_time_ms_delta": 12937.5,
+        "heap_used_mb_mean": 573.71,
+        "heap_used_mb_max": 809.9,
+        "heap_committed_mb_max": 1144.0,
+        "non_heap_mb_max": 181.06,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 7
+      },
+      "description": "1 entidade v11 em loop continuo spear_guard_idle"
+    },
+    {
+      "scenario": "S3_run_loop",
+      "rep": 1,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S3_run_loop_rep1.png",
+      "metrics": {
+        "scenario": "S3_run_loop",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.5859,
+        "render_frame_intervals": 386,
+        "render_frames_total": 387,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 24.208,
+          "p50": 2.692,
+          "p95": 97.387,
+          "p99": 180.252,
+          "min": 0.86,
+          "max": 531.183,
+          "stddev": 46.813
+        },
+        "process_cpu_pct_mean": 11.52,
+        "process_cpu_pct_max": 16.2,
+        "process_cpu_time_ms_delta": 13531.25,
+        "heap_used_mb_mean": 588.79,
+        "heap_used_mb_max": 750.65,
+        "heap_committed_mb_max": 1029.0,
+        "non_heap_mb_max": 181.83,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 5
+      },
+      "description": "1 entidade v11 em loop continuo run_loop"
+    },
+    {
+      "scenario": "S3_run_loop",
+      "rep": 2,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S3_run_loop_rep2.png",
+      "metrics": {
+        "scenario": "S3_run_loop",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.7581,
+        "render_frame_intervals": 32,
+        "render_frames_total": 33,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 292.761,
+          "p50": 307.057,
+          "p95": 515.575,
+          "p99": 556.593,
+          "min": 61.219,
+          "max": 564.869,
+          "stddev": 134.36
+        },
+        "process_cpu_pct_mean": 11.39,
+        "process_cpu_pct_max": 22.89,
+        "process_cpu_time_ms_delta": 12718.75,
+        "heap_used_mb_mean": 696.59,
+        "heap_used_mb_max": 808.8,
+        "heap_committed_mb_max": 989.0,
+        "non_heap_mb_max": 181.47,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 4
+      },
+      "description": "1 entidade v11 em loop continuo run_loop"
+    },
+    {
+      "scenario": "S3_run_loop",
+      "rep": 3,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S3_run_loop_rep3.png",
+      "metrics": {
+        "scenario": "S3_run_loop",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.6922,
+        "render_frame_intervals": 125,
+        "render_frames_total": 126,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 76.958,
+          "p50": 6.397,
+          "p95": 365.09,
+          "p99": 516.484,
+          "min": 1.142,
+          "max": 536.05,
+          "stddev": 120.652
+        },
+        "process_cpu_pct_mean": 11.51,
+        "process_cpu_pct_max": 17.64,
+        "process_cpu_time_ms_delta": 13234.38,
+        "heap_used_mb_mean": 597.78,
+        "heap_used_mb_max": 797.96,
+        "heap_committed_mb_max": 1072.0,
+        "non_heap_mb_max": 179.65,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 7
+      },
+      "description": "1 entidade v11 em loop continuo run_loop"
+    },
+    {
+      "scenario": "S4_combo_chain",
+      "rep": 1,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S4_combo_chain_rep1.png",
+      "metrics": {
+        "scenario": "S4_combo_chain",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.7604,
+        "render_frame_intervals": 207,
+        "render_frames_total": 208,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 45.445,
+          "p50": 2.883,
+          "p95": 207.038,
+          "p99": 405.63,
+          "min": 1.324,
+          "max": 575.952,
+          "stddev": 85.668
+        },
+        "process_cpu_pct_mean": 11.28,
+        "process_cpu_pct_max": 16.28,
+        "process_cpu_time_ms_delta": 12859.38,
+        "heap_used_mb_mean": 602.07,
+        "heap_used_mb_max": 844.82,
+        "heap_committed_mb_max": 1105.0,
+        "non_heap_mb_max": 180.94,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 2
+      },
+      "description": "1 entidade v11 em ciclo continuo combo_1..combo_5"
+    },
+    {
+      "scenario": "S4_combo_chain",
+      "rep": 2,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S4_combo_chain_rep2.png",
+      "metrics": {
+        "scenario": "S4_combo_chain",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.9953,
+        "render_frame_intervals": 78,
+        "render_frames_total": 79,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 125.198,
+          "p50": 36.117,
+          "p95": 441.995,
+          "p99": 632.917,
+          "min": 1.411,
+          "max": 705.135,
+          "stddev": 170.641
+        },
+        "process_cpu_pct_mean": 12.54,
+        "process_cpu_pct_max": 20.54,
+        "process_cpu_time_ms_delta": 15000.0,
+        "heap_used_mb_mean": 516.97,
+        "heap_used_mb_max": 610.33,
+        "heap_committed_mb_max": 992.0,
+        "non_heap_mb_max": 181.81,
+        "gc_count_delta": 2,
+        "gc_time_ms_delta": 22
+      },
+      "description": "1 entidade v11 em ciclo continuo combo_1..combo_5"
+    },
+    {
+      "scenario": "S4_combo_chain",
+      "rep": 3,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S4_combo_chain_rep3.png",
+      "metrics": {
+        "scenario": "S4_combo_chain",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 1,
+        "wall_duration_s": 9.9908,
+        "render_frame_intervals": 180,
+        "render_frames_total": 181,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 54.461,
+          "p50": 3.076,
+          "p95": 312.031,
+          "p99": 559.078,
+          "min": 1.426,
+          "max": 642.972,
+          "stddev": 119.126
+        },
+        "process_cpu_pct_mean": 12.66,
+        "process_cpu_pct_max": 25.26,
+        "process_cpu_time_ms_delta": 15531.25,
+        "heap_used_mb_mean": 659.36,
+        "heap_used_mb_max": 780.19,
+        "heap_committed_mb_max": 1020.0,
+        "non_heap_mb_max": 182.36,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 7
+      },
+      "description": "1 entidade v11 em ciclo continuo combo_1..combo_5"
+    },
+    {
+      "scenario": "S5_multi_16",
+      "rep": 1,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S5_multi_16_rep1.png",
+      "metrics": {
+        "scenario": "S5_multi_16",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 16,
+        "wall_duration_s": 9.7188,
+        "render_frame_intervals": 118,
+        "render_frames_total": 119,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 78.348,
+          "p50": 34.346,
+          "p95": 313.127,
+          "p99": 529.801,
+          "min": 3.204,
+          "max": 591.447,
+          "stddev": 118.731
+        },
+        "process_cpu_pct_mean": 14.54,
+        "process_cpu_pct_max": 22.18,
+        "process_cpu_time_ms_delta": 17312.5,
+        "heap_used_mb_mean": 806.52,
+        "heap_used_mb_max": 1005.21,
+        "heap_committed_mb_max": 1358.0,
+        "non_heap_mb_max": 184.12,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 15
+      },
+      "description": "16 entidades v11 animadas simultaneamente (368 bones / 2016 cubos)"
+    },
+    {
+      "scenario": "S5_multi_16",
+      "rep": 2,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S5_multi_16_rep2.png",
+      "metrics": {
+        "scenario": "S5_multi_16",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 16,
+        "wall_duration_s": 10.4775,
+        "render_frame_intervals": 25,
+        "render_frames_total": 26,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 402.661,
+          "p50": 392.912,
+          "p95": 585.64,
+          "p99": 634.143,
+          "min": 250.691,
+          "max": 647.788,
+          "stddev": 113.209
+        },
+        "process_cpu_pct_mean": 13.85,
+        "process_cpu_pct_max": 29.99,
+        "process_cpu_time_ms_delta": 17593.75,
+        "heap_used_mb_mean": 546.1,
+        "heap_used_mb_max": 817.79,
+        "heap_committed_mb_max": 1039.0,
+        "non_heap_mb_max": 181.17,
+        "gc_count_delta": 3,
+        "gc_time_ms_delta": 26
+      },
+      "description": "16 entidades v11 animadas simultaneamente (368 bones / 2016 cubos)"
+    },
+    {
+      "scenario": "S5_multi_16",
+      "rep": 3,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S5_multi_16_rep3.png",
+      "metrics": {
+        "scenario": "S5_multi_16",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 16,
+        "wall_duration_s": 9.8132,
+        "render_frame_intervals": 88,
+        "render_frames_total": 89,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 109.541,
+          "p50": 41.065,
+          "p95": 348.622,
+          "p99": 514.45,
+          "min": 3.226,
+          "max": 584.084,
+          "stddev": 128.448
+        },
+        "process_cpu_pct_mean": 13.39,
+        "process_cpu_pct_max": 19.76,
+        "process_cpu_time_ms_delta": 15703.13,
+        "heap_used_mb_mean": 627.06,
+        "heap_used_mb_max": 804.41,
+        "heap_committed_mb_max": 1123.0,
+        "non_heap_mb_max": 182.33,
+        "gc_count_delta": 0,
+        "gc_time_ms_delta": 0
+      },
+      "description": "16 entidades v11 animadas simultaneamente (368 bones / 2016 cubos)"
+    },
+    {
+      "scenario": "S6_skinlayers_off",
+      "rep": 1,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S6_skinlayers_off_rep1.png",
+      "metrics": {
+        "scenario": "S6_skinlayers_off",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 0,
+        "wall_duration_s": 9.7618,
+        "render_frame_intervals": 168,
+        "render_frames_total": 169,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 55.96,
+          "p50": 3.203,
+          "p95": 355.663,
+          "p99": 514.05,
+          "min": 1.388,
+          "max": 694.693,
+          "stddev": 120.254
+        },
+        "process_cpu_pct_mean": 13.38,
+        "process_cpu_pct_max": 30.31,
+        "process_cpu_time_ms_delta": 15890.63,
+        "heap_used_mb_mean": 659.81,
+        "heap_used_mb_max": 794.84,
+        "heap_committed_mb_max": 1179.0,
+        "non_heap_mb_max": 181.4,
+        "gc_count_delta": 0,
+        "gc_time_ms_delta": 0
+      },
+      "description": "Jogador 3a pessoa visivel com Skin Layers 3D AUSENTE"
+    },
+    {
+      "scenario": "S6_skinlayers_off",
+      "rep": 2,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S6_skinlayers_off_rep2.png",
+      "metrics": {
+        "scenario": "S6_skinlayers_off",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 0,
+        "wall_duration_s": 9.7426,
+        "render_frame_intervals": 206,
+        "render_frames_total": 207,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 45.851,
+          "p50": 2.145,
+          "p95": 283.137,
+          "p99": 475.936,
+          "min": 0.933,
+          "max": 555.233,
+          "stddev": 97.498
+        },
+        "process_cpu_pct_mean": 11.27,
+        "process_cpu_pct_max": 18.79,
+        "process_cpu_time_ms_delta": 12968.75,
+        "heap_used_mb_mean": 577.3,
+        "heap_used_mb_max": 825.65,
+        "heap_committed_mb_max": 1175.0,
+        "non_heap_mb_max": 179.85,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 22
+      },
+      "description": "Jogador 3a pessoa visivel com Skin Layers 3D AUSENTE"
+    },
+    {
+      "scenario": "S6_skinlayers_off",
+      "rep": 3,
+      "with_skinlayers": false,
+      "returncode": 0,
+      "elapsed_total_s": null,
+      "completed_ok": true,
+      "unexpected_log_errors": [],
+      "screenshot": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\screenshots_verificacao\\verify_S6_skinlayers_off_rep3.png",
+      "metrics": {
+        "scenario": "S6_skinlayers_off",
+        "qa_version": "v11",
+        "skinlayers3d_loaded": false,
+        "warmup_ticks": 120,
+        "measure_ticks": 200,
+        "gecko_entity_count": 0,
+        "wall_duration_s": 9.9585,
+        "render_frame_intervals": 215,
+        "render_frames_total": 216,
+        "jvm_rendertick_frame_time_ms": {
+          "mean": 43.824,
+          "p50": 2.268,
+          "p95": 345.037,
+          "p99": 578.243,
+          "min": 0.732,
+          "max": 692.118,
+          "stddev": 115.557
+        },
+        "process_cpu_pct_mean": 11.85,
+        "process_cpu_pct_max": 18.55,
+        "process_cpu_time_ms_delta": 13968.75,
+        "heap_used_mb_mean": 564.46,
+        "heap_used_mb_max": 772.19,
+        "heap_committed_mb_max": 1070.0,
+        "non_heap_mb_max": 180.37,
+        "gc_count_delta": 1,
+        "gc_time_ms_delta": 7
+      },
+      "description": "Jogador 3a pessoa visivel com Skin Layers 3D AUSENTE"
+    },
+    {
+      "scenario": "S6_skinlayers_on",
+      "rep": 1,
+      "with_skinlayers": true,
+      "returncode": 1,
+      "elapsed_total_s": null,
+      "completed_ok": false,
+      "unexpected_log_errors": [
+        "[19nov.2026 20:06:45.692] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)",
+        "[19nov.2026 20:07:00.913] [Render thread/FATAL] [mixin/]: Mixin apply failed skinlayers3d.mixins.json:NativeImageMixin -> com.mojang.blaze3d.platform.NativeImage: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json",
+        "org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json"
+      ],
+      "screenshot": null,
+      "metrics": {},
+      "description": "Jogador 3a pessoa visivel com skinlayers3d-1.11.4-mc1.20.1 ATIVO"
+    },
+    {
+      "scenario": "S6_skinlayers_on",
+      "rep": 2,
+      "with_skinlayers": true,
+      "returncode": 1,
+      "elapsed_total_s": null,
+      "completed_ok": false,
+      "unexpected_log_errors": [
+        "[19nov.2026 20:07:16.821] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)",
+        "[19nov.2026 20:07:32.398] [Render thread/FATAL] [mixin/]: Mixin apply failed skinlayers3d.mixins.json:NativeImageMixin -> com.mojang.blaze3d.platform.NativeImage: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json",
+        "org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json"
+      ],
+      "screenshot": null,
+      "metrics": {},
+      "description": "Jogador 3a pessoa visivel com skinlayers3d-1.11.4-mc1.20.1 ATIVO"
+    },
+    {
+      "scenario": "S6_skinlayers_on",
+      "rep": 3,
+      "with_skinlayers": true,
+      "returncode": 1,
+      "elapsed_total_s": null,
+      "completed_ok": false,
+      "unexpected_log_errors": [
+        "[19nov.2026 20:07:50.588] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)",
+        "[19nov.2026 20:08:13.681] [Render thread/FATAL] [mixin/]: Mixin apply failed skinlayers3d.mixins.json:NativeImageMixin -> com.mojang.blaze3d.platform.NativeImage: org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json",
+        "org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: @Shadow field f_84964_ was not located in the target class com.mojang.blaze3d.platform.NativeImage. Using refmap skinlayers3d.refmap.mixins.json"
+      ],
+      "screenshot": null,
+      "metrics": {},
+      "description": "Jogador 3a pessoa visivel com skinlayers3d-1.11.4-mc1.20.1 ATIVO"
+    }
+  ],
+  "charts": [
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\graficos_e_pranchas\\chart_gate_a_baseline_frametime_cpu.png",
+    "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-gate-a-perf-baseline\\graficos_e_pranchas\\sheet_gate_a_scenarios_verify.png"
+  ]
+}

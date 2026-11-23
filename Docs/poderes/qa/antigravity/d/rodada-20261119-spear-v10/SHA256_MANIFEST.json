@@ -1,0 +1,98 @@
+{
+  "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear.bbmodel": {
+    "bytes": 3130224,
+    "sha256": "999dab2613d48948f49e4a426b63e5e73d93eafae076a09ff67f51f82dbedc69"
+  },
+  "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear.animation.json": {
+    "bytes": 726450,
+    "sha256": "e0c993f4674b20f6c678ee4e8f90e2749c004a22df85ddc62a54932f8b765e33"
+  },
+  "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear.export.geo.json": {
+    "bytes": 50269,
+    "sha256": "15b93def303521afe383c62e27684a4845b5e8992c2b78f4e46e65dcf21f48d8"
+  },
+  "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear.roundtrip.bbmodel": {
+    "bytes": 1296271,
+    "sha256": "1ce361f9fbcd51e65875aadd405242acccfff1885ff000d54ebb40ffe0acf4b8"
+  },
+  "tools/models/lab/antigravity/rodada_20261119_spear_v10/ag_d_v10_spear_qa_stage.bbmodel": {
+    "bytes": 3136803,
+    "sha256": "99d35be87eb266f21021306a7ff887240d99fbb92d7d42b6f7b69536d9979bcb"
+  },
+  "tools/lab_d_qa/forge_spear_qa/build/labdspearqa.jar": {
+    "bytes": 310281,
+    "sha256": "c73160281f654b419493b4727bdb7a542b8226f9a3c5c3befac54e16c0384ddb"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f0_rig_modelos/ag_d_v10_spear.bbmodel": {
+    "bytes": 3130224,
+    "sha256": "999dab2613d48948f49e4a426b63e5e73d93eafae076a09ff67f51f82dbedc69"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f0_rig_modelos/ag_d_v10_spear.animation.json": {
+    "bytes": 726450,
+    "sha256": "e0c993f4674b20f6c678ee4e8f90e2749c004a22df85ddc62a54932f8b765e33"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f0_rig_modelos/ag_d_v10_spear.export.geo.json": {
+    "bytes": 50269,
+    "sha256": "15b93def303521afe383c62e27684a4845b5e8992c2b78f4e46e65dcf21f48d8"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f0_rig_modelos/ag_d_combatant_v10_spear_texture.png": {
+    "bytes": 1229,
+    "sha256": "f675a179faccbf30a6757869162e4190a4d44ef0119d3139ac76792982e60e9e"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/comparacao_v9_vs_v10/comparacao_v10_antes_vs_depois_run_start_stop_slide.png": {
+    "bytes": 323852,
+    "sha256": "3f5c62eb5ac4490d158cd482e23a5be6122f4a861c73d2be291ec592ae2f656a"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f3_videos_20fps/prova_curta_antes_depois_run_start_stop.mp4": {
+    "bytes": 86409,
+    "sha256": "db4d8bb1703f65cf8ef9639e610e6f6d003522124b13c74e0565f6e3c1dceb26"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f3_videos_20fps/run_start.mp4": {
+    "bytes": 59416,
+    "sha256": "876d7d55d87cbf312490538e79a5f9a2265761315868b1ede400a94207bb8a7d"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f3_videos_20fps/run_stop.mp4": {
+    "bytes": 71466,
+    "sha256": "92ba036c1023a1690c30f8b2277bfbae9bd2d2a9eef218276262a138c82ca8cf"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f3_videos_20fps/run_loop.mp4": {
+    "bytes": 237726,
+    "sha256": "1ff16bcbd319cd152ca164b06f0d9bea518b43d420a283025d133d1266551e0f"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f3_videos_20fps/spear_guard_idle.mp4": {
+    "bytes": 127766,
+    "sha256": "e1e2bc29134e069630713f747c8cc5a33878dd0431a8c99c4e9a8b85808bb848"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f3_videos_20fps/spear_combo_1_to_5_preview.mp4": {
+    "bytes": 706733,
+    "sha256": "31492571bd567cc1f7013a24a20cfc127b6ddb93cdf9182fa39bd8e31dbb11b7"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f4_forge_qa_runtime/forge_spear_v10_qa_20fps.mp4": {
+    "bytes": 2157965,
+    "sha256": "e126fda6a0997c08778cf7abb61b745da24acf529cce23cb97f3b7fef7eb2711"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/f4_forge_qa_runtime/forge_spear_v10_contact_sheet.png": {
+    "bytes": 1318754,
+    "sha256": "a75fbdaf2e116947ae3c13d3ad3bee852b314b44fbd17ad5c98167973e053604"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/telemetria/v10_blockbench_live_results.json": {
+    "bytes": 20959,
+    "sha256": "ad9b11c3e40dc0b63a2d6803c84d6293b442e91d06d42073b413fe9fc170848c"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/telemetria/v10_forge_qa_results.json": {
+    "bytes": 8563,
+    "sha256": "efad198888bd1cb3ef5f0acf471bbb13351728f14ace99597730dac95379c1ab"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/telemetria/v10_fk_telemetry.json": {
+    "bytes": 14839,
+    "sha256": "c65ebd5f646d9ef5556fe2a7b94c8625b6b6ac5b569f583d4644b37dc4081e4b"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/telemetria/v10_obb_telemetry.json": {
+    "bytes": 22465,
+    "sha256": "d500b08014b07e3783fb9d284493ad0c92b52d78c3b3ac9a8f2bd49835cec0af"
+  },
+  "Docs/poderes/qa/antigravity/d/rodada-20261119-spear-v10/telemetria/v10_vs_v9_metrics_delta.json": {
+    "bytes": 4362,
+    "sha256": "b96491053f169ac2dc75e8d6c824895346f3530098a98dc6c781a3d885b3d2c2"
+  }
+}

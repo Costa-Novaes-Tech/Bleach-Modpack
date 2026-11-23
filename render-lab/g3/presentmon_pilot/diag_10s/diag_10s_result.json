@@ -1,0 +1,18 @@
+﻿{
+    "status":  "SUCCESS",
+    "failure_reason":  null,
+    "target_pid":  33448,
+    "executable":  "C:\\Users\\joaop\\Downloads\\Projeto_Programacao_BleachMod\\Bleach-Modpack\\build\\visual-lab\\tools\\presentmon\\2.6.0\\PresentMon-2.6.0-x64.exe",
+    "effective_args":  "--process_id 33448 --session_name g3_diag10s_33448_20261117153654 --timed 10 --terminate_after_timed --no_console_stats --output_file C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\diag_10s\\diag_10s.csv",
+    "exit_code":  0,
+    "csv_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\diag_10s\\diag_10s.csv",
+    "csv_exists":  true,
+    "csv_bytes":  439564,
+    "header_valid":  true,
+    "sample_rows":  1960,
+    "all_pid_match":  true,
+    "duration_s":  9.957,
+    "stdout_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\diag_10s\\diag_10s.stdout.txt",
+    "stderr_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\diag_10s\\diag_10s.stderr.txt",
+    "finished_at":  "2026-11-17T15:37:16.8367018-03:00"
+}

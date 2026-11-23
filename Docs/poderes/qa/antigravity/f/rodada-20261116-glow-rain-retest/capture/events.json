@@ -1,0 +1,237 @@
+[
+  {
+    "t_wall": 1794844304.897,
+    "kind": "world_created",
+    "path": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2\\saves\\F2-Photon2-GlowRainRetest-20261116",
+    "data_version": 3955
+  },
+  {
+    "t_wall": 1794844305.021,
+    "kind": "client_launched",
+    "pid": 8212,
+    "world": "F2-Photon2-GlowRainRetest-20261116",
+    "profile": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon2",
+    "version": "neoforge-21.1.265"
+  },
+  {
+    "t_wall": 1794844351.488,
+    "kind": "window",
+    "hwnd": 1706080,
+    "title": "Minecraft NeoForge* 1.21.1 - Singleplayer"
+  },
+  {
+    "t_wall": 1794844352.735,
+    "kind": "command",
+    "label": "setup_00",
+    "command": "/gamemode creative @p"
+  },
+  {
+    "t_wall": 1794844353.929,
+    "kind": "command",
+    "label": "setup_01",
+    "command": "/time set 12500"
+  },
+  {
+    "t_wall": 1794844355.105,
+    "kind": "command",
+    "label": "setup_02",
+    "command": "/weather rain"
+  },
+  {
+    "t_wall": 1794844356.433,
+    "kind": "command",
+    "label": "setup_03",
+    "command": "/gamerule doDaylightCycle false"
+  },
+  {
+    "t_wall": 1794844357.755,
+    "kind": "command",
+    "label": "setup_04",
+    "command": "/gamerule doWeatherCycle false"
+  },
+  {
+    "t_wall": 1794844359.066,
+    "kind": "command",
+    "label": "setup_05",
+    "command": "/gamerule doMobSpawning false"
+  },
+  {
+    "t_wall": 1794844360.405,
+    "kind": "command",
+    "label": "setup_06",
+    "command": "/kill @e[type=!minecraft:player]"
+  },
+  {
+    "t_wall": 1794844361.871,
+    "kind": "command",
+    "label": "setup_07",
+    "command": "/fill 20 -61 -6 34 -61 6 minecraft:stone_bricks"
+  },
+  {
+    "t_wall": 1794844363.259,
+    "kind": "command",
+    "label": "setup_08",
+    "command": "/fill 20 -60 -6 34 -50 6 minecraft:air"
+  },
+  {
+    "t_wall": 1794844364.74,
+    "kind": "command",
+    "label": "setup_09",
+    "command": "/fill 32 -60 -5 32 -55 5 minecraft:white_concrete"
+  },
+  {
+    "t_wall": 1794844366.139,
+    "kind": "command",
+    "label": "setup_10",
+    "command": "/setblock 27 -60 -2 minecraft:oak_fence"
+  },
+  {
+    "t_wall": 1794844367.529,
+    "kind": "command",
+    "label": "setup_11",
+    "command": "/setblock 27 -60 2 minecraft:oak_fence"
+  },
+  {
+    "t_wall": 1794844368.9,
+    "kind": "command",
+    "label": "setup_12",
+    "command": "/photon_client clear_client_fx_cache"
+  },
+  {
+    "t_wall": 1794844370.202,
+    "kind": "command",
+    "label": "setup_13",
+    "command": "/tp @p 22.5 -59.0 0.5 -88 10"
+  },
+  {
+    "t_wall": 1794844371.824,
+    "kind": "framebuffer_screenshot",
+    "label": "rain_baseline_off",
+    "source": "2026-11-16_12.52.51.png",
+    "file": "00_rain_baseline_off.png",
+    "bytes": 482293,
+    "sha256": "a6569aae60fb0208ef063b8386e4556263a381a2037e8569169aff0e19333ce5"
+  },
+  {
+    "t_wall": 1794844373.192,
+    "kind": "command",
+    "label": "vanilla_torch_on",
+    "command": "/setblock 27 -59 -2 minecraft:torch"
+  },
+  {
+    "t_wall": 1794844374.606,
+    "kind": "command",
+    "label": "vanilla_lantern_on",
+    "command": "/setblock 27 -59 2 minecraft:soul_lantern"
+  },
+  {
+    "t_wall": 1794844376.293,
+    "kind": "framebuffer_screenshot",
+    "label": "rain_vanilla_reference",
+    "source": "2026-11-16_12.52.56.png",
+    "file": "01_rain_vanilla_reference.png",
+    "bytes": 643388,
+    "sha256": "78e659db0c4d3b501d0a3ccb2ed430cad8207ec379408cd6a0809cc699176b24"
+  },
+  {
+    "t_wall": 1794844377.637,
+    "kind": "command",
+    "label": "vanilla_torch_off",
+    "command": "/setblock 27 -59 -2 minecraft:air"
+  },
+  {
+    "t_wall": 1794844378.983,
+    "kind": "command",
+    "label": "vanilla_lantern_off",
+    "command": "/setblock 27 -59 2 minecraft:air"
+  },
+  {
+    "t_wall": 1794844380.564,
+    "kind": "command",
+    "label": "on_restrained_torch",
+    "command": "/photon fx photon:fx_f2_glow_restrained_torch block 27 -59 -2"
+  },
+  {
+    "t_wall": 1794844382.209,
+    "kind": "command",
+    "label": "on_restrained_soul_lantern",
+    "command": "/photon fx photon:fx_f2_glow_restrained_soul_lantern block 27 -59 2"
+  },
+  {
+    "t_wall": 1794844384.451,
+    "kind": "framebuffer_screenshot",
+    "label": "rain_restrained_photon_pair",
+    "source": "2026-11-16_12.53.04.png",
+    "file": "02_rain_restrained_photon_pair.png",
+    "bytes": 870070,
+    "sha256": "d327d21471ef829fab968af6707c46d65d53c97a0e27a262321d1f9c101509fd"
+  },
+  {
+    "t_wall": 1794844385.84,
+    "kind": "command",
+    "label": "off_restrained_torch",
+    "command": "/photon fx remove block 27 -59 -2 true"
+  },
+  {
+    "t_wall": 1794844387.22,
+    "kind": "command",
+    "label": "off_restrained_soul_lantern",
+    "command": "/photon fx remove block 27 -59 2 true"
+  },
+  {
+    "t_wall": 1794844388.349,
+    "kind": "framebuffer_screenshot",
+    "label": "rain_restrained_after_cleanup",
+    "source": "2026-11-16_12.53.08.png",
+    "file": "03_rain_restrained_after_cleanup.png",
+    "bytes": 476941,
+    "sha256": "7fc0f24ea2dd6f3e51b0a1c5a65beb9cf46b4f27e6fc8fee1e9a386db3b62591"
+  },
+  {
+    "t_wall": 1794844389.926,
+    "kind": "command",
+    "label": "on_cinematic_torch",
+    "command": "/photon fx photon:fx_f2_glow_cinematic_torch block 27 -59 -2"
+  },
+  {
+    "t_wall": 1794844391.557,
+    "kind": "command",
+    "label": "on_cinematic_soul_lantern",
+    "command": "/photon fx photon:fx_f2_glow_cinematic_soul_lantern block 27 -59 2"
+  },
+  {
+    "t_wall": 1794844393.801,
+    "kind": "framebuffer_screenshot",
+    "label": "rain_cinematic_photon_pair",
+    "source": "2026-11-16_12.53.13.png",
+    "file": "04_rain_cinematic_photon_pair.png",
+    "bytes": 874774,
+    "sha256": "99e71a9bd75f4e49dc1c60ab9ee4f4f86b3a5c4b28d9fd85f7bfeffa0315e018"
+  },
+  {
+    "t_wall": 1794844395.192,
+    "kind": "command",
+    "label": "off_cinematic_torch",
+    "command": "/photon fx remove block 27 -59 -2 true"
+  },
+  {
+    "t_wall": 1794844396.574,
+    "kind": "command",
+    "label": "off_cinematic_soul_lantern",
+    "command": "/photon fx remove block 27 -59 2 true"
+  },
+  {
+    "t_wall": 1794844397.695,
+    "kind": "framebuffer_screenshot",
+    "label": "rain_cinematic_after_cleanup",
+    "source": "2026-11-16_12.53.17.png",
+    "file": "05_rain_cinematic_after_cleanup.png",
+    "bytes": 485970,
+    "sha256": "6fed84118450b8b49d188f28ffc4f95d81e71ee8c89214c9cd2dacd0e7230a08"
+  },
+  {
+    "t_wall": 1794844402.108,
+    "kind": "client_stopped",
+    "code": 0
+  }
+]

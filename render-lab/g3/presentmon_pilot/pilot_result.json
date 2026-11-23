@@ -1,0 +1,57 @@
+﻿{
+    "overall_status":  "FAILED",
+    "failure_reason":  "One or more repetitions failed duration, PID, or CSV validation.",
+    "target_pid":  28036,
+    "duration_rule":  "TimeInMs span in [55s, 65s] and 100% ProcessID == 28036",
+    "finished_at":  "2026-11-17T15:07:12.3140097-03:00",
+    "repetitions":  [
+                        {
+                            "repetition":  1,
+                            "session_name":  "g3_pilot_rep1_28036_20261117150359",
+                            "status":  "FAILED",
+                            "exit_code":  0,
+                            "csv_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\raw\\pilot_04_g2_light__A_vila_dia__rep1.csv",
+                            "csv_bytes":  0,
+                            "sample_rows":  0,
+                            "header_valid":  false,
+                            "all_pid_match":  false,
+                            "mismatched_pid_rows":  0,
+                            "time_start_ms":  null,
+                            "time_end_ms":  null,
+                            "duration_s":  null,
+                            "reason":  "CSV file was not created"
+                        },
+                        {
+                            "repetition":  2,
+                            "session_name":  "g3_pilot_rep2_28036_20261117150504",
+                            "status":  "FAILED",
+                            "exit_code":  0,
+                            "csv_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\raw\\pilot_04_g2_light__A_vila_dia__rep2.csv",
+                            "csv_bytes":  0,
+                            "sample_rows":  0,
+                            "header_valid":  false,
+                            "all_pid_match":  false,
+                            "mismatched_pid_rows":  0,
+                            "time_start_ms":  null,
+                            "time_end_ms":  null,
+                            "duration_s":  null,
+                            "reason":  "CSV file was not created"
+                        },
+                        {
+                            "repetition":  3,
+                            "session_name":  "g3_pilot_rep3_28036_20261117150608",
+                            "status":  "FAILED",
+                            "exit_code":  0,
+                            "csv_path":  "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack\\antigravity-graphics-lab\\render-lab\\g3\\presentmon_pilot\\raw\\pilot_04_g2_light__A_vila_dia__rep3.csv",
+                            "csv_bytes":  0,
+                            "sample_rows":  0,
+                            "header_valid":  false,
+                            "all_pid_match":  false,
+                            "mismatched_pid_rows":  0,
+                            "time_start_ms":  null,
+                            "time_end_ms":  null,
+                            "duration_s":  null,
+                            "reason":  "CSV file was not created"
+                        }
+                    ]
+}

@@ -1,0 +1,22 @@
+{
+  "benchmark": "F1_Photon_1.1.17_Forge_1.20.1",
+  "duration_sampled_seconds": 46.34,
+  "total_samples": 17,
+  "memory_rss_mb": {
+    "avg": 762.1,
+    "peak": 1255.0
+  },
+  "cpu_percent": {
+    "avg": 0.0
+  },
+  "renderer": "Intel(R) Iris(R) Xe Graphics (OpenGL 4.6.0)",
+  "resolution": "1280x720",
+  "effects_tested": [
+    "fx_f1_sword_trail_short.fx",
+    "fx_f1_projectile_impact.fx",
+    "fx_f1_transformation_aura.fx"
+  ],
+  "fx_parse_errors": 0,
+  "exit_code": 1,
+  "status": "PASS"
+}

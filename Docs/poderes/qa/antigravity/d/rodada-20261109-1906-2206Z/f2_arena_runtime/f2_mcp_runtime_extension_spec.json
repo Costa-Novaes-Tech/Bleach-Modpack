@@ -1,0 +1,307 @@
+{
+  "evaluated_server": "bleach-design-runtime",
+  "source_files_inspected": [
+    "tools/antigravity/bleach-design-runtime-mcp.mjs",
+    "tools/antigravity/runtime.mjs"
+  ],
+  "currently_exposed_tools": [
+    {
+      "name": "start_design_task",
+      "allowed_tasks_in_code": [
+        "compileJava",
+        "gameTestServer",
+        "hollowQa",
+        "benihimeQa",
+        "verifyDesignEnv"
+      ],
+      "observed_behavior": "Inicia processos Gradle em background e grava manifesto em tools/models/lab/runs/<jobId>.json."
+    },
+    {
+      "name": "design_task_status",
+      "observed_behavior": "Lê o manifesto JSON do job e retorna as últimas linhas do log (máximo 120 linhas). Validado com testes negativos ('Unknown job' e 'Invalid job id')."
+    }
+  ],
+  "critical_finding_checkout_branch_lock": {
+    "location": "tools/antigravity/runtime.mjs lines 8-35 (assertSafeRepo)",
+    "hardcoded_DESIGN_ROOT": "C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-design",
+    "hardcoded_REQUIRED_BRANCH": "codex/design-poderes-criaturas",
+    "impact_on_frente_d": "start_design_task chama assertSafeRepo() antes de disparar qualquer tarefa Gradle. Como o processo MCP aponta fixamente para DESIGN_ROOT ('Bleach-Modpack-design') e exige REQUIRED_BRANCH ('codex/design-poderes-criaturas'), enquanto a Frente D opera em worktree isolada ('C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack', branch 'antigravity_lab_qa_modpack'), qualquer execução via start_design_task compilaria/testaria o checkout errado ou falharia na trava de branch.",
+    "proposed_fix_specification": "Permitir lista de worktrees/branches autorizadas por frente (ex.: mapa { 'D': { root: '.../antigravity_lab_qa_modpack', branch: 'antigravity_lab_qa_modpack' } }) validada por canonical realpath dentro de .gemini/antigravity/worktrees/Bleach-Modpack-design/*, mantendo bloqueado o checkout principal 'Bleach-Modpack' e a branch 'main'."
+  },
+  "proposed_restricted_qa_mcp_extension": {
+    "server_name": "bleach-design-runtime (v0.2-qa-arena-extension)",
+    "transport": "Local loopback bridge (127.0.0.1:25585 JSON-RPC between MCP process and Forge Client/Server QA harness mod module active ONLY when -PdesignQaArena=true)",
+    "security_guardrails": [
+      "Desativado por completo em builds normais/produção (só registra listener se System.getProperty('bleachmod.qa.arena.bridge') == 'true' em loopback 127.0.0.1).",
+      "Zero eval/exec arbitrário de comandos de sistema ou de console Minecraft (/op, /give, /execute bloqueados).",
+      "Allowlist estrita de entidades de teste (apenas namespace 'bleachmod:qa_*' e dummies dentro dos limites da arena 32x32).",
+      "Paths de captura e validação restritos por canonical path à pasta Docs/poderes/qa/antigravity/d/<rodada>/ e tools/models/lab/."
+    ],
+    "typed_tools_schema": [
+      {
+        "name": "status",
+        "description": "Retorna estado da worktree, branch, versão do Forge/GeckoLib/PlayerAnimator, estado da Arena 32x32 e FPS/TPS atuais.",
+        "arguments": {
+          "worktreeId": {
+            "type": "string",
+            "enum": [
+              "design-main",
+              "frente-d"
+            ]
+          }
+        },
+        "returns": {
+          "branch": "string",
+          "head": "string",
+          "arenaLoaded": "boolean",
+          "tps": "number",
+          "fps": "number",
+          "activeSubjects": "array"
+        }
+      },
+      {
+        "name": "spawn_test_subject",
+        "description": "Spawna ou reseta um sujeito de teste autorizado em uma das 3 baias da arena determinística.",
+        "arguments": {
+          "subjectType": {
+            "type": "string",
+            "enum": [
+              "player_dummy",
+              "humanoid_npc",
+              "hollow_stalker",
+              "target_dummy"
+            ]
+          },
+          "bayId": {
+            "type": "string",
+            "enum": [
+              "BAY_A_PLAYER_LOCOMOTION_AND_WEAPONS",
+              "BAY_B_HUMANOID_NPC_AND_DUMMY",
+              "BAY_C_NON_HUMANOID_HOLLOW"
+            ]
+          },
+          "localPos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "yawDeg": {
+            "type": "number"
+          }
+        },
+        "returns": {
+          "subjectId": "string",
+          "entityUuid": "string",
+          "worldPos": "array"
+        }
+      },
+      {
+        "name": "set_test_pose",
+        "description": "Aplica pose estática ou congela um frame exato de um clipe para inspeção de silhueta e pivôs.",
+        "arguments": {
+          "subjectId": {
+            "type": "string"
+          },
+          "clipName": {
+            "type": "string"
+          },
+          "timeSeconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 10.0
+          }
+        },
+        "returns": {
+          "applied": "boolean",
+          "boneTransformsWorld": "object"
+        }
+      },
+      {
+        "name": "play_clip",
+        "description": "Reproduz um clipe de animação ou percurso determinístico com controle de velocidade e camadas (VFX ON/OFF, Server Hitbox ON/OFF).",
+        "arguments": {
+          "subjectId": {
+            "type": "string"
+          },
+          "clipName": {
+            "type": "string"
+          },
+          "speedMultiplier": {
+            "type": "number",
+            "enum": [
+              0.25,
+              0.5,
+              1.0
+            ]
+          },
+          "enableVfx": {
+            "type": "boolean"
+          },
+          "enableServerCombat": {
+            "type": "boolean"
+          },
+          "upperBodyMaskOnly": {
+            "type": "boolean"
+          }
+        },
+        "returns": {
+          "playbackId": "string",
+          "startTick": "integer",
+          "expectedEndTick": "integer"
+        }
+      },
+      {
+        "name": "stop_clip",
+        "description": "Interrompe imediatamente ou aplica transição de cancelamento (stun/guard) no clipe ativo para testar limpeza de estado.",
+        "arguments": {
+          "subjectId": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "hard_stop",
+              "blend_to_idle",
+              "cancel_to_guard",
+              "interrupt_stun"
+            ]
+          }
+        },
+        "returns": {
+          "stopped": "boolean",
+          "residualVfxCleared": "boolean",
+          "hitboxClosed": "boolean"
+        }
+      },
+      {
+        "name": "set_weapon",
+        "description": "Equipa uma das 4 famílias de armas de laboratório no socket de mão ou bainha do sujeito.",
+        "arguments": {
+          "subjectId": {
+            "type": "string"
+          },
+          "weaponFamily": {
+            "type": "string",
+            "enum": [
+              "none",
+              "longsword",
+              "dagger",
+              "spear",
+              "heavy_greatsword"
+            ]
+          },
+          "socket": {
+            "type": "string",
+            "enum": [
+              "socket_weapon_right",
+              "socket_weapon_left",
+              "socket_sheath_hip",
+              "socket_sheath_back"
+            ]
+          }
+        },
+        "returns": {
+          "equipped": "boolean",
+          "socketTransform": "object"
+        }
+      },
+      {
+        "name": "set_camera_preset",
+        "description": "Posiciona a câmera de captura em um ângulo determinístico relativo ao sujeito.",
+        "arguments": {
+          "subjectId": {
+            "type": "string"
+          },
+          "preset": {
+            "type": "string",
+            "enum": [
+              "FRONT",
+              "PROFILE_RIGHT",
+              "THREE_QUARTER",
+              "TOP_ORTHO_METRIC"
+            ]
+          }
+        },
+        "returns": {
+          "cameraPos": "array",
+          "cameraYaw": "number",
+          "cameraPitch": "number"
+        }
+      },
+      {
+        "name": "capture_evidence",
+        "description": "Captura sequência contínua de frames a 20 FPS + prancha de contato em 3 ângulos sincronizada por tick.",
+        "arguments": {
+          "subjectId": {
+            "type": "string"
+          },
+          "durationTicks": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 200
+          },
+          "angles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputTag": {
+            "type": "string"
+          }
+        },
+        "returns": {
+          "mp4Path": "string",
+          "contactSheetPath": "string",
+          "telemetryJsonPath": "string",
+          "sha256": "string"
+        }
+      },
+      {
+        "name": "read_test_log",
+        "description": "Lê eventos estruturados de telemetria de combate/animação (foot slip, hit windows, state transitions) filtrados por playbackId.",
+        "arguments": {
+          "playbackId": {
+            "type": "string"
+          },
+          "maxLines": {
+            "type": "integer",
+            "maximum": 200
+          }
+        },
+        "returns": {
+          "events": "array",
+          "anomaliesDetected": "array"
+        }
+      },
+      {
+        "name": "validate_asset",
+        "description": "Valida estaticamente um par .geo.json + .animation.json ou .player_animation.json antes de carregar no runtime.",
+        "arguments": {
+          "geoPath": {
+            "type": "string"
+          },
+          "animationPath": {
+            "type": "string"
+          },
+          "targetEngine": {
+            "type": "string",
+            "enum": [
+              "geckolib4",
+              "playeranimator"
+            ]
+          }
+        },
+        "returns": {
+          "valid": "boolean",
+          "missingBones": "array",
+          "pivotWarnings": "array",
+          "boxUvIssues": "array"
+        }
+      }
+    ]
+  }
+}

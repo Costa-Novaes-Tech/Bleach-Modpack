@@ -1,0 +1,154 @@
+[
+  {
+    "frame_index": 0,
+    "screenshot_file": "screenshots/gait-side-80.png",
+    "game_tick": 81,
+    "simulation_time_sec": 4.05,
+    "client_fps_observed": 5,
+    "video_playback_time_sec": 0.0
+  },
+  {
+    "frame_index": 10,
+    "screenshot_file": "screenshots/gait-side-110.png",
+    "game_tick": 111,
+    "simulation_time_sec": 5.55,
+    "client_fps_observed": 7,
+    "video_playback_time_sec": 0.5
+  },
+  {
+    "frame_index": 20,
+    "screenshot_file": "screenshots/gait-side-136.png",
+    "game_tick": 137,
+    "simulation_time_sec": 6.85,
+    "client_fps_observed": 7,
+    "video_playback_time_sec": 1.0
+  },
+  {
+    "frame_index": 30,
+    "screenshot_file": "screenshots/gait-side-162.png",
+    "game_tick": 162,
+    "simulation_time_sec": 8.1,
+    "client_fps_observed": 8,
+    "video_playback_time_sec": 1.5
+  },
+  {
+    "frame_index": 40,
+    "screenshot_file": "screenshots/gait-side-182.png",
+    "game_tick": 182,
+    "simulation_time_sec": 9.1,
+    "client_fps_observed": 8,
+    "video_playback_time_sec": 2.0
+  },
+  {
+    "frame_index": 50,
+    "screenshot_file": "screenshots/gait-front-202.png",
+    "game_tick": 203,
+    "simulation_time_sec": 10.15,
+    "client_fps_observed": 9,
+    "video_playback_time_sec": 2.5
+  },
+  {
+    "frame_index": 60,
+    "screenshot_file": "screenshots/gait-front-228.png",
+    "game_tick": 228,
+    "simulation_time_sec": 11.4,
+    "client_fps_observed": 8,
+    "video_playback_time_sec": 3.0
+  },
+  {
+    "frame_index": 70,
+    "screenshot_file": "screenshots/gait-front-250.png",
+    "game_tick": 250,
+    "simulation_time_sec": 12.5,
+    "client_fps_observed": 9,
+    "video_playback_time_sec": 3.5
+  },
+  {
+    "frame_index": 80,
+    "screenshot_file": "screenshots/gait-front-270.png",
+    "game_tick": 270,
+    "simulation_time_sec": 13.5,
+    "client_fps_observed": 11,
+    "video_playback_time_sec": 4.0
+  },
+  {
+    "frame_index": 90,
+    "screenshot_file": "screenshots/gait-front-290.png",
+    "game_tick": 290,
+    "simulation_time_sec": 14.5,
+    "client_fps_observed": 11,
+    "video_playback_time_sec": 4.5
+  },
+  {
+    "frame_index": 100,
+    "screenshot_file": "screenshots/gait-front-310.png",
+    "game_tick": 310,
+    "simulation_time_sec": 15.5,
+    "client_fps_observed": 11,
+    "video_playback_time_sec": 5.0
+  },
+  {
+    "frame_index": 110,
+    "screenshot_file": "screenshots/gait-front-330.png",
+    "game_tick": 330,
+    "simulation_time_sec": 16.5,
+    "client_fps_observed": 11,
+    "video_playback_time_sec": 5.5
+  },
+  {
+    "frame_index": 120,
+    "screenshot_file": "screenshots/gait-rear-350.png",
+    "game_tick": 350,
+    "simulation_time_sec": 17.5,
+    "client_fps_observed": 11,
+    "video_playback_time_sec": 6.0
+  },
+  {
+    "frame_index": 130,
+    "screenshot_file": "screenshots/gait-rear-372.png",
+    "game_tick": 373,
+    "simulation_time_sec": 18.65,
+    "client_fps_observed": 11,
+    "video_playback_time_sec": 6.5
+  },
+  {
+    "frame_index": 140,
+    "screenshot_file": "screenshots/gait-rear-392.png",
+    "game_tick": 392,
+    "simulation_time_sec": 19.6,
+    "client_fps_observed": 10,
+    "video_playback_time_sec": 7.0
+  },
+  {
+    "frame_index": 150,
+    "screenshot_file": "screenshots/gait-rear-412.png",
+    "game_tick": 412,
+    "simulation_time_sec": 20.6,
+    "client_fps_observed": 13,
+    "video_playback_time_sec": 7.5
+  },
+  {
+    "frame_index": 160,
+    "screenshot_file": "screenshots/gait-rear-434.png",
+    "game_tick": 434,
+    "simulation_time_sec": 21.7,
+    "client_fps_observed": 11,
+    "video_playback_time_sec": 8.0
+  },
+  {
+    "frame_index": 170,
+    "screenshot_file": "screenshots/gait-rear-456.png",
+    "game_tick": 456,
+    "simulation_time_sec": 22.8,
+    "client_fps_observed": 10,
+    "video_playback_time_sec": 8.5
+  },
+  {
+    "frame_index": 180,
+    "screenshot_file": "screenshots/gait-rear-476.png",
+    "game_tick": 476,
+    "simulation_time_sec": 23.8,
+    "client_fps_observed": 13,
+    "video_playback_time_sec": 9.0
+  }
+]

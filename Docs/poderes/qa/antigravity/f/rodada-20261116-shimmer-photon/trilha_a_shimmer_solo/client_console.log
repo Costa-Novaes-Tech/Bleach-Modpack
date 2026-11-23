@@ -1,0 +1,274 @@
+2026-11-16 13:53:24,998 main WARN Advanced terminal features are not available in this environment
+[13:53:25] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, PhotonLabQA, --version, 1.20.1-forge-47.4.10, --gameDir, C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\profiles\shimmer-g2, --assetsDir, C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\minecraft\assets, --assetIndex, 5, --uuid, 91854967b654458899875257ec7292bd, --accessToken, ????????, --clientId, ${clientid}, --xuid, ${auth_xuid}, --userType, msa, --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, F-Shimmer-Solo-20261116, --launchTarget, forgeclient, --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[13:53:25] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.20.1 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[13:53:25] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\profiles\shimmer-g2\config\fml.toml is not correct. Correcting
+[13:53:25] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[13:53:25] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[13:53:25] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[13:53:25] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[13:53:25] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[13:53:26] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[13:53:26] [main/INFO] [EARLYDISPLAY/]: If this message is the only thing at the bottom of your log before a crash, you probably have a driver issue.
+
+Possible solutions:
+A) Make sure Minecraft is set to prefer high performance graphics in the OS and/or driver control panel
+B) Check for driver updates on the graphics brand's website
+C) Try reinstalling your graphics drivers
+D) If still not working after trying all of the above, ask for further help on the Forge forums or Discord
+
+You can safely ignore this message if the game starts up successfully.
+[13:53:27] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[13:53:27] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/build/visual-lab/minecraft/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23100!/ Service=ModLauncher Env=CLIENT
+[13:53:27] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: Intel(R) Iris(R) Xe Graphics GL version 4.6.0 - Build 32.0.101.7088, Intel
+[13:53:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\minecraft\libraries\net\minecraftforge\fmlcore\1.20.1-47.4.10\fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[13:53:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\minecraft\libraries\net\minecraftforge\javafmllanguage\1.20.1-47.4.10\javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[13:53:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\minecraft\libraries\net\minecraftforge\lowcodelanguage\1.20.1-47.4.10\lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[13:53:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\minecraft\libraries\net\minecraftforge\mclanguage\1.20.1-47.4.10\mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[13:53:28] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[13:53:32] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[13:53:32] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.4.10, --gameDir, C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\profiles\shimmer-g2, --assetsDir, C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\minecraft\assets, --uuid, 91854967b654458899875257ec7292bd, --username, PhotonLabQA, --assetIndex, 5, --accessToken, ????????, --clientId, ${clientid}, --xuid, ${auth_xuid}, --userType, msa, --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, F-Shimmer-Solo-20261116]
+[13:53:35] [pool-4-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[13:53:38] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 203 milliseconds
+[13:53:41] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/build/visual-lab/minecraft/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23158!/assets/.mcassetsroot' uses unexpected schema
+[13:53:41] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/joaop/.gemini/antigravity/worktrees/Bleach-Modpack-design/antigravity_lab_qa_modpack/build/visual-lab/minecraft/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23158!/data/.mcassetsroot' uses unexpected schema
+[13:53:41] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[13:53:42] [Render thread/ERROR] [minecraft/Minecraft]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%23111!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:156) ~[authlib-4.0.43.jar%23111!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.<init>(YggdrasilUserApiService.java:55) ~[authlib-4.0.43.jar%23111!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.createUserApiService(YggdrasilAuthenticationService.java:124) ~[authlib-4.0.43.jar%23111!/:?] {}
+	at net.minecraft.client.Minecraft.m_193585_(Minecraft.java:649) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:413) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[1.20.1-forge-47.4.10.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:85) ~[authlib-4.0.43.jar%23111!/:?] {}
+	at com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:48) ~[authlib-4.0.43.jar%23111!/:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:129) ~[authlib-4.0.43.jar%23111!/:?] {}
+	... 20 more
+[13:53:42] [Render thread/INFO] [minecraft/Minecraft]: Setting user: PhotonLabQA
+[13:53:42] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[13:53:43] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[13:53:43] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[13:53:44] [Worker-Main-1/ERROR] [minecraft/AccountProfileKeyPairManager]: Failed to retrieve profile key pair
+java.io.IOException: Could not retrieve profile key pair
+	at net.minecraft.client.multiplayer.AccountProfileKeyPairManager.m_253252_(AccountProfileKeyPairManager.java:129) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.multiplayer.AccountProfileKeyPairManager.m_252828_(AccountProfileKeyPairManager.java:74) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?] {}
+	at java.util.concurrent.CompletableFuture$AsyncSupply.exec(CompletableFuture.java:1760) ~[?:?] {}
+	at java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655) ~[?:?] {}
+	at java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622) ~[?:?] {}
+	at java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165) ~[?:?] {}
+[13:53:44] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\profiles\shimmer-g2\config\shimmer-client.toml is not correct. Correcting
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key UBO offset was corrected from null to its default, -1. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key Block Bloom Effect was corrected from null to its default, true. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key Using Light Map was corrected from null to its default, true. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key enable colored light was corrected from null to its default, true. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key enable bloom effect was corrected from null to its default, true. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key additive effect was corrected from null to its default, false. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key bloom color attachment number was corrected from null to its default, 1. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key inset shader was corrected from null to its default, false. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key enable buildin setting was corrected from null to its default, true. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\profiles\shimmer-g2\config\forge-client.toml is not correct. Correcting
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[13:53:44] [modloading-worker-0/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[13:53:44] [Worker-Main-6/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[13:53:45] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[13:53:45] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.28
+[13:53:48] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[13:53:48] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[13:53:49] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device OpenAL Soft on Altofalantes (Realtek(R) Audio)
+[13:53:49] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:53:49] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh particle.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_solid.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader fsh rendertype_solid.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_cutout_mipped.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader fsh rendertype_cutout_mipped.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_cutout.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader fsh rendertype_cutout.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_translucent.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_armor_cutout_no_cull.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_solid.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_cutout.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_cutout_no_cull.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_cutout_no_cull_z_offset.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_translucent_cull.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_translucent.
+[13:53:49] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_smooth_cutout.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_decal.
+[13:53:49] [Render thread/INFO] [Shimmer/]: inject shader vsh rendertype_entity_no_outline.
+[13:53:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:53:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:53:50] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:53:50] [Render thread/INFO] [Shimmer/]: buildIn shimmer configuration is enabled, this can be disabled by config file
+[13:53:51] [Render thread/ERROR] [minecraft/PrimaryLevelData]: key missing: DragonFight in {DataVersion:3465,DayTime:18000L,Difficulty:0b,GameRules:{announceAdvancements:"false",doDaylightCycle:"false",doMobSpawning:"false",doWeatherCycle:"false",sendCommandFeedback:"true"},GameType:1,LevelName:"F-Shimmer-Solo-20261116",SpawnX:0,SpawnY:-60,SpawnZ:0,Time:0L,Version:{Id:3465,Name:"1.20.1",Series:"main",Snapshot:0b},WorldGenSettings:{bonus_chest:0b,dimensions:{"minecraft:overworld":{generator:{settings:{biome:"minecraft:plains",features:0b,lakes:0b,layers:[{block:"minecraft:bedrock",height:1},{block:"minecraft:dirt",height:2},{block:"minecraft:grass_block",height:1}],structure_overrides:[]},type:"minecraft:flat"},type:"minecraft:overworld"},"minecraft:the_end":{generator:{biome_source:{type:"minecraft:the_end"},settings:"minecraft:end",type:"minecraft:noise"},type:"minecraft:the_end"},"minecraft:the_nether":{generator:{biome_source:{preset:"minecraft:nether",type:"minecraft:multi_noise"},settings:"minecraft:nether",type:"minecraft:noise"},type:"minecraft:the_nether"}},generate_features:0b,seed:20261116L},allowCommands:1b,clearWeatherTime:999999,hardcore:0b,initialized:1b,rainTime:999999,raining:0b,thunderTime:999999,thundering:0b,version:19133}
+[13:53:52] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[13:53:52] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1271 advancements
+[13:53:53] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[13:53:53] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file C:\Users\joaop\.gemini\antigravity\worktrees\Bleach-Modpack-design\antigravity_lab_qa_modpack\build\visual-lab\profiles\shimmer-g2\saves\F-Shimmer-Solo-20261116\serverconfig\forge-server.toml is not correct. Correcting
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[13:53:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[13:53:53] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:53:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:53:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:53:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:53:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:53:55] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 14%
+[13:53:56] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 52%
+[13:53:56] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 87%
+[13:53:56] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[13:53:56] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 3124 ms
+[13:53:56] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 8, from 10
+[13:53:56] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[13:53:57] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[13:53:57] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[13:53:57] [Server thread/INFO] [minecraft/PlayerList]: PhotonLabQA[local:E:43bf29cf] logged in with entity id 1 at (6.5, -60.0, 4.5)
+[13:53:58] [Server thread/INFO] [minecraft/MinecraftServer]: PhotonLabQA joined the game
+[13:53:58] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
+[13:54:06] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Set the time to 18000]
+[13:54:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the time to 18000
+[13:54:08] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Set the weather to clear]
+[13:54:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Set the weather to clear
+[13:54:09] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Gamerule doDaylightCycle is now set to: false]
+[13:54:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doDaylightCycle is now set to: false
+[13:54:10] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Gamerule doMobSpawning is now set to: false]
+[13:54:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Gamerule doMobSpawning is now set to: false
+[13:54:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:54:13] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Successfully filled 944 block(s)]
+[13:54:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 944 block(s)
+[13:54:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:54:16] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Successfully filled 154 block(s)]
+[13:54:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 154 block(s)
+[13:54:17] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Successfully filled 88 block(s)]
+[13:54:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 88 block(s)
+[13:54:19] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Successfully filled 3 block(s)]
+[13:54:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Successfully filled 3 block(s)
+[13:54:20] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at -4, -60, -1]
+[13:54:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at -4, -60, -1
+[13:54:21] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Teleported PhotonLabQA to -3.500000, -59.000000, -0.500000]
+[13:54:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Teleported PhotonLabQA to -3.500000, -59.000000, -0.500000
+[13:54:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.22.png
+[13:54:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.23.png
+[13:54:24] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.26.png
+[13:54:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.26_2.png
+[13:54:28] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:29] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.31.png
+[13:54:32] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:33] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.35.png
+[13:54:36] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:37] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.39.png
+[13:54:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.39_2.png
+[13:54:41] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:43] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.44.png
+[13:54:45] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:47] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.48.png
+[13:54:49] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:51] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.52.png
+[13:54:53] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:55] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:54:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.56.png
+[13:54:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.54.57.png
+[13:54:58] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:54:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:55:00] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:55:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:55:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.01.png
+[13:55:02] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:55:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:55:04] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Displaying particle minecraft:flame]
+[13:55:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Displaying particle minecraft:flame
+[13:55:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.05.png
+[13:55:06] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:55:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:55:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.07.png
+[13:55:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.09.png
+[13:55:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.10.png
+[13:55:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.11.png
+[13:55:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.12.png
+[13:55:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.13.png
+[13:55:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.14.png
+[13:55:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.16.png
+[13:55:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.17.png
+[13:55:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.18.png
+[13:55:19] [Server thread/INFO] [minecraft/MinecraftServer]: [PhotonLabQA: Changed the block at 2, -59, -1]
+[13:55:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Changed the block at 2, -59, -1
+[13:55:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved screenshot as 2026-11-16_13.55.20.png
+[13:55:20] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[13:55:20] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: PhotonLabQA lost connection: Disconnected
+[13:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: PhotonLabQA left the game
+[13:55:21] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[13:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[13:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[13:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[13:55:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[F-Shimmer-Solo-20261116]'/minecraft:overworld
+[13:55:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[F-Shimmer-Solo-20261116]'/minecraft:the_end
+[13:55:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[F-Shimmer-Solo-20261116]'/minecraft:the_nether
+[13:55:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (F-Shimmer-Solo-20261116): All chunks are saved
+[13:55:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:55:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:55:28] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

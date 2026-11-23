@@ -1,0 +1,48 @@
+{
+  "asset": "ag_training_bokken",
+  "copies": {
+    "ag_training_bokken.bbmodel": {
+      "source_sha256": "c757cc37f6a1bb751e31d5f8c035cdeb1ec14853e242cb70aa177b81fca1e1d3",
+      "copy_sha256": "c757cc37f6a1bb751e31d5f8c035cdeb1ec14853e242cb70aa177b81fca1e1d3",
+      "byte_identical": true,
+      "size_bytes": 8782
+    },
+    "ag_training_bokken.geo.json": {
+      "source_sha256": "4c133b2cef4a9e7845203563af988f2009b74568a893d97e5f1eb00f92753880",
+      "copy_sha256": "4c133b2cef4a9e7845203563af988f2009b74568a893d97e5f1eb00f92753880",
+      "byte_identical": true,
+      "size_bytes": 2699
+    },
+    "ag_training_bokken.animation.json": {
+      "source_sha256": "4e7342d80d616be805676284dc2ead742799663eff19fbe63b469bc7e8d2fe02",
+      "copy_sha256": "4e7342d80d616be805676284dc2ead742799663eff19fbe63b469bc7e8d2fe02",
+      "byte_identical": true,
+      "size_bytes": 1503
+    },
+    "ag_training_bokken.png": {
+      "source_sha256": "de296d81fc35582fbf19aaef6563df2c2ad45942e230497a1c4aea51d9a8365c",
+      "copy_sha256": "de296d81fc35582fbf19aaef6563df2c2ad45942e230497a1c4aea51d9a8365c",
+      "byte_identical": true,
+      "size_bytes": 3733
+    }
+  },
+  "integrity": true,
+  "pre_open_checks": {
+    "texture_valid_png": true,
+    "geo_json_valid": true,
+    "unique_bone_names": true,
+    "bones_found": [
+      "root",
+      "handle_grip",
+      "tsuba_guard",
+      "blade_body",
+      "blade_tip"
+    ],
+    "anim_json_valid": true,
+    "animations_found": [
+      "animation.bokken.practice_strike"
+    ],
+    "bbmodel_elements": 4,
+    "bbmodel_outliner_roots": 1
+  }
+}

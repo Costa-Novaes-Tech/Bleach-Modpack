@@ -1,0 +1,54 @@
+{
+  "clipes_individuais/01_silhueta_a_stance_025x.mp4": {
+    "bytes": 550813,
+    "sha256": "60a0482763565dff972bb7eb008f287ab25e6a48eb84e632c9317accda1b0192"
+  },
+  "clipes_individuais/02_itens_blocos_mao_025x.mp4": {
+    "bytes": 616079,
+    "sha256": "35b46ef0ff3c6fee0961efe0bd6b1de7089a2c7cbb4ed295dd4e0de8b4e7a4d3"
+  },
+  "clipes_individuais/03_comer_e_beber_025x.mp4": {
+    "bytes": 1026327,
+    "sha256": "00ae2f13e11af3a7e2ba95a09ed32080be330fb7cf6ca8e40cbb4d9f0aacd5bc"
+  },
+  "clipes_individuais/04_socar_e_interagir_025x.mp4": {
+    "bytes": 1125776,
+    "sha256": "a165ebe80665e8d8cabd8a0d2ddbcba87fcce690f47819c8bea652c449524da5"
+  },
+  "clipes_individuais/05_combate_basico_025x.mp4": {
+    "bytes": 1585007,
+    "sha256": "279c609a348f7aafd5c35f5c3a762c688ae684d04d5479b92d25c5120dc2fda9"
+  },
+  "forge_latest.log": {
+    "bytes": 19597,
+    "sha256": "9cdaf14e6d3b6f7f3bf9f6151e3d077777bb59f1485d9039023cf587b3b01275"
+  },
+  "gate_c2_humanoid_v3_in_game_realtime_1x.mp4": {
+    "bytes": 2671477,
+    "sha256": "fb4df93698f190a061263b1c19b34bcad324c24b52d227d7da956ddd2266160f"
+  },
+  "gate_c2_humanoid_v3_in_game_slow_025x.mp4": {
+    "bytes": 5050645,
+    "sha256": "3df0a18ae37fa09cec200237d8ed4369eca626d8b18ead93a3ee5ede841f6fcd"
+  },
+  "gate_c2_qa_summary.json": {
+    "bytes": 9061,
+    "sha256": "5f371432c0770d0dd4a852f18020ad20c6e41f7ea7e046ede2e375059357dd1b"
+  },
+  "prancha_01_silhueta_itens_comer_beber.png": {
+    "bytes": 616501,
+    "sha256": "e591713e448a852e21078696526b9023b7b8204d37de14ae1c4115b97efca9b3"
+  },
+  "prancha_02_socar_interagir_combate_basico.png": {
+    "bytes": 636158,
+    "sha256": "6c7cf2e0086abd84a262683ba1df704fd9275b98edb2eb4ff7daf54fbe217d36"
+  },
+  "relatorio-gate-c2-humanoide-v3.md": {
+    "bytes": 9461,
+    "sha256": "19d2c9a9cee999d2a286331df6624c600c82d82edace37e9cceb4cfd85254c2e"
+  },
+  "telemetria_gate_c2.jsonl": {
+    "bytes": 328639,
+    "sha256": "dd6991981205ad83439d99c3ff498b801dd10b2b4ab56a058bbf87518eda449d"
+  }
+}

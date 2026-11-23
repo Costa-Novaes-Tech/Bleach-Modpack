@@ -1,0 +1,136 @@
+{
+  "spec_v8_vs_v9": {
+    "combo_2": {
+      "ticks": {
+        "v8": 24,
+        "v9": 24
+      },
+      "twirl_max_abs_dy_bb": {
+        "v8": 8.31,
+        "v9": 8.25
+      },
+      "locked_max_grip_bb": {
+        "v8": 0.0043,
+        "v9": 0.0049
+      }
+    },
+    "combo_3": {
+      "ticks": {
+        "v8": 16,
+        "v9": 18
+      },
+      "start_low_tip_bb": {
+        "v8": [
+          -13.33,
+          6.74,
+          -35.55
+        ],
+        "v9": [
+          -14.5,
+          6.45,
+          -34.86
+        ]
+      },
+      "end_high_tip_bb": {
+        "v8": [
+          0.77,
+          33.74,
+          -34.33
+        ],
+        "v9": [
+          1.15,
+          33.79,
+          -34.23
+        ]
+      },
+      "max_grip_bb": {
+        "v8": 0.0042,
+        "v9": 0.0049
+      }
+    },
+    "combo_4": {
+      "ticks": {
+        "v8": 30,
+        "v9": 20
+      },
+      "active_tip_y_min_max_bb": {
+        "v8": [
+          15.55,
+          16.34
+        ],
+        "v9": [
+          15.02,
+          16.09
+        ]
+      },
+      "active_tip_y_band_bb": {
+        "v8": 0.79,
+        "v9": 1.07
+      },
+      "hips_pitch_v9": [
+        -2.0,
+        -1.0
+      ],
+      "chest_rx_v9": [
+        -4.0,
+        2.5
+      ],
+      "chest_rz_v9": [
+        -2.0,
+        0.0
+      ],
+      "return_mod360_err_deg": {
+        "v8": 0.0,
+        "v9": 0.0
+      },
+      "max_grip_bb": {
+        "v8": 0.0049,
+        "v9": 0.0116
+      }
+    }
+  },
+  "per_clip_fk_obb": {
+    "animation.combatant.spear_combo_2_spin_downcut": {
+      "v8": {
+        "grip_blk": 0.0003,
+        "slide_blk": 0.006,
+        "obb_hits": 0,
+        "obb_min_clr_bb": -0.165
+      },
+      "v9": {
+        "grip_blk": 0.0003,
+        "slide_blk": 0.0001,
+        "obb_hits": 0,
+        "obb_min_clr_bb": -0.202
+      }
+    },
+    "animation.combatant.spear_combo_3_rising_cut": {
+      "v8": {
+        "grip_blk": 0.0003,
+        "slide_blk": 0.003,
+        "obb_hits": 0,
+        "obb_min_clr_bb": -0.229
+      },
+      "v9": {
+        "grip_blk": 0.0003,
+        "slide_blk": 0.0002,
+        "obb_hits": 0,
+        "obb_min_clr_bb": -0.047
+      }
+    },
+    "animation.combatant.spear_combo_4_tornado": {
+      "v8": {
+        "grip_blk": 0.0003,
+        "slide_blk": 0.0088,
+        "obb_hits": 0,
+        "obb_min_clr_bb": -0.184
+      },
+      "v9": {
+        "grip_blk": 0.0007,
+        "slide_blk": 0.0003,
+        "obb_hits": 0,
+        "obb_min_clr_bb": -0.189
+      }
+    }
+  }
+}

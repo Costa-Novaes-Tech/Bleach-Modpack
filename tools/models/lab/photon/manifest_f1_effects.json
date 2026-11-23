@@ -1,0 +1,44 @@
+[
+  {
+    "name": "fx_f1_sword_trail_short",
+    "schema_version": 1,
+    "photon_target": "1.20.1-1.1.17",
+    "fx_encoding": "gzip-nbt",
+    "fxproj_encoding": "uncompressed-nbt",
+    "fx_path_runtime": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon\\ldlib\\assets\\photon\\fx\\fx_f1_sword_trail_short.fx",
+    "fxproj_path_editor": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon\\ldlib\\projects\\fxproj\\fx_f1_sword_trail_short.fxproj",
+    "fx_size": 589,
+    "fx_sha256": "95cde5de81b32a76c642a055a3960db1138f6a6c724baf10677aae0dd6e49da9",
+    "fxproj_size": 1055,
+    "fxproj_sha256": "e93e9a9c456f2fed993f77d71fec1b26fdb6a03f4eaf5b7ecd6d29b2c7774d49",
+    "roundtrip_pass": true
+  },
+  {
+    "name": "fx_f1_projectile_impact",
+    "schema_version": 1,
+    "photon_target": "1.20.1-1.1.17",
+    "fx_encoding": "gzip-nbt",
+    "fxproj_encoding": "uncompressed-nbt",
+    "fx_path_runtime": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon\\ldlib\\assets\\photon\\fx\\fx_f1_projectile_impact.fx",
+    "fxproj_path_editor": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon\\ldlib\\projects\\fxproj\\fx_f1_projectile_impact.fxproj",
+    "fx_size": 752,
+    "fx_sha256": "ce8f4f875b624289883d72f509d4826c5203a8002ad846f101a19491ae18cddc",
+    "fxproj_size": 1660,
+    "fxproj_sha256": "0185d7cea3132a6d1bcd9a1e53b9a48a461060d914323cdc505f2fec332cff87",
+    "roundtrip_pass": true
+  },
+  {
+    "name": "fx_f1_transformation_aura",
+    "schema_version": 1,
+    "photon_target": "1.20.1-1.1.17",
+    "fx_encoding": "gzip-nbt",
+    "fxproj_encoding": "uncompressed-nbt",
+    "fx_path_runtime": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon\\ldlib\\assets\\photon\\fx\\fx_f1_transformation_aura.fx",
+    "fxproj_path_editor": "C:\\Users\\joaop\\.gemini\\antigravity\\worktrees\\Bleach-Modpack-design\\antigravity_lab_qa_modpack\\build\\visual-lab\\profiles\\photon\\ldlib\\projects\\fxproj\\fx_f1_transformation_aura.fxproj",
+    "fx_size": 743,
+    "fx_sha256": "8bf16d869ff9a20b55a8a4d6daca18c5b07289db6e7b511a4e800c64069d62a8",
+    "fxproj_size": 1724,
+    "fxproj_sha256": "c5293cb0a9c2ca085c3d3b3c9909f96775afffe5d128abf23df5d6f946c4b2a3",
+    "roundtrip_pass": true
+  }
+]

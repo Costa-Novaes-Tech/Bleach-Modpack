@@ -1,0 +1,65 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ag_armor_dojo_chest",
+        "texture_width": 64,
+        "texture_height": 64
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "torso_socket",
+          "parent": "root",
+          "pivot": [
+            0,
+            14,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                13.5,
+                -2.5
+              ],
+              "size": [
+                9,
+                11,
+                5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -5.0,
+                9.5,
+                -3.0
+              ],
+              "size": [
+                10,
+                4.5,
+                6
+              ],
+              "uv": [
+                0,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

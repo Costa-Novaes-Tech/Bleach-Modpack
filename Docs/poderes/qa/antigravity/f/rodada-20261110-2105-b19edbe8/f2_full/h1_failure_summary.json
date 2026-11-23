@@ -1,0 +1,43 @@
+{
+  "iteration": "H1",
+  "subdir": "f2_full",
+  "status": "FAILED_DESERIALIZATION_ABORTED_BEFORE_PERF",
+  "environment": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.265",
+    "photon": "2.2.11",
+    "ldlib2": "2.2.46.a"
+  },
+  "preserved_artifacts": [
+    "client_console.log",
+    "mc_latest.log",
+    "framebuffer/00_chamber_dark_off.png",
+    "framebuffer/01_f3_dark_baseline.png",
+    "framebuffer/02_vanilla_glowstone_on.png",
+    "framebuffer/03_f3_vanilla_glowstone.png",
+    "framebuffer/04_negative_ctrl_missing_fx.png",
+    "framebuffer/05_sword_trail_nolight.png",
+    "framebuffer/06_sword_trail_light.png",
+    "framebuffer/07_projectile_impact_nolight.png",
+    "framebuffer/08_projectile_impact_noshadow.png",
+    "framebuffer/09_projectile_impact_light.png",
+    "framebuffer/10_transformation_aura_nolight.png",
+    "framebuffer/11_transformation_aura_noshadow.png",
+    "framebuffer/12_transformation_aura_light.png",
+    "framebuffer/13_f3_transformation_aura_light.png",
+    "framebuffer/14_rear_room_dark_off.png",
+    "framebuffer/15_rear_room_noshadow_bleed.png",
+    "framebuffer/16_rear_room_voxel_shadow.png",
+    "framebuffer/17_post_cleanup_off.png"
+  ],
+  "verified_controls": {
+    "dark_baseline_png_bytes": 167039,
+    "vanilla_glowstone_on_png_bytes": 521758,
+    "vanilla_glowstone_f3": "Client Light: 8 (0 sky, 8 block)"
+  },
+  "root_cause": {
+    "log_error": "java.util.NoSuchElementException: No value present at Optional.orElseThrow(Optional.java:377) at ReadOnlyManagedRef.writePersisted(ReadOnlyManagedRef.java:211)",
+    "diagnosis": "EmissionSetting.bursts (@ReadOnlyManaged burstsSerialize/burstsDeserialize) received bare TAG_LIST instead of {uid: IntTag, payload: ListTag}, failing all 8 .fx files on client load."
+  },
+  "remediation_h2": "Updated generate_photon2_effects.py to wrap bursts in {uid: IntTag, payload: ListTag} and rerun in f2_remediation_h2."
+}

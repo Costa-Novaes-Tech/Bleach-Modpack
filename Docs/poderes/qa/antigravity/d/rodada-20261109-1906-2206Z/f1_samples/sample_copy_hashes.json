@@ -1,0 +1,74 @@
+[
+  {
+    "file": "ag_training_bokken_edited.bbmodel",
+    "source_path": "tools/lab_d_qa/output/review-20261109-1308/sample_bokken/ag_training_bokken_edited.bbmodel",
+    "copy_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f1_samples/baseline_copy/ag_training_bokken_edited.bbmodel",
+    "size_bytes": 17769,
+    "sha256_origin": "cb3afbac7adee0c3c1b69b6bc008c70395cead51ffe54b36a7477452dfd47385",
+    "sha256_copy": "cb3afbac7adee0c3c1b69b6bc008c70395cead51ffe54b36a7477452dfd47385",
+    "identical": true
+  },
+  {
+    "file": "ag_combatant_humanoid.geo.json",
+    "source_path": "tools/lab_d_qa/models/ag_combatant_humanoid.geo.json",
+    "copy_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f1_samples/baseline_copy/ag_combatant_humanoid.geo.json",
+    "size_bytes": 4556,
+    "sha256_origin": "81009fbbcb4c11135195e4ca5d36eb4b279983ca8e8cb3eca2561e7258a6de79",
+    "sha256_copy": "81009fbbcb4c11135195e4ca5d36eb4b279983ca8e8cb3eca2561e7258a6de79",
+    "identical": true
+  },
+  {
+    "file": "ag_combatant_humanoid.animation.json",
+    "source_path": "tools/lab_d_qa/models/ag_combatant_humanoid.animation.json",
+    "copy_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f1_samples/baseline_copy/ag_combatant_humanoid.animation.json",
+    "size_bytes": 11022,
+    "sha256_origin": "b0505166f51d185b76a55d46d42f8ed2f478869a3d4f8ada8df39558025788be",
+    "sha256_copy": "b0505166f51d185b76a55d46d42f8ed2f478869a3d4f8ada8df39558025788be",
+    "identical": true
+  },
+  {
+    "file": "ag_combatant_humanoid.png",
+    "source_path": "tools/lab_d_qa/models/ag_combatant_humanoid.png",
+    "copy_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f1_samples/baseline_copy/ag_combatant_humanoid.png",
+    "size_bytes": 261,
+    "sha256_origin": "f0ffaf9fc3ca21f9375fe3f1df7a2e415343126b45e568a6500079a19e158dd3",
+    "sha256_copy": "f0ffaf9fc3ca21f9375fe3f1df7a2e415343126b45e568a6500079a19e158dd3",
+    "identical": true
+  },
+  {
+    "file": "ag_prop_longsword.geo.json",
+    "source_path": "tools/lab_d_qa/models/ag_prop_longsword.geo.json",
+    "copy_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f1_samples/baseline_copy/ag_prop_longsword.geo.json",
+    "size_bytes": 1566,
+    "sha256_origin": "ebce11c6d9a1fb344b72c5b87c2b00a5541aa9958621110091ff90a084ec7254",
+    "sha256_copy": "ebce11c6d9a1fb344b72c5b87c2b00a5541aa9958621110091ff90a084ec7254",
+    "identical": true
+  },
+  {
+    "file": "ag_prop_dagger.geo.json",
+    "source_path": "tools/lab_d_qa/models/ag_prop_dagger.geo.json",
+    "copy_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f1_samples/baseline_copy/ag_prop_dagger.geo.json",
+    "size_bytes": 1568,
+    "sha256_origin": "a4015e04d62551a1f2784ae67ddadbfbe63bc8d9834834d338481e848123c8ca",
+    "sha256_copy": "a4015e04d62551a1f2784ae67ddadbfbe63bc8d9834834d338481e848123c8ca",
+    "identical": true
+  },
+  {
+    "file": "ag_prop_spear.geo.json",
+    "source_path": "tools/lab_d_qa/models/ag_prop_spear.geo.json",
+    "copy_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f1_samples/baseline_copy/ag_prop_spear.geo.json",
+    "size_bytes": 1568,
+    "sha256_origin": "6014a2d2dc339b778ffe28a2997754d4851d8ea02e09d9ada1fb7c8c7e6613f5",
+    "sha256_copy": "6014a2d2dc339b778ffe28a2997754d4851d8ea02e09d9ada1fb7c8c7e6613f5",
+    "identical": true
+  },
+  {
+    "file": "ag_prop_heavy_kanabo.geo.json",
+    "source_path": "tools/lab_d_qa/models/ag_prop_heavy_kanabo.geo.json",
+    "copy_path": "Docs/poderes/qa/antigravity/d/rodada-20261109-1906-2206Z/f1_samples/baseline_copy/ag_prop_heavy_kanabo.geo.json",
+    "size_bytes": 2223,
+    "sha256_origin": "f543e6ca3deb5d8ea5488522c6fc5dc567a5e4ed5ffdbeb44bbfba1094a7daef",
+    "sha256_copy": "f543e6ca3deb5d8ea5488522c6fc5dc567a5e4ed5ffdbeb44bbfba1094a7daef",
+    "identical": true
+  }
+]

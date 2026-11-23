@@ -1,0 +1,271 @@
+{
+  "step": "F1 - Blockbench Real Round-Trip",
+  "sample": "ag_d_combatant_longsword_v2_fixed.bbmodel",
+  "timestamp": "2026-11-10T09:42:00-03:00",
+  "metrics": {
+    "initial_load": {
+      "name": "ag_d_combatant_longsword_v2_fixed",
+      "format": "geckolib_model",
+      "format_name": "GeckoLib Animated Model",
+      "texture_width": 64,
+      "texture_height": 128,
+      "cubes": 29,
+      "groups": 22,
+      "textures": 1,
+      "animations": 4,
+      "mode": "edit"
+    },
+    "animations_count": 4,
+    "animations": [
+      "animation.combatant.loco_slash_guard_v1_flawed",
+      "animation.combatant.loco_slash_guard_v2_fixed",
+      "animation.combatant.combo_cancel_v1_flawed",
+      "animation.combatant.combo_cancel_v2_fixed"
+    ],
+    "textures": [
+      {
+        "uuid": "ec1e7d80-abdc-710e-8e99-8b9e86797b92",
+        "name": "ag_d_combatant_longsword.png",
+        "width": 64,
+        "height": 128,
+        "uv_width": 64,
+        "uv_height": 64,
+        "particle": false,
+        "render_mode": "default",
+        "render_sides": "auto",
+        "frame_time": 1,
+        "frame_interpolate": false,
+        "path": null
+      }
+    ],
+    "check_model_initial": {
+      "cubes": 29,
+      "groups": 22,
+      "textures": 1,
+      "texture_size": [
+        64,
+        128
+      ],
+      "animation_format": true,
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "issue_count": 0,
+      "by_type": {},
+      "issues": []
+    },
+    "check_rig_initial": {
+      "rig": {
+        "kind": "humanoid",
+        "root": "root",
+        "hips": "hips",
+        "spine": [
+          "spine"
+        ],
+        "chest": "chest",
+        "neck": [
+          "neck"
+        ],
+        "head": "head",
+        "jaw": null,
+        "tail": [],
+        "arms": {
+          "left": {
+            "bones": [
+              "shoulder_left",
+              "arm_upper_left",
+              "arm_lower_left",
+              "hand_left"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "arm_upper_left",
+            "lower": "arm_lower_left",
+            "extremity": "hand_left",
+            "side": "left"
+          },
+          "right": {
+            "bones": [
+              "shoulder_right",
+              "arm_upper_right",
+              "arm_lower_right",
+              "hand_right",
+              "socket_weapon_right"
+            ],
+            "segments": 4,
+            "bendable": true,
+            "upper": "arm_upper_right",
+            "lower": "arm_lower_right",
+            "extremity": "hand_right",
+            "side": "right"
+          }
+        },
+        "legs": {
+          "left": {
+            "bones": [
+              "leg_upper_left",
+              "leg_lower_left",
+              "foot_left"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "leg_upper_left",
+            "lower": "leg_lower_left",
+            "extremity": "foot_left",
+            "side": "left"
+          },
+          "right": {
+            "bones": [
+              "leg_upper_right",
+              "leg_lower_right",
+              "foot_right"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "leg_upper_right",
+            "lower": "leg_lower_right",
+            "extremity": "foot_right",
+            "side": "right"
+          }
+        }
+      },
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "bone_count": 22,
+      "issue_count": 0,
+      "by_type": {},
+      "issues": [],
+      "ready_to_animate": true,
+      "verdict": "Rig looks good.",
+      "right_axis": "+x"
+    },
+    "reopened_project": {
+      "name": "ag_roundtrip_longsword_exported.geo",
+      "format": "geckolib_model",
+      "format_name": "GeckoLib Animated Model",
+      "texture_width": 64,
+      "texture_height": 128,
+      "cubes": 29,
+      "groups": 22,
+      "textures": 1,
+      "animations": 4,
+      "mode": "edit"
+    },
+    "check_model_reopened": {
+      "cubes": 29,
+      "groups": 22,
+      "textures": 1,
+      "texture_size": [
+        64,
+        128
+      ],
+      "animation_format": true,
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "issue_count": 0,
+      "by_type": {},
+      "issues": []
+    },
+    "check_rig_reopened": {
+      "rig": {
+        "kind": "humanoid",
+        "root": "root",
+        "hips": "hips",
+        "spine": [
+          "spine"
+        ],
+        "chest": "chest",
+        "neck": [
+          "neck"
+        ],
+        "head": "head",
+        "jaw": null,
+        "tail": [],
+        "arms": {
+          "left": {
+            "bones": [
+              "shoulder_left",
+              "arm_upper_left",
+              "arm_lower_left",
+              "hand_left"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "arm_upper_left",
+            "lower": "arm_lower_left",
+            "extremity": "hand_left",
+            "side": "left"
+          },
+          "right": {
+            "bones": [
+              "shoulder_right",
+              "arm_upper_right",
+              "arm_lower_right",
+              "hand_right",
+              "socket_weapon_right"
+            ],
+            "segments": 4,
+            "bendable": true,
+            "upper": "arm_upper_right",
+            "lower": "arm_lower_right",
+            "extremity": "hand_right",
+            "side": "right"
+          }
+        },
+        "legs": {
+          "left": {
+            "bones": [
+              "leg_upper_left",
+              "leg_lower_left",
+              "foot_left"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "leg_upper_left",
+            "lower": "leg_lower_left",
+            "extremity": "foot_left",
+            "side": "left"
+          },
+          "right": {
+            "bones": [
+              "leg_upper_right",
+              "leg_lower_right",
+              "foot_right"
+            ],
+            "segments": 3,
+            "bendable": true,
+            "upper": "leg_upper_right",
+            "lower": "leg_lower_right",
+            "extremity": "foot_right",
+            "side": "right"
+          }
+        }
+      },
+      "orientation": "The model FACES -z. Its own RIGHT is +x, its own LEFT is -x.",
+      "bone_count": 22,
+      "issue_count": 0,
+      "by_type": {},
+      "issues": [],
+      "ready_to_animate": true,
+      "verdict": "Rig looks good.",
+      "right_axis": "+x"
+    }
+  },
+  "roundtrip_verified": true,
+  "files": {
+    "exported_geo_json": {
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261110-0920-geckolib-forge/f1_blockbench_roundtrip/ag_roundtrip_longsword_exported.geo.json",
+      "size": 102943,
+      "sha256": "dc5b98e51e21413d062d18fbedd84331972f22812153039efca04d1c7319a903"
+    },
+    "saved_bbmodel": {
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261110-0920-geckolib-forge/f1_blockbench_roundtrip/ag_roundtrip_longsword_reloaded.bbmodel",
+      "size": 102945,
+      "sha256": "52825f2d04ba317571c817da98b39a2da5178d24f8780a71507af9b33df7aa84"
+    },
+    "continuous_video_mp4": {
+      "path": "Docs/poderes/qa/antigravity/d/rodada-20261110-0920-geckolib-forge/f1_blockbench_roundtrip/videos/ag_longsword_v2_fixed_3angles_20fps.mp4",
+      "size": 107082,
+      "sha256": "1d2d06a3ac5bff3a51c94773758273801426be8722dd072b1d821541e0de6574",
+      "fps": 20,
+      "frames_count": 33,
+      "duration_sec": 1.65
+    }
+  }
+}

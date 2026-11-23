@@ -1,0 +1,149 @@
+--- v1/run_pilot_uac.ps1
++++ v2/run_pilot_uac.ps1
+@@ -3,27 +3,125 @@
+ $RawDir = Join-Path $PilotDir "raw"
+ $PresentMon = "C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\Bleach-Modpack\build\visual-lab\tools\presentmon\2.6.0\PresentMon-2.6.0-x64.exe"
+ $StateFile = Join-Path $PilotDir "pilot_state.json"
++$ResultFile = Join-Path $PilotDir "pilot_result.json"
++$DoneFlag = Join-Path $PilotDir "pilot_done.flag"
+ 
+-if (!(Test-Path $StateFile)) {
+-    Write-Error "pilot_state.json not found. Start launch_pilot_mc.py first."
++$OverallStatus = "FAILED"
++$FailureReason = $null
++$TargetPid = $null
++$RepResults = @()
++
++try {
++    if (!(Test-Path $PresentMon)) {
++        throw "PresentMon 2.6.0 executable not found: $PresentMon"
++    }
++    if (!(Test-Path $StateFile)) {
++        throw "pilot_state.json not found. Start launch_pilot_mc.py first."
++    }
++
++    $State = Get-Content $StateFile -Raw | ConvertFrom-Json
++    $TargetPid = [int]$State.pid
++
++    # Validate PID belongs to expected java/javaw process targeting build/g3-presentmon-profile
++    $ProcInfo = Get-CimInstance Win32_Process -Filter "ProcessId = $TargetPid" -ErrorAction Stop
++    if ($null -eq $ProcInfo) {
++        throw "ProcessId $TargetPid is not running."
++    }
++    if ($ProcInfo.Name -notin @("java.exe", "javaw.exe")) {
++        throw "ProcessId $TargetPid is '$($ProcInfo.Name)', expected java.exe or javaw.exe."
++    }
++    if ([string]::IsNullOrWhiteSpace($ProcInfo.CommandLine) -or ($ProcInfo.CommandLine -notmatch "g3-presentmon-profile")) {
++        throw "ProcessId $TargetPid CommandLine does not target 'g3-presentmon-profile'. Aborting."
++    }
++
++    Write-Host "Validated Minecraft PID $TargetPid ($($ProcInfo.Name)) targeting g3-presentmon-profile."
++    New-Item -ItemType Directory -Force -Path $RawDir | Out-Null
++
++    $AllPassed = $true
++    foreach ($rep in 1..3) {
++        $csv = Join-Path $RawDir "pilot_04_g2_light__A_vila_dia__rep$rep.csv"
++        $out = Join-Path $RawDir "pilot_rep$rep.stdout.txt"
++        $err = Join-Path $RawDir "pilot_rep$rep.stderr.txt"
++        $sessionName = "g3_pilot_rep${rep}_${TargetPid}_$(Get-Date -Format 'yyyyMMddHHmmss')"
++
++        if (Test-Path $csv) { Remove-Item $csv -Force }
++
++        Write-Host "Running PresentMon 2.6.0 rep $rep (60s, session=$sessionName)..."
++        $argStr = "--process_id $TargetPid --session_name $sessionName --timed 60 --terminate_after_timed --no_console_stats --output_file `"$csv`""
++        $p = Start-Process -FilePath $PresentMon `
++            -ArgumentList $argStr `
++            -Wait -PassThru -NoNewWindow -RedirectStandardOutput $out -RedirectStandardError $err
++
++        $repStatus = "FAIL"
++        $repReason = $null
++        $csvBytes = 0
++        $rowCount = 0
++        $headerOk = $false
++
++        if ($p.ExitCode -ne 0) {
++            $repReason = "PresentMon exited with code $($p.ExitCode)"
++        } elseif (!(Test-Path $csv)) {
++            $repReason = "CSV file was not created"
++        } else {
++            $csvBytes = (Get-Item $csv).Length
++            if ($csvBytes -le 0) {
++                $repReason = "CSV file is empty (0 bytes)"
++            } else {
++                $lines = Get-Content $csv -ErrorAction SilentlyContinue
++                $rowCount = if ($lines) { $lines.Count } else { 0 }
++                $header = if ($rowCount -ge 1) { $lines[0] } else { "" }
++                $headerOk = ($header -match "MsBetweenPresents") -and ($header -match "ProcessID")
++                if (-not $headerOk) {
++                    $repReason = "CSV header missing expected PresentMon columns"
++                } elseif ($rowCount -lt 2) {
++                    $repReason = "CSV has no data rows (line count = $rowCount)"
++                } else {
++                    $repStatus = "PASS"
++                }
++            }
++        }
++
++        if ($repStatus -ne "PASS") {
++            $AllPassed = $false
++        }
++
++        $RepResults += [PSCustomObject]@{
++            repetition   = $rep
++            session_name = $sessionName
++            status       = $repStatus
++            exit_code    = $p.ExitCode
++            csv_path     = $csv
++            csv_bytes    = $csvBytes
++            total_lines  = $rowCount
++            header_valid = $headerOk
++            reason       = $repReason
++        }
++        Write-Host "Rep $rep result: $repStatus (exit=$($p.ExitCode), bytes=$csvBytes, lines=$rowCount, reason=$repReason)"
++        Start-Sleep -Seconds 3
++    }
++
++    if ($AllPassed -and ($RepResults.Count -eq 3)) {
++        $OverallStatus = "SUCCESS"
++    } else {
++        $OverallStatus = "FAILED"
++        $FailureReason = "One or more repetitions failed validation."
++    }
+ }
+-$State = Get-Content $StateFile -Raw | ConvertFrom-Json
+-$TargetPid = [int]$State.pid
+-Write-Host "Targeting Minecraft PID: $TargetPid (Profile: $($State.profile), Scenario: $($State.scenario))"
+-
+-New-Item -ItemType Directory -Force -Path $RawDir | Out-Null
+-
+-foreach ($rep in 1..3) {
+-    $csv = Join-Path $RawDir "pilot_04_g2_light__A_vila_dia__rep$rep.csv"
+-    $out = Join-Path $RawDir "pilot_rep$rep.stdout.txt"
+-    $err = Join-Path $RawDir "pilot_rep$rep.stderr.txt"
+-    Write-Host "Running PresentMon 2.6.0 rep $rep (60s)..."
+-    $p = Start-Process -FilePath $PresentMon `
+-        -ArgumentList "--process_id $TargetPid --timed 60 --no_console_stats --output_file `"$csv`"" `
+-        -Wait -PassThru -NoNewWindow -RedirectStandardOutput $out -RedirectStandardError $err
+-    Write-Host "Rep $rep finished with exit code $($p.ExitCode). CSV exists: $(Test-Path $csv)"
+-    Start-Sleep -Seconds 3
++catch {
++    $OverallStatus = "FAILED"
++    $FailureReason = $_.Exception.Message
++    Write-Error "Pilot aborted: $FailureReason"
+ }
+-
+-Set-Content -Path (Join-Path $PilotDir "pilot_done.flag") -Value "DONE $(Get-Date -Format o)"
+-Write-Host "All 3 PresentMon pilot captures complete."
++finally {
++    $FinalResult = [PSCustomObject]@{
++        overall_status = $OverallStatus
++        failure_reason = $FailureReason
++        target_pid     = $TargetPid
++        finished_at    = (Get-Date -Format o)
++        repetitions    = $RepResults
++    }
++    $FinalResult | ConvertTo-Json -Depth 5 | Set-Content -Path $ResultFile -Encoding UTF8
++    # Signal launcher termination ONLY (not proof of capture success; see pilot_result.json)
++    Set-Content -Path $DoneFlag -Value "TERMINATED status=$OverallStatus at=$(Get-Date -Format o)" -Encoding UTF8
++    Write-Host "Explicit pilot result written to $ResultFile (overall_status=$OverallStatus)."
++}

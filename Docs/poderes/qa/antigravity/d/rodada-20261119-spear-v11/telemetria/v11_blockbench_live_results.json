@@ -1,0 +1,93 @@
+{
+  "blockbench_version": "5.2.2",
+  "check_model_issues": 0,
+  "check_rig_issues": 0,
+  "check_rig_ready": true,
+  "audit_complexity_verdict": "acceptable",
+  "export_geckolib_ok": true,
+  "export_geo_bytes": 50269,
+  "export_geo_sha256": "ec6ad0f2f69e7616312feb3ba41a6651cfa8c5b7bed6ba858a466f3f22dc2f3d",
+  "export_geo_bones": 23,
+  "export_geo_cubes": 126,
+  "roundtrip_check_model_issues": 0,
+  "roundtrip_check_rig_issues": 0,
+  "roundtrip_animations_count": 15,
+  "sheets_count": 31,
+  "videos": [
+    {
+      "file": "v11_spear_guard_idle_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v11\\f3_videos_20fps\\v11_spear_guard_idle_20fps.mp4",
+      "bytes": 185120,
+      "sha256": "97375ac26b6bc84aa58f3f989c5f1cc1e7b5528e56be8cce0ce34658cd3fb8dc",
+      "frames": 41,
+      "fps": 20,
+      "duration_s": 2.05,
+      "views": [
+        "front(unobstructed)",
+        "left",
+        "front_right"
+      ],
+      "note": "Synchronized constant camera angles per frame, 20 FPS"
+    },
+    {
+      "file": "v11_spear_combo_1_a_5_sequencia_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v11\\f3_videos_20fps\\v11_spear_combo_1_a_5_sequencia_20fps.mp4",
+      "bytes": 799675,
+      "sha256": "578fd6fd33c99c2d365b6eb136414c95f5c7d3fb11386f4a4bdee0f895d976b9",
+      "frames": 117,
+      "fps": 20,
+      "duration_s": 5.85,
+      "views": [
+        "front(unobstructed)",
+        "left",
+        "front_right"
+      ],
+      "note": "Synchronized constant camera angles per frame, 20 FPS"
+    },
+    {
+      "file": "v11_spear_combo_2_3_4_transicoes_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v11\\f3_videos_20fps\\v11_spear_combo_2_3_4_transicoes_20fps.mp4",
+      "bytes": 449110,
+      "sha256": "169e8aa51e6a3e8d9c9c3d2e70421fb696db7cd38346611d5ac83b84133a21e7",
+      "frames": 63,
+      "fps": 20,
+      "duration_s": 3.15,
+      "views": [
+        "front(unobstructed)",
+        "left",
+        "front_right"
+      ],
+      "note": "Synchronized constant camera angles per frame, 20 FPS"
+    },
+    {
+      "file": "v11_spear_combo_5_overhead_slam_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v11\\f3_videos_20fps\\v11_spear_combo_5_overhead_slam_20fps.mp4",
+      "bytes": 234941,
+      "sha256": "3093904ac9b5ec2c8f19e9e6b9f2dfe1f399f97d15f76402be29e05caab60bcc",
+      "frames": 29,
+      "fps": 20,
+      "duration_s": 1.45,
+      "views": [
+        "front(unobstructed)",
+        "left",
+        "front_right"
+      ],
+      "note": "Synchronized constant camera angles per frame, 20 FPS"
+    },
+    {
+      "file": "v11_locomocao_run_chain_20fps.mp4",
+      "path": "Docs\\poderes\\qa\\antigravity\\d\\rodada-20261119-spear-v11\\f3_videos_20fps\\v11_locomocao_run_chain_20fps.mp4",
+      "bytes": 273268,
+      "sha256": "7414f30f4106621dafc736b56268dc0eccb91e8eb9021ed6f7c951e9373de249",
+      "frames": 33,
+      "fps": 20,
+      "duration_s": 1.65,
+      "views": [
+        "front(unobstructed)",
+        "left",
+        "front_right"
+      ],
+      "note": "Synchronized constant camera angles per frame, 20 FPS"
+    }
+  ]
+}

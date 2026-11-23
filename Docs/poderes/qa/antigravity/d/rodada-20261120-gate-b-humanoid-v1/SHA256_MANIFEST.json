@@ -1,0 +1,54 @@
+{
+  "clipes_individuais/01_modelo_360_025x.mp4": {
+    "bytes": 460594,
+    "sha256": "361efc56abc06eff41434135c9699e6ed4a305404f762fbc55d01e8f6dee243c"
+  },
+  "clipes_individuais/02_calibracao_eixos_025x.mp4": {
+    "bytes": 497999,
+    "sha256": "dbcfc2659504151b83778a55b696420a86363161a6dc1644327afa0d36d92b3c"
+  },
+  "clipes_individuais/03_idle_025x.mp4": {
+    "bytes": 428014,
+    "sha256": "0f4c5b854d14d17729f7f5b28a819b997b809712266af3390d0b9e767571042d"
+  },
+  "clipes_individuais/04_caminhada_025x.mp4": {
+    "bytes": 5308594,
+    "sha256": "5af8804db61a7b4eca2f13110e24a7400789b3bf3ec854cc8fb4a76a54bfdbd2"
+  },
+  "clipes_individuais/05_corrida_025x.mp4": {
+    "bytes": 6606503,
+    "sha256": "e4d70f594d2e86547bf68327f20a1fc552ccb8e4128df9bd1c74589443295b19"
+  },
+  "forge_latest.log": {
+    "bytes": 19295,
+    "sha256": "85ff85f8baf5b2980708e6395919c17805ef481a52a9f25ec0d80d5daf91ebc0"
+  },
+  "gate_b_humanoid_v1_in_game_realtime_1x.mp4": {
+    "bytes": 4761295,
+    "sha256": "324d2d63bb5171d3946782b24aba92b60d7eb24ca3145cae265662bd81c32aa8"
+  },
+  "gate_b_humanoid_v1_in_game_slow_025x.mp4": {
+    "bytes": 13463424,
+    "sha256": "13b6dda55dde38c62e464f9ea6e20f365a5e06b4f6c7f9c8c7e46655d46efc74"
+  },
+  "gate_b_qa_summary.json": {
+    "bytes": 7173,
+    "sha256": "b615845d8814f4bf20741b03d2234bfec7c6dafd28c8ecdf8a01f8e0c720afd9"
+  },
+  "prancha_01_modelo_360_e_calibracao_eixos.png": {
+    "bytes": 659560,
+    "sha256": "92dd8438b86c4cee59a3e2e7182e07e41dfd0470641e4966f5d1fc4244fd989f"
+  },
+  "prancha_02_locomocao_desarmada_closeups.png": {
+    "bytes": 844871,
+    "sha256": "2034b64a1f93f99c5a3e46d4ae0818e99ef8301829ba2ca49db22ccd1c401c7c"
+  },
+  "relatorio-gate-b-humanoide-v1.md": {
+    "bytes": 7065,
+    "sha256": "e2d4ff7670302eca395696df3ada374bb3b4397dbbc0c8078354c54d6cf3d826"
+  },
+  "telemetria_gate_b.jsonl": {
+    "bytes": 391176,
+    "sha256": "fad0ce34d2f6ebedc5fe3a2dd1f6e0bfa6208dc6afd5c07d89da6fa563acbe44"
+  }
+}

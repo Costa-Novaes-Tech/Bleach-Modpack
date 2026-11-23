@@ -1,0 +1,41 @@
+{
+  "exercise": "D6 \u2014 Modular Armor Player Rig Kinematic Prototype",
+  "armor_components": {
+    "kabuto_helm": {
+      "model_identifier": "geometry.ag_armor_kabuto_helm",
+      "mount_bone": "head_socket",
+      "player_anim_target": "head",
+      "volume_check": "Cobre cabe\u00e7a 8x8x8 com infla\u00e7\u00e3o de 0.5px (dome 9x8.5x9)"
+    },
+    "dojo_chest": {
+      "model_identifier": "geometry.ag_armor_dojo_chest",
+      "mount_bone": "torso_socket",
+      "player_anim_target": "body",
+      "volume_check": "Cobre torso 8x12x4 com cuirass 9x11x5 e tassets articulados"
+    },
+    "sode_pauldrons": {
+      "model_identifier": "geometry.ag_armor_sode_pauldrons",
+      "mount_bone": [
+        "pauldron_left",
+        "pauldron_right"
+      ],
+      "player_anim_target": [
+        "left_arm",
+        "right_arm"
+      ],
+      "volume_check": "Ombreiras escalonadas com piv\u00f4s em [-5, 22, 0] e [5, 22, 0]"
+    }
+  },
+  "clipping_analysis": {
+    "rest_guard_t0.0s": "Clearance 35.0 mm entre kabuto e sode | 110.0 mm entre cuirass e bracos (PASS)",
+    "overhead_windup_t0.8s": "Clearance minima de 18.5 mm entre sode e shikoro no ponto mais alto (PASS \u2014 zero tearing)",
+    "slash_impact_t1.6s": "Clearance minima de 62.0 mm na extensao maxima do braco direito (PASS \u2014 zero ground/body penetration)",
+    "recovery_t2.4s": "Re-alinhamento estavel de kusazuri tassets (PASS)"
+  },
+  "architectural_limitation_statement": "O ensaio D6 comprova rigorosamente a topologia de sockets e a ausencia de clipping geometrico nas poses do rig humanoide sob animacao PlayerAnimator. Contudo, em estrita conformidade com as regras de governanca, esta armadura permanece como PROTOTIPO DE LABORATORIO. A declaracao de compatibilidade total em tempo de execucao no cliente Forge exigira o registro formal de GeoArmorRenderer na camada de itens, o que permanece planejado para ciclos futuros para nao alterar as classes de producao do modpack.",
+  "artifacts": {
+    "frames_rendered": 96,
+    "contact_sheet": "contact_sheet_d6_armor_3angles.png",
+    "video_mp4": "videos/ag_d6_armor_player_rig_20fps.mp4"
+  }
+}
