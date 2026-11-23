@@ -1,0 +1,392 @@
+{
+  "fixture_temp_dir": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj",
+  "fixture_contents_verified_before_cleanup": [
+    "valid_dir",
+    "valid_dir/TargetDoc.md",
+    "valid_dir/ValidCaller.md",
+    "neg_dir",
+    "neg_dir/TargetDoc.md",
+    "neg_dir/Caller.md",
+    "empty_no_md_dir",
+    "empty_no_md_dir/data.json",
+    "neg_out.json"
+  ],
+  "cleaned_up": true,
+  "all_fixture_cases_passed": true,
+  "all_12_fixture_cases_passed": true,
+  "cases": {
+    "case_01_empty_dir_fails_by_default": true,
+    "case_02_allow_empty_warns_and_exits_0": true,
+    "case_03_nonexistent_path_fails": true,
+    "case_04_non_markdown_extension_fails": true,
+    "case_05_malformed_cli_argument_fails": true,
+    "case_05b_empty_selection_args_fails": true,
+    "case_05c_empty_string_path_fails": true,
+    "case_06_positive_directory_passes": true,
+    "case_07_single_markdown_file_passes": true,
+    "case_08_valid_link_PASS": true,
+    "case_09_missing_target_file_FAIL": true,
+    "case_10_wrong_case_FAIL_on_windows": true,
+    "case_11_missing_anchor_FAIL": true,
+    "case_12_external_url_PASS_EXTERNAL": true
+  },
+  "subtest_outputs": {
+    "empty_dir_default": {
+      "exit_code": 2,
+      "stderr": "ERROR: Escopo vazio: diretório 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir' ('C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir') contém 0 arquivos Markdown (markdown_files_found=0). Use --allow-empty apenas se um escopo vazio for intencional.",
+      "summary": {
+        "files_scanned_count": 0,
+        "total_links_scanned": 0,
+        "external_links_excluded_count": 0,
+        "local_links_scanned_count": 0,
+        "valid_local_links_count": 0,
+        "valid_links_to_moved_destinations_count": 0,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "scope_errors_count": 1,
+        "scope_warnings_count": 0,
+        "allow_empty_opt_in": false,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "FAIL_EMPTY_OR_INVALID_SCOPE",
+        "scope_details": [
+          {
+            "requested_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir",
+            "resolved_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir",
+            "kind": "DIRECTORY",
+            "markdown_files_found": 0
+          }
+        ],
+        "scope_errors": [
+          {
+            "requested_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir",
+            "resolved_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir",
+            "markdown_files_found": 0,
+            "error_code": "SCOPE_EMPTY_DIRECTORY",
+            "message": "Escopo vazio: diretório 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir' ('C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir') contém 0 arquivos Markdown (markdown_files_found=0). Use --allow-empty apenas se um escopo vazio for intencional."
+          }
+        ],
+        "scope_warnings": [],
+        "new_failures": [],
+        "historical_failures": []
+      }
+    },
+    "empty_dir_allow_empty": {
+      "exit_code": 0,
+      "stderr": "WARNING [--allow-empty]: Diretório de escopo 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir' ('C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir') contém 0 arquivos Markdown (markdown_files_found=0). Modo opt-in vazio ativado; não usar como aprovação de aceite sem justificativa.",
+      "summary": {
+        "files_scanned_count": 0,
+        "total_links_scanned": 0,
+        "external_links_excluded_count": 0,
+        "local_links_scanned_count": 0,
+        "valid_local_links_count": 0,
+        "valid_links_to_moved_destinations_count": 0,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "scope_errors_count": 0,
+        "scope_warnings_count": 1,
+        "allow_empty_opt_in": true,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "WARN_EMPTY_SCOPE",
+        "scope_details": [
+          {
+            "requested_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir",
+            "resolved_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir",
+            "kind": "DIRECTORY",
+            "markdown_files_found": 0
+          }
+        ],
+        "scope_errors": [],
+        "scope_warnings": [
+          {
+            "requested_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir",
+            "resolved_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir",
+            "markdown_files_found": 0,
+            "warning_code": "WARN_EMPTY_DIRECTORY_ALLOWED",
+            "message": "WARNING [--allow-empty]: Diretório de escopo 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir' ('C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir') contém 0 arquivos Markdown (markdown_files_found=0). Modo opt-in vazio ativado; não usar como aprovação de aceite sem justificativa."
+          }
+        ],
+        "new_failures": [],
+        "historical_failures": []
+      }
+    },
+    "nonexistent_path": {
+      "exit_code": 2,
+      "stderr": "ERROR: Caminho de escopo inexistente: 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\does_not_exist_dir' -> 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\does_not_exist_dir' (markdown_files_found=0)",
+      "summary": {
+        "files_scanned_count": 0,
+        "total_links_scanned": 0,
+        "external_links_excluded_count": 0,
+        "local_links_scanned_count": 0,
+        "valid_local_links_count": 0,
+        "valid_links_to_moved_destinations_count": 0,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "scope_errors_count": 1,
+        "scope_warnings_count": 0,
+        "allow_empty_opt_in": true,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "FAIL_EMPTY_OR_INVALID_SCOPE",
+        "scope_details": [],
+        "scope_errors": [
+          {
+            "requested_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\does_not_exist_dir",
+            "resolved_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\does_not_exist_dir",
+            "markdown_files_found": 0,
+            "error_code": "SCOPE_PATH_NOT_FOUND",
+            "message": "Caminho de escopo inexistente: 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\does_not_exist_dir' -> 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\does_not_exist_dir' (markdown_files_found=0)"
+          }
+        ],
+        "scope_warnings": [],
+        "new_failures": [],
+        "historical_failures": []
+      }
+    },
+    "non_markdown_file": {
+      "exit_code": 2,
+      "stderr": "ERROR: Arquivo de escopo não é Markdown (.md): 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir\\data.json' -> 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir\\data.json' (markdown_files_found=0)",
+      "summary": {
+        "files_scanned_count": 0,
+        "total_links_scanned": 0,
+        "external_links_excluded_count": 0,
+        "local_links_scanned_count": 0,
+        "valid_local_links_count": 0,
+        "valid_links_to_moved_destinations_count": 0,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "scope_errors_count": 1,
+        "scope_warnings_count": 0,
+        "allow_empty_opt_in": false,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "FAIL_EMPTY_OR_INVALID_SCOPE",
+        "scope_details": [],
+        "scope_errors": [
+          {
+            "requested_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir\\data.json",
+            "resolved_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir\\data.json",
+            "markdown_files_found": 0,
+            "error_code": "SCOPE_NON_MARKDOWN_FILE",
+            "message": "Arquivo de escopo não é Markdown (.md): 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir\\data.json' -> 'C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\empty_no_md_dir\\data.json' (markdown_files_found=0)"
+          }
+        ],
+        "scope_warnings": [],
+        "new_failures": [],
+        "historical_failures": []
+      }
+    },
+    "malformed_arg": {
+      "exit_code": 2,
+      "stderr": "usage: audit_link_checker.py [-h] [--self-test] [--paths [PATHS ...]]\n                             [--allow-empty] [--out-json OUT_JSON]\n                             [--out-csv OUT_CSV]\naudit_link_checker.py: error: unrecognized arguments: --opcaoinexistente"
+    },
+    "empty_selection_args": {
+      "exit_code": 2,
+      "stderr": "ERROR: Nenhum caminho de escopo foi informado em --paths (0 arquivos Markdown encontrados).",
+      "summary": {
+        "files_scanned_count": 0,
+        "total_links_scanned": 0,
+        "external_links_excluded_count": 0,
+        "local_links_scanned_count": 0,
+        "valid_local_links_count": 0,
+        "valid_links_to_moved_destinations_count": 0,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "scope_errors_count": 1,
+        "scope_warnings_count": 0,
+        "allow_empty_opt_in": false,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "FAIL_EMPTY_OR_INVALID_SCOPE",
+        "scope_details": [],
+        "scope_errors": [
+          {
+            "requested_path": "",
+            "resolved_path": "",
+            "markdown_files_found": 0,
+            "error_code": "SCOPE_EMPTY_ARGS",
+            "message": "Nenhum caminho de escopo foi informado em --paths (0 arquivos Markdown encontrados)."
+          }
+        ],
+        "scope_warnings": [],
+        "new_failures": [],
+        "historical_failures": []
+      }
+    },
+    "empty_string_path": {
+      "exit_code": 2,
+      "stderr": "ERROR: Caminho de escopo inválido/vazio: '' (markdown_files_found=0)",
+      "summary": {
+        "files_scanned_count": 0,
+        "total_links_scanned": 0,
+        "external_links_excluded_count": 0,
+        "local_links_scanned_count": 0,
+        "valid_local_links_count": 0,
+        "valid_links_to_moved_destinations_count": 0,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "scope_errors_count": 1,
+        "scope_warnings_count": 0,
+        "allow_empty_opt_in": false,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "FAIL_EMPTY_OR_INVALID_SCOPE",
+        "scope_details": [],
+        "scope_errors": [
+          {
+            "requested_path": "",
+            "resolved_path": "",
+            "markdown_files_found": 0,
+            "error_code": "SCOPE_INVALID_PATH",
+            "message": "Caminho de escopo inválido/vazio: '' (markdown_files_found=0)"
+          }
+        ],
+        "scope_warnings": [],
+        "new_failures": [],
+        "historical_failures": []
+      }
+    },
+    "positive_dir": {
+      "exit_code": 0,
+      "summary": {
+        "files_scanned_count": 2,
+        "total_links_scanned": 2,
+        "external_links_excluded_count": 1,
+        "local_links_scanned_count": 1,
+        "valid_local_links_count": 1,
+        "valid_links_to_moved_destinations_count": 0,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "scope_errors_count": 0,
+        "scope_warnings_count": 0,
+        "allow_empty_opt_in": false,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "PASS",
+        "scope_details": [
+          {
+            "requested_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\valid_dir",
+            "resolved_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\valid_dir",
+            "kind": "DIRECTORY",
+            "markdown_files_found": 2
+          }
+        ],
+        "scope_errors": [],
+        "scope_warnings": [],
+        "new_failures": [],
+        "historical_failures": []
+      }
+    },
+    "single_md_file": {
+      "exit_code": 0,
+      "summary": {
+        "files_scanned_count": 1,
+        "total_links_scanned": 2,
+        "external_links_excluded_count": 1,
+        "local_links_scanned_count": 1,
+        "valid_local_links_count": 1,
+        "valid_links_to_moved_destinations_count": 0,
+        "fail_not_found_count": 0,
+        "fail_moved_old_path_count": 0,
+        "fail_case_mismatch_count": 0,
+        "fail_anchor_missing_count": 0,
+        "total_new_failures_count": 0,
+        "scope_errors_count": 0,
+        "scope_warnings_count": 0,
+        "allow_empty_opt_in": false,
+        "historical_benihime_failures_count": 0,
+        "historical_untouched_outside_poderes_count": 0,
+        "overall_verdict": "PASS",
+        "scope_details": [
+          {
+            "requested_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\valid_dir\\ValidCaller.md",
+            "resolved_path": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_r3_fixture_lc3394fj\\valid_dir\\ValidCaller.md",
+            "kind": "FILE",
+            "markdown_files_found": 1
+          }
+        ],
+        "scope_errors": [],
+        "scope_warnings": [],
+        "new_failures": [],
+        "historical_failures": []
+      }
+    },
+    "negative_links": {
+      "exit_code": 1,
+      "records": [
+        {
+          "source_file": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/Caller.md",
+          "line": 2,
+          "raw_target": "TargetDoc.md#seção-válida",
+          "resolved_repo_path": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/TargetDoc.md",
+          "anchor": "seção-válida",
+          "kind": "LOCAL_LINK",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "source_file": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/Caller.md",
+          "line": 3,
+          "raw_target": "NaoExiste.md",
+          "resolved_repo_path": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/NaoExiste.md",
+          "anchor": "",
+          "kind": "LOCAL_LINK",
+          "status": "FAIL_NOT_FOUND",
+          "detail": "Target file does not exist"
+        },
+        {
+          "source_file": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/Caller.md",
+          "line": 4,
+          "raw_target": "targetdoc.md",
+          "resolved_repo_path": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/targetdoc.md",
+          "anchor": "",
+          "kind": "LOCAL_LINK",
+          "status": "FAIL_CASE_MISMATCH",
+          "detail": "CASE_MISMATCH(targetdoc.md vs TargetDoc.md)"
+        },
+        {
+          "source_file": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/Caller.md",
+          "line": 5,
+          "raw_target": "TargetDoc.md#ancora-inexistente",
+          "resolved_repo_path": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/TargetDoc.md",
+          "anchor": "ancora-inexistente",
+          "kind": "LOCAL_LINK_ANCHOR",
+          "status": "FAIL_ANCHOR_MISSING",
+          "detail": "Anchor #ancora-inexistente not found in ../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/TargetDoc.md"
+        },
+        {
+          "source_file": "../../../AppData/Local/Temp/bleach_link_checker_r3_fixture_lc3394fj/neg_dir/Caller.md",
+          "line": 6,
+          "raw_target": "https://example.com/TargetDoc.md",
+          "resolved_repo_path": "",
+          "anchor": "",
+          "kind": "EXTERNAL_EXCLUDED",
+          "status": "PASS_EXTERNAL",
+          "detail": "External URI scheme explicitly excluded from local path check"
+        }
+      ]
+    }
+  }
+}

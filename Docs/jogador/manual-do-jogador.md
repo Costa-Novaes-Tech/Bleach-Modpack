@@ -79,7 +79,7 @@ permanece; os filtros das novas áreas não foram aplicados retroativamente ao e
 Rajada: 8 blocos / 60°; Leque: 14 blocos / 90°, chamas azuis SOUL_FIRE_FLAME.
 Os danos base das técnicas com playerAttack passam pelos bônus de forma/Zanjutsu/Ignição e
 pela mitigação existente; não representam dano final garantido. Valores das três técnicas novas
-são protótipos para homologação. Detalhes e roteiro: [contrato atual](../poderes/08-contrato-ryujin-circulo-tornado-morcegos.md).
+são protótipos para homologação. Detalhes e roteiro: [contrato atual](../poderes/historico/ryujin/08-contrato-ryujin-circulo-tornado-morcegos.md).
 
 ## 3. Diário e interface
 
@@ -264,7 +264,7 @@ Faça backup antes de adaptar os JSONs de um mundo existente. A nova economia n�
 
 ## 10. Limites atuais
 
-Hollow/Hollow Boss e oito NPCs de quest existem como protótipos. Outras raças jogáveis, dimensões, party, facções e mentores completos ainda não existem. O kit Ryūjin possui os quatro slots, com Muralha/Tornado/Morcegos da entrega anterior confirmados pelo usuário. Os novos modelos de katana das três formas corrigem a orientação e alongam a lâmina; a pegada e as partículas mais densas desta revisão aguardam homologação visual/multiplayer. Há 49 regressões e 14 GameTests aprovados, mas não indicador contínuo de cooldown nem animação óssea. Sem respec. Consulte o [relatório consolidado](../poderes/11-fechamento-ryujin-comandos-modelos-2026-10-03.md).
+Hollow/Hollow Boss e oito NPCs de quest existem como protótipos. Outras raças jogáveis, dimensões, party, facções e mentores completos ainda não existem. O kit Ryūjin possui os quatro slots, com Muralha/Tornado/Morcegos da entrega anterior confirmados pelo usuário. Os novos modelos de katana das três formas corrigem a orientação e alongam a lâmina; a pegada e as partículas mais densas desta revisão aguardam homologação visual/multiplayer. Há 49 regressões e 14 GameTests aprovados, mas não indicador contínuo de cooldown nem animação óssea. Sem respec. Consulte o [relatório consolidado](../poderes/historico/ryujin/11-fechamento-ryujin-comandos-modelos-2026-10-03.md).
 
 ## 11. Manutenção
 

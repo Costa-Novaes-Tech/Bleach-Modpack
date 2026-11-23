@@ -4,7 +4,7 @@
 **Frente:** Antigravity 2 (Benihime — Identidade de Combate)  
 **Checkout Isolado:** `C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-benihime`  
 **Branch:** `codex/ryujin-bankai-sol-selamento` (base `58e3e4e`)  
-**Documentos de Referência:** [112-tarefa-revisao-combate-armas-maos-efeitos-2026-10-26.md](../../112-tarefa-revisao-combate-armas-maos-efeitos-2026-10-26.md), [113-auditoria-video-ryujin-combate-tres-frentes-2026-10-26.md](../../113-auditoria-video-ryujin-combate-tres-frentes-2026-10-26.md) e playtest humano (`Gravação de Tela 2026-10-26 152829.mp4`)  
+**Documentos de Referência:** [112-tarefa-revisao-combate-armas-maos-efeitos-2026-10-26.md](../../historico/combate/112-tarefa-revisao-combate-armas-maos-efeitos-2026-10-26.md), [113-auditoria-video-ryujin-combate-tres-frentes-2026-10-26.md](../../historico/ryujin/113-auditoria-video-ryujin-combate-tres-frentes-2026-10-26.md) e playtest humano (`Gravação de Tela 2026-10-26 152829.mp4`)  
 **Evidência Estrutural:** [comparison.json](comparison.json)
 
 ---

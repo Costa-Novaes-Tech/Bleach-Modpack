@@ -1,0 +1,490 @@
+{
+  "absences_36": [
+    {
+      "filename": "analise-concorrencia-bleachcraft-rebirth-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/qa-stack/analise-concorrencia-bleachcraft-rebirth-2026-11-05.md",
+      "title": "Referência concorrente — BleachCraft: Rebirth e modpacks",
+      "date": "2026-11-05",
+      "lines": 46,
+      "state": "histórico útil (estudo comparativo)",
+      "canonical_guide": "08-CANON-METODO-QA-E-VISUAL.md"
+    },
+    {
+      "filename": "auditoria-antigravity-retornos-v12-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/orquestracao/auditoria-antigravity-retornos-v12-2026-11-06.md",
+      "title": "Auditoria dos novos retornos Antigravity A/B",
+      "date": "2026-11-06",
+      "lines": 54,
+      "state": "histórico útil",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "bleachcraft-videos-ecossistema-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/qa-stack/bleachcraft-videos-ecossistema-2026-11-05.md",
+      "title": "BleachCraft: vídeos, mods de apoio e lições para o Bleach Mod",
+      "date": "2026-11-05",
+      "lines": 89,
+      "state": "histórico útil (estudo comparativo)",
+      "canonical_guide": "08-CANON-METODO-QA-E-VISUAL.md"
+    },
+    {
+      "filename": "comparacao-bleachcraft-ryujin-v13-e-plano-v14-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/qa-stack/comparacao-bleachcraft-ryujin-v13-e-plano-v14-2026-11-06.md",
+      "title": "BleachCraft × Ryūjin v13 — comparação atual e próximo acabamento",
+      "date": "2026-11-06",
+      "lines": 96,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "divisao-frentes-v11-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/orquestracao/divisao-frentes-v11-2026-11-06.md",
+      "title": "Divisão vigente — Codex Ryūjin, Antigravity A Quincy, B P0/Rukia",
+      "date": "2026-11-06",
+      "lines": 19,
+      "state": "histórico útil",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "ensaio-qualidade-stack-animacao-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/qa-stack/ensaio-qualidade-stack-animacao-2026-11-05.md",
+      "title": "Ensaio de qualidade — merge Rukia e stack de animação",
+      "date": "2026-11-05",
+      "lines": 41,
+      "state": "histórico útil (estudo comparativo)",
+      "canonical_guide": "08-CANON-METODO-QA-E-VISUAL.md"
+    },
+    {
+      "filename": "guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/qa-stack/guia-transformacoes-modelagem-vfx-qa-2026-11-06.md",
+      "title": "Guia de transformações — aprendizado recuperável da Ryūjin",
+      "date": "2026-11-06",
+      "lines": 72,
+      "state": "vigente (metodologia visual)",
+      "canonical_guide": "08-CANON-METODO-QA-E-VISUAL.md"
+    },
+    {
+      "filename": "p0-auditoria-dados-saves-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/persistencia/p0-auditoria-dados-saves-2026-11-05.md",
+      "title": "P0 — auditoria estática de dados e saves",
+      "date": "2026-11-05",
+      "lines": 43,
+      "state": "relato de QA / auditoria de persistência (P0)",
+      "canonical_guide": "07-CANON-CAMPANHAS-E-PERSISTENCIA.md"
+    },
+    {
+      "filename": "plano-poses-storyboards-modelagem-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/qa-stack/plano-poses-storyboards-modelagem-2026-11-05.md",
+      "title": "Plano de poses e pranchas de modelagem — Ryūjin",
+      "date": "2026-11-05",
+      "lines": 55,
+      "state": "vigente (metodologia visual)",
+      "canonical_guide": "08-CANON-METODO-QA-E-VISUAL.md"
+    },
+    {
+      "filename": "plano-stack-visual-animacao-camera-shaders-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/qa-stack/plano-stack-visual-animacao-camera-shaders-2026-11-05.md",
+      "title": "Plano de qualidade visual — animação, VFX, câmera e shaders",
+      "date": "2026-11-05",
+      "lines": 45,
+      "state": "vigente (metodologia visual)",
+      "canonical_guide": "08-CANON-METODO-QA-E-VISUAL.md"
+    },
+    {
+      "filename": "prompt-antigravity-a-quincy-qa-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-antigravity-a-quincy-qa-2026-11-07.md",
+      "title": "Antigravity A — QA do Vollständig e soltura da flecha Quincy",
+      "date": "2026-11-07",
+      "lines": 23,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-b-p0-rukia-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-antigravity-b-p0-rukia-2026-11-07.md",
+      "title": "Antigravity B — fixtures P0 e persistência real da missão da Rukia",
+      "date": "2026-11-07",
+      "lines": 21,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-c-auditoria-documental-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-antigravity-c-auditoria-documental-2026-11-07.md",
+      "title": "Antigravity C — inventário e auditoria de Docs/poderes",
+      "date": "2026-11-07",
+      "lines": 25,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-v11-p0-rukia-fixtures-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-antigravity-v11-p0-rukia-fixtures-2026-11-06.md",
+      "title": "Prompt — Antigravity B: P0 pós-Rukia, persistência e preparação de lore",
+      "date": "2026-11-06",
+      "lines": 37,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-v11-quincy-vollstandig-refino-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-antigravity-v11-quincy-vollstandig-refino-2026-11-06.md",
+      "title": "Prompt vigente — Antigravity A: Quincy/Vollständig, referências e modelos",
+      "date": "2026-11-06",
+      "lines": 72,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-v11-vfx-isolado-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-antigravity-v11-vfx-isolado-2026-11-06.md",
+      "title": "Prompt — Antigravity A: VFX autorais isolados da Ryūjin",
+      "date": "2026-11-06",
+      "lines": 37,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-v12-p0-provas-reais-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-antigravity-v12-p0-provas-reais-2026-11-06.md",
+      "title": "Antigravity B — corrigir testes e comprovar P0/Rukia",
+      "date": "2026-11-06",
+      "lines": 22,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-v12-quincy-qa-e-isolamento-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-antigravity-v12-quincy-qa-e-isolamento-2026-11-06.md",
+      "title": "Antigravity A — corrigir alcance do QA e isolamento Quincy",
+      "date": "2026-11-06",
+      "lines": 20,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-manus-ryujin-audio-v14e-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompt-manus-ryujin-audio-v14e-2026-11-07.md",
+      "title": "Prompt para o Manus · áudio da Ryūjin Jakka",
+      "date": "2026-11-07",
+      "lines": 39,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompts-antigravity-proximo-ciclo-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/prompts-encerrados/prompts-antigravity-proximo-ciclo-2026-11-07.md",
+      "title": "Antigravity — índice das três frentes",
+      "date": "2026-11-07",
+      "lines": 17,
+      "state": "prompt de execução passada (encerrado)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "quincy-pranchas-modelagem-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/quincy/quincy-pranchas-modelagem-2026-11-05.md",
+      "title": "Ishida — pranchas de referência para modelagem",
+      "date": "2026-11-05",
+      "lines": 35,
+      "state": "vigente (especificação visual / storyboards)",
+      "canonical_guide": "03-CANON-QUINCY-ISHIDA.md"
+    },
+    {
+      "filename": "revisao-qualidade-videos-stack-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/qa-stack/revisao-qualidade-videos-stack-2026-11-05.md",
+      "title": "Revisão de qualidade — vídeos, modelos Quincy e stack visual",
+      "date": "2026-11-05",
+      "lines": 69,
+      "state": "histórico útil (estudo comparativo)",
+      "canonical_guide": "08-CANON-METODO-QA-E-VISUAL.md"
+    },
+    {
+      "filename": "revisao-ryujin-v13-e-entregas-antigravity-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/revisao-ryujin-v13-e-entregas-antigravity-2026-11-06.md",
+      "title": "Revisão Ryūjin v13 e entregas Antigravity A/B",
+      "date": "2026-11-06",
+      "lines": 77,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-audio-15s-integracao-local-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-audio-15s-integracao-local-2026-11-07.md",
+      "title": "Ryūjin · áudio de 15 s para teste local",
+      "date": "2026-11-07",
+      "lines": 54,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-olho-paredao-trilha-b-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-olho-paredao-trilha-b-2026-11-07.md",
+      "title": "Ryūjin · chama do olho, paredão e trilha B",
+      "date": "2026-11-07",
+      "lines": 48,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v10-duracao-sustentacao-sol-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v10-duracao-sustentacao-sol-2026-11-05.md",
+      "title": "Ryūjin v10 — tempo de sustentação do sol",
+      "date": "2026-11-05",
+      "lines": 54,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v11-bateria-testes-roadmap-divisao-2026-11-06.md",
+      "title": "Ryūjin v11 — bateria de testes, iluminação e divisão das frentes",
+      "date": "2026-11-06",
+      "lines": 101,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v12-luz-distribuicao-desempenho-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v12-luz-distribuicao-desempenho-2026-11-06.md",
+      "title": "Ryūjin v12 — luz, distribuição e desempenho",
+      "date": "2026-11-06",
+      "lines": 92,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v13-sol-continuo-acabamento-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v13-sol-continuo-acabamento-2026-11-06.md",
+      "title": "Ryūjin v13 — acabamento do sol junto aos efeitos",
+      "date": "2026-11-06",
+      "lines": 90,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v14-implementacao-fluxo-olho-testes-2026-11-06.md",
+      "title": "Ryūjin v14 — fluxo, olho, câmera, fogo e áudio",
+      "date": "2026-11-06",
+      "lines": 71,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v14-plano-completo-ordem-execucao-2026-11-06.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v14-plano-completo-ordem-execucao-2026-11-06.md",
+      "title": "Ryūjin v14 — plano completo, ordem e método",
+      "date": "2026-11-06",
+      "lines": 72,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v14e-olho-frontal-cinzas-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v14e-olho-frontal-cinzas-2026-11-07.md",
+      "title": "Ryūjin v14e · olho, câmera frontal e cinzas",
+      "date": "2026-11-07",
+      "lines": 35,
+      "state": "vigente / relato técnico de ciclo recente",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v14e-revisao-visual-e-direcao-de-audio-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v14e-revisao-visual-e-direcao-de-audio-2026-11-07.md",
+      "title": "Ryūjin v14e · revisão visual e direção de áudio",
+      "date": "2026-11-07",
+      "lines": 45,
+      "state": "vigente / relato técnico de ciclo recente",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v16-acabamento-e-perfis-forge-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v16-acabamento-e-perfis-forge-2026-11-07.md",
+      "title": "Ryūjin v16 — acabamento e compatibilidade gráfica",
+      "date": "2026-11-07",
+      "lines": 69,
+      "state": "vigente / relato técnico de ciclo recente",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v16-playtest-cliente-2026-11-07.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v16-playtest-cliente-2026-11-07.md",
+      "title": "Ryūjin v16 — playtest no cliente",
+      "date": "2026-11-07",
+      "lines": 51,
+      "state": "vigente / relato técnico de ciclo recente",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "group": "Ausência de 662239f1 (36)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-v9-pranchas-chamas-laboratorio-2026-11-05.md",
+      "title": "Ryūjin v9 — referência, pose lateral e laboratório visual",
+      "date": "2026-11-05",
+      "lines": 114,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    }
+  ],
+  "b_exclusives_2": [
+    {
+      "filename": "antigravity-p0-rukia-auditoria-persistencia-2026-11-06.md",
+      "group": "Exclusivo da linhagem B / 9f75b679 (2)",
+      "current_path_in_poderes": "historico/persistencia/antigravity-p0-rukia-auditoria-persistencia-2026-11-06.md",
+      "title": "Auditoria P0 — Persistência, Dados de Saves e Fluxo Integrado MAIN-SUB-01",
+      "date": "2026-11-06",
+      "lines": 146,
+      "state": "relato de QA / auditoria de persistência (P0)",
+      "canonical_guide": "07-CANON-CAMPANHAS-E-PERSISTENCIA.md"
+    },
+    {
+      "filename": "antigravity-p0-rukia-proposta-fatia-p1-p2-2026-11-06.md",
+      "group": "Exclusivo da linhagem B / 9f75b679 (2)",
+      "current_path_in_poderes": "historico/persistencia/antigravity-p0-rukia-proposta-fatia-p1-p2-2026-11-06.md",
+      "title": "Proposta Documental — Fatia P1/P2: Primeira Aquisição de Skill com SP e Mentoria Piloto",
+      "date": "2026-11-06",
+      "lines": 95,
+      "state": "hipótese / proposta técnica (P1/P2)",
+      "canonical_guide": "07-CANON-CAMPANHAS-E-PERSISTENCIA.md"
+    }
+  ],
+  "teste_mods_2": [
+    {
+      "filename": "ryujin-branch-teste-mods.md",
+      "group": "Untracked de teste-mods (2)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-branch-teste-mods.md",
+      "title": "Ryūjin — branch local de teste de mods",
+      "date": "2026-11",
+      "lines": 80,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "ryujin-matriz-fogo-2026-11-08.md",
+      "group": "Untracked de teste-mods (2)",
+      "current_path_in_poderes": "historico/ryujin/ryujin-matriz-fogo-2026-11-08.md",
+      "title": "Ryūjin — matriz de fogo e perfis opcionais de 08/11",
+      "date": "2026-11-08",
+      "lines": 38,
+      "state": "vigente / relato técnico de ciclo recente",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    }
+  ],
+  "new_08_09_11_8": [
+    {
+      "filename": "revisao-ryujin-antigravity-lore-2026-11-09.md",
+      "group": "Novo de 08–09/11 do worktree principal (8)",
+      "current_path_in_poderes": "revisao-ryujin-antigravity-lore-2026-11-09.md",
+      "title": "Ryūjin, auditoria do Antigravity e avanço da lore",
+      "date": "2026-11-09",
+      "lines": 72,
+      "state": "histórico útil (superado por v14e/v16)",
+      "canonical_guide": "01-CANON-RYUJIN-JAKKA.md"
+    },
+    {
+      "filename": "prompt-antigravity-a-quincy-continuidade-2026-11-08.md",
+      "group": "Novo de 08–09/11 do worktree principal (8)",
+      "current_path_in_poderes": "prompt-antigravity-a-quincy-continuidade-2026-11-08.md",
+      "title": "Antigravity A — alinhar a flecha do Vollständig e comprovar a animação",
+      "date": "2026-11-08",
+      "lines": 8,
+      "state": "prompt ativo (08–09/11)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-a-quincy-plano-fases-2026-11-09.md",
+      "group": "Novo de 08–09/11 do worktree principal (8)",
+      "current_path_in_poderes": "prompt-antigravity-a-quincy-plano-fases-2026-11-09.md",
+      "title": "Antigravity A — completar o Vollständig e provar a soltura do arco",
+      "date": "2026-11-09",
+      "lines": 45,
+      "state": "prompt ativo (08–09/11)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-b-rukia-continuidade-2026-11-08.md",
+      "group": "Novo de 08–09/11 do worktree principal (8)",
+      "current_path_in_poderes": "prompt-antigravity-b-rukia-continuidade-2026-11-08.md",
+      "title": "Antigravity B — reinício de servidor e recuperação da recompensa da Rukia",
+      "date": "2026-11-08",
+      "lines": 8,
+      "state": "prompt ativo (08–09/11)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-b-rukia-plano-fases-2026-11-09.md",
+      "group": "Novo de 08–09/11 do worktree principal (8)",
+      "current_path_in_poderes": "prompt-antigravity-b-rukia-plano-fases-2026-11-09.md",
+      "title": "Antigravity B — fechar a prova P0 da Rukia e da Asauchi",
+      "date": "2026-11-09",
+      "lines": 46,
+      "state": "prompt ativo (08–09/11)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-c-documentacao-plano-fases-2026-11-09.md",
+      "group": "Novo de 08–09/11 do worktree principal (8)",
+      "current_path_in_poderes": "prompt-antigravity-c-documentacao-plano-fases-2026-11-09.md",
+      "title": "Antigravity C — consolidar Docs/poderes com rastreabilidade",
+      "date": "2026-11-09",
+      "lines": 51,
+      "state": "prompt ativo (08–09/11)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-d-laboratorio-treinamento-2026-11-09.md",
+      "group": "Novo de 08–09/11 do worktree principal (8)",
+      "current_path_in_poderes": "prompt-antigravity-d-laboratorio-treinamento-2026-11-09.md",
+      "title": "Antigravity D — laboratório de autoria e QA para mods",
+      "date": "2026-11-09",
+      "lines": 19,
+      "state": "prompt ativo (08–09/11)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    },
+    {
+      "filename": "prompt-antigravity-e-maestria-mentores-2026-11-09.md",
+      "group": "Novo de 08–09/11 do worktree principal (8)",
+      "current_path_in_poderes": "prompt-antigravity-e-maestria-mentores-2026-11-09.md",
+      "title": "Antigravity E — aquisição, maestria e primeiro mentor",
+      "date": "2026-11-09",
+      "lines": 23,
+      "state": "prompt ativo (08–09/11)",
+      "canonical_guide": "00-CANON-GOVERNANCA-E-CONTINUIDADE.md"
+    }
+  ]
+}

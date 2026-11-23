@@ -1,0 +1,64 @@
+{
+  "fixture_temp_dir": "C:\\Users\\joaop\\AppData\\Local\\Temp\\bleach_link_checker_fixture__4s9cmxg",
+  "cleaned_up": true,
+  "all_5_fixture_cases_passed": true,
+  "cases": {
+    "case_1_valid_link_PASS": true,
+    "case_2_missing_file_FAIL": true,
+    "case_3_wrong_case_FAIL": true,
+    "case_4_missing_anchor_FAIL": true,
+    "case_5_external_url_PASS_EXTERNAL": true
+  },
+  "raw_records": [
+    {
+      "source_file": "Caller.md",
+      "line": 2,
+      "raw_target": "TargetDoc.md#seção-válida",
+      "resolved_repo_path": "TargetDoc.md",
+      "anchor": "seção-válida",
+      "kind": "LOCAL_LINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "source_file": "Caller.md",
+      "line": 3,
+      "raw_target": "NaoExiste.md",
+      "resolved_repo_path": "NaoExiste.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "FAIL_NOT_FOUND",
+      "detail": "Target file does not exist"
+    },
+    {
+      "source_file": "Caller.md",
+      "line": 4,
+      "raw_target": "targetdoc.md",
+      "resolved_repo_path": "targetdoc.md",
+      "anchor": "",
+      "kind": "LOCAL_LINK",
+      "status": "FAIL_CASE_MISMATCH",
+      "detail": "CASE_MISMATCH(targetdoc.md vs TargetDoc.md)"
+    },
+    {
+      "source_file": "Caller.md",
+      "line": 5,
+      "raw_target": "TargetDoc.md#ancora-inexistente",
+      "resolved_repo_path": "TargetDoc.md",
+      "anchor": "ancora-inexistente",
+      "kind": "LOCAL_LINK_ANCHOR",
+      "status": "FAIL_ANCHOR_MISSING",
+      "detail": "Anchor #ancora-inexistente not found in TargetDoc.md"
+    },
+    {
+      "source_file": "Caller.md",
+      "line": 6,
+      "raw_target": "https://example.com/TargetDoc.md",
+      "resolved_repo_path": "",
+      "anchor": "",
+      "kind": "EXTERNAL_EXCLUDED",
+      "status": "PASS_EXTERNAL",
+      "detail": "External URI scheme explicitly excluded from local path check"
+    }
+  ]
+}
