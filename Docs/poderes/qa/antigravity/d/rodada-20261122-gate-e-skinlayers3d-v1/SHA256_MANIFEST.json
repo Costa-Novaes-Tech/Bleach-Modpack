@@ -7,6 +7,10 @@
     "bytes": 19463,
     "sha256": "f8f015b819ecde3b44f57986bd7241f71a4421fecd66a8c0436b6987dc8a959e"
   },
+  "gate_e2_acessorios_diversidade_025x.mp4": {
+    "bytes": 1444694,
+    "sha256": "92cae5cc451657cf85452e3b4dfd2055c8db53d1a5b6284043c684ad023a6cac"
+  },
   "gate_e_qa_summary.json": {
     "bytes": 2051,
     "sha256": "cef8297d117f87ab47c4d532e7cb8ccb8f8badd9b6edebb1c4f0deabac91b6c4"
@@ -26,6 +30,10 @@
   "prancha_02_skin3d_slim_3px.png": {
     "bytes": 382320,
     "sha256": "0c8cf3c3038cb43b673f09f712b185e2d963876aa3bf8fec37081afad8052364"
+  },
+  "prancha_03_acessorios_diversidade_rosto.png": {
+    "bytes": 455917,
+    "sha256": "fdc624e6a58a34af9197f962b1b4f83c01ca052cb024e8d9681e6d8e85dbc924"
   },
   "relatorio-gate-e-skinlayers3d-v1.md": {
     "bytes": 4383,

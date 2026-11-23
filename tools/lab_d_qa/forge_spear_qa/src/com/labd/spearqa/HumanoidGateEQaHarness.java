@@ -58,6 +58,7 @@ public final class HumanoidGateEQaHarness {
     private static final Logger LOGGER = LoggerFactory.getLogger(HumanoidGateEQaHarness.class);
     private static final boolean ENABLED = Boolean.parseBoolean(System.getProperty("labd.humanoidQa.gateE", "false"));
     private static final boolean SLIM_MODE = Boolean.parseBoolean(System.getProperty("labd.humanoidQa.slim", "false"));
+    private static final boolean ACC_MODE = Boolean.parseBoolean(System.getProperty("labd.humanoidQa.accessories", "false"));
     private static final double ANIM_SPEED = Double.parseDouble(System.getProperty("labd.humanoidQa.animSpeed", "0.25"));
     private static final int WARMUP_TICKS = 35;
 
@@ -79,6 +80,17 @@ public final class HumanoidGateEQaHarness {
 
     private static List<Segment> buildSchedule() {
         List<Segment> segs = new ArrayList<>();
+        if (ACC_MODE) {
+            segs.add(new Segment("03_acessorios_rosto", "03a. Chifres 3D (Hollow/Arrancar)", "static", "idle", "acc_horns", "none", "front_right_3_4", 24, 0.0, true));
+            segs.add(new Segment("03_acessorios_rosto", "03b. Cabelo na Frente do Rosto (Franja)", "static", "idle", "acc_bangs", "none", "front_right_3_4", 24, 0.0, false));
+            segs.add(new Segment("03_acessorios_rosto", "03c. Cabelo Espetado 3D", "static", "idle", "acc_spiky", "none", "front_right_3_4", 24, 0.0, false));
+            segs.add(new Segment("03_acessorios_rosto", "03d. Barba 3D (Capitao)", "static", "idle", "acc_beard", "none", "front_right_3_4", 24, 0.0, false));
+            segs.add(new Segment("03_acessorios_rosto", "03e. Tapa-Olho 3D (Zaraki/Shunsui)", "static", "idle", "acc_eyepatch", "none", "front_right_3_4", 24, 0.0, false));
+            segs.add(new Segment("03_acessorios_rosto", "03f. Combo: Capitao Barbudo + Tapa-Olho + Haori 3D", "static", "idle", "acc_captain", "none", "front_right_3_4", 26, 0.0, false));
+            segs.add(new Segment("03_acessorios_rosto", "03g. Combo: Arrancar Chifres + Franja no Rosto", "static", "idle", "acc_arrancar", "none", "front_right_3_4", 26, 0.0, false));
+            segs.add(new Segment("03_acessorios_rosto", "03h. Combo: Chifres + Cabelo Espetado (Corrida)", "move_z", "run_loop", "acc_hollow_run", "none", "front_right_3_4", 44, 0.1559, true));
+            return segs;
+        }
         if (SLIM_MODE) {
             segs.add(new Segment("02_skin3d_slim_3px", "02a. Slim 3px + Skin 3D ON (Frente)", "static", "idle", "full", "none", "front", 28, 0.0, true));
             segs.add(new Segment("02_skin3d_slim_3px", "02b. Slim 3px + Skin 3D ON (3/4)", "static", "idle", "full", "none", "front_right_3_4", 28, 0.0, false));
@@ -123,6 +135,11 @@ public final class HumanoidGateEQaHarness {
                 LabDSpearQaMod.MOD_ID,
                 SLIM_MODE ? "textures/entity/ag_d_gate_e_skin_slim_64.png" : "textures/entity/ag_d_gate_e_skin_classic_64.png"
         );
+        ArticulatedSkinLayers3DLayer.ACC_HORNS = false;
+        ArticulatedSkinLayers3DLayer.ACC_FACE_BANGS = false;
+        ArticulatedSkinLayers3DLayer.ACC_SPIKY_HAIR = false;
+        ArticulatedSkinLayers3DLayer.ACC_BEARD = false;
+        ArticulatedSkinLayers3DLayer.ACC_EYEPATCH = false;
         switch (skinMode) {
             case "full" -> {
                 ArticulatedSkinLayers3DLayer.ENABLED = true;
@@ -137,6 +154,57 @@ public final class HumanoidGateEQaHarness {
                 ArticulatedSkinLayers3DLayer.ENABLE_TORSO = true;
                 ArticulatedSkinLayers3DLayer.ENABLE_ARMS = false;
                 ArticulatedSkinLayers3DLayer.ENABLE_LEGS = false;
+            }
+            case "acc_horns" -> {
+                ArticulatedSkinLayers3DLayer.ENABLED = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_HEAD = false; ArticulatedSkinLayers3DLayer.ENABLE_TORSO = false;
+                ArticulatedSkinLayers3DLayer.ENABLE_ARMS = false; ArticulatedSkinLayers3DLayer.ENABLE_LEGS = false;
+                ArticulatedSkinLayers3DLayer.ACC_HORNS = true;
+            }
+            case "acc_bangs" -> {
+                ArticulatedSkinLayers3DLayer.ENABLED = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_HEAD = false; ArticulatedSkinLayers3DLayer.ENABLE_TORSO = false;
+                ArticulatedSkinLayers3DLayer.ENABLE_ARMS = false; ArticulatedSkinLayers3DLayer.ENABLE_LEGS = false;
+                ArticulatedSkinLayers3DLayer.ACC_FACE_BANGS = true;
+            }
+            case "acc_spiky" -> {
+                ArticulatedSkinLayers3DLayer.ENABLED = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_HEAD = false; ArticulatedSkinLayers3DLayer.ENABLE_TORSO = false;
+                ArticulatedSkinLayers3DLayer.ENABLE_ARMS = false; ArticulatedSkinLayers3DLayer.ENABLE_LEGS = false;
+                ArticulatedSkinLayers3DLayer.ACC_SPIKY_HAIR = true;
+            }
+            case "acc_beard" -> {
+                ArticulatedSkinLayers3DLayer.ENABLED = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_HEAD = false; ArticulatedSkinLayers3DLayer.ENABLE_TORSO = false;
+                ArticulatedSkinLayers3DLayer.ENABLE_ARMS = false; ArticulatedSkinLayers3DLayer.ENABLE_LEGS = false;
+                ArticulatedSkinLayers3DLayer.ACC_BEARD = true;
+            }
+            case "acc_eyepatch" -> {
+                ArticulatedSkinLayers3DLayer.ENABLED = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_HEAD = false; ArticulatedSkinLayers3DLayer.ENABLE_TORSO = false;
+                ArticulatedSkinLayers3DLayer.ENABLE_ARMS = false; ArticulatedSkinLayers3DLayer.ENABLE_LEGS = false;
+                ArticulatedSkinLayers3DLayer.ACC_EYEPATCH = true;
+            }
+            case "acc_captain" -> {
+                ArticulatedSkinLayers3DLayer.ENABLED = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_HEAD = false; ArticulatedSkinLayers3DLayer.ENABLE_TORSO = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_ARMS = true; ArticulatedSkinLayers3DLayer.ENABLE_LEGS = true;
+                ArticulatedSkinLayers3DLayer.ACC_BEARD = true;
+                ArticulatedSkinLayers3DLayer.ACC_EYEPATCH = true;
+            }
+            case "acc_arrancar" -> {
+                ArticulatedSkinLayers3DLayer.ENABLED = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_HEAD = false; ArticulatedSkinLayers3DLayer.ENABLE_TORSO = false;
+                ArticulatedSkinLayers3DLayer.ENABLE_ARMS = false; ArticulatedSkinLayers3DLayer.ENABLE_LEGS = false;
+                ArticulatedSkinLayers3DLayer.ACC_HORNS = true;
+                ArticulatedSkinLayers3DLayer.ACC_FACE_BANGS = true;
+            }
+            case "acc_hollow_run" -> {
+                ArticulatedSkinLayers3DLayer.ENABLED = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_HEAD = false; ArticulatedSkinLayers3DLayer.ENABLE_TORSO = true;
+                ArticulatedSkinLayers3DLayer.ENABLE_ARMS = true; ArticulatedSkinLayers3DLayer.ENABLE_LEGS = true;
+                ArticulatedSkinLayers3DLayer.ACC_HORNS = true;
+                ArticulatedSkinLayers3DLayer.ACC_SPIKY_HAIR = true;
             }
             default -> ArticulatedSkinLayers3DLayer.ENABLED = false;
         }
