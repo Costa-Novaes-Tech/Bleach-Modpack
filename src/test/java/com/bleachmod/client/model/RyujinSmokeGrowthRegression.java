@@ -49,6 +49,38 @@ public final class RyujinSmokeGrowthRegression {
         if(com.bleachmod.common.visual.RyujinSkullPresentation.reveal(144,8,0)
                 <=com.bleachmod.common.visual.RyujinSkullPresentation.reveal(144,28,0))
             throw new AssertionError("The crown formed before the rising smoke reached it");
+
+        // P1 isolation: production v21 readiness depends only on smoke + skullBase, never on experimental core.
+        if (!RyujinSmokeV21Material.productionReady(new Object(), new Object()))
+            throw new AssertionError("Production v21 shaders should report ready without experimental core");
+        if (RyujinSmokeV21Material.productionReady(null, new Object()) || RyujinSmokeV21Material.productionReady(new Object(), null))
+            throw new AssertionError("Missing production v21 shader must not report ready");
+        if (RyujinSmokeV21Material.opaqueCoreExperimentEnabled() || RyujinSmokeV21Material.opaqueCoreExperimentReady())
+            throw new AssertionError("Experimental opaque core must stay disabled by default");
+
+        // P0 rear bite occluder: closed jaw (open=0) must seal rear behind sun/corona with vertical overlap
+        // and extend below the solar disk floor (Y_skull <= 0) while leaving frontal solar aperture (|X|<15, Z<0) untouched.
+        double closedLift = RyujinSmokeV21Mesh.jawLift(0.0);
+        var cranBot = RyujinSmokeV21Renderer.occluderPoint(0, 0.5F, 0.12F, 0.0, closedLift);
+        var jawTop = RyujinSmokeV21Renderer.occluderPoint(1, 0.5F, 0.86F, 0.0, closedLift);
+        var jawBot = RyujinSmokeV21Renderer.occluderPoint(1, 0.5F, 0.08F, 0.0, closedLift);
+        if (cranBot.y >= jawTop.y - 2.0)
+            throw new AssertionError("Closed bite rear occluder lacks vertical overlap between cranium and jaw");
+        if (jawBot.y > 0.0)
+            throw new AssertionError("Closed bite rear jaw occluder leaves lower gap above floor: y=" + jawBot.y);
+        if (cranBot.z <= 2.0 || jawTop.z <= 2.0)
+            throw new AssertionError("Rear occluder must stay behind the swallowed sun/corona in frontal view");
+        for (int shell : new int[]{2, 3, 4, 5}) {
+            var flank = RyujinSmokeV21Renderer.occluderPoint(shell, 0.0F, 0.5F, 0.0, closedLift);
+            if (Math.abs(flank.x) < 15.0)
+                throw new AssertionError("Lateral occluder flank encroaches on frontal solar aperture: x=" + flank.x);
+        }
+        // Open jaw (open=1, tick 193) must separate cranium and jaw rear shells in step with jaw opening.
+        double openLift = RyujinSmokeV21Mesh.jawLift(1.0);
+        var openCranBot = RyujinSmokeV21Renderer.occluderPoint(0, 0.5F, 0.12F, 1.0, openLift);
+        var openJawTop = RyujinSmokeV21Renderer.occluderPoint(1, 0.5F, 0.86F, 1.0, openLift);
+        if (openCranBot.y - openJawTop.y < 10.0)
+            throw new AssertionError("Open jaw rear shells did not separate with jaw opening");
     }
     private RyujinSmokeGrowthRegression(){ }
 }

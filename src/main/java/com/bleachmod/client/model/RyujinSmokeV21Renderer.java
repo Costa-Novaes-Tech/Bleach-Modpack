@@ -43,6 +43,11 @@ public final class RyujinSmokeV21Renderer {
     private static int lastSmokeQuads = 0;
     private static int lastSmokeTriangles = 0;
     private static float sceneOpacity = 1.0f;
+    private static final org.joml.Vector3f SCRATCH_CENTER = new org.joml.Vector3f();
+    private static final org.joml.Vector3f SCRATCH_FWD = new org.joml.Vector3f();
+    private static final org.joml.Vector3f SCRATCH_NORMAL = new org.joml.Vector3f();
+    private static final org.joml.Vector3f SCRATCH_VIEW = new org.joml.Vector3f();
+    private static SmokeVertex[] scratchSamples = new SmokeVertex[64];
 
     private static final class Types extends RenderType {
         private Types() {
@@ -83,6 +88,19 @@ public final class RyujinSmokeV21Renderer {
                         .setLightmapState(LIGHTMAP)
                         .setOverlayState(NO_OVERLAY)
                         .setWriteMaskState(COLOR_WRITE)
+                        .createCompositeState(false));
+
+        static final RenderType SKULL_OCCLUDER = create("ryujin_v21_skull_occluder",
+                DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.TRIANGLES, 32768, false, true,
+                CompositeState.builder()
+                        .setShaderState(new ShaderStateShard(RyujinSmokeV21Material::skullBaseShader))
+                        .setTextureState(new TextureStateShard(SKULL_TEX, false, false))
+                        .setTexturingState(bindTex1("ryujin_v21_mask_bind_occ", MASK_TEX))
+                        .setTransparencyState(NO_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .setLightmapState(LIGHTMAP)
+                        .setOverlayState(NO_OVERLAY)
+                        .setWriteMaskState(DEPTH_WRITE)
                         .createCompositeState(false));
 
         static final RenderType THROAT = create("ryujin_v21_throat",
@@ -318,7 +336,7 @@ public final class RyujinSmokeV21Renderer {
         renderInterior(buffers.getBuffer(Types.THROAT), pose, ageTicks, actorSeed);
         buffers.endBatch(Types.THROAT);
         // Rejected visually on 2026-11-23: keep this experiment out of normal playtests.
-        if(Boolean.getBoolean("bleachmod.ryujinOpaqueCoreExperiment")) {
+        if (RyujinSmokeV21Material.opaqueCoreExperimentReady()) {
             renderInterior(buffers.getBuffer(Types.CORE), pose, ageTicks, actorSeed);
             buffers.endBatch(Types.CORE);
         }
@@ -327,14 +345,9 @@ public final class RyujinSmokeV21Renderer {
         var cavity = buffers.getBuffer(Types.THROAT);
         for (var t : mesh.triangles()) {
             if (!t.part().equals("throat")) continue;
-            for (var v : new RyujinSmokeV21Mesh.Vertex[]{t.a(), t.b(), t.c()}) {
-                Vec3 p = RyujinSmokeV21Mesh.pose(t.part(), v.at(), jawOpen, lift);
-                double zMask = RyujinSmokeV21Wind.smoothstep(0.0, 1.8, v.at().z) * (1.0 - RyujinSmokeV21Wind.smoothstep(3.2, 6.2, v.at().z));
-                double xMask = 1.0 - RyujinSmokeV21Wind.smoothstep(8.5, 13.5, Math.abs(v.at().x));
-                double yMask = RyujinSmokeV21Wind.smoothstep(3.2, 6.8, v.at().y);
-                int alpha = (int) (185.0 * zMask * xMask * yMask * sceneOpacity);
-                cavity.vertex(pose.last().pose(), (float) p.x, (float) p.y, (float) p.z).color(7, 6, 7, alpha).endVertex();
-            }
+            emitThroatVert(cavity, pose, t.part(), t.a(), jawOpen, lift);
+            emitThroatVert(cavity, pose, t.part(), t.b(), jawOpen, lift);
+            emitThroatVert(cavity, pose, t.part(), t.c(), jawOpen, lift);
             lastBaseTriangles++;
         }
         buffers.endBatch(Types.THROAT);
@@ -359,7 +372,129 @@ public final class RyujinSmokeV21Renderer {
         // 3. Conformal living smoke layers (COLOR_WRITE only)
         renderP3FullHeadAndConnectors(buffers, pose, ageTicks, actorSeed, jawOpen, lift);
 
+        // 4. Depth-only organic bite/rear occlusion mask linked to cranium and lower jaw.
+        // Painted after smoke layers with colorMask=false so zero black oval appears on the sky,
+        // while still blocking the sun & corona behind the rear/lateral volume during and after the bite.
+        renderBiteOccluder(buffers, pose, baseOuterScale, rearAlpha, ageTicks, actorSeed, faceFlow.strength(), jawOpen, lift);
+
         pose.popPose();
+    }
+
+    private static void emitThroatVert(VertexConsumer cavity, PoseStack pose, String part, RyujinSmokeV21Mesh.Vertex v,
+                                       double jawOpen, double lift) {
+        Vec3 p = RyujinSmokeV21Mesh.pose(part, v.at(), jawOpen, lift);
+        double zMask = RyujinSmokeV21Wind.smoothstep(0.0, 1.8, v.at().z) * (1.0 - RyujinSmokeV21Wind.smoothstep(3.2, 6.2, v.at().z));
+        double xMask = 1.0 - RyujinSmokeV21Wind.smoothstep(8.5, 13.5, Math.abs(v.at().x));
+        double yMask = RyujinSmokeV21Wind.smoothstep(3.2, 6.8, v.at().y);
+        int alpha = (int) (185.0 * zMask * xMask * yMask * sceneOpacity);
+        cavity.vertex(pose.last().pose(), (float) p.x, (float) p.y, (float) p.z).color(7, 6, 7, alpha).endVertex();
+    }
+
+    /** Shell indices: 0=rear cranium, 1=rear jaw, 2/3=upper flanks (+/-X), 4/5=jaw flanks (+/-X). */
+    static Vec3 occluderPoint(int shell, float u, float v, double jawOpen, double lift) {
+        return switch (shell) {
+            case 0 -> {
+                double a = (u - 0.5) * Math.PI * 1.24;
+                double taper = 1.0 - 0.14 * v * v;
+                double x = 22.0 * Math.sin(a) * taper;
+                double y = 1.0 + 37.0 * v;
+                double z = 6.0 + 11.5 * Math.cos(a) * taper;
+                yield RyujinSmokeV21Mesh.pose("cranium_rear", new Vec3(x, y, z), jawOpen, lift);
+            }
+            case 1 -> {
+                double a = (u - 0.5) * Math.PI * 1.24;
+                double taper = 0.88 + 0.12 * v;
+                double x = 21.0 * Math.sin(a) * taper;
+                double y = -10.5 + 22.0 * v;
+                double z = 5.8 + 11.0 * Math.cos(a) * taper;
+                yield RyujinSmokeV21Mesh.pose("lower_jaw_depth", new Vec3(x, y, z), jawOpen, lift);
+            }
+            case 2, 3 -> {
+                double sign = shell == 2 ? 1.0 : -1.0;
+                double x = sign * (17.5 + 3.0 * Math.sin(u * Math.PI));
+                double y = 2.0 + 30.0 * v;
+                double z = -7.5 + 15.5 * u;
+                yield RyujinSmokeV21Mesh.pose("cranium_face", new Vec3(x, y, z), jawOpen, lift);
+            }
+            default -> {
+                double sign = shell == 4 ? 1.0 : -1.0;
+                double x = sign * (15.5 + 4.5 * Math.sin(u * Math.PI));
+                double y = -10.5 + 21.5 * v;
+                double z = -7.5 + 15.5 * u;
+                yield RyujinSmokeV21Mesh.pose("lower_jaw_depth", new Vec3(x, y, z), jawOpen, lift);
+            }
+        };
+    }
+
+    static double occluderCoverage(int shell, float u, float v) {
+        double edgeU = Math.pow(Math.max(0.0, Math.sin(Math.PI * u)), 0.42);
+        return switch (shell) {
+            case 0 -> edgeU * RyujinSmokeV21Wind.smoothstep(0.0, 0.12, v) * (1.0 - RyujinSmokeV21Wind.smoothstep(0.76, 1.0, v));
+            case 1 -> edgeU * RyujinSmokeV21Wind.smoothstep(0.0, 0.08, v) * (1.0 - RyujinSmokeV21Wind.smoothstep(0.86, 1.0, v));
+            case 2, 3 -> edgeU * RyujinSmokeV21Wind.smoothstep(0.0, 0.14, v) * (1.0 - RyujinSmokeV21Wind.smoothstep(0.80, 1.0, v));
+            default -> edgeU * RyujinSmokeV21Wind.smoothstep(0.0, 0.08, v) * (1.0 - RyujinSmokeV21Wind.smoothstep(0.86, 1.0, v));
+        };
+    }
+
+    private static void renderBiteOccluder(net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers,
+                                           PoseStack pose, float baseOuterScale, float rearAlpha,
+                                           double ageTicks, int actorSeed, float flowStrength,
+                                           double jawOpen, double lift) {
+        var out = buffers.getBuffer(Types.SKULL_OCCLUDER);
+        emitOccluderShell(out, pose, 0, 10, 5, ageTicks, actorSeed, jawOpen, lift);
+        emitOccluderShell(out, pose, 1, 10, 4, ageTicks, actorSeed, jawOpen, lift);
+        emitOccluderShell(out, pose, 2, 4, 3, ageTicks, actorSeed, jawOpen, lift);
+        emitOccluderShell(out, pose, 3, 4, 3, ageTicks, actorSeed, jawOpen, lift);
+        emitOccluderShell(out, pose, 4, 4, 3, ageTicks, actorSeed, jawOpen, lift);
+        emitOccluderShell(out, pose, 5, 4, 3, ageTicks, actorSeed, jawOpen, lift);
+        configureBaseShader(pose, baseOuterScale, rearAlpha, ageTicks, actorSeed, flowStrength);
+        buffers.endBatch(Types.SKULL_OCCLUDER);
+    }
+
+    private static void emitOccluderShell(VertexConsumer out, PoseStack pose, int shell, int segU, int segV,
+                                          double ageTicks, int actorSeed, double jawOpen, double lift) {
+        var mat = pose.last().pose();
+        var normMat = pose.last().normal();
+        int cols = segU + 1;
+        int needed = cols * (segV + 1);
+        if (scratchSamples.length < needed) scratchSamples = new SmokeVertex[needed];
+        for (int j = 0; j <= segV; j++) {
+            float v = (float) j / segV;
+            for (int i = 0; i <= segU; i++) {
+                float u = (float) i / segU;
+                Vec3 base = occluderPoint(shell, u, v, jawOpen, lift);
+                Vec3 p = RyujinSmokeBody.move(base, ageTicks, actorSeed);
+                double cov = occluderCoverage(shell, u, v) * RyujinSmokeBody.growth(ageTicks, base.y);
+                int alpha = Math.max(0, Math.min(255, (int) (255.0 * cov)));
+                scratchSamples[j * cols + i] = new SmokeVertex(p, Vec3.ZERO, u, v, alpha, 255, 255);
+            }
+        }
+        for (int j = 0; j < segV; j++) {
+            for (int i = 0; i < segU; i++) {
+                SmokeVertex a = scratchSamples[j * cols + i];
+                SmokeVertex b = scratchSamples[(j + 1) * cols + i];
+                SmokeVertex c = scratchSamples[(j + 1) * cols + i + 1];
+                SmokeVertex d = scratchSamples[j * cols + i + 1];
+                emitOccluderVert(out, mat, normMat, a);
+                emitOccluderVert(out, mat, normMat, b);
+                emitOccluderVert(out, mat, normMat, c);
+                emitOccluderVert(out, mat, normMat, a);
+                emitOccluderVert(out, mat, normMat, c);
+                emitOccluderVert(out, mat, normMat, d);
+                lastBaseTriangles += 2;
+            }
+        }
+    }
+
+    private static void emitOccluderVert(VertexConsumer out, org.joml.Matrix4f mat, org.joml.Matrix3f normMat, SmokeVertex s) {
+        Vec3 p = s.p();
+        out.vertex(mat, (float) p.x, (float) p.y, (float) p.z)
+                .color(0, 0, 0, s.alpha())
+                .uv(s.u(), s.v())
+                .overlayCoords(255, 255)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .normal(normMat, 0.0f, 0.0f, 1.0f)
+                .endVertex();
     }
 
     private static void emitSkullTriVert(VertexConsumer out, PoseStack pose, String part, RyujinSmokeV21Mesh.Vertex v,
@@ -440,6 +575,8 @@ public final class RyujinSmokeV21Renderer {
         emitConformalSkullPatch(massOut, pose, "rear_side_left", 3, 3, ageTicks, actorSeed, 1, 0.22, 0.88f, 76, jawOpen, lift);  // 9 quads
         emitConformalSkullPatch(massOut, pose, "rear_side_right", 3, 3, ageTicks, actorSeed, 2, 0.54, 0.88f, 76, jawOpen, lift); // 9 quads
         emitConformalSkullPatch(massOut, pose, "rear_lower", 4, 3, ageTicks, actorSeed, 4, 0.72, 0.88f, 80, jawOpen, lift);      // 12 quads
+        emitConformalSkullPatch(massOut, pose, "rear_jaw_base", 4, 3, ageTicks, actorSeed, 5, 0.48, 0.94f, 70, jawOpen, lift);   // 12 quads
+        emitConformalSkullPatch(massOut, pose, "rear_jaw_inner", 4, 2, ageTicks, actorSeed, 6, 0.27, 0.96f, 54, jawOpen, lift);  // 8 quads
         emitConformalSkullPatch(massOut, pose, "jaw_left", 4, 2, ageTicks, actorSeed, 5, 0.81, 0.88f, 88, jawOpen, lift);        // 8 quads
         emitConformalSkullPatch(massOut, pose, "jaw_right", 4, 2, ageTicks, actorSeed, 6, 0.91, 0.88f, 88, jawOpen, lift);       // 8 quads
         emitConformalSkullPatch(massOut, pose, "jaw_chin_left", 3, 2, ageTicks, actorSeed, 5, 0.36, 0.82f, 84, jawOpen, lift);   // 6 quads
@@ -453,6 +590,7 @@ public final class RyujinSmokeV21Renderer {
         emitConformalSkullPatch(wispOut, pose, "cheek_right", 4, 3, ageTicks, actorSeed, 3, 0.37, 0.82f, 114, jawOpen, lift);    // 12 quads
         emitConformalSkullPatch(wispOut, pose, "rear_trail_a", 4, 4, ageTicks, actorSeed, 6, 0.61, 0.56f, 108, jawOpen, lift);   // 16 quads
         emitConformalSkullPatch(wispOut, pose, "rear_trail_b", 4, 4, ageTicks, actorSeed, 7, 0.79, 0.56f, 108, jawOpen, lift);   // 16 quads
+        emitConformalSkullPatch(wispOut, pose, "rear_jaw_wisp", 4, 3, ageTicks, actorSeed, 5, 0.14, 0.76f, 94, jawOpen, lift);   // 12 quads
         // 4 curved wall-to-skull rising columns anchoring lateral smoke to base fire wall
         emitConformalSkullPatch(wispOut, pose, "pillar_left_front", 2, 5, ageTicks, actorSeed, 1, 0.11, 0.78f, 110, jawOpen, lift);  // 10 quads
         emitConformalSkullPatch(wispOut, pose, "pillar_right_front", 2, 5, ageTicks, actorSeed, 2, 0.49, 0.78f, 110, jawOpen, lift); // 10 quads
@@ -469,7 +607,8 @@ public final class RyujinSmokeV21Renderer {
         configureSmokeShader(ageTicks, actorSeed + 41, avgGust, 7.8f);
         buffers.endBatch(Types.SMOKE_EDDY);
 
-        lastSmokeQuads = (15 + 12 + 12 + 8 + 8 + 12 + 8 + 8 + 9 + 9 + 12 + 8 + 8 + 6 + 6) + (12 + 12 + 16 + 16 + 10 + 10 + 8 + 8) + (6 + 6 + 6);
+        lastSmokeQuads = (15 + 12 + 12 + 8 + 8 + 12 + 8 + 8 + 9 + 9 + 12 + 12 + 8 + 8 + 8 + 6 + 6)
+                + (12 + 12 + 16 + 16 + 12 + 10 + 10 + 8 + 8) + (6 + 6 + 6);
         lastSmokeTriangles = lastSmokeQuads * 2;
     }
 
@@ -580,11 +719,34 @@ public final class RyujinSmokeV21Renderer {
             }
             case "rear_lower" -> {
                 double a = (u - 0.5) * Math.PI * 0.90;
-                double taper = 0.82 + 0.18 * v;
+                double taper = 0.84 + 0.16 * v;
                 double x = 23.5 * Math.sin(a) * taper;
-                double y = 6.5 + 18.0 * v;
-                double z = 7.5 + 12.0 * Math.cos(a) * taper + 1.5 * v;
+                double y = 1.5 + 23.0 * v;
+                double z = 7.5 + 12.2 * Math.cos(a) * taper + 1.5 * v;
                 yield RyujinSmokeV21Mesh.pose("cranium_rear", new Vec3(x, y, z), jawOpen, lift);
+            }
+            case "rear_jaw_base" -> {
+                double a = (u - 0.5) * Math.PI * 0.92;
+                double taper = 0.84 + 0.16 * v;
+                double x = 22.8 * Math.sin(a) * taper;
+                double y = -8.5 + 25.0 * v;
+                double z = 7.6 + 12.4 * Math.cos(a) * taper + 1.0 * v;
+                yield RyujinSmokeV21Mesh.pose("lower_jaw_depth", new Vec3(x, y, z), jawOpen, lift);
+            }
+            case "rear_jaw_inner" -> {
+                double a = (u - 0.5) * Math.PI * 0.86;
+                double taper = 0.86 + 0.14 * v;
+                double x = 20.8 * Math.sin(a) * taper;
+                double y = -6.5 + 24.5 * v;
+                double z = 4.6 + 11.8 * Math.cos(a) * taper;
+                yield RyujinSmokeV21Mesh.pose("lower_jaw_depth", new Vec3(x, y, z), jawOpen, lift);
+            }
+            case "rear_jaw_wisp" -> {
+                double a = (u - 0.5) * Math.PI * 0.90;
+                double x = 23.2 * Math.sin(a) * (0.88 + 0.12 * v);
+                double y = -7.0 + 27.0 * v;
+                double z = 9.2 + 12.2 * Math.cos(a) + 1.8 * v;
+                yield RyujinSmokeV21Mesh.pose("lower_jaw_depth", new Vec3(x, y, z), jawOpen, lift);
             }
             case "rear_trail_a" -> {
                 double taper = 1.0 - 0.35 * v;
@@ -633,20 +795,22 @@ public final class RyujinSmokeV21Renderer {
                                                 double jawOpen, double lift) {
         var mat = pose.last().pose();
         var normMat = pose.last().normal();
-        var samples = new SmokeVertex[(segU+1)*(segV+1)];
-        for(int y=0;y<=segV;y++)for(int x=0;x<=segU;x++)
-            samples[y*(segU+1)+x]=sampleSkullSmoke(region,(float)x/segU,(float)y/segV,
-                    ageTicks,actorSeed,regionId,phaseOffset,alphaScale,jawOpen,lift);
+        int cols = segU + 1;
+        int needed = cols * (segV + 1);
+        if (scratchSamples.length < needed) scratchSamples = new SmokeVertex[needed];
+        var samples = scratchSamples;
+        for (int y = 0; y <= segV; y++) {
+            for (int x = 0; x <= segU; x++) {
+                samples[y * cols + x] = sampleSkullSmoke(region, (float) x / segU, (float) y / segV,
+                        ageTicks, actorSeed, regionId, phaseOffset, alphaScale, jawOpen, lift);
+            }
+        }
         for (int j = 0; j < segV; j++) {
-            float v0 = (float) j / segV;
-            float v1 = (float) (j + 1) / segV;
             for (int i = 0; i < segU; i++) {
-                float u0 = (float) i / segU;
-                float u1 = (float) (i + 1) / segU;
-                emitSmokeVertex(out,mat,normMat,samples[j*(segU+1)+i],tint);
-                emitSmokeVertex(out,mat,normMat,samples[(j+1)*(segU+1)+i],tint);
-                emitSmokeVertex(out,mat,normMat,samples[(j+1)*(segU+1)+i+1],tint);
-                emitSmokeVertex(out,mat,normMat,samples[j*(segU+1)+i+1],tint);
+                emitSmokeVertex(out, mat, normMat, samples[j * cols + i], tint);
+                emitSmokeVertex(out, mat, normMat, samples[(j + 1) * cols + i], tint);
+                emitSmokeVertex(out, mat, normMat, samples[(j + 1) * cols + i + 1], tint);
+                emitSmokeVertex(out, mat, normMat, samples[j * cols + i + 1], tint);
             }
         }
     }
@@ -686,25 +850,37 @@ public final class RyujinSmokeV21Renderer {
 
     private static void renderInterior(VertexConsumer out, PoseStack pose, double tick, int seed) {
         // Closed low-cost inner volume. Front is recessed behind eyes/nose/mouth.
-        for (int row=0;row<10;row++) for(int col=0;col<20;col++) {
-            double u=col/20.0,v=row/10.0;
-            Vec3 a=RyujinSmokeBody.core(u,v), b=RyujinSmokeBody.core(u+.05,v);
-            Vec3 c=RyujinSmokeBody.core(u+.05,v+.1), d=RyujinSmokeBody.core(u,v+.1);
-            for(Vec3 p:new Vec3[]{a,b,c,a,c,d}) {
-                double density=RyujinSmokeBody.growth(tick,p.y)*sceneOpacity;
-                Vec3 moved=RyujinSmokeBody.move(p,tick,seed);
-                var normal=new org.joml.Vector3f((float)(p.x/(22*22)),(float)((p.y-23)/(18*18)),(float)((p.z-9)/(11*11)));
-                pose.last().normal().transform(normal).normalize();
-                var view=new org.joml.Vector3f((float)moved.x,(float)moved.y,(float)moved.z);
-                pose.last().pose().transformPosition(view);
-                float facing=Math.abs(normal.dot(view.normalize()));
-                density*=RyujinBankaiTimeline.smooth((facing-.12)/.65);
-                int shade=(int)(12+6*Math.sin(p.x*.22+p.y*.18+tick*.025));
-                out.vertex(pose.last().pose(),(float)moved.x,(float)moved.y,(float)moved.z)
-                        .color(shade,shade,shade+2,(int)(210*density)).endVertex();
+        var mat = pose.last().pose();
+        var normMat = pose.last().normal();
+        for (int row = 0; row < 10; row++) {
+            for (int col = 0; col < 20; col++) {
+                double u = col / 20.0, v = row / 10.0;
+                Vec3 a = RyujinSmokeBody.core(u, v), b = RyujinSmokeBody.core(u + .05, v);
+                Vec3 c = RyujinSmokeBody.core(u + .05, v + .1), d = RyujinSmokeBody.core(u, v + .1);
+                emitInteriorVert(out, mat, normMat, a, tick, seed);
+                emitInteriorVert(out, mat, normMat, b, tick, seed);
+                emitInteriorVert(out, mat, normMat, c, tick, seed);
+                emitInteriorVert(out, mat, normMat, a, tick, seed);
+                emitInteriorVert(out, mat, normMat, c, tick, seed);
+                emitInteriorVert(out, mat, normMat, d, tick, seed);
+                lastBaseTriangles += 2;
             }
-            lastBaseTriangles+=2;
         }
+    }
+
+    private static void emitInteriorVert(VertexConsumer out, org.joml.Matrix4f mat, org.joml.Matrix3f normMat,
+                                         Vec3 p, double tick, int seed) {
+        double density = RyujinSmokeBody.growth(tick, p.y) * sceneOpacity;
+        Vec3 moved = RyujinSmokeBody.move(p, tick, seed);
+        var normal = SCRATCH_NORMAL.set((float) (p.x / (22 * 22)), (float) ((p.y - 23) / (18 * 18)), (float) ((p.z - 9) / (11 * 11)));
+        normMat.transform(normal).normalize();
+        var view = SCRATCH_VIEW.set((float) moved.x, (float) moved.y, (float) moved.z);
+        mat.transformPosition(view);
+        float facing = Math.abs(normal.dot(view.normalize()));
+        density *= RyujinBankaiTimeline.smooth((facing - .12) / .65);
+        int shade = (int) (12 + 6 * Math.sin(p.x * .22 + p.y * .18 + tick * .025));
+        out.vertex(mat, (float) moved.x, (float) moved.y, (float) moved.z)
+                .color(shade, shade, shade + 2, (int) (210 * density)).endVertex();
     }
 
     private static void emitProbeSphere(VertexConsumer out, PoseStack pose, Vec3 center, float radius) {

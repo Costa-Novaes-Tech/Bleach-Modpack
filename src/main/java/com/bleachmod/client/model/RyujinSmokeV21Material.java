@@ -19,17 +19,21 @@ public final class RyujinSmokeV21Material {
     private RyujinSmokeV21Material() { }
 
     public static boolean enabled() { return Boolean.getBoolean("bleachmod.ryujinSmokeV21"); }
-    public static boolean ready() { return smoke != null && skullBase != null && core != null; }
+    public static boolean opaqueCoreExperimentEnabled() { return Boolean.getBoolean("bleachmod.ryujinOpaqueCoreExperiment"); }
+    public static boolean ready() { return smoke != null && skullBase != null; }
+    public static boolean opaqueCoreExperimentReady() { return opaqueCoreExperimentEnabled() && core != null; }
     public static boolean active() { return enabled() && ready() && !Boolean.getBoolean("bleachmod.ryujinLegacySkull"); }
     public static ShaderInstance smokeShader() { return smoke == null ? RyujinSolarShader.get() : smoke; }
     public static ShaderInstance skullBaseShader() { return skullBase == null ? RyujinSkullMaterial.get() : skullBase; }
     public static ShaderInstance coreShader() { return core; }
 
+    static boolean productionReady(Object smokeShader, Object skullBaseShader) {
+        return smokeShader != null && skullBaseShader != null;
+    }
+
     @SubscribeEvent
     public static void register(RegisterShadersEvent event) {
         try {
-            event.registerShader(new ShaderInstance(event.getResourceProvider(), Reference.id("ryujin_smoke_core"),
-                    DefaultVertexFormat.POSITION_COLOR), loaded -> core = loaded);
             event.registerShader(new ShaderInstance(event.getResourceProvider(), Reference.id("ryujin_smoke_v21"),
                     DefaultVertexFormat.NEW_ENTITY), loaded -> smoke = loaded);
             event.registerShader(new ShaderInstance(event.getResourceProvider(), Reference.id("ryujin_skull_base_v21"),
@@ -37,8 +41,17 @@ public final class RyujinSmokeV21Material {
         } catch (java.io.IOException | RuntimeException error) {
             smoke = null;
             skullBase = null;
-            core = null;
             LogUtils.getLogger().warn("Ryujin smoke v21 unavailable; retaining v20 rendering", error);
+        }
+        core = null;
+        if (opaqueCoreExperimentEnabled()) {
+            try {
+                event.registerShader(new ShaderInstance(event.getResourceProvider(), Reference.id("ryujin_smoke_core"),
+                        DefaultVertexFormat.POSITION_COLOR), loaded -> core = loaded);
+            } catch (java.io.IOException | RuntimeException error) {
+                core = null;
+                LogUtils.getLogger().warn("Ryujin experimental opaque core shader unavailable; production v21 unaffected", error);
+            }
         }
     }
 }

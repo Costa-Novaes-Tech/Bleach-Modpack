@@ -16,6 +16,7 @@ uniform int FogShape;
 out float vertexDistance;
 out vec4 vertexColor;
 out vec2 texCoord0;
+out float isOccluder;
 out float isRearPart;
 out float grazingNdv;
 
@@ -25,6 +26,7 @@ void main() {
     vertexDistance = fog_distance(ModelViewMat, IViewRotMat * Position, FogShape);
     vertexColor = Color;
     texCoord0 = UV0;
+    isOccluder = float(UV1.x) / 255.0;
     isRearPart = float(UV1.y) / 255.0;
     vec3 vn = mat3(ModelViewMat) * Normal;
     float vnLen = length(vn);

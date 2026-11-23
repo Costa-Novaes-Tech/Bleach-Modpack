@@ -20,6 +20,7 @@ uniform float FlowStrength;
 in float vertexDistance;
 in vec4 vertexColor;
 in vec2 texCoord0;
+in float isOccluder;
 in float isRearPart;
 in float grazingNdv;
 
@@ -30,6 +31,22 @@ float socket(vec2 uv, vec2 center) {
 }
 
 void main() {
+    if (isOccluder > 0.5) {
+        // Depth-only organic smoke occlusion mask coupled to skull cranium and jaw.
+        // Dense interior guarantees zero solar leak; edges erode organically with multi-frequency smoke turbulence.
+        float w1 = sin(texCoord0.x * 41.0 + texCoord0.y * 27.0 - SceneSeconds * 2.1 + OwnerPhase);
+        float w2 = cos(texCoord0.x * 67.0 - texCoord0.y * 43.0 + SceneSeconds * 1.5 + OwnerPhase * 1.7);
+        float w3 = sin((texCoord0.x * 89.0 + texCoord0.y * 53.0) - SceneSeconds * 2.7);
+        float organic = 0.5 + 0.24 * w1 + 0.16 * w2 + 0.10 * w3;
+        float rimThreshold = mix(0.22, 0.72, organic);
+        float coverage = vertexColor.a * ColorModulator.a * SceneOpacity;
+        if (coverage < rimThreshold) {
+            discard;
+        }
+        fragColor = vec4(0.0);
+        return;
+    }
+
     vec4 canonical = texture(Sampler0, texCoord0);
     vec4 regionMask = texture(Sampler1, texCoord0);
     // regionMask.r = zonas permitidas para esmaecimento (testa/laterais);
