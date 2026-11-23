@@ -159,8 +159,10 @@ public final class BenihimeEntranceGameTests {
         h.assertTrue(BenihimeEntranceGeometry.curtainGap(200, 4.6) > 0, "Grasp never opens curtain");
         h.assertTrue(BenihimeEntranceGeometry.sample(340).waist().z < BenihimeEntranceGeometry.sample(240).waist().z - 3,
                 "Crawl failed to move body towards player");
-        h.assertTrue(BenihimeEntranceGeometry.sample(450).head().y > BenihimeEntranceGeometry.sample(340).head().y + 2,
-                "Rise failed to lift torso and head");
+        h.assertTrue(BenihimeEntranceGeometry.sample(450).rise() > .99
+                        && Math.abs(BenihimeEntranceGeometry.sample(450).head().y
+                        - BenihimeEntranceGeometry.sample(340).head().y) < .5,
+                "Rise failed to settle the pose without lifting the supported torso");
         var origin = new Vec3(3, 200, -7); var forward = new Vec3(0, 0, 1);
         h.assertTrue(BenihimeEntranceGeometry.build(origin, forward, 560)
                 .equals(BenihimeEntranceGeometry.buildIdle(origin, forward, 0, 0)),

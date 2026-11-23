@@ -19,6 +19,17 @@
       "env": {
         "BLEACH_DESIGN_ROOT": "C:/Users/joaop/Downloads/Projeto_Programacao_BleachMod/Bleach-Modpack-design"
       }
+    },
+    "minemap-stdio": {
+      "command": "C:/Users/joaop/AppData/Local/Programs/MineMap.AI/MineMap.AI.exe",
+      "args": [
+        "C:/Users/joaop/AppData/Local/Programs/MineMap.AI/resources/mcp/bin/mcp-main.js",
+        "--project",
+        "C:/Users/joaop/AppData/Roaming/MineMap.AI/projetos/Clair-Modelo"
+      ],
+      "env": {
+        "ELECTRON_RUN_AS_NODE": "1"
+      }
     }
   }
 }

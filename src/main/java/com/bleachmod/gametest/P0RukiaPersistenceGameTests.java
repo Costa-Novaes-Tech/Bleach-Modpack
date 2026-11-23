@@ -332,7 +332,7 @@ public final class P0RukiaPersistenceGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void reproduceQuincyFormNormalizationToSealed(GameTestHelper helper) {
+    public static void quincyFormSurvivesNormalization(GameTestHelper helper) {
         // Lifecycle 1: Form normalization via ProgressionService.normalize
         var quincyPlayer = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "P0_QuincyNorm"));
         var data = PlayerCapability.get(quincyPlayer).orElseThrow(() -> new IllegalStateException("Missing capability"));
@@ -344,14 +344,16 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue("quincy".equals(data.getCharacter().getRace()), "Race must be quincy");
         helper.assertTrue("vollstandig".equals(data.getCharacter().getActiveForm()), "Active form set before normalize");
 
-        // ProgressionService.normalize validates registered forms in FormRegistry.
-        // Because FormRegistry only knows 'shinigami', for quincy it returns null -> forces sealed.
+        // Normalization must preserve Quincy forms; it only clears Zanpakuto forms
+        // accidentally carried across a racial transition.
         ProgressionService.normalize(data);
 
-        helper.assertTrue("sealed".equals(data.getCharacter().getActiveForm()),
-                "DIAGNOSTICO CONFIRMADO: normalize() forca activeForm para 'sealed' por falta de suporte racial no FormRegistry");
-        helper.assertTrue("sealed".equals(data.getCharacter().getSelectedForm()),
-                "DIAGNOSTICO CONFIRMADO: normalize() forca selectedForm para 'sealed'");
+        helper.assertTrue("quincy".equals(data.getCharacter().getActiveFormGroup())
+                        && "vollstandig".equals(data.getCharacter().getActiveForm()),
+                "Normalization discarded the active Quincy form");
+        helper.assertTrue("quincy".equals(data.getCharacter().getSelectedFormGroup())
+                        && "vollstandig".equals(data.getCharacter().getSelectedForm()),
+                "Normalization discarded the selected Quincy form");
 
         helper.succeed();
     }
