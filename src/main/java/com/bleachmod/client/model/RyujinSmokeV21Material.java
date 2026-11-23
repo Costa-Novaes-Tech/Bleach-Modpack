@@ -14,18 +14,22 @@ import net.minecraftforge.fml.common.Mod;
 public final class RyujinSmokeV21Material {
     private static ShaderInstance smoke;
     private static ShaderInstance skullBase;
+    private static ShaderInstance core;
 
     private RyujinSmokeV21Material() { }
 
     public static boolean enabled() { return Boolean.getBoolean("bleachmod.ryujinSmokeV21"); }
-    public static boolean ready() { return smoke != null && skullBase != null; }
+    public static boolean ready() { return smoke != null && skullBase != null && core != null; }
     public static boolean active() { return enabled() && ready() && !Boolean.getBoolean("bleachmod.ryujinLegacySkull"); }
     public static ShaderInstance smokeShader() { return smoke == null ? RyujinSolarShader.get() : smoke; }
     public static ShaderInstance skullBaseShader() { return skullBase == null ? RyujinSkullMaterial.get() : skullBase; }
+    public static ShaderInstance coreShader() { return core; }
 
     @SubscribeEvent
     public static void register(RegisterShadersEvent event) {
         try {
+            event.registerShader(new ShaderInstance(event.getResourceProvider(), Reference.id("ryujin_smoke_core"),
+                    DefaultVertexFormat.POSITION_COLOR), loaded -> core = loaded);
             event.registerShader(new ShaderInstance(event.getResourceProvider(), Reference.id("ryujin_smoke_v21"),
                     DefaultVertexFormat.NEW_ENTITY), loaded -> smoke = loaded);
             event.registerShader(new ShaderInstance(event.getResourceProvider(), Reference.id("ryujin_skull_base_v21"),
@@ -33,6 +37,7 @@ public final class RyujinSmokeV21Material {
         } catch (java.io.IOException | RuntimeException error) {
             smoke = null;
             skullBase = null;
+            core = null;
             LogUtils.getLogger().warn("Ryujin smoke v21 unavailable; retaining v20 rendering", error);
         }
     }

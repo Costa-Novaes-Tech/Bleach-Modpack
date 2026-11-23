@@ -198,6 +198,15 @@ public final class RyujinBankaiQaSequence {
         var mc=Minecraft.getInstance();double age=mc.level.getGameTime()-t.start;
         int angle=Integer.getInteger("bleachmod.ryujinQaAngle",0);
         int distance=Integer.getInteger("bleachmod.ryujinQaObserverDistance",0);
+        String views=System.getProperty("bleachmod.ryujinQaViewSequence", "");
+        if(!views.isBlank()) {
+            String[] entries=views.split(",");
+            String[] view=entries[Math.floorMod(repetition,entries.length)].trim().split(":");
+            if(view.length!=2)throw new IllegalArgumentException("QA view must be angle:distance");
+            angle=Integer.parseInt(view[0]);distance=Integer.parseInt(view[1]);
+            if(distance<0||distance>128||Math.abs(angle)>360)
+                throw new IllegalArgumentException("QA view outside bounded camera range");
+        }
         if((angle!=0||distance>0) && age>=84 && age<com.bleachmod.common.visual.RyujinBankaiTimeline.SEALED_TICK){
             // QA viewpoint only. The scene's anchors, bones and masks stay in world space.
             // This is not a substitute for a second networked client's synchronization test.

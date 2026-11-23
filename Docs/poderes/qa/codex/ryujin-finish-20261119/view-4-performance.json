@@ -1,0 +1,144 @@
+{
+  "scope": "single-scene sustained sun ticks 112..175; inter-frame cadence, not GPU timer",
+  "gpu": "Intel(R) Iris(R) Xe Graphics",
+  "width": 1280,
+  "height": 720,
+  "vsync": false,
+  "fps_limit": 120,
+  "fire_detail": "HIGH",
+  "smoke_v21_enabled": true,
+  "samples": 301,
+  "p50_ms": 9.1281,
+  "p95_ms": 18.1683,
+  "p99_ms": 19.2446,
+  "phases": {
+    "preparation": {
+      "from_client_tick": 0,
+      "until_client_tick_exclusive": 40,
+      "samples": 205,
+      "p50_ms": 8.456,
+      "p95_ms": 15.6917,
+      "p99_ms": 23.0285
+    },
+    "speech_ignition": {
+      "from_client_tick": 40,
+      "until_client_tick_exclusive": 70,
+      "samples": 161,
+      "p50_ms": 8.3869,
+      "p95_ms": 12.9033,
+      "p99_ms": 17.2268
+    },
+    "explosion_formation": {
+      "from_client_tick": 70,
+      "until_client_tick_exclusive": 112,
+      "samples": 180,
+      "p50_ms": 9.9839,
+      "p95_ms": 20.9592,
+      "p99_ms": 25.0306
+    },
+    "sustained_sun": {
+      "from_client_tick": 112,
+      "until_client_tick_exclusive": 116,
+      "samples": 19,
+      "p50_ms": 8.7963,
+      "p95_ms": 18.7572,
+      "p99_ms": 18.7572
+    },
+    "smoke_skull_formation": {
+      "from_client_tick": 116,
+      "until_client_tick_exclusive": 172,
+      "samples": 266,
+      "p50_ms": 9.2096,
+      "p95_ms": 18.2162,
+      "p99_ms": 19.6577
+    },
+    "smoke_skull_hold": {
+      "from_client_tick": 172,
+      "until_client_tick_exclusive": 194,
+      "samples": 96,
+      "p50_ms": 9.7179,
+      "p95_ms": 18.2903,
+      "p99_ms": 46.0278
+    },
+    "skull_bite": {
+      "from_client_tick": 194,
+      "until_client_tick_exclusive": 199,
+      "samples": 24,
+      "p50_ms": 8.7999,
+      "p95_ms": 17.2427,
+      "p99_ms": 18.4496
+    },
+    "swallowed_sun_hold": {
+      "from_client_tick": 199,
+      "until_client_tick_exclusive": 207,
+      "samples": 34,
+      "p50_ms": 9.8554,
+      "p95_ms": 17.2661,
+      "p99_ms": 35.4351
+    },
+    "seal_cut": {
+      "from_client_tick": 207,
+      "until_client_tick_exclusive": 210,
+      "samples": 13,
+      "p50_ms": 10.1227,
+      "p95_ms": 19.7187,
+      "p99_ms": 19.7187
+    },
+    "sealed_blade": {
+      "from_client_tick": 210,
+      "until_client_tick_exclusive": 220,
+      "samples": 56,
+      "p50_ms": 8.4399,
+      "p95_ms": 11.031,
+      "p99_ms": 21.9401
+    },
+    "name_hold": {
+      "from_client_tick": 220,
+      "until_client_tick_exclusive": 270,
+      "samples": 285,
+      "p50_ms": 8.4625,
+      "p95_ms": 11.2732,
+      "p99_ms": 12.9827
+    },
+    "context_return": {
+      "from_client_tick": 270,
+      "until_client_tick_exclusive": 290,
+      "samples": 117,
+      "p50_ms": 8.4109,
+      "p95_ms": 10.6901,
+      "p99_ms": 11.4979
+    },
+    "return": {
+      "from_client_tick": 290,
+      "until_client_tick_exclusive": 320,
+      "samples": 174,
+      "p50_ms": 8.4254,
+      "p95_ms": 10.9938,
+      "p99_ms": 12.2076
+    }
+  },
+  "screen_samples": {
+    "none": 1759
+  },
+  "screenshot_capture": true,
+  "video_capture": true,
+  "solar_pose_pilot": true,
+  "solar_shader": "solar-unlit",
+  "skull_material": "canonical-alpha-flow",
+  "skull_flow_enabled": true,
+  "skull_veil_enabled": true,
+  "visual_v14": true,
+  "light_backend": "shimmer",
+  "solar_light_enabled": true,
+  "max_cards": 260,
+  "max_skull_triangles": 5300,
+  "max_owned_particles": 192,
+  "max_lights": 1,
+  "post_seal_samples": 752,
+  "post_seal_clean": true,
+  "post_end_samples": 112,
+  "post_end_clean": true,
+  "playback_post_seal_samples": 755,
+  "playback_post_seal_clean": true,
+  "max_trial_playback_delta_ticks": -1.0
+}

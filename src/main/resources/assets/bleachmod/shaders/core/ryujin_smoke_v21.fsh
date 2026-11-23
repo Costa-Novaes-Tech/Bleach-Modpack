@@ -56,7 +56,7 @@ void main() {
     // Warp suave de UV dentro do tile para deslocar e cisalhar a fumaca sem saltar borda
     float wx = sin(texCoord0.y * 6.28318 - t * 2.1 + seed) * (0.045 + 0.055 * gLocal);
     float wy = cos(texCoord0.x * 5.2 + t * 1.6 + seed * 0.7) * 0.032;
-    vec2 advectedUV = texCoord0 + vec2(wx, -fract(t * 0.14 + phaseSeed) * 0.08 + wy);
+    vec2 advectedUV = texCoord0 + vec2(wx, sin(t * 0.88 + phaseSeed * 6.28318) * 0.04 + wy);
 
     // 2. Amostra interpolada do atlas principal (Massa ou Filete)
     vec4 mainSmoke = sampleAtlasInterpolated(Sampler0, advectedUV, frameBase);
@@ -71,7 +71,12 @@ void main() {
     // The atlases average low alpha. Preserve their irregular shape, but give the
     // face and wall connectors enough coverage to read against a night sky.
     float coverage = smoothstep(erodeLow * 0.55, 0.66, combinedDensity);
-    float finalAlpha = min(0.62, pow(coverage, 0.72) * 1.18 * vertexColor.a
+    vec2 edge = min(texCoord0, vec2(1.0) - texCoord0);
+    float softBoundary = smoothstep(0.0, 0.16, edge.x) * smoothstep(0.0, 0.16, edge.y);
+    vec2 oval=(texCoord0-.5)*2.0;
+    float boundaryRadius=length(oval)+.07*sin(oval.y*8.0+t*.8+seed)*sin(oval.x*7.0-t*.6);
+    softBoundary *= 1.0-smoothstep(.68,1.02,boundaryRadius);
+    float finalAlpha = min(0.62, pow(coverage, 0.72) * softBoundary * 1.18 * vertexColor.a
             * ColorModulator.a * grazingAlpha * SceneOpacity);
 
     if (finalAlpha < 0.008) {

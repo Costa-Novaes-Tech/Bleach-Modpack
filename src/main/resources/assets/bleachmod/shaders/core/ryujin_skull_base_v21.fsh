@@ -25,6 +25,10 @@ in float grazingNdv;
 
 out vec4 fragColor;
 
+float socket(vec2 uv, vec2 center) {
+    return 1.0 - smoothstep(0.55, 1.0, length((uv-center)/vec2(0.105,0.075)));
+}
+
 void main() {
     vec4 canonical = texture(Sampler0, texCoord0);
     vec4 regionMask = texture(Sampler1, texCoord0);
@@ -42,6 +46,9 @@ void main() {
     }
 
     float alpha = canonical.a * vertexColor.a * ColorModulator.a * densityScale * SceneOpacity;
+    // Feather exposed temples, keeping the central mouth/depth mask intact.
+    float templeEdge = smoothstep(.10, .25, min(texCoord0.x, 1.0-texCoord0.x));
+    alpha *= templeEdge;
     if (alpha < 0.04) {
         discard;
     }
@@ -55,5 +62,28 @@ void main() {
     vec3 movingCharcoal = texture(Sampler0, texCoord0 + flowUV).rgb;
     vec3 rgb = mix(canonical.rgb, movingCharcoal, flowMask) * vertexColor.rgb * ColorModulator.rgb
             * mix(0.70, 1.0, frontViewFactor * profileFade);
+    float eye = max(socket(texCoord0, vec2(.36,.42)), socket(texCoord0, vec2(.62,.42)));
+    float reveal = smoothstep(6.8, 8.3, SceneSeconds);
+    float eyeReveal = smoothstep(6.2, 7.3, SceneSeconds);
+    float detailReveal = max(reveal, eye * eyeReveal);
+    float cloud = .055 + .025 * sin(texCoord0.x*36.0 + slow + SceneSeconds*.7);
+    rgb = mix(vec3(cloud), rgb, detailReveal);
+    if (isRearPart > .5) {
+        // Rear volume has smoke detail only, never a duplicate face.
+        rgb = vec3(cloud * .75);
+    } else if (eye > .001) {
+        vec2 center = texCoord0.x < .5 ? vec2(.36,.42) : vec2(.62,.42);
+        vec2 q = (texCoord0-center)/vec2(.105,.075);
+        float radius = length(q);
+        float bite = smoothstep(9.7, 9.95, SceneSeconds);
+        float spin = SceneSeconds*.65 + bite*2.5;
+        float angle = atan(q.y,q.x);
+        float turbulence = sin(q.x*11.0+SceneSeconds*.9+OwnerPhase)
+                         * cos(q.y*9.0-SceneSeconds*.7);
+        float curl = .5 + .5*sin(angle*2.0 + radius*13.0 - spin + turbulence*1.8);
+        curl *= .45+.55*sin(angle+SceneSeconds*.4+center.x*17.0)*sin(angle+SceneSeconds*.4+center.x*17.0);
+        float rim = smoothstep(.25,.65,radius)*(1.0-smoothstep(.75,1.0,radius));
+        rgb = mix(rgb, vec3(.008 + rim*curl*.065), eye*eyeReveal);
+    }
     fragColor = linear_fog(vec4(rgb, alpha), vertexDistance, FogStart, FogEnd, FogColor);
 }

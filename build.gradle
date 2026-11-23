@@ -144,6 +144,9 @@ minecraft {
                     property 'bleachmod.'+key,providers.gradleProperty(key).getOrElse('false')
                 property 'bleachmod.ryujinFireDetail',providers.gradleProperty('ryujinFireDetail').getOrElse('HIGH')
                 property 'bleachmod.ryujinQaRepeats',providers.gradleProperty('ryujinQaRepeats').getOrElse('1')
+                property 'bleachmod.ryujinQaAngle',providers.gradleProperty('ryujinQaAngle').getOrElse('0')
+                property 'bleachmod.ryujinQaObserverDistance',providers.gradleProperty('ryujinQaObserverDistance').getOrElse('0')
+                property 'bleachmod.ryujinQaViewSequence',providers.gradleProperty('ryujinQaViewSequence').getOrElse('')
                 property 'bleachmod.ryujinQaVideo',providers.gradleProperty('ryujinQaVideo').getOrElse('false')
                 property 'bleachmod.qaFfmpeg',providers.gradleProperty('qaFfmpeg').getOrElse('')
                 property 'bleachmod.benihimeQa', 'true'

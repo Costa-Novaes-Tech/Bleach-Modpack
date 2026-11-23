@@ -19,6 +19,18 @@ public final class RyujinSmokeGrowthRegression {
         @Override public void endVertex(){ }
     }
     public static void verify(){
+        // A closed shell must meet at its longitude seam after animation too.
+        for(double tick:new double[]{90,116,144,172,198})for(int seed:new int[]{0,42}) {
+            for(double v:new double[]{0,.2,.5,.8,1}) {
+                var a=RyujinSmokeBody.move(RyujinSmokeBody.core(0,v),tick,seed);
+                var b=RyujinSmokeBody.move(RyujinSmokeBody.core(1,v),tick,seed);
+                if(a.distanceTo(b)>1e-8)throw new AssertionError("Smoke shell seam opened");
+                var next=RyujinSmokeBody.move(RyujinSmokeBody.core(0,v),tick+.01,seed);
+                if(a.distanceTo(next)>.01)throw new AssertionError("Discontinuous smoke body motion");
+            }
+            if(RyujinSmokeBody.growth(tick,40)>RyujinSmokeBody.growth(tick,2))
+                throw new AssertionError("Smoke crown precedes wall connection");
+        }
         for(float yaw:new float[]{0,.61F,1.57F})for(float pitch:new float[]{0,.35F}){
             Matrix4f view=new Matrix4f().rotateX(pitch).rotateY(yaw);
             Vector3f origin=view.transformPosition(new Vector3f(9,3,-7));
