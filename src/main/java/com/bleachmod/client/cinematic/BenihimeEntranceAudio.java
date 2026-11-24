@@ -26,10 +26,10 @@ final class BenihimeEntranceAudio {
     static void update(int owner,double age,Vec3 position,Vec3 stage,boolean local,boolean allowed){
         var mc=Minecraft.getInstance();var state=STATES.computeIfAbsent(owner,id->new State(age));
         if(age<state.lastAge-2){stop(owner);state=new State(age);STATES.put(owner,state);}
-        if(!allowed){stopSounds(state);state.musicAttempted=true;state.lastAge=age;return;}
+        if(!allowed){stopSounds(state);state.lastAge=age;return;}
         if(local&&!state.musicAttempted){
             state.musicAttempted=true;
-            if(age<=10&&ClientVisualConfig.BENIHIME_MUSIC.get()){
+            if(age<=40&&ClientVisualConfig.BENIHIME_MUSIC.get()){
                 mc.getMusicManager().stopPlaying();
                 // User ordered track contains its own dialogue: never play the clean stems twice.
                 state.combined=ClientVisualConfig.BENIHIME_VOICE.get()&&mc.options.getSoundSourceVolume(SoundSource.VOICE)>0&&mc.options.getSoundSourceVolume(SoundSource.MUSIC)>0;

@@ -1,8 +1,8 @@
 // Shared Bleach G3-Proto v7 shadow mapping & fast IGN-rotated PCF helpers (GLSL 120)
 // Optimized for Intel Iris Xe while preserving crisp Sun & Moon shadows.
 
-const int shadowMapResolution = 1024;
-const float shadowDistance = 64.0;
+const int shadowMapResolution = 1024; // [512 1024 1536]
+const float shadowDistance = 64.0; // [48.0 64.0 96.0]
 const float shadowDistanceRenderMul = 0.65;
 const float entityShadowDistanceMul = 0.50;
 const float sunPathRotation = -30.0;
@@ -13,7 +13,7 @@ vec2 bleachDistortShadow(vec2 pos) {
     return pos / max(factor, 0.0001);
 }
 
-#ifdef BLEACH_SHADOW_SAMPLER
+#if defined(BLEACH_SHADOW_SAMPLER) && defined(BLEACH_SHADOWS)
 #define BLEACH_SHADOW_TAPS 4 // [1 4 9]
 
 uniform sampler2D shadowtex1;

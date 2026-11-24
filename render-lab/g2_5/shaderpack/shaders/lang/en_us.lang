@@ -1,11 +1,14 @@
 profile.MINIMUM=Minimum (Vanilla Pass)
-profile.LIGHT=Light (Shadows + Clouds, No Bloom)
+profile.ULTRA_LEVE=Ultra-Leve (No Shadows, Max FPS)
+profile.LIGHT=Light (512px Shadows + Clouds)
 profile.BALANCED=Balanced (Bleach G3-Proto Default)
 profile.HIGH=High (Cinematic Bleach)
 
 option.COLOR_EFFECT=Bleach Color Grading
 option.BLEACH_SHADOWS=Real Sun & Moon Shadows (PCF)
 option.BLEACH_SHADOW_TAPS=Shadow Filter Samples (1/4/9)
+option.shadowMapResolution=Shadow Resolution (512/1024/1536)
+option.shadowDistance=Shadow Distance (48/64/96)
 option.BLEACH_PROCEDURAL_SKY=Procedural Sun, Moon & Stars
 option.BLEACH_VOLUMETRIC_CLOUDS=Volumetric FBM Clouds
 option.BLEACH_CLOUD_STEPS=Cloud Volumetric Steps (3/5/8)

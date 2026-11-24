@@ -123,12 +123,13 @@ public final class BenihimeEntranceClient {
                 boolean owner=entry.getKey()==mc.player.getId();
                 var actor=mc.level.getEntity(entry.getKey());Vec3 voicePosition=actor==null?scene.anchor.add(0,1.3,0):actor.position().add(0,1.3,0);
                 BenihimeEntranceAudio.update(entry.getKey(),sceneAge,voicePosition,scene.anchor.add(scene.forward.scale(-10)).add(0,4,0),owner,
-                        !owner||(cameraEnabled&&mc.screen==null&&!CinematicDirector.localActive()));
+                        !owner||!CinematicDirector.localActive());
             }
         }
         if(s==null){restore();return;}
         if(s.bench&&paused<0&&!mc.isPaused())benchTicks++;
-        if(!s.bench&&(mc.player.hurtTime>0||mc.options.keyUp.isDown()||mc.options.keyDown.isDown()||mc.options.keyLeft.isDown()||mc.options.keyRight.isDown()||mc.options.keyAttack.isDown()||mc.options.keyUse.isDown()||mc.options.keyJump.isDown()||CinematicDirector.localActive()))cameraEnabled=false;
+        boolean moveCancel=age(s,0)>=20&&(mc.options.keyUp.isDown()||mc.options.keyDown.isDown()||mc.options.keyLeft.isDown()||mc.options.keyRight.isDown()||mc.options.keyJump.isDown());
+        if(!s.bench&&(mc.player.hurtTime>0||moveCancel||mc.options.keyAttack.isDown()||mc.options.keyUse.isDown()||CinematicDirector.localActive()))cameraEnabled=false;
         if(cameraActive()){
             if(previous==null){previous=mc.options.getCameraType();mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);}
             else if(mc.options.getCameraType()!=CameraType.THIRD_PERSON_BACK){cameraEnabled=false;restore();}
