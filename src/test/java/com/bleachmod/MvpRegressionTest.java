@@ -413,8 +413,10 @@ public final class MvpRegressionTest {
             for(int t=0;t<=320;t++){
                 double phase=com.bleachmod.common.visual.RyujinBankaiTimeline.storyAge(t,320);
                 var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,forward,phase,1);
-                var cards=com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,phase,t,blade);
+                var cards=com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,phase,t,blade,false);
+                var activeCards=com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,phase,t,blade);
                 yes(cards.size()<=com.bleachmod.common.visual.RyujinFireLayout.CARD_LIMIT);
+                yes(activeCards.size()<=com.bleachmod.common.visual.RyujinFireLayout.CARD_LIMIT);
                 for(var card:cards){
                     yes(Double.isFinite(card.at().lengthSqr()));yes(card.height()>0&&card.width()>0);
                     yes(card.alpha()>0&&card.alpha()<=255);
@@ -426,9 +428,11 @@ public final class MvpRegressionTest {
                 if(t>=112&&t<176){
                     eq(108L,cards.stream().filter(c->c.layer()==com.bleachmod.common.visual.RyujinFireLayout.Layer.CURTAIN).count());
                     eq(36L,cards.stream().filter(c->c.layer()==com.bleachmod.common.visual.RyujinFireLayout.Layer.BLADE).count());
+                    eq(36L,activeCards.stream().filter(c->c.layer()==com.bleachmod.common.visual.RyujinFireLayout.Layer.BLADE).count());
+                    yes(activeCards.stream().anyMatch(c->c.layer()==com.bleachmod.common.visual.RyujinFireLayout.Layer.SMOKE));
                     for(var c:cards)if(c.layer()==com.bleachmod.common.visual.RyujinFireLayout.Layer.CURTAIN)yes(c.at().z<=-3);
                 }
-                if(t>=210)yes(cards.isEmpty());
+                if(t>=210){yes(cards.isEmpty());yes(activeCards.isEmpty());}
             }
             var blade=com.bleachmod.common.visual.RyujinBankaiPresentation.blade(anchor,forward,31,1);
             var a=com.bleachmod.common.visual.RyujinFireLayout.sample(anchor,forward,31,144,blade);

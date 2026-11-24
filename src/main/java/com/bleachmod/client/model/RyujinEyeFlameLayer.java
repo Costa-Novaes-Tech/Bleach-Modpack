@@ -65,7 +65,7 @@ public final class RyujinEyeFlameLayer extends RenderLayer<AbstractClientPlayer,
         int frame=Math.floorMod((int)Math.floor(tick/3),8);
         var core=RyujinEyeFlame.core(tick);
         float top=frame/8F,bottom=(frame+1)/8F;
-        if(Boolean.getBoolean("bleachmod.ryujinEyeComposite")&&RyujinSolarShader.compositeAfterLevel()){
+        if(!"false".equalsIgnoreCase(System.getProperty("bleachmod.ryujinEyeComposite","true"))&&RyujinSolarShader.compositeAfterLevel()){
             var snapshot=new PoseStack();
             snapshot.last().pose().set(pose.last().pose());
             snapshot.last().normal().set(pose.last().normal());

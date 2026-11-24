@@ -59,6 +59,8 @@ public final class BenihimeEntranceClient {
                 CompositeState.builder().setShaderState(RENDERTYPE_LIGHTNING_SHADER).setCullState(NO_CULL).setWriteMaskState(COLOR_DEPTH_WRITE).createCompositeState(false));
         private static final RenderType FLOOR=create("benihime_stage",DefaultVertexFormat.POSITION_COLOR,VertexFormat.Mode.QUADS,65536,false,true,
                 CompositeState.builder().setShaderState(RENDERTYPE_LIGHTNING_SHADER).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
+        private static final RenderType SPOTLIGHT=create("benihime_spotlight",DefaultVertexFormat.POSITION_COLOR,VertexFormat.Mode.QUADS,16384,false,true,
+                CompositeState.builder().setShaderState(RENDERTYPE_LIGHTNING_SHADER).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
     }
     private BenihimeEntranceClient(){ }
     public static void init(){PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(Reference.id("benihime_entrance"),4500,Body::new);}
@@ -79,7 +81,7 @@ public final class BenihimeEntranceClient {
         if(fresh&&mc.player!=null&&mc.player.getId()==id&&age<20)cameraEnabled=true;
     }
     private static double age(Scene s,float partial){return s.bench?(paused>=0?paused:benchTicks+partial):world.getGameTime()-s.start+partial;}
-    private static void finish(int id){var s=SCENES.remove(id);MARIONETTES.remove(id);BenihimeEntranceAudio.stop(id);if(s!=null&&!s.bench&&age(s,0)>=520)com.bleachmod.client.particle.BenihimeRenderer.beginFollowing(id,s.anchor,s.forward);}
+    private static void finish(int id){var s=SCENES.remove(id);MARIONETTES.remove(id);com.bleachmod.client.compat.PhotonPilotBridge.stopScene("benihime_"+id);BenihimeEntranceAudio.stop(id);if(s!=null&&!s.bench&&age(s,0)>=520)com.bleachmod.client.particle.BenihimeRenderer.beginFollowing(id,s.anchor,s.forward);}
     private static Scene local(){var mc=Minecraft.getInstance();return mc.player==null?null:SCENES.get(mc.player.getId());}
     private static boolean following(Scene s){return s!=null&&s.bench&&paused<0&&benchTicks>=560;}
     public static boolean benchFollowing(){return following(local());}
@@ -88,19 +90,41 @@ public final class BenihimeEntranceClient {
     public static void endRecording(){if(dev()){recording=0;pendingCapture=null;}}
     private static boolean cameraActive(){var mc=Minecraft.getInstance();return local()!=null&&!following(local())&&(local().bench||com.bleachmod.client.ClientVisualConfig.BENIHIME_CAMERA.get())&&cameraEnabled&&!CinematicDirector.localActive()&&mc.screen==null&&mc.getCameraEntity()==mc.player;}
     private static void restore(){var mc=Minecraft.getInstance();if(previous!=null&&mc.options.getCameraType()==CameraType.THIRD_PERSON_BACK)mc.options.setCameraType(previous);previous=null;}
-    private static void clear(){restore();BenihimeEntranceAudio.clear();SCENES.clear();MARIONETTES.clear();world=null;paused=-1;recording=0;lastCapture=-1;pendingCapture=null;benchTicks=0;captureSerial=0;inspection=-1;autoInspect=false;benchFollow=null;}
+    private static void clear(){restore();BenihimeEntranceAudio.clear();for(int id:List.copyOf(SCENES.keySet()))com.bleachmod.client.compat.PhotonPilotBridge.stopScene("benihime_"+id);SCENES.clear();MARIONETTES.clear();world=null;paused=-1;recording=0;lastCapture=-1;pendingCapture=null;benchTicks=0;captureSerial=0;inspection=-1;autoInspect=false;benchFollow=null;}
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e){clear();}
+    private static float stageYaw(Scene s){return (float)Math.toDegrees(Math.atan2(-s.forward.x,s.forward.z));}
+    private static void alignActorToStage(net.minecraft.world.entity.LivingEntity actor,Scene s,boolean lockView){
+        float sy=stageYaw(s);
+        actor.yBodyRot=sy;actor.yBodyRotO=sy;actor.yHeadRot=sy;actor.yHeadRotO=sy;
+        if(lockView){actor.setYRot(sy);actor.yRotO=sy;actor.setXRot(0F);actor.xRotO=0F;}
+    }
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
         if(e.phase!=TickEvent.Phase.END)return;var mc=Minecraft.getInstance();
         if(world!=mc.level){clear();world=mc.level;}if(mc.level==null||mc.player==null)return;
         for(var id:List.copyOf(SCENES.keySet())){var p=mc.level.getEntity(id);var s=SCENES.get(id);if(p==null||!p.isAlive()||(!s.bench&&(age(s,0)>=560||p.position().distanceToSqr(s.anchor)>512*512)))finish(id);}
         var s=local();
         BenihimeEntranceAudio.retain(SCENES.keySet());
-        for(var entry:SCENES.entrySet())if(!entry.getValue().bench){
-            boolean owner=entry.getKey()==mc.player.getId();var scene=entry.getValue();
-            var actor=mc.level.getEntity(entry.getKey());Vec3 voicePosition=actor==null?scene.anchor.add(0,1.3,0):actor.position().add(0,1.3,0);
-            BenihimeEntranceAudio.update(entry.getKey(),age(scene,0),voicePosition,scene.anchor.add(scene.forward.scale(-10)).add(0,4,0),owner,
-                    !owner||(cameraEnabled&&mc.screen==null&&!CinematicDirector.localActive()));
+        for(var entry:SCENES.entrySet()){
+            var scene=entry.getValue();
+            double sceneAge=age(scene,0);
+            if(!following(scene)&&sceneAge<528.0){
+                var actor=mc.level.getEntity(entry.getKey());
+                boolean isLocal=entry.getKey()==mc.player.getId();
+                if(actor instanceof net.minecraft.world.entity.LivingEntity living&&(!isLocal||cameraEnabled)){
+                    alignActorToStage(living,scene,isLocal&&cameraActive());
+                }
+            }
+            if(!following(scene)&&mc.player.distanceToSqr(scene.anchor)<=96*96){
+                com.bleachmod.client.compat.PhotonPilotBridge.updateBenihimeScene(entry.getKey(),scene.anchor,scene.forward,sceneAge);
+            }else{
+                com.bleachmod.client.compat.PhotonPilotBridge.stopScene("benihime_"+entry.getKey());
+            }
+            if(!scene.bench){
+                boolean owner=entry.getKey()==mc.player.getId();
+                var actor=mc.level.getEntity(entry.getKey());Vec3 voicePosition=actor==null?scene.anchor.add(0,1.3,0):actor.position().add(0,1.3,0);
+                BenihimeEntranceAudio.update(entry.getKey(),sceneAge,voicePosition,scene.anchor.add(scene.forward.scale(-10)).add(0,4,0),owner,
+                        !owner||(cameraEnabled&&mc.screen==null&&!CinematicDirector.localActive()));
+            }
         }
         if(s==null){restore();return;}
         if(s.bench&&paused<0&&!mc.isPaused())benchTicks++;
@@ -155,8 +179,38 @@ public final class BenihimeEntranceClient {
                 animatable.setTick(Math.min(560.0,Math.max(0.0,sceneAge)));
             }
             float riseGrowth=idle?1.0F:(float)BenihimeEntranceTimeline.progress(sceneAge,68.0,108.0);
-            int packedLight=LevelRenderer.getLightColor(mc.level,BlockPos.containing(marionetteWorld.add(0,3.0,0)));
+            int rawLight=LevelRenderer.getLightColor(mc.level,BlockPos.containing(marionetteWorld.add(0,3.0,0)));
+            double stageW=idle?0.45:BenihimeStage.floorWeight(sceneAge);
+            int stageBlock=Math.max(net.minecraft.client.renderer.LightTexture.block(rawLight),(int)Math.round(12.0*stageW));
+            int stageSky=Math.max(net.minecraft.client.renderer.LightTexture.sky(rawLight),(int)Math.round(11.0*stageW));
+            int packedLight=net.minecraft.client.renderer.LightTexture.pack(Math.min(14,stageBlock),Math.min(14,stageSky));
             renderer.renderMarionette(poseStack,animatable,buffer,marionetteWorld.subtract(cameraPos),forward,BenihimeMarionetteRenderer.DEFAULT_SCALE,riseGrowth,packedLight);
+
+            // Edge-feathered converging theatrical spotlight shafts aimed at the player's center (never obscures Benihime's face)
+            if(!idle){
+                var beams=BenihimeStage.spotlightBeams(worldAnchor.subtract(cameraPos),forward,sceneAge);
+                if(!beams.isEmpty()){
+                    var spotVc=buffer.getBuffer(Types.SPOTLIGHT);
+                    for(var q:beams){
+                        int c=q.color();
+                        int r=(c>>>24)&255,g=(c>>>16)&255,b=(c>>>8)&255,a=c&255;
+                        Vec3 topL=q.a(),topR=q.b(),botR=q.c(),botL=q.d();
+                        Vec3 topM=topL.lerp(topR,0.5),botM=botL.lerp(botR,0.5);
+                        int topA=Math.max(0,a/4);
+                        // Left feathered half: outer edge alpha=0 -> bright converging center spine alpha=a
+                        spotVc.vertex(matrix,(float)topL.x,(float)topL.y,(float)topL.z).color(r,g,b,0).endVertex();
+                        spotVc.vertex(matrix,(float)topM.x,(float)topM.y,(float)topM.z).color(r,g,b,topA).endVertex();
+                        spotVc.vertex(matrix,(float)botM.x,(float)botM.y,(float)botM.z).color(r,g,b,a).endVertex();
+                        spotVc.vertex(matrix,(float)botL.x,(float)botL.y,(float)botL.z).color(r,g,b,0).endVertex();
+                        // Right feathered half: center spine alpha=a -> outer edge alpha=0
+                        spotVc.vertex(matrix,(float)topM.x,(float)topM.y,(float)topM.z).color(r,g,b,topA).endVertex();
+                        spotVc.vertex(matrix,(float)topR.x,(float)topR.y,(float)topR.z).color(r,g,b,0).endVertex();
+                        spotVc.vertex(matrix,(float)botR.x,(float)botR.y,(float)botR.z).color(r,g,b,0).endVertex();
+                        spotVc.vertex(matrix,(float)botM.x,(float)botM.y,(float)botM.z).color(r,g,b,a).endVertex();
+                    }
+                    buffer.endBatch(Types.SPOTLIGHT);
+                }
+            }
 
             // Luminous crimson surgical threads linking Benihime's hands to the caster during suture (temporarily disabled by default)
             if(Boolean.getBoolean("bleachmod.benihimeEntranceSuture")&&!idle&&sceneAge>=340.0&&sceneAge<=556.0){
@@ -317,9 +371,18 @@ public final class BenihimeEntranceClient {
         return new Shot(eye,focus,fov);
     }
     private static Vec3 mcLook(){return Minecraft.getInstance().player.getLookAngle();}
-    /** The final first-person approach must not render the inside/front of the local head. */
+    /** Keep the caster dead-front facing the stage axis during entrance and hide the head on first-person return. */
     @SubscribeEvent public static void hideHeadOnReturn(RenderPlayerEvent.Pre e){
-        var mc=Minecraft.getInstance();var s=local();
+        var mc=Minecraft.getInstance();
+        var actorScene=SCENES.get(e.getEntity().getId());
+        if(actorScene!=null&&!following(actorScene)){
+            double actorAge=age(actorScene,e.getPartialTick());
+            boolean isLocal=e.getEntity()==mc.player;
+            if(actorAge<528.0&&(!isLocal||cameraEnabled)){
+                alignActorToStage(e.getEntity(),actorScene,isLocal&&cameraActive());
+            }
+        }
+        var s=local();
         if(e.getEntity()!=mc.player||s==null||s.bench||previous!=CameraType.FIRST_PERSON||!cameraActive()||age(s,e.getPartialTick())<528)return;
         if(mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(mc.player.getEyePosition())<1.8)e.setCanceled(true);
     }
@@ -358,7 +421,8 @@ public final class BenihimeEntranceClient {
                 Vec3 direction=delta.normalize();
                 double facing=viewDirection(e.getPartialTick()).dot(direction);
                 double distance=Mth.clamp((72-delta.length())/32,0,1);
-                double value=distance*Mth.clamp((facing-.3)/.6,0,1)*BenihimeStage.darkness(age);
+                double penumbra=Math.max(BenihimeStage.darkness(age),BenihimeStage.finalePenumbra(age));
+                double value=distance*Mth.clamp((facing-.3)/.6,0,1)*penumbra;
                 if(value>shade){shade=value;brightest=scene;}
             }
             if(shade>0&&brightest!=null)spotlight(e,brightest,shade);
@@ -374,17 +438,17 @@ public final class BenihimeEntranceClient {
         var mc=Minecraft.getInstance();var g=e.getGuiGraphics();double w=g.guiWidth(),h=g.guiHeight();
         var camera=mc.gameRenderer.getMainCamera();Vec3 actor=scene.anchor;
         for(var entry:SCENES.entrySet())if(entry.getValue()==scene){var entity=world.getEntity(entry.getKey());if(entity!=null)actor=entity.getPosition(e.getPartialTick());break;}
-        Vec3 relative=actor.add(0,.95,0).subtract(camera.getPosition()),look=viewDirection(e.getPartialTick());
+        Vec3 relative=actor.add(0,1.22,0).subtract(camera.getPosition()),look=viewDirection(e.getPartialTick());
         Vec3 right=look.cross(new Vec3(0,1,0)).normalize(),up=right.cross(look).normalize();
         double depth=relative.dot(look),tan=Math.tan(Math.toRadians(cameraActive()?shot(local(),age(local(),e.getPartialTick())).fov:mc.options.fov().get())/2);
         double scale=h/(2*tan*Math.max(.1,depth));
-        double cx=w*.5+relative.dot(right)*scale,cy=h*.5-relative.dot(up)*scale,rx=Math.max(12,.85*scale),ry=Math.max(20,1.5*scale);
+        double cx=w*.5+relative.dot(right)*scale,cy=h*.5-relative.dot(up)*scale,rx=Math.max(14,1.02*scale),ry=Math.max(24,1.82*scale);
         var vertices=g.bufferSource().getBuffer(RenderType.gui());var matrix=g.pose().last().pose();
         for(int y=0;y<h;y+=12)for(int x=0;x<w;x+=12){
             int x2=(int)Math.min(w,x+12),y2=(int)Math.min(h,y+12);
             for(int[] p:new int[][]{{x,y},{x,y2},{x2,y2},{x2,y}}){
                 double mask=depth>.1?BenihimeStage.mask(p[0],p[1],cx,cy,rx,ry):1;
-                vertices.vertex(matrix,p[0],p[1],0).color(0,0,5,(int)(255*shade*mask)).endVertex();
+                vertices.vertex(matrix,p[0],p[1],0).color(4,0,10,(int)(255*shade*mask)).endVertex();
             }
         }
         g.flush();

@@ -29,7 +29,8 @@ public final class RyujinSolarLight {
     private static Field radius;
     private RyujinSolarLight(){ }
     private static boolean initialize(){
-        if(failed||!ModList.get().isLoaded("shimmer"))return false;
+        // Shimmer 0.3.0 crashes alongside Oculus in Forge 1.20.1 (GameRenderer NPE); use native solar lighting instead.
+        if(failed||!ModList.get().isLoaded("shimmer")||ModList.get().isLoaded("oculus"))return false;
         if(initialized)return true;
         try{
             Class<?> api=Class.forName("com.lowdragmc.shimmer.client.light.LightManager");
@@ -47,7 +48,19 @@ public final class RyujinSolarLight {
         if(!failed)LogUtils.getLogger().warn("Ryujin solar light unavailable; keeping base presentation",error);
         failed=true;clear();
     }
-    public static String backend(){return failed?"shimmer-error":initialized?"shimmer":ModList.get().isLoaded("shimmer")?"shimmer-pending":"base-emissive";}
+    public static String backend(){
+        if(ModList.get().isLoaded("oculus"))return "native-solar-oculus";
+        return failed?"shimmer-error":initialized?"shimmer":ModList.get().isLoaded("shimmer")?"shimmer-pending":"native-solar";
+    }
+    /** Shimmer-independent warm solar ground-light strength across the Bankai release; snaps off abruptly when the skull swallows the sun (phase 48..52). */
+    public static double nativeSolarIntensity(double phase){
+        if(!ClientVisualConfig.RYUJIN_SOLAR_LIGHTS.get()||Boolean.getBoolean("bleachmod.ryujinLightOff"))return 0.0;
+        if(phase<14.0||phase>=52.0)return 0.0;
+        double heat=com.bleachmod.common.visual.RyujinBankaiPresentation.heat(phase);
+        double sun=Math.min(1.0,RyujinBankaiTimeline.sunRadius(phase)/7.5);
+        double sealCut=1.0-RyujinBankaiTimeline.progress(phase,48.0,52.0);
+        return Math.max(0.0,Math.min(1.0,Math.max(heat*0.85,sun)*sealCut));
+    }
     public static int count(){return LIGHTS.size();}
     public static void remove(int owner){
         Object light=LIGHTS.remove(owner);

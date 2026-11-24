@@ -66,26 +66,25 @@ void main() {
     vec4 eddySmoke = sampleAtlasInterpolated(Sampler1, eddyUV, frameBase * 1.19 + 5.3 + phaseSeed * 7.0);
 
     // Erosao organica de contorno: a borda muda de forma enquanto a massa desliza
-    float combinedDensity = mainSmoke.a * (0.62 + 0.56 * eddySmoke.a);
-    float erodeLow = 0.07 + 0.11 * gLocal * (1.0 - mainSmoke.a);
-    // The atlases average low alpha. Preserve their irregular shape, but give the
-    // face and wall connectors enough coverage to read against a night sky.
-    float coverage = smoothstep(erodeLow * 0.55, 0.66, combinedDensity);
+    float combinedDensity = mainSmoke.a * (0.68 + 0.60 * eddySmoke.a);
+    float erodeLow = 0.06 + 0.10 * gLocal * (1.0 - mainSmoke.a);
+    // Fuller, heavier charcoal smoke mass wrapped tightly around the skull structure
+    float coverage = smoothstep(erodeLow * 0.42, 0.56, combinedDensity);
     vec2 edge = min(texCoord0, vec2(1.0) - texCoord0);
-    float softBoundary = smoothstep(0.0, 0.16, edge.x) * smoothstep(0.0, 0.16, edge.y);
+    float softBoundary = smoothstep(0.0, 0.14, edge.x) * smoothstep(0.0, 0.14, edge.y);
     vec2 oval=(texCoord0-.5)*2.0;
-    float boundaryRadius=length(oval)+.07*sin(oval.y*8.0+t*.8+seed)*sin(oval.x*7.0-t*.6);
-    softBoundary *= 1.0-smoothstep(.68,1.02,boundaryRadius);
-    float finalAlpha = min(0.62, pow(coverage, 0.72) * softBoundary * 1.18 * vertexColor.a
+    float boundaryRadius=length(oval)+.08*sin(oval.y*8.0+t*.8+seed)*sin(oval.x*7.0-t*.6);
+    softBoundary *= 1.0-smoothstep(.70,1.04,boundaryRadius);
+    float finalAlpha = min(0.84, pow(coverage, 0.62) * softBoundary * 1.44 * vertexColor.a
             * ColorModulator.a * grazingAlpha * SceneOpacity);
 
     if (finalAlpha < 0.008) {
         discard;
     }
 
-    // Contraste interno suave de carvao / cinza-escuro (dobras vivas sem chapa lisa)
-    vec3 darkShade = mix(mainSmoke.rgb, eddySmoke.rgb * 0.88, 0.34);
-    vec3 finalRgb = max(darkShade, vec3(0.14)) * (0.78 + 0.45 * vertexColor.rgb)
+    // Contraste interno rico de carvao / fuligem viva
+    vec3 darkShade = mix(mainSmoke.rgb, eddySmoke.rgb * 0.80, 0.40);
+    vec3 finalRgb = max(darkShade, vec3(0.11)) * (0.72 + 0.44 * vertexColor.rgb)
             * ColorModulator.rgb;
 
     vec4 color = vec4(finalRgb, finalAlpha);

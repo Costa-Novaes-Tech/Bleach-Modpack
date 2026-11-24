@@ -91,7 +91,7 @@ final class RyujinBankaiAudio {
                 ?playScore(s,"effect."+id,SoundSource.PLAYERS,p,local,false,gain):null;
     }
     private static void trace(String event) {
-        if (Boolean.getBoolean("bleachmod.ryujinBankaiQa")) {
+        if (Boolean.getBoolean("bleachmod.ryujinBankaiQa") || Boolean.getBoolean("bleachmod.shaderDioramaQa")) {
             com.mojang.logging.LogUtils.getLogger().info("Ryujin audio cue {}",event);
         }
     }

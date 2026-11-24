@@ -82,7 +82,7 @@ public final class RyujinBankaiSunModel {
         MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         RenderType type = RENDERER.getGeoModel().getRenderType(sun,TEX);
         VertexConsumer out = buffers.getBuffer(type);
-        RENDERER.continuous=RyujinSolarPose.pilot() && Boolean.getBoolean("bleachmod.ryujinContinuousSolar")
+        RENDERER.continuous=RyujinSolarPose.pilot() && !"false".equalsIgnoreCase(System.getProperty("bleachmod.ryujinContinuousSolar","true"))
                 && Minecraft.getInstance().getResourceManager().getResource(FINE_ATLAS).isPresent();
         RENDERER.render(stack, sun, buffers, type, out, LightTexture.FULL_BRIGHT);
         buffers.endBatch(type);

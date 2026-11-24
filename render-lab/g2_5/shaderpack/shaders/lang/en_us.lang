@@ -1,0 +1,18 @@
+profile.MINIMUM=Minimum (Vanilla Pass)
+profile.LIGHT=Light (Shadows + Clouds, No Bloom)
+profile.BALANCED=Balanced (Bleach G3-Proto Default)
+profile.HIGH=High (Cinematic Bleach)
+
+option.COLOR_EFFECT=Bleach Color Grading
+option.BLEACH_SHADOWS=Real Sun & Moon Shadows (PCF)
+option.BLEACH_PROCEDURAL_SKY=Procedural Sun, Moon & Stars
+option.BLEACH_VOLUMETRIC_CLOUDS=Volumetric FBM Clouds
+option.BLEACH_GODRAYS=Sun & Moon Godrays
+option.BLEACH_WARM_LIGHTS=Directional & Warm/Cool Lights
+option.BLEACH_WATER_EFFECT=Water Ripples & Reflections
+option.BLEACH_BLOOM=Selective Emissive Bloom
+option.BLEACH_ATMOS_FOG=Atmospheric & Bankai Heat Fog
+option.BLEACH_EXPOSURE=Exposure
+option.BLEACH_SATURATION=Saturation
+option.BLEACH_TINT_STRENGTH=Split-Tone Strength
+option.BLEACH_BLOOM_STRENGTH=Bloom Strength

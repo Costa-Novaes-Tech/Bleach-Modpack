@@ -1,0 +1,18 @@
+profile.MINIMUM=Minimo (Vanilla)
+profile.LIGHT=Leve (Sombras + Nuvens, Sem Bloom)
+profile.BALANCED=Equilibrado (Padrao Bleach G3-Proto)
+profile.HIGH=Alto (Bleach Cinematografico)
+
+option.COLOR_EFFECT=Color Grading Bleach
+option.BLEACH_SHADOWS=Sombras Reais de Sol e Lua (PCF)
+option.BLEACH_PROCEDURAL_SKY=Sol, Lua e Estrelas Procedurais
+option.BLEACH_VOLUMETRIC_CLOUDS=Nuvens Volumetricas FBM
+option.BLEACH_GODRAYS=Raios de Sol e Lua (Godrays)
+option.BLEACH_WARM_LIGHTS=Luz Direcional e Quente/Fria
+option.BLEACH_WATER_EFFECT=Ondas e Reflexos na Agua
+option.BLEACH_BLOOM=Bloom Seletivo em Emissivos
+option.BLEACH_ATMOS_FOG=Nevoa Atmosferica e Calor Bankai
+option.BLEACH_EXPOSURE=Exposicao
+option.BLEACH_SATURATION=Saturacao
+option.BLEACH_TINT_STRENGTH=Forca de Contraste (Split-Tone)
+option.BLEACH_BLOOM_STRENGTH=Intensidade do Bloom

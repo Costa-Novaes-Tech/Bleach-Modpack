@@ -564,51 +564,58 @@ public final class RyujinSmokeV21Renderer {
 
         // Pass A: Slow cohesive smoke mass wrapping forehead, temples, cheekbones, rear amorphous volume, and jaw sides
         var massOut = buffers.getBuffer(Types.SMOKE_MASS);
-        emitConformalSkullPatch(massOut, pose, "crown", 5, 3, ageTicks, actorSeed, 0, 0.05, 0.90f, 88, jawOpen, lift);           // 15 quads
-        emitConformalSkullPatch(massOut, pose, "temple_left", 4, 3, ageTicks, actorSeed, 1, 0.17, 0.92f, 88, jawOpen, lift);     // 12 quads
-        emitConformalSkullPatch(massOut, pose, "temple_right", 4, 3, ageTicks, actorSeed, 2, 0.29, 0.92f, 88, jawOpen, lift);    // 12 quads
-        emitConformalSkullPatch(massOut, pose, "cheek_left", 4, 2, ageTicks, actorSeed, 1, 0.41, 0.88f, 90, jawOpen, lift);      // 8 quads
-        emitConformalSkullPatch(massOut, pose, "cheek_right", 4, 2, ageTicks, actorSeed, 2, 0.53, 0.88f, 90, jawOpen, lift);     // 8 quads
-        emitConformalSkullPatch(massOut, pose, "rear_upper", 4, 3, ageTicks, actorSeed, 3, 0.61, 0.90f, 80, jawOpen, lift);      // 12 quads
-        emitConformalSkullPatch(massOut, pose, "rear_mid", 4, 2, ageTicks, actorSeed, 7, 0.67, 0.94f, 68, jawOpen, lift);        // 8 quads
-        emitConformalSkullPatch(massOut, pose, "rear_core", 4, 2, ageTicks, actorSeed, 4, 0.76, 0.96f, 56, jawOpen, lift);       // 8 quads
-        emitConformalSkullPatch(massOut, pose, "rear_side_left", 3, 3, ageTicks, actorSeed, 1, 0.22, 0.88f, 76, jawOpen, lift);  // 9 quads
-        emitConformalSkullPatch(massOut, pose, "rear_side_right", 3, 3, ageTicks, actorSeed, 2, 0.54, 0.88f, 76, jawOpen, lift); // 9 quads
-        emitConformalSkullPatch(massOut, pose, "rear_lower", 4, 3, ageTicks, actorSeed, 4, 0.72, 0.88f, 80, jawOpen, lift);      // 12 quads
-        emitConformalSkullPatch(massOut, pose, "rear_jaw_base", 4, 3, ageTicks, actorSeed, 5, 0.48, 0.94f, 70, jawOpen, lift);   // 12 quads
-        emitConformalSkullPatch(massOut, pose, "rear_jaw_inner", 4, 2, ageTicks, actorSeed, 6, 0.27, 0.96f, 54, jawOpen, lift);  // 8 quads
-        emitConformalSkullPatch(massOut, pose, "jaw_left", 4, 2, ageTicks, actorSeed, 5, 0.81, 0.88f, 88, jawOpen, lift);        // 8 quads
-        emitConformalSkullPatch(massOut, pose, "jaw_right", 4, 2, ageTicks, actorSeed, 6, 0.91, 0.88f, 88, jawOpen, lift);       // 8 quads
-        emitConformalSkullPatch(massOut, pose, "jaw_chin_left", 3, 2, ageTicks, actorSeed, 5, 0.36, 0.82f, 84, jawOpen, lift);   // 6 quads
-        emitConformalSkullPatch(massOut, pose, "jaw_chin_right", 3, 2, ageTicks, actorSeed, 6, 0.64, 0.82f, 84, jawOpen, lift);  // 6 quads
+        emitConformalSkullPatch(massOut, pose, "crown", 5, 3, ageTicks, actorSeed, 0, 0.05, 1.00f, 82, jawOpen, lift);           // 15 quads
+        emitConformalSkullPatch(massOut, pose, "temple_left", 4, 3, ageTicks, actorSeed, 1, 0.17, 1.00f, 82, jawOpen, lift);     // 12 quads
+        emitConformalSkullPatch(massOut, pose, "temple_right", 4, 3, ageTicks, actorSeed, 2, 0.29, 1.00f, 82, jawOpen, lift);    // 12 quads
+        emitConformalSkullPatch(massOut, pose, "cheek_left", 4, 2, ageTicks, actorSeed, 1, 0.41, 0.98f, 84, jawOpen, lift);      // 8 quads
+        emitConformalSkullPatch(massOut, pose, "cheek_right", 4, 2, ageTicks, actorSeed, 2, 0.53, 0.98f, 84, jawOpen, lift);     // 8 quads
+        emitConformalSkullPatch(massOut, pose, "rear_upper", 4, 3, ageTicks, actorSeed, 3, 0.61, 0.98f, 74, jawOpen, lift);      // 12 quads
+        emitConformalSkullPatch(massOut, pose, "rear_mid", 4, 2, ageTicks, actorSeed, 7, 0.67, 1.00f, 64, jawOpen, lift);        // 8 quads
+        emitConformalSkullPatch(massOut, pose, "rear_core", 4, 2, ageTicks, actorSeed, 4, 0.76, 1.00f, 52, jawOpen, lift);       // 8 quads
+        emitConformalSkullPatch(massOut, pose, "rear_side_left", 3, 3, ageTicks, actorSeed, 1, 0.22, 0.98f, 72, jawOpen, lift);  // 9 quads
+        emitConformalSkullPatch(massOut, pose, "rear_side_right", 3, 3, ageTicks, actorSeed, 2, 0.54, 0.98f, 72, jawOpen, lift); // 9 quads
+        emitConformalSkullPatch(massOut, pose, "rear_lower", 4, 3, ageTicks, actorSeed, 4, 0.72, 0.96f, 74, jawOpen, lift);      // 12 quads
+        emitConformalSkullPatch(massOut, pose, "rear_jaw_base", 4, 3, ageTicks, actorSeed, 5, 0.48, 1.00f, 66, jawOpen, lift);   // 12 quads
+        emitConformalSkullPatch(massOut, pose, "rear_jaw_inner", 4, 2, ageTicks, actorSeed, 6, 0.27, 1.00f, 52, jawOpen, lift);  // 8 quads
+        emitConformalSkullPatch(massOut, pose, "jaw_left", 4, 2, ageTicks, actorSeed, 5, 0.81, 0.98f, 82, jawOpen, lift);        // 8 quads
+        emitConformalSkullPatch(massOut, pose, "jaw_right", 4, 2, ageTicks, actorSeed, 6, 0.91, 0.98f, 82, jawOpen, lift);       // 8 quads
+        emitConformalSkullPatch(massOut, pose, "jaw_chin_left", 3, 2, ageTicks, actorSeed, 5, 0.36, 0.94f, 78, jawOpen, lift);   // 6 quads
+        emitConformalSkullPatch(massOut, pose, "jaw_chin_right", 3, 2, ageTicks, actorSeed, 6, 0.64, 0.94f, 78, jawOpen, lift);  // 6 quads
         configureSmokeShader(ageTicks, actorSeed, avgGust, 5.4f);
         buffers.endBatch(Types.SMOKE_MASS);
 
-        // Pass B: Shear upward wisps on cheeks, temples, rear asymmetric tails, and 4 columns rising from flame wall
+        // Pass B: Shear upward wisps on crown, temples, cheeks, jaw, rear asymmetric tails, and 4 columns rising from flame wall
         var wispOut = buffers.getBuffer(Types.SMOKE_WISP);
-        emitConformalSkullPatch(wispOut, pose, "cheek_left", 4, 3, ageTicks, actorSeed, 2, 0.21, 0.82f, 114, jawOpen, lift);     // 12 quads
-        emitConformalSkullPatch(wispOut, pose, "cheek_right", 4, 3, ageTicks, actorSeed, 3, 0.37, 0.82f, 114, jawOpen, lift);    // 12 quads
-        emitConformalSkullPatch(wispOut, pose, "rear_trail_a", 4, 4, ageTicks, actorSeed, 6, 0.61, 0.56f, 108, jawOpen, lift);   // 16 quads
-        emitConformalSkullPatch(wispOut, pose, "rear_trail_b", 4, 4, ageTicks, actorSeed, 7, 0.79, 0.56f, 108, jawOpen, lift);   // 16 quads
-        emitConformalSkullPatch(wispOut, pose, "rear_jaw_wisp", 4, 3, ageTicks, actorSeed, 5, 0.14, 0.76f, 94, jawOpen, lift);   // 12 quads
+        emitConformalSkullPatch(wispOut, pose, "crown", 4, 3, ageTicks, actorSeed, 0, 0.57, 0.88f, 102, jawOpen, lift);          // 12 quads
+        emitConformalSkullPatch(wispOut, pose, "temple_left", 4, 2, ageTicks, actorSeed, 1, 0.63, 0.90f, 104, jawOpen, lift);    // 8 quads
+        emitConformalSkullPatch(wispOut, pose, "temple_right", 4, 2, ageTicks, actorSeed, 2, 0.81, 0.90f, 104, jawOpen, lift);   // 8 quads
+        emitConformalSkullPatch(wispOut, pose, "cheek_left", 4, 3, ageTicks, actorSeed, 2, 0.21, 0.92f, 108, jawOpen, lift);     // 12 quads
+        emitConformalSkullPatch(wispOut, pose, "cheek_right", 4, 3, ageTicks, actorSeed, 3, 0.37, 0.92f, 108, jawOpen, lift);    // 12 quads
+        emitConformalSkullPatch(wispOut, pose, "jaw_left", 4, 2, ageTicks, actorSeed, 5, 0.29, 0.90f, 96, jawOpen, lift);        // 8 quads
+        emitConformalSkullPatch(wispOut, pose, "jaw_right", 4, 2, ageTicks, actorSeed, 6, 0.71, 0.90f, 96, jawOpen, lift);       // 8 quads
+        emitConformalSkullPatch(wispOut, pose, "rear_trail_a", 4, 4, ageTicks, actorSeed, 6, 0.61, 0.66f, 102, jawOpen, lift);   // 16 quads
+        emitConformalSkullPatch(wispOut, pose, "rear_trail_b", 4, 4, ageTicks, actorSeed, 7, 0.79, 0.66f, 102, jawOpen, lift);   // 16 quads
+        emitConformalSkullPatch(wispOut, pose, "rear_jaw_wisp", 4, 3, ageTicks, actorSeed, 5, 0.14, 0.88f, 90, jawOpen, lift);   // 12 quads
         // 4 curved wall-to-skull rising columns anchoring lateral smoke to base fire wall
-        emitConformalSkullPatch(wispOut, pose, "pillar_left_front", 2, 5, ageTicks, actorSeed, 1, 0.11, 0.78f, 110, jawOpen, lift);  // 10 quads
-        emitConformalSkullPatch(wispOut, pose, "pillar_right_front", 2, 5, ageTicks, actorSeed, 2, 0.49, 0.78f, 110, jawOpen, lift); // 10 quads
-        emitConformalSkullPatch(wispOut, pose, "pillar_left_rear", 2, 4, ageTicks, actorSeed, 4, 0.31, 0.72f, 106, jawOpen, lift);   // 8 quads
-        emitConformalSkullPatch(wispOut, pose, "pillar_right_rear", 2, 4, ageTicks, actorSeed, 5, 0.67, 0.72f, 106, jawOpen, lift);  // 8 quads
+        emitConformalSkullPatch(wispOut, pose, "pillar_left_front", 2, 5, ageTicks, actorSeed, 1, 0.11, 0.88f, 104, jawOpen, lift);  // 10 quads
+        emitConformalSkullPatch(wispOut, pose, "pillar_right_front", 2, 5, ageTicks, actorSeed, 2, 0.49, 0.88f, 104, jawOpen, lift); // 10 quads
+        emitConformalSkullPatch(wispOut, pose, "pillar_left_rear", 2, 4, ageTicks, actorSeed, 4, 0.31, 0.82f, 100, jawOpen, lift);   // 8 quads
+        emitConformalSkullPatch(wispOut, pose, "pillar_right_rear", 2, 4, ageTicks, actorSeed, 5, 0.67, 0.82f, 100, jawOpen, lift);  // 8 quads
         configureSmokeShader(ageTicks, actorSeed + 23, avgGust, 6.8f);
         buffers.endBatch(Types.SMOKE_WISP);
 
-        // Pass C: Localized eddies on brow, temple edges, and rear tail for gust breakups
+        // Pass C: Localized eddies on brow, temple edges, chin/jaw, and rear tail for gust breakups
         var eddyOut = buffers.getBuffer(Types.SMOKE_EDDY);
-        emitConformalSkullPatch(eddyOut, pose, "temple_left_eddy", 3, 2, ageTicks, actorSeed, 1, 0.44, 0.68f, 126, jawOpen, lift);  // 6 quads
-        emitConformalSkullPatch(eddyOut, pose, "temple_right_eddy", 3, 2, ageTicks, actorSeed, 2, 0.87, 0.68f, 126, jawOpen, lift); // 6 quads
-        emitConformalSkullPatch(eddyOut, pose, "crown_eddy", 3, 2, ageTicks, actorSeed, 0, 0.25, 0.66f, 124, jawOpen, lift);        // 6 quads
+        emitConformalSkullPatch(eddyOut, pose, "temple_left_eddy", 3, 2, ageTicks, actorSeed, 1, 0.44, 0.80f, 118, jawOpen, lift);  // 6 quads
+        emitConformalSkullPatch(eddyOut, pose, "temple_right_eddy", 3, 2, ageTicks, actorSeed, 2, 0.87, 0.80f, 118, jawOpen, lift); // 6 quads
+        emitConformalSkullPatch(eddyOut, pose, "crown_eddy", 3, 2, ageTicks, actorSeed, 0, 0.25, 0.78f, 114, jawOpen, lift);        // 6 quads
+        emitConformalSkullPatch(eddyOut, pose, "jaw_chin_left", 3, 2, ageTicks, actorSeed, 5, 0.42, 0.80f, 94, jawOpen, lift);      // 6 quads
+        emitConformalSkullPatch(eddyOut, pose, "jaw_chin_right", 3, 2, ageTicks, actorSeed, 6, 0.83, 0.80f, 94, jawOpen, lift);     // 6 quads
         configureSmokeShader(ageTicks, actorSeed + 41, avgGust, 7.8f);
         buffers.endBatch(Types.SMOKE_EDDY);
 
         lastSmokeQuads = (15 + 12 + 12 + 8 + 8 + 12 + 8 + 8 + 9 + 9 + 12 + 12 + 8 + 8 + 8 + 6 + 6)
-                + (12 + 12 + 16 + 16 + 12 + 10 + 10 + 8 + 8) + (6 + 6 + 6);
+                + (12 + 8 + 8 + 12 + 12 + 8 + 8 + 16 + 16 + 12 + 10 + 10 + 8 + 8) + (6 + 6 + 6 + 6 + 6);
         lastSmokeTriangles = lastSmokeQuads * 2;
     }
 

@@ -81,7 +81,7 @@ public final class RyujinSunVisual {
             backdrop(throat,pose.last().pose(),camera,fire,right,up,realTick*.4,true);
         }
         if(throat!=null)buffers.endBatch(smokeType);
-        renderedCards+=RyujinFlowRenderer.smokeRibbons(pose,camera,anchor,forward,realTick);
+        if(!RyujinSmokeV21Material.active())renderedCards+=RyujinFlowRenderer.smokeRibbons(pose,camera,anchor,forward,realTick);
         drawSkull.run(); // Opaque skull core owns depth; translucent smoke never writes it.
         if(volume&&!RyujinSmokeV21Material.active())renderedCards+=RyujinFlowRenderer.skullVeil(pose,camera,anchor,forward,realTick,owner);
         VertexConsumer smoke=null;

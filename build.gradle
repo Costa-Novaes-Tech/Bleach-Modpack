@@ -140,8 +140,10 @@ minecraft {
                     if (!(visualProfile ==~ /[a-z0-9-]{1,40}/)) throw new GradleException('Invalid visual QA profile')
                     workingDirectory project.file('run-benihime-qa/visual-' + visualProfile)
                 }
-                for (key in ['ryujinLightOff','ryujinLightProbe','qaNoScreenshots','ryujinQaReload','ryujinSolarPosePilot','ryujinContinuousSolar','ryujinV14Pilot','ryujinQaNoBackdropSmoke','ryujinQaMusicProbe','ryujinSmokeV21'])
+                for (key in ['ryujinLightOff','ryujinLightProbe','qaNoScreenshots','ryujinQaReload','ryujinQaNoBackdropSmoke','ryujinQaMusicProbe'])
                     property 'bleachmod.'+key,providers.gradleProperty(key).getOrElse('false')
+                for (key in ['ryujinSolarPosePilot','ryujinContinuousSolar','ryujinV14Pilot','ryujinSmokeV21'])
+                    property 'bleachmod.'+key,providers.gradleProperty(key).getOrElse('true')
                 property 'bleachmod.ryujinFireDetail',providers.gradleProperty('ryujinFireDetail').getOrElse('HIGH')
                 property 'bleachmod.ryujinQaRepeats',providers.gradleProperty('ryujinQaRepeats').getOrElse('1')
                 property 'bleachmod.ryujinQaAngle',providers.gradleProperty('ryujinQaAngle').getOrElse('0')
@@ -176,6 +178,8 @@ minecraft {
                 property 'bleachmod.cinematicQaFast', providers.gradleProperty('cinematicQaFast').getOrElse('false')
                 property 'bleachmod.quincyQaOutputDir', providers.gradleProperty('quincyQaOutputDir').getOrElse('quincy-a7-qa')
                 property 'bleachmod.benihimeStageQa', providers.gradleProperty('benihimeStageQa').getOrElse('false')
+                property 'bleachmod.shaderDioramaQa', providers.gradleProperty('shaderDioramaQa').getOrElse('false')
+                property 'bleachmod.shaderDioramaLabel', providers.gradleProperty('shaderDioramaLabel').getOrElse('base')
                 args '--width', '1280', '--height', '720'
             }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.

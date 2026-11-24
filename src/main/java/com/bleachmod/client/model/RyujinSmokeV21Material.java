@@ -18,7 +18,7 @@ public final class RyujinSmokeV21Material {
 
     private RyujinSmokeV21Material() { }
 
-    public static boolean enabled() { return Boolean.getBoolean("bleachmod.ryujinSmokeV21"); }
+    public static boolean enabled() { return !"false".equalsIgnoreCase(System.getProperty("bleachmod.ryujinSmokeV21", "true")); }
     public static boolean opaqueCoreExperimentEnabled() { return Boolean.getBoolean("bleachmod.ryujinOpaqueCoreExperiment"); }
     public static boolean ready() { return smoke != null && skullBase != null; }
     public static boolean opaqueCoreExperimentReady() { return opaqueCoreExperimentEnabled() && core != null; }

@@ -9,7 +9,7 @@ public final class RyujinSealFlow {
     public static final int STREAMS=4, SEGMENTS=8;
     public record Strip(Vec3 start,Vec3 end,Vec3 startTangent,Vec3 endTangent,double startWidth,double endWidth,int alpha,double pulse) { }
     private RyujinSealFlow(){ }
-    public static boolean enabled(){return Boolean.getBoolean("bleachmod.ryujinV14Pilot");}
+    public static boolean enabled(){return !"false".equalsIgnoreCase(System.getProperty("bleachmod.ryujinV14Pilot","true"));}
     public static Vec3 point(Vec3 start,Vec3 control,Vec3 end,double t){
         double u=1-t;
         return start.scale(u*u).add(control.scale(2*u*t)).add(end.scale(t*t));

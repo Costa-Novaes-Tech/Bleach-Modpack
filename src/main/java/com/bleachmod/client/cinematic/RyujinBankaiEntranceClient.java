@@ -124,6 +124,7 @@ public final class RyujinBankaiEntranceClient {
         com.bleachmod.client.model.RyujinBankaiSkullModel.remove(id);
         RyujinSunVisual.remove(id);
         RyujinSolarLight.remove(id);
+        com.bleachmod.client.compat.PhotonPilotBridge.stopScene("ryujin_" + id);
         RyujinBankaiAudio.stop(id);
         if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.getId() == id) restore();
     }
@@ -173,6 +174,7 @@ public final class RyujinBankaiEntranceClient {
         visualOwners=java.util.Set.of();
         restore();
         RyujinBankaiAudio.clear();
+        for (int id : List.copyOf(SCENES.keySet())) com.bleachmod.client.compat.PhotonPilotBridge.stopScene("ryujin_" + id);
         SCENES.clear();
         RyujinBankaiSunModel.clear();
         com.bleachmod.client.model.RyujinBankaiSkullModel.clear();
@@ -233,8 +235,10 @@ public final class RyujinBankaiEntranceClient {
             var scene=entry.getValue();
             if(scene.anchor.distanceToSqr(mc.player.position())>128*128)continue;
             litOwners.add(entry.getKey());
-            RyujinSolarLight.update(entry.getKey(),scene.anchor,scene.forward,age(scene,0),
+            double scenePhase=age(scene,0);
+            RyujinSolarLight.update(entry.getKey(),scene.anchor,scene.forward,scenePhase,
                     blade(scene,entry.getKey(),0));
+            com.bleachmod.client.compat.PhotonPilotBridge.updateRyujinScene(entry.getKey(),scene.anchor,scene.forward,scenePhase);
         }
         RyujinSolarLight.retain(litOwners);
         // Update audio
@@ -365,10 +369,10 @@ public final class RyujinBankaiEntranceClient {
     @SubscribeEvent
     public static void warmAir(ViewportEvent.ComputeFogColor e) {
         var s=local();if(s==null || !cameraActive())return;
-        float w=(float)RyujinBankaiPresentation.heat(age(s,(float)e.getPartialTick()))*.22F;
-        e.setRed(Mth.lerp(w,e.getRed(),.72F));
-        e.setGreen(Mth.lerp(w,e.getGreen(),.33F));
-        e.setBlue(Mth.lerp(w,e.getBlue(),.10F));
+        float w=(float)RyujinBankaiPresentation.heat(age(s,(float)e.getPartialTick()))*.30F;
+        e.setRed(Mth.lerp(w,e.getRed(),.58F));
+        e.setGreen(Mth.lerp(w,e.getGreen(),.20F));
+        e.setBlue(Mth.lerp(w,e.getBlue(),.05F));
     }
     @SubscribeEvent
     public static void onHudOverlay(RenderGuiOverlayEvent.Pre event) {
@@ -390,14 +394,14 @@ public final class RyujinBankaiEntranceClient {
         int barHeight = Math.max(16, height / 10);
 
         double heat = RyujinBankaiPresentation.heat(age);
-        int warm = ((int)(heat * 24) << 24) | 0xEC5819;
-        // A low orange/red aura fades before the blade shot; the face stays clear.
+        // Subtle lower-edge ground heat glow only (no top overlay in front of the skull); clears at seal cut (48..52).
         if(age<52){
             double fade=1-RyujinBankaiTimeline.progress(age,48,52);
-            warm=((int)(heat*24*fade)<<24)|0xEC5819;
-            g.fillGradient(0,height*3/4,width,height-barHeight,0x00EC5819,warm);
-            g.fillGradient(0,height*7/8,width,height-barHeight,0x00A41E0C,
-                    ((int)(heat*16*fade)<<24)|0xA41E0C);
+            double pulse=0.93+0.07*Math.sin(age*0.55);
+            int lowAura=((int)(heat*20*fade*pulse)<<24)|0xD44812;
+            int deepEmber=((int)(heat*14*fade*pulse)<<24)|0x881A06;
+            g.fillGradient(0,height*4/5,width,height-barHeight,0x00D44812,lowAura);
+            g.fillGradient(0,height*9/10,width,height-barHeight,0x00881A06,deepEmber);
         }
         int bars = ((int)(255 * (1 - RyujinBankaiTimeline.progress(age,112,138))) << 24);
         g.fill(0, 0, width, barHeight, bars);
@@ -428,7 +432,9 @@ public final class RyujinBankaiEntranceClient {
         double weight=RyujinBankaiTimeline.progress(age,0,10)*(1-RyujinBankaiTimeline.progress(age,110,138));
         int old=e.getPackedLight(),block=LightTexture.block(old),sky=LightTexture.sky(old);
         double shadow=RyujinBankaiPresentation.actorShadow(age)*weight;
-        int target=(int)Math.round(Mth.lerp(shadow,block,Math.min(block,3)));
+        double solarLift=RyujinSolarLight.nativeSolarIntensity(age)*(1.0-shadow);
+        int liftedBlock=Math.max(block,(int)Math.round(Mth.lerp(solarLift,block,15.0)));
+        int target=(int)Math.round(Mth.lerp(shadow,liftedBlock,Math.min(liftedBlock,3)));
         int targetSky=(int)Math.round(Mth.lerp(shadow,sky,Math.min(sky,3)));
         if((target==block && targetSky==sky) || !(e.getEntity() instanceof AbstractClientPlayer actor))return;
         reenteringPlayerRender=true;
@@ -490,6 +496,7 @@ public final class RyujinBankaiEntranceClient {
                 boolean posed = entry.getKey() != mc.player.getId() || cameraEnabled;
                 var blade=posed?blade(scene,entry.getKey(),e.getPartialTick()):null;
                 double realTick=rawAge(scene,e.getPartialTick());
+                renderSolarGroundLight(pose,cameraPos,scene.anchor,age);
                 RyujinSunVisual.render(pose,cameraPos,scene.anchor,scene.forward,age,realTick,blade,entry.getKey(),
                         () -> com.bleachmod.client.model.RyujinBankaiSkullModel.render(pose,cameraPos,
                                 scene.anchor,scene.forward,entry.getKey(),realTick),
@@ -497,6 +504,41 @@ public final class RyujinBankaiEntranceClient {
                                 entry.getKey(),realTick,blade));
             }
         }
+    }
+
+    /** Shimmer-independent radial warm solar ground glow that works identically in Base and Oculus. */
+    private static void renderSolarGroundLight(PoseStack pose,Vec3 cameraPos,Vec3 anchor,double phase){
+        double intensity=RyujinSolarLight.nativeSolarIntensity(phase);
+        if(intensity<=0.02)return;
+        var buffer=Minecraft.getInstance().renderBuffers().bufferSource();
+        var vc=buffer.getBuffer(net.minecraft.client.renderer.RenderType.lightning());
+        var mat=pose.last().pose();
+        Vec3 c=anchor.subtract(cameraPos).add(0,0.035,0);
+        int segs=24;
+        double[] radii={0.0,3.2,7.5,12.5};
+        int[][] cols={
+                {255,222,135,(int)(intensity*115)},
+                {255,148,42,(int)(intensity*76)},
+                {215,68,14,(int)(intensity*32)},
+                {140,28,6,0}
+        };
+        for(int ring=0;ring<radii.length-1;ring++){
+            double r0=radii[ring],r1=radii[ring+1];
+            int[] c0=cols[ring],c1=cols[ring+1];
+            for(int i=0;i<segs;i++){
+                double a0=2.0*Math.PI*i/segs,a1=2.0*Math.PI*(i+1)/segs;
+                float x00=(float)(c.x+Math.cos(a0)*r0),z00=(float)(c.z+Math.sin(a0)*r0);
+                float x01=(float)(c.x+Math.cos(a1)*r0),z01=(float)(c.z+Math.sin(a1)*r0);
+                float x11=(float)(c.x+Math.cos(a1)*r1),z11=(float)(c.z+Math.sin(a1)*r1);
+                float x10=(float)(c.x+Math.cos(a0)*r1),z10=(float)(c.z+Math.sin(a0)*r1);
+                float y=(float)c.y;
+                vc.vertex(mat,x00,y,z00).color(c0[0],c0[1],c0[2],c0[3]).endVertex();
+                vc.vertex(mat,x01,y,z01).color(c0[0],c0[1],c0[2],c0[3]).endVertex();
+                vc.vertex(mat,x11,y,z11).color(c1[0],c1[1],c1[2],c1[3]).endVertex();
+                vc.vertex(mat,x10,y,z10).color(c1[0],c1[1],c1[2],c1[3]).endVertex();
+            }
+        }
+        buffer.endBatch(net.minecraft.client.renderer.RenderType.lightning());
     }
 
     /**

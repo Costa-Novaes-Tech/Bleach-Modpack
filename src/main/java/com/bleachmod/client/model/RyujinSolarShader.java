@@ -27,7 +27,7 @@ public final class RyujinSolarShader {
                 :solar==null?"fallback-eyes":"solar-unlit";
     }
     public static boolean compositeAfterLevel(){
-        return Boolean.getBoolean("bleachmod.ryujinShaderComposite") && shaderPackActive();
+        return !"false".equalsIgnoreCase(System.getProperty("bleachmod.ryujinShaderComposite","true")) && shaderPackActive();
     }
     static boolean usePackMaterial(){return shaderPackActive()&&!compositeAfterLevel();}
     public static boolean shaderPackActive(){
