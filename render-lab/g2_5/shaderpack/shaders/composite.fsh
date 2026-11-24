@@ -39,7 +39,6 @@ void main() {
         fogAmt = clamp(fogAmt * (0.56 - 0.08 * heat), 0.0, 0.62);
         vec3 fogCol = bleachFogTint(worldTime, rainStrength);
         if (heat > 0.005) {
-            // Subtle distant smoky-ember haze far behind the skull
             fogCol = mix(fogCol, vec3(0.13, 0.042, 0.014), heat * 0.62);
         }
         scene = mix(scene, fogCol, fogAmt);
@@ -47,49 +46,47 @@ void main() {
 #endif
 
 #ifdef BLEACH_GODRAYS
-    // Lightweight 8-tap radial Sun/Moon crepuscular shafts (Soul Society sunset & Hueco Mundo moonlight)
+    // Fast 5-tap IGN-jittered radial Sun/Moon shafts with radial early-out
     vec3 lightDir = normalize(shadowLightPosition);
-    float facingLight = smoothstep(0.20, 0.88, -lightDir.z) * (1.0 - rainStrength * 0.85) * (1.0 - heat * 0.85);
-    if (facingLight > 0.01) {
+    float facingLight = smoothstep(0.22, 0.88, -lightDir.z) * (1.0 - rainStrength * 0.85) * (1.0 - heat * 0.85);
+    if (facingLight > 0.02) {
         vec4 lightClip = gbufferProjection * vec4(shadowLightPosition, 1.0);
         if (lightClip.w > 0.001) {
             vec2 lightUv = (lightClip.xy / lightClip.w) * 0.5 + 0.5;
-            vec2 delta = (lightUv - texcoord) * 0.085;
-            vec2 sampleUv = texcoord;
-            float rays = 0.0;
-            float weight = 1.0;
-            for (int i = 0; i < 8; i++) {
-                sampleUv += delta;
-                if (sampleUv.x >= 0.0 && sampleUv.x <= 1.0 && sampleUv.y >= 0.0 && sampleUv.y <= 1.0) {
-                    float skyVis = step(0.9994, texture2D(depthtex0, sampleUv).r);
-                    rays += skyVis * weight;
+            float radialFalloff = 1.0 - clamp(length(texcoord - lightUv) * 1.18, 0.0, 1.0);
+            if (radialFalloff > 0.01) {
+                float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+                vec2 delta = (lightUv - texcoord) * 0.13;
+                vec2 sampleUv = texcoord + delta * ign;
+                float rays = 0.0;
+                float weight = 1.0;
+                for (int i = 0; i < 5; i++) {
+                    if (sampleUv.x >= 0.0 && sampleUv.x <= 1.0 && sampleUv.y >= 0.0 && sampleUv.y <= 1.0) {
+                        rays += step(0.9994, texture2D(depthtex0, sampleUv).r) * weight;
+                    }
+                    sampleUv += delta;
+                    weight *= 0.80;
                 }
-                weight *= 0.84;
+                rays /= 3.36;
+                vec3 rayCol = mix(vec3(1.00, 0.90, 0.68), vec3(1.00, 0.56, 0.24), sunset);
+                rayCol = mix(rayCol, vec3(0.46, 0.62, 0.92), night);
+                float rayStrength = mix(0.16, 0.28, sunset);
+                rayStrength = mix(rayStrength, 0.14, night);
+                scene += rayCol * rays * radialFalloff * facingLight * rayStrength;
             }
-            rays /= 5.2;
-            float radialFalloff = 1.0 - clamp(length(texcoord - lightUv) * 1.15, 0.0, 1.0);
-            vec3 rayCol = mix(vec3(1.00, 0.90, 0.68), vec3(1.00, 0.56, 0.24), sunset);
-            rayCol = mix(rayCol, vec3(0.46, 0.62, 0.92), night);
-            float rayStrength = mix(0.16, 0.28, sunset);
-            rayStrength = mix(rayStrength, 0.14, night);
-            scene += rayCol * rays * radialFalloff * facingLight * rayStrength;
         }
     }
 #endif
 
-    // Horizontal 9-tap separable Gaussian blur of colortex1 for selective bloom
+    // Fast 5-tap hardware-bilinear Gaussian blur (matches 9-tap radius at 45% fewer texture fetches!)
     vec3 blurH = vec3(0.0);
 #ifdef BLEACH_BLOOM
     float px = 2.0 / max(viewWidth, 1.0);
-    blurH += texture2D(colortex1, texcoord + vec2(-4.0 * px, 0.0)).rgb * 0.05;
-    blurH += texture2D(colortex1, texcoord + vec2(-3.0 * px, 0.0)).rgb * 0.09;
-    blurH += texture2D(colortex1, texcoord + vec2(-2.0 * px, 0.0)).rgb * 0.12;
-    blurH += texture2D(colortex1, texcoord + vec2(-1.0 * px, 0.0)).rgb * 0.15;
-    blurH += texture2D(colortex1, texcoord).rgb * 0.18;
-    blurH += texture2D(colortex1, texcoord + vec2( 1.0 * px, 0.0)).rgb * 0.15;
-    blurH += texture2D(colortex1, texcoord + vec2( 2.0 * px, 0.0)).rgb * 0.12;
-    blurH += texture2D(colortex1, texcoord + vec2( 3.0 * px, 0.0)).rgb * 0.09;
-    blurH += texture2D(colortex1, texcoord + vec2( 4.0 * px, 0.0)).rgb * 0.05;
+    blurH += texture2D(colortex1, texcoord).rgb * 0.227027;
+    blurH += texture2D(colortex1, texcoord + vec2( 1.384615 * px, 0.0)).rgb * 0.316216;
+    blurH += texture2D(colortex1, texcoord + vec2(-1.384615 * px, 0.0)).rgb * 0.316216;
+    blurH += texture2D(colortex1, texcoord + vec2( 3.230769 * px, 0.0)).rgb * 0.070270;
+    blurH += texture2D(colortex1, texcoord + vec2(-3.230769 * px, 0.0)).rgb * 0.070270;
 #endif
 
     /* DRAWBUFFERS:01 */

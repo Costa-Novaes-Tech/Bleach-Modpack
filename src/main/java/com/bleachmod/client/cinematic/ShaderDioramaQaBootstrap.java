@@ -32,14 +32,18 @@ import java.io.File;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
- * Dev-only Step 3 visual audit harness: pastes both MineMap.AI dioramas (Soul Society + Hueco Mundo),
+ * Dev-only Step 3 visual audit & FPS benchmark harness: pastes both MineMap.AI dioramas (Soul Society + Hueco Mundo),
  * captures all 5 environment shots, ALL 6 canonical beats of the complete Ryujin Bankai (eye flames,
  * fire wall + v16 sun + living smoke, v21 skull formation, skull devouring sun at sunset & night,
- * sealed charred blade), and 3 Benihime v8 beats (crawl, final day, final night), then exits cleanly.
+ * sealed charred blade), and 3 Benihime v8 beats (crawl, final day, final night), writes benchmark.json, then exits cleanly.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class ShaderDioramaQaBootstrap {
@@ -49,8 +53,27 @@ public final class ShaderDioramaQaBootstrap {
     private static boolean pasted = false;
     private static boolean finished = false;
     private static File outDir;
+    private static long lastRenderNanos = 0L;
+    private static final List<Double> frameMsSamples = new ArrayList<>(512);
+    private static final List<String> benchEntries = new ArrayList<>(16);
+    private static final List<Double> allAvgFps = new ArrayList<>(16);
 
     private ShaderDioramaQaBootstrap() { }
+
+    @SubscribeEvent
+    public static void onRenderTick(TickEvent.RenderTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !pasted || finished) return;
+        if (FMLEnvironment.production || !Boolean.getBoolean("bleachmod.shaderDioramaQa")) return;
+        long now = System.nanoTime();
+        if (lastRenderNanos != 0L) {
+            double dtMs = (now - lastRenderNanos) / 1_000_000.0;
+            // Filter one-off teleport / screenshot disk stalls (>400ms) to measure steady-state rendering
+            if (dtMs > 0.5 && dtMs < 400.0) {
+                frameMsSamples.add(dtMs);
+            }
+        }
+        lastRenderNanos = now;
+    }
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
@@ -68,6 +91,8 @@ public final class ShaderDioramaQaBootstrap {
             outDir.mkdirs();
 
             mc.options.pauseOnLostFocus = false;
+            mc.options.enableVsync().set(false);
+            mc.options.framerateLimit().set(260);
             mc.options.renderDistance().set(8);
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.options.hideGui = true;
@@ -236,6 +261,7 @@ public final class ShaderDioramaQaBootstrap {
             case 20 -> {
                 finished = true;
                 mc.options.hideGui = false;
+                writeBenchmarkSummary(mc);
                 LOG.info("ShaderDioramaQaBootstrap: ALL 14 CAPTURES COMPLETE -> {}", outDir);
                 mc.stop();
             }
@@ -297,8 +323,59 @@ public final class ShaderDioramaQaBootstrap {
     }
 
     private static void grab(Minecraft mc, String filename) {
+        recordSceneBench(mc, filename);
         Screenshot.grab(outDir, filename, mc.getMainRenderTarget(),
                 msg -> LOG.info("ShaderDioramaQa screenshot {}: {}", filename, msg.getString()));
+        frameMsSamples.clear();
+        lastRenderNanos = 0L;
+    }
+
+    private static void recordSceneBench(Minecraft mc, String sceneName) {
+        int n = frameMsSamples.size();
+        double avgMs = 0.0;
+        double p95Ms = 0.0;
+        double avgFps = mc.getFps();
+        if (n >= 4) {
+            // Skip initial 2 warm-up frames right after teleport/weather switch
+            int start = Math.min(2, n / 4);
+            List<Double> trimmed = new ArrayList<>(frameMsSamples.subList(start, n));
+            double sum = 0.0;
+            for (double v : trimmed) sum += v;
+            avgMs = sum / trimmed.size();
+            Collections.sort(trimmed);
+            p95Ms = trimmed.get(Math.min(trimmed.size() - 1, (int) Math.floor(trimmed.size() * 0.95)));
+            avgFps = avgMs > 0.01 ? (1000.0 / avgMs) : mc.getFps();
+        }
+        allAvgFps.add(avgFps);
+        String json = String.format(Locale.ROOT,
+                "  {\"scene\":\"%s\",\"avgFps\":%.1f,\"avgMs\":%.2f,\"p95Ms\":%.2f,\"mcFps\":%d,\"samples\":%d}",
+                sceneName, avgFps, avgMs, p95Ms, mc.getFps(), n);
+        benchEntries.add(json);
+        LOG.info("ShaderDioramaBench {}: avgFps={} avgMs={} p95Ms={} mcFps={} samples={}",
+                sceneName, String.format(Locale.ROOT, "%.1f", avgFps),
+                String.format(Locale.ROOT, "%.2f", avgMs),
+                String.format(Locale.ROOT, "%.2f", p95Ms), mc.getFps(), n);
+    }
+
+    private static void writeBenchmarkSummary(Minecraft mc) {
+        double meanFps = 0.0;
+        for (double f : allAvgFps) meanFps += f;
+        if (!allAvgFps.isEmpty()) meanFps /= allAvgFps.size();
+        String label = System.getProperty("bleachmod.shaderDioramaLabel", "base");
+        String body = "{\n"
+                + "  \"label\": \"" + label + "\",\n"
+                + "  \"width\": " + mc.getWindow().getWidth() + ",\n"
+                + "  \"height\": " + mc.getWindow().getHeight() + ",\n"
+                + "  \"renderDistance\": " + mc.options.renderDistance().get() + ",\n"
+                + String.format(Locale.ROOT, "  \"overallMeanFps\": %.1f,\n", meanFps)
+                + "  \"scenes\": [\n" + String.join(",\n", benchEntries) + "\n  ]\n"
+                + "}\n";
+        try {
+            Files.writeString(outDir.toPath().resolve("benchmark.json"), body);
+            LOG.info("ShaderDioramaBench OVERALL ({}): meanFps={}", label, String.format(Locale.ROOT, "%.1f", meanFps));
+        } catch (Exception e) {
+            LOG.warn("Could not write benchmark.json", e);
+        }
     }
 
     private static Path findRepoRoot(Path start) {

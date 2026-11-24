@@ -5,8 +5,10 @@ profile.HIGH=Alto (Bleach Cinematografico)
 
 option.COLOR_EFFECT=Color Grading Bleach
 option.BLEACH_SHADOWS=Sombras Reais de Sol e Lua (PCF)
+option.BLEACH_SHADOW_TAPS=Amostras de Sombra (1/4/9)
 option.BLEACH_PROCEDURAL_SKY=Sol, Lua e Estrelas Procedurais
 option.BLEACH_VOLUMETRIC_CLOUDS=Nuvens Volumetricas FBM
+option.BLEACH_CLOUD_STEPS=Camadas das Nuvens (3/5/8)
 option.BLEACH_GODRAYS=Raios de Sol e Lua (Godrays)
 option.BLEACH_WARM_LIGHTS=Luz Direcional e Quente/Fria
 option.BLEACH_WATER_EFFECT=Ondas e Reflexos na Agua

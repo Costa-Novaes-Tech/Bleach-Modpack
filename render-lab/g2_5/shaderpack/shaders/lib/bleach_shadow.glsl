@@ -1,8 +1,10 @@
-// Shared Bleach G3-Proto shadow mapping & 9-tap PCF helpers (GLSL 120)
-// Compatible with Oculus 1.8.0 (Iris 1.7.x) across Intel Iris Xe, NVIDIA and AMD.
+// Shared Bleach G3-Proto v7 shadow mapping & fast IGN-rotated PCF helpers (GLSL 120)
+// Optimized for Intel Iris Xe while preserving crisp Sun & Moon shadows.
 
 const int shadowMapResolution = 1024;
-const float shadowDistance = 96.0;
+const float shadowDistance = 64.0;
+const float shadowDistanceRenderMul = 0.65;
+const float entityShadowDistanceMul = 0.50;
 const float sunPathRotation = -30.0;
 
 vec2 bleachDistortShadow(vec2 pos) {
@@ -12,24 +14,25 @@ vec2 bleachDistortShadow(vec2 pos) {
 }
 
 #ifdef BLEACH_SHADOW_SAMPLER
+#define BLEACH_SHADOW_TAPS 4 // [1 4 9]
+
 uniform sampler2D shadowtex1;
 uniform mat4 gbufferModelViewInverse;
 uniform mat4 shadowModelView;
 uniform mat4 shadowProjection;
 
 float bleachSampleShadow(vec3 vPos, vec3 vNormal, float ndl, float skyLight, float rain) {
-    // Skip shadow lookup completely in deep interiors (no sky light) or facing away from light
-    if (skyLight < 0.05) {
+    // Early-out: deep interiors or faces turned away from celestial light never need shadow taps
+    if (skyLight < 0.05 || ndl <= 0.01) {
         return 0.0;
     }
     vec4 feetPos = gbufferModelViewInverse * vec4(vPos, 1.0);
     float dist = length(feetPos.xyz);
-    float distFade = 1.0 - smoothstep(shadowDistance * 0.75, shadowDistance * 0.96, dist);
+    float distFade = 1.0 - smoothstep(shadowDistance * 0.72, shadowDistance * 0.96, dist);
     if (distFade <= 0.001) {
         return mix(1.0, 0.85, rain * 0.4);
     }
 
-    // Slope-scaled normal offset in world space eliminates shadow acne on blocks & arches
     vec3 worldNormal = normalize((gbufferModelViewInverse * vec4(vNormal, 0.0)).xyz);
     float slope = 1.0 - clamp(ndl, 0.0, 1.0);
     float normalBias = 0.04 + 0.08 * slope + 0.0015 * dist;
@@ -47,10 +50,23 @@ float bleachSampleShadow(vec3 vPos, vec3 vNormal, float ndl, float skyLight, flo
     }
 
     float depthBias = 0.00045 + 0.00085 * slope;
-    float texel = 1.25 / float(shadowMapResolution);
+    float texel = 1.35 / float(shadowMapResolution);
     float lit = 0.0;
 
-    // 9-tap 3x3 soft PCF kernel (fast and stable on Intel Iris Xe)
+#if BLEACH_SHADOW_TAPS == 1
+    lit = step(shadowCoord.z - depthBias, texture2D(shadowtex1, shadowCoord.xy).r);
+#elif BLEACH_SHADOW_TAPS == 4
+    // 4-tap IGN-rotated Vogel/Poisson disk: smoother than 3x3 box at less than half the texture fetches!
+    float ang = 6.283185 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+    float cs = cos(ang);
+    float sn = sin(ang);
+    mat2 rot = mat2(cs, -sn, sn, cs);
+    lit += step(shadowCoord.z - depthBias, texture2D(shadowtex1, shadowCoord.xy + (rot * vec2( 0.85,  0.35)) * texel).r);
+    lit += step(shadowCoord.z - depthBias, texture2D(shadowtex1, shadowCoord.xy + (rot * vec2(-0.35,  0.85)) * texel).r);
+    lit += step(shadowCoord.z - depthBias, texture2D(shadowtex1, shadowCoord.xy + (rot * vec2(-0.85, -0.35)) * texel).r);
+    lit += step(shadowCoord.z - depthBias, texture2D(shadowtex1, shadowCoord.xy + (rot * vec2( 0.35, -0.85)) * texel).r);
+    lit *= 0.25;
+#else
     for (int ox = -1; ox <= 1; ox++) {
         for (int oy = -1; oy <= 1; oy++) {
             vec2 off = vec2(float(ox), float(oy)) * texel;
@@ -59,8 +75,8 @@ float bleachSampleShadow(vec3 vPos, vec3 vNormal, float ndl, float skyLight, flo
         }
     }
     lit /= 9.0;
+#endif
 
-    // Soften shadows during rain and gently fade near shadowDistance edge
     lit = mix(lit, 1.0, rain * 0.65);
     return mix(1.0, lit, distFade);
 }

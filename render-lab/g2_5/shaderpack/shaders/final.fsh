@@ -36,16 +36,13 @@ void main() {
     vec3 bloom = vec3(0.0);
 #ifdef BLEACH_BLOOM
     if (BLEACH_BLOOM_STRENGTH > 0.001) {
+        // Fast 5-tap hardware-bilinear vertical Gaussian pass (matches 9-tap blur at 45% fewer fetches)
         float py = 2.0 / max(viewHeight, 1.0);
-        bloom += texture2D(colortex1, texcoord + vec2(0.0, -4.0 * py)).rgb * 0.05;
-        bloom += texture2D(colortex1, texcoord + vec2(0.0, -3.0 * py)).rgb * 0.09;
-        bloom += texture2D(colortex1, texcoord + vec2(0.0, -2.0 * py)).rgb * 0.12;
-        bloom += texture2D(colortex1, texcoord + vec2(0.0, -1.0 * py)).rgb * 0.15;
-        bloom += texture2D(colortex1, texcoord).rgb * 0.18;
-        bloom += texture2D(colortex1, texcoord + vec2(0.0,  1.0 * py)).rgb * 0.15;
-        bloom += texture2D(colortex1, texcoord + vec2(0.0,  2.0 * py)).rgb * 0.12;
-        bloom += texture2D(colortex1, texcoord + vec2(0.0,  3.0 * py)).rgb * 0.09;
-        bloom += texture2D(colortex1, texcoord + vec2(0.0,  4.0 * py)).rgb * 0.05;
+        bloom += texture2D(colortex1, texcoord).rgb * 0.227027;
+        bloom += texture2D(colortex1, texcoord + vec2(0.0,  1.384615 * py)).rgb * 0.316216;
+        bloom += texture2D(colortex1, texcoord + vec2(0.0, -1.384615 * py)).rgb * 0.316216;
+        bloom += texture2D(colortex1, texcoord + vec2(0.0,  3.230769 * py)).rgb * 0.070270;
+        bloom += texture2D(colortex1, texcoord + vec2(0.0, -3.230769 * py)).rgb * 0.070270;
     }
 #endif
 

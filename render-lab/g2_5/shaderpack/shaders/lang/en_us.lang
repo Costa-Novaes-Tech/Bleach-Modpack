@@ -5,8 +5,10 @@ profile.HIGH=High (Cinematic Bleach)
 
 option.COLOR_EFFECT=Bleach Color Grading
 option.BLEACH_SHADOWS=Real Sun & Moon Shadows (PCF)
+option.BLEACH_SHADOW_TAPS=Shadow Filter Samples (1/4/9)
 option.BLEACH_PROCEDURAL_SKY=Procedural Sun, Moon & Stars
 option.BLEACH_VOLUMETRIC_CLOUDS=Volumetric FBM Clouds
+option.BLEACH_CLOUD_STEPS=Cloud Volumetric Steps (3/5/8)
 option.BLEACH_GODRAYS=Sun & Moon Godrays
 option.BLEACH_WARM_LIGHTS=Directional & Warm/Cool Lights
 option.BLEACH_WATER_EFFECT=Water Ripples & Reflections
