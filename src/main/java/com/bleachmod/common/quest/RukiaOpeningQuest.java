@@ -1,4 +1,4 @@
-package com.bleachmod.common.quest;
+    package com.bleachmod.common.quest;
 
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.SyncHelper;

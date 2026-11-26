@@ -11,7 +11,10 @@
   ],
   "client": [
     "client.AbstractClientPlayerMixin",
-    "client.HigashiDeathParticleMixin"
+    "client.HigashiDeathParticleMixin",
+    "client.CameraPositionAccessor",
+    "client.OpeningBossMouseMixin",
+    "client.OpeningBossCameraMixin"
   ],
   "injectors": {
     "defaultRequire": 1

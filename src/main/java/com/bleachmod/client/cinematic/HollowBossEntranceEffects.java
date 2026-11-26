@@ -18,6 +18,8 @@ import net.minecraftforge.fml.common.Mod;
 public final class HollowBossEntranceEffects {
     private HollowBossEntranceEffects() { }
     private static HollowBossEntity visibleBoss() {
+        var opening = RukiaBossCamera.activeBoss();
+        if (opening != null) return opening;
         var mc=Minecraft.getInstance();
         if (mc.player==null || mc.level==null || CinematicDirector.localActive()) return null;
         HollowBossEntity nearest=null;
@@ -32,6 +34,7 @@ public final class HollowBossEntranceEffects {
         return nearest;
     }
     @SubscribeEvent public static void shake(ViewportEvent.ComputeCameraAngles event) {
+        if (RukiaBossCamera.active()) return;
         var boss=visibleBoss();if(boss==null)return;
         float t=boss.getEntranceAge((float)event.getPartialTick());
         float impact=Math.max(0,1-Math.abs(t-HollowBossEntrance.LAND)/8);

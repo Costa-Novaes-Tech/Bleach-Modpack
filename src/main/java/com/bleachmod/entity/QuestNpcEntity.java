@@ -2,6 +2,7 @@ package com.bleachmod.entity;
 
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.s2c.OpenNpcQuestScreenS2C;
+import com.bleachmod.common.quest.RukiaHouseEncounter;
 import com.bleachmod.registry.ModEntities;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -54,8 +55,10 @@ public final class QuestNpcEntity extends Mob {
 
     @Override public void tick() {
         super.tick();
-        if (level() instanceof net.minecraft.server.level.ServerLevel serverLevel && tickCount % 20 == 0)
+        if (level() instanceof net.minecraft.server.level.ServerLevel serverLevel && tickCount % 20 == 0) {
+            RukiaHouseEncounter.relocateLegacyRukia(this);
             com.bleachmod.common.quest.QuestNpcLocations.get(serverLevel.getServer()).update(this);
+        }
     }
 
     @Override

@@ -92,13 +92,21 @@ Para posicionar uma nova instância na estrutura/área preparada:
 /summon bleachmod:npc_rukia ~ ~ ~ {QuestContext:"karakura_inicio"}
 ```
 
-O comando valida personagem, contexto e dimensão, e oferece sugestões. A dimensão de Karakura é `minecraft:overworld`; a da segunda campanha é `bleachmod:soul_society`. O modo História já declara essa dimensão; um mundo comum sem ela não recebe uma dimensão adicional por este cadastro. **Não foram editados mapas `.mca`, saves pessoais ou geração de estruturas nesta entrega.** Os pontos precisam ser colocados nas áreas correspondentes antes de jogar o roteiro completo. A bússola usa posições reais registradas, sem inventar coordenadas nem carregar chunks à força.
+O comando valida personagem, contexto e dimensão, e oferece sugestões. A dimensão de Karakura é `minecraft:overworld`; a da segunda campanha é `bleachmod:soul_society`. O modo História já declara essa dimensão; um mundo comum sem ela não recebe uma dimensão adicional por este cadastro. Os pontos sem geração própria precisam ser colocados nas áreas correspondentes antes de jogar o roteiro completo. A bússola usa posições reais registradas, sem inventar coordenadas nem carregar chunks à força.
+
+### Casa do Ichigo e Rukia da abertura
+
+Ao criar um Overworld com geração de estruturas ativa, o servidor procura um terreno seco entre 500 e 750 blocos horizontais do spawn do mundo, medidos até a Rukia. A seed define a ordem dos pontos candidatos. O servidor faz uma prévia do relevo e carrega temporariamente os chunks dos terrenos mais promissores para verificar a área. A casa usa o molde `bleachmod:ichigo_house` convertido de `casa-do-ichigo-2.litematic`, com a Rukia `karakura_inicio` junto ao poste na frente da clínica.
+
+Ao confirmar o confronto na clínica, o portal se abre sobre a rua, no lado leste do poste. O Hollow sai e termina a entrada sobre o asfalto, a cerca de seis blocos do jogador. A câmera fixa enquadra Rukia e o poste à esquerda e a saída do Hollow à direita. A movimentação e o mouse ficam bloqueados até o portal fechar. Em casas já geradas, a Rukia reconhecida pela posição original, pela porta e pelo poste se muda para o novo ponto com o mesmo UUID.
+
+O Diário aponta para a instância persistente da Rukia, e o confronto só começa ao confirmar o diálogo. Se não houver terreno adequado, a abertura usa o posicionamento alternativo já existente. Saves existentes e mapas do modo História preservam seus pontos de campanha.
 
 ## Catálogo e integrações pendentes
 
 | Ordem | ID narrativo | Chave persistente | Oferta | Contexto da oferta | Destino | Situação do objetivo |
 |---:|---|---|---|---|---|---|
-| 1 | MAIN-SUB-01 | shinigami_substitute:1 | rukia | karakura_inicio | rukia / karakura_inicio | Confronto Hollow implementado; requer área preparada |
+| 1 | MAIN-SUB-01 | shinigami_substitute:1 | rukia | karakura_inicio | rukia / karakura_inicio | Casa do Ichigo em novo Overworld com terreno adequado; confronto Hollow implementado |
 | 2 | MAIN-SUB-02 | shinigami_substitute:2 | Painel / diálogo Rukia | karakura_orihime | rukia / karakura_orihime | Acidwire registrado; etapas de introdução, combate e retorno |
 | 3 | MAIN-SUB-03 | shinigami_substitute:3 | sado_yasutora | karakura_periquito | sado_yasutora / karakura_periquito | Introdução, bússola e desfecho implementados. Combate aguarda Shrieker |
 | 4 | MAIN-SUB-04 | shinigami_substitute:4 | urahara | karakura_loja | kon / karakura_escola | Oferta, início no diário, confronto e epílogo implementados; mapa definitivo pendente |
@@ -135,6 +143,6 @@ A composição de três Hollows em MAIN-SUB-06A é um default provisório de imp
 
 ## Compatibilidade e verificação
 
-O protocolo vigente é `2.39`. Servidor e clientes precisam usar o mesmo build. Contexto de entidade, destino, início e progresso são persistidos ou sincronizados conforme seu ciclo de vida. Jidanbō, Ganju, Kūkaku, Hanatarō, Ururu e Kon usam o visual provisório já existente. NPC e boss permanecem entidades distintas.
+O protocolo vigente é `2.40`. Servidor e clientes precisam usar o mesmo build. Contexto de entidade, destino, início e progresso são persistidos ou sincronizados conforme seu ciclo de vida. Jidanbō, Ganju, Kūkaku, Hanatarō, Ururu e Kon usam o visual provisório já existente. NPC e boss permanecem entidades distintas.
 
 [Relatório e evidências](../qa/quests/2026-10-29-story/README.md).

@@ -28,6 +28,72 @@ public final class StoryQuestGameTests {
         npc.setQuestContext(context); helper.getLevel().addFreshEntity(npc); return npc;
     }
 
+    @GameTest(template = "ichigo_house", batch = "rukia_house_opening", timeoutTicks = 220)
+    public static void clinicEntranceUsesThePoleAndHoldsOnlyDuringThePortal(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos structurePos = helper.absolutePos(BlockPos.ZERO);
+        var structure = (net.minecraft.world.level.block.entity.StructureBlockEntity) level.getBlockEntity(structurePos);
+        BlockPos origin = structurePos.offset(structure.getStructurePos());
+        var npc = ModEntities.NPC_RUKIA.get().create(level);
+        BlockPos previousPosition = origin.offset(39, 2, 48);
+        npc.moveTo(previousPosition.getX() + .5, previousPosition.getY(), previousPosition.getZ() + .5);
+        npc.setQuestContext("karakura_inicio");
+        level.addFreshEntity(npc);
+
+        var player = player(helper);
+        player.setPos(npc.position());
+        QuestService.startQuest(player, RukiaOpeningQuest.KEY, npc);
+        var progress = PlayerCapability.get(player).orElseThrow(IllegalStateException::new)
+                .getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        helper.runAfterDelay(24, () -> verifyClinicEntrance(helper, origin, npc, player, progress));
+    }
+
+    private static void verifyClinicEntrance(GameTestHelper helper, BlockPos origin, QuestNpcEntity npc,
+                                             FakePlayer player, QuestProgress progress) {
+        helper.assertTrue(npc.blockPosition().equals(origin.offset(59, 2, 52)),
+                "The saved Rukia did not move beside the lamp post");
+        helper.assertTrue(npc.getUUID().equals(progress.getStoryTargetUuid()), "Relocating Rukia changed the quest target");
+
+        player.setPos(npc.getX() + 2, npc.getY(), npc.getZ() + 1);
+        player.setYRot(180);
+        RukiaOpeningQuest.dialogue(player, npc);
+        var boss = ownedBoss(helper, player);
+        helper.assertTrue(boss.blockPosition().equals(origin.offset(65, 1, 59))
+                        && helper.getLevel().getBlockState(boss.blockPosition().below()).is(Blocks.GRAY_CONCRETE),
+                "Hollow did not land on the road east of the lamp post");
+        var entranceForward = net.minecraft.world.phys.Vec3.directionFromRotation(0, boss.getEntranceYaw());
+        var portal = boss.position().add(entranceForward.scale(com.bleachmod.common.visual.HollowBossEntrance.PORTAL_Z));
+        helper.assertTrue(portal.x > origin.getX() + 60.5 && portal.z >= origin.getZ() + 55,
+                "Portal is not on the road east of the lamp post");
+        helper.assertTrue(entranceForward.dot(player.position().subtract(boss.position()).normalize()) > 0.99
+                        && player.distanceTo(boss) >= 5 && player.distanceTo(boss) <= 7,
+                "Hollow is not facing the player from five to seven blocks away");
+        var view = player.getLookAngle();
+        var right = new net.minecraft.world.phys.Vec3(-view.z, 0, view.x);
+        helper.assertTrue(boss.position().subtract(player.position()).dot(right) > 0
+                        && npc.position().subtract(player.position()).dot(right) < 0,
+                "Hollow should be on the player's right and Rukia on the left when control returns");
+        helper.assertTrue(boss.hasOpeningViewer(player.getUUID()) && !boss.hasOpeningViewer(UUID.randomUUID()),
+                "The quest owner does not have exclusive control of the shot");
+        var mark = player.position();
+        player.setPos(mark.add(1, 0, 0));
+        player.setYRot(25);
+        boss.setNoAi(true);
+        helper.runAfterDelay(4, () -> helper.assertTrue(player.position().equals(mark) && player.getYRot() == -150,
+                "The player moved during the opening"));
+        helper.runAfterDelay(com.bleachmod.common.visual.HollowBossEntrance.DURATION + 2, () -> {
+            helper.assertTrue(!boss.isEntering() && !boss.hasOpeningViewer(player.getUUID()),
+                    "The shot persisted after the portal closed");
+            player.setPos(mark.add(1, 0, 0));
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(!player.position().equals(mark), "The player is still locked after the opening");
+                boss.discard();
+                npc.discard();
+                helper.succeed();
+            });
+        });
+    }
+
     @GameTest(template = "empty")
     public static void wrongContextAndRaceCannotStartEvenAfterFailure(GameTestHelper helper) {
         var player = player(helper); var npc = rukia(helper, "karakura_cemiterio"); player.setPos(npc.position());

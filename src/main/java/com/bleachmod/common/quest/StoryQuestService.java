@@ -6,6 +6,7 @@ import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.common.quest.objectives.KillObjective;
 import com.bleachmod.common.quest.objectives.StoryObjective;
 import com.bleachmod.entity.QuestNpcEntity;
+import com.bleachmod.entity.HollowBossEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -125,8 +126,13 @@ public final class StoryQuestService {
             player.displayClientMessage(Component.translatable("message.bleachmod.story.location_required"), false); return;
         }
         if (school || campaign) cleanup(player, key); // Also removes loaded actors from the previous saved definition.
+        BlockPos houseOrigin = null;
+        if (RukiaOpeningQuest.isOpening(quest)) {
+            RukiaHouseEncounter.relocateLegacyRukia(npc);
+            houseOrigin = RukiaHouseEncounter.origin(npc);
+        }
         var anchor = new QuestWaypoint(npc.getUUID(), npc.getNpcId(), target.dimension(), npc.blockPosition(), npc.getQuestContext());
-        if (!spawnEncounter(player, quest, progress, anchor)) {
+        if (!spawnEncounter(player, quest, progress, anchor, houseOrigin)) {
             player.displayClientMessage(Component.translatable("message.bleachmod.story.no_space"), false); return;
         }
         progress.setStoryTargetUuid(target.entityId());
@@ -144,9 +150,11 @@ public final class StoryQuestService {
         SyncHelper.progression(player);
     }
 
-    private static boolean spawnEncounter(ServerPlayer player, Quest quest, QuestProgress progress, QuestWaypoint target) {
+    private static boolean spawnEncounter(ServerPlayer player, Quest quest, QuestProgress progress,
+                                          QuestWaypoint target, BlockPos houseOrigin) {
         var level = player.serverLevel();
         List<Mob> prepared = new ArrayList<>();
+        HollowBossEntity openingBoss = null;
         for (int i = 0; i < quest.getObjectives().size(); i++) {
             if (!(quest.getObjectives().get(i) instanceof KillObjective kill)) continue;
             var id = com.bleachmod.common.util.ResourceIds.parse(kill.getEntityId());
@@ -155,7 +163,14 @@ public final class StoryQuestService {
             if (type == null || kill.getSpawnMode() != KillObjective.SpawnMode.QUEST) return false;
             for (int n = 0; n < kill.getRequired(); n++) {
                 if (!(type.create(level) instanceof Mob mob)) return false;
-                if (!placeActor(player, mob, target.pos(), 6, 20, prepared)) { mob.discard(); prepared.forEach(Mob::discard); return false; }
+                boolean placed;
+                if (houseOrigin != null && openingBoss == null && mob instanceof HollowBossEntity boss) {
+                    placed = RukiaHouseEncounter.placeBoss(player, boss, houseOrigin);
+                    openingBoss = boss;
+                } else {
+                    placed = placeActor(player, mob, target.pos(), 6, 20, prepared);
+                }
+                if (!placed) { mob.discard(); prepared.forEach(Mob::discard); return false; }
                 tagActor(player, quest, progress, i, mob);
                 mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.EVENT, null, null);
                 mob.setPersistenceRequired();
@@ -165,6 +180,9 @@ public final class StoryQuestService {
         for (Mob mob : prepared) {
             if (!level.addFreshEntity(mob)) { prepared.forEach(Mob::discard); return false; }
             if (RukiaOpeningQuest.isStaged(quest) || KonSchoolQuest.isStaged(quest)) progress.trackEncounter(mob);
+        }
+        if (openingBoss != null) {
+            openingBoss.stageOpeningViewer(player, RukiaHouseEncounter.playerMark(houseOrigin), RukiaHouseEncounter.PLAYER_YAW);
         }
         if (CampaignMission.isEncounter(quest)) prepared.forEach(mob -> progress.campaignActors().add(mob.getUUID()));
         return true;
