@@ -1,0 +1,125 @@
+# Plano Mestre de Evolução — Bleach Modpack (2026-11-28)
+
+**Branches sincronizadas no marco atual:** `Feature-Poderes-bankais` e `main` em `38b315cd`.  
+**Marcos já concluídos:**
+- **Passo 1:** Ryūjin Jakka Bankai v21 (caveira volumétrica + fumaça orgânica + oclusão traseira).
+- **Passo 2:** Benihime v8 (marionete 3D GeckoLib, câmera frontal centralizada, remoção da sutura temporária).
+- **Passo 3:** Shaderpack autoral `BleachPrototype-G2.5` (G3-Proto v7) + Photon 1 + 4 perfis otimizados (`ULTRA-LEVE`, `LIGHT`, `BALANCED`, `HIGH`) + lançador CMD sem BOM + limpeza de disco Nível 1 (`+35,87 GB`).
+
+---
+
+## Passo 4 — Humanoide Articulado `v7`, Skin Layers 3D (Player + Criador + NPCs) e Ryūjin
+
+### 4.1 Integração do Humanoide `v7` no `PlayerRenderer`
+- Promover `ag_d_gate_c6_humanoid_v7` (`40` clipes) e `ag_d_gate_d2_spear_humanoid_v2` (`14` clipes da Lança Yari) do laboratório `labd` para o jogador real (`AbstractClientPlayer`), com toggle opt-in em `bleachmod-client.toml`.
+- Preservar compatibilidade total com `SkinCompositor`, armaduras vanilla articuladas, Elytra, itens na mão e camadas existentes (`BerserkSkinLayer`, `IceArmorLayer`, `ZanpakutoSheathLayer`, `RyujinEyeFlameLayer`).
+- Atualizar o protótipo da Bankai da **Ryūjin Jakka** para rodar sobre o corpo articulado `v7`.
+
+### 4.2 Skin Layers 3D — Fluxo Completo (Criação de Personagem + Jogador + NPCs)
+- **Criação de Personagem (Novo Jogo):** conectar `ArticulatedSkinLayers3DLayer` (Classic 4px + Slim 3px) e acessórios 3D modulares (cabelos, franjas, barba, tapa-olho, chifres, chapéus/acessórios de cabeça) diretamente ao fluxo de `AppearanceData` / `AppearanceCatalog` / `CharacterAppearanceScreen` (com preview 3D ao vivo) e sincronização `AppearanceSyncS2C`.
+- **NPCs (`QuestNpcEntity`):** adaptar `Skin Layers 3D` + acessórios modulares também aos modelos de NPCs (Rukia, Yoruichi, mentores e futuros capitães/Sternritters), garantindo unidade visual entre jogador e NPCs.
+
+### 4.3 Câmera RPG Livre / 3ª Pessoa Inteligente e Visibilidade de Invocações (Benihime)
+- **Câmera RPG em 3ª pessoa intuitiva:** substituir a sensação rígida/fixa atual da visão externa por uma câmera estilo Action-RPG (*over-the-shoulder* ajustável, zoom suave, rotação livre ao redor do personagem para apreciar as novas animações do `v7`, com mira precisa).
+- **Adaptação a ambientes fechados (cavernas/corredores/tetos baixos):** colisão suave com blocos sem travamentos ou clipping brusco, mantendo legibilidade do combate mesmo em espaços apertados.
+- **Anti-obstrução de invocações gigantes (Benihime em combate/follow):** impedir que a marionete da Benihime cubra a câmera do jogador ao girar ou trocar de câmera — combinando posicionamento relativo fora do cone da câmera + fade/transparência automática quando a câmera se aproxima demais do modelo.
+
+---
+
+## Passo 5 — Clima/Biomas no Shaderpack, VFX/Explosões, Áudio e Desempenho
+
+### 5.1 Clima, Ventos e Tempestades por Bioma no `BleachPrototype-G2.5`
+- **Correção da chuva ausente:** criar programas dedicados `gbuffers_weather.vsh` / `gbuffers_weather.fsh` (atualmente inexistentes no shaderpack, motivo de os pingos de chuva não renderizarem corretamente).
+- **Animação de vento no cenário:** adicionar deslocamento procedural de vértices em `gbuffers_terrain.vsh` para folhas, grama, flores, colheitas e ondulação da água, variando com direção do vento e intensidade (`rainStrength` / tempestade).
+- **Tempestades individuais por bioma:**
+  - **Biomas temperados/floresta:** chuva inclinada pelo vento, neblina úmida, reflexo molhado no chão e relâmpagos dramáticos.
+  - **Neve / Biomas frios:** **nevasca** com flocos densos empurrados lateralmente pelo vento, névoa gélida branca-azulada e redução controlada de visibilidade.
+  - **Deserto / Badlands:** **tempestade de areia** com partículas/véus de poeira ocre carregados pelo vento, atenuação solar quente e vento seco distinto (em vez de chuva comum).
+
+### 5.2 Sistema de Explosões, Cores e VFX Adaptado ao Shaderpack
+- Criar biblioteca unificada de efeitos de **explosão, ondas de choque, cores de Reiatsu/Reishi e animações de impacto** calibrada para o pipeline do `BleachPrototype-G2.5` (emissivo seletivo em `colortex1`, bloom controlado, luz/calor dinâmico e integração com Photon 1), funcionando de dia e à noite sem estourar ou lavar a cena.
+
+### 5.3 Correções de Áudio das Bankais (registradas em 24/11)
+- **Ryūjin Jakka:** corrigir o bug restante na música da Bankai durante a invocação manual (`RyujinBankaiAudio` + packs `RyujinAudio15Local.zip` / `RyujinAudio15HeavyMusicLocal.zip`).
+- **Benihime:** corrigir a dessincronização entre a fala do nome da Bankai (*Kannonbiraki Benihime Aratame*) e o áudio/legenda (`BenihimeEntranceAudio` + `BenihimeAudioTimeline` + `BenihimeEntranceClient`).
+
+### 5.4 Eficiência Geral (Mod + Minecraft) e Menu Gráfico
+- Criar menu in-game de configurações gráficas/qualidade para alternar perfis (`ULTRA-LEVE`, `LIGHT`, `BALANCED`, `HIGH`) e recursos individuais (nuvens, sombras, clima, bloom, godrays, Photon).
+- Profiling real de CPU/GPU e otimizações mais amplas tanto no mod (culling de partículas/entidades, menos alocações nos renderizadores customizados) quanto no cliente Minecraft.
+
+---
+
+## Passo 6 — Expansão da Raça Quincy e Novos Personagens / Poderes
+
+### 6.1 Expansão da Raça Quincy (2º Kit Reaproveitando Animações)
+- Desenvolver um **segundo kit Quincy jogável** reaproveitando a base de animações e estrutura técnica do kit Quincy atual, diferenciando **paleta de cores de Reishi, VFX/explosões adaptados ao shader e comportamento das técnicas** (acelerando entrega sem duplicar rigs do zero).
+
+### 6.2 Novos Poderes Planejados no Horizonte Futuro
+1. **Shunsui Kyōraku (*Katen Kyōkotsu* + Bankai *Katen Kyōkotsu: Karamatsu Shinjū*):**
+   - Combate dual-wield (duas lâminas curvas), acessórios 3D (chapéu *kasa*, tapa-olho, barba, haori) e **Bankai teatral em Atos** com sombras negras de pinheiro se espalhando pelo chão + atmosfera dourada/sombria integrada diretamente ao shaderpack.
+2. **Gremmy Thoumeaux (*The Visionary*):**
+   - Kit baseado em manifestações de imaginação culminando no **meteoro gigante incandescente** descendo no céu, utilizando o novo sistema de explosões, bloom e iluminação atmosférica do shaderpack.
+3. **Yhwach (*The Almighty* — para discussão futura):**
+   - Reservado para sessão dedicada de game design, balanceamento e direção visual (*The Almighty*, habilidades de Rei Quincy) após consolidação da base Quincy.
+4. *(Mantidos conforme decisões anteriores: Aizen adiado, Gin removido, Mentor e Proficiências alinhados com a equipe.)*
+
+---
+
+## Mapa de Animações — O que Já Existe vs. O que Falta Criar e Polir
+
+### Já existentes no repositório (verificado)
+- **Humanoide `v7` (`40` clipes):** `idle`, `walk_loop`, `run_{start,loop,stop}`, `jump_start`, `fall_loop`, `land`, `crouch_{enter,idle,walk,exit}`, `slide_{start,loop,exit_run,exit_crouch}`, `swim_loop`, `water_tread`, `elytra_glide`, `wall_push`, `shunpo_launch` + `shunpo_arrive_{fwd,back,left,right}`, `hold_item`, `interact`, `eat`, `drink_potion`, `punch_bare`, `mine_pickaxe`, `chop_axe`, `dig_shovel`, `till_hoe`, `basic_sword_{idle,swing,swing_2}`, `basic_trident_{idle,throw}`.
+- **Lança Yari (`14` clipes):** locomoção completa + guarda + combo de 5 golpes (`thrust`, `sweep_cut`, `rising_cut`, `tornado`, `overhead_slam`).
+- **Entidades / Bankais (`10` arquivos):** `benihime_marionete`, `ryujin_bankai_skull`, `ryujin_bankai_sun`/`v10`, `senbon_hakuteiken`, `quincy_manifestation`, `ice_dragon`, `ice_hydra`, `hollow`, `hollow_boss`.
+
+### Animações que FALTAM criar
+| Categoria | Animações faltantes | Prioridade |
+|---|---|---|
+| **Combate Katana / Zanpakutō** | Combo 3º golpe + finalizador, saque *Iaijutsu* da bainha, guarda/parry com lâmina, postura de carga (`R`), **dual-wield** (2 espadas — essencial para Shunsui) | Alta |
+| **Combate Quincy** | `bow_draw`, `bow_hold_aim`, `bow_release`, `bow_volley` (rajada 5 flechas), `hirenkyaku_dash`, `seele_schneider_slash`, **voo/pairar em Vollständig** | Alta |
+| **Voo Espiritual (Reishi no ar)** | `air_hover_idle`, `air_sprint/dash`, `air_descend` (tecla `V`) | Alta |
+| **Reações de Combate** | `hurt_light`, `hurt_heavy`, `knockback/stagger`, `guard_active` (tecla `X`), `guard_break`, `dodge_roll` (`Alt`), `death_fall` | Alta |
+| **Invocações de Bankai no `v7`** | Poses articuladas de invocação (Ryūjin, Benihime, Senbonzakura, Hyōrinmaru, e futuras Shunsui / Gremmy / Yhwach) | Média-Alta |
+| **NPCs e Vida no Mundo** | `npc_idle_talk`, `npc_gesture`, `npc_mentor_stance`, `climb_ladder`, `sit_mount`, `sleep` | Média |
+| **Ambiente / Clima (Shader)** | Vento em folhas/grama/plantas, chuva inclinada, nevasca e tempestade de areia por bioma | Média-Alta |
+
+### Animações existentes que precisam de POLIMENTO
+- **Transições de locomoção no `v7`:** blend suave entre `walk ↔ run ↔ slide ↔ shunpo ↔ ataque` no runtime real do `PlayerRenderer`.
+- **Hollows / Hollow Boss:** fechar prova de ataque real `PREPARE → IMPACT → RECOVERY` no cliente Forge (pendência histórica da Frente D).
+- **Benihime v8:** sincronia fina entre clímax da fala/áudio e gestos/legendas.
+- **Ryūjin Jakka:** transição da pose do jogador (quando migrar para o `v7`) com a abertura da caveira e selamento na lâmina.
+
+---
+
+## Matriz Priorizada e Pontuada (do Mais Simples e Prioritário ao Mais Complexo / Futuro)
+
+Critérios: **Prioridade** (`P1` Crítica → `P4` Horizonte futuro) e **Facilidade** (`5/5` Muito simples/rápido → `1/5` Alta complexidade/multi-sprint).
+
+| Ordem | Item | Prioridade | Facilidade | Complexidade | Dependência principal |
+|---:|---|---:|---:|---|---|
+| 1 | **Corrigir pingos de chuva no shader (`gbuffers_weather.vsh/.fsh`)** | P1 (Alta) | 5/5 | Baixa | Nenhuma (shaderpack atual) |
+| 2 | **Sincronizar fala/áudio/legenda do nome da Bankai da Benihime** | P1 (Alta) | 5/5 | Baixa | Nenhuma |
+| 3 | **Corrigir bug restante na música da Bankai da Ryūjin Jakka** | P1 (Alta) | 4/5 | Baixa | Nenhuma |
+| 4 | **Evitar que a Benihime cubra a câmera do jogador ao mudar/girar visão** | P1 (Alta) | 4/5 | Baixa-Média | `BenihimeRenderer` / câmera |
+| 5 | **Vento em vegetação/água no shaderpack (`gbuffers_terrain.vsh`)** | P1 (Alta) | 4/5 | Baixa-Média | Nenhuma |
+| 6 | **Tempestades individuais por bioma (nevasca na neve + tempestade de areia no deserto)** | P1 (Alta) | 3/5 | Média | Item 1 + Item 5 |
+| 7 | **Menu próprio in-game de Shaders/Qualidade (perfis + toggles ao vivo)** | P2 (Alta-Média) | 4/5 | Baixa-Média | Motor `LayoutScreen` já existente |
+| 8 | **Câmera RPG 3ª pessoa livre e suave (over-the-shoulder + colisão inteligente em cavernas)** | P1 (Alta) | 3/5 | Média | Ideal junto com Item 4 e Item 9 |
+| 9 | **Integrar Humanoide Articulado `v7` + Lança Yari no `PlayerRenderer` real + Ryūjin no `v7`** | P1 (Alta) | 2/5 | Média-Alta | Assets `v7`/Yari já prontos |
+| 10 | **Skin Layers 3D + acessórios 3D no fluxo completo de criação de personagem (novo jogo) e NPCs** | P1 (Alta) | 2/5 | Média-Alta | Item 9 (`PlayerRenderer` `v7`) |
+| 11 | **Sistema unificado de explosões, cores e VFX adaptado ao shaderpack + Photon 1** | P2 (Média-Alta) | 3/5 | Média | Shaderpack G3-Proto v7 |
+| 12 | **Animações faltantes essenciais (combate Katana 3º golpe/guarda, Quincy arco/voo, voo Reishi, reações de dano/esquiva)** | P2 (Média-Alta) | 2/5 | Média-Alta | Item 9 (rig `v7` no player) |
+| 13 | **Polimento de animações existentes (blends `v7`, Hollow ataque real no cliente)** | P2 (Média) | 3/5 | Média | Item 9 |
+| 14 | **2º Kit da Raça Quincy (reaproveitando animações + novas cores/explosões/técnicas)** | P2 (Média) | 3/5 | Média | Item 11 + Item 12 (base Quincy) |
+| 15 | **Otimização profunda de desempenho (mod + Minecraft: profiling CPU/GPU, culling, draw calls)** | P2 (Média) | 2/5 | Alta | Transversal (melhor após Item 9 e 11) |
+| 16 | **Progressão/Quests (reconciliação 5 atributos vs 7, `MAIN-SUB-01` ponta a ponta, mentores/equipe)** | P3 (Média) | 2/5 | Alta | Alinhamento GDD / equipe |
+| 17 | **Multiplayer dedicado (2 clientes/observadores) + QA do JAR empacotado + Limpeza Nível 2** | P3 (Média) | 2/5 | Média-Alta | Após fechamento Passos 4 e 5 |
+| 18 | **Shunsui Kyōraku (dual-wield + acessórios 3D + Bankai *Karamatsu Shinjū* no shader)** | P3 (Futuro) | 1/5 | Alta | Itens 9, 10, 11 e dual-wield (12) |
+| 19 | **Gremmy Thoumeaux (*The Visionary* + meteoro gigante incandescente no shader)** | P4 (Futuro) | 1/5 | Alta | Itens 11 e 14 |
+| 20 | **Yhwach (*The Almighty*) e expansões futuras (Aizen, arco Arrancar)** | P4 (Futuro) | 1/5 | Muito Alta | Discussão de design + base Quincy |
+
+---
+
+## Manutenção Pós-Passos 4 e 5
+- **Limpeza de disco Nível 2:** após fechar Passos 4 e 5, salvar backup leve dos `.bbmodel`/docs de `Bleach-Modpack-design` e remover as 2 worktrees antigas restantes (`Bleach-Modpack-design` e `Bleach-Modpack-teste-mods`, liberando mais `~16,3 GB`).
+- **Multiplayer e JAR empacotado:** teste com 2 clientes conectados e playtest completo do JAR final fora do `userdev`.
