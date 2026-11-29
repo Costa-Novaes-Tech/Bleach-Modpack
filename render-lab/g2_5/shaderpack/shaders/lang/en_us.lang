@@ -13,6 +13,7 @@ option.BLEACH_PROCEDURAL_SKY=Procedural Sun, Moon & Stars
 option.BLEACH_VOLUMETRIC_CLOUDS=Volumetric FBM Clouds
 option.BLEACH_CLOUD_STEPS=Cloud Volumetric Steps (3/5/8)
 option.BLEACH_GODRAYS=Sun & Moon Godrays
+option.BLEACH_WIND_ANIM=Wind Animation (Foliage & Water)
 option.BLEACH_WARM_LIGHTS=Directional & Warm/Cool Lights
 option.BLEACH_WATER_EFFECT=Water Ripples & Reflections
 option.BLEACH_BLOOM=Selective Emissive Bloom

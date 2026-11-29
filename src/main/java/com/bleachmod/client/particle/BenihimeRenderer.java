@@ -38,6 +38,9 @@ public final class BenihimeRenderer {
         double animPhase;
         double smoothedSpeed;
         double crawlHoldUntil;
+        double smoothCamBack;
+        double smoothCamSide;
+        Vec3 lastRenderedAnchor;
         String activeClip = BenihimeMarionetteAnimatable.CLIP_IDLE;
         int lastVariant = 0;
 
@@ -48,6 +51,9 @@ public final class BenihimeRenderer {
             animPhase = 0.0;
             smoothedSpeed = 0.0;
             crawlHoldUntil = 0.0;
+            smoothCamBack = 0.0;
+            smoothCamSide = 0.0;
+            lastRenderedAnchor = p;
             animatable.setClip(BenihimeMarionetteAnimatable.CLIP_IDLE);
         }
     }
@@ -179,9 +185,48 @@ public final class BenihimeRenderer {
             float growth=entity instanceof net.minecraft.client.player.AbstractClientPlayer player
                     ?com.bleachmod.client.model.ZanpakutoReleaseAnimation.manifestationGrowth(player,event.getPartialTick())
                     :1.0F;
-            Vec3 worldAnchor=pose.follow.anchor().add(pose.follow.forward().scale(-BenihimeMarionetteRenderer.COMBAT_BACK_OFFSET));
+            Vec3 followForward=pose.follow.forward();
+            Vec3 followLeft=com.bleachmod.common.visual.SenbonGeometry.left(followForward);
+            double targetBack=0.0;
+            double targetSide=0.0;
+            boolean isOwnerLocal=m.owner()==mc.player.getId();
+            if(isOwnerLocal && !mc.options.getCameraType().isFirstPerson()){
+                Vec3 camFromOwner=camera.subtract(pose.follow.anchor());
+                Vec3 camFlat=new Vec3(camFromOwner.x,0.0,camFromOwner.z);
+                double camFlatLen=camFlat.length();
+                if(camFlatLen>0.35){
+                    Vec3 camDir=camFlat.scale(1.0/camFlatLen);
+                    double behindDot=camDir.dot(followForward.scale(-1.0));
+                    if(behindDot>0.15){
+                        double clearance=Math.min(1.0,(behindDot-0.15)/0.65);
+                        targetBack=2.1*clearance;
+                        double sideSign=camDir.dot(followLeft)>=0.0?-1.0:1.0;
+                        targetSide=2.3*clearance*sideSign;
+                    }
+                }
+            }
+            double blend=1.0-Math.exp(-Math.max(0.05,dt)*0.32);
+            pose.smoothCamBack+= (targetBack-pose.smoothCamBack)*blend;
+            pose.smoothCamSide+= (targetSide-pose.smoothCamSide)*blend;
+
+            Vec3 worldAnchor=pose.follow.anchor()
+                    .add(followForward.scale(-(BenihimeMarionetteRenderer.COMBAT_BACK_OFFSET+pose.smoothCamBack)))
+                    .add(followLeft.scale(pose.smoothCamSide));
+            pose.lastRenderedAnchor=worldAnchor;
+
+            double camBodyDist=camera.distanceTo(worldAnchor.add(0.0,2.8,0.0));
+            float camAlpha;
+            if(camBodyDist<=1.65){
+                camAlpha=0.0F;
+            }else if(camBodyDist<4.45){
+                float tFade=(float)((camBodyDist-1.65)/(4.45-1.65));
+                camAlpha=0.14F+0.86F*(tFade*tFade*(3.0F-2.0F*tFade));
+            }else{
+                camAlpha=1.0F;
+            }
+
             int packedLight=LevelRenderer.getLightColor(mc.level,BlockPos.containing(worldAnchor.add(0,3.0,0)));
-            marionetteRenderer.renderMarionette(poseStack,pose.animatable,buffers,worldAnchor.subtract(camera),pose.follow.forward(),BenihimeMarionetteRenderer.DEFAULT_SCALE,growth,packedLight);
+            marionetteRenderer.renderMarionette(poseStack,pose.animatable,buffers,worldAnchor.subtract(camera),followForward,BenihimeMarionetteRenderer.DEFAULT_SCALE,growth,packedLight,camAlpha);
         }
 
         for(var d:DISMISSING.values()){
@@ -189,8 +234,10 @@ public final class BenihimeRenderer {
             double age=Math.min(DISMISS_DURATION_TICKS,Math.max(0.0,now-d.startTick));
             d.animatable.setTick(age);
             Vec3 worldAnchor=d.anchor.add(d.forward.scale(-BenihimeMarionetteRenderer.COMBAT_BACK_OFFSET));
+            double camBodyDist=camera.distanceTo(worldAnchor.add(0.0,2.8,0.0));
+            float camAlpha=camBodyDist<=1.65?0.0F:(camBodyDist<4.45?(float)(0.14+0.86*((camBodyDist-1.65)/(4.45-1.65))):1.0F);
             int packedLight=LevelRenderer.getLightColor(mc.level,BlockPos.containing(worldAnchor.add(0,3.0,0)));
-            marionetteRenderer.renderMarionette(poseStack,d.animatable,buffers,worldAnchor.subtract(camera),d.forward,BenihimeMarionetteRenderer.DEFAULT_SCALE,1.0F,packedLight);
+            marionetteRenderer.renderMarionette(poseStack,d.animatable,buffers,worldAnchor.subtract(camera),d.forward,BenihimeMarionetteRenderer.DEFAULT_SCALE,1.0F,packedLight,camAlpha);
         }
 
         // Pass 1: Continuous crimson Bankai tether threads (Benihime hands <-> owner player) + attack VFX
@@ -215,7 +262,7 @@ public final class BenihimeRenderer {
                 double handBack=casting?1.65:2.35;
                 double handSpread=casting?1.15:1.52;
                 double pulse=Math.sin(now*0.22)*0.06;
-                Vec3 anchorCam=pose.follow.anchor().subtract(camera);
+                Vec3 anchorCam=pose.follow.anchor().add(behind.scale(pose.smoothCamBack)).add(left.scale(pose.smoothCamSide)).subtract(camera);
                 Vec3 handL=anchorCam.add(left.scale(handSpread)).add(0,handY+pulse,0).add(behind.scale(handBack));
                 Vec3 handR=anchorCam.add(left.scale(-handSpread)).add(0,handY-pulse,0).add(behind.scale(handBack));
 

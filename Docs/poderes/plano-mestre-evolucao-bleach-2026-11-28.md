@@ -19,10 +19,22 @@
 - **Criação de Personagem (Novo Jogo):** conectar `ArticulatedSkinLayers3DLayer` (Classic 4px + Slim 3px) e acessórios 3D modulares (cabelos, franjas, barba, tapa-olho, chifres, chapéus/acessórios de cabeça) diretamente ao fluxo de `AppearanceData` / `AppearanceCatalog` / `CharacterAppearanceScreen` (com preview 3D ao vivo) e sincronização `AppearanceSyncS2C`.
 - **NPCs (`QuestNpcEntity`):** adaptar `Skin Layers 3D` + acessórios modulares também aos modelos de NPCs (Rukia, Yoruichi, mentores e futuros capitães/Sternritters), garantindo unidade visual entre jogador e NPCs.
 
-### 4.3 Câmera RPG Livre / 3ª Pessoa Inteligente e Visibilidade de Invocações (Benihime)
-- **Câmera RPG em 3ª pessoa intuitiva:** substituir a sensação rígida/fixa atual da visão externa por uma câmera estilo Action-RPG (*over-the-shoulder* ajustável, zoom suave, rotação livre ao redor do personagem para apreciar as novas animações do `v7`, com mira precisa).
-- **Adaptação a ambientes fechados (cavernas/corredores/tetos baixos):** colisão suave com blocos sem travamentos ou clipping brusco, mantendo legibilidade do combate mesmo em espaços apertados.
-- **Anti-obstrução de invocações gigantes (Benihime em combate/follow):** impedir que a marionete da Benihime cubra a câmera do jogador ao girar ou trocar de câmera — combinando posicionamento relativo fora do cone da câmera + fade/transparência automática quando a câmera se aproxima demais do modelo.
+### 4.3 Câmera RPG Nativa (*Over-the-Shoulder* Híbrida), Lock-On e *Combat Feel* (APROVADO)
+- **Câmera RPG nativa (`ViewportEvent.ComputeCameraAngles`, sem conflito com Oculus/Bankais):**
+  - **Padrão Exploração (OTS Leve + Afastada):** deslocamento lateral no ombro (`+0,45` a `+0,65` blocos, `+0,2` acima), distância `3,6`–`4,2` blocos, inversão de ombro e zoom configuráveis, além de opções no menu (`1ª Pessoa Vanilla`, `RPG Ombro Dinâmico` padrão, `RPG Centralizado`).
+  - **Combate / Bankai / Bosses (Zoom Dinâmico Afastado):** afasta suavemente para `4,8`–`6,2` blocos com maior visão periférica 360°.
+  - **Mira Quincy / Projéteis (OTS Firme + Paralaxe corrigida):** aproxima para `2,5`–`2,8` blocos com raycast direto do crosshair.
+  - **Cavernas e Espaços Fechados (*Spring-Arm* Suave):** aproxima rápido ao encostar em paredes/tetos e retorna devagar ao sair; fade suave do corpo do jogador abaixo de `1,0` bloco.
+  - **Anti-obstrução de Invocações Gigantes (Benihime):** offset fora do cone da câmera + fade automático por proximidade ao girar a câmera sobre a marionete.
+- **Lock-On Híbrido + Liberdade de Movimento 360°:**
+  - **Movimento 360° desacoplado da câmera:** fora de ataque/mira, `WASD` gira o corpo na direção do movimento; ao atacar, defender (`X`), mirar ou travar alvo, alinha instantaneamente.
+  - **Hard Lock-On opcional (botão do meio do mouse / tecla configurável):** órbita/strafe suave ao redor do alvo, troca de alvo por *mouse flick* esquerda/direita e destravamento suave sem tranco.
+  - **Soft Lock automático (sem Hard Lock-On):** leve assistência angular (`15°–25°`) para golpes corpo a corpo contra grupos de inimigos.
+- ***Game Feel* de Combate Action-RPG:**
+  - **Input Buffering seletivo** (1 slot nos últimos ~20% de recuperação do golpe).
+  - **Cancelamento defensivo** com **Shunpo** ou **Guarda (`X`)** nos frames finais de ataque.
+  - **Parry Perfeito na Guarda (`X`)** em janela curta (`4–6` ticks) com faísca, som metálico, zero dano e stagger/contra-ataque.
+  - **Hitstop leve (2–4 frames) + pulso de câmera** em golpes pesados, finalizadores, parries e Bankais + pequeno avanço (*forward lunge*) em combos.
 
 ---
 
@@ -100,24 +112,25 @@ Critérios: **Prioridade** (`P1` Crítica → `P4` Horizonte futuro) e **Facilid
 | 1 | **Corrigir pingos de chuva no shader (`gbuffers_weather.vsh/.fsh`)** | P1 (Alta) | 5/5 | Baixa | Nenhuma (shaderpack atual) |
 | 2 | **Sincronizar fala/áudio/legenda do nome da Bankai da Benihime** | P1 (Alta) | 5/5 | Baixa | Nenhuma |
 | 3 | **Corrigir bug restante na música da Bankai da Ryūjin Jakka** | P1 (Alta) | 4/5 | Baixa | Nenhuma |
-| 4 | **Evitar que a Benihime cubra a câmera do jogador ao mudar/girar visão** | P1 (Alta) | 4/5 | Baixa-Média | `BenihimeRenderer` / câmera |
-| 5 | **Vento em vegetação/água no shaderpack (`gbuffers_terrain.vsh`)** | P1 (Alta) | 4/5 | Baixa-Média | Nenhuma |
+| 4 | **Anti-obstrução da Benihime na câmera do jogador (offset + fade por proximidade)** | P1 (Alta) | 4/5 | Baixa-Média | `BenihimeRenderer` / câmera |
+| 5 | **Animação de vento em vegetação/água no shaderpack (`gbuffers_terrain.vsh`)** | P1 (Alta) | 4/5 | Baixa-Média | Nenhuma |
 | 6 | **Tempestades individuais por bioma (nevasca na neve + tempestade de areia no deserto)** | P1 (Alta) | 3/5 | Média | Item 1 + Item 5 |
-| 7 | **Menu próprio in-game de Shaders/Qualidade (perfis + toggles ao vivo)** | P2 (Alta-Média) | 4/5 | Baixa-Média | Motor `LayoutScreen` já existente |
-| 8 | **Câmera RPG 3ª pessoa livre e suave (over-the-shoulder + colisão inteligente em cavernas)** | P1 (Alta) | 3/5 | Média | Ideal junto com Item 4 e Item 9 |
-| 9 | **Integrar Humanoide Articulado `v7` + Lança Yari no `PlayerRenderer` real + Ryūjin no `v7`** | P1 (Alta) | 2/5 | Média-Alta | Assets `v7`/Yari já prontos |
-| 10 | **Skin Layers 3D + acessórios 3D no fluxo completo de criação de personagem (novo jogo) e NPCs** | P1 (Alta) | 2/5 | Média-Alta | Item 9 (`PlayerRenderer` `v7`) |
+| 7 | **Câmera RPG nativa *Over-the-Shoulder* + zoom dinâmico (combate/Bankai/arco) + *spring-arm* em cavernas** | P1 (Alta) | 3/5 | Média | Item 4 (base de câmera nativa) |
+| 8 | **Movimento 360° desacoplado + Lock-On Híbrido (Hard Lock opcional + Soft Lock + *mouse flick*)** | P1 (Alta) | 3/5 | Média | Item 7 |
+| 9 | **Menu próprio in-game de Shaders, Câmera e Qualidade (perfis + toggles ao vivo)** | P2 (Alta-Média) | 4/5 | Baixa-Média | Motor `LayoutScreen` já existente |
+| 10 | ***Combat Feel* Action-RPG (Input Buffering, Shunpo/Guard Cancel, Parry Perfeito em `X`, Hitstop leve, Forward Lunge)** | P1 (Alta) | 3/5 | Média | Item 8 (e sinergia com Item 12) |
 | 11 | **Sistema unificado de explosões, cores e VFX adaptado ao shaderpack + Photon 1** | P2 (Média-Alta) | 3/5 | Média | Shaderpack G3-Proto v7 |
-| 12 | **Animações faltantes essenciais (combate Katana 3º golpe/guarda, Quincy arco/voo, voo Reishi, reações de dano/esquiva)** | P2 (Média-Alta) | 2/5 | Média-Alta | Item 9 (rig `v7` no player) |
-| 13 | **Polimento de animações existentes (blends `v7`, Hollow ataque real no cliente)** | P2 (Média) | 3/5 | Média | Item 9 |
-| 14 | **2º Kit da Raça Quincy (reaproveitando animações + novas cores/explosões/técnicas)** | P2 (Média) | 3/5 | Média | Item 11 + Item 12 (base Quincy) |
-| 15 | **Otimização profunda de desempenho (mod + Minecraft: profiling CPU/GPU, culling, draw calls)** | P2 (Média) | 2/5 | Alta | Transversal (melhor após Item 9 e 11) |
-| 16 | **Progressão/Quests (reconciliação 5 atributos vs 7, `MAIN-SUB-01` ponta a ponta, mentores/equipe)** | P3 (Média) | 2/5 | Alta | Alinhamento GDD / equipe |
-| 17 | **Multiplayer dedicado (2 clientes/observadores) + QA do JAR empacotado + Limpeza Nível 2** | P3 (Média) | 2/5 | Média-Alta | Após fechamento Passos 4 e 5 |
-| 18 | **Shunsui Kyōraku (dual-wield + acessórios 3D + Bankai *Karamatsu Shinjū* no shader)** | P3 (Futuro) | 1/5 | Alta | Itens 9, 10, 11 e dual-wield (12) |
-| 19 | **Gremmy Thoumeaux (*The Visionary* + meteoro gigante incandescente no shader)** | P4 (Futuro) | 1/5 | Alta | Itens 11 e 14 |
-| 20 | **Yhwach (*The Almighty*) e expansões futuras (Aizen, arco Arrancar)** | P4 (Futuro) | 1/5 | Muito Alta | Discussão de design + base Quincy |
-
+| 12 | **Integrar Humanoide Articulado `v7` + Lança Yari no `PlayerRenderer` real + Ryūjin no `v7`** | P1 (Alta) | 2/5 | Média-Alta | Assets `v7`/Yari já prontos |
+| 13 | **Skin Layers 3D + acessórios 3D no fluxo completo de criação de personagem (novo jogo) e NPCs** | P1 (Alta) | 2/5 | Média-Alta | Item 12 (`PlayerRenderer` `v7`) |
+| 14 | **Animações faltantes essenciais (Katana 3º golpe/guarda/dual-wield, Quincy arco/voo, voo Reishi, hit/guard/dodge)** | P2 (Média-Alta) | 2/5 | Média-Alta | Item 12 (rig `v7` no player) |
+| 15 | **Polimento de animações existentes (blends `v7`, ataque real de Hollow/Boss no cliente)** | P2 (Média) | 3/5 | Média | Item 12 |
+| 16 | **2º Kit da Raça Quincy (reaproveitando animações + novas cores/explosões/técnicas)** | P2 (Média) | 3/5 | Média | Item 11 + Item 14 (base Quincy) |
+| 17 | **Otimização profunda de desempenho (mod + Minecraft: profiling CPU/GPU, culling, draw calls)** | P2 (Média) | 2/5 | Alta | Transversal (melhor após Item 11 e 12) |
+| 18 | **Progressão, Quests e Mentores (reconciliação 5 atributos vs 7, `MAIN-SUB-01` ponta a ponta, equipe)** | P3 (Média) | 2/5 | Alta | Alinhamento GDD / equipe |
+| 19 | **Multiplayer dedicado (2 clientes/observadores) + QA do JAR empacotado + Limpeza Nível 2 (`~16,3 GB`)** | P3 (Média) | 2/5 | Média-Alta | Após fechamento Passos 4 e 5 |
+| 20 | **Shunsui Kyōraku (dual-wield + acessórios 3D + Bankai *Karamatsu Shinjū* no shader)** | P3 (Futuro) | 1/5 | Alta | Itens 11, 12, 13 e dual-wield (14) |
+| 21 | **Gremmy Thoumeaux (*The Visionary* + meteoro gigante incandescente no shader)** | P4 (Futuro) | 1/5 | Alta | Itens 11 e 16 |
+| 22 | **Yhwach (*The Almighty*) e expansões futuras (Aizen, arco Arrancar)** | P4 (Futuro) | 1/5 | Muito Alta | Discussão de design + base Quincy |
 ---
 
 ## Manutenção Pós-Passos 4 e 5

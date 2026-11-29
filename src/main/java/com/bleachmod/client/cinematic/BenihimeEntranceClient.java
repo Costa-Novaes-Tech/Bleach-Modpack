@@ -431,8 +431,9 @@ public final class BenihimeEntranceClient {
         if(!cameraActive())return;var g=e.getGuiGraphics();int h=(int)(g.guiHeight()*.06);g.fill(0,0,g.guiWidth(),h,0xff000000);g.fill(0,g.guiHeight()-h,g.guiWidth(),g.guiHeight(),0xff000000);
         if(local().bench)g.drawString(Minecraft.getInstance().font,"BENIHIME QA / CLIENTE FORGE REAL / tick "+(int)age(local(),e.getPartialTick())+" / "+angle,8,5,0xffffff,false);
         double t=age(local(),e.getPartialTick());
-        if(t>28&&t<65)g.drawCenteredString(Minecraft.getInstance().font,"Bankai",g.guiWidth()/2,g.guiHeight()-h-22,0xeee2df);
-        if(t>461&&t<545)g.drawCenteredString(Minecraft.getInstance().font,"Kannonbiraki Benihime Aratame",g.guiWidth()/2,g.guiHeight()-h-22,0xeee2df);
+        double subT=local().bench?t:BenihimeEntranceAudio.subtitleTick(mc.player.getId(),t);
+        if(subT>26&&subT<65)g.drawCenteredString(Minecraft.getInstance().font,"Bankai",g.guiWidth()/2,g.guiHeight()-h-22,0xeee2df);
+        if(subT>459&&subT<548)g.drawCenteredString(Minecraft.getInstance().font,"Kannonbiraki Benihime Aratame",g.guiWidth()/2,g.guiHeight()-h-22,0xeee2df);
     }
     /** Smooth screen-space penumbra with a protected ellipse over the actual player projection. */
     private static void spotlight(RenderGuiEvent.Post e,Scene scene,double shade){

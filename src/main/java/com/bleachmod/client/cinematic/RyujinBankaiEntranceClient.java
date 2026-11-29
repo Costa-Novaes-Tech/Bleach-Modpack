@@ -249,7 +249,7 @@ public final class RyujinBankaiEntranceClient {
             var actor = mc.level.getEntity(entry.getKey());
             Vec3 voicePos = actor == null ? scene.anchor.add(0, 1.3, 0) : actor.position().add(0, 1.3, 0);
             RyujinBankaiAudio.update(entry.getKey(), rawAge(scene, 0), scene.viewTicks, voicePos, owner,
-                    !owner || (cameraEnabled && mc.screen == null && !CinematicDirector.localActive()));
+                    !owner || !CinematicDirector.localActive());
         }
 
         var s = local();

@@ -22,9 +22,10 @@ import software.bernie.geckolib.renderer.GeoObjectRenderer;
 public final class BenihimeMarionetteRenderer extends GeoObjectRenderer<BenihimeMarionetteAnimatable> {
     public static final float DEFAULT_SCALE = 1.25F;
     public static final double ENTRANCE_BACK_OFFSET = 13.5;
-    public static final double COMBAT_BACK_OFFSET = 5.0;
+    public static final double COMBAT_BACK_OFFSET = 5.4;
 
     private static BenihimeMarionetteRenderer instance;
+    private float renderAlpha = 1.0F;
 
     public BenihimeMarionetteRenderer() {
         super(new BenihimeMarionetteModel());
@@ -35,6 +36,12 @@ public final class BenihimeMarionetteRenderer extends GeoObjectRenderer<Benihime
             instance = new BenihimeMarionetteRenderer();
         }
         return instance;
+    }
+
+    @Override
+    public software.bernie.geckolib.core.object.Color getRenderColor(BenihimeMarionetteAnimatable animatable,
+                                                                     float partialTick, int packedLight) {
+        return software.bernie.geckolib.core.object.Color.ofRGBA(1.0F, 1.0F, 1.0F, renderAlpha);
     }
 
     @Override
@@ -55,7 +62,21 @@ public final class BenihimeMarionetteRenderer extends GeoObjectRenderer<Benihime
     public void renderMarionette(PoseStack poseStack, BenihimeMarionetteAnimatable animatable,
                                  MultiBufferSource buffers, Vec3 cameraRelativeOrigin,
                                  Vec3 forward, float scale, float verticalGrowth, int packedLight) {
+        renderMarionette(poseStack, animatable, buffers, cameraRelativeOrigin, forward, scale, verticalGrowth, packedLight, 1.0F);
+    }
+
+    /**
+     * Renders the articulated 3D marionette facing {@code forward} at {@code cameraRelativeOrigin},
+     * with smooth translucency fade when {@code alpha < 1.0F} to prevent camera obstruction.
+     */
+    public void renderMarionette(PoseStack poseStack, BenihimeMarionetteAnimatable animatable,
+                                 MultiBufferSource buffers, Vec3 cameraRelativeOrigin,
+                                 Vec3 forward, float scale, float verticalGrowth, int packedLight, float alpha) {
         if (animatable == null || cameraRelativeOrigin == null || forward == null) {
+            return;
+        }
+        float safeAlpha = Math.max(0.0F, Math.min(1.0F, alpha));
+        if (safeAlpha <= 0.03F) {
             return;
         }
         float safeScale = Math.max(0.05F, scale);
@@ -73,11 +94,18 @@ public final class BenihimeMarionetteRenderer extends GeoObjectRenderer<Benihime
         poseStack.mulPose(Axis.YP.rotationDegrees(yawDeg));
         poseStack.scale(safeScale, safeScale * safeGrowth, safeScale);
 
-        RenderType renderType = RenderType.entityCutoutNoCull(BenihimeMarionetteModel.TEX);
+        RenderType renderType = safeAlpha >= 0.99F
+                ? RenderType.entityCutoutNoCull(BenihimeMarionetteModel.TEX)
+                : RenderType.entityTranslucent(BenihimeMarionetteModel.TEX);
         VertexConsumer consumer = buffers.getBuffer(renderType);
-        render(poseStack, animatable, buffers, renderType, consumer, theatricalLight);
-        if (buffers instanceof MultiBufferSource.BufferSource bs) {
-            bs.endBatch(renderType);
+        this.renderAlpha = safeAlpha;
+        try {
+            render(poseStack, animatable, buffers, renderType, consumer, theatricalLight);
+            if (buffers instanceof MultiBufferSource.BufferSource bs) {
+                bs.endBatch(renderType);
+            }
+        } finally {
+            this.renderAlpha = 1.0F;
         }
         poseStack.popPose();
     }
