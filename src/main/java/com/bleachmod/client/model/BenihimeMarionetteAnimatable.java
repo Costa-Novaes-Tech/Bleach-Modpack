@@ -43,6 +43,21 @@ public final class BenihimeMarionetteAnimatable implements GeoAnimatable {
     private String currentClip = CLIP_IDLE;
     private double currentTick = 0.0;
     private boolean forceRestart = false;
+    private float motionSpeed = 0.0F;
+    private float yawVelocity = 0.0F;
+
+    public void setMotionState(float speed, float yawRateDegPerTick) {
+        this.motionSpeed = Math.max(0.0F, Math.min(2.5F, speed));
+        this.yawVelocity = Math.max(-25.0F, Math.min(25.0F, yawRateDegPerTick));
+    }
+
+    public float getMotionSpeed() {
+        return motionSpeed;
+    }
+
+    public float getYawVelocity() {
+        return yawVelocity;
+    }
 
     public void setClip(String clip) {
         String normalized = normalizeClip(clip);

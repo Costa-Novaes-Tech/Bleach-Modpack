@@ -146,18 +146,22 @@ public final class BenihimeRenderer {
             if(pose==null){pose=new Pose(origin,yaw,now);POSES.put(m.owner(),pose);}
             double dt=Math.max(0.0,Math.min(4.0,now-pose.time));
             Vec3 prevAnchor=pose.follow.anchor();
+            float prevFollowYaw=pose.follow.yaw();
             pose.follow=com.bleachmod.common.visual.BenihimeFollowMotion.advance(pose.follow,origin,yaw,dt);
             pose.time=now;
 
+            float yawRate=0.0F;
             if(dt>1.0e-4){
                 double dx=pose.follow.anchor().x-prevAnchor.x;
                 double dz=pose.follow.anchor().z-prevAnchor.z;
                 double instSpeed=Math.hypot(dx,dz)/dt;
                 pose.smoothedSpeed=pose.smoothedSpeed*0.72+instSpeed*0.28;
+                yawRate=(float)(net.minecraft.util.Mth.wrapDegrees(pose.follow.yaw()-prevFollowYaw)/dt);
                 if(pose.smoothedSpeed>0.032){
                     pose.crawlHoldUntil=now+6.0;
                 }
             }
+            pose.animatable.setMotionState((float)pose.smoothedSpeed,yawRate);
             boolean crawling=m.variant()==0 && now<pose.crawlHoldUntil;
             String desiredClip=m.variant()!=0
                     ?BenihimeMarionetteAnimatable.clipForBankaiVariant(m.variant())
@@ -197,15 +201,15 @@ public final class BenihimeRenderer {
                 if(camFlatLen>0.35){
                     Vec3 camDir=camFlat.scale(1.0/camFlatLen);
                     double behindDot=camDir.dot(followForward.scale(-1.0));
-                    if(behindDot>0.15){
-                        double clearance=Math.min(1.0,(behindDot-0.15)/0.65);
-                        targetBack=2.1*clearance;
+                    if(behindDot>0.05){
+                        double clearance=Math.min(1.0,(behindDot-0.05)/0.55);
+                        targetBack=2.8*clearance;
                         double sideSign=camDir.dot(followLeft)>=0.0?-1.0:1.0;
-                        targetSide=2.3*clearance*sideSign;
+                        targetSide=3.8*clearance*sideSign;
                     }
                 }
             }
-            double blend=1.0-Math.exp(-Math.max(0.05,dt)*0.32);
+            double blend=1.0-Math.exp(-Math.max(0.05,dt)*0.36);
             pose.smoothCamBack+= (targetBack-pose.smoothCamBack)*blend;
             pose.smoothCamSide+= (targetSide-pose.smoothCamSide)*blend;
 
@@ -214,13 +218,18 @@ public final class BenihimeRenderer {
                     .add(followLeft.scale(pose.smoothCamSide));
             pose.lastRenderedAnchor=worldAnchor;
 
-            double camBodyDist=camera.distanceTo(worldAnchor.add(0.0,2.8,0.0));
+            // Measure distance from camera to the marionette's true forward-leaning 3D bounding volume (torso/sleeves/hair)
+            Vec3 bodyCenter=worldAnchor.add(followForward.scale(1.8));
+            double dxBox=Math.max(0.0,Math.abs(camera.x-bodyCenter.x)-3.0);
+            double dyBox=camera.y<worldAnchor.y?(worldAnchor.y-camera.y):(camera.y>worldAnchor.y+7.6?(camera.y-(worldAnchor.y+7.6)):0.0);
+            double dzBox=Math.max(0.0,Math.abs(camera.z-bodyCenter.z)-3.0);
+            double boxDist=Math.sqrt(dxBox*dxBox+dyBox*dyBox+dzBox*dzBox);
             float camAlpha;
-            if(camBodyDist<=1.65){
+            if(boxDist<=1.45){
                 camAlpha=0.0F;
-            }else if(camBodyDist<4.45){
-                float tFade=(float)((camBodyDist-1.65)/(4.45-1.65));
-                camAlpha=0.14F+0.86F*(tFade*tFade*(3.0F-2.0F*tFade));
+            }else if(boxDist<3.65){
+                float tFade=(float)((boxDist-1.45)/(3.65-1.45));
+                camAlpha=tFade*tFade*(3.0F-2.0F*tFade);
             }else{
                 camAlpha=1.0F;
             }

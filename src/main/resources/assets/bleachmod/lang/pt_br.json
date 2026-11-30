@@ -214,6 +214,8 @@
   "key.bleachmod.technique_slot_2": "Técnica N: Rajada curta",
   "key.bleachmod.technique_slot_3": "Técnica B: Muralha / Tornado",
   "key.bleachmod.technique_slot_4": "Técnica C: Morcegos / Corte",
+  "key.bleachmod.lock_on": "Travar Mira RPG (Lock-On)",
+  "key.bleachmod.swap_shoulder": "Ombro / Modo Câmera RPG (Shift)",
   "hud.bleachmod.form": "Forma: %s",
   "hud.bleachmod.form_target": "Forma: %s » Alvo: %s",
   "screen.bleachmod.wheel_target": "Alvo",

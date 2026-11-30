@@ -75,6 +75,22 @@ public final class ModKeybinds {
             CATEGORY
     );
 
+    public static final KeyMapping LOCK_ON = new KeyMapping(
+            "key.bleachmod.lock_on",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.MOUSE,
+            GLFW.GLFW_MOUSE_BUTTON_MIDDLE,
+            CATEGORY
+    );
+
+    public static final KeyMapping SWAP_SHOULDER = new KeyMapping(
+            "key.bleachmod.swap_shoulder",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_U,
+            CATEGORY
+    );
+
     private ModKeybinds() {
     }
 }

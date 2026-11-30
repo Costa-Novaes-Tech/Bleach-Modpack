@@ -180,6 +180,7 @@ minecraft {
                 property 'bleachmod.benihimeStageQa', providers.gradleProperty('benihimeStageQa').getOrElse('false')
                 property 'bleachmod.shaderDioramaQa', providers.gradleProperty('shaderDioramaQa').getOrElse('false')
                 property 'bleachmod.shaderDioramaLabel', providers.gradleProperty('shaderDioramaLabel').getOrElse('base')
+                property 'bleachmod.onda12Qa', providers.gradleProperty('onda12Qa').getOrElse('false')
                 args '--width', '1280', '--height', '720'
             }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.

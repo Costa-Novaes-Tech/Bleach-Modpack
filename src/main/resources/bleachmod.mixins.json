@@ -15,7 +15,8 @@
     "client.HigashiEntityRenderMixin",
     "client.HeldWeaponQaMixin",
     "client.MusicManagerMixin",
-    "client.MusicManagerAccess"
+    "client.MusicManagerAccess",
+    "client.RpgCameraTurnMixin"
   ],
   "injectors": {
     "defaultRequire": 1

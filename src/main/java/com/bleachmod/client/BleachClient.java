@@ -40,6 +40,8 @@ public final class BleachClient {
         event.register(ModKeybinds.TECHNIQUE_SLOT_2);
         event.register(ModKeybinds.TECHNIQUE_SLOT_3);
         event.register(ModKeybinds.TECHNIQUE_SLOT_4);
+        event.register(ModKeybinds.LOCK_ON);
+        event.register(ModKeybinds.SWAP_SHOULDER);
     }
 
     private static void registerOverlays(RegisterGuiOverlaysEvent event) {

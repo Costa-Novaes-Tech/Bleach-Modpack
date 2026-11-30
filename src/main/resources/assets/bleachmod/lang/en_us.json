@@ -214,6 +214,8 @@
   "key.bleachmod.technique_slot_2": "Technique N: Short Barrage",
   "key.bleachmod.technique_slot_3": "Technique B: Wall / Tornado",
   "key.bleachmod.technique_slot_4": "Technique C: Bats / Steam Cut",
+  "key.bleachmod.lock_on": "RPG Target Lock-On",
+  "key.bleachmod.swap_shoulder": "RPG Camera Shoulder / Mode (Shift)",
   "hud.bleachmod.form": "Form: %s",
   "hud.bleachmod.form_target": "Form: %s » Target: %s",
   "screen.bleachmod.wheel_target": "Target",

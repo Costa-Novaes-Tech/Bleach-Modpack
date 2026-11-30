@@ -16,8 +16,8 @@ public final class ZanpakutoHud {
 
     /** Upper edge in GUI pixels, also reserved by the quest tracker. */
     public static float topEdge(int width, int height) {
-        float scale = Math.min(0.85F, Math.min(width / 500F, height / 260F));
-        return Math.max(110 * scale, height - 233 * scale);
+        float scale = Math.min(0.82F, Math.min(width / 510F, height / 270F));
+        return Math.max(108 * scale, height - 246 * scale);
     }
     public static String abilityKey(String identity, String form, int slot) {
         if (CharacterData.ASAUCHI.equals(identity)) return "message.bleachmod.asauchi.no_techniques";
@@ -46,8 +46,8 @@ public final class ZanpakutoHud {
             if("quincy".equals(d.getCharacter().getRace())){QuincyHud.render(g,w,h,d);return;}
             if(!"shinigami".equals(d.getCharacter().getRace()))return;
             String form = d.getCharacter().getActiveForm(), identity = d.getCharacter().getZanpakutoIdentity();
-            float scale = Math.min(0.85F, Math.min(w / 500F, h / 260F));
-            int width = 188, height = 167;
+            float scale = Math.min(0.82F, Math.min(w / 510F, h / 270F));
+            int width = 178, height = 180;
             float x = w / scale - width - 8;
             g.pose().pushPose(); g.pose().scale(scale, scale, 1); g.pose().translate(x, topEdge(w, h) / scale, 0);
             g.fill(0,0,width,height,0xCC102333); g.fill(0,0,2,height,0xFF85D7F0);
@@ -72,12 +72,13 @@ public final class ZanpakutoHud {
                 }
                 String key = "[" + keys[i].getTranslatedKeyMessage().getString() + "] ";
                 boolean available = unlocked && com.bleachmod.common.technique.TechniqueProgression.available(d.getCharacter(), form, slot);
-                g.drawString(mc.font, mc.font.plainSubstrByWidth(key + name, width - 16), 8, 33 + i * 25, available ? 0xFFFFFF : 0xA6A6A6, false);
+                int rowY = 33 + i * 29;
+                g.drawString(mc.font, mc.font.plainSubstrByWidth(key + name, width - 16), 8, rowY, available ? 0xFFFFFF : 0xA6A6A6, false);
                 if (definition.id().equals("unavailable")) continue;
                 String requirement = available ? Component.translatable("hud.bleachmod.mastery.technique", MasteryFeedback.value(d.getCharacter().getTechniqueMastery(form, slot))).getString()
                         : !unlocked ? Component.translatable("hud.bleachmod.mastery.form_locked").getString()
                         : Component.translatable("hud.bleachmod.mastery.required", MasteryFeedback.value(d.getCharacter().getMastery("zanpakuto", form)), definition.mastery()).getString();
-                g.drawString(mc.font, mc.font.plainSubstrByWidth(requirement, width - 16), 8, 42 + i * 25, 0x85AAC2, false);
+                g.drawString(mc.font, mc.font.plainSubstrByWidth(requirement, width - 16), 8, rowY + 9, 0x85AAC2, false);
                 String resources = definition.drainPerTick() > 0
                         ? Component.translatable("hud.bleachmod.technique.drain", MasteryFeedback.value(definition.drainPerTick() * 20)).getString()
                         : Component.translatable("hud.bleachmod.technique.cost", MasteryFeedback.value(definition.cost()), MasteryFeedback.value(definition.cooldownTicks() / 20.0)).getString();
@@ -97,17 +98,17 @@ public final class ZanpakutoHud {
                     if(form.equals("shikai") && slot==4)resources=Component.translatable(view.getInt("net")>0?"hud.bleachmod.benihime.detonate":"hud.bleachmod.benihime.thread_lash").getString();
                     if(form.equals("bankai") && slot==3)resources=Component.translatable("hud.bleachmod.benihime.path_charges",view.getInt("pathCharges")).getString();
                 }
-                g.drawString(mc.font, mc.font.plainSubstrByWidth(resources, width - 16), 8, 51 + i * 25, 0x85AAC2, false);
+                g.drawString(mc.font, mc.font.plainSubstrByWidth(resources, width - 16), 8, rowY + 18, 0x85AAC2, false);
             }
             Component gate = nextUnlock(d);
             if (gate != null)
-                g.drawString(mc.font, mc.font.plainSubstrByWidth(gate.getString(), width - 16), 8, 140, 0xD5BF78, false);
+                g.drawString(mc.font, mc.font.plainSubstrByWidth(gate.getString(), width - 16), 8, 152, 0xD5BF78, false);
             if (d.getStatus().areCooldownsDisabled() || d.getResources().areCostsDisabled())
-                g.drawString(mc.font, Component.translatable("hud.bleachmod.mastery.test_mode"), 8, 153, 0xF1B46B, false);
+                g.drawString(mc.font, Component.translatable("hud.bleachmod.mastery.test_mode"), 8, 165, 0xF1B46B, false);
             else if (CharacterData.SENBONZAKURA.equals(identity) && form.equals("bankai"))
-                g.drawString(mc.font,Component.translatable("hud.bleachmod.senbon.reach"),8,153,0xFFBBD8,false);
+                g.drawString(mc.font,Component.translatable("hud.bleachmod.senbon.reach"),8,165,0xFFBBD8,false);
             else if(CharacterData.BENIHIME.equals(identity) && form.equals("bankai"))
-                g.drawString(mc.font,Component.translatable("hud.bleachmod.benihime.regen"),8,153,0xF1BBC5,false);
+                g.drawString(mc.font,Component.translatable("hud.bleachmod.benihime.regen"),8,165,0xF1BBC5,false);
             g.pose().popPose();
         });
     };

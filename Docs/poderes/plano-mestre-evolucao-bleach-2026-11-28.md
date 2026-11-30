@@ -5,6 +5,8 @@
 - **Passo 1:** Ryūjin Jakka Bankai v21 (caveira volumétrica + fumaça orgânica + oclusão traseira).
 - **Passo 2:** Benihime v8 (marionete 3D GeckoLib, câmera frontal centralizada, remoção da sutura temporária).
 - **Passo 3:** Shaderpack autoral `BleachPrototype-G2.5` (G3-Proto v7) + Photon 1 + 4 perfis otimizados (`ULTRA-LEVE`, `LIGHT`, `BALANCED`, `HIGH`) + lançador CMD sem BOM + limpeza de disco Nível 1 (`+35,87 GB`).
+- **Onda 1 (`acc63b0b`, aprovada em 29/11):** Itens 1–5 — chuva no shader (`gbuffers_weather`), vento orgânico direcional e rajadas, áudio/legenda Benihime, música Bankai Ryūjin Jakka e anti-obstrução inicial da Benihime.
+- **Onda 2A (aprovada em 30/11):** Itens 6–8 — tempestades por bioma (nevasca na neve + paredão volumétrico FBM de tempestade de areia no deserto), Câmera RPG nativa 360° desacoplada (*Over-the-Shoulder* + zoom contextual + *Spring-Arm* em cavernas), Lock-On Híbrido (Hard Lock com retícula projetada à prova de shaders + Soft Lock melee), física fluida de cabelo por gravidade/inércia na Benihime, folga 3D completa na 3ª pessoa e correção de espaçamento no `ZanpakutoHud`.
 
 ---
 
@@ -98,8 +100,12 @@
 ### Animações existentes que precisam de POLIMENTO
 - **Transições de locomoção no `v7`:** blend suave entre `walk ↔ run ↔ slide ↔ shunpo ↔ ataque` no runtime real do `PlayerRenderer`.
 - **Hollows / Hollow Boss:** fechar prova de ataque real `PREPARE → IMPACT → RECOVERY` no cliente Forge (pendência histórica da Frente D).
-- **Benihime v8:** sincronia fina entre clímax da fala/áudio e gestos/legendas.
+- **Benihime v8:** subdividir as duas mechas frontais de cabelo (`3 → 5` segmentos no Blockbench `.geo.json`) para suavizar ainda mais a curvatura na dobra máxima da onda fluida (registrado em 30/11/2026).
 - **Ryūjin Jakka:** transição da pose do jogador (quando migrar para o `v7`) com a abertura da caveira e selamento na lâmina.
+
+### Polimentos visuais futuros registrados na validação da Onda 2A (30/11/2026)
+- **Tempestade de Areia v2 (Deserto):** adicionar maior variedade de partículas, camadas de nuvens/poeira correndo rente ao chão e **modulação dinâmica da visibilidade pelas rajadas de vento** (alternando momentos em que o jogador consegue enxergar adiante com rajadas densas que fecham a visão temporariamente, deixando o evento ainda mais orgânico e realista) + áudio ambiente dedicado de vento/tempestade de areia.
+- **Identidade visual própria do Lock-On:** evoluir a retícula protótipo de losango para arte/símbolo espiritual autoral de Bleach (ex.: assinatura visual por raça/Reiatsu).
 
 ---
 
