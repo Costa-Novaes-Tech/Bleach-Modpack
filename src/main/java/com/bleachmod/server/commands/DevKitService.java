@@ -130,11 +130,16 @@ public final class DevKitService {
     }
 
     public static void quincy(ServerPlayer player, PlayerData data) {
+        quincy(player, data, com.bleachmod.common.quincy.QuincyData.KIT_CLASSIC);
+    }
+
+    public static void quincy(ServerPlayer player, PlayerData data, String kitId) {
         requireCharacter(data); requireResettable(player);
         Item item = com.bleachmod.init.ModItems.QUINCY_BOW.get();
         validateInventory(player, item);
         resetCombat(player, data, true);
         data.getCharacter().setRace(Reference.RACE_QUINCY);
+        data.getQuincy().setKitId(kitId);
         // Archive zanpakuto identity/progress, but never expose its form as an active Quincy transformation.
         data.getCharacter().setActiveForm("", "");
         data.getCharacter().setSelectedForm("", "");

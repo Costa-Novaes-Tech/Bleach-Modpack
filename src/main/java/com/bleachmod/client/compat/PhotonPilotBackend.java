@@ -39,10 +39,72 @@ final class PhotonPilotBackend {
 
     private static FX definition(float width,float height,boolean minimal){var fx=new FX();fx.getMainFX().objects().add(emitter("higashi_embers",false,width,height,minimal));fx.getMainFX().objects().add(emitter("higashi_ash",true,width,height,minimal));return fx;}
 
-    static boolean start(Vec3 at,float width,float height){var mc=Minecraft.getInstance();tick();if(mc.level==null||mc.player==null||mc.player.distanceToSqr(at)>80*80||ACTIVE.size()>=4)return false;
+    static boolean start(Vec3 at,float width,float height){var mc=Minecraft.getInstance();tick();if(mc.level==null||mc.player==null||mc.player.distanceToSqr(at)>80*80||ACTIVE.size()>=8)return false;
         var fx=definition(width,height,mc.options.particles().get()==net.minecraft.client.ParticleStatus.MINIMAL);var effect=new FXEffect(fx,mc.level){
             @Override public void start(){runtime=fx.createRuntime();runtime.root.updatePos(new Vector3f((float)at.x,(float)(at.y+height*.5),(float)at.z));runtime.emmit(this);}
         };effect.start();ACTIVE.add(new Running(effect.getRuntime(),mc.level,mc.level.getGameTime()+52));return true;
+    }
+
+    /**
+     * Spawns a finite Photon 1 emissive "LED" particle burst synced with {@link com.bleachmod.client.particle.BleachVfxRenderer}
+     * and {@link com.bleachmod.client.cinematic.QuincyVollstandigVisuals} so impacts and transformations radiate
+     * real Photon particles & incandescent sparks that bloom under Oculus shaders.
+     */
+    static boolean startEnergyBurst(Vec3 at,int coreRgb,int midRgb,float radius,boolean pillar){
+        var mc=Minecraft.getInstance();
+        tick();
+        if(mc.level==null||mc.player==null||mc.player.distanceToSqr(at)>88*88||ACTIVE.size()>=8)return false;
+        boolean minimal=mc.options.particles().get()==net.minecraft.client.ParticleStatus.MINIMAL;
+        var fx=new FX();
+        float clampedR=Math.max(0.6F,Math.min(6.5F,radius));
+
+        // 1. High-luminance incandescent LED core sparks (uses soft particle sprite, never solid white squares!)
+        var core=new ParticleEmitter();core.setName("bleach_led_core");
+        var cc=core.config;
+        cc.setLooping(false);cc.setDuration(10);cc.setStartLifetime(NumberFunction.constant(pillar?26:18));
+        cc.setMaxParticles(minimal?16:48);cc.setStartSpeed(NumberFunction.constant(pillar?3.6:2.8));
+        cc.setSimulationSpace(ParticleConfig.Space.World);
+        cc.setStartSize(new NumberFunction3(0.085,0.085,0.085));
+        cc.setStartColor(NumberFunction.color(0xFF000000|(coreRgb&0xFFFFFF)));
+        cc.emission.setEmissionRate(NumberFunction.constant(minimal?3:9));
+        if(pillar){
+            var cone=new Cone();cone.setAngle(18F);cone.setRadius(clampedR*0.32F);
+            cc.shape.setShape(cone);
+            cc.shape.setRotation(new NumberFunction3(-90,0,0));
+        }else{
+            var sphere=new Sphere();sphere.setRadius(clampedR*0.28F);sphere.setRadiusThickness(0.45F);
+            cc.shape.setShape(sphere);
+        }
+        cc.material.setMaterial(new TextureMaterial(PARTICLE_TEX));
+        cc.material.setCull(false);cc.renderer.setBloomEffect(false);
+        fx.getMainFX().objects().add(core);
+
+        // 2. Saturated neon outer aura motes
+        var aura=new ParticleEmitter();aura.setName("bleach_led_aura");
+        var ac=aura.config;
+        ac.setLooping(false);ac.setDuration(14);ac.setStartLifetime(NumberFunction.constant(pillar?32:22));
+        ac.setMaxParticles(minimal?18:56);ac.setStartSpeed(NumberFunction.constant(pillar?2.4:1.9));
+        ac.setSimulationSpace(ParticleConfig.Space.World);
+        ac.setStartSize(new NumberFunction3(0.11,0.11,0.11));
+        ac.setStartColor(NumberFunction.color(0xE8000000|(midRgb&0xFFFFFF)));
+        ac.emission.setEmissionRate(NumberFunction.constant(minimal?3:8));
+        var ring=new Circle();ring.setRadius(clampedR*0.55F);ring.setRadiusThickness(0.60F);
+        ac.shape.setShape(ring);
+        ac.shape.setRotation(new NumberFunction3(-90,0,0));
+        ac.material.setMaterial(new TextureMaterial(PARTICLE_TEX));
+        ac.material.setCull(false);ac.renderer.setBloomEffect(false);
+        fx.getMainFX().objects().add(aura);
+
+        var effect=new FXEffect(fx,mc.level){
+            @Override public void start(){
+                runtime=fx.createRuntime();
+                runtime.root.updatePos(new Vector3f((float)at.x,(float)at.y,(float)at.z));
+                runtime.emmit(this);
+            }
+        };
+        effect.start();
+        ACTIVE.add(new Running(effect.getRuntime(),mc.level,mc.level.getGameTime()+42));
+        return true;
     }
 
     /** Ryujin Bankai detail FX: glowing embers rising through the smoke column + incandescent sparks around the skull. */
@@ -226,7 +288,7 @@ final class PhotonPilotBackend {
         var mc=Minecraft.getInstance();
         boolean enabled=com.bleachmod.client.ClientVisualConfig.PHOTON_PILOT.get();
         var it=ACTIVE.iterator();
-        while(it.hasNext()){var e=it.next();if(mc.level!=e.world||mc.level.getGameTime()>=e.until||!enabled){e.runtime.destroy(true);it.remove();}}
+        while(it.hasNext()){var e=it.next();if(mc.level!=e.world||mc.level.getGameTime()>=e.until){e.runtime.destroy(true);it.remove();}}
         var sit=SCENES.entrySet().iterator();
         while(sit.hasNext()){var e=sit.next().getValue();if(mc.level!=e.world||mc.level.getGameTime()>=e.until||!enabled){e.runtime.destroy(true);sit.remove();}}
     }

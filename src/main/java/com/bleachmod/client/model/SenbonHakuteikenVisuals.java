@@ -95,6 +95,7 @@ public final class SenbonHakuteikenVisuals {
     }
 
     private static final Map<Integer, ActiveState> STATES = new LinkedHashMap<>();
+    public static boolean active(AbstractClientPlayer player) { return player != null && STATES.containsKey(player.getId()); }
     private static HakuteikenRenderer RENDERER;
 
     private SenbonHakuteikenVisuals() {

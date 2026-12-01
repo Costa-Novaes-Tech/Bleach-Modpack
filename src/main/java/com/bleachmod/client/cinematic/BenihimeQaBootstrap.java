@@ -28,6 +28,9 @@ public final class BenihimeQaBootstrap {
         var mc=Minecraft.getInstance();
         if(net.minecraftforge.fml.loading.FMLEnvironment.production&&!RyujinQaSandbox.packaged(mc.gameDirectory.toPath()))return;
         if(!mc.gameDirectory.getAbsolutePath().replace('\\','/').contains("/run-benihime-qa/"))return;
+        if(!created&&mc.screen instanceof net.minecraft.client.gui.screens.AccessibilityOnboardingScreen){
+            mc.options.onboardAccessibility=false;mc.setScreen(new TitleScreen());return;
+        }
         if(!created&&mc.screen instanceof TitleScreen){
             created=true;String name="Benihime-QA-68-"+System.currentTimeMillis();
             var rules=new GameRules();rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);

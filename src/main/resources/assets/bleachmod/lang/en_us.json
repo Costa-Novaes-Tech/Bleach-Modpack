@@ -685,5 +685,22 @@
   "screen.bleachmod.shunpo_mentor.cost": "Training cost: %s SP (Available: %s SP)",
   "screen.bleachmod.shunpo_mentor.learned": "Shunpo learned! Hoho Mastery: %s%%",
   "screen.bleachmod.shunpo_mentor.hint": "Practice 3 ground dodges before learning Shunpo. Once learned, Left Alt triggers Shunpo directly.",
-  "screen.bleachmod.shunpo_mentor.learn": "Learn Shunpo (%s SP)"
+  "screen.bleachmod.shunpo_mentor.learn": "Learn Shunpo (%s SP)",
+  "key.bleachmod.graphics_menu": "Bleach Graphics, Shaders & Camera Menu",
+  "screen.bleachmod.graphics": "Graphics, Shaders & RPG Camera",
+  "message.bleachmod.parry.perfect": "Perfect Parry! Counter-Strike ready (+35%)",
+  "screen.bleachmod.appearance.section_3d": "3D Layers & Accessories",
+  "screen.bleachmod.appearance.skin3d": "3D Skin Layers: %s",
+  "screen.bleachmod.appearance.acc_horns": "3D Horns: %s",
+  "screen.bleachmod.appearance.acc_bangs": "3D Bangs: %s",
+  "screen.bleachmod.appearance.acc_spiky": "3D Spiky Hair: %s",
+  "screen.bleachmod.appearance.acc_beard": "3D Beard: %s",
+  "screen.bleachmod.appearance.acc_eyepatch": "3D Eyepatch: %s",
+  "hud.bleachmod.quincy.crimson_title": "Quincy — Crimson Sternritter",
+  "ability.bleachmod.quincy.blut_lanze": "Blut Lanze",
+  "ability.bleachmod.quincy.sternenregen": "Sternenregen",
+  "ability.bleachmod.quincy.blut_vene_step": "Blut Vene Step",
+  "ability.bleachmod.quincy.heilig_nova": "Heilig Nova",
+  "message.bleachmod.quincy.blut_vene_active": "Blut Vene engaged! Spiritual defense reinforced.",
+  "message.bleachmod.quincy.heilig_nova_cast": "Heilig Nova detonated!"
 }

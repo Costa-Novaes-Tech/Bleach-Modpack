@@ -77,8 +77,13 @@ public final class ShunpoService {
         if (data.getStatus().isDodging() || data.getStatus().isActionCharging()) {
             return false;
         }
-        if (data.getGuard().active() || data.getGuard().broken()) {
+        if (data.getGuard().broken()) {
             return false;
+        }
+        // Defensive cancel: Shunpo cleanly cancels an active Guard stance so players can snap-step into counter-flanks!
+        if (data.getGuard().active()) {
+            data.getGuard().release();
+            com.bleachmod.common.GuardService.publish(player, data);
         }
         if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)
                 || BenihimeTechniqueService.busy(player) || SenbonzakuraTechniqueService.busy(player)) {

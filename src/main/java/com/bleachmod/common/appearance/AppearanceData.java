@@ -15,6 +15,12 @@ public final class AppearanceData {
 
     private boolean useVanillaSkin = true;
     private boolean slim;
+    private boolean skinLayers3d = true;
+    private boolean accHorns;
+    private boolean accFaceBangs;
+    private boolean accSpikyHair;
+    private boolean accBeard;
+    private boolean accEyepatch;
     private int skinColor = 0xF3D2B5;
     private int hairColor = PIECE_DEFAULT;
     private int eyeColor = PIECE_DEFAULT;
@@ -24,6 +30,18 @@ public final class AppearanceData {
     public void setUseVanillaSkin(boolean value) { useVanillaSkin = value; }
     public boolean isSlim() { return slim; }
     public void setSlim(boolean value) { slim = value; }
+    public boolean skinLayers3d() { return skinLayers3d; }
+    public void setSkinLayers3d(boolean value) { skinLayers3d = value; }
+    public boolean accHorns() { return accHorns; }
+    public void setAccHorns(boolean value) { accHorns = value; }
+    public boolean accFaceBangs() { return accFaceBangs; }
+    public void setAccFaceBangs(boolean value) { accFaceBangs = value; }
+    public boolean accSpikyHair() { return accSpikyHair; }
+    public void setAccSpikyHair(boolean value) { accSpikyHair = value; }
+    public boolean accBeard() { return accBeard; }
+    public void setAccBeard(boolean value) { accBeard = value; }
+    public boolean accEyepatch() { return accEyepatch; }
+    public void setAccEyepatch(boolean value) { accEyepatch = value; }
     public int skinColor() { return skinColor; }
     public void setSkinColor(int rgb) { skinColor = rgb & 0xFFFFFF; }
     public int hairColor() { return hairColor; }
@@ -42,6 +60,12 @@ public final class AppearanceData {
         hairColor = PIECE_DEFAULT;
         eyeColor = PIECE_DEFAULT;
         slim = false;
+        skinLayers3d = true;
+        accHorns = false;
+        accFaceBangs = false;
+        accSpikyHair = false;
+        accBeard = false;
+        accEyepatch = false;
     }
 
     /** Replaces every piece the race may not wear (or that is unknown or locked) with the race default. */
@@ -72,6 +96,12 @@ public final class AppearanceData {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("vanilla", useVanillaSkin);
         tag.putBoolean("slim", slim);
+        tag.putBoolean("skin3d", skinLayers3d);
+        tag.putBoolean("accHorns", accHorns);
+        tag.putBoolean("accBangs", accFaceBangs);
+        tag.putBoolean("accSpiky", accSpikyHair);
+        tag.putBoolean("accBeard", accBeard);
+        tag.putBoolean("accEyepatch", accEyepatch);
         tag.putInt("skin", skinColor);
         tag.putInt("hairColor", hairColor);
         tag.putInt("eyeColor", eyeColor);
@@ -85,6 +115,12 @@ public final class AppearanceData {
     public void load(CompoundTag tag) {
         if (tag.contains("vanilla")) useVanillaSkin = tag.getBoolean("vanilla");
         if (tag.contains("slim")) slim = tag.getBoolean("slim");
+        if (tag.contains("skin3d")) skinLayers3d = tag.getBoolean("skin3d");
+        if (tag.contains("accHorns")) accHorns = tag.getBoolean("accHorns");
+        if (tag.contains("accBangs")) accFaceBangs = tag.getBoolean("accBangs");
+        if (tag.contains("accSpiky")) accSpikyHair = tag.getBoolean("accSpiky");
+        if (tag.contains("accBeard")) accBeard = tag.getBoolean("accBeard");
+        if (tag.contains("accEyepatch")) accEyepatch = tag.getBoolean("accEyepatch");
         if (tag.contains("skin")) setSkinColor(tag.getInt("skin"));
         if (tag.contains("hairColor")) setHairColor(tag.getInt("hairColor"));
         if (tag.contains("eyeColor")) setEyeColor(tag.getInt("eyeColor"));

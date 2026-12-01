@@ -37,14 +37,21 @@ public class QuincyArrowEntity extends AbstractArrow {
     public static final int LICHT_REGEN_MAX_LIFE_TICKS = 40; // 2 seconds
 
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> PIERCING = net.minecraft.network.syncher.SynchedEntityData.defineId(QuincyArrowEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> CRIMSON = net.minecraft.network.syncher.SynchedEntityData.defineId(QuincyArrowEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> EXPLOSIVE_STAR = net.minecraft.network.syncher.SynchedEntityData.defineId(QuincyArrowEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private final java.util.Set<java.util.UUID> piercedEntities = new java.util.HashSet<>();
     private final java.util.Set<net.minecraft.core.BlockPos> piercedBlocks = new java.util.HashSet<>();
     private int techniqueSlot;
-    @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(PIERCING, false); }
+    @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(PIERCING, false); entityData.define(CRIMSON, false); entityData.define(EXPLOSIVE_STAR, false); }
     public boolean isVollstandigArrow() { return entityData.get(PIERCING); }
+    public boolean isCrimson() { return entityData.get(CRIMSON); }
+    public void setCrimson(boolean crimson) { entityData.set(CRIMSON, crimson); }
+    public boolean isExplosiveStar() { return entityData.get(EXPLOSIVE_STAR); }
     public int piercedEntityCount() { return piercedEntities.size(); }
     public int piercedBlockCount() { return piercedBlocks.size(); }
     public void configureVollstandig(float power) { configureCommon(power); entityData.set(PIERCING, true); maxRange=96; }
+    public void configureBlutLanze() { configureCommon(1.0F); entityData.set(PIERCING, true); entityData.set(CRIMSON, true); spiritualDamage = 14.0F; maxRange = 72.0D; techniqueSlot = 1; }
+    public void configureCrimsonStar() { configureLichtRegen(); entityData.set(CRIMSON, true); entityData.set(EXPLOSIVE_STAR, true); spiritualDamage = 3.5F; maxRange = 46.0D; techniqueSlot = 2; }
     public void configureSatellite(float damage) { configureCommon(1); spiritualDamage=damage; maxRange=96; }
     public void setTechniqueSlot(int slot){if(slot<0||slot>4)throw new IllegalArgumentException("Quincy slot");techniqueSlot=slot;}
     public void setSpiritualDamage(float damage) { spiritualDamage=damage; techniqueSlot=1; }
@@ -126,7 +133,8 @@ public class QuincyArrowEntity extends AbstractArrow {
         if (level().isClientSide) {
             Vec3 pos = position();
             Vec3 motion = getDeltaMovement();
-            level().addParticle(ParticleTypes.ELECTRIC_SPARK,
+            var trail = isCrimson() ? ParticleTypes.FLAME : ParticleTypes.ELECTRIC_SPARK;
+            level().addParticle(trail,
                     pos.x - motion.x * 0.25, pos.y - motion.y * 0.25, pos.z - motion.z * 0.25,
                     0, 0, 0);
         }
@@ -189,15 +197,24 @@ public class QuincyArrowEntity extends AbstractArrow {
 
     private void dissipateOnImpact(Vec3 hitPos) {
         Vec3 pos = hitPos != null ? hitPos : position();
+        var burstParticle = isCrimson() ? ParticleTypes.FLAME : ParticleTypes.ELECTRIC_SPARK;
         if (level().isClientSide) {
             for (int i = 0; i < 6; i++) {
                 double vx = (random.nextDouble() - 0.5) * 0.2;
                 double vy = (random.nextDouble() - 0.5) * 0.2;
                 double vz = (random.nextDouble() - 0.5) * 0.2;
-                level().addParticle(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, vx, vy, vz);
+                level().addParticle(burstParticle, pos.x, pos.y, pos.z, vx, vy, vz);
             }
         } else if (level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 6, 0.1, 0.1, 0.1, 0.05);
+            serverLevel.sendParticles(burstParticle, pos.x, pos.y, pos.z, isExplosiveStar() ? 12 : 6, 0.15, 0.15, 0.15, 0.06);
+            if (isExplosiveStar() && getOwner() instanceof ServerPlayer owner) {
+                var aabb = new net.minecraft.world.phys.AABB(pos, pos).inflate(1.8D);
+                for (LivingEntity splash : serverLevel.getEntitiesOfClass(LivingEntity.class, aabb)) {
+                    if (TechniqueTargets.allowed(owner, splash)) {
+                        MasteryPracticeService.hurt(owner, splash, damageSources().playerAttack(owner), 2.5F, 2);
+                    }
+                }
+            }
         }
     }
 

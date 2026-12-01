@@ -53,9 +53,16 @@ public final class SkinCompositor {
         AppearanceCatalog catalog = AppearanceCatalog.get();
         for (String category : ORDER) {
             catalog.piece(look.piece(category)).ifPresent(piece -> {
+                boolean recolorBakedHair = "hair".equals(category) && look.hairColor() >= 0;
                 for (AppearanceCatalog.Layer layer : piece.layers()) {
                     NativeImage src = layer(layer.texture());
-                    if (src != null) draw(out, src, tint(layer.tint(), look, piece.defaultColor()));
+                    if (src == null) continue;
+                    int t = tint(layer.tint(), look, piece.defaultColor());
+                    if (t < 0 && recolorBakedHair && "none".equals(layer.tint())) {
+                        drawRecoloredHair(out, src, piece.defaultColor(), look.hairColor());
+                    } else {
+                        draw(out, src, t);
+                    }
                 }
             });
         }
@@ -79,6 +86,43 @@ public final class SkinCompositor {
             if ((abgr >>> 24) == 0) continue;
             out.setPixelRGBA(x, y, blend(out.getPixelRGBA(x, y), abgr, tint));
         }
+    }
+
+    /**
+     * Recolors baked hair pixels in "tint=none" layers of hair pieces (e.g. Ichigo's secondary orange hair
+     * highlights) when the player explicitly chooses a custom hair color, while preserving non-hair headwear
+     * (like Urahara's green-and-white hat) whose hue differs strongly from the piece's default hair color.
+     */
+    private static void drawRecoloredHair(NativeImage out, NativeImage src, int pieceDefaultRgb, int customHairRgb) {
+        int w = src.getWidth(), h = src.getHeight();
+        float dr = (pieceDefaultRgb >> 16 & 255) / 255.0F;
+        float dg = (pieceDefaultRgb >> 8 & 255) / 255.0F;
+        float db = (pieceDefaultRgb & 255) / 255.0F;
+        float dLen = (float) Math.sqrt(dr * dr + dg * dg + db * db);
+        boolean hasRefColor = pieceDefaultRgb != 0xFFFFFF && dLen > 0.12F;
+        for (int y = 0; y < SIZE; y++) for (int x = 0; x < SIZE; x++) {
+            int abgr = src.getPixelRGBA(x * w / SIZE, y * h / SIZE);
+            int sa = abgr >>> 24;
+            if (sa == 0) continue;
+            int sr = abgr & 255, sg = abgr >> 8 & 255, sb = abgr >> 16 & 255;
+            if (matchesHairPalette(sr, sg, sb, dr, dg, db, dLen, hasRefColor)) {
+                // Convert matching baked hair shade to luminance grayscale so tinting produces clean shading
+                int lum = Math.min(255, (int) (sr * 0.30F + sg * 0.59F + sb * 0.11F + 48.0F));
+                int grayAbgr = (sa << 24) | (lum << 16) | (lum << 8) | lum;
+                out.setPixelRGBA(x, y, blend(out.getPixelRGBA(x, y), grayAbgr, customHairRgb));
+            } else {
+                out.setPixelRGBA(x, y, blend(out.getPixelRGBA(x, y), abgr, -1));
+            }
+        }
+    }
+
+    private static boolean matchesHairPalette(int r, int g, int b, float dr, float dg, float db, float dLen, boolean hasRef) {
+        if (!hasRef) return true;
+        float fr = r / 255.0F, fg = g / 255.0F, fb = b / 255.0F;
+        float len = (float) Math.sqrt(fr * fr + fg * fg + fb * fb);
+        if (len < 0.08F) return true; // Dark shading creases inside hair
+        float cosSim = (fr * dr + fg * dg + fb * db) / (len * dLen);
+        return cosSim >= 0.87F;
     }
 
     /** Source-over of a (tinted) ABGR pixel onto an ABGR pixel. */

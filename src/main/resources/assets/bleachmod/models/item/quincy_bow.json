@@ -2904,6 +2904,35 @@
         "pull": 0.9
       },
       "model": "bleachmod:item/quincy_bow_pulling_2"
+    },
+    {
+      "predicate": {
+        "bleachmod:crimson": 1
+      },
+      "model": "bleachmod:item/quincy_bow_crimson"
+    },
+    {
+      "predicate": {
+        "bleachmod:crimson": 1,
+        "pulling": 1
+      },
+      "model": "bleachmod:item/quincy_bow_crimson_pulling_0"
+    },
+    {
+      "predicate": {
+        "bleachmod:crimson": 1,
+        "pulling": 1,
+        "pull": 0.65
+      },
+      "model": "bleachmod:item/quincy_bow_crimson_pulling_1"
+    },
+    {
+      "predicate": {
+        "bleachmod:crimson": 1,
+        "pulling": 1,
+        "pull": 0.9
+      },
+      "model": "bleachmod:item/quincy_bow_crimson_pulling_2"
     }
   ]
 }

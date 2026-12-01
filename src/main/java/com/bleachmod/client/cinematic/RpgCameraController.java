@@ -243,10 +243,12 @@ public final class RpgCameraController {
             initializedOrbit = true;
         }
 
-        // Instant alignment when triggering combat/guard/techniques while standing still
-        if (isCombatAligned(mc) && !RpgTargetLock.isLocked()) {
+        // Instant alignment when aiming ranged bow OR triggering combat/guard/techniques
+        boolean aimingBow = isAimingRanged(mc.player);
+        if ((aimingBow || isCombatAligned(mc)) && !RpgTargetLock.isLocked()) {
             float diff = Mth.wrapDegrees(cameraYaw - mc.player.getYRot());
-            mc.player.setYRot(mc.player.getYRot() + diff * 0.65F);
+            float snap = aimingBow ? 0.90F : 0.65F;
+            mc.player.setYRot(mc.player.getYRot() + diff * snap);
             mc.player.setXRot(cameraPitch);
             mc.player.yHeadRot = mc.player.getYRot();
             mc.player.yBodyRot = mc.player.getYRot();
@@ -289,9 +291,9 @@ public final class RpgCameraController {
         float targetShoulder;
         float targetHeight;
         if (aimingBow) {
-            targetDist = 2.55F;
-            targetShoulder = (mode == ClientVisualConfig.RpgCameraMode.OTS ? 0.68F : 0.28F) * shoulderSide;
-            targetHeight = 0.18F;
+            targetDist = 2.15F;
+            targetShoulder = (mode == ClientVisualConfig.RpgCameraMode.OTS ? 0.62F : 0.42F) * shoulderSide;
+            targetHeight = 0.22F;
         } else if (locked != null) {
             float bossScale = Math.max(0.0F, locked.getBbHeight() - 2.2F) * 0.65F;
             targetDist = Mth.clamp(4.40F + bossScale + (inCombatOrBankai ? 0.55F : 0.0F), 4.2F, 6.2F);

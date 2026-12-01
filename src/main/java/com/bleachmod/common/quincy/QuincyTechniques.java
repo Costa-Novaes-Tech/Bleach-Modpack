@@ -15,7 +15,17 @@ public final class QuincyTechniques {
         new Definition(2,"reishi_arsenal","ability.bleachmod.quincy.arsenal",25,240,0),
         new Definition(3,"hirenkyaku_advanced","ability.bleachmod.quincy.step_advanced",8,120,10),
         new Definition(4,"reishi_convergence","ability.bleachmod.quincy.convergence",40,400,0));
+    public static final List<Definition> CRIMSON=List.of(
+        new Definition(1,"blut_lanze","ability.bleachmod.quincy.blut_lanze",14,100,0),
+        new Definition(2,"sternenregen","ability.bleachmod.quincy.sternenregen",22,180,0),
+        new Definition(3,"blut_vene_step","ability.bleachmod.quincy.blut_vene_step",10,140,10),
+        new Definition(4,"heilig_nova","ability.bleachmod.quincy.heilig_nova",35,360,0));
     private QuincyTechniques() { }
+    public static List<Definition> forKit(QuincyData data) {
+        if (data != null && data.isVollstandigActive()) return ADVANCED;
+        if (data != null && data.isCrimsonKit()) return CRIMSON;
+        return ALL;
+    }
     public static Definition slot(int slot) {
         if(slot<1||slot>4)throw new IllegalArgumentException("Invalid Quincy slot");
         return ALL.get(slot-1);

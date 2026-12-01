@@ -24,6 +24,17 @@ import java.util.*;
 public final class MvpRegressionTest {
     private static int count;
     public static void main(String[] args) {
+        test("Onda 3C 3D Shinigami Yari & 3D Crimson Quincy Bow models/overrides", com.bleachmod.common.Onda3cRegression::assets3dYariAndCrimsonBow);
+        test("Onda 3C 15 individual Zanpakuto animations (84 total) & per-weapon clip routing", com.bleachmod.common.Onda3cRegression::individualZanpakutoAnimationsAndRouting);
+        test("Onda 3B 69 v7 clips & Katana/Quincy/Flight/Reaction routing", com.bleachmod.common.Onda3bRegression::all69ClipsAndNewCombatRouting);
+        test("Onda 3B 2nd Quincy Kit (Sternritter Crimson) NBT persistence & techniques", com.bleachmod.common.Onda3bRegression::secondQuincyKitCrimsonPersistenceAndTechniques);
+        test("Onda 3A promoted Humanoid v7 geos (Classic/Slim) & 53 merged clips integrity", com.bleachmod.common.Onda3aRegression::promotedHumanoidV7AssetsIntegrity);
+        test("Onda 3A HumanoidClipResolver deterministic state routing (Yari 5-hit combo, guard & base)", com.bleachmod.common.Onda3aRegression::humanoidClipResolverStateRouting);
+        test("Onda 3A AppearanceData 3D layers/accessories NBT persistence & NPC 3D mapping", com.bleachmod.common.Onda3aRegression::appearanceData3dFieldsAndNpcAccessories);
+        test("Onda 2B Perfect Parry timing window, posture bonus and counter-attack", com.bleachmod.common.Onda2bRegression::perfectParryWindowAndCounterContract);
+        test("Onda 2B selective CombatInputBuffer window and expiration", com.bleachmod.common.Onda2bRegression::combatInputBufferWindowAndConsumption);
+        test("Onda 2B ShaderProfileService presets, persistence and graphics_menu.json layout", com.bleachmod.common.Onda2bRegression::shaderProfileAndGraphicsMenuLayout);
+        test("Onda 2B VfxBurstS2C packet bounds validation", com.bleachmod.common.Onda2bRegression::vfxBurstPacketValidationBounds);
         test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
         test("Benihime GeckoLib marionette Pass 6 assets and posture routing stay valid",com.bleachmod.client.model.BenihimeMarionetteRegression::verifyAssetsAndPostureRouting);
         test("Ryujin smoke flow protects sockets, nose and both tooth margins",com.bleachmod.client.model.RyujinSkullFlowRegression::masks);

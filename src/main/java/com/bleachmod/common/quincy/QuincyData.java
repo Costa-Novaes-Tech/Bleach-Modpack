@@ -13,10 +13,16 @@ import java.util.*;
  * Substate for Quincy archetype: Kojaku spirit bow, Licht Regen, Hirenkyaku and Sprenger.
  */
 public class QuincyData {
+    public static final String KIT_CLASSIC = "classic";
+    public static final String KIT_CRIMSON = "crimson";
+    private String kitId = KIT_CLASSIC;
     private double mastery;
     private boolean vollstandigLearned, antithesisBound, vollstandigActive;
     private double vollstandigMastery;
     private final double[] advancedMasteries=new double[4];
+    public String getKitId(){return kitId;}
+    public boolean isCrimsonKit(){return KIT_CRIMSON.equals(kitId);}
+    public void setKitId(String id){this.kitId=KIT_CRIMSON.equalsIgnoreCase(id)?KIT_CRIMSON:KIT_CLASSIC;}
     public boolean hasVollstandig(){return vollstandigLearned && antithesisBound;}
     /** Administrative prototype grant; public acquisition remains a separate quest contract. */
     public void grantVollstandig(){vollstandigLearned=true;antithesisBound=true;}
@@ -154,6 +160,7 @@ public class QuincyData {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
+        tag.putString("kitId", kitId);
         tag.putDouble("profileMastery",mastery);
         tag.putBoolean("vollstandigLearned",vollstandigLearned);tag.putBoolean("antithesisBound",antithesisBound);
         tag.putBoolean("vollstandigActive",vollstandigActive);tag.putDouble("vollstandigMastery",vollstandigMastery);
@@ -176,6 +183,7 @@ public class QuincyData {
 
     public void load(CompoundTag tag) {
         resetTransientState();
+        setKitId(tag.contains("kitId") ? tag.getString("kitId") : KIT_CLASSIC);
         mastery=clamp(tag.getDouble("profileMastery"));
         vollstandigLearned=tag.getBoolean("vollstandigLearned");antithesisBound=tag.getBoolean("antithesisBound");
         vollstandigActive=tag.getBoolean("vollstandigActive");vollstandigMastery=clamp(tag.getDouble("vollstandigMastery"));

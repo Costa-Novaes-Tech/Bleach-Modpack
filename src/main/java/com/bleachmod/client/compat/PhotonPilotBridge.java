@@ -23,6 +23,11 @@ public final class PhotonPilotBridge {
         if(!available()||!ClientVisualConfig.PHOTON_PILOT.get())return false;
         try{return PhotonPilotBackend.start(at,width,height);}catch(RuntimeException|LinkageError ex){failed=true;com.mojang.logging.LogUtils.getLogger().warn("Photon pilot disabled after VFX failure; native flames remain",ex);return false;}
     }
+    public static boolean energyBurst(Vec3 at,int coreRgb,int midRgb,float radius,boolean pillar){
+        if(!available())return false;
+        try{return PhotonPilotBackend.startEnergyBurst(at,coreRgb,midRgb,radius,pillar);}
+        catch(RuntimeException|LinkageError ex){failed=true;com.mojang.logging.LogUtils.getLogger().warn("Photon energy burst disabled after VFX failure; native LED VFX remain",ex);return false;}
+    }
     public static boolean updateRyujinScene(int ownerId,Vec3 anchor,Vec3 forward,double phase){
         String key="ryujin_"+ownerId;
         if(!available()||!ClientVisualConfig.PHOTON_PILOT.get()||phase<18.0||phase>=52.0){stopScene(key);return false;}

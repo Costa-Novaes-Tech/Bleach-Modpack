@@ -91,6 +91,14 @@ public final class ModKeybinds {
             CATEGORY
     );
 
+    public static final KeyMapping GRAPHICS_MENU = new KeyMapping(
+            "key.bleachmod.graphics_menu",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_O,
+            CATEGORY
+    );
+
     private ModKeybinds() {
     }
 }

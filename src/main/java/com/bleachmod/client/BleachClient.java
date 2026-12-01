@@ -42,6 +42,7 @@ public final class BleachClient {
         event.register(ModKeybinds.TECHNIQUE_SLOT_4);
         event.register(ModKeybinds.LOCK_ON);
         event.register(ModKeybinds.SWAP_SHOULDER);
+        event.register(ModKeybinds.GRAPHICS_MENU);
     }
 
     private static void registerOverlays(RegisterGuiOverlaysEvent event) {
@@ -54,8 +55,10 @@ public final class BleachClient {
 
     private static void registerReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
         // Appearance layers come from resource packs; rebuild composed skins after F3+T or a pack change.
-        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager ->
-                com.bleachmod.client.appearance.SkinCompositor.clear());
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> {
+            com.bleachmod.client.appearance.SkinCompositor.clear();
+            com.bleachmod.client.model.SkinLayers3DMeshBuilder.clearCache();
+        });
         // Data-driven HUD layouts (assets/bleachmod/gui_layouts/*.json).
         event.registerReloadListener(com.bleachmod.client.gui.layout.GuiLayouts.INSTANCE);
     }
@@ -91,6 +94,10 @@ public final class BleachClient {
         });
         ItemProperties.register(ModItems.QUINCY_BOW.get(), new net.minecraft.resources.ResourceLocation("pulling"), (stack, level, entity, seed) -> {
             return entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F;
+        });
+        ItemProperties.register(ModItems.QUINCY_BOW.get(), Reference.id("crimson"), (stack, level, entity, seed) -> {
+            if (!(entity instanceof Player holder)) return 0.0F;
+            return PlayerCapability.get(holder).map(d -> d.getQuincy().isCrimsonKit() ? 1.0F : 0.0F).orElse(0.0F);
         });
     }
 

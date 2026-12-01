@@ -232,6 +232,7 @@ public class QuincyBowItem extends BowItem {
                 QuincyArrowEntity arrow = new QuincyArrowEntity(level, serverPlayer);
 
                 if(QuincyVollstandigService.active(serverPlayer)) arrow.configureVollstandig(power); else arrow.configureCommon(power);
+                if(data.getQuincy().isCrimsonKit()) arrow.setCrimson(true);
 
 
 

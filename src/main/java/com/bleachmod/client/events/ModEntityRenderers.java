@@ -66,12 +66,14 @@ public class ModEntityRenderers {
                 playerRenderer.addLayer(new com.bleachmod.client.berserk.BerserkSkinLayer(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.model.ZanpakutoSheathLayer(playerRenderer,
                     event.getEntityModels().bakeLayer(com.bleachmod.client.model.ZanpakutoSheathLayer.LAYER)));
+                playerRenderer.addLayer(new com.bleachmod.client.model.VanillaPlayerSkinLayers3DLayer(playerRenderer));
             }
         }
     }
     public static class QuestNpcRenderer extends MobRenderer<QuestNpcEntity, PlayerModel<QuestNpcEntity>> {
         public QuestNpcRenderer(EntityRendererProvider.Context context) {
             super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
+            this.addLayer(new com.bleachmod.client.model.NpcSkinLayers3DLayer(this));
         }
 
         @Override

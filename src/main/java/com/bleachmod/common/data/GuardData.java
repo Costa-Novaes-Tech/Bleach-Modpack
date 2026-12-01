@@ -10,6 +10,8 @@ public final class GuardData {
     private int restTicks, breakTicks, shownBreak;
     private boolean active, releaseRequired, shownActive;
     private long leaseUntil, lastRequest = Long.MIN_VALUE;
+    private long guardStartTick = Long.MIN_VALUE;
+    private long parryCounterUntil = Long.MIN_VALUE;
     private int published = Integer.MIN_VALUE;
     public float posture() { return posture; }
     public boolean active() { return active; }
@@ -22,11 +24,37 @@ public final class GuardData {
         if (lastRequest != Long.MIN_VALUE && tick - lastRequest < 2) return false;
         lastRequest = tick;
         if (broken() || releaseRequired || (!active && posture < GuardPolicy.RESUME)) return false;
+        if (!active) {
+            guardStartTick = tick;
+        }
         active = true; leaseUntil = tick + GuardPolicy.INPUT_LEASE;
         return true;
     }
-    public void release() { active = false; releaseRequired = false; }
-    public void interrupt() { if (active) releaseRequired = true; active = false; }
+    public boolean isPerfectParryWindow(long tick) {
+        if (!active || guardStartTick == Long.MIN_VALUE) return false;
+        long elapsed = tick - guardStartTick;
+        return elapsed >= GuardPolicy.PARRY_STARTUP_TICKS
+                && elapsed <= (GuardPolicy.PARRY_STARTUP_TICKS + GuardPolicy.PARRY_WINDOW_TICKS - 1);
+    }
+    public void onPerfectParry(long tick) {
+        posture = Math.min(GuardPolicy.MAX, posture + GuardPolicy.PARRY_POSTURE_BONUS);
+        restTicks = 0;
+        parryCounterUntil = tick + GuardPolicy.PARRY_COUNTER_TICKS;
+        // Consume this parry window so a single press cannot infinitely parry multiple multi-hits
+        guardStartTick = Long.MIN_VALUE;
+    }
+    public boolean consumeParryCounter(long tick) {
+        if (parryCounterUntil != Long.MIN_VALUE && tick <= parryCounterUntil) {
+            parryCounterUntil = Long.MIN_VALUE;
+            return true;
+        }
+        return false;
+    }
+    public boolean hasParryCounter(long tick) {
+        return parryCounterUntil != Long.MIN_VALUE && tick <= parryCounterUntil;
+    }
+    public void release() { active = false; releaseRequired = false; guardStartTick = Long.MIN_VALUE; }
+    public void interrupt() { if (active) releaseRequired = true; active = false; guardStartTick = Long.MIN_VALUE; }
     public boolean absorb(float amount) {
         if (!active || !Float.isFinite(amount) || amount <= 0) return false;
         posture = Math.max(0, posture - amount); restTicks = GuardPolicy.REST;

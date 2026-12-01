@@ -30,7 +30,9 @@ public final class DevCommandTree {
         root.then(literal("kit").executes(DevCommandTree::help)
                 .then(literal("shinigami").executes(DevCommandTree::help)
                     .then(identityNode()))
-                .then(targets(literal("quincy"), (ctx, p, d) -> DevKitService.quincy(p, d))));
+                .then(targets(literal("quincy"), (ctx, p, d) -> DevKitService.quincy(p, d))
+                    .then(targets(literal("classic"), (ctx, p, d) -> DevKitService.quincy(p, d, com.bleachmod.common.quincy.QuincyData.KIT_CLASSIC)))
+                    .then(targets(literal("crimson"), (ctx, p, d) -> DevKitService.quincy(p, d, com.bleachmod.common.quincy.QuincyData.KIT_CRIMSON)))));
         root.then(literal("cheats").executes(DevCommandTree::help)
                 .then(targets(literal("all"), (ctx, p, d) -> DevKitService.cheatsAll(p, d)))
                 .then(targets(literal("off"), (ctx, p, d) -> DevKitService.cheatsOff(p, d)))

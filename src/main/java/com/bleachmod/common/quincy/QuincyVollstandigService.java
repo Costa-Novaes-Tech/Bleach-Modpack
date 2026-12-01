@@ -51,7 +51,8 @@ public final class QuincyVollstandigService {
         if(had){p.stopUsingItem();SyncHelper.appearance(p);SyncHelper.resources(p);}
     }
     public static CompoundTag snapshot(ServerPlayer p){var tag=new CompoundTag();var s=ACTIVE.get(p.getUUID());if(s==null)return tag;
-        tag.putInt("age",(int)Math.max(0,p.level().getGameTime()-s.start));tag.putBoolean("active",s.active);
+        boolean crimson=PlayerCapability.get(p).map(d->d.getQuincy().isCrimsonKit()).orElse(false);
+        tag.putInt("age",(int)Math.max(0,p.level().getGameTime()-s.start));tag.putBoolean("active",s.active);tag.putBoolean("crimson",crimson);
         tag.putDouble("x",s.anchor.x);tag.putDouble("y",s.anchor.y);tag.putDouble("z",s.anchor.z);
         tag.putInt("shotAge",s.lastShot==Long.MIN_VALUE?120:(int)Math.min(120,p.level().getGameTime()-s.lastShot));tag.putFloat("yaw",s.yaw);tag.putInt("steps",s.steps);return tag;}
     public static void tick(ServerPlayer p,PlayerData d){
@@ -67,7 +68,22 @@ public final class QuincyVollstandigService {
         if(!s.active&&age>=COMMIT){
             if(!d.getResources().consumeReiatsu(ENTRANCE_COST)){stop(p,d);return;}
             s.active=true;d.getQuincy().setVollstandigActive(true);s.refill=now+120;
-            p.level().playSound(null,p.blockPosition(),SoundEvents.BEACON_ACTIVATE,p.getSoundSource(),1,1.3F);
+            p.level().playSound(null,p.blockPosition(),SoundEvents.BEACON_ACTIVATE,p.getSoundSource(),1.15F,1.25F);
+            p.level().playSound(null,p.blockPosition(),SoundEvents.LIGHTNING_BOLT_THUNDER,p.getSoundSource(),0.65F,1.65F);
+            // Dramatic Vollständig Awakening Light Explosion (pillar + shockwave + radiant End-Rod flash particles)
+            var pal=d.getQuincy().isCrimsonKit()
+                    ? com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.BENIHIME_CRIMSON
+                    : com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.QUINCY_REISHI;
+            com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                    new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                            com.bleachmod.common.visual.ReiatsuVfxPalette.Style.REISHI_PILLAR, pal, p.position(), 3.2F, 1.45F), p);
+            com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                    new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                            com.bleachmod.common.visual.ReiatsuVfxPalette.Style.SHOCKWAVE_BLAST,
+                            com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.QUINCY_GOLD,
+                            p.position().add(0, 0.9, 0), 3.6F, 1.25F), p);
+            p.serverLevel().sendParticles(ParticleTypes.FLASH, p.getX(), p.getY() + 1.3, p.getZ(), 2, 0.1, 0.1, 0.1, 0.0);
+            p.serverLevel().sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1.2, p.getZ(), 64, 1.6, 2.8, 1.6, 0.24);
             SyncHelper.appearance(p);SyncHelper.resources(p);
         }
         if(!s.active)return;

@@ -52,9 +52,9 @@ import java.util.Random;
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class BleachWindEffects {
-    private static final int MAX_RIBBONS = 22;
-    private static final int MAX_BILLOWS = 84;
-    private static final int MAX_PARTICLES = 180;
+    private static final int MAX_RIBBONS = 24;
+    private static final int MAX_BILLOWS = 116;
+    private static final int MAX_PARTICLES = 240;
 
     private static final class Types extends RenderType {
         private Types() {
@@ -108,6 +108,7 @@ public final class BleachWindEffects {
     private static ResourceLocation cloudTextureId;
     private static float blizzardIntensity = 0.0F;
     private static float sandstormIntensity = 0.0F;
+    private static float sandstormGustWave = 0.5F;
     private static float skyExposure = 1.0F;
     private static BleachWindModel.BiomeClimate currentClimate = BleachWindModel.BiomeClimate.TEMPERATE_RAIN;
 
@@ -272,6 +273,11 @@ public final class BleachWindEffects {
         float targetSandstorm = currentClimate == BleachWindModel.BiomeClimate.DESERT_SANDSTORM ? stormFactor : 0.0F;
         blizzardIntensity += (targetBlizzard - blizzardIntensity) * 0.08F;
         sandstormIntensity += (targetSandstorm - sandstormIntensity) * 0.08F;
+        // Organic visibility-breathing surge wave: alternates between blinding dust surges (~1.0) and brief clearer lulls (~0.15)
+        double surgePrimary = 0.5 + 0.5 * Math.sin(timeSec * 0.44);
+        double surgePulse = 0.5 + 0.5 * Math.sin(timeSec * 1.12 + 1.4);
+        float targetGustWave = Mth.clamp((float) (0.20 + 0.52 * surgePrimary + 0.22 * surgePulse + wind.gustPeak() * 0.28), 0.12F, 1.0F);
+        sandstormGustWave += (targetGustWave - sandstormGustWave) * 0.06F;
 
         for (Iterator<WindRibbon> it = RIBBONS.iterator(); it.hasNext(); ) {
             WindRibbon rb = it.next();
@@ -309,9 +315,9 @@ public final class BleachWindEffects {
         // 2. Volumetric rolling dust clouds (Desert Sandstorm) & snow squalls (Blizzard)
         if (playerOutdoors && rain > 0.08F && currentClimate != BleachWindModel.BiomeClimate.TEMPERATE_RAIN) {
             int desiredBillows = currentClimate == BleachWindModel.BiomeClimate.DESERT_SANDSTORM
-                    ? Math.min(MAX_BILLOWS, (int) (46 + rain * 24 + thunder * 14))
-                    : Math.min(MAX_BILLOWS, (int) (26 + rain * 20 + thunder * 10));
-            int toSpawn = Math.min(7, Math.max(0, desiredBillows - BILLOWS.size()));
+                    ? Math.min(MAX_BILLOWS, (int) (72 + rain * 28 + thunder * 16))
+                    : Math.min(MAX_BILLOWS, (int) (32 + rain * 22 + thunder * 10));
+            int toSpawn = Math.min(10, Math.max(0, desiredBillows - BILLOWS.size()));
             for (int i = 0; i < toSpawn; i++) {
                 spawnBillow(mc.level, playerPos, wind, rain, thunder);
             }
@@ -320,11 +326,11 @@ public final class BleachWindEffects {
         // 3. Storm particles (subtle extended rain, sideways blizzard snow, crisp fine blowing sand grains)
         if (rain > 0.06F) {
             int desired = switch (currentClimate) {
-                case DESERT_SANDSTORM -> Math.min(MAX_PARTICLES, (int) (105 + rain * 50 + thunder * 25));
-                case SNOW_BLIZZARD -> Math.min(MAX_PARTICLES, (int) (68 + rain * 52 + thunder * 20));
+                case DESERT_SANDSTORM -> Math.min(MAX_PARTICLES, (int) (165 + rain * 50 + thunder * 25));
+                case SNOW_BLIZZARD -> Math.min(MAX_PARTICLES, (int) (78 + rain * 52 + thunder * 20));
                 case TEMPERATE_RAIN -> Math.min(MAX_PARTICLES, (int) (34 + rain * 30 + thunder * 14));
             };
-            int spawnsPerTick = Math.min(16, Math.max(0, desired - PARTICLES.size()));
+            int spawnsPerTick = Math.min(22, Math.max(0, desired - PARTICLES.size()));
             for (int i = 0; i < spawnsPerTick; i++) {
                 spawnStormParticle(mc.level, playerPos, wind, rain, thunder);
             }
@@ -336,44 +342,45 @@ public final class BleachWindEffects {
         Vec3 perp = new Vec3(-dir.z, 0.0, dir.x);
         boolean desert = wind.climate() == BleachWindModel.BiomeClimate.DESERT_SANDSTORM;
 
-        // Spawn mostly upwind & across mid-ground so sculpted dust plumes roll right past dunes & landmarks
-        double along = desert ? (-26.0 + RNG.nextDouble() * 40.0) : (-24.0 + RNG.nextDouble() * 34.0);
-        double side = (RNG.nextDouble() - 0.5) * 44.0;
+        // Half of desert plumes spawn right in the player's local envelope (-16..+12m) so dust visibly rushes past & covers the player!
+        boolean envelopingClose = desert && RNG.nextFloat() < 0.52F;
+        double along = desert
+                ? (envelopingClose ? (-16.0 + RNG.nextDouble() * 28.0) : (-26.0 + RNG.nextDouble() * 44.0))
+                : (-24.0 + RNG.nextDouble() * 34.0);
+        double side = envelopingClose ? ((RNG.nextDouble() - 0.5) * 26.0) : ((RNG.nextDouble() - 0.5) * 46.0);
         double sx = playerPos.x + dir.x * along + perp.x * side;
         double sz = playerPos.z + dir.z * along + perp.z * side;
         int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(sx), (int) Math.floor(sz));
-        boolean lowPlume = desert && RNG.nextFloat() < 0.62F;
+        boolean lowPlume = desert && (envelopingClose || RNG.nextFloat() < 0.65F);
         double sy = surfaceY + (desert
-                ? (lowPlume ? (0.8 + RNG.nextDouble() * 2.4) : (3.0 + RNG.nextDouble() * 6.5))
+                ? (lowPlume ? (0.5 + RNG.nextDouble() * 2.8) : (3.0 + RNG.nextDouble() * 7.2))
                 : (1.5 + RNG.nextDouble() * 9.5));
         BlockPos pos = BlockPos.containing(sx, sy, sz);
         if (!level.canSeeSky(pos)) return;
         if (classifyClimate(level, pos) != wind.climate()) return;
 
-        double speed = (desert ? (lowPlume ? 0.56 : 0.44) : 0.32) + wind.strength() * 0.26 + RNG.nextDouble() * 0.14;
+        double speed = (desert ? (envelopingClose ? 0.68 : 0.50) : 0.32) + wind.strength() * 0.28 + RNG.nextDouble() * 0.16;
         CloudBillow b = new CloudBillow();
         b.x = sx;
         b.y = sy;
         b.z = sz;
         b.vx = dir.x * speed;
         b.vz = dir.z * speed;
-        b.vy = desert ? (lowPlume ? (0.008 + RNG.nextDouble() * 0.022) : (0.025 + RNG.nextDouble() * 0.035)) : (-0.02 + RNG.nextDouble() * 0.025);
+        b.vy = desert ? (lowPlume ? (0.008 + RNG.nextDouble() * 0.024) : (0.022 + RNG.nextDouble() * 0.036)) : (-0.02 + RNG.nextDouble() * 0.025);
         b.age = 0.0;
-        b.maxAge = 38.0 + RNG.nextDouble() * 28.0;
-        b.startRadius = (float) (desert ? (lowPlume ? (1.8 + RNG.nextDouble() * 1.8) : (2.6 + RNG.nextDouble() * 2.4)) : (2.6 + RNG.nextDouble() * 2.4));
-        b.endRadius = b.startRadius * (1.35F + RNG.nextFloat() * 0.40F);
+        b.maxAge = envelopingClose ? (28.0 + RNG.nextDouble() * 20.0) : (38.0 + RNG.nextDouble() * 28.0);
+        b.startRadius = (float) (desert ? (envelopingClose ? (2.2 + RNG.nextDouble() * 2.0) : (2.8 + RNG.nextDouble() * 2.6)) : (2.6 + RNG.nextDouble() * 2.4));
+        b.endRadius = b.startRadius * (1.40F + RNG.nextFloat() * 0.42F);
         b.spin = RNG.nextFloat() * 6.283F;
-        b.spinRate = (RNG.nextFloat() - 0.5F) * 0.045F;
+        b.spinRate = (RNG.nextFloat() - 0.5F) * 0.055F;
         if (desert) {
-            // Strong earthy sienna-to-tan variation so individual rolling clouds stand out crisply
+            // Rich earthy sienna-to-tan variation so rolling clouds read clearly both up-close and across dunes
             int tone = RNG.nextInt(54);
-            b.r = (lowPlume ? 156 : 186) + tone;
-            b.g = (lowPlume ? 108 : 138) + (tone * 3) / 4;
-            b.b = (lowPlume ? 58 : 78) + tone / 2;
-            // Moderate per-puff alpha keeps FBM cloud detail visible instead of washing into flat orange!
-            b.maxAlpha = Math.min(0.42F, (lowPlume ? 0.22F : 0.16F) + rain * 0.12F + thunder * 0.08F);
+            b.r = (lowPlume ? 162 : 192) + tone;
+            b.g = (lowPlume ? 114 : 144) + (tone * 3) / 4;
+            b.b = (lowPlume ? 62 : 82) + tone / 2;
+            b.maxAlpha = Math.min(0.54F, (envelopingClose ? 0.32F : 0.24F) + rain * 0.14F + thunder * 0.08F);
         } else {
-            // Frosty blowing snow squall clouds
             b.r = 224;
             b.g = 238;
             b.b = 252;
@@ -492,11 +499,11 @@ public final class BleachWindEffects {
     public static void onFogColor(ViewportEvent.ComputeFogColor event) {
         if (!ClientVisualConfig.ATMOSPHERIC_WIND.get() || anyBankaiFogActive()) return;
         if (sandstormIntensity > 0.02F) {
-            // Pale warm sandy sky haze (lighter than the dark-terracotta Haboob wall so the rolling wall silhouettes dramatically!)
-            float k = Mth.clamp(sandstormIntensity * 0.68F, 0.0F, 0.68F);
-            event.setRed(Mth.lerp(k, event.getRed(), 0.86F));
-            event.setGreen(Mth.lerp(k, event.getGreen(), 0.72F));
-            event.setBlue(Mth.lerp(k, event.getBlue(), 0.50F));
+            // Enveloping warm ochre-sandstorm haze that deepens during dust surges and opens slightly on lulls
+            float k = Mth.clamp(sandstormIntensity * (0.64F + 0.24F * sandstormGustWave), 0.0F, 0.88F);
+            event.setRed(Mth.lerp(k, event.getRed(), 0.84F));
+            event.setGreen(Mth.lerp(k, event.getGreen(), 0.67F));
+            event.setBlue(Mth.lerp(k, event.getBlue(), 0.43F));
         } else if (blizzardIntensity > 0.02F) {
             float k = Mth.clamp(blizzardIntensity * 0.72F, 0.0F, 0.72F);
             event.setRed(Mth.lerp(k, event.getRed(), 0.80F));
@@ -511,11 +518,13 @@ public final class BleachWindEffects {
         float intensity = Math.max(sandstormIntensity, blizzardIntensity);
         if (intensity <= 0.03F) return;
         float far = event.getFarPlaneDistance();
-        // Keep desert ambient fog at ~42m so dunes, desert landmarks, and the sculpted Haboob wall at 21m keep rich 3D depth!
+        // Dynamic gust-modulated desert sandstorm visibility: closes to ~13.5m on blinding surges and opens to ~30m on lulls!
+        float desertFar = Mth.lerp(sandstormGustWave, 30.0F, 13.5F);
+        float desertNear = Mth.lerp(sandstormGustWave, 3.6F, 0.8F);
         float targetFar = sandstormIntensity >= blizzardIntensity
-                ? Mth.lerp(intensity, far, Math.min(far, 42.0F))
-                : Mth.lerp(intensity, far, Math.min(far, 30.0F));
-        float targetNear = Mth.lerp(intensity, event.getNearPlaneDistance(), sandstormIntensity >= blizzardIntensity ? 5.5F : 2.6F);
+                ? Mth.lerp(intensity, far, Math.min(far, desertFar))
+                : Mth.lerp(intensity, far, Math.min(far, 28.0F));
+        float targetNear = Mth.lerp(intensity, event.getNearPlaneDistance(), sandstormIntensity >= blizzardIntensity ? desertNear : 2.4F);
         event.setNearPlaneDistance(targetNear);
         event.setFarPlaneDistance(targetFar);
         event.setCanceled(true);
@@ -552,10 +561,32 @@ public final class BleachWindEffects {
                 float intensity = desert ? sandstormIntensity : blizzardIntensity;
                 Vec3 dir = wind.direction();
                 Vec3 perp = new Vec3(-dir.z, 0.0, dir.x);
-                // Haboob wall looms at 46m upwind and rolls in to ~21m so its towering churning silhouette stays dramatic & readable!
-                double wallDist = desert ? Mth.lerp(intensity, 46.0, 21.5) : Mth.lerp(intensity, 38.0, 16.5);
+                // Advancing Haboob wall closes in from 36m to ~14.5m AND a 360-degree enveloping dust curtain surrounds the player!
+                double wallDist = desert ? Mth.lerp(intensity, 36.0, 14.5) : Mth.lerp(intensity, 36.0, 16.0);
                 Vec3 playerPos = mc.player.getPosition(pt);
                 Vec3 wallCenter = playerPos.subtract(dir.scale(wallDist));
+
+                // 360-degree enveloping desert dust veil (10..16m around the player in EVERY direction so the storm truly blankets the biome even with shaders!)
+                if (desert) {
+                    int veilCount = 18;
+                    float veilGain = 0.80F + 0.55F * sandstormGustWave;
+                    for (int k = 0; k < veilCount; k++) {
+                        double ang = (k / (double) veilCount) * Math.PI * 2.0 + timeSec * 0.11;
+                        double dist = 10.5 + Math.sin(timeSec * 0.6 + k * 1.7) * 3.0;
+                        double vy = 0.8 + (k % 3) * 2.3 + Math.cos(timeSec * 0.7 + k) * 0.7;
+                        Vec3 vPos = playerPos.add(Math.cos(ang) * dist, vy, Math.sin(ang) * dist);
+                        float rad = 6.2F + (k % 3) * 1.4F;
+                        int va = Math.max(0, Math.min(168, (int) (118.0F * intensity * veilGain)));
+                        if (va > 6) {
+                            int vr = night ? 116 : 186;
+                            int vg = night ? 82 : 134;
+                            int vb = night ? 44 : 74;
+                            emitCloudBillboard(cv, matrix, normalMat, vPos.subtract(cam), rad,
+                                    (float) (timeSec * 0.24 * (k % 2 == 0 ? 1 : -1) + k * 0.9), vr, vg, vb, va);
+                            cloudEmitted = true;
+                        }
+                    }
+                }
 
                 // 3-tier sculpted cloud bank with distinct dark-terracotta churning base -> warm ochre mid-wall -> sunlit golden crest!
                 for (int i = -6; i <= 6; i++) {
@@ -602,15 +633,16 @@ public final class BleachWindEffects {
                 }
             }
 
-            // Rolling foreground & mid-ground dust/snow clouds (culled safely away from lens so no full-screen flash)
+            // Rolling foreground & mid-ground dust/snow clouds (smooth lens fade from 2.0m..4.6m so plumes sweep right past player!)
+            float gustBoost = currentClimate == BleachWindModel.BiomeClimate.DESERT_SANDSTORM ? (0.78F + 0.42F * sandstormGustWave) : 1.0F;
             for (CloudBillow b : BILLOWS) {
                 double life = Mth.clamp((b.age + pt) / b.maxAge, 0.0, 1.0);
                 float env = (float) Math.sin(life * Math.PI);
                 Vec3 rel = new Vec3(b.x + b.vx * pt, b.y + b.vy * pt, b.z + b.vz * pt).subtract(cam);
                 double camDist = rel.length();
-                if (camDist < 3.6) continue;
-                float nearFade = (float) Mth.clamp((camDist - 3.6) / 4.2, 0.0, 1.0);
-                int a = Math.max(0, Math.min(155, (int) (b.maxAlpha * env * nearFade * 255.0F)));
+                if (camDist < 2.0) continue;
+                float nearFade = (float) Mth.clamp((camDist - 2.0) / 2.8, 0.0, 1.0);
+                int a = Math.max(0, Math.min(172, (int) (b.maxAlpha * gustBoost * env * nearFade * 255.0F)));
                 if (a <= 4) continue;
                 float radius = Mth.lerp((float) life, b.startRadius, b.endRadius);
                 float crScale = night ? 0.68F : 1.0F;

@@ -1,0 +1,628 @@
+package com.bleachmod.client.model;
+
+import com.bleachmod.Reference;
+import com.bleachmod.client.ClientVisualConfig;
+import com.bleachmod.client.appearance.AppearanceClient;
+import com.bleachmod.client.cinematic.BenihimeEntranceClient;
+import com.bleachmod.client.cinematic.HyorinmaruCinematicClient;
+import com.bleachmod.client.cinematic.QuincyVollstandigVisuals;
+import com.bleachmod.client.cinematic.RyujinBankaiEntranceClient;
+import com.bleachmod.client.cinematic.SenbonzakuraCinematicClient;
+import com.bleachmod.common.appearance.AppearanceData;
+import com.bleachmod.common.data.CharacterData;
+import com.bleachmod.common.data.PlayerCapability;
+import com.bleachmod.common.data.PlayerData;
+import com.bleachmod.common.item.ShinigamiYariItem;
+import com.bleachmod.common.item.ZanpakutoItem;
+import com.bleachmod.common.quincy.QuincyBowItem;
+import com.bleachmod.common.visual.HumanoidClipResolver;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.ElytraModel;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.RenderPlayerEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.renderer.GeoObjectRenderer;
+
+import javax.annotation.Nullable;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Production Articulated Humanoid v7 + Shinigami Yari + Quincy + Katana PlayerRenderer (GeckoLib 4.8.4).
+ *
+ * RENDER ARCHITECTURE (Onda 3B):
+ *  - Base 20-bone articulated mesh renders uninterrupted in a single pass with live damage flash overlay
+ *    and smooth GeckoLib transition blending across all 69 clips.
+ *  - Post-body pass ({@link #renderFinal}) draws from snapshotted bone matrices:
+ *      1) Articulated Skin Layers 3D + 5 modular 3D head accessories (auto-suppressed under armor)
+ *      2) Segmented Vanilla Armor & Elytra
+ *      3) Bound Zanpakutō Waist Scabbard / Zaraki Nozarashi Back Cleaver (restored from vanilla layer!)
+ *      4) Held items in right & left sockets (calibrated for Yari, Zanpakutō, Quincy Bow, tools & blocks)
+ */
+@Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
+public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<ArticulatedPlayerAnimatable> {
+    private static final ResourceLocation ELYTRA_TEX = new ResourceLocation("textures/entity/elytra.png");
+    private static final ResourceLocation SHEATH_MAT = new ResourceLocation("minecraft", "textures/block/white_concrete.png");
+    private static final Map<String, ResourceLocation> ARMOR_TEX_CACHE = new HashMap<>();
+    private static final Map<UUID, ArticulatedPlayerAnimatable> ANIMATABLES = new HashMap<>();
+    private static ArticulatedPlayerRenderer sharedInstance;
+
+    private record BoneSnapshot(GeoBone bone, Matrix4f pose, Matrix3f normal) { }
+
+    private final Map<String, BoneSnapshot> capturedBones = new LinkedHashMap<>();
+    private final HumanoidModel<AbstractClientPlayer> outerArmor;
+    private final HumanoidModel<AbstractClientPlayer> innerArmor;
+    private final ModelPart elytraLeftWing;
+    private final ModelPart elytraRightWing;
+    private final ModelPart sheathRoot;
+
+    public ArticulatedPlayerRenderer() {
+        super(new ArticulatedPlayerModel());
+        this.outerArmor = new HumanoidModel<>(LayerDefinition.create(HumanoidModel.createMesh(new CubeDeformation(0.65F), 0.0F), 64, 32).bakeRoot());
+        this.innerArmor = new HumanoidModel<>(LayerDefinition.create(HumanoidModel.createMesh(new CubeDeformation(0.40F), 0.0F), 64, 32).bakeRoot());
+        ModelPart elytraRoot = ElytraModel.createLayer().bakeRoot();
+        this.elytraLeftWing = elytraRoot.getChild("left_wing");
+        this.elytraRightWing = elytraRoot.getChild("right_wing");
+        this.sheathRoot = ZanpakutoSheathLayer.createLayer().bakeRoot();
+    }
+
+    public static ArticulatedPlayerRenderer shared() {
+        if (sharedInstance == null) {
+            sharedInstance = new ArticulatedPlayerRenderer();
+        }
+        return sharedInstance;
+    }
+
+    public static void clear() {
+        ANIMATABLES.clear();
+        SkinLayers3DMeshBuilder.clearCache();
+    }
+
+    @SubscribeEvent
+    public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        clear();
+    }
+
+    @Override
+    public int getPackedOverlay(ArticulatedPlayerAnimatable animatable, float u, float partialTick) {
+        AbstractClientPlayer p = animatable != null ? animatable.getPlayer() : null;
+        boolean hurt = p != null && (p.hurtTime > 0 || p.deathTime > 0);
+        return OverlayTexture.pack(OverlayTexture.u(u), OverlayTexture.v(hurt));
+    }
+
+    @Override
+    public void preRender(PoseStack poseStack, ArticulatedPlayerAnimatable animatable, BakedGeoModel model,
+                          MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender,
+                          float partialTick, int packedLight, int packedOverlay,
+                          float red, float green, float blue, float alpha) {
+        capturedBones.clear();
+        super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender,
+                partialTick, packedLight, packedOverlay, red, green, blue, alpha);
+        // Cancel GeoObjectRenderer's (+0.5, +0.51, +0.5) block-centering offset so feet rest flush at Y=0
+        poseStack.translate(-0.5F, -0.51F, -0.5F);
+    }
+
+    @Override
+    public void renderCubesOfBone(PoseStack poseStack, GeoBone bone, VertexConsumer buffer,
+                                  int packedLight, int packedOverlay,
+                                  float red, float green, float blue, float alpha) {
+        capturedBones.put(bone.getName(), new BoneSnapshot(
+                bone,
+                new Matrix4f(poseStack.last().pose()),
+                new Matrix3f(poseStack.last().normal())
+        ));
+        super.renderCubesOfBone(poseStack, bone, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+    }
+
+    @Override
+    public void renderFinal(PoseStack poseStack, ArticulatedPlayerAnimatable animatable, BakedGeoModel model,
+                            MultiBufferSource bufferSource, VertexConsumer buffer,
+                            float partialTick, int packedLight, int packedOverlay,
+                            float red, float green, float blue, float alpha) {
+        super.renderFinal(poseStack, animatable, model, bufferSource, buffer, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
+        AbstractClientPlayer player = animatable.getPlayer();
+        if (player == null || capturedBones.isEmpty()) return;
+
+        // 1. Articulated Skin Layers 3D + Modular 3D Head Accessories
+        renderAllSkinLayers3D(animatable, player, bufferSource, packedLight);
+
+        // 2. Segmented Vanilla Armor & Elytra
+        renderAllArmorAndElytra(player, bufferSource, packedLight);
+
+        // 3. Bound Zanpakuto Waist Scabbard / Zaraki Nozarashi Back Cleaver
+        renderZanpakutoSheath(player, bufferSource, packedLight, partialTick);
+
+        // 4. Held items in right & left hand sockets
+        boolean hideMain = SenbonzakuraCinematicClient.hideHeldWeapon(player.getId(), partialTick);
+        if (!hideMain) {
+            renderHeldItemForSocket("socket_weapon_right", player.getMainHandItem(), ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, player, bufferSource, packedLight, packedOverlay);
+        }
+        renderHeldItemForSocket("socket_weapon_left", player.getOffhandItem(), ItemDisplayContext.THIRD_PERSON_LEFT_HAND, player, bufferSource, packedLight, packedOverlay);
+    }
+
+    private void renderZanpakutoSheath(AbstractClientPlayer player, MultiBufferSource buffers, int light, float partial) {
+        if (player.isInvisible() || player.isSpectator() || !player.isAlive()) return;
+        if (SenbonzakuraCinematicClient.hideHeldWeapon(player.getId(), partial)) return;
+        var motion = ZanpakutoMotion.motion(player);
+        if (motion.previous <= 0) return;
+
+        PlayerCapability.get(player).ifPresent(data -> {
+            // Never draw Shinigami Zanpakuto scabbard on Quincy or Hollow characters!
+            if (!Reference.RACE_SHINIGAMI.equalsIgnoreCase(data.getCharacter().getRace())) return;
+            String id = data.getCharacter().getZanpakutoIdentity();
+            if (CharacterData.NOZARASHI.equals(id)) {
+                if (motion.previous == 1) renderNozarashiCarry(player, data, buffers, light);
+                return;
+            }
+            BoneSnapshot hipsSnap = capturedBones.get("hips");
+            if (hipsSnap == null) return;
+
+            boolean ice = CharacterData.HYORINMARU.equals(id);
+            boolean fire = CharacterData.RYUJIN.equals(id);
+            boolean sakura = CharacterData.SENBONZAKURA.equals(id);
+            boolean benihime = CharacterData.BENIHIME.equals(id);
+            boolean leftHip = player.getMainArm() == HumanoidArm.RIGHT;
+
+            PoseStack ps = makePoseStack(hipsSnap);
+            // Convert Y-up hips space (hips Y=12..15px) into vanilla Y-down body-attached sheath coordinates
+            ps.translate(0.0F, 24.0F / 16.0F, 0.0F);
+            ps.scale(-1.0F, -1.0F, 1.0F);
+            ps.translate(leftHip ? 0.32F : -0.32F, 0.68F, -0.04F);
+            ps.mulPose(Axis.YP.rotationDegrees(leftHip ? 25.0F : -25.0F));
+            ps.mulPose(Axis.XP.rotationDegrees(-26.0F));
+            ps.scale(0.9775F, 0.9775F, 0.9775F);
+
+            if (benihime) {
+                drawSheathPart(ps, buffers, light, "cane_sheath", 0.55F, 0.38F, 0.17F);
+                if (motion.previous == 1) drawSheathPart(ps, buffers, light, "cane_grip", 0.78F, 0.59F, 0.27F);
+                return;
+            }
+            drawSheathPart(ps, buffers, light, "scabbard",
+                    sakura ? 0.93F : ice ? 0.12F : fire ? 0.13F : 0.20F,
+                    sakura ? 0.92F : ice ? 0.32F : fire ? 0.08F : 0.20F,
+                    sakura ? 0.96F : ice ? 0.38F : fire ? 0.07F : 0.22F);
+            drawSheathPart(ps, buffers, light, "fittings", 0.65F, 0.53F, 0.22F);
+            if (motion.previous == 1) {
+                float p = motion.progress(player.tickCount, partial);
+                ps.pushPose();
+                ps.translate(0.0, 0.0, -0.18 * (1.0F - p));
+                drawSheathPart(ps, buffers, light, "grip",
+                        sakura ? 0.55F : ice ? 0.15F : 0.18F,
+                        sakura ? 0.36F : ice ? 0.65F : 0.16F,
+                        sakura ? 0.66F : ice ? 0.75F : 0.16F);
+                drawSheathPart(ps, buffers, light, "wrap",
+                        ice ? 0.88F : 0.38F, ice ? 0.94F : 0.30F, ice ? 1.0F : 0.26F);
+                drawSheathPart(ps, buffers, light,
+                        sakura ? "square_guard" : ice ? "cross_guard" : "round_guard", 0.65F, 0.53F, 0.22F);
+                ps.popPose();
+            }
+        });
+    }
+
+    private void renderNozarashiCarry(AbstractClientPlayer player, PlayerData data, MultiBufferSource buffers, int light) {
+        boolean cleaver = !Reference.FORM_SEALED.equals(data.getCharacter().getActiveForm())
+                && Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup());
+        BoneSnapshot anchor = capturedBones.get(cleaver ? "chest" : "hips");
+        if (anchor == null) return;
+        boolean left = player.getMainArm() == HumanoidArm.RIGHT;
+        float side = left ? 1.0F : -1.0F;
+        PoseStack ps = makePoseStack(anchor);
+        ps.translate(0.0F, 24.0F / 16.0F, 0.0F);
+        ps.scale(-1.0F, -1.0F, 1.0F);
+        if (cleaver) {
+            ps.translate(0.0F, 0.50F, 0.20F);
+            ps.mulPose(Axis.ZP.rotationDegrees(side * 32.0F));
+            ps.mulPose(Axis.YP.rotationDegrees(180.0F));
+            ps.scale(0.95F, 0.95F, 0.95F);
+        } else {
+            ps.translate(side * 0.32F, 0.62F, -0.04F);
+            ps.mulPose(Axis.YP.rotationDegrees(side * 25.0F + 90.0F));
+            ps.mulPose(Axis.ZP.rotationDegrees(side * 26.0F));
+            ps.scale(0.70F, 0.70F, 0.70F);
+        }
+        ps.mulPose(Axis.ZP.rotationDegrees(45.0F));
+        ps.translate(0.0F, cleaver ? -0.15F : 0.05F, 0.0F);
+        ItemStack stack = new ItemStack(com.bleachmod.init.ModItems.NOZARASHI.get());
+        Minecraft.getInstance().getItemRenderer().renderStatic(player, stack,
+                ItemDisplayContext.NONE, false, ps, buffers, player.level(), light, OverlayTexture.NO_OVERLAY, player.getId());
+    }
+
+    private void drawSheathPart(PoseStack ps, MultiBufferSource buffers, int light, String part, float r, float g, float b) {
+        sheathRoot.getChild(part).render(ps, buffers.getBuffer(RenderType.entityCutoutNoCull(SHEATH_MAT)),
+                light, OverlayTexture.NO_OVERLAY, r, g, b, 1.0F);
+    }
+
+    private void renderHeldItemForSocket(String socketName, ItemStack stack, ItemDisplayContext ctx,
+                                         AbstractClientPlayer player, MultiBufferSource bufferSource,
+                                         int packedLight, int packedOverlay) {
+        if (stack.isEmpty()) return;
+        BoneSnapshot snap = capturedBones.get(socketName);
+        if (snap == null) return;
+
+        PoseStack ps = makePoseStack(snap);
+        GeoBone bone = snap.bone();
+        ps.translate(bone.getPivotX() / 16.0F, bone.getPivotY() / 16.0F, bone.getPivotZ() / 16.0F);
+        if (stack.getItem() instanceof ShinigamiYariItem) {
+            // 3D Shinigami Yari model aligned natively along -Z; -1.55px Z matches Blockbench Lab D2 pivot to 0.00px!
+            ps.translate(0.0, 0.0, -1.55 / 16.0);
+        } else if (stack.getItem() instanceof QuincyBowItem) {
+            // Undo exact per-stage model Z/Y roll (idle=Z90, pull0=Z45/Y-10, pull1=Z15/Y-5, pull2=Z0/Y0)
+            // so the 3D spirit bow stays 100% dead-vertical in the fist with the arrow aimed straight along -Z!
+            boolean aiming = player.isUsingItem() && !player.getUseItem().isEmpty()
+                    && player.getUseItem().getItem() == stack.getItem();
+            if (aiming) {
+                int used = stack.getUseDuration() - player.getUseItemRemainingTicks();
+                float pull = Mth.clamp(used / (float) Math.max(1, QuincyBowItem.chargeTicks(player)), 0.0F, 1.0F);
+                float undoZ = pull >= 0.90F ? 0.0F : (pull >= 0.65F ? -15.0F : -45.0F);
+                float undoY = pull >= 0.90F ? 0.0F : (pull >= 0.65F ? 5.0F : 10.0F);
+                ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+                if (undoY != 0.0F) ps.mulPose(Axis.YP.rotationDegrees(undoY));
+                if (undoZ != 0.0F) ps.mulPose(Axis.ZP.rotationDegrees(undoZ));
+                ps.translate(0.0, 0.02, -0.02);
+            } else {
+                ps.mulPose(Axis.XP.rotationDegrees(-76.0F));
+                ps.mulPose(Axis.ZP.rotationDegrees(-90.0F));
+                ps.mulPose(Axis.YP.rotationDegrees(-10.0F));
+                ps.translate(0.0, 0.01, -0.02);
+            }
+        } else if (stack.getItem() instanceof ZanpakutoItem) {
+            // Seat the katana tsuka (wrapped hilt) dead-center inside the closed fist right behind the tsuba guard!
+            ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            ps.translate(0.0, 0.012, 0.012);
+        } else if (stack.getItem() instanceof SwordItem) {
+            ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            ps.translate(0.0, 0.02, -0.01);
+        } else if (stack.getItem() instanceof BowItem) {
+            ps.mulPose(Axis.XP.rotationDegrees(-84.0F));
+            ps.translate(0.0, 0.03, -0.03);
+        } else if (stack.is(Items.TRIDENT)) {
+            ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            ps.translate(0.0, 0.08, -0.02);
+        } else if (stack.is(Items.POTION)) {
+            ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            ps.translate(0.0, 0.09, -0.03);
+            ps.mulPose(Axis.XP.rotationDegrees(18.0F));
+            ps.mulPose(Axis.YP.rotationDegrees(35.0F));
+        } else if (stack.isEdible()) {
+            ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            ps.translate(0.0, 0.07, -0.02);
+            ps.mulPose(Axis.YP.rotationDegrees(35.0F));
+        } else if (stack.getItem() instanceof BlockItem) {
+            ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            ps.translate(0.0, 0.07, -0.04);
+        } else {
+            ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            ps.translate(0.0, 0.04, -0.02);
+        }
+        Minecraft.getInstance().getItemRenderer().renderStatic(
+                player, stack, ctx, ctx == ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
+                ps, bufferSource, player.level(), packedLight, packedOverlay, player.getId());
+    }
+
+    private void renderAllSkinLayers3D(ArticulatedPlayerAnimatable animatable, AbstractClientPlayer player,
+                                       MultiBufferSource bufferSource, int packedLight) {
+        AppearanceData look = animatable.getAppearance();
+        boolean enable3d = look == null || look.skinLayers3d();
+        SkinLayers3DMeshBuilder.HeadAccessoryFlags acc = SkinLayers3DMeshBuilder.HeadAccessoryFlags.fromAppearance(look);
+        boolean suppressHat = acc.spikyHair() || acc.faceBangs();
+
+        ResourceLocation tex = animatable.getSkinTexture();
+        Map<String, List<SkinLayers3DMeshBuilder.VoxelBox>> meshes = enable3d
+                ? SkinLayers3DMeshBuilder.getArticulatedMeshes(tex, animatable.isSlim())
+                : Map.of();
+
+        ItemStack headSt = player.getItemBySlot(EquipmentSlot.HEAD);
+        ItemStack chestSt = player.getItemBySlot(EquipmentSlot.CHEST);
+        ItemStack legsSt = player.getItemBySlot(EquipmentSlot.LEGS);
+        ItemStack feetSt = player.getItemBySlot(EquipmentSlot.FEET);
+        boolean chestBlocked = !chestSt.isEmpty() && !chestSt.is(Items.ELYTRA);
+
+        if (enable3d && !meshes.isEmpty()) {
+            VertexConsumer vc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(tex));
+            for (var entry : capturedBones.entrySet()) {
+                String name = entry.getKey();
+                // Auto-suppress Hat 3D extrusion when wearing a helmet OR 3D Spiky Hair/Bangs (prevents voxel collision!)
+                if ("head".equals(name) && (!headSt.isEmpty() || suppressHat)) continue;
+                if (("chest".equals(name) || "spine".equals(name) || name.startsWith("arm_")) && chestBlocked) continue;
+                if (name.startsWith("leg_") && (!legsSt.isEmpty() || !feetSt.isEmpty())) continue;
+
+                List<SkinLayers3DMeshBuilder.VoxelBox> boxes = meshes.get(name);
+                if (boxes == null || boxes.isEmpty()) continue;
+
+                BoneSnapshot snap = entry.getValue();
+                PoseStack ps = makePoseStack(snap);
+                GeoBone bone = snap.bone();
+                ps.translate(bone.getPivotX() / 16.0F, bone.getPivotY() / 16.0F, bone.getPivotZ() / 16.0F);
+                SkinLayers3DMeshBuilder.emitBoxes(vc, ps.last().pose(), ps.last().normal(), boxes, packedLight);
+            }
+        }
+
+        if (acc.any() && headSt.isEmpty()) {
+            BoneSnapshot headSnap = capturedBones.get("head");
+            if (headSnap != null) {
+                PoseStack ps = makePoseStack(headSnap);
+                GeoBone bone = headSnap.bone();
+                ps.translate(bone.getPivotX() / 16.0F, bone.getPivotY() / 16.0F, bone.getPivotZ() / 16.0F);
+                VertexConsumer vcAcc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(SkinLayers3DMeshBuilder.WHITE_TEX));
+                SkinLayers3DMeshBuilder.renderHeadAccessories(vcAcc, ps.last().pose(), ps.last().normal(), acc, packedLight);
+            }
+        }
+    }
+
+    private void renderAllArmorAndElytra(AbstractClientPlayer p, MultiBufferSource bufferSource, int packedLight) {
+        ItemStack headSt = p.getItemBySlot(EquipmentSlot.HEAD);
+        ItemStack chestSt = p.getItemBySlot(EquipmentSlot.CHEST);
+        ItemStack legsSt = p.getItemBySlot(EquipmentSlot.LEGS);
+        ItemStack feetSt = p.getItemBySlot(EquipmentSlot.FEET);
+        if (headSt.isEmpty() && chestSt.isEmpty() && legsSt.isEmpty() && feetSt.isEmpty()) return;
+
+        renderArmorOnBone("head", headSt, false, outerArmor.head, 0.0F, 24.0F, 0.0F, 1.04F, 1.04F, 1.04F, bufferSource, packedLight);
+        if (chestSt.is(Items.ELYTRA)) {
+            BoneSnapshot chestSnap = capturedBones.get("chest");
+            if (chestSnap != null) {
+                renderElytra(makePoseStack(chestSnap), bufferSource, chestSt, p, packedLight);
+            }
+        } else if (!chestSt.isEmpty()) {
+            renderArmorOnBone("chest", chestSt, false, outerArmor.body, 0.0F, 24.0F, 0.0F, 1.07F, 0.86F, 1.14F, bufferSource, packedLight);
+            renderArmorOnBone("arm_upper_right", chestSt, false, outerArmor.rightArm, 5.15F, 21.8F, 0.0F, 1.02F, 0.96F, 1.05F, bufferSource, packedLight);
+            renderArmorOnBone("arm_upper_left", chestSt, false, outerArmor.leftArm, -5.15F, 21.8F, 0.0F, 1.02F, 0.96F, 1.05F, bufferSource, packedLight);
+        }
+        if (!legsSt.isEmpty()) {
+            renderArmorOnBone("hips", legsSt, true, innerArmor.body, 0.0F, 24.4F, 0.0F, 1.08F, 1.00F, 1.15F, bufferSource, packedLight);
+            renderArmorOnBone("leg_upper_right", legsSt, true, innerArmor.rightLeg, 2.20F, 12.2F, 0.0F, 1.04F, 0.56F, 1.08F, bufferSource, packedLight);
+            renderArmorOnBone("leg_upper_left", legsSt, true, innerArmor.leftLeg, -2.20F, 12.2F, 0.0F, 1.04F, 0.56F, 1.08F, bufferSource, packedLight);
+        }
+        if (!feetSt.isEmpty()) {
+            renderArmorOnBone("leg_lower_right", feetSt, false, outerArmor.rightLeg, 2.20F, 12.0F, 0.0F, 1.04F, 1.00F, 1.12F, bufferSource, packedLight);
+            renderArmorOnBone("leg_lower_left", feetSt, false, outerArmor.leftLeg, -2.20F, 12.0F, 0.0F, 1.04F, 1.00F, 1.12F, bufferSource, packedLight);
+        }
+    }
+
+    private void renderArmorOnBone(String boneName, ItemStack stack, boolean innerLayer,
+                                   ModelPart part, float anchorX, float anchorY, float anchorZ,
+                                   float sx, float sy, float sz,
+                                   MultiBufferSource bufferSource, int packedLight) {
+        if (stack.isEmpty() || !(stack.getItem() instanceof ArmorItem armor)) return;
+        BoneSnapshot snap = capturedBones.get(boneName);
+        if (snap == null) return;
+
+        PoseStack ps = makePoseStack(snap);
+        ps.translate(anchorX / 16.0F, anchorY / 16.0F, anchorZ / 16.0F);
+        ps.scale(-sx, -sy, sz);
+        part.setPos(0.0F, 0.0F, 0.0F);
+        part.xRot = 0.0F;
+        part.yRot = 0.0F;
+        part.zRot = 0.0F;
+
+        if (armor instanceof DyeableArmorItem dyeable) {
+            int col = dyeable.getColor(stack);
+            float r = (float) (col >> 16 & 255) / 255.0F;
+            float g = (float) (col >> 8 & 255) / 255.0F;
+            float b = (float) (col & 255) / 255.0F;
+            VertexConsumer vc = ItemRenderer.getArmorFoilBuffer(bufferSource, RenderType.armorCutoutNoCull(armorTex(armor, innerLayer, null)), false, stack.hasFoil());
+            part.render(ps, vc, packedLight, OverlayTexture.NO_OVERLAY, r, g, b, 1.0F);
+            VertexConsumer ov = ItemRenderer.getArmorFoilBuffer(bufferSource, RenderType.armorCutoutNoCull(armorTex(armor, innerLayer, "overlay")), false, stack.hasFoil());
+            part.render(ps, ov, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        } else {
+            VertexConsumer vc = ItemRenderer.getArmorFoilBuffer(bufferSource, RenderType.armorCutoutNoCull(armorTex(armor, innerLayer, null)), false, stack.hasFoil());
+            part.render(ps, vc, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        }
+    }
+
+    private void renderElytra(PoseStack poseStack, MultiBufferSource bufferSource, ItemStack stack, AbstractClientPlayer p, int packedLight) {
+        poseStack.pushPose();
+        poseStack.translate(0.0F, 23.4F / 16.0F, 2.25F / 16.0F);
+        poseStack.scale(-1.0F, -1.0F, 1.0F);
+        float xRot, yRot, zRot, wingY;
+        if (p.isFallFlying()) {
+            xRot = 0.24F; yRot = 0.12F; zRot = -1.32F; wingY = 0.8F;
+        } else if (p.isCrouching()) {
+            xRot = 0.22F; yRot = 0.04F; zRot = -0.34F; wingY = 0.5F;
+        } else {
+            xRot = 0.2617994F; yRot = 0.0F; zRot = -0.2617994F; wingY = 0.0F;
+        }
+        elytraLeftWing.setPos(5.0F, wingY, 0.0F);
+        elytraLeftWing.xRot = xRot; elytraLeftWing.yRot = yRot; elytraLeftWing.zRot = zRot;
+        elytraRightWing.setPos(-5.0F, wingY, 0.0F);
+        elytraRightWing.xRot = xRot; elytraRightWing.yRot = -yRot; elytraRightWing.zRot = -zRot;
+        VertexConsumer vc = ItemRenderer.getArmorFoilBuffer(bufferSource, RenderType.armorCutoutNoCull(ELYTRA_TEX), false, stack.hasFoil());
+        elytraLeftWing.render(poseStack, vc, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        elytraRightWing.render(poseStack, vc, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        poseStack.popPose();
+    }
+
+    private static PoseStack makePoseStack(BoneSnapshot snap) {
+        PoseStack ps = new PoseStack();
+        ps.last().pose().set(snap.pose());
+        ps.last().normal().set(snap.normal());
+        return ps;
+    }
+
+    private static ResourceLocation armorTex(ArmorItem item, boolean innerLayer, @Nullable String suffix) {
+        String mat = item.getMaterial().getName();
+        String ns = "minecraft";
+        String name = mat;
+        int idx = mat.indexOf(':');
+        if (idx >= 0) {
+            ns = mat.substring(0, idx);
+            name = mat.substring(idx + 1);
+        }
+        String path = ns + ":textures/models/armor/" + name + "_layer_" + (innerLayer ? "2" : "1") + (suffix == null ? "" : "_" + suffix) + ".png";
+        return ARMOR_TEX_CACHE.computeIfAbsent(path, ResourceLocation::new);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onRenderPlayerPre(RenderPlayerEvent.Pre event) {
+        if (event.isCanceled()) return;
+        if (!ClientVisualConfig.ARTICULATED_HUMANOID.get()) return;
+        if (!(event.getEntity() instanceof AbstractClientPlayer player)) return;
+        if (player.isInvisible() || player.isSpectator() || player.isPassenger() || player.isSleeping()) return;
+        if (shouldYieldToLegacyPose(player)) return;
+
+        event.setCanceled(true);
+
+        float pt = event.getPartialTick();
+        double animTick = player.tickCount + pt;
+        ArticulatedPlayerAnimatable anim = ANIMATABLES.computeIfAbsent(player.getUUID(), id -> new ArticulatedPlayerAnimatable());
+
+        ResourceLocation skin = player.getSkinTextureLocation();
+        boolean slim = "slim".equals(player.getModelName());
+        AppearanceData look = AppearanceClient.activeLook(player);
+
+        float bodyYaw = Mth.rotLerp(pt, player.yBodyRotO, player.yBodyRot);
+        float headYaw = Mth.rotLerp(pt, player.yHeadRotO, player.yHeadRot);
+        float relHeadYaw = Mth.wrapDegrees(headYaw - bodyYaw);
+        float headPitch = Mth.lerp(pt, player.xRotO, player.getXRot());
+
+        PlayerData cap = PlayerCapability.get(player).resolve().orElse(null);
+        boolean guardActive = cap != null && cap.getGuard().shownActive();
+        boolean guardBroken = cap != null && cap.getGuard().broken();
+        boolean dodging = cap != null && cap.getStatus().isDodging();
+        boolean charging = cap != null && cap.getStatus().isActionCharging();
+        boolean vollstandig = cap != null && cap.getQuincy().isVollstandigActive();
+        boolean quincyBarrage = cap != null && cap.getQuincy().isLichtRegenActive();
+
+        ItemStack mainHand = player.getMainHandItem();
+        ItemStack offHand = player.getOffhandItem();
+        HumanoidClipResolver.WeaponKind weapon = classifyWeapon(mainHand);
+        boolean dualWield = weapon == HumanoidClipResolver.WeaponKind.SWORD && offHand.getItem() instanceof SwordItem;
+        String zanpakutoId = resolveHeldZanpakutoId(mainHand, cap);
+
+        boolean cancelAttack = guardActive || guardBroken || dodging || !player.isAlive() || player.deathTime > 0;
+        boolean attackPlaying = anim.updateAttackWindow(player.swinging, weapon, dualWield, cancelAttack, player.tickCount, System.currentTimeMillis());
+        int combo = anim.getComboStep();
+        if (anim.consumeFreshSwingForTrail()) {
+            com.bleachmod.client.particle.WeaponSlashTrailRenderer.triggerMeleeSlash(player, weapon, zanpakutoId, dualWield, combo);
+        }
+        boolean justLanded = anim.updateLanding(player.onGround());
+
+        boolean using = player.isUsingItem();
+        UseAnim useAnim = using ? player.getUseItem().getUseAnimation() : UseAnim.NONE;
+        boolean usingBow = using && (weapon == HumanoidClipResolver.WeaponKind.QUINCY_BOW || weapon == HumanoidClipResolver.WeaponKind.BOW);
+        boolean bowJustReleased = anim.updateBowRelease(usingBow);
+        if (anim.consumeFreshBowRelease() && weapon == HumanoidClipResolver.WeaponKind.QUINCY_BOW) {
+            boolean crimson = cap != null && cap.getQuincy().isCrimsonKit();
+            com.bleachmod.client.particle.WeaponSlashTrailRenderer.triggerQuincyRelease(player, crimson);
+        }
+
+        Vec3 vel = player.getDeltaMovement();
+        double horizSpeed = Math.hypot(player.getX() - player.xo, player.getZ() - player.zo);
+        boolean moving = horizSpeed > 0.012 || Math.hypot(vel.x, vel.z) > 0.03;
+
+        HumanoidClipResolver.ClipSelection sel = HumanoidClipResolver.resolve(new HumanoidClipResolver.State(
+                weapon,
+                zanpakutoId,
+                dualWield,
+                guardActive,
+                guardBroken,
+                dodging,
+                charging,
+                player.hurtTime > 0,
+                !player.isAlive() || player.deathTime > 0,
+                attackPlaying,
+                combo,
+                using,
+                bowJustReleased,
+                useAnim == UseAnim.EAT,
+                useAnim == UseAnim.DRINK,
+                player.isFallFlying(),
+                player.getAbilities().flying,
+                vollstandig,
+                quincyBarrage,
+                player.isSwimming() || player.isVisuallySwimming(),
+                player.isInWater(),
+                player.isCrouching(),
+                player.isSprinting(),
+                moving,
+                player.onGround(),
+                vel.y,
+                justLanded
+        ));
+
+        anim.syncFrame(player, skin, look, slim, animTick, relHeadYaw, headPitch);
+        anim.setClip(sel.clipName(), sel.loop(), sel.transitionTicks());
+
+        PoseStack poseStack = event.getPoseStack();
+        MultiBufferSource buffers = event.getMultiBufferSource();
+        int packedLight = event.getPackedLight();
+
+        poseStack.pushPose();
+        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
+        poseStack.scale(0.9375F, 0.9375F, 0.9375F);
+
+        RenderType rt = RenderType.entityTranslucent(skin);
+        VertexConsumer vc = buffers.getBuffer(rt);
+        shared().render(poseStack, anim, buffers, rt, vc, packedLight);
+        poseStack.popPose();
+    }
+
+    private static boolean shouldYieldToLegacyPose(AbstractClientPlayer player) {
+        int id = player.getId();
+        return BenihimeEntranceClient.active(id)
+                || RyujinBankaiEntranceClient.active(id)
+                || SenbonzakuraCinematicClient.active(id)
+                || HyorinmaruCinematicClient.active(id)
+                || ZanpakutoReleaseAnimation.active(player)
+                || ElementalActionVisuals.busy(player)
+                || SignatureActionVisuals.active(player)
+                || HigashiExecutionVisuals.active(player)
+                || SenbonHakuteikenVisuals.active(player)
+                || QuincyVollstandigVisuals.active(player);
+    }
+
+    private static String resolveHeldZanpakutoId(ItemStack mainHand, @Nullable PlayerData cap) {
+        if (mainHand.isEmpty() || !(mainHand.getItem() instanceof SwordItem)) return "";
+        ResourceLocation key = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(mainHand.getItem());
+        if (key == null || !Reference.MOD_ID.equals(key.getNamespace())) return "";
+        String path = key.getPath();
+        if (path.contains("nozarashi")) return CharacterData.NOZARASHI;
+        if (path.contains("ryujin")) return CharacterData.RYUJIN;
+        if (path.contains("benihime")) return CharacterData.BENIHIME;
+        if (path.contains("hyorinmaru")) return CharacterData.HYORINMARU;
+        if (path.contains("senbonzakura")) return CharacterData.SENBONZAKURA;
+        return cap != null ? cap.getCharacter().getZanpakutoIdentity() : "";
+    }
+
+    private static HumanoidClipResolver.WeaponKind classifyWeapon(ItemStack stack) {
+        if (stack.isEmpty()) return HumanoidClipResolver.WeaponKind.NONE;
+        Item item = stack.getItem();
+        if (item instanceof ShinigamiYariItem) return HumanoidClipResolver.WeaponKind.SHINIGAMI_YARI;
+        if (item instanceof QuincyBowItem) return HumanoidClipResolver.WeaponKind.QUINCY_BOW;
+        if (item instanceof BowItem) return HumanoidClipResolver.WeaponKind.BOW;
+        if (item instanceof SwordItem) return HumanoidClipResolver.WeaponKind.SWORD;
+        if (item instanceof TridentItem) return HumanoidClipResolver.WeaponKind.TRIDENT;
+        if (item instanceof PickaxeItem) return HumanoidClipResolver.WeaponKind.PICKAXE;
+        if (item instanceof AxeItem) return HumanoidClipResolver.WeaponKind.AXE;
+        if (item instanceof ShovelItem) return HumanoidClipResolver.WeaponKind.SHOVEL;
+        if (item instanceof HoeItem) return HumanoidClipResolver.WeaponKind.HOE;
+        return HumanoidClipResolver.WeaponKind.ITEM;
+    }
+}

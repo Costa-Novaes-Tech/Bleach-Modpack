@@ -59,14 +59,21 @@ public class QuincyArrowRenderer extends ArrowRenderer<QuincyArrowEntity> {
         }
 
         VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(getTextureLocation(entity)));
-        renderBeamGeometry(poseStack, consumer, reducedVfx);
+        renderBeamGeometry(poseStack, consumer, reducedVfx, entity.isCrimson());
 
         poseStack.popPose();
         // Do NOT call super.render() to prevent rendering the vanilla wooden/feathered arrow
     }
 
     public static void renderBeamGeometry(PoseStack poseStack, VertexConsumer consumer, boolean reduced) {
+        renderBeamGeometry(poseStack, consumer, reduced, false);
+    }
+
+    public static void renderBeamGeometry(PoseStack poseStack, VertexConsumer consumer, boolean reduced, boolean crimson) {
         int fullBright = LightTexture.FULL_BRIGHT;
+        int haloR = crimson ? 255 : 100, haloG = crimson ? 58 : 220, haloB = crimson ? 72 : 255, haloA = crimson ? 210 : 190;
+        int coreR = 255, coreG = crimson ? 240 : 255, coreB = crimson ? 205 : 255;
+        int wakeR = crimson ? 255 : 90, wakeG = crimson ? 130 : 210, wakeB = crimson ? 48 : 255, wakeA = crimson ? 165 : 140;
 
         // Multi-planar crossed quads (4 planes at 0, 45, 90, 135 deg) for 3D visibility from all camera angles
         for (int p = 0; p < 4; p++) {
@@ -76,22 +83,22 @@ public class QuincyArrowRenderer extends ArrowRenderer<QuincyArrowEntity> {
             Matrix4f curPose = cur.pose();
             Matrix3f curNormal = cur.normal();
 
-            // 1. Outer luminous cyan halo (wider translucent aura - skipped in reduced VFX pass)
+            // 1. Outer luminous halo (cyan for Classic Kojaku, crimson-gold for Sternritter Crimson)
             if (!reduced) {
                 renderQuad(consumer, curPose, curNormal,
                         -0.45F, 0.45F, -0.075F, 0.075F, 0.0F,
-                        100, 220, 255, 190, fullBright);
+                        haloR, haloG, haloB, haloA, fullBright);
             }
 
-            // 2. Inner brilliant white core (dense Reishi beam)
+            // 2. Inner brilliant core (dense Reishi beam)
             renderQuad(consumer, curPose, curNormal,
                     -0.42F, 0.48F, -0.03F, 0.03F, 0.0F,
-                    255, 255, 255, 255, fullBright);
+                    coreR, coreG, coreB, 255, fullBright);
 
-            // 3. Short trailing wake (rastro curto estreitando para tras: -0.45F a -0.75F)
+            // 3. Short trailing wake
             renderTaperQuad(consumer, curPose, curNormal,
                     -0.75F, -0.45F, 0.0F, 0.06F, 0.0F,
-                    90, 210, 255, 140, 0, fullBright);
+                    wakeR, wakeG, wakeB, wakeA, 0, fullBright);
 
             poseStack.popPose();
         }

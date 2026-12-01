@@ -34,6 +34,7 @@ public final class HigashiExecutionVisuals {
     private record Pose(HigashiExecutionS2C packet,long start){ }
     private static final Map<Integer,Burn> BURNS=new LinkedHashMap<>();
     private static final Map<Integer,Pose> POSES=new LinkedHashMap<>();
+    public static boolean active(AbstractClientPlayer player){return player!=null&&POSES.containsKey(player.getId());}
     public record PendingTarget(int entityId, long expiryGameTime, int worldHash, boolean confirmed) { }
     private static final Map<Integer, PendingTarget> PENDING_TARGETS = new java.util.concurrent.ConcurrentHashMap<>();
     public static void notePendingTarget(int entityId, boolean confirmed) {

@@ -48,6 +48,18 @@ public final class CombatEvents {
                     event.setAmount(CombatBalance.outgoingDamage(event.getAmount(),
                         data.getAttributes().level(AttributeData.HAKUDA), formBonus));
                 }
+                // Perfect Parry Counter-Attack window: +35% damage on the immediate follow-up strike!
+                if (data.getGuard().consumeParryCounter(player.level().getGameTime())) {
+                    event.setAmount(event.getAmount() * com.bleachmod.common.GuardPolicy.PARRY_COUNTER_MULTIPLIER);
+                    player.serverLevel().playSound(null, event.getEntity().blockPosition(),
+                            net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_CRIT, player.getSoundSource(), 0.85F, 1.35F);
+                    NetworkHandler.sendToPlayer(new com.bleachmod.common.network.s2c.CombatFeedbackS2C(
+                            com.bleachmod.common.network.s2c.CombatFeedbackS2C.COUNTER_STRIKE, 3, 1.35F, -3.2F), player);
+                    NetworkHandler.sendToTrackingAndSelf(new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                            com.bleachmod.common.visual.ReiatsuVfxPalette.Style.MELEE_IMPACT,
+                            paletteForWeapon(player),
+                            event.getEntity().getBoundingBox().getCenter(), 1.65F, 1.25F), player);
+                }
             });
         }
 
@@ -80,8 +92,29 @@ public final class CombatEvents {
                 com.bleachmod.common.technique.NozarashiTechniqueService.onDamageDealt(player, event.getAmount());
                 com.bleachmod.common.technique.NozarashiTechniqueService.meleeHammer(player, data, event.getEntity());
                 NetworkHandler.sendToPlayer(new DamageIndicatorS2C(event.getAmount()), player);
+                // Heavy strike / finisher micro hitstop & shader-aware slash flash
+                if (event.getAmount() >= 8.0F || event.getEntity().getHealth() <= event.getAmount()) {
+                    boolean lethal = event.getEntity().getHealth() <= event.getAmount();
+                    NetworkHandler.sendToPlayer(new com.bleachmod.common.network.s2c.CombatFeedbackS2C(
+                            com.bleachmod.common.network.s2c.CombatFeedbackS2C.HIT_HEAVY,
+                            lethal ? 3 : 2, lethal ? 1.15F : 0.72F, lethal ? -2.6F : -1.5F), player);
+                    NetworkHandler.sendToTrackingAndSelf(new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                            com.bleachmod.common.visual.ReiatsuVfxPalette.Style.MELEE_IMPACT,
+                            paletteForWeapon(player),
+                            event.getEntity().getBoundingBox().getCenter(), lethal ? 1.55F : 1.10F, 1.0F), player);
+                }
             }
         });
+    }
+
+    private static com.bleachmod.common.visual.ReiatsuVfxPalette.Palette paletteForWeapon(ServerPlayer player) {
+        var stack = player.getMainHandItem();
+        if (stack.is(ModItems.RYUJIN_JAKKA.get())) return com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.RYUJIN_SOLAR;
+        if (stack.is(ModItems.HYORINMARU.get())) return com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.HYORINMARU_FROST;
+        if (stack.is(ModItems.SENBONZAKURA.get())) return com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.SENBONZAKURA_PETAL;
+        if (stack.is(ModItems.BENIHIME.get())) return com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.BENIHIME_CRIMSON;
+        if (stack.is(ModItems.NOZARASHI.get())) return com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.QUINCY_GOLD;
+        return com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.QUINCY_REISHI;
     }
 
     private static boolean isPlayerMeleeAttack(DamageSource source) {

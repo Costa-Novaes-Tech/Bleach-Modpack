@@ -263,6 +263,12 @@ public final class BenihimeTechniqueService {
                     BerserkTerrain.crater(s.owner,a.end,6,1,1.8);
                     s.level.playSound(null,BlockPos.containing(a.end),SoundEvents.GENERIC_EXPLODE,s.owner.getSoundSource(),.85F,.7F);
                     s.level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION,a.end.x,a.end.y+1,a.end.z,12,5,.4,5,.05);
+                    NetworkHandler.sendToTrackingAndSelf(new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                            com.bleachmod.common.visual.ReiatsuVfxPalette.Style.CRIMSON_BURST,
+                            com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.BENIHIME_CRIMSON,
+                            a.end.add(0, 0.5, 0), 5.2F, 1.4F), s.owner);
+                    NetworkHandler.sendToPlayer(new com.bleachmod.common.network.s2c.CombatFeedbackS2C(
+                            com.bleachmod.common.network.s2c.CombatFeedbackS2C.HIT_HEAVY, 3, 1.5F, -3.8F), s.owner);
                     s.action=null;
                 }
             }

@@ -57,57 +57,99 @@ public class CharacterAppearanceScreen extends Screen {
     @Override
     protected void init() {
         rows.clear();
-        int left = 20, top = 40;
-        addCycle(left, top, Component.translatable("screen.bleachmod.appearance.model"),
+        boolean compact = height < 310;
+        int rowStep = compact ? 15 : ROW;
+        int btnH = compact ? 14 : 20;
+        int gap = compact ? 3 : 6;
+        int left = compact ? 10 : 20;
+        int top = compact ? 24 : 40;
+        addCycle(left, top, btnH, Component.translatable("screen.bleachmod.appearance.model"),
                 () -> Component.translatable(look.isSlim() ? "screen.bleachmod.appearance.model.slim" : "screen.bleachmod.appearance.model.classic"),
                 step -> look.setSlim(!look.isSlim()));
-        top += ROW;
+        top += rowStep;
         for (String category : AppearanceCatalog.CATEGORIES) {
             List<String> options = options(category);
             if (options.size() < 2) continue;
-            addCycle(left, top, Component.translatable("screen.bleachmod.appearance." + category),
+            addCycle(left, top, btnH, Component.translatable("screen.bleachmod.appearance." + category),
                     () -> pieceName(look.piece(category)), step -> look.setPiece(category, cycle(options, look.piece(category), step)));
-            top += ROW;
+            top += rowStep;
         }
-        top += 6;
-        addCycle(left, top, Component.translatable("screen.bleachmod.appearance.skin_color"),
+        top += gap;
+        addCycle(left, top, btnH, Component.translatable("screen.bleachmod.appearance.skin_color"),
                 () -> swatch(look.skinColor()), step -> look.setSkinColor(cycleColor(colors("skinColors", false), look.skinColor(), step)));
-        top += ROW;
-        addCycle(left, top, Component.translatable("screen.bleachmod.appearance.hair_color"),
+        top += rowStep;
+        addCycle(left, top, btnH, Component.translatable("screen.bleachmod.appearance.hair_color"),
                 () -> swatch(look.hairColor()), step -> look.setHairColor(cycleColor(colors("hairColors", true), look.hairColor(), step)));
-        top += ROW;
-        addCycle(left, top, Component.translatable("screen.bleachmod.appearance.eye_color"),
+        top += rowStep;
+        addCycle(left, top, btnH, Component.translatable("screen.bleachmod.appearance.eye_color"),
                 () -> swatch(look.eyeColor()), step -> look.setEyeColor(cycleColor(colors("eyeColors", true), look.eyeColor(), step)));
-        top += ROW + 6;
+        top += rowStep + gap;
 
         addRenderableWidget(Button.builder(vanillaLabel(), b -> {
             look.setUseVanillaSkin(!look.usesVanillaSkin());
             b.setMessage(vanillaLabel());
-        }).bounds(left, top, 200, 20).build());
-        top += ROW;
+        }).bounds(left, top, 196, btnH).build());
+        top += rowStep;
         addRenderableWidget(Button.builder(Component.translatable("screen.bleachmod.appearance.random"), b -> randomize())
-                .bounds(left, top, 98, 20).build());
+                .bounds(left, top, 96, btnH).build());
         addRenderableWidget(Button.builder(Component.translatable("screen.bleachmod.appearance.reset"), b -> {
             boolean vanilla = look.usesVanillaSkin();
             look.applyDefaults(catalog, race);
             look.setUseVanillaSkin(vanilla);
-        }).bounds(left + 102, top, 98, 20).build());
+            rebuildWidgets();
+        }).bounds(left + 100, top, 96, btnH).build());
 
-        int bottom = height - 28;
+        // Right column: Articulated Skin Layers 3D + 5 modular combinable 3D head/face accessories
+        int rx = rightColX();
+        int rw = rightColW();
+        int rtop = compact ? 38 : 56;
+        int rStep = compact ? 18 : ROW;
+        int rBtnH = compact ? 16 : 20;
+        addRenderableWidget(Button.builder(toggleLabel("screen.bleachmod.appearance.skin3d", look.skinLayers3d()), b -> {
+            look.setSkinLayers3d(!look.skinLayers3d());
+            b.setMessage(toggleLabel("screen.bleachmod.appearance.skin3d", look.skinLayers3d()));
+        }).bounds(rx, rtop, rw, rBtnH).build());
+        rtop += rStep + (compact ? 3 : 4);
+        addRenderableWidget(Button.builder(toggleLabel("screen.bleachmod.appearance.acc_horns", look.accHorns()), b -> {
+            look.setAccHorns(!look.accHorns());
+            b.setMessage(toggleLabel("screen.bleachmod.appearance.acc_horns", look.accHorns()));
+        }).bounds(rx, rtop, rw, rBtnH).build());
+        rtop += rStep;
+        addRenderableWidget(Button.builder(toggleLabel("screen.bleachmod.appearance.acc_bangs", look.accFaceBangs()), b -> {
+            look.setAccFaceBangs(!look.accFaceBangs());
+            b.setMessage(toggleLabel("screen.bleachmod.appearance.acc_bangs", look.accFaceBangs()));
+        }).bounds(rx, rtop, rw, rBtnH).build());
+        rtop += rStep;
+        addRenderableWidget(Button.builder(toggleLabel("screen.bleachmod.appearance.acc_spiky", look.accSpikyHair()), b -> {
+            look.setAccSpikyHair(!look.accSpikyHair());
+            b.setMessage(toggleLabel("screen.bleachmod.appearance.acc_spiky", look.accSpikyHair()));
+        }).bounds(rx, rtop, rw, rBtnH).build());
+        rtop += rStep;
+        addRenderableWidget(Button.builder(toggleLabel("screen.bleachmod.appearance.acc_beard", look.accBeard()), b -> {
+            look.setAccBeard(!look.accBeard());
+            b.setMessage(toggleLabel("screen.bleachmod.appearance.acc_beard", look.accBeard()));
+        }).bounds(rx, rtop, rw, rBtnH).build());
+        rtop += rStep;
+        addRenderableWidget(Button.builder(toggleLabel("screen.bleachmod.appearance.acc_eyepatch", look.accEyepatch()), b -> {
+            look.setAccEyepatch(!look.accEyepatch());
+            b.setMessage(toggleLabel("screen.bleachmod.appearance.acc_eyepatch", look.accEyepatch()));
+        }).bounds(rx, rtop, rw, rBtnH).build());
+
+        int bottom = height - (compact ? 22 : 28);
         if (creating) addRenderableWidget(Button.builder(Component.translatable("screen.bleachmod.appearance.back"),
-                b -> minecraft.setScreen(new ConfirmRaceScreen())).bounds(width / 2 - 154, bottom, 150, 20).build());
+                b -> minecraft.setScreen(new ConfirmRaceScreen())).bounds(width / 2 - 154, bottom, 150, compact ? 18 : 20).build());
         else addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), b -> onClose())
-                .bounds(width / 2 - 154, bottom, 150, 20).build());
+                .bounds(width / 2 - 154, bottom, 150, compact ? 18 : 20).build());
         addRenderableWidget(Button.builder(Component.translatable("screen.bleachmod.appearance.confirm"), this::confirm)
-                .bounds(width / 2 + 4, bottom, 150, 20).build());
+                .bounds(width / 2 + 4, bottom, 150, compact ? 18 : 20).build());
     }
 
     private interface Step { void apply(int direction); }
 
-    private void addCycle(int left, int top, Component label, Supplier<Component> value, Step step) {
+    private void addCycle(int left, int top, int btnH, Component label, Supplier<Component> value, Step step) {
         rows.add(new Row(label, value, top));
-        addRenderableWidget(Button.builder(Component.literal("<"), b -> step.apply(-1)).bounds(left + 90, top, 20, 20).build());
-        addRenderableWidget(Button.builder(Component.literal(">"), b -> step.apply(1)).bounds(left + 180, top, 20, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("<"), b -> step.apply(-1)).bounds(left + 86, top, 18, btnH).build());
+        addRenderableWidget(Button.builder(Component.literal(">"), b -> step.apply(1)).bounds(left + 178, top, 18, btnH).build());
     }
 
     private List<String> options(String category) {
@@ -161,6 +203,14 @@ public class CharacterAppearanceScreen extends Screen {
                 Component.translatable(look.usesVanillaSkin() ? "options.on" : "options.off"));
     }
 
+    private static Component toggleLabel(String key, boolean on) {
+        return Component.translatable(key, Component.translatable(on ? "options.on" : "options.off"));
+    }
+
+    private int rightColW() { return width < 500 ? 114 : 146; }
+
+    private int rightColX() { return width - rightColW() - 14; }
+
     private void randomize() {
         Random random = new Random();
         for (String category : AppearanceCatalog.CATEGORIES) {
@@ -190,22 +240,28 @@ public class CharacterAppearanceScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
-        graphics.drawCenteredString(font, title, width / 2, 14, 0xFFE8C547);
+        boolean compact = height < 310;
+        int left = compact ? 10 : 20;
+        int textYOff = compact ? 3 : 6;
+        graphics.drawCenteredString(font, title, width / 2, compact ? 8 : 14, 0xFFE8C547);
+        graphics.drawCenteredString(font, Component.translatable("screen.bleachmod.appearance.section_3d"),
+                rightColX() + rightColW() / 2, compact ? 24 : 42, 0xFFE8C547);
         for (Row row : rows) {
-            graphics.drawString(font, row.label(), 20, row.top() + 6, 0xFFF2E9C8);
-            graphics.drawCenteredString(font, row.value().get(), 165, row.top() + 6, 0xFFFFFFFF);
+            graphics.drawString(font, row.label(), left, row.top() + textYOff, 0xFFF2E9C8);
+            graphics.drawCenteredString(font, row.value().get(), left + 141, row.top() + textYOff, 0xFFFFFFFF);
         }
         if (minecraft.player != null) {
             AppearanceClient.preview(minecraft.player.getUUID(), look);
-            EntityPreview.render(graphics, previewX(), previewY(), 70, previewYaw, minecraft.player);
-            graphics.drawCenteredString(font, Component.translatable("screen.bleachmod.appearance.rotate_hint"), previewX(), previewY() + 14, 0xFF9A927C);
+            int previewScale = compact ? 52 : (width < 500 ? 58 : 70);
+            EntityPreview.render(graphics, previewX(), previewY(), previewScale, previewYaw, minecraft.player);
+            graphics.drawCenteredString(font, Component.translatable("screen.bleachmod.appearance.rotate_hint"), previewX(), previewY() + 10, 0xFF9A927C);
         }
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
-    private int previewX() { return Math.max(300, width * 2 / 3); }
+    private int previewX() { return (212 + rightColX()) / 2; }
 
-    private int previewY() { return height / 2 + 70; }
+    private int previewY() { return height < 310 ? height / 2 + 48 : height / 2 + 70; }
 
     private boolean overPreview(double mouseX, double mouseY) {
         return Math.abs(mouseX - previewX()) <= 60 && mouseY >= previewY() - 160 && mouseY <= previewY() + 20;

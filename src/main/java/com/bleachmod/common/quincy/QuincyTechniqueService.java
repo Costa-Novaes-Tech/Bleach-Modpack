@@ -220,6 +220,15 @@ public final class QuincyTechniqueService {
 
 
         if(QuincyVollstandigService.active(player)){QuincyVollstandigService.execute(player,data,slot,forward,left);return;}
+        if (data.getQuincy().isCrimsonKit()) {
+            switch (slot) {
+                case 1 -> executeBlutLanze(player, data);
+                case 2 -> executeSternenregen(player, data);
+                case 3 -> executeBlutVeneStep(player, data, forward, left);
+                case 4 -> executeHeiligNova(player, data);
+            }
+            return;
+        }
         switch (slot) {
 
             case 1 -> executeSeeleSchneider(player, data);
@@ -262,7 +271,111 @@ public final class QuincyTechniqueService {
 
 
     // -----------------------------------------------------------------------
+    // 2nd Quincy Kit: Sternritter Crimson (Onda 3B — Item 16)
+    // -----------------------------------------------------------------------
 
+    public static void executeBlutLanze(ServerPlayer player, PlayerData data) {
+        if (data.getStatus().getTechniqueSlot1CooldownTicks() > 0) return;
+        var resources = data.getResources();
+        if (!resources.canAffordReiatsu(14.0F)) {
+            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.low_reiatsu"), true);
+            return;
+        }
+        resources.consumeReiatsu(14.0F);
+        data.getStatus().setTechniqueSlot1CooldownTicks(100);
+        ServerLevel level = player.serverLevel();
+        QuincyArrowEntity lance = new QuincyArrowEntity(level, player);
+        lance.configureBlutLanze();
+        Vec3 look = player.getLookAngle();
+        lance.shoot(look.x, look.y, look.z, 3.8F, 0.0F);
+        level.addFreshEntity(lance);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.1F, 1.35F);
+        com.bleachmod.common.network.NetworkHandler.sendToPlayer(
+                new com.bleachmod.common.network.s2c.CombatFeedbackS2C(
+                        com.bleachmod.common.network.s2c.CombatFeedbackS2C.HIT_HEAVY, 1, 0.45F, -1.2F), player);
+        SyncHelper.resources(player);
+    }
+
+    public static void executeSternenregen(ServerPlayer player, PlayerData data) {
+        if (data.getStatus().getTechniqueSlot2CooldownTicks() > 0) return;
+        var quincy = data.getQuincy();
+        if (quincy.isLichtRegenActive()) return;
+        var resources = data.getResources();
+        if (!resources.canAffordReiatsu(22.0F)) {
+            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.low_reiatsu"), true);
+            return;
+        }
+        resources.consumeReiatsu(22.0F);
+        data.getStatus().setTechniqueSlot2CooldownTicks(180);
+        quincy.startLichtRegen(player.getLookAngle());
+        player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.1F, 1.4F);
+        SyncHelper.resources(player);
+    }
+
+    public static void executeBlutVeneStep(ServerPlayer player, PlayerData data, int forward, int left) {
+        if (HirenkyakuService.execute(player, data, forward, left)) {
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 100, 0, false, true, true));
+            player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.ABSORPTION, 100, 0, false, false, true));
+            player.serverLevel().sendParticles(ParticleTypes.FLAME,
+                    player.getX(), player.getY() + 1.0, player.getZ(), 18, 0.4, 0.7, 0.4, 0.06);
+            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.blut_vene_active"), true);
+        }
+    }
+
+    public static void executeHeiligNova(ServerPlayer player, PlayerData data) {
+        if (data.getStatus().getTechniqueSlot4CooldownTicks() > 0) return;
+        var resources = data.getResources();
+        if (!resources.canAffordReiatsu(35.0F)) {
+            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.low_reiatsu"), true);
+            return;
+        }
+        ServerLevel level = player.serverLevel();
+        Vec3 eye = player.getEyePosition();
+        Vec3 target = eye.add(player.getLookAngle().scale(32.0D));
+        HitResult hit = level.clip(new ClipContext(eye, target, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        Vec3 center = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation().add(0.0, 0.25, 0.0) : target;
+
+        resources.consumeReiatsu(35.0F);
+        data.getStatus().setTechniqueSlot4CooldownTicks(360);
+
+        double radius = 5.5D;
+        AABB area = new AABB(center, center).inflate(radius, 4.0D, radius);
+        int hitCount = 0;
+        for (LivingEntity foe : level.getEntitiesOfClass(LivingEntity.class, area)) {
+            if (hitCount >= 10) break;
+            if (!TechniqueTargets.allowed(player, foe)) continue;
+            if (foe.position().distanceToSqr(center) <= radius * radius) {
+                MasteryPracticeService.hurt(player, foe, level.damageSources().playerAttack(player), 20.0F, 4);
+                Vec3 push = foe.position().subtract(center);
+                if (push.lengthSqr() > 1e-4) {
+                    push = push.normalize().scale(0.95);
+                    foe.push(push.x, 0.42, push.z);
+                }
+                foe.setSecondsOnFire(3);
+                hitCount++;
+            }
+        }
+        level.sendParticles(ParticleTypes.FLAME, center.x, center.y + 1.0, center.z, 65, 2.2, 2.2, 2.2, 0.09);
+        level.sendParticles(ParticleTypes.END_ROD, center.x, center.y + 1.5, center.z, 32, 1.5, 2.8, 1.5, 0.06);
+        level.playSound(null, center.x, center.y, center.z,
+                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.4F, 1.05F);
+        com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Style.REISHI_PILLAR,
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.BENIHIME_CRIMSON,
+                        center, 4.6F, 1.35F), player);
+        com.bleachmod.common.network.NetworkHandler.sendToPlayer(
+                new com.bleachmod.common.network.s2c.CombatFeedbackS2C(
+                        com.bleachmod.common.network.s2c.CombatFeedbackS2C.HIT_HEAVY, 3, 1.35F, -3.2F), player);
+        player.displayClientMessage(Component.translatable("message.bleachmod.quincy.heilig_nova_cast"), true);
+        SyncHelper.resources(player);
+    }
+
+    // -----------------------------------------------------------------------
     // Slot 1 (H): Seele Schneider
 
     // -----------------------------------------------------------------------
@@ -601,6 +714,15 @@ public final class QuincyTechniqueService {
 
                 SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.5F, 1.2F);
 
+        com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Style.REISHI_PILLAR,
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.QUINCY_REISHI,
+                        new Vec3(center.getX() + 0.5, center.getY() + 0.2, center.getZ() + 0.5), 4.5F, 1.35F), player);
+        com.bleachmod.common.network.NetworkHandler.sendToPlayer(
+                new com.bleachmod.common.network.s2c.CombatFeedbackS2C(
+                        com.bleachmod.common.network.s2c.CombatFeedbackS2C.HIT_HEAVY, 3, 1.4F, -3.5F), player);
+
         player.displayClientMessage(Component.translatable("message.bleachmod.quincy.sprenger_detonated"), true);
 
 
@@ -765,7 +887,8 @@ public final class QuincyTechniqueService {
 
                 QuincyArrowEntity arrow = new QuincyArrowEntity(level, player);
 
-                arrow.configureLichtRegen();
+                if (quincy.isCrimsonKit()) arrow.configureCrimsonStar();
+                else arrow.configureLichtRegen();
 
 
 

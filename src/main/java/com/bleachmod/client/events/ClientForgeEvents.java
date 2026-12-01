@@ -74,6 +74,7 @@ public class ClientForgeEvents {
 
         while (ModKeybinds.STATUS.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.StatusScreen());
         while (ModKeybinds.WHEEL.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.FormWheelScreen());
+        while (ModKeybinds.GRAPHICS_MENU.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.BleachGraphicsScreen());
         while (ModKeybinds.JOURNAL.consumeClick()) {
             mc.setScreen(new JournalScreen());
         }
@@ -86,7 +87,11 @@ public class ClientForgeEvents {
         if (dodgePressed && mc.player.isAlive()) {
             int forward = (mc.options.keyUp.isDown() ? 1 : 0) - (mc.options.keyDown.isDown() ? 1 : 0);
             int left = (mc.options.keyLeft.isDown() ? 1 : 0) - (mc.options.keyRight.isDown() ? 1 : 0);
-            NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.DodgeC2S(forward, left));
+            if (com.bleachmod.client.cinematic.CombatFeelClient.isPlayerBrieflyBusy(mc.player)) {
+                com.bleachmod.client.cinematic.CombatFeelClient.bufferAction(com.bleachmod.common.CombatInputBuffer.Action.DODGE, forward, left);
+            } else {
+                NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.DodgeC2S(forward, left));
+            }
         }
         while (ModKeybinds.CYCLE_FORM.consumeClick()) {
             cycleForm(mc);
@@ -96,18 +101,34 @@ public class ClientForgeEvents {
         }
 
         while (ModKeybinds.TECHNIQUE_SLOT_1.consumeClick()) {
-            NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(1));
+            if (com.bleachmod.client.cinematic.CombatFeelClient.isPlayerBrieflyBusy(mc.player)) {
+                com.bleachmod.client.cinematic.CombatFeelClient.bufferAction(com.bleachmod.common.CombatInputBuffer.Action.TECHNIQUE_1, 0, 0);
+            } else {
+                NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(1));
+            }
         }
         while (ModKeybinds.TECHNIQUE_SLOT_2.consumeClick()) {
-            NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(2));
+            if (com.bleachmod.client.cinematic.CombatFeelClient.isPlayerBrieflyBusy(mc.player)) {
+                com.bleachmod.client.cinematic.CombatFeelClient.bufferAction(com.bleachmod.common.CombatInputBuffer.Action.TECHNIQUE_2, 0, 0);
+            } else {
+                NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(2));
+            }
         }
         while (ModKeybinds.TECHNIQUE_SLOT_3.consumeClick()) {
             int forward = (mc.options.keyUp.isDown() ? 1 : 0) - (mc.options.keyDown.isDown() ? 1 : 0);
             int left = (mc.options.keyLeft.isDown() ? 1 : 0) - (mc.options.keyRight.isDown() ? 1 : 0);
-            NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(3, forward, left));
+            if (com.bleachmod.client.cinematic.CombatFeelClient.isPlayerBrieflyBusy(mc.player)) {
+                com.bleachmod.client.cinematic.CombatFeelClient.bufferAction(com.bleachmod.common.CombatInputBuffer.Action.TECHNIQUE_3, forward, left);
+            } else {
+                NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(3, forward, left));
+            }
         }
         while (ModKeybinds.TECHNIQUE_SLOT_4.consumeClick()) {
-            NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(4));
+            if (com.bleachmod.client.cinematic.CombatFeelClient.isPlayerBrieflyBusy(mc.player)) {
+                com.bleachmod.client.cinematic.CombatFeelClient.bufferAction(com.bleachmod.common.CombatInputBuffer.Action.TECHNIQUE_4, 0, 0);
+            } else {
+                NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(4));
+            }
         }
 
         boolean charging = ModKeybinds.CHARGE.isDown();

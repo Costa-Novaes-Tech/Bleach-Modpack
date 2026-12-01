@@ -54,6 +54,7 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
         if (player.isInvisible() || player.isSpectator() || !player.isAlive() || com.bleachmod.client.cinematic.SenbonzakuraCinematicClient.hideHeldWeapon(player.getId(), partial)) return;
         var motion = ZanpakutoMotion.motion(player); if (motion.previous == 0 || motion.previous < 0) return;
         PlayerCapability.get(player).ifPresent(data -> {
+            if (!Reference.RACE_SHINIGAMI.equalsIgnoreCase(data.getCharacter().getRace())) return;
             String id = data.getCharacter().getZanpakutoIdentity();
             if (CharacterData.NOZARASHI.equals(id)) { if (motion.previous == 1) carryBare(pose, buffers, light, player, data); return; }
             boolean ice = CharacterData.HYORINMARU.equals(id), fire = CharacterData.RYUJIN.equals(id);

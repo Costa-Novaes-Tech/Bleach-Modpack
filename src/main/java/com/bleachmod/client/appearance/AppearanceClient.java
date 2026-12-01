@@ -26,6 +26,11 @@ public final class AppearanceClient {
                 .map(d -> d.getAppearance()).orElse(null);
     }
 
+    /** Active appearance (editor preview if open, otherwise synced character look), or null. */
+    public static AppearanceData activeLook(AbstractClientPlayer player) {
+        return look(player);
+    }
+
     /** Composed skin, or null to keep the player's Minecraft skin. */
     public static ResourceLocation skin(AbstractClientPlayer player) {
         AppearanceData look = look(player);

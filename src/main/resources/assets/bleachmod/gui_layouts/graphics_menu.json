@@ -1,0 +1,73 @@
+{
+  "anchor": "center",
+  "size": [920, 520],
+  "art_density": 2,
+  "max_width_fraction": 0.96,
+  "max_height_fraction": 0.96,
+  "debug": false,
+  "elements": [
+    {"id": "fill", "type": "image", "texture": "ui/window_fill.png", "pos": [58, 50], "size": [804, 438]},
+    {"id": "frame", "type": "image", "texture": "ui/window_frame.png", "pos": [52, 44], "size": [815, 450], "slice": [200, 40, 190, 40]},
+    {"id": "header", "type": "image", "texture": "ui/header_plaque.png", "pos": [240, 2]},
+    {"id": "title", "type": "text", "text": "{title}", "font": "bleachmod:title", "uppercase": true, "pos": [460, 39], "align": "center", "valign": "middle", "shadow": false, "letter_spacing": -3, "max_width": 350},
+
+    {"id": "sec_presets", "type": "text", "text": "{sec_presets}", "pos": [92, 82], "valign": "middle", "color": "#F4D35E", "scale": 0.95},
+    {"id": "preset_status", "type": "text", "text": "{preset_status}", "pos": [828, 82], "align": "right", "valign": "middle", "color": "#9BE8A0", "scale": 0.85, "max_width": 410},
+
+    {"id": "preset_ultra", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [92, 102], "size": [172, 34], "enabled_if": "preset_ultra_ok", "action": "preset:ultra", "text": "{preset_ultra_label}", "scale": 0.82},
+    {"id": "preset_light", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [278, 102], "size": [172, 34], "enabled_if": "preset_light_ok", "action": "preset:light", "text": "{preset_light_label}", "scale": 0.82},
+    {"id": "preset_bal", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [464, 102], "size": [172, 34], "enabled_if": "preset_bal_ok", "action": "preset:balanced", "text": "{preset_bal_label}", "scale": 0.82},
+    {"id": "preset_high", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [650, 102], "size": [172, 34], "enabled_if": "preset_high_ok", "action": "preset:high", "text": "{preset_high_label}", "scale": 0.82},
+
+    {"id": "sec_shader_toggles", "type": "text", "text": "{sec_shader_toggles}", "pos": [92, 156], "valign": "middle", "color": "#8CE0FF", "scale": 0.92},
+    {"id": "sec_camera_vfx", "type": "text", "text": "{sec_camera_vfx}", "pos": [474, 156], "valign": "middle", "color": "#8CE0FF", "scale": 0.92},
+
+    {"id": "sh_shadows_card", "type": "image", "texture": "character/attribute_card.png", "pos": [92, 174], "size": [356, 44]},
+    {"id": "sh_shadows_label", "type": "text", "text": "{sh_shadows_label}", "pos": [146, 196], "valign": "middle", "scale": 0.9, "max_width": 192},
+    {"id": "sh_shadows_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [346, 181], "size": [92, 30], "action": "toggle:shadows", "text": "{sh_shadows_btn}", "scale": 0.78},
+
+    {"id": "sh_clouds_card", "type": "image", "texture": "character/attribute_card.png", "pos": [92, 224], "size": [356, 44]},
+    {"id": "sh_clouds_label", "type": "text", "text": "{sh_clouds_label}", "pos": [146, 246], "valign": "middle", "scale": 0.9, "max_width": 192},
+    {"id": "sh_clouds_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [346, 231], "size": [92, 30], "action": "toggle:clouds", "text": "{sh_clouds_btn}", "scale": 0.78},
+
+    {"id": "sh_bloom_card", "type": "image", "texture": "character/attribute_card.png", "pos": [92, 274], "size": [356, 44]},
+    {"id": "sh_bloom_label", "type": "text", "text": "{sh_bloom_label}", "pos": [146, 296], "valign": "middle", "scale": 0.9, "max_width": 192},
+    {"id": "sh_bloom_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [346, 281], "size": [92, 30], "action": "toggle:bloom", "text": "{sh_bloom_btn}", "scale": 0.78},
+
+    {"id": "sh_godrays_card", "type": "image", "texture": "character/attribute_card.png", "pos": [92, 324], "size": [356, 44]},
+    {"id": "sh_godrays_label", "type": "text", "text": "{sh_godrays_label}", "pos": [146, 346], "valign": "middle", "scale": 0.9, "max_width": 192},
+    {"id": "sh_godrays_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [346, 331], "size": [92, 30], "action": "toggle:godrays", "text": "{sh_godrays_btn}", "scale": 0.78},
+
+    {"id": "sh_wind_card", "type": "image", "texture": "character/attribute_card.png", "pos": [92, 374], "size": [356, 44]},
+    {"id": "sh_wind_label", "type": "text", "text": "{sh_wind_label}", "pos": [146, 396], "valign": "middle", "scale": 0.9, "max_width": 192},
+    {"id": "sh_wind_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [346, 381], "size": [92, 30], "action": "toggle:wind", "text": "{sh_wind_btn}", "scale": 0.78},
+
+    {"id": "cam_mode_card", "type": "image", "texture": "character/attribute_card.png", "pos": [474, 172], "size": [356, 38]},
+    {"id": "cam_mode_label", "type": "text", "text": "{cam_mode_label}", "pos": [528, 191], "valign": "middle", "scale": 0.88, "max_width": 192},
+    {"id": "cam_mode_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [728, 177], "size": [92, 28], "action": "cycle:camera", "text": "{cam_mode_btn}", "scale": 0.76},
+
+    {"id": "cam_lock_card", "type": "image", "texture": "character/attribute_card.png", "pos": [474, 214], "size": [356, 38]},
+    {"id": "cam_lock_label", "type": "text", "text": "{cam_lock_label}", "pos": [528, 233], "valign": "middle", "scale": 0.88, "max_width": 192},
+    {"id": "cam_lock_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [728, 219], "size": [92, 28], "action": "toggle:lockon", "text": "{cam_lock_btn}", "scale": 0.76},
+
+    {"id": "vfx_wind_card", "type": "image", "texture": "character/attribute_card.png", "pos": [474, 256], "size": [356, 38]},
+    {"id": "vfx_wind_label", "type": "text", "text": "{vfx_wind_label}", "pos": [528, 275], "valign": "middle", "scale": 0.88, "max_width": 192},
+    {"id": "vfx_wind_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [728, 261], "size": [92, 28], "action": "toggle:stormwind", "text": "{vfx_wind_btn}", "scale": 0.76},
+
+    {"id": "vfx_combat_card", "type": "image", "texture": "character/attribute_card.png", "pos": [474, 298], "size": [356, 38]},
+    {"id": "vfx_combat_label", "type": "text", "text": "{vfx_combat_label}", "pos": [528, 317], "valign": "middle", "scale": 0.88, "max_width": 192},
+    {"id": "vfx_combat_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [728, 303], "size": [92, 28], "action": "toggle:combatfeel", "text": "{vfx_combat_btn}", "scale": 0.76},
+
+    {"id": "vfx_photon_card", "type": "image", "texture": "character/attribute_card.png", "pos": [474, 340], "size": [356, 38]},
+    {"id": "vfx_photon_label", "type": "text", "text": "{vfx_photon_label}", "pos": [528, 359], "valign": "middle", "scale": 0.88, "max_width": 192},
+    {"id": "vfx_photon_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [728, 345], "size": [92, 28], "action": "toggle:photon", "text": "{vfx_photon_btn}", "scale": 0.76},
+
+    {"id": "vfx_v7_card", "type": "image", "texture": "character/attribute_card.png", "pos": [474, 382], "size": [356, 38]},
+    {"id": "vfx_v7_label", "type": "text", "text": "{vfx_v7_label}", "pos": [528, 401], "valign": "middle", "scale": 0.88, "max_width": 192},
+    {"id": "vfx_v7_btn", "type": "button", "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [728, 387], "size": [92, 28], "action": "toggle:humanoidv7", "text": "{vfx_v7_btn}", "scale": 0.76},
+
+    {"id": "flame_left", "type": "image", "texture": "ui/corner_flame_left.png", "pos": [12, 412]},
+    {"id": "flame_right", "type": "image", "texture": "ui/corner_flame_right.png", "pos": [856, 412]},
+    {"id": "apply", "type": "button", "texture": "ui/footer_character.png", "states": ["normal", "hover", "pressed", "dim"], "pos": [72, 434], "enabled_if": "apply_ok", "action": "apply_shaders", "text": "{apply_label}", "scale": 0.88, "color": "#D8E6F5", "disabled_color": "#9AA6B8"}
+  ]
+}
