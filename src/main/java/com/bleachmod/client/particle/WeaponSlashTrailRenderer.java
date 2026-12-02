@@ -261,10 +261,9 @@ public final class WeaponSlashTrailRenderer {
         if (gt == lastTick) return;
         lastTick = gt;
 
-        for (Iterator<SlashArc> it = SLASHES.iterator(); it.hasNext(); ) {
-            SlashArc s = it.next();
+        for (int i = SLASHES.size() - 1; i >= 0; i--) {
+            SlashArc s = SLASHES.get(i);
             s.age += 1.0;
-            // Track owner position right up to the explosive snap moment so the slash erupts where the player lunged!
             if (s.age <= s.delayTicks + 1.0 && s.shape != ArcShape.QUINCY_RELEASE) {
                 var ent = mc.level.getEntity(s.ownerId);
                 if (ent != null) {
@@ -282,10 +281,14 @@ public final class WeaponSlashTrailRenderer {
                             SoundSource.PLAYERS, s.heavy ? 0.55F : 0.38F, s.audioPitch, false);
                 }
             }
-            if (s.age >= s.maxAge) it.remove();
+            if (s.age >= s.maxAge) {
+                int last = SLASHES.size() - 1;
+                if (i != last) SLASHES.set(i, SLASHES.get(last));
+                SLASHES.remove(last);
+            }
         }
-        for (Iterator<TrailSpark> it = SPARKS.iterator(); it.hasNext(); ) {
-            TrailSpark sp = it.next();
+        for (int i = SPARKS.size() - 1; i >= 0; i--) {
+            TrailSpark sp = SPARKS.get(i);
             sp.age += 1.0;
             sp.x += sp.vx;
             sp.y += sp.vy;
@@ -293,7 +296,11 @@ public final class WeaponSlashTrailRenderer {
             sp.vx *= 0.87;
             sp.vy *= 0.87;
             sp.vz *= 0.87;
-            if (sp.age >= sp.maxAge) it.remove();
+            if (sp.age >= sp.maxAge) {
+                int last = SPARKS.size() - 1;
+                if (i != last) SPARKS.set(i, SPARKS.get(last));
+                SPARKS.remove(last);
+            }
         }
     }
 

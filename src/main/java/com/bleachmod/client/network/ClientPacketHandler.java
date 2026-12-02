@@ -97,6 +97,8 @@ public final class ClientPacketHandler {
                 if (nbt.contains("senbonHud")) data.getStatus().readSenbonHud(nbt.getCompound("senbonHud"));
                 if(nbt.contains("benihimeHud"))data.getStatus().readBenihimeHud(nbt.getCompound("benihimeHud"));
                 if (nbt.contains("guardView")) data.getGuard().readSnapshot(nbt.getCompound("guardView"));
+                if (nbt.contains("statusView")) data.getStatus().readObserverSnapshot(nbt.getCompound("statusView"));
+                if (nbt.contains("quincyView")) data.getQuincy().readObserverSnapshot(nbt.getCompound("quincyView"));
                 if (nbt.contains("techniqueHud")) data.getStatus().readTechniqueHud(nbt.getCompound("techniqueHud"));
             });
         }

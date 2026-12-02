@@ -24,6 +24,8 @@ import java.util.*;
 public final class MvpRegressionTest {
     private static int count;
     public static void main(String[] args) {
+        test("Onda 4B Multiplayer remote observer snapshots (statusView/quincyView) & wire packets", com.bleachmod.common.Onda4bMultiplayerRegression::remoteObserverSnapshotsAndWirePackets);
+        test("Onda 4A Greedy 2D/1D SkinLayers3D mesh quad reduction & hidden-face culling", com.bleachmod.common.Onda4aPerfRegression::greedySkin3dMeshReduction);
         test("Onda 3C 3D Shinigami Yari & 3D Crimson Quincy Bow models/overrides", com.bleachmod.common.Onda3cRegression::assets3dYariAndCrimsonBow);
         test("Onda 3C 15 individual Zanpakuto animations (84 total) & per-weapon clip routing", com.bleachmod.common.Onda3cRegression::individualZanpakutoAnimationsAndRouting);
         test("Onda 3B 69 v7 clips & Katana/Quincy/Flight/Reaction routing", com.bleachmod.common.Onda3bRegression::all69ClipsAndNewCombatRouting);

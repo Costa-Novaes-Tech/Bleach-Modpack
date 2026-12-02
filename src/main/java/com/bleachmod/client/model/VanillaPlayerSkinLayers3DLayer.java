@@ -1,9 +1,11 @@
 package com.bleachmod.client.model;
 
 import com.bleachmod.client.appearance.AppearanceClient;
+import com.bleachmod.client.compat.OculusShadowState;
 import com.bleachmod.common.appearance.AppearanceData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -18,15 +20,17 @@ import net.minecraft.world.item.Items;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-import java.util.List;
 import java.util.Map;
 
 /**
- * Mirrors Articulated Skin Layers 3D + 5 modular 3D Head Accessories onto the vanilla {@link PlayerModel}
- * so the player's 3D hair, horns, eyepatch, beard, and 3D skin layers remain visible during legacy
- * Bankai/Vollständig cinematics and when {@code Modelo 3D v7} is toggled OFF.
+ * Mirrors greedy-meshed Articulated Skin Layers 3D + 5 modular 3D Head Accessories onto the vanilla
+ * {@link PlayerModel} during legacy cinematics / when {@code Modelo 3D v7} is OFF.
+ * Onda 4A optimized: skips Oculus Shadow Pass and applies 28m/48m distance LOD.
  */
 public final class VanillaPlayerSkinLayers3DLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+    private static final double SKIN3D_LOD_DIST_SQR = 28.0 * 28.0;
+    private static final double ACC3D_LOD_DIST_SQR = 48.0 * 48.0;
+
     public VanillaPlayerSkinLayers3DLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
         super(parent);
     }
@@ -35,9 +39,13 @@ public final class VanillaPlayerSkinLayers3DLayer extends RenderLayer<AbstractCl
     public void render(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight,
                        AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (player.isInvisible() || player.isSpectator()) return;
+        if (player.isInvisible() || player.isSpectator() || OculusShadowState.isShadowPass()) return;
+        double distSqr = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                .distanceToSqr(player.getX(), player.getY(), player.getZ());
+        if (distSqr > ACC3D_LOD_DIST_SQR) return;
+
         AppearanceData look = AppearanceClient.activeLook(player);
-        boolean enable3d = look == null || look.skinLayers3d();
+        boolean enable3d = (look == null || look.skinLayers3d()) && distSqr <= SKIN3D_LOD_DIST_SQR;
         SkinLayers3DMeshBuilder.HeadAccessoryFlags acc = SkinLayers3DMeshBuilder.HeadAccessoryFlags.fromAppearance(look);
         if (!enable3d && !acc.any()) return;
 
@@ -50,10 +58,9 @@ public final class VanillaPlayerSkinLayers3DLayer extends RenderLayer<AbstractCl
 
         if (enable3d) {
             ResourceLocation tex = player.getSkinTextureLocation();
-            Map<String, List<SkinLayers3DMeshBuilder.VoxelBox>> meshes = SkinLayers3DMeshBuilder.getVanillaNpcMeshes(tex);
+            Map<String, SkinLayers3DMeshBuilder.SkinQuad[]> meshes = SkinLayers3DMeshBuilder.getVanillaNpcMeshes(tex);
             if (!meshes.isEmpty()) {
                 VertexConsumer vc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(tex));
-                // Suppress Hat 3D extrusion when 3D Spiky Hair or Bangs cover the head to avoid z-conflict
                 boolean suppressHat = acc.spikyHair() || acc.faceBangs();
                 if (headSt.isEmpty() && !suppressHat) renderPart(poseStack, vc, model.head, meshes.get("head"), packedLight);
                 if (!chestBlocked) {
@@ -79,13 +86,13 @@ public final class VanillaPlayerSkinLayers3DLayer extends RenderLayer<AbstractCl
     }
 
     private static void renderPart(PoseStack poseStack, VertexConsumer vc, ModelPart part,
-                                   List<SkinLayers3DMeshBuilder.VoxelBox> boxes, int packedLight) {
-        if (boxes == null || boxes.isEmpty()) return;
+                                   SkinLayers3DMeshBuilder.SkinQuad[] quads, int packedLight) {
+        if (quads == null || quads.length == 0) return;
         poseStack.pushPose();
         part.translateAndRotate(poseStack);
         Matrix4f m = poseStack.last().pose();
         Matrix3f n = poseStack.last().normal();
-        SkinLayers3DMeshBuilder.emitBoxes(vc, m, n, boxes, packedLight);
+        SkinLayers3DMeshBuilder.emitQuads(vc, m, n, quads, packedLight);
         poseStack.popPose();
     }
 }

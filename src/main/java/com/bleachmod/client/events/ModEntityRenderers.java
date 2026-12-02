@@ -71,6 +71,10 @@ public class ModEntityRenderers {
         }
     }
     public static class QuestNpcRenderer extends MobRenderer<QuestNpcEntity, PlayerModel<QuestNpcEntity>> {
+        private static final java.util.Set<String> STEVE_FALLBACK_NPCS = java.util.Set.of("jidanbo", "ganju", "kukaku", "hanataro", "ururu", "kon");
+        private static final ResourceLocation STEVE_TEX = new ResourceLocation("minecraft", "textures/entity/player/wide/steve.png");
+        private static final java.util.Map<String, ResourceLocation> NPC_TEX_CACHE = new java.util.HashMap<>();
+
         public QuestNpcRenderer(EntityRendererProvider.Context context) {
             super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
             this.addLayer(new com.bleachmod.client.model.NpcSkinLayers3DLayer(this));
@@ -78,9 +82,9 @@ public class ModEntityRenderers {
 
         @Override
         public ResourceLocation getTextureLocation(QuestNpcEntity entity) {
-            if (java.util.Set.of("jidanbo", "ganju", "kukaku", "hanataro", "ururu", "kon").contains(entity.getNpcId()))
-                return new ResourceLocation("minecraft", "textures/entity/player/wide/steve.png");
-            return Reference.id("textures/entity/" + entity.getNpcId() + ".png");
+            String id = entity.getNpcId();
+            if (STEVE_FALLBACK_NPCS.contains(id)) return STEVE_TEX;
+            return NPC_TEX_CACHE.computeIfAbsent(id, k -> Reference.id("textures/entity/" + k + ".png"));
         }
     }
 }

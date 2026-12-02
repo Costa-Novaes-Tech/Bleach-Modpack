@@ -158,6 +158,21 @@ public class QuincyData {
         vollstandigActive=false;
     }
 
+    public CompoundTag observerSnapshot() {
+        CompoundTag tag = new CompoundTag();
+        tag.putString("kitId", kitId);
+        tag.putBoolean("vollstandigActive", vollstandigActive);
+        tag.putBoolean("lichtRegenActive", lichtRegenActive);
+        return tag;
+    }
+
+    public void readObserverSnapshot(CompoundTag tag) {
+        if (tag == null) return;
+        if (tag.contains("kitId")) setKitId(tag.getString("kitId"));
+        if (tag.contains("vollstandigActive")) vollstandigActive = tag.getBoolean("vollstandigActive");
+        if (tag.contains("lichtRegenActive")) lichtRegenActive = tag.getBoolean("lichtRegenActive");
+    }
+
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         tag.putString("kitId", kitId);

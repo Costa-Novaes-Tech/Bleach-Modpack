@@ -388,6 +388,21 @@ public class StatusData {
         flameDashHitEntities.clear();
     }
 
+    public CompoundTag observerSnapshot() {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("hasCreatedCharacter", hasCreatedCharacter);
+        tag.putBoolean("dodging", dodging);
+        tag.putBoolean("actionCharging", actionCharging);
+        return tag;
+    }
+
+    public void readObserverSnapshot(CompoundTag tag) {
+        if (tag == null) return;
+        if (tag.contains("hasCreatedCharacter")) hasCreatedCharacter = tag.getBoolean("hasCreatedCharacter");
+        if (tag.contains("dodging")) dodging = tag.getBoolean("dodging");
+        if (tag.contains("actionCharging")) actionCharging = tag.getBoolean("actionCharging");
+    }
+
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("hasCreatedCharacter", hasCreatedCharacter);

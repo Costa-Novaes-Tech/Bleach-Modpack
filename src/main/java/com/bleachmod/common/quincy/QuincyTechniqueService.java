@@ -312,6 +312,7 @@ public final class QuincyTechniqueService {
         player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.1F, 1.4F);
         SyncHelper.resources(player);
+        SyncHelper.appearance(player);
     }
 
     public static void executeBlutVeneStep(ServerPlayer player, PlayerData data, int forward, int left) {
@@ -475,6 +476,7 @@ public final class QuincyTechniqueService {
                 SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.2F, 1.8F);
 
         SyncHelper.resources(player);
+        SyncHelper.appearance(player);
 
     }
 
@@ -872,6 +874,7 @@ public final class QuincyTechniqueService {
         if (quincy.isLichtRegenActive()) {
 
             quincy.advanceLichtRegen();
+            boolean finishedNow = !quincy.isLichtRegenActive();
 
             int fired = quincy.getLichtRegenFiredCount();
 
@@ -918,6 +921,9 @@ public final class QuincyTechniqueService {
 
                         SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.7F, 1.6F + rand.nextFloat() * 0.4F);
 
+            }
+            if (finishedNow) {
+                SyncHelper.appearance(player);
             }
 
         }

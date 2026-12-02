@@ -61,6 +61,7 @@ public final class CapabilityEvents {
                 PlayerCapability.get(player).ifPresent(com.bleachmod.common.appearance.AppearanceService::normalize);
                 SyncHelper.questRegistry(player);
                 SyncHelper.full(player);
+                SyncHelper.appearance(player);
             }
         }
 

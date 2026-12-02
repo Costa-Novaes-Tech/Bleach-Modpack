@@ -273,13 +273,18 @@ public final class BleachVfxRenderer {
         if (gt == lastTick) return;
         lastTick = gt;
 
-        for (Iterator<Burst> it = BURSTS.iterator(); it.hasNext(); ) {
-            Burst b = it.next();
+        // O(1) swap-remove avoids O(n^2) shifting
+        for (int i = BURSTS.size() - 1; i >= 0; i--) {
+            Burst b = BURSTS.get(i);
             b.age += 1.0;
-            if (b.age >= b.maxAge) it.remove();
+            if (b.age >= b.maxAge) {
+                int last = BURSTS.size() - 1;
+                if (i != last) BURSTS.set(i, BURSTS.get(last));
+                BURSTS.remove(last);
+            }
         }
-        for (Iterator<Spark> it = SPARKS.iterator(); it.hasNext(); ) {
-            Spark s = it.next();
+        for (int i = SPARKS.size() - 1; i >= 0; i--) {
+            Spark s = SPARKS.get(i);
             s.age += 1.0;
             s.x += s.vx;
             s.y += s.vy;
@@ -287,10 +292,14 @@ public final class BleachVfxRenderer {
             s.vx *= s.drag;
             s.vy = s.vy * s.drag - s.gravity;
             s.vz *= s.drag;
-            if (s.age >= s.maxAge) it.remove();
+            if (s.age >= s.maxAge) {
+                int last = SPARKS.size() - 1;
+                if (i != last) SPARKS.set(i, SPARKS.get(last));
+                SPARKS.remove(last);
+            }
         }
-        for (Iterator<SmokePlume> it = PLUMES.iterator(); it.hasNext(); ) {
-            SmokePlume p = it.next();
+        for (int i = PLUMES.size() - 1; i >= 0; i--) {
+            SmokePlume p = PLUMES.get(i);
             p.age += 1.0;
             p.x += p.vx;
             p.y += p.vy;
@@ -299,7 +308,11 @@ public final class BleachVfxRenderer {
             p.vz *= 0.93;
             p.vy *= 0.96;
             p.spin += p.spinRate;
-            if (p.age >= p.maxAge) it.remove();
+            if (p.age >= p.maxAge) {
+                int last = PLUMES.size() - 1;
+                if (i != last) PLUMES.set(i, PLUMES.get(last));
+                PLUMES.remove(last);
+            }
         }
     }
 
@@ -312,6 +325,8 @@ public final class BleachVfxRenderer {
 
         float pt = event.getPartialTick();
         Vec3 cam = event.getCamera().getPosition();
+        org.joml.Vector3f look = event.getCamera().getLookVector();
+        double lx = look.x(), ly = look.y(), lz = look.z();
         Matrix4f m = event.getPoseStack().last().pose();
         Matrix3f nm = event.getPoseStack().last().normal();
         var buffers = mc.renderBuffers().bufferSource();
@@ -321,46 +336,54 @@ public final class BleachVfxRenderer {
         boolean night = tod >= 12800L && tod <= 23200L;
         float glowGain = night ? 0.84F : 1.08F;
 
-        // Pass 1: Framing FBM blast smoke plumes (provides crisp contrast behind luminous energy in bright daylight)
+        // Pass 1: Framing FBM blast smoke plumes (with behind-camera frustum culling!)
         if (!PLUMES.isEmpty()) {
             RenderType rt = RenderType.entityTranslucent(ensureBlastCloudTex());
             VertexConsumer cv = buffers.getBuffer(rt);
             boolean drew = false;
-            for (SmokePlume p : PLUMES) {
+            for (int i = 0, sz = PLUMES.size(); i < sz; i++) {
+                SmokePlume p = PLUMES.get(i);
                 double life = Mth.clamp((p.age + pt) / p.maxAge, 0.0, 1.0);
+                float r = Mth.lerp((float) life, p.startRadius, p.endRadius);
+                double rx = p.x + p.vx * pt - cam.x;
+                double ry = p.y + p.vy * pt - cam.y;
+                double rz = p.z + p.vz * pt - cam.z;
+                if (rx * lx + ry * ly + rz * lz < -r * 1.25) continue;
+                double distSqr = rx * rx + ry * ry + rz * rz;
+                if (distSqr < 1.44 || distSqr > 96.0 * 96.0) continue;
                 float env = (float) Math.sin(Math.pow(life, 0.65) * Math.PI);
-                Vec3 rel = new Vec3(p.x + p.vx * pt, p.y + p.vy * pt, p.z + p.vz * pt).subtract(cam);
-                if (rel.lengthSqr() < 1.2 * 1.2) continue;
                 int a = Math.max(0, Math.min(200, (int) (p.maxAlpha * env * (night ? 0.72F : 1.0F) * 255.0F)));
                 if (a <= 4) continue;
-                float r = Mth.lerp((float) life, p.startRadius, p.endRadius);
-                emitBillboard(cv, m, nm, rel, r, p.spin + p.spinRate * pt,
+                emitBillboard(cv, m, nm, new Vec3(rx, ry, rz), r, p.spin + p.spinRate * pt,
                         (p.rgb >> 16) & 0xFF, (p.rgb >> 8) & 0xFF, p.rgb & 0xFF, a);
                 drew = true;
             }
             if (drew) buffers.endBatch(rt);
         }
 
-        // Pass 2: Translucent outer saturated shockwave rings & neon energy containment halos (no flat dull domes!)
+        // Pass 2: Translucent outer saturated shockwave rings (with behind-camera & 96m distance culling!)
         if (!BURSTS.isEmpty()) {
             VertexConsumer solid = buffers.getBuffer(Types.SOLID_GLOW);
             boolean drewSolid = false;
-            for (Burst b : BURSTS) {
+            for (int i = 0, sz = BURSTS.size(); i < sz; i++) {
+                Burst b = BURSTS.get(i);
+                double rx = b.pos.x - cam.x, ry = b.pos.y - cam.y, rz = b.pos.z - cam.z;
+                double cullR = b.radius * (b.style == ReiatsuVfxPalette.Style.REISHI_PILLAR ? 3.8 : 1.5);
+                if (rx * lx + ry * ly + rz * lz < -cullR) continue;
+                if (rx * rx + ry * ry + rz * rz > 96.0 * 96.0) continue;
                 double t = Mth.clamp((b.age + pt) / b.maxAge, 0.0, 1.0);
-                Vec3 rel = b.pos.subtract(cam);
+                Vec3 rel = new Vec3(rx, ry, rz);
                 float easeOut = (float) (1.0 - Math.pow(1.0 - t, 3.0));
                 float fade = (float) Math.pow(1.0 - t, 1.30);
                 int outA = Math.max(0, Math.min(215, (int) (170.0F * fade * glowGain)));
                 if (outA <= 4) continue;
 
-                // Saturated outer shockwave halo ring (frames the razor-bright LED inner ring!)
                 double ringR = b.radius * (0.28 + 0.96 * easeOut);
                 double ringW = Math.max(0.07, b.radius * 0.13 * (1.0 - 0.55 * t));
                 emitHorizontalRing(solid, m, rel.add(0, 0.08, 0), ringR, ringW, 32, b.palette.outerRgb, outA);
                 if (b.style == ReiatsuVfxPalette.Style.REISHI_PILLAR) {
                     emitVerticalPillar(solid, m, rel, b.radius * 0.38 * (1.0 - 0.30 * t), b.radius * 3.8 * (0.38 + 0.62 * easeOut), b.palette.outerRgb, (int) (outA * 0.58F));
                 } else if (b.style == ReiatsuVfxPalette.Style.SHOCKWAVE_BLAST || b.style == ReiatsuVfxPalette.Style.CRIMSON_BURST) {
-                    // Subtle wispy outer shock-veil (low opacity so internal LED filaments & gyro-rings blaze through crisply!)
                     emitEnergySphere(solid, m, rel, b.radius * (0.30 + 0.72 * easeOut), b.palette.outerRgb, (int) (outA * 0.22F));
                 }
                 drewSolid = true;
@@ -368,13 +391,17 @@ public final class BleachVfxRenderer {
             if (drewSolid) buffers.endBatch(Types.SOLID_GLOW);
         }
 
-        // Pass 3: Next-Gen Emissive "LED-Neon" Multi-Layer Core — blazing white-hot inner filaments + saturated neon rims
-        //         + tilted 3D gyro-rings + spiraling plasma helices + crescent slash-waves + radial light shards!
+        // Pass 3: Next-Gen Emissive "LED-Neon" Multi-Layer Core (with behind-camera & 96m distance culling!)
         VertexConsumer add = buffers.getBuffer(Types.ENERGY);
         boolean drewAdd = false;
-        for (Burst b : BURSTS) {
+        for (int i = 0, sz = BURSTS.size(); i < sz; i++) {
+            Burst b = BURSTS.get(i);
+            double brx = b.pos.x - cam.x, bry = b.pos.y - cam.y, brz = b.pos.z - cam.z;
+            double cullR = b.radius * (b.style == ReiatsuVfxPalette.Style.REISHI_PILLAR ? 4.2 : 1.6);
+            if (brx * lx + bry * ly + brz * lz < -cullR) continue;
+            if (brx * brx + bry * bry + brz * brz > 96.0 * 96.0) continue;
             double t = Mth.clamp((b.age + pt) / b.maxAge, 0.0, 1.0);
-            Vec3 rel = b.pos.subtract(cam);
+            Vec3 rel = new Vec3(brx, bry, brz);
             float easeOut = (float) (1.0 - Math.pow(1.0 - t, 2.5));
             float coreFade = (float) Math.pow(1.0 - t, 1.55);
             int coreA = Math.max(0, Math.min(250, (int) (240.0F * coreFade * glowGain)));

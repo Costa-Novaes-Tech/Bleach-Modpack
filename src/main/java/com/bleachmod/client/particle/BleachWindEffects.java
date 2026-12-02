@@ -263,7 +263,10 @@ public final class BleachWindEffects {
         BlockPos playerBlock = mc.player.blockPosition();
         boolean playerOutdoors = mc.level.canSeeSky(playerBlock.above());
 
-        currentClimate = classifyClimate(mc.level, playerBlock);
+        // Throttle Voronoi biome lookup to every 6 ticks (or on level change) instead of every tick!
+        if ((gt % 6L) == 0L || currentClimate == null) {
+            currentClimate = classifyClimate(mc.level, playerBlock);
+        }
         BleachWindModel.Sample wind = BleachWindModel.sample(timeSec, rain, thunder, currentClimate);
 
         float targetExposure = playerOutdoors ? 1.0F : 0.0F;
@@ -279,27 +282,40 @@ public final class BleachWindEffects {
         float targetGustWave = Mth.clamp((float) (0.20 + 0.52 * surgePrimary + 0.22 * surgePulse + wind.gustPeak() * 0.28), 0.12F, 1.0F);
         sandstormGustWave += (targetGustWave - sandstormGustWave) * 0.06F;
 
-        for (Iterator<WindRibbon> it = RIBBONS.iterator(); it.hasNext(); ) {
-            WindRibbon rb = it.next();
+        // O(1) swap-remove avoids O(n^2) ArrayList shifting every tick!
+        for (int i = RIBBONS.size() - 1; i >= 0; i--) {
+            WindRibbon rb = RIBBONS.get(i);
             rb.age += 1.0;
-            if (rb.age >= rb.maxAge) it.remove();
+            if (rb.age >= rb.maxAge) {
+                int last = RIBBONS.size() - 1;
+                if (i != last) RIBBONS.set(i, RIBBONS.get(last));
+                RIBBONS.remove(last);
+            }
         }
-        for (Iterator<CloudBillow> it = BILLOWS.iterator(); it.hasNext(); ) {
-            CloudBillow b = it.next();
+        for (int i = BILLOWS.size() - 1; i >= 0; i--) {
+            CloudBillow b = BILLOWS.get(i);
             b.age += 1.0;
             b.x += b.vx;
             b.y += b.vy;
             b.z += b.vz;
             b.spin += b.spinRate;
-            if (b.age >= b.maxAge) it.remove();
+            if (b.age >= b.maxAge) {
+                int last = BILLOWS.size() - 1;
+                if (i != last) BILLOWS.set(i, BILLOWS.get(last));
+                BILLOWS.remove(last);
+            }
         }
-        for (Iterator<StormParticle> it = PARTICLES.iterator(); it.hasNext(); ) {
-            StormParticle p = it.next();
+        for (int i = PARTICLES.size() - 1; i >= 0; i--) {
+            StormParticle p = PARTICLES.get(i);
             p.age += 1.0;
             p.x += p.vx;
             p.y += p.vy;
             p.z += p.vz;
-            if (p.age >= p.maxAge || p.y < playerPos.y - 12.0) it.remove();
+            if (p.age >= p.maxAge || p.y < playerPos.y - 12.0) {
+                int last = PARTICLES.size() - 1;
+                if (i != last) PARTICLES.set(i, PARTICLES.get(last));
+                PARTICLES.remove(last);
+            }
         }
 
         // 1. Subtle directional wind ribbons (clear & rainy gusts)
@@ -357,7 +373,8 @@ public final class BleachWindEffects {
                 : (1.5 + RNG.nextDouble() * 9.5));
         BlockPos pos = BlockPos.containing(sx, sy, sz);
         if (!level.canSeeSky(pos)) return;
-        if (classifyClimate(level, pos) != wind.climate()) return;
+        // Skip expensive Voronoi biome lookup for nearby local plumes already inside the player's current storm biome
+        if (!envelopingClose && classifyClimate(level, pos) != wind.climate()) return;
 
         double speed = (desert ? (envelopingClose ? 0.68 : 0.50) : 0.32) + wind.strength() * 0.28 + RNG.nextDouble() * 0.16;
         CloudBillow b = new CloudBillow();
@@ -539,11 +556,13 @@ public final class BleachWindEffects {
 
         float pt = event.getPartialTick();
         Vec3 cam = event.getCamera().getPosition();
+        org.joml.Vector3f look = event.getCamera().getLookVector();
+        double lx = look.x(), ly = look.y(), lz = look.z();
         Matrix4f matrix = event.getPoseStack().last().pose();
         Matrix3f normalMat = event.getPoseStack().last().normal();
         var buffers = mc.renderBuffers().bufferSource();
 
-        // Pass 1: Volumetric Textured Dust Wall (Haboob) + Rolling Sand/Snow Clouds!
+        // Pass 1: Volumetric Textured Dust Wall (Haboob) + Rolling Sand/Snow Clouds (with camera-cone frustum culling!)
         boolean drawDustWall = sandstormIntensity > 0.05F && skyExposure > 0.1F;
         boolean drawBlizzardWall = blizzardIntensity > 0.05F && skyExposure > 0.1F;
         if (!BILLOWS.isEmpty() || drawDustWall || drawBlizzardWall) {
@@ -555,18 +574,16 @@ public final class BleachWindEffects {
             double timeSec = (mc.level.getGameTime() + pt) / 20.0;
             BleachWindModel.Sample wind = BleachWindModel.sample(timeSec, mc.level.getRainLevel(pt), mc.level.getThunderLevel(pt), currentClimate);
 
-            // Advancing Sculpted Haboob Dust-Wall / Blizzard Front rolling across the biome!
             if (drawDustWall || drawBlizzardWall) {
                 boolean desert = drawDustWall;
                 float intensity = desert ? sandstormIntensity : blizzardIntensity;
                 Vec3 dir = wind.direction();
                 Vec3 perp = new Vec3(-dir.z, 0.0, dir.x);
-                // Advancing Haboob wall closes in from 36m to ~14.5m AND a 360-degree enveloping dust curtain surrounds the player!
                 double wallDist = desert ? Mth.lerp(intensity, 36.0, 14.5) : Mth.lerp(intensity, 36.0, 16.0);
                 Vec3 playerPos = mc.player.getPosition(pt);
                 Vec3 wallCenter = playerPos.subtract(dir.scale(wallDist));
 
-                // 360-degree enveloping desert dust veil (10..16m around the player in EVERY direction so the storm truly blankets the biome even with shaders!)
+                // 360-degree enveloping desert dust veil (frustum-culled so behind-camera panels pay zero GPU overdraw!)
                 if (desert) {
                     int veilCount = 18;
                     float veilGain = 0.80F + 0.55F * sandstormGustWave;
@@ -574,48 +591,49 @@ public final class BleachWindEffects {
                         double ang = (k / (double) veilCount) * Math.PI * 2.0 + timeSec * 0.11;
                         double dist = 10.5 + Math.sin(timeSec * 0.6 + k * 1.7) * 3.0;
                         double vy = 0.8 + (k % 3) * 2.3 + Math.cos(timeSec * 0.7 + k) * 0.7;
-                        Vec3 vPos = playerPos.add(Math.cos(ang) * dist, vy, Math.sin(ang) * dist);
                         float rad = 6.2F + (k % 3) * 1.4F;
+                        double rx = playerPos.x + Math.cos(ang) * dist - cam.x;
+                        double ry = playerPos.y + vy - cam.y;
+                        double rz = playerPos.z + Math.sin(ang) * dist - cam.z;
+                        if (rx * lx + ry * ly + rz * lz < -rad * 1.15) continue;
                         int va = Math.max(0, Math.min(168, (int) (118.0F * intensity * veilGain)));
                         if (va > 6) {
                             int vr = night ? 116 : 186;
                             int vg = night ? 82 : 134;
                             int vb = night ? 44 : 74;
-                            emitCloudBillboard(cv, matrix, normalMat, vPos.subtract(cam), rad,
+                            emitCloudBillboard(cv, matrix, normalMat, new Vec3(rx, ry, rz), rad,
                                     (float) (timeSec * 0.24 * (k % 2 == 0 ? 1 : -1) + k * 0.9), vr, vg, vb, va);
                             cloudEmitted = true;
                         }
                     }
                 }
 
-                // 3-tier sculpted cloud bank with distinct dark-terracotta churning base -> warm ochre mid-wall -> sunlit golden crest!
+                // 3-tier sculpted cloud bank (frustum-culled per billboard!)
                 for (int i = -6; i <= 6; i++) {
                     double sway = Math.sin(timeSec * 0.75 + i * 1.45) * 2.6;
                     double lateral = i * 6.2 + sway;
                     for (int tier = 0; tier < 3; tier++) {
-                        // Uneven billowing top profile so the Haboob crest looks like towering thunderhead dust domes (never a flat line!)
                         double dome = Math.sin(i * 0.85 + timeSec * 0.35) * 2.2 + Math.cos(i * 1.65 - timeSec * 0.25) * 1.4;
                         double baseH = tier == 0 ? 2.2 : (tier == 1 ? 6.8 + dome * 0.45 : 12.2 + dome);
                         double hOff = baseH + Math.cos(timeSec * 0.65 + i * 0.95 + tier * 1.3) * 1.1;
-                        // Leading ground-surge nose & overhanging crest like a real desert Haboob density current
                         double overhang = tier == 0 ? 2.2 : (tier == 2 ? 1.8 : 0.0);
                         double depthJitter = Math.sin(i * 2.1 + tier * 1.7) * 3.4 + overhang;
-                        Vec3 bPos = wallCenter.add(perp.scale(lateral)).add(dir.scale(depthJitter)).add(0.0, hOff, 0.0);
+                        double rx = wallCenter.x + perp.x * lateral + dir.x * depthJitter - cam.x;
+                        double ry = wallCenter.y + hOff - cam.y;
+                        double rz = wallCenter.z + perp.z * lateral + dir.z * depthJitter - cam.z;
                         float radius = (tier == 0 ? 5.6F : (tier == 1 ? 7.2F : 6.4F)) * (0.88F + 0.24F * intensity);
+                        if (rx * lx + ry * ly + rz * lz < -radius * 1.15) continue;
                         float edgeFade = 1.0F - Math.abs(i) / 7.2F;
 
                         int cr, cg, cb, a;
                         if (desert) {
                             if (tier == 0) {
-                                // Dense dark terracotta-umber churning base skimming the sand
                                 cr = night ? 92 : 138; cg = night ? 62 : 90; cb = night ? 34 : 48;
                                 a = (int) (162.0F * intensity * edgeFade);
                             } else if (tier == 1) {
-                                // Sculpted warm burnt-ochre mid wall
                                 cr = night ? 124 : 182; cg = night ? 86 : 126; cb = night ? 48 : 68;
                                 a = (int) (136.0F * intensity * edgeFade);
                             } else {
-                                // Bright sunlit sandy-gold billowing top plumes silhouetted against pale dusty sky!
                                 cr = night ? 152 : 228; cg = night ? 114 : 186; cb = night ? 70 : 122;
                                 a = (int) (108.0F * intensity * edgeFade);
                             }
@@ -625,7 +643,7 @@ public final class BleachWindEffects {
                         }
                         a = Math.max(0, Math.min(185, a));
                         if (a > 6) {
-                            emitCloudBillboard(cv, matrix, normalMat, bPos.subtract(cam), radius,
+                            emitCloudBillboard(cv, matrix, normalMat, new Vec3(rx, ry, rz), radius,
                                     (float) (timeSec * 0.18 * (i % 2 == 0 ? 1 : -1) + i * 1.1 + tier * 1.7), cr, cg, cb, a);
                             cloudEmitted = true;
                         }
@@ -633,20 +651,25 @@ public final class BleachWindEffects {
                 }
             }
 
-            // Rolling foreground & mid-ground dust/snow clouds (smooth lens fade from 2.0m..4.6m so plumes sweep right past player!)
+            // Rolling foreground & mid-ground dust/snow clouds (frustum-culled!)
             float gustBoost = currentClimate == BleachWindModel.BiomeClimate.DESERT_SANDSTORM ? (0.78F + 0.42F * sandstormGustWave) : 1.0F;
-            for (CloudBillow b : BILLOWS) {
+            for (int i = 0, sz = BILLOWS.size(); i < sz; i++) {
+                CloudBillow b = BILLOWS.get(i);
                 double life = Mth.clamp((b.age + pt) / b.maxAge, 0.0, 1.0);
+                float radius = Mth.lerp((float) life, b.startRadius, b.endRadius);
+                double rx = b.x + b.vx * pt - cam.x;
+                double ry = b.y + b.vy * pt - cam.y;
+                double rz = b.z + b.vz * pt - cam.z;
+                if (rx * lx + ry * ly + rz * lz < -radius * 1.15) continue;
+                double camDistSqr = rx * rx + ry * ry + rz * rz;
+                if (camDistSqr < 4.0) continue;
+                double camDist = Math.sqrt(camDistSqr);
                 float env = (float) Math.sin(life * Math.PI);
-                Vec3 rel = new Vec3(b.x + b.vx * pt, b.y + b.vy * pt, b.z + b.vz * pt).subtract(cam);
-                double camDist = rel.length();
-                if (camDist < 2.0) continue;
                 float nearFade = (float) Mth.clamp((camDist - 2.0) / 2.8, 0.0, 1.0);
                 int a = Math.max(0, Math.min(172, (int) (b.maxAlpha * gustBoost * env * nearFade * 255.0F)));
                 if (a <= 4) continue;
-                float radius = Mth.lerp((float) life, b.startRadius, b.endRadius);
                 float crScale = night ? 0.68F : 1.0F;
-                emitCloudBillboard(cv, matrix, normalMat, rel, radius, b.spin + b.spinRate * pt,
+                emitCloudBillboard(cv, matrix, normalMat, new Vec3(rx, ry, rz), radius, b.spin + b.spinRate * pt,
                         (int) (b.r * crScale), (int) (b.g * crScale), (int) (b.b * crScale), a);
                 cloudEmitted = true;
             }

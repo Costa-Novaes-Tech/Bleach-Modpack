@@ -15,6 +15,8 @@ import net.minecraftforge.fml.common.Mod;
 /** Explicit QA launch property + isolated run directory. Never opens or replaces an existing save. */
 @Mod.EventBusSubscriber(modid=Reference.MOD_ID,value=Dist.CLIENT)
 public final class BenihimeQaBootstrap {
+    private static final boolean QA_ENABLED = Boolean.getBoolean("bleachmod.benihimeQa");
+    private static final boolean FAST_QA = Boolean.getBoolean("bleachmod.cinematicQaFast");
     private static boolean created,started;
     private static int ready;
     private static boolean actualStarted,actualSeen,followCompleted;
@@ -24,7 +26,7 @@ public final class BenihimeQaBootstrap {
     private BenihimeQaBootstrap(){ }
     public static boolean automatedFinished(){return nightRun&&followCompleted;}
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
-        if(e.phase!=TickEvent.Phase.END||!Boolean.getBoolean("bleachmod.benihimeQa"))return;
+        if(!QA_ENABLED||e.phase!=TickEvent.Phase.END)return;
         var mc=Minecraft.getInstance();
         if(net.minecraftforge.fml.loading.FMLEnvironment.production&&!RyujinQaSandbox.packaged(mc.gameDirectory.toPath()))return;
         if(!mc.gameDirectory.getAbsolutePath().replace('\\','/').contains("/run-benihime-qa/"))return;

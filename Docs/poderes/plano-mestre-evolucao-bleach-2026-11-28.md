@@ -147,6 +147,7 @@ Critérios: **Prioridade** (`P1` Crítica → `P4` Horizonte futuro) e **Facilid
 | 20 | **Shunsui Kyōraku (dual-wield + acessórios 3D + Bankai *Karamatsu Shinjū* no shader)** | P3 (Futuro) | 1/5 | Alta | Itens 11, 12, 13 e dual-wield (14) |
 | 21 | **Gremmy Thoumeaux (*The Visionary* + meteoro gigante incandescente no shader)** | P4 (Futuro) | 1/5 | Alta | Itens 11 e 16 |
 | 22 | **Yhwach (*The Almighty*) e expansões futuras (Aizen, arco Arrancar)** | P4 (Futuro) | 1/5 | Muito Alta | Discussão de design + base Quincy |
+| 23 | **Piloto autoral de Horizonte Distante (LOD leve integrado ao `BleachPrototype-G2.5`)** | P4 (Futuro) | 1/5 | Alta | Shaderpack G3-Proto v7 + otimizações Onda 4A |
 ---
 
 ## Onda 3C — Consolidação Pós-Auditoria (30/11/2026 — Implementada e Validada em Cliente Real)
@@ -168,6 +169,18 @@ Critérios: **Prioridade** (`P1` Crítica → `P4` Horizonte futuro) e **Facilid
 - **Evidências:** `gradlew test runClient` verde (incluindo `Onda3cRegression` validando 90 clipes e roteamento completo) + 8 vídeos MP4 e planilhas v4 com Forge + Embeddium + Oculus (`BleachPrototype-G2.5`) + Photon 1 em `output/onda3c_audit/`.
 - **Decisão Humana (01/12/2026):** commit aprovado das Ondas 2B–3C + Polimento v4; ajustes finos adicionais das animações de combate e VFX ficam registrados para a **Onda Final de Correções e Polimento**.
 
+## Onda 4 — Otimização Profunda (4A) e Prontidão Multiplayer / Produção (4B) (02/12/2026 — Implementada e Validada)
+- **Onda 4A (Item 17 — Otimização Profunda CPU/GPU):**
+  - **Greedy Meshing 2D/1D em `SkinLayers3DMeshBuilder`:** redução de **-98,7%** em faces sólidas 8×8 (`384 → 5` quads) e **-79,1%** no jogador real (`426 → 89` quads), com culling 100% de faces internas e array plano `SkinQuad[]` (1 transformação de normal por quad).
+  - **Zero-Alloc & Shadow-Pass Skip:** ponte `OculusShadowState` (`MethodHandle.invokeExact` para `IrisApi.isRenderingShadowPass()`) pulando micro-voxels 3D no Shadow Pass do Oculus; LOD de distância (`28m` camadas 3D / `48m` acessórios 3D); pool reutilizável de `BoneSlot` + `IdentityHashMap` em `ArticulatedPlayerRenderer`, poda de `ANIMATABLES` em `EntityLeaveLevelEvent`, caches estáticos em `ModEntityRenderers` / `NpcSkinLayers3DLayer` / `VanillaPlayerSkinLayers3DLayer` e frustum/distância + throttling de Voronoi em `BleachWindEffects`, `BleachVfxRenderer` e `WeaponSlashTrailRenderer`.
+  - **Benchmark real em cliente Forge + Embeddium + Oculus (`BleachPrototype-G2.5`) + Photon 1 (`output/onda4_perf/benchmark_optimized_settled.json`):** `v7_and_14_npcs_3d` em **133,13 FPS** médio (`7,51 ms`, 1% low `69,71 FPS`; player `89` quads, 14 NPCs `2.612` quads); `desert_sandstorm_360` em **219,70 FPS** médio (`4,55 ms`, 1% low `108,05 FPS`); `combat_vfx_storm` em **157,46 FPS** médio (`6,35 ms`, 1% low `65,31 FPS`).
+- **Onda 4B (Item 19 — Auditoria Multiplayer + Servidor Dedicado + JAR de Produção):**
+  - **Correção de 4 bugs de sincronização para observadores remotos:** `StatusData` e `QuincyData` passaram a emitir/ler `observerSnapshot()` (`hasCreatedCharacter`, `dodging`, `actionCharging`, `kitId` carmesim, `vollstandigActive`, `lichtRegenActive`) sem sobrescrever cooldowns/maestrias privados do dono; `SyncHelper.buildAppearanceTag` unificou `appearance()` e `appearanceTo(subject, observer)` (resolvendo `AppearanceClient.look(remotePlayer)` nulo em clientes remotos); `ClientPacketHandler` aplica `statusView` + `quincyView`; `CapabilityEvents`, `DodgeService`, `UpdateStatC2S` e `QuincyTechniqueService` propagam transições para rastreadores.
+  - **Regressões e Build de Produção:** `.\gradlew.bat test build --no-daemon` **PASS** (`242` cenários de regressão incluindo `Onda4aPerfRegression` e `Onda4bMultiplayerRegression`); JAR empacotado `build/libs/bleachmod-0.2.0.jar` (**23,61 MB**, `1.469` entradas, `783` classes, `0` assets faltantes, `90` clipes `v7`, `7` mapeamentos no `bleachmod.refmap.json` e `MixinConfigs` no `MANIFEST.MF`).
+  - **Boot real de Servidor Dedicado (`Dist.DEDICATED_SERVER`):** `gradlew runServer -PmpServerQa=true` iniciou em `3,696s` na porta `25575` com `Bleach Common initialized`, `Enabled Gametest Namespaces: [bleachmod]`, Better Combat (`12.088` bytes) e **0 erros** do mod ou vazamentos de classes `client`.
+  - **Pendências humanas opcionais da Onda 4B:** playtest manual com 2 janelas conectadas em rede local/servidor dedicado e confirmação explícita para **Limpeza de Disco Nível 2 (`~16,3 GB`)**.
+- **Item Futuro Registrado (02/12/2026):** **Piloto/Protótipo autoral de Horizonte Distante (LOD leve)** integrado diretamente ao `BleachPrototype-G2.5`, projetado para alto desempenho em notebooks (ex.: Intel Iris Xe) sem o peso completo do Distant Horizons; mantido para etapa posterior após as ondas principais.
+
 ## Manutenção Pós-Passos 4 e 5
 - **Limpeza de disco Nível 2:** após fechar Passos 4 e 5, salvar backup leve dos `.bbmodel`/docs de `Bleach-Modpack-design` e remover as 2 worktrees antigas restantes (`Bleach-Modpack-design` e `Bleach-Modpack-teste-mods`, liberando mais `~16,3 GB`).
-- **Multiplayer e JAR empacotado:** teste com 2 clientes conectados e playtest completo do JAR final fora do `userdev`.
+- **Multiplayer e JAR empacotado:** auditoria de sync, JAR de produção e boot de servidor dedicado concluídos em 02/12/2026; resta apenas playtest humano opcional com 2 clientes conectados e smoke manual do JAR fora do `userdev`.

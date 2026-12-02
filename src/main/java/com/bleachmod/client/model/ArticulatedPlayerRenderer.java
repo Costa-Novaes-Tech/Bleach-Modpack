@@ -50,34 +50,40 @@ import software.bernie.geckolib.renderer.GeoObjectRenderer;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 /**
  * Production Articulated Humanoid v7 + Shinigami Yari + Quincy + Katana PlayerRenderer (GeckoLib 4.8.4).
  *
- * RENDER ARCHITECTURE (Onda 3B):
- *  - Base 20-bone articulated mesh renders uninterrupted in a single pass with live damage flash overlay
- *    and smooth GeckoLib transition blending across all 69 clips.
- *  - Post-body pass ({@link #renderFinal}) draws from snapshotted bone matrices:
- *      1) Articulated Skin Layers 3D + 5 modular 3D head accessories (auto-suppressed under armor)
- *      2) Segmented Vanilla Armor & Elytra
- *      3) Bound Zanpakutō Waist Scabbard / Zaraki Nozarashi Back Cleaver (restored from vanilla layer!)
- *      4) Held items in right & left sockets (calibrated for Yari, Zanpakutō, Quincy Bow, tools & blocks)
+ * Onda 4A Performance Architecture:
+ *  - Zero per-frame Matrix4f / Matrix3f / PoseStack allocations (mutable reusable BoneSlot pool + scratch PoseStack).
+ *  - Greedy-meshed SkinQuad[] 3D skin layers skipped during Oculus Shadow Pass & beyond 28m LOD distance.
+ *  - IdentityHashMap weapon-id cache avoiding ForgeRegistries lookups on every frame.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<ArticulatedPlayerAnimatable> {
     private static final ResourceLocation ELYTRA_TEX = new ResourceLocation("textures/entity/elytra.png");
     private static final ResourceLocation SHEATH_MAT = new ResourceLocation("minecraft", "textures/block/white_concrete.png");
+    private static final double SKIN3D_LOD_DIST_SQR = 28.0 * 28.0;
+    private static final double ACC3D_LOD_DIST_SQR = 48.0 * 48.0;
     private static final Map<String, ResourceLocation> ARMOR_TEX_CACHE = new HashMap<>();
+    private static final Map<Item, String> ZANPAKUTO_ITEM_CACHE = new IdentityHashMap<>();
     private static final Map<UUID, ArticulatedPlayerAnimatable> ANIMATABLES = new HashMap<>();
     private static ArticulatedPlayerRenderer sharedInstance;
 
-    private record BoneSnapshot(GeoBone bone, Matrix4f pose, Matrix3f normal) { }
+    private static final class BoneSlot {
+        GeoBone bone;
+        final Matrix4f pose = new Matrix4f();
+        final Matrix3f normal = new Matrix3f();
+        int stamp;
+    }
 
-    private final Map<String, BoneSnapshot> capturedBones = new LinkedHashMap<>();
+    private final Map<String, BoneSlot> capturedBones = new LinkedHashMap<>(24);
+    private final PoseStack scratchPose = new PoseStack();
+    private int renderStamp = 0;
     private final HumanoidModel<AbstractClientPlayer> outerArmor;
     private final HumanoidModel<AbstractClientPlayer> innerArmor;
     private final ModelPart elytraLeftWing;
@@ -111,6 +117,13 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         clear();
     }
 
+    @SubscribeEvent
+    public static void onEntityLeave(net.minecraftforge.event.entity.EntityLeaveLevelEvent event) {
+        if (event.getLevel().isClientSide() && event.getEntity() instanceof AbstractClientPlayer p) {
+            ANIMATABLES.remove(p.getUUID());
+        }
+    }
+
     @Override
     public int getPackedOverlay(ArticulatedPlayerAnimatable animatable, float u, float partialTick) {
         AbstractClientPlayer p = animatable != null ? animatable.getPlayer() : null;
@@ -123,7 +136,7 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
                           MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender,
                           float partialTick, int packedLight, int packedOverlay,
                           float red, float green, float blue, float alpha) {
-        capturedBones.clear();
+        renderStamp++;
         super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender,
                 partialTick, packedLight, packedOverlay, red, green, blue, alpha);
         // Cancel GeoObjectRenderer's (+0.5, +0.51, +0.5) block-centering offset so feet rest flush at Y=0
@@ -134,12 +147,22 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
     public void renderCubesOfBone(PoseStack poseStack, GeoBone bone, VertexConsumer buffer,
                                   int packedLight, int packedOverlay,
                                   float red, float green, float blue, float alpha) {
-        capturedBones.put(bone.getName(), new BoneSnapshot(
-                bone,
-                new Matrix4f(poseStack.last().pose()),
-                new Matrix3f(poseStack.last().normal())
-        ));
+        BoneSlot slot = capturedBones.get(bone.getName());
+        if (slot == null) {
+            slot = new BoneSlot();
+            capturedBones.put(bone.getName(), slot);
+        }
+        slot.bone = bone;
+        slot.pose.set(poseStack.last().pose());
+        slot.normal.set(poseStack.last().normal());
+        slot.stamp = renderStamp;
         super.renderCubesOfBone(poseStack, bone, buffer, packedLight, packedOverlay, red, green, blue, alpha);
+    }
+
+    @Nullable
+    private BoneSlot activeBone(String name) {
+        BoneSlot s = capturedBones.get(name);
+        return (s != null && s.stamp == renderStamp) ? s : null;
     }
 
     @Override
@@ -151,8 +174,10 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         AbstractClientPlayer player = animatable.getPlayer();
         if (player == null || capturedBones.isEmpty()) return;
 
-        // 1. Articulated Skin Layers 3D + Modular 3D Head Accessories
-        renderAllSkinLayers3D(animatable, player, bufferSource, packedLight);
+        // 1. Articulated Skin Layers 3D + Modular 3D Head Accessories (skipped in shadow pass & beyond LOD)
+        if (!com.bleachmod.client.compat.OculusShadowState.isShadowPass()) {
+            renderAllSkinLayers3D(animatable, player, bufferSource, packedLight);
+        }
 
         // 2. Segmented Vanilla Armor & Elytra
         renderAllArmorAndElytra(player, bufferSource, packedLight);
@@ -182,7 +207,7 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
                 if (motion.previous == 1) renderNozarashiCarry(player, data, buffers, light);
                 return;
             }
-            BoneSnapshot hipsSnap = capturedBones.get("hips");
+            BoneSlot hipsSnap = activeBone("hips");
             if (hipsSnap == null) return;
 
             boolean ice = CharacterData.HYORINMARU.equals(id);
@@ -230,7 +255,7 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
     private void renderNozarashiCarry(AbstractClientPlayer player, PlayerData data, MultiBufferSource buffers, int light) {
         boolean cleaver = !Reference.FORM_SEALED.equals(data.getCharacter().getActiveForm())
                 && Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup());
-        BoneSnapshot anchor = capturedBones.get(cleaver ? "chest" : "hips");
+        BoneSlot anchor = activeBone(cleaver ? "chest" : "hips");
         if (anchor == null) return;
         boolean left = player.getMainArm() == HumanoidArm.RIGHT;
         float side = left ? 1.0F : -1.0F;
@@ -264,11 +289,11 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
                                          AbstractClientPlayer player, MultiBufferSource bufferSource,
                                          int packedLight, int packedOverlay) {
         if (stack.isEmpty()) return;
-        BoneSnapshot snap = capturedBones.get(socketName);
+        BoneSlot snap = activeBone(socketName);
         if (snap == null) return;
 
         PoseStack ps = makePoseStack(snap);
-        GeoBone bone = snap.bone();
+        GeoBone bone = snap.bone;
         ps.translate(bone.getPivotX() / 16.0F, bone.getPivotY() / 16.0F, bone.getPivotZ() / 16.0F);
         if (stack.getItem() instanceof ShinigamiYariItem) {
             // 3D Shinigami Yari model aligned natively along -Z; -1.55px Z matches Blockbench Lab D2 pivot to 0.00px!
@@ -329,13 +354,17 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
 
     private void renderAllSkinLayers3D(ArticulatedPlayerAnimatable animatable, AbstractClientPlayer player,
                                        MultiBufferSource bufferSource, int packedLight) {
+        double distSqr = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                .distanceToSqr(player.getX(), player.getY(), player.getZ());
+        if (distSqr > ACC3D_LOD_DIST_SQR) return;
+
         AppearanceData look = animatable.getAppearance();
-        boolean enable3d = look == null || look.skinLayers3d();
+        boolean enable3d = (look == null || look.skinLayers3d()) && distSqr <= SKIN3D_LOD_DIST_SQR;
         SkinLayers3DMeshBuilder.HeadAccessoryFlags acc = SkinLayers3DMeshBuilder.HeadAccessoryFlags.fromAppearance(look);
         boolean suppressHat = acc.spikyHair() || acc.faceBangs();
 
         ResourceLocation tex = animatable.getSkinTexture();
-        Map<String, List<SkinLayers3DMeshBuilder.VoxelBox>> meshes = enable3d
+        Map<String, SkinLayers3DMeshBuilder.SkinQuad[]> meshes = enable3d
                 ? SkinLayers3DMeshBuilder.getArticulatedMeshes(tex, animatable.isSlim())
                 : Map.of();
 
@@ -348,28 +377,28 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         if (enable3d && !meshes.isEmpty()) {
             VertexConsumer vc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(tex));
             for (var entry : capturedBones.entrySet()) {
+                BoneSlot snap = entry.getValue();
+                if (snap.stamp != renderStamp) continue;
                 String name = entry.getKey();
-                // Auto-suppress Hat 3D extrusion when wearing a helmet OR 3D Spiky Hair/Bangs (prevents voxel collision!)
                 if ("head".equals(name) && (!headSt.isEmpty() || suppressHat)) continue;
                 if (("chest".equals(name) || "spine".equals(name) || name.startsWith("arm_")) && chestBlocked) continue;
                 if (name.startsWith("leg_") && (!legsSt.isEmpty() || !feetSt.isEmpty())) continue;
 
-                List<SkinLayers3DMeshBuilder.VoxelBox> boxes = meshes.get(name);
-                if (boxes == null || boxes.isEmpty()) continue;
+                SkinLayers3DMeshBuilder.SkinQuad[] quads = meshes.get(name);
+                if (quads == null || quads.length == 0) continue;
 
-                BoneSnapshot snap = entry.getValue();
                 PoseStack ps = makePoseStack(snap);
-                GeoBone bone = snap.bone();
+                GeoBone bone = snap.bone;
                 ps.translate(bone.getPivotX() / 16.0F, bone.getPivotY() / 16.0F, bone.getPivotZ() / 16.0F);
-                SkinLayers3DMeshBuilder.emitBoxes(vc, ps.last().pose(), ps.last().normal(), boxes, packedLight);
+                SkinLayers3DMeshBuilder.emitQuads(vc, ps.last().pose(), ps.last().normal(), quads, packedLight);
             }
         }
 
         if (acc.any() && headSt.isEmpty()) {
-            BoneSnapshot headSnap = capturedBones.get("head");
+            BoneSlot headSnap = activeBone("head");
             if (headSnap != null) {
                 PoseStack ps = makePoseStack(headSnap);
-                GeoBone bone = headSnap.bone();
+                GeoBone bone = headSnap.bone;
                 ps.translate(bone.getPivotX() / 16.0F, bone.getPivotY() / 16.0F, bone.getPivotZ() / 16.0F);
                 VertexConsumer vcAcc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(SkinLayers3DMeshBuilder.WHITE_TEX));
                 SkinLayers3DMeshBuilder.renderHeadAccessories(vcAcc, ps.last().pose(), ps.last().normal(), acc, packedLight);
@@ -386,7 +415,7 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
 
         renderArmorOnBone("head", headSt, false, outerArmor.head, 0.0F, 24.0F, 0.0F, 1.04F, 1.04F, 1.04F, bufferSource, packedLight);
         if (chestSt.is(Items.ELYTRA)) {
-            BoneSnapshot chestSnap = capturedBones.get("chest");
+            BoneSlot chestSnap = activeBone("chest");
             if (chestSnap != null) {
                 renderElytra(makePoseStack(chestSnap), bufferSource, chestSt, p, packedLight);
             }
@@ -411,7 +440,7 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
                                    float sx, float sy, float sz,
                                    MultiBufferSource bufferSource, int packedLight) {
         if (stack.isEmpty() || !(stack.getItem() instanceof ArmorItem armor)) return;
-        BoneSnapshot snap = capturedBones.get(boneName);
+        BoneSlot snap = activeBone(boneName);
         if (snap == null) return;
 
         PoseStack ps = makePoseStack(snap);
@@ -459,11 +488,11 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         poseStack.popPose();
     }
 
-    private static PoseStack makePoseStack(BoneSnapshot snap) {
-        PoseStack ps = new PoseStack();
-        ps.last().pose().set(snap.pose());
-        ps.last().normal().set(snap.normal());
-        return ps;
+    private PoseStack makePoseStack(BoneSlot snap) {
+        scratchPose.setIdentity();
+        scratchPose.last().pose().set(snap.pose);
+        scratchPose.last().normal().set(snap.normal);
+        return scratchPose;
     }
 
     private static ResourceLocation armorTex(ArmorItem item, boolean innerLayer, @Nullable String suffix) {
@@ -600,15 +629,27 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
 
     private static String resolveHeldZanpakutoId(ItemStack mainHand, @Nullable PlayerData cap) {
         if (mainHand.isEmpty() || !(mainHand.getItem() instanceof SwordItem)) return "";
-        ResourceLocation key = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(mainHand.getItem());
-        if (key == null || !Reference.MOD_ID.equals(key.getNamespace())) return "";
-        String path = key.getPath();
-        if (path.contains("nozarashi")) return CharacterData.NOZARASHI;
-        if (path.contains("ryujin")) return CharacterData.RYUJIN;
-        if (path.contains("benihime")) return CharacterData.BENIHIME;
-        if (path.contains("hyorinmaru")) return CharacterData.HYORINMARU;
-        if (path.contains("senbonzakura")) return CharacterData.SENBONZAKURA;
-        return cap != null ? cap.getCharacter().getZanpakutoIdentity() : "";
+        Item item = mainHand.getItem();
+        String cached = ZANPAKUTO_ITEM_CACHE.get(item);
+        if (cached == null) {
+            ResourceLocation key = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(item);
+            if (key == null || !Reference.MOD_ID.equals(key.getNamespace())) {
+                cached = "";
+            } else {
+                String path = key.getPath();
+                if (path.contains("nozarashi")) cached = CharacterData.NOZARASHI;
+                else if (path.contains("ryujin")) cached = CharacterData.RYUJIN;
+                else if (path.contains("benihime")) cached = CharacterData.BENIHIME;
+                else if (path.contains("hyorinmaru")) cached = CharacterData.HYORINMARU;
+                else if (path.contains("senbonzakura")) cached = CharacterData.SENBONZAKURA;
+                else cached = "ASAUCHI";
+            }
+            ZANPAKUTO_ITEM_CACHE.put(item, cached);
+        }
+        if ("ASAUCHI".equals(cached)) {
+            return cap != null ? cap.getCharacter().getZanpakutoIdentity() : "";
+        }
+        return cached;
     }
 
     private static HumanoidClipResolver.WeaponKind classifyWeapon(ItemStack stack) {
