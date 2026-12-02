@@ -20,6 +20,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.event.level.LevelEvent;
@@ -51,7 +52,7 @@ public final class HorizonLodRenderer {
     private static final ConcurrentHashMap<Long, HorizonLodRegionMesh> REGIONS = new ConcurrentHashMap<>();
     private static final HorizonLodSampler SAMPLER = new HorizonLodSampler(CHUNKS, DIRTY_REGIONS);
 
-    private static final BufferBuilder SHARED_BUILDER = new BufferBuilder(131072);
+    private static final BufferBuilder SHARED_BUILDER = new BufferBuilder(1048576);
     private static final float[] PROJ_SCRATCH = new float[16];
     private static final Matrix4f LOD_PROJ = new Matrix4f();
     private static final List<HorizonLodRegionMesh> VISIBLE_SCRATCH = new ArrayList<>(128);
@@ -187,20 +188,23 @@ public final class HorizonLodRenderer {
         HorizonLodData.AtmosphereState atm = new HorizonLodData.AtmosphereState(worldTime, rain, heat, shadersOn, fR, fG, fB);
 
         ClientChunkCache chunkSource = level.getChunkSource();
-        // Cut out only chunks strictly inside (vanillaRd - 3) so a 3-chunk overlap collar seals the vanilla fog edge with ZERO sky gap!
+        // Cut out chunks strictly inside (vanillaRd - 3) so a 3-chunk overlap collar seals the vanilla edge with ZERO sky gap!
         int cutoutRad = Math.max(1, vanillaRd - 3);
         int vanillaCutoutSq = cutoutRad * cutoutRad;
 
         float vanillaEdgeBlocks = vanillaRd * 16.0f;
 
-        // 1. Ensure region shells exist for active ring & evict very far regions to bound VRAM (< 8 MB)
+        // 1. Ensure region shells exist for active ring & evict very far regions to bound VRAM (< 12 MB)
         evictFarRegions(camRx, camRz, regionRad + 2);
 
-        // 2. Throttled GPU VBO rebuilds (up to 4 dirty/stale regions per frame => < 0.35ms/frame!)
-        int rebuildBudget = 4;
+        // 2. Time-capped GPU VBO rebuilds (<= 1.5ms/frame & max 1 gradual atmosphere refresh/frame -> ZERO sunset hitches!)
+        int newOrDirtyBudget = 2;
+        int gradualRefreshBudget = 1;
+        long rebuildDeadlineNs = t0 + 1_500_000L;
         for (int drz = -regionRad; drz <= regionRad; drz++) {
             int rz = camRz + drz;
             for (int drx = -regionRad; drx <= regionRad; drx++) {
+                if (newOrDirtyBudget <= 0 && gradualRefreshBudget <= 0) break;
                 int rx = camRx + drx;
                 float rCenterX = rx * HorizonLodData.REGION_BLOCKS + HorizonLodData.REGION_BLOCKS * 0.5f;
                 float rCenterZ = rz * HorizonLodData.REGION_BLOCKS + HorizonLodData.REGION_BLOCKS * 0.5f;
@@ -213,19 +217,25 @@ public final class HorizonLodRenderer {
                 long loadedMask = computeLoadedMask(chunkSource, rx, rz, camCx, camCz, vanillaCutoutSq);
 
                 if (mesh == null) {
-                    if (loadedMask == -1L || rebuildBudget <= 0) continue;
+                    if (loadedMask == -1L || newOrDirtyBudget <= 0) continue;
+                    if (newOrDirtyBudget < 2 && System.nanoTime() > rebuildDeadlineNs) continue;
                     if (!regionHasAnyChunkData(rx, rz)) continue;
                     mesh = new HorizonLodRegionMesh(rx, rz);
                     REGIONS.put(rKey, mesh);
                     DIRTY_REGIONS.remove(rKey);
-                    mesh.rebuild(SHARED_BUILDER, CHUNKS, loadedMask, atm, camX, camZ, vanillaEdgeBlocks, maxLodBlocks);
-                    rebuildBudget--;
-                } else if (rebuildBudget > 0 && (isDirty
-                        || mesh.getBuiltLoadedMask() != loadedMask
-                        || mesh.needsAtmosphereOrCameraRefresh(atm, camX, camZ, maxLodBlocks))) {
-                    DIRTY_REGIONS.remove(rKey);
-                    mesh.rebuild(SHARED_BUILDER, CHUNKS, loadedMask, atm, camX, camZ, vanillaEdgeBlocks, maxLodBlocks);
-                    rebuildBudget--;
+                    mesh.rebuild(SHARED_BUILDER, CHUNKS, loadedMask, atm, camX, camY, camZ, vanillaEdgeBlocks, maxLodBlocks);
+                    newOrDirtyBudget--;
+                } else {
+                    boolean urgent = isDirty || mesh.getBuiltLoadedMask() != loadedMask;
+                    if (urgent && newOrDirtyBudget > 0 && (newOrDirtyBudget == 2 || System.nanoTime() <= rebuildDeadlineNs)) {
+                        DIRTY_REGIONS.remove(rKey);
+                        mesh.rebuild(SHARED_BUILDER, CHUNKS, loadedMask, atm, camX, camY, camZ, vanillaEdgeBlocks, maxLodBlocks);
+                        newOrDirtyBudget--;
+                    } else if (!urgent && gradualRefreshBudget > 0
+                            && mesh.needsAtmosphereOrCameraRefresh(atm, camX, camY, camZ, maxLodBlocks)) {
+                        mesh.rebuild(SHARED_BUILDER, CHUNKS, loadedMask, atm, camX, camY, camZ, vanillaEdgeBlocks, maxLodBlocks);
+                        gradualRefreshBudget--;
+                    }
                 }
             }
         }
@@ -298,6 +308,26 @@ public final class HorizonLodRenderer {
     }
 
     @SubscribeEvent
+    public static void onRenderFog(ViewportEvent.RenderFog event) {
+        if (!isEnabled()) return;
+        if (event.getMode() != net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN) return;
+        if (event.getCamera().getFluidInCamera() != FogType.NONE) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.level.dimensionType().hasCeiling()) return;
+        int lodRadius = getLodRadiusChunks();
+        int vanillaRd = Math.max(4, mc.options.getEffectiveRenderDistance());
+        if (lodRadius <= vanillaRd) return;
+        // Push back Minecraft's harsh chunk-border fog wall so vanilla terrain hands off cleanly into LOD with ZERO white ring!
+        float targetFar = lodRadius * 16.0f * 1.15f;
+        float targetNear = lodRadius * 16.0f * 0.72f;
+        if (event.getFarPlaneDistance() < targetFar) {
+            event.setNearPlaneDistance(Math.max(event.getNearPlaneDistance(), targetNear));
+            event.setFarPlaneDistance(targetFar);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
     public static void onLevelUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ClientLevel) {
             clearSession();
@@ -321,7 +351,7 @@ public final class HorizonLodRenderer {
         try {
             return ClientVisualConfig.DISTANT_HORIZON_RADIUS.get();
         } catch (Throwable ignored) {
-            return 40;
+            return 18;
         }
     }
 

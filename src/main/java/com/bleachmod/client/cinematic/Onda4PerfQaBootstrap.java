@@ -71,13 +71,13 @@ public final class Onda4PerfQaBootstrap {
 
     private static final List<Scene> SCENES = LOD_MODE
             ? List.of(
-                new Scene("lod_warmup", 140, 10),
+                new Scene("lod_warmup", 220, 10),
                 new Scene("01_day_lod_off", 40, 80),
-                new Scene("02_day_lod_on_32c", 60, 80),
-                new Scene("03_ground_rpg_32c", 50, 80),
-                new Scene("04_sunset_lod_on_32c", 50, 80),
-                new Scene("05_night_lod_on_32c", 50, 80),
-                new Scene("06_day_lod_on_44c", 70, 80)
+                new Scene("02_day_lod_on_18c", 70, 80),
+                new Scene("03_ground_rpg_18c", 50, 80),
+                new Scene("04_sunset_lod_on_18c", 50, 80),
+                new Scene("05_night_lod_on_18c", 50, 80),
+                new Scene("06_day_lod_on_24c", 90, 80)
             )
             : POLISH_MODE
             ? List.of(
@@ -227,14 +227,14 @@ public final class Onda4PerfQaBootstrap {
                 case "01_day_lod_off" -> {
                     ClientVisualConfig.DISTANT_HORIZON_LOD.set(false);
                 }
-                case "02_day_lod_on_32c", "03_ground_rpg_32c", "04_sunset_lod_on_32c", "05_night_lod_on_32c", "lod_warmup" -> {
+                case "02_day_lod_on_18c", "03_ground_rpg_18c", "04_sunset_lod_on_18c", "05_night_lod_on_18c", "lod_warmup" -> {
                     ClientVisualConfig.DISTANT_HORIZON_LOD.set(true);
-                    ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(32);
+                    ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(18);
                     HorizonLodRenderer.invalidateAllRegions();
                 }
-                case "06_day_lod_on_44c" -> {
+                case "06_day_lod_on_24c" -> {
                     ClientVisualConfig.DISTANT_HORIZON_LOD.set(true);
-                    ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(44);
+                    ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(24);
                     HorizonLodRenderer.invalidateAllRegions();
                 }
             }
@@ -298,22 +298,25 @@ public final class Onda4PerfQaBootstrap {
                     level.setWeatherParameters(6000, 0, false, false);
                     sp.teleportTo(level, 0.5, -60.0, 0.5, 0.0F, 6.0F);
                 }
-                case "lod_warmup", "01_day_lod_off", "02_day_lod_on_32c", "03_ground_rpg_32c", "04_sunset_lod_on_32c", "05_night_lod_on_32c", "06_day_lod_on_44c" -> {
-                    int surfaceY = Math.max(70, level.getHeight(Heightmap.Types.WORLD_SURFACE, 0, 0));
-                    boolean groundRpg = "03_ground_rpg_32c".equals(sc.id());
-                    double eyeY = groundRpg ? (surfaceY + 2.0) : (surfaceY + 46.0);
-                    float pitch = groundRpg ? 2.0F : 8.0F;
+                case "lod_warmup", "01_day_lod_off", "02_day_lod_on_18c", "03_ground_rpg_18c", "04_sunset_lod_on_18c", "05_night_lod_on_18c", "06_day_lod_on_24c" -> {
+                    boolean groundRpg = "03_ground_rpg_18c".equals(sc.id());
+                    int px = groundRpg ? -22 : 0;
+                    int pz = groundRpg ? 18 : 0;
+                    int surfaceY = Math.max(70, level.getHeight(Heightmap.Types.WORLD_SURFACE, px, pz));
+                    double eyeY = groundRpg ? (surfaceY + 4.0) : (surfaceY + 42.0);
+                    float yaw = groundRpg ? -48.0F : -35.0F;
+                    float pitch = groundRpg ? 4.0F : 8.0F;
                     long time = switch (sc.id()) {
-                        case "04_sunset_lod_on_32c" -> 12550L;
-                        case "05_night_lod_on_32c" -> 18000L;
+                        case "04_sunset_lod_on_18c" -> 12550L;
+                        case "05_night_lod_on_18c" -> 18000L;
                         default -> 5800L;
                     };
                     level.setDayTime(time);
                     level.setWeatherParameters(6000, 0, false, false);
                     sp.getAbilities().mayfly = true;
-                    sp.getAbilities().flying = !groundRpg;
+                    sp.getAbilities().flying = true;
                     sp.onUpdateAbilities();
-                    sp.teleportTo(level, 0.5, eyeY, 0.5, -35.0F, pitch);
+                    sp.teleportTo(level, px + 0.5, eyeY, pz + 0.5, yaw, pitch);
                 }
                 case "polish_warmup", "01_hyorinmaru_bankai_v7_wings", "02_senbonzakura_bankai_v7_drop",
                         "03_benihime_bankai_v7_5seg_hair", "04_ryujin_skill_lockon_v7",
@@ -423,13 +426,13 @@ public final class Onda4PerfQaBootstrap {
             return;
         }
         if (LOD_MODE) {
-            boolean groundRpg = "03_ground_rpg_32c".equals(sc.id());
+            boolean groundRpg = "03_ground_rpg_18c".equals(sc.id());
             mc.options.setCameraType(groundRpg ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
             mc.options.hideGui = !groundRpg;
-            float yaw = groundRpg ? (-35.0F + (float) Math.sin(t * 0.04) * 18.0F) : -35.0F;
+            float yaw = groundRpg ? (-48.0F + (float) Math.sin(t * 0.04) * 14.0F) : -35.0F;
             p.setYRot(yaw);
             p.yBodyRot = yaw;
-            p.setXRot(groundRpg ? 2.0F : 8.0F);
+            p.setXRot(groundRpg ? 4.0F : 8.0F);
             return;
         }
         switch (sc.id()) {

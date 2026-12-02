@@ -168,17 +168,17 @@ public final class BleachGraphicsScreen extends LayoutScreen {
         int r = ClientVisualConfig.DISTANT_HORIZON_RADIUS.get();
         if (!on) {
             ClientVisualConfig.DISTANT_HORIZON_LOD.set(true);
-            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(20);
-            statusMessage = "Horizonte LOD Leve: 20 chunks (320m)";
-        } else if (r < 28) {
-            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(32);
-            statusMessage = "Horizonte LOD Leve: 32 chunks (512m — Padrão)";
-        } else if (r < 40) {
-            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(44);
-            statusMessage = "Horizonte LOD Leve: 44 chunks (704m)";
+            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(14);
+            statusMessage = "Horizonte LOD Névoa: 14 chunks (224m — Ultra-Leve)";
+        } else if (r < 17) {
+            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(18);
+            statusMessage = "Horizonte LOD Névoa: 18 chunks (288m — Padrão Nítido)";
+        } else if (r < 22) {
+            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(24);
+            statusMessage = "Horizonte LOD Névoa: 24 chunks (384m — Amplo)";
         } else {
             ClientVisualConfig.DISTANT_HORIZON_LOD.set(false);
-            statusMessage = "Horizonte LOD Leve: OFF";
+            statusMessage = "Horizonte LOD Névoa: OFF";
         }
         com.bleachmod.client.lod.HorizonLodRenderer.invalidateAllRegions();
     }

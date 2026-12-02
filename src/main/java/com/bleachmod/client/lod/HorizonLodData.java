@@ -11,10 +11,12 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Compact data structures, BleachPrototype-G2.5 / Vanilla atmospheric lighting math, and binary cache (BLOD1)
- * for the authorial Bleach Horizon LOD v2 prototype (Item 23).
+ * Compact data structures, unified {@code BleachPrototype-G2.5} sun-lit atmospheric mist (Mie forward-scattering
+ * + valley height mist), blocklight glow, water Fresnel/glint, and binary cache ({@code BLOD3})
+ * for **Bleach Horizon LOD v6 ("Micro-Voxel Atmospheric Mist", Item 23)**.
  *
- * <p>Pure Java / zero OpenGL dependencies so every math and persistence invariant is unit-testable.
+ * <p>Supports crisp 8x8 (2x2-block micro-voxels!) for near-mid horizon + 4x4 (4x4-block voxels) for outer ring.
+ * Pure Java / zero OpenGL dependencies so every math and persistence invariant is unit-testable.
  */
 public final class HorizonLodData {
     public static final int REGION_SHIFT = 3; // 8x8 chunks per region (128x128 blocks)
@@ -22,16 +24,31 @@ public final class HorizonLodData {
     public static final int REGION_BLOCKS = REGION_CHUNKS * 16;
     public static final short NO_WATER = Short.MIN_VALUE;
 
+    // Lower 4 bits of flags: surface/feature tags
     public static final byte FLAG_WATER = 1;
     public static final byte FLAG_SNOW = 2;
-    public static final byte FLAG_FOLIAGE = 4;
+    public static final byte FLAG_CONIFER = 4; // Pointed spruce/pine conifer tree silhouette
     public static final byte FLAG_SAND = 8;
+    // Upper 4 bits of flags: blockLight (0..15) for glowing distant torches, lanterns, villages & lava!
 
     private static final int FILE_MAGIC = 0x424C4F44; // "BLOD"
-    private static final int FILE_VERSION = 1;
-    private static final int MAX_PERSISTED_CHUNKS = 32768;
+    private static final int FILE_VERSION = 3;        // BLOD3: supports 8x8 (2x2-block) micro-voxels + trees + blockLight
+    private static final int MAX_PERSISTED_CHUNKS = 24576;
 
     private HorizonLodData() {}
+
+    public static byte packFlags(int featureBits, int blockLight) {
+        int bl = Math.max(0, Math.min(15, blockLight));
+        return (byte) ((featureBits & 0x0F) | (bl << 4));
+    }
+
+    public static int unpackBlockLight(byte flags) {
+        return (flags >>> 4) & 0x0F;
+    }
+
+    public static boolean hasFlag(byte flags, byte bit) {
+        return (flags & bit) != 0;
+    }
 
     public static long chunkKey(int cx, int cz) {
         return (((long) cx) << 32) | (cz & 0xFFFFFFFFL);
@@ -67,20 +84,29 @@ public final class HorizonLodData {
 
     /**
      * Compact per-chunk LOD summary.
-     * Resolution is 4 (4x4 Tier-1 exact), 2 (2x2 mid Tier-2), or 1 (1x1 far Tier-2).
+     * Resolution is 8 (8x8 = 2x2-block micro-voxels for Tier-1 & near Tier-2 up to 14c)
+     * or 4 (4x4 = 4x4-block voxels for outer ring 14c..24c).
      */
     public static final class ChunkLod {
         public final int cx;
         public final int cz;
-        public final byte res; // 1, 2, or 4
+        public final byte res; // 8, 4, 2, or 1
         public final boolean exact;
         public final short[] surfaceY;
         public final short[] waterY;
         public final int[] rgb;
         public final byte[] flags;
+        public final byte[] treeHeight;
+        public final int[] treeRgb;
 
         public ChunkLod(int cx, int cz, byte res, boolean exact,
                         short[] surfaceY, short[] waterY, int[] rgb, byte[] flags) {
+            this(cx, cz, res, exact, surfaceY, waterY, rgb, flags, new byte[res * res], new int[res * res]);
+        }
+
+        public ChunkLod(int cx, int cz, byte res, boolean exact,
+                        short[] surfaceY, short[] waterY, int[] rgb, byte[] flags,
+                        byte[] treeHeight, int[] treeRgb) {
             this.cx = cx;
             this.cz = cz;
             this.res = res;
@@ -89,6 +115,9 @@ public final class HorizonLodData {
             this.waterY = waterY;
             this.rgb = rgb;
             this.flags = flags;
+            int n = res * res;
+            this.treeHeight = (treeHeight != null && treeHeight.length == n) ? treeHeight : new byte[n];
+            this.treeRgb = (treeRgb != null && treeRgb.length == n) ? treeRgb : new int[n];
         }
 
         public int cellCount() {
@@ -114,8 +143,9 @@ public final class HorizonLodData {
     }
 
     /**
-     * Precomputed atmospheric state synchronized with BleachPrototype-G2.5 (when Oculus shaders are active)
-     * or live Minecraft fog/sky colors (when running pure Embeddium/Vanilla without shaders).
+     * Precomputed atmospheric state synchronized 1:1 with {@code BleachPrototype-G2.5}
+     * ({@code lib/bleach_time.glsl}, {@code gbuffers_terrain.fsh}, {@code gbuffers_water.fsh}, {@code composite.fsh})
+     * including sun-lit Mie forward-scattering color through distant mist!
      */
     public static final class AtmosphereState {
         public final int worldTime;
@@ -129,7 +159,9 @@ public final class HorizonLodData {
         public final float dirR, dirG, dirB;
         public final float fogR, fogG, fogB;
         public final float horizonR, horizonG, horizonB;
+        public final float scatterR, scatterG, scatterB;
         public final float waterReflR, waterReflG, waterReflB;
+        public final float specR, specG, specB;
         public final float fogDensity;
 
         public AtmosphereState(int worldTime, float rainStrength, float heatFactor) {
@@ -159,24 +191,34 @@ public final class HorizonLodData {
             this.lightY = Math.max(0.18f, sy * invLen);
             this.lightZ = sz * invLen;
 
-            // Ambient sky tint (lib/bleach_time.glsl)
-            float sR = mix(mix(0.94f, 1.10f, sunset), 0.54f, night);
-            float sG = mix(mix(0.98f, 0.80f, sunset), 0.70f, night);
-            float sB = mix(mix(1.04f, 0.72f, sunset), 1.08f, night);
+            float effSunset = shadersActive ? sunset : sunset * 0.30f;
+            float sR = mix(mix(0.95f, 1.16f, effSunset), 0.56f, night);
+            float sG = mix(mix(0.99f, 0.80f, effSunset), 0.72f, night);
+            float sB = mix(mix(1.06f, 0.72f, effSunset), 1.12f, night);
             this.skyR = mix(sR, 0.68f, rain * 0.58f);
             this.skyG = mix(sG, 0.76f, rain * 0.58f);
             this.skyB = mix(sB, 0.92f, rain * 0.58f);
 
-            // Direct sun/moon light color (lib/bleach_time.glsl)
-            float dR = mix(mix(1.06f, 1.24f, sunset), 0.68f, night);
-            float dG = mix(mix(1.02f, 0.78f, sunset), 0.82f, night);
-            float dB = mix(mix(0.94f, 0.46f, sunset), 1.16f, night);
+            float dR = mix(mix(1.12f, 1.36f, effSunset), 0.72f, night);
+            float dG = mix(mix(1.06f, 0.76f, effSunset), 0.86f, night);
+            float dB = mix(mix(0.96f, 0.42f, effSunset), 1.24f, night);
             this.dirR = mix(dR, 0.78f, rain * 0.72f);
             this.dirG = mix(dG, 0.84f, rain * 0.72f);
             this.dirB = mix(dB, 0.94f, rain * 0.72f);
 
+            // Sun/Moon Mie forward-scattering light color streaming through distant mist (matches composite.fsh!)
+            float scR = mix(mix(0.96f, 0.98f, sunset), 0.34f, night);
+            float scG = mix(mix(0.92f, 0.60f, sunset), 0.48f, night);
+            float scB = mix(mix(0.84f, 0.38f, sunset), 0.78f, night);
+            this.scatterR = mix(scR, 0.24f, rain * 0.75f);
+            this.scatterG = mix(scG, 0.29f, rain * 0.75f);
+            this.scatterB = mix(scB, 0.38f, rain * 0.75f);
+
+            this.specR = mix(mix(1.00f, 1.00f, sunset), 0.76f, night);
+            this.specG = mix(mix(0.94f, 0.62f, sunset), 0.88f, night);
+            this.specB = mix(mix(0.76f, 0.26f, sunset), 1.00f, night);
+
             if (shadersActive) {
-                // Exact BleachPrototype-G2.5 fog & sky horizon colors
                 float fR = mix(mix(0.64f, 0.92f, sunset), 0.08f, night);
                 float fG = mix(mix(0.80f, 0.48f, sunset), 0.13f, night);
                 float fB = mix(mix(0.98f, 0.34f, sunset), 0.24f, night);
@@ -208,7 +250,6 @@ public final class HorizonLodData {
                 this.horizonG = hG;
                 this.horizonB = hB;
             } else {
-                // Pure Vanilla/Embeddium mode: match Minecraft's live sky fog seamlessly!
                 this.fogR = clamp01(liveFogR);
                 this.fogG = clamp01(liveFogG);
                 this.fogB = clamp01(liveFogB);
@@ -217,30 +258,31 @@ public final class HorizonLodData {
                 this.horizonB = this.fogB;
             }
 
-            // Water sky reflection (calibrated to match gbuffers_water.fsh at mid-view angles including Sunset lavender-amber)
-            float wR = shadersActive ? mix(mix(0.32f, 0.64f, sunset), 0.07f, night) : mix(0.28f, this.horizonR, 0.55f);
-            float wG = shadersActive ? mix(mix(0.54f, 0.44f, sunset), 0.13f, night) : mix(0.42f, this.horizonG, 0.55f);
-            float wB = shadersActive ? mix(mix(0.84f, 0.52f, sunset), 0.28f, night) : mix(0.66f, this.horizonB, 0.55f);
+            // Calibrated to match gbuffers_water.fsh blended appearance over ocean floor
+            float wR = shadersActive ? mix(mix(0.32f, 0.56f, sunset), 0.08f, night) : mix(0.28f, this.horizonR, 0.55f);
+            float wG = shadersActive ? mix(mix(0.56f, 0.44f, sunset), 0.16f, night) : mix(0.42f, this.horizonG, 0.55f);
+            float wB = shadersActive ? mix(mix(0.84f, 0.52f, sunset), 0.30f, night) : mix(0.66f, this.horizonB, 0.55f);
             wR = mix(wR, 0.16f, rain * 0.55f);
             wG = mix(wG, 0.22f, rain * 0.55f);
             wB = mix(wB, 0.32f, rain * 0.55f);
             if (heat > 0.005f) {
-                wR = mix(wR, 0.80f, heat * 0.80f);
-                wG = mix(wG, 0.32f, heat * 0.80f);
-                wB = mix(wB, 0.10f, heat * 0.80f);
+                wR = mix(wR, 0.86f, heat * 0.85f);
+                wG = mix(wG, 0.34f, heat * 0.85f);
+                wB = mix(wB, 0.10f, heat * 0.85f);
             }
             this.waterReflR = wR;
             this.waterReflG = wG;
             this.waterReflB = wB;
 
-            this.fogDensity = 0.00210f + 0.00120f * night + 0.00090f * sunset + 0.00280f * rain + 0.00120f * heat;
+            // Richer cinematic aerial perspective mist so distant low-detail voxels soften into painterly layers!
+            this.fogDensity = 0.0046f + 0.0020f * night + 0.0018f * sunset + 0.0042f * rain + 0.0018f * heat;
         }
 
         public boolean differsMaterially(AtmosphereState other) {
             if (other == null || this.shadersActive != other.shadersActive) return true;
             int dt = Math.abs(this.worldTime - other.worldTime);
             if (dt > 12000) dt = 24000 - dt;
-            return dt >= 160
+            return dt >= 120
                     || Math.abs(this.rain - other.rain) >= 0.08f
                     || Math.abs(this.heat - other.heat) >= 0.08f
                     || Math.abs(this.horizonR - other.horizonR) >= 0.05f
@@ -248,94 +290,194 @@ public final class HorizonLodData {
         }
     }
 
-    /**
-     * Shades a vertex/face with normalized Bleach G3-Proto (or Vanilla) directional lighting,
-     * water sky reflection, gentle aerial perspective, and seamless far-horizon melt.
-     */
+    /** Legacy convenience overload (kept for compatibility with tests). */
     public static int shadeFace(int baseRgb, boolean isWater,
                                 float nx, float ny, float nz,
                                 float distBlocks, float maxLodBlocks,
                                 AtmosphereState atm) {
-        return shadeFace(baseRgb, isWater, nx, ny, nz, distBlocks, 0.0f, maxLodBlocks, atm);
+        return shadeVoxelFace(baseRgb, isWater, 0, 1.0f, 70.0f, nx, ny, nz,
+                distBlocks, -12.0f, 0.0f, distBlocks, 0.0f, maxLodBlocks, atm);
     }
 
-    /**
-     * Shades a vertex/face with normalized Bleach G3-Proto (or Vanilla) directional lighting,
-     * water sky reflection, gentle aerial perspective, soft near-water fade (preventing translucent
-     * double-darkening over vanilla ocean edges), and seamless far-horizon alpha dissolve.
-     */
+    /** Legacy convenience overload (kept for compatibility with tests). */
     public static int shadeFace(int baseRgb, boolean isWater,
                                 float nx, float ny, float nz,
                                 float distBlocks, float vanillaEdgeBlocks, float maxLodBlocks,
                                 AtmosphereState atm) {
+        return shadeVoxelFace(baseRgb, isWater, 0, 1.0f, 70.0f, nx, ny, nz,
+                distBlocks, -12.0f, 0.0f, distBlocks, vanillaEdgeBlocks, maxLodBlocks, atm);
+    }
+
+    /** Legacy convenience overload without worldY (defaults to Y=70). */
+    public static int shadeVoxelFace(int baseRgb, boolean isWater, int blockLight, float ao,
+                                     float nx, float ny, float nz,
+                                     float camToVertX, float camToVertY, float camToVertZ,
+                                     float distBlocks, float vanillaEdgeBlocks, float maxLodBlocks,
+                                     AtmosphereState atm) {
+        return shadeVoxelFace(baseRgb, isWater, blockLight, ao, 70.0f, nx, ny, nz,
+                camToVertX, camToVertY, camToVertZ, distBlocks, vanillaEdgeBlocks, maxLodBlocks, atm);
+    }
+
+    /**
+     * Shades a crisp minimized voxel face with unified {@code BleachPrototype-G2.5} lighting,
+     * **sun-lit Mie forward-scattering mist** (light streaming realistically through distant fog),
+     * **valley/river height mist**, distant silhouette softening, water Fresnel/glint, and glowing blocklight.
+     */
+    public static int shadeVoxelFace(int baseRgb, boolean isWater, int blockLight, float ao, float worldY,
+                                     float nx, float ny, float nz,
+                                     float camToVertX, float camToVertY, float camToVertZ,
+                                     float distBlocks, float vanillaEdgeBlocks, float maxLodBlocks,
+                                     AtmosphereState atm) {
         float r = ((baseRgb >> 16) & 0xFF) / 255.0f;
         float g = ((baseRgb >> 8) & 0xFF) / 255.0f;
         float b = (baseRgb & 0xFF) / 255.0f;
 
-        // Normalized daylight curve so distant LOD brightness matches foreground terrain (never brighter!)
-        float dayLight = mix(0.92f, 0.22f, atm.night);
-        dayLight = mix(dayLight, 0.72f, atm.sunset * 0.45f);
-        dayLight = mix(dayLight, dayLight * 0.74f, atm.rain);
+        // Compute normalized ray from camera to vertex (for Mie scattering & water Fresnel)
+        float vLen = (float) Math.sqrt(camToVertX * camToVertX + camToVertY * camToVertY + camToVertZ * camToVertZ);
+        float invV = vLen > 1e-4f ? (1.0f / vLen) : 1.0f;
+        float rayX = camToVertX * invV;
+        float rayY = camToVertY * invV;
+        float rayZ = camToVertZ * invV;
+
+        // Soften harsh dark facet contrast progressively as distance mist rises -> velvety painterly ridges!
+        float distNorm = clamp01(distBlocks / Math.max(maxLodBlocks, 128.0f));
+        float softFacet = smoothstep(0.28f, 0.85f, distNorm);
+
+        float dayLight = mix(atm.shadersActive ? 0.84f : 0.76f, 0.20f, atm.night);
+        dayLight = mix(dayLight, 0.70f, atm.sunset * 0.42f);
+        dayLight = mix(dayLight, dayLight * 0.76f, atm.rain);
+
+        float axisShade;
+        if (ny > 0.5f) {
+            axisShade = 1.00f;
+        } else if (ny < -0.5f) {
+            axisShade = 0.62f;
+        } else if (Math.abs(nx) > 0.5f) {
+            axisShade = mix(0.86f, 0.94f, softFacet);
+        } else {
+            axisShade = mix(0.78f, 0.92f, softFacet);
+        }
 
         float ndl = clamp01(nx * atm.lightX + ny * atm.lightY + nz * atm.lightZ);
         float upFace = clamp01(ny);
-        float directFactor = smoothstep(0.0f, 0.35f, ndl);
+        float directFactor = smoothstep(0.0f, 0.24f, ndl);
 
-        float shadowDark = mix(0.50f, 0.46f, atm.night);
-        shadowDark = mix(shadowDark, 0.66f, atm.rain);
-        float fillScale = mix(shadowDark, shadowDark + 0.10f, upFace);
-        float dirScale = (0.36f + 0.16f * atm.sunset + 0.12f * atm.night) * directFactor;
+        float shadowDark = mix(0.60f, 0.54f, atm.night);
+        shadowDark = mix(shadowDark, 0.76f, atm.rain);
+        float fillScale = mix(shadowDark, shadowDark + 0.13f, upFace);
+        float dirScale = (0.40f + 0.20f * atm.sunset + 0.12f * atm.night) * directFactor;
 
-        float multR = (atm.skyR * fillScale + atm.dirR * dirScale) * dayLight;
-        float multG = (atm.skyG * fillScale + atm.dirG * dirScale) * dayLight;
-        float multB = (atm.skyB * fillScale + atm.dirB * dirScale) * dayLight;
+        float effAo = mix(clamp01(ao), 1.0f, softFacet * 0.65f);
+        float shade = axisShade * effAo;
+        float multR = (atm.skyR * fillScale + atm.dirR * dirScale) * dayLight * shade;
+        float multG = (atm.skyG * fillScale + atm.dirG * dirScale) * dayLight * shade;
+        float multB = (atm.skyB * fillScale + atm.dirB * dirScale) * dayLight * shade;
 
         float cr = r * multR;
         float cg = g * multG;
         float cb = b * multB;
 
+        float bl = clamp01(blockLight / 15.0f);
+
         if (isWater) {
-            float fresnel = 0.28f + 0.42f * clamp01(distBlocks / Math.max(maxLodBlocks, 128.0f));
-            cr = mix(cr * 0.78f, atm.waterReflR, fresnel);
-            cg = mix(cg * 0.86f, atm.waterReflG, fresnel);
-            cb = mix(cb * 0.94f, atm.waterReflB, fresnel);
+            float vx = -rayX;
+            float vy = -rayY;
+            float vz = -rayZ;
+            float ndv = clamp01(nx * vx + ny * vy + nz * vz);
+            float oneMinusNdv = 1.0f - ndv;
+            float fresnel = clamp01(0.08f + 0.86f * (oneMinusNdv * oneMinusNdv * oneMinusNdv * (float) Math.sqrt(oneMinusNdv)));
+            float reflMix = clamp01(fresnel * (0.46f + 0.44f * (1.0f - atm.night * 0.22f)));
+
+            cr = mix(cr * 0.44f, atm.waterReflR, reflMix);
+            cg = mix(cg * 0.54f, atm.waterReflG, reflMix);
+            cb = mix(cb * 0.62f, atm.waterReflB, reflMix);
+
+            float hx = atm.lightX + vx;
+            float hy = atm.lightY + vy;
+            float hz = atm.lightZ + vz;
+            float hLen = (float) Math.sqrt(hx * hx + hy * hy + hz * hz);
+            if (hLen > 1e-4f) {
+                float ndh = clamp01((nx * hx + ny * hy + nz * hz) / hLen);
+                float spec = (float) Math.pow(ndh, 42.0) * (1.0f - atm.rain * 0.82f) * (0.48f + 0.42f * atm.sunset);
+                cr += atm.specR * spec * 0.45f;
+                cg += atm.specG * spec * 0.45f;
+                cb += atm.specB * spec * 0.45f;
+            }
         } else if (atm.heat > 0.005f) {
-            cr *= mix(1.0f, 1.22f, atm.heat * 0.50f);
-            cg *= mix(1.0f, 0.86f, atm.heat * 0.50f);
-            cb *= mix(1.0f, 0.58f, atm.heat * 0.50f);
+            cr *= mix(1.0f, 1.24f, atm.heat * 0.52f);
+            cg *= mix(1.0f, 0.86f, atm.heat * 0.52f);
+            cb *= mix(1.0f, 0.58f, atm.heat * 0.52f);
         }
 
-        // Smooth exponential aerial perspective
-        float hazeDist = Math.max(distBlocks - 64.0f, 0.0f);
-        float aerial = 1.0f - (float) Math.exp(-hazeDist * atm.fogDensity);
-        aerial = clamp01(aerial * (0.68f - 0.08f * atm.heat));
-        cr = mix(cr, atm.fogR, aerial);
-        cg = mix(cg, atm.fogG, aerial);
-        cb = mix(cb, atm.fogB, aerial);
+        // Distant blocklight glow (torches, lanterns, lit villages & lava)
+        if (bl > 0.05f) {
+            float warmFactor = (float) Math.pow(bl, 1.35);
+            float nightBoost = 0.45f + 0.75f * atm.night + 0.42f * atm.sunset;
+            float glowStr = warmFactor * nightBoost;
+            cr = Math.max(cr, r * 0.42f) + 0.88f * glowStr * (0.38f + 0.62f * bl);
+            cg = Math.max(cg, g * 0.34f) + 0.54f * glowStr * (0.32f + 0.58f * bl);
+            cb = Math.max(cb, b * 0.22f) + 0.20f * glowStr * (0.24f + 0.42f * bl);
+        }
 
-        // Seamless far-edge dissolve into exact sky horizon color (eliminates hard geometric horizon cutoff)
-        float fadeStart = maxLodBlocks * 0.60f;
-        float fadeEnd = maxLodBlocks * 0.96f;
+        // === CINEMATIC SUN-LIT AERIAL MIST + VALLEY HEIGHT FOG (Masks coarse distant LOD organically!) ===
+        float sunAlign = clamp01(rayX * atm.lightX + rayY * atm.lightY + rayZ * atm.lightZ);
+        float mieWide = sunAlign * sunAlign * sunAlign * 0.44f;
+        float mieCore = (float) Math.pow(sunAlign, 9.0) * 0.56f;
+        float mie = (mieWide + mieCore) * (1.0f - atm.rain * 0.76f) * (1.0f - atm.heat * 0.80f);
+
+        // Mist color warms toward luminous golden sunlight looking toward the sun, stays cool azure/lavender away!
+        float mistTintWeight = mie * mix(0.46f, 0.76f, atm.sunset) * (1.0f - atm.night * 0.42f);
+        float mistR = mix(atm.fogR, atm.scatterR, mistTintWeight);
+        float mistG = mix(atm.fogG, atm.scatterG, mistTintWeight);
+        float mistB = mix(atm.fogB, atm.scatterB, mistTintWeight);
+
+        // Soft height mist hugging valleys, rivers & coasts (Y <= 84) while letting taller peaks poke through!
+        float valleyFactor = 1.0f - smoothstep(62.0f, 94.0f, worldY);
+        float mistStart = Math.max(36.0f, vanillaEdgeBlocks > 32.0f ? (vanillaEdgeBlocks * 0.70f) : 52.0f);
+        float hazeDist = Math.max(distBlocks - mistStart, 0.0f);
+        float density = atm.fogDensity * (1.0f + valleyFactor * 0.48f);
+        float aerial = 1.0f - (float) Math.exp(-hazeDist * density);
+        // Stronger atmospheric veil on distant LOD (up to 0.82) so coarse shapes melt into atmospheric layers!
+        aerial = clamp01(aerial * (0.84f - 0.08f * atm.heat));
+
+        // Emissive night lights softly pierce through the mist like distant village lanterns
+        float lightPierce = bl > 0.65f ? (1.0f - 0.58f * bl * (0.35f + 0.65f * atm.night)) : 1.0f;
+        float effAerial = aerial * lightPierce;
+        cr = mix(cr, mistR, effAerial);
+        cg = mix(cg, mistG, effAerial);
+        cb = mix(cb, mistB, effAerial);
+
+        // Gentle atmospheric desaturation in thick mist so distant green/blue doesn't look neon or flat
+        float midLuma = cr * 0.2126f + cg * 0.7152f + cb * 0.0722f;
+        float desat = effAerial * 0.22f * (1.0f - bl * 0.8f);
+        cr = mix(cr, midLuma, desat);
+        cg = mix(cg, midLuma, desat);
+        cb = mix(cb, midLuma, desat);
+
+        // Seamless far-edge dissolve into exact sun-lit sky horizon color (starts earlier at 52% -> zero hard outer edge!)
+        float fadeStart = maxLodBlocks * 0.52f;
+        float fadeEnd = maxLodBlocks * 0.94f;
         float horizonMelt = smoothstep(fadeStart, fadeEnd, distBlocks);
-        cr = mix(cr, atm.horizonR, horizonMelt);
-        cg = mix(cg, atm.horizonG, horizonMelt);
-        cb = mix(cb, atm.horizonB, horizonMelt);
+        float horR = mix(atm.horizonR, atm.scatterR, mistTintWeight * 0.55f);
+        float horG = mix(atm.horizonG, atm.scatterG, mistTintWeight * 0.55f);
+        float horB = mix(atm.horizonB, atm.scatterB, mistTintWeight * 0.55f);
+        cr = mix(cr, horR, horizonMelt * lightPierce);
+        cg = mix(cg, horG, horizonMelt * lightPierce);
+        cb = mix(cb, horB, horizonMelt * lightPierce);
 
-        // Keep land luminance gently below gbuffers_basic.fsh's 0.78 bloom threshold
-        float luma = cr * 0.2126f + cg * 0.7152f + cb * 0.0722f;
-        if (luma > 0.75f && !isWater) {
-            float cap = 0.75f / luma;
-            cr *= cap;
-            cg *= cap;
-            cb *= cap;
+        // Keep unlit terrain/snow below gbuffers_basic.fsh's 0.78 bloom threshold (sunlit mist still looks luminous without artifacts!)
+        if (!isWater && blockLight < 10) {
+            float luma = cr * 0.2126f + cg * 0.7152f + cb * 0.0722f;
+            if (luma > 0.75f) {
+                float cap = 0.75f / luma;
+                cr *= cap;
+                cg *= cap;
+                cb *= cap;
+            }
         }
 
-        // Smooth far-edge alpha dissolve + near-water fade so translucent vanilla ocean never double-darkens over LOD collar!
-        float alphaFade = 1.0f - smoothstep(maxLodBlocks * 0.72f, maxLodBlocks * 0.98f, distBlocks);
-        if (isWater && vanillaEdgeBlocks > 32.0f) {
-            float nearWaterFade = smoothstep(vanillaEdgeBlocks - 22.0f, vanillaEdgeBlocks - 2.0f, distBlocks);
-            alphaFade *= nearWaterFade;
-        }
+        // Smooth far-edge circular alpha dissolve into misty sky (starts at 58% -> zero visible geometric cutoff even in flight!)
+        float alphaFade = 1.0f - smoothstep(maxLodBlocks * 0.58f, maxLodBlocks * 0.95f, distBlocks);
         int ia = (int) (clamp01(alphaFade) * 255.0f + 0.5f);
         int ir = (int) (clamp01(cr) * 255.0f + 0.5f);
         int ig = (int) (clamp01(cg) * 255.0f + 0.5f);
@@ -357,7 +499,7 @@ public final class HorizonLodData {
         out16[14] = -(2.0f * far * near) / depth;
     }
 
-    /** Persists all exact (explored) chunks to a compact binary cache file ({@code BLOD1}). */
+    /** Persists all exact (explored) chunks to a compact binary cache file ({@code BLOD3}). */
     public static int saveCache(Path file, Map<Long, ChunkLod> chunks) throws IOException {
         if (file == null || chunks == null || chunks.isEmpty()) return 0;
         Files.createDirectories(file.getParent());
@@ -387,6 +529,10 @@ public final class HorizonLodData {
                     out.writeShort(c.waterY[i]);
                     out.writeInt(c.rgb[i]);
                     out.writeByte(c.flags[i]);
+                    out.writeByte(c.treeHeight[i]);
+                    if (c.treeHeight[i] > 0) {
+                        out.writeInt(c.treeRgb[i]);
+                    }
                 }
                 written++;
                 if (written >= count) break;
@@ -396,7 +542,7 @@ public final class HorizonLodData {
         return count;
     }
 
-    /** Loads previously cached exact chunks from a {@code BLOD1} binary file. */
+    /** Loads previously cached exact chunks from a {@code BLOD3} binary file. */
     public static int loadCache(Path file, ConcurrentHashMap<Long, ChunkLod> target) throws IOException {
         if (file == null || !Files.isRegularFile(file)) return 0;
         try (DataInputStream in = new DataInputStream(new BufferedInputStream(Files.newInputStream(file), 16384))) {
@@ -411,19 +557,25 @@ public final class HorizonLodData {
                 int cx = in.readInt();
                 int cz = in.readInt();
                 byte res = in.readByte();
-                if (res != 1 && res != 2 && res != 4) return loaded;
+                if (res != 1 && res != 2 && res != 4 && res != 8) return loaded;
                 int n = res * res;
                 short[] sy = new short[n];
                 short[] wy = new short[n];
                 int[] rgb = new int[n];
                 byte[] fl = new byte[n];
+                byte[] th = new byte[n];
+                int[] trgb = new int[n];
                 for (int j = 0; j < n; j++) {
                     sy[j] = in.readShort();
                     wy[j] = in.readShort();
                     rgb[j] = in.readInt();
                     fl[j] = in.readByte();
+                    th[j] = in.readByte();
+                    if (th[j] > 0) {
+                        trgb[j] = in.readInt();
+                    }
                 }
-                target.put(chunkKey(cx, cz), new ChunkLod(cx, cz, res, true, sy, wy, rgb, fl));
+                target.put(chunkKey(cx, cz), new ChunkLod(cx, cz, res, true, sy, wy, rgb, fl, th, trgb));
                 loaded++;
             }
             return loaded;
