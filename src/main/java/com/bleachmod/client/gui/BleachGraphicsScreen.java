@@ -57,6 +57,11 @@ public final class BleachGraphicsScreen extends LayoutScreen {
         ctx.text("sh_wind_label", "Vento Shader: " + onOff(ShaderProfileService.getBool(shaderProps, "BLEACH_WIND_ANIM", true)));
         ctx.text("sh_wind_btn", toggleWord(ShaderProfileService.getBool(shaderProps, "BLEACH_WIND_ANIM", true)));
 
+        boolean lodOn = ClientVisualConfig.DISTANT_HORIZON_LOD.get();
+        int lodChunks = ClientVisualConfig.DISTANT_HORIZON_RADIUS.get();
+        ctx.text("sh_lod_label", "Horizonte LOD: " + (lodOn ? (lodChunks + "c") : "OFF"));
+        ctx.text("sh_lod_btn", "Trocar");
+
         // Right column: RPG Camera, Biome Weather, Combat Feel, Photon
         ClientVisualConfig.RpgCameraMode camMode = ClientVisualConfig.RPG_CAMERA_MODE.get();
         String camText = switch (camMode) {
@@ -106,6 +111,7 @@ public final class BleachGraphicsScreen extends LayoutScreen {
             case "toggle:bloom" -> toggleShader("BLEACH_BLOOM", false);
             case "toggle:godrays" -> toggleShader("BLEACH_GODRAYS", false);
             case "toggle:wind" -> toggleShader("BLEACH_WIND_ANIM", true);
+            case "cycle:lod" -> cycleHorizonLod();
             case "cycle:camera" -> {
                 ClientVisualConfig.RpgCameraMode next = switch (ClientVisualConfig.RPG_CAMERA_MODE.get()) {
                     case OTS -> ClientVisualConfig.RpgCameraMode.CENTERED;
@@ -155,6 +161,26 @@ public final class BleachGraphicsScreen extends LayoutScreen {
         ShaderProfileService.toggleBool(shaderProps, key, fallback);
         shaderDirty = true;
         statusMessage = "Ajuste pendente (" + ShaderProfileService.detectPresetLabel(shaderProps) + ") — clique em Aplicar";
+    }
+
+    private void cycleHorizonLod() {
+        boolean on = ClientVisualConfig.DISTANT_HORIZON_LOD.get();
+        int r = ClientVisualConfig.DISTANT_HORIZON_RADIUS.get();
+        if (!on) {
+            ClientVisualConfig.DISTANT_HORIZON_LOD.set(true);
+            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(20);
+            statusMessage = "Horizonte LOD Leve: 20 chunks (320m)";
+        } else if (r < 28) {
+            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(32);
+            statusMessage = "Horizonte LOD Leve: 32 chunks (512m — Padrão)";
+        } else if (r < 40) {
+            ClientVisualConfig.DISTANT_HORIZON_RADIUS.set(44);
+            statusMessage = "Horizonte LOD Leve: 44 chunks (704m)";
+        } else {
+            ClientVisualConfig.DISTANT_HORIZON_LOD.set(false);
+            statusMessage = "Horizonte LOD Leve: OFF";
+        }
+        com.bleachmod.client.lod.HorizonLodRenderer.invalidateAllRegions();
     }
 
     private void applyAndReload() {

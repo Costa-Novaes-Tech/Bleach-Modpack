@@ -178,16 +178,8 @@ minecraft {
                 property 'bleachmod.cinematicQaFast', providers.gradleProperty('cinematicQaFast').getOrElse('false')
                 property 'bleachmod.quincyQaOutputDir', providers.gradleProperty('quincyQaOutputDir').getOrElse('quincy-a7-qa')
                 property 'bleachmod.benihimeStageQa', providers.gradleProperty('benihimeStageQa').getOrElse('false')
-                property 'bleachmod.shaderDioramaQa', providers.gradleProperty('shaderDioramaQa').getOrElse('false')
-                property 'bleachmod.shaderDioramaLabel', providers.gradleProperty('shaderDioramaLabel').getOrElse('base')
-                property 'bleachmod.onda12Qa', providers.gradleProperty('onda12Qa').getOrElse('false')
-                property 'bleachmod.onda2bQa', providers.gradleProperty('onda2bQa').getOrElse('false')
-                property 'bleachmod.onda3aQa', providers.gradleProperty('onda3aQa').getOrElse('false')
-                property 'bleachmod.onda3bQa', providers.gradleProperty('onda3bQa').getOrElse('false')
-                property 'bleachmod.onda3cQa', providers.gradleProperty('onda3cQa').getOrElse('false')
                 property 'bleachmod.onda4PerfQa', providers.gradleProperty('onda4PerfQa').getOrElse('false')
                 property 'bleachmod.onda4PerfLabel', providers.gradleProperty('onda4PerfLabel').getOrElse('baseline')
-                property 'bleachmod.fullAuditQa', providers.gradleProperty('fullAuditQa').getOrElse('false')
                 args '--width', '1280', '--height', '720'
             }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.

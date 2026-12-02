@@ -2954,6 +2954,20 @@ public final class MvpRegressionTest {
             reloaded.load(saved);
             eq(StatusData.SHUNPO_REQUIRED_DODGES, reloaded.getDodgePracticeCount());
         });
+        test("Item 23 Bleach Horizon LOD v1 data, Bleach atmosphere melt, BLOD1 cache and skirt culling", () -> {
+            try {
+                com.bleachmod.common.Item23HorizonLodRegression.runAll();
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
+        test("Onda Final polish: 108 v7 clips, skill/Bankai routing and Benihime 5-segment front hair chain", () -> {
+            try {
+                com.bleachmod.common.OndaFinalPolishRegression.runAll();
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
         System.out.println("PASS: "+count+" regression scenarios");
     }
     private static Map<String,com.bleachmod.server.world.HistoryWorld.Destination> historyManifest(String json){try{var f=java.nio.file.Files.createTempFile("maps",".json");try{java.nio.file.Files.writeString(f,json);return com.bleachmod.server.world.HistoryWorld.parse(f);}finally{java.nio.file.Files.deleteIfExists(f);}}catch(java.io.IOException e){throw new IllegalArgumentException(e);}}

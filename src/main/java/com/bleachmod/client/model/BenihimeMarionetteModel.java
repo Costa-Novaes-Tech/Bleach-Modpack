@@ -67,11 +67,11 @@ public final class BenihimeMarionetteModel extends GeoModel<BenihimeMarionetteAn
         float turnSway = Math.max(-0.24F, Math.min(0.24F, animatable.getYawVelocity() * 0.018F));
         float waveBoost = 1.0F + wind.strength() * 0.55F + animatable.getMotionSpeed() * 0.45F;
 
-        // Expressive, fluid multi-harmonic traveling silk wave propagating from root -> mid -> tip.
+        // Expressive, fluid multi-harmonic traveling silk wave propagating across all 5 segments (root -> upper -> mid -> lower -> tip).
         // Slight phase offset (0.65 rad) between left & right locks prevents robotic mirror symmetry.
-        applySilkFrontChain("hair_lock_front_left", "hair_lock_front_left_mid", "hair_lock_front_left_tip",
+        applySilkFrontChain("hair_lock_front_left",
                 +1.0F, gravityCancelX, timeSec, 0.0, waveBoost, motionBack, turnSway);
-        applySilkFrontChain("hair_lock_front_right", "hair_lock_front_right_mid", "hair_lock_front_right_tip",
+        applySilkFrontChain("hair_lock_front_right",
                 -1.0F, gravityCancelX, timeSec, 0.65, waveBoost, motionBack, turnSway);
 
         // Back hair curtain: soft billowing wave trailing gracefully behind her back
@@ -86,51 +86,31 @@ public final class BenihimeMarionetteModel extends GeoModel<BenihimeMarionetteAn
     }
 
     /**
-     * Drives a natural body-hugging 3-segment gravity drape + traveling silk wave on one front hair lock.
-     * Replaces the stiff +/-22 deg outward tip flare from the raw clip so locks frame Benihime's pale face
-     * and sweep smoothly along her leaning crimson kimono (never clipping chest, never poking like antennas).
+     * Drives a silky 5-segment gravity drape + traveling phase-lagged wave on one front hair lock
+     * (root -> upper -> mid -> lower -> tip), eliminating sharp fold kinks at peak curl.
      */
-    private void applySilkFrontChain(String rootName, String midName, String tipName,
+    private void applySilkFrontChain(String baseName,
                                      float sideSign, float gravityCancelX, double t, double phaseOffset,
                                      float waveBoost, float motionBack, float turnSway) {
-        CoreGeoBone root = getAnimationProcessor().getBone(rootName);
-        CoreGeoBone mid = getAnimationProcessor().getBone(midName);
-        CoreGeoBone tip = getAnimationProcessor().getBone(tipName);
+        String[] names = { baseName, baseName + "_upper", baseName + "_mid", baseName + "_lower", baseName + "_tip" };
+        float[] basePitch = { gravityCancelX - 0.30F, -0.07F, -0.10F, -0.14F, -0.21F };
+        float[] baseRoll  = { sideSign * 0.045F, sideSign * 0.014F, sideSign * 0.004F, -sideSign * 0.022F, -sideSign * 0.048F };
+        float[] wavePitch = { 0.055F, 0.085F, 0.125F, 0.175F, 0.235F };
+        float[] waveRoll  = { 0.040F, 0.068F, 0.100F, 0.135F, 0.175F };
+        float[] motionMul = { 0.28F, 0.32F, 0.38F, 0.44F, 0.50F };
+        float[] turnMul   = { 0.28F, 0.38F, 0.48F, 0.58F, 0.68F };
 
-        // Traveling phase-lagged waves (primary gentle flow + subtle secondary silk ripple)
-        float p0 = (float) (Math.sin(t * 2.05 + phaseOffset) * 0.75 + Math.sin(t * 3.85 + phaseOffset * 1.4) * 0.25);
-        float p1 = (float) (Math.sin(t * 2.05 + phaseOffset - 0.95) * 0.75 + Math.sin(t * 3.85 + phaseOffset * 1.4 - 1.35) * 0.25);
-        float p2 = (float) (Math.sin(t * 2.05 + phaseOffset - 1.90) * 0.75 + Math.sin(t * 3.85 + phaseOffset * 1.4 - 2.60) * 0.25);
-
-        float s0 = (float) Math.cos(t * 1.60 + phaseOffset * 0.7);
-        float s1 = (float) Math.cos(t * 1.60 + phaseOffset * 0.7 - 0.90);
-        float s2 = (float) Math.cos(t * 1.60 + phaseOffset * 0.7 - 1.85);
-
-        // Natural S-curve drape angles (in GeckoLib radians: +rotX = forward, -rotX = curve back along body;
-        // sideSign * +rotZ = outward from face, sideSign * -rotZ = gentle inward taper).
-        // Cumulative world pitch: root ~ -19 deg (hugs cheek/collar), mid ~ -27 deg (follows torso with ~11px chest clearance),
-        // tip ~ -47 deg (drapes gracefully above grass near her kimono hem, inside her arms!).
-        if (root != null) {
-            float targetX = gravityCancelX - 0.34F - motionBack * 0.35F + p0 * 0.075F * waveBoost;
-            float targetZ = sideSign * 0.052F + turnSway * 0.35F + s0 * 0.055F * waveBoost;
-            root.setRotX(targetX);
-            root.setRotY(0.0F);
-            root.setRotZ(targetZ);
-        }
-        if (mid != null) {
-            float targetX = -0.14F - motionBack * 0.45F + p1 * 0.165F * waveBoost;
-            float targetZ = sideSign * 0.018F + turnSway * 0.55F + s1 * 0.125F * waveBoost;
-            mid.setRotX(targetX);
-            mid.setRotY(0.0F);
-            mid.setRotZ(targetZ);
-        }
-        if (tip != null) {
-            // Soft inward curl (-0.070 rad) completely eliminates the stiff outward antenna look!
-            float targetX = -0.34F - motionBack * 0.55F + p2 * 0.275F * waveBoost;
-            float targetZ = -sideSign * 0.070F + turnSway * 0.75F + s2 * 0.195F * waveBoost;
-            tip.setRotX(targetX);
-            tip.setRotY(0.0F);
-            tip.setRotZ(targetZ);
+        for (int i = 0; i < names.length; i++) {
+            CoreGeoBone bone = getAnimationProcessor().getBone(names[i]);
+            if (bone == null) continue;
+            double lagP = i * 0.56;
+            double lagS = i * 0.52;
+            float p = (float) (Math.sin(t * 2.05 + phaseOffset - lagP) * 0.75
+                    + Math.sin(t * 3.85 + phaseOffset * 1.4 - lagP * 1.35) * 0.25);
+            float s = (float) Math.cos(t * 1.60 + phaseOffset * 0.7 - lagS);
+            bone.setRotX(basePitch[i] - motionBack * motionMul[i] + p * wavePitch[i] * waveBoost);
+            bone.setRotY(0.0F);
+            bone.setRotZ(baseRoll[i] + turnSway * turnMul[i] + s * waveRoll[i] * waveBoost);
         }
     }
 }

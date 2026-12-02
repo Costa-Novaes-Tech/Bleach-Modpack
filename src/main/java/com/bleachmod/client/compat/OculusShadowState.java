@@ -14,6 +14,7 @@ import java.lang.invoke.MethodType;
 public final class OculusShadowState {
     private static boolean initialized = false;
     private static MethodHandle isShadowPassBound = null;
+    private static MethodHandle isShaderPackInUseBound = null;
 
     private OculusShadowState() { }
 
@@ -30,6 +31,19 @@ public final class OculusShadowState {
         }
     }
 
+    public static boolean isShaderPackInUse() {
+        if (!initialized) {
+            init();
+        }
+        if (isShaderPackInUseBound == null) return false;
+        try {
+            return (boolean) isShaderPackInUseBound.invokeExact();
+        } catch (Throwable t) {
+            isShaderPackInUseBound = null;
+            return false;
+        }
+    }
+
     private static void init() {
         initialized = true;
         if (!ModList.get().isLoaded("oculus") && !ModList.get().isLoaded("iris")) return;
@@ -38,8 +52,14 @@ public final class OculusShadowState {
             MethodHandles.Lookup lookup = MethodHandles.publicLookup();
             Object instance = lookup.findStatic(api, "getInstance", MethodType.methodType(api)).invoke();
             isShadowPassBound = lookup.findVirtual(api, "isRenderingShadowPass", MethodType.methodType(boolean.class)).bindTo(instance);
+            try {
+                isShaderPackInUseBound = lookup.findVirtual(api, "isShaderPackInUse", MethodType.methodType(boolean.class)).bindTo(instance);
+            } catch (Throwable ignored) {
+                isShaderPackInUseBound = null;
+            }
         } catch (Throwable ignored) {
             isShadowPassBound = null;
+            isShaderPackInUseBound = null;
         }
     }
 }

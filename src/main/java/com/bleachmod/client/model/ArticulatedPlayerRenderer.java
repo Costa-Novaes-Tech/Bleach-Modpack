@@ -67,6 +67,7 @@ import java.util.UUID;
 public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<ArticulatedPlayerAnimatable> {
     private static final ResourceLocation ELYTRA_TEX = new ResourceLocation("textures/entity/elytra.png");
     private static final ResourceLocation SHEATH_MAT = new ResourceLocation("minecraft", "textures/block/white_concrete.png");
+    private static final ResourceLocation ICE_ARMOR_TEX = Reference.id("textures/entity/ice_hydra.png");
     private static final double SKIN3D_LOD_DIST_SQR = 28.0 * 28.0;
     private static final double ACC3D_LOD_DIST_SQR = 48.0 * 48.0;
     private static final Map<String, ResourceLocation> ARMOR_TEX_CACHE = new HashMap<>();
@@ -89,6 +90,7 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
     private final ModelPart elytraLeftWing;
     private final ModelPart elytraRightWing;
     private final ModelPart sheathRoot;
+    private final ModelPart iceArmorRoot;
 
     public ArticulatedPlayerRenderer() {
         super(new ArticulatedPlayerModel());
@@ -98,6 +100,15 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         this.elytraLeftWing = elytraRoot.getChild("left_wing");
         this.elytraRightWing = elytraRoot.getChild("right_wing");
         this.sheathRoot = ZanpakutoSheathLayer.createLayer().bakeRoot();
+        this.iceArmorRoot = IceArmorLayer.createLayer().bakeRoot();
+    }
+
+    public static void triggerSkillAnim(UUID playerId, String kind, int durationTicks) {
+        if (playerId == null || kind == null || kind.isEmpty()) return;
+        ArticulatedPlayerAnimatable anim = ANIMATABLES.get(playerId);
+        if (anim != null) {
+            anim.triggerSkill(kind, durationTicks);
+        }
     }
 
     public static ArticulatedPlayerRenderer shared() {
@@ -184,6 +195,9 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
 
         // 3. Bound Zanpakuto Waist Scabbard / Zaraki Nozarashi Back Cleaver
         renderZanpakutoSheath(player, bufferSource, packedLight, partialTick);
+
+        // 3.5 Daiguren Hyorinmaru Crystal Wings, Tail, Ice Armor & 3 Floating Ice Lotus Flowers natively on v7!
+        renderHyorinmaruIceArmor(player, bufferSource, packedLight, partialTick);
 
         // 4. Held items in right & left hand sockets
         boolean hideMain = SenbonzakuraCinematicClient.hideHeldWeapon(player.getId(), partialTick);
@@ -283,6 +297,122 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
     private void drawSheathPart(PoseStack ps, MultiBufferSource buffers, int light, String part, float r, float g, float b) {
         sheathRoot.getChild(part).render(ps, buffers.getBuffer(RenderType.entityCutoutNoCull(SHEATH_MAT)),
                 light, OverlayTexture.NO_OVERLAY, r, g, b, 1.0F);
+    }
+
+    /** Renders Daiguren Hyorinmaru's crystal wings, tail, armor plates, and 3 floating ice lotus flowers on v7 bones. */
+    private void renderHyorinmaruIceArmor(AbstractClientPlayer player, MultiBufferSource buffers, int light, float partialTick) {
+        if (player.isInvisible() || player.isSpectator() || !player.isAlive()) return;
+        PlayerData data = PlayerCapability.get(player).resolve().orElse(null);
+        if (data == null || !CharacterData.HYORINMARU.equals(data.getCharacter().getZanpakutoIdentity())) return;
+        String form = data.getCharacter().getActiveForm();
+        int stage = "bankai".equals(form) ? 3 : "shikai".equals(form) ? 2 : data.getCharacter().isIceArmorVisual() ? 1 : 0;
+        if (stage == 0) return;
+
+        float growth = stage == 3 ? ZanpakutoReleaseAnimation.iceGrowth(player, partialTick) : 1.0F;
+        if (growth < 0.01F) return;
+
+        BoneSlot chest = activeBone("chest");
+        if (chest == null) return;
+        float age = player.tickCount + partialTick;
+        VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(ICE_ARMOR_TEX));
+
+        // Body crystal crest
+        PoseStack psBody = makeVanillaBodySpace(chest, 0.0F, growth);
+        iceArmorRoot.getChild("body").render(psBody, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
+
+        // Left arm gauntlet (stage >= 1)
+        BoneSlot leftArm = activeBone("arm_upper_left");
+        if (leftArm != null) {
+            PoseStack psLA = makeVanillaLimbSpace(leftArm, 5.0F, 2.0F, growth);
+            iceArmorRoot.getChild("arm").render(psLA, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
+        }
+        if (stage >= 2) {
+            BoneSlot rightArm = activeBone("arm_upper_right");
+            if (rightArm != null) {
+                PoseStack psRA = makeVanillaLimbSpace(rightArm, -5.0F, 2.0F, growth);
+                iceArmorRoot.getChild("arm").render(psRA, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
+            }
+            BoneSlot leftLeg = activeBone("leg_upper_left");
+            if (leftLeg != null) {
+                PoseStack psLL = makeVanillaLimbSpace(leftLeg, 1.9F, 12.0F, growth);
+                iceArmorRoot.getChild("leg").render(psLL, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
+            }
+            BoneSlot rightLeg = activeBone("leg_upper_right");
+            if (rightLeg != null) {
+                PoseStack psRL = makeVanillaLimbSpace(rightLeg, -1.9F, 12.0F, growth);
+                iceArmorRoot.getChild("leg").render(psRL, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
+            }
+        }
+        if (stage == 3) {
+            // Articulated 7-segment crystal ice tail
+            ModelPart joint = iceArmorRoot.getChild("tail");
+            for (int i = 0; i < 7; i++) {
+                joint = joint.getChild("joint_" + i);
+                joint.yRot = (float) Math.sin(age * 0.07F - i * 0.55F) * (0.10F + i * 0.015F);
+                joint.xRot = -0.08F + (float) Math.cos(age * 0.06F - i * 0.40F) * 0.025F;
+            }
+            PoseStack psTail = makeVanillaBodySpace(chest, 0.0F, growth);
+            iceArmorRoot.getChild("tail").render(psTail, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
+
+            // Crystal dragon wings with dynamic Ryusenka fold & rhythmic flap
+            ModelPart wing = iceArmorRoot.getChild("wing");
+            float unfold = Mth.lerp(growth, -1.4F, -0.15F);
+            wing.zRot = unfold + (float) Math.sin(age * 0.08F) * 0.06F;
+            wing.yRot = (float) Math.cos(age * 0.08F) * 0.04F;
+            wing.getChild("tip").zRot = -0.30F + (float) Math.sin(age * 0.08F - 0.6F) * 0.08F;
+
+            var g = ElementalActionVisuals.gesture(player);
+            if (g != null && "ryusenka".equals(g.kind())) {
+                float gAge = ElementalActionVisuals.age(g, partialTick);
+                if (gAge < 6.0F) {
+                    float prep = Mth.clamp(gAge / 6.0F, 0.0F, 1.0F);
+                    wing.yRot = Mth.lerp(prep, wing.yRot, 0.45F);
+                    wing.zRot = Mth.lerp(prep, wing.zRot, -0.45F);
+                } else if (gAge <= 20.0F) {
+                    float thrust = Mth.clamp((gAge - 6.0F) / 3.0F, 0.0F, 1.0F);
+                    wing.yRot = Mth.lerp(thrust, 0.45F, 0.85F);
+                    wing.zRot = Mth.lerp(thrust, -0.45F, -0.10F);
+                    wing.getChild("tip").zRot = Mth.lerp(thrust, -0.30F, -0.65F);
+                }
+            }
+            PoseStack psWR = makeVanillaBodySpace(chest, 0.0F, growth);
+            wing.render(psWR, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
+            PoseStack psWL = makeVanillaBodySpace(chest, 0.0F, growth);
+            psWL.scale(-1.0F, 1.0F, 1.0F);
+            wing.render(psWL, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
+
+            // Three rotating floating Ice Lotus Flowers in an arch behind shoulders
+            ModelPart flower = iceArmorRoot.getChild("flower");
+            float rot1 = age * 0.04F;
+            float rot2 = -age * 0.035F;
+            drawIceFlower(chest, flower, vc, light, growth, 0.0F, -11.0F, 5.0F, rot1, 1.0F);
+            drawIceFlower(chest, flower, vc, light, growth, -7.5F, -7.0F, 5.5F, rot2, 0.85F);
+            drawIceFlower(chest, flower, vc, light, growth, 7.5F, -7.0F, 5.5F, rot1 + 1.2F, 0.85F);
+        }
+    }
+
+    private PoseStack makeVanillaBodySpace(BoneSlot chest, float extraY, float scale) {
+        PoseStack ps = makePoseStack(chest);
+        ps.translate(0.0F, (24.0F + extraY) / 16.0F, 0.0F);
+        ps.scale(-scale, -scale, scale);
+        return ps;
+    }
+
+    private PoseStack makeVanillaLimbSpace(BoneSlot limb, float pivotX, float pivotY, float scale) {
+        PoseStack ps = makePoseStack(limb);
+        ps.translate(limb.bone.getPivotX() / 16.0F, limb.bone.getPivotY() / 16.0F, limb.bone.getPivotZ() / 16.0F);
+        ps.scale(-scale, -scale, scale);
+        ps.translate(0.0F, 0.0F, 0.0F);
+        return ps;
+    }
+
+    private void drawIceFlower(BoneSlot chest, ModelPart flower, VertexConsumer vc, int light, float growth,
+                               float ox, float oy, float oz, float rotZ, float sc) {
+        PoseStack ps = makeVanillaBodySpace(chest, 0.0F, growth);
+        ps.translate(ox / 16.0F, oy / 16.0F, oz / 16.0F);
+        ps.mulPose(Axis.ZP.rotation(rotZ));
+        ps.scale(sc, sc, sc);
+        flower.render(ps, vc, light, OverlayTexture.NO_OVERLAY, 0.85F, 0.95F, 1.0F, 0.92F);
     }
 
     private void renderHeldItemForSocket(String socketName, ItemStack stack, ItemDisplayContext ctx,
@@ -546,7 +676,9 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         String zanpakutoId = resolveHeldZanpakutoId(mainHand, cap);
 
         boolean cancelAttack = guardActive || guardBroken || dodging || !player.isAlive() || player.deathTime > 0;
-        boolean attackPlaying = anim.updateAttackWindow(player.swinging, weapon, dualWield, cancelAttack, player.tickCount, System.currentTimeMillis());
+        String activeSkillKind = resolveActiveSkillKind(player, anim, cancelAttack);
+        boolean attackPlaying = activeSkillKind.isEmpty()
+                && anim.updateAttackWindow(player.swinging, weapon, dualWield, cancelAttack, player.tickCount, System.currentTimeMillis());
         int combo = anim.getComboStep();
         if (anim.consumeFreshSwingForTrail()) {
             com.bleachmod.client.particle.WeaponSlashTrailRenderer.triggerMeleeSlash(player, weapon, zanpakutoId, dualWield, combo);
@@ -569,6 +701,7 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         HumanoidClipResolver.ClipSelection sel = HumanoidClipResolver.resolve(new HumanoidClipResolver.State(
                 weapon,
                 zanpakutoId,
+                activeSkillKind,
                 dualWield,
                 guardActive,
                 guardBroken,
@@ -613,18 +746,41 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         poseStack.popPose();
     }
 
+    /**
+     * Resolves active Bankai entrance, Shikai/Bankai release, or Zanpakuto/Quincy skill animations
+     * directly onto Articulated Humanoid v7 (zero snapping back to stiff vanilla Steve!).
+     */
+    private static String resolveActiveSkillKind(AbstractClientPlayer player, ArticulatedPlayerAnimatable anim, boolean cancel) {
+        String timed = anim.pollTimedSkill(player.tickCount, cancel);
+        int id = player.getId();
+        if (QuincyVollstandigVisuals.active(player)) return "bankai_quincy";
+        if (BenihimeEntranceClient.active(id)) return "bankai_benihime";
+        if (SenbonzakuraCinematicClient.active(id)) return "bankai_senbonzakura";
+        if (HyorinmaruCinematicClient.active(id)) return "bankai_hyorinmaru";
+        if (SenbonHakuteikenVisuals.active(player)) return "hakuteiken";
+        String rel = ZanpakutoReleaseAnimation.activeReleaseKind(player);
+        if (!rel.isEmpty()) return rel;
+        var elem = ElementalActionVisuals.gesture(player);
+        if (elem != null && elem.kind() != null && !elem.kind().isEmpty()) return elem.kind();
+        String sig = SignatureActionVisuals.activeTechniqueKind(player);
+        if (!sig.isEmpty()) return sig;
+        return timed;
+    }
+
+    /**
+     * Only yields to legacy PlayerRenderer for Passo 1 Ryujin Bankai entrance (calibrated eye-flames + skull),
+     * Higashi execution cinematic, and Zaraki Berserk Bankai (keeps Zaraki intacta + BerserkSkinLayer).
+     * All other Bankais, Shikai releases, and combat skills now run seamlessly on Articulated Humanoid v7!
+     */
     private static boolean shouldYieldToLegacyPose(AbstractClientPlayer player) {
         int id = player.getId();
-        return BenihimeEntranceClient.active(id)
-                || RyujinBankaiEntranceClient.active(id)
-                || SenbonzakuraCinematicClient.active(id)
-                || HyorinmaruCinematicClient.active(id)
-                || ZanpakutoReleaseAnimation.active(player)
-                || ElementalActionVisuals.busy(player)
-                || SignatureActionVisuals.active(player)
-                || HigashiExecutionVisuals.active(player)
-                || SenbonHakuteikenVisuals.active(player)
-                || QuincyVollstandigVisuals.active(player);
+        if (RyujinBankaiEntranceClient.active(id) || HigashiExecutionVisuals.active(player)) {
+            return true;
+        }
+        PlayerData cap = PlayerCapability.get(player).resolve().orElse(null);
+        return cap != null
+                && CharacterData.NOZARASHI.equals(cap.getCharacter().getZanpakutoIdentity())
+                && Reference.FORM_BANKAI.equalsIgnoreCase(cap.getCharacter().getActiveForm());
     }
 
     private static String resolveHeldZanpakutoId(ItemStack mainHand, @Nullable PlayerData cap) {

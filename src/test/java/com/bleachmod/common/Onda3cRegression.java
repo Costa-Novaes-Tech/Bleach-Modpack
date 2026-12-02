@@ -50,8 +50,8 @@ public final class Onda3cRegression {
         try {
             Path animPath = Path.of("src/main/resources/assets/bleachmod/animations/bleach_humanoid_v7.animation.json");
             JsonObject anims = JsonParser.parseString(Files.readString(animPath)).getAsJsonObject().getAsJsonObject("animations");
-            check(anims != null && anims.size() == 90,
-                    "Expected exactly 90 clips in v7 animation json (69 + 20 Zanpakuto + 1 Quincy idle), got " + (anims == null ? 0 : anims.size()));
+            check(anims != null && anims.size() >= 90,
+                    "Expected >= 90 clips in v7 animation json (69 + 20 Zanpakuto + 1 Quincy idle + Onda Final skills), got " + (anims == null ? 0 : anims.size()));
             check(anims.has("animation.humanoid.quincy_bow_idle"), "Missing quincy_bow_idle clip");
             for (String prefix : List.of(
                     "zanpakuto_ryujin", "zanpakuto_benihime", "zanpakuto_hyorinmaru",

@@ -181,6 +181,42 @@ Critérios: **Prioridade** (`P1` Crítica → `P4` Horizonte futuro) e **Facilid
   - **Pendências humanas opcionais da Onda 4B:** playtest manual com 2 janelas conectadas em rede local/servidor dedicado e confirmação explícita para **Limpeza de Disco Nível 2 (`~16,3 GB`)**.
 - **Item Futuro Registrado (02/12/2026):** **Piloto/Protótipo autoral de Horizonte Distante (LOD leve)** integrado diretamente ao `BleachPrototype-G2.5`, projetado para alto desempenho em notebooks (ex.: Intel Iris Xe) sem o peso completo do Distant Horizons; mantido para etapa posterior após as ondas principais.
 
-## Manutenção Pós-Passos 4 e 5
-- **Limpeza de disco Nível 2:** após fechar Passos 4 e 5, salvar backup leve dos `.bbmodel`/docs de `Bleach-Modpack-design` e remover as 2 worktrees antigas restantes (`Bleach-Modpack-design` e `Bleach-Modpack-teste-mods`, liberando mais `~16,3 GB`).
-- **Multiplayer e JAR empacotado:** auditoria de sync, JAR de produção e boot de servidor dedicado concluídos em 02/12/2026; resta apenas playtest humano opcional com 2 clientes conectados e smoke manual do JAR fora do `userdev`.
+## Manutenção e Ordem de Execução Aprovada (02/12/2026)
+- **Commit Onda 4 (`f5422d9c`):** Onda 4A + 4B commitadas na branch `Feature-Poderes-bankais`.
+- **Limpeza de disco Nível 2 + QAs obsoletos (CONCLUÍDA em 02/12/2026 — `+16,27 GB` livres em `C:`):**
+  - Backup leve salvo em `C:\Users\joaop\Downloads\Projeto_Programacao_BleachMod\backups\design-teste-leve-2026-12-02.zip` (`4,23 MB`: 100 arquivos untracked de `design` + 9 arquivos + patch de `teste-mods`).
+  - Removidas as 2 worktrees antigas (`Bleach-Modpack-design` e `Bleach-Modpack-teste-mods`) + 12 pastas efêmeras de QA (`output/*audit*`, `output/step3_shader_qa`, `run-gametest`, `run/manual-shimmer`, `run/story-quest-qa`, `run/GeoTexture Debug Printouts`).
+  - Removidos 7 bootstraps efêmeros de QA das Ondas 1–3 (`Onda12/2b/3a/3b/3cQaBootstrap`, `FullAuditQaBootstrap`, `ShaderDioramaQaBootstrap`) e suas flags em `build.gradle`, mantendo `Onda4PerfQaBootstrap` para benchmarks de desempenho.
+- **Sequência oficial aprovada pelo usuário para as próximas etapas:**
+  1. **Item 23 — Piloto/Protótipo Autoral de Horizonte Distante (`Bleach Horizon LOD v4` — CHECKPOINT COMMITADO EM 02/12/2026, REABERTO PARA CORREÇÕES):**
+     - Arquitetura híbrida 2 camadas (`HorizonLodData`, `HorizonLodSampler`, `HorizonLodRegionMesh`, `HorizonLodRenderer` + `OculusShadowState.isShaderPackInUse()` + controle `OFF/20c/32c/44c` em `BleachGraphicsScreen` / `graphics_menu.json` + cache `BLOD1`), calibrada em distância otimizada (`32c = 512m` padrão, `2×2` nítido até `34c`, relevo 3D sutil em florestas distantes e água do pôr do sol alinhada ao `gbuffers_water.fsh`).
+     - Regressões: `243` cenários PASS (incluindo `Item23HorizonLodRegression`).
+     - Benchmark real Forge + Embeddium + Oculus (`BleachPrototype-G2.5`) + Photon 1 (`output/onda4_perf/benchmark_lod_v4_oculus.json`, `RD=8`): `LOD OFF` **118,36 FPS (`8,45 ms`)** → `LOD 32c (512m)` **116,37 FPS (`8,59 ms`, `+0,14 ms`, `0,31 ms` CPU, 25 draw calls)** → `LOD 44c (704m)` **125,87 FPS (`7,94 ms`, `0,28 ms` CPU, 39 draw calls)**.
+     - **Avaliação Humana (02/12/2026):** qualidade visual do LOD ainda **não está boa o suficiente** — requer nova rodada real de melhoria e correção (emenda de oceano re-verificada visualmente, silhueta/relevo/cor de terreno distante, contraste e continuidade real com o mundo vanilla/Oculus) antes de homologar.
+  2. **Onda Final de Correções e Polimento (CHECKPOINT COMMITADO EM 02/12/2026, REABERTA PARA NOVA RODADA RIGOROSA):**
+     - **+18 novos clipes IK `v7` (`90 → 108` clipes em `bleach_humanoid_v7.animation.json`, erro `<= 0,54px`):** habilidades dedicadas (`H`/`N`/`B`/`C`) para Ryūjin Jakka, Benihime, Hyōrinmaru, Senbonzakura e ambos os kits Quincy + liberações de Shikai e Bankai nativamente no Humanoide Articulado `v7` (`HumanoidClipResolver.resolveSkillClip` + `ArticulatedPlayerRenderer`), preservando intactas a entrada calibrada da Ryūjin v21, execução Higashi e Zaraki Bankai.
+     - **Daiguren Hyōrinmaru completo no `v7`:** asas de cristal com dobra no Ryūsenka, cauda articulada de 7 juntas, armadura de gelo e 3 flores de lótus flutuantes em `ArticulatedPlayerRenderer.renderHyorinmaruIceArmor`.
+     - **Benihime v8 cabelo 5 segmentos (`69 → 73` ossos, `222 → 234` cubos):** `benihime_marionete.geo.json` + física de onda fluida em 5 juntas em `BenihimeMarionetteModel`.
+     - **Lock-On autoral por raça/Zanpakutō (`RpgTargetLock`):** *Heilig Kreuz* (Quincy Clássico/Carmesim), Brasão Espiritual por cor de Reiatsu (Shinigami) e anel duplo Cero (Hollow).
+     - **Kits Quincy + Tempestade de Areia v2:** VFX LED-Neon + disparo de animações `v7` em `Blut Lanze`, `Heilig Nova` e `Seele Schneider` (`QuincyTechniqueService` + `BleachVfxRenderer`) + áudio ambiente de rajadas de vento no deserto (`BleachWindEffects`).
+     - **Evidências do Checkpoint:** `.\gradlew.bat test build --no-daemon` **BUILD SUCCESSFUL** (**244 cenários PASS**, incluindo `OndaFinalPolishRegression`), JAR de produção `build/libs/bleachmod-0.2.0.jar` atualizado e capturas iniciais em `output/onda_final_polish/`.
+     - **Avaliação Humana (02/12/2026):** polimento atual ainda **não aprovado** (*"ainda não está bom, está meio ruim o polimento e o LOD também"*). Toda a próxima fase fica dedicada a corrigir e elevar polimento, animações, LOD e limpeza **antes** de começar qualquer personagem novo.
+  3. **Onda 5 — Novos Personagens & Bankais (ESTACIONADA ATÉ CONCLUSÃO DO POLIMENTO + LOD + LIMPEZA):**
+     - **Item 20 — Shunsui Kyōraku (*Katen Kyōkotsu: Karamatsu Shinjū*):** proposta completa documentada em `Docs/poderes/shunsui-kyoraku-bankai-proposta-2026-12-02.md` (referências TYBW Ep. 35/401, dual-wield *Daishō*, Ohana íntima `1,35x`, kit 4 slots Selado/Shikai/4 Atos Bankai e integração nativa no `BleachPrototype-G2.5`). **Iniciar somente após corrigir todos os pontos de polimento, animações, LOD e limpeza.**
+     - **Item 21 — Gremmy Thoumeaux (*The Visionary* + meteoro).**
+  4. **Item 22 (Yhwach / expansões futuras)** e **Item 18 (Mentores/Proficiências/Quests, aguardando equipe)**.
+
+## Protocolo Obrigatório de QA de Animações e Capturas (Decisão Humana — 02/12/2026)
+
+Toda nova sequência de animação, ajuste de polimento ou captura de validação deve obedecer rigorosamente a **2 estágios sequenciais** antes de ser considerada aprovada:
+
+1. **Estágio 1 — Avaliação do Corpo Completo em Múltiplos Ângulos (Visão Macro):**
+   - Capturar a sequência completa (vídeo contínuo ou série temporal de frames) vista de **diferentes ângulos** (frente, 3/4 frente-esquerda, 3/4 frente-direita, perfil lateral, costas e vista superior/isométrica).
+   - Validar silhueta geral, centro de massa, peso/impulso, fluidez de transição (`coil → snap → follow-through → recovery`) e ausência de teleporte ou travamento mecânico.
+2. **Estágio 2 — Auditoria Individual por Parte do Corpo (Conexão Orgânica Micro):**
+   - Com o macro validado, inspecionar **cada parte do corpo individualmente** verificando se ela está organicamente conectada ao restante do movimento:
+     - **Braço direito:** ombro → cotovelo → pulso → encaixe da arma/socket (sem esticar, quebrar ângulo ou perder peso);
+     - **Braço esquerdo (off-hand):** contrapeso natural, guarda/bainha ou segunda arma em sincronia com o giro do tronco (nunca "morto", rígido ou desconectado);
+     - **Pernas (esquerda e direita):** base de apoio, flexão de joelho/tornozelo, transferência real de peso e passo coerente (sem deslizamento artificial);
+     - **Cabeça e pescoço:** direção do olhar/foco no alvo, antecipação do golpe e equilíbrio natural com a coluna;
+     - **Tronco / coluna / quadril:** torção axial contínua ligando pernas → quadril → peito → ombros → braços.

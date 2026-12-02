@@ -289,6 +289,34 @@ public final class RpgTargetLock {
         float innerR = 7.8F * scale;
         float thick = 1.65F * scale;
 
+        // Authorial Bleach spiritual reticle tailored by Race, Zanpakuto identity & Quincy kit!
+        int primaryRgb = 0x60E8FF;
+        int coreRgb = 0xF5FCFF;
+        int style = 0; // 0 = Shinigami Reiatsu Crest, 1 = Quincy Heilig Kreuz, 2 = Hollow Cero Ring
+        var cap = com.bleachmod.common.data.PlayerCapability.get(mc.player).resolve().orElse(null);
+        if (cap != null) {
+            String race = cap.getCharacter().getRace();
+            if (Reference.RACE_QUINCY.equalsIgnoreCase(race)) {
+                style = 1;
+                boolean crimson = cap.getQuincy().isCrimsonKit();
+                primaryRgb = crimson ? 0xFF3850 : 0x60E8FF;
+                coreRgb = crimson ? 0xFFE28A : 0xE8FAFF;
+            } else if ("hollow".equalsIgnoreCase(race) || "arrancar".equalsIgnoreCase(race)) {
+                style = 2;
+                primaryRgb = 0xD92458;
+                coreRgb = 0xFFE6EE;
+            } else {
+                String id = cap.getCharacter().getZanpakutoIdentity();
+                if ("ryujin_jakka".equals(id)) { primaryRgb = 0xFF9B2A; coreRgb = 0xFFF2C2; }
+                else if ("benihime".equals(id)) { primaryRgb = 0xE62646; coreRgb = 0xFFD4DC; }
+                else if ("hyorinmaru".equals(id)) { primaryRgb = 0x78E6FF; coreRgb = 0xF0FDFF; }
+                else if ("senbonzakura".equals(id)) { primaryRgb = 0xFF94C8; coreRgb = 0xFFF0F8; }
+                else if ("nozarashi".equals(id)) { primaryRgb = 0xFFE164; coreRgb = 0xFFFBE0; }
+            }
+        }
+        int pr = (primaryRgb >> 16) & 0xFF, pg = (primaryRgb >> 8) & 0xFF, pb = primaryRgb & 0xFF;
+        int cr = (coreRgb >> 16) & 0xFF, cg = (coreRgb >> 8) & 0xFF, cb = coreRgb & 0xFF;
+
         Matrix4f m = event.getGuiGraphics().pose().last().pose();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -298,19 +326,89 @@ public final class RpgTargetLock {
         BufferBuilder bb = Tesselator.getInstance().getBuilder();
         bb.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
 
-        // Soft dark halo behind outer diamond for readability over bright sky/snow/sand
-        drawDiamondRing2D(bb, m, cx, cy, outerR, thick + 1.4F, t, 8, 24, 38, 130);
-        // Outer rotating cyan spiritual diamond
-        drawDiamondRing2D(bb, m, cx, cy, outerR, thick, t, 96, 232, 255, 240);
-        // Inner counter-rotating white core diamond
-        drawDiamondRing2D(bb, m, cx, cy, innerR, thick * 0.78F, -t * 1.45 + Math.PI * 0.25, 245, 252, 255, 245);
-        // Crisp center dot
-        float dot = 1.7F * scale;
-        emitQuad2D(bb, m, cx - dot, cy - dot, cx + dot, cy - dot, cx + dot, cy + dot, cx - dot, cy + dot, 255, 255, 255, 250);
+        // Dark readability shadow backing
+        drawSegmentedRing2D(bb, m, cx, cy, outerR * 1.08F, thick + 1.5F, t * 0.55, 4, 0.72, 10, 14, 22, 130);
+
+        if (style == 1) {
+            // QUINCY HEILIG KREUZ: 4-point elongated Reishi cross-star + rotating outer spirit ring
+            drawSegmentedRing2D(bb, m, cx, cy, outerR * 1.08F, thick * 0.90F, t * 0.55, 4, 0.72, pr, pg, pb, 225);
+            drawHeiligCross2D(bb, m, cx, cy, outerR * 1.18F, innerR * 0.36F, -t * 0.35, pr, pg, pb, 240);
+            drawHeiligCross2D(bb, m, cx, cy, outerR * 0.72F, innerR * 0.22F, -t * 0.35 + Math.PI * 0.25, cr, cg, cb, 245);
+        } else if (style == 2) {
+            // HOLLOW CERO RING: dual counter-rotating jagged crescent arcs + crimson core
+            drawSegmentedRing2D(bb, m, cx, cy, outerR * 1.12F, thick * 1.15F, t * 0.95, 3, 0.62, pr, pg, pb, 240);
+            drawSegmentedRing2D(bb, m, cx, cy, innerR * 0.92F, thick * 0.85F, -t * 1.35, 3, 0.58, cr, cg, cb, 245);
+        } else {
+            // SHINIGAMI SPIRITUAL CREST: 4 curved Reiatsu seal arcs + 4 cardinal katana-tick blades + inner diamond
+            drawSegmentedRing2D(bb, m, cx, cy, outerR * 1.08F, thick * 0.95F, t * 0.65, 4, 0.68, pr, pg, pb, 235);
+            drawCardinalTicks2D(bb, m, cx, cy, innerR * 0.82F, outerR * 1.32F, thick * 0.85F, -t * 0.45, cr, cg, cb, 240);
+            drawDiamondRing2D(bb, m, cx, cy, innerR * 0.88F, thick * 0.76F, -t * 1.15 + Math.PI * 0.25, pr, pg, pb, 245);
+        }
+
+        // Crisp luminous center focal dot
+        float dot = 1.8F * scale;
+        emitQuad2D(bb, m, cx - dot, cy - dot, cx + dot, cy - dot, cx + dot, cy + dot, cx - dot, cy + dot, cr, cg, cb, 250);
 
         BufferUploader.drawWithShader(bb.end());
         RenderSystem.enableDepthTest();
         RenderSystem.disableBlend();
+    }
+
+    private static void drawSegmentedRing2D(BufferBuilder bb, Matrix4f m, float cx, float cy,
+                                            float r, float thick, double baseAngle, int arcs, double fillFrac,
+                                            int cr, int cg, int cb, int ca) {
+        double arcSpan = (Math.PI * 2.0 / arcs) * fillFrac;
+        int steps = 5;
+        for (int a = 0; a < arcs; a++) {
+            double start = baseAngle + a * (Math.PI * 2.0 / arcs);
+            for (int s = 0; s < steps; s++) {
+                double a0 = start + (arcSpan * s) / steps;
+                double a1 = start + (arcSpan * (s + 1)) / steps;
+                float x0 = cx + (float) (Math.cos(a0) * r);
+                float y0 = cy + (float) (Math.sin(a0) * r);
+                float x1 = cx + (float) (Math.cos(a1) * r);
+                float y1 = cy + (float) (Math.sin(a1) * r);
+                drawLineQuad2D(bb, m, x0, y0, x1, y1, thick, cr, cg, cb, ca);
+            }
+        }
+    }
+
+    private static void drawHeiligCross2D(BufferBuilder bb, Matrix4f m, float cx, float cy,
+                                          float tipR, float waistR, double angle, int cr, int cg, int cb, int ca) {
+        for (int i = 0; i < 4; i++) {
+            double a = angle + i * (Math.PI * 0.5);
+            double aL = a - Math.PI * 0.25;
+            double aR = a + Math.PI * 0.25;
+            float tx = cx + (float) (Math.cos(a) * tipR);
+            float ty = cy + (float) (Math.sin(a) * tipR);
+            float lx = cx + (float) (Math.cos(aL) * waistR);
+            float ly = cy + (float) (Math.sin(aL) * waistR);
+            float rx = cx + (float) (Math.cos(aR) * waistR);
+            float ry = cy + (float) (Math.sin(aR) * waistR);
+            emitQuad2D(bb, m, cx, cy, lx, ly, tx, ty, rx, ry, cr, cg, cb, ca);
+        }
+    }
+
+    private static void drawCardinalTicks2D(BufferBuilder bb, Matrix4f m, float cx, float cy,
+                                            float rIn, float rOut, float thick, double angle, int cr, int cg, int cb, int ca) {
+        for (int i = 0; i < 4; i++) {
+            double a = angle + i * (Math.PI * 0.5);
+            float x0 = cx + (float) (Math.cos(a) * rIn);
+            float y0 = cy + (float) (Math.sin(a) * rIn);
+            float x1 = cx + (float) (Math.cos(a) * rOut);
+            float y1 = cy + (float) (Math.sin(a) * rOut);
+            drawLineQuad2D(bb, m, x0, y0, x1, y1, thick, cr, cg, cb, ca);
+        }
+    }
+
+    private static void drawLineQuad2D(BufferBuilder bb, Matrix4f m, float x0, float y0, float x1, float y1,
+                                       float thick, int cr, int cg, int cb, int ca) {
+        float dx = x1 - x0, dy = y1 - y0;
+        float len = Mth.sqrt(dx * dx + dy * dy);
+        if (len < 0.01F) return;
+        float nx = -dy / len * (thick * 0.5F);
+        float ny = dx / len * (thick * 0.5F);
+        emitQuad2D(bb, m, x0 - nx, y0 - ny, x0 + nx, y0 + ny, x1 + nx, y1 + ny, x1 - nx, y1 - ny, cr, cg, cb, ca);
     }
 
     private static void drawDiamondRing2D(BufferBuilder bb, Matrix4f m, float cx, float cy,

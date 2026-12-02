@@ -291,6 +291,11 @@ public final class QuincyTechniqueService {
         level.addFreshEntity(lance);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.1F, 1.35F);
+        com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Style.REISHI_PILLAR,
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.BENIHIME_CRIMSON,
+                        player.getEyePosition().add(look.scale(1.4)), 1.55F, 0.90F), player);
         com.bleachmod.common.network.NetworkHandler.sendToPlayer(
                 new com.bleachmod.common.network.s2c.CombatFeedbackS2C(
                         com.bleachmod.common.network.s2c.CombatFeedbackS2C.HIT_HEAVY, 1, 0.45F, -1.2F), player);
@@ -368,6 +373,11 @@ public final class QuincyTechniqueService {
                 new com.bleachmod.common.network.s2c.VfxBurstS2C(
                         com.bleachmod.common.visual.ReiatsuVfxPalette.Style.REISHI_PILLAR,
                         com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.BENIHIME_CRIMSON,
+                        player.position().add(0.0, 1.1, 0.0), 1.8F, 0.85F), player);
+        com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Style.REISHI_PILLAR,
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.BENIHIME_CRIMSON,
                         center, 4.6F, 1.35F), player);
         com.bleachmod.common.network.NetworkHandler.sendToPlayer(
                 new com.bleachmod.common.network.s2c.CombatFeedbackS2C(
@@ -422,6 +432,12 @@ public final class QuincyTechniqueService {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
 
                 SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.2F, 1.6F);
+
+        com.bleachmod.common.network.NetworkHandler.sendToTrackingAndSelf(
+                new com.bleachmod.common.network.s2c.VfxBurstS2C(
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Style.CRIMSON_BURST,
+                        com.bleachmod.common.visual.ReiatsuVfxPalette.Palette.QUINCY_REISHI,
+                        player.getEyePosition().add(look.scale(1.3)), 1.75F, 0.95F), player);
 
         SyncHelper.resources(player);
 

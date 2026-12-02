@@ -121,6 +121,22 @@ public final class BleachVfxRenderer {
         ReiatsuVfxPalette.Style style = ReiatsuVfxPalette.Style.byOrdinal(msg.styleOrd());
         ReiatsuVfxPalette.Palette palette = ReiatsuVfxPalette.Palette.byOrdinal(msg.paletteOrd());
 
+        // Trigger synchronized Articulated Humanoid v7 Quincy skill animations for caster & remote observers
+        if (style == ReiatsuVfxPalette.Style.REISHI_PILLAR || style == ReiatsuVfxPalette.Style.CRIMSON_BURST) {
+            for (var p : mc.level.players()) {
+                if (p.position().add(0.0, 1.0, 0.0).distanceToSqr(pos) <= 3.8 * 3.8) {
+                    var cap = com.bleachmod.common.data.PlayerCapability.get(p).resolve().orElse(null);
+                    if (cap != null && Reference.RACE_QUINCY.equalsIgnoreCase(cap.getCharacter().getRace())) {
+                        String kind = (style == ReiatsuVfxPalette.Style.CRIMSON_BURST
+                                && palette == ReiatsuVfxPalette.Palette.QUINCY_REISHI)
+                                ? "seele_schneider" : "heilig_nova";
+                        com.bleachmod.client.model.ArticulatedPlayerRenderer.triggerSkillAnim(p.getUUID(), kind, 17);
+                        break;
+                    }
+                }
+            }
+        }
+
         Burst b = new Burst();
         b.style = style;
         b.palette = palette;

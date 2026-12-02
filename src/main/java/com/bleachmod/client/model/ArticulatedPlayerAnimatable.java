@@ -52,6 +52,36 @@ public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
     private int landHoldTicks = 0;
     private boolean wasUsingBow = false;
     private int bowReleaseHoldTicks = 0;
+    private String timedSkillKind = "";
+    private int timedSkillTicksRemaining = 0;
+    private int lastSkillGameTick = Integer.MIN_VALUE;
+    private int skillSerial = 0;
+    private int lastConsumedSkillSerial = 0;
+
+    public void triggerSkill(String kind, int durationTicks) {
+        if (kind == null || kind.isEmpty() || durationTicks <= 0) return;
+        this.timedSkillKind = kind;
+        this.timedSkillTicksRemaining = durationTicks;
+        this.skillSerial++;
+    }
+
+    public String pollTimedSkill(int playerTickCount, boolean cancel) {
+        if (cancel) {
+            timedSkillTicksRemaining = 0;
+            timedSkillKind = "";
+            return "";
+        }
+        if (playerTickCount != lastSkillGameTick) {
+            lastSkillGameTick = playerTickCount;
+            if (timedSkillTicksRemaining > 0) {
+                timedSkillTicksRemaining--;
+                if (timedSkillTicksRemaining == 0) {
+                    timedSkillKind = "";
+                }
+            }
+        }
+        return timedSkillTicksRemaining > 0 ? timedSkillKind : "";
+    }
 
     public void syncFrame(AbstractClientPlayer player, ResourceLocation skinTexture, AppearanceData appearance,
                           boolean slim, double tick, float headYawDeg, float headPitchDeg) {
@@ -160,9 +190,11 @@ public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
             this.clipLoop = loop;
             this.restartSameClip = false;
             this.lastConsumedSwingSerial = this.swingSerial;
-        } else if (!loop && this.swingSerial != this.lastConsumedSwingSerial) {
+            this.lastConsumedSkillSerial = this.skillSerial;
+        } else if (!loop && (this.swingSerial != this.lastConsumedSwingSerial || this.skillSerial != this.lastConsumedSkillSerial)) {
             this.restartSameClip = true;
             this.lastConsumedSwingSerial = this.swingSerial;
+            this.lastConsumedSkillSerial = this.skillSerial;
         }
     }
 

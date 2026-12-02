@@ -49,6 +49,13 @@ public final class SignatureActionVisuals {
         final var chosen=v;return chosen!=null&&chosen.identity.equals(identity(p))&&p.level().getGameTime()-chosen.start<chosen.duration&&PlayerCapability.get(p).map(d->d.getCharacter().getZanpakutoIdentity().equals(chosen.identity)&&d.getCharacter().getActiveForm().equals(chosen.form)).orElse(false)?chosen:null;
     }
     public static boolean active(AbstractClientPlayer p){return view(p)!=null;}
+    /** Returns only server-driven technique kinds (excludes legacy vanilla swing fallback so v7 melee stays authoritative). */
+    public static String activeTechniqueKind(AbstractClientPlayer p){
+        if(!available(p))return "";
+        var v=VIEWS.get(p.getId());
+        if(v==null||p.level().getGameTime()-v.start>=v.duration)return "";
+        return v.kind;
+    }
     private static RyujinChoreography.Pose pose(AbstractClientPlayer p,View v,float partial){
         float age=(float)(p.level().getGameTime()-v.start)+partial,sign=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
         if(v.identity.equals("benihime")){
@@ -72,8 +79,8 @@ public final class SignatureActionVisuals {
         for(var p:mc.level.players()){
             String id=identity(p);if(!supported(id)||mc.player.distanceToSqr(p)>64*64)continue;
             if(LAST_SWING.size()>=24&&!LAST_SWING.containsKey(p.getId()))continue;var previous=LAST_SWING.put(p.getId(),p.swinging?p.swingTime:-1);
-            // Vanilla swing replication supplies remote observers too; no BC hitbox/attributes are changed.
-            if(!com.bleachmod.common.compat.BetterCombatCompat.pilot(p.getMainHandItem())&&p.swinging&&p.swingTime<=1&&(previous==null||previous<0||p.swingTime<previous)&&available(p)&&!VIEWS.containsKey(p.getId())&&MELEE.size()<24&&COMBOS.size()<24){int combo=COMBOS.merge(p.getId(),1,Integer::sum);String kind=id.equals("senbonzakura")?(combo%2==0?"petal_cut":"petal_stream"):"melee_"+Math.floorMod(combo-1,3);String form=PlayerCapability.get(p).map(d->d.getCharacter().getActiveForm()).orElse("sealed");MELEE.put(p.getId(),new View(id,form,kind,6,lastTick));}
+            // Vanilla swing replication supplies remote observers too; skip legacy melee fallback when Articulated Humanoid v7 is active.
+            if(!com.bleachmod.client.ClientVisualConfig.ARTICULATED_HUMANOID.get()&&!com.bleachmod.common.compat.BetterCombatCompat.pilot(p.getMainHandItem())&&p.swinging&&p.swingTime<=1&&(previous==null||previous<0||p.swingTime<previous)&&available(p)&&!VIEWS.containsKey(p.getId())&&MELEE.size()<24&&COMBOS.size()<24){int combo=COMBOS.merge(p.getId(),1,Integer::sum);String kind=id.equals("senbonzakura")?(combo%2==0?"petal_cut":"petal_stream"):"melee_"+Math.floorMod(combo-1,3);String form=PlayerCapability.get(p).map(d->d.getCharacter().getActiveForm()).orElse("sealed");MELEE.put(p.getId(),new View(id,form,kind,6,lastTick));}
             var v=view(p);if(v==null||ZanpakutoReleaseAnimation.active(p)||budget<=0)continue;
             if(v.kind.startsWith("melee_")){
                 // A small blade-bound red trace; no technique ring or hitbox on a basic attack.

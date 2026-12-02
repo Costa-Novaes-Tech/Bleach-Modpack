@@ -38,7 +38,10 @@ public final class BenihimeQaBootstrap {
             var rules=new GameRules();rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false,null);
             var settings=new LevelSettings(name,GameType.CREATIVE,false,net.minecraft.world.Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel(name,settings,new WorldOptions(681019,false,false),registry->registry.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
+            boolean normalWorld = System.getProperty("bleachmod.onda4PerfLabel", "").startsWith("lod_");
+            var presetKey = normalWorld ? WorldPresets.NORMAL : WorldPresets.FLAT;
+            long seed = System.getProperty("bleachmod.onda4PerfLabel", "").contains("alpine") ? -4172144997902289642L : (normalWorld ? 420918273645L : 681019L);
+            mc.createWorldOpenFlows().createFreshLevel(name,settings,new WorldOptions(seed,false,false),registry->registry.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(presetKey).value().createWorldDimensions());
         }
         if(!started&&mc.level!=null&&mc.player!=null&&mc.hasSingleplayerServer()
                 &&mc.getSingleplayerServer().getWorldData().getLevelName().startsWith("Benihime-QA-68-")

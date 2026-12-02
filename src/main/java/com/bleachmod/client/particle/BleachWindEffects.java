@@ -282,6 +282,15 @@ public final class BleachWindEffects {
         float targetGustWave = Mth.clamp((float) (0.20 + 0.52 * surgePrimary + 0.22 * surgePulse + wind.gustPeak() * 0.28), 0.12F, 1.0F);
         sandstormGustWave += (targetGustWave - sandstormGustWave) * 0.06F;
 
+        // Tempestade de Areia v2: subtle ambient desert wind-gust whoosh modulated by gust wave & sky exposure
+        if (sandstormIntensity > 0.25F && skyExposure > 0.25F && (gt % 32L) == 0L) {
+            float vol = Mth.clamp((0.08F + 0.14F * sandstormGustWave) * sandstormIntensity * skyExposure, 0.02F, 0.24F);
+            float pitch = 0.46F + 0.18F * sandstormGustWave;
+            mc.level.playLocalSound(playerPos.x, playerPos.y + 1.5, playerPos.z,
+                    net.minecraft.sounds.SoundEvents.WEATHER_RAIN_ABOVE,
+                    net.minecraft.sounds.SoundSource.WEATHER, vol, pitch, false);
+        }
+
         // O(1) swap-remove avoids O(n^2) ArrayList shifting every tick!
         for (int i = RIBBONS.size() - 1; i >= 0; i--) {
             WindRibbon rb = RIBBONS.get(i);

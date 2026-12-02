@@ -54,8 +54,8 @@ public final class BenihimeMarionetteRegression {
                     cubeCount += bone.getAsJsonArray("cubes").size();
                 }
             }
-            check(boneNames.size() == 69, "Expected 69 bones, got " + boneNames.size());
-            check(cubeCount == 222, "Expected 222 cubes, got " + cubeCount);
+            check(boneNames.size() == 73, "Expected 73 bones (69 + 4 front hair 5-segment subdivisions), got " + boneNames.size());
+            check(cubeCount == 234, "Expected 234 cubes (222 + 12 subdivided front hair cubes), got " + cubeCount);
             check("torso_upper".equals(parents.get("hair_back_flow")),
                     "hair_back_flow must be parented to torso_upper to prevent chest clipping, got " + parents.get("hair_back_flow"));
             for (String required : List.of(

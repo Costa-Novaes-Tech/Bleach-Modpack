@@ -28,6 +28,7 @@ public final class HumanoidClipResolver {
     public record State(
             WeaponKind weapon,
             String zanpakutoId,
+            String activeSkillKind,
             boolean dualWield,
             boolean guardActive,
             boolean guardBroken,
@@ -54,14 +55,27 @@ public final class HumanoidClipResolver {
             double verticalVel,
             boolean justLanded
     ) {
-        /** Backward-compatible 26-arg constructor (defaults zanpakutoId to empty). */
+        /** Backward-compatible 27-arg constructor (defaults activeSkillKind to empty). */
+        public State(WeaponKind weapon, String zanpakutoId, boolean dualWield, boolean guardActive, boolean guardBroken,
+                     boolean dodging, boolean charging, boolean hurt, boolean dying, boolean swinging,
+                     int comboStep, boolean usingItem, boolean bowJustReleased, boolean eating,
+                     boolean drinking, boolean fallFlying, boolean airFlying, boolean vollstandigActive,
+                     boolean quincyBarrageActive, boolean swimming, boolean inWater, boolean crouching,
+                     boolean sprinting, boolean moving, boolean onGround, double verticalVel, boolean justLanded) {
+            this(weapon, zanpakutoId, "", dualWield, guardActive, guardBroken, dodging, charging, hurt, dying, swinging,
+                    comboStep, usingItem, bowJustReleased, eating, drinking, fallFlying, airFlying,
+                    vollstandigActive, quincyBarrageActive, swimming, inWater, crouching, sprinting,
+                    moving, onGround, verticalVel, justLanded);
+        }
+
+        /** Backward-compatible 26-arg constructor (defaults zanpakutoId & activeSkillKind to empty). */
         public State(WeaponKind weapon, boolean dualWield, boolean guardActive, boolean guardBroken,
                      boolean dodging, boolean charging, boolean hurt, boolean dying, boolean swinging,
                      int comboStep, boolean usingItem, boolean bowJustReleased, boolean eating,
                      boolean drinking, boolean fallFlying, boolean airFlying, boolean vollstandigActive,
                      boolean quincyBarrageActive, boolean swimming, boolean inWater, boolean crouching,
                      boolean sprinting, boolean moving, boolean onGround, double verticalVel, boolean justLanded) {
-            this(weapon, "", dualWield, guardActive, guardBroken, dodging, charging, hurt, dying, swinging,
+            this(weapon, "", "", dualWield, guardActive, guardBroken, dodging, charging, hurt, dying, swinging,
                     comboStep, usingItem, bowJustReleased, eating, drinking, fallFlying, airFlying,
                     vollstandigActive, quincyBarrageActive, swimming, inWater, crouching, sprinting,
                     moving, onGround, verticalVel, justLanded);
@@ -72,7 +86,7 @@ public final class HumanoidClipResolver {
                                    boolean usingItem, boolean eating, boolean drinking, boolean fallFlying,
                                    boolean swimming, boolean inWater, boolean crouching, boolean sprinting,
                                    boolean moving, boolean onGround, double verticalVel, boolean justLanded) {
-            return new State(weapon, "", false, guardActive, false, false, false, false, false,
+            return new State(weapon, "", "", false, guardActive, false, false, false, false, false,
                     swinging, comboStep, usingItem, false, eating, drinking, fallFlying, false, false, false,
                     swimming, inWater, crouching, sprinting, moving, onGround, verticalVel, justLanded);
         }
@@ -125,13 +139,45 @@ public final class HumanoidClipResolver {
         return "animation.humanoid.humanoid_basic_sword_idle";
     }
 
+    /** Maps any Zanpakutō technique, Quincy skill, or Shikai/Bankai release kind to its dedicated v7 IK clip. */
+    public static String resolveSkillClip(String skillKind) {
+        if (skillKind == null || skillKind.isEmpty()) return "";
+        return switch (skillKind) {
+            case "sealed_cut", "front_cut", "cane_draw", "brutal_cut" -> "animation.humanoid.skill_iaijutsu_draw";
+            case "flame_barrage", "flame_fan", "flame_dash", "sealed_sweep" -> "animation.humanoid.skill_flame_barrage_cast";
+            case "flame_tornado", "jokaku", "minami", "steam_cut" -> "animation.humanoid.skill_flame_pillar_slam";
+            case "higashi" -> "animation.humanoid.skill_higashi_concentrate";
+            case "nake", "dissection", "final_stitch" -> "animation.humanoid.skill_benihime_crimson_arc";
+            case "shield", "shibari", "hiasobi", "reconstruction", "restructure", "path", "byakurai", "six_rods", "senju_koten_taiho" -> "animation.humanoid.skill_benihime_reconstruct";
+            case "ryusenka", "ice_dragon", "hydra_assault" -> "animation.humanoid.skill_hyorinmaru_ryusenka";
+            case "crescent_chain", "sennen", "glacial_zone", "ice_eruption", "frost_armor", "wide_cut", "duel_control" -> "animation.humanoid.skill_hyorinmaru_glacial_cast";
+            case "petal_cut", "petal_stream", "petal_convergence", "petal_guard", "five_cuts", "floral_garden", "senkei" -> "animation.humanoid.skill_senbon_conductor";
+            case "hakuteiken" -> "animation.humanoid.skill_senbon_hakuteiken";
+            case "heilig_nova", "blut_lanze", "sprenger" -> "animation.humanoid.skill_quincy_heilig_nova";
+            case "seele_schneider" -> "animation.humanoid.skill_quincy_seele_slash";
+            case "bankai_ryujin_jakka", "bankai_ryujin" -> "animation.humanoid.skill_bankai_release_ryujin";
+            case "bankai_benihime" -> "animation.humanoid.skill_bankai_release_benihime";
+            case "bankai_hyorinmaru" -> "animation.humanoid.skill_bankai_release_hyorinmaru";
+            case "bankai_senbonzakura" -> "animation.humanoid.skill_bankai_release_senbon";
+            case "bankai_quincy" -> "animation.humanoid.skill_bankai_release_quincy";
+            case "shikai_release" -> "animation.humanoid.skill_shikai_release_generic";
+            default -> "";
+        };
+    }
+
     public static ClipSelection resolve(State s) {
         if (s == null) return new ClipSelection("animation.humanoid.humanoid_idle", true, 4);
 
-        // 1. Critical combat reactions (death, guard break, dodge, hurt recoil)
+        // 1. Critical combat reactions (death, guard break, dodge)
         if (s.dying()) return new ClipSelection("animation.humanoid.death_collapse", false, 2);
         if (s.guardBroken()) return new ClipSelection("animation.humanoid.guard_break_stagger", true, 2);
         if (s.dodging()) return new ClipSelection("animation.humanoid.dodge_dash", false, 1);
+
+        // 1.5 Active Shikai/Bankai Release & Technique Skill Animations (runs natively on Articulated v7!)
+        String skillClip = resolveSkillClip(s.activeSkillKind());
+        if (!skillClip.isEmpty()) {
+            return new ClipSelection(skillClip, false, 2);
+        }
 
         // 2. High-priority aerial/fluid states
         if (s.fallFlying()) return new ClipSelection("animation.humanoid.humanoid_elytra_glide", true, 5);
