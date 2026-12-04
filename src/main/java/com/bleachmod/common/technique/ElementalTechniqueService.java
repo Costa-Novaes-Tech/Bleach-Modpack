@@ -115,7 +115,13 @@ public final class ElementalTechniqueService {
             default->{duration=16;gesture=16;radius=6;}
         }
         var accepted=add(p,d,kind,slot,duration,gesture,origin,radius);
-        p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
+        if ("minami".equals(kind)) {
+            // Soft ominous "Zanka no Tachi" voice line on Army of the Dead + Solar Cloak ignition (no camera hijack!)
+            p.serverLevel().playSound(null, p.blockPosition(), com.bleachmod.init.ModSounds.RYUJIN_VOICE_NAME.get(), p.getSoundSource(), 0.42F, 0.94F);
+            p.serverLevel().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, p.getSoundSource(), 0.55F, 0.65F);
+        } else {
+            p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
+        }
         SyncHelper.resources(p);
     }
     private static Vec3 surfaceAim(ServerPlayer p,int range){
@@ -262,27 +268,59 @@ public final class ElementalTechniqueService {
         return true;
     }
     private static void army(Cast c){var p=c.owner;int age=c.age();
-        if(age==16)for(int i=0;i<10;i++){var mob=new AshSoldier(p.serverLevel());
-            Vec3 side=new Vec3(-c.forward.z,0,c.forward.x);
-            Vec3 at=p.position().add(side.scale((i%5-2)*1.25+(i/5)*.35)).subtract(c.forward.scale(1.5+(i/5)*1.5));
-            var ground=p.level().clip(new ClipContext(at.add(0,2,0),at.add(0,-3,0),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
-            if(ground.getType()==HitResult.Type.MISS)continue;
-            mob.setPos(ground.getLocation());
-            if(!p.level().hasChunkAt(mob.blockPosition()) || !p.level().noCollision(mob,mob.getBoundingBox()))continue;
-            mob.setNoAi(true);mob.setAggressive(true);mob.setYRot(p.getYRot());mob.yBodyRot=p.getYRot();mob.getPersistentData().putBoolean(ASH,true);mob.getPersistentData().putUUID("ashOwner",p.getUUID());mob.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
-            for(var slot:EquipmentSlot.values())mob.setDropChance(slot,0);mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(6);mob.setHealth(6);c.soldiers.add(mob);p.serverLevel().addFreshEntity(mob);
+        if(age==16){
+            // Spawn 15 fragile, faster, harder-hitting charred ash skeletons spread across an 8-block circular area around the player!
+            int total = 15;
+            for(int i=0;i<total;i++){
+                boolean inner = i < 5;
+                int ringCount = inner ? 5 : 10;
+                int ringIdx = inner ? i : (i - 5);
+                double baseAngle = (ringIdx / (double) ringCount) * Math.PI * 2.0 + (inner ? 0.31 : 0.0);
+                double targetRadius = inner ? (3.4 + (i % 2) * 0.9) : (5.8 + (ringIdx % 3) * 0.95); // up to ~7.7-8.0 blocks
+                Vec3 spawnPos = null;
+                // Try primary scattered circle radius, then fall back slightly inward if blocked by terrain/walls
+                for (double scale : new double[]{1.0, 0.72, 0.48}) {
+                    double r = targetRadius * scale;
+                    Vec3 at = p.position().add(Math.cos(baseAngle) * r, 0.0, Math.sin(baseAngle) * r);
+                    var ground = p.level().clip(new ClipContext(at.add(0, 3, 0), at.add(0, -4, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+                    if (ground.getType() == HitResult.Type.MISS) continue;
+                    Vec3 cand = ground.getLocation();
+                    var probe = new AshSoldier(p.serverLevel());
+                    probe.setPos(cand);
+                    if (p.level().hasChunkAt(probe.blockPosition()) && p.level().noCollision(probe, probe.getBoundingBox())) {
+                        spawnPos = cand;
+                        break;
+                    }
+                }
+                if (spawnPos == null) continue;
+                var mob = new AshSoldier(p.serverLevel());
+                mob.setPos(spawnPos);
+                mob.setNoAi(true);mob.setAggressive(true);mob.setYRot(p.getYRot());mob.yBodyRot=p.getYRot();
+                mob.getPersistentData().putBoolean(ASH,true);mob.getPersistentData().putUUID("ashOwner",p.getUUID());
+                mob.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);
+                for(var slot:EquipmentSlot.values())mob.setDropChance(slot,0);
+                // Fragile low-HP profile (6 HP = dies quickly, NO HP buff!) with faster speed & stronger strikes
+                mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(6);
+                mob.setHealth(6);
+                c.soldiers.add(mob);
+                p.serverLevel().addFreshEntity(mob);
+                p.serverLevel().sendParticles(ParticleTypes.FLAME, spawnPos.x, spawnPos.y + 0.5, spawnPos.z, 6, 0.25, 0.4, 0.25, 0.03);
+                p.serverLevel().sendParticles(ParticleTypes.ASH, spawnPos.x, spawnPos.y + 0.8, spawnPos.z, 10, 0.3, 0.5, 0.3, 0.02);
+            }
+            SyncHelper.appearance(p); // Publish all 15 IDs once for emergence and late observers.
         }
-        if(age==16)SyncHelper.appearance(p); // Publish IDs once, for emergence and late observers.
         c.soldiers.removeIf(e->!e.isAlive() || e.isRemoved());
-        for(var mob:c.soldiers){
+        for(int index=0;index<c.soldiers.size();index++){
+            var mob=c.soldiers.get(index);
             var t=targets(c,p.position(),16).stream().filter(e->!e.getPersistentData().getBoolean(ASH) && (e instanceof Enemy || e instanceof ServerPlayer) && mob.hasLineOfSight(e)).min(Comparator.comparingDouble(mob::distanceToSqr)).orElse(null);
-            int index=c.soldiers.indexOf(mob);
-            Vec3 formation=p.position().subtract(c.forward.scale(2+(index/5)*1.4)).add(new Vec3(-c.forward.z,0,c.forward.x).scale((index%5-2)*1.25));
+            double patrolAng = (index / (double) Math.max(1, c.soldiers.size())) * Math.PI * 2.0;
+            double patrolR = (index < 5) ? 4.0 : 6.8;
+            Vec3 formation = p.position().add(Math.cos(patrolAng) * patrolR, 0.0, Math.sin(patrolAng) * patrolR);
             Vec3 goal=t==null?formation:t.position(),delta=goal.subtract(mob.position());
             if(delta.horizontalDistance()>.1){float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));mob.setYRot(yaw);mob.yBodyRot=yaw;mob.setYHeadRot(yaw);}
-            if(delta.horizontalDistance()>1){var step=new Vec3(delta.x,0,delta.z).normalize().scale(.22);if(p.level().hasChunkAt(BlockPos.containing(mob.position().add(step))))mob.move(MoverType.SELF,step);}
-            if(t!=null && mob.distanceToSqr(t)<3 && c.nextHit.getOrDefault(t.getUUID(),0L)<=p.level().getGameTime()){
-                c.nextHit.put(t.getUUID(),p.level().getGameTime()+20);hit(c,t,3,false);mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            if(delta.horizontalDistance()>1){var step=new Vec3(delta.x,0,delta.z).normalize().scale(.28);if(p.level().hasChunkAt(BlockPos.containing(mob.position().add(step))))mob.move(MoverType.SELF,step);}
+            if(t!=null && mob.distanceToSqr(t)<3.2 && c.nextHit.getOrDefault(t.getUUID(),0L)<=p.level().getGameTime()){
+                c.nextHit.put(t.getUUID(),p.level().getGameTime()+18);hit(c,t,4.5F,false);mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             }
             if(age%6==0)p.serverLevel().sendParticles(ParticleTypes.ASH,mob.getX(),mob.getY()+1,mob.getZ(),2,.2,.6,.2,.01);
         }

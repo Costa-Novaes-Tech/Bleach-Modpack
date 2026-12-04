@@ -6,12 +6,13 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.core.object.Color;
 import software.bernie.geckolib.renderer.GeoObjectRenderer;
 
 /**
  * Canonical GeckoLib 4.8.4 GeoObjectRenderer for Quincy Manifestation (Vollständig).
  * Performs dual-layer rendering (translucent crystalline body + dedicated fullbright emissive glow),
- * with support for isolated single-layer diagnostic modes.
+ * with per-lineage color tinting (Cyan Classic vs. Imperial Crimson) and diagnostic modes.
  */
 public final class QuincyManifestationRenderer extends GeoObjectRenderer<QuincyManifestationAnimatable> {
 
@@ -22,6 +23,7 @@ public final class QuincyManifestationRenderer extends GeoObjectRenderer<QuincyM
     }
 
     private RenderMode renderMode = RenderMode.DUAL_LAYER;
+    private Color tintColor = Color.WHITE;
 
     public QuincyManifestationRenderer() {
         super(new QuincyManifestationModel());
@@ -33,6 +35,15 @@ public final class QuincyManifestationRenderer extends GeoObjectRenderer<QuincyM
 
     public RenderMode getRenderMode() {
         return this.renderMode;
+    }
+
+    public void setTintColor(int argb) {
+        this.tintColor = Color.ofOpaque(argb & 0xFFFFFF);
+    }
+
+    @Override
+    public Color getRenderColor(QuincyManifestationAnimatable animatable, float partialTick, int packedLight) {
+        return tintColor;
     }
 
     @Override
@@ -47,11 +58,19 @@ public final class QuincyManifestationRenderer extends GeoObjectRenderer<QuincyM
      * Dual-layer manifestation rendering: primary Reishi mesh + dedicated emissive glowmask.
      */
     public void renderManifestation(PoseStack pose, QuincyManifestationAnimatable animatable, MultiBufferSource buffers, float pt, int packedLight) {
+        renderManifestation(pose, animatable, buffers, pt, packedLight, 0xFFFFFF);
+    }
+
+    /**
+     * Lineage-tinted dual-layer manifestation rendering (e.g. Cyan 0x80ECFF vs Crimson 0xFF5A78).
+     */
+    public void renderManifestation(PoseStack pose, QuincyManifestationAnimatable animatable, MultiBufferSource buffers, float pt, int packedLight, int tintRgb) {
+        setTintColor(tintRgb);
         // Layer 1: Translucent crystalline diffuse body
         if (renderMode == RenderMode.DUAL_LAYER || renderMode == RenderMode.DIFFUSE_ONLY) {
             RenderType rtBody = RenderType.entityTranslucent(QuincyManifestationModel.TEX);
             VertexConsumer consumerBody = buffers.getBuffer(rtBody);
-            render(pose, animatable, buffers, rtBody, consumerBody, packedLight);
+            render(pose, animatable, buffers, rtBody, consumerBody, LightTexture.FULL_BRIGHT);
             if (buffers instanceof MultiBufferSource.BufferSource bs) {
                 bs.endBatch(rtBody);
             }
@@ -66,6 +85,7 @@ public final class QuincyManifestationRenderer extends GeoObjectRenderer<QuincyM
                 bs.endBatch(rtGlow);
             }
         }
+        this.tintColor = Color.WHITE;
     }
 }
 

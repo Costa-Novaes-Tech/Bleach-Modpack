@@ -63,10 +63,9 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
             pose.pushPose(); getParentModel().body.translateAndRotate(pose);
             // Player-model +X is the character's left: the previous negative sign put it on the right.
             boolean left = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT;
-            pose.translate(left ? .32 : -.32, .68, -.04);
-            pose.mulPose(Axis.YP.rotationDegrees(left ? 25 : -25)); pose.mulPose(Axis.XP.rotationDegrees(-26));
-            // Increase the approved curved profile by 15%; negative pitch lowers the positive-Z tip.
-            pose.scale(.9775F,.9775F,.9775F);
+            pose.translate(left ? .37 : -.37, .60, .02);
+            pose.mulPose(Axis.YP.rotationDegrees(left ? -16 : 16)); pose.mulPose(Axis.XP.rotationDegrees(benihime ? -10 : -16));
+            pose.scale(benihime ? .80F : .94F, benihime ? .80F : .94F, benihime ? .80F : .94F);
             if(benihime){
                 draw(pose,buffers,light,"cane_sheath",.55F,.38F,.17F);
                 if(motion.previous==1)draw(pose,buffers,light,"cane_grip",.78F,.59F,.27F);

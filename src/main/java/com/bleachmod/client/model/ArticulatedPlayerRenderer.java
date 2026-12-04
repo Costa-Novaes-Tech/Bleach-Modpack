@@ -199,12 +199,25 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         // 3.5 Daiguren Hyorinmaru Crystal Wings, Tail, Ice Armor & 3 Floating Ice Lotus Flowers natively on v7!
         renderHyorinmaruIceArmor(player, bufferSource, packedLight, partialTick);
 
+        // 3.6 Zanka no Tachi (Ryujin Bankai) solar heat-cloak aura & Senbonzakura Hakuteiken spirit wings on v7!
+        renderBankaiWeaponAuras(player, animatable, bufferSource, packedLight, partialTick);
+
         // 4. Held items in right & left hand sockets
         boolean hideMain = SenbonzakuraCinematicClient.hideHeldWeapon(player.getId(), partialTick);
+        ItemStack mainStack = player.getMainHandItem();
+        ItemStack offStack = player.getOffhandItem();
+        boolean quincyBowInMain = !hideMain && mainStack.getItem() instanceof QuincyBowItem;
         if (!hideMain) {
-            renderHeldItemForSocket("socket_weapon_right", player.getMainHandItem(), ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, player, bufferSource, packedLight, packedOverlay);
+            if (quincyBowInMain) {
+                // Authentic Uryu Ishida Quincy archery grip: spirit bow mounts on extended LEFT arm, RIGHT hand draws Reishi string!
+                renderHeldItemForSocket("socket_weapon_left", mainStack, ItemDisplayContext.THIRD_PERSON_LEFT_HAND, player, bufferSource, packedLight, packedOverlay);
+            } else {
+                renderHeldItemForSocket("socket_weapon_right", mainStack, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, player, bufferSource, packedLight, packedOverlay);
+            }
         }
-        renderHeldItemForSocket("socket_weapon_left", player.getOffhandItem(), ItemDisplayContext.THIRD_PERSON_LEFT_HAND, player, bufferSource, packedLight, packedOverlay);
+        if (!quincyBowInMain) {
+            renderHeldItemForSocket("socket_weapon_left", offStack, ItemDisplayContext.THIRD_PERSON_LEFT_HAND, player, bufferSource, packedLight, packedOverlay);
+        }
     }
 
     private void renderZanpakutoSheath(AbstractClientPlayer player, MultiBufferSource buffers, int light, float partial) {
@@ -231,13 +244,14 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
             boolean leftHip = player.getMainArm() == HumanoidArm.RIGHT;
 
             PoseStack ps = makePoseStack(hipsSnap);
-            // Convert Y-up hips space (hips Y=12..15px) into vanilla Y-down body-attached sheath coordinates
+            // Convert Y-up hips space into vanilla Y-down body-attached sheath coordinates.
+            // Angle scabbard gently OUTWARD away from the left thigh/calf (YP negative on left hip) so it never clips legs or floor!
             ps.translate(0.0F, 24.0F / 16.0F, 0.0F);
             ps.scale(-1.0F, -1.0F, 1.0F);
-            ps.translate(leftHip ? 0.32F : -0.32F, 0.68F, -0.04F);
-            ps.mulPose(Axis.YP.rotationDegrees(leftHip ? 25.0F : -25.0F));
-            ps.mulPose(Axis.XP.rotationDegrees(-26.0F));
-            ps.scale(0.9775F, 0.9775F, 0.9775F);
+            ps.translate(leftHip ? 0.37F : -0.37F, 0.60F, 0.02F);
+            ps.mulPose(Axis.YP.rotationDegrees(leftHip ? -16.0F : 16.0F));
+            ps.mulPose(Axis.XP.rotationDegrees(benihime ? -10.0F : -16.0F));
+            ps.scale(benihime ? 0.80F : 0.94F, benihime ? 0.80F : 0.94F, benihime ? 0.80F : 0.94F);
 
             if (benihime) {
                 drawSheathPart(ps, buffers, light, "cane_sheath", 0.55F, 0.38F, 0.17F);
@@ -305,7 +319,8 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         PlayerData data = PlayerCapability.get(player).resolve().orElse(null);
         if (data == null || !CharacterData.HYORINMARU.equals(data.getCharacter().getZanpakutoIdentity())) return;
         String form = data.getCharacter().getActiveForm();
-        int stage = "bankai".equals(form) ? 3 : "shikai".equals(form) ? 2 : data.getCharacter().isIceArmorVisual() ? 1 : 0;
+        // Ice armor belongs strictly to Daiguren Hyorinmaru Bankai (stage 3) or explicit Frost Armor skill (stage 1), never leaking in Shikai!
+        int stage = "bankai".equals(form) ? 3 : data.getCharacter().isIceArmorVisual() ? 1 : 0;
         if (stage == 0) return;
 
         float growth = stage == 3 ? ZanpakutoReleaseAnimation.iceGrowth(player, partialTick) : 1.0F;
@@ -344,12 +359,12 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
             }
         }
         if (stage == 3) {
-            // Articulated 7-segment crystal ice tail
+            // Articulated 7-segment crystal ice tail (gentle sinuous downward-back flow, never curling up like a scorpion!)
             ModelPart joint = iceArmorRoot.getChild("tail");
             for (int i = 0; i < 7; i++) {
                 joint = joint.getChild("joint_" + i);
-                joint.yRot = (float) Math.sin(age * 0.07F - i * 0.55F) * (0.10F + i * 0.015F);
-                joint.xRot = -0.08F + (float) Math.cos(age * 0.06F - i * 0.40F) * 0.025F;
+                joint.yRot = (float) Math.sin(age * 0.09F - i * 0.55F) * (0.11F + i * 0.018F);
+                joint.xRot = 0.055F + (float) Math.cos(age * 0.07F - i * 0.42F) * 0.025F;
             }
             PoseStack psTail = makeVanillaBodySpace(chest, 0.0F, growth);
             iceArmorRoot.getChild("tail").render(psTail, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
@@ -381,14 +396,179 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
             psWL.scale(-1.0F, 1.0F, 1.0F);
             wing.render(psWL, vc, light, OverlayTexture.NO_OVERLAY, 0.80F, 0.95F, 1.0F, 0.90F);
 
-            // Three rotating floating Ice Lotus Flowers in an arch behind shoulders
+            // Three rotating floating Ice Lotus Flowers in a wide halo arch cleanly above & behind the shoulders!
             ModelPart flower = iceArmorRoot.getChild("flower");
             float rot1 = age * 0.04F;
             float rot2 = -age * 0.035F;
-            drawIceFlower(chest, flower, vc, light, growth, 0.0F, -11.0F, 5.0F, rot1, 1.0F);
-            drawIceFlower(chest, flower, vc, light, growth, -7.5F, -7.0F, 5.5F, rot2, 0.85F);
-            drawIceFlower(chest, flower, vc, light, growth, 7.5F, -7.0F, 5.5F, rot1 + 1.2F, 0.85F);
+            drawIceFlower(chest, flower, vc, light, growth, 0.0F, -15.5F, 10.5F, rot1, 1.08F);
+            drawIceFlower(chest, flower, vc, light, growth, -11.5F, -10.5F, 9.5F, rot2, 0.92F);
+            drawIceFlower(chest, flower, vc, light, growth, 11.5F, -10.5F, 9.5F, rot1 + 1.2F, 0.92F);
         }
+    }
+
+    /**
+     * Renders ALL Bankai / Vollständig 3D visual manifestations & dynamic Quincy Reishi bowstring/arrow natively on v7:
+     *  1) Zanka no Tachi: Nishi (Zanjitsu Gokui Solar Cloak) triggered by Army of the Dead (Minami) + heat explosion
+     *  2) Senbonzakura Shukei: Hakuteiken sculpted 3D GeckoLib Angel Wings + imperial halo + volumetric white blade aura
+     *  3) Quincy Vollständig sculpted 3D GeckoLib Manifestation (quincy_manifestation) + lineage Heiligenschein Halo
+     *  4) Dynamic Quincy Reishi V-Bowstring & Heilig Pfeil Spirit Arrow locked 0.00px between left bow & live right hand
+     */
+    private void renderBankaiWeaponAuras(AbstractClientPlayer player, ArticulatedPlayerAnimatable animatable,
+                                         MultiBufferSource buffers, int light, float partialTick) {
+        if (player.isInvisible() || player.isSpectator() || !player.isAlive()) return;
+        if (com.bleachmod.client.compat.OculusShadowState.isShadowPass()) return;
+        PlayerData data = PlayerCapability.get(player).resolve().orElse(null);
+        String id = data != null ? data.getCharacter().getZanpakutoIdentity() : "";
+        String form = data != null ? data.getCharacter().getActiveForm() : "";
+
+        BoneSlot chest = activeBone("chest");
+        BoneSlot hips = activeBone("hips");
+        BoneSlot head = activeBone("head");
+        BoneSlot bladeR = activeBone("socket_weapon_right");
+
+        // 1. Zanka no Tachi: Nishi — Zanjitsu Gokui Solar Cloak (triggered by Army of the Dead "minami"!)
+        if (ZanjitsuGokuiCloakRenderer.isActive(player)) {
+            PoseStack chestPs = chest != null ? copyPoseStack(chest) : null;
+            PoseStack hipsPs = hips != null ? copyPoseStack(hips) : null;
+            PoseStack bladePs = bladeR != null ? makeKatanaBladePose(bladeR) : null;
+            ZanjitsuGokuiCloakRenderer.render(player, chestPs, hipsPs, bladePs, buffers, partialTick);
+        }
+
+        // 2. Senbonzakura Shukei: Hakuteiken — Real 3D GeckoLib Angel Wings + Imperial White Blade Aura!
+        boolean hakuClip = "animation.humanoid.skill_senbon_hakuteiken".equals(animatable.getClipName());
+        boolean hakuForm = data != null && CharacterData.SENBONZAKURA.equals(id)
+                && Reference.FORM_BANKAI.equals(form) && data.getCharacter().getSenbonBlade() == 2;
+        if (hakuClip || hakuForm || SenbonHakuteikenVisuals.active(player)) {
+            if (chest != null) {
+                SenbonHakuteikenVisuals.renderOnArticulatedChest(copyPoseStack(chest), player, hakuClip || hakuForm, buffers, light, partialTick);
+            }
+            if (bladeR != null) {
+                renderHakuteikenBladeAura(bladeR, buffers, player.tickCount + partialTick);
+            }
+        }
+
+        // 3. Quincy Vollständig — Fluid Luminous Reishi Wings + 3D Tilted Heiligenschein Halo!
+        boolean capVoll = data != null && data.getQuincy().isVollstandigActive();
+        boolean capCrimson = data != null && data.getQuincy().isCrimsonKit();
+        if (capVoll || QuincyVollstandigVisuals.active(player)) {
+            PoseStack chestPs = chest != null ? copyPoseStack(chest) : null;
+            PoseStack headPs = head != null ? copyPoseStack(head) : null;
+            QuincyVollstandigVisuals.renderOnArticulatedBody(chestPs, headPs, player, capVoll, capCrimson, buffers, light, partialTick);
+        }
+
+        // 4. Crisp Reishi Charge Spark locked dead-on the 3D Quincy Bow model's real arrowhead tip (no duplicate string/shaft!)
+        float drawPull = animatable.getBowDrawPull();
+        if (drawPull >= 0.60F && player.getMainHandItem().getItem() instanceof QuincyBowItem) {
+            BoneSlot bowL = activeBone("socket_weapon_left");
+            if (bowL != null) {
+                renderQuincyArrowheadChargeSpark(bowL, drawPull, capCrimson, buffers, player.tickCount + partialTick);
+            }
+        }
+    }
+
+    private PoseStack copyPoseStack(BoneSlot snap) {
+        PoseStack ps = new PoseStack();
+        ps.last().pose().set(snap.pose);
+        ps.last().normal().set(snap.normal);
+        return ps;
+    }
+
+    /**
+     * Exact 0.000-deg match to Minecraft's ItemRenderer + ryujin_katana_handheld thirdperson_righthand transform!
+     * In the returned PoseStack, +Y IS the physical katana blade axis from tsuba (y=-0.03) to tip (y=+1.26)!
+     */
+    private PoseStack makeKatanaBladePose(BoneSlot blade) {
+        PoseStack ps = copyPoseStack(blade);
+        ps.translate(blade.bone.getPivotX() / 16.0F, blade.bone.getPivotY() / 16.0F, blade.bone.getPivotZ() / 16.0F);
+        ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        ps.translate(0.0F, 0.012F, 0.012F);
+        ps.translate(0.0F, 4.0F / 16.0F, 0.5F / 16.0F);
+        ps.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        ps.mulPose(Axis.ZP.rotationDegrees(55.0F));
+        ps.scale(0.85F, 0.85F, 0.85F);
+        ps.mulPose(Axis.ZP.rotationDegrees(-45.0F));
+        return ps;
+    }
+
+    /** Volumetric 4-plane cross-beam Imperial White sword aura aligned 0.000 deg to the physical katana blade (+Y)! */
+    private void renderHakuteikenBladeAura(BoneSlot blade, MultiBufferSource buffers, float age) {
+        PoseStack ps = makeKatanaBladePose(blade);
+        Matrix4f mat = ps.last().pose();
+        VertexConsumer vc = buffers.getBuffer(RenderType.lightning());
+        float pulse = 1.0F + 0.08F * Mth.sin(age * 0.35F);
+        float wCore = 0.068F * pulse;
+        float wHalo = 0.142F * pulse;
+        float yStart = -0.02F; // Tsuba guard
+        float yEnd = 1.38F;    // Slightly past physical tip (1.26) for radiant spearhead taper
+        // Cross-plane 1 (along +X) & Cross-plane 2 (along +Z), pure Imperial White core + pearlescent cool-white halo
+        emitCrossBeam(vc, mat, 0, yStart, 0, 0, yEnd, 0, 1, 0, 0, wCore, wCore * 0.10F, 245, 250, 255, 235, 232, 244, 255, 130);
+        emitCrossBeam(vc, mat, 0, yStart, 0, 0, yEnd, 0, 0, 0, 1, wCore, wCore * 0.10F, 245, 250, 255, 235, 232, 244, 255, 130);
+        emitCrossBeam(vc, mat, 0, yStart, 0, 0, yEnd, 0, 1, 0, 0, wHalo, wHalo * 0.20F, 224, 240, 255, 115, 238, 246, 255, 22);
+        emitCrossBeam(vc, mat, 0, yStart, 0, 0, yEnd, 0, 0, 0, 1, wHalo, wHalo * 0.20F, 224, 240, 255, 115, 238, 246, 255, 22);
+    }
+
+    /**
+     * Crisp Reishi charge spark locked 0.000px onto the real 3D Quincy Bow model's nocked arrowhead tip
+     * (pulling_1/2 models already include their own 3D string & Heilig Pfeil arrow — zero duplication!).
+     */
+    private void renderQuincyArrowheadChargeSpark(BoneSlot bowL, float pull, boolean crimson,
+                                                  MultiBufferSource buffers, float age) {
+        PoseStack ps = copyPoseStack(bowL);
+        ps.translate(bowL.bone.getPivotX() / 16.0F, bowL.bone.getPivotY() / 16.0F, bowL.bone.getPivotZ() / 16.0F);
+        float undoZ = pull >= 0.90F ? 0.0F : (pull >= 0.65F ? -15.0F : -45.0F);
+        float undoY = pull >= 0.90F ? 0.0F : (pull >= 0.65F ? 5.0F : 10.0F);
+        ps.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        if (undoY != 0.0F) ps.mulPose(Axis.YP.rotationDegrees(undoY));
+        if (undoZ != 0.0F) ps.mulPose(Axis.ZP.rotationDegrees(undoZ));
+        ps.translate(0.0F, 0.02F, -0.02F);
+        // Exact thirdperson_lefthand ItemTransform for quincy_bow_crimson_pulling_1/2: translation [0, -2, -1], scale 0.72
+        ps.translate(0.0F, -2.0F / 16.0F, -1.0F / 16.0F);
+        ps.scale(0.72F, 0.72F, 0.72F);
+        // Exact nocked_arrow_head tip center in centered item model coordinates: (0, +2.5/16, -13.65/16)
+        ps.translate(0.0F, 2.5F / 16.0F, -13.65F / 16.0F);
+
+        Matrix4f mat = ps.last().pose();
+        VertexConsumer vc = buffers.getBuffer(RenderType.lightning());
+        int cr = crimson ? 255 : 105;
+        int cg = crimson ? 64  : 226;
+        int cb = crimson ? 108 : 255;
+        float chargeEnv = Mth.clamp((pull - 0.60F) / 0.40F, 0.0F, 1.0F);
+        float rPulse = (0.11F + 0.032F * Mth.sin(age * 0.60F)) * chargeEnv;
+        float rOuter = rPulse * 1.85F;
+        // Crisp 4-pointed Reishi star spark at the arrowhead tip!
+        emitCrossBeam(vc, mat, 0, -rPulse, 0, 0, rPulse, 0, 1, 0, 0, rPulse * 0.28F, rPulse * 0.06F, 255, 252, 255, (int) (220 * chargeEnv), cr, cg, cb, (int) (130 * chargeEnv));
+        emitCrossBeam(vc, mat, -rPulse, 0, 0, rPulse, 0, 0, 0, 1, 0, rPulse * 0.28F, rPulse * 0.06F, 255, 252, 255, (int) (220 * chargeEnv), cr, cg, cb, (int) (130 * chargeEnv));
+        emitCrossBeam(vc, mat, 0, 0, -rOuter, 0, 0, rOuter * 0.75F, 1, 0, 0, rPulse * 0.22F, rPulse * 0.04F, cr, cg, cb, (int) (145 * chargeEnv), 255, 252, 255, (int) (175 * chargeEnv));
+        emitCrossBeam(vc, mat, 0, 0, -rOuter, 0, 0, rOuter * 0.75F, 0, 1, 0, rPulse * 0.22F, rPulse * 0.04F, cr, cg, cb, (int) (145 * chargeEnv), 255, 252, 255, (int) (175 * chargeEnv));
+    }
+
+    private static void emitCrossBeam(VertexConsumer vc, Matrix4f mat,
+                                      float x0, float y0, float z0, float x1, float y1, float z1,
+                                      float nx, float ny, float nz, float w0, float w1,
+                                      int r0, int g0, int b0, int a0, int r1, int g1, int b1, int a1) {
+        vc.vertex(mat, x0 - nx * w0, y0 - ny * w0, z0 - nz * w0).color(r0, g0, b0, a0).endVertex();
+        vc.vertex(mat, x0 + nx * w0, y0 + ny * w0, z0 + nz * w0).color(r0, g0, b0, a0).endVertex();
+        vc.vertex(mat, x1 + nx * w1, y1 + ny * w1, z1 + nz * w1).color(r1, g1, b1, a1).endVertex();
+        vc.vertex(mat, x1 - nx * w1, y1 - ny * w1, z1 - nz * w1).color(r1, g1, b1, a1).endVertex();
+        // Back face
+        vc.vertex(mat, x0 + nx * w0, y0 + ny * w0, z0 + nz * w0).color(r0, g0, b0, a0).endVertex();
+        vc.vertex(mat, x0 - nx * w0, y0 - ny * w0, z0 - nz * w0).color(r0, g0, b0, a0).endVertex();
+        vc.vertex(mat, x1 - nx * w1, y1 - ny * w1, z1 - nz * w1).color(r1, g1, b1, a1).endVertex();
+        vc.vertex(mat, x1 + nx * w1, y1 + ny * w1, z1 + nz * w1).color(r1, g1, b1, a1).endVertex();
+    }
+
+    private static void emitSegment3D(VertexConsumer vc, Matrix4f mat,
+                                      float x0, float y0, float z0, float x1, float y1, float z1, float w,
+                                      int r0, int g0, int b0, int a0, int r1, int g1, int b1, int a1) {
+        float dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
+        float len = Mth.sqrt(dx * dx + dy * dy + dz * dz);
+        if (len < 1e-4F) return;
+        org.joml.Vector3f ax = new org.joml.Vector3f(dx / len, dy / len, dz / len);
+        org.joml.Vector3f ref = Math.abs(ax.y) < 0.9F ? new org.joml.Vector3f(0, 1, 0) : new org.joml.Vector3f(1, 0, 0);
+        org.joml.Vector3f s1 = new org.joml.Vector3f(ax).cross(ref).normalize();
+        org.joml.Vector3f s2 = new org.joml.Vector3f(ax).cross(s1).normalize();
+        emitCrossBeam(vc, mat, x0, y0, z0, x1, y1, z1, s1.x, s1.y, s1.z, w, w, r0, g0, b0, a0, r1, g1, b1, a1);
+        emitCrossBeam(vc, mat, x0, y0, z0, x1, y1, z1, s2.x, s2.y, s2.z, w, w, r0, g0, b0, a0, r1, g1, b1, a1);
     }
 
     private PoseStack makeVanillaBodySpace(BoneSlot chest, float extraY, float scale) {
@@ -672,13 +852,15 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         ItemStack mainHand = player.getMainHandItem();
         ItemStack offHand = player.getOffhandItem();
         HumanoidClipResolver.WeaponKind weapon = classifyWeapon(mainHand);
-        boolean dualWield = weapon == HumanoidClipResolver.WeaponKind.SWORD && offHand.getItem() instanceof SwordItem;
+        boolean dualWield = weapon == HumanoidClipResolver.WeaponKind.SWORD
+                && offHand.getItem() instanceof SwordItem
+                && !(offHand.getItem() instanceof ShinigamiYariItem);
         String zanpakutoId = resolveHeldZanpakutoId(mainHand, cap);
 
         boolean cancelAttack = guardActive || guardBroken || dodging || !player.isAlive() || player.deathTime > 0;
         String activeSkillKind = resolveActiveSkillKind(player, anim, cancelAttack);
         boolean attackPlaying = activeSkillKind.isEmpty()
-                && anim.updateAttackWindow(player.swinging, weapon, dualWield, cancelAttack, player.tickCount, System.currentTimeMillis());
+                && anim.updateAttackWindow(player.swinging, player.swingTime, weapon, dualWield, cancelAttack, player.tickCount, System.currentTimeMillis());
         int combo = anim.getComboStep();
         if (anim.consumeFreshSwingForTrail()) {
             com.bleachmod.client.particle.WeaponSlashTrailRenderer.triggerMeleeSlash(player, weapon, zanpakutoId, dualWield, combo);
@@ -688,6 +870,16 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
         boolean using = player.isUsingItem();
         UseAnim useAnim = using ? player.getUseItem().getUseAnimation() : UseAnim.NONE;
         boolean usingBow = using && (weapon == HumanoidClipResolver.WeaponKind.QUINCY_BOW || weapon == HumanoidClipResolver.WeaponKind.BOW);
+        if (usingBow && !player.getUseItem().isEmpty()) {
+            ItemStack useStack = player.getUseItem();
+            float used = (useStack.getUseDuration() - player.getUseItemRemainingTicks()) + pt;
+            float maxCharge = weapon == HumanoidClipResolver.WeaponKind.QUINCY_BOW
+                    ? Math.max(1.0F, (float) QuincyBowItem.chargeTicks(player))
+                    : 20.0F;
+            anim.setBowDrawPull(Mth.clamp(used / maxCharge, 0.0F, 1.0F));
+        } else {
+            anim.setBowDrawPull(-1.0F);
+        }
         boolean bowJustReleased = anim.updateBowRelease(usingBow);
         if (anim.consumeFreshBowRelease() && weapon == HumanoidClipResolver.WeaponKind.QUINCY_BOW) {
             boolean crimson = cap != null && cap.getQuincy().isCrimsonKit();
@@ -802,10 +994,14 @@ public final class ArticulatedPlayerRenderer extends GeoObjectRenderer<Articulat
             }
             ZANPAKUTO_ITEM_CACHE.put(item, cached);
         }
-        if ("ASAUCHI".equals(cached)) {
-            return cap != null ? cap.getCharacter().getZanpakutoIdentity() : "";
+        String resolved = "ASAUCHI".equals(cached)
+                ? (cap != null ? cap.getCharacter().getZanpakutoIdentity() : "")
+                : cached;
+        if (CharacterData.RYUJIN.equals(resolved) && cap != null
+                && Reference.FORM_BANKAI.equalsIgnoreCase(cap.getCharacter().getActiveForm())) {
+            return "ryujin_jakka_bankai";
         }
-        return cached;
+        return resolved;
     }
 
     private static HumanoidClipResolver.WeaponKind classifyWeapon(ItemStack stack) {

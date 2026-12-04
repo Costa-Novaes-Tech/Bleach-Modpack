@@ -108,10 +108,19 @@ public final class HumanoidClipResolver {
             "animation.humanoid.katana_combo_3_finisher"
     };
 
+    private static final String[] DUAL_WIELD_COMBOS = {
+            "animation.humanoid.dual_wield_slash",
+            "animation.humanoid.dual_wield_combo_2_alt_horiz",
+            "animation.humanoid.dual_wield_combo_3_twin_rising",
+            "animation.humanoid.dual_wield_combo_4_cyclone_spin",
+            "animation.humanoid.dual_wield_combo_5_twin_slam"
+    };
+
     private static String zanpakutoPrefix(String id) {
         if (id == null || id.isEmpty()) return "";
         return switch (id) {
             case "ryujin_jakka" -> "zanpakuto_ryujin";
+            case "ryujin_jakka_bankai" -> "zanpakuto_ryujin_bankai";
             case "benihime" -> "zanpakuto_benihime";
             case "hyorinmaru" -> "zanpakuto_hyorinmaru";
             case "senbonzakura" -> "zanpakuto_senbonzakura";
@@ -237,7 +246,8 @@ public final class HumanoidClipResolver {
         }
         if (s.swinging()) {
             if (s.dualWield()) {
-                return new ClipSelection("animation.humanoid.dual_wield_slash", false, 1);
+                int idx = Math.floorMod(s.comboStep(), DUAL_WIELD_COMBOS.length);
+                return new ClipSelection(DUAL_WIELD_COMBOS[idx], false, 1);
             }
             return switch (s.weapon()) {
                 case SWORD -> new ClipSelection(resolveSwordAttackClip(s.zanpakutoId(), s.comboStep()), false, 1);

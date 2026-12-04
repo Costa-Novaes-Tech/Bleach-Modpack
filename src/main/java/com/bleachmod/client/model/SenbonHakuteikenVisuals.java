@@ -95,8 +95,94 @@ public final class SenbonHakuteikenVisuals {
     }
 
     private static final Map<Integer, ActiveState> STATES = new LinkedHashMap<>();
+    private static final Map<Integer, HakuteikenAnimatable> FALLBACK_ANIM = new LinkedHashMap<>();
     public static boolean active(AbstractClientPlayer player) { return player != null && STATES.containsKey(player.getId()); }
     private static HakuteikenRenderer RENDERER;
+
+    /**
+     * Native Articulated Humanoid v7 hook: renders the sculpted 3D GeckoLib Hakuteiken Angel Wings
+     * (senbon_hakuteiken.geo.json, 11 bones) directly in v7 chest bone space with dual-pass imperial white glow!
+     */
+    public static void renderOnArticulatedChest(PoseStack chestPose, AbstractClientPlayer player,
+                                                boolean forceActive, MultiBufferSource buffers,
+                                                int packedLight, float partialTick) {
+        if (chestPose == null || player == null || player.isInvisible() || player.isSpectator() || !player.isAlive()) return;
+        if (com.bleachmod.client.compat.OculusShadowState.isShadowPass()) return;
+        ActiveState state = STATES.get(player.getId());
+        if (state == null && !forceActive) return;
+
+        var mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        long now = mc.level.getGameTime();
+        if (RENDERER == null) {
+            RENDERER = new HakuteikenRenderer();
+        }
+
+        HakuteikenAnimatable anim;
+        float windupScale = 1.0F;
+        if (state != null) {
+            String clip = state.pattern == 1 ? "dash" : (state.pattern == 0 && state.progress >= 0.0F ? "windup" : "idle");
+            double animTick = Math.max(0.0, (now - state.phaseBornTick) + partialTick);
+            state.animatable.setClip(clip);
+            state.animatable.setTick(animTick);
+            anim = state.animatable;
+            if (state.pattern == 0) {
+                windupScale = Mth.clamp(0.78F + 0.22F * state.progress, 0.78F, 1.0F);
+            }
+        } else {
+            anim = FALLBACK_ANIM.computeIfAbsent(player.getId(), id -> new HakuteikenAnimatable());
+            anim.setClip("idle");
+            anim.setTick(player.tickCount + partialTick);
+        }
+
+        chestPose.pushPose();
+        if (windupScale < 0.999F) {
+            chestPose.translate(0.0, 1.3125, 0.128);
+            chestPose.scale(windupScale, windupScale, windupScale);
+            chestPose.translate(0.0, -1.3125, -0.128);
+        }
+
+        // Pass 1: Pearlescent translucent sculpted 3D wings (FULL_BRIGHT keeps every white-sakura feather crisp without bloom blowout!)
+        RenderType rtBase = RenderType.entityTranslucent(HakuteikenModel.TEX);
+        VertexConsumer vcBase = buffers.getBuffer(rtBase);
+        RENDERER.render(chestPose, anim, buffers, rtBase, vcBase, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
+        if (buffers instanceof MultiBufferSource.BufferSource bs) {
+            bs.endBatch(rtBase);
+        }
+
+        // Pass 2: Imperial Pure-White double circular Halo ring cleanly framed behind & above nape!
+        chestPose.translate(0.0F, 23.4F / 16.0F, 5.4F / 16.0F);
+        org.joml.Matrix4f hm = chestPose.last().pose();
+        VertexConsumer haloVc = buffers.getBuffer(RenderType.lightning());
+        float age = player.tickCount + partialTick;
+        float pulse = 1.0F + 0.035F * Mth.sin(age * 0.14F);
+        float[][] rings = {
+                { 0.50F * pulse, 0.575F * pulse, 235, 246, 255, 220, 215, 236, 255, 85 },
+                { 0.42F * pulse, 0.455F * pulse, 250, 253, 255, 235, 225, 242, 255, 110 }
+        };
+        int segs = 32;
+        for (float[] ring : rings) {
+            float rIn = ring[0], rOut = ring[1];
+            int r0 = (int) ring[2], g0 = (int) ring[3], b0 = (int) ring[4], a0 = (int) ring[5];
+            int r1 = (int) ring[6], g1 = (int) ring[7], b1 = (int) ring[8], a1 = (int) ring[9];
+            for (int i = 0; i < segs; i++) {
+                float aA = (float) (Math.PI * 2.0 * i / segs);
+                float aB = (float) (Math.PI * 2.0 * (i + 1) / segs);
+                float c0 = Mth.cos(aA), s0 = Mth.sin(aA);
+                float c1 = Mth.cos(aB), s1 = Mth.sin(aB);
+                haloVc.vertex(hm, c0 * rIn, s0 * rIn, 0.0F).color(r0, g0, b0, a0).endVertex();
+                haloVc.vertex(hm, c0 * rOut, s0 * rOut, 0.0F).color(r1, g1, b1, a1).endVertex();
+                haloVc.vertex(hm, c1 * rOut, s1 * rOut, 0.0F).color(r1, g1, b1, a1).endVertex();
+                haloVc.vertex(hm, c1 * rIn, s1 * rIn, 0.0F).color(r0, g0, b0, a0).endVertex();
+                // Back winding
+                haloVc.vertex(hm, c1 * rIn, s1 * rIn, 0.0F).color(r0, g0, b0, a0).endVertex();
+                haloVc.vertex(hm, c1 * rOut, s1 * rOut, 0.0F).color(r1, g1, b1, a1).endVertex();
+                haloVc.vertex(hm, c0 * rOut, s0 * rOut, 0.0F).color(r1, g1, b1, a1).endVertex();
+                haloVc.vertex(hm, c0 * rIn, s0 * rIn, 0.0F).color(r0, g0, b0, a0).endVertex();
+            }
+        }
+        chestPose.popPose();
+    }
 
     private SenbonHakuteikenVisuals() {
     }
@@ -598,6 +684,12 @@ public final class SenbonHakuteikenVisuals {
     public static final class HakuteikenRenderer extends GeoObjectRenderer<HakuteikenAnimatable> {
         public HakuteikenRenderer() {
             super(new HakuteikenModel());
+        }
+
+        @Override
+        public software.bernie.geckolib.core.object.Color getRenderColor(HakuteikenAnimatable animatable, float partialTick, int packedLight) {
+            // Cool-white pearlescent counterbalance neutralizes warm daylight shader cast -> pure Imperial White!
+            return software.bernie.geckolib.core.object.Color.ofOpaque(0xE6F2FF);
         }
 
         @Override

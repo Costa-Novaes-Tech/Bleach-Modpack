@@ -32,6 +32,10 @@ public final class Onda3bRegression {
                     "animation.humanoid.katana_charge_stance",
                     "animation.humanoid.dual_wield_idle",
                     "animation.humanoid.dual_wield_slash",
+                    "animation.humanoid.dual_wield_combo_2_alt_horiz",
+                    "animation.humanoid.dual_wield_combo_3_twin_rising",
+                    "animation.humanoid.dual_wield_combo_4_cyclone_spin",
+                    "animation.humanoid.dual_wield_combo_5_twin_slam",
                     "animation.humanoid.quincy_bow_aim",
                     "animation.humanoid.quincy_bow_release",
                     "animation.humanoid.quincy_vollstandig_hover",
@@ -55,15 +59,24 @@ public final class Onda3bRegression {
                 false, 0, false, false, false, false, false, false, false, false, false, false, false, false, false, true, 0, false));
         eq("animation.humanoid.katana_guard_idle", katanaGuard.clipName());
 
-        // Dual Wield Idle & Slash
+        // Dual Wield Idle & Full 5-Hit Twin-Blade Combo
         var dwIdle = HumanoidClipResolver.resolve(new HumanoidClipResolver.State(
                 HumanoidClipResolver.WeaponKind.SWORD, true, false, false, false, false, false, false,
                 false, 0, false, false, false, false, false, false, false, false, false, false, false, false, false, true, 0, false));
         eq("animation.humanoid.dual_wield_idle", dwIdle.clipName());
-        var dwSlash = HumanoidClipResolver.resolve(new HumanoidClipResolver.State(
-                HumanoidClipResolver.WeaponKind.SWORD, true, false, false, false, false, false, false,
-                true, 0, false, false, false, false, false, false, false, false, false, false, false, false, false, true, 0, false));
-        eq("animation.humanoid.dual_wield_slash", dwSlash.clipName());
+        String[] expectedDw = {
+                "animation.humanoid.dual_wield_slash",
+                "animation.humanoid.dual_wield_combo_2_alt_horiz",
+                "animation.humanoid.dual_wield_combo_3_twin_rising",
+                "animation.humanoid.dual_wield_combo_4_cyclone_spin",
+                "animation.humanoid.dual_wield_combo_5_twin_slam"
+        };
+        for (int step = 0; step < expectedDw.length; step++) {
+            var dwHit = HumanoidClipResolver.resolve(new HumanoidClipResolver.State(
+                    HumanoidClipResolver.WeaponKind.SWORD, true, false, false, false, false, false, false,
+                    true, step, false, false, false, false, false, false, false, false, false, false, false, false, false, true, 0, false));
+            eq(expectedDw[step], dwHit.clipName());
+        }
 
         // Quincy Bow Aim, Release, Barrage & Vollstandig Hover
         var bowAim = HumanoidClipResolver.resolve(new HumanoidClipResolver.State(

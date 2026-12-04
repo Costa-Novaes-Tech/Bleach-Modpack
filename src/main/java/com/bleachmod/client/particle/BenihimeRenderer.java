@@ -78,6 +78,12 @@ public final class BenihimeRenderer {
 
     private BenihimeRenderer(){ }
 
+    public static void clearImmediate() {
+        FRAMES.clear();
+        POSES.clear();
+        DISMISSING.clear();
+    }
+
     public static void beginFollowing(int owner, Vec3 anchor, Vec3 forward){
         var level=Minecraft.getInstance().level;if(level==null)return;
         float yaw=(float)Math.toDegrees(Math.atan2(-forward.x,forward.z));
@@ -245,6 +251,10 @@ public final class BenihimeRenderer {
             Vec3 worldAnchor=d.anchor.add(d.forward.scale(-BenihimeMarionetteRenderer.COMBAT_BACK_OFFSET));
             double camBodyDist=camera.distanceTo(worldAnchor.add(0.0,2.8,0.0));
             float camAlpha=camBodyDist<=1.65?0.0F:(camBodyDist<4.45?(float)(0.14+0.86*((camBodyDist-1.65)/(4.45-1.65))):1.0F);
+            // Smooth silk-mist alpha dissolve during dismiss so the giant marionette never lingers as a solid wall over the camera!
+            float dismissFade=(float)Math.pow(Math.max(0.0,1.0-(age/DISMISS_DURATION_TICKS)),1.45);
+            camAlpha*=dismissFade;
+            if(camAlpha<=0.02F)continue;
             int packedLight=LevelRenderer.getLightColor(mc.level,BlockPos.containing(worldAnchor.add(0,3.0,0)));
             marionetteRenderer.renderMarionette(poseStack,d.animatable,buffers,worldAnchor.subtract(camera),d.forward,BenihimeMarionetteRenderer.DEFAULT_SCALE,1.0F,packedLight,camAlpha);
         }

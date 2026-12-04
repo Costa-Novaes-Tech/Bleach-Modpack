@@ -106,3 +106,9 @@ A **conversa principal do Codex** coordena implementação e pode delegar QA ao 
    - Aplicar recuo de impacto (*FOV punch* e *Screen Shake*) acoplado a colisões com o solo e golpes letais.
 3. **Validação Visual Obrigatória**:
    - Toda cinemática de câmera deve ser auditada em cliente Forge real com verificação de restauração da câmera anterior do jogador (`previousCamera`) em qualquer caso de interrupção ou cancelamento, garantindo zero desorientação após o término da habilidade.
+
+## Lições da Auditoria v1–v5.2 — QA em Zoom 2×, Oculus/Photon e Overlays `v7` (04/12/2026)
+- **QA em 2 estágios + Zoom 2× obrigatório**: capturas de plano aberto escondem desalinhamento angular de auras na lâmina, duplicidade de corda/flecha e dobra invertida de cotovelo. Inspecionar sempre recortes em zoom 2× em 4 ângulos (`front34`, `right`, `left`, `back`) no cliente Forge real com Oculus/Photon ativo antes de propor aprovação.
+- **Preservação de cor sob Bloom do `BleachPrototype-G2.5`**: `RENDERTYPE_LIGHTNING_SHADER` estoura tons quentes (dourado/laranja/carmesim) para branco plano durante o dia. Usar `RenderType.entityTranslucent(TEX)` com `LightTexture.FULL_BRIGHT` e `OverlayTexture.NO_OVERLAY` para corpos de chama/penas/energia saturados, reservando `RenderType.lightning()` apenas para aros, faíscas e colunas de luz.
+- **Hooks de overlay no Humanoide `v7`**: quando `ArticulatedPlayerRenderer` cancela `RenderPlayerEvent.Pre`, `RenderPlayerEvent.Post` não é disparado. Montar asas, halos, auras de lâmina e mantos diretamente em `ArticulatedPlayerRenderer.renderBankaiWeaponAuras(...)` a partir dos `BoneSlot` capturados (`chest`, `hips`, `head`, `socket_weapon_right`, `socket_weapon_left`).
+- **Limpeza obrigatória após captura QA**: remover `run-benihime-qa/` logo após extrair evidências e manter `output/` fora do versionamento Git.

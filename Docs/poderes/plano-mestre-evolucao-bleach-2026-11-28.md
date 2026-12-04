@@ -219,3 +219,26 @@ Toda nova sequência de animação, ajuste de polimento ou captura de validaçã
      - **Pernas (esquerda e direita):** base de apoio, flexão de joelho/tornozelo, transferência real de peso e passo coerente (sem deslizamento artificial);
      - **Cabeça e pescoço:** direção do olhar/foco no alvo, antecipação do golpe e equilíbrio natural com a coluna;
      - **Tronco / coluna / quadril:** torção axial contínua ligando pernas → quadril → peito → ombros → braços.
+
+
+---
+
+## Checkpoint de Pausa do Projeto — Consolidação v1–v5.2 e Push para GitHub (04/12/2026)
+
+**Decisão Humana (04/12/2026):** pausar o desenvolvimento do Bleach Mod temporariamente, subir todos os commits, código, assets, ferramentas, planejamentos e skills atualizadas para `origin/Feature-Poderes-bankais` (`https://github.com/GabrielCNovaesDev/Bleach-Modpack.git`) e liberar espaço em disco removendo a pasta local/worktree.
+
+### O que está CONCLUÍDO e no GitHub (`Feature-Poderes-bankais`)
+1. **Polimento Corporal + Bainha + Nozarashi P2 + Benihime v8 (`v1–v3`)**: animações de locomoção, guarda, bainha, display da Nozarashi Shikai e cabelo 5 segmentos da Benihime corrigidos e validados.
+2. **Solver 3D de Armas + Dual-Wield 5 Golpes (`v4`, APROVADO)**: `tools/animations/weapon_kinematics_solver.py` + `rebuild_v7_weapons_3d.py` gerando **116 clipes** em `bleach_humanoid_v7.animation.json` com alinhamento exato do fio de corte (`< 0,01°`), combo Dual-Wield de 5 golpes com trilhas próprias (`WeaponSlashTrailRenderer`) e regressão `Onda3bRegression` verde.
+3. **Quincy Vollständig v5.2**: substituição das asas quadriculadas por asas fluidas de Reishi (`vollstandig_reishi_feather.png`), individualismo visual Crimson vs. Cyan, Heiligenschein 3D inclinado `28°` (estrela 6 pontas vs. 5 pontas) e **coluna de luz circular de corpo inteiro** que cobre o jogador durante a transformação e se dissipa revelando as asas erguidas.
+4. **Arco Quincy v5.2**: puxada progressiva com movimento natural do cotovelo horizontal até a bochecha (`ArticulatedPlayerModel.java`), remoção da corda/flecha procedural duplicada e faísca Reishi travada na ponta da flecha 3D.
+5. **Hakuteiken v5.2**: aura da lâmina alinhada `0,000°` via `makeKatanaBladePose`, halo duplo reposicionado atrás da nuca e contrabalanço frio-branco nas asas.
+6. **Ryūjin Jakka Bankai — Army de 15 Esqueletos + Stance/Combo 1H**: slot 3 (`minami`) invoca **15 esqueletos carbonizados** (`6 HP`, velocidade `0.28`, dano `4.5`) em anel circular de **8 blocos**, com fala `"Zanka no Tachi"` mais baixa (`vol = 0.42`), sem sequestro de câmera, explosão de calor e novo stance/combo agressivo de 1 mão (`zanpakuto_ryujin_bankai_{idle,slash_1..3}`).
+7. **Skills atualizadas**: `.agents/skills/bleach-mod-dev/SKILL.md` e `.agents/skills/bleach-model-pipeline/SKILL.md` atualizadas com as lições de GeckoLib 4.8.4, `ItemTransform`, Bloom Oculus/Photon e QA em zoom 2×.
+8. **Validação técnica**: `.\gradlew.bat test --no-daemon` **BUILD SUCCESSFUL** (`exit code 0`), além de capturas reais em cliente Forge + Photon `BleachPrototype-G2.5`.
+
+### Pendências Exatas para Retomada Futura (em Ordem de Prioridade)
+1. **PRIORIDADE #1 — Redesign do Manto Solar (*Zanjitsu Gokui*, `ZanjitsuGokuiCloakRenderer.java`):** **NÃO APROVADO** pelo usuário em 04/12/2026 (o código v5.2 fica salvo na branch como base intermediária, mas o visual do manto precisa ser refeito/elevado antes de homologar).
+2. **Hakuteiken Fase 2:** implementar voo próprio e golpes individuais dedicados da Hakuteiken.
+3. **Onda 5 — Novos Personagens & Bankais:** iniciar **Shunsui Kyōraku (*Karamatsu Shinjū*)** pela proposta pronta em `Docs/poderes/shunsui-kyoraku-bankai-proposta-2026-12-02.md`, seguido de Gremmy Thoumeaux, Yhwach e Mentores/Proficiências (aguardando equipe).
+4. **Worktree de design antiga (`Desenvolvimento-de-ShadersPack`):** conteúdo produtivo de Humanoide v7 e Skin Layers 3D já integrado em `Feature-Poderes-bankais`.

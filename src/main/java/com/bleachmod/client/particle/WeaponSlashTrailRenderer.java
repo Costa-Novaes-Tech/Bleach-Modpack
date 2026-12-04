@@ -142,16 +142,38 @@ public final class WeaponSlashTrailRenderer {
         } else if (dualWield) {
             coreRgb = 0xFFF8E8;
             outerRgb = 0x68D4FF;
-            shape = ArcShape.X_CROSS;
-            radius = 2.15F;
-            width = 0.38F;
-            delay = 3.6;
-            duration = 6.8;
-            audioPitch = 1.22F;
+            int step = Math.floorMod(comboStep, 5);
+            switch (step) {
+                case 0 -> { shape = ArcShape.X_CROSS; radius = 2.15F; width = 0.38F; delay = 3.6; duration = 6.8; audioPitch = 1.22F; }
+                case 1 -> {
+                    // Hit 2: Staggered 1-2 alternating horizontal twin whip (Right R->L + Left L->R!)
+                    shape = ArcShape.HORIZ_R_TO_L; radius = 2.25F; width = 0.40F; delay = 2.4; duration = 6.8; audioPitch = 1.32F;
+                    if (SLASHES.size() >= MAX_SLASHES) SLASHES.remove(0);
+                    SlashArc second = new SlashArc();
+                    second.ownerId = player.getId();
+                    second.shape = ArcShape.HORIZ_L_TO_R;
+                    second.origin = player.position().add(0, 1.24, 0);
+                    second.yawDeg = player.yBodyRot;
+                    second.pitchDeg = Mth.clamp(player.getXRot() * 0.45F, -28.0F, 28.0F);
+                    second.radius = 2.25F;
+                    second.ribbonWidth = 0.40F;
+                    second.coreRgb = coreRgb;
+                    second.outerRgb = outerRgb;
+                    second.delayTicks = 6.4;
+                    second.age = 0.0;
+                    second.maxAge = 6.4 + 6.6;
+                    second.heavy = false;
+                    second.audioPitch = 1.40F;
+                    SLASHES.add(second);
+                }
+                case 2 -> { shape = ArcShape.DIAG_UP_L_TO_R; radius = 2.30F; width = 0.46F; delay = 4.2; duration = 7.0; audioPitch = 1.26F; }
+                case 3 -> { shape = ArcShape.TORNADO_360; radius = 2.45F; width = 0.48F; delay = 3.2; duration = 8.4; heavy = true; audioPitch = 1.08F; }
+                default -> { shape = ArcShape.VERTICAL_SLAM; radius = 2.65F; width = 0.58F; delay = 6.0; duration = 8.0; heavy = true; audioPitch = 0.78F; }
+            }
         } else if (weapon == HumanoidClipResolver.WeaponKind.SWORD) {
             int step = Math.floorMod(comboStep, 3);
             switch (zanpakutoId != null ? zanpakutoId : "") {
-                case CharacterData.RYUJIN -> {
+                case CharacterData.RYUJIN, "ryujin_jakka_bankai" -> {
                     coreRgb = 0xFFF6C4; outerRgb = 0xFF6B14;
                     if (step == 0) { shape = ArcShape.HORIZ_R_TO_L; radius = 2.30F; width = 0.52F; delay = 4.2; duration = 7.2; heavy = true; audioPitch = 0.82F; }
                     else if (step == 1) { shape = ArcShape.DIAG_UP_L_TO_R; radius = 2.35F; width = 0.52F; delay = 4.4; duration = 7.2; heavy = true; audioPitch = 0.80F; }

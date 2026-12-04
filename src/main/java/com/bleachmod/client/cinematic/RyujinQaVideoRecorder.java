@@ -18,23 +18,25 @@ final class RyujinQaVideoRecorder {
     private record Frame(int index,byte[] pixels) { }
     private static final class Recording {
         final Path folder;
-        final int width,height;
+        final Path outputFile;
+        final int width,height,maxSeconds;
         final long start=System.nanoTime(),wallStart=System.currentTimeMillis();
-        final ArrayBlockingQueue<Frame> queue=new ArrayBlockingQueue<>(2);
+        final ArrayBlockingQueue<Frame> queue=new ArrayBlockingQueue<>(4);
         final Process encoder;
         final Thread writer;
         int accepted,dropped,repeated,lastIndex=-1;
         volatile String error="";
-        Recording(Path folder,int width,int height)throws java.io.IOException{
-            this.folder=folder;this.width=width;this.height=height;
+        Recording(Path folder,Path outputFile,int width,int height,int maxSeconds)throws java.io.IOException{
+            this.folder=folder;this.outputFile=outputFile;this.width=width;this.height=height;this.maxSeconds=maxSeconds;
             Files.createDirectories(folder);
             Path binary=Path.of(System.getProperty("bleachmod.qaFfmpeg","")).toAbsolutePath();
             if(!Files.isRegularFile(binary))throw new java.io.IOException("Set qaFfmpeg to the existing local FFmpeg executable");
+            String base=outputFile.getFileName().toString().replace(".mp4","");
             encoder=new ProcessBuilder(binary.toString(),"-nostdin","-hide_banner","-loglevel","warning",
                     "-f","rawvideo","-pixel_format","rgba","-video_size",width+"x"+height,
                     "-framerate",Integer.toString(FPS),"-i","pipe:0","-an","-c:v","libx264",
-                    "-preset","ultrafast","-crf","21","-pix_fmt","yuv420p","-y",folder.resolve("scene-video.mp4").toString())
-                    .redirectError(folder.resolve("video-encoder.log").toFile())
+                    "-preset","ultrafast","-crf","21","-pix_fmt","yuv420p","-y",outputFile.toString())
+                    .redirectError(folder.resolve(base+"-encoder.log").toFile())
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
             writer=new Thread(this::write,"ryujin-qa-video");writer.setDaemon(true);writer.start();
         }
@@ -52,7 +54,7 @@ final class RyujinQaVideoRecorder {
         }
         void capture(){
             int index=(int)((System.nanoTime()-start)*FPS/1_000_000_000L);
-            if(index<=lastIndex||index>FPS*30||!error.isEmpty())return;
+            if(index<=lastIndex||index>FPS*maxSeconds||!error.isEmpty())return;
             lastIndex=index;
             if(queue.remainingCapacity()==0){dropped++;return;}
             try(var img=Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget())){
@@ -64,20 +66,22 @@ final class RyujinQaVideoRecorder {
         }
         void finish(){
             try{
-                int end=(int)Math.min(FPS*30,(System.nanoTime()-start)*FPS/1_000_000_000L);
+                int end=(int)Math.min(FPS*maxSeconds,(System.nanoTime()-start)*FPS/1_000_000_000L);
                 if(!queue.offer(new Frame(end,null),2,TimeUnit.SECONDS))error="Encoder queue did not drain";
                 writer.join(3000);
                 if(writer.isAlive()){error="Encoder writer did not finish";encoder.destroy();}
                 if(!encoder.waitFor(5,TimeUnit.SECONDS)){error="Encoder did not close";encoder.destroy();}
                 var report=new JsonObject();
                 report.addProperty("source","Minecraft framebuffer; no desktop capture, no microphone");
+                report.addProperty("output",outputFile.getFileName().toString());
                 report.addProperty("fps",FPS);report.addProperty("width",width);report.addProperty("height",height);
                 report.addProperty("wall_start_ms",wallStart);report.addProperty("accepted_frames",accepted);
                 report.addProperty("queue_drops",dropped);report.addProperty("repeated_frames",repeated);
                 report.addProperty("note","Repeated frames preserve wall time when rendering/capture stalls. Not a performance benchmark.");
                 report.addProperty("error",error);
                 report.addProperty("encoder_exit",encoder.isAlive()?-1:encoder.exitValue());
-                Files.writeString(folder.resolve("video-capture.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
+                String base=outputFile.getFileName().toString().replace(".mp4","");
+                Files.writeString(folder.resolve(base+"-capture.json"),new GsonBuilder().setPrettyPrinting().create().toJson(report));
             }catch(Exception failure){LogUtils.getLogger().warn("Ryujin QA video finalization",failure);encoder.destroy();}
         }
     }
@@ -90,9 +94,17 @@ final class RyujinQaVideoRecorder {
         if(session!=trial){finish();session=trial;failed=false;}
         if(failed)return;
         try{
-            if(current==null){var target=Minecraft.getInstance().getMainRenderTarget();current=new Recording(folder,target.width,target.height);}
+            if(current==null){var target=Minecraft.getInstance().getMainRenderTarget();current=new Recording(folder,folder.resolve("scene-video.mp4"),target.width,target.height,30);}
             current.capture();
         }catch(Exception error){failed=true;finish();LogUtils.getLogger().warn("Ryujin QA video capture disabled",error);}
+    }
+    static void captureTo(Object trial,Path mp4File){
+        if(session!=trial){finish();session=trial;failed=false;}
+        if(failed)return;
+        try{
+            if(current==null){var target=Minecraft.getInstance().getMainRenderTarget();current=new Recording(mp4File.getParent(),mp4File,target.width,target.height,60);}
+            current.capture();
+        }catch(Exception error){failed=true;finish();LogUtils.getLogger().warn("Audit QA video capture disabled",error);}
     }
     static void finish(){if(current!=null){current.finish();current=null;}}
 }

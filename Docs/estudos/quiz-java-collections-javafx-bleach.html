@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Quiz de Java, Collections e Bleach Mod</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #141c2e;
+      --panel2: #1b2740;
+      --line: #34435f;
+      --text: #edf3ff;
+      --muted: #b6c4db;
+      --blue: #67c5ff;
+      --cyan: #56e0db;
+      --gold: #ffc96b;
+      --green: #58d68d;
+      --red: #ff7e83;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 0%, #17365a 0, transparent 34rem),
+        radial-gradient(ellipse at 95% 15%, #20244b 0, transparent 30rem),
+        var(--bg);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .shell { width: min(1050px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; }
+    .hero { margin-bottom: 22px; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 800; }
+    h1 { margin: 5px 0 8px; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.12; }
+    .hero p { max-width: 780px; color: var(--muted); margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip { border: 1px solid var(--line); color: #d9e8ff; background: #111a2b; border-radius: 999px; padding: 4px 11px; font-size: .82rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 255px; gap: 18px; align-items: start; }
+    .card, .side-card { background: linear-gradient(145deg, #172238f2, #111827f5); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 50px #0005; }
+    .card { padding: clamp(18px, 4vw, 34px); min-height: 480px; }
+    .side-card { padding: 20px; position: sticky; top: 16px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font-size: .9rem; }
+    .badge { border: 1px solid #3e587c; background: #182b45; color: #a9dcff; border-radius: 999px; padding: 4px 10px; font-weight: 750; }
+    .progress-track { height: 8px; background: #28354a; border-radius: 99px; overflow: hidden; margin: 13px 0 24px; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: inherit; transition: width .25s ease; }
+    h2 { font-size: clamp(1.18rem, 2.7vw, 1.52rem); line-height: 1.45; margin: 0 0 18px; }
+    .prompt p { margin: 0 0 12px; }
+    .prompt code, .explanation code, .tip code, .side-card code, .summary code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #b8e8ff;
+      background: #0b1424;
+      border: 1px solid #2c3b54;
+      padding: .08em .35em;
+      border-radius: 5px;
+    }
+    pre {
+      margin: 13px 0 20px;
+      overflow-x: auto;
+      padding: 15px 17px;
+      color: #e0ecff;
+      background: #080e19;
+      border: 1px solid #2a3b56;
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      font: .91rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: pre;
+    }
+    .options { display: grid; gap: 10px; margin-top: 20px; }
+    .option {
+      display: grid; grid-template-columns: 34px 1fr; align-items: start; gap: 10px;
+      width: 100%; text-align: left; color: var(--text); cursor: pointer;
+      background: #172238; border: 1px solid #34435d; border-radius: 12px; padding: 12px 14px;
+      transition: border-color .15s ease, transform .15s ease, background .15s ease;
+    }
+    .option:hover:not(:disabled) { border-color: var(--blue); background: #1c2d47; transform: translateY(-1px); }
+    .option:focus-visible, .nav-btn:focus-visible, .utility-btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+    .letter { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: #263650; color: #d6e9ff; font-weight: 850; }
+    .option.correct { border-color: #399a68; background: #173529; }
+    .option.correct .letter { background: #247348; color: white; }
+    .option.wrong { border-color: #b84e59; background: #3b202b; }
+    .option.wrong .letter { background: #8b3943; color: white; }
+    .option:disabled { cursor: default; opacity: .94; }
+    .feedback { display: none; margin-top: 18px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 13px; background: #101a2b; }
+    .feedback.show { display: block; animation: rise .22s ease-out; }
+    .feedback.good { border-left: 4px solid var(--green); }
+    .feedback.bad { border-left: 4px solid var(--red); }
+    .feedback h3 { margin: 0 0 7px; font-size: 1.03rem; }
+    .feedback p { margin: 6px 0; color: #d5e0ef; }
+    .tip { color: #ffe0a4 !important; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
+    .nav-btn, .utility-btn {
+      color: var(--text); cursor: pointer; border-radius: 10px; border: 1px solid #40516d;
+      background: #1b2940; padding: 9px 14px; font-weight: 750;
+    }
+    .nav-btn.primary { color: #07121d; border-color: transparent; background: linear-gradient(100deg, #72d1ff, #63e3d5); }
+    .nav-btn:disabled, .utility-btn:disabled { opacity: .42; cursor: not-allowed; }
+    .side-card h3 { margin: 0 0 12px; font-size: 1.02rem; }
+    .score { font-size: 2rem; line-height: 1.1; color: var(--gold); font-weight: 850; }
+    .score-label { color: var(--muted); font-size: .87rem; margin: 4px 0 16px; }
+    .stat-row { display: flex; justify-content: space-between; border-top: 1px solid #2e3c53; padding: 9px 0; color: var(--muted); }
+    .stat-row strong { color: var(--text); }
+    .side-note { margin: 15px 0 0; color: var(--muted); font-size: .84rem; }
+    .side-actions { display: grid; gap: 8px; margin-top: 16px; }
+    .utility-btn { font-size: .88rem; padding: 8px 10px; }
+    .saved { color: #8ce2b0; font-size: .8rem; margin-top: 10px; min-height: 1.2em; }
+    .summary { display: none; }
+    .summary.show { display: block; }
+    .summary h2 { margin-bottom: 4px; }
+    .result-big { font-size: clamp(2.5rem, 7vw, 4.6rem); color: var(--gold); line-height: 1.1; font-weight: 900; margin: 12px 0; }
+    .result-copy { color: var(--muted); }
+    .category-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 20px 0; }
+    .category-card { background: #111a2b; border: 1px solid #34435d; border-radius: 11px; padding: 12px; }
+    .category-card strong { display: block; }
+    .category-card span { color: var(--muted); font-size: .9rem; }
+    .error-list { margin-top: 22px; }
+    .error-item { margin: 10px 0; padding: 14px; background: #101a2b; border: 1px solid #39475e; border-radius: 11px; }
+    .error-item h4 { margin: 0 0 6px; }
+    .error-item p { margin: 5px 0; color: #d4deec; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .footer { margin-top: 18px; text-align: center; color: #91a2bb; font-size: .82rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      .side-card { position: static; order: -1; }
+      .side-card .score-wrap { display: flex; align-items: baseline; gap: 10px; }
+      .score-label { margin: 0; }
+      .side-card .stats-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+      .side-note { display: none; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 20px, 1050px); padding-top: 22px; }
+      .card { min-height: 0; padding: 17px 14px; }
+      .option { padding: 10px; grid-template-columns: 30px 1fr; }
+      .letter { width: 26px; height: 26px; }
+      .actions { margin-top: 19px; }
+      .nav-btn { padding: 8px 10px; }
+      .topline { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">Treino interativo · Java + Bleach Mod</div>
+      <h1>Quiz de Java, Collections e interfaces</h1>
+      <p>50 questões de múltipla escolha com correção imediata, explicações, exemplos de código e revisão dos erros. As dez primeiras retomam as pegadinhas de Collections que apareceram no seu treino.</p>
+      <div class="chips">
+        <span class="chip">Collections · reforço nas pegadinhas</span>
+        <span class="chip">JavaFX e MVC</span>
+        <span class="chip">Bleach Mod e integração</span>
+        <span class="chip">Funciona offline</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card" aria-live="polite">
+        <div id="quizView">
+          <div class="topline">
+            <span id="positionLabel">Questão 1 de 50</span>
+            <span class="badge" id="categoryBadge">Collections</span>
+          </div>
+          <div class="progress-track" aria-label="Progresso do quiz">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <h2 id="questionTitle"></h2>
+          <div class="prompt" id="questionPrompt"></div>
+          <div class="options" id="options" role="group" aria-label="Alternativas"></div>
+          <div class="feedback" id="feedback" role="status"></div>
+          <div class="actions">
+            <button class="nav-btn" id="previousBtn" type="button">← Anterior</button>
+            <button class="nav-btn primary" id="nextBtn" type="button" disabled>Responder para avançar →</button>
+          </div>
+        </div>
+        <div class="summary" id="summaryView"></div>
+      </section>
+
+      <aside class="side-card" aria-label="Painel do quiz">
+        <h3>Seu progresso</h3>
+        <div class="score-wrap">
+          <div class="score" id="scoreValue">0/50</div>
+          <div class="score-label">acertos</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-row"><span>Respondidas</span><strong id="answeredValue">0</strong></div>
+          <div class="stat-row"><span>Erradas</span><strong id="wrongValue">0</strong></div>
+        </div>
+        <p class="side-note">A pontuação é atualizada ao responder. Seu progresso fica salvo neste navegador para você continuar depois.</p>
+        <div class="side-actions">
+          <button class="utility-btn" type="button" id="reviewWrongBtn" disabled>Revisar questões erradas</button>
+          <button class="utility-btn" type="button" id="allQuestionsBtn" disabled>Voltar para todas</button>
+          <button class="utility-btn" type="button" id="resetBtn">Recomeçar quiz</button>
+        </div>
+        <div class="saved" id="savedLabel" aria-live="polite"></div>
+      </aside>
+    </div>
+    <footer class="footer">Dica: depois de responder, leia a explicação antes de avançar. Use ← e → ou as teclas 1–4 para navegar.</footer>
+  </main>
+
+  <script>
+    "use strict";
+    const questions = [
+      {category:"Collections",title:"Remover um Integer: índice ou valor?",prompt:"O que será impresso? A lista é modificável e o argumento <code>1</code> é um <code>int</code> literal.",code:'List<Integer> valores = new ArrayList<>(List.of(10, 20, 30));\nvalores.remove(1);\nSystem.out.println(valores);',options:["[10, 30]","[10, 20]","[20, 30]","Erro de compilação"],answer:0,explanation:"A sobrecarga escolhida é <code>remove(int index)</code>. O índice 1 é a segunda posição, que contém 20; os elementos restantes são 10 e 30. Para remover pelo valor, use <code>valores.remove(Integer.valueOf(20))</code>, que seleciona <code>remove(Object)</code>.",tip:"Pegadinha: em <code>List&lt;Integer&gt;</code>, o literal inteiro pode significar índice. Confira o tipo e a sobrecarga do método."},
+      {category:"Collections",title:"Map: consultar uma chave ausente",prompt:"Qual é o resultado da chamada a <code>get</code> quando a chave não está armazenada neste <code>HashMap</code>?",code:'Map<String, String> telefones = new HashMap<>();\nSystem.out.println(telefones.get("Ana"));',options:["Retorna null","Retorna string vazia","Lança NoSuchElementException","Lança erro de compilação"],answer:0,explanation:"<code>Map.get(chave)</code> retorna <code>null</code> se a chave não estiver mapeada. Isso não lança <code>NoSuchElementException</code>. Como um mapa também pode guardar uma chave associada a <code>null</code>, use <code>containsKey</code> para distinguir os dois casos.",tip:"Não confunda <code>Map.get</code> com certas operações de fila, como <code>remove()</code> em uma fila vazia."},
+      {category:"Collections",title:"Map: inserir a mesma chave",prompt:"O segundo <code>put</code> cria outra entrada ou substitui o valor anterior?",code:'Map<String, Integer> estoque = new HashMap<>();\nestoque.put("caderno", 5);\nestoque.put("caderno", 8);\nSystem.out.println(estoque.size());\nSystem.out.println(estoque.get("caderno"));',options:["Imprime 2 e depois 8","Imprime 1 e depois 8","Imprime 1 e depois 5","Lança uma exceção por chave duplicada"],answer:1,explanation:"As chaves de um <code>Map</code> são únicas. Inserir novamente <code>caderno</code> substitui o valor 5 por 8; não cria um segundo par. Por isso o tamanho é 1 e o valor atual é 8.",tip:"Um <code>Map</code> aceita valores repetidos, mas não mantém duas entradas distintas com a mesma chave."},
+      {category:"Collections",title:"Set.add e valores repetidos",prompt:"Considere a igualdade de <code>String</code>. O que será impresso?",code:'Set<String> nomes = new HashSet<>();\nSystem.out.println(nomes.add("Ana"));\nSystem.out.println(nomes.add("Ana"));\nSystem.out.println(nomes.size());',options:["true, true, 2","true, false, 1","false, true, 1","false, false, 0"],answer:1,explanation:"O primeiro <code>add</code> insere Ana e retorna <code>true</code>. O segundo encontra um elemento igual, não adiciona duplicata e retorna <code>false</code>. O conjunto fica com um elemento.",tip:"O retorno booleano de <code>Set.add</code> informa se o conjunto mudou."},
+      {category:"Collections",title:"Qual Set mantém a ordem de inserção?",prompt:"Você insere Ana, Bia e Caio nessa ordem. Qual implementação promete iterar nessa mesma ordem?",code:'Set<String> nomes = new LinkedHashSet<>();\nnomes.add("Ana");\nnomes.add("Bia");\nnomes.add("Caio");',options:["HashSet","LinkedHashSet","TreeSet","Todas garantem a ordem de inserção"],answer:1,explanation:"<code>LinkedHashSet</code> mantém a ordem de inserção. <code>HashSet</code> não oferece garantia de ordem; <code>TreeSet</code> ordena pela ordem natural ou por um comparador.",tip:"Não baseie uma resposta em uma ordem observada uma única vez num HashSet: essa ordem não é contrato da classe."},
+      {category:"Collections",title:"PriorityQueue sem Comparator",prompt:"Em uma fila de prioridade de números inteiros, qual valor sai primeiro pelo <code>poll()</code>?",code:'Queue<Integer> fila = new PriorityQueue<>();\nfila.offer(20);\nfila.offer(5);\nfila.offer(12);\nSystem.out.println(fila.poll());',options:["20, por ter sido inserido primeiro","5, o menor na ordem natural","12, por estar no meio","Qualquer um: a fila não tem prioridade"],answer:1,explanation:"A <code>PriorityQueue</code> usa a ordem natural dos elementos quando não recebe um comparador. Para <code>Integer</code>, o menor valor fica na cabeça; por isso <code>poll()</code> devolve 5.",tip:"<code>Queue</code> é uma interface. FIFO descreve filas comuns; <code>PriorityQueue</code> prioriza a ordenação, não a ordem de chegada."},
+      {category:"Collections",title:"PriorityQueue com ordem invertida",prompt:"Agora o comparador inverte a ordem natural. Qual valor é removido primeiro?",code:'Queue<Integer> fila = new PriorityQueue<>(Comparator.reverseOrder());\nfila.offer(10);\nfila.offer(30);\nfila.offer(20);\nSystem.out.println(fila.poll());',options:["10","20","30","O primeiro inserido, sempre"],answer:2,explanation:"<code>Comparator.reverseOrder()</code> inverte a ordem natural. O maior valor passa a ser a cabeça da fila; a primeira chamada a <code>poll</code> retorna 30. Iterar diretamente pela PriorityQueue não promete uma lista totalmente ordenada.",tip:"Separar inserção, consulta da cabeça e iteração ajuda a evitar confundir a estrutura interna do heap com uma lista ordenada."},
+      {category:"Collections",title:"TreeSet e ordem natural",prompt:"Qual é a saída? Strings usam sua ordem natural lexicográfica.",code:'Set<String> nomes = new TreeSet<>();\nnomes.add("Zeca");\nnomes.add("Ana");\nnomes.add("Bia");\nSystem.out.println(nomes);',options:["[Zeca, Ana, Bia]","[Ana, Bia, Zeca]","A ordem pode mudar a cada execução","[Bia, Ana, Zeca]"],answer:1,explanation:"<code>TreeSet</code> mantém os elementos ordenados pela ordem natural, ou por um <code>Comparator</code> fornecido. Para essas strings, a sequência é Ana, Bia, Zeca.",tip:"Set não significa sempre sem ordem: <code>TreeSet</code> tem ordem de comparação; <code>LinkedHashSet</code> preserva inserção."},
+      {category:"Collections",title:"List.of e tentativa de alteração",prompt:"O código compila? O que acontece ao executar <code>add</code>?",code:'List<String> nomes = List.of("Ana", "Bia");\nnomes.add("Caio");',options:["Compila e adiciona Caio","Não compila, pois List não possui add","Compila, mas lança UnsupportedOperationException","Lança ConcurrentModificationException"],answer:2,explanation:"A variável tem tipo <code>List</code>, cuja interface declara <code>add</code>, então a chamada compila. Mas <code>List.of</code> cria uma lista não modificável; em tempo de execução o <code>add</code> lança <code>UnsupportedOperationException</code>.",tip:"Erro de compilação e exceção em tempo de execução são coisas diferentes. Para uma lista alterável, copie os elementos para um <code>ArrayList</code>."},
+      {category:"Collections",title:"Remover durante for-each",prompt:"Qual afirmação descreve corretamente a remoção de Bia neste laço?",code:'List<String> nomes = new ArrayList<>(List.of("Ana", "Bia", "Caio"));\nfor (String nome : nomes) {\n    if (nome.equals("Bia")) nomes.remove(nome);\n}',options:["A remoção é segura e a iteração continua normalmente","Lança ConcurrentModificationException ao avançar o iterador","Lança UnsupportedOperationException","remove(nome) tenta usar nome como índice"],answer:1,explanation:"O for-each percorre a lista usando um <code>Iterator</code>. Chamar <code>nomes.remove</code> diretamente altera estruturalmente a lista fora desse iterador; quando o laço tenta avançar, ele detecta a modificação e pode lançar <code>ConcurrentModificationException</code>.",tip:"Se precisar apagar durante a travessia, use <code>Iterator.remove()</code>, um método de remoção próprio da coleção ou crie uma nova lista filtrada."},
+      {category:"Collections",title:"Forma segura de remover com Iterator",prompt:"Qual trecho remove Bia usando corretamente o iterador?",code:'Iterator<String> it = nomes.iterator();\nwhile (it.hasNext()) {\n    String nome = it.next();\n    // remover Bia aqui\n}',options:["if (nome.equals(\"Bia\")) it.remove();","if (nome.equals(\"Bia\")) nomes.remove(nome);","if (nome.equals(\"Bia\")) nomes = List.of();","if (nome.equals(\"Bia\")) it.next();"],answer:0,explanation:"<code>Iterator.remove()</code> remove o último elemento retornado pelo <code>next()</code> por meio do próprio iterador. Isso mantém o estado de iteração consistente. A coleção precisa oferecer suporte à remoção.",tip:"Chamar <code>next()</code> antes de <code>remove()</code> é obrigatório; não se pode remover duas vezes sem outro next."},
+      {category:"Collections",title:"getOrDefault com valor null",prompt:"Qual é a saída? Ana está no mapa, mas seu valor foi explicitamente definido como <code>null</code>.",code:'Map<String, String> telefones = new HashMap<>();\ntelefones.put("Ana", null);\nSystem.out.println(telefones.getOrDefault("Ana", "sem telefone"));\nSystem.out.println(telefones.getOrDefault("Bia", "sem telefone"));',options:["sem telefone; sem telefone","null; sem telefone","null; null","NullPointerException"],answer:1,explanation:"<code>getOrDefault</code> usa o padrão quando a chave não está mapeada. Ana está mapeada para <code>null</code>, então o resultado continua sendo null. Bia não existe, então recebe o texto padrão.",tip:"O método verifica se há mapeamento para a chave; não substitui um valor null que já foi associado."},
+      {category:"Collections",title:"ArrayList: inserir em uma posição",prompt:"Qual lista será impressa depois de inserir Caio no índice 1?",code:'List<String> nomes = new ArrayList<>(List.of("Ana", "Bia"));\nnomes.add(1, "Caio");\nSystem.out.println(nomes);',options:["[Caio, Ana, Bia]","[Ana, Caio, Bia]","[Ana, Bia, Caio]","[Ana, Bia]"],answer:1,explanation:"O overload <code>add(index, element)</code> insere no índice informado. O item que já estava no índice 1, Bia, e os seguintes deslocam uma posição à direita.",tip:"Índices de List começam em zero: 0 é o primeiro item; 1 é o segundo."},
+      {category:"Collections",title:"ArrayList: set substitui",prompt:"O método <code>set</code> insere uma posição nova ou substitui o elemento existente?",code:'List<String> nomes = new ArrayList<>(List.of("Ana", "Bia", "Caio"));\nnomes.set(1, "Dani");\nSystem.out.println(nomes);',options:["[Ana, Dani, Caio]","[Ana, Bia, Dani, Caio]","[Dani, Ana, Bia, Caio]","Lança IndexOutOfBoundsException"],answer:0,explanation:"<code>set(1, \"Dani\")</code> substitui o elemento que já está no índice 1. O tamanho continua 3. Para inserir e deslocar os itens, seria <code>add(1, \"Dani\")</code>.",tip:"<code>set</code> troca; <code>add(index, value)</code> insere."},
+      {category:"Collections",title:"Queue vazia: poll e remove",prompt:"O que acontece em cada chamada a uma fila vazia?",code:'Queue<String> fila = new LinkedList<>();\nSystem.out.println(fila.poll());\nSystem.out.println(fila.remove());',options:["As duas imprimem null","poll imprime null; remove lança NoSuchElementException","poll lança exceção; remove imprime null","As duas lançam NullPointerException"],answer:1,explanation:"A família de métodos de consulta/remoção tem pares: <code>poll</code> retorna null se não houver item, enquanto <code>remove</code> lança <code>NoSuchElementException</code>. Como a segunda linha lança exceção, o programa não termina as impressões normalmente.",tip:"Da mesma forma, <code>peek</code> retorna null em fila vazia; <code>element</code> lança NoSuchElementException."},
+      {category:"Collections",title:"HashSet e classes próprias",prompt:"Duas instâncias de Pessoa com o mesmo nome devem contar como duplicatas em um HashSet. Qual contrato precisa estar correto?",code:'Set<Pessoa> pessoas = new HashSet<>();\npessoas.add(new Pessoa("Ana"));\npessoas.add(new Pessoa("Ana"));',options:["Implementar somente toString","Implementar equals e hashCode coerentemente","Implementar somente compareTo","Sobrescrever somente o construtor"],answer:1,explanation:"O <code>HashSet</code> usa <code>hashCode</code> para localizar a região provável e <code>equals</code> para testar igualdade. Se <code>equals</code> considera dois objetos iguais, o contrato exige que eles tenham o mesmo hashCode.",tip:"Sobrescrever apenas equals sem hashCode pode fazer o HashSet tratar objetos logicamente iguais como itens diferentes."},
+      {category:"Collections",title:"Qual interface é a base?",prompt:"Qual afirmação descreve a hierarquia principal do Collections Framework?",code:"",options:["Map estende Collection","List, Set e Queue estendem Collection; Map é uma estrutura separada","Collection estende Map","ArrayList e HashMap implementam exatamente a mesma interface"],answer:1,explanation:"<code>List</code>, <code>Set</code> e <code>Queue</code> pertencem à hierarquia de <code>Collection</code>. <code>Map</code> também faz parte do Collections Framework, mas é separado porque associa chaves a valores.",tip:"A classe utilitária <code>Collections</code> também é diferente da interface <code>Collection</code>."},
+      {category:"JavaFX e MVC",title:"Stage e Scene",prompt:"Na analogia de uma aplicação JavaFX desktop, o que representa o Stage?",code:"",options:["A janela de nível superior que recebe uma Scene","O componente que substitui todos os botões","A folha CSS aplicada à interface","O objeto que contém apenas o Model"],answer:0,explanation:"<code>Stage</code> representa uma janela de aplicação. Normalmente recebe uma <code>Scene</code> por <code>stage.setScene(scene)</code> e é exibida com <code>stage.show()</code>.",tip:"Uma aplicação pode abrir mais de um Stage. O Stage não é o conteúdo interno da janela."},
+      {category:"JavaFX e MVC",title:"Scene e árvore de componentes",prompt:"Qual é a relação típica entre Scene e root?",code:"",options:["A Scene guarda a árvore visual; seu nó raiz é o root","O root é a janela; Scene é o botão principal","A Scene é um Controller e root é o Model","O root só pode ser um Label"],answer:0,explanation:"A <code>Scene</code> contém a árvore de nós visuais, chamada scene graph. Um nó é a raiz, por exemplo <code>VBox</code> ou <code>BorderPane</code>, e pode conter outros nós.",tip:"Hierarquia típica: Stage contém Scene; Scene tem root; root organiza os controles."},
+      {category:"JavaFX e MVC",title:"O que FXMLLoader faz?",prompt:"O que normalmente acontece quando o código carrega uma tela com FXMLLoader?",code:'FXMLLoader loader = new FXMLLoader(getClass().getResource("hello.fxml"));\nParent root = loader.load();',options:["Lê o FXML e constrói a árvore de Nodes descrita nele","Converte Java em CSS","Inicia um servidor web para carregar HTML","Substitui o método start da aplicação"],answer:0,explanation:"<code>FXMLLoader</code> lê o FXML e instancia os objetos visuais e suas relações. O objeto retornado por <code>load()</code> costuma ser a raiz para colocar em uma Scene. Se houver controller declarado, o loader também o instancia e conecta.",tip:"FXML é uma descrição declarativa de interface; o loader transforma essa descrição em objetos JavaFX."},
+      {category:"JavaFX e MVC",title:"fx:controller",prompt:"Para que serve <code>fx:controller</code> no documento FXML?",code:'<VBox fx:controller="exemplo.HelloController"\n      xmlns:fx="http://javafx.com/fxml">',options:["Indica ao FXMLLoader qual classe será o controller da tela","Define o CSS padrão do VBox","Cria uma nova Stage automaticamente","Declara o tipo da raiz como Model"],answer:0,explanation:"<code>fx:controller</code> associa o FXML a uma classe controller. Ao carregar o arquivo, o FXMLLoader cria ou recebe essa instância e usa-a para injetar campos e conectar handlers.",tip:"Declarar fx:controller não significa que a lógica da tela inteira deve ser colocada no FXML."},
+      {category:"JavaFX e MVC",title:"fx:id e injeção",prompt:"Como um campo privado do controller costuma corresponder a um controle no FXML?",code:'<TextField fx:id="nameField" />\n\n@FXML\nprivate TextField nameField;',options:["O FXMLLoader combina fx:id e o nome do campo anotado @FXML","O CSS procura um campo com o mesmo nome","É necessário chamar new TextField() no controller para cada campo","O nome de arquivo FXML deve ser igual ao nome do campo"],answer:0,explanation:"O FXMLLoader associa o <code>fx:id</code> do elemento ao campo correspondente do controller. A anotação <code>@FXML</code> permite ao loader acessar membros que não são públicos.",tip:"Se os nomes não corresponderem ou o fx:id estiver errado, o campo pode não ser injetado e ficar null."},
+      {category:"JavaFX e MVC",title:"Handler de botão no FXML",prompt:"O que conecta o clique ao método do controller neste exemplo?",code:'<Button text="Saudar" onAction="#sayHello" />\n\n@FXML\nprivate void sayHello() { ... }',options:["onAction chama o método sayHello do controller associado","O CSS executa sayHello quando o cursor passa sobre o botão","FXMLLoader chama todos os métodos privados por nome","O método é chamado ao iniciar a JVM"],answer:0,explanation:"O atributo <code>onAction</code> aponta para um handler do controller. Quando ocorre a ação do botão, o JavaFX chama o método conectado; o handler pode então atualizar a View ou pedir trabalho ao Model.",tip:"Um handler é uma função de resposta a evento. Ele pode ser um método dentro do controller; não precisa existir uma classe chamada Handler."},
+      {category:"JavaFX e MVC",title:"Quando initialize é chamado?",prompt:"Em que momento o FXMLLoader chama o método initialize do controller?",code:"",options:["Antes de criar os controles do FXML","Depois de instanciar a view e injetar os campos fx:id","Toda vez que o mouse se move","Somente quando a janela é fechada"],answer:1,explanation:"No ciclo de carregamento, o FXMLLoader cria os elementos, injeta os campos do controller e então chama seu método <code>initialize</code>. É um lugar comum para preparar a tela após a injeção.",tip:"A ordem importa: antes de initialize, um campo anotado pode ainda não ter recebido seu controle."},
+      {category:"JavaFX e MVC",title:"CSS e styleClass",prompt:"Qual seletor CSS corresponde a <code>styleClass=\"primary-button\"</code>?",code:'<Button text="Salvar" styleClass="primary-button" />',options:["#primary-button","primary-button",".primary-button","@primary-button"],answer:2,explanation:"Em JavaFX CSS, uma classe é selecionada com ponto: <code>.primary-button</code>. O seletor com <code>#</code> é usado para um id, normalmente definido com <code>id</code>.",tip:"A classe visual pode ser reaproveitada por vários controles; o id deve identificar um elemento específico na cena."},
+      {category:"JavaFX e MVC",title:"O que pertence ao Model?",prompt:"Em MVC, qual é o papel principal do Model?",code:"",options:["Guardar os dados e as regras do domínio da aplicação","Desenhar os pixels e posicionar os Nodes","Receber diretamente cada clique do mouse e formatar botões","Substituir Stage e Scene"],answer:0,explanation:"O Model representa dados e regras do domínio. A View mostra os dados; o Controller responde a ações e coordena a comunicação entre View e Model.",tip:"MVC é uma forma de separar responsabilidades. Não significa que todo projeto precise ter exatamente três arquivos."},
+      {category:"JavaFX e MVC",title:"Responsabilidade do Controller",prompt:"Ao clicar em Salvar, o controller costuma fazer o quê?",code:"",options:["Coordenar o evento, validar/encaminhar os dados e atualizar a view conforme o resultado","Desenhar manualmente cada pixel da janela","Armazenar todo o CSS dentro do Model","Substituir o FXMLLoader"],answer:0,explanation:"O controller recebe eventos da View, lê os campos necessários, coordena as operações do Model e atualiza a interface para mostrar o resultado. Regras importantes do domínio devem ficar no Model ou em serviços, não se acumularem no controller.",tip:"Um controller não é necessariamente uma classe gigante com toda a lógica do programa."},
+      {category:"JavaFX e MVC",title:"JavaFX obriga a usar MVC?",prompt:"Qual afirmação sobre JavaFX e MVC é mais precisa?",code:"",options:["JavaFX só funciona se todas as telas seguirem MVC","FXMLLoader implementa sozinho todo o Model do sistema","JavaFX fornece recursos de interface; MVC é uma arquitetura que o projeto pode adotar","MVC é uma anotação obrigatória da biblioteca JavaFX"],answer:2,explanation:"JavaFX oferece controles, eventos, Scene graph, CSS e ferramentas como FXML. MVC é uma maneira de organizar a aplicação; a plataforma não cria automaticamente o Model nem impõe uma única estrutura.",tip:"FXML + Controller é comum, mas não torna automaticamente toda a aplicação um MVC bem separado."},
+      {category:"JavaFX e MVC",title:"Mais de uma janela",prompt:"Um aplicativo JavaFX que abre uma janela principal e outra de ajuda precisa ter exatamente um FXML por Stage?",code:"",options:["Sim, a relação entre Stage e FXML é obrigatoriamente um para um","Não; cada Stage pode receber uma Scene construída por FXML ou Java, e arquivos podem ser reutilizados","Sim, cada Stage precisa conter dois FXML","Não; JavaFX só permite um Stage por aplicação"],answer:1,explanation:"Um <code>Stage</code> é uma janela e pode receber uma <code>Scene</code> criada por FXML ou por código. Ter um FXML separado por tela é uma organização frequente, não uma exigência um-para-um da plataforma.",tip:"Escolha arquivos separados quando isso melhora a clareza e o reuso, não por uma regra rígida do framework."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Qual tecnologia desenha as interfaces do mod?",prompt:"Na branch main do Bleach Mod analisada, qual conjunto é usado para as telas e HUDs do jogo?",code:"",options:["JavaFX com FXML e CSS","HTML dentro de um navegador embutido","API de GUI do Minecraft/Forge, com Screen, GuiGraphics e overlays; há também um motor JSON próprio","Swing com JFrame"],answer:2,explanation:"A interface roda dentro do cliente Minecraft Forge. Páginas usam <code>Screen</code> e HUDs usam overlays do Forge; o projeto desenha com <code>GuiGraphics</code> e adiciona um sistema JSON próprio para alguns layouts. JavaFX, FXML, CSS de JavaFX e HTML não são usados para essas telas.",tip:"Na comparação para a aula: APIs do Minecraft fornecem o runtime e o desenho; o motor JSON do mod descreve layouts específicos."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Quem registra os overlays?",prompt:"Onde os overlays de HUD do mod são registrados?",code:"",options:["Em BleachClient, no listener de RegisterGuiOverlaysEvent","No journal.json, por uma propriedade stage","No controller JavaFX da tela de status","No arquivo de textura PNG"],answer:0,explanation:"<code>BleachClient</code> registra cada overlay no evento <code>RegisterGuiOverlaysEvent</code>, apontando para implementações como <code>ReiatsuHud.OVERLAY</code> e <code>TrackedQuestHud.OVERLAY</code>.",tip:"Registrar um overlay torna seu callback parte do ciclo de renderização do HUD."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Onde ficam os layouts JSON?",prompt:"Qual caminho guarda os layouts declarativos de GUI na branch main?",code:"",options:["src/main/java/com/bleachmod/client/fxml/","src/main/resources/assets/bleachmod/gui_layouts/","run/screens/","src/main/resources/html/"],answer:1,explanation:"Layouts como <code>hud_status.json</code>, <code>hud_info.json</code> e <code>journal.json</code> ficam em <code>src/main/resources/assets/bleachmod/gui_layouts/</code>. O Minecraft empacota esses recursos com o mod e o gerenciador do projeto os carrega.",tip:"Separe o local de layout (gui_layouts) do local de imagens (textures/gui)."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Quem localiza e faz cache dos layouts?",prompt:"Qual classe mantém os layouts carregados e permite o recarregamento de recursos?",code:"",options:["GuiLayouts","LayoutInteraction","EntityPreview","JournalScreen"],answer:0,explanation:"<code>GuiLayouts</code> é o carregador/repositório de layouts. Ele recebe recursos do sistema de reload do Minecraft, chama o parser e guarda os layouts carregados para consulta pelo id.",tip:"O identificador \"journal\" é usado pelo Java para buscar o arquivo journal.json."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Função do GuiLayoutParser",prompt:"Qual responsabilidade pertence ao <code>GuiLayoutParser</code>?",code:"",options:["Ler a tecla R e enviar um pacote C2S","Transformar o JSON em dados GuiLayout e rejeitar campos inválidos","Desenhar diretamente a PNG na tela","Decidir recompensas de uma quest"],answer:1,explanation:"O parser interpreta objetos e campos do JSON, como <code>type</code>, <code>pos</code>, <code>size</code> e <code>texture</code>, e cria a representação Java <code>GuiLayout</code>. Ele também produz erros identificáveis quando o JSON está malformado.",tip:"Parser valida e converte; renderer desenha."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"LayoutContext: dados vivos",prompt:"Por que ReiatsuHud prepara um LayoutContext antes de chamar o renderer?",code:'new LayoutContext()\n    .value("reiatsu", reiatsuAtual / reiatsuMaximo)\n    .text("reiatsu_now", reiatsuAtual);',options:["Para passar valores e textos atuais ao layout sem pôr coordenadas no código","Para abrir uma Scene JavaFX","Para salvar os valores diretamente no PNG","Para substituir a capability do jogador"],answer:0,explanation:"<code>LayoutContext</code> fornece ao layout valores dinâmicos, textos, flags e outras referências. O JSON decide onde um elemento aparece; a classe HUD alimenta as informações atuais que os placeholders do layout usam.",tip:"Ele lembra um ViewModel por adaptar dados à exibição, mas é uma analogia didática, não uma implementação JavaFX de MVVM."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"LayoutGeometry e resolução",prompt:"O que a classe <code>LayoutGeometry</code> calcula para posicionar um layout responsivo?",code:"",options:["A posição e a escala do layout em relação à largura/altura atuais da tela e à âncora","A validação de pontos de atributo no servidor","A ordem dos itens em uma HashSet","A árvore de Nodes de uma Scene JavaFX"],answer:0,explanation:"<code>LayoutGeometry</code> calcula o posicionamento e a escala usando tamanho projetado, âncora, offset e dimensões atuais da tela. Assim um layout pode ajustar-se a diferentes resoluções.",tip:"Âncora + offset + tamanho da janela cumprem parte do papel de posicionamento de um container, mas a API não é uma Scene JavaFX."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Quem desenha o tipo bar?",prompt:"O elemento JSON de tipo <code>bar</code> já contém uma barra pronta do Minecraft?",code:"",options:["Sim, o loader cria um ProgressBar JavaFX","Não; LayoutRenderer calcula a proporção e desenha o preenchimento com GuiGraphics","Sim, o JSON é compilado para HTML Canvas","Não; o tipo bar apenas guarda texto, sem renderização"],answer:1,explanation:"O tipo <code>bar</code> é uma estrutura do motor próprio do Bleach Mod. <code>LayoutRenderer</code> lê o valor do contexto, calcula quanto da área está preenchida e desenha linhas da barra, usando cor ou textura.",tip:"O elemento não é um controle nativo JavaFX; é uma instrução interpretada pelo renderer do mod."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Do campo texture até o PNG",prompt:"O JSON aponta para <code>hud/status_panel.png</code>. Onde esse recurso deve estar?",code:"",options:["assets/bleachmod/textures/gui/hud/status_panel.png","assets/bleachmod/gui_layouts/status_panel.json","src/main/java/status_panel.png","run/html/hud/status_panel.png"],answer:0,explanation:"O parser trata um caminho curto de textura como recurso do namespace <code>bleachmod</code> sob <code>textures/gui/</code>. Portanto, a imagem esperada fica em <code>src/main/resources/assets/bleachmod/textures/gui/hud/status_panel.png</code>; GuiTextures consulta e mantém seus dados em cache.",tip:"O JSON referencia; o ResourceManager do Minecraft localiza o asset; GuiTextures e LayoutRenderer carregam e desenham."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Para que serve LayoutScreen?",prompt:"Qual relação descreve corretamente <code>JournalScreen</code> e <code>LayoutScreen</code>?",code:"public final class JournalScreen extends LayoutScreen { ... }",options:["LayoutScreen é o pai Java personalizado; por sua vez, ele herda de Screen do Minecraft","LayoutScreen é uma pasta e não pode participar de herança","JournalScreen herda de JavaFX Stage por meio do JSON","LayoutScreen é um controller criado pelo FXMLLoader"],answer:0,explanation:"<code>LayoutScreen</code> estende a classe Minecraft <code>Screen</code> e adiciona suporte ao motor JSON. <code>JournalScreen</code> estende LayoutScreen para fornecer dados, reagir às ações e reutilizar o render/input comum.",tip:"Herança Java não exige que a classe pai esteja numa pasta chamada pai. O relacionamento é declarado por extends."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"LayoutInteraction e clique",prompt:"Qual trabalho é principalmente feito por <code>LayoutInteraction</code>?",code:"",options:["Determinar se o mouse está sobre um elemento e registrar áreas clicáveis","Validar no servidor se o jogador tem Reiatsu para Bankai","Carregar qualquer FXML da pasta assets","Substituir o método render de todos os overlays"],answer:0,explanation:"O renderer registra áreas e ações; <code>LayoutInteraction</code> mantém hits, hover, estado pressionado, habilitação e tooltip. A tela consulta o resultado ao receber eventos do mouse.",tip:"Hit-testing identifica qual elemento ocupa a coordenada clicada. Isso é parecido com um mecanismo de eventos, não com um Controller MVC completo."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Quem reage à ação do botão do Journal?",prompt:"Depois que LayoutScreen identifica um botão habilitado, como JournalScreen trata a ação específica?",code:"protected void onAction(String action) { ... }",options:["Implementa onAction para decidir o comportamento da ação recebida","Edita o PNG da textura em memória","Cria uma instância de FXMLLoader","Deixa o JSON alterar o estado autoritativo do jogador sozinho"],answer:0,explanation:"<code>LayoutScreen</code> organiza os eventos genéricos e chama <code>onAction</code>. A subclasse concreta, como <code>JournalScreen</code>, interpreta o identificador da ação e decide o que fazer.",tip:"Esse papel lembra a resposta de um controller a eventos, mas a classe continua sendo uma Screen do Minecraft."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Mudança de dados pelo clique",prompt:"Um clique na tela de status compra um atributo. Qual fluxo mantém a autoridade do servidor?",code:"",options:["A tela altera localmente PlayerData e considera a compra confirmada","O cliente envia C2S; o servidor valida regras e pontos; depois sincroniza o resultado","O JSON altera o NBT no disco do jogador","O CSS chama diretamente um método servidor"],answer:1,explanation:"A interface cliente solicita a ação com um pacote C2S. O servidor valida estado, pontos e regras e aplica a mudança; em seguida os dados são sincronizados para o cliente. A GUI não é a autoridade para conceder progresso.",tip:"É uma separação cliente-servidor de segurança e consistência, diferente do MVC local de uma aplicação desktop simples."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Mensagem Hello World no centro do HUD",prompt:"Você quer desenhar Hello world centralizado na tela com código Java direto. Qual mudança mínima segue a arquitetura do mod?",code:"",options:["Criar um FXML e anexá-lo a um Stage invisível","Criar um IGuiOverlay, desenhar via GuiGraphics e registrá-lo em BleachClient","Adicionar um HTML no diretório assets e abrir uma URL","Modificar apenas o model de Quest"],answer:1,explanation:"Um overlay Java recebe as dimensões atuais e o <code>GuiGraphics</code>; pode calcular <code>x = (width - font.width(text)) / 2</code> e desenhar na coordenada central. Ele também precisa ser registrado por <code>BleachClient</code>.",tip:"Para uma mensagem estática em um layout existente, também se pode acrescentar um elemento text ao JSON; para o centro exato da tela, o overlay pode calcular a posição."},
+      {category:"Bleach Mod: arquitetura gráfica",title:"Mensagem estática em um layout existente",prompt:"Quer acrescentar texto fixo ao painel que o ReiatsuHud já desenha com LayoutRenderer. Qual abordagem evita uma classe Java nova?",code:"",options:["Adicionar um elemento type text ao JSON hud_info e aumentar o tamanho do layout se necessário","Criar um método initialize em um controller FXML","Editar somente ReiatsuHud para desenhar manualmente todos os outros itens","Adicionar o texto ao arquivo PNG usando Java"],answer:0,explanation:"<code>ReiatsuHud</code> já chama o renderer para <code>hud_info</code>. Um elemento <code>text</code> estático no JSON basta; se o texto for dinâmico, a HUD também precisa fornecer o placeholder ao <code>LayoutContext</code>.",tip:"A aparência e posição vivem no JSON; os dados que mudam durante o jogo chegam pelo Java."},
+      {category:"Integração e Collections no Bleach",title:"List de quests no JournalScreen",prompt:"Por que uma List é adequada para guardar as quests visíveis do diário?",code:'private List<Quest> quests = List.of();\nprivate int first;',options:["Porque o diário exibe linhas e páginas ordenadas e acessa itens por posição","Porque List garante que cada Quest seja única","Porque List guarda automaticamente pares chave/valor","Porque List é a única coleção que pode guardar objetos Quest"],answer:0,explanation:"O diário apresenta quests numa sequência e usa índices para escolher as linhas visíveis, navegar e obter os itens. Uma <code>List&lt;Quest&gt;</code> representa bem essa sequência. Ela não impede duplicatas por si só.",tip:"A estrutura deve refletir a operação principal: sequência e acesso por índice favorecem List."},
+      {category:"Integração e Collections no Bleach",title:"LinkedHashMap do progresso de quests",prompt:"PlayerQuestData armazena progresso associado a uma chave de quest. O que representa cada entrada?",code:'Map<String, QuestProgress> quests = new LinkedHashMap<>();',options:["Um nome de quest ligado ao objeto de progresso correspondente","Uma fila de quests que remove a mais antiga","Uma lista que permite repetir a mesma chave em paralelo","Um conjunto sem valores"],answer:0,explanation:"Cada entrada associa uma chave String (por exemplo, id da quest) ao objeto <code>QuestProgress</code>. A interface <code>Map</code> permite localizar o progresso pela chave; <code>LinkedHashMap</code> também preserva ordem de inserção.",tip:"Chave para encontrar rapidamente um valor: pense em Map. Ordem de inserção adicional: LinkedHashMap."},
+      {category:"Integração e Collections no Bleach",title:"Set de formas desbloqueadas",prompt:"CharacterData guarda formas desbloqueadas como um Set. Qual vantagem combina com esse dado?",code:'Set<String> unlockedForms = new HashSet<>();',options:["Evita duplicatas e permite consultar se uma forma já foi desbloqueada","Ordena sempre alfabeticamente as formas","Permite guardar duas vezes a mesma forma com chaves diferentes","Mantém todos os itens em posições numéricas"],answer:0,explanation:"Um conjunto combina com uma coleção de desbloqueios únicos. Pode-se consultar se um id está presente e a inserção repetida não cria outra cópia lógica (com igualdade/hashCode adequados). Um HashSet não promete ordem.",tip:"Se a ordem de exibição importar, a interface pode ordenar os desbloqueios numa List no momento de renderizar."},
+      {category:"Integração e Collections no Bleach",title:"Maps e flags no LayoutContext",prompt:"LayoutContext usa mapas de valores/textos e um Set de flags. O que o Set de flags representa?",code:'Map<String, Object> texts = new HashMap<>();\nSet<String> flags = new HashSet<>();',options:["Nomes de condições ativas, como in_combat ou form_pending","A ordem visual dos widgets","Arquivos FXML associados a Stage","Texturas PNG e suas dimensões"],answer:0,explanation:"As flags são nomes de condições presentes ou ausentes. O JSON pode declarar <code>visible_if</code> ou <code>color_if</code>; o contexto responde se uma flag está ativa. Os mapas, em paralelo, resolvem chaves de texto e valores.",tip:"Uma flag booleana nomeada pode ser modelada como presença/ausência em Set, ou como Map&lt;String, Boolean&gt;; o projeto escolheu Set para as flags ativas."},
+      {category:"Integração e Collections no Bleach",title:"JSON do Bleach e FXML",prompt:"Qual comparação é correta entre o motor JSON do Bleach Mod e FXML?",code:"",options:["Ambos são formatos XML e usam FXMLLoader","FXML é carregado pelo FXMLLoader do JavaFX; o JSON do Bleach passa por GuiLayouts/GuiLayoutParser e pelo LayoutRenderer próprio","O JSON é uma Scene JavaFX renomeada","FXML define as regras do servidor do Minecraft"],answer:1,explanation:"FXML pertence à tecnologia JavaFX e descreve objetos da interface que o FXMLLoader instancia. O layout JSON do Bleach usa um formato próprio; as classes do mod interpretam esses dados e desenham com a API gráfica do Minecraft.",tip:"A comparação é de função declarativa, não de compatibilidade: um loader não carrega o formato do outro."},
+      {category:"Integração e Collections no Bleach",title:"O mod usa HTML para estas telas?",prompt:"O Diário, a barra de vida e o HUD de reiatsu são páginas HTML?",code:"",options:["Sim; cada JSON é convertido em HTML pelo Minecraft","Não; são telas/overlays renderizados pelas APIs do Minecraft e pelo motor de layout próprio","Sim; o jogo embute Chromium para cada tela","Só o HUD usa HTML, as telas usam JavaFX"],answer:1,explanation:"Essas interfaces não são páginas HTML. O mod usa classes Java, recursos JSON/PNG e a renderização do cliente Minecraft. HTML pode existir em documentação ou páginas externas, mas não é o sistema dessas telas do jogo.",tip:"O fato de uma interface ser declarativa não significa que seja HTML, FXML ou XML."},
+    ];
+
+    const storageKey = "bleach-java-quiz-v1";
+    const state = { answers: Array(questions.length).fill(null), queue: questions.map((_, i) => i), cursor: 0, summary: false };
+    const letters = ["A", "B", "C", "D"];
+    const el = (id) => document.getElementById(id);
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (saved && Array.isArray(saved.answers) && saved.answers.length === questions.length) {
+        state.answers = saved.answers.map((value) => Number.isInteger(value) && value >= 0 && value < 4 ? value : null);
+      }
+    } catch (_) { /* Armazenamento local pode estar desativado; o quiz continua funcionando. */ }
+
+    function scoreNow() {
+      return state.answers.reduce((total, answer, i) => total + (answer === questions[i].answer ? 1 : 0), 0);
+    }
+    function answeredNow() {
+      return state.answers.reduce((total, answer) => total + (answer === null ? 0 : 1), 0);
+    }
+    function wrongIds() {
+      return questions.map((q, i) => state.answers[i] !== null && state.answers[i] !== q.answer ? i : -1).filter((i) => i >= 0);
+    }
+    function saveProgress() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ answers: state.answers }));
+        el("savedLabel").textContent = "Progresso salvo neste navegador";
+      } catch (_) {
+        el("savedLabel").textContent = "O navegador não permitiu salvar o progresso";
+      }
+    }
+    function updateStats() {
+      el("scoreValue").textContent = scoreNow() + "/" + questions.length;
+      el("answeredValue").textContent = answeredNow();
+      el("wrongValue").textContent = wrongIds().length;
+      el("reviewWrongBtn").disabled = wrongIds().length === 0;
+      el("allQuestionsBtn").disabled = state.queue.length === questions.length && !state.summary;
+    }
+    function renderFeedback(q, chosen) {
+      const box = el("feedback");
+      const correct = chosen === q.answer;
+      box.className = "feedback show " + (correct ? "good" : "bad");
+      box.innerHTML = "<h3>" + (correct ? "✓ Correto!" : "✗ Ainda não — reveja o raciocínio") + "</h3>" +
+        "<p>" + q.explanation + "</p><p class=\"tip\"><strong>Para guardar:</strong> " + q.tip + "</p>" +
+        "<button type=\"button\" class=\"utility-btn\" id=\"retryBtn\">Tentar esta questão de novo</button>";
+      el("retryBtn").addEventListener("click", function () {
+        state.answers[state.queue[state.cursor]] = null;
+        saveProgress();
+        render();
+      });
+    }
+    function renderQuestion() {
+      state.summary = false;
+      el("quizView").style.display = "block";
+      el("summaryView").className = "summary";
+      const qIndex = state.queue[state.cursor];
+      const q = questions[qIndex];
+      const answer = state.answers[qIndex];
+      el("positionLabel").textContent = "Questão " + (state.cursor + 1) + " de " + state.queue.length + " · banco " + (qIndex + 1) + "/50";
+      el("categoryBadge").textContent = q.category;
+      el("progressFill").style.width = ((state.cursor + 1) / state.queue.length * 100) + "%";
+      el("questionTitle").textContent = q.title;
+      el("questionPrompt").innerHTML = q.prompt + (q.code ? "<pre><code>" + escapeHtml(q.code) + "</code></pre>" : "");
+      const options = el("options");
+      options.innerHTML = "";
+      q.options.forEach(function (option, i) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.setAttribute("aria-label", "Alternativa " + letters[i] + ": " + option);
+        button.innerHTML = "<span class=\"letter\">" + letters[i] + "</span><span>" + escapeHtml(option) + "</span>";
+        if (answer !== null) {
+          button.disabled = true;
+          if (i === q.answer) button.classList.add("correct");
+          if (i === answer && answer !== q.answer) button.classList.add("wrong");
+        } else {
+          button.addEventListener("click", function () { choose(i); });
+        }
+        options.appendChild(button);
+      });
+      el("feedback").className = "feedback";
+      el("feedback").innerHTML = "";
+      if (answer !== null) renderFeedback(q, answer);
+      el("previousBtn").disabled = state.cursor === 0;
+      el("nextBtn").disabled = answer === null;
+      el("nextBtn").textContent = state.cursor === state.queue.length - 1 ? "Ver resultado →" : "Próxima →";
+      updateStats();
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, function (char) {
+        return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char];
+      });
+    }
+    function choose(optionIndex) {
+      const qIndex = state.queue[state.cursor];
+      if (state.answers[qIndex] !== null) return;
+      state.answers[qIndex] = optionIndex;
+      saveProgress();
+      renderQuestion();
+    }
+    function renderSummary() {
+      state.summary = true;
+      el("quizView").style.display = "none";
+      const view = el("summaryView");
+      view.className = "summary show";
+      const score = scoreNow();
+      const percent = Math.round(score / questions.length * 100);
+      let message = percent >= 90 ? "Excelente domínio. Você já está pronto para explicar esses conceitos." :
+        percent >= 75 ? "Boa base. Revise as pegadinhas que ficaram para consolidar." :
+        percent >= 55 ? "Você já reconhece vários conceitos; use as explicações para firmar as diferenças." :
+        "Bom treino: agora você tem um mapa claro do que revisar antes da prova.";
+      const categories = Array.from(new Set(questions.map((q) => q.category)));
+      let html = "<div class=\"eyebrow\">Resultado do quiz</div><h2>Você concluiu as 50 questões</h2>" +
+        "<div class=\"result-big\">" + score + " / 50</div><p class=\"result-copy\">" + percent + "% de acerto. " + message + "</p>" +
+        "<h3>Desempenho por tema</h3><div class=\"category-results\">";
+      categories.forEach(function (category) {
+        const ids = questions.map((q, i) => q.category === category ? i : -1).filter((i) => i >= 0);
+        const correct = ids.filter((i) => state.answers[i] === questions[i].answer).length;
+        html += "<div class=\"category-card\"><strong>" + escapeHtml(category) + "</strong><span>" + correct + " de " + ids.length + " corretas</span></div>";
+      });
+      html += "</div><div class=\"result-actions\">" +
+        "<button class=\"nav-btn primary\" id=\"summaryReviewBtn\" type=\"button\">Revisar erros (" + wrongIds().length + ")</button>" +
+        "<button class=\"nav-btn\" id=\"summaryAllBtn\" type=\"button\">Voltar às questões</button>" +
+        "<button class=\"nav-btn\" id=\"summaryResetBtn\" type=\"button\">Refazer quiz</button></div>";
+      const errors = wrongIds();
+      if (errors.length) {
+        html += "<div class=\"error-list\"><h3>O que revisar</h3>";
+        errors.forEach(function (i) {
+          const q = questions[i];
+          html += "<article class=\"error-item\"><h4>Questão " + (i + 1) + " · " + escapeHtml(q.title) + "</h4>" +
+            "<p><strong>Sua resposta:</strong> " + letters[state.answers[i]] + " — " + escapeHtml(q.options[state.answers[i]]) + "</p>" +
+            "<p><strong>Resposta correta:</strong> " + letters[q.answer] + " — " + escapeHtml(q.options[q.answer]) + "</p>" +
+            "<p>" + q.explanation + "</p></article>";
+        });
+        html += "</div>";
+      } else {
+        html += "<div class=\"feedback show good\"><h3>Perfeito: nenhuma resposta errada!</h3><p>Você pode refazer o quiz para praticar a recuperação ativa.</p></div>";
+      }
+      view.innerHTML = html;
+      el("summaryReviewBtn").addEventListener("click", reviewWrong);
+      el("summaryAllBtn").addEventListener("click", function () {
+        state.queue = questions.map((_, i) => i);
+        state.cursor = questions.length - 1;
+        renderQuestion();
+      });
+      el("summaryResetBtn").addEventListener("click", resetQuiz);
+      updateStats();
+      el("allQuestionsBtn").disabled = false;
+    }
+    function reviewWrong() {
+      const errors = wrongIds();
+      if (!errors.length) return;
+      state.queue = errors;
+      state.cursor = 0;
+      renderQuestion();
+    }
+    function resetQuiz() {
+      if (!window.confirm("Apagar as respostas salvas e recomeçar as 50 questões?")) return;
+      state.answers = Array(questions.length).fill(null);
+      state.queue = questions.map((_, i) => i);
+      state.cursor = 0;
+      state.summary = false;
+      try { localStorage.removeItem(storageKey); } catch (_) {}
+      el("savedLabel").textContent = "";
+      renderQuestion();
+    }
+    el("previousBtn").addEventListener("click", function () {
+      if (state.cursor > 0) { state.cursor--; renderQuestion(); }
+    });
+    el("nextBtn").addEventListener("click", function () {
+      if (state.cursor < state.queue.length - 1) { state.cursor++; renderQuestion(); }
+      else renderSummary();
+    });
+    el("reviewWrongBtn").addEventListener("click", reviewWrong);
+    el("allQuestionsBtn").addEventListener("click", function () {
+      state.queue = questions.map((_, i) => i);
+      const firstUnanswered = state.queue.find((i) => state.answers[i] === null);
+      state.cursor = firstUnanswered === undefined ? state.queue.length - 1 : firstUnanswered;
+      renderQuestion();
+    });
+    el("resetBtn").addEventListener("click", resetQuiz);
+    document.addEventListener("keydown", function (event) {
+      if (state.summary) return;
+      if (["1", "2", "3", "4"].includes(event.key)) choose(Number(event.key) - 1);
+      if (event.key === "ArrowLeft" && state.cursor > 0) { state.cursor--; renderQuestion(); }
+      if (event.key === "ArrowRight" && state.cursor < state.queue.length - 1 &&
+          state.answers[state.queue[state.cursor]] !== null) { state.cursor++; renderQuestion(); }
+    });
+    renderQuestion();
+  </script>
+</body>
+</html>

@@ -20,6 +20,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
     private static final int[] YARI_DURATIONS = {14, 15, 15, 18, 20};
     private static final int[] KATANA_DURATIONS = {14, 15, 17};
+    private static final int[] DUAL_WIELD_DURATIONS = {12, 13, 13, 14, 16};
     private int lastSlashTrailSerial = -1;
     private boolean bowReleaseJustTriggered = false;
 
@@ -36,9 +37,11 @@ public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
     private double tick = 0.0;
     private float headPitchDeg = 0.0F;
     private float headYawDeg = 0.0F;
+    private float bowDrawPull = -1.0F;
 
     // Full-duration attack, combo, landing & bow release trackers
     private boolean wasSwinging = false;
+    private int lastSwingTime = -1;
     private int comboStep = 0;
     private int swingSerial = 0;
     private int lastConsumedSwingSerial = 0;
@@ -46,6 +49,7 @@ public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
     private int attackTicksRemaining = 0;
     private int lastGameTick = Integer.MIN_VALUE;
     private HumanoidClipResolver.WeaponKind lastWeapon = HumanoidClipResolver.WeaponKind.NONE;
+    private boolean lastDualWield = false;
 
     private boolean wasOnGround = true;
     private int airTicks = 0;
@@ -100,9 +104,19 @@ public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
      */
     public boolean updateAttackWindow(boolean swingingNow, HumanoidClipResolver.WeaponKind weapon,
                                       boolean dualWield, boolean cancelAttack, int playerTickCount, long nowMs) {
-        if (weapon != lastWeapon || cancelAttack) {
+        return updateAttackWindow(swingingNow, -1, weapon, dualWield, cancelAttack, playerTickCount, nowMs);
+    }
+
+    public boolean updateAttackWindow(boolean swingingNow, int swingTime, HumanoidClipResolver.WeaponKind weapon,
+                                      boolean dualWield, boolean cancelAttack, int playerTickCount, long nowMs) {
+        if (weapon != lastWeapon || dualWield != lastDualWield || cancelAttack) {
             attackTicksRemaining = 0;
+            if (weapon != lastWeapon || dualWield != lastDualWield) {
+                comboStep = 0;
+                lastSwingMs = 0L;
+            }
             lastWeapon = weapon;
+            lastDualWield = dualWield;
         }
         boolean newTick = playerTickCount != lastGameTick;
         if (newTick) {
@@ -110,8 +124,11 @@ public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
             if (attackTicksRemaining > 0) attackTicksRemaining--;
         }
 
-        int mod = weapon == HumanoidClipResolver.WeaponKind.SHINIGAMI_YARI ? YARI_DURATIONS.length : KATANA_DURATIONS.length;
-        if (swingingNow && !wasSwinging && !cancelAttack) {
+        int mod = dualWield
+                ? DUAL_WIELD_DURATIONS.length
+                : (weapon == HumanoidClipResolver.WeaponKind.SHINIGAMI_YARI ? YARI_DURATIONS.length : KATANA_DURATIONS.length);
+        boolean restartedDuringSwing = swingingNow && swingTime >= 0 && lastSwingTime > 0 && swingTime < lastSwingTime;
+        if (swingingNow && (!wasSwinging || restartedDuringSwing) && !cancelAttack) {
             if (nowMs - lastSwingMs <= 1650L) {
                 comboStep = (comboStep + 1) % mod;
             } else {
@@ -122,11 +139,12 @@ public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
             attackTicksRemaining = durationFor(weapon, dualWield, comboStep);
         }
         wasSwinging = swingingNow;
+        lastSwingTime = swingingNow ? swingTime : -1;
         return attackTicksRemaining > 0;
     }
 
     private static int durationFor(HumanoidClipResolver.WeaponKind weapon, boolean dualWield, int step) {
-        if (dualWield) return 10;
+        if (dualWield) return DUAL_WIELD_DURATIONS[Math.floorMod(step, DUAL_WIELD_DURATIONS.length)];
         return switch (weapon) {
             case SHINIGAMI_YARI -> YARI_DURATIONS[Math.floorMod(step, YARI_DURATIONS.length)];
             case SWORD -> KATANA_DURATIONS[Math.floorMod(step, KATANA_DURATIONS.length)];
@@ -205,6 +223,8 @@ public final class ArticulatedPlayerAnimatable implements GeoAnimatable {
     public String getClipName() { return clipName; }
     public float getHeadYawDeg() { return headYawDeg; }
     public float getHeadPitchDeg() { return headPitchDeg; }
+    public float getBowDrawPull() { return bowDrawPull; }
+    public void setBowDrawPull(float pull) { this.bowDrawPull = pull; }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {

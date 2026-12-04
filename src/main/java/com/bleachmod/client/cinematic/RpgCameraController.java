@@ -58,7 +58,31 @@ public final class RpgCameraController {
     private static boolean activeThisFrame = false;
     private static int combatSnapTicks = 0;
 
+    // Dev-only multi-angle animation audit camera override (inactive during normal gameplay)
+    private static boolean qaOrbitActive = false;
+    private static float qaOrbitYaw = 0.0F;
+    private static float qaOrbitPitch = 8.0F;
+    private static float qaOrbitDist = 3.6F;
+    private static float qaOrbitHeight = -0.35F;
+
     private RpgCameraController() { }
+
+    public static void setQaOrbit(boolean active, float yaw, float pitch, float dist, float heightOffset) {
+        qaOrbitActive = active;
+        if (active) {
+            qaOrbitYaw = yaw;
+            qaOrbitPitch = Mth.clamp(pitch, -80.0F, 80.0F);
+            qaOrbitDist = Math.max(1.2F, dist);
+            qaOrbitHeight = heightOffset;
+            cameraYaw = qaOrbitYaw;
+            cameraPitch = qaOrbitPitch;
+            initializedOrbit = true;
+        }
+    }
+
+    public static boolean isQaOrbitActive() {
+        return qaOrbitActive;
+    }
 
     public static boolean cinematicBusy(int playerId) {
         return CinematicDirector.localActive()
@@ -156,10 +180,12 @@ public final class RpgCameraController {
         lastFrameNanos = 0L;
         activeThisFrame = false;
         combatSnapTicks = 0;
+        qaOrbitActive = false;
     }
 
     @SubscribeEvent
     public static void onMovementInput(MovementInputUpdateEvent event) {
+        if (qaOrbitActive) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || event.getEntity() != mc.player || !shouldUseRpgCamera(mc) || !initializedOrbit) {
             return;
@@ -207,6 +233,7 @@ public final class RpgCameraController {
         if (mc.level == null || mc.player == null || mc.screen != null) return;
 
         if (combatSnapTicks > 0) combatSnapTicks--;
+        if (qaOrbitActive) return;
 
         // Key U: swap shoulder (right <-> left); Shift + U: cycle mode (OTS -> CENTERED -> VANILLA)
         while (ModKeybinds.SWAP_SHOULDER.consumeClick()) {
@@ -259,6 +286,21 @@ public final class RpgCameraController {
     public static void onComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
         Minecraft mc = Minecraft.getInstance();
         activeThisFrame = false;
+        if (qaOrbitActive && mc.level != null && mc.player != null) {
+            activeThisFrame = true;
+            event.setYaw(qaOrbitYaw);
+            event.setPitch(qaOrbitPitch);
+            float pt = (float) event.getPartialTick();
+            float yawRad = (float) Math.toRadians(qaOrbitYaw);
+            float pitchRad = (float) Math.toRadians(qaOrbitPitch);
+            Vec3 forward = new Vec3(-Mth.sin(yawRad) * Mth.cos(pitchRad), -Mth.sin(pitchRad), Mth.cos(yawRad) * Mth.cos(pitchRad)).normalize();
+            Vec3 rawEye = mc.player.getEyePosition(pt);
+            Vec3 pivot = rawEye.add(0.0, qaOrbitHeight, 0.0);
+            Vec3 finalPos = pivot.subtract(forward.scale(qaOrbitDist));
+            lastResolvedEyeDist = (float) finalPos.distanceTo(rawEye);
+            setCameraPosition(event.getCamera(), finalPos);
+            return;
+        }
         if (mc.level == null || mc.player == null || !shouldUseRpgCamera(mc)) {
             lastFrameNanos = 0L;
             lastResolvedEyeDist = 4.0F;
