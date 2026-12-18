@@ -22,6 +22,14 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
 - O mundo de teste fica em `run-gametest/` (ignorado pelo git). Se um teste de catálogo falhar por cópia velha, apague `run-gametest/base/world/bleachmod`.
 - Comandos no jogo: `/bleachreload quests` (recarrega formas, missões e preços), `/bleachdev ...` (ferramentas de dev).
 
+## Ferramentas de economia de tokens (instaladas pelo script de preparação do ambiente)
+- **CodeGraph** (mapa do código, só `src/`; o `codegraph.json` e o índice `.codegraph/` ficam fora do git): prefira as consultas estreitas.
+  - `codegraph callers <símbolo>`, `codegraph node <Classe.metodo>` e `codegraph impact <símbolo>` devolvem 2–5 KB e separam métodos de mesmo nome.
+  - `codegraph explore <pergunta>` devolve ~18 KB: mande para um arquivo e leia só o trecho útil.
+  - Depois de editar código, rode `codegraph sync .` antes de consultar de novo.
+- **RTK**: um hook global reescreve comandos como `git` e `cat` para saídas compactas. É automático. `rtk gain` mostra a economia. Para ver a saída sem filtro, use `rtk bypass <comando>`.
+- Se alguma das duas não existir na sessão, siga sem ela. Não instale fora do script de preparação.
+
 ## Regras do projeto
 - Nunca remova acesso de saves antigos: mudança de save ganha migração leniente e GameTest.
 - Prêmio de missão de capacidade só **disponibiliza**; quem compra é o jogador com SP (decisões D3, D5, R-1).
