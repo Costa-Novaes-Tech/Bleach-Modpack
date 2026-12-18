@@ -2,7 +2,7 @@
 
 Pedido do usuário (D4 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md)): cada Zanpakutō canônica deve ter sua questline de obtenção **no momento da história em que faz sentido liberá-la**, inclusive as que ainda não estão no mod.
 
-**Estado:** proposta para discussão. Nada aqui altera decisões `DECIDIDO`. Depois de aprovado, o conteúdo migra para o GDD (M07 e M13).
+**Estado:** princípios Z1–Z5 e decisões Z-D1 a Z-D5 aceitos em 18/12/2026; Z-D6 e Z-D7 abertas. Nada aqui altera decisões `DECIDIDO`. Depois de aprovado, o conteúdo migra para o GDD (M07 e M13).
 
 ## Regras que este mapa respeita
 
@@ -32,21 +32,29 @@ Legenda da coluna "No mod": ✅ kit implementado · — ainda não existe.
 >
 > As eras de estreia de cada liberação seguem a obra principal (mangá e anime). Itens marcados com **(conferir)** devem ser checados na [base de conhecimento](../game-design/00-base-conhecimento-minecraft-bleach.md) antes de virar ficha.
 
-### Disponíveis no fim do Substituto (era 01)
+### Primeira janela: fim do Substituto (era 01)
 
-| Zanpakutō | Dono | Conquista | Shikai | Bankai | No mod | Gancho da questline |
+Abre no treino do Urahara (MAIN-SUB-PREP-01). O jogador **escolhe uma entre várias**, e ela vira a Zanpakutō principal (Z5). As opções são os donos com quem a campanha já criou relação.
+
+| Zanpakutō | Dono | Relação no arco | Shikai | Bankai | No mod | Gancho da questline |
 |---|---|---|---|---|---|---|
-| **Benihime** | Urahara | 01, no treino do campo subterrâneo (MAIN-SUB-PREP-01) | 01 | 09 (Kannonbiraki Benihime Aratame) | ✅ | O Urahara treina o jogador antes da viagem; o treino é a prova. Caminho mais natural para a primeira Zanpakutō. |
-| **Zangetsu** | Ichigo | 01, mesmo treino em que Ichigo a obtém na obra | 01 | 02 (Tensa Zangetsu) | — | Fiel à cena da obra, mas sensível ao P1 (o jogador não é o Ichigo). Exige texto cuidadoso. |
+| **Benihime** | Urahara | Mentor; aplica o treino | 01 | 09 (Kannonbiraki Benihime Aratame) | ✅ | O treino é a prova |
+| **Senbonzakura** | Byakuya | Aparece em MAIN-SUB-07 e leva a Rukia | 02 | 02 (Senbonzakura Kageyoshi) | ✅ | Superar quem te superou; a Shikai chega junto com o duelo contra o Byakuya na Soul Society |
+| **Zabimaru** | Renji | Rival vencido em MAIN-SUB-07 | 01 | 02 (Hihiō); 08 (Sōō) | — | Rivalidade que vira respeito; continua no segundo duelo (MAIN-SS-06) |
+| **Sode no Shirayuki** | Rukia | Guia do arco inteiro e quem te entrega a Asauchi | 03 | 08 (Hakka no Togame) | — | Promessa de resgate; pelo Z2, a Shikai só chega quando a Rukia recupera os poderes (era 03). Ver Z-D6 |
+
+Fora desta janela:
+- **Zangetsu:** no Substituto, o Ichigo é contexto, não um NPC com quem o jogador se relaciona. Além disso, essa Zanpakutō é a mais ligada à biografia dele (P1). Fica para decisão própria (Z-D7).
+- **Hyōrinmaru, Nozarashi e Ryūjin Jakka:** os donos ainda não apareceram na campanha. Abrem nas próximas janelas.
+
+**Nas janelas seguintes** cada era abre as Zanpakutōs dos donos que ela apresenta (tabelas abaixo). Como o jogador tem uma principal por vez, trocar segue o processo contextual da Z-D2.
 
 ### Era 02 — Soul Society
 
 | Zanpakutō | Dono | Conquista | Shikai | Bankai | No mod | Gancho |
 |---|---|---|---|---|---|---|
-| **Zabimaru** | Renji | 02, depois do segundo duelo (MAIN-SS-06), quando ele vira aliado | 01 | 02 (Hihiō); 08 (Sōō) | — | Respeito de quem foi vencido duas vezes |
 | **Hōzukimaru** | Ikkaku | 02, depois de MAIN-SS-03A | 02 | 03 | — | Ikkaku esconde a Bankai por orgulho; a questline gira em torno desse segredo |
 | **Fuji Kujaku** | Yumichika | 02, depois de MAIN-SS-03B | 02 | — (nome verdadeiro, Ruri'iro Kujaku, na era 05) | — | Vaidade e o "nome feio" que ele esconde |
-| **Senbonzakura** | Byakuya | Fim da 02, depois do último boss (Byakuya) | 02 | 02 (Senbonzakura Kageyoshi) | ✅ | Reconhecimento depois da derrota |
 | **Hyōrinmaru** | Hitsugaya | 02 (contexto) → questline na 03, quando ele lidera a equipe avançada em Karakura | 02 | 02 (Daiguren) | ✅ | Responsabilidade e controle do gelo |
 | **Tenken** | Komamura | 02, depois de MAIN-SS (Komamura) | 02 | 02 | — | Lealdade e aparência |
 | **Ashisogi Jizō** | Mayuri | 02, depois de MAIN-SS (Mayuri) | 02 | 02 (Konjiki Ashisogi Jizō) | — | Questline sombria de laboratório (Divisão 12) |
@@ -64,7 +72,6 @@ Legenda da coluna "No mod": ✅ kit implementado · — ainda não existe.
 
 | Zanpakutō | Dono | Conquista | Shikai | Bankai | No mod | Gancho |
 |---|---|---|---|---|---|---|
-| **Sode no Shirayuki** | Rukia | 03, quando ela volta a Karakura com os poderes recuperados | 03 | 08 (Hakka no Togame) | — | A guia do começo vira companheira de treino. Mostra no tempo certo por que a Shikai dela chega depois. |
 | **Nejibana** | Kaien (falecido) | 04, depois do confronto com Aaroniero | Flashback (era 02, conferir) | — | — | Questline de memória (Z4) |
 | **Sakanade** | Shinji | 03 (treino dos Visored) → 05 | 05 | Fora do mangá (romance) | — | Ligação com a rota Visored (híbridos depois do RAC-05) |
 | **Tachikaze** | Kensei | 03 → 05 | 05 | 05 | — | Idem |
@@ -95,9 +102,9 @@ Legenda da coluna "No mod": ✅ kit implementado · — ainda não existe.
 ## Consequências para a fatia vertical (arco Substituto)
 
 1. **A primeira conquista acontece no fim do arco**, no treino do Urahara (MAIN-SUB-PREP-01), onde a obra dá a Zanpakutō ao Ichigo. A abertura de prova do M07-02A (vínculo + prova de liberação) cabe ali.
-2. **A Benihime é a candidata natural:** o Urahara é o mentor da cena e o kit já existe no mod. A Zangetsu seria a segunda opção daquele momento, mas não existe no mod e é sensível ao P1.
+2. **A escolha tem 4 opções.** Na fatia vertical entram as duas que já têm kit, **Benihime e Senbonzakura**. Zabimaru e Sode no Shirayuki precisam de kit novo, o que é trabalho visual. Elas entram na mesma janela quando o congelamento visual terminar.
 3. Antes disso, o jogador usa a **Asauchi**. Ela já existe e é entregue pela Rukia em MAIN-SUB-01.
-4. **Senbonzakura, Hyōrinmaru, Nozarashi e Ryūjin** ficam para as eras seguintes. Dá para testá-las por comando de desenvolvimento até lá.
+4. **Hyōrinmaru, Nozarashi e Ryūjin** ficam para as eras seguintes. Dá para testá-las por comando de desenvolvimento até lá.
 
 ## Decisões para o usuário
 
@@ -106,4 +113,12 @@ Legenda da coluna "No mod": ✅ kit implementado · — ainda não existe.
 | Z-D1 | Shikai e Bankai do jogador presas à era em que a obra as mostra (Z2)? | Sim · Não (liberar só por prova e Mastery, a qualquer era) | **Sim** |
 | Z-D2 | Trocar de Zanpakutō principal quando novas janelas abrirem | Troca por processo contextual, histórico preservado · Escolha única permanente | **Troca por processo**, coerente com o M07 |
 | Z-D3 | Antagonistas (Gin, Tōsen, Aizen) | Legado depois da era 05, Aizen fora · Todos fora · Todos dentro | **Legado, Aizen fora** |
-| Z-D4 | Primeira Zanpakutō da fatia vertical | Benihime · Zangetsu · As duas como escolha | **Benihime** |
+| Z-D4 | Primeira Zanpakutō da fatia vertical | Benihime · Zangetsu · As duas como escolha | **Benihime** (revista pela Z-D5) |
+| Z-D5 | Quantas opções na primeira janela | Uma · Várias | **Várias**, pedido do usuário |
+| Z-D6 | Shikai da Sode no Shirayuki só na era 03 (Z2) | Manter · Exceção: liberar na era 02 | A decidir |
+| Z-D7 | Zangetsu como opção conquistável | Nunca · Janela própria mais tarde · Primeira janela | A decidir |
+
+### Respostas do usuário — 18/12/2026
+
+- **Z-D1 a Z-D4 — aceitas.**
+- **Z-D5 — decidida pelo usuário:** "Depois do arco do substituto podemos liberar mais de uma." A primeira janela passa a oferecer **4 opções** (Benihime, Senbonzakura, Zabimaru, Sode no Shirayuki). A Z-D4 vira "Benihime e Senbonzakura na fatia vertical; as outras quando houver kit".
