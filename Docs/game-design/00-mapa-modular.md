@@ -114,7 +114,7 @@ Exemplos:
 |---:|---|---|---|
 | 12 | `12-sistema-de-quests.md` | Tipos de objetivo, estados, falhas, grupos, NPCs, encontros e recompensas | Enredo e texto de campanhas específicas |
 | 13 | [`13-campanhas-e-sidequests.md`](13-campanhas-e-sidequests.md) | Campanha principal pelos acontecimentos principais da obra; campanhas raciais, incluindo formação Shinigami; fillers como side quests opcionais, conforme STR-08 | Regras internas dos sistemas utilizados |
-| 14 | `14-interface-e-feedback.md` | Diário, HUD, mapa, diálogos, tutoriais e comunicação de progresso | Autoridade do servidor e persistência técnica |
+| 14 | [`14-interface-e-feedback.md`](14-interface-e-feedback.md) | Diário, HUD, mapa, diálogos, tutoriais e comunicação de progresso | Autoridade do servidor e persistência técnica |
 | 15 | `15-multiplayer-e-balanceamento.md` | Party, escala, propriedade de encontros, PvE/PvP e cooperação narrativa | Infraestrutura externa sem necessidade demonstrada |
 
 ### Entrega e evolução
@@ -262,7 +262,8 @@ O mapa permanece `DECIDIDO` quanto à divisão modular e ao método. A leitura d
 | 11 — Itens e economia | `EM ESPECIFICAÇÃO`; detalhamento adiado por solicitação de 28/10/2026 | Aprovações até 07A/B preservadas; pendências materiais/de recuperação permanecem. Não retomar agora; foco M13 somente campanha principal. |
 | 12 — Sistema de quests | `NÃO INICIADO` como documento próprio | Dependências do roteiro registradas em M13; não há especificação executável aprovada por esta mudança de foco. |
 | 13 — Campanhas e sidequests | `EM ESPECIFICAÇÃO` | Campanha principal em especificação. 01A/02A decididos: execução direta, NPC/painel e criação do confronto; 01B reformulado, catálogo ainda rascunho. Próximo MAIN-SUB-01 por objetivo/inimigo/conclusão. Raciais/fillers/laterais adiados. |
-| 14–16 | `NÃO INICIADOS` como documentos próprios | Dependências e código relacionado não equivalem a especificação ou aceite. |
+| 14 — Interface e feedback | `EM ESPECIFICAÇÃO` desde 18/12/2026 | Aberto na fase 1.2 do diagnóstico de 18/12/2026. Inventário do código, divergência Combat Hotbar (M06-01E/F) × 4 teclas do código, e primeiro bloco M14-01A–D aguardando resposta. |
+| 15–16 | `NÃO INICIADOS` como documentos próprios | Dependências e código relacionado não equivalem a especificação ou aceite. |
 
 **Continuidade vigente — 23/10/2026:** M10/8.36 e 12.32 e M10b/12.3, 09C decidido: primeiro acesso por missão/contexto, sem estágio universal; marco concreto em M12/M13; 09B decidido sobre operadores nas duas pontas; 09A decidido sobre proximidade inicial; 08G decidido sobre criaturas regionais; 08F decidido sobre passagem da noite por mundo; 08E decidido no recorte Hueco Mundo, sono a qualquer horário possível; 08D decidido e bloco espacial consolidado em 8.30; 08C decidido sobre recuperação na falha do ponto; 08B decidido sobre ponto de renascimento no mundo escolhido; 08A decidido conforme a condição da resposta e evidência disponível; 07A–G, 06A, 05A/B/C e 03D/E decididos, 03A revisado. Revisão em 10a; M10 continua em especificação. 03C decidido; 03B, 04A e 02A/B/02C preservados. M09 geral concluído conceitualmente no seu recorte; catálogo/fichas e condições de entrega em 09b continuam pendentes. M08 e módulos anteriores conservam seus alcances. Não repetir nascimento no Overworld ou contratos de combate/forma já aprovados.
 
