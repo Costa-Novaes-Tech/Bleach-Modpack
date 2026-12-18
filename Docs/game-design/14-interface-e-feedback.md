@@ -7,7 +7,7 @@
 | Estado | `EM ESPECIFICAÇÃO` (aberto agora) |
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Motivo da abertura | Fase 1.2 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md). Por volta de 170 regras de outros módulos deixam para o M14 "comando, feedback e apresentação", e nada disso tinha dono |
-| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D `DECIDIDOS` em 18/12/2026; a lista de preparos do M14-02A é proposta. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
+| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D e M14-03A a C `DECIDIDOS` em 18/12/2026, incluindo a lista de preparos. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
 | Congelamento visual | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
 | Realização | Somente documentação |
 
@@ -218,7 +218,7 @@ A voz do espírito (B) pode vir depois, por cima do A.
 
 **Resposta do usuário:** "Ações deliberadas mas em luta também existe no anime, tem certas habilidades que requerem preparação para realizar, ai seria o caso de relacionar quais seriam e como aplicar isso. As habilidades e ações irão ter animações cinematográficas quando necessário, principalmente habilidades, para as ações como devorar por exemplo não precisa de animação cinematográfica, basta uma animação a depender da forma do Hollow."
 
-**Estado:** `DECIDIDO` quanto à direção. Os três tipos e a lista abaixo são **proposta** para confirmar.
+**Estado:** `DECIDIDO`. A direção e a lista de tipos e exemplos foram aprovadas em 18/12/2026 ("Aprovar a lista"). Cada ficha de técnica ainda confirma o próprio tipo e os tempos.
 
 #### Fora da luta: ações deliberadas
 
@@ -280,7 +280,36 @@ Riscos comuns ganham um aviso curto na tela, sem travar a ação (R2).
 - **Painel da party:** Vida e Energia de cada membro.
 - O alcance da chamada e quais técnicas a mostram ficam com o M15.
 
-**Próximo bloco:** acessibilidade (tamanho de texto, contraste com shaders, alternativas a segurar tecla), avisos de perda e recuperação, mapa e orientação de lugares (M10b).
+## 12C. Terceiro bloco — decidido em 18/12/2026
+
+### M14-03A — Pacote básico de acessibilidade na fatia vertical — `DECIDIDO`
+
+- Opção de **apertar uma vez** em vez de segurar, para todo "segurar para fazer" e toda carga.
+- Escala do HUD e do texto.
+- Fundo atrás dos textos do HUD, para ler com shaders.
+- Sinais com forma e ícone, não só cor.
+- Legenda nos sons de aviso: carga inimiga, perigo, chamada de técnica.
+
+### M14-03B — Perda mostrada como estado e caminho de recuperação — `DECIDIDO`
+
+- **Na hora:** aviso claro do que foi perdido (Bankai quebrada, poderes perdidos depois do Letzt Stil ou do Mugetsu).
+- **Na tela de caminho:** a capacidade aparece como **comprometida**, com o motivo e o caminho de recuperação.
+- **No HUD:** a recuperação pode ser acompanhada como uma missão.
+- As regras de perda e recuperação continuam com o M07 (M07-03M/N, M07-08); o M14 só apresenta.
+
+### M14-03C — Bússola, locais e marcadores; mapa próprio depois — `DECIDIDO`
+
+**Resposta do usuário:** "Gostei do recomendado mas podemos ter um mapa próprio também, depois claro, vamos de Bússola + locais, poderia aparecer um simbolo marcando o local ou npc da missão e afins."
+
+Agora (fatia vertical):
+- **Bússola no HUD:** direção e distância da missão acompanhada.
+- **Marcador no mundo:** símbolo sobre o NPC que oferece ou recebe a missão e sobre o local do objetivo, visível a distância.
+- **Aba de locais no diário:** lugares conhecidos e destinos registrados (M10-03E).
+
+Depois:
+- **Mapa próprio** de Karakura, da Soul Society e de Hueco Mundo dentro do diário. Fica para depois do congelamento visual. Os mapas são feitos pela própria equipe.
+
+**Próximo bloco:** fica para quando as telas da amostra mínima forem especificadas (seção 10.3): textos de recusa, layout do diário e da tela de caminho, e tamanhos do HUD.
 
 ## 13. Critérios de aceitação
 
