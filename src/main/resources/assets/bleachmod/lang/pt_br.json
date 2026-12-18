@@ -194,6 +194,7 @@
   "screen.bleachmod.untrack": "Desmarcar",
   "screen.bleachmod.quest_locked": "Conclua os pré-requisitos e a missão anterior.",
   "message.bleachmod.quest.changed": "A definição desta missão mudou. Restaure o JSON compatível; seu progresso foi preservado.",
+  "message.bleachmod.quest.checkpoint_returned": "Você foi derrotado e voltou ao último marco salvo.",
   "attribute.bleachmod.zanjutsu": "Zanjutsu",
   "attribute.bleachmod.hakuda": "Hakuda",
   "attribute.bleachmod.vitality": "Vitalidade",

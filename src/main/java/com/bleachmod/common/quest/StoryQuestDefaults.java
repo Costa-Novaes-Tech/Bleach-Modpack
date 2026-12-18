@@ -30,22 +30,49 @@ public final class StoryQuestDefaults {
                 Path backup = path.resolveSibling(path.getFileName() + ".pre-stages.bak");
                 if (!Files.exists(backup)) Files.copy(path, backup);
                 Files.writeString(path, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
-            } else if (Files.exists(path) && onlyMissesRewards(path, json)) {
-                // Phase 1.4 c: SP prizes arrived after worlds copied the catalog. Update only untouched copies.
-                Path backup = path.resolveSibling(path.getFileName() + ".pre-rewards.bak");
+            } else if (Files.exists(path) && onlyMissesBundledAdditions(path, json)) {
+                // Updates only untouched copies: SP prizes (phase 1.4 c) and objective checkpoints arrived after worlds copied the catalog.
+                String suffix = missesRewards(path, json) ? ".pre-rewards.bak" : ".pre-checkpoints.bak";
+                Path backup = path.resolveSibling(path.getFileName() + suffix);
                 if (!Files.exists(backup)) Files.copy(path, backup);
                 Files.writeString(path, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
             } else write(path, json);
         }
     }
-    /** True when the world copy equals the bundled quest except for an empty reward list. */
-    static boolean onlyMissesRewards(Path path, JsonObject bundled) {
-        if (!bundled.has("rewards") || bundled.getAsJsonArray("rewards").isEmpty()) return false;
+    /** True when the bundled quest has rewards and the world copy has none. */
+    private static boolean missesRewards(Path path, JsonObject bundled) {
         try {
             JsonObject world = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
-            if (world.has("rewards") && !world.getAsJsonArray("rewards").isEmpty()) return false;
-            world.add("rewards", bundled.getAsJsonArray("rewards").deepCopy());
-            return world.equals(bundled);
+            return bundled.has("rewards") && !bundled.getAsJsonArray("rewards").isEmpty()
+                    && (!world.has("rewards") || world.getAsJsonArray("rewards").isEmpty());
+        } catch (Exception malformed) {
+            return false;
+        }
+    }
+    /**
+     * True when the world copy differs from the bundled quest only in fields the bundle added later:
+     * an empty reward list and/or missing {@code checkpoint} flags on objectives. Any other edit keeps it untouched.
+     */
+    static boolean onlyMissesBundledAdditions(Path path, JsonObject bundled) {
+        try {
+            JsonObject world = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+            if (world.equals(bundled)) return false;
+            boolean changed = false;
+            if (bundled.has("rewards") && !bundled.getAsJsonArray("rewards").isEmpty()
+                    && (!world.has("rewards") || world.getAsJsonArray("rewards").isEmpty())) {
+                world.add("rewards", bundled.getAsJsonArray("rewards").deepCopy());
+                changed = true;
+            }
+            if (world.has("objectives") && bundled.has("objectives")
+                    && world.getAsJsonArray("objectives").size() == bundled.getAsJsonArray("objectives").size()) {
+                var worldObjectives = world.getAsJsonArray("objectives");
+                var bundledObjectives = bundled.getAsJsonArray("objectives");
+                for (int i = 0; i < worldObjectives.size(); i++) {
+                    JsonObject w = worldObjectives.get(i).getAsJsonObject(), b = bundledObjectives.get(i).getAsJsonObject();
+                    if (!w.has("checkpoint") && b.has("checkpoint")) { w.add("checkpoint", b.get("checkpoint")); changed = true; }
+                }
+            }
+            return changed && world.equals(bundled);
         } catch (Exception malformed) {
             return false;
         }

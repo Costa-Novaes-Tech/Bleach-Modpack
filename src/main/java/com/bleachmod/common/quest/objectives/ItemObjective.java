@@ -42,7 +42,7 @@ public class ItemObjective extends QuestObjective {
     }
 
     @Override
-    public JsonObject toJson() {
+    protected JsonObject baseJson() {
         JsonObject json = new JsonObject();
         json.addProperty("type", "ITEM");
         json.addProperty("item", itemId);

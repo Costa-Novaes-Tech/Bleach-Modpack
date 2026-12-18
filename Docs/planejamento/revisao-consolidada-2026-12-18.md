@@ -187,4 +187,34 @@ Isso cobre os essenciais da era 01 (K 380 + A 2.100 = 2.480), como pede a O-D1. 
 
 Feito com subagente implementador (Sonnet). A revisão e a correção da cópia do mundo foram feitas pelo orquestrador.
 
-**Próxima:** etapa d, as etapas salvas (falha volta ao último marco; PREP-01 em duas etapas).
+### Etapa d — feita em 18/12/2026
+
+**Marcos salvos:**
+
+- Cada objetivo do catálogo pode ter `"checkpoint": true`. Na MAIN-SUB-PREP-01, o objetivo 0 (perseguição da Ururu) é marco. O objetivo 1 (golpe no Urahara) vem depois.
+- Uma missão com marco que falha volta ao último marco concluído e continua aceita, sem status FAILED. Se o jogador falhar antes do primeiro marco, a tentativa recomeça do início da missão ("marco zero"). Os atores da cena e o waypoint são limpos. Para tentar de novo, basta falar com o NPC outra vez.
+- A morte do jogador passa a falhar também as missões que têm marco (opt-in). As outras missões não mudam. A MAIN-SUB-01 continua com o tratamento próprio dela (`RukiaOpeningQuest`).
+- Missões sem marco continuam falhando por inteiro, como antes.
+
+**Saves e mundos que já existiam:**
+
+- O campo `checkpoint` fica fora do `progressDefinition()`. O progresso salvo antes da mudança continua valendo. Não houve schema novo.
+- A cópia do catálogo no mundo também é atualizada quando a única diferença é o `checkpoint` ausente. Fica um backup `.pre-checkpoints.bak` (ou `.pre-rewards.bak`, quando faltavam prêmios). Uma cópia editada por alguém fica como está.
+
+**Pendências:**
+
+- A PREP-01 ainda não é jogável: os objetivos PURSUIT e HIT não têm execução e a missão segue com `pending_content`.
+- O aviso de falha (toast FAIL) aparece também quando o jogador volta ao marco. Junto dele aparece a mensagem `message.bleachmod.quest.checkpoint_returned`.
+
+**Testes:** 363 GameTests passando. São 6 novos em `QuestCheckpointGameTests`:
+
+- perder para o Urahara não obriga a refazer a Ururu;
+- falhar antes do marco reinicia sem FAILED;
+- a morte do jogador aciona o marco;
+- uma definição salva sem o campo continua válida;
+- a cópia do mundo recebe o marco, e a editada sobrevive;
+- missão sem marco continua indo para FAILED.
+
+Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador. A aprovação do desenho veio da sessão de orquestração.
+
+**Próxima:** etapa e, o marco de era pessoal (Bankai nunca antes da era 05).

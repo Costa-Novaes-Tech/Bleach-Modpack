@@ -116,12 +116,13 @@ public class QuestEvents {
         });
     }
 
-    private static void handlePlayerQuestFailure(ServerPlayer deadPlayer) {
+    /** Public so GameTests can drive the real death path without killing a fake player. */
+    public static void handlePlayerQuestFailure(ServerPlayer deadPlayer) {
         PlayerCapability.get(deadPlayer).ifPresent(data -> {
             PlayerQuestData pqd = data.getPlayerQuestData();
             for (String questKey : pqd.getAcceptedQuestIds()) {
                 Quest quest = QuestRegistry.getQuest(questKey);
-                if (quest != null && quest.hasKillObjective()) {
+                if (quest != null && (quest.hasKillObjective() || quest.hasCheckpoints())) {
                     if (RukiaOpeningQuest.isOpening(quest)) RukiaOpeningQuest.onPlayerDeath(deadPlayer);
                     else QuestService.failQuest(deadPlayer, data, questKey);
                 }

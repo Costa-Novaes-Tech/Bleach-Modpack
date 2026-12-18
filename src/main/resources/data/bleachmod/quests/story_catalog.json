@@ -443,7 +443,8 @@
           "type": "STORY",
           "action": "PURSUIT",
           "description": "bleachmod.story.sub_prep_01.objective",
-          "count": 1
+          "count": 1,
+          "checkpoint": true
         },
         {
           "type": "STORY",

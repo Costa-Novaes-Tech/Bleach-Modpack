@@ -105,6 +105,29 @@ public class QuestProgress {
         status = QuestStatus.FAILED;
     }
 
+    /**
+     * Fails a quest with saved milestones: objectives up to the highest completed checkpoint are kept,
+     * later ones restart. Without a reached checkpoint the quest restarts from its beginning. The status
+     * stays ACCEPTED, so the encounter can be restarted by talking to the NPC again.
+     */
+    public void failToCheckpoint(Quest quest) {
+        int keep = -1;
+        for (int i = 0; i < quest.getObjectives().size(); i++) {
+            var objective = quest.getObjectives().get(i);
+            if (objective.isCheckpoint() && getObjectiveProgress(i) >= getRequired(i, objective.getRequired())) keep = i;
+        }
+        for (int i = 0; i < quest.getObjectives().size(); i++) {
+            if (i > keep) objectives.put(i, 0);
+            else objectives.putIfAbsent(i, 0);
+            objectiveRequirements.putIfAbsent(i, quest.getObjectives().get(i).getRequired());
+        }
+        status = QuestStatus.ACCEPTED;
+        encounterStarted = false;
+        storyTargetUuid = null;
+        attemptId = java.util.UUID.randomUUID();
+        failureCount++;
+    }
+
     /** A quest-specific checkpoint policy may restart an objective without erasing earlier work. */
     public void restartObjectiveAttempt(int index) {
         if (status != QuestStatus.ACCEPTED || !objectiveRequirements.containsKey(index))

@@ -194,6 +194,7 @@
   "screen.bleachmod.untrack": "Untrack",
   "screen.bleachmod.quest_locked": "Complete the prerequisites and previous quest.",
   "message.bleachmod.quest.changed": "This quest definition changed. Restore compatible JSON; your progress was preserved.",
+  "message.bleachmod.quest.checkpoint_returned": "You were defeated and returned to your last saved milestone.",
   "attribute.bleachmod.zanjutsu": "Zanjutsu",
   "attribute.bleachmod.hakuda": "Hakuda",
   "attribute.bleachmod.vitality": "Vitality",

@@ -69,6 +69,12 @@ public class PlayerQuestData {
         }
     }
 
+    /** Checkpoint failure: the quest stays accepted and tracked; only the stale waypoint goes. */
+    public void failQuestToCheckpoint(String questId, Quest quest) {
+        getOrCreateProgress(questId).failToCheckpoint(quest);
+        waypoints.remove(questId);
+    }
+
     public boolean isAccepted(String questId) {
         return getStatus(questId) == QuestStatus.ACCEPTED;
     }

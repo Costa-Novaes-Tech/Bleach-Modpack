@@ -17,7 +17,7 @@ public final class StoryObjective extends QuestObjective {
     }
     public Action action() { return action; }
     @Override public Component describe() { return Component.translatable(description); }
-    @Override public JsonObject toJson() {
+    @Override protected JsonObject baseJson() {
         JsonObject json = new JsonObject();
         json.addProperty("type", "STORY"); json.addProperty("action", action.name());
         json.addProperty("description", description); json.addProperty("count", 1);

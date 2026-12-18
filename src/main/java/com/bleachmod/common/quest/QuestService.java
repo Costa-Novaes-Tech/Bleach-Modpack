@@ -158,10 +158,15 @@ public final class QuestService {
         if (MinecraftForge.EVENT_BUS.post(new BleachEvents.QuestFailEvent(player, questKey))) {
             return;
         }
-        data.getPlayerQuestData().failQuest(questKey);
         Quest failed = QuestRegistry.getQuest(questKey);
+        boolean toCheckpoint = failed != null && failed.hasCheckpoints();
+        // Checkpoint quests return to their last saved milestone and stay ACCEPTED instead of FAILED.
+        if (toCheckpoint) data.getPlayerQuestData().failQuestToCheckpoint(questKey, failed);
+        else data.getPlayerQuestData().failQuest(questKey);
         if (failed != null && failed.isStory()) StoryQuestService.cleanup(player, questKey);
+        if (toCheckpoint) player.displayClientMessage(Component.translatable("message.bleachmod.quest.checkpoint_returned"), false);
         NetworkHandler.sendToPlayer(new StoryToastS2C(StoryToastS2C.ToastType.FAIL, questKey, -1, 0, 0), player);
+        if (toCheckpoint) com.bleachmod.server.events.QuestNavigationEvents.refresh(player);
         SyncHelper.progression(player);
     }
 

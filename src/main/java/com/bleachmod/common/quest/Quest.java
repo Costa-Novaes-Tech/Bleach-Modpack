@@ -29,7 +29,12 @@ public class Quest {
             json.add("story", contract);
         }
         JsonArray objectivesJson = new JsonArray(), rewardsJson = new JsonArray();
-        objectives.forEach(o -> objectivesJson.add(o.toJson()));
+        objectives.forEach(o -> {
+            // Checkpoints are policy, not progress identity: saves made before the flag existed must still match.
+            JsonObject objective = o.toJson();
+            objective.remove("checkpoint");
+            objectivesJson.add(objective);
+        });
         rewards.forEach(r -> rewardsJson.add(r.toJson()));
         json.add("objectives", objectivesJson);
         json.add("rewards", rewardsJson);
@@ -150,6 +155,10 @@ public class Quest {
 
     public boolean hasKillObjective() {
         return objectives.stream().anyMatch(o -> o.getType() == QuestObjective.ObjectiveType.KILL);
+    }
+
+    public boolean hasCheckpoints() {
+        return objectives.stream().anyMatch(QuestObjective::isCheckpoint);
     }
 
     public JsonObject toJson() {

@@ -63,7 +63,11 @@ public final class QuestParser {
                 throw new IllegalArgumentException("Story requires Shinigami");
         }
         if (json.has("objectives")) {
-            json.getAsJsonArray("objectives").forEach(el -> quest.getObjectives().add(parseObjective(el.getAsJsonObject())));
+            json.getAsJsonArray("objectives").forEach(el -> {
+                JsonObject objective = el.getAsJsonObject();
+                quest.getObjectives().add(parseObjective(objective)
+                        .setCheckpoint(objective.has("checkpoint") && objective.get("checkpoint").getAsBoolean()));
+            });
         }
         if (json.has("rewards")) {
             json.getAsJsonArray("rewards").forEach(el -> quest.getRewards().add(parseReward(el.getAsJsonObject())));
