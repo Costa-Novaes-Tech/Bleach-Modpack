@@ -7,7 +7,7 @@
 | Estado | `EM ESPECIFICAÇÃO` (aberto agora) |
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Motivo da abertura | Fase 1.2 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md). Por volta de 170 regras de outros módulos deixam para o M14 "comando, feedback e apresentação", e nada disso tinha dono |
-| Decisões recebidas | M14-01A (opção D, postura), B, C e D `DECIDIDOS` em 18/12/2026. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
+| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D `DECIDIDOS` em 18/12/2026; a lista de preparos do M14-02A é proposta. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
 | Congelamento visual | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
 | Realização | Somente documentação |
 
@@ -212,7 +212,75 @@ A voz do espírito (B) pode vir depois, por cima do A.
 
 **`DECIDIDO` em 18/12/2026:** opção A, "Campanha + dica de primeira vez".
 
-**Próximo bloco (depois deste):** "segure para fazer" (Konsō, Jinzen, devoração Hollow, forja), HUD em combate versus exploração, avisos de risco e perda, leitura por observadores no co-op, acessibilidade.
+## 12B. Segundo bloco — decidido em 18/12/2026
+
+### M14-02A — Segurar para fazer, dentro e fora da luta
+
+**Resposta do usuário:** "Ações deliberadas mas em luta também existe no anime, tem certas habilidades que requerem preparação para realizar, ai seria o caso de relacionar quais seriam e como aplicar isso. As habilidades e ações irão ter animações cinematográficas quando necessário, principalmente habilidades, para as ações como devorar por exemplo não precisa de animação cinematográfica, basta uma animação a depender da forma do Hollow."
+
+**Estado:** `DECIDIDO` quanto à direção. Os três tipos e a lista abaixo são **proposta** para confirmar.
+
+#### Fora da luta: ações deliberadas
+
+Segurar a tecla mostra um anel de progresso, e o corpo faz uma animação **sem cinemática**. Ser atacado, sair do lugar ou soltar a tecla cancela a tentativa. Conquistas já feitas não se perdem (M07-05J).
+
+| Ação | Animação |
+|---|---|
+| Konsō (enviar alma) | Toque com o cabo da espada |
+| Jinzen (meditação com a Zanpakutō) | Sentado, com a espada no colo |
+| Devoração Hollow | **Muda conforme a forma do Hollow** (Gillian, Adjuchas, Vasto Lorde, Arrancar) |
+| Forja e reposição com Ōetsu, execuções de Asauchi (M11-06) | Bancada |
+| Preparar tubos de Gintō (M06-09S) | Mãos |
+| Comer e beber | Animação comum do humanoide |
+
+#### Em luta: três tipos de preparo
+
+Regras que já existem e continuam valendo:
+- **M06-02S e M06 §47:** dano isolado **não** interrompe sozinho; só um controle apropriado interrompe.
+- **M06-08K:** para guardar ou esquivar, o jogador cancela a carga e cumpre a recuperação.
+- **M07-02E e 03E:** o preparo da liberação pode ser cancelado para reagir.
+
+A proposta é usar essas regras como padrão para todo preparo em luta, salvo quando a ficha da técnica disser outra coisa.
+
+| Tipo | Como funciona | Exemplos (base na obra) |
+|---|---|---|
+| **1. Carga** | Segura e solta quando quiser. Mais tempo dá mais força, até o máximo. Soltar cedo dá um golpe mais fraco | Cero e Gran Rey Cero (M06-08K); Heilig Pfeil carregado (M06-09B); **Kidō com encantamento** (REV-CMB-01). Adaptação possível: Getsuga Tenshō maior quanto mais segura |
+| **2. Preparo** | Segura até completar. Soltar antes cancela, e o efeito só sai completo. Durante o preparo, caminhada lenta e mira livre | Liberação de Shikai e Bankai (M07-02E/03E). Técnicas-ápice da frente A4: Senkei e Shūkei: Hakuteiken (Senbonzakura); Hyōten Hyakkasō (Hyōrinmaru, depende da neve caindo); formas de Zanka no Tachi (Ryūjin); Jakuhō Raikōben (Suzumebachi, exige firmar o corpo); **Shunkō** (Hakuda). Sacrifícios: **Letzt Stil e Mugetsu**. Resurrección e Vollständig (M07) |
+| **3. Canalização** | O efeito dura enquanto segura, gastando Energia | Kaidō (M06-07KI-L); leitura de percepção espiritual (M06-11H) |
+
+**Cinemática:** reservada para o tipo 2 de topo: liberação da Bankai, técnicas-ápice e sacrifícios. Regras propostas:
+- a câmera cinematográfica é só de quem usa a técnica;
+- o mundo não pausa;
+- os outros jogadores veem o efeito e a chamada (M14-02D);
+- dá para desligar nas opções (o código já tem `EXECUTION_CAMERA`);
+- a proteção durante a cinemática segue o que a ficha disser (o código já tem uma para a ativação da Bankai).
+
+O congelamento visual vale aqui: as cinemáticas novas ficam especificadas agora e só são produzidas depois que o arco Substituto estiver jogável.
+
+**Leitura pelo adversário:** toda carga e todo preparo têm sinal visível (aura, anel, som), para que o oponente possa reagir. Isso vale também para os chefes, que precisam avisar os golpes fortes para o jogador.
+
+### M14-02B — HUD adaptativo — `DECIDIDO`
+
+- **Explorando:** só a missão acompanhada; os recursos aparecem quando mudam ou ficam baixos.
+- **Em postura de combate:** barras, os 4 slots, Kidō e forma ativa.
+- O jogador pode fixar qualquer elemento nas opções.
+
+### M14-02C — Confirmação só para o irreversível — `DECIDIDO`
+
+Pedem confirmação:
+- sacrifícios: Letzt Stil e Mugetsu;
+- troca de Zanpakutō principal;
+- compras caras, com limite definido pelo M15.
+
+Riscos comuns ganham um aviso curto na tela, sem travar a ação (R2).
+
+### M14-02D — Co-op: chamada e painel — `DECIDIDO`
+
+- **Chamada:** o nome da liberação ou da técnica aparece sobre o personagem para quem está perto, como no anime: "Bankai! Senbonzakura Kageyoshi". Vale também para técnicas-ápice e sacrifícios.
+- **Painel da party:** Vida e Energia de cada membro.
+- O alcance da chamada e quais técnicas a mostram ficam com o M15.
+
+**Próximo bloco:** acessibilidade (tamanho de texto, contraste com shaders, alternativas a segurar tecla), avisos de perda e recuperação, mapa e orientação de lugares (M10b).
 
 ## 13. Critérios de aceitação
 
