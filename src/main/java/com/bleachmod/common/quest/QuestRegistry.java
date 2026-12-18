@@ -30,6 +30,8 @@ public final class QuestRegistry {
             String sagaId = entry.getAsJsonObject().get("id").getAsString();
             Path path = root.resolve("sagas").resolve(sagaId + ".json");
             JsonObject json=read(path);
+            // World copies predate the era field: fill it from the bundled catalog unless the administrator set one.
+            if(!json.has("era")&&entry.getAsJsonObject().has("era")) json.add("era",entry.getAsJsonObject().get("era"));
             Saga saga=Saga.fromJson(json);
             if (!sagaId.equals(saga.getId())) throw new IOException("Unexpected campaign saga: " + path);
             Path folder=root.resolve("quests").resolve(saga.getQuestFolder()).normalize();

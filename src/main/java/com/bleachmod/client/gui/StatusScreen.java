@@ -76,9 +76,15 @@ public final class StatusScreen extends LayoutScreen {
         offerIndex = Math.floorMod(offerIndex, offers.size());
         ProgressionService.Offer offer = offers.get(offerIndex);
         offerId = offer.id();
-        boolean canBuy = points >= offer.cost();
+        boolean canBuy = points >= offer.cost() && offer.requiresEra() == 0;
         Component name = offer.slot() == 0 ? FormNames.of(character, offer.form())
                 : Component.translatable(ZanpakutoHud.abilityKey(character.getZanpakutoIdentity(), offer.form(), offer.slot()));
+        if (offer.requiresEra() > 0) {
+            ctx.flag("skill_ok", false);
+            ctx.text("skill_label", Component.translatable("screen.bleachmod.kit.requires_era", name, offer.requiresEra()));
+            ctx.text("skill_tip", Component.translatable("screen.bleachmod.kit.requires_era_tip", name, offer.requiresEra()));
+            return ctx;
+        }
         ctx.flag("skill_ok", canBuy);
         ctx.text("skill_label", Component.translatable("screen.bleachmod.kit.buy", name, offer.cost()));
         Component tip = Component.translatable(offer.slot() == 0 ? "screen.bleachmod.kit.form" : "screen.bleachmod.kit.technique",

@@ -225,6 +225,8 @@
   "screen.bleachmod.kit.cycle": "Option %s of %s · right click shows the next.",
   "screen.bleachmod.kit.technique": "Buy the technique %1$s (%2$s).",
   "screen.bleachmod.kit.form": "Buy this Zanpakutō's %1$s release.",
+  "screen.bleachmod.kit.requires_era": "%s · requires era %s",
+  "screen.bleachmod.kit.requires_era_tip": "The %1$s release of this Zanpakuto can only be bought from era %2$s of your story.",
   "screen.bleachmod.kit.buy": "%s · %s SP",
   "screen.bleachmod.kit.none_tip": "Train mastery to make new techniques and releases available.",
   "screen.bleachmod.kit.none": "Nothing to buy right now",

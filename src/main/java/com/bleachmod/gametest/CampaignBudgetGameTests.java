@@ -50,6 +50,7 @@ public final class CampaignBudgetGameTests {
         var original = new ArrayList<>(quest.getRewards());
         try {
             data.getCharacter().bindZanpakuto(com.bleachmod.common.data.CharacterData.RYUJIN);
+            data.getCharacter().setPersonalEra(7); // phase 1.4 e: the Bankai reward only discovers once the era allows it
             float before = data.getResources().getTrainingPoints();
             quest.getRewards().clear();
             quest.getRewards().add(new TransformationReward("zanpakuto", "shikai", 0));

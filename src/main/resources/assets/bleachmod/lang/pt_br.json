@@ -225,6 +225,8 @@
   "screen.bleachmod.kit.cycle": "Opção %s de %s · botão direito mostra a próxima.",
   "screen.bleachmod.kit.technique": "Comprar a técnica %1$s (%2$s).",
   "screen.bleachmod.kit.form": "Comprar a liberação %1$s desta Zanpakutō.",
+  "screen.bleachmod.kit.requires_era": "%s · requer era %s",
+  "screen.bleachmod.kit.requires_era_tip": "A liberação %1$s desta Zanpakutō só pode ser comprada a partir da era %2$s da sua história.",
   "screen.bleachmod.kit.buy": "%s · %s PE",
   "screen.bleachmod.kit.none_tip": "Treine a maestria para disponibilizar novas técnicas e liberações.",
   "screen.bleachmod.kit.none": "Nada para comprar agora",

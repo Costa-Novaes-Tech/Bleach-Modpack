@@ -21,7 +21,7 @@ public class SkillReward extends QuestReward {
         // R-1: a quest only makes the release available to buy, never owns it.
         if ("zanpakuto".equals(skill)) {
             if (level >= 1) data.getCharacter().unlockForm("shikai");
-            if (level >= 2) data.getCharacter().unlockForm("bankai");
+            if (level >= 2) data.getCharacter().discoverBankai(); // era-gated; pending until the era allows it
         }
     }
 

@@ -24,7 +24,8 @@ public class TransformationReward extends QuestReward {
             var character = data.getCharacter();
             String identity = character.getZanpakutoIdentity();
             character.setZanpakutoMastery(identity, formName, Math.max(character.getZanpakutoMastery(identity, formName), mastery));
-            character.unlockForm(formName);
+            if ("bankai".equals(formName)) character.discoverBankai(); // era-gated; pending until the era allows it
+            else character.unlockForm(formName);
             return;
         }
         data.getCharacter().setMastery(formGroup, formName, Math.max(data.getCharacter().getMastery(formGroup, formName), mastery));

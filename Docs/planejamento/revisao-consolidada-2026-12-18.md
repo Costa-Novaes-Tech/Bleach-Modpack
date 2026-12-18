@@ -220,3 +220,42 @@ Feito com subagente implementador (Sonnet). A revisão e a correção da cópia 
 Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador. A aprovação do desenho veio da sessão de orquestração.
 
 **Próxima:** etapa e, o marco de era pessoal (Bankai nunca antes da era 05).
+
+### Etapa e — feita em 18/12/2026
+
+**Decisões (aprovadas com os ajustes da revisão):**
+
+- **D-e1:** a era vem das sagas. Cada saga do catálogo diz a que era pertence (`"era"`: Substituto 1, Soul Society 2). Concluir a missão final faz a era do personagem passar para `max(era atual, era da saga + 1)`. A era nunca regride.
+- **D-e2:** personagem novo começa na era 01.
+- **D-e3:** a era mínima da Bankai fica em `prices.json` (`bankaiMinEra`): padrão, Senbonzakura e Hyōrinmaru 5; Ryūjin 7; Benihime e Nozarashi 9 (Z2 + Z6). O código aplica sempre o piso 05. Um `prices.json` antigo sem a chave, ou sem uma Zanpakutō, usa os valores padrão, nunca 05 para todas.
+- **D-e4:** save antigo com Bankai descoberta ou comprada fica isento do portão.
+- **D-e5:** a Mastery 25 não descobre a Bankai antes da era. Quando a era sobe, o jogo verifica de novo todas as Zanpakutōs: quem já tem Mastery 25, ou um prêmio pendente, descobre na hora.
+
+**O que mudou no jogo:**
+
+- `CharacterData.personalEra` (salvo e enviado ao cliente). O portão (`BankaiEraGate`) vale na compra (`canPurchaseForm`), na descoberta pela Mastery (`unlockEligible`) e nos prêmios `SkillReward` e `TransformationReward`. Um prêmio que chega antes da era fica pendente (`bankaiPending`).
+- Bankai já comprada nunca é bloqueada de novo (`TransformationsHelper.isUnlocked` não mudou).
+- Na ficha (K), a Bankai bloqueada aparece como "requer era N".
+- Dev e QA: `grantOwnedKit` ignora o portão; novo `/bleachdev era set <n>`; o `BenihimeQaWorld` define a era 09.
+
+**Save (schema 10 → 11):** a era é calculada pelas sagas concluídas (mínimo 01). Toda Zanpakutō com Bankai descoberta ou comprada entra na lista de isenção (`bankaiExempt`). Nenhum jogador perde acesso.
+
+**Pendências:**
+
+- A ligação em `QuestService.checkAndComplete` (concluir a saga sobe a era) não tem GameTest de ponta a ponta. O teste chama `PersonalEra.onQuestCompleted` direto.
+- Não há `/bleachdev era get`. A era aparece no NBT do personagem.
+- Os testes `PurchaseGameTests.formPurchaseRefusals` (era 05) e `CampaignBudgetGameTests.capabilityRewardsOnlyDiscover` (era 07, Ryūjin) passaram a definir a era antes. Nenhuma asserção foi afrouxada.
+
+**Testes:** 374 GameTests passando. São 10 novos em `PersonalEraGameTests`:
+
+- Bankai padrão recusada antes da era 05; Benihime recusada na 05 e aceita na 09;
+- Mastery 25 na era 02 só descobre a Bankai quando a era chega;
+- prêmio de Bankai fica pendente até a era;
+- concluir a saga sobe a era, que nunca regride;
+- save v10: Bankai comprada continua usável, Bankai descoberta continua comprável na era 01, era vinda das sagas;
+- `grantOwnedKit` ignora o portão;
+- `prices.json` sem `bankaiMinEra` mantém as eras padrão e o piso 05.
+
+Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador.
+
+**Próxima:** etapa f, a tecla K vira a tela de caminho.

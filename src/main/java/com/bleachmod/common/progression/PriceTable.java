@@ -29,6 +29,7 @@ public final class PriceTable {
             {
               "schema": 1,
               "comment": "SP prices. Sealed form is free. Bankai and its slots follow the era in which that Bankai opens (era 05 default, Ryujin era 07, Benihime and Nozarashi era 09).",
+              "bankaiMinEra": { "default": 5, "senbonzakura": 5, "hyorinmaru": 5, "ryujin_jakka": 7, "benihime": 9, "nozarashi": 9 },
               "zanpakuto": {
                 "default": {
                   "forms": { "shikai": 200, "bankai": 1200 },
@@ -47,9 +48,17 @@ public final class PriceTable {
             }
             """;
     private static final int MAX_PRICE = 1_000_000;
+    /** Code floor of the Bankai era gate: a prices.json value below it is raised to it. */
+    public static final int MIN_BANKAI_ERA = 5;
 
     /** Parsed, validated table. {@code json} is the canonical text sent to clients. */
-    public record Prices(JsonObject zanpakuto, String json) {
+    public record Prices(JsonObject zanpakuto, JsonObject bankaiMinEra, String json) {
+        /** Minimum personal era of a Bankai: identity entry (file over shipped), else "default", else {@link #MIN_BANKAI_ERA}; never below the floor. */
+        public int bankaiMinEra(String identity) {
+            JsonElement value = identity != null && bankaiMinEra.has(identity) ? bankaiMinEra.get(identity) : bankaiMinEra.get("default");
+            return Math.max(MIN_BANKAI_ERA, value == null ? MIN_BANKAI_ERA : value.getAsInt());
+        }
+
         public int form(String identity, String form) {
             if ("sealed".equals(form)) return 0;
             return lookup(identity, "forms", form, -1);
@@ -86,6 +95,8 @@ public final class PriceTable {
 
     public static int slot(String identity, String form, int slot) { return get().slot(identity, form, slot); }
 
+    public static int bankaiMinEra(String identity) { return get().bankaiMinEra(identity); }
+
     public static Prices prepare(MinecraftServer server) throws IOException {
         Path root = server.getWorldPath(LevelResource.ROOT).resolve(Reference.MOD_ID).resolve("progression");
         Files.createDirectories(root);
@@ -111,7 +122,7 @@ public final class PriceTable {
         JsonObject root = JsonParser.parseString(text).getAsJsonObject();
         if (!root.has("schema") || root.get("schema").getAsInt() != 1) throw new IllegalArgumentException("Unsupported prices schema");
         for (String key : root.keySet())
-            if (!Set.of("schema", "comment", "zanpakuto").contains(key)) throw new IllegalArgumentException("Unknown key " + key);
+            if (!Set.of("schema", "comment", "zanpakuto", "bankaiMinEra").contains(key)) throw new IllegalArgumentException("Unknown key " + key);
         JsonObject zanpakuto = root.getAsJsonObject("zanpakuto");
         if (zanpakuto == null || !zanpakuto.has("default")) throw new IllegalArgumentException("Missing zanpakuto.default");
         if (!zanpakuto.has("identities")) zanpakuto.add("identities", new JsonObject());
@@ -124,10 +135,26 @@ public final class PriceTable {
                 throw new IllegalArgumentException("Unknown identity " + identity);
             validateKit(identity, identities.getAsJsonObject(identity), false);
         }
+        // Lenient: the key is optional (older prices.json files). A missing key or identity keeps the shipped era
+        // (Ryujin 7, Benihime and Nozarashi 9), so an old file never opens a late Bankai at era 5.
+        JsonObject minEra = JsonParser.parseString(DEFAULT_JSON).getAsJsonObject().getAsJsonObject("bankaiMinEra").deepCopy();
+        if (root.has("bankaiMinEra")) {
+            JsonObject source = root.getAsJsonObject("bankaiMinEra");
+            for (String identity : source.keySet()) {
+                if (!"default".equals(identity) && (!CharacterData.knownIdentity(identity) || CharacterData.ASAUCHI.equals(identity)))
+                    throw new IllegalArgumentException("bankaiMinEra: unknown identity " + identity);
+                JsonElement value = source.get(identity);
+                if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber() || value.getAsDouble() != Math.rint(value.getAsDouble())
+                        || value.getAsDouble() > 1000)
+                    throw new IllegalArgumentException("bankaiMinEra." + identity + ": invalid era " + value);
+                minEra.addProperty(identity, Math.max(MIN_BANKAI_ERA, value.getAsInt()));
+            }
+        }
         JsonObject canonical = new JsonObject();
         canonical.addProperty("schema", 1);
+        canonical.add("bankaiMinEra", minEra);
         canonical.add("zanpakuto", zanpakuto);
-        return new Prices(zanpakuto, canonical.toString());
+        return new Prices(zanpakuto, minEra, canonical.toString());
     }
 
     private static void validateKit(String name, JsonObject kit, boolean complete) {

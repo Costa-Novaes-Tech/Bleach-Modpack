@@ -64,6 +64,8 @@ public final class TechniqueProgression {
         for (int slot = 1; slot <= 4; slot++) if (available(character, form, slot)) character.unlockTechnique(form, slot);
         // Practical milestones only make things available (D5): the SP purchase in ProgressionService still applies.
         if (character.getMastery("zanpakuto", "sealed") >= SHIKAI_MASTERY) character.unlockForm("shikai");
-        if (character.isFormDiscovered("shikai") && character.getMastery("zanpakuto", "shikai") >= BANKAI_MASTERY) character.unlockForm("bankai");
+        if (character.isFormDiscovered("shikai") && character.getMastery("zanpakuto", "shikai") >= BANKAI_MASTERY
+                && com.bleachmod.common.progression.BankaiEraGate.allows(character, character.getZanpakutoIdentity())) character.unlockForm("bankai");
+        // Before the era the discovery simply waits: CharacterData re-checks Mastery when the personal era rises.
     }
 }

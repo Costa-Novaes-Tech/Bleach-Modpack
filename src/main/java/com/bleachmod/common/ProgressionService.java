@@ -57,7 +57,8 @@ public final class ProgressionService {
     }
 
     /** One purchasable step of the bound Zanpakuto kit. {@code slot == 0} means the form itself. */
-    public record Offer(String form, int slot, int cost) {
+    public record Offer(String form, int slot, int cost, int requiresEra) {
+        public Offer(String form, int slot, int cost) { this(form, slot, cost, 0); }
         public String id() { return slot == 0 ? "zanpakuto:" + form : "zanpakuto:" + form + ":" + slot; }
     }
 
@@ -68,6 +69,17 @@ public final class ProgressionService {
 
     /** Shikai or Bankai of the bound Zanpakuto. Discovery (mastery, quests) only makes it available (D5). */
     public static boolean canPurchaseForm(PlayerData data, String form) {
+        return purchasableIgnoringEra(data, form) && eraRequired(data, form) == 0;
+    }
+
+    /** Minimum personal era still missing for the bound Zanpakuto's Bankai (phase 1.4 e); 0 when the era is not what blocks it. */
+    public static int eraRequired(PlayerData data, String form) {
+        CharacterData character = data.getCharacter();
+        if (!"bankai".equals(form) || com.bleachmod.common.progression.BankaiEraGate.allows(character, character.getZanpakutoIdentity())) return 0;
+        return com.bleachmod.common.progression.BankaiEraGate.minEra(character.getZanpakutoIdentity());
+    }
+
+    private static boolean purchasableIgnoringEra(PlayerData data, String form) {
         CharacterData character = data.getCharacter();
         if (!canBuyKit(data) || !("shikai".equals(form) || "bankai".equals(form))) return false;
         if (character.isFormPurchased(form) || !character.isFormDiscovered(form)) return false;
@@ -104,6 +116,8 @@ public final class ProgressionService {
         String identity = data.getCharacter().getZanpakutoIdentity();
         for (String form : com.bleachmod.common.progression.PriceTable.FORMS) {
             if (canPurchaseForm(data, form)) result.add(new Offer(form, 0, com.bleachmod.common.progression.PriceTable.form(identity, form)));
+            else if (purchasableIgnoringEra(data, form) && eraRequired(data, form) > 0) // shown, but locked until the era
+                result.add(new Offer(form, 0, com.bleachmod.common.progression.PriceTable.form(identity, form), eraRequired(data, form)));
             for (int slot = 1; slot <= 4; slot++)
                 if (canPurchaseTechnique(data, form, slot)) result.add(new Offer(form, slot, com.bleachmod.common.progression.PriceTable.slot(identity, form, slot)));
         }

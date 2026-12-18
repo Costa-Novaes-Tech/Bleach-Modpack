@@ -30,6 +30,56 @@ public class CharacterData {
         return identity + "|" + form + "|" + suffix;
     }
     private static String formKey(String identity, String form) { return RYUJIN.equals(identity) ? form : identity + "|" + form; }
+    /**
+     * Personal era (phase 1.4 e): the era of the campaign this character has lived through. New characters start at 1.
+     * Completing a saga raises it; it never lowers except through the dev setter. It gates the DISCOVERY and the
+     * PURCHASE of Bankai (see BankaiEraGate); a Bankai already bought is never re-gated.
+     */
+    private int personalEra = 1;
+    /** Identities whose Bankai the character already had discovered or bought before era gating (schema 11): never gated. */
+    private final java.util.Set<String> legacyBankaiExempt = new java.util.HashSet<>();
+    /** Identities whose Bankai a quest reward tried to discover before the era allowed it; honored when the era rises. */
+    private final java.util.Set<String> bankaiPending = new java.util.HashSet<>();
+    private static final java.util.List<String> ALL_IDENTITIES = java.util.List.of(ASAUCHI, RYUJIN, HYORINMARU, SENBONZAKURA, BENIHIME, NOZARASHI);
+    public int getPersonalEra() { return personalEra; }
+    /** Raises the era, never lowers it. Returns whether it rose; a rise re-checks every pending Bankai discovery. */
+    public boolean raisePersonalEra(int era) {
+        if (era <= personalEra) return false;
+        personalEra = Math.min(era, 1000);
+        resolvePendingBankai();
+        return true;
+    }
+    /** Dev only: sets the era exactly (minimum 1) and re-checks pending discoveries. Purchased Bankai stay owned. */
+    public void setPersonalEra(int era) { personalEra = Math.max(1, Math.min(era, 1000)); resolvePendingBankai(); }
+    public boolean isBankaiExempt(String identity) { return legacyBankaiExempt.contains(identity); }
+    public boolean isBankaiDiscoveryPending(String identity) { return bankaiPending.contains(identity); }
+    /** Quest rewards: discovers the bound Zanpakuto's Bankai if the era allows it, otherwise records it as pending. */
+    public void discoverBankai() {
+        if (com.bleachmod.common.progression.BankaiEraGate.allows(this, zanpakutoIdentity)) { unlockForm("bankai"); bankaiPending.remove(zanpakutoIdentity); }
+        else bankaiPending.add(zanpakutoIdentity);
+    }
+    /** Discovers the Bankai of every Zanpakuto whose era gate is now open and whose discovery was pending (reward or Mastery 25). */
+    private void resolvePendingBankai() {
+        for (String id : ALL_IDENTITIES) {
+            String bankai = formKey(id, "bankai");
+            if (unlockedForms.contains(bankai)) { bankaiPending.remove(id); continue; }
+            if (!com.bleachmod.common.progression.BankaiEraGate.allows(this, id)) continue;
+            boolean masteryReady = unlockedForms.contains(formKey(id, "shikai"))
+                    && getZanpakutoMastery(id, "shikai") >= com.bleachmod.common.technique.TechniqueProgression.BANKAI_MASTERY;
+            if (bankaiPending.remove(id) || masteryReady) unlockedForms.add(bankai);
+        }
+    }
+    /**
+     * Save schema 11: era gating arrived after Bankai were discovered or bought. Never take access away: every
+     * Zanpakuto with a discovered or purchased Bankai is exempt, and the era never starts below what sagas already completed.
+     */
+    public void migrateEra(int completedSagaEra) {
+        personalEra = Math.max(1, Math.max(personalEra, completedSagaEra));
+        for (String id : ALL_IDENTITIES) {
+            String bankai = formKey(id, "bankai");
+            if (unlockedForms.contains(bankai) || purchasedForms.contains(bankai)) legacyBankaiExempt.add(id);
+        }
+    }
     public boolean isFormPurchased(String form) { return supportsForm(form) && ("sealed".equals(form) || purchasedForms.contains(identityKey(form))); }
     // The Asauchi keeps its prototype release until the first Zanpakuto choice replaces it (phase 1.4 g).
     public void purchaseForm(String form) { if (supportsForm(form) && !"sealed".equals(form)) purchasedForms.add(identityKey(form)); }
@@ -219,6 +269,9 @@ public class CharacterData {
         tag.put("purchasedForms", boughtForms);
         CompoundTag boughtTechniques = new CompoundTag(); purchasedTechniques.forEach(key -> boughtTechniques.putBoolean(key, true));
         tag.put("purchasedTechniques", boughtTechniques);
+        tag.putInt("personalEra", personalEra);
+        CompoundTag exempt = new CompoundTag(); legacyBankaiExempt.forEach(key -> exempt.putBoolean(key, true)); tag.put("bankaiExempt", exempt);
+        CompoundTag pending = new CompoundTag(); bankaiPending.forEach(key -> pending.putBoolean(key, true)); tag.put("bankaiPending", pending);
         CompoundTag mastery = new CompoundTag(); techniqueMasteries.forEach(mastery::putDouble); tag.put("techniqueMasteries", mastery);
         return tag;
     }
@@ -234,6 +287,9 @@ public class CharacterData {
         // Key renames below predate purchases (schema 10), so purchasedTechniques never holds a retired key.
         if (tag.contains("purchasedForms")) { purchasedForms.clear(); purchasedForms.addAll(tag.getCompound("purchasedForms").getAllKeys()); }
         if (tag.contains("purchasedTechniques")) { purchasedTechniques.clear(); purchasedTechniques.addAll(tag.getCompound("purchasedTechniques").getAllKeys()); }
+        if (tag.contains("personalEra")) personalEra = Math.max(1, Math.min(tag.getInt("personalEra"), 1000));
+        if (tag.contains("bankaiExempt")) { legacyBankaiExempt.clear(); legacyBankaiExempt.addAll(tag.getCompound("bankaiExempt").getAllKeys()); }
+        if (tag.contains("bankaiPending")) { bankaiPending.clear(); bankaiPending.addAll(tag.getCompound("bankaiPending").getAllKeys()); }
         if (tag.contains("techniqueMasteries")) {
             techniqueMasteries.clear(); CompoundTag values = tag.getCompound("techniqueMasteries");
             for (String key : values.getAllKeys()) { double value = values.getDouble(key); techniqueMasteries.put(key, Double.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0); }

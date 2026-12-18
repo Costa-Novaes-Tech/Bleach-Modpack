@@ -143,6 +143,7 @@ public final class QuestService {
             return;
         }
         data.getPlayerQuestData().completeQuest(questKey);
+        if (com.bleachmod.common.progression.PersonalEra.onQuestCompleted(data, questKey)) SyncHelper.full(player);
         if (quest.isStory()) {
             StoryQuestService.cleanup(player, questKey);
             if (!quest.getStory().epilogue().isBlank()) player.displayClientMessage(Component.translatable(quest.getStory().epilogue()), false);

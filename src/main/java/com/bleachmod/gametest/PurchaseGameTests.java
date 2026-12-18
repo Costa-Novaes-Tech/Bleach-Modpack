@@ -51,6 +51,7 @@ public final class PurchaseGameTests {
         d.getCharacter().unlockForm("shikai");
         h.assertTrue(!ProgressionService.purchaseForm(d, "shikai"), "Bought Shikai without SP");
         d.getResources().addTrainingPoints(5000);
+        d.getCharacter().setPersonalEra(5); // phase 1.4 e: Bankai purchases open at era 5
         d.getCharacter().unlockForm("bankai");
         h.assertTrue(!ProgressionService.purchaseForm(d, "bankai"), "Bought Bankai before Shikai");
         h.assertTrue(ProgressionService.purchaseForm(d, "shikai") && ProgressionService.purchaseForm(d, "bankai"), "Valid chain refused");

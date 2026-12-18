@@ -118,7 +118,7 @@ public class PlayerData {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schemaVersion", 10);
+        tag.putInt("schemaVersion", 11);
         tag.put("guard", guard.save());
         tag.put("attributes", attributes.save());
         tag.put("quincy", quincy.save());
@@ -169,6 +169,9 @@ public class PlayerData {
         if (tag.getInt("schemaVersion") < 5 && tag.contains("character") && status.hasCreatedCharacter()) character.preserveLegacyTechniques();
         // Schema 10 (phase 1.4 a): Shikai/Bankai bought per Zanpakuto and techniques bought per slot.
         if (tag.contains("character") && tag.getInt("schemaVersion") < 10) character.migrateLegacyPurchases(skills.getLevel("zanpakuto"));
+        // Schema 11 (phase 1.4 e): personal era from completed sagas; Bankai already discovered or bought stays exempt from the gate.
+        if (tag.contains("character") && tag.getInt("schemaVersion") < 11)
+            character.migrateEra(com.bleachmod.common.progression.PersonalEra.fromCompletedSagas(playerQuestData));
     }
 
     public void copyFrom(PlayerData other) {

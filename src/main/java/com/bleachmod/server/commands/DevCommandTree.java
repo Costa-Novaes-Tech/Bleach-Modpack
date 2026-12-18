@@ -60,6 +60,8 @@ public final class DevCommandTree {
                         d.getCharacter().setMastery("zanpakuto", form, DoubleArgumentType.getDouble(ctx, "value"));
                         for (int slot = 1; slot <= 4; slot++) if (com.bleachmod.common.technique.TechniqueProgression.available(d.getCharacter(), form, slot)) d.getCharacter().unlockTechnique(form, slot);
                     })))));
+        root.then(literal("era").executes(DevCommandTree::help).then(literal("set").then(targets(argument("era", IntegerArgumentType.integer(1, 1000)),
+                (ctx, p, d) -> d.getCharacter().setPersonalEra(IntegerArgumentType.getInteger(ctx, "era"))))));
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
     }
