@@ -7,7 +7,7 @@
 | Estado | `EM ESPECIFICAÇÃO` (aberto agora) |
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Motivo da abertura | Fase 1.2 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md). Por volta de 170 regras de outros módulos deixam para o M14 "comando, feedback e apresentação", e nada disso tinha dono |
-| Decisões recebidas | Nenhuma ainda. Primeiro bloco: M14-01A a D (seção 12) |
+| Decisões recebidas | M14-01B, C e D `DECIDIDOS` em 18/12/2026. M14-01A reaberta: o usuário pediu a proposta feita do zero (opção D) |
 | Congelamento visual | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
 | Realização | Somente documentação |
 
@@ -143,7 +143,41 @@ O M06 decidiu **Modo Combate com a hotbar trocada por 9 técnicas nas teclas 1�
 |---|---|---|
 | A. Seguir o M06 à risca | Modo Combate liga a Combat Hotbar; teclas 1–9 viram técnicas livremente atribuídas | Refazer todo o input atual. Atribuir 9 técnicas à mão dá trabalho, e o conjunto não muda sozinho com a forma |
 | B. Revisar o M06 para o código | Sem Modo Combate; 4 teclas soltas por forma | Quatro teclas espalhadas pelo teclado (H, N, B, C). Não sobra lugar para Kidō, Hakuda e técnicas raciais |
-| **C. Híbrido (recomendado)** | Modo Combate liga a Combat Hotbar de 9 slots. **1–4 = técnicas da Zanpakutō na forma ativa**, que trocam sozinhas na Shikai e na Bankai. **5–9 = técnicas livres** escolhidas pelo jogador (Kidō, Hakuda, Hohō, técnicas raciais) | Cumpre o M06-01E/F e aproveita a estrutura de 4 slots por forma do código. Precisa da tecla de ligar o Modo Combate |
+| C. Híbrido | Modo Combate liga a Combat Hotbar de 9 slots. **1–4 = técnicas da Zanpakutō na forma ativa**, que trocam sozinhas na Shikai e na Bankai. **5–9 = técnicas livres** escolhidas pelo jogador (Kidō, Hakuda, Hohō, técnicas raciais) | Cumpre o M06-01E/F e aproveita a estrutura de 4 slots por forma do código. Precisa da tecla de ligar o Modo Combate |
+
+**Resposta do usuário em 18/12/2026:** "Tirando o que existe e o que é planejado, como acredita que seria a forma correta de ocorrer?" A proposta abaixo responde a essa pergunta.
+
+#### Opção D — Postura define o kit (proposta feita do zero, recomendada)
+
+Princípios:
+1. **Ergonomia.** Com a mão em WASD, alcançam-se 1–4, Q, E, R, F, G, Z, X, C, V, Shift, Ctrl, Alt e os botões laterais do mouse. As teclas 6–9, e também H, N e B do código atual, obrigam a tirar a mão do movimento no meio da luta.
+2. **Poucas técnicas ativas.** Na obra, cada lutador usa poucas técnicas por forma. Quatro de cada vez é o que dá para lembrar e usar sob pressão.
+3. **A forma muda o kit.** Liberar a Shikai muda tudo, então as teclas devem trocar sozinhas.
+4. **O gesto liga o combate.** Sacar a arma já é o sinal de luta. Não é preciso uma tecla só para ligar o modo.
+
+| Postura | Como entra | Teclas 1–4 |
+|---|---|---|
+| **Espada empunhada** (Zanjutsu) | Sacar a Zanpakutō | As 4 técnicas da forma ativa (selada, Shikai, Bankai), trocando sozinhas |
+| **Mãos livres em guarda** (Hakuda) | Guardar a espada e erguer os punhos | As 4 técnicas de Hakuda adquiridas |
+| **Fora de combate** | Guardar tudo | Hotbar comum do Minecraft, com inventário intacto (M06-01E) |
+
+Os outros comandos ficam fixos e valem em qualquer postura de combate:
+
+| Comando | Proposta | Base |
+|---|---|---|
+| **Kidō** | Tecla própria. Tocar lança o feitiço selecionado sem encantamento: mais rápido e mais fraco. Segurar recita o encantamento: mais lento e mais forte. Segurar um pouco mais abre uma roda pequena com os feitiços preparados na tela de caminho | Na obra, recitar fortalece o Kidō e omitir o encantamento (Eishōhaki) enfraquece. O estilo Kidō (D1) define quais números o jogador consegue usar |
+| **Shunpo** e mobilidade racial | Esquiva (Alt) com a capacidade adquirida | M06-01G |
+| **Liberar ou selar a forma** | Segurar G (preparo do M07) | M07-02, M07-03 |
+| **Guarda** | X | Código atual |
+
+**Outras raças**, mesma lógica com outro gesto:
+- **Quincy:** materializar o arco liga a postura, e 1–4 são técnicas Quincy.
+- **Fullbringer:** ativar o objeto.
+- **Hollow:** postura de caça. Como o corpo é a arma, uma tecla de postura substitui o "sacar".
+
+**Comparação com o M06-01E/F:** mantém a substituição visual da hotbar e o inventário intacto, mas troca **9 slots livres** por **4 slots por postura e forma**, mais o Kidō com tecla própria. O M06-01F diz que o número 9 só seria revisto "caso prototipagem ou playtests revelem um problema real". O protótipo atual já usa 4 por forma, e as teclas 6–9 são difíceis de alcançar durante o movimento. Adotar a opção D **revisa uma regra `DECIDIDO`** e só vale com aprovação explícita.
+
+**Custo:** o jogador perde a liberdade de montar a própria barra com 9 técnicas. Em troca, escolhe quais Kidō preparar e quais técnicas de Hakuda comprar.
 
 ### M14-01B — Onde fica o guia
 
@@ -155,12 +189,16 @@ O M06 decidiu **Modo Combate com a hotbar trocada por 9 técnicas nas teclas 1�
 
 A voz do espírito (B) pode vir depois, por cima do A.
 
+**`DECIDIDO` em 18/12/2026:** opção A, "Diário com pele".
+
 ### M14-01C — Tela de caminho (A2) e tela de status
 
 | Opção | Como funciona |
 |---|---|
 | **A. Juntar (recomendado)** | A tela de status (K) vira a tela de caminho: atributos, SP, formas e técnicas com os estados da seção 7 e o botão "acompanhar" no HUD. Abre por K e também pela aba Caminho do diário |
 | B. Separar | Status continua listando números, e o caminho é outra tela. Duas telas para a mesma pergunta: "como fico mais forte?" |
+
+**`DECIDIDO` em 18/12/2026:** opção A, "Juntar".
 
 ### M14-01D — Como ensinar
 
@@ -169,6 +207,8 @@ A voz do espírito (B) pode vir depois, por cima do A.
 | **A. Campanha + dica de primeira vez (recomendado)** | As missões já ensinam o básico (Rukia em MAIN-SUB-01, Urahara no treino). Quando algo acontece pela primeira vez (primeira recusa por Energia, primeiro Hollow devorável, primeira técnica disponível), aparece uma dica curta, que fica guardada no guia |
 | B. Missões de tutorial separadas | Um prólogo só de ensino antes da história. Mais controle, mas atrasa a ação; o usuário já pediu para ir direto à ação no M13 |
 | C. Só o guia | O jogador procura sozinho. Pouca ajuda no momento em que precisa |
+
+**`DECIDIDO` em 18/12/2026:** opção A, "Campanha + dica de primeira vez".
 
 **Próximo bloco (depois deste):** "segure para fazer" (Konsō, Jinzen, devoração Hollow, forja), HUD em combate versus exploração, avisos de risco e perda, leitura por observadores no co-op, acessibilidade.
 
