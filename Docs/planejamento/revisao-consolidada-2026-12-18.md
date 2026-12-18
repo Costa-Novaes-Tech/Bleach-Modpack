@@ -204,16 +204,18 @@ Feito com subagente implementador (Sonnet). A revisão e a correção da cópia 
 **Pendências:**
 
 - A PREP-01 ainda não é jogável: os objetivos PURSUIT e HIT não têm execução e a missão segue com `pending_content`.
-- O aviso de falha (toast FAIL) aparece também quando o jogador volta ao marco. Junto dele aparece a mensagem `message.bleachmod.quest.checkpoint_returned`.
+- ~~O aviso de falha (toast FAIL) aparece também quando o jogador volta ao marco.~~ Corrigido: ao voltar ao marco, só aparece a mensagem `message.bleachmod.quest.checkpoint_returned`.
+- ~~A morte em qualquer lugar, com a PREP-01 aceita, aciona a regra do marco.~~ Corrigido: missão com marco só falha com a morte durante o encontro (`encounterStarted`). Missões com KILL continuam como antes. GameTest `deathOutsideEncounterLeavesCheckpointQuestAlone`.
 
-**Testes:** 363 GameTests passando. São 6 novos em `QuestCheckpointGameTests`:
+**Testes:** 364 GameTests passando. São 7 novos em `QuestCheckpointGameTests`:
 
 - perder para o Urahara não obriga a refazer a Ururu;
 - falhar antes do marco reinicia sem FAILED;
 - a morte do jogador aciona o marco;
 - uma definição salva sem o campo continua válida;
 - a cópia do mundo recebe o marco, e a editada sobrevive;
-- missão sem marco continua indo para FAILED.
+- missão sem marco continua indo para FAILED;
+- a morte fora do encontro não mexe na missão com marco.
 
 Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador. A aprovação do desenho veio da sessão de orquestração.
 

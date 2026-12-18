@@ -81,6 +81,20 @@ public final class QuestCheckpointGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void deathOutsideEncounterLeavesCheckpointQuestAlone(GameTestHelper helper) {
+        var player = player(helper);
+        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
+        data.getPlayerQuestData().acceptQuest(PREP, QuestRegistry.getQuest(PREP));
+        var progress = data.getPlayerQuestData().getProgress(PREP);
+        progress.setObjectiveProgress(0, 1);
+        var attempt = progress.getAttemptId();
+        QuestEvents.handlePlayerQuestFailure(player);
+        helper.assertTrue(progress.getStatus() == QuestStatus.ACCEPTED && progress.getObjectiveProgress(0) == 1, "Death outside the encounter touched progress");
+        helper.assertTrue(progress.getFailureCount() == 0 && attempt.equals(progress.getAttemptId()), "Death outside the encounter counted as a failure");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void oldSavedDefinitionStillMatches(GameTestHelper helper) {
         try {
             Quest quest = QuestRegistry.getQuest(PREP);

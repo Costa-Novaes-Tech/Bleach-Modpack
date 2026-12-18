@@ -165,8 +165,9 @@ public final class QuestService {
         else data.getPlayerQuestData().failQuest(questKey);
         if (failed != null && failed.isStory()) StoryQuestService.cleanup(player, questKey);
         if (toCheckpoint) player.displayClientMessage(Component.translatable("message.bleachmod.quest.checkpoint_returned"), false);
-        NetworkHandler.sendToPlayer(new StoryToastS2C(StoryToastS2C.ToastType.FAIL, questKey, -1, 0, 0), player);
+        // A return to a milestone is not a failed quest: the chat message replaces the FAIL toast.
         if (toCheckpoint) com.bleachmod.server.events.QuestNavigationEvents.refresh(player);
+        else NetworkHandler.sendToPlayer(new StoryToastS2C(StoryToastS2C.ToastType.FAIL, questKey, -1, 0, 0), player);
         SyncHelper.progression(player);
     }
 

@@ -122,7 +122,11 @@ public class QuestEvents {
             PlayerQuestData pqd = data.getPlayerQuestData();
             for (String questKey : pqd.getAcceptedQuestIds()) {
                 Quest quest = QuestRegistry.getQuest(questKey);
-                if (quest != null && (quest.hasKillObjective() || quest.hasCheckpoints())) {
+                QuestProgress progress = pqd.getProgress(questKey);
+                // Checkpoint quests only fail during their encounter: a death elsewhere keeps the attempt untouched.
+                boolean inCheckpointEncounter = quest != null && quest.hasCheckpoints()
+                        && progress != null && progress.isEncounterStarted();
+                if (quest != null && (quest.hasKillObjective() || inCheckpointEncounter)) {
                     if (RukiaOpeningQuest.isOpening(quest)) RukiaOpeningQuest.onPlayerDeath(deadPlayer);
                     else QuestService.failQuest(deadPlayer, data, questKey);
                 }
