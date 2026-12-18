@@ -11,7 +11,7 @@ Quatro frentes, aprovadas pelo usuário em 18/12/2026 para entrar no planejament
 | A1 | **Ordens pelo Denreishinki**: patrulhas e ocorrências curtas entre as missões da campanha | Quadro de missões (Block Clover) | PRG-04 (pontos de quests e mobs próprios). Reabre sidequests, que estavam adiadas. |
 | A2 | **Tela de caminho/evolução** com requisitos visíveis e botão "acompanhar" no HUD | Menu de evolução (Tensura) | PRG-06 (contexto libera, pontos compram, Mastery desenvolve); fatia P1 do roadmap de 05/11 |
 | A3 | **Isca de Hollow** para atrair Hollows fortes e Menos | Invocação de boss por núcleo carregado (Tensura) | MAIN-SUB-06A (`karakura_isca`); `HollowBossEntity` |
-| A4 | **Técnicas reveladas por feitos** (Hakuda, Hohō, Kidō etc.) | Skills por ações repetidas (Tensura) | PRG-05/06; `MasteryPracticeService`. O feito só *disponibiliza*; SP continua comprando. |
+| A4 | **Técnicas reveladas por feitos** (Hakuda, Hohō, Kidō etc.), incluindo **técnicas-ápice** reveladas ao dominar um conjunto (ex.: Kidō sem encantamento, Shunkō) | Skills por ações repetidas e Sage (Tensura) | PRG-05/06; `MasteryPracticeService`. O feito só *disponibiliza*; SP continua comprando. Técnicas-ápice incluídas em 18/12/2026. |
 
 Ainda falta para cada uma: ficha própria, valores e ordem de implementação.
 
@@ -47,7 +47,7 @@ Ainda falta para cada uma: ficha própria, valores e ordem de implementação.
 
 ### Relação de mecânicas: Tensura → Bleach
 
-Mecânicas do Tensura (segundo as páginas e a wiki lidas) traduzidas para este projeto. "Situação" diz como cada uma se relaciona com o GDD; nada aqui está aprovado além de A2–A4.
+Mecânicas do Tensura (segundo as páginas e a wiki lidas) traduzidas para este projeto. "Situação" diz como cada uma se relaciona com o GDD; nada aqui está aprovado além de A2–A4 (com as técnicas-ápice dentro da A4).
 
 **Encaixa bem**
 
@@ -56,7 +56,7 @@ Mecânicas do Tensura (segundo as páginas e a wiki lidas) traduzidas para este 
 | Menu de evolução com requisitos e "acompanhar" | Tela de caminho da Zanpakutō e das formas, com acompanhamento no HUD | **A2 aprovado** |
 | Evoluções com requisitos variados (EP, item, contrato com espírito, encontro) | Shikai pelo nome (Jinzen/missão), Bankai por materialização e submissão do espírito (prova), Hollow por devoração, Quincy por Vollständig | Traduz o PRG-06; cada forma ganha ficha própria |
 | Skill obtida por ação repetida (comer 100 carnes podres → Corrosão) | Técnicas reveladas por feitos | **A4 aprovado** |
-| Sage liberado ao dominar 20 magias/battlewills | **Técnicas-ápice** reveladas ao dominar um conjunto, como Kidō sem encantamento após dominar vários Kidō, ou Shunkō após Hakuda + Hohō | Proposta; compatível com A4 e PRG-06 |
+| Sage liberado ao dominar 20 magias/battlewills | **Técnicas-ápice** reveladas ao dominar um conjunto, como Kidō sem encantamento após dominar vários Kidō, ou Shunkō após Hakuda + Hohō | **Incluído na A4** (18/12/2026) |
 | Mastery da skill pelo uso | Mastery por prática válida | Já existe (`MasteryPracticeService`) |
 | Battlewill (artes marciais sem magia) | Disciplinas Zanjutsu, Hakuda, Hohō, Kidō | Já previsto no M05/M06 |
 | Invocar a Charybdis com núcleo carregado por abates | Isca de Hollow | **A3 aprovado** |
