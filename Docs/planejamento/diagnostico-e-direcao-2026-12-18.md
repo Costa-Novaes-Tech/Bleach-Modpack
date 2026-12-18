@@ -114,13 +114,13 @@ A obra já está pesquisada a fundo na [base de conhecimento](../game-design/00-
 
 **Visual durante as fases 1–2:** só correções (áudio da Ryūjin e da Benihime) e o que a fatia vertical exigir, como integrar o humanoide v7 se for necessário. Novo polimento fica congelado.
 
-## 8. Decisões pendentes do usuário
+## 8. Decisões do usuário
 
-1. Aprova o norte e a ordem das fases?
-2. ~~Mapas e áudios de terceiros~~ — respondido em 18/12/2026: produção própria, sem pendência.
-3. Congelar polimento visual novo até a fatia vertical?
-4. Multiplayer: cooperação PvE como prioridade? PvP entra quando?
-5. Port de versão: agora, depois da fatia vertical ou não portar?
+1. Norte e fases: **aprovados com ajustes** em 18/12/2026; os ajustes ainda serão detalhados pelo usuário.
+2. ~~Mapas e áudios de terceiros~~: respondido em 18/12/2026; produção própria, sem pendência.
+3. Visual: **congelado**, só correções (inclui o áudio da Ryūjin e da Benihime) até o arco Substituto estar jogável. Decidido em 18/12/2026.
+4. Multiplayer: **cooperação PvE primeiro**; PvP depois do arco Substituto. Decidido em 18/12/2026.
+5. Port de versão: **decidir depois da fatia vertical**; até lá, 1.20.1 Forge. Decidido em 18/12/2026.
 
 ## Fontes
 
