@@ -7,7 +7,7 @@
 | Estado | `EM ESPECIFICAÇÃO`, **recorte mínimo** (fase 1.3 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md)) |
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Recorte | Só o necessário para a fatia vertical (arco Substituto) e para a economia de SP. Encontros instanciados, escolhas de party, catch-up e era do servidor ficam com o M15 ou com uma rodada futura |
-| Decisões recebidas | Nenhuma ainda. Primeiro bloco: M12-01A a D (seção 12) |
+| Decisões recebidas | M12-01A a D `DECIDIDOS` em 18/12/2026; tipos de missão da seção 10.2 valendo como proposta aceita |
 | Realização | Somente documentação |
 
 ## 2. Objetivo
@@ -136,12 +136,23 @@ Trancada ──requisitos──▶ Disponível ──aceitar no NPC ou no painel
 | B. Recomeça do zero | Mais simples, mas repete lutas já vencidas |
 | C. Sem falha | A missão fica ativa até vencer; morrer só encerra o encontro. Menos peso, e o diário nunca mostra "falhou" |
 
+**`DECIDIDO` em 18/12/2026:** opção A, "Volta ao último marco".
+
 ### M12-01B — Entrega do prêmio
 
 | Opção | Como funciona |
 |---|---|
 | **A. Automática na conclusão (recomendado)** | O SP e as disponibilizações entram na hora, com o aviso na tela. O diário guarda o histórico. Garante a O-D1: ninguém fica sem SP por esquecer de resgatar |
 | B. Resgatar no diário | Como é hoje. Dá um momento de recompensa, mas é fácil esquecer, e o SP fica parado |
+
+**`DECIDIDO` em 18/12/2026:** opção B, "Resgatar no diário", mantendo o momento de recompensa.
+
+Para não quebrar a garantia de SP da O-D1, o M14 mostra o prêmio pendente sem deixar esquecer:
+- um sinal no HUD e no ícone do diário enquanto houver prêmio a resgatar;
+- o aviso de conclusão já diz "prêmio disponível no diário";
+- a tela de caminho conta o SP pendente separado do SP disponível.
+
+O prêmio não expira.
 
 ### M12-01C — Crédito no co-op
 
@@ -150,6 +161,8 @@ Trancada ──requisitos──▶ Disponível ──aceitar no NPC ou no painel
 | **A. Compartilhado para quem participa (recomendado)** | Quem está na party, tem a mesma missão ativa e participa do encontro avança junto. Cada um recebe o próprio prêmio uma vez. Quem já concluiu pode ajudar, mas não recebe o prêmio principal de novo |
 | B. Só quem iniciou | Os outros ajudam sem avançar. Cada um precisa repetir a missão sozinho |
 | C. Sem co-op agora | Missões só solo até o M15. Contradiz a decisão "co-op PvE primeiro" |
+
+**`DECIDIDO` em 18/12/2026:** opção A, "Quem participa". O M15 define o que conta como participar e a distância válida.
 
 ### M12-01D — Qual era vale para os portões de poder
 
@@ -160,11 +173,13 @@ O mapa de Zanpakutōs prende Shikai e Bankai à era (Z2) e põe a Bankai na era 
 | **A. Progresso pessoal (recomendado)** | Conta a campanha do próprio personagem: chegar ao marco da era 05 libera a Bankai para **ele**. Quem entra depois num servidor adiantado não ganha poder sem jogar. Não depende da regra do M15 |
 | B. Era do servidor | Quando o mundo chega à era 05, todos podem. Quem chega tarde pula etapas de poder |
 
+**`DECIDIDO` em 18/12/2026:** opção A, "Progresso pessoal". Vale para Z2, Z6 e para o mínimo da era 05 das outras raças. A era do mundo continua com o M15.
+
 **Tipos de missão (seção 10.2):** proposta que fica valendo, salvo objeção.
 
 ## 13. Critérios de aceitação
 
-- As missões do arco Substituto entregam exatamente o SP do orçamento, uma vez por personagem.
+- As missões do arco Substituto entregam exatamente o SP do orçamento, uma vez por personagem, e o prêmio pendente fica sempre sinalizado até ser resgatado.
 - Morrer na etapa do Urahara não obriga a refazer a da Ururu.
 - Dois jogadores em co-op concluem o mesmo encontro, e cada um recebe o próprio prêmio uma única vez.
 - Nenhum prêmio de capacidade entrega a compra direto (Q3).
@@ -172,7 +187,7 @@ O mapa de Zanpakutōs prende Shikai e Bankai à era (Z2) e põe a Bankai na era 
 
 ## 14. Impacto técnico conhecido
 
-- `QuestService.claimReward`: passa a ser chamado na conclusão (M12-01B).
+- `QuestService.claimReward`: continua manual (M12-01B); o HUD e o diário ganham o sinal de prêmio pendente (M14).
 - `QuestProgress`: ganha etapas salvas (M12-01A).
 - `QuestType`: ganha os tipos da seção 10.2.
 - `rewards/SkillReward` e `TransformationReward`: passam a disponibilizar (Q3, D5).
