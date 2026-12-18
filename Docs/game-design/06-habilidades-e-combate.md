@@ -240,6 +240,15 @@ Ataque, defesa, esquiva e outras ações fundamentais possuirão controles próp
 
 Essas ações não ocuparão slots de técnicas.
 
+> **REV-CMB-01 — 18/12/2026 — revisão de M06-01E/F por decisão explícita do usuário ("Adotar a postura", M14-01A).**
+>
+> - **Não existe tecla só para ligar o Modo Combate.** A postura de combate começa com o gesto: sacar a arma (Zanjutsu), erguer os punhos (Hakuda), materializar o arco (Quincy), ativar o objeto (Fullbringer) ou a postura de caça (Hollow). Guardar tudo volta à hotbar comum.
+> - **A Combat Hotbar tem 4 slots por postura e forma, nas teclas 1–4.** Com a espada, são as técnicas da forma ativa, que trocam sozinhas na Shikai e na Bankai. Nas mãos livres, são as técnicas de Hakuda.
+> - **O Kidō ganha tecla própria:** tocar lança sem encantamento (mais fraco), segurar recita (mais forte), e uma roda curta escolhe entre os feitiços preparados.
+> - **Continuam valendo:** M06-01D (ações fundamentais fora dos slots), a hotbar comum substituída só visualmente, com o inventário intacto (M06-01E), M06-01G (mobilidade com controle próprio) e M06-01H (formas fora dos slots).
+> - **Motivo:** as teclas 6–9 não se alcançam com a mão no WASD durante a luta; o protótipo já trabalha com 4 técnicas por forma; e na obra a liberação muda o repertório inteiro.
+> - **Fonte:** [M14, seção 12, M14-01A](14-interface-e-feedback.md#m14-01a--modo-combate-e-técnicas). O texto original abaixo fica como registro histórico.
+
 ### M06-01E — DECIDIDO
 
 Ao ativar Combat Mode, a hotbar vanilla será visual e funcionalmente substituída pela **Combat Hotbar**.

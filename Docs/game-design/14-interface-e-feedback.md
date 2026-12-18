@@ -7,7 +7,7 @@
 | Estado | `EM ESPECIFICAÇÃO` (aberto agora) |
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Motivo da abertura | Fase 1.2 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md). Por volta de 170 regras de outros módulos deixam para o M14 "comando, feedback e apresentação", e nada disso tinha dono |
-| Decisões recebidas | M14-01B, C e D `DECIDIDOS` em 18/12/2026. M14-01A reaberta: o usuário pediu a proposta feita do zero (opção D) |
+| Decisões recebidas | M14-01A (opção D, postura), B, C e D `DECIDIDOS` em 18/12/2026. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
 | Congelamento visual | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
 | Realização | Somente documentação |
 
@@ -178,6 +178,8 @@ Os outros comandos ficam fixos e valem em qualquer postura de combate:
 **Comparação com o M06-01E/F:** mantém a substituição visual da hotbar e o inventário intacto, mas troca **9 slots livres** por **4 slots por postura e forma**, mais o Kidō com tecla própria. O M06-01F diz que o número 9 só seria revisto "caso prototipagem ou playtests revelem um problema real". O protótipo atual já usa 4 por forma, e as teclas 6–9 são difíceis de alcançar durante o movimento. Adotar a opção D **revisa uma regra `DECIDIDO`** e só vale com aprovação explícita.
 
 **Custo:** o jogador perde a liberdade de montar a própria barra com 9 técnicas. Em troca, escolhe quais Kidō preparar e quais técnicas de Hakuda comprar.
+
+**`DECIDIDO` em 18/12/2026:** opção D, "Adotar a postura". Revisa o M06-01E/F; registrado no M06 como **REV-CMB-01**. Detalhes ainda abertos para a ficha: tecla e gesto de erguer os punhos, tecla do Kidō, quantos Kidō cabem na roda e a postura de caça do Hollow.
 
 ### M14-01B — Onde fica o guia
 
