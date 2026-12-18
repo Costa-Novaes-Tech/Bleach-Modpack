@@ -45,6 +45,48 @@ Ainda falta para cada uma: ficha própria, valores e ordem de implementação.
 | Negativo: HUD fraca | HUD é diferencial que vale cuidar. |
 | Jogadores escolheram raça aleatória "para ser justo" entre amigos | Balanceamento entre origens importa também no multiplayer cooperativo. |
 
+### Relação de mecânicas: Tensura → Bleach
+
+Mecânicas do Tensura (segundo as páginas e a wiki lidas) traduzidas para este projeto. "Situação" diz como cada uma se relaciona com o GDD; nada aqui está aprovado além de A2–A4.
+
+**Encaixa bem**
+
+| No Tensura | Versão Bleach | Situação no projeto |
+|---|---|---|
+| Menu de evolução com requisitos e "acompanhar" | Tela de caminho da Zanpakutō e das formas, com acompanhamento no HUD | **A2 aprovado** |
+| Evoluções com requisitos variados (EP, item, contrato com espírito, encontro) | Shikai pelo nome (Jinzen/missão), Bankai por materialização e submissão do espírito (prova), Hollow por devoração, Quincy por Vollständig | Traduz o PRG-06; cada forma ganha ficha própria |
+| Skill obtida por ação repetida (comer 100 carnes podres → Corrosão) | Técnicas reveladas por feitos | **A4 aprovado** |
+| Sage liberado ao dominar 20 magias/battlewills | **Técnicas-ápice** reveladas ao dominar um conjunto, como Kidō sem encantamento após dominar vários Kidō, ou Shunkō após Hakuda + Hohō | Proposta; compatível com A4 e PRG-06 |
+| Mastery da skill pelo uso | Mastery por prática válida | Já existe (`MasteryPracticeService`) |
+| Battlewill (artes marciais sem magia) | Disciplinas Zanjutsu, Hakuda, Hohō, Kidō | Já previsto no M05/M06 |
+| Invocar a Charybdis com núcleo carregado por abates | Isca de Hollow | **A3 aprovado** |
+| Grande Sábio (assistente) | Voz do espírito da Zanpakutō, instinto Hollow, Denreishinki, análise pela percepção espiritual | Proposta (seção 2) |
+| Civilização dos anões com reputação (comércio, duelos) | Distritos do Rukongai e Seireitei com reputação própria | PRG-08 já prevê registro distinto; M08/M10 |
+| Revanche ilimitada contra Gazel com reputação alta | Duelos de treino repetíveis com mentores (Urahara, Yoruichi, Kenpachi) | Proposta; PRG-04 já cita espaços de treino |
+| Esquiva (dodge) | Esquiva | Já existe (`DodgeGameTests`) |
+| Evolução racial em cadeia (Slime → … → God Slime) | Hollow → Gillian → Adjuchas → Vasto Lorde → Arrancar | Compatível; depende da raça Hollow jogável |
+| Nomear mobs e ter subordinados | Fracción dos Arrancar | Rota Hollow/Arrancar, para depois |
+| Despertar True Hero / True Demon Lord | Transições narrativas como Hollowficação/Vizard e Arrancar | RAC-04 (só por evento narrativo); híbridos só depois (RAC-05) |
+
+**Adaptar com cuidado**
+
+| No Tensura | Versão Bleach | Situação no projeto |
+|---|---|---|
+| Matar mobs aumenta Magicule/Aura máximos (EP) | Mobs próprios dão pontos (SP), nunca atributo direto | PRG-04/05: a capacidade cresce por rank comprado e prática. Foi a fonte do grind de 2 h. |
+| Predador: rouba skills de outros | Devoração Hollow conta para a evolução, sem roubar poderes canônicos | Roubar poder conflitaria com o RAC-20 |
+| Magia aprendida em tomos de torres; magic circles | Pergaminho ou biblioteca da Academia como *contexto* que libera a compra do Kidō; círculos e encantamento como visual | Poder como item pronto foi rejeitado no GDD |
+| Progressão de equipamento (Magic Ore, Kiln, Magisteel, schematics) | Sekkiseki, Reishi, produtos do Urahara, Ginto Quincy | M11, adiado |
+| Reset Scrolls | Respec | Sem regra ainda; o M05 manda não presumir respec |
+
+**Não adotar**
+
+| No Tensura | Motivo |
+|---|---|
+| Unique Skill aleatória ao nascer | RAC-20: poderes canônicos vêm de questlines, sem sorteio |
+| Reencarnação ou troca de raça ao morrer | RAC-04/RAC-06: origem permanente; morte comum é derrota de gameplay |
+| Rezar na árvore para ganhar espíritos | Sem equivalente na obra |
+| Harvest Festival por limite de almas | Sem equivalente; a devoração Hollow já cobre a fome de almas |
+
 ## 4. Concorrente: BleachCraft (crayoladev / IceeNetwork)
 
 Fontes lidas em 18/12/2026: páginas do CurseForge, bleachcraft.net (home, abilities, download). Instagram e mapas não verificados.
