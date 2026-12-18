@@ -84,12 +84,7 @@ A obra já está pesquisada a fundo na [base de conhecimento](../game-design/00-
 
 ## 6. Riscos
 
-1. **Conteúdo de terceiros num repositório público.** O repositório `costa-novaes-tech/bleach-modpack` é público.
-   - `history-maps/` versiona mapas de terceiros (Horizon City, SoulSociety, LasNoches REFLEXION), e o próprio README da pasta diz para **não redistribuí-los publicamente sem autorização dos autores**.
-   - `tools/audio/source/manifest.json` registra áudios "fornecidos pelo usuário" e avisa que isso "não concede direitos adicionais de redistribuição". Os `.ogg` de voz e tema estão no jar e no repositório. A origem precisa ser confirmada.
-   - A música da Bankai da Ryūjin já estava com licença pendente.
-   - Consequência possível: remoção do repositório ou do mod em plataformas (DMCA) e reputação.
-   - Ação proposta: confirmar autorizações; o que não tiver autorização sai do repositório público, inclusive do histórico, e é substituído ou distribuído de outra forma.
+1. **Conteúdo de terceiros — resolvido pelo usuário em 18/12/2026.** O usuário informou que os mapas e as estruturas estão sendo criados pela própria equipe e que não há pendência com áudios, vozes e temas. O risco fica encerrado. Pendência de documentação: `history-maps/README.md` e `maps.json` ainda citam como origem mapas de terceiros (Horizon City, SoulSociety, LasNoches REFLEXION). Atualizar quando os mapas próprios os substituírem.
 2. **Versão.** O projeto está em 1.20.1 com Forge, e o ecossistema caminha para 26.x com NeoForge (o BleachCraft já migrou). Quanto mais conteúdo, mais caro o port. Decidir a janela.
 3. **Peso do repositório.** `.git` com 4,2 GB; `Docs/poderes/qa` com 2,9 GB de evidências. Clonar e trabalhar fica lento.
 4. **Coordenação.** Várias frentes e agentes em paralelo, com handoffs de mais de 1.600 linhas, consomem tempo de leitura e criam divergência.
@@ -111,7 +106,7 @@ A obra já está pesquisada a fundo na [base de conhecimento](../game-design/00-
 
 | Fase | Conteúdo | Por quê |
 |---|---|---|
-| 0. Higiene (curta) | Resolver os riscos de terceiros; tirar o peso das evidências do repositório; um documento de estado curto e único | Proteger o projeto antes de crescer |
+| 0. Higiene (curta) | Tirar o peso das evidências do repositório; um documento de estado curto e único | Proteger o projeto antes de crescer |
 | 1. Fundações | Fechar P0/P1 de progressão (migração de atributos e compra por SP); abrir **M14** e um M12 mínimo; **A2 tela de caminho**; base do guia contextual | É a base de tudo o que vem depois |
 | 2. Fatia vertical | **Arco Substituto inteiro jogável** (10 missões); A3 isca nas missões do Uryū; A1 Denreishinki com proteções contra grind; A4 técnicas por feitos e técnicas-ápice; ação segurada começando pelo Konsō; teste com dois clientes | Uma experiência completa e honesta (regra 9 do M01) |
 | 3. Soul Society | As 18 missões; Ōetsu e reposição da Asauchi | Continuação da campanha |
@@ -122,7 +117,7 @@ A obra já está pesquisada a fundo na [base de conhecimento](../game-design/00-
 ## 8. Decisões pendentes do usuário
 
 1. Aprova o norte e a ordem das fases?
-2. Mapas e áudios de terceiros: qual é a origem e existe autorização?
+2. ~~Mapas e áudios de terceiros~~ — respondido em 18/12/2026: produção própria, sem pendência.
 3. Congelar polimento visual novo até a fatia vertical?
 4. Multiplayer: cooperação PvE como prioridade? PvP entra quando?
 5. Port de versão: agora, depois da fatia vertical ou não portar?
