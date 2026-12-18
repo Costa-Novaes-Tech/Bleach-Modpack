@@ -1,0 +1,155 @@
+# Orçamento da economia de SP — PROPOSTA — 18/12/2026
+
+Pedido do usuário (D3 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md)): "só tomar cuidado com a quantidade de SP dada pelas fontes não for insuficiente, pensar onde mais o SP será ou é utilizado".
+
+**Estado:** proposta. Todos os números são provisórios e serão calibrados em playtest. Nenhuma regra `DECIDIDO` é alterada.
+
+**Regras de base, já decididas:**
+- **REV-SP-01/02:** o SP compra atributos, skills e transformações.
+- **M05-M01:** Mastery nunca é comprada.
+- **M09-09B:** cada personagem recebe o prêmio principal de cada missão de campanha uma única vez. Atividades declaradas repetíveis podem ter SP próprio.
+- **D1:** estilos por raça.
+- **D2:** a primeira fonte de SP são as missões.
+- **D3:** a Mastery disponibiliza e o SP compra.
+
+## 1. Lição dos outros mods
+
+O usuário reclamou de dois mods pelo mesmo problema: progressão presa a grind.
+- **Block Clover:** as missões davam pouca XP, e foi preciso caçar bandidos, javalis e lobos até o nível 10.
+- **Tensura:** a evolução só vinha matando e subindo EP, por mais de 2 horas.
+
+Por isso este orçamento parte de uma garantia: **quem joga a campanha nunca fica travado por falta de SP.**
+
+## 2. Onde o SP é gasto
+
+### 2.1. O que já existe no código
+
+| Gasto | Preço atual | Onde está | Observação |
+|---|---|---|---|
+| Atributo (7: Zanjutsu, Hakuda, Kidō, Vitalidade, Resistência, Reserva, Controle) | `100 × (nível + 1)` por nível, sem teto de nível | `AttributeData.cost` | É o único gasto infinito. Subir os 7 por igual até o nível L custa `350 × L × (L+1)` |
+| Shunpo | 100 | `ProgressionService.purchaseSkill` | Modelo completo do PRG-06: Yoruichi a até 6 blocos e 3 esquivas |
+| Shikai (skill `zanpakuto` nível 1) | 200 | `SkillsData.skillCostForNextLevel` | Exige forma descoberta |
+| Bankai (skill `zanpakuto` nível 2) | 500 | idem | idem |
+| Skill `zanpakuto` nível 3 | 1000 | idem | **Sem uso definido** |
+| Técnicas por slot | **Grátis** | `TechniqueProgression.unlockEligible` | Hoje a Mastery libera direto. A D3 pede compra |
+
+**Dois problemas no código:**
+1. **A compra de Shikai e Bankai é do personagem, não da Zanpakutō.** Quem trocar de Zanpakutō (Z-D2) ganha a Shikai da nova de graça. O preço precisa ser por Zanpakutō.
+2. **As técnicas não custam nada**, o que contraria a D3.
+
+### 2.2. O que ainda vai existir
+
+| Gasto | Quando aparece | Nota |
+|---|---|---|
+| Técnicas de slot: 4 por forma (selada, Shikai, Bankai), 12 por Zanpakutō | A partir da primeira janela (fim da era 01) | A Mastery abre os slots com 0/20/40/60 |
+| Kidō: Hadō e Bakudō | Era 02 em diante | Ainda não existe catálogo. O atributo Kidō não tem uso em gameplay hoje |
+| Hohō além do Shunpo; Hakuda avançado (Shunkō) | Eras 02 e 05 | Shunkō depende da Soi Fon e da Yoruichi |
+| Nova Zanpakutō principal (troca, Z-D2) | Toda janela nova | É preciso recomprar o kit da nova Zanpakutō. As compras da antiga ficam guardadas |
+| Outras raças: evoluções Hollow, Blut, Hirenkyaku, Vollständig, Fullbring, híbridos | Conforme o M07 | Mesma regra de orçamento (seção 6) |
+
+### 2.3. O que nunca custa SP
+
+Ficam fora pelo REV-SP-02 e pelo M11-01A:
+- Mastery;
+- uso de técnica (cada uso gasta Energia ou Stamina);
+- recompra depois de morte, desconexão ou fim de forma;
+- comércio material.
+
+## 3. Preços propostos
+
+| Item | Proposta | Motivo |
+|---|---|---|
+| Atributos | **Manter** `100 × (nível + 1)` | Curva crescente e simples. Funciona como gasto infinito para quem quer especializar |
+| Shunpo | **Manter** 100 | Funciona como compra-tutorial |
+| Técnicas da forma selada (slots 1–4) | 40 / 60 / 80 / 100 | Baratas: são as primeiras compras do kit |
+| Shikai (forma) | 200, **por Zanpakutō** | Mantém o valor e corrige o problema 1 |
+| Técnicas da Shikai (slots 1–4) | 80 / 120 / 160 / 200 | |
+| Bankai (forma) e suas técnicas | Depende da O-D2 | Ver seção 5 |
+| Skill `zanpakuto` nível 3 | Remover ou dar uso | Ainda não tem função |
+
+Kit completo de uma Zanpakutō sem a Bankai: 280 + 200 + 560 = **1.040 SP**.
+
+## 4. Quanto SP cada era precisa dar
+
+**Fórmula:** SP da campanha na era = **K**, os essenciais do kit naquela era, + **A**, o custo de subir os atributos até o nível médio que a dificuldade da campanha espera.
+
+As atividades repetíveis (ordens do Denreishinki, isca Hollow, treinos) **não entram na garantia**. Elas servem para:
+- especializar acima da média;
+- trocar de Zanpakutō;
+- alcançar amigos no co-op.
+
+Para não virar a melhor forma de progredir, os repetíveis rendem **cerca de metade do SP por hora** que a campanha rende.
+
+### 4.1. Eras com catálogo de missões (fatia vertical e seguinte)
+
+| Era | Essenciais do kit (K) | Atributos (A) | Total da campanha | Missões | Média por missão |
+|---|---|---|---|---|---|
+| 00 Limiar | — | 3 níveis para ensinar a comprar | **300** | prólogo | — |
+| 01 Substituto | Shunpo 100 + 2 técnicas seladas 100 + Shikai 200 + 1 técnica da Shikai 80 = **480** | Nível médio 2 (`350 × 2 × 3` = 2.100), menos os 300 da era 00 = **1.800** | **≈ 2.300** | 10 | ≈ 230 |
+| 02 Soul Society | 3 técnicas da Shikai (480) + Kidō básico, ~3 feitiços (≈ 300) = **≈ 800** | Do nível 2 ao 4: **4.900** | **≈ 5.700** | 18 | ≈ 315 |
+
+**Distribuição dentro da era:** a missão não paga média fixa. Missões de chefe e de marco pagam mais, como MAIN-SUB-05 (Grand Fisher), MAIN-SUB-07 (Renji) e MAIN-SUB-PREP-01. A soma da era é o que precisa bater.
+
+**Equilíbrio entre as Zanpakutōs da primeira janela:** quem escolhe Senbonzakura ou Sode no Shirayuki ainda não tem Shikai na era 01 (Z2). Esse jogador gasta os mesmos ~280 SP nas técnicas seladas 3 e 4. Em SP, todas as escolhas custam o mesmo.
+
+### 4.2. Eras 03 a 10
+
+Ainda não têm catálogo de missões. Fica a meta, para calibrar quando os arcos forem escritos:
+
+| Era | Nível médio esperado dos atributos | Custo acumulado de atributos (7 por igual) |
+|---|---|---|
+| 03 | 5 | 10.500 |
+| 04 | 6 | 14.700 |
+| 05 | 8 | 25.200 |
+| 06 | 9 | 31.500 |
+| 07 | 11 | 46.200 |
+| 08 | 13 | 63.700 |
+| 09 | 15 | 84.000 |
+| 10 | 17 | 107.100 |
+
+A curva é quadrática, então a renda das eras finais precisa crescer junto. A meta de cada era continua sendo K + A.
+
+## 5. O problema da Bankai: assimetria entre escolhas
+
+Com o Z2, cada Zanpakutō libera a Bankai do jogador numa era diferente:
+
+| Bankai do jogador disponível | Zanpakutōs |
+|---|---|
+| Era 02 | Senbonzakura, Zabimaru, Hyōrinmaru, Tenken, Ashisogi Jizō, Suzumushi |
+| Era 03 | Hōzukimaru |
+| Era 05 | Suzumebachi, Tachikaze, Shinsō |
+| Era 07 | Ryūjin Jakka |
+| Era 08 | Sode no Shirayuki, Minazuki, Kinshara |
+| Era 09 | Benihime, Nozarashi, Katen Kyōkotsu |
+
+No co-op, um amigo com Senbonzakura teria Bankai na Soul Society, e o outro, com Benihime, só na Guerra de Sangue. São sete eras de diferença. Isso pesa no orçamento e no balanceamento, por isso vira decisão (Z-D8).
+
+**Recomendação:**
+- **Mínimo global na era 05:** nenhuma Bankai de jogador antes da Batalha por Karakura, mesmo que a obra a mostre antes. O Z2 continua valendo como portão adicional para quem a obra mostra mais tarde.
+- **Compensação na Shikai** para os kits de Bankai tardia (Benihime, Nozarashi, Ryūjin, Sode no Shirayuki): por exemplo, técnicas de Shikai mais fortes ou mais versáteis.
+
+Com o mínimo na era 05, o preço da Bankai pode ser medido pela renda da era em que ela abre (O-D2).
+
+## 6. Regra para as outras raças
+
+Os essenciais (K) de cada raça, em cada era, devem ficar a **±15% dos essenciais do Shinigami**. O nível médio de atributos (A) é igual para todas as raças, porque a dificuldade da campanha é a mesma. Isso evita que uma raça fique para trás em SP, como no sorteio de raça e grimório do Block Clover.
+
+## 7. O que muda no código (depois das decisões)
+
+1. **Prêmios de SP nas missões:** `TpsReward` no `story_catalog.json` com os valores da seção 4.1. Isso é só dado, sem código novo.
+2. **Compra de técnica por slot:** `unlockEligible` passa a só *disponibilizar*, e `ProgressionService` ganha a compra por slot (D3).
+3. **Compra de Shikai e Bankai por Zanpakutō:** corrige o problema 1. O save precisa migrar: as compras atuais passam para a Zanpakutō ativa.
+4. **Tabela de preços em JSON**, para calibrar sem recompilar.
+5. **Registro de SP ganho e gasto por fonte**, consultável por comando de desenvolvimento, para medir a economia em playtest.
+6. **GameTest "a campanha cobre os essenciais":** concluir as missões da era 01 dá SP ≥ K + A da era.
+
+A D5 da auditoria entra aqui: `SkillReward` e `TransformationReward` deixam de entregar a compra e passam a só disponibilizar, mantendo a leitura dos saves antigos.
+
+## 8. Decisões para o usuário
+
+| # | Decisão | Opções | Recomendação |
+|---|---|---|---|
+| O-D1 | Garantia da campanha | A campanha cobre 100% dos essenciais e do nível médio de atributos · Cobre parte, e o resto exige repetíveis | **100%** |
+| O-D2 | Preço das formas tardias (Bankai) | Fixo (500 em qualquer era) · Proporcional à renda da era em que libera | **Proporcional** |
+| Z-D7 | Zangetsu (do mapa de Zanpakutōs) | Nunca · Janela própria mais tarde · Primeira janela | **Janela própria mais tarde** |
+| Z-D8 | Assimetria da Bankai | Mínimo global na era 05 + compensação na Shikai · Aceitar a assimetria · Só compensação | **Mínimo na era 05 + compensação** |

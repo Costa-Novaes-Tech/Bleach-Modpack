@@ -2,7 +2,7 @@
 
 Pedido do usuário (D4 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md)): cada Zanpakutō canônica deve ter sua questline de obtenção **no momento da história em que faz sentido liberá-la**, inclusive as que ainda não estão no mod.
 
-**Estado:** princípios Z1–Z5 e decisões Z-D1 a Z-D5 aceitos em 18/12/2026; Z-D6 e Z-D7 abertas. Nada aqui altera decisões `DECIDIDO`. Depois de aprovado, o conteúdo migra para o GDD (M07 e M13).
+**Estado:** princípios Z1–Z5 e decisões Z-D1 a Z-D6 decididos em 18/12/2026; Z-D7 aberta. Nada aqui altera decisões `DECIDIDO`. Depois de aprovado, o conteúdo migra para o GDD (M07 e M13).
 
 ## Regras que este mapa respeita
 
@@ -41,7 +41,7 @@ Abre no treino do Urahara (MAIN-SUB-PREP-01). O jogador **escolhe uma entre vár
 | **Benihime** | Urahara | Mentor; aplica o treino | 01 | 09 (Kannonbiraki Benihime Aratame) | ✅ | O treino é a prova |
 | **Senbonzakura** | Byakuya | Aparece em MAIN-SUB-07 e leva a Rukia | 02 | 02 (Senbonzakura Kageyoshi) | ✅ | Superar quem te superou; a Shikai chega junto com o duelo contra o Byakuya na Soul Society |
 | **Zabimaru** | Renji | Rival vencido em MAIN-SUB-07 | 01 | 02 (Hihiō); 08 (Sōō) | — | Rivalidade que vira respeito; continua no segundo duelo (MAIN-SS-06) |
-| **Sode no Shirayuki** | Rukia | Guia do arco inteiro e quem te entrega a Asauchi | 03 | 08 (Hakka no Togame) | — | Promessa de resgate; pelo Z2, a Shikai só chega quando a Rukia recupera os poderes (era 03). Ver Z-D6 |
+| **Sode no Shirayuki** | Rukia | Guia do arco inteiro e quem te entrega a Asauchi | 03 | 08 (Hakka no Togame) | — | Promessa de resgate; pelo Z2, a Shikai só chega quando a Rukia recupera os poderes (era 03), decidido na Z-D6 |
 
 Fora desta janela:
 - **Zangetsu:** no Substituto, o Ichigo é contexto, não um NPC com quem o jogador se relaciona. Além disso, essa Zanpakutō é a mais ligada à biografia dele (P1). Fica para decisão própria (Z-D7).
@@ -115,10 +115,12 @@ Fora desta janela:
 | Z-D3 | Antagonistas (Gin, Tōsen, Aizen) | Legado depois da era 05, Aizen fora · Todos fora · Todos dentro | **Legado, Aizen fora** |
 | Z-D4 | Primeira Zanpakutō da fatia vertical | Benihime · Zangetsu · As duas como escolha | **Benihime** (revista pela Z-D5) |
 | Z-D5 | Quantas opções na primeira janela | Uma · Várias | **Várias**, pedido do usuário |
-| Z-D6 | Shikai da Sode no Shirayuki só na era 03 (Z2) | Manter · Exceção: liberar na era 02 | A decidir |
+| Z-D6 | Shikai da Sode no Shirayuki só na era 03 (Z2) | Manter · Exceção: liberar na era 02 | **Manter** (decidido) |
 | Z-D7 | Zangetsu como opção conquistável | Nunca · Janela própria mais tarde · Primeira janela | A decidir |
+| Z-D8 | Assimetria da Bankai entre Zanpakutōs (era 02 a 09) | Mínimo global na era 05 + compensação na Shikai · Aceitar · Só compensação | A decidir; ver [orçamento de SP](orcamento-sp-2026-12-18.md#5-o-problema-da-bankai-assimetria-entre-escolhas) |
 
 ### Respostas do usuário — 18/12/2026
 
 - **Z-D1 a Z-D4 — aceitas.**
 - **Z-D5 — decidida pelo usuário:** "Depois do arco do substituto podemos liberar mais de uma." A primeira janela passa a oferecer **4 opções** (Benihime, Senbonzakura, Zabimaru, Sode no Shirayuki). A Z-D4 vira "Benihime e Senbonzakura na fatia vertical; as outras quando houver kit".
+- **Z-D6 — decidida:** "Esperar a era 03." A Shikai da Sode no Shirayuki segue o Z2 sem exceção.
