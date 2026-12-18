@@ -17,13 +17,50 @@ public class CharacterData {
     public static final String ASAUCHI = "asauchi";
     private String zanpakutoIdentity = ASAUCHI;
     private final java.util.Set<String> unlockedTechniques = new java.util.HashSet<>();
+    /** Bought with SP (D3): same keys as unlockedForms / unlockedTechniques. Discovery alone no longer grants use. */
+    private final java.util.Set<String> purchasedForms = new java.util.HashSet<>();
+    private final java.util.Set<String> purchasedTechniques = new java.util.HashSet<>();
     private final Map<String, Double> techniqueMasteries = new HashMap<>();
     public static boolean knownIdentity(String identity) { return ASAUCHI.equals(identity) || RYUJIN.equals(identity) || HYORINMARU.equals(identity) || SENBONZAKURA.equals(identity) || BENIHIME.equals(identity) || NOZARASHI.equals(identity); }
     public boolean supportsForm(String form) { return knownIdentity(zanpakutoIdentity) && java.util.Set.of("sealed", "shikai", "bankai").contains(form); }
-    private String techniqueKey(String form, int slot) {
-        String suffix=(RYUJIN.equals(zanpakutoIdentity) || HYORINMARU.equals(zanpakutoIdentity) || BENIHIME.equals(zanpakutoIdentity))
-                ? com.bleachmod.common.technique.TechniqueDefinitions.find(zanpakutoIdentity,form,slot).map(d->d.id()).orElse("unavailable") : Integer.toString(slot);
-        return zanpakutoIdentity + "|" + form + "|" + suffix;
+    private String techniqueKey(String form, int slot) { return techniqueKey(zanpakutoIdentity, form, slot); }
+    private static String techniqueKey(String identity, String form, int slot) {
+        String suffix=(RYUJIN.equals(identity) || HYORINMARU.equals(identity) || BENIHIME.equals(identity))
+                ? com.bleachmod.common.technique.TechniqueDefinitions.find(identity,form,slot).map(d->d.id()).orElse("unavailable") : Integer.toString(slot);
+        return identity + "|" + form + "|" + suffix;
+    }
+    private static String formKey(String identity, String form) { return RYUJIN.equals(identity) ? form : identity + "|" + form; }
+    public boolean isFormPurchased(String form) { return supportsForm(form) && ("sealed".equals(form) || purchasedForms.contains(identityKey(form))); }
+    // The Asauchi keeps its prototype release until the first Zanpakuto choice replaces it (phase 1.4 g).
+    public void purchaseForm(String form) { if (supportsForm(form) && !"sealed".equals(form)) purchasedForms.add(identityKey(form)); }
+    public boolean isTechniquePurchased(String form, int slot) { return slot >= 1 && slot <= 4 && purchasedTechniques.contains(techniqueKey(form, slot)); }
+    public void purchaseTechnique(String form, int slot) { if (supportsForm(form) && !ASAUCHI.equals(zanpakutoIdentity) && slot >= 1 && slot <= 4) purchasedTechniques.add(techniqueKey(form, slot)); }
+    /** Dev kits, QA worlds and tests: owns every form and technique of the bound identity. Discovery is untouched. */
+    public void grantOwnedKit() {
+        purchaseForm("shikai"); purchaseForm("bankai");
+        for (var definition : com.bleachmod.common.technique.TechniqueDefinitions.all())
+            if (definition.identity().equals(zanpakutoIdentity) && !definition.id().equals("unavailable"))
+                purchasedTechniques.add(techniqueKey(zanpakutoIdentity, definition.form(), definition.slot()));
+    }
+    /**
+     * Save schema 10: Shikai/Bankai were bought once per player (skill "zanpakuto") and techniques were free.
+     * Never take access away: every discovered form the old level covered, every discovered technique and every
+     * technique the old mastery rule already opened becomes owned, per identity the character actually used.
+     */
+    public void migrateLegacyPurchases(int legacyZanpakutoLevel) {
+        for (String id : java.util.List.of(ASAUCHI, RYUJIN, HYORINMARU, SENBONZAKURA, BENIHIME, NOZARASHI)) {
+            boolean owned = id.equals(zanpakutoIdentity) || (RYUJIN.equals(id)
+                    ? unlockedForms.stream().anyMatch(f -> !f.contains("|")) || formMasteries.keySet().stream().anyMatch(k -> k.startsWith("zanpakuto:"))
+                    : unlockedForms.stream().anyMatch(f -> f.startsWith(id + "|")) || formMasteries.keySet().stream().anyMatch(k -> k.startsWith(id + "|")));
+            if (!owned) continue;
+            if (legacyZanpakutoLevel >= 1 && unlockedForms.contains(formKey(id, "shikai"))) purchasedForms.add(formKey(id, "shikai"));
+            if (legacyZanpakutoLevel >= 2 && unlockedForms.contains(formKey(id, "bankai"))) purchasedForms.add(formKey(id, "bankai"));
+            for (var definition : com.bleachmod.common.technique.TechniqueDefinitions.all()) {
+                if (!definition.identity().equals(id) || definition.id().equals("unavailable")) continue;
+                String key = techniqueKey(id, definition.form(), definition.slot());
+                if (unlockedTechniques.contains(key) || getZanpakutoMastery(id, definition.form()) >= definition.mastery()) purchasedTechniques.add(key);
+            }
+        }
     }
     public boolean isTechniqueDiscovered(String form, int slot) { return unlockedTechniques.contains(techniqueKey(form, slot)); }
     public void unlockTechnique(String form, int slot) { if (supportsForm(form) && !ASAUCHI.equals(zanpakutoIdentity) && slot >= 1 && slot <= 4) unlockedTechniques.add(techniqueKey(form, slot)); }
@@ -178,6 +215,10 @@ public class CharacterData {
         tag.put("unlockedForms", unlocks);
         CompoundTag techniques = new CompoundTag(); unlockedTechniques.forEach(key -> techniques.putBoolean(key, true));
         tag.put("unlockedTechniques", techniques);
+        CompoundTag boughtForms = new CompoundTag(); purchasedForms.forEach(key -> boughtForms.putBoolean(key, true));
+        tag.put("purchasedForms", boughtForms);
+        CompoundTag boughtTechniques = new CompoundTag(); purchasedTechniques.forEach(key -> boughtTechniques.putBoolean(key, true));
+        tag.put("purchasedTechniques", boughtTechniques);
         CompoundTag mastery = new CompoundTag(); techniqueMasteries.forEach(mastery::putDouble); tag.put("techniqueMasteries", mastery);
         return tag;
     }
@@ -190,6 +231,9 @@ public class CharacterData {
         String identity = tag.getString("zanpakutoIdentity");
         zanpakutoIdentity = !tag.contains("zanpakutoIdentity") ? RYUJIN : knownIdentity(identity) ? identity : ASAUCHI;
         if (tag.contains("unlockedTechniques")) { unlockedTechniques.clear(); unlockedTechniques.addAll(tag.getCompound("unlockedTechniques").getAllKeys()); }
+        // Key renames below predate purchases (schema 10), so purchasedTechniques never holds a retired key.
+        if (tag.contains("purchasedForms")) { purchasedForms.clear(); purchasedForms.addAll(tag.getCompound("purchasedForms").getAllKeys()); }
+        if (tag.contains("purchasedTechniques")) { purchasedTechniques.clear(); purchasedTechniques.addAll(tag.getCompound("purchasedTechniques").getAllKeys()); }
         if (tag.contains("techniqueMasteries")) {
             techniqueMasteries.clear(); CompoundTag values = tag.getCompound("techniqueMasteries");
             for (String key : values.getAllKeys()) { double value = values.getDouble(key); techniqueMasteries.put(key, Double.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0); }

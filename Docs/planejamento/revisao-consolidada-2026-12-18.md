@@ -108,3 +108,50 @@ O plano anterior usava o Shunpo como prova, porque o código dele já existe int
 - **R-3 — decidida:** party e crédito de co-op na **fase 2**.
 
 Com isso, a revisão não deixa nenhuma pendência para começar a fase 1.4.
+
+## 5. Andamento do código da fase 1.4
+
+### Etapas a e b — feitas em 18/12/2026
+
+A migração de save (etapa b) saiu junto da compra, porque uma não funciona sem a outra.
+
+**O que mudou no jogo:**
+
+- Shikai e Bankai agora são compradas **por Zanpakutō**. Trocar de Zanpakutō não dá a Shikai da nova de graça.
+- Cada técnica de slot é comprada. A Mastery só disponibiliza (D3, D5).
+- Os preços ficam em `<save>/bleachmod/progression/prices.json`, que é criado com os valores padrão se faltar. Também são enviados ao cliente. Para recalibrar, basta editar o arquivo e rodar `/bleachreload quests`.
+- Preços padrão:
+  - técnicas seladas 40/60/80/100;
+  - Shikai 200;
+  - técnicas da Shikai 80/120/160/200;
+  - Bankai por era (O-D2): 1.200 na era 05 (padrão, Senbonzakura e Hyōrinmaru), 1.650 na era 07 (Ryūjin) e 2.230 na era 09 (Benihime e Nozarashi);
+  - técnicas da Bankai em cerca de 3/4/5/6% da renda da mesma era.
+- O botão do rodapé da ficha (K) mostra a próxima compra. Clique esquerdo compra, clique direito mostra a próxima opção. É provisório, até a etapa f transformar o K na tela de caminho.
+- O HUD da Zanpakutō e a mensagem de bloqueio avisam quando a técnica está disponível mas falta comprar, com o preço.
+
+**Save (schema 9 → 10):**
+
+- Nenhum jogador perde acesso.
+- Shikai e Bankai descobertas que o nível antigo da skill cobria passam a ser compradas nas Zanpakutōs que o personagem de fato usou.
+- As técnicas descobertas e as que a Mastery antiga já abria também passam a ser compradas.
+- Zanpakutōs que o personagem nunca usou não ganham nada.
+
+**Detalhes técnicos:**
+
+- O nível da skill `zanpakuto` deixou de liberar formas. Sobra só para ler saves antigos.
+- O pré-requisito de missão `SKILL zanpakuto` passou a ler a compra da Zanpakutō ativa: 1 = Shikai, 2 = Bankai.
+- O campo `unlockOnSkillLevel` das formas da Zanpakutō não é mais lido.
+
+**Decisão provisória: a Asauchi.** Hoje ela tem uma liberação de protótipo, e existem testes para isso. Ela continua podendo comprar Shikai e Bankai, mas não tem técnicas. Isso sai na etapa g, quando a primeira escolha de Zanpakutō substituir a Asauchi na campanha.
+
+**Testes:**
+
+- 354 GameTests passando: os 349 de antes e 5 novos em `PurchaseGameTests`:
+  - compra por Zanpakutō;
+  - recusas;
+  - compra de slot depois da Mastery;
+  - migração do save v9;
+  - validação da tabela de preços.
+- Testes e ferramentas de QA que usam o kit completo agora chamam `grantOwnedKit()`.
+
+**Próxima:** etapa c, os prêmios de SP das missões no `story_catalog.json`.

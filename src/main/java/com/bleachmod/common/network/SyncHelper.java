@@ -72,7 +72,7 @@ public final class SyncHelper {
     }
 
     public static void questRegistry(ServerPlayer player) {
-        NetworkHandler.sendToPlayer(new SyncQuestRegistryS2C(QuestRegistry.serializeSagas(), QuestRegistry.serializeQuests(), FormRegistry.serialize()), player);
+        NetworkHandler.sendToPlayer(new SyncQuestRegistryS2C(QuestRegistry.serializeSagas(), QuestRegistry.serializeQuests(), FormRegistry.serialize(), com.bleachmod.common.progression.PriceTable.serialize()), player);
     }
 
     public static void appearanceTo(ServerPlayer subject, ServerPlayer observer) {

@@ -70,7 +70,7 @@ public final class RyujinQaSequence {
         boolean dash=index>=2,wall=index%2==1;int x=40*index;
         int y=p.serverLevel().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,0);
         var origin=new Vec3(x+.5,y,.5);p.teleportTo(p.serverLevel(),origin.x,origin.y,origin.z,0,index==4?-90:0);
-        d.getCharacter().bindZanpakuto("ryujin_jakka");d.getSkills().get("zanpakuto").setLevel(2);
+        d.getCharacter().bindZanpakuto("ryujin_jakka");d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for(String form:List.of("sealed","shikai","bankai")){d.getCharacter().unlockForm(form);d.getCharacter().setMastery("zanpakuto",form,100);}
         d.getCharacter().preserveLegacyTechniques();String form=dash?"bankai":"shikai";
         d.getCharacter().setActiveForm("zanpakuto",form);d.getCharacter().setSelectedForm("zanpakuto",form);

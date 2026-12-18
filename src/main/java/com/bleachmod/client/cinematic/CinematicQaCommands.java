@@ -100,7 +100,7 @@ public final class CinematicQaCommands {
         cleanTargets(p);ReleaseAnimationService.cancel(p);BenihimeEntranceService.cancel(p);RyujinTechniqueService.cancel(p);
         var d=PlayerCapability.get(p).orElse(null);if(d==null)return;
         p.getServer().setDifficulty(Difficulty.NORMAL,true);p.setGameMode(GameType.CREATIVE);
-        d.getCharacter().bindZanpakuto("ryujin_jakka");d.getSkills().get("zanpakuto").setLevel(2);
+        d.getCharacter().bindZanpakuto("ryujin_jakka");d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for(String form:List.of("sealed","shikai","bankai")) {
             d.getCharacter().unlockForm(form);d.getCharacter().setMastery("zanpakuto",form,100);
         }
@@ -154,7 +154,7 @@ public final class CinematicQaCommands {
     private static void benihime(ServerPlayer p){
         cleanTargets(p);ReleaseAnimationService.cancel(p);BenihimeEntranceService.cancel(p);RyujinTechniqueService.cancel(p);
         var d=PlayerCapability.get(p).orElse(null);if(d==null)return;
-        d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);
+        d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for(String form:List.of("sealed","shikai","bankai")){
             d.getCharacter().unlockForm(form);d.getCharacter().setMastery("zanpakuto",form,100);
         }
@@ -171,7 +171,7 @@ public final class CinematicQaCommands {
         cleanTargets(p);ReleaseAnimationService.cancel(p);BenihimeEntranceService.cancel(p);RyujinTechniqueService.cancel(p);
         RyujinBankaiEntranceService.cancel(p);
         var d=PlayerCapability.get(p).orElse(null);if(d==null)return;
-        d.getCharacter().bindZanpakuto("ryujin_jakka");d.getSkills().get("zanpakuto").setLevel(2);
+        d.getCharacter().bindZanpakuto("ryujin_jakka");d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for(String form:List.of("sealed","shikai","bankai")){
             d.getCharacter().unlockForm(form);d.getCharacter().setMastery("zanpakuto",form,100);
         }

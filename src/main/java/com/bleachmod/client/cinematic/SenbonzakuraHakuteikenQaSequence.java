@@ -251,7 +251,7 @@ public final class SenbonzakuraHakuteikenQaSequence {
             var d = PlayerCapability.get(p).orElseThrow(() -> new IllegalStateException("Missing player capability"));
             d.initializeShinigami();
             d.getCharacter().bindZanpakuto(CharacterData.SENBONZAKURA);
-            d.getSkills().get("zanpakuto").setLevel(2);
+            d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
             for (String form : List.of("sealed", "shikai", "bankai")) {
                 d.getCharacter().unlockForm(form);
                 d.getCharacter().setMastery("zanpakuto", form, 100);

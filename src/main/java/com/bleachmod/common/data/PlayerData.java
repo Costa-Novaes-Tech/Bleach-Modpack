@@ -118,7 +118,7 @@ public class PlayerData {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schemaVersion", 9);
+        tag.putInt("schemaVersion", 10);
         tag.put("guard", guard.save());
         tag.put("attributes", attributes.save());
         tag.put("quincy", quincy.save());
@@ -167,6 +167,8 @@ public class PlayerData {
         }
         dataLoaded = true;
         if (tag.getInt("schemaVersion") < 5 && tag.contains("character") && status.hasCreatedCharacter()) character.preserveLegacyTechniques();
+        // Schema 10 (phase 1.4 a): Shikai/Bankai bought per Zanpakuto and techniques bought per slot.
+        if (tag.contains("character") && tag.getInt("schemaVersion") < 10) character.migrateLegacyPurchases(skills.getLevel("zanpakuto"));
     }
 
     public void copyFrom(PlayerData other) {

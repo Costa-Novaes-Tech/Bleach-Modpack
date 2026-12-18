@@ -16,7 +16,7 @@ public final class SignatureAnimationGameTests {
     private static PlayerData d(FakePlayer p){return PlayerCapability.get(p).orElseThrow(()->new IllegalStateException("Missing capability"));}
     private static FakePlayer player(GameTestHelper h,String identity){
         var p=new FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"SignatureTest"));var pos=h.absolutePos(new net.minecraft.core.BlockPos(2,2,2));p.setPos(pos.getX(),h.getLevel().getMaxBuildHeight()-110,pos.getZ());p.setYRot(0);p.setNoGravity(true);p.setOnGround(true);h.getLevel().getChunkAt(p.blockPosition());
-        var d=d(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getSkills().get("zanpakuto").setLevel(2);
+        var d=d(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for(String f:List.of("sealed","shikai","bankai")){d.getCharacter().unlockForm(f);d.getCharacter().setMastery("zanpakuto",f,100);}
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(switch(identity){case "senbonzakura"->ModItems.SENBONZAKURA.get();case "benihime"->ModItems.BENIHIME.get();default->ModItems.ASAUCHI.get();}));return p;
     }

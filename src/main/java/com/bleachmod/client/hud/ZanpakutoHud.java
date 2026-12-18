@@ -71,11 +71,14 @@ public final class ZanpakutoHud {
                         name=Component.translatable(TechniqueDefinitions.IKKA.nameKey()).getString();
                 }
                 String key = "[" + keys[i].getTranslatedKeyMessage().getString() + "] ";
-                boolean available = unlocked && com.bleachmod.common.technique.TechniqueProgression.available(d.getCharacter(), form, slot);
+                boolean eligible = unlocked && com.bleachmod.common.technique.TechniqueProgression.available(d.getCharacter(), form, slot);
+                boolean available = eligible && d.getCharacter().isTechniquePurchased(form, slot);
                 g.drawString(mc.font, mc.font.plainSubstrByWidth(key + name, width - 16), 8, 33 + i * 25, available ? 0xFFFFFF : 0xA6A6A6, false);
                 if (definition.id().equals("unavailable")) continue;
                 String requirement = available ? Component.translatable("hud.bleachmod.mastery.technique", MasteryFeedback.value(d.getCharacter().getTechniqueMastery(form, slot))).getString()
                         : !unlocked ? Component.translatable("hud.bleachmod.mastery.form_locked").getString()
+                        : eligible ? Component.translatable("hud.bleachmod.technique.purchase",
+                                com.bleachmod.common.progression.PriceTable.slot(identity, form, slot)).getString()
                         : Component.translatable("hud.bleachmod.mastery.required", MasteryFeedback.value(d.getCharacter().getMastery("zanpakuto", form)), definition.mastery()).getString();
                 g.drawString(mc.font, mc.font.plainSubstrByWidth(requirement, width - 16), 8, 42 + i * 25, 0x85AAC2, false);
                 String resources = definition.drainPerTick() > 0

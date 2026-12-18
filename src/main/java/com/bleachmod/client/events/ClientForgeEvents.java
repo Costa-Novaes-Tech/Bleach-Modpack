@@ -136,6 +136,7 @@ public class ClientForgeEvents {
         com.bleachmod.client.gui.StoryToastManager.clear();
         com.bleachmod.common.quest.QuestRegistry.clearClient();
         com.bleachmod.common.evolution.FormRegistry.clearClient();
+        com.bleachmod.common.progression.PriceTable.clearClient();
     }
 
     private static void cycleForm(Minecraft mc) {

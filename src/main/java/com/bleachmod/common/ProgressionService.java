@@ -44,10 +44,76 @@ public final class ProgressionService {
             data.getCharacter().setMastery("hoho", "shunpo", 0.0D);
             return true;
         }
-        if (!"zanpakuto".equals(id)) return false;
-        int next=data.getSkills().getLevel(id)+1;
-        if (!data.getCharacter().isFormDiscovered(next==1?"shikai":"bankai")) return false;
-        return data.getSkills().tryPurchase(id,data.getResources());
+        if ("zanpakuto".equals(id)) {
+            // Legacy id from older clients: buy the next form of the bound Zanpakuto.
+            String next = data.getCharacter().isFormPurchased("shikai") ? "bankai" : "shikai";
+            return purchaseForm(data, next);
+        }
+        if (id == null || !id.startsWith("zanpakuto:")) return false;
+        String[] parts = id.split(":", -1);
+        if (parts.length == 2) return purchaseForm(data, parts[1]);
+        if (parts.length == 3 && parts[2].matches("[1-4]")) return purchaseTechnique(data, parts[1], Integer.parseInt(parts[2]));
+        return false;
+    }
+
+    /** One purchasable step of the bound Zanpakuto kit. {@code slot == 0} means the form itself. */
+    public record Offer(String form, int slot, int cost) {
+        public String id() { return slot == 0 ? "zanpakuto:" + form : "zanpakuto:" + form + ":" + slot; }
+    }
+
+    private static boolean canBuyKit(PlayerData data) {
+        return data.getStatus().hasCreatedCharacter()
+                && com.bleachmod.Reference.RACE_SHINIGAMI.equals(data.getCharacter().getRace());
+    }
+
+    /** Shikai or Bankai of the bound Zanpakuto. Discovery (mastery, quests) only makes it available (D5). */
+    public static boolean canPurchaseForm(PlayerData data, String form) {
+        CharacterData character = data.getCharacter();
+        if (!canBuyKit(data) || !("shikai".equals(form) || "bankai".equals(form))) return false;
+        if (character.isFormPurchased(form) || !character.isFormDiscovered(form)) return false;
+        return !"bankai".equals(form) || character.isFormPurchased("shikai");
+    }
+
+    public static boolean purchaseForm(PlayerData data, String form) {
+        if (!canPurchaseForm(data, form)) return false;
+        int cost = com.bleachmod.common.progression.PriceTable.form(data.getCharacter().getZanpakutoIdentity(), form);
+        if (cost < 0 || !data.getResources().consumeTrainingPoints(cost)) return false;
+        data.getCharacter().purchaseForm(form);
+        return true;
+    }
+
+    /** A technique slot opened by mastery, in a form the character already owns (D3). */
+    public static boolean canPurchaseTechnique(PlayerData data, String form, int slot) {
+        CharacterData character = data.getCharacter();
+        if (!canBuyKit(data) || slot < 1 || slot > 4 || !character.supportsForm(form) || !character.isFormPurchased(form)) return false;
+        return !character.isTechniquePurchased(form, slot) && com.bleachmod.common.technique.TechniqueProgression.available(character, form, slot);
+    }
+
+    public static boolean purchaseTechnique(PlayerData data, String form, int slot) {
+        if (!canPurchaseTechnique(data, form, slot)) return false;
+        int cost = com.bleachmod.common.progression.PriceTable.slot(data.getCharacter().getZanpakutoIdentity(), form, slot);
+        if (cost < 0 || !data.getResources().consumeTrainingPoints(cost)) return false;
+        data.getCharacter().purchaseTechnique(form, slot);
+        return true;
+    }
+
+    /** Everything the character could buy now, in path order: each form, then its slots. */
+    public static java.util.List<Offer> offers(PlayerData data) {
+        java.util.List<Offer> result = new java.util.ArrayList<>();
+        if (!canBuyKit(data)) return result;
+        String identity = data.getCharacter().getZanpakutoIdentity();
+        for (String form : com.bleachmod.common.progression.PriceTable.FORMS) {
+            if (canPurchaseForm(data, form)) result.add(new Offer(form, 0, com.bleachmod.common.progression.PriceTable.form(identity, form)));
+            for (int slot = 1; slot <= 4; slot++)
+                if (canPurchaseTechnique(data, form, slot)) result.add(new Offer(form, slot, com.bleachmod.common.progression.PriceTable.slot(identity, form, slot)));
+        }
+        return result;
+    }
+
+    /** Legacy "zanpakuto" skill tier for quest prerequisites: 1 = Shikai bought, 2 = Bankai bought. */
+    public static int zanpakutoTier(PlayerData data) {
+        CharacterData character = data.getCharacter();
+        return character.isFormPurchased("bankai") ? 2 : character.isFormPurchased("shikai") ? 1 : 0;
     }
     public static void normalize(PlayerData data) {
         data.refreshDerivedResources();

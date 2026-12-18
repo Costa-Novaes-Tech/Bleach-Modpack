@@ -3,6 +3,8 @@ package com.bleachmod.client.gui;
 import com.bleachmod.client.gui.layout.LayoutContext;
 import com.bleachmod.client.gui.layout.LayoutInteraction;
 import com.bleachmod.client.gui.layout.LayoutScreen;
+import com.bleachmod.client.hud.ZanpakutoHud;
+import com.bleachmod.common.ProgressionService;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.FormNames;
 import com.bleachmod.common.network.NetworkHandler;
@@ -12,13 +14,16 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 /**
- * Character sheet: player preview, resources, the seven attributes and the Zanpakuto
- * level purchase in the footer. Layout: gui_layouts/character.json.
+ * Character sheet: player preview, resources, the seven attributes and, in the footer, the
+ * Zanpakuto kit purchases (left click buys, right click shows the next offer). The footer is a
+ * stopgap until K becomes the path screen (phase 1.4 f). Layout: gui_layouts/character.json.
  * Attribute i follows {@link AttributeData#IDS} (also the order of attribute_icons.png).
  */
 public final class StatusScreen extends LayoutScreen {
     private float previewYaw;
     private boolean dragging;
+    private int offerIndex;
+    private String offerId = "";
 
     public StatusScreen() {
         super(Component.translatable("screen.bleachmod.status"), "character");
@@ -60,18 +65,28 @@ public final class StatusScreen extends LayoutScreen {
                             Math.max(0, points - cost))));
         }
 
-        int level = d.getSkills().getLevel("zanpakuto");
-        int cost = d.getSkills().skillCostForNextLevel("zanpakuto");
-        boolean discovered = character.isFormDiscovered(level == 0 ? "shikai" : "bankai");
-        boolean canBuy = level < 2 && discovered && points >= cost;
+        List<ProgressionService.Offer> offers = ProgressionService.offers(d);
+        if (offers.isEmpty()) {
+            offerId = "";
+            ctx.flag("skill_ok", false);
+            ctx.text("skill_label", Component.translatable("screen.bleachmod.kit.none"));
+            ctx.text("skill_tip", Component.translatable("screen.bleachmod.kit.none_tip"));
+            return ctx;
+        }
+        offerIndex = Math.floorMod(offerIndex, offers.size());
+        ProgressionService.Offer offer = offers.get(offerIndex);
+        offerId = offer.id();
+        boolean canBuy = points >= offer.cost();
+        Component name = offer.slot() == 0 ? FormNames.of(character, offer.form())
+                : Component.translatable(ZanpakutoHud.abilityKey(character.getZanpakutoIdentity(), offer.form(), offer.slot()));
         ctx.flag("skill_ok", canBuy);
-        ctx.text("skill_label", level >= 2 ? Component.translatable("screen.bleachmod.skill_max")
-                : !discovered ? Component.translatable("screen.bleachmod.training_required")
-                : Component.translatable("screen.bleachmod.skill_buy", level + 1, cost));
-        ctx.text("skill_tip", Component.translatable(level >= 2 ? "screen.bleachmod.skill_max"
-                : !discovered ? "screen.bleachmod.training_required"
-                : canBuy ? "screen.bleachmod.purchase_remaining" : "screen.bleachmod.insufficient_points",
-                Math.max(0, points - cost)));
+        ctx.text("skill_label", Component.translatable("screen.bleachmod.kit.buy", name, offer.cost()));
+        Component tip = Component.translatable(offer.slot() == 0 ? "screen.bleachmod.kit.form" : "screen.bleachmod.kit.technique",
+                name, FormNames.of(character, offer.form())).append("\n")
+                .append(Component.translatable(canBuy ? "screen.bleachmod.purchase_remaining" : "screen.bleachmod.insufficient_points",
+                        Math.max(0, points - offer.cost())));
+        if (offers.size() > 1) tip = tip.copy().append("\n").append(Component.translatable("screen.bleachmod.kit.cycle", offerIndex + 1, offers.size()));
+        ctx.text("skill_tip", tip);
         return ctx;
     }
 
@@ -81,8 +96,8 @@ public final class StatusScreen extends LayoutScreen {
             int index = Integer.parseInt(action.substring(4));
             if (index >= 0 && index < AttributeData.IDS.size())
                 NetworkHandler.sendToServer(new PurchaseAttributeC2S(AttributeData.IDS.get(index)));
-        } else if (action.equals("skill")) {
-            NetworkHandler.sendToServer(new UpdateSkillC2S("zanpakuto", UpdateSkillC2S.SkillAction.PURCHASE));
+        } else if (action.equals("skill") && !offerId.isEmpty()) {
+            NetworkHandler.sendToServer(new UpdateSkillC2S(offerId, UpdateSkillC2S.SkillAction.PURCHASE));
         }
     }
 
@@ -91,6 +106,10 @@ public final class StatusScreen extends LayoutScreen {
         LayoutInteraction.Hit hit = interaction.hitAt(mouseX, mouseY);
         if (button == 0 && hit != null && "preview".equals(hit.id())) {
             dragging = true;
+            return true;
+        }
+        if (button == 1 && hit != null && "skill".equals(hit.action())) {
+            offerIndex++;
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);

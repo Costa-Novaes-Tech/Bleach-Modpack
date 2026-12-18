@@ -57,7 +57,7 @@ public final class RyujinBankaiGameTests {
         var d = data(p);
         d.initializeShinigami();
         d.getCharacter().bindZanpakuto("ryujin_jakka");
-        d.getSkills().get("zanpakuto").setLevel(2);
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for (String form : List.of("shikai", "bankai")) {
             d.getCharacter().unlockForm(form);
             d.getCharacter().setMastery("zanpakuto", form, 100);

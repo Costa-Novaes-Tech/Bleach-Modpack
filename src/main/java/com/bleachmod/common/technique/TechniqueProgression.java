@@ -11,10 +11,15 @@ public final class TechniqueProgression {
     public static final int SHIKAI_MASTERY = 20, BANKAI_MASTERY = 25;
     private TechniqueProgression() { }
     public static int requirement(int slot) { return TechniqueDefinitions.slotRequirement(slot); }
+    /** Eligible to buy: mastery (or an earlier discovery) has opened the slot. */
     public static boolean available(CharacterData character, String form, int slot) {
         var definition = TechniqueDefinitions.find(character.getZanpakutoIdentity(), form, slot);
         return definition.isPresent() && !definition.get().id().equals("unavailable") && character.supportsForm(form) && (character.isTechniqueDiscovered(form, slot)
                 || character.getMastery("zanpakuto", form) >= definition.get().mastery());
+    }
+    /** Usable in combat: available and bought with SP (D3). */
+    public static boolean usable(CharacterData character, String form, int slot) {
+        return available(character, form, slot) && character.isTechniquePurchased(form, slot);
     }
     public static boolean equipped(ServerPlayer player, PlayerData data) {
         return switch (data.getCharacter().getZanpakutoIdentity()) {
@@ -47,13 +52,17 @@ public final class TechniqueProgression {
             player.displayClientMessage(Component.translatable("message.bleachmod.technique.mastery_required",
                     TechniqueDefinitions.require(data.getCharacter().getZanpakutoIdentity(), form, slot).mastery()), true); return false;
         }
+        if (!data.getCharacter().isTechniquePurchased(form, slot)) {
+            player.displayClientMessage(Component.translatable("message.bleachmod.technique.purchase_required",
+                    com.bleachmod.common.progression.PriceTable.slot(data.getCharacter().getZanpakutoIdentity(), form, slot)), true); return false;
+        }
         MasteryPracticeService.noteIntent(player);
         return true;
     }
     public static void unlockEligible(CharacterData character) {
         String form = character.getActiveForm();
         for (int slot = 1; slot <= 4; slot++) if (available(character, form, slot)) character.unlockTechnique(form, slot);
-        // Provisional practical milestones. Skill purchase and the transformation chain still apply.
+        // Practical milestones only make things available (D5): the SP purchase in ProgressionService still applies.
         if (character.getMastery("zanpakuto", "sealed") >= SHIKAI_MASTERY) character.unlockForm("shikai");
         if (character.isFormDiscovered("shikai") && character.getMastery("zanpakuto", "shikai") >= BANKAI_MASTERY) character.unlockForm("bankai");
     }

@@ -63,8 +63,9 @@ public final class BleachCommands {
             .then(literal("zanpakuto").then(argument("level",IntegerArgumentType.integer(0,2)).executes(ctx->mutate(ctx,(p,d)->{
                 int level=IntegerArgumentType.getInteger(ctx,"level");
                 d.getSkills().get("zanpakuto").setLevel(level);
-                if(level>=1)d.getCharacter().unlockForm("shikai");
-                if(level>=2)d.getCharacter().unlockForm("bankai");
+                // Dev shortcut: discover and buy the forms of the bound Zanpakuto (phase 1.4 a).
+                if(level>=1){d.getCharacter().unlockForm("shikai");d.getCharacter().purchaseForm("shikai");}
+                if(level>=2){d.getCharacter().unlockForm("bankai");d.getCharacter().purchaseForm("bankai");}
             }))))
             .then(literal("shunpo").then(argument("level",IntegerArgumentType.integer(0,1)).executes(ctx->mutate(ctx,(p,d)->{
                 int level=IntegerArgumentType.getInteger(ctx,"level");

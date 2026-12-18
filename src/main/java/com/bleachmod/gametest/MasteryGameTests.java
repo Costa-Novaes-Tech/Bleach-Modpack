@@ -71,7 +71,7 @@ public final class MasteryGameTests {
     }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void lockedSlotDoesNotConsumeResourcesAndControlTrainsItsOwnTechnique(GameTestHelper h) {
-        var p = player(h); var d = data(p); d.getCharacter().bindZanpakuto("hyorinmaru");
+        var p = player(h); var d = data(p); d.getCharacter().bindZanpakuto("hyorinmaru"); d.getCharacter().grantOwnedKit();
         // Isolate the selected target from nearby mobs created by parallel long-range kit fixtures.
         p.setPos(p.getX(), h.getLevel().getMaxBuildHeight() - 8, p.getZ());
         // The persistent GameTest world may retain earlier fixture mobs in this open-air cell.
@@ -103,7 +103,7 @@ public final class MasteryGameTests {
     }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void asauchiReleaseOnlyChangesSwordDamage(GameTestHelper h) {
-        var p = player(h); var d = data(p); d.getSkills().get("zanpakuto").setLevel(2);
+        var p = player(h); var d = data(p); d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai"); d.getCharacter().setMastery("zanpakuto", "shikai", 25);
         for (String form : java.util.List.of("sealed", "shikai", "bankai")) {
             d.getCharacter().setActiveForm("zanpakuto", form);
@@ -120,7 +120,7 @@ public final class MasteryGameTests {
     }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void sealedFireCutTrainsOnlyAtItsAcceptedImpact(GameTestHelper h) {
-        var p = player(h); var d = data(p); d.getCharacter().bindZanpakuto("ryujin_jakka");
+        var p = player(h); var d = data(p); d.getCharacter().bindZanpakuto("ryujin_jakka"); d.getCharacter().grantOwnedKit();
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.RYUJIN_JAKKA.get()));
         var z = target(h, p); TechniqueService.executeSlot(p, d, 1);
         h.assertTrue(!TechniqueService.isIgnitionActive(d) && d.getCharacter().getTechniqueMastery("sealed", 1) == 0, "Preparation awarded practice or ignited the sealed sword");
@@ -136,7 +136,7 @@ public final class MasteryGameTests {
         h.assertTrue(d.getCharacter().getMastery("zanpakuto", "sealed") == 0, "Invulnerable target earned practice");
         z.setInvulnerable(false); d.getCharacter().bindZanpakuto("hyorinmaru");
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.HYORINMARU.get()));
-        d.getSkills().get("zanpakuto").setLevel(2); d.getCharacter().unlockForm("shikai");
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit(); d.getCharacter().unlockForm("shikai");
         d.getCharacter().setMastery("zanpakuto", "shikai", 40); d.getCharacter().setActiveForm("zanpakuto", "shikai");
         // Forge FakePlayer rejects vanilla damage; dispatch the accepted hurt/damage pipeline explicitly.
         var hit = new net.minecraftforge.event.entity.living.LivingHurtEvent(p, p.damageSources().mobAttack(z), 1);

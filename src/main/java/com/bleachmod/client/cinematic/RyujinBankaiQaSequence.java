@@ -148,7 +148,7 @@ public final class RyujinBankaiQaSequence {
             appearance.setHairColor(0x1E2846);
             appearance.setEyeColor(0x93D7FF);
         }
-        d.getSkills().get("zanpakuto").setLevel(2);
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for(String form:List.of("sealed","shikai","bankai")) {d.getCharacter().unlockForm(form);d.getCharacter().setMastery("zanpakuto",form,100);}
         d.getCharacter().preserveLegacyTechniques();d.getCharacter().setActiveForm("zanpakuto","shikai");d.getCharacter().setSelectedForm("zanpakuto","bankai");
         // Presentation matrix must not be truncated by passive Reiatsu drain.

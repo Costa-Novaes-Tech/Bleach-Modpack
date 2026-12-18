@@ -203,7 +203,7 @@ public final class HyorinmaruQaSequence {
         p.teleportTo(p.serverLevel(), origin.x, origin.y, origin.z, 0, 0);
 
         d.getCharacter().bindZanpakuto("hyorinmaru");
-        d.getSkills().get("zanpakuto").setLevel(2);
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for (String form : List.of("sealed", "shikai", "bankai")) {
             d.getCharacter().unlockForm(form);
             d.getCharacter().setMastery("zanpakuto", form, 100);

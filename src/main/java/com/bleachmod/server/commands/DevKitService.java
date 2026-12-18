@@ -147,7 +147,7 @@ public final class DevKitService {
         var character = data.getCharacter();
         character.unlockForm("sealed");
         if (CharacterData.ASAUCHI.equals(character.getZanpakutoIdentity())) return;
-        data.getSkills().get("zanpakuto").setLevel(2);
+        data.getSkills().get("zanpakuto").setLevel(2);data.getCharacter().grantOwnedKit();
         for (String form : List.of("shikai", "bankai")) {
             var def = FormRegistry.getForm("shinigami", "zanpakuto", form);
             character.unlockForm(form);

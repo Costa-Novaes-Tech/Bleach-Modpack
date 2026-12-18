@@ -98,7 +98,7 @@ public final class RyujinGameTests {
     public static void freeReiatsuMaintainsTransformationsAtZeroBalance(GameTestHelper helper) {
         FakePlayer player = player(helper);
         PlayerData data = data(player);
-        data.getSkills().get("zanpakuto").setLevel(2);
+        data.getSkills().get("zanpakuto").setLevel(2);data.getCharacter().grantOwnedKit();
         data.getCharacter().unlockForm("shikai");
         data.getCharacter().unlockForm("bankai");
         data.getCharacter().setMastery("zanpakuto", "shikai", 100);
@@ -128,7 +128,7 @@ public final class RyujinGameTests {
     private static FakePlayer player(GameTestHelper helper) {
         FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "RyujinTest"));
         data(player).initializeShinigami(); data(player).getCharacter().bindZanpakuto("ryujin_jakka"); data(player).getCharacter().preserveLegacyTechniques();
-        data(player).getSkills().get("zanpakuto").setLevel(2);
+        data(player).getSkills().get("zanpakuto").setLevel(2);data(player).getCharacter().grantOwnedKit();
         data(player).getCharacter().unlockForm("shikai"); data(player).getCharacter().unlockForm("bankai");
         data(player).getCharacter().setMastery("zanpakuto", "shikai", 25);
         player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.RYUJIN_JAKKA.get()));

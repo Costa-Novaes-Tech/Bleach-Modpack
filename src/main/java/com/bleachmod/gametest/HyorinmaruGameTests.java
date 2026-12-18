@@ -29,7 +29,7 @@ public final class HyorinmaruGameTests {
     }
     private static void release(FakePlayer p, String form) {
         var d = data(p); d.getCharacter().bindZanpakuto("hyorinmaru"); d.getCharacter().preserveLegacyTechniques();
-        d.getSkills().get("zanpakuto").setLevel(2);
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto", "shikai", 100);
         d.getCharacter().setActiveForm("zanpakuto", form);
