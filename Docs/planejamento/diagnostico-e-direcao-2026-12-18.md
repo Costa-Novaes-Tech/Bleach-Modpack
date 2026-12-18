@@ -106,7 +106,7 @@ A obra já está pesquisada a fundo na [base de conhecimento](../game-design/00-
 
 | Fase | Conteúdo | Por quê |
 |---|---|---|
-| 0. Higiene (curta) | Tirar o peso das evidências do repositório; um documento de estado curto e único | Proteger o projeto antes de crescer |
+| 0. Higiene (adiada: depende de contato com os outros integrantes) | Tirar o peso das evidências do repositório; um documento de estado curto e único | Proteger o projeto antes de crescer |
 | 1. Fundações | Fechar P0/P1 de progressão (migração de atributos e compra por SP); abrir **M14** e um M12 mínimo; **A2 tela de caminho**; base do guia contextual | É a base de tudo o que vem depois |
 | 2. Fatia vertical | **Arco Substituto inteiro jogável** (10 missões); A3 isca nas missões do Uryū; A1 Denreishinki com proteções contra grind; A4 técnicas por feitos e técnicas-ápice; ação segurada começando pelo Konsō; teste com dois clientes | Uma experiência completa e honesta (regra 9 do M01) |
 | 3. Soul Society | As 18 missões; Ōetsu e reposição da Asauchi | Continuação da campanha |
@@ -116,7 +116,7 @@ A obra já está pesquisada a fundo na [base de conhecimento](../game-design/00-
 
 ## 8. Decisões do usuário
 
-1. Norte e fases: **aprovados com ajustes** em 18/12/2026; os ajustes ainda serão detalhados pelo usuário.
+1. Norte e fases: **aprovados com ajuste** em 18/12/2026. A higiene (fase 0) fica para depois, porque depende de contato com os outros integrantes. As demais fases não dependem deles, e a próxima é a fase 1 (fundações).
 2. ~~Mapas e áudios de terceiros~~: respondido em 18/12/2026; produção própria, sem pendência.
 3. Visual: **congelado**, só correções (inclui o áudio da Ryūjin e da Benihime) até o arco Substituto estar jogável. Decidido em 18/12/2026.
 4. Multiplayer: **cooperação PvE primeiro**; PvP depois do arco Substituto. Decidido em 18/12/2026.
