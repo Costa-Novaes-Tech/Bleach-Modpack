@@ -64,7 +64,7 @@ missão concluída → SP pendente → resgate no diário → requisito cumprido
 → próxima técnica disponível, tudo visível na tela de caminho
 ```
 
-O plano anterior usava o Shunpo como prova, porque o código dele já existe inteiro. Se a resposta da R-2 levar o Shunpo para a era 02, a prova passa a ser a **primeira Zanpakutō**:
+O plano anterior usava o Shunpo como prova, porque o código dele já existe inteiro. Como a R-2 levou o Shunpo para a era 02, a prova passa a ser a **primeira Zanpakutō**:
 - treino do Urahara (MAIN-SUB-PREP-01);
 - escolha entre Benihime e Senbonzakura;
 - compra da Shikai da Benihime;
@@ -78,7 +78,7 @@ O plano anterior usava o Shunpo como prova, porque o código dele já existe int
 |---|---|---|---|
 | **a. Preços e compra** | Tabela de preços em JSON; Shikai e Bankai compradas **por Zanpakutō**; compra de técnica por slot; `unlockEligible` só disponibiliza | `ProgressionService`, `SkillsData`, `TechniqueProgression`, novo `data/bleachmod/progression/prices.json` | GameTests de compra, recusa por falta de SP e troca de Zanpakutō sem Shikai grátis |
 | **b. Migração de save** | Schema 9 → 10: as compras atuais de Shikai e Bankai passam para a Zanpakutō ativa | `PlayerData` | GameTest com save v9 |
-| **c. Prêmios das missões** | SP do orçamento no `story_catalog.json` (cerca de 2.300 SP no Substituto); prêmios de capacidade só disponibilizam (se R-1 = sim) | `story_catalog.json`, `rewards/` | GameTest "a campanha cobre os essenciais da era 01" |
+| **c. Prêmios das missões** | SP do orçamento no `story_catalog.json` (cerca de 2.200 SP no Substituto); prêmios de capacidade só disponibilizam (R-1) | `story_catalog.json`, `rewards/` | GameTest "a campanha cobre os essenciais da era 01" |
 | **d. Etapas salvas** | Falha volta ao último marco; MAIN-SUB-PREP-01 em duas etapas | `QuestProgress`, `QuestService` | GameTest: perder para o Urahara não refaz a Ururu |
 | **e. Era pessoal** | Marco de era do personagem; Bankai nunca antes da era 05 | Novo campo no personagem; `TechniqueProgression` | GameTest de portão |
 | **f. Tela de caminho** | K vira a tela de caminho, com os estados do M14 (trancada, falta requisito, disponível, adquirida, comprometida), SP pendente e "acompanhar" | `StatusScreen` e `client/gui/layout` | Teste de tela no cliente de QA |
@@ -100,3 +100,11 @@ O plano anterior usava o Shunpo como prova, porque o código dele já existe int
 | R-1 | D5: prêmios de missão que hoje **entregam** skill ou forma passam a só **disponibilizar** a compra? | Sim, mantendo a leitura de saves antigos · Não | **Sim**: é o que a D3 já pede |
 | R-2 | Em que era o jogador aprende o Shunpo? | Era 02, com a Yoruichi na Soul Society · Era 01, com a Yoruichi ainda gato na loja do Urahara | **Era 02**, como na obra e no M13. A prova da fase 1.4 passa a ser a primeira Zanpakutō |
 | R-3 | Quando entra a party do co-op? | Fase 2, com o teste de dois clientes · Fase 1.4 | **Fase 2**: a 1.4 prova o laço de um jogador |
+
+### Respostas do usuário — 18/12/2026
+
+- **R-1 — decidida:** "Só disponibilizar". A D5 da auditoria fica decidida.
+- **R-2 — decidida:** Shunpo na **era 02**, com a Yoruichi na Soul Society. O orçamento foi ajustado: era 01 ≈ 2.200 SP, era 02 ≈ 5.800 SP. A prova da fase 1.4 é a primeira Zanpakutō.
+- **R-3 — decidida:** party e crédito de co-op na **fase 2**.
+
+Com isso, a revisão não deixa nenhuma pendência para começar a fase 1.4.

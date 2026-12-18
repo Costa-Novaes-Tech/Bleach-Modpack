@@ -139,8 +139,10 @@ Proposta: registrar a Mastery de disciplina para `zanjutsu`, `hakuda`, `hoho` e 
 - **D2 — decidida:** a primeira fonte de SP são as **missões da campanha**, com valores provisórios.
 - **D3 — decidida:** **a Mastery disponibiliza e o SP compra** as técnicas por slot. Cuidado pedido pelo usuário: as fontes não podem dar SP de menos. É preciso um **orçamento da economia de SP** que liste todos os gastos (atributos, estilos, formas, técnicas, Shunpo, Kidō e futuros) contra todas as fontes.
 - **D4 — reformulada:** cada Zanpakutō canônica ganha sua questline **no momento da história em que faz sentido liberá-la**. Isso vale para todas, inclusive as que ainda não estão no mod. Próxima entrega: um mapa Zanpakutō → arco → motivo narrativo.
-- **D5:** ainda não perguntada; recomendação mantida.
+- **D5 — decidida em 18/12/2026:** "Só disponibilizar". `SkillReward` e `TransformationReward` passam a disponibilizar a compra com SP, e saves antigos que já receberam algo continuam com ele.
 
 ## 8. Próximo passo sugerido
+
+> **Atualização de 18/12/2026:** o Shunpo foi para a era 02 (R-2 da [revisão consolidada](revisao-consolidada-2026-12-18.md)), e a prova da fase 1.4 passou a ser a primeira Zanpakutō. O texto abaixo fica como registro.
 
 Depois das decisões, o passo **1.4** pode usar o Shunpo como **primeira fatia completa**: a missão dá SP → Yoruichi disponibiliza → as esquivas contam → o jogador compra → a Mastery cresce → tudo aparece na **tela de caminho (A2)**. Isso prova o contrato do PRG-06 de ponta a ponta com código que já existe. Os GameTests acima entram no mesmo pacote. Não há migração para 5 atributos, porque a D1 manteve os estilos.

@@ -87,8 +87,8 @@ Para não virar a melhor forma de progredir, os repetíveis rendem **cerca de me
 | Era | Essenciais do kit (K) | Atributos (A) | Total da campanha | Missões | Média por missão |
 |---|---|---|---|---|---|
 | 00 Limiar | — | 3 níveis para ensinar a comprar | **300** | prólogo | — |
-| 01 Substituto | Shunpo 100 (era a confirmar, ver revisão de 18/12) + 2 técnicas seladas 100 + Shikai 200 + 1 técnica da Shikai 80 = **480** | Nível médio 2 (`350 × 2 × 3` = 2.100), menos os 300 da era 00 = **1.800** | **≈ 2.300** | 10 | ≈ 230 |
-| 02 Soul Society | 3 técnicas da Shikai (480) + Kidō básico, ~3 feitiços (≈ 300) = **≈ 800** | Do nível 2 ao 4: **4.900** | **≈ 5.700** | 18 | ≈ 315 |
+| 01 Substituto | 2 técnicas seladas 100 + Shikai 200 + 1 técnica da Shikai 80 = **380** | Nível médio 2 (`350 × 2 × 3` = 2.100), menos os 300 da era 00 = **1.800** | **≈ 2.200** | 10 | ≈ 220 |
+| 02 Soul Society | Shunpo 100 (com a Yoruichi, R-2) + 3 técnicas da Shikai (480) + Kidō básico, ~3 feitiços (≈ 300) = **≈ 900** | Do nível 2 ao 4: **4.900** | **≈ 5.800** | 18 | ≈ 320 |
 
 **Distribuição dentro da era:** a missão não paga média fixa. Missões de chefe e de marco pagam mais, como MAIN-SUB-05 (Grand Fisher), MAIN-SUB-07 (Renji) e MAIN-SUB-PREP-01. A soma da era é o que precisa bater.
 

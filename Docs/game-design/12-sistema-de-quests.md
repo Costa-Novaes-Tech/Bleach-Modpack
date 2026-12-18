@@ -65,7 +65,7 @@ Trancada ──requisitos──▶ Disponível ──aceitar no NPC ou no painel
 
 - **Q1 — O servidor decide.** Início, progresso, conclusão e prêmio só acontecem no servidor (já é assim no código).
 - **Q2 — Prêmio principal único por personagem** (M09-09B). Repetir ou ajudar não paga de novo.
-- **Q3 — Disponibilizar não é comprar.** Prêmios de capacidade só **disponibilizam** a compra com SP. Segue da D3 da [auditoria P0](../planejamento/auditoria-p0-progressao-2026-12-18.md); a D5, que aplica isso a `SkillReward` e `TransformationReward`, **ainda precisa de confirmação explícita**. Saves antigos continuam lendo.
+- **Q3 — Disponibilizar não é comprar.** Prêmios de capacidade só **disponibilizam** a compra com SP. Segue da D3 da [auditoria P0](../planejamento/auditoria-p0-progressao-2026-12-18.md); a D5 (decidida em 18/12/2026) aplica isso a `SkillReward` e `TransformationReward`. Saves antigos continuam lendo.
 - **Q4 — Missão não inicia sozinha.** O início é sempre deliberado, pelo NPC ou pelo painel (M13-01A/02A). Concluir uma missão não dispara a seguinte nem muda a era de todos.
 - **Q5 — Conclusão não se perde.** Desconectar, morrer ou mudar de dimensão não apaga etapas vencidas.
 
