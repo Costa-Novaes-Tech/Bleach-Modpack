@@ -43,7 +43,8 @@ Por isso este orçamento parte de uma garantia: **quem joga a campanha nunca fic
 |---|---|---|
 | Técnicas de slot: 4 por forma (selada, Shikai, Bankai), 12 por Zanpakutō | A partir da primeira janela (fim da era 01) | A Mastery abre os slots com 0/20/40/60 |
 | Kidō: Hadō e Bakudō | Era 02 em diante | Ainda não existe catálogo. O atributo Kidō não tem uso em gameplay hoje |
-| Hohō além do Shunpo; Hakuda avançado (Shunkō) | Eras 02 e 05 | Shunkō depende da Soi Fon e da Yoruichi |
+| Técnicas de Hakuda: 4 slots na postura de mãos livres (REV-CMB-01) | Era 02 em diante | Mesma lógica de compra por slot das técnicas da Zanpakutō |
+| Hohō além do Shunpo; Shunkō | Eras 02 e 05 | Shunkō depende da Soi Fon e da Yoruichi |
 | Nova Zanpakutō principal (troca, Z-D2) | Toda janela nova | É preciso recomprar o kit da nova Zanpakutō. As compras da antiga ficam guardadas |
 | Outras raças: evoluções Hollow, Blut, Hirenkyaku, Vollständig, Fullbring, híbridos | Conforme o M07 | Mesma regra de orçamento (seção 6) |
 
@@ -86,7 +87,7 @@ Para não virar a melhor forma de progredir, os repetíveis rendem **cerca de me
 | Era | Essenciais do kit (K) | Atributos (A) | Total da campanha | Missões | Média por missão |
 |---|---|---|---|---|---|
 | 00 Limiar | — | 3 níveis para ensinar a comprar | **300** | prólogo | — |
-| 01 Substituto | Shunpo 100 + 2 técnicas seladas 100 + Shikai 200 + 1 técnica da Shikai 80 = **480** | Nível médio 2 (`350 × 2 × 3` = 2.100), menos os 300 da era 00 = **1.800** | **≈ 2.300** | 10 | ≈ 230 |
+| 01 Substituto | Shunpo 100 (era a confirmar, ver revisão de 18/12) + 2 técnicas seladas 100 + Shikai 200 + 1 técnica da Shikai 80 = **480** | Nível médio 2 (`350 × 2 × 3` = 2.100), menos os 300 da era 00 = **1.800** | **≈ 2.300** | 10 | ≈ 230 |
 | 02 Soul Society | 3 técnicas da Shikai (480) + Kidō básico, ~3 feitiços (≈ 300) = **≈ 800** | Do nível 2 ao 4: **4.900** | **≈ 5.700** | 18 | ≈ 315 |
 
 **Distribuição dentro da era:** a missão não paga média fixa. Missões de chefe e de marco pagam mais, como MAIN-SUB-05 (Grand Fisher), MAIN-SUB-07 (Renji) e MAIN-SUB-PREP-01. A soma da era é o que precisa bater.
@@ -112,7 +113,7 @@ A curva é quadrática, então a renda das eras finais precisa crescer junto. A 
 
 ## 5. O problema da Bankai: assimetria entre escolhas
 
-Com o Z2, cada Zanpakutō libera a Bankai do jogador numa era diferente:
+Com o Z2 sozinho, antes do mínimo da era 05, cada Zanpakutō liberaria a Bankai do jogador numa era diferente:
 
 | Bankai do jogador disponível | Zanpakutōs |
 |---|---|

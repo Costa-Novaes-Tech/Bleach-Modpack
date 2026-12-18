@@ -17,6 +17,8 @@ Ainda falta para cada uma: ficha própria, valores e ordem de implementação.
 
 ## 2. Ideias novas em discussão (não aprovadas)
 
+> **Atualização de 18/12/2026:** "segure para fazer" e o guia dentro do jogo foram decididos no [M14](../game-design/14-interface-e-feedback.md) (M14-02A e M14-01B). O texto abaixo fica como registro da ideia original.
+
 - **Sistema genérico de "segure para fazer"** com animação: Konsō, Jinzen, forja/reposição com Ōetsu, Ginto/Seele Schneider, comida e **devoração Hollow** (pedido do usuário). Interrupção por dano dá risco à ação. Aproveitar as animações de comer/beber do humanoide v7.
 - **Guia dentro do jogo**, para o jogador nunca precisar de wiki ou vídeo. Candidatos: a voz do espírito da Zanpakutō (Shinigami), o instinto ou a fome (Hollow), o Denreishinki como interface de informação, e análise do alvo pela percepção espiritual (M04a).
 - **Ordem de prioridade proposta:** preencher o arco Substituto jogável antes de mais polimento visual.

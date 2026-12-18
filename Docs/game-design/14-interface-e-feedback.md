@@ -264,6 +264,7 @@ O congelamento visual vale aqui: as cinemáticas novas ficam especificadas agora
 - **Explorando:** só a missão acompanhada; os recursos aparecem quando mudam ou ficam baixos.
 - **Em postura de combate:** barras, os 4 slots, Kidō e forma ativa.
 - O jogador pode fixar qualquer elemento nas opções.
+- **Prêmio pendente** (M12-01B): enquanto houver prêmio de missão a resgatar, um sinal fica no HUD e no ícone do diário, em qualquer modo.
 
 ### M14-02C — Confirmação só para o irreversível — `DECIDIDO`
 

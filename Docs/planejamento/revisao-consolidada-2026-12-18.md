@@ -1,0 +1,102 @@
+# Revisão consolidada antes do código — 18/12/2026
+
+Pedido do usuário: "Revisar antes" de começar o código da fatia vertical (fase 1.4).
+
+O documento tem três partes:
+1. todas as decisões de hoje numa página;
+2. as contradições encontradas entre os documentos e o que foi corrigido;
+3. o plano do código, para revisar antes de começar.
+
+## 1. Decisões de hoje
+
+| Tema | Decisão | Onde está |
+|---|---|---|
+| Atributos | **Estilos por raça**: 4 bases comuns + estilos próprios; sem Potência única | REV-ATR-01 no [M05](../game-design/05-atributos-e-recursos.md) |
+| Fonte de SP | Missões da campanha primeiro | [Auditoria P0](auditoria-p0-progressao-2026-12-18.md), D2 |
+| Técnicas | A Mastery disponibiliza; o SP compra | Auditoria P0, D3 |
+| Garantia de SP | A campanha cobre 100% dos essenciais de cada era | [Orçamento de SP](orcamento-sp-2026-12-18.md), O-D1 |
+| Preço da Bankai | Proporcional à renda da era em que libera | Orçamento, O-D2 |
+| Zanpakutōs | Cada uma abre quando faz sentido na história; Shikai e Bankai seguem a era da obra | [Mapa de Zanpakutōs](mapa-zanpakutos-por-era-2026-12-18.md), Z1–Z5 |
+| Bankai | Nunca antes da era 05, com compensação na Shikai; vale também para as outras raças | Mapa, Z6; orçamento, seção 6.1 |
+| Primeira janela | 5 opções no fim do Substituto: Benihime, Senbonzakura, Zabimaru, Sode no Shirayuki, Zangetsu | Mapa, Z-D5 e Z-D7 |
+| Sode no Shirayuki | Shikai só na era 03 | Mapa, Z-D6 |
+| Zangetsu | Kit que evolui por arco; descoberta da verdadeira na era 08; Mugetsu como sacrifício | Mapa, Z-D7 |
+| Antagonistas | Gin e Tōsen como legado depois da era 05; Aizen fora | Mapa, Z-D3 |
+| Troca de Zanpakutō | Por processo dentro da história, com histórico preservado | Mapa, Z-D2 |
+| Comandos de combate | **A postura define o kit**: espada (1–4 da forma ativa), mãos (1–4 de Hakuda), Kidō com tecla própria | [M14](../game-design/14-interface-e-feedback.md), M14-01A; REV-CMB-01 no M06 |
+| Guia | Diário único com "pele" por raça (Denreishinki para o Shinigami) | M14-01B |
+| Status e caminho | Uma tela só (K) | M14-01C |
+| Ensino | Campanha + dica na primeira vez | M14-01D |
+| Segurar para fazer | Fora da luta com animação simples; em luta, três tipos (carga, preparo, canalização); cinemática só no topo | M14-02A |
+| HUD | Adaptativo | M14-02B |
+| Confirmação | Só para o irreversível | M14-02C |
+| Co-op (tela) | Chamada da técnica + painel da party | M14-02D |
+| Acessibilidade | Pacote básico na fatia vertical | M14-03A |
+| Perda | Estado comprometido + caminho de recuperação | M14-03B |
+| Orientação | Bússola, marcadores sobre NPC e local, aba de locais; mapa próprio depois | M14-03C |
+| Falha em missão | Volta ao último marco | [M12](../game-design/12-sistema-de-quests.md), M12-01A |
+| Prêmio | Resgatado no diário, com sinal de pendente | M12-01B |
+| Co-op (missões) | Avança quem participa; cada um recebe o próprio prêmio uma vez | M12-01C |
+| Era dos portões | Progresso pessoal de cada personagem | M12-01D |
+
+## 2. Contradições encontradas
+
+| # | Problema | O que foi feito |
+|---|---|---|
+| 1 | O M12 citava a **D5** como decidida (prêmios só disponibilizam), mas ela nunca foi perguntada | Corrigido no M12. **Pergunta R-1** abaixo |
+| 2 | O orçamento põe o **Shunpo na era 01**, mas o M13 só traz a Yoruichi jogável na Soul Society (MAIN-SS-PREP-01, era 02). Na obra, no Substituto ela ainda é um gato na loja do Urahara | Marcado no orçamento. **Pergunta R-2** abaixo |
+| 3 | A seção 5 do orçamento listava Bankais na era 02 sem dizer que era a situação **antes** do Z6 | Corrigido |
+| 4 | O orçamento não contava as **4 técnicas de Hakuda** da postura de mãos livres | Acrescentado como gasto |
+| 5 | O M14 não mostrava o **sinal de prêmio pendente** decidido no M12 | Acrescentado ao M14-02B |
+| 6 | O documento de referências ainda tratava "segure para fazer" e o guia como **não aprovados** | Nota de atualização apontando para o M14 |
+| 7 | A fase 1 do diagnóstico ainda citava **migração de atributos**, que caiu com a D1 | Corrigido, com o andamento da fase |
+| 8 | O **crédito de co-op** (M12-01C) precisa de party, e o mod **não tem sistema de party** | **Pergunta R-3** abaixo |
+
+## 3. Plano do código
+
+### 3.1. O que a fase 1.4 prova
+
+O laço central do jogo, de ponta a ponta:
+
+```text
+missão concluída → SP pendente → resgate no diário → requisito cumprido
+→ capacidade disponível → compra com SP → Mastery pela prática
+→ próxima técnica disponível, tudo visível na tela de caminho
+```
+
+O plano anterior usava o Shunpo como prova, porque o código dele já existe inteiro. Se a resposta da R-2 levar o Shunpo para a era 02, a prova passa a ser a **primeira Zanpakutō**:
+- treino do Urahara (MAIN-SUB-PREP-01);
+- escolha entre Benihime e Senbonzakura;
+- compra da Shikai da Benihime;
+- técnicas por slot.
+
+É mais trabalho, porque a escolha da Zanpakutō hoje só existe por comando de desenvolvimento. Em troca, é o coração da fatia vertical.
+
+### 3.2. Etapas propostas
+
+| Etapa | O que muda | Arquivos principais | Testes |
+|---|---|---|---|
+| **a. Preços e compra** | Tabela de preços em JSON; Shikai e Bankai compradas **por Zanpakutō**; compra de técnica por slot; `unlockEligible` só disponibiliza | `ProgressionService`, `SkillsData`, `TechniqueProgression`, novo `data/bleachmod/progression/prices.json` | GameTests de compra, recusa por falta de SP e troca de Zanpakutō sem Shikai grátis |
+| **b. Migração de save** | Schema 9 → 10: as compras atuais de Shikai e Bankai passam para a Zanpakutō ativa | `PlayerData` | GameTest com save v9 |
+| **c. Prêmios das missões** | SP do orçamento no `story_catalog.json` (cerca de 2.300 SP no Substituto); prêmios de capacidade só disponibilizam (se R-1 = sim) | `story_catalog.json`, `rewards/` | GameTest "a campanha cobre os essenciais da era 01" |
+| **d. Etapas salvas** | Falha volta ao último marco; MAIN-SUB-PREP-01 em duas etapas | `QuestProgress`, `QuestService` | GameTest: perder para o Urahara não refaz a Ururu |
+| **e. Era pessoal** | Marco de era do personagem; Bankai nunca antes da era 05 | Novo campo no personagem; `TechniqueProgression` | GameTest de portão |
+| **f. Tela de caminho** | K vira a tela de caminho, com os estados do M14 (trancada, falta requisito, disponível, adquirida, comprometida), SP pendente e "acompanhar" | `StatusScreen` e `client/gui/layout` | Teste de tela no cliente de QA |
+| **g. Primeira escolha de Zanpakutō** | Sai do comando de desenvolvimento e entra na conclusão de MAIN-SUB-PREP-01 | `CharacterData.bindZanpakuto`, `StoryQuestService` | GameTest de escolha única e de troca |
+
+### 3.3. O que **não** entra na fase 1.4 (vai para a fase 2)
+
+- Postura de combate e Combat Hotbar: é a maior mudança de input e merece etapa própria.
+- Abas novas do diário, guia, bússola e marcadores.
+- Segurar para fazer.
+- Party e crédito de co-op (ver R-3), testados com dois clientes.
+- Ordens do Denreishinki e isca Hollow.
+- Kidō.
+
+## 4. Perguntas desta revisão
+
+| # | Pergunta | Opções | Recomendação |
+|---|---|---|---|
+| R-1 | D5: prêmios de missão que hoje **entregam** skill ou forma passam a só **disponibilizar** a compra? | Sim, mantendo a leitura de saves antigos · Não | **Sim**: é o que a D3 já pede |
+| R-2 | Em que era o jogador aprende o Shunpo? | Era 02, com a Yoruichi na Soul Society · Era 01, com a Yoruichi ainda gato na loja do Urahara | **Era 02**, como na obra e no M13. A prova da fase 1.4 passa a ser a primeira Zanpakutō |
+| R-3 | Quando entra a party do co-op? | Fase 2, com o teste de dois clientes · Fase 1.4 | **Fase 2**: a 1.4 prova o laço de um jogador |
