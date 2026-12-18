@@ -1,0 +1,43 @@
+# Bleach Mod — contexto para o Claude Code
+
+Mod de Bleach para Minecraft **1.20.1 Forge 47.4.10**, Java 17 (o container tem JDK 21). `mod_id` `bleachmod`, GPL-3.0.
+Bibliotecas: GeckoLib, Better Combat, playerAnimator, Cloth Config. Projeto em equipe: preserve o trabalho dos outros.
+Converse e documente em **PT-BR**. Código e comentários de código em inglês, como já está.
+
+## Mapa do código (`src/main/java/com/bleachmod`)
+- `common/data`: capability do jogador. `PlayerData` (NBT `schemaVersion` 10), `CharacterData` (formas, técnicas, compras por Zanpakutō), `SkillsData`, `ResourcesData` (SP = `trainingPoints`).
+- `common/ProgressionService`: compras (atributos, Shunpo, Shikai/Bankai por Zanpakutō, técnica por slot) e ofertas da ficha.
+- `common/progression/PriceTable`: preços em `<save>/bleachmod/progression/prices.json`.
+- `common/technique`: `TechniqueDefinitions` (kits por identidade/forma/slot), `TechniqueProgression` (disponível × usável), serviços por Zanpakutō.
+- `common/evolution`: formas (`FormRegistry`, `TransformationsHelper`).
+- `common/quest`: catálogo `src/main/resources/data/bleachmod/quests/story_catalog.json`, copiado para `<save>/bleachmod/quests` por `StoryQuestDefaults`. Prêmios em `rewards/`.
+- `common/RegistryReload`: carrega formas, missões e preços; o cliente recebe por `SyncQuestRegistryS2C`.
+- `client/gui` (telas; layouts JSON em `assets/bleachmod/gui_layouts`), `client/hud`, `client/input/ModKeybinds`.
+- `gametest/`: GameTests (`@GameTestHolder("bleachmod")`, template `"empty"`). Lang: `assets/bleachmod/lang/pt_br.json` e `en_us.json`.
+
+## Comandos
+- Compilar: `./gradlew compileJava --console=plain 2>&1 | grep -E 'error:|BUILD'`
+- GameTests (≈2 min): `./gradlew runGameTestServer --console=plain > <scratchpad>/gt.log 2>&1; grep -E 'error:|required tests|failed!' <scratchpad>/gt.log`
+  Resultado bom: `All N required tests passed`. Leia só essas linhas, nunca o log inteiro.
+- O mundo de teste fica em `run-gametest/` (ignorado pelo git). Se um teste de catálogo falhar por cópia velha, apague `run-gametest/base/world/bleachmod`.
+- Comandos no jogo: `/bleachreload quests` (recarrega formas, missões e preços), `/bleachdev ...` (ferramentas de dev).
+
+## Regras do projeto
+- Nunca remova acesso de saves antigos: mudança de save ganha migração leniente e GameTest.
+- Prêmio de missão de capacidade só **disponibiliza**; quem compra é o jogador com SP (decisões D3, D5, R-1).
+- Todo GameTest existente tem de continuar passando; nunca desative nem afrouxe teste.
+- **Visual congelado**, só correções, até o arco do Substituto ficar jogável. Cinemáticas novas: só especificar.
+- **Higiene adiada:** não reorganize o repositório, não mova evidências e não mexa em `GEMINI.md` nem em `.agents/` sem o usuário falar com a equipe.
+- Commit e push só na branch de trabalho da sessão. PR só se o usuário pedir.
+
+## Onde estão as decisões
+- Estado e próximo passo: `Docs/planejamento/revisao-consolidada-2026-12-18.md` (seção 5 = andamento da fase 1.4).
+- Economia de SP e preços: `Docs/planejamento/orcamento-sp-2026-12-18.md`. Zanpakutōs por era: `Docs/planejamento/mapa-zanpakutos-por-era-2026-12-18.md`.
+- Módulos de game design: `Docs/game-design/00-mapa-modular.md` (M12 missões, M14 interface, M06 combate).
+- Para trabalho de game design, use a skill `bleach-game-design`.
+
+## Modelo de trabalho (economia de tokens)
+- A sessão principal **planeja, orquestra e confere**. Trabalho volumoso vai para subagente com instrução fechada: arquivos, critérios de aceite, comando de teste e relatório de até ~250 palavras, sem diff nem log.
+- Modelos: Sonnet implementa; Haiku busca e faz tarefa repetitiva; a sessão principal fica com desenho e revisão.
+- Sempre revise o diff e rode os GameTests antes do commit. Tarefa pequena (uma linha, um JSON) faça direto.
+- Uma sessão por bloco de trabalho. Ao trocar, gere um resumo de passagem (skill `compactar`) e atualize a seção de andamento da revisão consolidada.
