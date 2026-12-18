@@ -55,10 +55,10 @@ Ideia do usuário: tratar a Zangetsu como a Nozarashi, uma espada que esconde a 
 
 | Era | O que o jogador ganha | Observação |
 |---|---|---|
-| 01 | Shikai **Zangetsu** sempre liberada, sem forma selada; onda de reiatsu bruta, como no treino com o Urahara | Identidade mecânica própria: a espada nunca volta ao estado selado |
-| 02 | **Getsuga Tenshō** com nome | Estreia exata do nome a conferir na base de conhecimento |
+| 01 | Shikai **Zangetsu** sempre liberada, sem forma selada; **Getsuga Tenshō sem nome**, o disparo reflexo do treino com o Urahara | Identidade mecânica própria: a espada nunca volta ao estado selado. Na obra, o primeiro disparo é no cap. 67, "End of Lessons" (conferido) |
+| 02 | **Getsuga Tenshō** com nome e controle | Na obra, o nome aparece na luta contra o Byakuya, na colina do Sōkyoku, por volta dos caps. 160–163 (conferido) |
 | 05 | Bankai **Tensa Zangetsu** e Getsuga Tenshō negro | A obra mostra a Bankai na era 02 e o Getsuga negro na 03. Pelo Z6, o jogador recebe os dois na 05 |
-| 05 | **Mugetsu** (Getsuga Tenshō final) | A decidir: fica fora ou entra como golpe de sacrifício, com perda temporária de poderes como no Letzt Stil (M07-08) |
+| 05 | **Mugetsu** (Getsuga Tenshō final) | **Decidido:** golpe de sacrifício no modelo do Letzt Stil (M07-08). Ao terminar, o jogador perde o acesso aos poderes de Shinigami até uma recuperação própria |
 | 08 | **Descoberta:** a espada usada até ali não era a verdadeira. O jogador recebe a Zangetsu reforjada, com duas lâminas, nova Shikai e nova Bankai | O P1 vale: o jogador descobre a natureza da espada, sem herdar a mãe Quincy, o pai Shinigami ou o Hollow interior do Ichigo |
 
 **Cuidado de escrita (P1):** a Zangetsu é a Zanpakutō mais ligada à biografia do Ichigo. Os textos da questline precisam falar da espada e do vínculo do jogador com ela, nunca transformar o jogador no Ichigo.
@@ -144,3 +144,5 @@ Ideia do usuário: tratar a Zangetsu como a Nozarashi, uma espada que esconde a 
 - **Z-D6 — decidida:** "Esperar a era 03." A Shikai da Sode no Shirayuki segue o Z2 sem exceção.
 - **Z-D7 — decidida pelo usuário, com proposta própria:** "a zanpakuto do ichigo tem aquele problema né de não ser a real dele e vai descobrir isso lá na frente. Mas podemos fazer algo diferente para a zanpakuto dele assim como a do Zaraki que fica selada até lá na frente onde ele descobre/lembra do nome. Para Ichigo podemos fazer ele utilizar as habilidades apresentadas em cada arco baseadas na zanpakuto dele apenas, claro que ele é hibrido de várias raças mas tem coisas que são apenas da 'zanpakuto' falsa dele." Detalhado na seção "Zangetsu: kit que evolui por arco". A primeira janela passa a ter 5 opções.
 - **Z-D8 — decidida:** "Concordo com o recomendado e isso deve ser aplicado para as outras raças também, não exatamente igual mas no que for plausível e tenha propósito." Vira o princípio Z6. A aplicação por raça está no orçamento de SP, seção 6.
+- **Mugetsu — decidido:** "Mugetsu entra como sacrifício tipo Letzt Stil."
+- **Estreia da Getsuga Tenshō — conferida:** primeiro disparo sem nome no fim do Substituto (cap. 67); nome na luta contra o Byakuya, na Soul Society.
