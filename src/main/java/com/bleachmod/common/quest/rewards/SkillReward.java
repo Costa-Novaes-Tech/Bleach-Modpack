@@ -17,7 +17,12 @@ public class SkillReward extends QuestReward {
     @Override
     public void give(ServerPlayer player, PlayerData data) {
         data.updateTransformationSkillLimits(data.getCharacter().getRace());
-        data.getSkills().setSkillLevel(skill, level);
+        data.getSkills().setSkillLevel(skill, level); // legacy mirror for old saves; gameplay reads purchases
+        // R-1: a quest only makes the release available to buy, never owns it.
+        if ("zanpakuto".equals(skill)) {
+            if (level >= 1) data.getCharacter().unlockForm("shikai");
+            if (level >= 2) data.getCharacter().unlockForm("bankai");
+        }
     }
 
     @Override

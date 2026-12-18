@@ -67,7 +67,12 @@
           "count": 1
         }
       ],
-      "rewards": []
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 450
+        }
+      ]
     },
     {
       "id": 2,
@@ -109,7 +114,12 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": [],
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 150
+        }
+      ],
       "quest_giver": "rukia"
     },
     {
@@ -152,7 +162,12 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": [],
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 150
+        }
+      ],
       "quest_giver": "sado_yasutora"
     },
     {
@@ -195,7 +210,12 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": [],
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 150
+        }
+      ],
       "quest_giver": "urahara"
     },
     {
@@ -238,7 +258,12 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": [],
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 350
+        }
+      ],
       "quest_giver": "rukia"
     },
     {
@@ -280,7 +305,12 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": [],
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 150
+        }
+      ],
       "quest_giver": "uryuu"
     },
     {
@@ -323,7 +353,12 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 250
+        }
+      ]
     },
     {
       "id": 8,
@@ -365,7 +400,12 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 350
+        }
+      ]
     },
     {
       "id": 9,
@@ -412,7 +452,12 @@
           "count": 1
         }
       ],
-      "rewards": [],
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 350
+        }
+      ],
       "quest_giver": "urahara"
     },
     {
@@ -454,7 +499,12 @@
           "count": 1
         }
       ],
-      "rewards": [],
+      "rewards": [
+        {
+          "type": "TPS",
+          "amount": 150
+        }
+      ],
       "quest_giver": "urahara"
     },
     {

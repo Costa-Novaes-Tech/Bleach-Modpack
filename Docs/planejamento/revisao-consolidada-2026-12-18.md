@@ -154,4 +154,37 @@ A migração de save (etapa b) saiu junto da compra, porque uma não funciona se
   - validação da tabela de preços.
 - Testes e ferramentas de QA que usam o kit completo agora chamam `grantOwnedKit()`.
 
-**Próxima:** etapa c, os prêmios de SP das missões no `story_catalog.json`.
+### Etapa c — feita em 18/12/2026
+
+**Prêmios de SP no Substituto** (`story_catalog.json`), 2.500 SP no total:
+
+| Missão | SP |
+|---|---|
+| MAIN-SUB-01 | 450 (inclui os 300 do prólogo da era 00, que ainda não existe) |
+| 02, 03 e 04 | 150 cada |
+| 05 (Grand Fisher) | 350 |
+| 06A | 150 |
+| 06B (Menos) | 250 |
+| 07 (Renji) | 350 |
+| PREP-01 | 350 |
+| 08 | 150 |
+
+Isso cobre os essenciais da era 01 (K 380 + A 2.100 = 2.480), como pede a O-D1. Quando o prólogo existir, os 300 saem da MAIN-SUB-01 e vão para ele.
+
+**Prêmios de capacidade só disponibilizam (R-1):**
+
+- `TransformationReward` descobre a forma na Zanpakutō ligada ao personagem. Antes era sempre a Ryūjin.
+- Ela também deixou de selecionar a forma sozinha.
+- `SkillReward("zanpakuto", n)` descobre a Shikai (n ≥ 1) e a Bankai (n ≥ 2), sem comprar.
+
+**Mundos que já existiam:** o catálogo é copiado para a pasta do mundo só uma vez. A cópia de cada missão agora é atualizada quando é idêntica à padrão, exceto pelos prêmios vazios. Fica um backup `.pre-rewards.bak`. Uma cópia editada por alguém fica como está.
+
+**Testes:** 357 GameTests passando. São 3 novos em `CampaignBudgetGameTests`:
+
+- o orçamento da saga;
+- prêmios de capacidade que só descobrem;
+- atualização da cópia do mundo.
+
+Feito com subagente implementador (Sonnet). A revisão e a correção da cópia do mundo foram feitas pelo orquestrador.
+
+**Próxima:** etapa d, as etapas salvas (falha volta ao último marco; PREP-01 em duas etapas).

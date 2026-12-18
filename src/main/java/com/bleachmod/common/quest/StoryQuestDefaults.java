@@ -30,7 +30,24 @@ public final class StoryQuestDefaults {
                 Path backup = path.resolveSibling(path.getFileName() + ".pre-stages.bak");
                 if (!Files.exists(backup)) Files.copy(path, backup);
                 Files.writeString(path, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
+            } else if (Files.exists(path) && onlyMissesRewards(path, json)) {
+                // Phase 1.4 c: SP prizes arrived after worlds copied the catalog. Update only untouched copies.
+                Path backup = path.resolveSibling(path.getFileName() + ".pre-rewards.bak");
+                if (!Files.exists(backup)) Files.copy(path, backup);
+                Files.writeString(path, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
             } else write(path, json);
+        }
+    }
+    /** True when the world copy equals the bundled quest except for an empty reward list. */
+    static boolean onlyMissesRewards(Path path, JsonObject bundled) {
+        if (!bundled.has("rewards") || bundled.getAsJsonArray("rewards").isEmpty()) return false;
+        try {
+            JsonObject world = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+            if (world.has("rewards") && !world.getAsJsonArray("rewards").isEmpty()) return false;
+            world.add("rewards", bundled.getAsJsonArray("rewards").deepCopy());
+            return world.equals(bundled);
+        } catch (Exception malformed) {
+            return false;
         }
     }
     private static void write(Path path, JsonObject json) throws IOException {

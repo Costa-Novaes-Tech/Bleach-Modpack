@@ -19,15 +19,12 @@ public class TransformationReward extends QuestReward {
 
     @Override
     public void give(ServerPlayer player, PlayerData data) {
-        // Existing story rewards describe the original Ryujin route. Never grant ice progression by changing identity.
+        // R-1: the reward only discovers the form for the bound Zanpakuto; buying it is up to the player.
         if (com.bleachmod.Reference.GROUP_ZANPAKUTO.equals(formGroup)) {
             var character = data.getCharacter();
-            String identity = com.bleachmod.common.data.CharacterData.RYUJIN;
+            String identity = character.getZanpakutoIdentity();
             character.setZanpakutoMastery(identity, formName, Math.max(character.getZanpakutoMastery(identity, formName), mastery));
-            character.unlockZanpakutoForm(identity, formName);
-            if (identity.equals(character.getZanpakutoIdentity()) && (character.getSelectedForm().isEmpty() || "sealed".equals(character.getSelectedForm()))) {
-                character.setSelectedForm(formGroup, formName);
-            }
+            character.unlockForm(formName);
             return;
         }
         data.getCharacter().setMastery(formGroup, formName, Math.max(data.getCharacter().getMastery(formGroup, formName), mastery));
