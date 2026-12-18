@@ -133,6 +133,14 @@ Proposta: registrar a Mastery de disciplina para `zanjutsu`, `hakuda`, `hoho` e 
 | D4 | Como o jogador obtém a primeira Zanpakutō canônica na fatia vertical | Questline curta de uma Zanpakutō · adiar | **Questline curta** de uma Zanpakutō, escolhida por você, dentro do arco Substituto ou logo depois |
 | D5 | Destino de `SkillReward` e `TransformationReward` | Restringir a "disponibilizar/revelar" · remover | **Restringir**, mantendo a leitura de saves antigos |
 
+### Respostas do usuário — 18/12/2026
+
+- **D1 — reaberta.** O usuário prefere **manter os estilos** (Zanjutsu, Hakuda, Kidō) em vez de uma Potência única. Argumento: com só Potência, o personagem ficaria forte em tudo ao mesmo tempo, e a especialização perderia sentido. Isso revisa o M05-01 (cinco atributos universais) e o REV-M02-02. O modelo para as outras raças ainda precisa de confirmação (ver proposta na conversa). Se os estilos ficarem, **não há migração de atributos** nos saves atuais.
+- **D2 — decidida:** a primeira fonte de SP são as **missões da campanha**, com valores provisórios.
+- **D3 — decidida:** **a Mastery disponibiliza e o SP compra** as técnicas por slot. Cuidado pedido pelo usuário: as fontes não podem dar SP de menos. É preciso um **orçamento da economia de SP** que liste todos os gastos (atributos, estilos, formas, técnicas, Shunpo, Kidō e futuros) contra todas as fontes.
+- **D4 — reformulada:** cada Zanpakutō canônica ganha sua questline **no momento da história em que faz sentido liberá-la**. Isso vale para todas, inclusive as que ainda não estão no mod. Próxima entrega: um mapa Zanpakutō → arco → motivo narrativo.
+- **D5:** ainda não perguntada; recomendação mantida.
+
 ## 8. Próximo passo sugerido
 
 Depois das decisões, o passo **1.4** pode usar o Shunpo como **primeira fatia completa**: a missão dá SP → Yoruichi disponibiliza → as esquivas contam → o jogador compra → a Mastery cresce → tudo aparece na **tela de caminho (A2)**. Isso prova o contrato do PRG-06 de ponta a ponta com código que já existe. A migração para 5 atributos entra no mesmo pacote, com os GameTests acima.
