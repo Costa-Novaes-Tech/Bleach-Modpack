@@ -2,7 +2,7 @@
 
 Pedido do usuário (D4 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md)): cada Zanpakutō canônica deve ter sua questline de obtenção **no momento da história em que faz sentido liberá-la**, inclusive as que ainda não estão no mod.
 
-**Estado:** princípios Z1–Z5 e decisões Z-D1 a Z-D6 decididos em 18/12/2026; Z-D7 aberta. Nada aqui altera decisões `DECIDIDO`. Depois de aprovado, o conteúdo migra para o GDD (M07 e M13).
+**Estado:** princípios Z1–Z6 e decisões Z-D1 a Z-D8 decididos em 18/12/2026. Nada aqui altera decisões `DECIDIDO`. Depois de aprovado, o conteúdo migra para o GDD (M07 e M13).
 
 ## Regras que este mapa respeita
 
@@ -21,6 +21,7 @@ Pedido do usuário (D4 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md))
 | Z3 | Zanpakutōs de **antagonistas** só abrem depois que o arco deles termina, como questline de legado. A de Aizen fica fora por padrão. | Evita "comprar" o poder do vilão no meio da crise. A hipnose total da Kyōka Suigetsu quebra multiplayer e PvP. |
 | Z4 | Dono já falecido na obra (Kaien) entra por **questline de memória**, depois do evento que resolve sua história. | Respeita a narrativa |
 | Z5 | O jogador tem **uma Zanpakutō principal por vez**. Trocar exige processo contextual, e o histórico de cada uma fica preservado, como o M07 já decidiu para o Fullbring. | Coerente com o M07; a política exata para a Zanpakutō ainda é decisão (ver Z-D2) |
+| Z6 | **Nenhuma Bankai de jogador antes da era 05** (Batalha por Karakura), mesmo que a obra a mostre antes. Kits de Bankai tardia (Benihime, Nozarashi, Ryūjin, Sode no Shirayuki e outros) recebem **compensação na Shikai**. Vale também para as outras raças, adaptado (ver [orçamento de SP, seção 6](orcamento-sp-2026-12-18.md#6-regra-para-as-outras-raças)). | Evita que amigos no co-op fiquem até 7 eras distantes por causa da escolha da Zanpakutō (Z-D8) |
 
 Consequência importante do Z2: **as Bankais já implementadas da Ryūjin, da Benihime e da Nozarashi viram conteúdo de fim de jogo** (eras 07–09). As Shikais delas continuam cedo ou no meio do jogo.
 
@@ -28,7 +29,7 @@ Consequência importante do Z2: **as Bankais já implementadas da Ryūjin, da Be
 
 Legenda da coluna "No mod": ✅ kit implementado · — ainda não existe.
 
-> Nas colunas **Shikai** e **Bankai** está a era em que a obra mostra a liberação. Para o jogador, a liberação fica disponível na era mais tardia entre a conquista e essa estreia (Z2), sempre depois do vínculo e da prova do M07-02A.
+> Nas colunas **Shikai** e **Bankai** está a era em que a obra mostra a liberação. Para o jogador, a liberação fica disponível na era mais tardia entre a conquista e essa estreia (Z2), sempre depois do vínculo e da prova do M07-02A. **A Bankai do jogador nunca vem antes da era 05 (Z6).**
 >
 > As eras de estreia de cada liberação seguem a obra principal (mangá e anime). Itens marcados com **(conferir)** devem ser checados na [base de conhecimento](../game-design/00-base-conhecimento-minecraft-bleach.md) antes de virar ficha.
 
@@ -43,9 +44,26 @@ Abre no treino do Urahara (MAIN-SUB-PREP-01). O jogador **escolhe uma entre vár
 | **Zabimaru** | Renji | Rival vencido em MAIN-SUB-07 | 01 | 02 (Hihiō); 08 (Sōō) | — | Rivalidade que vira respeito; continua no segundo duelo (MAIN-SS-06) |
 | **Sode no Shirayuki** | Rukia | Guia do arco inteiro e quem te entrega a Asauchi | 03 | 08 (Hakka no Togame) | — | Promessa de resgate; pelo Z2, a Shikai só chega quando a Rukia recupera os poderes (era 03), decidido na Z-D6 |
 
+| **Zangetsu** | Ichigo | O treino do Urahara é a mesma cena em que o Ichigo a obtém | 01 | 02 (Tensa Zangetsu) | — | Kit que evolui por arco, com a descoberta da verdadeira Zangetsu na era 08 (ver abaixo) |
+
 Fora desta janela:
-- **Zangetsu:** no Substituto, o Ichigo é contexto, não um NPC com quem o jogador se relaciona. Além disso, essa Zanpakutō é a mais ligada à biografia dele (P1). Fica para decisão própria (Z-D7).
 - **Hyōrinmaru, Nozarashi e Ryūjin Jakka:** os donos ainda não apareceram na campanha. Abrem nas próximas janelas.
+
+### Zangetsu: kit que evolui por arco (Z-D7)
+
+Ideia do usuário: tratar a Zangetsu como a Nozarashi, uma espada que esconde a própria verdade até a Guerra de Sangue. O jogador usa **só as habilidades que a obra mostra da Zanpakutō em cada arco**. Ficam de fora os poderes híbridos do Ichigo, que pertencem a outras raças: máscara e Hollowificação, poderes Quincy e Fullbring.
+
+| Era | O que o jogador ganha | Observação |
+|---|---|---|
+| 01 | Shikai **Zangetsu** sempre liberada, sem forma selada; onda de reiatsu bruta, como no treino com o Urahara | Identidade mecânica própria: a espada nunca volta ao estado selado |
+| 02 | **Getsuga Tenshō** com nome | Estreia exata do nome a conferir na base de conhecimento |
+| 05 | Bankai **Tensa Zangetsu** e Getsuga Tenshō negro | A obra mostra a Bankai na era 02 e o Getsuga negro na 03. Pelo Z6, o jogador recebe os dois na 05 |
+| 05 | **Mugetsu** (Getsuga Tenshō final) | A decidir: fica fora ou entra como golpe de sacrifício, com perda temporária de poderes como no Letzt Stil (M07-08) |
+| 08 | **Descoberta:** a espada usada até ali não era a verdadeira. O jogador recebe a Zangetsu reforjada, com duas lâminas, nova Shikai e nova Bankai | O P1 vale: o jogador descobre a natureza da espada, sem herdar a mãe Quincy, o pai Shinigami ou o Hollow interior do Ichigo |
+
+**Cuidado de escrita (P1):** a Zangetsu é a Zanpakutō mais ligada à biografia do Ichigo. Os textos da questline precisam falar da espada e do vínculo do jogador com ela, nunca transformar o jogador no Ichigo.
+
+**Janela:** pus a Zangetsu na primeira janela porque o kit começa no Substituto. Como ainda não existe kit, ela não entra na fatia vertical, assim como Zabimaru e Sode no Shirayuki.
 
 **Nas janelas seguintes** cada era abre as Zanpakutōs dos donos que ela apresenta (tabelas abaixo). Como o jogador tem uma principal por vez, trocar segue o processo contextual da Z-D2.
 
@@ -102,7 +120,7 @@ Fora desta janela:
 ## Consequências para a fatia vertical (arco Substituto)
 
 1. **A primeira conquista acontece no fim do arco**, no treino do Urahara (MAIN-SUB-PREP-01), onde a obra dá a Zanpakutō ao Ichigo. A abertura de prova do M07-02A (vínculo + prova de liberação) cabe ali.
-2. **A escolha tem 4 opções.** Na fatia vertical entram as duas que já têm kit, **Benihime e Senbonzakura**. Zabimaru e Sode no Shirayuki precisam de kit novo, o que é trabalho visual. Elas entram na mesma janela quando o congelamento visual terminar.
+2. **A escolha tem 5 opções.** Na fatia vertical entram as duas que já têm kit, **Benihime e Senbonzakura**. Zabimaru, Sode no Shirayuki e Zangetsu precisam de kit novo, o que é trabalho visual. Elas entram na mesma janela quando o congelamento visual terminar.
 3. Antes disso, o jogador usa a **Asauchi**. Ela já existe e é entregue pela Rukia em MAIN-SUB-01.
 4. **Hyōrinmaru, Nozarashi e Ryūjin** ficam para as eras seguintes. Dá para testá-las por comando de desenvolvimento até lá.
 
@@ -116,11 +134,13 @@ Fora desta janela:
 | Z-D4 | Primeira Zanpakutō da fatia vertical | Benihime · Zangetsu · As duas como escolha | **Benihime** (revista pela Z-D5) |
 | Z-D5 | Quantas opções na primeira janela | Uma · Várias | **Várias**, pedido do usuário |
 | Z-D6 | Shikai da Sode no Shirayuki só na era 03 (Z2) | Manter · Exceção: liberar na era 02 | **Manter** (decidido) |
-| Z-D7 | Zangetsu como opção conquistável | Nunca · Janela própria mais tarde · Primeira janela | A decidir |
-| Z-D8 | Assimetria da Bankai entre Zanpakutōs (era 02 a 09) | Mínimo global na era 05 + compensação na Shikai · Aceitar · Só compensação | A decidir; ver [orçamento de SP](orcamento-sp-2026-12-18.md#5-o-problema-da-bankai-assimetria-entre-escolhas) |
+| Z-D7 | Zangetsu como opção conquistável | Nunca · Janela própria mais tarde · Primeira janela | **Decidido:** kit que evolui por arco, com descoberta na era 08 |
+| Z-D8 | Assimetria da Bankai entre Zanpakutōs (era 02 a 09) | Mínimo global na era 05 + compensação na Shikai · Aceitar · Só compensação | **Decidido:** mínimo na era 05 + compensação (Z6), aplicado também às outras raças |
 
 ### Respostas do usuário — 18/12/2026
 
 - **Z-D1 a Z-D4 — aceitas.**
 - **Z-D5 — decidida pelo usuário:** "Depois do arco do substituto podemos liberar mais de uma." A primeira janela passa a oferecer **4 opções** (Benihime, Senbonzakura, Zabimaru, Sode no Shirayuki). A Z-D4 vira "Benihime e Senbonzakura na fatia vertical; as outras quando houver kit".
 - **Z-D6 — decidida:** "Esperar a era 03." A Shikai da Sode no Shirayuki segue o Z2 sem exceção.
+- **Z-D7 — decidida pelo usuário, com proposta própria:** "a zanpakuto do ichigo tem aquele problema né de não ser a real dele e vai descobrir isso lá na frente. Mas podemos fazer algo diferente para a zanpakuto dele assim como a do Zaraki que fica selada até lá na frente onde ele descobre/lembra do nome. Para Ichigo podemos fazer ele utilizar as habilidades apresentadas em cada arco baseadas na zanpakuto dele apenas, claro que ele é hibrido de várias raças mas tem coisas que são apenas da 'zanpakuto' falsa dele." Detalhado na seção "Zangetsu: kit que evolui por arco". A primeira janela passa a ter 5 opções.
+- **Z-D8 — decidida:** "Concordo com o recomendado e isso deve ser aplicado para as outras raças também, não exatamente igual mas no que for plausível e tenha propósito." Vira o princípio Z6. A aplicação por raça está no orçamento de SP, seção 6.

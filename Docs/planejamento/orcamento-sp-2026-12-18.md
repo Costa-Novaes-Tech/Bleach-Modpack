@@ -2,7 +2,7 @@
 
 Pedido do usuário (D3 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md)): "só tomar cuidado com a quantidade de SP dada pelas fontes não for insuficiente, pensar onde mais o SP será ou é utilizado".
 
-**Estado:** proposta. Todos os números são provisórios e serão calibrados em playtest. Nenhuma regra `DECIDIDO` é alterada.
+**Estado:** O-D1, O-D2, Z-D7 e Z-D8 decididos em 18/12/2026. Todos os números continuam provisórios e serão calibrados em playtest. Nenhuma regra `DECIDIDO` do GDD foi alterada.
 
 **Regras de base, já decididas:**
 - **REV-SP-01/02:** o SP compra atributos, skills e transformações.
@@ -64,7 +64,8 @@ Ficam fora pelo REV-SP-02 e pelo M11-01A:
 | Técnicas da forma selada (slots 1–4) | 40 / 60 / 80 / 100 | Baratas: são as primeiras compras do kit |
 | Shikai (forma) | 200, **por Zanpakutō** | Mantém o valor e corrige o problema 1 |
 | Técnicas da Shikai (slots 1–4) | 80 / 120 / 160 / 200 | |
-| Bankai (forma) e suas técnicas | Depende da O-D2 | Ver seção 5 |
+| Bankai (forma) | **≈ 10% do SP de campanha da era em que libera** (O-D2) | Na era 05, ≈ 1.100–1.200 SP. Na era 09, bem mais |
+| Técnicas da Bankai (slots 1–4) | ≈ 3% / 4% / 5% / 6% do SP de campanha da mesma era | Mesma lógica: comprar continua sendo uma decisão de peso |
 | Skill `zanpakuto` nível 3 | Remover ou dar uso | Ainda não tem função |
 
 Kit completo de uma Zanpakutō sem a Bankai: 280 + 200 + 560 = **1.040 SP**.
@@ -122,17 +123,36 @@ Com o Z2, cada Zanpakutō libera a Bankai do jogador numa era diferente:
 | Era 08 | Sode no Shirayuki, Minazuki, Kinshara |
 | Era 09 | Benihime, Nozarashi, Katen Kyōkotsu |
 
-No co-op, um amigo com Senbonzakura teria Bankai na Soul Society, e o outro, com Benihime, só na Guerra de Sangue. São sete eras de diferença. Isso pesa no orçamento e no balanceamento, por isso vira decisão (Z-D8).
+No co-op, um amigo com Senbonzakura teria Bankai na Soul Society, e o outro, com Benihime, só na Guerra de Sangue. São sete eras de diferença.
 
-**Recomendação:**
+**Decidido (Z-D8, princípio Z6 do mapa):**
 - **Mínimo global na era 05:** nenhuma Bankai de jogador antes da Batalha por Karakura, mesmo que a obra a mostre antes. O Z2 continua valendo como portão adicional para quem a obra mostra mais tarde.
 - **Compensação na Shikai** para os kits de Bankai tardia (Benihime, Nozarashi, Ryūjin, Sode no Shirayuki): por exemplo, técnicas de Shikai mais fortes ou mais versáteis.
 
-Com o mínimo na era 05, o preço da Bankai pode ser medido pela renda da era em que ela abre (O-D2).
+Com o mínimo na era 05, o preço da Bankai é medido pela renda da era em que ela abre (O-D2). Assim, a Bankai da Benihime na era 09 custa mais SP que a da Senbonzakura na era 05, mas o **esforço** é o mesmo: cerca de 10% da renda daquela era.
 
 ## 6. Regra para as outras raças
 
 Os essenciais (K) de cada raça, em cada era, devem ficar a **±15% dos essenciais do Shinigami**. O nível médio de atributos (A) é igual para todas as raças, porque a dificuldade da campanha é a mesma. Isso evita que uma raça fique para trás em SP, como no sorteio de raça e grimório do Block Clover.
+
+### 6.1. Mínimo da era 05 nas outras raças (Z-D8)
+
+Pedido do usuário: aplicar às outras raças "não exatamente igual mas no que for plausível e tenha propósito". O propósito do mínimo é evitar que a **forma-ápice** chegue muito cedo para uns e muito tarde para outros. Por isso ele só se aplica onde esse risco existe.
+
+| Raça | Forma-ápice | Quando a obra mostra | Proposta | Por quê |
+|---|---|---|---|---|
+| Shinigami | Bankai | Eras 02 a 09 | **Mínimo na era 05** + compensação na Shikai | Decidido |
+| Hollow | Vasto Lorde | Hueco Mundo (era 04) | **Mínimo na era 05** | Mesmo papel da Bankai: o topo da evolução. Gillian e Adjuchas seguem a predação e os marcos do M07-04 |
+| Hollow → Arrancar | Resurrección | Eras 03 a 05 | **Sem mínimo extra** para a Resurrección. Formas de topo, como uma segunda etapa, ficam na era 05 ou depois | A Resurrección é a liberação principal do Arrancar, mais perto da Shikai que da Bankai |
+| Quincy | Vollständig | Era 07 | **Nada a fazer:** a obra já a coloca depois da era 05. Compensar com um kit forte antes dela (Heilig Pfeil, Hirenkyaku, Blut) | Mesmo raciocínio dos kits de Bankai tardia |
+| Quincy | Letzt Stil | Era 02 | **Exceção:** sem mínimo | Já cobra o próprio preço: ao terminar, o jogador perde o acesso Quincy (M07-08). Mesma lógica vale para o Mugetsu da Zangetsu, se ele entrar |
+| Fullbringer | Fullbring completo | Era 06 | **Nada a fazer:** já é depois da era 05. Compensar antes, se a raça for jogável cedo | O Fullbring está no centro do arco do Agente Perdido |
+
+Cada linha é proposta para a ficha da raça e só vira regra quando essa ficha for feita.
+
+### 6.2. Grind continua valendo (RAC-24)
+
+O RAC-24 já decidiu que grind faz parte das quatro raças e dá progresso real. A garantia da O-D1 não contraria isso. A campanha cobre o caminho principal, e o grind dá progresso **além** dele: especialização, troca de Zanpakutō, kits alternativos e co-op.
 
 ## 7. O que muda no código (depois das decisões)
 
@@ -145,11 +165,11 @@ Os essenciais (K) de cada raça, em cada era, devem ficar a **±15% dos essencia
 
 A D5 da auditoria entra aqui: `SkillReward` e `TransformationReward` deixam de entregar a compra e passam a só disponibilizar, mantendo a leitura dos saves antigos.
 
-## 8. Decisões para o usuário
+## 8. Decisões do usuário — 18/12/2026
 
-| # | Decisão | Opções | Recomendação |
-|---|---|---|---|
-| O-D1 | Garantia da campanha | A campanha cobre 100% dos essenciais e do nível médio de atributos · Cobre parte, e o resto exige repetíveis | **100%** |
-| O-D2 | Preço das formas tardias (Bankai) | Fixo (500 em qualquer era) · Proporcional à renda da era em que libera | **Proporcional** |
-| Z-D7 | Zangetsu (do mapa de Zanpakutōs) | Nunca · Janela própria mais tarde · Primeira janela | **Janela própria mais tarde** |
-| Z-D8 | Assimetria da Bankai | Mínimo global na era 05 + compensação na Shikai · Aceitar a assimetria · Só compensação | **Mínimo na era 05 + compensação** |
+| # | Decisão | Resultado |
+|---|---|---|
+| O-D1 | Garantia da campanha | **A campanha cobre 100%** dos essenciais e do nível médio de atributos de cada era |
+| O-D2 | Preço das formas tardias | **Proporcional à renda da era em que a forma libera** (seção 3) |
+| Z-D7 | Zangetsu | Proposta do usuário: **kit que evolui por arco**, só com habilidades da Zanpakutō e descoberta da verdadeira na era 08. Detalhes no [mapa de Zanpakutōs](mapa-zanpakutos-por-era-2026-12-18.md) |
+| Z-D8 | Assimetria da Bankai | **Mínimo na era 05 + compensação na Shikai**, aplicado às outras raças onde fizer sentido (seção 6.1) |
