@@ -221,6 +221,8 @@ Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrad
 
 **Espada e captura (19/12):** ao confirmar a escolha, a Asauchi que o jogador carrega vira a espada escolhida no mesmo espaço do inventário. Quem perdeu a Asauchi recebe a espada nova. A captura no cliente (`-PinnerWorldQa=true`) percorreu o fluxo inteiro: linha da tela K, anel do Jinzen, ruído do teste de foco, tela de escolha, confirmação e espada na mão. 413 GameTests passando.
 
+**HUD corrigido (19/12):** o painel lateral da Zanpakutō tinha linhas encostando umas nas outras com 4 técnicas (espaço por técnica de 25 para 29 pixels). O aviso de missão ficava no centro do topo, por cima das porcentagens das barras e do acompanhamento de missão; agora aparece logo abaixo das barras, à esquerda. A tela de escolha com carrossel ficou registrada como M14-04C, para a etapa de design.
+
 **Próxima:** etapa e, o marco de era pessoal (Bankai nunca antes da era 05).
 
 ### Etapa e — feita em 18/12/2026

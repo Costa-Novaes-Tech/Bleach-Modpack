@@ -7,7 +7,7 @@
 | Estado | `EM ESPECIFICAÇÃO` (aberto agora) |
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Motivo da abertura | Fase 1.2 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md). Por volta de 170 regras de outros módulos deixam para o M14 "comando, feedback e apresentação", e nada disso tinha dono |
-| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D e M14-03A a C `DECIDIDOS` em 18/12/2026, incluindo a lista de preparos. M14-04A e B (contato interior por raça e personalização) `DECIDIDOS` em 19/12/2026, só especificação. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
+| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D e M14-03A a C `DECIDIDOS` em 18/12/2026, incluindo a lista de preparos. M14-04A e B (contato interior por raça e personalização) `DECIDIDOS` em 19/12/2026, só especificação; M14-04C (carrossel da escolha da Zanpakutō) para a etapa de design. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
 | Congelamento visual | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
 | Realização | Somente documentação |
 
@@ -352,6 +352,18 @@ Depois:
 - Poucas opções por categoria, feitas como peças combináveis: cada combinação custa animação e textura (reconciliação Hollow, opção B).
 - A postura e as marcas podem ser trocadas a qualquer momento na mesma tela, não só na criação.
 - Produção (texturas, peças e animações) depois do congelamento visual. Até lá, o Jinzen usa a pose de agachar e entra a animação certa no lugar dela, sem mudar a mecânica.
+
+### M14-04C — Tela de escolha da Zanpakutō com carrossel — `DECIDIDO EM PRINCÍPIO`, para a etapa de design
+
+**Pedido do usuário (19/12/2026):** "com as espadas aparecendo apenas com um carrossel delas bem feito, com design bem feito, e dai aparecia uma tela na frente de confirmação na hora que o jogador selecionasse e clicasse em escolher [...] e dai aparece a confirmação com as instruções [...] bem personalizado também, mas isso deixa para a etapa de design".
+
+**Hoje (fatia vertical, fase 1.4 g):** tela simples com os ícones das espadas lado a lado, os avisos no mesmo painel e confirmação em dois cliques no mesmo botão. Funciona e foi testada no cliente, mas é provisória.
+
+**Desenho para a etapa de design (depois do congelamento visual):**
+- **Carrossel das espadas:** uma espada por vez em destaque no centro, as vizinhas menores dos lados; setas, roda do mouse e teclado giram. Cada espada aparece grande e bem desenhada, com nome e uma frase curta do espírito. Mais tarde, os espíritos ou donos segurando as espadas (H9) entram nesse mesmo carrossel.
+- **Ambientação do Mundo Interior:** fundo próprio, em vez do painel genérico. O cenário exato é decisão de design. Na obra o Mundo Interior reflete a alma do dono; aqui pode refletir a espada em destaque.
+- **"Escolher" abre uma tela de confirmação na frente**, também personalizada, com as instruções que já existem: escolha única, Maestria do zero, treino da Asauchi fica na Asauchi e preço da Shikai. Botões "Selar o pacto" e "Voltar", sem custo para voltar (M14-02C, confirmação só para o irreversível).
+- A lógica do servidor não muda: só troca a apresentação.
 
 ## 13. Critérios de aceitação
 
