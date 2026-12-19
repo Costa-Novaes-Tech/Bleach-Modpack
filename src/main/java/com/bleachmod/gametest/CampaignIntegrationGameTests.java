@@ -70,6 +70,7 @@ public final class CampaignIntegrationGameTests {
                 helper.assertTrue(duel != null && !duel.isUruru(), "Duel actor did not spawn");
                 var before = player.position();
                 String formBefore = data.getCharacter().getActiveForm();
+                duel.enterOpeningForTest(); // A hit only counts in Urahara's opening or from outside his guard cone.
                 duel.hurt(helper.getLevel().damageSources().playerAttack(player), 2);
                 helper.assertTrue(quests.isCompleted(PREP), "Valid hit did not complete PREP-01");
                 helper.assertTrue(probe.completed.contains(PREP), "Completion bypassed QuestService.checkAndComplete");

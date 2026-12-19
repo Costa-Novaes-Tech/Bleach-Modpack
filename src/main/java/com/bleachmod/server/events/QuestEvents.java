@@ -31,6 +31,9 @@ public class QuestEvents {
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void onCampaignDamage(LivingDamageEvent event) { CampaignActivities.damage(event); }
 
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOW)
+    public static void onCampaignAttack(net.minecraftforge.event.entity.living.LivingAttackEvent event) { CampaignActivities.attack(event); }
+
     @SubscribeEvent
     public static void onCampaignBlockUse(PlayerInteractEvent.RightClickBlock event) {
         if (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && event.getEntity() instanceof ServerPlayer player

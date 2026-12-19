@@ -272,6 +272,7 @@ public final class CampaignMissionGameTests {
                 helper.assertTrue(duel != null, "Urahara retry did not spawn");
                 duel.hurt(helper.getLevel().damageSources().playerAttack(player(helper)), 2);
                 helper.assertTrue(!quests.isCompleted(key), "Another player's hit counted for the duel");
+                duel.enterOpeningForTest(); // A hit only counts in Urahara's opening or from outside his guard cone.
                 duel.hurt(helper.getLevel().damageSources().playerAttack(player), 2);
                 helper.assertTrue(quests.isCompleted(key) && service.isAlive(), "One valid hit did not conclude the duel");
             } finally { CampaignActivities.interrupt(player); service.discard(); }

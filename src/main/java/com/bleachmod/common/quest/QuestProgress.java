@@ -155,6 +155,18 @@ public class QuestProgress {
         failureCount++;
     }
 
+    /**
+     * Resets only the live encounter (actors, gauge, attempt id). Objective progress and the failure count stay
+     * untouched: the attempt was interrupted without being lost.
+     */
+    public void abandonEncounterAttempt() {
+        encounterStarted = false;
+        encounterActor = null; encounterPos = null;
+        campaignActors.clear();
+        sphereGauge = null;
+        attemptId = java.util.UUID.randomUUID();
+    }
+
     /** A quest-specific checkpoint policy may restart an objective without erasing earlier work. */
     public void restartObjectiveAttempt(int index) {
         if (status != QuestStatus.ACCEPTED || !objectiveRequirements.containsKey(index))

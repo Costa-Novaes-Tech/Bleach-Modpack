@@ -411,3 +411,29 @@ O usuário decidiu integrar a branch do João Guilherme em vez de refazer a PREP
 - **PREP-01:** precisa do Urahara de `karakura_campo` e da posição da arena em `campaign_sites.json`, que vem do mapa. A versão do João não tem a defesa frontal do Urahara, a interrupção do golpe mortal no duelo, o limite para quem se esconde, o dano proporcional à Vida nem o HUD antes do início (ver a comparação enviada ao orquestrador).
 - **Regressão:** o `regressionTest` (`MvpRegressionTest`) já falhava antes do merge, porque espera o schema 9 e o save está no 12.
 - **Tradução:** a chave `entity.bleachmod.story_orihime_brother` está duplicada nos arquivos de tradução, como já estava na branch do João; vale o último valor ("Acidwire").
+
+### PREP-01: lacunas corrigidas sobre o código integrado — 19/12/2026
+
+O usuário pediu para corrigir as 5 lacunas da versão integrada. Os valores ficam em `PrepTrainingBalance`, e o dano também pode vir do `campaign_sites.json`.
+
+1. **Golpe válido no Urahara:**
+   - Ele aproxima-se, prepara o corte por 12 ticks, golpeia e fica 25 ticks aberto.
+   - Gira no máximo 12° por tick e guarda um cone frontal de 120°.
+   - Conta só o corpo a corpo direto do dono, na brecha ou de fora do cone.
+   - O golpe de frente é aparado: o acerto é cancelado, toca o som do escudo e aparece um aviso na actionbar.
+   - Terceiros, o NPC de serviço e golpes indiretos não contam.
+2. **Interrupção antes do golpe mortal:** um golpe do Urahara que deixaria o jogador com 20% da Vida de referência ou menos vira dano zero. O duelo falha e volta ao marco, com a etapa A guardada. Não passa pela falha por morte.
+3. **Esconder:** o relógio continua pausando. Depois de 10 s seguidos sem alcance, a tentativa recomeça sem contar falha (`QuestProgress.abandonEncounterAttempt`), com mensagem.
+4. **Dano proporcional:**
+   - É % da Vida máxima medida no início de cada etapa: Ururu 10% a cada 30 ticks, Urahara 12%.
+   - Sem investida.
+   - O `campaign_sites.json` aceita `ururu_damage_pct` e `urahara_damage_pct`, e o campo em % ganha do antigo. Arquivos só com `ururu_damage` e `urahara_damage` (HP) continuam carregando e mantêm o HP fixo.
+5. **Antes do início:** perto do Urahara de serviço, com a etapa A disponível, a actionbar mostra 60 s e o limite de Vida em HP e %.
+
+**Testes:** 445 GameTests passando em duas rodadas seguidas (436 + 9 novos em `PrepTrainingGameTests`). Os dois testes de duelo existentes, o do João e o de integração, agora abrem a brecha antes do golpe, porque o golpe de frente passou a ser aparado. As outras asserções não mudaram.
+
+**Pendências:**
+- O golpe do Urahara passa pela armadura, então o jogador pode perder menos que os 12%.
+- Calibrar os valores em jogo.
+- Não houve captura de QA no cliente do aparo e do aviso antes do início.
+- Continuam valendo as pendências da integração: missão 5, Renji e o local do campo no mapa.

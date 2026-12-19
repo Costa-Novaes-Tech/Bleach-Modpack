@@ -16,8 +16,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 
 import java.util.HashMap;
@@ -28,8 +30,6 @@ import java.util.WeakHashMap;
 
 /** Server-thread state for the M13 exercises and authored routes. An interrupted simulation cannot earn credit. */
 public final class CampaignActivities {
-    private static final int PURSUIT_TICKS = 60 * 20;
-    private static final float PURSUIT_FLOOR = .30F;
     private static final Map<MinecraftServer, Map<UUID, Run>> ACTIVE = new WeakHashMap<>();
 
     private static final class Run {
@@ -39,8 +39,9 @@ public final class CampaignActivities {
         final UUID attempt;
         final int stage;
         UUID actor;
-        int ticks, elapsed, nextPoint, intensity, held;
-        float healthFloor;
+        int ticks, elapsed, nextPoint, intensity, held, hidden;
+        /** Max Health at the start of this stage; the Health limits scale with it, not with later changes. */
+        float referenceMaxHealth, healthFloor;
 
         Run(CampaignMission.Activity kind, CampaignSites.Site site, QuestWaypoint anchor, UUID attempt, int stage) {
             this.kind = kind;
@@ -123,8 +124,9 @@ public final class CampaignActivities {
 
     private static boolean spawnTrainingActor(ServerPlayer player, Quest quest, QuestProgress progress, Run run, CampaignSites.Training training) {
         boolean pursuit = run.stage == 0;
+        run.referenceMaxHealth = player.getMaxHealth();
         if (pursuit) {
-            run.healthFloor = player.getMaxHealth() * PURSUIT_FLOOR;
+            run.healthFloor = run.referenceMaxHealth * PrepTrainingBalance.PURSUIT_FLOOR;
             if (player.isCreative() || player.getHealth() <= run.healthFloor) {
                 tell(player, "message.bleachmod.story.pursuit_health");
                 return false;
@@ -139,7 +141,7 @@ public final class CampaignActivities {
             return false;
         }
         StoryQuestService.tagActor(player, quest, progress, run.stage, actor);
-        actor.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(pursuit ? training.ururuDamage() : training.uraharaDamage());
+        actor.setBlowDamage(training.actorDamage(run.stage, run.referenceMaxHealth));
         actor.setPersistenceRequired();
         if (!player.serverLevel().addFreshEntity(actor)) { actor.discard(); return false; }
         actor.setTarget(player);
@@ -158,6 +160,8 @@ public final class CampaignActivities {
                 var quest = QuestRegistry.getQuest(key);
                 if (CampaignMission.Activity.forQuest(quest) != null) CampaignMission.retry(player, quest, quests.getProgress(key));
             }
+            var hint = preStartHint(player);
+            if (hint != null) player.displayClientMessage(hint, true);
             return;
         }
         Quest quest = QuestRegistry.getQuest(run.kind.key());
@@ -198,25 +202,63 @@ public final class CampaignActivities {
         if (player.getHealth() <= run.healthFloor) { fail(player, quest, progress, "message.bleachmod.story.pursuit_failed"); return; }
         var path = actor.getNavigation().getPath();
         boolean reachable = actor.hasLineOfSight(player) && (actor.distanceToSqr(player) <= 9 || path != null && !path.isDone() && path.canReach());
-        if (reachable && ++run.elapsed >= PURSUIT_TICKS) { finish(player, data, quest, progress, run); return; }
+        run.hidden = reachable ? 0 : run.hidden + 1;
+        if (run.hidden >= PrepTrainingBalance.HIDE_LIMIT_TICKS) { abandonHidden(player, quest, progress); return; }
+        if (reachable && ++run.elapsed >= PrepTrainingBalance.PURSUIT_TICKS) { finish(player, data, quest, progress, run); return; }
         if (run.ticks % 20 == 1) player.displayClientMessage(Component.translatable(reachable
                         ? "hud.bleachmod.campaign.ururu_timer" : "hud.bleachmod.campaign.ururu_paused",
-                (PURSUIT_TICKS - run.elapsed + 19) / 20, (int) Math.ceil(run.healthFloor * 10) / 10.0), true);
+                (PrepTrainingBalance.PURSUIT_TICKS - run.elapsed + 19) / 20, (int) Math.ceil(run.healthFloor * 10) / 10.0), true);
+    }
+
+    /** Hiding out of Ururu's reach restarts the exercise; it is not a failure and keeps every counter. */
+    private static void abandonHidden(ServerPlayer player, Quest quest, QuestProgress progress) {
+        remove(player);
+        StoryQuestService.cleanup(player, quest.getQuestKey());
+        progress.abandonEncounterAttempt();
+        tell(player, "message.bleachmod.story.pursuit_hidden");
+        QuestNavigationEvents.refresh(player);
+        SyncHelper.progression(player);
+    }
+
+    /** Actionbar text shown before the pursuit starts, near the bound Urahara; null when it does not apply. */
+    public static Component preStartHint(ServerPlayer player) {
+        if (active(player) != null) return null;
+        var data = PlayerCapability.get(player).orElse(null);
+        String key = CampaignMission.Activity.PREPARATION.key();
+        var quest = QuestRegistry.getQuest(key);
+        if (data == null || quest == null || !(QuestRegistry.campaignSite(key) instanceof CampaignSites.Training)) return null;
+        var progress = data.getPlayerQuestData().getProgress(key);
+        if (progress == null || progress.getStatus() != QuestStatus.ACCEPTED || progress.isEncounterStarted()
+                || !progress.matchesDefinition(quest) || CampaignMission.stage(quest, progress) != 0
+                || progress.getQuestGiverUuid() == null
+                || !(player.serverLevel().getEntity(progress.getQuestGiverUuid()) instanceof QuestNpcEntity npc) || !npc.isAlive()
+                || player.distanceToSqr(npc) > (double) PrepTrainingBalance.PREVIEW_RADIUS * PrepTrainingBalance.PREVIEW_RADIUS) return null;
+        double limit = Math.round(player.getMaxHealth() * (double) PrepTrainingBalance.PURSUIT_FLOOR * 10) / 10.0;
+        return Component.translatable("hud.bleachmod.campaign.ururu_preview", PrepTrainingBalance.PURSUIT_TICKS / 20, limit,
+                Math.round(PrepTrainingBalance.PURSUIT_FLOOR * 100));
     }
 
     public static void damage(LivingDamageEvent event) {
         if (event.getAmount() <= 0) return;
         if (event.getEntity() instanceof ServerPlayer player) {
             var run = active(player);
-            if (run != null && run.kind == CampaignMission.Activity.PREPARATION && run.stage == 0
-                    && player.getHealth() - event.getAmount() <= run.healthFloor)
+            if (run == null || run.kind != CampaignMission.Activity.PREPARATION) return;
+            if (run.stage == 0 && player.getHealth() - event.getAmount() <= run.healthFloor)
                 interrupt(player, "message.bleachmod.story.pursuit_failed");
+            else if (run.stage == 1 && run.actor != null && event.getSource().getEntity() != null
+                    && run.actor.equals(event.getSource().getEntity().getUUID())
+                    && player.getHealth() - event.getAmount() <= run.referenceMaxHealth * PrepTrainingBalance.DUEL_FLOOR) {
+                // A lethal blow ends the duel instead of the player: no damage, no death path, stage A stays.
+                event.setAmount(0);
+                interrupt(player, "message.bleachmod.story.duel_interrupted");
+            }
             return;
         }
         if (!(event.getEntity() instanceof CampaignTrainingActor actor) || actor.isUruru()
                 || !(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         var run = active(player);
         if (run == null || run.kind != CampaignMission.Activity.PREPARATION || run.stage != 1 || !actor.getUUID().equals(run.actor)) return;
+        if (strike(player, actor, event.getSource()) != Strike.VALID) { event.setAmount(0); return; }
         var quest = QuestRegistry.getQuest(run.kind.key());
         PlayerCapability.get(player).ifPresent(data -> {
             var progress = data.getPlayerQuestData().getProgress(run.kind.key());
@@ -226,6 +268,30 @@ public final class CampaignActivities {
             event.setAmount(0);
             finish(player, data, quest, progress, run);
         });
+    }
+
+    private enum Strike { VALID, PARRIED, IGNORED }
+
+    /** Direct melee by the owner counts only while Urahara is open or when it comes from outside his frontal cone. */
+    private static Strike strike(ServerPlayer player, CampaignTrainingActor actor, net.minecraft.world.damagesource.DamageSource source) {
+        if (source.getEntity() != player || source.getDirectEntity() != player) return Strike.IGNORED;
+        if (actor.getDuelState() == CampaignTrainingActor.DuelState.OPENING || !actor.isInFrontalCone(player)) return Strike.VALID;
+        return Strike.PARRIED;
+    }
+
+    /** Attack-side filter on Urahara: a frontal hit outside the opening is parried and fully cancelled. */
+    public static void attack(LivingAttackEvent event) {
+        if (!(event.getEntity() instanceof CampaignTrainingActor actor) || actor.isUruru() || actor.level().isClientSide
+                || !(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+        var run = active(player);
+        if (run == null || run.kind != CampaignMission.Activity.PREPARATION || run.stage != 1 || !actor.getUUID().equals(run.actor)) return;
+        var verdict = strike(player, actor, event.getSource());
+        if (verdict == Strike.VALID) return;
+        event.setCanceled(true);
+        if (verdict == Strike.PARRIED) {
+            actor.level().playSound(null, actor.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1F, 1F);
+            player.displayClientMessage(Component.translatable("hud.bleachmod.campaign.urahara_parry"), true);
+        }
     }
 
     public static void adjustSphere(ServerPlayer player, Quest quest, int npcId, int direction) {

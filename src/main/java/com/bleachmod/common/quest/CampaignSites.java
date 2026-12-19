@@ -18,7 +18,18 @@ import java.util.Map;
 /** Map-authored coordinates and open balance parameters, kept outside player saves and the quest catalog. */
 public final class CampaignSites {
     public sealed interface Site permits Training, Passage, Cannon, Trail {}
-    public record Training(int arenaRadius, double ururuDamage, double uraharaDamage) implements Site {}
+    /** Actor damage: a percentage of the stage's reference max Health, or (legacy) a fixed amount of HP. */
+    public record Damage(boolean percent, double value) {
+        public static Damage percent(double value) { return new Damage(true, value); }
+        public static Damage hp(double value) { return new Damage(false, value); }
+        public double resolve(double referenceMaxHealth) { return percent ? referenceMaxHealth * value / 100.0 : value; }
+    }
+    public record Training(int arenaRadius, Damage ururu, Damage urahara) implements Site {
+        /** Damage the actor of a stage (0 = Ururu, 1 = Urahara) deals, for the given reference max Health. */
+        public double actorDamage(int stage, double referenceMaxHealth) {
+            return (stage == 0 ? ururu : urahara).resolve(referenceMaxHealth);
+        }
+    }
     public record Passage(List<Point> points, BlockPos arrival, BlockPos returnGate, BlockPos returnArrival) implements Site {}
     public record Cannon(int arenaRadius, BlockPos arrival, int low, int high, int step, int holdTicks, int driftTicks) implements Site {}
     public record Trail(List<Point> points, BlockPos finishBlock, int timeTicks) implements Site {}
@@ -50,7 +61,8 @@ public final class CampaignSites {
     private static Site parse(CampaignMission.Activity activity, JsonObject value) {
         return switch (activity) {
             case PREPARATION -> new Training(integer(value.get("arena_radius"), "arena_radius", 6, 128),
-                    damage(value, "ururu_damage"), damage(value, "urahara_damage"));
+                    damage(value, "ururu_damage_pct", "ururu_damage", PrepTrainingBalance.URURU_DAMAGE_PCT),
+                    damage(value, "urahara_damage_pct", "urahara_damage", PrepTrainingBalance.URAHARA_DAMAGE_PCT));
             case EXPEDITION -> new Passage(points(value), block(value.getAsJsonArray("arrival"), "arrival"),
                     block(value.getAsJsonArray("return_gate"), "return_gate"), block(value.getAsJsonArray("return_arrival"), "return_arrival"));
             case CANNON -> cannon(value);
@@ -105,10 +117,19 @@ public final class CampaignSites {
         return (int) number;
     }
 
-    private static double damage(JsonObject object, String field) {
-        double value = number(object.get(field), field);
-        if (value <= 0 || value > 40) throw new IllegalArgumentException(field + " must be positive and at most 40 HP");
-        return value;
+    /** Precedence: the percent field, else the legacy fixed-HP field, else the default percent. */
+    private static Damage damage(JsonObject object, String percentField, String hpField, int defaultPercent) {
+        if (object.has(percentField)) {
+            double value = number(object.get(percentField), percentField);
+            if (value <= 0 || value > 100) throw new IllegalArgumentException(percentField + " must be a percent above 0 and at most 100");
+            return Damage.percent(value);
+        }
+        if (object.has(hpField)) {
+            double value = number(object.get(hpField), hpField);
+            if (value <= 0 || value > 40) throw new IllegalArgumentException(hpField + " must be positive and at most 40 HP");
+            return Damage.hp(value);
+        }
+        return Damage.percent(defaultPercent);
     }
 
     private static double number(JsonElement value, String field) {
