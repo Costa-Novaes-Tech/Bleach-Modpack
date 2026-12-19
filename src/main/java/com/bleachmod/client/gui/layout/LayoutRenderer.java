@@ -197,8 +197,17 @@ public final class LayoutRenderer {
                 int ly = button.labelY() == Integer.MIN_VALUE ? y + h / 2 : y + button.labelY();
                 Align align = button.labelX() == Integer.MIN_VALUE ? Align.CENTER : Align.LEFT;
                 int maxWidth = button.labelX() == Integer.MIN_VALUE ? w - 8 : w - button.labelX() - 6;
-                if (font.width(component) * scale > maxWidth) scale = maxWidth / (float) Math.max(1, font.width(component));
-                drawAligned(component, lx, ly + (pressed ? 1 : 0), align, VAlign.MIDDLE, scale, color, button.label().shadow());
+                // label_lines > 0: a long label wraps (up to that many lines) and ends in an ellipsis. Otherwise it shrinks to fit.
+                List<Component> lines;
+                if (button.labelLines() > 0) lines = fitLines(component, scale, maxWidth, button.labelLines());
+                else {
+                    if (font.width(component) * scale > maxWidth) scale = maxWidth / (float) Math.max(1, font.width(component));
+                    lines = List.of(component);
+                }
+                float step = font.lineHeight * scale;
+                float top = ly + (pressed ? 1 : 0) - (lines.size() - 1) * step / 2F;
+                for (int i = 0; i < lines.size(); i++)
+                    drawAligned(lines.get(i), lx, top + i * step, align, VAlign.MIDDLE, scale, color, button.label().shadow());
             }
             if (interaction != null) {
                 Object tooltip = button.tooltip() == null ? null : context.resolve(button.tooltip());
@@ -208,6 +217,22 @@ public final class LayoutRenderer {
                         sx0, sy0, sx1, sy1, enabled, tip));
             }
             return new int[]{x, y, w, h};
+        }
+
+        /** Splits a label into at most {@code maxLines} lines of {@code maxWidth}; the last one gets "..." when cut. */
+        private List<Component> fitLines(Component component, float scale, int maxWidth, int maxLines) {
+            if (font.width(component) * scale <= maxWidth) return List.of(component);
+            int limit = Math.max(1, Math.round(maxWidth / scale));
+            List<net.minecraft.network.chat.FormattedText> parts = font.getSplitter()
+                    .splitLines(component, limit, component.getStyle());
+            List<Component> result = new java.util.ArrayList<>();
+            for (int i = 0; i < parts.size() && i < maxLines; i++) result.add(Component.literal(parts.get(i).getString().strip()).withStyle(component.getStyle()));
+            if (parts.size() > maxLines) {
+                String last = result.get(maxLines - 1).getString();
+                String cut = font.plainSubstrByWidth(last, Math.max(1, limit - font.width("\u2026"))).stripTrailing();
+                result.set(maxLines - 1, Component.literal(cut + "\u2026").withStyle(component.getStyle()));
+            }
+            return result;
         }
 
         int[] entity(Entity entity) {
@@ -240,7 +265,7 @@ public final class LayoutRenderer {
                 int codePoint = value.codePointAt(i);
                 Component glyph = Component.literal(new String(Character.toChars(codePoint))).withStyle(style);
                 drawScaled(g, font, glyph.getVisualOrderText(), cursor, y, scale, color, shadow);
-                cursor += font.width(glyph) * scale + spacing;
+                cursor += font.width(glyph) * scale + gap(codePoint, spacing);
                 i += Character.charCount(codePoint);
             }
             return new int[]{Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))};
@@ -280,9 +305,21 @@ public final class LayoutRenderer {
         return Math.max(0, names.indexOf("normal"));
     }
 
+    /** Tight art-title spacing must never swallow a word gap: spaces keep their advance. */
+    private static float gap(int codePoint, float spacing) {
+        return spacing < 0 && Character.isWhitespace(codePoint) ? 0 : spacing;
+    }
+
     private static float spacedWidth(Font font, Component component, float scale, float spacing) {
-        int count = component.getString().codePointCount(0, component.getString().length());
-        return font.width(component) * scale + spacing * Math.max(0, count - 1);
+        String value = component.getString();
+        float total = font.width(component) * scale;
+        int count = value.codePointCount(0, value.length()), index = 0;
+        for (int i = 0; i < value.length(); index++) {
+            int codePoint = value.codePointAt(i);
+            if (index < count - 1) total += gap(codePoint, spacing);
+            i += Character.charCount(codePoint);
+        }
+        return total;
     }
 
     private static float alignX(float x, float width, Align align) {

@@ -73,7 +73,7 @@ public final class CampaignActivities {
     static void begin(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, CampaignMission.Activity kind) {
         if (active(player) != null) return;
         var pending = StoryQuestService.pendingReason(quest);
-        if (pending != null) { player.displayClientMessage(pending, false); return; }
+        if (pending != null) { com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, pending); return; }
         var site = QuestRegistry.campaignSite(quest.getQuestKey());
         if (site == null) { tell(player, kind.pending()); return; }
         if (MissionDifficultyService.blockedByPeaceful(player, quest)) { tell(player, MissionDifficultyService.PEACEFUL_BLOCKED); return; }
@@ -463,6 +463,6 @@ public final class CampaignActivities {
     }
 
     private static void tell(ServerPlayer player, String key, Object... args) {
-        player.displayClientMessage(Component.translatable(key, args), false);
+        com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, Component.translatable(key, args));
     }
 }

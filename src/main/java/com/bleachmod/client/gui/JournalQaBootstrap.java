@@ -123,14 +123,26 @@ public final class JournalQaBootstrap {
             case 316 -> server(mc, p -> p.getInventory().items.set(35, ItemStack.EMPTY));
             case 330 -> journal(mc, "claim");
             case 360 -> capture = "08-diary-reward-claimed";
+            // 8b. A mission an NPC offers (button reads "Fale com ...") and the two always-present empty sections.
+            case 362 -> server(mc, p -> {
+                // Mission 2 done on the server, so mission 3 (offered by Sado) opens and needs its NPC.
+                PlayerCapability.get(p).ifPresent(data -> data.getPlayerQuestData().completeQuest(RukiaOpeningQuest.ORIHIME_KEY));
+                SyncHelper.full(p);
+            });
+            case 368 -> journal(mc, "row:2");
+            case 375 -> capture = "08b-diary-npc-mission";
+            case 380 -> journal(mc, "arc:2");
+            case 390 -> capture = "08c-diary-zanpakuto-empty";
+            case 395 -> journal(mc, "arc:3");
+            case 405 -> capture = "08d-diary-orders-empty";
             // 9. Bosses side by side.
-            case 365 -> { mc.setScreen(null); mc.options.hideGui = true; server(mc, JournalQaBootstrap::lineUp); }
-            case 420 -> capture = "09-bosses-line";
+            case 415 -> { mc.setScreen(null); mc.options.hideGui = true; server(mc, JournalQaBootstrap::lineUp); }
+            case 470 -> capture = "09-bosses-line";
             // 10. One Menos with AI on, aiming at the player.
-            case 425 -> { mc.options.hideGui = false; server(mc, JournalQaBootstrap::menosFight); }
-            case 480 -> capture = "10-menos-boss-bar-hud";
-            case 560 -> capture = "10b-menos-later";
-            case 570 -> finish("complete");
+            case 475 -> { mc.options.hideGui = false; server(mc, JournalQaBootstrap::menosFight); }
+            case 530 -> capture = "10-menos-boss-bar-hud";
+            case 610 -> capture = "10b-menos-later";
+            case 620 -> finish("complete");
             default -> { }
         }
     }

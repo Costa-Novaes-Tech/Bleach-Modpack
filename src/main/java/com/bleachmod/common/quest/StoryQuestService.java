@@ -115,9 +115,9 @@ public final class StoryQuestService {
         if (progress == null || progress.getStatus() != QuestStatus.ACCEPTED || !progress.matchesDefinition(quest)
                 || progress.isEncounterStarted() || !quest.getPrerequisites().evaluate(data)) return;
         Component pending = pendingReason(quest);
-        if (pending != null) { player.displayClientMessage(pending, false); return; }
+        if (pending != null) { com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, pending); return; }
         if (MissionDifficultyService.blockedByPeaceful(player, quest)) {
-            player.displayClientMessage(Component.translatable(MissionDifficultyService.PEACEFUL_BLOCKED), false); return;
+            com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, Component.translatable(MissionDifficultyService.PEACEFUL_BLOCKED)); return;
         }
         boolean school = KonSchoolQuest.isStaged(quest);
         boolean campaign = CampaignMission.isEncounter(quest);
@@ -126,7 +126,7 @@ public final class StoryQuestService {
                 || !(player.serverLevel().getEntity(target.entityId()) instanceof QuestNpcEntity npc)
                 || (school ? npc.blockPosition() : target.pos()).distToCenterSqr(player.position()) > KonSchoolQuest.START_RADIUS * KonSchoolQuest.START_RADIUS
                 || !npc.isAlive() || !npc.getNpcId().equals(quest.getStory().targetNpc()) || !npc.getQuestContext().equals(target.context())) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.story.location_required"), false); return;
+            com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.story.location_required")); return;
         }
         if (school || campaign) cleanup(player, key); // Also removes loaded actors from the previous saved definition.
         BlockPos houseOrigin = null;
@@ -136,7 +136,7 @@ public final class StoryQuestService {
         }
         var anchor = new QuestWaypoint(npc.getUUID(), npc.getNpcId(), target.dimension(), npc.blockPosition(), npc.getQuestContext());
         if (!spawnEncounter(player, quest, progress, anchor, houseOrigin)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.story.no_space"), false); return;
+            com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.story.no_space")); return;
         }
         progress.setStoryTargetUuid(target.entityId());
         progress.setEncounterStarted(true);

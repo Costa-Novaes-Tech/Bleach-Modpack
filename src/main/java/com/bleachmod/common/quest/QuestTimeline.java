@@ -12,6 +12,7 @@ import java.util.List;
  * Pure model of the journal's mission line (M14-05A/C). Client and server safe: it only reads the quest
  * registry and the player's data. Groups come in column order: arcs (by arc order), Zanpakuto chains and
  * finally "Orders", which holds the repeatable quests (and any quest outside a saga) away from the timeline.
+ * The Zanpakuto section and Orders are always present: with nothing to show they carry an empty state.
  */
 public final class QuestTimeline {
     private QuestTimeline() {}
@@ -36,9 +37,17 @@ public final class QuestTimeline {
      */
     public record Group(Kind kind, String id, String nameKey, boolean unlocked, Saga requirementSaga, List<Entry> entries) {
         public boolean hasClaimable() { return entries.stream().anyMatch(e -> e.state() == State.CLAIMABLE); }
+        /** True for the always-present Zanpakuto / Orders entries while they hold nothing yet. */
+        public boolean isEmptyState() { return kind != Kind.ARC && unlocked && entries.isEmpty(); }
+        /** Lang key of the explanation shown when {@link #isEmptyState()} (null otherwise). */
+        public String emptyKey() {
+            if (!isEmptyState()) return null;
+            return kind == Kind.ZANPAKUTO ? "screen.bleachmod.journal.empty.zanpakuto" : "screen.bleachmod.journal.empty.orders";
+        }
     }
 
     public static final String ORDERS_ID = "orders";
+    public static final String ZANPAKUTO_EMPTY_ID = "zanpakuto";
 
     public static List<Group> build(PlayerData data) {
         return build(data, QuestRegistry.allQuests(), QuestRegistry.allSagas());
@@ -51,17 +60,19 @@ public final class QuestTimeline {
         List<Saga> chains = sagas.stream().filter(s -> s.getSection() == Saga.Section.ZANPAKUTO)
                 .sorted(Comparator.comparingInt(Saga::getArcOrder).thenComparing(Saga::getId)).toList();
         for (Saga saga : arcs) groups.add(sagaGroup(data, saga, Kind.ARC, true));
+        boolean chainShown = false;
         for (Saga saga : chains) {
             Group group = sagaGroup(data, saga, Kind.ZANPAKUTO, false);
-            if (group != null) groups.add(group);
+            if (group != null) { groups.add(group); chainShown = true; }
         }
+        if (!chainShown) groups.add(new Group(Kind.ZANPAKUTO, ZANPAKUTO_EMPTY_ID, "screen.bleachmod.journal.zanpakuto_section", true, null, List.of()));
         List<Entry> orders = new ArrayList<>();
         for (Quest quest : QuestTracking.orderedJournal(quests)) {
             if (inSagaTimeline(quest)) continue;
             if (!shown(data, quest)) continue;
             orders.add(new Entry(quest, state(data, quest)));
         }
-        if (!orders.isEmpty()) groups.add(new Group(Kind.ORDERS, ORDERS_ID, "screen.bleachmod.journal.orders", true, null, List.copyOf(orders)));
+        groups.add(new Group(Kind.ORDERS, ORDERS_ID, "screen.bleachmod.journal.orders", true, null, List.copyOf(orders)));
         return List.copyOf(groups);
     }
 

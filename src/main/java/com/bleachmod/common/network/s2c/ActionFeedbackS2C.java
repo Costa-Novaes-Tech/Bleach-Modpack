@@ -14,6 +14,11 @@ public record ActionFeedbackS2C(String json) {
         return new ActionFeedbackS2C(Component.Serializer.toJson(component));
     }
 
+    /** Sends a refusal or feedback line: it lands in the chat and, when open, in the journal's notice line. */
+    public static void refuse(net.minecraft.server.level.ServerPlayer player, Component component) {
+        com.bleachmod.common.network.NetworkHandler.sendToPlayer(of(component), player);
+    }
+
     public static void encode(ActionFeedbackS2C msg, FriendlyByteBuf buf) {
         buf.writeUtf(msg.json);
     }

@@ -40,7 +40,7 @@ public final class QuestService {
         }
         QuestProgress existing = data.getPlayerQuestData().getProgress(questKey);
         if (existing != null && !existing.bindDefinition(quest)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.quest.changed"), false);
+            ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.changed"));
             return;
         }
         QuestStatus status = data.getPlayerQuestData().getStatus(questKey);
@@ -55,11 +55,11 @@ public final class QuestService {
         if (quest.isStory() && !quest.getQuestGiver().isBlank() && (giver == null
                 || !giver.isAlive() || player.level() != giver.level()
                 || !QuestAvailabilityChecker.isOfferedBy(quest, giver) || player.distanceToSqr(giver) > 36)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.quest.npc_required"), false); return;
+            ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.npc_required")); return;
         }
         if (!quest.isStory() && spawnsOnAccept(quest) && MissionDifficultyService.blockedByPeaceful(player, quest)) {
             // Their acceptance spawns the fight, so on a Peaceful world it is refused instead of leaving no enemies.
-            player.displayClientMessage(Component.translatable(MissionDifficultyService.PEACEFUL_BLOCKED), false); return;
+            ActionFeedbackS2C.refuse(player, Component.translatable(MissionDifficultyService.PEACEFUL_BLOCKED)); return;
         }
         if (MinecraftForge.EVENT_BUS.post(new BleachEvents.QuestStartEvent(player, questKey, quest))) {
             return;
@@ -197,7 +197,7 @@ public final class QuestService {
         if (rewardIndex == -1) {
             QuestProgress current = data.getPlayerQuestData().getProgress(questKey);
             if (current == null || !current.bindDefinition(quest)) {
-                player.displayClientMessage(Component.translatable("message.bleachmod.quest.changed"), false);
+                ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.changed"));
                 return;
             }
             boolean full = false;
@@ -206,7 +206,7 @@ public final class QuestService {
             }
             if (RukiaOpeningQuest.hasPendingStarterAsauchi(quest, current) && !deliverStarterAsauchi(player, current)) full = true;
             // Once per click, however many rewards did not fit.
-            if (full) player.displayClientMessage(Component.translatable("message.bleachmod.quest.inventory_full"), false);
+            if (full) ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.inventory_full"));
             if (synchronize) SyncHelper.full(player);
             return;
         }
@@ -215,7 +215,7 @@ public final class QuestService {
         }
         QuestProgress progress = data.getPlayerQuestData().getOrCreateProgress(questKey);
         if (!progress.bindDefinition(quest)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.quest.changed"), false);
+            ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.changed"));
             return;
         }
         if (progress.isRewardClaimed(rewardIndex)) {
@@ -223,7 +223,7 @@ public final class QuestService {
             return;
         }
         if (claimOne(player, data, questKey, quest, rewardIndex) == ClaimResult.FULL) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.quest.inventory_full"), false);
+            ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.inventory_full"));
         }
         if (synchronize) SyncHelper.full(player);
     }
@@ -238,7 +238,7 @@ public final class QuestService {
         try {
             if (!reward.canGive(player)) return ClaimResult.FULL;
             reward.give(player, data);
-        } catch (IllegalArgumentException e) { player.displayClientMessage(Component.literal(e.getMessage()), false); return ClaimResult.SKIPPED; }
+        } catch (IllegalArgumentException e) { ActionFeedbackS2C.refuse(player, Component.literal(e.getMessage())); return ClaimResult.SKIPPED; }
         progress.claimReward(rewardIndex);
         NetworkHandler.sendToPlayer(new StoryToastS2C(StoryToastS2C.ToastType.CLAIM, questKey, rewardIndex, 0, 0), player);
         return ClaimResult.CLAIMED;

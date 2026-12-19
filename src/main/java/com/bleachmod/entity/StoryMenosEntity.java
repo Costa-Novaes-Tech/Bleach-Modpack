@@ -135,12 +135,23 @@ public final class StoryMenosEntity extends StoryBossEntity {
             if (distanceToSegment(center, start, end) > CERO_WIDTH / 2 + victim.getBbWidth() / 2 || blocked(start, center)) continue;
             strike(victim, CERO_DAMAGE, 1.2);
         }
+        // Beam particles stop short of each target player's eyes so the hit does not blind the screen (damage unchanged).
+        var eyes = new java.util.ArrayList<Vec3>();
+        for (var player : level().players()) if (canTarget(player) && player.distanceToSqr(start) <= (CERO_LENGTH + 4) * (CERO_LENGTH + 4))
+            eyes.add(player.getEyePosition());
         for (double d = 1; d <= CERO_LENGTH; d += 1) {
             Vec3 at = start.add(ceroDirection.scale(d));
+            if (nearAnyEye(at, eyes)) continue;
             particles(CERO_RED, at.x, at.y, at.z, 2, .3, .3, .3, 0);
             if ((int) d % 3 == 0) particles(ParticleTypes.END_ROD, at.x, at.y, at.z, 1, .2, .2, .2, .02);
         }
         playSound(SoundEvents.GENERIC_EXPLODE, 2F, 1.6F);
+    }
+    /** Particle-free radius around a targeted player's eyes; covers the particle spread too. */
+    public static final double CERO_EYE_CLEARANCE = 2.5;
+    public static boolean nearAnyEye(Vec3 point, java.util.List<Vec3> eyes) {
+        for (Vec3 eye : eyes) if (point.distanceToSqr(eye) < CERO_EYE_CLEARANCE * CERO_EYE_CLEARANCE) return true;
+        return false;
     }
     /** Distance from a point to the segment a-b. */
     public static double distanceToSegment(Vec3 point, Vec3 a, Vec3 b) {

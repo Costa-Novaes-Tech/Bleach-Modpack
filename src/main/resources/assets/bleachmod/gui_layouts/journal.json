@@ -14,17 +14,18 @@
     {"id": "diff_label", "type": "text", "text": "{diff_label}", "pos": [78, 82], "valign": "middle", "scale": 0.7, "max_width": 128, "visible_if": "diff_chosen"},
     {"id": "diff_change", "type": "button", "texture": "ui/button_wide.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [78, 94], "size": [128, 22], "enabled_if": "can_change_diff", "action": "diff_open", "translate": "screen.bleachmod.journal.difficulty.change", "scale": 0.7, "tooltip": "{diff_tip}", "visible_if": "diff_chosen"},
 
-    {"id": "arc{i}", "type": "button", "repeat": {"count": 7, "step": [0, 36]}, "texture": "journal/quest_row.png", "pos": [76, 122], "size": [130, 32], "states": ["normal", "hover", "selected", "completed", "locked"], "state_if": {"selected": "arc{i}_selected", "completed": "arc{i}_done", "locked": "arc{i}_locked"}, "visible_if": "arc{i}_visible", "action": "arc:{i}", "text": "{arc{i}_name}", "label_pos": [8, 16], "scale": 0.72},
+    {"id": "arc{i}", "type": "button", "repeat": {"count": 7, "step": [0, 36]}, "texture": "journal/quest_row.png", "pos": [76, 122], "size": [130, 32], "states": ["normal", "hover", "selected", "completed", "locked"], "state_if": {"selected": "arc{i}_selected", "completed": "arc{i}_done", "locked": "arc{i}_locked"}, "visible_if": "arc{i}_visible", "action": "arc:{i}", "text": "{arc{i}_name}", "label_pos": [8, 16], "label_lines": 2, "tooltip": "{arc{i}_tip}", "scale": 0.72},
 
     {"id": "tl_title", "type": "text", "text": "{tl_title}", "pos": [216, 82], "valign": "middle", "scale": 0.8, "max_width": 172, "visible_if": "tl_visible"},
     {"id": "tl_line", "type": "rect", "pos": [222, 104], "size": [2, 236], "color": "#55FFFFFF", "visible_if": "tl_open"},
-    {"id": "row{i}", "type": "button", "repeat": {"count": 5, "step": [0, 49]}, "texture": "journal/quest_row.png", "pos": [232, 100], "size": [158, 42], "states": ["normal", "hover", "selected", "completed", "locked"], "state_if": {"selected": "row{i}_selected", "completed": "row{i}_done", "locked": "row{i}_locked"}, "visible_if": "row{i}_visible", "action": "row:{i}", "text": "{row{i}_name}", "label_pos": [10, 16], "scale": 0.72},
-    {"id": "row{i}_tag", "type": "text", "repeat": {"count": 5, "step": [0, 49]}, "text": "{row{i}_tag}", "pos": [244, 131], "valign": "middle", "scale": 0.55, "color": "#E8C547", "shadow": false, "max_width": 140, "visible_if": "row{i}_tagged"},
+    {"id": "row{i}", "type": "button", "repeat": {"count": 5, "step": [0, 49]}, "texture": "journal/quest_row.png", "pos": [232, 100], "size": [158, 42], "states": ["normal", "hover", "selected", "completed", "locked"], "state_if": {"selected": "row{i}_selected", "completed": "row{i}_done", "locked": "row{i}_locked"}, "visible_if": "row{i}_visible", "action": "row:{i}", "text": "{row{i}_name}", "label_pos": [10, 18], "label_lines": 2, "tooltip": "{row{i}_tip}", "scale": 0.72},
+    {"id": "row{i}_tag", "type": "text", "repeat": {"count": 5, "step": [0, 49]}, "text": "{row{i}_tag}", "pos": [244, 135], "valign": "middle", "scale": 0.55, "color": "#E8C547", "shadow": false, "max_width": 140, "visible_if": "row{i}_tagged"},
     {"id": "row{i}_dot_locked", "type": "image", "repeat": {"count": 5, "step": [0, 49]}, "texture": "journal/status_not_started.png", "pos": [214, 113], "tint": "#66FFFFFF", "visible_if": "row{i}_s_locked"},
     {"id": "row{i}_dot_available", "type": "image", "repeat": {"count": 5, "step": [0, 49]}, "texture": "journal/status_not_started.png", "pos": [214, 113], "visible_if": "row{i}_s_available"},
     {"id": "row{i}_dot_accepted", "type": "image", "repeat": {"count": 5, "step": [0, 49]}, "texture": "journal/status_accepted.png", "pos": [214, 113], "visible_if": "row{i}_s_accepted"},
     {"id": "row{i}_dot_completed", "type": "image", "repeat": {"count": 5, "step": [0, 49]}, "texture": "journal/status_success.png", "pos": [214, 113], "visible_if": "row{i}_s_completed"},
     {"id": "row{i}_dot_claimable", "type": "image", "repeat": {"count": 5, "step": [0, 49]}, "texture": "ui/icon_flame_small.png", "pos": [211, 108], "visible_if": "row{i}_s_claimable"},
+    {"id": "tl_empty", "type": "text", "text": "{tl_empty}", "pos": [226, 112], "wrap": true, "max_width": 160, "line_height": 15, "max_lines": 6, "scale": 0.8, "color": "#CFE8FF", "visible_if": "tl_empty_on"},
     {"id": "tl_locked_name", "type": "text", "text": "{tl_locked_name}", "pos": [310, 170], "align": "center", "valign": "middle", "scale": 2.4, "visible_if": "tl_locked"},
     {"id": "tl_locked_req", "type": "text", "text": "{tl_locked_req}", "pos": [226, 214], "wrap": true, "max_width": 166, "line_height": 14, "max_lines": 4, "scale": 0.75, "visible_if": "tl_locked"},
 
@@ -37,9 +38,12 @@
     {"id": "deco_mask", "type": "image", "texture": "ui/parchment_mask.png", "pos": [684, 78], "tint": "#B3FFFFFF"},
     {"id": "deco_castle", "type": "image", "texture": "ui/parchment_castle.png", "pos": [702, 322], "tint": "#B3FFFFFF"},
     {"id": "deco_splash", "type": "image", "texture": "ui/parchment_splash.png", "pos": [598, 348]},
-    {"id": "title_brush", "type": "image", "texture": "ui/title_brush.png", "pos": [430, 86], "visible_if": "has_brush"},
-    {"id": "quest_title", "type": "text", "text": "{quest_title}", "font": "bleachmod:title", "pos": [456, 113], "valign": "middle", "shadow": false, "max_width": 200, "letter_spacing": -4, "visible_if": "detail"},
-    {"id": "pick_title", "type": "text", "translate": "screen.bleachmod.journal.difficulty.title", "font": "bleachmod:title", "pos": [456, 113], "valign": "middle", "shadow": false, "max_width": 200, "letter_spacing": -4, "visible_if": "choosing"},
+    {"id": "title_brush", "type": "image", "texture": "ui/title_brush.png", "pos": [430, 80], "visible_if": "has_brush"},
+    {"id": "quest_title", "type": "text", "text": "{quest_title}", "font": "bleachmod:title", "pos": [456, 107], "valign": "middle", "shadow": false, "max_width": 200, "letter_spacing": -4, "visible_if": "detail"},
+    {"id": "empty_title", "type": "text", "text": "{empty_title}", "bold": true, "color": "#FFD34D", "pos": [456, 107], "valign": "middle", "scale": 1.15, "shadow": true, "max_width": 200, "visible_if": "empty_panel"},
+    {"id": "empty_text", "type": "text", "text": "{empty_text}", "pos": [443, 150], "wrap": true, "max_width": 340, "line_height": 15, "max_lines": 2, "scale": 0.8, "color": "#3A2A1C", "shadow": false, "visible_if": "empty_panel"},
+    {"id": "empty_detail", "type": "text", "text": "{empty_detail}", "pos": [443, 196], "wrap": true, "max_width": 340, "line_height": 14, "max_lines": 5, "scale": 0.72, "color": "#5A4632", "shadow": false, "visible_if": "empty_panel"},
+    {"id": "pick_title", "type": "text", "translate": "screen.bleachmod.journal.difficulty.title", "font": "bleachmod:title", "pos": [456, 107], "valign": "middle", "shadow": false, "max_width": 200, "letter_spacing": -4, "visible_if": "choosing"},
 
     {"id": "meta", "type": "text", "text": "{quest_meta}", "pos": [443, 128], "valign": "middle", "scale": 0.65, "color": "#6B4A2A", "shadow": false, "max_width": 330, "visible_if": "detail_meta"},
     {"id": "notice", "type": "text", "text": "{notice}", "pos": [443, 128], "valign": "middle", "scale": 0.65, "color": "#8B1A1A", "shadow": false, "max_width": 330, "visible_if": "has_notice"},
@@ -74,6 +78,9 @@
     {"id": "flame_left", "type": "image", "texture": "ui/corner_flame_left.png", "pos": [12, 410]},
     {"id": "flame_right", "type": "image", "texture": "ui/corner_flame_right.png", "pos": [856, 410]},
     {"id": "start", "type": "button", "texture": "ui/button_wide.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [270, 442], "enabled_if": "can_start", "action": "start", "text": "{start_label}"},
+    {"id": "feedback_bg", "type": "rect", "pos": [120, 480], "size": [680, 32], "color": "#D0140808", "visible_if": "has_feedback"},
+    {"id": "feedback_edge", "type": "rect", "pos": [120, 480], "size": [3, 32], "color": "#FFE85D4A", "visible_if": "has_feedback"},
+    {"id": "feedback", "type": "text", "text": "{feedback}", "pos": [136, 485], "wrap": true, "max_width": 650, "line_height": 12, "max_lines": 2, "scale": 0.7, "color": "#FFC9BE", "shadow": true, "visible_if": "has_feedback"},
     {"id": "character", "type": "button", "texture": "ui/button_wide.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [460, 442], "action": "character", "translate": "screen.bleachmod.status"}
   ]
 }

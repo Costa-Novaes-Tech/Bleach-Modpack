@@ -850,5 +850,10 @@
   "screen.bleachmod.journal.state.completed": "Completed",
   "screen.bleachmod.journal.state.claimable": "Reward to claim",
   "message.bleachmod.mission.peaceful_blocked": "Combat missions do not start on Peaceful. Change the world difficulty.",
-  "message.bleachmod.mission.peaceful_interrupted": "The world switched to Peaceful and the mission fight stopped without counting as a failure. Change the world difficulty to start again."
+  "message.bleachmod.mission.peaceful_interrupted": "The world switched to Peaceful and the mission fight stopped without counting as a failure. Change the world difficulty to start again.",
+  "screen.bleachmod.journal.empty.zanpakuto": "Choose your Zanpakutō in the Inner World",
+  "screen.bleachmod.journal.empty.zanpakuto.detail": "Once you choose your Zanpakutō in the Inner World, its missions appear in this section.",
+  "screen.bleachmod.journal.empty.orders": "No orders available",
+  "screen.bleachmod.journal.empty.orders.detail": "Orders are tasks that can repeat. When one is available, it shows up here.",
+  "screen.bleachmod.journal.talk_to": "Talk to %s"
 }

@@ -140,7 +140,8 @@ public final class GuiLayoutParser {
                 yield new Button(common, texture(o, id, true), sz[0], sz[1], states(o, id),
                         str(o, "enabled_if", null), str(o, "action", id),
                         hasLabel ? label(o, id, false) : null, labelPos[0], labelPos[1],
-                        color(o, "disabled_color", 0xFF8A8F99, id), str(o, "tooltip", null));
+                        color(o, "disabled_color", 0xFF8A8F99, id), str(o, "tooltip", null),
+                        (int) num(o, "label_lines", 0, id));
             }
             case "entity" -> {
                 int[] sz = ints(o, "size", null, 2, id);

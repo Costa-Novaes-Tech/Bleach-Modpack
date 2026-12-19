@@ -152,6 +152,25 @@ public final class QuestTimelineGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void zanpakutoAndOrdersAreAlwaysPresent(GameTestHelper helper) {
+        try (var fixture = new Fixture()) {
+            PlayerData data = player();
+            // A brand-new player: no arcs, no chains, no orders. Both sections still exist, with an empty state.
+            var groups = QuestTimeline.build(data, List.of(), List.of());
+            helper.assertTrue(groups.size() == 2, "Empty journal must still list Zanpakuto and Orders: " + groups.size());
+            helper.assertTrue(groups.get(0).kind() == QuestTimeline.Kind.ZANPAKUTO && groups.get(0).isEmptyState()
+                    && "screen.bleachmod.journal.empty.zanpakuto".equals(groups.get(0).emptyKey()), "Zanpakuto empty state missing");
+            helper.assertTrue(groups.get(1).kind() == QuestTimeline.Kind.ORDERS && groups.get(1).isEmptyState()
+                    && "screen.bleachmod.journal.empty.orders".equals(groups.get(1).emptyKey()), "Orders empty state missing");
+            // With the real registry the section is also there and never doubles up with a real chain.
+            var real = QuestTimeline.build(data);
+            helper.assertTrue(real.stream().anyMatch(g -> g.kind() == QuestTimeline.Kind.ZANPAKUTO), "Zanpakuto section missing");
+            helper.assertTrue(real.get(real.size() - 1).kind() == QuestTimeline.Kind.ORDERS, "Orders section missing");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void lockedArcShowsOnlyItsRequirement(GameTestHelper helper) {
         try (var fixture = new Fixture()) {
             PlayerData data = player();

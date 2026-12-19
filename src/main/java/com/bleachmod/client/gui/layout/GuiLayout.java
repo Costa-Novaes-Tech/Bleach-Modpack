@@ -108,7 +108,7 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
      */
     public record Button(Common common, ResourceLocation texture, int w, int h, States states,
                          String enabledIf, String action, Label label, int labelX, int labelY,
-                         int disabledColor, String tooltip) implements Element {
+                         int disabledColor, String tooltip, int labelLines) implements Element {
     }
 
     /** A living entity (the player) rendered like the inventory preview, feet at pos. */

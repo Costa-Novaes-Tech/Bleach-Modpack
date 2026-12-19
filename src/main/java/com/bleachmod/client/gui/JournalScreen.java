@@ -26,6 +26,22 @@ public final class JournalScreen extends LayoutScreen {
     static final int REWARDS = 3;
     private static final MissionDifficulty[] LEVELS = MissionDifficulty.values();
 
+    /** How long a refusal / feedback line stays in the journal's notice strip. */
+    private static final long NOTICE_MILLIS = 6000L;
+    private static Component noticeText;
+    private static long noticeUntil;
+
+    /** The server's last refusal or feedback line, shown inside the journal while it is open. */
+    public static void postNotice(Component text) {
+        if (text == null || text.getString().isBlank() || !(net.minecraft.client.Minecraft.getInstance().screen instanceof JournalScreen)) return;
+        noticeText = text;
+        noticeUntil = net.minecraft.Util.getMillis() + NOTICE_MILLIS;
+    }
+
+    private static Component activeNotice() {
+        return noticeText != null && net.minecraft.Util.getMillis() < noticeUntil ? noticeText : null;
+    }
+
     private List<QuestTimeline.Group> groups = List.of();
     private String selectedGroup;
     private String selected;
@@ -161,6 +177,7 @@ public final class JournalScreen extends LayoutScreen {
             Component name = g.unlocked() ? Component.translatable(g.nameKey()) : Component.translatable("screen.bleachmod.journal.arc_locked");
             if (g.hasClaimable()) name = name.copy().append(" !");
             ctx.text("arc" + i + "_name", name);
+            ctx.text("arc" + i + "_tip", g.unlocked() ? Component.translatable(g.nameKey()) : Component.empty());
             ctx.flag("arc" + i + "_selected", g.id().equals(selectedGroup));
             ctx.flag("arc" + i + "_locked", !g.unlocked());
             ctx.flag("arc" + i + "_done", g.unlocked() && !g.entries().isEmpty()
@@ -171,7 +188,16 @@ public final class JournalScreen extends LayoutScreen {
         QuestTimeline.Group g = group();
         boolean hasGroup = g != null && !choosing;
         ctx.flag("tl_visible", hasGroup);
-        ctx.flag("tl_open", hasGroup && g.unlocked());
+        boolean emptyGroup = hasGroup && g.isEmptyState();
+        ctx.flag("tl_open", hasGroup && g.unlocked() && !emptyGroup);
+        ctx.flag("tl_empty_on", emptyGroup);
+        ctx.flag("empty_panel", emptyGroup);
+        if (emptyGroup) {
+            ctx.text("tl_empty", Component.translatable(g.emptyKey()));
+            ctx.text("empty_title", Component.translatable(g.nameKey()));
+            ctx.text("empty_text", Component.translatable(g.emptyKey()));
+            ctx.text("empty_detail", Component.translatable(g.emptyKey() + ".detail"));
+        }
         ctx.flag("tl_locked", hasGroup && !g.unlocked());
         if (g != null) {
             ctx.text("tl_title", g.unlocked() ? Component.translatable(g.nameKey()) : Component.translatable("screen.bleachmod.journal.arc_locked"));
@@ -187,6 +213,7 @@ public final class JournalScreen extends LayoutScreen {
             if (!visible) continue;
             QuestTimeline.Entry e = list.get(index);
             ctx.text("row" + i + "_name", Component.translatable(e.quest().getTitle()));
+            ctx.text("row" + i + "_tip", Component.translatable(e.quest().getTitle()));
             ctx.flag("row" + i + "_selected", e.key().equals(selected));
             ctx.flag("row" + i + "_done", e.state() == QuestTimeline.State.COMPLETED);
             ctx.flag("row" + i + "_locked", e.state() == QuestTimeline.State.LOCKED);
@@ -205,7 +232,7 @@ public final class JournalScreen extends LayoutScreen {
         Quest q = entry == null ? null : entry.quest();
         boolean valid = q != null && d != null && !choosing;
         ctx.flag("detail", valid);
-        ctx.flag("has_brush", valid || choosing);
+        ctx.flag("has_brush", valid || choosing || emptyGroup);
         QuestProgress p = valid ? d.getPlayerQuestData().getProgress(selected) : null;
         QuestStatus status = valid ? d.getPlayerQuestData().getStatus(selected) : QuestStatus.NOT_STARTED;
         boolean stampSuccess = false;
@@ -277,10 +304,16 @@ public final class JournalScreen extends LayoutScreen {
                 && !CampaignMission.startsAtNpc(q)
                 && (!(KonSchoolQuest.isStaged(q) || CampaignMission.isEncounter(q))
                     || KonSchoolQuest.isNearDestination(minecraft.player, q, d.getPlayerQuestData().getWaypoint(selected)));
-        ctx.text("start_label", Component.translatable(valid && RukiaOpeningQuest.isStaged(q)
+        // A mission an NPC offers is accepted by talking to that NPC; the server refuses the journal's button for it.
+        boolean atNpc = valid && entry.state() == QuestTimeline.State.AVAILABLE && offeredByNpc(q);
+        ctx.text("start_label", atNpc ? Component.translatable("screen.bleachmod.journal.talk_to", npcName(q, true))
+                : Component.translatable(valid && RukiaOpeningQuest.isStaged(q)
                 ? retryOpening ? "bleachmod.story.sub_01.retry" : "screen.bleachmod.npc_quests.accept" : "screen.bleachmod.journal.start"));
         ctx.flag("can_start", valid && compatible && ((q.getQuestGiver().isBlank() && QuestAvailabilityChecker.isAvailable(d, selected))
                 || (begin && StoryQuestService.pendingReason(q) == null)));
+        Component feedback = activeNotice();
+        ctx.flag("has_feedback", feedback != null);
+        if (feedback != null) ctx.text("feedback", feedback);
         ctx.flag("can_claim", valid && compatible && d.getPlayerQuestData().isCompleted(selected) && QuestTimeline.hasPendingReward(q, p));
         ctx.flag("can_track", valid && d.getPlayerQuestData().isAccepted(selected));
         boolean tracked = valid && selected.equals(d.getPlayerQuestData().getPreferredTrackedQuestId());
@@ -291,11 +324,26 @@ public final class JournalScreen extends LayoutScreen {
         return ctx;
     }
 
+    /** True when the server only accepts this mission from an NPC (giver set, or an NPC start mode). */
+    private static boolean offeredByNpc(Quest q) {
+        return !q.getQuestGiver().isBlank() || (q.isStory() && q.getStory().startMode() == StoryQuestInfo.StartMode.NPC);
+    }
+
+    /** NPC name from the game's own lang keys; {@code offer} picks who offers the mission instead of who closes it. */
+    private static Component npcName(Quest q, boolean offer) {
+        String npc = offer && !q.getQuestGiver().isBlank() ? q.getQuestGiver()
+                : q.isStory() ? q.getStory().targetNpc() : q.getQuestGiver();
+        return npc == null || npc.isBlank() ? Component.literal("-") : Component.translatable("entity.bleachmod.npc_" + npc);
+    }
+
     /** Who to see: the compass target of an accepted mission, otherwise the NPC that offers or closes it. */
     private Component whereText(PlayerData d, Quest q, QuestStatus status) {
-        String npc = q.isStory() ? q.getStory().targetNpc() : q.getQuestGiver();
+        boolean offering = status != QuestStatus.ACCEPTED && status != QuestStatus.SUCCESS && offeredByNpc(q);
+        String npc = offering && !q.getQuestGiver().isBlank() ? q.getQuestGiver()
+                : q.isStory() ? q.getStory().targetNpc() : q.getQuestGiver();
         if (npc == null || npc.isBlank()) return Component.literal("-");
         Component name = Component.translatable("entity.bleachmod.npc_" + npc);
+        if (offering) return Component.translatable("screen.bleachmod.journal.talk_to", name);
         if (status != QuestStatus.ACCEPTED || minecraft == null || minecraft.player == null) return name;
         QuestWaypoint waypoint = d.getPlayerQuestData().getWaypoint(selected);
         if (waypoint == null) return Component.translatable("hud.bleachmod.quests.location_unknown", name);

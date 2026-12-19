@@ -120,7 +120,7 @@ public final class MissionDifficultyService {
             interrupted = true;
         }
         if (interrupted) {
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(PEACEFUL_INTERRUPTED), false);
+            com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, net.minecraft.network.chat.Component.translatable(PEACEFUL_INTERRUPTED));
             com.bleachmod.server.events.QuestNavigationEvents.refresh(player);
             com.bleachmod.common.network.SyncHelper.progression(player);
         }

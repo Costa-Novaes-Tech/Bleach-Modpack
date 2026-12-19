@@ -56,7 +56,9 @@ public final class ClientPacketHandler {
     public static void handleFeedback(ActionFeedbackS2C msg) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            mc.player.displayClientMessage(Component.Serializer.fromJson(msg.json()), false);
+            Component text = Component.Serializer.fromJson(msg.json());
+            mc.player.displayClientMessage(text, false);
+            if (text != null) com.bleachmod.client.gui.JournalScreen.postNotice(text);
         }
     }
 
