@@ -41,11 +41,11 @@ Por isso este orçamento parte de uma garantia: **quem joga a campanha nunca fic
 
 | Gasto | Quando aparece | Nota |
 |---|---|---|
-| Técnicas de slot: 4 por forma (selada, Shikai, Bankai), 12 por Zanpakutō | A partir da primeira janela (fim da era 01) | A Mastery abre os slots com 0/20/40/60 |
+| Técnicas de slot: 4 por forma (selada, Shikai, Bankai), 12 por Zanpakutō | A partir da escolha no Mundo Interior (fim do arco 01, híbrido C de 19/12) | A Mastery abre os slots com 0/20/40/60 |
 | Kidō: Hadō e Bakudō | Era 02 em diante | Ainda não existe catálogo. O atributo Kidō não tem uso em gameplay hoje |
 | Técnicas de Hakuda: 4 slots na postura de mãos livres (REV-CMB-01) | Era 02 em diante | Mesma lógica de compra por slot das técnicas da Zanpakutō |
 | Hohō além do Shunpo; Shunkō | Eras 02 e 05 | Shunkō depende da Soi Fon e da Yoruichi |
-| Nova Zanpakutō principal (troca, Z-D2) | Toda janela nova | É preciso recomprar o kit da nova Zanpakutō. As compras da antiga ficam guardadas |
+| Nova Zanpakutō principal (troca, Z-D2) | Quando a troca por processo existir (19/12: a escolha inicial é única e as janelas por dono deixaram de existir) | É preciso recomprar o kit da nova Zanpakutō. As compras da antiga ficam guardadas |
 | Outras raças: evoluções Hollow, Blut, Hirenkyaku, Vollständig, Fullbring, híbridos | Conforme o M07 | Mesma regra de orçamento (seção 6) |
 
 ### 2.3. O que nunca custa SP

@@ -4,6 +4,8 @@ Pedido do usuário (D4 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md))
 
 **Estado:** princípios Z1–Z6 e decisões Z-D1 a Z-D8 decididos em 18/12/2026. Nada aqui altera decisões `DECIDIDO`. Depois de aprovado, o conteúdo migra para o GDD (M07 e M13).
 
+> **Revisão de 19/12/2026 (híbrido C):** a conquista mudou. Leia a seção [Revisão 19/12](#revisão-1912--conquista-pelo-mundo-interior-híbrido-c) no fim do documento. Ela substitui o Z1 como portão, o Z2 da Shikai, a "Primeira janela" e os itens 1 a 3 das "Consequências para a fatia vertical". Os trechos substituídos estão marcados com ~~riscado~~ ou com uma nota.
+
 ## Regras que este mapa respeita
 
 - **RAC-20:** o jogador conquista poderes canônicos por questlines ligadas aos respectivos personagens.
@@ -16,8 +18,8 @@ Pedido do usuário (D4 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md))
 
 | # | Princípio | Por quê |
 |---|---|---|
-| Z1 | A **janela de conquista** abre quando a campanha cria uma relação real com o dono: o jogador lutou contra ele, treinou com ele, foi ajudado ou o ajudou. | A questline precisa de um motivo dentro da história (RAC-20, P3) |
-| Z2 | **Shikai e Bankai do jogador só ficam disponíveis a partir da era em que a obra mostra aquela liberação.** | Não se aprende a Bankai da Benihime antes de o Urahara revelá-la. Também cria objetivos de longo prazo. |
+| Z1 | *(19/12: passa a ordenar os capítulos do dono, não a liberar a conquista.)* A **janela de conquista** abre quando a campanha cria uma relação real com o dono: o jogador lutou contra ele, treinou com ele, foi ajudado ou o ajudou. | A questline precisa de um motivo dentro da história (RAC-20, P3) |
+| Z2 | *(19/12: para a Shikai, vale a janela padrão dos arcos 02–03; para a Bankai, segue valendo junto com o Z6.)* **Shikai e Bankai do jogador só ficam disponíveis a partir da era em que a obra mostra aquela liberação.** | Não se aprende a Bankai da Benihime antes de o Urahara revelá-la. Também cria objetivos de longo prazo. |
 | Z3 | Zanpakutōs de **antagonistas** só abrem depois que o arco deles termina, como questline de legado. A de Aizen fica fora por padrão. | Evita "comprar" o poder do vilão no meio da crise. A hipnose total da Kyōka Suigetsu quebra multiplayer e PvP. |
 | Z4 | Dono já falecido na obra (Kaien) entra por **questline de memória**, depois do evento que resolve sua história. | Respeita a narrativa |
 | Z5 | O jogador tem **uma Zanpakutō principal por vez**. Trocar exige processo contextual, e o histórico de cada uma fica preservado, como o M07 já decidiu para o Fullbring. | Coerente com o M07; a política exata para a Zanpakutō ainda é decisão (ver Z-D2) |
@@ -35,7 +37,9 @@ Legenda da coluna "No mod": ✅ kit implementado · — ainda não existe.
 
 ### Primeira janela: fim do Substituto (era 01)
 
-Abre no treino do Urahara (MAIN-SUB-PREP-01). O jogador **escolhe uma entre várias**, e ela vira a Zanpakutō principal (Z5). As opções são os donos com quem a campanha já criou relação.
+> *Substituído em 19/12: a escolha acontece no Mundo Interior depois da MAIN-SUB-PREP-01 e todas as Zanpakutōs com kit ficam disponíveis (ver Revisão 19/12). A tabela abaixo continua valendo como referência de donos e ganchos.*
+
+~~Abre no treino do Urahara (MAIN-SUB-PREP-01).~~ O jogador **escolhe uma entre várias**, e ela vira a Zanpakutō principal (Z5). As opções são os donos com quem a campanha já criou relação.
 
 | Zanpakutō | Dono | Relação no arco | Shikai | Bankai | No mod | Gancho da questline |
 |---|---|---|---|---|---|---|
@@ -119,6 +123,8 @@ Ideia do usuário: tratar a Zangetsu como a Nozarashi, uma espada que esconde a 
 
 ## Consequências para a fatia vertical (arco Substituto)
 
+> *Itens 1 a 3 substituídos em 19/12 pela seção Revisão 19/12. O item 4 também: Hyōrinmaru, Nozarashi e Ryūjin entram na tela de escolha assim que tiverem kit, sem esperar o arco do dono.*
+
 1. **A primeira conquista acontece no fim do arco**, no treino do Urahara (MAIN-SUB-PREP-01), onde a obra dá a Zanpakutō ao Ichigo. A abertura de prova do M07-02A (vínculo + prova de liberação) cabe ali.
 2. **A escolha tem 5 opções.** Na fatia vertical entram as duas que já têm kit, **Benihime e Senbonzakura**. Zabimaru, Sode no Shirayuki e Zangetsu precisam de kit novo, o que é trabalho visual. Elas entram na mesma janela quando o congelamento visual terminar.
 3. Antes disso, o jogador usa a **Asauchi**. Ela já existe e é entregue pela Rukia em MAIN-SUB-01.
@@ -146,3 +152,31 @@ Ideia do usuário: tratar a Zangetsu como a Nozarashi, uma espada que esconde a 
 - **Z-D8 — decidida:** "Concordo com o recomendado e isso deve ser aplicado para as outras raças também, não exatamente igual mas no que for plausível e tenha propósito." Vira o princípio Z6. A aplicação por raça está no orçamento de SP, seção 6.
 - **Mugetsu — decidido:** "Mugetsu entra como sacrifício tipo Letzt Stil."
 - **Estreia da Getsuga Tenshō — conferida:** primeiro disparo sem nome no fim do Substituto (cap. 67); nome na luta contra o Byakuya, na Soul Society.
+
+## Revisão 19/12 — conquista pelo Mundo Interior (híbrido C)
+
+**Motivo:** com o Z1 como portão, sete Zanpakutōs só seriam liberadas nos arcos 06 a 09 (Nozarashi, Shinsō, Suzumushi, Gonryōmaru, Sanpo Kenjū, Hakkyōken e Ichimonji). O usuário recusou: "liberar uma zanpakuto no arco 08 é demais". A proposta dele era uma tela de escolha que inicia a questline e mestres tardios que ensinam habilidades especiais. O híbrido C junta isso com o RAC-20, para que o dono continue no centro da questline.
+
+**Decidido pelo usuário em 19/12/2026** ("Gostei do híbrido, pode seguir com as recomendações"):
+
+| # | Regra | Detalhe |
+|---|---|---|
+| H1 | **Escolha no Mundo Interior** | No fim do arco 01, depois da MAIN-SUB-PREP-01 (treino do Urahara), a Asauchi desperta. Daí em diante o jogador entra no Mundo Interior (Jinzen) quando quiser e escolhe a Zanpakutō. Confirmar inicia a questline dela. |
+| H2 | **Nada é imposto** | Ninguém oferece nem empurra uma Zanpakutō. O jogador pode continuar com a Asauchi pelo tempo que quiser. |
+| H3 | **A alma forma a própria Zanpakutō** | O jogador não recebe a espada do dono. A alma dele forma uma Zanpakutō daquele tipo, com o mesmo poder canônico e personagem original (M01). |
+| H4 | **A questline segue as formas** | Selada → Shikai → Bankai. Antes de o dono aparecer na campanha, quem guia é o espírito da própria Zanpakutō. |
+| H5 | **Capítulos do dono** | Quando o dono aparece na campanha, a questline ganha um capítulo com ele. Exemplos: o duelo com o Byakuya na Soul Society é a prova da Shikai da Senbonzakura; o Ichibē, no arco 09, dá o capítulo da Bankai da Ichimonji. O NPC do dono continua com as outras funções (M08) e não precisa fazer oferta. |
+| H6 | **Janela padrão da Shikai** | A Shikai fica disponível numa janela padrão entre os arcos 02 e 03, igual para todas as Zanpakutōs. O arco exato ainda será definido. |
+| H7 | **Bankai sem mudança** | Mínimo no arco 05 e mínimos por Zanpakutō depois disso (Z6 e etapa e). |
+| H8 | **Lições dos mestres tardios** | Ao chegar ao arco de um personagem tardio, qualquer jogador pode aprender com ele uma técnica, ataque ou refinamento especial, comprado com SP. Não é preciso usar a Zanpakutō dele. |
+| H9 | **Visual congelado** | A tela com os espíritos ou donos segurando as espadas precisa de arte e espera o fim do congelamento. Na fatia vertical, a tela usa os ícones das espadas que já existem: Benihime e Senbonzakura. |
+
+**O que muda nos princípios:**
+- **Z1:** deixa de liberar a conquista. Passa a dizer **quando** acontece o capítulo de cada dono.
+- **Z2:** substituído pela janela padrão da Shikai (H6) no caso da Shikai. A Bankai continua no Z6.
+- **Z3 e Z4:** continuam valendo para os **capítulos**. A Zanpakutō de antagonista entra na tela como as outras, mas o capítulo com o dono só vem depois do arco dele (legado). O capítulo do dono falecido é de memória. A Kyōka Suigetsu continua fora.
+- **Z5:** sem mudança. A troca por processo vem depois. Na primeira versão, uma segunda escolha é recusada.
+
+**Na fatia vertical (etapa g da fase 1.4):** a escolha no Mundo Interior entra depois da MAIN-SUB-PREP-01 com Benihime e Senbonzakura. A liberação da Asauchi sai para personagens novos e saves antigos são preservados. A questline começa como esboço `pending_content` até o conteúdo do M13 existir. Os capítulos dos donos, a opção de diálogo com eles e as lições tardias ficam fora da etapa g.
+
+**Pendências:** o arco exato da Shikai (H6); a lista de lições tardias por personagem; conferir as estreias marcadas com "(conferir)", a Shikai da Minazuki e a Sasakibe como questline de memória.

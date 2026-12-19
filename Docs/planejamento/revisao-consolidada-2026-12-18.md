@@ -82,7 +82,7 @@ O plano anterior usava o Shunpo como prova, porque o código dele já existe int
 | **d. Etapas salvas** | Falha volta ao último marco; MAIN-SUB-PREP-01 em duas etapas | `QuestProgress`, `QuestService` | GameTest: perder para o Urahara não refaz a Ururu |
 | **e. Era pessoal** | Marco de era do personagem; Bankai nunca antes da era 05 | Novo campo no personagem; `TechniqueProgression` | GameTest de portão |
 | **f. Tela de caminho** | K vira a tela de caminho, com os estados do M14 (trancada, falta requisito, disponível, adquirida, comprometida), SP pendente e "acompanhar" | `StatusScreen` e `client/gui/layout` | Teste de tela no cliente de QA |
-| **g. Primeira escolha de Zanpakutō** | Sai do comando de desenvolvimento e entra na conclusão de MAIN-SUB-PREP-01 | `CharacterData.bindZanpakuto`, `StoryQuestService` | GameTest de escolha única e de troca |
+| **g. Primeira escolha de Zanpakutō** | Depois da MAIN-SUB-PREP-01, o jogador escolhe a Zanpakutō no Mundo Interior quando quiser; confirmar inicia a questline (híbrido C, 19/12) | `CharacterData.bindZanpakuto`, `StoryQuestService` | GameTest de escolha única e de troca |
 
 ### 3.3. O que **não** entra na fase 1.4 (vai para a fase 2)
 
@@ -298,4 +298,6 @@ Os cliques de confirmação e a compra pela tela não foram exercitados no clien
 
 Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador.
 
-**Próxima:** etapa g, a primeira Zanpakutō é escolhida ao concluir a MAIN-SUB-PREP-01 e a liberação da Asauchi sai.
+**Conquista das Zanpakutōs revista (19/12):** o usuário aprovou o híbrido C. A escolha acontece no Mundo Interior depois da MAIN-SUB-PREP-01, nada é imposto, o dono entra como capítulo da questline, a Shikai tem janela padrão nos arcos 02–03 e os mestres tardios ensinam lições compradas com SP. Detalhes na seção Revisão 19/12 do [mapa das Zanpakutōs](mapa-zanpakutos-por-era-2026-12-18.md).
+
+**Próxima:** etapa g, a escolha no Mundo Interior (Benihime e Senbonzakura na fatia vertical) e a saída da liberação da Asauchi.
