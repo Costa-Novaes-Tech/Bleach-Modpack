@@ -7,7 +7,7 @@
 | Estado | `EM ESPECIFICAÇÃO` (aberto agora) |
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Motivo da abertura | Fase 1.2 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md). Por volta de 170 regras de outros módulos deixam para o M14 "comando, feedback e apresentação", e nada disso tinha dono |
-| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D e M14-03A a C `DECIDIDOS` em 18/12/2026, incluindo a lista de preparos. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
+| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D e M14-03A a C `DECIDIDOS` em 18/12/2026, incluindo a lista de preparos. M14-04A e B (contato interior por raça e personalização) `DECIDIDOS` em 19/12/2026, só especificação. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
 | Congelamento visual | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
 | Realização | Somente documentação |
 
@@ -227,7 +227,7 @@ Segurar a tecla mostra um anel de progresso, e o corpo faz uma animação **sem 
 | Ação | Animação |
 |---|---|
 | Konsō (enviar alma) | Toque com o cabo da espada |
-| Jinzen (meditação com a Zanpakutō) | Sentado, com a espada no colo |
+| Jinzen (meditação com a Zanpakutō) | Sentado na postura escolhida pelo jogador (M14-04B); detalhes e equivalentes das outras raças no M14-04A |
 | Devoração Hollow | **Muda conforme a forma do Hollow** (Gillian, Adjuchas, Vasto Lorde, Arrancar) |
 | Forja e reposição com Ōetsu, execuções de Asauchi (M11-06) | Bancada |
 | Preparar tubos de Gintō (M06-09S) | Mãos |
@@ -311,6 +311,47 @@ Depois:
 - **Mapa próprio** de Karakura, da Soul Society e de Hueco Mundo dentro do diário. Fica para depois do congelamento visual. Os mapas são feitos pela própria equipe.
 
 **Próximo bloco:** fica para quando as telas da amostra mínima forem especificadas (seção 10.3): textos de recusa, layout do diário e da tela de caminho, e tamanhos do HUD.
+
+## 12D. Quarto bloco — decidido em 19/12/2026
+
+### M14-04A — Contato interior: ação deliberada de cada raça — `DECIDIDO`
+
+**Origem:** o usuário decidiu que a entrada no Mundo Interior é por meditação, com teste de foco ("Teste de foco"), e não por botão na tela de caminho. Depois aprovou estender a ideia às outras raças ("Pode registrar a especificação nos documentos"). Ligação com o [mapa das Zanpakutōs](../planejamento/mapa-zanpakutos-por-era-2026-12-18.md), regra H10.
+
+**Regra comum:** é uma ação deliberada da M14-02A. O jogador segura a tecla de contato interior, o anel de progresso enche e o corpo faz a animação da postura escolhida. Soltar a tecla, sair do lugar, levar dano ou trocar o item cancela. Na primeira vez de cada marco há um **teste de foco**: três "ruídos" durante a ação, cada um com uma janela curta para o jogador responder. Errar só encerra a tentativa, sem perda (M14-03B), e pode tentar de novo na hora. O servidor decide; o cliente só desenha.
+
+| Raça | Ação | Destino | Ruídos do teste de foco | Base no M02 (primeiro contato) |
+|---|---|---|---|---|
+| Shinigami | Jinzen, meditação com a Zanpakutō | Mundo Interior: escolha da Zanpakutō e, depois, prova da Shikai | Vozes e pressão espiritual | Voz, imagem ou mundo interior |
+| Visored (depois) | Jinzen com o Hollow interior | Mundo Interior dividido | O Hollow interior invade | Mistura dos dois caminhos |
+| Hollow | Contenção do instinto | Identidade preservada e poder organizado | Impulsos de fome a resistir | Confronto com impulsos e natureza Hollow |
+| Quincy | Coleta de reishi | Percepção da herança | O reishi precisa ser moldado no tempo certo | Percepção, coleta e moldagem de reishi |
+| Fullbringer | Sintonia com o objeto de afinidade | Resposta da alma do objeto | A alma do objeto responde e o jogador acompanha | Manipulação simples e reconhecimento da afinidade |
+
+- O que cada ação desbloqueia em cada raça é definido no módulo racial (M04 e M07). Esta tabela só fixa a forma de interação.
+- Arrancar fica para quando o M07 tratar da Resurrección.
+- **Fatia vertical:** só o Jinzen do Shinigami entra (fase 1.4, etapa g2), com o anel no HUD e a pose de agachar no lugar da animação. As outras ações e as animações próprias esperam o fim do congelamento visual.
+
+### M14-04B — Personalização do personagem por raça — `DECIDIDO`, só especificação
+
+**Pedido do usuário:** personalização no início como a de outros jogos do gênero (cabelo, roupa, olhos, boca), mais cicatrizes, marcas e tatuagens, a postura de meditação e "tudo que fizer sentido ser escolhido". Como a raça é escolhida antes, cada raça mostra só as opções dela.
+
+**O que já existe no código:** `CharacterAppearanceScreen`, aberta na criação e depois dela, com modelo do corpo, base, roupa, cabelo, olhos, boca e cores de pele, cabelo e olhos. O catálogo `data/bleachmod/appearance/catalog.json` (149 peças) já tem filtro por raça (`races`) e peça liberada pela progressão (`unlock`). Ampliar é acrescentar categorias, não criar sistema novo.
+
+**Categorias novas:**
+
+| Categoria | Opções | Nota |
+|---|---|---|
+| Marcas | Cicatrizes e tatuagens no rosto e no corpo | Desenhos originais. Não copiar marcas de personagens da obra (personagem original, M01) |
+| Postura de contato interior | Shinigami: seiza com a espada no colo; pernas cruzadas com as mãos nos joelhos; pernas cruzadas com as mãos juntas. Posição da espada: no colo ou deitada ao lado, conforme a postura permitir (mãos juntas pedem a espada ao lado). Hollow: agachado com a mão na máscara, ou de pé. Quincy: ajoelhado com a cruz, ou de pé com a mão aberta. Fullbringer: sentado segurando o objeto, ou de pé | Uma animação por postura, mais as variações de onde fica a espada |
+| Acessórios por raça | Ex.: faixa na cabeça (Shinigami), pingente ou capa (Quincy) | Insígnias de cargo, como a de tenente, vêm por progressão (`unlock`), não pela escolha inicial |
+| Máscara e buraco do Hollow | Formato da máscara e posição do buraco | **A conferir com o M07:** se a máscara fizer parte da evolução, a escolha inicial só define o ponto de partida |
+
+**Regras:**
+- Cosmético nunca altera golpe, alcance ou colisão (M06).
+- Poucas opções por categoria, feitas como peças combináveis: cada combinação custa animação e textura (reconciliação Hollow, opção B).
+- A postura e as marcas podem ser trocadas a qualquer momento na mesma tela, não só na criação.
+- Produção (texturas, peças e animações) depois do congelamento visual. Até lá, o Jinzen usa a pose de agachar e entra a animação certa no lugar dela, sem mudar a mecânica.
 
 ## 13. Critérios de aceitação
 
