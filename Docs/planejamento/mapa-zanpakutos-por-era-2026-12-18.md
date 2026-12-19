@@ -169,6 +169,7 @@ Ideia do usuário: tratar a Zangetsu como a Nozarashi, uma espada que esconde a 
 | H6 | **Janela padrão da Shikai** | A Shikai fica disponível numa janela padrão entre os arcos 02 e 03, igual para todas as Zanpakutōs. O arco exato ainda será definido. |
 | H7 | **Bankai sem mudança** | Mínimo no arco 05 e mínimos por Zanpakutō depois disso (Z6 e etapa e). |
 | H8 | **Lições dos mestres tardios** | Ao chegar ao arco de um personagem tardio, qualquer jogador pode aprender com ele uma técnica, ataque ou refinamento especial, comprado com SP. Não é preciso usar a Zanpakutō dele. |
+| H10 | **Entrada por meditação (Jinzen), com teste de foco** | Decidido pelo usuário em 19/12. O jogador entra no Mundo Interior meditando com a Asauchi (ação deliberada do M14: segurar a tecla, anel de progresso, cancelada ao apanhar, se mexer ou soltar). Na primeira entrada há um teste de foco: três "ruídos" durante a meditação, cada um com uma janela curta para o jogador responder. Falhar só encerra a meditação, sem perda, e pode tentar de novo na hora. Depois de passar, meditar leva direto à escolha. A tela K perde o botão e vira guia ("Medite com a Asauchi"). O mesmo esquema serve depois para a prova da Shikai. |
 | H9 | **Visual congelado** | A tela com os espíritos ou donos segurando as espadas precisa de arte e espera o fim do congelamento. Na fatia vertical, a tela usa os ícones das espadas que já existem: Benihime e Senbonzakura. |
 
 **O que muda nos princípios:**

@@ -300,4 +300,6 @@ Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrad
 
 **Conquista das Zanpakutōs revista (19/12):** o usuário aprovou o híbrido C. A escolha acontece no Mundo Interior depois da MAIN-SUB-PREP-01, nada é imposto, o dono entra como capítulo da questline, a Shikai tem janela padrão nos arcos 02–03 e os mestres tardios ensinam lições compradas com SP. Detalhes na seção Revisão 19/12 do [mapa das Zanpakutōs](mapa-zanpakutos-por-era-2026-12-18.md).
 
+**Entrada pelo Jinzen (19/12):** o usuário decidiu que o Mundo Interior se abre por meditação com teste de foco na primeira vez, não por botão na tela K (H10 no mapa).
+
 **Próxima:** etapa g, a escolha no Mundo Interior (Benihime e Senbonzakura na fatia vertical) e a saída da liberação da Asauchi.
