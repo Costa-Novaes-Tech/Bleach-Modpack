@@ -19,6 +19,22 @@
       "completion_quest": "shinigami_soul_society:18",
       "era": 2,
       "questFolder": "shinigami_soul_society"
+    },
+    {
+      "id": "zanpakuto_benihime",
+      "name": "bleachmod.saga.zanpakuto_benihime",
+      "requirements": {
+        "previousSaga": ""
+      },
+      "questFolder": "zanpakuto_benihime"
+    },
+    {
+      "id": "zanpakuto_senbonzakura",
+      "name": "bleachmod.saga.zanpakuto_senbonzakura",
+      "requirements": {
+        "previousSaga": ""
+      },
+      "questFolder": "zanpakuto_senbonzakura"
     }
   ],
   "quests": [
@@ -1255,6 +1271,78 @@
           "count": 1,
           "spawn": "QUEST",
           "count_mode": "QUEST_SPAWNED_ONLY"
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": 1,
+      "sagaId": "zanpakuto_benihime",
+      "type": "SAGA",
+      "title": "bleachmod.story.zan_benihime_01.name",
+      "description": "bleachmod.story.zan_benihime_01.desc",
+      "category": "story",
+      "story": {
+        "id": "MAIN-ZAN-BENIHIME-01",
+        "offer_context": "mundo_interior",
+        "start_mode": "PANEL",
+        "target_npc": "urahara",
+        "target_context": "mundo_interior",
+        "dimension": "minecraft:overworld",
+        "pending_content": "message.bleachmod.story.pending_inner_world"
+      },
+      "parallel_objectives": false,
+      "prerequisites": {
+        "operator": "AND",
+        "conditions": [
+          {
+            "type": "RACE",
+            "race": "shinigami"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "type": "STORY",
+          "action": "INTERACT",
+          "description": "bleachmod.story.zan_benihime_01.objective",
+          "count": 1
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": 1,
+      "sagaId": "zanpakuto_senbonzakura",
+      "type": "SAGA",
+      "title": "bleachmod.story.zan_senbonzakura_01.name",
+      "description": "bleachmod.story.zan_senbonzakura_01.desc",
+      "category": "story",
+      "story": {
+        "id": "MAIN-ZAN-SENBONZAKURA-01",
+        "offer_context": "mundo_interior",
+        "start_mode": "PANEL",
+        "target_npc": "urahara",
+        "target_context": "mundo_interior",
+        "dimension": "minecraft:overworld",
+        "pending_content": "message.bleachmod.story.pending_inner_world"
+      },
+      "parallel_objectives": false,
+      "prerequisites": {
+        "operator": "AND",
+        "conditions": [
+          {
+            "type": "RACE",
+            "race": "shinigami"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "type": "STORY",
+          "action": "INTERACT",
+          "description": "bleachmod.story.zan_senbonzakura_01.objective",
+          "count": 1
         }
       ],
       "rewards": []

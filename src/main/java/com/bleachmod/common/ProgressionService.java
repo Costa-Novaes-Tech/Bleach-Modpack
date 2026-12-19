@@ -84,6 +84,8 @@ public final class ProgressionService {
     private static boolean purchasableIgnoringEra(PlayerData data, String form) {
         CharacterData character = data.getCharacter();
         if (!canBuyKit(data) || !("shikai".equals(form) || "bankai".equals(form))) return false;
+        // Phase 1.4 g: the Asauchi release is gone for new characters; only saves that already had it can still buy it.
+        if (CharacterData.ASAUCHI.equals(character.getZanpakutoIdentity()) && !character.isAsauchiReleaseLegacy()) return false;
         if (character.isFormPurchased(form) || !character.isFormDiscovered(form)) return false;
         return !"bankai".equals(form) || character.isFormPurchased("shikai");
     }

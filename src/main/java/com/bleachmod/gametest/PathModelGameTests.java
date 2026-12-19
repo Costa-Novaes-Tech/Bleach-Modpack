@@ -145,14 +145,37 @@ public final class PathModelGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void asauchiShowsOnlyWhatExists(GameTestHelper h) {
+    public static void newCharacterSeesTheChoiceAndNoAsauchiRelease(GameTestHelper h) {
         PlayerData d = shinigami(CharacterData.ASAUCHI);
         d.getResources().addTrainingPoints(5000);
         d.getCharacter().setMastery("zanpakuto", "sealed", 100);
         d.getCharacter().setPersonalEra(9);
+        // Before MAIN-SUB-PREP-01 the choice is a requirement and there is still no Asauchi release.
+        h.assertTrue(PathModel.build(d).stream().map(PathEntry::id).toList().equals(List.of("first_zanpakuto", "shunpo")), "Asauchi path before PREP-01 was " + PathModel.build(d).stream().map(PathEntry::id).toList());
+        h.assertTrue(entry(d, "first_zanpakuto").state() == State.REQUIREMENT && entry(d, "first_zanpakuto").reason() == Reason.QUEST, "Choice before PREP-01 was " + entry(d, "first_zanpakuto").state());
+        d.getPlayerQuestData().completeQuest("shinigami_substitute:9");
         List<String> ids = PathModel.build(d).stream().map(PathEntry::id).toList();
-        h.assertTrue(ids.equals(List.of("zanpakuto:shikai", "shunpo")), "Asauchi path was " + ids);
+        h.assertTrue(ids.equals(List.of("first_zanpakuto", "shunpo")), "Asauchi path was " + ids);
+        h.assertTrue(entry(d, "first_zanpakuto").state() == State.AVAILABLE, "Choice after PREP-01 was " + entry(d, "first_zanpakuto").state());
+        h.assertTrue(PathModel.find(PathModel.build(d), "zanpakuto:shikai") == null && PathModel.find(PathModel.build(d), "zanpakuto:bankai") == null, "New character sees an Asauchi release");
+        h.assertTrue(com.bleachmod.common.technique.FirstZanpakutoChoice.choose(d, CharacterData.BENIHIME) == com.bleachmod.common.technique.FirstZanpakutoChoice.Result.OK, "Choice refused");
+        PathEntry chosen = entry(d, "first_zanpakuto");
+        h.assertTrue(chosen.state() == State.ACQUIRED && CharacterData.BENIHIME.equals(chosen.form()), "Chosen entry was " + chosen.state() + " " + chosen.form());
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void legacySaveKeepsTheAsauchiRelease(GameTestHelper h) {
+        PlayerData d = shinigami(CharacterData.ASAUCHI);
+        d.getCharacter().setAsauchiReleaseLegacy(true);
+        d.getResources().addTrainingPoints(5000);
+        d.getCharacter().setMastery("zanpakuto", "sealed", 100);
+        d.getCharacter().setPersonalEra(9);
+        List<String> ids = PathModel.build(d).stream().map(PathEntry::id).toList();
+        h.assertTrue(ids.equals(List.of("first_zanpakuto", "zanpakuto:shikai", "shunpo")), "Legacy Asauchi path was " + ids);
         h.assertTrue(entry(d, "zanpakuto:shikai").state() == State.REQUIREMENT, "Asauchi Shikai state " + entry(d, "zanpakuto:shikai").state());
+        d.getCharacter().unlockForm("shikai");
+        h.assertTrue(entry(d, "zanpakuto:shikai").state() == State.AVAILABLE, "Discovered legacy Shikai was " + entry(d, "zanpakuto:shikai").state());
         h.succeed();
     }
 

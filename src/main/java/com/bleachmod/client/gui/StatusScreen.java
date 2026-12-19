@@ -156,6 +156,12 @@ public final class StatusScreen extends LayoutScreen {
         if (index < 0 || index >= pageEntries.size()) return;
         PathEntry entry = pageEntries.get(index);
         if (entry.state() != State.AVAILABLE || !entry.affordable()) return;
+        // The first Zanpakuto is not bought with SP: the server decides whether to open its screen (and sends it).
+        if (PathModel.FIRST_ZANPAKUTO.equals(entry.id())) {
+            confirmId = "";
+            NetworkHandler.sendToServer(new OpenInnerWorldC2S());
+            return;
+        }
         if (entry.id().equals(confirmId) && Util.getMillis() - confirmAt <= CONFIRM_MILLIS) {
             NetworkHandler.sendToServer(new UpdateSkillC2S(entry.id(), UpdateSkillC2S.SkillAction.PURCHASE));
             confirmId = "";

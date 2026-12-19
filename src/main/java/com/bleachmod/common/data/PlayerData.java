@@ -118,7 +118,7 @@ public class PlayerData {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schemaVersion", 11);
+        tag.putInt("schemaVersion", 12);
         tag.put("guard", guard.save());
         tag.put("attributes", attributes.save());
         tag.put("quincy", quincy.save());
@@ -172,6 +172,8 @@ public class PlayerData {
         // Schema 11 (phase 1.4 e): personal era from completed sagas; Bankai already discovered or bought stays exempt from the gate.
         if (tag.contains("character") && tag.getInt("schemaVersion") < 11)
             character.migrateEra(com.bleachmod.common.progression.PersonalEra.fromCompletedSagas(playerQuestData));
+        // Schema 12 (phase 1.4 g): the Asauchi release is gone for new characters; owners keep it, dev-bound saves count as chosen.
+        if (tag.contains("character") && tag.getInt("schemaVersion") < 12) character.migrateFirstChoice();
     }
 
     public void copyFrom(PlayerData other) {

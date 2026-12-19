@@ -62,8 +62,37 @@ public final class DevCommandTree {
                     })))));
         root.then(literal("era").executes(DevCommandTree::help).then(literal("set").then(targets(argument("era", IntegerArgumentType.integer(1, 1000)),
                 (ctx, p, d) -> d.getCharacter().setPersonalEra(IntegerArgumentType.getInteger(ctx, "era"))))));
+        // Phase 1.4 g QA: quest completion through the service (so its hooks fire) and the first Zanpakuto choice.
+        root.then(literal("quest").executes(DevCommandTree::help).then(literal("complete")
+                .then(targets(argument("key", StringArgumentType.string()), (ctx, p, d) -> completeQuest(p, d, StringArgumentType.getString(ctx, "key"))))));
+        root.then(literal("zanpakuto").executes(DevCommandTree::help)
+                .then(literal("choose").then(targets(argument("identity", StringArgumentType.word())
+                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(com.bleachmod.common.technique.FirstZanpakutoChoice.OPTIONS.stream().map(o -> o.identity()).toList(), b)),
+                    (ctx, p, d) -> {
+                        var result = com.bleachmod.common.technique.FirstZanpakutoChoice.choose(p, d, StringArgumentType.getString(ctx, "identity"));
+                        if (result != com.bleachmod.common.technique.FirstZanpakutoChoice.Result.OK) throw new IllegalArgumentException("Escolha recusada: " + result);
+                    })))
+                .then(targets(literal("open"), (ctx, p, d) -> {
+                    if (!com.bleachmod.common.technique.FirstZanpakutoChoice.openInnerWorld(p)) throw new IllegalArgumentException("Mundo Interior fechado: exige PREP-01 concluída e escolha pendente.");
+                }))
+                .then(literal("choice").then(targets(literal("reset"), (ctx, p, d) ->
+                        d.getCharacter().setFirstZanpakutoChosen(false)))));
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
+    }
+
+    private static void completeQuest(ServerPlayer player, PlayerData data, String key) {
+        var quest = com.bleachmod.common.quest.QuestRegistry.getQuest(key);
+        if (quest == null) throw new IllegalArgumentException("Missão desconhecida: " + key);
+        var quests = data.getPlayerQuestData();
+        if (quests.isCompleted(key)) throw new IllegalArgumentException("Missão já concluída: " + key);
+        if (!quests.isAccepted(key)) quests.acceptQuest(key, quest);
+        var progress = quests.getProgress(key);
+        progress.setEncounterStarted(true);
+        for (int i = 0; i < quest.getObjectives().size(); i++)
+            progress.setObjectiveProgress(i, progress.getRequired(i, quest.getObjectives().get(i).getRequired()));
+        com.bleachmod.common.quest.QuestService.checkAndComplete(player, data, key, quest);
+        if (!quests.isCompleted(key)) throw new IllegalArgumentException("A missão não pôde ser concluída: " + key);
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> identityNode() {
@@ -142,7 +171,11 @@ public final class DevCommandTree {
                     +"/bleachdev progress vollstandig [jogador] — concessão provisória Quincy; G ativar, V retornar\n/bleachdev progress max [jogador]\n"
                     +"/bleachdev progress points <quantidade> [jogador] — adicionar\n"
                     +"/bleachdev progress mastery <sealed|shikai|bankai> <valor> [jogador]\n"
-                    +"max não liga cheats. Maestria segue limite configurado.";
+                    +"max não liga cheats. Maestria segue limite configurado.\n"
+                    +"/bleachdev quest complete \"<chave>\" [jogador] — conclui pelo serviço (ex.: \"shinigami_substitute:9\")\n"
+                    +"/bleachdev zanpakuto choose <id> [jogador] — escolha da primeira Zanpakutō, com as regras do servidor\n"
+                    +"/bleachdev zanpakuto open [jogador] — abre a tela do Mundo Interior (mesmo ponto de entrada do K)\n"
+                    +"/bleachdev zanpakuto choice reset [jogador] — só zera a marca de escolha; NÃO apaga compras nem Maestria e NÃO desfaz o vínculo";
             case "legacy" -> "Atalhos antigos temporariamente compatíveis.\n"
                     +"bankai/quincy/zanpakuto bind: prefira kit.\n"
                     +"reiatsu/cooldowns: prefira cheats; clear: reset combat.\n"
