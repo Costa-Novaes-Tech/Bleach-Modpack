@@ -848,5 +848,7 @@
   "screen.bleachmod.journal.state.available": "Disponível",
   "screen.bleachmod.journal.state.accepted": "Em andamento",
   "screen.bleachmod.journal.state.completed": "Concluída",
-  "screen.bleachmod.journal.state.claimable": "Recompensa a receber"
+  "screen.bleachmod.journal.state.claimable": "Recompensa a receber",
+  "message.bleachmod.mission.peaceful_blocked": "Missões de combate não começam no Pacífico. Mude a dificuldade do mundo.",
+  "message.bleachmod.mission.peaceful_interrupted": "O mundo foi para o Pacífico e o combate da missão parou, sem contar falha. Mude a dificuldade do mundo para recomeçar."
 }

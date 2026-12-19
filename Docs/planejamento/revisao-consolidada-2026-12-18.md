@@ -526,5 +526,11 @@ Proposta do usuário, com 6 recomendações aprovadas (M14-05A a F no [M14](../g
 - Conferir a tela no jogo: posições, quebra de texto e textos longos não foram vistos.
 - "Onde" não tem os casos especiais do HUD (Kon, Shrieker, campanha).
 - O preparo e a vida da Ururu e do Urahara não escalam. O golpe do Urahara continua passando pela armadura, como já registrado.
-- Mundo Pacífico: chefes, hollow_boss e Acidwire são `Monster` e o vanilla os remove em `checkDespawn`. Os atores de treino sobrevivem. Precisa de decisão.
+- Pacífico, feito em 19/12/2026, conforme a decisão de bloquear no M14-05E:
+  - Nenhum encontro de combate de missão começa no Pacífico, e isso inclui chefes, Hollows de missão, Acidwire, hollow_boss e a PREP-01. A missão continua aceita, sem falha.
+  - Se o mundo vai para o Pacífico no meio do encontro, a tentativa para sem contar falha (`abandonEncounterAttempt`), com aviso. Voltando a outra dificuldade, o encontro recomeça normalmente.
+  - O diário mostra o motivo no painel da missão.
+  - Missões só de conversa ou deslocamento não mudam.
+  - Sidequest que cria os mobs ao ser aceita tem o próprio aceite recusado no Pacífico.
+  - 8 GameTests novos (513 no total).
 - Itens e personalização exclusivos por dificuldade, e o Infernal por arco, ficam para depois.

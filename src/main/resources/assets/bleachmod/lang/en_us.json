@@ -848,5 +848,7 @@
   "screen.bleachmod.journal.state.available": "Available",
   "screen.bleachmod.journal.state.accepted": "In progress",
   "screen.bleachmod.journal.state.completed": "Completed",
-  "screen.bleachmod.journal.state.claimable": "Reward to claim"
+  "screen.bleachmod.journal.state.claimable": "Reward to claim",
+  "message.bleachmod.mission.peaceful_blocked": "Combat missions do not start on Peaceful. Change the world difficulty.",
+  "message.bleachmod.mission.peaceful_interrupted": "The world switched to Peaceful and the mission fight stopped without counting as a failure. Change the world difficulty to start again."
 }

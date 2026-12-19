@@ -116,6 +116,9 @@ public final class StoryQuestService {
                 || progress.isEncounterStarted() || !quest.getPrerequisites().evaluate(data)) return;
         Component pending = pendingReason(quest);
         if (pending != null) { player.displayClientMessage(pending, false); return; }
+        if (MissionDifficultyService.blockedByPeaceful(player, quest)) {
+            player.displayClientMessage(Component.translatable(MissionDifficultyService.PEACEFUL_BLOCKED), false); return;
+        }
         boolean school = KonSchoolQuest.isStaged(quest);
         boolean campaign = CampaignMission.isEncounter(quest);
         QuestWaypoint target = target(player, quest, progress);

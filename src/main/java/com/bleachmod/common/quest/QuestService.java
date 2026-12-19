@@ -57,6 +57,10 @@ public final class QuestService {
                 || !QuestAvailabilityChecker.isOfferedBy(quest, giver) || player.distanceToSqr(giver) > 36)) {
             player.displayClientMessage(Component.translatable("message.bleachmod.quest.npc_required"), false); return;
         }
+        if (!quest.isStory() && spawnsOnAccept(quest) && MissionDifficultyService.blockedByPeaceful(player, quest)) {
+            // Their acceptance spawns the fight, so on a Peaceful world it is refused instead of leaving no enemies.
+            player.displayClientMessage(Component.translatable(MissionDifficultyService.PEACEFUL_BLOCKED), false); return;
+        }
         if (MinecraftForge.EVENT_BUS.post(new BleachEvents.QuestStartEvent(player, questKey, quest))) {
             return;
         }
@@ -265,6 +269,10 @@ public final class QuestService {
             }
         }
         return true;
+    }
+
+    private static boolean spawnsOnAccept(Quest quest) {
+        return quest.getObjectives().stream().anyMatch(o -> o instanceof KillObjective kill && kill.getSpawnMode() == KillObjective.SpawnMode.QUEST);
     }
 
     private static void spawnQuestMobs(ServerPlayer player, String questKey, Quest quest) {

@@ -55,6 +55,8 @@ public class QuestEvents {
         if (!(event.player instanceof ServerPlayer player)) {
             return;
         }
+        // Runs before the activity tick and the missing-encounter recovery: a Peaceful world pauses, never fails.
+        com.bleachmod.common.quest.MissionDifficultyService.interruptIfPeaceful(player);
         CampaignActivities.tick(player);
         if (player.tickCount % 20 != 0) return;
         PlayerCapability.get(player).ifPresent(data -> processItemObjectives(player, data));

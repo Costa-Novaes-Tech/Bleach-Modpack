@@ -76,6 +76,7 @@ public final class CampaignActivities {
         if (pending != null) { player.displayClientMessage(pending, false); return; }
         var site = QuestRegistry.campaignSite(quest.getQuestKey());
         if (site == null) { tell(player, kind.pending()); return; }
+        if (MissionDifficultyService.blockedByPeaceful(player, quest)) { tell(player, MissionDifficultyService.PEACEFUL_BLOCKED); return; }
         var target = StoryQuestService.target(player, quest, progress);
         if (target == null || !target.dimension().equals(player.level().dimension().location())
                 || !(player.serverLevel().getEntity(target.entityId()) instanceof QuestNpcEntity npc)
@@ -399,6 +400,12 @@ public final class CampaignActivities {
     }
 
     public static void interrupt(ServerPlayer player) { interrupt(player, "message.bleachmod.story.activity_retry"); }
+
+    /** Drops the live run of this quest without failing it; the caller abandons the attempt (Peaceful pause). */
+    static void abandonRun(ServerPlayer player, String key) {
+        var run = active(player);
+        if (run != null && run.kind.key().equals(key)) remove(player);
+    }
 
     private static void interrupt(ServerPlayer player, String reason) {
         var run = active(player);

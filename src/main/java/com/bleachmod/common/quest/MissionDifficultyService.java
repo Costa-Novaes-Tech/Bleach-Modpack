@@ -74,6 +74,59 @@ public final class MissionDifficultyService {
         return server.getServer().getPlayerList().getPlayer(tag.getUUID(Reference.TAG_QUEST_OWNER));
     }
 
+    // ---- Peaceful world (M14-05E): combat encounters do not start and running ones pause ---------------------------
+
+    /** Message shown when a combat mission cannot start on a Peaceful world. */
+    public static final String PEACEFUL_BLOCKED = "message.bleachmod.mission.peaceful_blocked";
+    public static final String PEACEFUL_INTERRUPTED = "message.bleachmod.mission.peaceful_interrupted";
+
+    /**
+     * A mission whose encounter fights the player: any kill objective (bosses, mission Hollows, Acidwire, the opening
+     * hollow_boss) or a combat training site (PREP-01, Ururu and Urahara). Dialogue and travel missions are not.
+     */
+    public static boolean isCombatMission(Quest quest) {
+        if (quest == null) return false;
+        if (quest.hasKillObjective()) return true;
+        return QuestRegistry.campaignSite(quest.getQuestKey()) instanceof CampaignSites.Training;
+    }
+
+    /** The world difficulty itself is Peaceful (where vanilla removes every Monster). Client-safe. */
+    public static boolean isPeaceful(net.minecraft.world.level.Level level) {
+        return level != null && level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL;
+    }
+
+    /** True when this combat mission's encounter may not start in the player's world right now. */
+    public static boolean blockedByPeaceful(ServerPlayer player, Quest quest) {
+        return isPeaceful(player.level()) && isCombatMission(quest);
+    }
+
+    /**
+     * Pauses every running combat encounter of the player on a Peaceful world: actors are removed and the attempt is
+     * abandoned without a failure, a lost try or any checkpoint effect. Returns true when something was interrupted.
+     */
+    public static boolean interruptIfPeaceful(ServerPlayer player) {
+        if (!isPeaceful(player.level())) return false;
+        PlayerData data = PlayerCapability.get(player).orElse(null);
+        if (data == null) return false;
+        boolean interrupted = false;
+        var quests = data.getPlayerQuestData();
+        for (String key : quests.getAcceptedQuestIds()) {
+            Quest quest = QuestRegistry.getQuest(key);
+            QuestProgress progress = quests.getProgress(key);
+            if (progress == null || !progress.isEncounterStarted() || !isCombatMission(quest)) continue;
+            CampaignActivities.abandonRun(player, key);
+            StoryQuestService.cleanup(player, key);
+            progress.abandonEncounterAttempt();
+            interrupted = true;
+        }
+        if (interrupted) {
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(PEACEFUL_INTERRUPTED), false);
+            com.bleachmod.server.events.QuestNavigationEvents.refresh(player);
+            com.bleachmod.common.network.SyncHelper.progression(player);
+        }
+        return interrupted;
+    }
+
     /** Mob-attack style source (attacker is direct and causing entity: knockback and kill credit) that ignores world difficulty. */
     public static DamageSource missionAttack(LivingEntity attacker) {
         return new DamageSource(attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)

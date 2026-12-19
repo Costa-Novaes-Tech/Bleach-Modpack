@@ -219,6 +219,11 @@ public final class JournalScreen extends LayoutScreen {
             else if (status == QuestStatus.NOT_STARTED && !QuestAvailabilityChecker.isAvailable(d, selected)
                     && entry.state() == QuestTimeline.State.LOCKED)
                 notice = Component.translatable("screen.bleachmod.quest_locked");
+            // M14-05E: on a Peaceful world a combat mission waits; the panel says why while it lasts.
+            if (notice == null && status != QuestStatus.SUCCESS && entry.state() != QuestTimeline.State.LOCKED
+                    && com.bleachmod.common.quest.MissionDifficultyService.isCombatMission(q)
+                    && com.bleachmod.common.quest.MissionDifficultyService.isPeaceful(minecraft == null ? null : minecraft.level))
+                notice = Component.translatable(com.bleachmod.common.quest.MissionDifficultyService.PEACEFUL_BLOCKED);
             ctx.flag("has_notice", notice != null);
             if (notice != null) ctx.text("notice", notice);
             Component meta = stateName(entry.state()).copy().append(" · ").append(Component.translatable(q.getLine().langKey()));
