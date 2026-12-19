@@ -219,6 +219,8 @@ Feito com subagente implementador (Sonnet). A revisão e a correção da cópia 
 
 Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador. A aprovação do desenho veio da sessão de orquestração.
 
+**Espada e captura (19/12):** ao confirmar a escolha, a Asauchi que o jogador carrega vira a espada escolhida no mesmo espaço do inventário. Quem perdeu a Asauchi recebe a espada nova. A captura no cliente (`-PinnerWorldQa=true`) percorreu o fluxo inteiro: linha da tela K, anel do Jinzen, ruído do teste de foco, tela de escolha, confirmação e espada na mão. 413 GameTests passando.
+
 **Próxima:** etapa e, o marco de era pessoal (Bankai nunca antes da era 05).
 
 ### Etapa e — feita em 18/12/2026

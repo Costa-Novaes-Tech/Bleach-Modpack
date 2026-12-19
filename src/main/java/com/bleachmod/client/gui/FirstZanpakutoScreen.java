@@ -137,6 +137,16 @@ public final class FirstZanpakutoScreen extends Screen {
         return y;
     }
 
+    /** QA capture only (InnerWorldQaBootstrap): selects an option as a click on its slot would. */
+    void qaSelect(String identity) {
+        if (!identity.equals(selected)) armed = false;
+        selected = identity;
+        if (confirm != null) confirm.active = true;
+    }
+
+    /** QA capture only: presses the confirm button. */
+    void qaConfirm() { onConfirm(); }
+
     @Override
     public boolean isPauseScreen() { return false; }
 }

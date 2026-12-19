@@ -205,4 +205,33 @@ public final class FirstZanpakutoGameTests {
         h.assertTrue(!FirstZanpakutoChoice.openInnerWorld(p), "Inner World opened for a non-Shinigami");
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void choosingTurnsTheHeldAsauchiIntoTheChosenSword(GameTestHelper h) {
+        var p = player(h); var d = data(p);
+        d.getPlayerQuestData().completeQuest(PREP);
+        p.getInventory().selected = 2;
+        p.getInventory().items.set(2, new net.minecraft.world.item.ItemStack(com.bleachmod.init.ModItems.ASAUCHI.get()));
+        h.assertTrue(FirstZanpakutoChoice.choose(p, d, CharacterData.BENIHIME) == Result.OK, "Choice refused");
+        h.assertTrue(p.getInventory().items.get(2).is(com.bleachmod.init.ModItems.BENIHIME.get()), "Held Asauchi did not become Benihime in its slot");
+        h.assertTrue(p.getInventory().countItem(com.bleachmod.init.ModItems.ASAUCHI.get()) == 0, "An Asauchi stayed in the inventory");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void choosingWithTheAsauchiStoredOrLostStillGivesOneSword(GameTestHelper h) {
+        var p = player(h); var d = data(p);
+        d.getPlayerQuestData().completeQuest(PREP);
+        p.getInventory().items.set(20, new net.minecraft.world.item.ItemStack(com.bleachmod.init.ModItems.ASAUCHI.get()));
+        h.assertTrue(FirstZanpakutoChoice.choose(p, d, CharacterData.SENBONZAKURA) == Result.OK, "Choice refused");
+        h.assertTrue(p.getInventory().items.get(20).is(com.bleachmod.init.ModItems.SENBONZAKURA.get()), "Stored Asauchi did not become Senbonzakura in its slot");
+        h.assertTrue(p.getInventory().countItem(com.bleachmod.init.ModItems.SENBONZAKURA.get()) == 1, "More than one sword formed");
+        var lost = player(h); var ld = data(lost);
+        ld.getPlayerQuestData().completeQuest(PREP);
+        h.assertTrue(FirstZanpakutoChoice.choose(lost, ld, CharacterData.BENIHIME) == Result.OK, "Choice refused without an Asauchi");
+        h.assertTrue(lost.getInventory().countItem(com.bleachmod.init.ModItems.BENIHIME.get()) == 1, "A player without the Asauchi got no sword");
+        h.assertTrue(FirstZanpakutoChoice.choose(lost, ld, CharacterData.SENBONZAKURA) == Result.ALREADY_CHOSEN
+                && lost.getInventory().countItem(com.bleachmod.init.ModItems.SENBONZAKURA.get()) == 0, "A refused second choice formed a sword");
+        h.succeed();
+    }
 }

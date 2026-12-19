@@ -85,6 +85,7 @@ public final class FirstZanpakutoChoice {
         Result result = choose(data, identity);
         if (result != Result.OK) return result;
         Option option = option(identity).orElseThrow();
+        transformSword(player, option);
         player.displayClientMessage(Component.translatable("message.bleachmod.first_zanpakuto.chosen",
                 Component.translatable(sword(option).getDescriptionId())), false);
         if (QuestRegistry.getQuest(option.questKey()) != null)
@@ -113,4 +114,30 @@ public final class FirstZanpakutoChoice {
     }
 
     public static Item sword(Option option) { return option.sword().get(); }
+
+    /**
+     * The Asauchi the player carries becomes the chosen Zanpakuto, in the same slot (main hand first, then off hand, then
+     * the inventory). Only one Asauchi changes. A player who lost the Asauchi gets the new sword anyway: the soul formed it.
+     */
+    public static void transformSword(net.minecraft.world.entity.player.Player player, Option option) {
+        Item asauchi = ModItems.ASAUCHI.get();
+        net.minecraft.world.item.ItemStack sword = new net.minecraft.world.item.ItemStack(sword(option));
+        var inventory = player.getInventory();
+        int slot = -1;
+        if (player.getMainHandItem().is(asauchi)) slot = inventory.selected;
+        else if (player.getOffhandItem().is(asauchi)) {
+            player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, sword);
+            return;
+        } else {
+            for (int i = 0; i < inventory.items.size() && slot < 0; i++) if (inventory.items.get(i).is(asauchi)) slot = i;
+        }
+        if (slot >= 0) {
+            net.minecraft.world.item.ItemStack old = inventory.items.get(slot);
+            if (old.hasCustomHoverName()) sword.setHoverName(old.getHoverName());
+            if (old.getCount() > 1) { old.shrink(1); if (!inventory.add(sword)) player.drop(sword, false); }
+            else inventory.items.set(slot, sword);
+            return;
+        }
+        if (!inventory.add(sword)) player.drop(sword, false);
+    }
 }
