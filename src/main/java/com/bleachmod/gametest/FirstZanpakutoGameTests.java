@@ -64,6 +64,21 @@ public final class FirstZanpakutoGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void stubQuestKeysMatchOptionsAndEverySwordResolves(GameTestHelper h) {
+        var fromOptions = FirstZanpakutoChoice.OPTIONS.stream().map(FirstZanpakutoChoice.Option::questKey)
+                .collect(java.util.stream.Collectors.toSet());
+        h.assertTrue(fromOptions.equals(FirstZanpakutoChoice.STUB_QUEST_KEYS),
+                "Item-free stub key set diverged from OPTIONS: " + FirstZanpakutoChoice.STUB_QUEST_KEYS + " vs " + fromOptions);
+        h.assertTrue(fromOptions.size() == FirstZanpakutoChoice.OPTIONS.size(), "Two options share a stub quest");
+        for (var option : FirstZanpakutoChoice.OPTIONS) {
+            h.assertTrue(FirstZanpakutoChoice.isStubQuest(option.questKey()), "Option quest not treated as stub: " + option.questKey());
+            h.assertTrue(FirstZanpakutoChoice.sword(option) != null, "Lazy sword did not resolve for " + option.identity());
+        }
+        h.assertTrue(!FirstZanpakutoChoice.isStubQuest("shinigami_substitute:9"), "Opening quest treated as stub");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void choiceBeforeTheOpeningQuestIsRefused(GameTestHelper h) {
         PlayerData d = fresh();
         h.assertTrue(!FirstZanpakutoChoice.isOpen(d) && !FirstZanpakutoChoice.isPending(d), "Choice open before PREP-01");

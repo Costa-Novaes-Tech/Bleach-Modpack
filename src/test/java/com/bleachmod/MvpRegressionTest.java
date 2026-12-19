@@ -1,5 +1,7 @@
 package com.bleachmod;
 
+import com.bleachmod.common.technique.FirstZanpakutoChoice;
+
 import com.bleachmod.common.CombatBalance;
 import com.bleachmod.common.DodgePolicy;
 import com.bleachmod.common.data.*;
@@ -2487,14 +2489,30 @@ public final class MvpRegressionTest {
                 var catalog = StoryQuestDefaults.bundled();
                 QuestRegistry.replaceFromNetwork(catalog.get("sagas").toString(), catalog.get("quests").toString());
                 PlayerData first = player(), second = player();
-                var sequence = List.copyOf(QuestRegistry.allQuests());
+                // First-Zanpakuto stubs are not part of the personal order: they open only through the Inner World choice.
+                var stubs = QuestRegistry.allQuests().stream()
+                        .filter(q -> FirstZanpakutoChoice.isStubQuest(q.getQuestKey())).toList();
+                eq(FirstZanpakutoChoice.STUB_QUEST_KEYS, stubs.stream().map(Quest::getQuestKey).collect(java.util.stream.Collectors.toSet()));
+                var sequence = QuestRegistry.allQuests().stream()
+                        .filter(q -> !FirstZanpakutoChoice.isStubQuest(q.getQuestKey())).toList();
                 for (int i = 0; i < sequence.size(); i++) {
                     Quest current = sequence.get(i);
                     yes(QuestAvailabilityChecker.isAvailable(first, current.getQuestKey()));
                     eq(i + 1L, sequence.stream().filter(q -> QuestAvailabilityChecker.isVisible(first, q)).count());
                     eq(1L, sequence.stream().filter(q -> QuestAvailabilityChecker.isVisible(second, q)).count());
+                    for (Quest stub : stubs) {
+                        yes(!QuestAvailabilityChecker.isVisible(first, stub));
+                        yes(!QuestAvailabilityChecker.isAvailable(first, stub.getQuestKey()));
+                    }
                     first.getPlayerQuestData().completeQuest(current.getQuestKey());
                 }
+                // Even with the whole campaign done, no stub appears without the choice.
+                for (Quest stub : stubs) yes(!QuestAvailabilityChecker.isVisible(first, stub));
+                // The choice accepts only its bound stub (data effect of FirstZanpakutoChoice.choose, which needs items
+                // outside this plain-JVM runner): that stub becomes visible, the other stays hidden.
+                Quest chosen = stubs.get(0);
+                first.getPlayerQuestData().acceptQuest(chosen.getQuestKey(), chosen);
+                for (Quest stub : stubs) eq(stub == chosen, QuestAvailabilityChecker.isVisible(first, stub));
                 String key = sequence.get(0).getQuestKey();
                 second.getPlayerQuestData().acceptQuest(key, sequence.get(0)); second.getPlayerQuestData().failQuest(key);
                 second.getCharacter().setRace("hollow");

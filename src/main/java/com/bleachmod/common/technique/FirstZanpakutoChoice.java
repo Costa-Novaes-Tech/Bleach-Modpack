@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -33,9 +34,13 @@ public final class FirstZanpakutoChoice {
     /** One selectable Zanpakuto. Adding one (Zabimaru, ...) means adding one entry, its saga and a stub quest to the catalog. */
     public record Option(String identity, Supplier<? extends Item> sword, String questKey) {}
 
+    // Swords are resolved lazily so quest visibility checks never force item registry class loading.
     public static final List<Option> OPTIONS = List.of(
-            new Option(CharacterData.BENIHIME, ModItems.BENIHIME, "zanpakuto_benihime:1"),
-            new Option(CharacterData.SENBONZAKURA, ModItems.SENBONZAKURA, "zanpakuto_senbonzakura:1"));
+            new Option(CharacterData.BENIHIME, () -> ModItems.BENIHIME.get(), "zanpakuto_benihime:1"),
+            new Option(CharacterData.SENBONZAKURA, () -> ModItems.SENBONZAKURA.get(), "zanpakuto_senbonzakura:1"));
+
+    /** Stub quest keys, kept item-free; a GameTest proves this equals the OPTIONS quest keys. */
+    public static final Set<String> STUB_QUEST_KEYS = Set.of("zanpakuto_benihime:1", "zanpakuto_senbonzakura:1");
 
     public enum Result { OK, NOT_OPEN, ALREADY_CHOSEN, UNKNOWN_IDENTITY }
 
@@ -45,7 +50,7 @@ public final class FirstZanpakutoChoice {
 
     /** Stub questlines owned by this service: they are never offered by an NPC, the journal or the quest panel. */
     public static boolean isStubQuest(String questKey) {
-        return OPTIONS.stream().anyMatch(o -> o.questKey().equals(questKey));
+        return STUB_QUEST_KEYS.contains(questKey);
     }
 
     /** A Shinigami with a created character who finished the opening quest. */
