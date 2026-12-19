@@ -75,6 +75,8 @@ Kit completo de uma Zanpakutō sem a Bankai: 280 + 200 + 560 = **1.040 SP**.
 
 **Fórmula:** SP da campanha na era = **K**, os essenciais do kit naquela era, + **A**, o custo de subir os atributos até o nível médio que a dificuldade da campanha espera.
 
+> **19/12/2026, M14-05D:** o SP da campanha é o mesmo em todas as dificuldades de missão (Fácil, Normal, Difícil, Infernal). A dificuldade maior dá itens, materiais, personalização e selos, nunca SP extra. A conta acima usa o Normal.
+
 As atividades repetíveis (ordens do Denreishinki, isca Hollow, treinos) **não entram na garantia**. Elas servem para:
 - especializar acima da média;
 - trocar de Zanpakutō;

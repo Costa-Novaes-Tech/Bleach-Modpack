@@ -474,9 +474,21 @@ O catálogo já reservava as 4 entidades, e a campanha travava na missão 3. Dec
 Três testes antigos afirmavam que o chefe não existia: o do Chad, o da missão 5 e o do Menos. Eles passaram a usar `UnregisteredBossFixture`, que troca o chefe por um id não registrado, então o mecanismo de "chefe pendente" continua provado. Também afirmam que o catálogo real não está mais pendente.
 
 **Pendências:**
-- Na dificuldade Difícil, o vanilla multiplica o dano de monstro por 1,5, então o teto de 45% vale para a Normal. Decidir se o teto vira absoluto.
+- ~~Na dificuldade Difícil, o vanilla multiplica o dano de monstro por 1,5.~~ Resolvido em 19/12 pelo M14-05E: inimigos de missão ignoram a dificuldade do mundo e usam a dificuldade de missão; o teto de 45% vale no Normal de missão.
 - Modelos, animações e cinemáticas definitivos devem seguir os tempos desta tabela.
 - O cânone ainda precisa ser conferido: grito do Shrieker, como a isca funciona, sucção do Menos e Higa Zekkō fora.
 - Não houve captura de QA no cliente.
 - Calibrar os valores em jogo.
 - Na missão do Chad, a morte do dono falha a missão e o Chad a oferece de novo. Esse comportamento já existia e não é a nova tentativa automática.
+
+### Linha de missões e dificuldade de missão — decidido em 19/12/2026
+
+Proposta do usuário, com 6 recomendações aprovadas (M14-05A a F no [M14](../game-design/14-interface-e-feedback.md)):
+- a aba Missões do diário vira a lista de arcos com linha do tempo e painel da missão;
+- a recompensa é recebida no diário, depois da cena com o personagem;
+- tipos Principal, Secundária, Filler (nunca bloqueia) e Original;
+- dificuldade Fácil, Normal e Difícil escolhida na primeira abertura, Infernal depois; SP da campanha igual em todas;
+- inimigos de missão ignoram a dificuldade do mundo;
+- dificuldade por jogador; grupo fica para o M15.
+
+**Próximo:** implementação em três frentes paralelas: dados (catálogo com arco e tipo, dificuldade no save com migração), servidor (multiplicadores e recompensa pelo diário) e tela.
