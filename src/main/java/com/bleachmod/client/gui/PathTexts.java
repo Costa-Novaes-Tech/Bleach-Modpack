@@ -35,6 +35,14 @@ public final class PathTexts {
         };
     }
 
+    /** Full-width card line for entries without a buy button: the state and what it needs, without repeating words. */
+    public static Component stateLine(CharacterData character, PathEntry entry) {
+        return switch (entry.state()) {
+            case ACQUIRED, INCOMPATIBLE, AVAILABLE -> shortState(character, entry);
+            case LOCKED, REQUIREMENT -> Component.empty().append(stateWord(entry)).append(" · ").append(shortState(character, entry));
+        };
+    }
+
     public static Component stateWord(PathEntry entry) {
         return Component.translatable("screen.bleachmod.path.state." + switch (entry.state()) {
             case AVAILABLE -> "available";

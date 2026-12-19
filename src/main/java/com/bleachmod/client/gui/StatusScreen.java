@@ -100,6 +100,9 @@ public final class StatusScreen extends LayoutScreen {
         for (int i = 0; i < CARDS; i++) {
             boolean show = pathView && i < pageEntries.size();
             ctx.flag("path" + i + "_show", show);
+            boolean buyShown = show && pageEntries.get(i).state() == State.AVAILABLE;
+            // Only an available entry keeps the buy button; the others give its room to a wider, readable state line.
+            ctx.flag("path" + i + "_buyshow", buyShown).flag("path" + i + "_wide", show && !buyShown);
             if (!show) continue;
             PathEntry entry = pageEntries.get(i);
             boolean buyable = entry.state() == State.AVAILABLE && entry.affordable();
@@ -111,6 +114,7 @@ public final class StatusScreen extends LayoutScreen {
             ctx.text("path" + i + "_state", confirm
                     ? Component.translatable("screen.bleachmod.path.state.confirm", entry.cost(), Math.max(0, points - entry.cost()))
                     : PathTexts.stateWord(entry));
+            ctx.text("path" + i + "_statew", PathTexts.stateLine(character, entry));
             ctx.text("path" + i + "_cost", confirm ? Component.translatable("screen.bleachmod.path.short.confirm")
                     : PathTexts.shortState(character, entry));
             ctx.text("path" + i + "_tip", PathTexts.tooltip(character, entry, points));

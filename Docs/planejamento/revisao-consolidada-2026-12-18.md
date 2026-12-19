@@ -292,7 +292,9 @@ O desenho foi aprovado pelo usuário com quatro recomendações e cinco ajustes 
 - vista Atributos;
 - card "Caminho: … — Mastery 0/20" no HUD.
 
-Os cliques de confirmação e a compra pela tela não foram exercitados no cliente; a compra e a recusa estão cobertas pelos GameTests do modelo. Nomes longos de técnica aparecem cortados no cartão (o tooltip mostra inteiro). Para rodar sob Xvfb pela primeira vez, o `run/path-screen-qa/options.txt` precisa de `onboardAccessibility:false`.
+Os cliques de confirmação e a compra pela tela não foram exercitados no cliente; a compra e a recusa estão cobertas pelos GameTests do modelo. Nomes longos de técnica aparecem cortados no cartão (o tooltip mostra inteiro).
+
+**Polimento da tela (19/12):** o botão do cartão só aparece quando a capacidade está disponível. Nos outros estados, a linha do cartão usa a largura toda e mostra o estado e o que falta, legível ("Requisito pendente · Maestria 12/20", "Adquirida · Maestria 12", "Bloqueada · Era 5"). O painel da Zanpakutō do HUD não aparece mais por trás das janelas do mod. Conferido com nova captura no cliente de QA. Para rodar sob Xvfb pela primeira vez, o `run/path-screen-qa/options.txt` precisa de `onboardAccessibility:false`.
 
 Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador.
 

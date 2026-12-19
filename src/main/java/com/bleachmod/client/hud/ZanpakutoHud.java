@@ -41,6 +41,8 @@ public final class ZanpakutoHud {
 
     public static final IGuiOverlay OVERLAY = (gui, g, partialTick, w, h) -> {
         var mc = Minecraft.getInstance(); if (mc.player == null || mc.options.hideGui) return;
+        // The guide panel would show through the mod's own windows (K, journal): hide it while one is open.
+        if (mc.screen instanceof com.bleachmod.client.gui.layout.LayoutScreen) return;
         PlayerCapability.get(mc.player).ifPresent(d -> {
             if (!d.isDataLoaded() || !d.getStatus().hasCreatedCharacter()) return;
             if("quincy".equals(d.getCharacter().getRace())){QuincyHud.render(g,w,h,d);return;}

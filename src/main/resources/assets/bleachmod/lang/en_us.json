@@ -237,7 +237,7 @@
   "screen.bleachmod.path.short.dodges": "Dodges %s/%s",
   "screen.bleachmod.path.short.form_first": "Needs %s",
   "screen.bleachmod.path.short.undiscovered": "Train",
-  "screen.bleachmod.path.short.acquired": "Acquired · M %s",
+  "screen.bleachmod.path.short.acquired": "Acquired · Mastery %s",
   "screen.bleachmod.path.short.incompatible": "Incompatible",
   "screen.bleachmod.path.tip.available": "Buy %s for %s SP.",
   "screen.bleachmod.path.tip.era": "The %1$s release of this Zanpakuto can only be bought from era %2$s of your story.",
