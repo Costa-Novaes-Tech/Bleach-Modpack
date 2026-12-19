@@ -1,6 +1,7 @@
 package com.bleachmod.entity;
 
 import com.bleachmod.Reference;
+import com.bleachmod.common.quest.MissionDifficultyService;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerBossEvent;
@@ -39,6 +40,9 @@ public final class AcidwireEntity extends Monster implements GeoEntity {
     private LivingEntity attackTarget;
     private int cooldown;
     private float attackYaw;
+    /** Real ticks since the claw began, and its pre-contact length in real ticks at the owner's mission difficulty. */
+    private int realAttackAge, windupReal;
+    private boolean missionHealthApplied;
 
     public AcidwireEntity(EntityType<? extends AcidwireEntity> type, Level level) {
         super(type, level);
@@ -69,11 +73,12 @@ public final class AcidwireEntity extends Monster implements GeoEntity {
         setYRot(attackYaw); setYBodyRot(attackYaw); setYHeadRot(attackYaw);
         getNavigation().stop(); setDeltaMovement(0, getDeltaMovement().y, 0);
         cooldown = COOLDOWN_TICKS; entityData.set(ATTACK_TICK, 0);
+        realAttackAge = 0; windupReal = MissionDifficultyService.scaleWindup(this, WINDUP_TICKS);
         playSound(SoundEvents.SPIDER_AMBIENT, .65F, .65F);
         return true;
     }
     public void cancelAttack() {
-        entityData.set(ATTACK_TICK, -1); attackTarget = null;
+        entityData.set(ATTACK_TICK, -1); attackTarget = null; realAttackAge = 0;
     }
     @Override public void setNoAi(boolean value) { super.setNoAi(value); if (value) cancelAttack(); }
     @Override public boolean doHurtTarget(Entity target) { return target instanceof LivingEntity living && beginAttack(living); }
@@ -84,23 +89,32 @@ public final class AcidwireEntity extends Monster implements GeoEntity {
     @Override public void aiStep() {
         if (!level().isClientSide) {
             bossBar.setName(getDisplayName()); bossBar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
+            if (!missionHealthApplied && getPersistentData().hasUUID(Reference.TAG_QUEST_OWNER) && MissionDifficultyService.owner(this) != null) {
+                missionHealthApplied = true;
+                MissionDifficultyService.applyHealth(this);
+            }
             if (cooldown > 0) cooldown--;
             if (isAttacking()) {
                 if (!isAlive() || isNoAi() || !canTarget(attackTarget) || getTarget() != attackTarget) cancelAttack();
                 else {
                     getNavigation().stop();
                     setYRot(attackYaw); setYBodyRot(attackYaw); setYHeadRot(attackYaw);
-                    int age = getAttackTick()+1; entityData.set(ATTACK_TICK, age);
-                    if (age == WINDUP_TICKS) {
-                        var direction = attackTarget.position().subtract(position()).multiply(1,0,1).normalize();
-                        var facing = new Vec3(-Math.sin(Math.toRadians(attackYaw)),0,Math.cos(Math.toRadians(attackYaw)));
-                        if (distanceToSqr(attackTarget) <= MELEE_REACH*MELEE_REACH && hasLineOfSight(attackTarget)
-                                && facing.dot(direction) >= .25) {
-                            super.doHurtTarget(attackTarget);
-                            playSound(SoundEvents.PLAYER_ATTACK_SWEEP, .9F, .7F);
+                    // Logical clock: 1/scale per real tick until contact, then 1 per tick (identical to the real age at NORMAL).
+                    int real = ++realAttackAge;
+                    int next = windupReal == WINDUP_TICKS ? real : real <= windupReal ? real * WINDUP_TICKS / windupReal : WINDUP_TICKS + real - windupReal;
+                    for (int age = getAttackTick() + 1; age <= next && isAttacking(); age++) {
+                        entityData.set(ATTACK_TICK, age);
+                        if (age == WINDUP_TICKS) {
+                            var direction = attackTarget.position().subtract(position()).multiply(1,0,1).normalize();
+                            var facing = new Vec3(-Math.sin(Math.toRadians(attackYaw)),0,Math.cos(Math.toRadians(attackYaw)));
+                            if (distanceToSqr(attackTarget) <= MELEE_REACH*MELEE_REACH && hasLineOfSight(attackTarget)
+                                    && facing.dot(direction) >= .25) {
+                                MissionDifficultyService.hurt(this, attackTarget, (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
+                                playSound(SoundEvents.PLAYER_ATTACK_SWEEP, .9F, .7F);
+                            }
                         }
+                        if (age >= ATTACK_DURATION) cancelAttack();
                     }
-                    if (age >= ATTACK_DURATION) cancelAttack();
                 }
             }
         }

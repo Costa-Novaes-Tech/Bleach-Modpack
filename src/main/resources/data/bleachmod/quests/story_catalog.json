@@ -8,6 +8,8 @@
       },
       "completion_quest": "shinigami_substitute:10",
       "era": 1,
+      "section": "arc",
+      "arc_order": 1,
       "questFolder": "shinigami_substitute"
     },
     {
@@ -18,6 +20,8 @@
       },
       "completion_quest": "shinigami_soul_society:18",
       "era": 2,
+      "section": "arc",
+      "arc_order": 2,
       "questFolder": "shinigami_soul_society"
     },
     {
@@ -26,6 +30,7 @@
       "requirements": {
         "previousSaga": ""
       },
+      "section": "zanpakuto",
       "questFolder": "zanpakuto_benihime"
     },
     {
@@ -34,6 +39,7 @@
       "requirements": {
         "previousSaga": ""
       },
+      "section": "zanpakuto",
       "questFolder": "zanpakuto_senbonzakura"
     }
   ],
@@ -41,6 +47,7 @@
     {
       "id": 1,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "version": 2,
       "type": "SAGA",
       "title": "bleachmod.story.sub_01.name",
@@ -95,6 +102,7 @@
     {
       "id": 2,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.sub_02.name",
       "description": "bleachmod.story.sub_02.desc",
@@ -159,6 +167,7 @@
     {
       "id": 3,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "version": 2,
       "type": "SAGA",
       "title": "bleachmod.story.sub_03.name",
@@ -214,6 +223,7 @@
     {
       "id": 4,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "version": 2,
       "type": "SAGA",
       "title": "bleachmod.story.sub_04.name",
@@ -269,6 +279,7 @@
     {
       "id": 5,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.sub_05.name",
       "description": "bleachmod.story.sub_05.desc",
@@ -324,6 +335,7 @@
     {
       "id": 6,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.sub_06a.name",
       "description": "bleachmod.story.sub_06a.desc",
@@ -378,6 +390,7 @@
     {
       "id": 7,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.sub_06b.name",
       "description": "bleachmod.story.sub_06b.desc",
@@ -432,6 +445,7 @@
     {
       "id": 8,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.sub_07.name",
       "description": "bleachmod.story.sub_07.desc",
@@ -486,6 +500,7 @@
     {
       "id": 9,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.sub_prep_01.name",
       "description": "bleachmod.story.sub_prep_01.desc",
@@ -540,6 +555,7 @@
     {
       "id": 10,
       "sagaId": "shinigami_substitute",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.sub_08.name",
       "description": "bleachmod.story.sub_08.desc",
@@ -587,6 +603,7 @@
     {
       "id": 1,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_01.name",
       "description": "bleachmod.story.ss_01.desc",
@@ -637,6 +654,7 @@
     {
       "id": 2,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_ganju_01.name",
       "description": "bleachmod.story.ss_ganju_01.desc",
@@ -687,6 +705,7 @@
     {
       "id": 3,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_02.name",
       "description": "bleachmod.story.ss_02.desc",
@@ -736,6 +755,7 @@
     {
       "id": 4,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_03a.name",
       "description": "bleachmod.story.ss_03a.desc",
@@ -784,6 +804,7 @@
     {
       "id": 5,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_03b.name",
       "description": "bleachmod.story.ss_03b.desc",
@@ -832,6 +853,7 @@
     {
       "id": 6,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_04.name",
       "description": "bleachmod.story.ss_04.desc",
@@ -880,6 +902,7 @@
     {
       "id": 7,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_05.name",
       "description": "bleachmod.story.ss_05.desc",
@@ -922,6 +945,7 @@
     {
       "id": 8,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_06.name",
       "description": "bleachmod.story.ss_06.desc",
@@ -971,6 +995,7 @@
     {
       "id": 9,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_07.name",
       "description": "bleachmod.story.ss_07.desc",
@@ -1019,6 +1044,7 @@
     {
       "id": 10,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_08.name",
       "description": "bleachmod.story.ss_08.desc",
@@ -1067,6 +1093,7 @@
     {
       "id": 11,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_09.name",
       "description": "bleachmod.story.ss_09.desc",
@@ -1115,6 +1142,7 @@
     {
       "id": 12,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_10.name",
       "description": "bleachmod.story.ss_10.desc",
@@ -1164,6 +1192,7 @@
     {
       "id": 13,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_prep_01.name",
       "description": "bleachmod.story.ss_prep_01.desc",
@@ -1206,6 +1235,7 @@
     {
       "id": 14,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_11a.name",
       "description": "bleachmod.story.ss_11a.desc",
@@ -1254,6 +1284,7 @@
     {
       "id": 15,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_11b.name",
       "description": "bleachmod.story.ss_11b.desc",
@@ -1302,6 +1333,7 @@
     {
       "id": 16,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_front_01.name",
       "description": "bleachmod.story.ss_front_01.desc",
@@ -1351,6 +1383,7 @@
     {
       "id": 17,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_12.name",
       "description": "bleachmod.story.ss_12.desc",
@@ -1399,6 +1432,7 @@
     {
       "id": 18,
       "sagaId": "shinigami_soul_society",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.ss_13.name",
       "description": "bleachmod.story.ss_13.desc",
@@ -1448,6 +1482,7 @@
     {
       "id": 1,
       "sagaId": "zanpakuto_benihime",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.zan_benihime_01.name",
       "description": "bleachmod.story.zan_benihime_01.desc",
@@ -1484,6 +1519,7 @@
     {
       "id": 1,
       "sagaId": "zanpakuto_senbonzakura",
+      "line": "MAIN",
       "type": "SAGA",
       "title": "bleachmod.story.zan_senbonzakura_01.name",
       "description": "bleachmod.story.zan_senbonzakura_01.desc",

@@ -48,6 +48,13 @@ public class QuestProgress {
     private boolean starterAsauchiGranted;
     public boolean isStarterAsauchiGranted() { return starterAsauchiGranted; }
     public void markStarterAsauchiGranted() { starterAsauchiGranted = true; }
+    /** Mission difficulty of the current attempt (M14-05D/F). Null in saves made before schema 13. */
+    private MissionDifficulty attemptDifficulty;
+    /** Difficulty of this attempt; saves without one keep playing on NORMAL. */
+    public MissionDifficulty getAttemptDifficulty() { return attemptDifficulty == null ? MissionDifficulty.NORMAL : attemptDifficulty; }
+    public void setAttemptDifficulty(MissionDifficulty value) { attemptDifficulty = value; }
+    /** Difficulty seal of a completed quest, or null when it was completed before seals existed. */
+    public MissionDifficulty getDifficultySeal() { return status == QuestStatus.SUCCESS ? attemptDifficulty : null; }
     private java.util.UUID encounterActor;
     private net.minecraft.core.BlockPos encounterPos;
     // A directed fight must be restarted after its simulation is lost, including after a server restart.
@@ -222,6 +229,7 @@ public class QuestProgress {
         if (storyTargetUuid != null) tag.putUUID("storyTargetUuid", storyTargetUuid);
         tag.putBoolean("encounterStarted", encounterStarted);
         tag.putBoolean("starterAsauchiGranted", starterAsauchiGranted);
+        if (attemptDifficulty != null) tag.putString("missionDifficulty", attemptDifficulty.serialized());
         if (attemptId != null) tag.putUUID("attemptId", attemptId);
         tag.putString("definition", definition);
         tag.putString("status", status.name());
@@ -243,6 +251,7 @@ public class QuestProgress {
         if (tag.hasUUID("storyTargetUuid")) progress.storyTargetUuid = tag.getUUID("storyTargetUuid");
         progress.encounterStarted = tag.getBoolean("encounterStarted");
         progress.starterAsauchiGranted = tag.getBoolean("starterAsauchiGranted");
+        if (tag.contains("missionDifficulty")) progress.attemptDifficulty = MissionDifficulty.fromName(tag.getString("missionDifficulty"));
         if (tag.hasUUID("attemptId")) progress.attemptId = tag.getUUID("attemptId");
         progress.definition = tag.getString("definition");
         progress.status = QuestStatus.fromName(tag.getString("status"));

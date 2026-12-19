@@ -1,6 +1,7 @@
 package com.bleachmod.entity;
 
 import com.bleachmod.Reference;
+import com.bleachmod.common.quest.MissionDifficultyService;
 import com.bleachmod.common.quest.PrepTrainingBalance;
 import com.bleachmod.registry.ModEntities;
 import net.minecraft.sounds.SoundEvents;
@@ -32,6 +33,17 @@ public final class CampaignTrainingActor extends PathfinderMob {
     private boolean yawKnown;
 
     public CampaignTrainingActor(EntityType<? extends CampaignTrainingActor> type, Level level) { super(type, level); }
+
+    /**
+     * Ururu's blow is a mission attack (no world-difficulty scaling, owner's mission multiplier). Urahara's duel blow
+     * is left on the old path on purpose: it goes through armor, a registered pending item.
+     */
+    @Override public boolean doHurtTarget(Entity target) {
+        if (!isUruru() || !(target instanceof LivingEntity victim)) return super.doHurtTarget(target);
+        boolean hurt = MissionDifficultyService.hurt(this, victim, (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
+        if (hurt) setLastHurtMob(victim);
+        return hurt;
+    }
 
     public boolean isUruru() { return getType() == ModEntities.TRAINING_URURU.get(); }
 

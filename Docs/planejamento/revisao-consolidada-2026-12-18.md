@@ -491,4 +491,40 @@ Proposta do usuário, com 6 recomendações aprovadas (M14-05A a F no [M14](../g
 - inimigos de missão ignoram a dificuldade do mundo;
 - dificuldade por jogador; grupo fica para o M15.
 
-**Próximo:** implementação em três frentes paralelas: dados (catálogo com arco e tipo, dificuldade no save com migração), servidor (multiplicadores e recompensa pelo diário) e tela.
+**Feito em 19/12/2026.** Também valem as recomendações do plano aprovadas pelo usuário. Os 505 GameTests passam (eram 483). O `regressionTest` (230 cenários) e o `check` também passam.
+
+**Dados**
+- O catálogo ganhou `line` (MAIN/SIDE/FILLER/ORIGINAL) nas missões e `section`/`arc_order` nas sagas. O campo `type` antigo não mudou.
+- Catálogo sem esses campos carrega com padrão: missão de história vira MAIN, sidequest vira SIDE, saga com era vira arco e saga sem era vai para a seção Zanpakutō.
+- `line` não entra em `progressDefinition`, então saves antigos continuam batendo.
+- O filler nunca bloqueia: o parser recusa uma MAIN que dependa de filler, e o `QuestAvailabilityChecker` pula o filler anterior.
+
+**Save (schema 13)**
+- A dificuldade de missão e a marca de escolha ficam em `PlayerQuestData`.
+- Cada tentativa grava a sua dificuldade em `QuestProgress`, e essa dificuldade vira o selo ao concluir.
+- Save antigo fica no Normal, sem escolha, e o painel aparece na próxima abertura. A missão em andamento conclui no Normal. Missões concluídas antes não têm selo.
+- A primeira escolha é sempre aceita. Depois disso, uma missão não repetível aceita bloqueia a troca (ordens não bloqueiam). O Infernal existe, mas é recusado.
+
+**Recompensa no diário**
+- O diálogo fecha a missão e a recompensa fica no diário. Saíram o recebimento automático da Orihime e a queda da Asauchi no chão.
+- O botão Receber entrega o que cabe. Um item que não cabe fica pendente com aviso, e nada cai no chão.
+- A Asauchi inicial é uma recompensa sintética, ligada a `starterAsauchiGranted`, sem mexer no catálogo.
+- Os contratos de queda da Asauchi em `P0RukiaPersistenceGameTests` e `StoryQuestGameTests` foram reescritos para o fluxo novo, com asserções iguais ou mais estritas.
+
+**Inimigos de missão**
+- O dano usa o tipo `bleachmod:mission_attack`: não escala com a dificuldade do mundo, continua reduzido pela armadura e o atacante é a causa, para knockback e crédito.
+- Os 4 chefes do Substituto, o hollow_boss, o Acidwire e a Ururu usam a dificuldade da tentativa do dono.
+- O preparo dos golpes é escalado por um relógio lógico, idêntico ao atual no Normal. A vida é aplicada quando o dono está online.
+- O teto de 45% continua no Normal.
+
+**Tela**
+- A aba Missões tem três colunas: arcos, depois Zanpakutō, depois Ordens; a linha do tempo com 5 estados; e o painel com O que aconteceu / O que fazer / Onde / Recompensa.
+- Escolha de dificuldade na primeira abertura, com Trocar e o selo da missão.
+- Modelo puro em `QuestTimeline`.
+
+**Pendências**
+- Conferir a tela no jogo: posições, quebra de texto e textos longos não foram vistos.
+- "Onde" não tem os casos especiais do HUD (Kon, Shrieker, campanha).
+- O preparo e a vida da Ururu e do Urahara não escalam. O golpe do Urahara continua passando pela armadura, como já registrado.
+- Mundo Pacífico: chefes, hollow_boss e Acidwire são `Monster` e o vanilla os remove em `checkDespawn`. Os atores de treino sobrevivem. Precisa de decisão.
+- Itens e personalização exclusivos por dificuldade, e o Infernal por arco, ficam para depois.

@@ -77,6 +77,9 @@ public final class StoryGrandFisherEntity extends StoryBossEntity {
     @Override protected int totalTicks(int attack) {
         return switch (attack) { case SWEEP -> SWEEP_TOTAL_TICKS; case CHARGE -> CHARGE_TOTAL_TICKS; default -> LURE_TOTAL_TICKS; };
     }
+    @Override protected int windupTicks(int attack) {
+        return switch (attack) { case SWEEP -> SWEEP_IMPACT_TICK; case CHARGE -> CHARGE_WINDUP_TICKS; case LURE -> LURE_SPAWN_TICK; default -> 0; };
+    }
     @Override protected boolean canBegin(int attack, LivingEntity target) {
         double distance = flatDistance(target);
         return switch (attack) {

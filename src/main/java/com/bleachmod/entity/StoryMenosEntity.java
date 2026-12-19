@@ -69,6 +69,9 @@ public final class StoryMenosEntity extends StoryBossEntity {
     @Override protected int totalTicks(int attack) {
         return switch (attack) { case STOMP -> STOMP_TOTAL_TICKS; case CERO -> CERO_TOTAL_TICKS; default -> INHALE_TOTAL_TICKS; };
     }
+    @Override protected int windupTicks(int attack) {
+        return switch (attack) { case STOMP -> STOMP_IMPACT_TICK; case CERO -> CERO_FIRE_TICK; case INHALE -> INHALE_WINDUP_TICKS; default -> 0; };
+    }
     @Override protected boolean canBegin(int attack, LivingEntity target) {
         double distance = flatDistance(target);
         return switch (attack) {

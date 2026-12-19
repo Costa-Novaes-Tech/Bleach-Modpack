@@ -87,6 +87,7 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.JinzenInputC2S.class, com.bleachmod.common.network.c2s.JinzenInputC2S::encode, com.bleachmod.common.network.c2s.JinzenInputC2S::decode, com.bleachmod.common.network.c2s.JinzenInputC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.JinzenStateS2C.class, com.bleachmod.common.network.s2c.JinzenStateS2C::encode, com.bleachmod.common.network.s2c.JinzenStateS2C::decode, com.bleachmod.common.network.s2c.JinzenStateS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.OpenFirstZanpakutoScreenS2C.class, com.bleachmod.common.network.s2c.OpenFirstZanpakutoScreenS2C::encode, com.bleachmod.common.network.s2c.OpenFirstZanpakutoScreenS2C::decode, com.bleachmod.common.network.s2c.OpenFirstZanpakutoScreenS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.SetMissionDifficultyC2S.class, com.bleachmod.common.network.c2s.SetMissionDifficultyC2S::encode, com.bleachmod.common.network.c2s.SetMissionDifficultyC2S::decode, com.bleachmod.common.network.c2s.SetMissionDifficultyC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static void sendToServer(Object message) {

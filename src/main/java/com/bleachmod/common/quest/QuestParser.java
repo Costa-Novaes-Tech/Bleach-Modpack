@@ -72,6 +72,13 @@ public final class QuestParser {
         if (json.has("rewards")) {
             json.getAsJsonArray("rewards").forEach(el -> quest.getRewards().add(parseReward(el.getAsJsonObject())));
         }
+        if (json.has("line") && !json.get("line").isJsonNull()) {
+            String lineName = json.get("line").getAsString();
+            QuestLine line = QuestLine.fromName(lineName);
+            if (line == null) throw new IllegalArgumentException("Unknown quest line: " + lineName);
+            if (quest.isRepeatable() && line == QuestLine.MAIN) throw new IllegalArgumentException("Repeatable quest cannot be MAIN line");
+            quest.setLine(line);
+        }
         if (quest.isRepeatable() && quest.getType() != QuestType.SIDEQUEST) throw new IllegalArgumentException("Only sidequests can repeat");
         if (quest.getObjectives().isEmpty() || quest.getObjectives().size() > 16 || quest.getRewards().size() > 16)
             throw new IllegalArgumentException("Quest must have 1..16 objectives and at most 16 rewards");

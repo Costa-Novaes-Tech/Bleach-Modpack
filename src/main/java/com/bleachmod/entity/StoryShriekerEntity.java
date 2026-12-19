@@ -55,6 +55,9 @@ public final class StoryShriekerEntity extends StoryBossEntity {
     @Override protected int totalTicks(int attack) {
         return switch (attack) { case CLAW -> CLAW_TOTAL_TICKS; case LEECH_BOMBS -> BOMB_TOTAL_TICKS; default -> SHRIEK_TOTAL_TICKS; };
     }
+    @Override protected int windupTicks(int attack) {
+        return switch (attack) { case CLAW -> CLAW_IMPACT_TICK; case LEECH_BOMBS -> BOMB_DETONATE_TICK; case SHRIEK -> SHRIEK_IMPACT_TICK; default -> 0; };
+    }
     @Override protected boolean canBegin(int attack, LivingEntity target) {
         return switch (attack) {
             case CLAW -> flatDistance(target) <= CLAW_REACH && hasLineOfSight(target);

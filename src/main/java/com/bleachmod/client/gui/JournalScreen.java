@@ -1,6 +1,8 @@
 package com.bleachmod.client.gui;
 
+import com.bleachmod.client.gui.layout.GuiLayouts;
 import com.bleachmod.client.gui.layout.LayoutContext;
+import com.bleachmod.client.gui.layout.LayoutGeometry;
 import com.bleachmod.client.gui.layout.LayoutScreen;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.network.NetworkHandler;
@@ -12,17 +14,24 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Mission journal. Layout: gui_layouts/journal.json. Shows {@link #ROWS} quests at a time
- * (arrows move one row, « » one page) and details of the selected quest on the parchment.
+ * Mission line (M14-05A). Layout: gui_layouts/journal.json. Three columns: arcs / Zanpakuto chains / Orders on
+ * the left, the timeline of the chosen group in the middle ({@link #ROWS} dots at a time) and the chosen mission
+ * on the parchment (what happened, what to do, where, reward). The mission difficulty chooser takes the
+ * parchment on the first opening and when the player presses "Trocar".
  */
 public final class JournalScreen extends LayoutScreen {
     static final int ROWS = 5;
+    static final int GROUP_ROWS = 7;
     static final int OBJECTIVES = 3;
-    static final int REWARDS = 2;
+    static final int REWARDS = 3;
+    private static final MissionDifficulty[] LEVELS = MissionDifficulty.values();
 
-    private List<Quest> quests = List.of();
+    private List<QuestTimeline.Group> groups = List.of();
+    private String selectedGroup;
     private String selected;
     private int first;
+    private int groupFirst;
+    private boolean picking;
 
     public JournalScreen() {
         super(Component.translatable("screen.bleachmod.journal"), "journal");
@@ -32,41 +41,89 @@ public final class JournalScreen extends LayoutScreen {
         return minecraft == null || minecraft.player == null ? null : PlayerCapability.get(minecraft.player).orElse(null);
     }
 
-    private Quest quest() {
-        return quests.stream().filter(q -> q.getQuestKey().equals(selected)).findFirst().orElse(null);
+    private List<QuestTimeline.Group> build() {
+        PlayerData d = data();
+        return d == null ? List.of() : QuestTimeline.build(d);
     }
-    private List<Quest> visibleQuests() {
-        return com.bleachmod.common.quest.QuestTracking.orderedJournal(QuestRegistry.allQuests().stream()
-                .filter(q -> QuestAvailabilityChecker.isVisible(data(), q)).toList());
+
+    private QuestTimeline.Group group() {
+        return groups.stream().filter(g -> g.id().equals(selectedGroup)).findFirst().orElse(null);
+    }
+
+    private List<QuestTimeline.Entry> entries() {
+        QuestTimeline.Group g = group();
+        return g == null || !g.unlocked() ? List.of() : g.entries();
+    }
+
+    private Quest quest() {
+        return entries().stream().map(QuestTimeline.Entry::quest).filter(q -> q.getQuestKey().equals(selected)).findFirst().orElse(null);
+    }
+
+    private QuestTimeline.Entry entry() {
+        return entries().stream().filter(e -> e.key().equals(selected)).findFirst().orElse(null);
+    }
+
+    private boolean choosing() {
+        PlayerData d = data();
+        return d != null && (picking || !d.getPlayerQuestData().isDifficultyChosen());
     }
 
     @Override
     protected void init() {
-        quests = visibleQuests();
-        if (quest() == null && !quests.isEmpty()) selected = quests.get(0).getQuestKey();
+        groups = build();
+        // Open on the group that has something to do: an accepted or claimable mission first.
+        selectedGroup = null;
+        for (var wanted : List.of(QuestTimeline.State.ACCEPTED, QuestTimeline.State.CLAIMABLE, QuestTimeline.State.AVAILABLE)) {
+            for (var g : groups) {
+                if (g.unlocked() && g.entries().stream().anyMatch(e -> e.state() == wanted)) { selectedGroup = g.id(); break; }
+            }
+            if (selectedGroup != null) break;
+        }
+        if (selectedGroup == null && !groups.isEmpty()) selectedGroup = groups.get(0).id();
+        pickEntry();
+    }
+
+    /** Chooses the mission shown on the parchment: the one that is moving, else the first of the group. */
+    private void pickEntry() {
+        first = 0;
+        selected = null;
+        var list = entries();
+        for (var wanted : List.of(QuestTimeline.State.ACCEPTED, QuestTimeline.State.CLAIMABLE, QuestTimeline.State.AVAILABLE)) {
+            for (var e : list) if (e.state() == wanted) { selected = e.key(); break; }
+            if (selected != null) break;
+        }
+        if (selected == null && !list.isEmpty()) selected = list.get(0).key();
+        int index = indexOfSelected();
+        if (index >= 0) first = Math.max(0, Math.min(index - 1, Math.max(0, list.size() - ROWS)));
         clampScroll();
+    }
+
+    private int indexOfSelected() {
+        var list = entries();
+        for (int i = 0; i < list.size(); i++) if (list.get(i).key().equals(selected)) return i;
+        return -1;
     }
 
     @Override
     public void tick() {
-        List<Quest> current = visibleQuests();
-        if (!current.equals(quests)) {
-            quests = current;
-            first = 0;
-            if (quest() == null) selected = quests.isEmpty() ? null : quests.get(0).getQuestKey();
+        List<QuestTimeline.Group> current = build();
+        if (!current.equals(groups)) {
+            groups = current;
+            if (group() == null) {
+                selectedGroup = groups.isEmpty() ? null : groups.get(0).id();
+                pickEntry();
+            } else if (quest() == null) pickEntry();
         }
         clampScroll();
     }
 
     private void clampScroll() {
-        first = Math.max(0, Math.min(first, Math.max(0, quests.size() - ROWS)));
+        first = Math.max(0, Math.min(first, Math.max(0, entries().size() - ROWS)));
+        groupFirst = Math.max(0, Math.min(groupFirst, Math.max(0, groups.size() - GROUP_ROWS)));
     }
 
-    private boolean pending(PlayerData d, Quest q) {
-        QuestProgress p = d.getPlayerQuestData().getProgress(q.getQuestKey());
-        if (p == null) return false;
-        for (int i = 0; i < q.getRewards().size(); i++) if (!p.isRewardClaimed(i)) return true;
-        return false;
+    private static Component stateName(QuestTimeline.State state) {
+        return Component.translatable("screen.bleachmod.journal.state." + state.name().toLowerCase(Locale.ROOT));
     }
 
     @Override
@@ -74,62 +131,139 @@ public final class JournalScreen extends LayoutScreen {
         LayoutContext ctx = new LayoutContext();
         PlayerData d = data();
         ctx.text("title", title);
+        boolean choosing = choosing();
+        boolean locking = d != null && d.getPlayerQuestData().hasDifficultyLockingQuest();
+        boolean chosen = d != null && d.getPlayerQuestData().isDifficultyChosen();
+        ctx.flag("choosing", choosing);
+        ctx.flag("diff_chosen", chosen);
+        ctx.flag("can_change_diff", chosen && !choosing && !locking);
+        ctx.text("diff_tip", locking && chosen ? Component.translatable("message.bleachmod.mission_difficulty.mission_accepted") : Component.empty());
+        if (d != null) ctx.text("diff_label", Component.translatable("screen.bleachmod.journal.difficulty.current",
+                Component.translatable(d.getPlayerQuestData().getMissionDifficulty().langKey())));
+        ctx.flag("can_cancel_pick", choosing && chosen);
+        MissionDifficulty current = d == null ? MissionDifficulty.NORMAL : d.getPlayerQuestData().getMissionDifficulty();
+        for (int i = 0; i < LEVELS.length; i++) {
+            MissionDifficulty level = LEVELS[i];
+            ctx.text("diff" + i + "_name", Component.translatable(level.langKey()));
+            ctx.text("diff" + i + "_desc", Component.translatable(level.isLocked()
+                    ? "bleachmod.mission_difficulty.infernal.locked" : level.langKey() + ".desc"));
+            ctx.flag("diff" + i + "_enabled", !level.isLocked());
+            ctx.flag("diff" + i + "_current", chosen && level == current);
+        }
 
+        // Left column: arcs, Zanpakuto chains, orders.
+        for (int i = 0; i < GROUP_ROWS; i++) {
+            int index = groupFirst + i;
+            boolean visible = index < groups.size();
+            ctx.flag("arc" + i + "_visible", visible);
+            if (!visible) continue;
+            QuestTimeline.Group g = groups.get(index);
+            Component name = g.unlocked() ? Component.translatable(g.nameKey()) : Component.translatable("screen.bleachmod.journal.arc_locked");
+            if (g.hasClaimable()) name = name.copy().append(" !");
+            ctx.text("arc" + i + "_name", name);
+            ctx.flag("arc" + i + "_selected", g.id().equals(selectedGroup));
+            ctx.flag("arc" + i + "_locked", !g.unlocked());
+            ctx.flag("arc" + i + "_done", g.unlocked() && !g.entries().isEmpty()
+                    && g.entries().stream().allMatch(e -> e.state() == QuestTimeline.State.COMPLETED));
+        }
+
+        // Center: timeline of the selected group.
+        QuestTimeline.Group g = group();
+        boolean hasGroup = g != null && !choosing;
+        ctx.flag("tl_visible", hasGroup);
+        ctx.flag("tl_open", hasGroup && g.unlocked());
+        ctx.flag("tl_locked", hasGroup && !g.unlocked());
+        if (g != null) {
+            ctx.text("tl_title", g.unlocked() ? Component.translatable(g.nameKey()) : Component.translatable("screen.bleachmod.journal.arc_locked"));
+            ctx.text("tl_locked_name", Component.translatable("screen.bleachmod.journal.arc_locked"));
+            ctx.text("tl_locked_req", g.requirementSaga() == null ? Component.empty()
+                    : Component.translatable("screen.bleachmod.journal.arc_requirement", Component.translatable(g.requirementSaga().getName())));
+        }
+        List<QuestTimeline.Entry> list = entries();
         for (int i = 0; i < ROWS; i++) {
             int index = first + i;
-            boolean visible = index < quests.size();
+            boolean visible = hasGroup && index < list.size();
             ctx.flag("row" + i + "_visible", visible);
             if (!visible) continue;
-            Quest item = quests.get(index);
-            QuestStatus status = d == null ? QuestStatus.NOT_STARTED : d.getPlayerQuestData().getStatus(item.getQuestKey());
-            ctx.text("row" + i + "_name", Component.translatable(item.getTitle()));
-            ctx.flag("row" + i + "_selected", item.getQuestKey().equals(selected));
-            ctx.flag("row" + i + "_done", status == QuestStatus.SUCCESS);
-            ctx.flag("row" + i + "_locked", d != null && status == QuestStatus.NOT_STARTED
-                    && !QuestAvailabilityChecker.isAvailable(d, item.getQuestKey()));
+            QuestTimeline.Entry e = list.get(index);
+            ctx.text("row" + i + "_name", Component.translatable(e.quest().getTitle()));
+            ctx.flag("row" + i + "_selected", e.key().equals(selected));
+            ctx.flag("row" + i + "_done", e.state() == QuestTimeline.State.COMPLETED);
+            ctx.flag("row" + i + "_locked", e.state() == QuestTimeline.State.LOCKED);
+            ctx.flag("row" + i + "_tagged", e.tagged());
+            if (e.tagged()) ctx.text("row" + i + "_tag", Component.translatable(e.tagKey()));
+            for (var s : QuestTimeline.State.values())
+                ctx.flag("row" + i + "_s_" + s.name().toLowerCase(Locale.ROOT), e.state() == s);
         }
-        int scrollable = Math.max(0, quests.size() - ROWS);
+        int scrollable = Math.max(0, list.size() - ROWS);
         ctx.value("list_scroll", scrollable == 0 ? 0F : first / (float) scrollable);
         ctx.flag("can_up", first > 0);
         ctx.flag("can_down", first < scrollable);
 
-        Quest q = quest();
-        boolean valid = q != null && d != null;
-        ctx.flag("has_quest", q != null);
-        if (q != null) {
-            QuestProgress p = d == null ? null : d.getPlayerQuestData().getProgress(selected);
-            QuestStatus status = d == null ? QuestStatus.NOT_STARTED : d.getPlayerQuestData().getStatus(selected);
+        // Right: the chosen mission.
+        QuestTimeline.Entry entry = entry();
+        Quest q = entry == null ? null : entry.quest();
+        boolean valid = q != null && d != null && !choosing;
+        ctx.flag("detail", valid);
+        ctx.flag("has_brush", valid || choosing);
+        QuestProgress p = valid ? d.getPlayerQuestData().getProgress(selected) : null;
+        QuestStatus status = valid ? d.getPlayerQuestData().getStatus(selected) : QuestStatus.NOT_STARTED;
+        boolean stampSuccess = false;
+        if (valid) {
+            boolean released = entry.state() != QuestTimeline.State.LOCKED;
             ctx.text("quest_title", Component.translatable(q.getTitle()));
-            ctx.text("quest_desc", Component.translatable(q.getDescription()));
+            ctx.text("quest_desc", released ? Component.translatable(q.getDescription()) : Component.translatable("screen.bleachmod.journal.not_yet"));
             Component notice = null;
             if (status != QuestStatus.SUCCESS) notice = StoryQuestService.pendingReason(q);
             if (p != null && !p.matchesDefinition(q)) notice = Component.translatable("message.bleachmod.quest.changed");
-            else if (d != null && status == QuestStatus.NOT_STARTED && !QuestAvailabilityChecker.isAvailable(d, selected))
+            else if (status == QuestStatus.NOT_STARTED && !QuestAvailabilityChecker.isAvailable(d, selected)
+                    && entry.state() == QuestTimeline.State.LOCKED)
                 notice = Component.translatable("screen.bleachmod.quest_locked");
             ctx.flag("has_notice", notice != null);
             if (notice != null) ctx.text("notice", notice);
+            Component meta = stateName(entry.state()).copy().append(" · ").append(Component.translatable(q.getLine().langKey()));
+            if (entry.tagged()) meta = meta.copy().append(" (").append(Component.translatable(entry.tagKey())).append(")");
+            ctx.text("quest_meta", meta);
+            ctx.flag("detail_meta", notice == null);
+            MissionDifficulty seal = p == null ? null : p.getDifficultySeal();
+            ctx.flag("has_seal", seal != null);
+            if (seal != null) ctx.text("seal", Component.translatable("screen.bleachmod.journal.seal", Component.translatable(seal.langKey())));
 
             for (int i = 0; i < OBJECTIVES; i++) {
-                boolean visible = i < q.getObjectives().size() && StoryQuestService.visibleObjective(q, p, i);
+                boolean visible = released && i < q.getObjectives().size() && StoryQuestService.visibleObjective(q, p, i);
                 ctx.flag("obj" + i + "_visible", visible);
                 if (!visible) continue;
                 var o = q.getObjectives().get(i);
                 int done = p == null ? 0 : p.getObjectiveProgress(i);
                 int required = p == null ? o.getRequired() : p.getRequired(i, o.getRequired());
-                ctx.text("obj" + i + "_text", o.describe().copy().append(" [" + done + "/" + required + "]"));
-                ctx.flag("obj" + i + "_done", done >= required);
+                boolean complete = status == QuestStatus.SUCCESS || done >= required;
+                ctx.text("obj" + i + "_text", o.describe().copy().append(" [" + Math.min(done, required) + "/" + required + "]"));
+                ctx.flag("obj" + i + "_done", complete);
                 ctx.flag("obj" + i + "_failed", status == QuestStatus.FAILED && done < required);
             }
-            for (int i = 0; i < REWARDS; i++) {
-                boolean visible = i < q.getRewards().size();
-                ctx.flag("rew" + i + "_visible", visible);
-                if (visible) ctx.text("rew" + i + "_text", q.getRewards().get(i).describe().copy()
-                        .append(p != null && p.isRewardClaimed(i) ? " ✓" : ""));
+            ctx.text("where_text", whereText(d, q, status));
+            int row = 0;
+            for (int i = 0; i < q.getRewards().size() && row < REWARDS; i++, row++) {
+                boolean claimed = p != null && p.isRewardClaimed(i);
+                ctx.text("rew" + row + "_text", q.getRewards().get(i).describe().copy()
+                        .append(claimed ? " · " : "").append(claimed ? Component.translatable("screen.bleachmod.journal.claimed") : Component.empty()));
             }
-            ctx.flag("quest_success", status == QuestStatus.SUCCESS);
+            if (RukiaOpeningQuest.isOpening(q) && row < REWARDS) {
+                boolean granted = p != null && p.isStarterAsauchiGranted();
+                ctx.text("rew" + row + "_text", Component.translatable("bleachmod.reward.asauchi")
+                        .append(granted ? " · " : "").append(granted ? Component.translatable("screen.bleachmod.journal.claimed") : Component.empty()));
+                row++;
+            }
+            for (int i = 0; i < REWARDS; i++) ctx.flag("rew" + i + "_visible", released && i < row);
+            stampSuccess = status == QuestStatus.SUCCESS;
+        } else {
+            ctx.flag("has_notice", false);
+            ctx.flag("detail_meta", false);
+            ctx.flag("has_seal", false);
+            for (int i = 0; i < OBJECTIVES; i++) ctx.flag("obj" + i + "_visible", false);
+            for (int i = 0; i < REWARDS; i++) ctx.flag("rew" + i + "_visible", false);
         }
 
-        QuestProgress p = valid ? d.getPlayerQuestData().getProgress(selected) : null;
         boolean compatible = p == null || p.matchesDefinition(q);
         boolean retryOpening = valid && RukiaOpeningQuest.isStaged(q) && !RukiaOpeningQuest.isChad(q)
                 && RukiaOpeningQuest.isRetryPending(p);
@@ -138,34 +272,71 @@ public final class JournalScreen extends LayoutScreen {
                 && !CampaignMission.startsAtNpc(q)
                 && (!(KonSchoolQuest.isStaged(q) || CampaignMission.isEncounter(q))
                     || KonSchoolQuest.isNearDestination(minecraft.player, q, d.getPlayerQuestData().getWaypoint(selected)));
-        ctx.text("start_label", Component.translatable(RukiaOpeningQuest.isStaged(q)
+        ctx.text("start_label", Component.translatable(valid && RukiaOpeningQuest.isStaged(q)
                 ? retryOpening ? "bleachmod.story.sub_01.retry" : "screen.bleachmod.npc_quests.accept" : "screen.bleachmod.journal.start"));
         ctx.flag("can_start", valid && compatible && ((q.getQuestGiver().isBlank() && QuestAvailabilityChecker.isAvailable(d, selected))
                 || (begin && StoryQuestService.pendingReason(q) == null)));
-        ctx.flag("can_claim", valid && compatible && d.getPlayerQuestData().isCompleted(selected) && pending(d, q));
+        ctx.flag("can_claim", valid && compatible && d.getPlayerQuestData().isCompleted(selected) && QuestTimeline.hasPendingReward(q, p));
         ctx.flag("can_track", valid && d.getPlayerQuestData().isAccepted(selected));
         boolean tracked = valid && selected.equals(d.getPlayerQuestData().getPreferredTrackedQuestId());
         ctx.text("track_label", Component.translatable(tracked ? "hud.bleachmod.quests.automatic" : "screen.bleachmod.journal.track"));
         boolean portuguese = minecraft != null && minecraft.getLanguageManager().getSelected().toLowerCase(Locale.ROOT).startsWith("pt");
-        boolean success = q != null && d != null && d.getPlayerQuestData().getStatus(selected) == QuestStatus.SUCCESS;
-        ctx.flag("stamp_pt", success && portuguese);
-        ctx.flag("stamp_en", success && !portuguese);
+        ctx.flag("stamp_pt", stampSuccess && portuguese);
+        ctx.flag("stamp_en", stampSuccess && !portuguese);
         return ctx;
+    }
+
+    /** Who to see: the compass target of an accepted mission, otherwise the NPC that offers or closes it. */
+    private Component whereText(PlayerData d, Quest q, QuestStatus status) {
+        String npc = q.isStory() ? q.getStory().targetNpc() : q.getQuestGiver();
+        if (npc == null || npc.isBlank()) return Component.literal("-");
+        Component name = Component.translatable("entity.bleachmod.npc_" + npc);
+        if (status != QuestStatus.ACCEPTED || minecraft == null || minecraft.player == null) return name;
+        QuestWaypoint waypoint = d.getPlayerQuestData().getWaypoint(selected);
+        if (waypoint == null) return Component.translatable("hud.bleachmod.quests.location_unknown", name);
+        if (!waypoint.dimension().equals(minecraft.player.level().dimension().location())) {
+            Component dimension = switch (waypoint.dimension().toString()) {
+                case "minecraft:overworld" -> Component.translatable("hud.bleachmod.quests.overworld");
+                case "minecraft:the_nether" -> Component.translatable("hud.bleachmod.quests.nether");
+                case "minecraft:the_end" -> Component.translatable("hud.bleachmod.quests.end");
+                case "bleachmod:soul_society" -> Component.translatable("hud.bleachmod.campaign.soul_society");
+                default -> Component.literal(waypoint.dimension().toString());
+            };
+            return Component.translatable("hud.bleachmod.quests.other_dimension", name, dimension);
+        }
+        return Component.translatable("hud.bleachmod.quests.distance", name,
+                waypoint.distanceMetres(minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ()));
     }
 
     @Override
     protected void onAction(String action) {
         PlayerData d = data();
+        if (action.startsWith("arc:")) {
+            int index = groupFirst + Integer.parseInt(action.substring(4));
+            if (index < groups.size() && !groups.get(index).id().equals(selectedGroup)) {
+                selectedGroup = groups.get(index).id();
+                pickEntry();
+            }
+            return;
+        }
         if (action.startsWith("row:")) {
             int index = first + Integer.parseInt(action.substring(4));
-            if (index < quests.size()) selected = quests.get(index).getQuestKey();
+            if (index < entries().size()) selected = entries().get(index).key();
+            return;
+        }
+        if (action.startsWith("diff:")) {
+            int index = Integer.parseInt(action.substring(5));
+            if (index >= 0 && index < LEVELS.length && !LEVELS[index].isLocked()) {
+                NetworkHandler.sendToServer(new SetMissionDifficultyC2S(LEVELS[index].name()));
+                picking = false;
+            }
             return;
         }
         switch (action) {
+            case "diff_open" -> picking = true;
+            case "diff_close" -> picking = false;
             case "scroll_up" -> first--;
             case "scroll_down" -> first++;
-            case "page_prev" -> first -= ROWS;
-            case "page_next" -> first += ROWS;
             case "start" -> {
                 if (quest() != null) {
                     boolean begin = quest().isStory() && d != null && d.getPlayerQuestData().isAccepted(selected);
@@ -189,7 +360,15 @@ public final class JournalScreen extends LayoutScreen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-        first -= (int) Math.signum(delta);
+        // The wheel moves the left column when the cursor is over it, otherwise the timeline.
+        var layout = GuiLayouts.get("journal");
+        boolean overGroups = false;
+        if (layout != null) {
+            var placement = LayoutGeometry.place(layout, width, height);
+            overGroups = mouseX < placement.toScreenX(210);
+        }
+        if (overGroups) groupFirst -= (int) Math.signum(delta);
+        else first -= (int) Math.signum(delta);
         clampScroll();
         return true;
     }

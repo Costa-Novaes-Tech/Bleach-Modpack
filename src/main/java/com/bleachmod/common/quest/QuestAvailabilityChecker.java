@@ -81,6 +81,13 @@ public final class QuestAvailabilityChecker {
         if (index <= 0) {
             return true;
         }
-        return data.getPlayerQuestData().isCompleted(order.get(index - 1));
+        // M14-05C: filler never blocks the other lines; only a filler chains to the quest right before it.
+        boolean filler = quest.getLine() == QuestLine.FILLER;
+        for (int i = index - 1; i >= 0; i--) {
+            Quest previous = QuestRegistry.getQuest(order.get(i));
+            if (!filler && previous != null && previous.getLine() == QuestLine.FILLER) continue;
+            return data.getPlayerQuestData().isCompleted(order.get(i));
+        }
+        return true;
     }
 }

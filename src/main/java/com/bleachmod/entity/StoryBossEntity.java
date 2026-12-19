@@ -1,6 +1,7 @@
 package com.bleachmod.entity;
 
 import com.bleachmod.Reference;
+import com.bleachmod.common.quest.MissionDifficultyService;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -56,6 +57,11 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
     private final int[] cooldowns = new int[MAX_ATTACKS];
     private LivingEntity attackTarget;
     private float attackYaw;
+    /** Real server ticks since the current attack began; the synced attack tick is the logical clock derived from it. */
+    private int realAttackAge;
+    /** Pre-impact length of the current attack in logical ticks (0 = not scaled) and in real ticks at the owner's mission difficulty. */
+    private int windupBase, windupReal;
+    private boolean missionHealthApplied;
 
     protected StoryBossEntity(EntityType<? extends StoryBossEntity> type, Level level, BossEvent.BossBarColor color) {
         super(type, level);
@@ -75,6 +81,11 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
     /** Picks and starts an attack. Returns true when the boss is content to hold its position. */
     protected abstract boolean combatTick(LivingEntity target);
     protected int cooldownFor(int attack) { return maxCooldown(attack); }
+    /**
+     * Logical ticks before the attack's first damaging moment (the time the player has to read it); the mission
+     * difficulty stretches or shrinks only this part. 0 leaves the attack unscaled.
+     */
+    protected int windupTicks(int attack) { return 0; }
     protected int maxPhase() { return 1; }
     protected boolean canBegin(int attack, LivingEntity target) { return true; }
     protected void onAttackStart(int attack, LivingEntity target) { }
@@ -134,6 +145,9 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         getNavigation().stop();
         setDeltaMovement(0, getDeltaMovement().y, 0);
         cooldowns[attack] = cooldownFor(attack);
+        realAttackAge = 0;
+        windupBase = Math.max(0, windupTicks(attack));
+        windupReal = windupBase > 0 ? MissionDifficultyService.scaleWindup(this, windupBase) : 0;
         entityData.set(ATTACK, attack);
         entityData.set(ATTACK_TICK, 0);
         onAttackStart(attack, target);
@@ -145,6 +159,7 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         entityData.set(ATTACK, IDLE);
         entityData.set(ATTACK_TICK, 0);
         attackTarget = null;
+        realAttackAge = 0;
         if (old != IDLE) onAttackEnd(old);
     }
 
@@ -164,6 +179,7 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         bossBar.setName(getDisplayName());
         bossBar.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
         if (!isAlive()) return;
+        applyMissionHealth();
         for (int i = 0; i < MAX_ATTACKS; i++) if (cooldowns[i] > 0) cooldowns[i]--;
         tickBoss();
         int attack = getAttackId();
@@ -171,10 +187,26 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         if (isNoAi() || isBusy() || !canTarget(attackTarget)) { cancelAttack(); return; }
         getNavigation().stop();
         applyYaw(attackYaw);
-        int age = getAttackTick() + 1;
-        entityData.set(ATTACK_TICK, age);
-        onAttackTick(attack, age);
-        if (getAttackId() == attack && age >= totalTicks(attack)) cancelAttack();
+        // The logical clock runs at 1/scale per real tick until the impact, then at 1 per tick. At NORMAL it equals the real age.
+        int next = logicalTick(++realAttackAge);
+        for (int age = getAttackTick() + 1; age <= next; age++) {
+            entityData.set(ATTACK_TICK, age);
+            onAttackTick(attack, age);
+            if (getAttackId() != attack) return;
+            if (age >= totalTicks(attack)) { cancelAttack(); return; }
+        }
+    }
+
+    private int logicalTick(int real) {
+        if (windupBase <= 0 || windupReal == windupBase) return real;
+        return real <= windupReal ? real * windupBase / windupReal : windupBase + real - windupReal;
+    }
+
+    /** Applies the owner's mission health multiplier once the owner is online; idempotent, so reloads are safe. */
+    private void applyMissionHealth() {
+        if (missionHealthApplied || !getPersistentData().hasUUID(Reference.TAG_QUEST_OWNER) || MissionDifficultyService.owner(this) == null) return;
+        missionHealthApplied = true;
+        MissionDifficultyService.applyHealth(this);
     }
 
     protected void setAttackYaw(float yaw) { attackYaw = yaw; applyYaw(yaw); }
@@ -205,12 +237,12 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         return flatDistance(victim) <= reach && verticalOverlap(victim) && hasLineOfSight(victim);
     }
 
-    /** Mob-attack damage with an explicit amount; the owner-only rule applies to every victim. */
+    /** Mission-attack damage (ignores the world difficulty, scaled by the owner's mission difficulty); the owner-only rule applies to every victim. */
     protected boolean strike(LivingEntity victim, float amount, double knockback) { return strike(victim, amount, knockback, false); }
     protected boolean strike(LivingEntity victim, float amount, double knockback, boolean ignoreInvulnerability) {
         if (!canTarget(victim)) return false;
         if (ignoreInvulnerability) victim.invulnerableTime = 0;
-        boolean hurt = victim.hurt(damageSources().mobAttack(this), amount);
+        boolean hurt = MissionDifficultyService.hurt(this, victim, amount);
         if (hurt && knockback > 0) victim.knockback(knockback, getX() - victim.getX(), getZ() - victim.getZ());
         return hurt;
     }

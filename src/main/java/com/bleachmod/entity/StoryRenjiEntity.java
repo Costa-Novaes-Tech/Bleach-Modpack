@@ -80,6 +80,9 @@ public final class StoryRenjiEntity extends StoryBossEntity {
     @Override protected int totalTicks(int attack) {
         return switch (attack) { case COMBO -> COMBO_TOTAL_TICKS; case SHUNPO -> SHUNPO_TOTAL_TICKS; case WHIP -> WHIP_TOTAL_TICKS; default -> SWEEP_TOTAL_TICKS; };
     }
+    @Override protected int windupTicks(int attack) {
+        return switch (attack) { case COMBO -> COMBO_FIRST_HIT_TICK; case SHUNPO -> SHUNPO_TELEPORT_TICK; case WHIP -> WHIP_IMPACT_TICK; case SWEEP -> SWEEP_IMPACT_TICK; default -> 0; };
+    }
     @Override protected boolean canBegin(int attack, LivingEntity target) {
         double distance = flatDistance(target);
         return switch (attack) {

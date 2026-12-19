@@ -118,7 +118,7 @@ public class PlayerData {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schemaVersion", 12);
+        tag.putInt("schemaVersion", 13);
         tag.put("guard", guard.save());
         tag.put("attributes", attributes.save());
         tag.put("quincy", quincy.save());
@@ -174,6 +174,8 @@ public class PlayerData {
             character.migrateEra(com.bleachmod.common.progression.PersonalEra.fromCompletedSagas(playerQuestData));
         // Schema 12 (phase 1.4 g): the Asauchi release is gone for new characters; owners keep it, dev-bound saves count as chosen.
         if (tag.contains("character") && tag.getInt("schemaVersion") < 12) character.migrateFirstChoice();
+        // Schema 13 (M14-05D): mission difficulty. Older saves need nothing written: PlayerQuestData reads NORMAL and
+        // "not chosen" (the choice shows on the next journal opening) and accepted attempts without one stay on NORMAL.
     }
 
     public void copyFrom(PlayerData other) {

@@ -34,6 +34,8 @@ public final class QuestRegistry {
             JsonObject json=read(path);
             // World copies predate the era field: fill it from the bundled catalog unless the administrator set one.
             if(!json.has("era")&&entry.getAsJsonObject().has("era")) json.add("era",entry.getAsJsonObject().get("era"));
+            for (String field : new String[]{"section", "arc_order"})
+                if (!json.has(field) && entry.getAsJsonObject().has(field)) json.add(field, entry.getAsJsonObject().get(field));
             Saga saga=Saga.fromJson(json);
             if (!sagaId.equals(saga.getId())) throw new IOException("Unexpected campaign saga: " + path);
             Path folder=root.resolve("quests").resolve(saga.getQuestFolder()).normalize();
@@ -110,6 +112,12 @@ public final class QuestRegistry {
             if((c.type()==QuestPrerequisites.ConditionType.QUEST||c.type()==QuestPrerequisites.ConditionType.SAGA_QUEST)
                 &&(key==null||!quests.containsKey(key)||key.equals(q.getQuestKey())))
                 throw new IllegalArgumentException("Invalid prerequisite: "+q.getQuestKey());
+        }
+        for (Quest q : quests.values()) if (q.getLine() == QuestLine.MAIN) for (var c : q.getPrerequisites().getConditions()) {
+            String key = switch (c.type()) { case QUEST -> c.questKey(); case SAGA_QUEST -> c.sagaId() + ":" + c.questId(); default -> null; };
+            Quest required = key == null ? null : quests.get(key);
+            if (required != null && required.getLine() == QuestLine.FILLER)
+                throw new IllegalArgumentException("MAIN quest cannot require a FILLER quest: " + q.getQuestKey());
         }
         order.replaceAll((k,v)->v.stream().sorted(Comparator.comparingInt(id->quests.get(id).getNumericId())).toList());
         Map<String, Set<String>> dependencies = new HashMap<>();

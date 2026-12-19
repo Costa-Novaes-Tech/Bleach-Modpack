@@ -188,7 +188,9 @@ public final class StoryQuestGameTests {
         RukiaOpeningQuest.dialogue(player, npc);
         RukiaOpeningQuest.dialogue(player, npc);
         helper.assertTrue(data.getPlayerQuestData().isCompleted(key), "Final dialogue did not complete");
-        helper.assertTrue(progress.isStarterAsauchiGranted() && player.getInventory().countItem(com.bleachmod.init.ModItems.ASAUCHI.get()) == 1, "Final dialogue did not grant exactly one Asauchi");
+        helper.assertTrue(!progress.isStarterAsauchiGranted() && player.getInventory().countItem(com.bleachmod.init.ModItems.ASAUCHI.get()) == 0, "Final dialogue alone gave the Asauchi");
+        QuestService.claimReward(player, key, -1); QuestService.claimReward(player, key, -1);
+        helper.assertTrue(progress.isStarterAsauchiGranted() && player.getInventory().countItem(com.bleachmod.init.ModItems.ASAUCHI.get()) == 1, "Claim did not grant exactly one Asauchi");
         helper.assertTrue(QuestAvailabilityChecker.isVisible(data, QuestRegistry.getQuest("shinigami_substitute:2")), "Next mission stayed hidden");
         var saved = npc.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         var copy = ModEntities.NPC_RUKIA.get().create(helper.getLevel()); copy.load(saved);
@@ -197,7 +199,7 @@ public final class StoryQuestGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void finalDialogueWithFullInventoryDropsOnlyOneSword(GameTestHelper helper) {
+    public static void finalDialogueWithFullInventoryKeepsSwordPending(GameTestHelper helper) {
         var player = player(helper); var npc = rukia(helper, "karakura_inicio"); player.setPos(npc.position());
         var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
         QuestService.startQuest(player, RukiaOpeningQuest.KEY);
@@ -209,10 +211,14 @@ public final class StoryQuestGameTests {
         int before = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area,
                 e -> e.getItem().is(com.bleachmod.init.ModItems.ASAUCHI.get())).size();
         RukiaOpeningQuest.dialogue(player, npc); RukiaOpeningQuest.dialogue(player, npc);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
         int after = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, area,
                 e -> e.getItem().is(com.bleachmod.init.ModItems.ASAUCHI.get())).size();
-        helper.assertTrue(after == before + 1 && p.isStarterAsauchiGranted(), "Full inventory lost or duplicated sword");
+        helper.assertTrue(after == before && !p.isStarterAsauchiGranted(), "Full inventory dropped or marked the sword");
         helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Final conversation did not complete");
+        player.getInventory().items.set(0, net.minecraft.world.item.ItemStack.EMPTY);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1); QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(p.isStarterAsauchiGranted() && player.getInventory().countItem(com.bleachmod.init.ModItems.ASAUCHI.get()) == 1, "Pending sword was not delivered exactly once");
         npc.discard(); helper.succeed();
     }
 
@@ -259,6 +265,7 @@ public final class StoryQuestGameTests {
         helper.assertTrue(saved.getStatus() == QuestStatus.ACCEPTED && saved.getObjectiveProgress(1) == 1, "Death on return reset boss victory");
         helper.assertTrue(!QuestAvailabilityChecker.isVisible(restored, QuestRegistry.getQuest("shinigami_substitute:2")), "Death unlocked next mission early");
         RukiaOpeningQuest.dialogue(respawned, npc); RukiaOpeningQuest.dialogue(respawned, npc);
+        QuestService.claimReward(respawned, key, -1); QuestService.claimReward(respawned, key, -1);
         helper.assertTrue(restored.getPlayerQuestData().isCompleted(key) && respawned.getInventory().countItem(com.bleachmod.init.ModItems.ASAUCHI.get()) == 1,
                 "Return after death lost or duplicated final sword");
         restored.getPlayerQuestData().acceptQuest("shinigami_substitute:3", QuestRegistry.getQuest("shinigami_substitute:3"));
@@ -298,6 +305,7 @@ public final class StoryQuestGameTests {
         legitimate.hurt(helper.getLevel().damageSources().playerAttack(player), 100000);
         helper.assertTrue(RukiaOpeningQuest.stage(p) == 2 && p.isEncounterStarted(), "Legitimate victory was reset");
         RukiaOpeningQuest.dialogue(player, npc);
+        QuestService.claimReward(player, key, -1);
         helper.assertTrue(data.getPlayerQuestData().isCompleted(key) && player.getInventory().countItem(com.bleachmod.init.ModItems.ASAUCHI.get()) == 1, "Retry could not complete normally");
         npc.discard(); player.discard(); helper.succeed();
     }

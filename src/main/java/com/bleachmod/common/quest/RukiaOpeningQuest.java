@@ -35,6 +35,10 @@ public final class RukiaOpeningQuest {
     }
     private RukiaOpeningQuest() {}
     public static boolean isOpening(Quest q) { return q != null && q.isStory() && "MAIN-SUB-01".equals(q.getStory().id()); }
+    /** M14-05B: the starter Asauchi of a completed opening waits in the journal until the player claims it. Client-safe. */
+    public static boolean hasPendingStarterAsauchi(Quest q, QuestProgress p) {
+        return isOpening(q) && p != null && p.getStatus() == QuestStatus.SUCCESS && !p.isStarterAsauchiGranted();
+    }
     public static boolean legacyDefinition(com.google.gson.JsonObject json) {
         if (!json.has("story") || !"MAIN-SUB-01".equals(json.getAsJsonObject("story").get("id").getAsString())
                 || (json.has("version") && json.get("version").getAsInt() != 1)
@@ -190,18 +194,9 @@ public final class RukiaOpeningQuest {
             StoryQuestService.beginOpening(player, key);
         } else {
             QuestService.incrementObjective(player, data, key, q, 2, 1);
-            if (isOrihime(q) && data.getPlayerQuestData().isCompleted(key)) QuestService.claimReward(player, key, -1);
-            if (data.getPlayerQuestData().isCompleted(key) && isOpening(q) && !p.isStarterAsauchiGranted()) {
-                ItemStack sword = new ItemStack(ModItems.ASAUCHI.get());
-                if (player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0 && !player.getOffhandItem().is(ModItems.ASAUCHI.get())) {
-                    if (!player.getInventory().add(sword)) {
-                        ItemEntity dropped = player.drop(sword, false);
-                        applyStarterDropProtection(dropped, player);
-                    }
-                }
-                p.markStarterAsauchiGranted();
-                SyncHelper.progression(player);
-            }
+            // The scene closes at the NPC; rewards (and the starter Asauchi) wait in the journal until claimed.
+            if (data.getPlayerQuestData().isCompleted(key))
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.bleachmod.quest.reward_in_journal"), false);
         }
     }
 }

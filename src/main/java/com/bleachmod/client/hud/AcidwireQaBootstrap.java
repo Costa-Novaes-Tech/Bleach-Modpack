@@ -158,7 +158,7 @@ public final class AcidwireQaBootstrap {
         if(ticks==580)server(p->{var n=rukia(p);p.connection.teleport(n.getX(),n.getY(),n.getZ()-2,0,0);n.mobInteract(p,net.minecraft.world.InteractionHand.MAIN_HAND);});
         if(ticks==610)capture="13-final-dialogue";
         if(ticks==625){mc.setScreen(null);action(QuestActionC2S.Action.BEGIN,rukiaId);}
-        if(ticks==650)server(p->{var d=PlayerCapability.get(p).orElseThrow(() -> new IllegalStateException("Missing capability"));require(p.totalExperience==xpBefore+100,"Final dialogue did not give exactly100XP");
+        if(ticks==650)server(p->{var d=PlayerCapability.get(p).orElseThrow(() -> new IllegalStateException("Missing capability"));require(p.totalExperience==xpBefore,"Final dialogue must leave the reward in the journal");QuestService.claimReward(p,KEY,-1);require(p.totalExperience==xpBefore+100,"Journal claim did not give exactly100XP");
             RukiaOpeningQuest.dialogue(p,rukia(p),KEY);QuestService.claimReward(p,KEY,-1);require(p.totalExperience==xpBefore+100,"Repeated claim duplicatedXP");
             require(QuestAvailabilityChecker.isVisible(d,QuestRegistry.getQuest("shinigami_substitute:3")),"Final dialogue did not unlock Chad");});
         if(ticks==675)capture="14-quest-complete-reward";

@@ -122,7 +122,9 @@ public final class OrihimeQuestGameTests {
         helper.assertTrue(!data(respawned).getPlayerQuestData().isCompleted(KEY), "First Rukia concluded second quest");
         RukiaOpeningQuest.dialogue(respawned, second, KEY);
         helper.assertTrue(data(respawned).getPlayerQuestData().isCompleted(KEY), "Second Rukia did not conclude quest");
-        helper.assertTrue(respawned.totalExperience == before + 100, "Final dialogue did not pay 100 test XP");
+        helper.assertTrue(respawned.totalExperience == before, "Final dialogue paid XP without a claim");
+        QuestService.claimReward(respawned, KEY, -1);
+        helper.assertTrue(respawned.totalExperience == before + 100, "Claim did not pay 100 test XP");
         RukiaOpeningQuest.dialogue(respawned, second, KEY);
         QuestService.claimReward(respawned, KEY, -1);
         helper.assertTrue(respawned.totalExperience == before + 100, "Repeated dialogue/reward claim duplicated XP");
