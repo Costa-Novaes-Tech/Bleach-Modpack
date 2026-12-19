@@ -48,4 +48,5 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
 - A sessão principal **planeja, orquestra e confere**. Trabalho volumoso vai para subagente com instrução fechada: arquivos, critérios de aceite, comando de teste e relatório de até ~250 palavras, sem diff nem log.
 - Modelos: Sonnet implementa; Haiku busca e faz tarefa repetitiva; a sessão principal fica com desenho e revisão.
 - Sempre revise o diff e rode os GameTests antes do commit. Tarefa pequena (uma linha, um JSON) faça direto.
+- Trabalho demorado que dá para dividir vai para vários subagentes **em paralelo**: primeiro a base comum (registros, lang, helpers) por um só, depois uma fatia por subagente, cada um só nos seus arquivos; no fim, uma rodada de GameTests.
 - Uma sessão por bloco de trabalho. Ao trocar, gere um resumo de passagem (skill `compactar`) e atualize a seção de andamento da revisão consolidada.
