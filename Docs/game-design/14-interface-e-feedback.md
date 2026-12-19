@@ -7,7 +7,7 @@
 | Estado | `EM ESPECIFICAÇÃO` (aberto agora) |
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Motivo da abertura | Fase 1.2 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md). Por volta de 170 regras de outros módulos deixam para o M14 "comando, feedback e apresentação", e nada disso tinha dono |
-| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D e M14-03A a C `DECIDIDOS` em 18/12/2026, incluindo a lista de preparos. M14-04A e B (contato interior por raça e personalização) `DECIDIDOS` em 19/12/2026, só especificação; M14-04C (carrossel da escolha da Zanpakutō) para a etapa de design. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
+| Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D e M14-03A a C `DECIDIDOS` em 18/12/2026, incluindo a lista de preparos. M14-04A e B (contato interior por raça e personalização) `DECIDIDOS` em 19/12/2026, só especificação; M14-04C (carrossel da escolha da Zanpakutō) para a etapa de design. M14-05A a F (linha de missões e dificuldade de missão) `DECIDIDOS` em 19/12/2026. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
 | Congelamento visual | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
 | Realização | Somente documentação |
 
@@ -364,6 +364,58 @@ Depois:
 - **Ambientação do Mundo Interior:** fundo próprio, em vez do painel genérico. O cenário exato é decisão de design. Na obra o Mundo Interior reflete a alma do dono; aqui pode refletir a espada em destaque.
 - **"Escolher" abre uma tela de confirmação na frente**, também personalizada, com as instruções que já existem: escolha única, Maestria do zero, treino da Asauchi fica na Asauchi e preço da Shikai. Botões "Selar o pacto" e "Voltar", sem custo para voltar (M14-02C, confirmação só para o irreversível).
 - A lógica do servidor não muda: só troca a apresentação.
+
+## 12E. Quinto bloco — decidido em 19/12/2026
+
+**Origem:** proposta do usuário em 19/12/2026: uma linha de missões com os arcos em lista à esquerda e, ao clicar, uma linha do tempo das missões, com o acontecimento, o que fazer e a recompensa; na primeira abertura, escolha de dificuldade (Fácil, Normal, Difícil e depois Infernal), aumentando o dano dos inimigos de missão e as recompensas. Recomendações apresentadas e **aprovadas pelo usuário em 19/12/2026** ("Aprovo as 6 recomendações da linha de missões"). Telas estão dentro do escopo permitido pelo congelamento visual (seção 1); o acabamento de arte segue para a etapa de design.
+
+### M14-05A — Linha de missões na aba Missões do diário — `DECIDIDO`
+
+A aba Missões do diário (J, Denreishinki para Shinigami e Substituto, M14-01B) passa a ser a linha de missões. Não há tela separada.
+
+- **Esquerda:** arcos em ordem (Substituto, Soul Society, Arrancar…). Arco ainda não liberado aparece como "???" com o requisito, sem spoiler.
+- **Centro:** linha do tempo do arco. Cada missão é um ponto com estado: bloqueada, disponível, em andamento, concluída, concluída com recompensa a receber.
+- **Direita:** painel da missão escolhida com quatro blocos: **O que aconteceu** (resumo, só depois de liberada), **O que fazer** (passos com marcação, por exemplo "Falar com a Rukia"), **Onde** (local e botão de acompanhar no HUD, M14-03C) e **Recompensa** (com o botão Receber, M14-05B).
+- O código já tem a base: `JournalScreen` lista missões e recompensas, cada recompensa tem a marca de recebida (`QuestProgress.claimReward`) e cada missão do catálogo tem descrição.
+
+### M14-05B — Recompensa recebida no diário — `DECIDIDO`
+
+A história fecha na conversa com o personagem (a cena continua no NPC). A recompensa vai para o diário, e o jogador a recebe ali quando quiser. Sem espaço no inventário, o botão explica e nada se perde; o item não cai no chão. Recompensa de capacidade continua só disponibilizando (D3, D5, R-1).
+
+### M14-05C — Tipos de missão — `DECIDIDO`
+
+| Tipo | O que é | Regra |
+|---|---|---|
+| Principal | Cânone do mangá | Só ela avança a história |
+| Secundária | Acontecimento do cânone fora do fio principal (Kon, Don Kanonji…) | Opcional |
+| Filler | Arco só do anime (por exemplo os Bount), etiqueta "anime" (D05) | Fica no ponto certo da linha do tempo e **nunca bloqueia** a principal |
+| Original | Criada pela equipe, etiqueta "Bleach Mod" | Opcional |
+
+As ordens repetíveis do Denreishinki (A1) continuam na aba Ordens, fora da linha do tempo.
+
+### M14-05D — Dificuldade de missão e recompensas — `DECIDIDO`
+
+- Na primeira abertura do diário o jogador escolhe Fácil, Normal ou Difícil. Infernal vem depois e libera por arco ao concluir aquele arco no Difícil.
+- **O SP da campanha é igual em todas as dificuldades** (orçamento K + A por arco). Dificuldade maior dá mais chance de itens e materiais melhores, personalização exclusiva (M14-04B: marcas, acessórios, títulos) e um selo da dificuldade em cada missão concluída.
+- Pode trocar a qualquer momento, **exceto com missão aceita**. A recompensa segue a dificuldade em que a missão foi concluída.
+- Save antigo sem escolha: a missão em andamento continua no Normal, e a escolha aparece na próxima abertura do diário (migração leniente com GameTest).
+
+### M14-05E — Inimigos de missão ignoram a dificuldade do mundo — `DECIDIDO`
+
+Inimigos de missão usam só a dificuldade de missão; a dificuldade do mundo continua valendo para mobs comuns e fome (M11-03B). Isso fecha a pendência do teto de dano dos chefes: o teto de 45% da Vida de referência vale no Normal de missão.
+
+| Nível | Dano | Vida do inimigo | Tempo para ler o golpe |
+|---|---|---|---|
+| Fácil | ×0,6 | base | +30% |
+| Normal | base (golpe ≤ 45% da Vida de referência) | base | base |
+| Difícil | ×1,4 | ×1,3 | −15% |
+| Infernal | ×1,8 | ×1,6 | menor, e um golpe extra por chefe |
+
+Valores **provisórios**, para calibrar em jogo.
+
+### M14-05F — Multiplayer — `DECIDIDO`
+
+A dificuldade é de cada jogador; os inimigos de missão já só atacam o dono da tentativa. Em grupo, a regra fica para o M15, com a sugestão de valer a do líder.
 
 ## 13. Critérios de aceitação
 
