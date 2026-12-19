@@ -15,7 +15,10 @@
     "client.HigashiEntityRenderMixin",
     "client.HeldWeaponQaMixin",
     "client.MusicManagerMixin",
-    "client.MusicManagerAccess"
+    "client.MusicManagerAccess",
+    "client.CameraPositionAccessor",
+    "client.OpeningBossMouseMixin",
+    "client.OpeningBossCameraMixin"
   ],
   "injectors": {
     "defaultRequire": 1

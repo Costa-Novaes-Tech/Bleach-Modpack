@@ -6,6 +6,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -33,8 +34,13 @@ public class HollowBossEntity extends HollowEntity {
     private static final EntityDataAccessor<Integer> ATTACK_TICK = SynchedEntityData.defineId(HollowBossEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> INTRO_TICK = SynchedEntityData.defineId(HollowBossEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> INTRO_YAW = SynchedEntityData.defineId(HollowBossEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Optional<UUID>> OPENING_VIEWER =
+            SynchedEntityData.defineId(HollowBossEntity.class, EntityDataSerializers.OPTIONAL_UUID);
     private boolean entranceAdded;
     private long introSyncTime;
+    private ServerPlayer openingViewer;
+    private Vec3 openingMark;
+    private float openingYaw;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.boss.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.boss.walk");
     private static final RawAnimation[] ACTIONS = {IDLE,
@@ -55,10 +61,51 @@ public class HollowBossEntity extends HollowEntity {
         entityData.define(ATTACK_TICK, 0);
         entityData.define(INTRO_TICK, 0);
         entityData.define(INTRO_YAW, 0F);
+        entityData.define(OPENING_VIEWER, Optional.empty());
     }
     public boolean isEntering() { return isAlive() && getEntranceTick() < HollowBossEntrance.DURATION; }
     public int getEntranceTick() { return entityData.get(INTRO_TICK); }
     public float getEntranceYaw() { return entityData.get(INTRO_YAW); }
+    public boolean hasOpeningViewer(UUID viewer) {
+        return isEntering() && entityData.get(OPENING_VIEWER).filter(viewer::equals).isPresent();
+    }
+
+    public void stageOpeningViewer(ServerPlayer player, Vec3 mark, float yaw) {
+        openingViewer = player;
+        openingMark = mark;
+        openingYaw = yaw;
+        player.stopRiding();
+        player.stopUsingItem();
+        player.setSprinting(false);
+        holdOpeningViewer();
+        if (openingViewer != null) entityData.set(OPENING_VIEWER, Optional.of(player.getUUID()));
+    }
+
+    private void holdOpeningViewer() {
+        if (openingViewer == null) return;
+        if (!openingViewer.isAlive() || openingViewer.isRemoved() || openingViewer.hasDisconnected()
+                || openingViewer.level() != level()) {
+            clearOpeningViewer();
+            return;
+        }
+        if (openingViewer.position().distanceToSqr(openingMark) > 0.0001
+                || Math.abs(Mth.wrapDegrees(openingViewer.getYRot() - openingYaw)) > 0.1
+                || Math.abs(openingViewer.getXRot()) > 0.1) {
+            if (openingViewer instanceof net.minecraftforge.common.util.FakePlayer) {
+                openingViewer.moveTo(openingMark.x, openingMark.y, openingMark.z, openingYaw, 0);
+            } else {
+                openingViewer.connection.teleport(openingMark.x, openingMark.y, openingMark.z, openingYaw, 0);
+            }
+        }
+        openingViewer.setDeltaMovement(Vec3.ZERO);
+        openingViewer.fallDistance = 0;
+    }
+
+    private void clearOpeningViewer() {
+        openingViewer = null;
+        openingMark = null;
+        entityData.set(OPENING_VIEWER, Optional.empty());
+    }
     public float getEntranceAge(float partial) {
         return Math.min(HollowBossEntrance.DURATION, getEntranceTick()
                 + (level().isClientSide ? Math.min(2, Math.max(0, level().getGameTime() - introSyncTime)) : 0) + partial);
@@ -76,7 +123,10 @@ public class HollowBossEntity extends HollowEntity {
     }
     /** Used by isolated combat fixtures that start after the entrance. Never replays a saved boss. */
     public void finishEntrance() {
-        if (!level().isClientSide) entityData.set(INTRO_TICK, HollowBossEntrance.DURATION);
+        if (!level().isClientSide) {
+            entityData.set(INTRO_TICK, HollowBossEntrance.DURATION);
+            clearOpeningViewer();
+        }
     }
     @Override protected boolean isImmobile() { return isEntering() || super.isImmobile(); }
     @Override public boolean isPushable() { return !isEntering() && super.isPushable(); }
@@ -93,8 +143,10 @@ public class HollowBossEntity extends HollowEntity {
         getNavigation().stop();
         setDeltaMovement(Vec3.ZERO);
         setYRot(getEntranceYaw()); setYBodyRot(getEntranceYaw()); setYHeadRot(getEntranceYaw());
+        holdOpeningViewer();
         int age = getEntranceTick() + 1;
         entityData.set(INTRO_TICK, age);
+        if (age == HollowBossEntrance.DURATION && openingViewer != null) clearOpeningViewer();
         if (age == 1) playSound(SoundEvents.PORTAL_TRIGGER, 1.6F, .55F);
         if (age == 30) playSound(SoundEvents.ENDERMAN_STARE, 1.1F, .6F);
         if (age == HollowBossEntrance.RIGHT_HAND_DOWN || age == HollowBossEntrance.LEFT_HAND_DOWN)

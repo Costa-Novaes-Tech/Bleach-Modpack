@@ -2,6 +2,7 @@ package com.bleachmod.client.events;
 
 import com.bleachmod.Reference;
 import com.bleachmod.entity.QuestNpcEntity;
+import com.bleachmod.entity.CampaignTrainingActor;
 import com.bleachmod.registry.ModEntities;
 
 import net.minecraft.client.model.PlayerModel;
@@ -31,6 +32,9 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.QUINCY_ARROW.get(), com.bleachmod.client.quincy.QuincyArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.SEELE_SCHNEIDER_PROJECTILE.get(), com.bleachmod.client.quincy.SeeleSchneiderRenderer::new);
         event.registerEntityRenderer(ModEntities.SPRENGER_NODE.get(), com.bleachmod.client.quincy.SprengerNodeRenderer::new);
+        event.registerEntityRenderer(ModEntities.ACIDWIRE.get(), com.bleachmod.client.model.AcidwireRenderer::new);
+        event.registerEntityRenderer(ModEntities.TRAINING_URURU.get(), TrainingActorRenderer::new);
+        event.registerEntityRenderer(ModEntities.TRAINING_URAHARA.get(), TrainingActorRenderer::new);
         event.registerEntityRenderer(ModEntities.ICE_DRAGON.get(), com.bleachmod.client.model.IceDragonRenderer::new);
         event.registerEntityRenderer(
                 ModEntities.HOLLOW.get(),
@@ -79,6 +83,17 @@ public class ModEntityRenderers {
             if (java.util.Set.of("jidanbo", "ganju", "kukaku", "hanataro", "ururu", "kon").contains(entity.getNpcId()))
                 return new ResourceLocation("minecraft", "textures/entity/player/wide/steve.png");
             return Reference.id("textures/entity/" + entity.getNpcId() + ".png");
+        }
+    }
+
+    private static final class TrainingActorRenderer extends MobRenderer<CampaignTrainingActor, PlayerModel<CampaignTrainingActor>> {
+        private TrainingActorRenderer(EntityRendererProvider.Context context) {
+            super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
+        }
+
+        @Override public ResourceLocation getTextureLocation(CampaignTrainingActor actor) {
+            return actor.isUruru() ? new ResourceLocation("minecraft", "textures/entity/player/wide/steve.png")
+                    : Reference.id("textures/entity/urahara.png");
         }
     }
 }

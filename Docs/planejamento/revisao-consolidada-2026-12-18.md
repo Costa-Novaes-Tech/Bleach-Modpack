@@ -376,3 +376,38 @@ Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrad
 **Fase 1.4:** as etapas de código a até g estão concluídas. O laço da fatia vertical ainda depende da PREP-01 jogável.
 
 Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador.
+
+### Integração da branch `feat/jigui/quests` — 19/12/2026
+
+O usuário decidiu integrar a branch do João Guilherme em vez de refazer a PREP-01. O merge foi `--no-ff`, com os commits e a autoria do João preservados. Entram:
+- as missões da Orihime (Acidwire), do Chad e do Kon;
+- a casa do Ichigo gerada em mundo novo;
+- `CampaignMission`/`CampaignActivities` com a PREP-01 (atores `story_training_ururu` e `story_training_urahara`);
+- `CampaignSites` (`campaign_sites.json`).
+
+**Decisões do merge:**
+- **Retenção da etapa A da PREP-01 (M13-09B), um mecanismo só:** vale o marco do catálogo (`checkpoint: true` no objetivo 0). A repetição das atividades do João (`CampaignMission.retry`) passa a usar `failToCheckpoint` quando a missão tem marco, e esse método agora também limpa o estado das atividades. Na morte, a atividade viva é interrompida primeiro; o ramo do marco só age se não havia atividade, então a morte conta uma vez só.
+- **Catálogo:** a versão do João (v2, etapas novas) somada aos prêmios de SP, ao marco da PREP-01, às eras das sagas e aos esboços da Benihime e da Senbonzakura. Na Orihime (missão 2) ficam os dois prêmios: 150 SP e 100 de XP.
+- **Cópias do catálogo no mundo:** primeiro vem a migração de etapas do João (`.pre-stages.bak`), depois a nossa atualização de prêmios e marcos (`.pre-rewards.bak` e `.pre-checkpoints.bak`). A comparação das etapas antigas também aceita cópias de antes dos prêmios e marcos.
+- **Protocolo de rede:** 2.41.
+- **Traduções:** mantidas as chaves dos dois lados.
+- **Save:** o João só acrescentou campos opcionais no `QuestProgress`. O save antigo carrega com eles vazios (GameTest novo). O schema do `PlayerData` segue 12.
+
+**Testes:**
+- **Resultado:** 436 GameTests passando: os 413 nossos, os 20 do João e 3 novos. Antes do terceiro teste novo, foram três rodadas seguidas estáveis, com 435.
+- **Novos testes (`CampaignIntegrationGameTests`):**
+  - a PREP-01 concluída pela atividade passa por `QuestService.checkAndComplete` e abre o Mundo Interior, sem teleporte nem troca de forma;
+  - a morte no duelo volta ao marco uma vez só;
+  - o save anterior ao merge carrega.
+- **Ajustes de teste, nenhum afrouxado:**
+  - Os testes do João usam até 15 blocos de área e invadiam testes vizinhos, o que dava falhas que mudavam a cada rodada. Eles passaram para um template vazio maior, `campaign_arena` (18×10×12), que só reserva o espaço.
+  - Os testes P0 da Asauchi agora recolhem, ao terminar, a Asauchi largada no raio que eles mesmos conferem. O item dura 10 minutos, era salvo no mundo de teste e aparecia na conferência "nada no chão" de outra rodada.
+
+**O que fica jogável sem comando:** a abertura (casa do Ichigo e Rukia em mundo novo), a Orihime, o Chad, o Kon (Urahara da loja e Kon colocados perto do jogador) e a isca Quincy do Uryuu.
+
+**Pendências:**
+- **Missão 5 (cemitério):** sem NPC colocado automaticamente.
+- **Renji (missão 8):** sem entidade registrada (`story_renji_karakura`).
+- **PREP-01:** precisa do Urahara de `karakura_campo` e da posição da arena em `campaign_sites.json`, que vem do mapa. A versão do João não tem a defesa frontal do Urahara, a interrupção do golpe mortal no duelo, o limite para quem se esconde, o dano proporcional à Vida nem o HUD antes do início (ver a comparação enviada ao orquestrador).
+- **Regressão:** o `regressionTest` (`MvpRegressionTest`) já falhava antes do merge, porque espera o schema 9 e o save está no 12.
+- **Tradução:** a chave `entity.bleachmod.story_orihime_brother` está duplicada nos arquivos de tradução, como já estava na branch do João; vale o último valor ("Acidwire").

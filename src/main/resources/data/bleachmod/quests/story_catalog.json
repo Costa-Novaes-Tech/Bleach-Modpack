@@ -102,7 +102,7 @@
       "story": {
         "id": "MAIN-SUB-02",
         "offer_context": "karakura_orihime",
-        "start_mode": "NPC",
+        "start_mode": "PANEL",
         "target_npc": "rukia",
         "target_context": "karakura_orihime",
         "dimension": "minecraft:overworld",
@@ -125,24 +125,41 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "INTERACT",
+          "description": "bleachmod.story.sub_02.meet",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_orihime_brother",
           "count": 1,
           "spawn": "QUEST",
           "count_mode": "QUEST_SPAWNED_ONLY"
+        },
+        {
+          "type": "STORY",
+          "action": "INTERACT",
+          "description": "bleachmod.story.sub_02.return",
+          "count": 1
         }
       ],
       "rewards": [
         {
           "type": "TPS",
           "amount": 150
+        },
+        {
+          "type": "XP",
+          "amount": 100
         }
       ],
-      "quest_giver": "rukia"
+      "version": 2
     },
     {
       "id": 3,
       "sagaId": "shinigami_substitute",
+      "version": 2,
       "type": "SAGA",
       "title": "bleachmod.story.sub_03.name",
       "description": "bleachmod.story.sub_03.desc",
@@ -173,6 +190,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "INTERACT",
+          "description": "bleachmod.story.sub_03.meet",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_shrieker",
           "count": 1,
@@ -191,6 +214,7 @@
     {
       "id": 4,
       "sagaId": "shinigami_substitute",
+      "version": 2,
       "type": "SAGA",
       "title": "bleachmod.story.sub_04.name",
       "description": "bleachmod.story.sub_04.desc",
@@ -220,6 +244,12 @@
         ]
       },
       "objectives": [
+        {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.sub_04.school",
+          "count": 1
+        },
         {
           "type": "KILL",
           "entity": "bleachmod:hollow",
@@ -269,6 +299,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "NPC_START",
+          "description": "bleachmod.story.campaign.npc_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_grand_fisher",
           "count": 1,
@@ -282,7 +318,8 @@
           "amount": 350
         }
       ],
-      "quest_giver": "rukia"
+      "quest_giver": "rukia",
+      "version": 2
     },
     {
       "id": 6,
@@ -316,6 +353,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "NPC_START",
+          "description": "bleachmod.story.campaign.npc_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:hollow",
           "count": 3,
@@ -329,7 +372,8 @@
           "amount": 150
         }
       ],
-      "quest_giver": "uryuu"
+      "quest_giver": "uryuu",
+      "version": 2
     },
     {
       "id": 7,
@@ -364,6 +408,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_menos",
           "count": 1,
@@ -376,7 +426,8 @@
           "type": "TPS",
           "amount": 250
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "id": 8,
@@ -411,6 +462,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_renji_karakura",
           "count": 1,
@@ -423,7 +480,8 @@
           "type": "TPS",
           "amount": 350
         }
-      ]
+      ],
+      "version": 2
     },
     {
       "id": 9,
@@ -559,6 +617,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "NPC_START",
+          "description": "bleachmod.story.campaign.npc_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_jidanbo",
           "count": 1,
@@ -567,7 +631,8 @@
         }
       ],
       "rewards": [],
-      "quest_giver": "jidanbo"
+      "quest_giver": "jidanbo",
+      "version": 2
     },
     {
       "id": 2,
@@ -602,6 +667,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "NPC_START",
+          "description": "bleachmod.story.campaign.npc_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_ganju",
           "count": 1,
@@ -610,7 +681,8 @@
         }
       ],
       "rewards": [],
-      "quest_giver": "ganju"
+      "quest_giver": "ganju",
+      "version": 2
     },
     {
       "id": 3,
@@ -646,13 +718,20 @@
       "objectives": [
         {
           "type": "STORY",
-          "action": "SPHERE_AND_LAUNCH",
-          "description": "bleachmod.story.ss_02.objective",
+          "action": "STABILIZE",
+          "description": "bleachmod.story.ss_02.stabilize",
+          "count": 1
+        },
+        {
+          "type": "STORY",
+          "action": "LAUNCH",
+          "description": "bleachmod.story.ss_02.launch",
           "count": 1
         }
       ],
       "rewards": [],
-      "quest_giver": "kukaku"
+      "quest_giver": "kukaku",
+      "version": 2
     },
     {
       "id": 4,
@@ -686,6 +765,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_ikkaku",
           "count": 1,
@@ -693,7 +778,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 5,
@@ -727,6 +813,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_yumichika",
           "count": 1,
@@ -734,7 +826,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 6,
@@ -768,6 +861,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_jirobo",
           "count": 1,
@@ -775,7 +874,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 7,
@@ -852,6 +952,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_renji_soul_society",
           "count": 1,
@@ -859,7 +965,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 9,
@@ -893,6 +1000,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_shunsui",
           "count": 1,
@@ -900,7 +1013,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 10,
@@ -934,6 +1048,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_kenpachi_soul_society",
           "count": 1,
@@ -941,7 +1061,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 11,
@@ -977,12 +1098,19 @@
       "objectives": [
         {
           "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
+          "type": "STORY",
           "action": "INTERACT",
           "description": "bleachmod.story.ss_09.objective",
           "count": 1
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 12,
@@ -1017,6 +1145,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_mayuri",
           "count": 1,
@@ -1024,7 +1158,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 13,
@@ -1100,6 +1235,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_tosen",
           "count": 1,
@@ -1107,7 +1248,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 15,
@@ -1141,6 +1283,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_komamura",
           "count": 1,
@@ -1148,7 +1296,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 16,
@@ -1183,6 +1332,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_soifon",
           "count": 1,
@@ -1190,7 +1345,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 17,
@@ -1226,12 +1382,19 @@
       "objectives": [
         {
           "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
+          "type": "STORY",
           "action": "INTERACT",
           "description": "bleachmod.story.ss_12.objective",
           "count": 1
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 18,
@@ -1266,6 +1429,12 @@
       },
       "objectives": [
         {
+          "type": "STORY",
+          "action": "PANEL_START",
+          "description": "bleachmod.story.campaign.panel_start",
+          "count": 1
+        },
+        {
           "type": "KILL",
           "entity": "bleachmod:story_byakuya",
           "count": 1,
@@ -1273,7 +1442,8 @@
           "count_mode": "QUEST_SPAWNED_ONLY"
         }
       ],
-      "rewards": []
+      "rewards": [],
+      "version": 2
     },
     {
       "id": 1,

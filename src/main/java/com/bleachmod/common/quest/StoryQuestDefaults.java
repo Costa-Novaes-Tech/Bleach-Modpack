@@ -25,11 +25,11 @@ public final class StoryQuestDefaults {
             JsonObject json = entry.getAsJsonObject().deepCopy();
             String sagaId = json.remove("sagaId").getAsString();
             Path path = root.resolve("quests").resolve(sagaId).resolve(String.format("%02d.json", json.get("id").getAsInt()));
-            if ("shinigami_substitute".equals(sagaId) && json.get("id").getAsInt() == 1 && Files.exists(path)
-                    && RukiaOpeningQuest.legacyDefinition(JsonParser.parseString(Files.readString(path)).getAsJsonObject())) {
+            int id = json.get("id").getAsInt();
+            if (json.has("version") && json.get("version").getAsInt() == 2 && Files.exists(path) && needsStagedMigration(path, sagaId, id, json)) {
                 Path backup = path.resolveSibling(path.getFileName() + ".pre-stages.bak");
                 if (!Files.exists(backup)) Files.copy(path, backup);
-                Files.writeString(path, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
+                replaceDefinition(path, json);
             } else if (Files.exists(path) && onlyMissesBundledAdditions(path, json)) {
                 // Updates only untouched copies: SP prizes (phase 1.4 c) and objective checkpoints arrived after worlds copied the catalog.
                 String suffix = missesRewards(path, json) ? ".pre-rewards.bak" : ".pre-checkpoints.bak";
@@ -76,6 +76,58 @@ public final class StoryQuestDefaults {
         } catch (Exception malformed) {
             return false;
         }
+    }
+    private static boolean needsStagedMigration(Path path, String sagaId, int id, JsonObject current) throws IOException {
+        var previous = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+        if ("shinigami_substitute".equals(sagaId) && id == 1) return RukiaOpeningQuest.legacyDefinition(previous);
+        if ("shinigami_substitute".equals(sagaId) && id == 2) return RukiaOpeningQuest.legacyOrihimeDefinition(previous);
+        return matchesLegacyStages(previous, sagaId, current);
+    }
+    static boolean matchesLegacyStages(JsonObject json, Quest quest) {
+        try {
+            for (var entry : bundled().getAsJsonArray("quests")) {
+                var current = entry.getAsJsonObject();
+                if (quest.getSagaId().equals(current.get("sagaId").getAsString()) && quest.getNumericId() == current.get("id").getAsInt())
+                    return QuestParser.parseQuest(current, quest.getSagaId()).progressDefinition().equals(quest.progressDefinition())
+                            && matchesLegacyStages(json, quest.getSagaId(), current);
+            }
+        } catch (IOException | RuntimeException error) { return false; }
+        return false;
+    }
+    private static boolean matchesLegacyStages(JsonObject json, String sagaId, JsonObject current) {
+        try {
+            if (!current.has("version") || current.get("version").getAsInt() != 2) return false;
+            var expected = current.deepCopy();
+            expected.addProperty("version", 1);
+            if ("MAIN-SS-02".equals(current.getAsJsonObject("story").get("id").getAsString())) {
+                var objectives = new com.google.gson.JsonArray();
+                objectives.add(new com.bleachmod.common.quest.objectives.StoryObjective(
+                        com.bleachmod.common.quest.objectives.StoryObjective.Action.SPHERE_AND_LAUNCH,
+                        "bleachmod.story.ss_02.objective").toJson());
+                expected.add("objectives", objectives);
+            } else expected.getAsJsonArray("objectives").remove(0);
+            // Worlds copied before the SP prizes and checkpoint flags (phase 1.4 c/d) hold the legacy stage without them.
+            var withoutAdditions = expected.deepCopy();
+            withoutAdditions.add("rewards", new com.google.gson.JsonArray());
+            withoutAdditions.getAsJsonArray("objectives").forEach(o -> o.getAsJsonObject().remove("checkpoint"));
+            for (var candidate : java.util.List.of(expected, withoutAdditions)) {
+                var old = QuestParser.parseQuest(candidate, sagaId);
+                if (!json.has("title") ? JsonParser.parseString(old.progressDefinition()).equals(json)
+                        : old.toJson().equals(QuestParser.parseQuest(json, sagaId).toJson())) return true;
+            }
+            return false;
+        } catch (RuntimeException error) { return false; }
+    }
+    private static void replaceDefinition(Path path, JsonObject json) throws IOException {
+        Path temporary = Files.createTempFile(path.getParent(), path.getFileName().toString(), ".tmp");
+        try {
+            Files.writeString(temporary, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
+            try {
+                Files.move(temporary, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } finally { Files.deleteIfExists(temporary); }
     }
     private static void write(Path path, JsonObject json) throws IOException {
         if (Files.exists(path)) return;

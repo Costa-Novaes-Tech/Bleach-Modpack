@@ -62,6 +62,16 @@ import java.util.UUID;
 @PrefixGameTestTemplate(false)
 public final class P0RukiaPersistenceGameTests {
 
+    /**
+     * Starter Asauchi drops live 10 minutes and later GameTest batches reuse these coordinates. A finished test removes
+     * the drops inside the same 6-block area it inspects, so a later test's "nothing on the ground yet" check stays meaningful.
+     */
+    private static void discardLooseAsauchi(GameTestHelper helper) {
+        var center = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 3, 1)));
+        helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(center, center).inflate(7),
+                e -> e.getItem().is(ModItems.ASAUCHI.get())).forEach(ItemEntity::discard);
+    }
+
     private static FakePlayer createShinigamiPlayer(GameTestHelper helper, String name) {
         var player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), name));
         var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
@@ -155,6 +165,7 @@ public final class P0RukiaPersistenceGameTests {
 
         StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -211,6 +222,7 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(droppedAfter == droppedBefore, "World dropped Asauchi delta must be 0 (no dropped duplicate): " + (droppedAfter - droppedBefore));
 
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -274,6 +286,7 @@ public final class P0RukiaPersistenceGameTests {
 
         StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -328,6 +341,7 @@ public final class P0RukiaPersistenceGameTests {
                 "Second dialogue call must not duplicate dropped Asauchi");
 
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -355,6 +369,7 @@ public final class P0RukiaPersistenceGameTests {
                         && "vollstandig".equals(data.getCharacter().getSelectedForm()),
                 "Normalization discarded the selected Quincy form");
 
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -378,6 +393,7 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(data.getQuincy().hasVollstandig(),
                 "resetTransientState() preserva a concessao permanente de Vollstandig");
 
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -421,6 +437,7 @@ public final class P0RukiaPersistenceGameTests {
 
         StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -518,6 +535,7 @@ public final class P0RukiaPersistenceGameTests {
         tempFile.delete();
         reopenedRukia.discard();
         reopenedPlayer.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -605,6 +623,7 @@ public final class P0RukiaPersistenceGameTests {
         tempFile.delete();
         reopenedRukia.discard();
         reopenedPlayer.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -689,6 +708,7 @@ public final class P0RukiaPersistenceGameTests {
         rukia.discard();
         playerA.discard();
         playerB.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -817,6 +837,7 @@ public final class P0RukiaPersistenceGameTests {
         rukia.discard();
         rukiaOrihime.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -941,7 +962,8 @@ public final class P0RukiaPersistenceGameTests {
             rukia.discard();
             player.discard();
             controlPlayer.discard();
-            helper.succeed();
+            discardLooseAsauchi(helper);
+        helper.succeed();
         } else {
             // ==================== PHASE 2 (PID 2) ====================
             long pid2 = ProcessHandle.current().pid();
@@ -1059,7 +1081,8 @@ public final class P0RukiaPersistenceGameTests {
             rukia.discard();
             restoredPlayer.discard();
             restoredControl.discard();
-            helper.succeed();
+            discardLooseAsauchi(helper);
+        helper.succeed();
         }
     }
 
@@ -1105,6 +1128,7 @@ public final class P0RukiaPersistenceGameTests {
 
         rukia.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1145,6 +1169,7 @@ public final class P0RukiaPersistenceGameTests {
         rukia.discard();
         player.discard();
         entity.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1204,6 +1229,7 @@ public final class P0RukiaPersistenceGameTests {
         original.discard();
         reloaded.discard();
         partiallyElapsed.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1251,6 +1277,7 @@ public final class P0RukiaPersistenceGameTests {
 
         rukia.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1309,6 +1336,7 @@ public final class P0RukiaPersistenceGameTests {
         player.discard();
         relogPlayer.discard();
         entity.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1378,6 +1406,7 @@ public final class P0RukiaPersistenceGameTests {
 
         rukia.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1411,6 +1440,7 @@ public final class P0RukiaPersistenceGameTests {
         commonDrop.discard();
         otherDrop.discard();
         manualAsauchiDrop.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1456,6 +1486,7 @@ public final class P0RukiaPersistenceGameTests {
 
         rukia.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1533,6 +1564,7 @@ public final class P0RukiaPersistenceGameTests {
         rukia.discard();
         playerA.discard();
         playerB.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 }

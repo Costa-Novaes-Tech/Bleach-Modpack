@@ -4,7 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class Reference {
     public static final String MOD_ID = "bleachmod";
-    public static final String NETWORK_PROTOCOL = "2.39"; // Quincy and story quest packets require matching client/server versions.
+    public static final String NETWORK_PROTOCOL = "2.41"; // Merge of story quest packets with opening boss cinematic owner metadata.
 
     public static final String RACE_SHINIGAMI = "shinigami";
     public static final String RACE_QUINCY = "quincy";
