@@ -35,6 +35,7 @@ public final class BleachClient {
         event.register(ModKeybinds.CHARGE);
         event.register(ModKeybinds.CYCLE_FORM);
         event.register(ModKeybinds.DESCEND);
+        event.register(ModKeybinds.JINZEN);
 
         event.register(ModKeybinds.TECHNIQUE_SLOT_1);
         event.register(ModKeybinds.TECHNIQUE_SLOT_2);
@@ -48,6 +49,7 @@ public final class BleachClient {
         event.registerAboveAll("bleach_toast", com.bleachmod.client.gui.StoryToastManager.OVERLAY);
         event.registerAboveAll("bleach_damage", com.bleachmod.client.hud.DamageHud.OVERLAY);
         event.registerAboveAll("bleach_zanpakuto_guide", com.bleachmod.client.hud.ZanpakutoHud.OVERLAY);
+        event.registerAboveAll("bleach_jinzen", com.bleachmod.client.hud.JinzenHud.OVERLAY);
     }
 
     private static void registerReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {

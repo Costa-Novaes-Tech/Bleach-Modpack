@@ -34,6 +34,7 @@ public class TickHandler {
             if (!player.isAlive() || player.isSpectator()) {
                 com.bleachmod.common.technique.SenbonzakuraTechniqueService.cancel(player); com.bleachmod.common.technique.BenihimeTechniqueService.cancel(player);
                 com.bleachmod.common.quincy.QuincyVollstandigService.stop(player,data);
+                com.bleachmod.common.technique.JinzenService.stop(player);
                 data.resetTransientState();
                 com.bleachmod.common.GuardService.publish(player, data);
                 return;
@@ -43,6 +44,7 @@ public class TickHandler {
             com.bleachmod.common.GuardService.tick(player, data);
             com.bleachmod.common.StaminaService.tick(player, data);
             com.bleachmod.common.DodgeService.tick(player, data);
+            com.bleachmod.common.technique.JinzenService.tick(player, data, player.level().getGameTime());
 
             float previousEnergy = data.getResources().getCurrentReiatsu();
             int previousCharge = data.getResources().getActionCharge();

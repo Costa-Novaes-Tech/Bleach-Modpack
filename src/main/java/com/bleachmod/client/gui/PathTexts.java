@@ -15,6 +15,9 @@ public final class PathTexts {
 
     private static boolean first(PathEntry entry) { return PathModel.FIRST_ZANPAKUTO.equals(entry.id()); }
 
+    /** The bound key of the Jinzen meditation, as the player sees it in the controls. */
+    private static Component jinzenKey() { return com.bleachmod.client.input.ModKeybinds.JINZEN.getTranslatedKeyMessage(); }
+
     private static Component swordName(String identity) { return Component.translatable("item.bleachmod." + identity); }
 
     public static Component name(CharacterData character, PathEntry entry) {
@@ -27,7 +30,7 @@ public final class PathTexts {
     /** Price when buyable, else the short status ("Era 5", "Maestria 12/20", ...). */
     public static Component shortState(CharacterData character, PathEntry entry) {
         if (first(entry)) return switch (entry.state()) {
-            case AVAILABLE -> Component.translatable("screen.bleachmod.path.short.choose");
+            case AVAILABLE -> Component.translatable("screen.bleachmod.path.short.meditate", jinzenKey());
             case ACQUIRED -> Component.translatable("screen.bleachmod.path.short.chosen", swordName(entry.form()));
             default -> Component.translatable("screen.bleachmod.path.short.quest");
         };
@@ -68,7 +71,7 @@ public final class PathTexts {
     public static Component tooltip(CharacterData character, PathEntry entry, int points) {
         if (first(entry)) {
             Component tip = switch (entry.state()) {
-                case AVAILABLE -> Component.translatable("screen.bleachmod.path.tip.first_available");
+                case AVAILABLE -> Component.translatable("screen.bleachmod.path.tip.first_available", jinzenKey());
                 case ACQUIRED -> Component.translatable("screen.bleachmod.path.tip.first_acquired", swordName(entry.form()));
                 default -> Component.translatable("screen.bleachmod.path.tip.first_quest");
             };

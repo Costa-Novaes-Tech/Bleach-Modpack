@@ -100,7 +100,8 @@ public final class StatusScreen extends LayoutScreen {
         for (int i = 0; i < CARDS; i++) {
             boolean show = pathView && i < pageEntries.size();
             ctx.flag("path" + i + "_show", show);
-            boolean buyShown = show && pageEntries.get(i).state() == State.AVAILABLE;
+            // The first Zanpakuto has no button: it is opened by meditating (Jinzen), the line shows the key.
+            boolean buyShown = show && pageEntries.get(i).state() == State.AVAILABLE && !PathModel.FIRST_ZANPAKUTO.equals(pageEntries.get(i).id());
             // Only an available entry keeps the buy button; the others give its room to a wider, readable state line.
             ctx.flag("path" + i + "_buyshow", buyShown).flag("path" + i + "_wide", show && !buyShown);
             if (!show) continue;
@@ -156,12 +157,8 @@ public final class StatusScreen extends LayoutScreen {
         if (index < 0 || index >= pageEntries.size()) return;
         PathEntry entry = pageEntries.get(index);
         if (entry.state() != State.AVAILABLE || !entry.affordable()) return;
-        // The first Zanpakuto is not bought with SP: the server decides whether to open its screen (and sends it).
-        if (PathModel.FIRST_ZANPAKUTO.equals(entry.id())) {
-            confirmId = "";
-            NetworkHandler.sendToServer(new OpenInnerWorldC2S());
-            return;
-        }
+        // The first Zanpakuto is not bought with SP: it opens by meditating with the Asauchi (Jinzen).
+        if (PathModel.FIRST_ZANPAKUTO.equals(entry.id())) return;
         if (entry.id().equals(confirmId) && Util.getMillis() - confirmAt <= CONFIRM_MILLIS) {
             NetworkHandler.sendToServer(new UpdateSkillC2S(entry.id(), UpdateSkillC2S.SkillAction.PURCHASE));
             confirmId = "";

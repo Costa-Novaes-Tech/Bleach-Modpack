@@ -84,8 +84,12 @@ public class CharacterData {
     private boolean firstZanpakutoChosen;
     /** Phase 1.4 g: save from before the Asauchi release was removed; keeps and may still buy its Asauchi Shikai/Bankai. */
     private boolean asauchiReleaseLegacy;
+    /** Phase 1.4 g2: the Jinzen focus test was passed once (or never needed). A chosen first Zanpakuto implies it. */
+    private boolean innerWorldAwakened;
     public boolean isFirstZanpakutoChosen() { return firstZanpakutoChosen; }
-    public void setFirstZanpakutoChosen(boolean value) { firstZanpakutoChosen = value; }
+    public void setFirstZanpakutoChosen(boolean value) { firstZanpakutoChosen = value; if (value) innerWorldAwakened = true; }
+    public boolean isInnerWorldAwakened() { return innerWorldAwakened || firstZanpakutoChosen; }
+    public void setInnerWorldAwakened(boolean value) { innerWorldAwakened = value; }
     public boolean isAsauchiReleaseLegacy() { return asauchiReleaseLegacy; }
     public void setAsauchiReleaseLegacy(boolean value) { asauchiReleaseLegacy = value; }
     /**
@@ -98,6 +102,7 @@ public class CharacterData {
             if (unlockedForms.contains(key) || purchasedForms.contains(key)) asauchiReleaseLegacy = true;
         }
         if (com.bleachmod.Reference.RACE_SHINIGAMI.equals(race) && !ASAUCHI.equals(zanpakutoIdentity)) firstZanpakutoChosen = true;
+        if (firstZanpakutoChosen) innerWorldAwakened = true;
     }
     public boolean isFormPurchased(String form) { return supportsForm(form) && ("sealed".equals(form) || purchasedForms.contains(identityKey(form))); }
     // Raw storage: the rule that new characters cannot buy the Asauchi release lives in ProgressionService (phase 1.4 g).
@@ -290,6 +295,7 @@ public class CharacterData {
         tag.put("purchasedTechniques", boughtTechniques);
         tag.putInt("personalEra", personalEra);
         tag.putBoolean("firstZanpakutoChosen", firstZanpakutoChosen);
+        tag.putBoolean("innerWorldAwakened", isInnerWorldAwakened());
         tag.putBoolean("asauchiReleaseLegacy", asauchiReleaseLegacy);
         CompoundTag exempt = new CompoundTag(); legacyBankaiExempt.forEach(key -> exempt.putBoolean(key, true)); tag.put("bankaiExempt", exempt);
         CompoundTag pending = new CompoundTag(); bankaiPending.forEach(key -> pending.putBoolean(key, true)); tag.put("bankaiPending", pending);
@@ -310,6 +316,7 @@ public class CharacterData {
         if (tag.contains("purchasedTechniques")) { purchasedTechniques.clear(); purchasedTechniques.addAll(tag.getCompound("purchasedTechniques").getAllKeys()); }
         if (tag.contains("personalEra")) personalEra = Math.max(1, Math.min(tag.getInt("personalEra"), 1000));
         if (tag.contains("firstZanpakutoChosen")) firstZanpakutoChosen = tag.getBoolean("firstZanpakutoChosen");
+        if (tag.contains("innerWorldAwakened")) innerWorldAwakened = tag.getBoolean("innerWorldAwakened");
         if (tag.contains("asauchiReleaseLegacy")) asauchiReleaseLegacy = tag.getBoolean("asauchiReleaseLegacy");
         if (tag.contains("bankaiExempt")) { legacyBankaiExempt.clear(); legacyBankaiExempt.addAll(tag.getCompound("bankaiExempt").getAllKeys()); }
         if (tag.contains("bankaiPending")) { bankaiPending.clear(); bankaiPending.addAll(tag.getCompound("bankaiPending").getAllKeys()); }

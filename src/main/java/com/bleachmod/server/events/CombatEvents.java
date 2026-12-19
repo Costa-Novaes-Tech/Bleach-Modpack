@@ -65,6 +65,8 @@ public final class CombatEvents {
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void damageApplied(LivingDamageEvent event) {
+        if (event.getAmount() > 0 && event.getEntity() instanceof ServerPlayer hurt)
+            com.bleachmod.common.technique.JinzenService.onDamage(hurt, hurt.level().getGameTime());
         if (event.getAmount() > 0 && event.getEntity() instanceof ServerPlayer armored
                 && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)
                 && event.getSource().getEntity() instanceof LivingEntity attacker)

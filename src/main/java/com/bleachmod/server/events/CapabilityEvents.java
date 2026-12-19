@@ -96,7 +96,10 @@ public final class CapabilityEvents {
         @SubscribeEvent
         public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
             PlayerCapability.get(event.getEntity()).ifPresent(data -> data.resetTransientState());
-            if (event.getEntity() instanceof ServerPlayer player) com.bleachmod.common.appearance.AppearanceService.forget(player);
+            if (event.getEntity() instanceof ServerPlayer player) {
+                com.bleachmod.common.appearance.AppearanceService.forget(player);
+                com.bleachmod.common.technique.JinzenService.forget(player);
+            }
         }
     }
 }

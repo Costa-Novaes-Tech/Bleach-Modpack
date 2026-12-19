@@ -69,6 +69,10 @@ public final class ClientPacketHandler {
         });
     }
 
+    public static void handleJinzenState(com.bleachmod.common.network.s2c.JinzenStateS2C msg) {
+        com.bleachmod.client.hud.JinzenHud.onState(msg);
+    }
+
     public static void handleOpenFirstZanpakutoScreen() {
         Minecraft mc = Minecraft.getInstance();
         mc.setScreen(new com.bleachmod.client.gui.FirstZanpakutoScreen(mc.screen));

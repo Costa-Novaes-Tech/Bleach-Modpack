@@ -75,8 +75,10 @@ public final class DevCommandTree {
                 .then(targets(literal("open"), (ctx, p, d) -> {
                     if (!com.bleachmod.common.technique.FirstZanpakutoChoice.openInnerWorld(p)) throw new IllegalArgumentException("Mundo Interior fechado: exige PREP-01 concluída e escolha pendente.");
                 }))
-                .then(literal("choice").then(targets(literal("reset"), (ctx, p, d) ->
-                        d.getCharacter().setFirstZanpakutoChosen(false)))));
+                .then(literal("choice").then(targets(literal("reset"), (ctx, p, d) -> {
+                    d.getCharacter().setFirstZanpakutoChosen(false);
+                    d.getCharacter().setInnerWorldAwakened(false); // The Jinzen focus test is required again.
+                }))));
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
     }

@@ -75,6 +75,15 @@ public final class ModKeybinds {
             CATEGORY
     );
 
+    /** Phase 1.4 g2: hold to meditate (Jinzen). M is unused by vanilla 1.20.1 and by every other mod key. */
+    public static final KeyMapping JINZEN = new KeyMapping(
+            "key.bleachmod.jinzen",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_M,
+            CATEGORY
+    );
+
     private ModKeybinds() {
     }
 }

@@ -302,4 +302,73 @@ Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrad
 
 **Entrada pelo Jinzen (19/12):** o usuário decidiu que o Mundo Interior se abre por meditação com teste de foco na primeira vez, não por botão na tela K (H10 no mapa).
 
-**Próxima:** etapa g, a escolha no Mundo Interior (Benihime e Senbonzakura na fatia vertical) e a saída da liberação da Asauchi.
+### Etapas g e g2 — feitas em 19/12/2026
+
+**Etapa g: a escolha no Mundo Interior.**
+
+- Concluir a MAIN-SUB-PREP-01 abre o Mundo Interior, com a escolha única da primeira Zanpakutō. Na fatia vertical as opções são Benihime e Senbonzakura.
+- A lista fica em `FirstZanpakutoChoice.OPTIONS`. Para acrescentar uma Zanpakutō, basta uma entrada nova com a espada e o esboço de questline.
+- A confirmação é em dois cliques e avisa:
+  - a escolha é única;
+  - a Mastery começa do zero;
+  - o treino da Asauchi fica na Asauchi;
+  - o preço da Shikai.
+- Confirmar vincula a forma selada e inicia o esboço da questline (`zanpakuto_benihime:1` ou `zanpakuto_senbonzakura:1`, com `pending_content`).
+- Confirmar não descobre a Shikai. Uma segunda escolha é recusada no servidor.
+- A abertura passa por um único ponto do servidor, `FirstZanpakutoChoice.openInnerWorld`.
+- A tela K ganha a linha "Primeira Zanpakutō", com os estados:
+  - requisito (antes da PREP-01);
+  - disponível;
+  - adquirida.
+- A liberação da Asauchi saiu para personagens novos.
+
+**Etapa g2: a entrada pelo Jinzen (H10).**
+
+- A tecla nova é "Meditar (Jinzen)", com o padrão M.
+- Para começar, o jogador precisa:
+  - ter concluído a PREP-01;
+  - estar com a Asauchi na mão;
+  - estar no chão e parado;
+  - estar há 3 s sem levar dano.
+- O jogador segura a tecla por 5 s e o anel do HUD vai enchendo. Soltar a tecla, se mexer, levar dano ou trocar de item cancela a meditação.
+- A primeira entrada é o teste de foco: 11 s, com 3 ruídos e uma janela de 0,7 s para responder com o clique esquerdo.
+- Errar a janela, ou clicar fora dela, rompe a concentração, sem perda. Passar no teste grava `innerWorldAwakened` e abre a escolha.
+- O servidor decide tudo (`JinzenSession`, uma classe pura, e `JinzenService`). O cliente só desenha.
+- Depois da escolha, meditar mostra uma mensagem neutra. Isso fica reservado para a prova da Shikai.
+- O botão da tela K saiu. A linha mostra "Medite com a Asauchi: segure M".
+
+**Decisões:** a Mastery e o SP gastos na Asauchi ficam nela, sem reembolso.
+
+**Save (schema 11 → 12):**
+
+- Quem já tinha descoberto ou comprado a liberação da Asauchi recebe a marca `asauchiReleaseLegacy` e mantém tudo.
+- Um Shinigami com Zanpakutō vinculada pelo dev conta como escolha feita e já passou pelo teste de foco.
+
+**QA:** no `/bleachdev`, os comandos novos são:
+
+- `quest complete "<chave>"`;
+- `zanpakuto choose <id>`;
+- `zanpakuto open`;
+- `zanpakuto choice reset`, que só zera as marcas da escolha e do teste e não apaga compras nem Mastery.
+
+**Testes:** 411 GameTests passando.
+
+- `PathModelGameTests.asauchiShowsOnlyWhatExists` foi trocado por dois testes:
+  - personagem novo, depois da PREP-01, vê a escolha disponível e não vê a liberação da Asauchi;
+  - save legado mantém a liberação.
+- `PersonalEraGameTests.schemaTenEraComesFromCompletedSagas` passou a esperar o schema 12.
+- São 11 testes novos em `FirstZanpakutoGameTests` e 16 em `JinzenGameTests`.
+- Nenhum teste foi desativado nem afrouxado.
+
+**Pendências:**
+
+- A PREP-01 ainda não é jogável, porque PURSUIT e HIT não têm execução. No jogo, o laço só fecha com o `/bleachdev quest complete`.
+- A escolha não troca a espada física no inventário.
+- Falta conferir no cliente de QA a tela de escolha, o anel e o aviso de ruído.
+- A interceptação do clique (Better Combat) também não foi testada no cliente.
+- Não verifiquei se a tecla M conflita com teclas de outros mods.
+- A janela da Shikai (H6) e os capítulos dos donos ficam para depois.
+
+**Fase 1.4:** as etapas de código a até g estão concluídas. O laço da fatia vertical ainda depende da PREP-01 jogável.
+
+Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador.

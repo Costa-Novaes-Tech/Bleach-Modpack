@@ -36,7 +36,7 @@ public final class BetterCombatCompat {
             && !d.getStatus().isDodging() && !d.getStatus().isActionCharging() && d.getStatus().getFlameDashTicks()==0;}
     public static boolean canAttack(Player p){return p.isAlive() && !p.isSpectator() && !p.isUsingItem() && !p.isSleeping() && !p.isFullyFrozen()
             && PlayerCapability.get(p).map(BetterCombatCompat::stateAllows).orElse(true)
-            && (!(p instanceof ServerPlayer server) || !ReleaseAnimationService.busy(server) && !ElementalTechniqueService.busy(server) && !SenbonzakuraTechniqueService.busy(server) && !BenihimeTechniqueService.busy(server));}
+            && (!(p instanceof ServerPlayer server) || !com.bleachmod.common.technique.JinzenService.active(server) && !ReleaseAnimationService.busy(server) && !ElementalTechniqueService.busy(server) && !SenbonzakuraTechniqueService.busy(server) && !BenihimeTechniqueService.busy(server));}
     public static void comboChanged(Player player,int combo){
         if(player instanceof ServerPlayer p && combo>=0 && pilot(p.getMainHandItem())){
             CURRENT.set(new Swing(p));
