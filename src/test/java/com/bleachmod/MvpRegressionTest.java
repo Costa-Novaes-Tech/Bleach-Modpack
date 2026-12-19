@@ -586,7 +586,7 @@ public final class MvpRegressionTest {
             var d = new PlayerData(); d.initializeShinigami(); d.getResources().spendBasicAttackStamina();
             var old = d.save(); old.putInt("schemaVersion", 7); old.remove("guard");
             var copy = new PlayerData(); copy.load(old); eq(100F, copy.getGuard().posture()); eq(96F, copy.getResources().getStamina());
-            yes(copy.getCharacter().save().equals(d.getCharacter().save())); eq(9, copy.save().getInt("schemaVersion"));
+            yes(copy.getCharacter().save().equals(d.getCharacter().save())); eq(12, copy.save().getInt("schemaVersion"));
         });
         test("Dodge directions rotate with yaw and diagonals have equal length", () -> {
             var p = com.bleachmod.common.DodgePolicy.direction(1, 0, 0);
@@ -669,7 +669,7 @@ public final class MvpRegressionTest {
             var legacy = new PlayerData(); legacy.initializeShinigami(); var saved = legacy.save(); saved.putInt("schemaVersion", 5);
             saved.getCompound("resources").remove("stamina"); saved.getCompound("resources").remove("staminaRestTicks");
             saved.getCompound("resources").remove("staminaExhausted"); var migrated = new PlayerData(); migrated.load(saved);
-            eq(100F, migrated.getResources().getStamina()); eq(9, migrated.save().getInt("schemaVersion"));
+            eq(100F, migrated.getResources().getStamina()); eq(12, migrated.save().getInt("schemaVersion"));
         });
         test("Combat state expires, refreshes and stays absent from persistent saves", () -> {
             var status = new StatusData(); status.refreshCombat(200);
@@ -882,15 +882,36 @@ public final class MvpRegressionTest {
                 yes(Double.isFinite(point.x) && Double.isFinite(point.y) && Double.isFinite(point.z)); yes(point.distanceToSqr(origin) <= 49);
             }
         });
-        test("Fresh Asauchi keeps independent release progress and no special techniques", () -> {
-            PlayerData d = new PlayerData(); d.initializeShinigami();
+        test("Fresh Asauchi cannot release without the Inner World choice; legacy saves keep it", () -> {
+            // Phase 1.4 g: the Asauchi release needs asauchiReleaseLegacy (migration) or the first-Zanpakuto choice.
+            PlayerData fresh = new PlayerData(); fresh.initializeShinigami();
+            eq(CharacterData.ASAUCHI, fresh.getCharacter().getZanpakutoIdentity());
+            yes(!fresh.getCharacter().isAsauchiReleaseLegacy()); yes(!fresh.getCharacter().isFirstZanpakutoChosen());
+            fresh.getResources().addTrainingPoints(1400);
+            fresh.getCharacter().setMastery("zanpakuto", "sealed", 20);
+            com.bleachmod.common.technique.TechniqueProgression.unlockEligible(fresh.getCharacter());
+            yes(!ProgressionService.purchaseSkill(fresh, "zanpakuto"));
+            fresh.getCharacter().setMastery("zanpakuto", "shikai", 25);
+            com.bleachmod.common.technique.TechniqueProgression.unlockEligible(fresh.getCharacter());
+            yes(!ProgressionService.purchaseSkill(fresh, "zanpakuto"));
+            yes(!fresh.getCharacter().isFormPurchased("shikai")); yes(!fresh.getCharacter().isFormPurchased("bankai"));
+
+            // A save from before schema 12 that already discovered the Asauchi Shikai is migrated with the legacy flag.
+            // Written before the Bankai era gate (schema 11, phase 1.4 e): the era is raised only to build that pre-gate save.
+            PlayerData d = new PlayerData(); d.initializeShinigami(); d.getCharacter().migrateEra(9);
+            d.getCharacter().setMastery("zanpakuto", "sealed", 20);
+            d.getCharacter().setMastery("zanpakuto", "shikai", 25);
+            com.bleachmod.common.technique.TechniqueProgression.unlockEligible(d.getCharacter());
+            yes(d.getCharacter().isFormDiscovered("bankai"));
+            CompoundTag old = d.save(); old.putInt("schemaVersion", 10); old.getCompound("character").remove("bankaiExempt");
+            old.getCompound("character").remove("firstZanpakutoChosen"); old.getCompound("character").remove("asauchiReleaseLegacy");
+            PlayerData migrated = new PlayerData(); migrated.load(old); d = migrated;
+            yes(d.getCharacter().isAsauchiReleaseLegacy());
             eq(CharacterData.ASAUCHI, d.getCharacter().getZanpakutoIdentity());
             yes(d.getCharacter().supportsForm("shikai")); yes(d.getCharacter().supportsForm("bankai"));
-            d.getResources().addTrainingPoints(700);
-            yes(!ProgressionService.purchaseSkill(d, "zanpakuto"));
+            d.getResources().addTrainingPoints(1400);
             d.getCharacter().setMastery("zanpakuto", "sealed", 19.5);
-            com.bleachmod.common.technique.TechniqueProgression.unlockEligible(d.getCharacter());
-            yes(!d.getCharacter().isFormDiscovered("shikai"));
+            yes(d.getCharacter().isFormDiscovered("shikai")); // Discovery is permanent: the migrated save keeps it.
             d.getCharacter().setMastery("zanpakuto", "sealed", 20);
             com.bleachmod.common.technique.TechniqueProgression.unlockEligible(d.getCharacter());
             yes(ProgressionService.purchaseSkill(d, "zanpakuto"));
@@ -901,6 +922,7 @@ public final class MvpRegressionTest {
                 yes(!com.bleachmod.common.technique.TechniqueProgression.available(d.getCharacter(), form, slot));
             d.getCharacter().setActiveForm("zanpakuto", "bankai");
             PlayerData loaded = new PlayerData(); loaded.load(d.save());
+            yes(loaded.getCharacter().isAsauchiReleaseLegacy());
             eq("bankai", loaded.getCharacter().getActiveForm());
             loaded.getCharacter().bindZanpakuto("hyorinmaru"); eq(0D, loaded.getCharacter().getMastery("zanpakuto", "shikai"));
             loaded.getCharacter().bindZanpakuto("asauchi"); eq(25D, loaded.getCharacter().getMastery("zanpakuto", "shikai"));
@@ -966,12 +988,15 @@ public final class MvpRegressionTest {
             CompoundTag legacy = d.save(); legacy.remove("zanpakutoIdentity"); loaded.load(legacy);
             eq("ryujin_jakka", loaded.getZanpakutoIdentity()); eq(75D, loaded.getMastery("zanpakuto", "shikai"));
         });
-        test("Original story reward cannot unlock Hyorinmaru", () -> {
+        test("Story reward targets the bound Zanpakuto and respects the Bankai era gate", () -> {
             PlayerData d = new PlayerData(); d.initializeShinigami();d.getCharacter().bindZanpakuto("ryujin_jakka");d.getCharacter().preserveLegacyTechniques(); d.getCharacter().bindZanpakuto("hyorinmaru");
             new TransformationReward("zanpakuto", "bankai", 40).give(null, d);
-            yes(!d.getCharacter().isFormDiscovered("bankai")); eq(0D, d.getCharacter().getMastery("zanpakuto", "bankai"));
-            d.getCharacter().bindZanpakuto("ryujin_jakka"); yes(d.getCharacter().isFormDiscovered("bankai"));
-            eq(40D, d.getCharacter().getMastery("zanpakuto", "bankai"));
+            // R-1 (phase 1.4 c): the reward now applies to the bound Zanpakuto (not always Ryujin) and only discovers; the Bankai
+            // era gate (phase 1.4 e) keeps it pending at era 1, so nothing is unlocked and nothing is owned.
+            yes(!d.getCharacter().isFormDiscovered("bankai")); eq(40D, d.getCharacter().getMastery("zanpakuto", "bankai"));
+            yes(d.getCharacter().isBankaiDiscoveryPending("hyorinmaru")); yes(!d.getCharacter().isFormPurchased("bankai"));
+            d.getCharacter().bindZanpakuto("ryujin_jakka"); yes(!d.getCharacter().isFormDiscovered("bankai"));
+            eq(0D, d.getCharacter().getMastery("zanpakuto", "bankai"));
         });
         test("Hyorinmaru models load with a single edge and distinct guard", () -> {
             try {
@@ -1399,6 +1424,7 @@ public final class MvpRegressionTest {
             FormRegistry.replaceFromNetwork(forms().toString());
             PlayerData d=player();d.getSkills().setSkillLevel("zanpakuto",2);
             d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
+            d.getCharacter().purchaseForm("shikai");d.getCharacter().purchaseForm("bankai"); // phase 1.4 a: usable forms must be bought
             d.getCharacter().setMastery("zanpakuto","shikai",25);
             d.getCharacter().setActiveForm("zanpakuto","shikai");
             yes(TransformationsHelper.isSelectable(d,"zanpakuto","bankai"));
@@ -1411,7 +1437,7 @@ public final class MvpRegressionTest {
         });
         test("mastery boundary 24/25 controls bankai",()->{
             FormRegistry.replaceFromNetwork(forms().toString());
-            PlayerData d=player();d.getSkills().setSkillLevel("zanpakuto",2);d.getCharacter().unlockForm("bankai");
+            PlayerData d=player();d.getSkills().setSkillLevel("zanpakuto",2);d.getCharacter().unlockForm("bankai");d.getCharacter().purchaseForm("bankai"); // phase 1.4 a: bought per Zanpakuto
             d.getCharacter().setMastery("zanpakuto","shikai",24);yes(!TransformationsHelper.isUnlocked(d,"zanpakuto","bankai"));
             d.getCharacter().setMastery("zanpakuto","shikai",25);yes(TransformationsHelper.isUnlocked(d,"zanpakuto","bankai"));
             FormRegistry.clearClient();
@@ -2054,7 +2080,7 @@ public final class MvpRegressionTest {
             d.getAppearance().applyDefaults(com.bleachmod.common.appearance.AppearanceCatalog.get(),"shinigami"); d.getAppearance().setUseVanillaSkin(false);
             d.getAppearance().setPiece("hair","hair:rukia"); d.getAppearance().setSlim(true);
             var clone=new PlayerData(); clone.copyFrom(d);
-            eq(9,d.save().getInt("schemaVersion")); yes(!clone.getAppearance().usesVanillaSkin());
+            eq(12,d.save().getInt("schemaVersion")); yes(!clone.getAppearance().usesVanillaSkin());
             eq("hair:rukia",clone.getAppearance().piece("hair")); yes(clone.getAppearance().isSlim());
         });
         test("Composed skin blends tinted layers source-over",()->{
@@ -2332,19 +2358,25 @@ public final class MvpRegressionTest {
             try {
                 JsonObject catalog = StoryQuestDefaults.bundled();
                 var snapshot = QuestRegistry.parse(catalog.get("sagas").toString(), catalog.get("quests").toString());
-                eq(28, snapshot.quests().size());
+                // 28 approved M13 missions + the two Zanpakuto inner-world stubs (Benihime, Senbonzakura) merged in phase 1.4 (commit 20f08b57).
+                eq(30, snapshot.quests().size());
                 eq(10, snapshot.order().get("shinigami_substitute").size());
                 eq(18, snapshot.order().get("shinigami_soul_society").size());
                 String doc = java.nio.file.Files.readString(java.nio.file.Path.of("Docs/game-design/13-campanhas-e-sidequests.md"));
                 doc = doc.substring(doc.indexOf("### 10.32."), doc.indexOf("### 10.33."));
                 var matcher = java.util.regex.Pattern.compile("\\| \\d+ \\| (MAIN-[A-Z0-9-]+) \\|").matcher(doc);
                 List<String> expected = new ArrayList<>(); while (matcher.find()) expected.add(matcher.group(1));
+                expected.addAll(List.of("MAIN-ZAN-BENIHIME-01", "MAIN-ZAN-SENBONZAKURA-01"));
                 eq(expected, snapshot.quests().values().stream().map(q -> q.getStory().id()).toList());
+                // Phase 1.4 c: Substitute missions carry SP (TPS) prizes from the SP budget; XP stays only on Orihime. Others have none.
                 yes(snapshot.quests().values().stream().allMatch(q -> !q.isRepeatable()
-                        && (RukiaOpeningQuest.isOrihime(q) || q.getRewards().isEmpty())));
+                        && (q.getStory().id().startsWith("MAIN-SUB-") || q.getRewards().isEmpty())));
+                yes(snapshot.quests().values().stream().filter(q -> q.getStory().id().startsWith("MAIN-SUB-"))
+                        .allMatch(q -> q.getRewards().stream().anyMatch(r -> "TPS".equals(r.toJson().get("type").getAsString()))));
                 var reward = snapshot.quests().get(RukiaOpeningQuest.ORIHIME_KEY).getRewards();
-                eq(1, reward.size()); eq("XP", reward.get(0).toJson().get("type").getAsString());
-                eq(100, reward.get(0).toJson().get("amount").getAsInt());
+                eq(2, reward.size()); eq("TPS", reward.get(0).toJson().get("type").getAsString()); eq(150, reward.get(0).toJson().get("amount").getAsInt());
+                eq("XP", reward.get(1).toJson().get("type").getAsString());
+                eq(100, reward.get(1).toJson().get("amount").getAsInt());
             } catch (java.io.IOException failure) { throw new AssertionError(failure); }
         });
         test("custom Orihime contracts retain generic policy instead of fixed stage indexes", () -> {
@@ -2373,7 +2405,7 @@ public final class MvpRegressionTest {
                 java.nio.file.Files.writeString(root.resolve("sagas/soul_society.json"), "obsolete saga");
                 java.nio.file.Files.writeString(root.resolve("quests/shinigami_substitute/99.json"), "obsolete quest");
                 var snapshot = QuestRegistry.prepare(root);
-                eq(28, snapshot.quests().size()); eq(2, snapshot.sagas().size());
+                eq(30, snapshot.quests().size()); eq(4, snapshot.sagas().size()); // + Benihime and Senbonzakura inner-world sagas (commit 20f08b57)
                 yes(snapshot.quests().values().stream().allMatch(Quest::isStory));
                 yes(!snapshot.quests().containsKey("rukia_npc_test"));
                 var reversed = new ArrayList<>(snapshot.quests().values());
