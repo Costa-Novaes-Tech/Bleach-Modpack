@@ -25,6 +25,11 @@ public class ModEntityEvents {
             EntityAttributeCreationEvent event
     ) {
         event.put(ModEntities.ACIDWIRE.get(), com.bleachmod.entity.AcidwireEntity.createAttributes().build());
+        event.put(ModEntities.STORY_SHRIEKER.get(), com.bleachmod.entity.StoryShriekerEntity.createAttributes().build());
+        event.put(ModEntities.STORY_GRAND_FISHER.get(), com.bleachmod.entity.StoryGrandFisherEntity.createAttributes().build());
+        event.put(ModEntities.GRAND_FISHER_LURE.get(), com.bleachmod.entity.GrandFisherLureEntity.createAttributes().build());
+        event.put(ModEntities.STORY_MENOS.get(), com.bleachmod.entity.StoryMenosEntity.createAttributes().build());
+        event.put(ModEntities.STORY_RENJI_KARAKURA.get(), com.bleachmod.entity.StoryRenjiEntity.createAttributes().build());
         event.put(ModEntities.TRAINING_URURU.get(), com.bleachmod.entity.CampaignTrainingActor.createAttributes().build());
         event.put(ModEntities.TRAINING_URAHARA.get(), com.bleachmod.entity.CampaignTrainingActor.createAttributes().build());
         event.put(ModEntities.ICE_DRAGON.get(), net.minecraft.world.entity.monster.Monster.createMonsterAttributes().build());

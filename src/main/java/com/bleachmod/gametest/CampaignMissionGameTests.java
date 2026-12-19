@@ -75,7 +75,18 @@ public final class CampaignMissionGameTests {
             helper.assertTrue(quests.isCompleted(BAIT) && quests.getWaypoint(BAIT) == null
                     && QuestAvailabilityChecker.isVisible(data(player), QuestRegistry.getQuest(MENOS))
                     && !quests.isAccepted(MENOS), "Wave victory did not unlock Menos separately");
-            helper.assertTrue(StoryQuestService.pendingReason(QuestRegistry.getQuest(MENOS)) != null, "Missing Menos actor was bypassed");
+            helper.assertTrue(StoryQuestService.pendingReason(QuestRegistry.getQuest(MENOS)) == null, "The registered Menos is still reported as a missing boss");
+            // The pending mechanism is proven with a catalog copy whose Menos is replaced by an unregistered id.
+            try (var unregistered = UnregisteredBossFixture.install("MAIN-SUB-06B")) {
+                helper.assertTrue(StoryQuestService.pendingReason(QuestRegistry.getQuest(MENOS)) != null, "Unregistered Menos actor was bypassed");
+                QuestService.startQuest(player, MENOS, wrong);
+                var pending = quests.getProgress(MENOS);
+                CampaignMission.begin(player, QuestRegistry.getQuest(MENOS), -1);
+                helper.assertTrue(pending != null && pending.getStatus() == QuestStatus.ACCEPTED && !pending.isEncounterStarted()
+                        && pending.getEncounterActor() == null && !quests.isCompleted(MENOS)
+                        && !QuestAvailabilityChecker.isVisible(data(player), QuestRegistry.getQuest("shinigami_substitute:8")),
+                        "Unregistered Menos spawned, completed or unlocked the next mission");
+            }
         } finally { StoryQuestService.cleanup(player, BAIT); uryu.discard(); wrong.discard(); copy.discard(); }
         helper.succeed();
     }

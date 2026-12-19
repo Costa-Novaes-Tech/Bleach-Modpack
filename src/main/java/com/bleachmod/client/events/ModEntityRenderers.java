@@ -33,6 +33,11 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.SEELE_SCHNEIDER_PROJECTILE.get(), com.bleachmod.client.quincy.SeeleSchneiderRenderer::new);
         event.registerEntityRenderer(ModEntities.SPRENGER_NODE.get(), com.bleachmod.client.quincy.SprengerNodeRenderer::new);
         event.registerEntityRenderer(ModEntities.ACIDWIRE.get(), com.bleachmod.client.model.AcidwireRenderer::new);
+        event.registerEntityRenderer(ModEntities.STORY_SHRIEKER.get(), com.bleachmod.client.model.StoryShriekerRenderer::new);
+        event.registerEntityRenderer(ModEntities.STORY_GRAND_FISHER.get(), com.bleachmod.client.model.StoryGrandFisherRenderer::new);
+        event.registerEntityRenderer(ModEntities.GRAND_FISHER_LURE.get(), com.bleachmod.client.model.GrandFisherLureRenderer::new);
+        event.registerEntityRenderer(ModEntities.STORY_MENOS.get(), com.bleachmod.client.model.StoryMenosRenderer::new);
+        event.registerEntityRenderer(ModEntities.STORY_RENJI_KARAKURA.get(), com.bleachmod.client.model.StoryRenjiRenderer::new);
         event.registerEntityRenderer(ModEntities.TRAINING_URURU.get(), TrainingActorRenderer::new);
         event.registerEntityRenderer(ModEntities.TRAINING_URAHARA.get(), TrainingActorRenderer::new);
         event.registerEntityRenderer(ModEntities.ICE_DRAGON.get(), com.bleachmod.client.model.IceDragonRenderer::new);

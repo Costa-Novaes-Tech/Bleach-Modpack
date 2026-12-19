@@ -30,6 +30,16 @@ public final class ChadQuestGameTests {
 
     @GameTest(template = "campaign_arena")
     public static void chadRequiresCorrectNpcContextAndInstance(GameTestHelper helper) {
+        helper.assertTrue(StoryQuestService.pendingReason(QuestRegistry.getQuest(KEY)) == null,
+                "The registered Shrieker is still reported as a missing boss");
+        // The pending mechanism is proven with a catalog copy whose Shrieker is replaced by an unregistered id.
+        try (var unregistered = UnregisteredBossFixture.install("MAIN-SUB-03")) {
+            unregisteredShriekerStaysPending(helper);
+        }
+        helper.succeed();
+    }
+
+    private static void unregisteredShriekerStaysPending(GameTestHelper helper) {
         String context = RukiaOpeningQuest.CHAD_CONTEXT;
         var chad = npc(helper, ModEntities.NPC_SADO_YASUTORA.get(), context, 1);
         var otherChad = npc(helper, ModEntities.NPC_SADO_YASUTORA.get(), context, 2);
@@ -55,7 +65,6 @@ public final class ChadQuestGameTests {
         helper.assertTrue(chad.getUUID().equals(quests.getWaypoint(KEY).entityId())
                 && !QuestAvailabilityChecker.isVisible(data(player), QuestRegistry.getQuest(KON)), "Pending combat changed navigation or unlocked Kon");
         chad.discard(); otherChad.discard(); unscopedChad.discard(); rukia.discard();
-        helper.succeed();
     }
 
     @GameTest(template = "campaign_arena")

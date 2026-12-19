@@ -112,6 +112,16 @@ public final class StoryQuestGameTests {
 
     @GameTest(template = "empty")
     public static void missingBossIsAcceptedWithoutSpawnCompletionOrNextQuestUnlock(GameTestHelper helper) {
+        helper.assertTrue(StoryQuestService.pendingReason(QuestRegistry.getQuest("shinigami_substitute:5")) == null,
+                "The registered Grand Fisher is still reported as a missing boss");
+        // The pending mechanism is proven with a catalog copy whose Grand Fisher is replaced by an unregistered id.
+        try (var unregistered = UnregisteredBossFixture.install("MAIN-SUB-05")) {
+            unregisteredBossStaysPending(helper);
+        }
+        helper.succeed();
+    }
+
+    private static void unregisteredBossStaysPending(GameTestHelper helper) {
         var player = player(helper); var npc = rukia(helper, "karakura_cemiterio"); player.setPos(npc.position());
         var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
         data.getPlayerQuestData().completeQuest("shinigami_substitute:1");
@@ -126,7 +136,7 @@ public final class StoryQuestGameTests {
         QuestService.incrementObjective(player, data, "shinigami_substitute:5", QuestRegistry.getQuest("shinigami_substitute:5"), 0, 1);
         helper.assertTrue(!data.getPlayerQuestData().isCompleted("shinigami_substitute:5"), "Absent boss granted victory");
         helper.assertTrue(!QuestAvailabilityChecker.isVisible(data, QuestRegistry.getQuest("shinigami_substitute:6")), "Skipped pending encounter");
-        npc.discard(); helper.succeed();
+        npc.discard();
     }
 
     @GameTest(template = "empty")

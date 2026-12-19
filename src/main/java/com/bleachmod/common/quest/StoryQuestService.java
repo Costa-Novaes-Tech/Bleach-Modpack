@@ -209,7 +209,8 @@ public final class StoryQuestService {
                     mob.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5, player.getYRot(), 0);
                     if (level.getWorldBorder().isWithinBounds(mob.getBoundingBox()) && level.noCollision(mob)
                             && !level.containsAnyLiquid(mob.getBoundingBox()) && mob.distanceToSqr(player) >= 16
-                            && prepared.stream().noneMatch(other -> other.getBoundingBox().intersects(mob.getBoundingBox()))) return true;
+                            && prepared.stream().noneMatch(other -> other.getBoundingBox().intersects(mob.getBoundingBox()))
+                            && (!(mob instanceof com.bleachmod.entity.StoryMenosEntity) || com.bleachmod.entity.StoryMenosEntity.hasHeadroom(level, pos))) return true;
                 }
             }
         }

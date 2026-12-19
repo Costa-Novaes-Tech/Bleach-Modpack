@@ -437,3 +437,46 @@ O usuário pediu para corrigir as 5 lacunas da versão integrada. Os valores fic
 - Calibrar os valores em jogo.
 - Não houve captura de QA no cliente do aparo e do aviso antes do início.
 - Continuam valendo as pendências da integração: missão 5, Renji e o local do campo no mapa.
+
+### Chefes do arco Substituto: Shrieker, Grand Fisher, Menos e Renji — 19/12/2026
+
+O catálogo já reservava as 4 entidades, e a campanha travava na missão 3. Decisão do usuário: **comportamento definitivo agora, modelo provisório**. As fichas foram aprovadas com dois ajustes: nenhum golpe tira mais de 45% da vida base (20, ou seja, até 9 de dano) e o Menos só nasce com 9 blocos livres para cima.
+
+**O que vale para os 4:**
+- Base comum em `StoryBossEntity`, no padrão do Acidwire.
+- Só o dono da tentativa vira alvo, vê a barra de chefe e ganha o crédito.
+- O dano só sai no tick de impacto, e as recargas são salvas no save.
+- O encontro, a nova tentativa e a falha usam o `spawnEncounter` genérico.
+
+**Golpes** (preparo, momento do impacto e dano em ticks e HP, na dificuldade Normal):
+
+| Chefe | Vida | Golpes | Desfecho |
+|---|---|---|---|
+| Shrieker (`story_shrieker`, 1,6×3,2) | 200 | garra t10, 6 · sanguessugas-bomba, marca em t16 e explode em t46 com raio 2, 5 · grito t20, raio 5, 3 e lentidão | morre; o texto o manda ao Inferno |
+| Grand Fisher (`story_grand_fisher`, 2,6×4,2) | 320 | varredura de 120° t14, 7 · investida t18–30, 8 · isca a 6 blocos: em t40 fecha, puxa e dá 6; um golpe nela atordoa o GF por 40 ticks | retirada: some em fumaça, e o texto diz que escapou |
+| Menos Grande (`story_menos`, 3,2×9,0) | 420 | pisão t24, 8 · cero: mira trava em t35, dispara em t50 num feixe de 24 blocos, 9 · sucção t20–60, 1 a cada 10 ticks | recua em texto |
+| Renji (`story_renji_karakura`, 0,6×1,95) | 380 | fase 1: combo t8 e t16, 5+5, e shunpo · a 60% de vida, "Hoero, Zabimaru" por 30 ticks · fase 2: chicote t16 com alcance 9, 8, e varredura de 180° t22, 7 | sem morte; o texto fala de Byakuya e da prisão da Rukia |
+
+**Visual provisório:** um renderer isolado por chefe, todos com modelos que já existem.
+- Shrieker: Hollow voador escalado.
+- Grand Fisher e Menos: hollow_boss escalado.
+- Isca: humanoide.
+- Renji: humanoide com a skin dele e uma Asauchi.
+
+**Testes:** 482 GameTests passando, com cerca de 45 novos em `StoryBossGameTests`. Eles cobrem:
+- tempos de cada golpe e esquiva;
+- o comportamento especial de cada chefe;
+- o teto de dano;
+- o "no_space" do Menos;
+- o fluxo real de missão de cada chefe;
+- o catálogo sem pendência.
+
+Três testes antigos afirmavam que o chefe não existia: o do Chad, o da missão 5 e o do Menos. Eles passaram a usar `UnregisteredBossFixture`, que troca o chefe por um id não registrado, então o mecanismo de "chefe pendente" continua provado. Também afirmam que o catálogo real não está mais pendente.
+
+**Pendências:**
+- Na dificuldade Difícil, o vanilla multiplica o dano de monstro por 1,5, então o teto de 45% vale para a Normal. Decidir se o teto vira absoluto.
+- Modelos, animações e cinemáticas definitivos devem seguir os tempos desta tabela.
+- O cânone ainda precisa ser conferido: grito do Shrieker, como a isca funciona, sucção do Menos e Higa Zekkō fora.
+- Não houve captura de QA no cliente.
+- Calibrar os valores em jogo.
+- Na missão do Chad, a morte do dono falha a missão e o Chad a oferece de novo. Esse comportamento já existia e não é a nova tentativa automática.
