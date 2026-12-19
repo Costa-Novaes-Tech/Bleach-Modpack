@@ -11,6 +11,8 @@ import java.util.UUID;
 
 public final class ProgressionService {
     private static final UUID VITALITY_MODIFIER_ID = UUID.fromString("3a62a536-8846-4b19-b3ce-31f76d1ddd18");
+    /** SP price of Shunpo, bought from Yoruichi. */
+    public static final int SHUNPO_COST = 100;
     private ProgressionService() {}
     public static boolean purchaseSkill(ServerPlayer player, PlayerData data, String id, int mentorEntityId) {
         com.bleachmod.entity.QuestNpcEntity npc = null;
@@ -38,7 +40,7 @@ public final class ProgressionService {
             if (!"shinigami".equals(data.getCharacter().getRace())) return false;
             if (data.getSkills().getLevel("shunpo") >= 1) return false;
             if (data.getResources().isStaminaExhausted()) return false;
-            if (!data.getResources().consumeTrainingPoints(100)) return false;
+            if (!data.getResources().consumeTrainingPoints(SHUNPO_COST)) return false;
             data.getSkills().registerOrUpdate("shunpo", 1);
             data.getSkills().setSkillLevel("shunpo", 1);
             data.getCharacter().setMastery("hoho", "shunpo", 0.0D);

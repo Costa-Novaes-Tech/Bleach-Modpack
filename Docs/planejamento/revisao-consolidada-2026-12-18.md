@@ -258,4 +258,42 @@ Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrad
 
 Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador.
 
-**Próxima:** etapa f, a tecla K vira a tela de caminho.
+### Etapa f — feita em 19/12/2026
+
+O desenho foi aprovado pelo usuário com quatro recomendações e cinco ajustes da revisão.
+
+**O que mudou no jogo:**
+
+- A tecla K abre a **tela de caminho**, na página que tem o primeiro item disponível. Os atributos ficam a um clique, no botão do rodapé. O botão provisório de oferta saiu.
+- Ordem do caminho: técnicas da forma selada → Shikai e técnicas → Bankai e técnicas → Shunpo. Os slots que não existem na Zanpakutō não aparecem; a Asauchi mostra só a liberação de protótipo e o Shunpo. São 7 cartões por página, com as setas do diário.
+- Estados do M14, cada um com o motivo no cartão e no tooltip:
+  - **trancada** ("Era 5");
+  - **com requisito** ("falta descobrir", "compre a Shikai antes", "Mastery 12/20", "esquivas 1/3");
+  - **disponível** (preço; o botão só acende se o SP dá);
+  - **adquirida** (Mastery);
+  - **incompatível** (técnica comprada de outra forma que não a ativa).
+- **Comprometida** não entrou, porque o código ainda não tem dado de perda.
+- Compra com confirmação (R2): o primeiro clique mostra "Confirmar 300 SP? (sobra 40)" na linha do cartão; o segundo, em até 3 s, compra. Um clique fora ou o tempo cancelam.
+- O SP mostra o que espera no diário: "SP 340 (+200 no diário)", somando os prêmios de SP ainda não resgatados de missões concluídas.
+- **Acompanhar:** o clique direito num cartão não comprado fixa o objetivo. O HUD de missões ganha um card "Caminho: Shikai — Mastery 12/20", que some quando a capacidade é adquirida. O objetivo fica só no cliente e se perde ao sair do jogo (decisão aprovada).
+
+**Código:** `PathModel` (puro, em `common/progression`) calcula os estados; `StatusScreen`, `PathTexts`, `PathTracker` e `TrackedQuestHud` só desenham. O layout `character.json` reaproveita as texturas que já existiam. Nenhuma mudança de save.
+
+**Pendências:**
+
+- A R-2 pôs o Shunpo na era 02, mas o código não tem essa trava. A tela mostra só o requisito da Yoruichi.
+- A tela de caminho ainda não abre pela aba Caminho do diário (M14-01C); essa aba é da fase 2.
+- O estado **comprometida** espera as regras de perda do M07.
+
+**Testes:** 383 GameTests passando. São 9 novos em `PathModelGameTests`: trancada pela era, requisitos com motivo, disponível com e sem SP (compra recusada sem SP), adquirida com Mastery, incompatível, Shunpo, Asauchi, ordem do caminho e SP pendente.
+
+**Captura no cliente de QA:** feita com `./gradlew runClient -PpathScreenQa=true` sob Xvfb (`PathScreenQaBootstrap`, Senbonzakura com Shikai comprada). Três capturas, em `run/path-screen-qa/evidence/` (fora do git):
+- vista Caminho, página 1/3, com adquirida, requisito de Mastery e incompatível;
+- vista Atributos;
+- card "Caminho: … — Mastery 0/20" no HUD.
+
+Os cliques de confirmação e a compra pela tela não foram exercitados no cliente; a compra e a recusa estão cobertas pelos GameTests do modelo. Nomes longos de técnica aparecem cortados no cartão (o tooltip mostra inteiro). Para rodar sob Xvfb pela primeira vez, o `run/path-screen-qa/options.txt` precisa de `onboardAccessibility:false`.
+
+Feito com subagente implementador (Sonnet). A revisão foi feita pelo orquestrador.
+
+**Próxima:** etapa g, a primeira Zanpakutō é escolhida ao concluir a MAIN-SUB-PREP-01 e a liberação da Asauchi sai.

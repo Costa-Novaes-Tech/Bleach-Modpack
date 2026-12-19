@@ -1,6 +1,10 @@
 package com.bleachmod.client.hud;
 
+import com.bleachmod.client.gui.PathTexts;
+import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.data.PlayerCapability;
+import com.bleachmod.common.data.PlayerData;
+import com.bleachmod.common.progression.PathModel;
 import com.bleachmod.common.quest.PlayerQuestData;
 import com.bleachmod.common.quest.Quest;
 import com.bleachmod.common.quest.QuestProgress;
@@ -29,15 +33,17 @@ public final class TrackedQuestHud {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui || mc.options.renderDebug) return;
         PlayerCapability.get(mc.player).ifPresent(data ->
-                render(mc, graphics, data.getPlayerQuestData(), width, height,
+                render(mc, graphics, data, width, height,
                         data.isDataLoaded() && data.getStatus().hasCreatedCharacter()
                                 && "shinigami".equals(data.getCharacter().getRace())));
     };
 
-    private static void render(Minecraft mc, GuiGraphics graphics, PlayerQuestData data, int screenWidth, int screenHeight, boolean hasZanpakutoGuide) {
+    private static void render(Minecraft mc, GuiGraphics graphics, PlayerData playerData, int screenWidth, int screenHeight, boolean hasZanpakutoGuide) {
+        PlayerQuestData data = playerData.getPlayerQuestData();
         List<Quest> accepted = data.getAcceptedQuestsForHud().stream()
                 .filter(q -> !q.isStory() || hasZanpakutoGuide).toList();
-        if (accepted.isEmpty()) return;
+        PathModel.PathEntry path = PathTracker.current(playerData);
+        if (accepted.isEmpty() && path == null) return;
         int width = Math.min(224, screenWidth / 2 - 12);
         var status = com.bleachmod.client.gui.layout.GuiLayouts.get("hud_status");
         if (status != null) {
@@ -50,8 +56,10 @@ public final class TrackedQuestHud {
         int bottom = Math.min(screenHeight - 65, screenHeight * 2 / 3);
         if (hasZanpakutoGuide) bottom = Math.min(bottom, (int) ZanpakutoHud.topEdge(screenWidth, screenHeight) - 6);
         if (bottom < 80) return;
-        graphics.drawString(mc.font, Component.translatable("hud.bleachmod.quests.title", accepted.size()), x + 6, y, MUTED, false);
-        y += 14;
+        if (!accepted.isEmpty()) {
+            graphics.drawString(mc.font, Component.translatable("hud.bleachmod.quests.title", accepted.size()), x + 6, y, MUTED, false);
+            y += 14;
+        }
         int shown = 0;
         for (Quest quest : accepted) {
             if (shown == MAX_CARDS) break;
@@ -88,9 +96,25 @@ public final class TrackedQuestHud {
             y += cardHeight + 4;
             shown++;
         }
+        if (path != null) y = renderPath(mc, graphics, playerData.getCharacter(), path, x, y, width, bottom);
         if (shown < accepted.size()) {
             graphics.drawString(mc.font, Component.translatable("hud.bleachmod.quests.more", accepted.size() - shown), x + 6, y, MUTED, false);
         }
+    }
+
+    /** One card in the quest style for the pinned path entry; returns the y below it. */
+    private static int renderPath(Minecraft mc, GuiGraphics graphics, CharacterData character, PathModel.PathEntry path,
+                                  int x, int y, int width, int bottom) {
+        List<FormattedCharSequence> lines = mc.font.split(Component.translatable("hud.bleachmod.path",
+                PathTexts.name(character, path), PathTexts.shortState(character, path)), width - 16);
+        int count = Math.min(lines.size(), 2);
+        int cardHeight = 8 + count * LINE_HEIGHT;
+        if (y + cardHeight + 14 > bottom) return y;
+        graphics.fill(x, y, x + width, y + cardHeight, 0xB3171321);
+        graphics.fill(x, y, x + 2, y + cardHeight, 0xFF71647F);
+        for (int i = 0; i < count; i++) graphics.drawString(mc.font, lines.get(i), x + 8, y + 4 + i * LINE_HEIGHT,
+                path.state() == PathModel.State.AVAILABLE && path.affordable() ? 0x9BE8A0 : MUTED, false);
+        return y + cardHeight + 4;
     }
 
     private static void renderNavigation(Minecraft mc, GuiGraphics g, Quest quest, QuestWaypoint waypoint,

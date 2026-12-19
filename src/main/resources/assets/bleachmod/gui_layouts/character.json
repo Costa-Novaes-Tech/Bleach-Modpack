@@ -16,23 +16,35 @@
 
     {"id": "info_panel", "type": "image", "texture": "character/info_panel.png", "pos": [337, 79]},
     {"id": "divider", "type": "image", "texture": "character/divider_flame.png", "pos": [337, 192]},
-    {"id": "sp", "type": "text", "text": "{sp}", "pos": [356, 104], "valign": "middle", "color": "#9BE8A0"},
+    {"id": "sp", "type": "text", "text": "{sp}", "pos": [356, 104], "valign": "middle", "color": "#9BE8A0", "max_width": 240},
     {"id": "bp", "type": "text", "text": "{bp}", "pos": [607, 104], "valign": "middle", "color": "#F4D35E"},
     {"id": "forms", "type": "text", "text": "{forms}", "pos": [356, 132], "valign": "middle", "max_width": 470},
     {"id": "shikai_mastery", "type": "text", "text": "{shikai_mastery}", "pos": [356, 158], "valign": "middle", "color": "#CAB7FF"},
     {"id": "bankai_mastery", "type": "text", "text": "{bankai_mastery}", "pos": [356, 180], "valign": "middle", "color": "#CAB7FF"},
 
-    {"id": "attr{i}_card", "type": "image", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "texture": "character/attribute_card.png", "pos": [337, 222]},
-    {"id": "attr{i}_icon", "type": "image", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "texture": "character/attribute_icons.png", "cells": 7, "cell": "{i}", "pos": [346, 230]},
-    {"id": "attr{i}_label", "type": "text", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "text": "{attr{i}_label}", "pos": [393, 244], "valign": "middle", "scale": 0.9, "max_width": 112},
-    {"id": "attr{i}_buy", "type": "button", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [509, 230], "enabled_if": "attr{i}_ok", "action": "buy:{i}", "text": "{attr{i}_cost}", "scale": 0.8, "tooltip": "{attr{i}_tip}"},
-    {"id": "attr{i}_card", "type": "image", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "texture": "character/attribute_card.png", "pos": [598, 222]},
-    {"id": "attr{i}_icon", "type": "image", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "texture": "character/attribute_icons.png", "cells": 7, "cell": "{i}", "pos": [607, 230]},
-    {"id": "attr{i}_label", "type": "text", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "text": "{attr{i}_label}", "pos": [654, 244], "valign": "middle", "scale": 0.9, "max_width": 112},
-    {"id": "attr{i}_buy", "type": "button", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [770, 230], "enabled_if": "attr{i}_ok", "action": "buy:{i}", "text": "{attr{i}_cost}", "scale": 0.8, "tooltip": "{attr{i}_tip}"},
+    {"id": "attr{i}_card", "visible_if": "attr_view", "type": "image", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "texture": "character/attribute_card.png", "pos": [337, 222]},
+    {"id": "attr{i}_icon", "visible_if": "attr_view", "type": "image", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "texture": "character/attribute_icons.png", "cells": 7, "cell": "{i}", "pos": [346, 230]},
+    {"id": "attr{i}_label", "visible_if": "attr_view", "type": "text", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "text": "{attr{i}_label}", "pos": [393, 244], "valign": "middle", "scale": 0.9, "max_width": 112},
+    {"id": "attr{i}_buy", "visible_if": "attr_view", "type": "button", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [509, 230], "enabled_if": "attr{i}_ok", "action": "buy:{i}", "text": "{attr{i}_cost}", "scale": 0.8, "tooltip": "{attr{i}_tip}"},
+    {"id": "attr{i}_card", "visible_if": "attr_view", "type": "image", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "texture": "character/attribute_card.png", "pos": [598, 222]},
+    {"id": "attr{i}_icon", "visible_if": "attr_view", "type": "image", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "texture": "character/attribute_icons.png", "cells": 7, "cell": "{i}", "pos": [607, 230]},
+    {"id": "attr{i}_label", "visible_if": "attr_view", "type": "text", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "text": "{attr{i}_label}", "pos": [654, 244], "valign": "middle", "scale": 0.9, "max_width": 112},
+    {"id": "attr{i}_buy", "visible_if": "attr_view", "type": "button", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [770, 230], "enabled_if": "attr{i}_ok", "action": "buy:{i}", "text": "{attr{i}_cost}", "scale": 0.8, "tooltip": "{attr{i}_tip}"},
 
+    {"id": "path{i}_card", "type": "button", "visible_if": "path{i}_show", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "texture": "character/attribute_card.png", "states": ["normal"], "pos": [337, 222], "action": "pick:{i}", "tooltip": "{path{i}_tip}"},
+    {"id": "path{i}_name", "type": "text", "visible_if": "path{i}_show", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "text": "{path{i}_name}", "pos": [350, 240], "valign": "middle", "scale": 0.9, "max_width": 150},
+    {"id": "path{i}_state", "type": "text", "visible_if": "path{i}_show", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "text": "{path{i}_state}", "pos": [350, 255], "valign": "middle", "scale": 0.75, "color": "#BDB5CA", "color_if": {"path{i}_ok": "#9BE8A0", "path{i}_done": "#CAB7FF"}, "max_width": 150},
+    {"id": "path{i}_buy", "type": "button", "visible_if": "path{i}_show", "repeat": {"count": 4, "start": 0, "step": [0, 51]}, "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [509, 230], "enabled_if": "path{i}_ok", "action": "buy:{i}", "text": "{path{i}_cost}", "scale": 0.8, "tooltip": "{path{i}_tip}"},
+    {"id": "path{i}_card", "type": "button", "visible_if": "path{i}_show", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "texture": "character/attribute_card.png", "states": ["normal"], "pos": [598, 222], "action": "pick:{i}", "tooltip": "{path{i}_tip}"},
+    {"id": "path{i}_name", "type": "text", "visible_if": "path{i}_show", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "text": "{path{i}_name}", "pos": [611, 240], "valign": "middle", "scale": 0.9, "max_width": 150},
+    {"id": "path{i}_state", "type": "text", "visible_if": "path{i}_show", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "text": "{path{i}_state}", "pos": [611, 255], "valign": "middle", "scale": 0.75, "color": "#BDB5CA", "color_if": {"path{i}_ok": "#9BE8A0", "path{i}_done": "#CAB7FF"}, "max_width": 150},
+    {"id": "path{i}_buy", "type": "button", "visible_if": "path{i}_show", "repeat": {"count": 3, "start": 4, "step": [0, 51]}, "texture": "character/buy_button.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [770, 230], "enabled_if": "path{i}_ok", "action": "buy:{i}", "text": "{path{i}_cost}", "scale": 0.8, "tooltip": "{path{i}_tip}"},
+
+    {"id": "path_prev", "type": "button", "visible_if": "path_view", "texture": "journal/page_prev.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [700, 150], "enabled_if": "can_prev", "action": "page_prev"},
+    {"id": "path_page", "type": "text", "visible_if": "path_view", "text": "{path_page}", "pos": [770, 167], "align": "center", "valign": "middle", "color": "#CAB7FF"},
+    {"id": "path_next", "type": "button", "visible_if": "path_view", "texture": "journal/page_next.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [790, 150], "enabled_if": "can_next", "action": "page_next"},
     {"id": "flame_left", "type": "image", "texture": "ui/corner_flame_left.png", "pos": [12, 410]},
     {"id": "flame_right", "type": "image", "texture": "ui/corner_flame_right.png", "pos": [856, 410]},
-    {"id": "skill", "type": "button", "texture": "ui/footer_character.png", "states": ["normal", "hover", "pressed", "dim"], "pos": [72, 431], "enabled_if": "skill_ok", "action": "skill", "text": "{skill_label}", "scale": 0.9, "color": "#D8E6F5", "disabled_color": "#9AA6B8", "tooltip": "{skill_tip}"}
+    {"id": "view_toggle", "type": "button", "texture": "ui/footer_character.png", "states": ["normal", "hover", "pressed", "dim"], "pos": [72, 431], "action": "toggle_view", "text": "{toggle_label}", "scale": 0.9, "color": "#D8E6F5", "disabled_color": "#9AA6B8", "tooltip": "{toggle_tip}"}
   ]
 }
