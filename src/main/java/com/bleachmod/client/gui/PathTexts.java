@@ -4,6 +4,7 @@ import com.bleachmod.client.hud.PathTracker;
 import com.bleachmod.client.hud.ZanpakutoHud;
 import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.evolution.FormNames;
+import com.bleachmod.common.progression.PathModel;
 import com.bleachmod.common.progression.PathModel.PathEntry;
 import com.bleachmod.common.progression.PathModel.State;
 import net.minecraft.network.chat.Component;
@@ -12,7 +13,12 @@ import net.minecraft.network.chat.Component;
 public final class PathTexts {
     private PathTexts() {}
 
+    private static boolean first(PathEntry entry) { return PathModel.FIRST_ZANPAKUTO.equals(entry.id()); }
+
+    private static Component swordName(String identity) { return Component.translatable("item.bleachmod." + identity); }
+
     public static Component name(CharacterData character, PathEntry entry) {
+        if (first(entry)) return Component.translatable("screen.bleachmod.path.first_zanpakuto");
         if (entry.isShunpo()) return Component.translatable("ability.bleachmod.shunpo");
         if (entry.slot() == 0) return FormNames.of(character, entry.form());
         return Component.translatable(ZanpakutoHud.abilityKey(character.getZanpakutoIdentity(), entry.form(), entry.slot()));
@@ -20,6 +26,11 @@ public final class PathTexts {
 
     /** Price when buyable, else the short status ("Era 5", "Maestria 12/20", ...). */
     public static Component shortState(CharacterData character, PathEntry entry) {
+        if (first(entry)) return switch (entry.state()) {
+            case AVAILABLE -> Component.translatable("screen.bleachmod.path.short.choose");
+            case ACQUIRED -> Component.translatable("screen.bleachmod.path.short.chosen", swordName(entry.form()));
+            default -> Component.translatable("screen.bleachmod.path.short.quest");
+        };
         return switch (entry.state()) {
             case AVAILABLE -> Component.translatable("screen.bleachmod.buy", entry.cost());
             case LOCKED -> Component.translatable("screen.bleachmod.path.short.era", entry.requiresEra());
@@ -55,6 +66,16 @@ public final class PathTexts {
 
     /** Full reason, the cost line for buyable entries and the right-click hint. */
     public static Component tooltip(CharacterData character, PathEntry entry, int points) {
+        if (first(entry)) {
+            Component tip = switch (entry.state()) {
+                case AVAILABLE -> Component.translatable("screen.bleachmod.path.tip.first_available");
+                case ACQUIRED -> Component.translatable("screen.bleachmod.path.tip.first_acquired", swordName(entry.form()));
+                default -> Component.translatable("screen.bleachmod.path.tip.first_quest");
+            };
+            if (entry.state() == State.ACQUIRED) return tip;
+            return tip.copy().append("\n").append(Component.translatable(PathTracker.isTracked(entry.id())
+                    ? "screen.bleachmod.path.tip.untrack" : "screen.bleachmod.path.tip.track"));
+        }
         Component name = name(character, entry);
         Component reason = switch (entry.state()) {
             case AVAILABLE -> Component.translatable("screen.bleachmod.path.tip.available", name, entry.cost()).append("\n")

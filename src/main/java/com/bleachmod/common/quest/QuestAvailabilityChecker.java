@@ -16,6 +16,8 @@ public final class QuestAvailabilityChecker {
         if (quest == null) {
             return false;
         }
+        // First-Zanpakuto stubs start only through the Inner World choice, never from an NPC or the panel.
+        if (com.bleachmod.common.technique.FirstZanpakutoChoice.isStubQuest(questKey)) return false;
         var progress = data.getPlayerQuestData().getProgress(questKey);
         if (progress != null && !progress.matchesDefinition(quest)) return false;
         QuestStatus status = data.getPlayerQuestData().getStatus(questKey);
@@ -38,6 +40,8 @@ public final class QuestAvailabilityChecker {
 
     public static boolean isVisible(PlayerData data, Quest quest) {
         if (!quest.isStory()) return true;
+        if (com.bleachmod.common.technique.FirstZanpakutoChoice.isStubQuest(quest.getQuestKey()))
+            return data != null && data.getPlayerQuestData().getStatus(quest.getQuestKey()) != QuestStatus.NOT_STARTED;
         if (data == null || !data.getStatus().hasCreatedCharacter()
                 || !"shinigami".equals(data.getCharacter().getRace())) return false;
         if (data.getPlayerQuestData().getStatus(quest.getQuestKey()) != QuestStatus.NOT_STARTED) return true;

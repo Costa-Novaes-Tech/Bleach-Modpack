@@ -80,8 +80,27 @@ public class CharacterData {
             if (unlockedForms.contains(bankai) || purchasedForms.contains(bankai)) legacyBankaiExempt.add(id);
         }
     }
+    /** Phase 1.4 g: the one-time choice of the first Zanpakuto (Inner World) was made. Dev binds never touch it. */
+    private boolean firstZanpakutoChosen;
+    /** Phase 1.4 g: save from before the Asauchi release was removed; keeps and may still buy its Asauchi Shikai/Bankai. */
+    private boolean asauchiReleaseLegacy;
+    public boolean isFirstZanpakutoChosen() { return firstZanpakutoChosen; }
+    public void setFirstZanpakutoChosen(boolean value) { firstZanpakutoChosen = value; }
+    public boolean isAsauchiReleaseLegacy() { return asauchiReleaseLegacy; }
+    public void setAsauchiReleaseLegacy(boolean value) { asauchiReleaseLegacy = value; }
+    /**
+     * Save schema 12: the Asauchi release no longer exists for new characters. A character that already discovered or bought
+     * an Asauchi Shikai/Bankai keeps it; a Shinigami already bound to another Zanpakuto (dev bind) counts as having chosen.
+     */
+    public void migrateFirstChoice() {
+        for (String form : java.util.List.of("shikai", "bankai")) {
+            String key = formKey(ASAUCHI, form);
+            if (unlockedForms.contains(key) || purchasedForms.contains(key)) asauchiReleaseLegacy = true;
+        }
+        if (com.bleachmod.Reference.RACE_SHINIGAMI.equals(race) && !ASAUCHI.equals(zanpakutoIdentity)) firstZanpakutoChosen = true;
+    }
     public boolean isFormPurchased(String form) { return supportsForm(form) && ("sealed".equals(form) || purchasedForms.contains(identityKey(form))); }
-    // The Asauchi keeps its prototype release until the first Zanpakuto choice replaces it (phase 1.4 g).
+    // Raw storage: the rule that new characters cannot buy the Asauchi release lives in ProgressionService (phase 1.4 g).
     public void purchaseForm(String form) { if (supportsForm(form) && !"sealed".equals(form)) purchasedForms.add(identityKey(form)); }
     public boolean isTechniquePurchased(String form, int slot) { return slot >= 1 && slot <= 4 && purchasedTechniques.contains(techniqueKey(form, slot)); }
     public void purchaseTechnique(String form, int slot) { if (supportsForm(form) && !ASAUCHI.equals(zanpakutoIdentity) && slot >= 1 && slot <= 4) purchasedTechniques.add(techniqueKey(form, slot)); }
@@ -270,6 +289,8 @@ public class CharacterData {
         CompoundTag boughtTechniques = new CompoundTag(); purchasedTechniques.forEach(key -> boughtTechniques.putBoolean(key, true));
         tag.put("purchasedTechniques", boughtTechniques);
         tag.putInt("personalEra", personalEra);
+        tag.putBoolean("firstZanpakutoChosen", firstZanpakutoChosen);
+        tag.putBoolean("asauchiReleaseLegacy", asauchiReleaseLegacy);
         CompoundTag exempt = new CompoundTag(); legacyBankaiExempt.forEach(key -> exempt.putBoolean(key, true)); tag.put("bankaiExempt", exempt);
         CompoundTag pending = new CompoundTag(); bankaiPending.forEach(key -> pending.putBoolean(key, true)); tag.put("bankaiPending", pending);
         CompoundTag mastery = new CompoundTag(); techniqueMasteries.forEach(mastery::putDouble); tag.put("techniqueMasteries", mastery);
@@ -288,6 +309,8 @@ public class CharacterData {
         if (tag.contains("purchasedForms")) { purchasedForms.clear(); purchasedForms.addAll(tag.getCompound("purchasedForms").getAllKeys()); }
         if (tag.contains("purchasedTechniques")) { purchasedTechniques.clear(); purchasedTechniques.addAll(tag.getCompound("purchasedTechniques").getAllKeys()); }
         if (tag.contains("personalEra")) personalEra = Math.max(1, Math.min(tag.getInt("personalEra"), 1000));
+        if (tag.contains("firstZanpakutoChosen")) firstZanpakutoChosen = tag.getBoolean("firstZanpakutoChosen");
+        if (tag.contains("asauchiReleaseLegacy")) asauchiReleaseLegacy = tag.getBoolean("asauchiReleaseLegacy");
         if (tag.contains("bankaiExempt")) { legacyBankaiExempt.clear(); legacyBankaiExempt.addAll(tag.getCompound("bankaiExempt").getAllKeys()); }
         if (tag.contains("bankaiPending")) { bankaiPending.clear(); bankaiPending.addAll(tag.getCompound("bankaiPending").getAllKeys()); }
         if (tag.contains("techniqueMasteries")) {

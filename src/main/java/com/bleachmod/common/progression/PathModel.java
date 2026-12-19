@@ -11,6 +11,7 @@ import com.bleachmod.common.quest.QuestRegistry;
 import com.bleachmod.common.quest.QuestStatus;
 import com.bleachmod.common.quest.rewards.QuestReward;
 import com.bleachmod.common.quest.rewards.TpsReward;
+import com.bleachmod.common.technique.FirstZanpakutoChoice;
 import com.bleachmod.common.technique.TechniqueDefinitions;
 
 import java.util.ArrayList;
@@ -25,12 +26,12 @@ import java.util.List;
 public final class PathModel {
     private PathModel() {}
 
-    public enum Section { SEALED, SHIKAI, BANKAI, SHUNPO }
+    public enum Section { FIRST_ZANPAKUTO, SEALED, SHIKAI, BANKAI, SHUNPO }
 
     public enum State { LOCKED, REQUIREMENT, AVAILABLE, ACQUIRED, INCOMPATIBLE }
 
     /** Why an entry is not buyable (or, for INCOMPATIBLE, why it is idle). */
-    public enum Reason { NONE, ERA, NOT_DISCOVERED, BUY_SHIKAI_FIRST, BUY_FORM_FIRST, MASTERY, DODGES, WRONG_FORM }
+    public enum Reason { NONE, QUEST, ERA, NOT_DISCOVERED, BUY_SHIKAI_FIRST, BUY_FORM_FIRST, MASTERY, DODGES, WRONG_FORM }
 
     /**
      * @param slot     0 for a form (and for Shunpo)
@@ -43,6 +44,9 @@ public final class PathModel {
         public boolean isShunpo() { return section == Section.SHUNPO; }
     }
 
+    /** Id of the entry for the one-time choice of the first Zanpakuto (phase 1.4 g). */
+    public static final String FIRST_ZANPAKUTO = "first_zanpakuto";
+
     public static List<PathEntry> build(PlayerData data) {
         List<PathEntry> entries = new ArrayList<>();
         if (data == null || !data.getStatus().hasCreatedCharacter()
@@ -50,11 +54,15 @@ public final class PathModel {
         CharacterData character = data.getCharacter();
         String identity = character.getZanpakutoIdentity();
         int points = (int) data.getResources().getTrainingPoints();
+        PathEntry first = firstZanpakutoEntry(data, character, identity);
+        if (first != null) entries.add(first);
+        // New characters have no Asauchi release (it was replaced by the first Zanpakuto choice); saves that had it keep it.
+        boolean asauchiRelease = !CharacterData.ASAUCHI.equals(identity) || character.isAsauchiReleaseLegacy();
         for (String form : PriceTable.FORMS) {
             Section section = Section.valueOf(form.toUpperCase(java.util.Locale.ROOT));
-            if (!"sealed".equals(form)) {
+            if (!"sealed".equals(form) && asauchiRelease) {
                 PathEntry entry = formEntry(data, character, identity, form, section, points);
-                // The Asauchi has a prototype release only; its Bankai does not exist (CharacterData keeps it for the first Zanpakuto choice).
+                // The Asauchi has a prototype release only; its Bankai does not exist unless the save already owned it.
                 if (entry != null && !(CharacterData.ASAUCHI.equals(identity) && "bankai".equals(form) && entry.state() != State.ACQUIRED))
                     entries.add(entry);
             }
@@ -66,6 +74,19 @@ public final class PathModel {
         }
         entries.add(shunpoEntry(data, points));
         return entries;
+    }
+
+    /**
+     * The first Zanpakuto choice: a requirement until MAIN-SUB-PREP-01 is done, AVAILABLE while the choice is pending,
+     * ACQUIRED (form = chosen identity) afterwards. A dev-bound identity that never went through the choice shows nothing.
+     */
+    private static PathEntry firstZanpakutoEntry(PlayerData data, CharacterData character, String identity) {
+        if (character.isFirstZanpakutoChosen())
+            return new PathEntry(FIRST_ZANPAKUTO, Section.FIRST_ZANPAKUTO, State.ACQUIRED, identity, 0, -1, false, 0, 0, 0, Reason.NONE);
+        if (!CharacterData.ASAUCHI.equals(identity)) return null;
+        if (FirstZanpakutoChoice.isPending(data))
+            return new PathEntry(FIRST_ZANPAKUTO, Section.FIRST_ZANPAKUTO, State.AVAILABLE, "", 0, -1, true, 0, 0, 0, Reason.NONE);
+        return new PathEntry(FIRST_ZANPAKUTO, Section.FIRST_ZANPAKUTO, State.REQUIREMENT, "", 0, -1, false, 0, 0, 0, Reason.QUEST);
     }
 
     private static PathEntry formEntry(PlayerData data, CharacterData character, String identity, String form, Section section, int points) {
