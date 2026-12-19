@@ -413,6 +413,8 @@ Inimigos de missão usam só a dificuldade de missão; a dificuldade do mundo co
 
 Valores **provisórios**, para calibrar em jogo.
 
+**Pacífico — decidido em 19/12/2026:** o vanilla remove os Monsters no Pacífico, e com eles os chefes de missão. O usuário escolheu **bloquear**: com o mundo no Pacífico, nenhum encontro de combate de missão começa (chefes, Hollows de missão e treinos de combate como a PREP-01), e a tela explica que é preciso mudar a dificuldade do mundo. A missão continua aceita, sem contar falha. Se o mundo passar para o Pacífico no meio de um encontro, a tentativa é interrompida sem contar falha, com aviso. Missões só de conversa e deslocamento seguem normais.
+
 ### M14-05F — Multiplayer — `DECIDIDO`
 
 A dificuldade é de cada jogador; os inimigos de missão já só atacam o dono da tentativa. Em grupo, a regra fica para o M15, com a sugestão de valer a do líder.
