@@ -599,3 +599,13 @@ Os personagens nascem onde aparecem no anime, e o arco vai da MAIN-SUB-01 à MAI
 - A loja ganhou um anel reserva de 60–360 blocos.
 - Teste novo: `IchigoHouseTerrainGameTests`. 557 GameTests passando.
 - Capturas com a casa, sementes 7 e 99, até FINISH complete: `run/arc-qa/screenshots/house-7/` e `house-99/`.
+
+**Pendências pequenas fechadas (20/12/2026):**
+- **Yoruichi × Rukia:** os NPCs de missão colocados perto do jogador pulam colunas a menos de 4 blocos de outro NPC (`QuestNpcEntity.crowded`). A ordem de busca continua determinística. GameTests nas duas ordens.
+- **Restos no mundo de teste:** a causa era o `KonSchoolQuestGameTests`, que deixava um Urahara no índice, e o `ShunpoGameTests`, que deixava a Yoruichi viva. Os testes agora limpam o próprio estado (`TestWorldReset`, `QuestNpcLocations.removeContexts`). Prova: 559 GameTests passando em quatro rodadas, duas sem apagar o mundo e duas com ele apagado.
+- **Modo História, missão 08:** captura com `-ParcQaWorld=history`. A chegada foi real, em `bleachmod:soul_society` (282,121,-34). Imagens em `run/arc-qa/screenshots/history-08/`. Para preparar o estado, as missões 1–9 foram concluídas por `/bleachdev quest complete` (intervenção); a 08 foi jogada de verdade.
+  - Correção: a loja, no Modo História, inspeciona até 250 terrenos e só aceita onde o subsolo também cabe. A semente muda a cada nova tentativa, também no mundo normal.
+  - Pendências:
+    - o custo dessas 250 inspeções pode causar um travamento único quando a loja é colocada;
+    - o spawn da Soul Society fica colado numa parede;
+    - o retorno no Modo História usa o item `travel_human_world` e leva à cidade, não ao subsolo.

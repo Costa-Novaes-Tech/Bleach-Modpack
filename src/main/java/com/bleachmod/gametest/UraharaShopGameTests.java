@@ -298,6 +298,10 @@ public final class UraharaShopGameTests {
                 }
             }
             clear();
+            // A leftover Urahara/Tessai from an earlier run would be found by context before the one under test.
+            TestWorldReset.clearNpcContexts(level, KonSchoolQuest.SHOP, KonSchoolQuest.SCHOOL, "karakura_campo",
+                    UraharaShopEvents.SHOP_AMBIENT, UraharaShopEvents.FIELD_AMBIENT);
+            TestWorldReset.discardNpcs(level, new AABB(base).inflate(160, 80, 160));
         }
 
         /** Earlier runs leave blocks in this persistent test world: start (and end) with clean air. */

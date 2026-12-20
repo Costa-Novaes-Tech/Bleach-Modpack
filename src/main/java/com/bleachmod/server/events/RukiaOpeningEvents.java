@@ -89,7 +89,8 @@ public final class RukiaOpeningEvents {
             if (!level.hasChunkAt(horizontal)) continue;
             BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, horizontal);
             if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)
-                    || Math.abs(pos.getY() - origin.getY()) > 12) continue;
+                    || Math.abs(pos.getY() - origin.getY()) > 12
+                    || QuestNpcEntity.crowded(level, pos)) continue;
             var npc = type.create(level);
             if (npc == null) return;
             npc.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5);

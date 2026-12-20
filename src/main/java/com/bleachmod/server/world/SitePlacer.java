@@ -32,7 +32,8 @@ import java.util.Random;
  */
 public final class SitePlacer {
     private static final int CANDIDATE_STEP = 16;
-    private static final int MAX_PLOTS_TO_INSPECT = 6;
+    /** Plots whose real blocks are read before giving up; History Mode (a built city under a flat generator) asks for more. */
+    public static final int DEFAULT_PLOTS_TO_INSPECT = 6;
     private static final int MAX_RELIEF = 6;
 
     private SitePlacer() {}
@@ -52,6 +53,17 @@ public final class SitePlacer {
      * natural terrain fits (the caller should {@link KarakuraSites#markAttemptFailed} and retry later).
      */
     public static Result place(ServerLevel level, StorySite site, BlockPos center, int minDist, int maxDist, long seed) {
+        return place(level, site, center, minDist, maxDist, seed, DEFAULT_PLOTS_TO_INSPECT);
+    }
+
+    /** {@link #place(ServerLevel, StorySite, BlockPos, int, int, long)} reading up to {@code maxPlots} candidate plots. */
+    public static Result place(ServerLevel level, StorySite site, BlockPos center, int minDist, int maxDist, long seed, int maxPlots) {
+        return place(level, site, center, minDist, maxDist, seed, maxPlots, origin -> true);
+    }
+
+    /** Same, but a natural plot is only used when {@code accept} agrees with its template origin (it counts as inspected otherwise). */
+    public static Result place(ServerLevel level, StorySite site, BlockPos center, int minDist, int maxDist, long seed, int maxPlots,
+                               java.util.function.Predicate<BlockPos> accept) {
         StructureTemplate template = level.getStructureManager().get(site.template()).orElse(null);
         if (template == null) {
             BleachMod.LOGGER.warn("Story site template {} is missing", site.template());
@@ -68,11 +80,11 @@ public final class SitePlacer {
             }
         }
         Collections.shuffle(candidates, new Random(seed ^ ((long) site.ordinal() * 0x9E3779B97F4A7C15L)));
-        int remaining = MAX_PLOTS_TO_INSPECT;
+        int remaining = maxPlots;
         for (BlockPos corner : candidates) {
             if (!looksSuitable(level, corner, size)) continue;
             Plot plot = inspect(level, corner, size);
-            if (plot != null) {
+            if (plot != null && accept.test(plot.origin())) {
                 plot.prepare(level, size);
                 return placeTemplate(level, template, plot.origin());
             }
@@ -103,6 +115,23 @@ public final class SitePlacer {
      * template's own walls seal the room) and the volume must hold no lava; a built block or lava refuses it, returning null and
      * changing nothing. Does not register the site.
      */
+    public static boolean undergroundFits(ServerLevel level, StorySite site, BlockPos top, int depth) {
+        StructureTemplate template = level.getStructureManager().get(site.template()).orElse(null);
+        if (template == null) return false;
+        Vec3i size = template.getSize();
+        BlockPos origin = new BlockPos(top.getX() - size.getX() / 2, top.getY() - depth - size.getY() + 1,
+                top.getZ() - size.getZ() / 2);
+        if (origin.getY() - 1 < level.getMinBuildHeight()) return false;
+        BoundingBox shell = BoundingBox.fromCorners(origin.offset(-1, -1, -1),
+                origin.offset(size.getX(), size.getY(), size.getZ()));
+        if (!level.getWorldBorder().isWithinBounds(new BlockPos(shell.minX(), 0, shell.minZ()))
+                || !level.getWorldBorder().isWithinBounds(new BlockPos(shell.maxX(), 0, shell.maxZ()))) return false;
+        for (int cx = shell.minX() >> 4; cx <= shell.maxX() >> 4; cx++) {
+            for (int cz = shell.minZ() >> 4; cz <= shell.maxZ() >> 4; cz++) level.getChunk(cx, cz);
+        }
+        return onlyNatural(level, shell) && !hasLava(level, volume(origin, size));
+    }
+
     public static Result placeUnderground(ServerLevel level, StorySite site, BlockPos top, int depth) {
         StructureTemplate template = level.getStructureManager().get(site.template()).orElse(null);
         if (template == null) {

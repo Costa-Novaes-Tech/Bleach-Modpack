@@ -27,6 +27,13 @@ public final class QuestNpcLocations extends SavedData {
         if (!location.equals(locations.put(location.entityId(), location))) setDirty();
     }
 
+    /** Drops every entry registered under one of the contexts and returns their entity ids (test isolation). */
+    public java.util.List<UUID> removeContexts(java.util.Collection<String> contexts) {
+        var gone = locations.values().stream().filter(p -> contexts.contains(p.context())).map(QuestWaypoint::entityId).toList();
+        if (!gone.isEmpty()) { gone.forEach(locations::remove); setDirty(); }
+        return gone;
+    }
+
     public void remove(UUID id, ResourceLocation dimension) {
         QuestWaypoint previous = locations.get(id);
         // An old dimension's leave event must not erase a newly registered destination.

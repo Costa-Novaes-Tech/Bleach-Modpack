@@ -119,6 +119,17 @@ public final class QuestNpcEntity extends Mob {
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
 
+    /** Minimum gap between a freshly placed quest NPC and any other one, so two NPCs never share a spot. */
+    public static final double MIN_SPACING = 4.0D;
+
+    /** True when another quest NPC stands within {@link #MIN_SPACING} blocks of {@code pos}. */
+    public static boolean crowded(Level level, net.minecraft.core.BlockPos pos) {
+        var center = Vec3.atBottomCenterOf(pos);
+        return !level.getEntitiesOfClass(QuestNpcEntity.class,
+                new net.minecraft.world.phys.AABB(pos).inflate(MIN_SPACING + 1.0D),
+                npc -> npc.position().distanceToSqr(center) < MIN_SPACING * MIN_SPACING).isEmpty();
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0D)

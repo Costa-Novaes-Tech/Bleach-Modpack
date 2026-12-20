@@ -15,6 +15,7 @@ import com.bleachmod.common.world.StorySite;
 import com.bleachmod.entity.QuestNpcEntity;
 import com.bleachmod.server.world.BleachDimensions;
 import com.bleachmod.server.world.DangaiPassageService;
+import com.bleachmod.server.world.HistoryWorld;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -489,8 +490,13 @@ public final class ArcQaBootstrap {
 
     // ---- plan ----
 
+    private static boolean historyWorld() {
+        return "history".equals(System.getProperty("bleachmod.arcQaWorld", "normal"));
+    }
+
     private static void plan() {
         planned = true;
+        if (historyWorld()) { planHistory(); return; }
         String g = "SETUP";
         if (!Boolean.getBoolean("bleachmod.arcQaNoHouse")) {
             // The generated house on its prepared ground, then the leveled street in front of it.
@@ -838,6 +844,166 @@ public final class ArcQaBootstrap {
         act(g, "finish", mc -> finish("complete"));
     }
 
+    // ---- History Mode: mission 08 only ----
+
+    private static volatile boolean histShop;
+    private static volatile boolean histField;
+    private static volatile boolean histRoute;
+    private static volatile boolean histUrahara;
+
+    private static void completeServer(ServerPlayer p, int... missions) {
+        var source = p.createCommandSourceStack().withPermission(4);
+        for (int n : missions) {
+            p.server.getCommands().performPrefixedCommand(source, "bleachdev quest complete \"" + key(n) + "\"");
+            report("INTERVENCAO: /bleachdev quest complete " + key(n));
+        }
+    }
+
+    private static void pollHistory(Minecraft mc) {
+        server(mc, p -> {
+            var sites = KarakuraSites.get(p.server);
+            histShop = sites.site(StorySite.URAHARA_SHOP).isPresent();
+            histField = sites.site(StorySite.URAHARA_UNDERGROUND).isPresent();
+            histRoute = DangaiPassageService.route(p.server).isPresent();
+            histUrahara = QuestNpcLocations.get(p.server).resolveContext("urahara", "karakura_passagem",
+                    Level.OVERWORLD.location(), null, 0, 0, 0) != null;
+        });
+    }
+
+    private static void reportHistorySites(ServerPlayer p) {
+        var sites = KarakuraSites.get(p.server);
+        BlockPos anchor = sites.anchor();
+        for (StorySite site : List.of(StorySite.URAHARA_SHOP, StorySite.URAHARA_UNDERGROUND, StorySite.DANGAI)) {
+            var info = sites.site(site).orElse(null);
+            if (info == null) { report("SITE " + site + " = ausente"); continue; }
+            double dist = anchor == null ? -1 : Math.sqrt(info.origin().distSqr(new BlockPos(anchor.getX(), info.origin().getY(), anchor.getZ())));
+            report("SITE " + site + " origem=" + info.origin().toShortString() + " dim=" + info.dimension() + " ancora=" + (anchor == null ? "?" : anchor.toShortString())
+                    + " distancia_horizontal=" + (int) dist + " fallback_superficie=" + info.fallback());
+        }
+        var soul = HistoryWorld.destination(HistoryWorld.SOUL_SOCIETY);
+        report("HISTORY spawn soul_society=" + soul.map(d -> d.dimensionId() + " " + d.x() + "," + d.y() + "," + d.z()).orElse("ausente")
+                + " spawn human_world=" + HistoryWorld.destination(HistoryWorld.HUMAN_WORLD).map(d -> d.x() + "," + d.y() + "," + d.z()).orElse("ausente"));
+    }
+
+    private static void planHistory() {
+        String g = "SETUP";
+        intervention("Modo Historia: o arco 1-9 nao e jogado; a captura cobre so a missao 08 (MAIN-SUB-08). Missoes 1-9 sao concluidas por /bleachdev quest complete (1-3 antes da loja, 4-9 depois)");
+        act(g, "difficulty chooser", mc -> mc.setScreen(new JournalScreen()));
+        add(g, "choose difficulty", 400, false, mc -> {
+            var d = data(mc);
+            if (d != null && d.getPlayerQuestData().isDifficultyChosen()) return true;
+            if (mc.screen instanceof JournalScreen screen && st % 30 == 20) screen.onAction("diff:1");
+            return false;
+        });
+        closeScreen(g);
+
+        // Missions 1-3 by dev command: the Kon mission (04) becoming visible is what makes the real lazy placement run.
+        g = "H1 INTERVENCAO missoes 1-3";
+        act(g, "complete 1-3", mc -> server(mc, p -> completeServer(p, 1, 2, 3)));
+        until(g, "missions 1-3 completed", 400, () -> completed(Minecraft.getInstance(), 3));
+        closeScreen(g);
+
+        g = "H2 loja e subsolo (colocacao preguicosa real)";
+        add(g, "shop and underground placed by UraharaShopEvents", 14000, false, mc -> {
+            if (st % 20 == 1) pollHistory(mc);
+            return histShop && histField;
+        });
+        act(g, "report sites", mc -> server(mc, ArcQaBootstrap::reportHistorySites));
+        add(g, "shop exterior", 600, true, mc -> {
+            if (st == 1) { mc.options.renderDistance().set(16); server(mc, p -> shopView(p, 0)); }
+            return st >= 200;
+        });
+        shot(g, "loja-por-fora-fora-da-cidade", true);
+        add(g, "hatch", 300, true, mc -> {
+            if (st == 1) server(mc, p -> shopView(p, 2));
+            return st >= 80;
+        });
+        shot(g, "alcapao", true);
+        add(g, "ladder foot", 300, true, mc -> {
+            if (st == 1) server(mc, p -> shopView(p, 3));
+            return st >= 140;
+        });
+        shot(g, "subsolo-pe-da-escada", true);
+
+        g = "H3 INTERVENCAO missoes 4-9";
+        act(g, "complete 4-9", mc -> server(mc, p -> completeServer(p, 4, 5, 6, 7, 8, 9)));
+        until(g, "missions 4-9 completed", 600, () -> completed(Minecraft.getInstance(), 9));
+        add(g, "dangai corridor, Urahara at the gate and campaign entry (DangaiPassageService.activateIfNeeded)", 3600, false, mc -> {
+            if (st % 20 == 1) pollHistory(mc);
+            Quest q = QuestRegistry.getQuest(key(10));
+            return histRoute && histUrahara && q != null && q.getStory().pendingContent().isBlank();
+        });
+        act(g, "report sites", mc -> server(mc, ArcQaBootstrap::reportHistorySites));
+
+        g = "M10 MAIN-SUB-08";
+        openJournal(g);
+        journalSelect(g, 10);
+        shot(g, "m8-diario-onde-senkaimon");
+        closeScreen(g);
+        approach(g, "urahara", "karakura_passagem");
+        add(g, "view senkaimon", 300, false, mc -> {
+            if (st == 1) server(mc, ArcQaBootstrap::senkaimonView);
+            return st >= 80;
+        });
+        shot(g, "senkaimon-aberto", true);
+        approach(g, "urahara", "karakura_passagem");
+        talk(g, "urahara", "karakura_passagem");
+        shot(g, "dialogo-urahara-passagem");
+        pressMain(g, "aceitar");
+        until(g, "accepted", 200, () -> accepted(Minecraft.getInstance(), 10));
+        delay(g, 12);
+        pressMain(g, "atravessar");
+        add(g, "enter dangai", 600, false, mc -> mc.level != null && mc.level.dimension().location().equals(BleachDimensions.DANGAI.location()));
+        closeScreen(g);
+        delay(g, 40);
+        shot(g, "dangai-entrada", false);
+        add(g, "dangai checkpoints", 1500, false, mc -> {
+            if (completed(mc, 10)) return true;
+            if (mc.level != null && mc.level.dimension().location().equals(BleachDimensions.SOUL_SOCIETY.location())) return true;
+            if (st % 40 == 1) server(mc, ArcQaBootstrap::dangaiWalk);
+            return false;
+        });
+        add(g, "arrival in the Soul Society map", 600, false, mc -> mc.level != null
+                && mc.level.dimension().location().equals(BleachDimensions.SOUL_SOCIETY.location()));
+        closeScreen(g);
+        add(g, "arrival chunks", 600, false, mc -> mc.level != null && mc.player != null && st >= 100
+                && mc.level.getChunkSource().hasChunk(mc.player.blockPosition().getX() >> 4, mc.player.blockPosition().getZ() >> 4));
+        act(g, "report arrival", mc -> server(mc, p -> {
+            var soul = HistoryWorld.destination(HistoryWorld.SOUL_SOCIETY).orElse(null);
+            report("ARRIVAL dim=" + p.level().dimension().location() + " pos=" + p.blockPosition().toShortString()
+                    + " spawn_do_mapa=" + (soul == null ? "?" : soul.x() + "," + soul.y() + "," + soul.z()));
+        }));
+        delay(g, 60);
+        shot(g, "chegada-soul-society", false);
+        act(g, "turn away from the wall at the spawn", mc -> { mc.player.setYRot(mc.player.getYRot() + 180F); mc.player.setXRot(6F); });
+        delay(g, 10);
+        shot(g, "chegada-soul-society-vista", true);
+        until(g, "completed", 600, () -> completed(Minecraft.getInstance(), 10));
+        claim(g, 10);
+        openJournal(g);
+        journalSelect(g, 10);
+        shot(g, "diario-missao-concluida");
+        openJournal(g);
+        journalAction(g, "arc:0");
+        shot(g, "saga-conclusao-diario");
+        closeScreen(g);
+
+        g = "RETORNO";
+        atalho("retorno por item de viagem do Modo Historia (travel_human_world) usado pelo servidor; o Dangai tem seu proprio Senkaimon de retorno so no mundo normal");
+        add(g, "return to the human world", 600, true, mc -> {
+            if (st == 1) server(mc, p -> {
+                var stack = new net.minecraft.world.item.ItemStack(com.bleachmod.init.ModItems.TRAVEL_HUMAN_WORLD.get());
+                p.setItemInHand(InteractionHand.MAIN_HAND, stack);
+                stack.use(p.serverLevel(), p, InteractionHand.MAIN_HAND);
+            });
+            return st >= 160 && mc.level != null && mc.level.dimension() == Level.OVERWORLD
+                    && mc.level.getChunkSource().hasChunk(mc.player.blockPosition().getX() >> 4, mc.player.blockPosition().getZ() >> 4);
+        });
+        delay(g, 40);
+        shot(g, "retorno-mundo-humano", false);
+        act(g, "finish", mc -> finish("complete"));
+    }
+
     // ---- scripted server views ----
 
     private static void duelServer(ServerPlayer p) {
@@ -1049,7 +1215,8 @@ public final class ArcQaBootstrap {
             try { Files.deleteIfExists(reportFile.toPath()); } catch (Exception ignored) { /* fresh report */ }
             String name = PREFIX + System.currentTimeMillis();
             long seed = Long.getLong("bleachmod.arcQaSeed", 102926L);
-            report("Arc QA start world=" + name + " seed=" + seed + " preset=normal structures=on");
+            boolean history = historyWorld();
+            report("Arc QA start world=" + name + " seed=" + seed + " preset=" + (history ? "bleachmod:history_mode" : "normal") + " structures=on");
             var rules = new GameRules();
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
@@ -1059,8 +1226,12 @@ public final class ArcQaBootstrap {
             boolean deepFlat = "flat".equals(System.getProperty("bleachmod.arcQaWorld", "normal"));
             if (deepFlat) report("INTERVENCAO: mundo plano profundo (bedrock, 56 de pedra, 4 de terra, grama; bioma planicie, estruturas ligadas) no lugar do terreno normal");
             mc.createWorldOpenFlows().createFreshLevel(name, settings, new WorldOptions(seed, true, false), registry -> {
+                var presetKey = history
+                        ? net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.WORLD_PRESET,
+                                new net.minecraft.resources.ResourceLocation("bleachmod", "history_mode"))
+                        : (deepFlat ? WorldPresets.FLAT : WorldPresets.NORMAL);
                 var dimensions = registry.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET)
-                        .getHolderOrThrow(deepFlat ? WorldPresets.FLAT : WorldPresets.NORMAL).value().createWorldDimensions();
+                        .getHolderOrThrow(presetKey).value().createWorldDimensions();
                 if (!deepFlat) return dimensions;
                 var plains = registry.registryOrThrow(net.minecraft.core.registries.Registries.BIOME)
                         .getHolderOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS);
@@ -1079,7 +1250,7 @@ public final class ArcQaBootstrap {
         if (ticks == 30) setup(mc);
         if (ticks < 60 || failed) return;
         // Overall guard: the Gradle run is wrapped in a 1500 s timeout; stop a little before it.
-        if (ticks > 20 * 1380) { report("TRAVOU: overall tick budget exhausted"); diagnose(mc); finishSoon("timeout"); return; }
+        if (ticks > 20 * (historyWorld() ? 3300 : 1380)) { report("TRAVOU: overall tick budget exhausted"); diagnose(mc); finishSoon("timeout"); return; }
         if (!planned) plan();
         if (index >= STEPS.size()) { finish("complete"); return; }
         Step step = STEPS.get(index);

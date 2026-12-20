@@ -34,6 +34,7 @@ public final class UraharaShopGeneration {
     public static final int CEILING_DEPTH = 18;
     /** Ceiling depths tried in order when the first one hits a building or a fluid. */
     private static final int[] CEILING_DEPTHS = {CEILING_DEPTH, 14, 22, 28, 34, 40};
+    private static final int HISTORY_PLOTS = 250;
     private static final int FALLBACK_MIN = 45;
     private static final int FALLBACK_MAX = 100;
 
@@ -52,10 +53,14 @@ public final class UraharaShopGeneration {
 
     public static final Placer DEFAULT = new Placer() {
         @Override public SitePlacer.Result shop(ServerLevel level, BlockPos anchor, long seed) {
-            var shop = SitePlacer.place(level, StorySite.URAHARA_SHOP, anchor, MIN_DISTANCE, MAX_DISTANCE, seed);
+            // History Mode: the generator is flat but the real blocks are a built city, so most plots fail and more are read.
+            int plots = HistoryWorld.isActive() ? HISTORY_PLOTS : SitePlacer.DEFAULT_PLOTS_TO_INSPECT;
+            // ...and only plots whose field also fits underground, since the built map refuses most deep volumes.
+            java.util.function.Predicate<BlockPos> accept = HistoryWorld.isActive() ? origin -> undergroundFits(level, origin) : origin -> true;
+            var shop = SitePlacer.place(level, StorySite.URAHARA_SHOP, anchor, MIN_DISTANCE, MAX_DISTANCE, seed, plots, accept);
             // Rugged or wooded country (jungle, mangrove): look in a wider ring around the same anchor before giving up.
             return shop != null ? shop
-                    : SitePlacer.place(level, StorySite.URAHARA_SHOP, anchor, WIDE_MIN_DISTANCE, WIDE_MAX_DISTANCE, seed + 1);
+                    : SitePlacer.place(level, StorySite.URAHARA_SHOP, anchor, WIDE_MIN_DISTANCE, WIDE_MAX_DISTANCE, seed + 1, plots, accept);
         }
 
         @Override public SitePlacer.Result underground(ServerLevel level, BlockPos top, int depth) {
@@ -63,7 +68,8 @@ public final class UraharaShopGeneration {
         }
 
         @Override public SitePlacer.Result surface(ServerLevel level, BlockPos shopOrigin, long seed) {
-            return SitePlacer.place(level, StorySite.URAHARA_UNDERGROUND, shopOrigin, FALLBACK_MIN, FALLBACK_MAX, seed);
+            return SitePlacer.place(level, StorySite.URAHARA_UNDERGROUND, shopOrigin, FALLBACK_MIN, FALLBACK_MAX, seed,
+                    HistoryWorld.isActive() ? HISTORY_PLOTS : SitePlacer.DEFAULT_PLOTS_TO_INSPECT);
         }
     };
 
@@ -108,7 +114,8 @@ public final class UraharaShopGeneration {
         long now = level.getGameTime();
         if (sites.site(StorySite.URAHARA_SHOP).isEmpty()) {
             if (!sites.canAttempt(StorySite.URAHARA_SHOP, now)) return false;
-            var shop = placer.shop(level, anchor, level.getSeed());
+            // Each retry looks at other candidates; the same seed would repeat the same refusals every 6000 ticks.
+            var shop = placer.shop(level, anchor, level.getSeed() + sites.attempts(StorySite.URAHARA_SHOP));
             if (shop == null) {
                 BleachMod.LOGGER.info("No natural terrain for Urahara's shop {}–{} blocks from {}", MIN_DISTANCE, MAX_DISTANCE, anchor);
                 sites.markAttemptFailed(StorySite.URAHARA_SHOP, now);
@@ -123,6 +130,26 @@ public final class UraharaShopGeneration {
             changed |= placeField(level, sites, shop, placer);
         }
         return changed;
+    }
+
+    /** Dry run of {@link #placeField}'s underground branch for a shop that would stand at {@code shopOrigin}. */
+    private static boolean undergroundFits(ServerLevel level, BlockPos shopOrigin) {
+        var shopTemplate = level.getStructureManager().get(StorySite.URAHARA_SHOP.template()).orElse(null);
+        var fieldTemplate = level.getStructureManager().get(StorySite.URAHARA_UNDERGROUND.template()).orElse(null);
+        if (shopTemplate == null || fieldTemplate == null) return false;
+        BlockPos topOffset = SitePlacer.readMarkers(shopTemplate, BlockPos.ZERO).get("ladder_top");
+        BlockPos bottom = SitePlacer.readMarkers(fieldTemplate, BlockPos.ZERO).get("ladder_bottom");
+        if (topOffset == null || bottom == null) return false;
+        BlockPos ladderTop = shopOrigin.offset(topOffset);
+        var size = fieldTemplate.getSize();
+        int originX = ladderTop.getX() - (bottom.getX() - 1);
+        int originZ = ladderTop.getZ() - bottom.getZ();
+        BlockPos top = new BlockPos(originX + size.getX() / 2, ladderTop.getY(), originZ + size.getZ() / 2);
+        for (int depth : CEILING_DEPTHS) {
+            if (shaftIsNatural(level, ladderTop, ladderTop.getY() - depth)
+                    && SitePlacer.undergroundFits(level, StorySite.URAHARA_UNDERGROUND, top, depth)) return true;
+        }
+        return false;
     }
 
     private static boolean placeField(ServerLevel level, KarakuraSites sites, SiteInfo shop, Placer placer) {
@@ -154,7 +181,7 @@ public final class UraharaShopGeneration {
             }
         }
         // Fallback: the same template on the surface beside the shop, with a doorway cut into the wall facing it.
-        var surface = placer.surface(level, shop.origin(), level.getSeed() ^ 0x55524148L);
+        var surface = placer.surface(level, shop.origin(), (level.getSeed() ^ 0x55524148L) + sites.attempts(StorySite.URAHARA_UNDERGROUND));
         if (surface == null) {
             BleachMod.LOGGER.info("Urahara's field has no terrain, underground or beside the shop");
             sites.markAttemptFailed(StorySite.URAHARA_UNDERGROUND, now);

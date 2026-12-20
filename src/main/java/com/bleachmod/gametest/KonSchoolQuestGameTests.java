@@ -98,7 +98,11 @@ public final class KonSchoolQuestGameTests {
                     && !quests.isAccepted(GRAND_FISHER), "Victory did not conclude and unlock Grand Fisher");
         } finally {
             StoryQuestService.cleanup(player, KEY);
-            shop.discard(); wrongShop.discard(); wrongKon.discard(); wrongType.discard(); school.discard();
+            var index = QuestNpcLocations.get(helper.getLevel().getServer());
+            for (var npc : java.util.List.of(shop, wrongShop, wrongKon, wrongType, school)) {
+                npc.discard();
+                index.remove(npc.getUUID(), helper.getLevel().dimension().location());
+            }
         }
         helper.succeed();
     }

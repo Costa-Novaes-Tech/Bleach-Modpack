@@ -82,7 +82,7 @@ public final class CampaignNpcEvents {
             BlockPos at = site.get().marker("npc:rukia").orElse(site.get().origin().offset(11, 1, 11));
             // The marker lies in loaded-or-not terrain far from the player; load it, the NPC is saved with its chunk.
             if (level != null && spawn(player, level, ModEntities.NPC_RUKIA.get(), RUKIA_CONTEXT, at,
-                    new Search(0, 6, 3, false, true, false))) return;
+                    new Search(0, 6, 3, false, true, false, false))) return;
         }
         nearPlayer(player, ModEntities.NPC_RUKIA.get(), RUKIA_CONTEXT, false);
     }
@@ -96,7 +96,7 @@ public final class CampaignNpcEvents {
         if (anchor != null && sites.anchorDimension() == Level.OVERWORLD) {
             // Anchor y + offset y is only a hint: the ground is read from the heightmap, 24 blocks of slack.
             if (spawn(player, player.server.overworld(), type, context, anchor.offset(offset),
-                    new Search(0, 12, 24, true, true, headroom))) return;
+                    new Search(0, 12, 24, true, true, headroom, false))) return;
         }
         nearPlayer(player, type, context, headroom);
     }
@@ -123,16 +123,16 @@ public final class CampaignNpcEvents {
 
     private static void nearPlayer(ServerPlayer player, EntityType<QuestNpcEntity> type, String context, boolean headroom) {
         // Same rings as RukiaOpeningEvents.provision: 12..24 blocks around the player, already-loaded chunks only.
-        spawn(player, player.serverLevel(), type, context, player.blockPosition(), new Search(12, 24, 12, true, false, headroom));
+        spawn(player, player.serverLevel(), type, context, player.blockPosition(), new Search(12, 24, 12, true, false, headroom, true));
     }
 
     /**
      * Where to stand: rings around the origin (every 45 degrees, radius step 2) from {@code first} to {@code last}.
      * {@code heightmap} reads the ground from the surface, otherwise the origin's own y is scanned (a marker inside a
-     * structure). {@code force} loads the chunks; without it unloaded columns are skipped. {@code maxDy} is how far
+     * structure). {@code force} loads the chunks; without it unloaded columns are skipped. {@code spaced} skips columns within 4 blocks of another quest NPC. {@code maxDy} is how far
      * the ground may be from the origin's y.
      */
-    private record Search(int first, int last, int maxDy, boolean heightmap, boolean force, boolean headroom) {}
+    private record Search(int first, int last, int maxDy, boolean heightmap, boolean force, boolean headroom, boolean spaced) {}
 
     private static boolean spawn(ServerPlayer player, ServerLevel level, EntityType<QuestNpcEntity> type, String context,
                                  BlockPos origin, Search search) {
@@ -150,6 +150,7 @@ public final class CampaignNpcEvents {
                     if (!level.getBlockState(below).isFaceSturdy(level, below, Direction.UP)
                             || Math.abs(y - origin.getY()) > search.maxDy()) continue;
                     if (search.headroom() && !StoryMenosEntity.hasHeadroom(level, pos)) continue;
+                    if (search.spaced() && QuestNpcEntity.crowded(level, pos)) continue;
                     var npc = type.create(level);
                     if (npc == null) return false;
                     npc.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5);

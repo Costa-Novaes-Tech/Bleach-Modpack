@@ -94,6 +94,11 @@ public final class CemeteryAndCampaignNpcGameTests {
     /** Moves the player to a floored remote spot, so "near the player" has ground to search. */
     private static void remote(FakePlayer p, GameTestHelper h, int x, int z) {
         floor(h, x - 40, z - 40, x + 40, z + 40);
+        // The world seed is random per test world: natural hills, trees or water above the floor would hide it from the heightmap.
+        var air = Blocks.AIR.defaultBlockState();
+        for (BlockPos pos : BlockPos.betweenClosed(x - 30, 65, z - 30, x + 30, 100, z + 30)) {
+            if (!h.getLevel().getBlockState(pos).isAir()) h.getLevel().setBlock(pos, air, 2);
+        }
         p.setPos(x + .5, 65, z + .5);
     }
 
@@ -256,6 +261,42 @@ public final class CemeteryAndCampaignNpcGameTests {
         h.assertTrue(sites.site(StorySite.CEMETERY).isEmpty(), "The retry delay was ignored");
         found.get(0).discard();
         h.succeed();
+    }
+
+    /** Rukia's fallback and Yoruichi use the same ring around the player; neither may take the other's spot. */
+    private static void rukiaAndYoruichiKeepTheirDistance(GameTestHelper h, boolean rukiaFirst, int x, int z) {
+        clear(h, "rukia", "karakura_cemiterio");
+        for (var e : h.getLevel().getEntitiesOfClass(QuestNpcEntity.class, new AABB(x - 60, 0, z - 60, x + 60, 320, z + 60))) e.discard();
+        var sites = new KarakuraSites();
+        sites.setAnchor(new BlockPos(30000, 70, 30600));
+        sites.markAttemptFailed(StorySite.CEMETERY, h.getLevel().getGameTime());
+        var player = player(h, 4);
+        remote(player, h, x, z);
+        if (rukiaFirst) CampaignNpcEvents.provision(player, sites);
+        com.bleachmod.server.events.ShunpoMentorEvents.placeMentor(player);
+        if (!rukiaFirst) CampaignNpcEvents.provision(player, sites);
+        var rukia = npcs(h, "rukia", "karakura_cemiterio");
+        var yoruichi = new ArrayList<QuestNpcEntity>();
+        for (var e : h.getLevel().getEntitiesOfClass(QuestNpcEntity.class, new AABB(x - 60, 0, z - 60, x + 60, 320, z + 60))) {
+            if (e.isAlive() && "yoruichi".equals(e.getNpcId())) yoruichi.add(e);
+        }
+        h.assertTrue(rukia.size() == 1 && yoruichi.size() == 1, "Expected one Rukia and one Yoruichi, got "
+                + rukia.size() + " and " + yoruichi.size());
+        double gap = rukia.get(0).position().distanceTo(yoruichi.get(0).position());
+        h.assertTrue(gap >= QuestNpcEntity.MIN_SPACING, "Rukia and Yoruichi stand " + gap + " blocks apart");
+        rukia.get(0).discard();
+        yoruichi.get(0).discard();
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void rukiaFallbackThenYoruichiKeepTheirDistance(GameTestHelper h) {
+        rukiaAndYoruichiKeepTheirDistance(h, true, 23500, 21500);
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void yoruichiThenRukiaFallbackKeepTheirDistance(GameTestHelper h) {
+        rukiaAndYoruichiKeepTheirDistance(h, false, 24500, 21500);
     }
 
     // ---- Uryu (06B) and Kon (07) ------------------------------------------------------------------------------

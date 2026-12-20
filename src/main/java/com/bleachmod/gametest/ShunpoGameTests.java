@@ -778,6 +778,8 @@ public final class ShunpoGameTests {
                 "Alt-dodge must immediately execute Shunpo after mentor purchase");
         h.assertTrue(p.getZ() - startZ >= 5.0D, "Shunpo displacement expected after mentor unlock");
 
+        // A Yoruichi left behind keeps ticking in the persistent test world and blocks later tests' space.
+        yoruichi.discard();
         h.succeed();
     }
 }
