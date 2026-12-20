@@ -27,8 +27,18 @@ public final class CemeteryGeneration {
     private static final int CANDIDATE_STEP = 32;
     /** Highest ring spots handed to {@link SitePlacer} (each one is a cheap check before any chunk is loaded). */
     private static final int MAX_CENTERS = 10;
+    /** Hard cap on ring spots tried in all (the flattest leftovers after the hills), to bound the cost of a failed search. */
+    private static final int MAX_TOTAL_CENTERS = 40;
     /** Slack around a ring spot in which the placer may shift the template to find flat, natural ground. */
     private static final int SEARCH_RADIUS = 24;
+
+    /** A ring spot with its sampled average ground height and relief (highest minus lowest sample). */
+    public record Spot(BlockPos center, int height, int relief) {}
+
+    /** Tries to place the site around one ring spot; {@code index} varies the seed. Null when nothing fits there. */
+    public interface Probe {
+        SitePlacer.Result tryAt(BlockPos center, int index);
+    }
 
     private CemeteryGeneration() {}
 
@@ -58,12 +68,11 @@ public final class CemeteryGeneration {
         return sites.site(SITE);
     }
 
-    /** Tries the highest terrain of the ring around the anchor first. Returns null when nothing fits. */
+    /** Tries the highest terrain of the ring around the anchor first, then the flattest of the rest. Returns null when nothing fits. */
     static SitePlacer.Result place(ServerLevel level, BlockPos anchor) {
         long seed = level.getSeed() ^ 0x4345_4D45_5445_5259L ^ anchor.asLong();
         var generator = level.getChunkSource().getGenerator();
         var randomState = level.getChunkSource().randomState();
-        record Spot(BlockPos center, int height) {}
         var spots = new ArrayList<Spot>();
         for (int dx = -MAX_DISTANCE; dx <= MAX_DISTANCE; dx += CANDIDATE_STEP) {
             for (int dz = -MAX_DISTANCE; dz <= MAX_DISTANCE; dz += CANDIDATE_STEP) {
@@ -72,20 +81,41 @@ public final class CemeteryGeneration {
                 BlockPos center = anchor.offset(dx, 0, dz);
                 if (!level.getWorldBorder().isWithinBounds(center)) continue;
                 int sum = 0;
+                int low = Integer.MAX_VALUE;
+                int high = Integer.MIN_VALUE;
                 int[][] samples = {{0, 0}, {8, 0}, {-8, 0}, {0, 8}, {0, -8}};
                 for (int[] s : samples) {
-                    sum += generator.getBaseHeight(center.getX() + s[0], center.getZ() + s[1],
+                    int h = generator.getBaseHeight(center.getX() + s[0], center.getZ() + s[1],
                             Heightmap.Types.OCEAN_FLOOR_WG, level, randomState);
+                    sum += h;
+                    low = Math.min(low, h);
+                    high = Math.max(high, h);
                 }
                 int average = sum / samples.length;
-                if (average > generator.getSeaLevel() + 1) spots.add(new Spot(center, average));
+                if (average > generator.getSeaLevel() + 1) spots.add(new Spot(center, average, high - low));
             }
         }
         Collections.shuffle(spots, new Random(seed)); // Seeded tie-break; the sort below is stable.
         spots.sort((a, b) -> Integer.compare(b.height(), a.height()));
-        List<Spot> best = spots.subList(0, Math.min(MAX_CENTERS, spots.size()));
-        for (int i = 0; i < best.size(); i++) {
-            var result = SitePlacer.place(level, SITE, best.get(i).center(), 0, SEARCH_RADIUS, seed + i);
+        return firstFit(order(spots), (center, index) -> SitePlacer.place(level, SITE, center, 0, SEARCH_RADIUS, seed + index));
+    }
+
+    /**
+     * Search order: the {@value #MAX_CENTERS} highest spots first (a hillside is canon), then the flattest of the rest
+     * (hills are usually too rugged), capped at {@value #MAX_TOTAL_CENTERS} spots in all.
+     */
+    public static List<Spot> order(List<Spot> byHeightDescending) {
+        var order = new ArrayList<Spot>(byHeightDescending.subList(0, Math.min(MAX_CENTERS, byHeightDescending.size())));
+        var rest = new ArrayList<Spot>(byHeightDescending.subList(order.size(), byHeightDescending.size()));
+        rest.sort((a, b) -> Integer.compare(a.relief(), b.relief())); // stable: ties keep the seeded shuffle
+        order.addAll(rest.subList(0, Math.min(MAX_TOTAL_CENTERS - order.size(), rest.size())));
+        return order;
+    }
+
+    /** The first result a probe gives over the ordered spots, or null. */
+    public static SitePlacer.Result firstFit(List<Spot> ordered, Probe probe) {
+        for (int i = 0; i < ordered.size(); i++) {
+            var result = probe.tryAt(ordered.get(i).center(), i);
             if (result != null) return result;
         }
         return null;

@@ -534,3 +534,58 @@ Proposta do usuário, com 6 recomendações aprovadas (M14-05A a F no [M14](../g
   - Sidequest que cria os mobs ao ser aceita tem o próprio aceite recusado no Pacífico.
   - 8 GameTests novos (513 no total).
 - Itens e personalização exclusivos por dificuldade, e o Infernal por arco, ficam para depois.
+
+### Arco do Substituto jogável num mundo novo — 20/12/2026
+
+Os personagens nascem onde aparecem no anime, e o arco vai da MAIN-SUB-01 à MAIN-SUB-08 sem nenhum comando.
+
+**Locais de Karakura**
+- O registro `KarakuraSites` fica salvo no mundo, e o cliente o recebe por um pacote S2C.
+- Locais: casa do Ichigo (âncora), loja do Urahara, subsolo, cemitério e corredor do Dangai.
+- Cada local é um NBT provisório com marcadores DATA nomeados (`door`, `hatch`, `npc:urahara`, `arena_center`, `senkaimon`, `npc:rukia`, `return_gate`...). Para trocar pela versão caprichada, basta manter os nomes dos marcadores.
+- A colocação só aceita terreno natural, então construção do jogador e a cidade do Modo História nunca são destruídas. O subsolo aceita caverna e aquífero, e a casca do template veda o espaço.
+
+**Loja e subsolo**
+- Na loja ficam Urahara, Tessai, Ururu e Jinta. Tessai e Jinta são NPCs novos, de ambiente, com skin provisória.
+- A loja fica a 120–220 blocos da casa. O subsolo fica embaixo dela, com alçapão e escada, e é a arena da PREP-01.
+- Ao ser colocado, o subsolo grava `preparation` no `campaign_sites.json` (sem sobrescrever o que já existe), e a PREP-01 deixa de ficar pendente.
+- Se o subsolo for recusado, ele vai para a superfície ao lado da loja (fallback). O Kon e o Urahara da missão 04 usam a loja.
+
+**Cemitério e NPCs da campanha**
+- O cemitério fica a 250–400 blocos da casa, em terreno alto, com o túmulo da Masaki. A Rukia espera lá, e o Grand Fisher nasce no encontro.
+- O Uryū da 06B fica num campo aberto e o Kon da 07 na rua da casa, onde o Renji aparece.
+
+**MAIN-SUB-08 (versão mínima)**
+- O Urahara abre o Senkaimon no subsolo. O corredor fica na dimensão vazia nova `bleachmod:dangai`, vinda de datapack, que não muda o `isHistoryMode`; a travessia leva cerca de 30 s.
+- Chegada no Modo História: no spawn do mapa da Soul Society.
+- Chegada no mundo normal: na plataforma provisória "Portão do Rukongai", que tem um Senkaimon de retorno para o subsolo, ou para o respawn quando não há subsolo.
+- A morte ou o login dentro do Dangai têm saída segura. O Pacífico não bloqueia a 08.
+
+**Diário**
+- O "Onde" e o Rastrear apontam os locais reais.
+- A missão oferecida mostra "Fale com X — N m".
+
+**Saves antigos**
+- Colocação preguiçosa: cada local é colocado na primeira vez que a missão precisa dele, em terreno natural perto da âncora. Se falhar, tenta de novo em 5 minutos.
+- Sem terreno, fica o comportamento antigo, com o NPC perto do jogador. O arco nunca trava e nada é removido.
+- A 08 pendente passa a poder ser jogada quando o subsolo e o corredor existem.
+
+**Testes:** 556 GameTests passando em duas rodadas seguidas (eram 514). Também passam o `regressionTest` e o `check`. As classes novas são:
+- `StorySiteGameTests`
+- `UraharaShopGameTests`
+- `CemeteryAndCampaignNpcGameTests`
+- `DangaiPassageGameTests`
+- `ArcWorldFixGameTests`
+- e acréscimos em `QuestTimelineGameTests`.
+
+**Captura (`-ParcQa`):** as missões 1–10 passaram pelos fluxos reais em mundo plano e em dois mundos normais (sementes 7 e 99). Imagens em `run/arc-qa/screenshots/arc-normal-7/` e `arc-normal-99/`. Atalhos da captura:
+- vida dos chefes reduzida a 1;
+- teleporte até os locais e pelos checkpoints do Dangai;
+- jogador invulnerável.
+
+**Pendências**
+- **A casa do Ichigo não gerou em nenhuma das 21 sementes normais testadas.** O critério (relevo ≤ 6 em 72×63, com só 4 inspeções) quase nunca acha lugar. Nesse caso, o arco usa o fallback, com a âncora na posição do jogador. Isso já existia antes; precisa de decisão.
+- Tessai, Ururu e Jinta estão com a skin padrão.
+- O `ShunpoMentorEvents` (Yoruichi) e o fallback da Rukia escolhem a mesma vaga perto do jogador.
+- A chegada real na Soul Society no Modo História não foi capturada.
+- Os testes de loja dependem do estado do mundo de GameTest. Uma rodada falhou por um Urahara que sobrou de outra rodada.

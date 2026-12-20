@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -33,8 +34,6 @@ public final class SitePlacer {
     private static final int CANDIDATE_STEP = 16;
     private static final int MAX_PLOTS_TO_INSPECT = 6;
     private static final int MAX_RELIEF = 6;
-    /** Underground: the volume plus its shell may hold at most this share of air (a cave) before it is refused. */
-    private static final double MAX_AIR_SHARE = 0.01;
 
     private SitePlacer() {}
 
@@ -100,8 +99,9 @@ public final class SitePlacer {
 
     /**
      * Buries a template below {@code top}: its ceiling ends {@code depth} blocks under {@code top.getY()} and it is
-     * centered on top's x/z. The whole volume plus a one-block shell must be natural, free of liquid and almost free of
-     * air (no caves); otherwise returns null and changes nothing. Does not register the site.
+     * centered on top's x/z. The whole volume plus a one-block shell must be natural (cave air and water are fine: the
+     * template's own walls seal the room) and the volume must hold no lava; a built block or lava refuses it, returning null and
+     * changing nothing. Does not register the site.
      */
     public static Result placeUnderground(ServerLevel level, StorySite site, BlockPos top, int depth) {
         StructureTemplate template = level.getStructureManager().get(site.template()).orElse(null);
@@ -120,7 +120,10 @@ public final class SitePlacer {
         for (int cx = shell.minX() >> 4; cx <= shell.maxX() >> 4; cx++) {
             for (int cz = shell.minZ() >> 4; cz <= shell.maxZ() >> 4; cz++) level.getChunk(cx, cz);
         }
-        if (!onlyNatural(level, shell) || !fewCavities(level, shell)) return null;
+        if (!onlyNatural(level, shell) || hasLava(level, volume(origin, size))) {
+            BleachMod.LOGGER.info("Underground {} refused at {}: {}", site.id(), origin, refusal(level, shell, volume(origin, size)));
+            return null;
+        }
         return placeTemplate(level, template, origin);
     }
 
@@ -145,10 +148,10 @@ public final class SitePlacer {
     /** One block's verdict for {@link #onlyNatural}. */
     public static boolean isNatural(BlockState state) {
         if (state.isAir()) return true;
-        if (!state.getFluidState().isEmpty()) {
-            return state.getFluidState().isSource() && state.is(Blocks.WATER) || state.is(Blocks.SEAGRASS)
-                    || state.is(Blocks.TALL_SEAGRASS) || state.is(Blocks.KELP) || state.is(Blocks.KELP_PLANT);
-        }
+        var fluid = state.getFluidState();
+        if (!fluid.isEmpty() && !fluid.is(FluidTags.WATER)) return false; // lava
+        if (state.is(Blocks.WATER) || state.is(Blocks.SEAGRASS) || state.is(Blocks.TALL_SEAGRASS)
+                || state.is(Blocks.KELP) || state.is(Blocks.KELP_PLANT)) return true;
         return state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.DIRT) || state.is(BlockTags.SAND)
                 || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES) || state.is(BlockTags.FLOWERS)
                 || state.canBeReplaced() || state.is(BlockTags.ICE) || state.is(Blocks.SNOW_BLOCK) || state.is(Blocks.POWDER_SNOW)
@@ -160,7 +163,18 @@ public final class SitePlacer {
                 || state.is(Blocks.CACTUS) || state.is(Blocks.SUGAR_CANE) || state.is(Blocks.BAMBOO)
                 || state.is(Blocks.VINE) || state.is(Blocks.MOSS_CARPET) || state.is(Blocks.SNOW)
                 || state.is(Blocks.PUMPKIN) || state.is(Blocks.MELON) || state.is(Blocks.BROWN_MUSHROOM)
-                || state.is(Blocks.RED_MUSHROOM);
+                || state.is(Blocks.RED_MUSHROOM)
+                // Cave decoration and rare natural blocks of the underground.
+                || state.is(Blocks.GLOW_LICHEN) || state.is(Blocks.CALCITE) || state.is(Blocks.DRIPSTONE_BLOCK)
+                || state.is(Blocks.POINTED_DRIPSTONE) || state.is(Blocks.AMETHYST_BLOCK) || state.is(Blocks.BUDDING_AMETHYST)
+                || state.is(Blocks.AMETHYST_CLUSTER) || state.is(Blocks.LARGE_AMETHYST_BUD) || state.is(Blocks.MEDIUM_AMETHYST_BUD)
+                || state.is(Blocks.SMALL_AMETHYST_BUD) || state.is(Blocks.CAVE_VINES) || state.is(Blocks.CAVE_VINES_PLANT)
+                || state.is(Blocks.SPORE_BLOSSOM) || state.is(Blocks.HANGING_ROOTS) || state.is(Blocks.BIG_DRIPLEAF)
+                || state.is(Blocks.BIG_DRIPLEAF_STEM) || state.is(Blocks.SMALL_DRIPLEAF) || state.is(Blocks.AZALEA)
+                || state.is(Blocks.FLOWERING_AZALEA) || state.is(Blocks.MOSS_BLOCK) || state.is(Blocks.MUD)
+                || state.is(Blocks.SMOOTH_BASALT) || state.is(Blocks.BASALT) || state.is(Blocks.MAGMA_BLOCK)
+                || state.is(Blocks.OBSIDIAN) || state.is(Blocks.INFESTED_STONE) || state.is(Blocks.INFESTED_DEEPSLATE)
+                || state.is(Blocks.COBWEB);
     }
 
     /** Marker name to absolute position for every structure block (DATA mode) of the template placed at origin. */
@@ -186,20 +200,34 @@ public final class SitePlacer {
         return new Result(origin, markers);
     }
 
-    private static boolean fewCavities(LevelReader level, BoundingBox shell) {
-        long total = (long) shell.getXSpan() * shell.getYSpan() * shell.getZSpan();
-        long air = 0;
+    /** Which block refused an underground volume, for the log. */
+    private static String refusal(LevelReader level, BoundingBox shell, BoundingBox volume) {
+        for (BlockPos pos : BlockPos.betweenClosed(shell.minX(), shell.minY(), shell.minZ(), shell.maxX(), shell.maxY(), shell.maxZ())) {
+            if (!level.hasChunkAt(pos)) return "unloaded " + pos;
+            var state = level.getBlockState(pos);
+            if (!isNatural(state)) return state + " at " + pos.immutable();
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(volume.minX(), volume.minY(), volume.minZ(), volume.maxX(), volume.maxY(), volume.maxZ())) {
+            if (level.getBlockState(pos).getFluidState().is(FluidTags.LAVA)) return "lava " + level.getBlockState(pos) + " at " + pos.immutable();
+        }
+        return "unknown";
+    }
+
+    private static BoundingBox volume(BlockPos origin, Vec3i size) {
+        return BoundingBox.fromCorners(origin, origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1));
+    }
+
+    /** True if any block in the box holds lava. Water (aquifers) is fine: the template replaces it and its walls hold it out. */
+    static boolean hasLava(LevelReader level, BoundingBox box) {
         var pos = new BlockPos.MutableBlockPos();
-        for (int y = shell.minY(); y <= shell.maxY(); y++) {
-            for (int z = shell.minZ(); z <= shell.maxZ(); z++) {
-                for (int x = shell.minX(); x <= shell.maxX(); x++) {
-                    var state = level.getBlockState(pos.set(x, y, z));
-                    if (!state.getFluidState().isEmpty()) return false;
-                    if (state.isAir()) air++;
+        for (int y = box.minY(); y <= box.maxY(); y++) {
+            for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                for (int x = box.minX(); x <= box.maxX(); x++) {
+                    if (level.getBlockState(pos.set(x, y, z)).getFluidState().is(FluidTags.LAVA)) return true;
                 }
             }
         }
-        return air <= total * MAX_AIR_SHARE;
+        return false;
     }
 
     /** Check the generator's terrain before asking the server to generate any remote chunks. */

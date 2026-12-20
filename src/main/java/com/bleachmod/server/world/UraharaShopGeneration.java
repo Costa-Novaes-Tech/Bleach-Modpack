@@ -30,6 +30,8 @@ public final class UraharaShopGeneration {
     public static final int MAX_DISTANCE = 220;
     /** Blocks between the underground ceiling and the shaft's top (roughly 30 below the shop floor to the field floor). */
     public static final int CEILING_DEPTH = 18;
+    /** Ceiling depths tried in order when the first one hits a building or a fluid. */
+    private static final int[] CEILING_DEPTHS = {CEILING_DEPTH, 14, 22, 28, 34, 40};
     private static final int FALLBACK_MIN = 45;
     private static final int FALLBACK_MAX = 100;
 
@@ -130,14 +132,17 @@ public final class UraharaShopGeneration {
                 // The template's ladder column sits one block west of ladder_bottom; line it up with the shop's shaft.
                 int originX = ladderTop.getX() - (bottom.getX() - 1);
                 int originZ = ladderTop.getZ() - bottom.getZ();
-                int ceilingY = ladderTop.getY() - CEILING_DEPTH;
                 BlockPos top = new BlockPos(originX + size.getX() / 2, ladderTop.getY(), originZ + size.getZ() / 2);
-                if (shaftIsNatural(level, ladderTop, ceilingY)) {
-                    var field = placer.underground(level, top, CEILING_DEPTH);
+                for (int depth : CEILING_DEPTHS) {
+                    if (!shaftIsNatural(level, ladderTop, ladderTop.getY() - depth)) {
+                        BleachMod.LOGGER.info("Urahara's shaft is not natural down to {} below the shop", depth);
+                        continue;
+                    }
+                    var field = placer.underground(level, top, depth);
                     if (field != null) {
                         digShaft(level, ladderTop, field.origin().getY() + size.getY() - 1);
                         sites.put(StorySite.URAHARA_UNDERGROUND, level.dimension(), field.origin(), field.markers(), false);
-                        BleachMod.LOGGER.info("Urahara's field placed underground at {}", field.origin());
+                        BleachMod.LOGGER.info("Urahara's field placed underground at {} (ceiling {} below the shop)", field.origin(), depth);
                         return true;
                     }
                 }

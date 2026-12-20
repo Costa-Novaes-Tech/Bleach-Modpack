@@ -1011,7 +1011,7 @@ public final class ArcQaBootstrap {
         if (!created && mc.screen instanceof TitleScreen) {
             created = true;
             gameDir = mc.gameDirectory;
-            arcDir = new File(gameDir, "screenshots/arc");
+            arcDir = new File(gameDir, "screenshots/" + System.getProperty("bleachmod.arcQaDir", "arc"));
             arcDir.mkdirs();
             var stale = arcDir.listFiles();
             if (stale != null) for (File old : stale) if (old.isFile()) old.delete();
@@ -1133,7 +1133,7 @@ public final class ArcQaBootstrap {
         String name = pendingShot;
         try {
             arcDir.mkdirs();
-            Screenshot.grab(gameDir, "arc/" + name + ".png", mc.getMainRenderTarget(), message -> {});
+            Screenshot.grab(gameDir, System.getProperty("bleachmod.arcQaDir", "arc") + "/" + name + ".png", mc.getMainRenderTarget(), message -> {});
         } catch (Exception error) { LOG.warn("ArcQa capture failed", error); }
         pendingShot = null;
     }

@@ -136,6 +136,7 @@ minecraft {
                 property 'bleachmod.arcQaSeed', providers.gradleProperty('arcQaSeed').getOrElse('102926')
                 property 'bleachmod.arcQaNoHouse', providers.gradleProperty('arcQaNoHouse').getOrElse('false')
                 property 'bleachmod.arcQaWorld', providers.gradleProperty('arcQaWorld').getOrElse('normal')
+                property 'bleachmod.arcQaDir', providers.gradleProperty('arcQaDir').getOrElse('arc')
                 args '--width', '1280', '--height', '720'
             }
             if (providers.gradleProperty('journalQa').map { it.toBoolean() }.getOrElse(false)) {
