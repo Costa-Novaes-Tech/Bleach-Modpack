@@ -102,7 +102,7 @@ Os capítulos marcados "a conferir" vieram de pesquisa com a wiki inacessível e
 
 | # | Pergunta | Opções | Recomendação |
 |---|---|---|---|
-| ORD-1 | Quando as ordens começam e de quem vêm? | a) Depois da M1, repassadas pela Rukia · b) Na M4, quando o Urahara entrega um Denreishinki recondicionado · c) As duas: Rukia a partir da M1, aparelho próprio na M4 | **c**. É canônico (Ichigo caça com a Rukia desde o começo) e o aparelho vira marco: na M4 ganha radar e o botão "Pedir ordem". O distintivo de Substituto, no fim da era 02, é a evolução seguinte. |
+| ORD-1 | Quando as ordens começam e de quem vêm? | a) Depois da M1, repassadas pela Rukia · b) Na M4, quando o Urahara entrega um Denreishinki recondicionado · c) As duas: Rukia a partir da M1, aparelho próprio na M4 | **c**. É canônico (Ichigo caça com a Rukia desde o começo) e o aparelho vira marco: na M4 ganha radar e o botão "Pedir ordem". O distintivo de Substituto, no fim da era 02, é a evolução seguinte. **`DECIDIDO` em 20/12/2026: opção c.** |
 | ORD-2 | Como as ordens chegam? | Só sozinhas · Só a pedido · As duas, com "não perturbe" | **As duas.** |
 | ORD-3 | Onde acontecem? | Ao redor do jogador, onde ele estiver · Só em Karakura | **Ao redor do jogador**, com preferência por pontos de interesse. Combina com a sobrevivência e a construção. |
 | ORD-4 | A Plus vira Hollow se o jogador demorar? | Sim, com luta mais dura e prêmio menor · Não, só falha | **Sim.** É a obra e não pune com falha. |
