@@ -257,9 +257,7 @@ public final class JournalScreen extends LayoutScreen {
             if (entry.tagged()) meta = meta.copy().append(" (").append(Component.translatable(entry.tagKey())).append(")");
             ctx.text("quest_meta", meta);
             ctx.flag("detail_meta", notice == null);
-            MissionDifficulty seal = p == null ? null : p.getDifficultySeal();
-            ctx.flag("has_seal", seal != null);
-            if (seal != null) ctx.text("seal", Component.translatable("screen.bleachmod.journal.seal", Component.translatable(seal.langKey())));
+            // M14-05D: the difficulty seal stays in the save only; the journal does not show it.
 
             for (int i = 0; i < OBJECTIVES; i++) {
                 boolean visible = released && i < q.getObjectives().size() && StoryQuestService.visibleObjective(q, p, i);
@@ -291,7 +289,6 @@ public final class JournalScreen extends LayoutScreen {
         } else {
             ctx.flag("has_notice", false);
             ctx.flag("detail_meta", false);
-            ctx.flag("has_seal", false);
             for (int i = 0; i < OBJECTIVES; i++) ctx.flag("obj" + i + "_visible", false);
             for (int i = 0; i < REWARDS; i++) ctx.flag("rew" + i + "_visible", false);
         }
