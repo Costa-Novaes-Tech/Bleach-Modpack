@@ -397,6 +397,7 @@ As ordens repetíveis do Denreishinki (A1) continuam na aba Ordens, fora da linh
 
 - Na primeira abertura do diário o jogador escolhe Fácil, Normal ou Difícil. Infernal vem depois e libera por arco ao concluir aquele arco no Difícil.
 - **O SP da campanha é igual em todas as dificuldades** (orçamento K + A por arco). Dificuldade maior dá mais chance de itens e materiais melhores, personalização exclusiva (M14-04B: marcas, acessórios, títulos) e um selo da dificuldade em cada missão concluída.
+- **Revisão de 20/12/2026 (usuário):** o diário não mostra em que dificuldade cada missão foi concluída ("não precisa deixar sinalizado normal em cada missão"). O selo continua gravado no save, sem aparecer na tela, para uso futuro.
 - Pode trocar a qualquer momento, **exceto com missão aceita**. A recompensa segue a dificuldade em que a missão foi concluída.
 - Save antigo sem escolha: a missão em andamento continua no Normal, e a escolha aparece na próxima abertura do diário (migração leniente com GameTest).
 
