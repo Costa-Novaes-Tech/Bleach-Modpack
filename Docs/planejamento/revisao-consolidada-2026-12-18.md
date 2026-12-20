@@ -589,3 +589,13 @@ Os personagens nascem onde aparecem no anime, e o arco vai da MAIN-SUB-01 à MAI
 - O `ShunpoMentorEvents` (Yoruichi) e o fallback da Rukia escolhem a mesma vaga perto do jogador.
 - A chegada real na Soul Society no Modo História não foi capturada.
 - Os testes de loja dependem do estado do mundo de GameTest. Uma rodada falhou por um Urahara que sobrou de outra rodada.
+
+**Casa do Ichigo em mundo normal (20/12/2026, pendência 1 resolvida):**
+- A casa prepara o próprio chão:
+  - aceita relevo até 22 e escolhe a candidata mais plana entre 12 (amostra do gerador), com no máximo 4 inspeções que carregam chunks;
+  - preenche por baixo com terra e grama, limpa árvores, nivela a rua da frente e faz a borda em rampa.
+- Gerou em 20 de 21 sementes (7, 99, 1–20; só a 17 falhou). A geração leva 6,1–15,1 s no início do servidor (média 9,7 s).
+- Saves antigos continuam no fallback. A casa não gera no servidor de GameTest, cujo mundo tem semente aleatória.
+- A loja ganhou um anel reserva de 60–360 blocos.
+- Teste novo: `IchigoHouseTerrainGameTests`. 557 GameTests passando.
+- Capturas com a casa, sementes 7 e 99, até FINISH complete: `run/arc-qa/screenshots/house-7/` e `house-99/`.

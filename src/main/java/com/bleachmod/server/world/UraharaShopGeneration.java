@@ -28,6 +28,8 @@ import java.util.Map;
 public final class UraharaShopGeneration {
     public static final int MIN_DISTANCE = 120;
     public static final int MAX_DISTANCE = 220;
+    private static final int WIDE_MIN_DISTANCE = 60;
+    private static final int WIDE_MAX_DISTANCE = 360;
     /** Blocks between the underground ceiling and the shaft's top (roughly 30 below the shop floor to the field floor). */
     public static final int CEILING_DEPTH = 18;
     /** Ceiling depths tried in order when the first one hits a building or a fluid. */
@@ -50,7 +52,10 @@ public final class UraharaShopGeneration {
 
     public static final Placer DEFAULT = new Placer() {
         @Override public SitePlacer.Result shop(ServerLevel level, BlockPos anchor, long seed) {
-            return SitePlacer.place(level, StorySite.URAHARA_SHOP, anchor, MIN_DISTANCE, MAX_DISTANCE, seed);
+            var shop = SitePlacer.place(level, StorySite.URAHARA_SHOP, anchor, MIN_DISTANCE, MAX_DISTANCE, seed);
+            // Rugged or wooded country (jungle, mangrove): look in a wider ring around the same anchor before giving up.
+            return shop != null ? shop
+                    : SitePlacer.place(level, StorySite.URAHARA_SHOP, anchor, WIDE_MIN_DISTANCE, WIDE_MAX_DISTANCE, seed + 1);
         }
 
         @Override public SitePlacer.Result underground(ServerLevel level, BlockPos top, int depth) {

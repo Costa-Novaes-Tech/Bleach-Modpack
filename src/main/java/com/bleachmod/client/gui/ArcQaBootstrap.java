@@ -7,6 +7,7 @@ import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.common.quest.Quest;
 import com.bleachmod.common.quest.QuestNpcLocations;
 import com.bleachmod.common.quest.QuestProgress;
+import com.bleachmod.common.quest.RukiaHouseEncounter;
 import com.bleachmod.common.quest.QuestRegistry;
 import com.bleachmod.common.world.KarakuraSites;
 import com.bleachmod.common.world.StoryLocations;
@@ -207,6 +208,20 @@ public final class ArcQaBootstrap {
         // Open terrain: read the ground from the heightmap.
         BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(around));
         return level.getBlockState(top.below()).isAir() ? null : new Vec3(top.getX() + .5, top.getY(), top.getZ() + .5);
+    }
+
+    /** Stands {@code distance} blocks south of the house's front edge on the approach axis; looks at the house or down the street. */
+    private static void houseView(ServerPlayer p, int distance, int lookAhead) {
+        var site = KarakuraSites.get(p.server).site(StorySite.ICHIGO_HOUSE).orElse(null);
+        if (site == null) return;
+        ServerLevel level = p.server.overworld();
+        BlockPos o = site.origin();
+        int x = RukiaHouseEncounter.RUKIA_OFFSET.getX();
+        Vec3 at = spot(level, Vec3.atBottomCenterOf(o.offset(x, 0, 63 + distance)), 0, 2, 6, 6);
+        if (at == null) return;
+        Vec3 target = distance > 10 ? Vec3.atCenterOf(o.offset(x - 14, 10, 40))
+                : Vec3.atBottomCenterOf(o.offset(x, 1, 63 + lookAhead)).add(0, 1.2, 0);
+        teleportFacing(p, level, at.add(0, distance > 10 ? 2 : 0, 0), target);
     }
 
     private static void teleportFacing(ServerPlayer p, ServerLevel level, Vec3 at, Vec3 target) {
@@ -477,6 +492,21 @@ public final class ArcQaBootstrap {
     private static void plan() {
         planned = true;
         String g = "SETUP";
+        if (!Boolean.getBoolean("bleachmod.arcQaNoHouse")) {
+            // The generated house on its prepared ground, then the leveled street in front of it.
+            act(g, "to the street in front of the house", mc -> server(mc, p -> houseView(p, 14, 40)));
+            closeScreen(g);
+            delay(g, 240);
+            closeScreen(g);
+            delay(g, 20);
+            shot(g, "casa-fachada", true);
+            act(g, "to the front door, facing the street", mc -> server(mc, p -> houseView(p, 2, 40)));
+            closeScreen(g);
+            delay(g, 240);
+            closeScreen(g);
+            delay(g, 20);
+            shot(g, "casa-rua-da-frente", true);
+        }
         add(g, "house, shop and underground field generated for this seed", 100, Boolean.getBoolean("bleachmod.arcQaNoHouse"), mc -> housePresent);
         act(g, "difficulty chooser", mc -> mc.setScreen(new JournalScreen()));
         add(g, "choose difficulty", 400, false, mc -> {
