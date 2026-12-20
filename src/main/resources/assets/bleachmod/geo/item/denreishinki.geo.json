@@ -1,0 +1,359 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.bleachmod.denreishinki",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 1,
+        "visible_bounds_height": 1,
+        "visible_bounds_offset": [
+          0,
+          0.3,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "base",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "parent": "root",
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                0,
+                -0.75
+              ],
+              "size": [
+                6,
+                8,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    12,
+                    16
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    12,
+                    0
+                  ],
+                  "uv_size": [
+                    12,
+                    16
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    24,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    27,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    30,
+                    0
+                  ],
+                  "uv_size": [
+                    12,
+                    3
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    30,
+                    3
+                  ],
+                  "uv_size": [
+                    12,
+                    3
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                2.2,
+                -2.6,
+                0.0
+              ],
+              "size": [
+                0.5,
+                2.8,
+                0.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    44,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    44,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    45,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    45,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    6
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    46,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    46,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "lid",
+          "pivot": [
+            0,
+            8,
+            -0.8
+          ],
+          "parent": "base",
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                1,
+                -1.85
+              ],
+              "size": [
+                6,
+                7,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    16
+                  ],
+                  "uv_size": [
+                    12,
+                    14
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    12,
+                    16
+                  ],
+                  "uv_size": [
+                    12,
+                    14
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    24,
+                    16
+                  ],
+                  "uv_size": [
+                    2,
+                    14
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    26,
+                    16
+                  ],
+                  "uv_size": [
+                    2,
+                    14
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    30,
+                    16
+                  ],
+                  "uv_size": [
+                    12,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    30,
+                    18
+                  ],
+                  "uv_size": [
+                    12,
+                    2
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "screen",
+          "pivot": [
+            0,
+            4.5,
+            -0.82
+          ],
+          "parent": "lid",
+          "cubes": [
+            {
+              "origin": [
+                -2.5,
+                2.0,
+                -0.85
+              ],
+              "size": [
+                5,
+                5,
+                0.04
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    10,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    10,
+                    10
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    10,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    10,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    10,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    10,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

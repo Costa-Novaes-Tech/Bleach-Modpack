@@ -1,0 +1,325 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.denreishinki.open": {
+      "animation_length": 0.4,
+      "loop": "hold_on_last_frame",
+      "bones": {
+        "lid": {
+          "rotation": {
+            "0.0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "post": [
+                -173,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.4": {
+              "post": [
+                -165,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "root": {
+          "position": {
+            "0.0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.1": {
+              "post": [
+                0,
+                0.3,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.4": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.denreishinki.close": {
+      "animation_length": 0.25,
+      "loop": false,
+      "bones": {
+        "lid": {
+          "rotation": {
+            "0.0": {
+              "post": [
+                -165,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.2": {
+              "post": [
+                4,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "0.25": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.denreishinki.idle_open": {
+      "animation_length": 2.0,
+      "loop": true,
+      "bones": {
+        "lid": {
+          "rotation": {
+            "0.0": {
+              "post": [
+                -165,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "post": [
+                -163,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "2.0": {
+              "post": [
+                -165,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        },
+        "root": {
+          "position": {
+            "0.0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "1.0": {
+              "post": [
+                0,
+                0.15,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            },
+            "2.0": {
+              "post": [
+                0,
+                0,
+                0
+              ],
+              "lerp_mode": "catmullrom"
+            }
+          }
+        }
+      }
+    },
+    "animation.denreishinki.ring": {
+      "animation_length": 0.6,
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": {
+            "0.0": [
+              -0.18,
+              0,
+              0
+            ],
+            "0.03": [
+              0.18,
+              0,
+              0
+            ],
+            "0.06": [
+              -0.18,
+              0,
+              0
+            ],
+            "0.09": [
+              0.18,
+              0,
+              0
+            ],
+            "0.12": [
+              -0.18,
+              0,
+              0
+            ],
+            "0.15": [
+              0.18,
+              0,
+              0
+            ],
+            "0.18": [
+              -0.18,
+              0,
+              0
+            ],
+            "0.21": [
+              0.18,
+              0,
+              0
+            ],
+            "0.24": [
+              -0.18,
+              0,
+              0
+            ],
+            "0.27": [
+              0.18,
+              0,
+              0
+            ],
+            "0.3": [
+              -0.18,
+              0,
+              0
+            ],
+            "0.33": [
+              0.18,
+              0,
+              0
+            ],
+            "0.36": [
+              0,
+              0,
+              0
+            ],
+            "0.39": [
+              0,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              -2.5
+            ],
+            "0.03": [
+              0,
+              0,
+              2.5
+            ],
+            "0.06": [
+              0,
+              0,
+              -2.5
+            ],
+            "0.09": [
+              0,
+              0,
+              2.5
+            ],
+            "0.12": [
+              0,
+              0,
+              -2.5
+            ],
+            "0.15": [
+              0,
+              0,
+              2.5
+            ],
+            "0.18": [
+              0,
+              0,
+              -2.5
+            ],
+            "0.21": [
+              0,
+              0,
+              2.5
+            ],
+            "0.24": [
+              0,
+              0,
+              -2.5
+            ],
+            "0.27": [
+              0,
+              0,
+              2.5
+            ],
+            "0.3": [
+              0,
+              0,
+              -2.5
+            ],
+            "0.33": [
+              0,
+              0,
+              2.5
+            ],
+            "0.36": [
+              0,
+              0,
+              0
+            ],
+            "0.39": [
+              0,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
