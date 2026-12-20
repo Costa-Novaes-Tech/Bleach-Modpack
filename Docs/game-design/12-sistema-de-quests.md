@@ -177,6 +177,16 @@ O mapa de Zanpakutōs prende Shikai e Bankai à era (Z2) e põe a Bankai na era 
 
 **Tipos de missão (seção 10.2):** proposta que fica valendo, salvo objeção.
 
+### M12-02 — Ordens do Denreishinki e isca de Hollow — `DECIDIDO` em 20/12/2026
+
+Ficha: [sistema do Denreishinki](../planejamento/denreishinki-sistema-2026-12-20.md). Resumo:
+- Tipos da era 01: Purificação, Resgate de alma Plus, Matilha, Hollow em fuga e "já resolvida" (rara).
+- Ordens chegam sozinhas (~8–12 min) e a pedido (espera ~3 min), no máximo 2 pendentes; expiram sem punição.
+- Acontecem ao redor do jogador, a 48–160 blocos, preferindo pontos de interesse.
+- SP: metade do SP por hora da campanha; −25% por repetição do mesmo tipo (mínimo 40%); metade depois de 6 ordens no dia; nunca exigidas pela campanha.
+- Isca (A3): depois da MAIN-SUB-06A, trocada com o Urahara por fragmentos de máscara; ondas por ~60 s; Menos possível a partir do Normal, com aviso.
+- Ordens são procedurais e ficam fora do `story_catalog` (modelos em `data/bleachmod/orders/`).
+
 ## 13. Critérios de aceitação
 
 - As missões do arco Substituto entregam exatamente o SP do orçamento, uma vez por personagem, e o prêmio pendente fica sempre sinalizado até ser resgatado.
