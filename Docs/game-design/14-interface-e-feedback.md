@@ -420,6 +420,19 @@ Valores **provisórios**, para calibrar em jogo.
 
 A dificuldade é de cada jogador; os inimigos de missão já só atacam o dono da tentativa. Em grupo, a regra fica para o M15, com a sugestão de valer a do líder.
 
+## 12F. Sexto bloco: Denreishinki — decidido em 20/12/2026
+
+Ficha completa em dois documentos: [sistema](../planejamento/denreishinki-sistema-2026-12-20.md) (ORD-1 a ORD-6, S1–S7) e [visual e experiência](../planejamento/denreishinki-visual-ux-2026-12-20.md) (D1–D5, protótipos).
+
+| ID | Decisão |
+|---|---|
+| M14-06A | Aviso de ordem: bipe, vibração e toast de 6 s que vira pílula; adiado em combate, construção, menu e cena (D1, S2) |
+| M14-06B | Local por área: a faixa de Reiatsu mostra um leque que a percepção estreita até virar ponto (D2) |
+| M14-06C | A ordem só entra na bússola sozinha se nenhuma missão estiver acompanhada (D3) |
+| M14-06D | A tela do aparelho aparece só na aba Ordens do diário; o resto do diário não muda (D4) |
+| M14-06E | Progressão: ordens pela Rukia desde a M1; Denreishinki recondicionado do Urahara na M4 (radar e "Pedir ordem"); distintivo de Substituto no fim da era 02, com alarme só do dono (ORD-1) |
+| M14-06F | Prazo em cronômetro (S1) |
+
 ## 13. Critérios de aceitação
 
 - Um jogador novo completa o arco Substituto **sem consultar nada fora do jogo**.

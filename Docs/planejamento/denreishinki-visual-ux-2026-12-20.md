@@ -149,7 +149,7 @@ A ORD-1 (`DECIDIDA`) define o caminho do Substituto; o visual acompanha cada deg
 
 | Degrau | Quando | Visual e experiência | Base na obra |
 |---|---|---|---|
-| 1. Ordens pela Rukia | Desde a M1 | Toast com o retrato da Rukia e "Ichigo, uma ordem!"; o diário já usa a pele de Denreishinki. Sem Pedir ordem nem radar | Rukia recebe as ordens |
+| 1. Ordens pela Rukia | Desde a M1 | Toast com o retrato da Rukia e "<nome do jogador>, uma ordem!" (o personagem é original; a Rukia usa o nome do jogador); o diário já usa a pele de Denreishinki. Sem Pedir ordem nem radar | Rukia recebe as ordens |
 | 2. Denreishinki recondicionado | M4 (Urahara) | Item na mão, com modelo, toque e animação; radar na tela das ordens e botão Pedir ordem. Visual mais gasto que o padrão (fita na tampa, risco na tela) | Equipamento padrão; a loja do Urahara como apoio |
 | 3. Distintivo de Substituto | Fim da era 02 | Placa de madeira; **alarme só do dono** quando um Hollow surge perto (radar curto) | Alarme do distintivo |
 | Raça Shinigami | Desde o início | Aparelho próprio, padrão, sem degrau 1 | Equipamento padrão |
@@ -209,6 +209,8 @@ O [doc. de sistema](denreishinki-sistema-2026-12-20.md) já responde tipos, ritm
 | S7 | Cada Shinigami NPC da ordem "já resolvida" tem fala e aparência própria? | Quantos modelos e retratos são necessários |
 
 ## 7. Decisões para o usuário
+
+**`DECIDIDO` em 20/12/2026:** o usuário aprovou D1–D5 com as recomendações (A em todas). As perguntas S1–S7 foram respondidas no [doc. de sistema](denreishinki-sistema-2026-12-20.md), seção 4.1.
 
 | # | Decisão | Opções | Recomendação |
 |---|---|---|---|

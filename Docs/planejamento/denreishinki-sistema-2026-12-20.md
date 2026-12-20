@@ -1,6 +1,6 @@
 # Denreishinki: design de sistema (ordens e isca de Hollow) — 20/12/2026
 
-Estado: **PROPOSTA**, aguardando o usuário. Ele aprovou a frente A1 (ordens) e a A3 (isca) em 18/12/2026; este documento detalha como elas funcionam.
+Estado: **`DECIDIDO` em 20/12/2026** (ORD-1 a ORD-6 e S1–S7, com as recomendações). Números (SP, tempos, frequência) continuam provisórios até a calibragem no jogo. Ele aprovou a frente A1 (ordens) e a A3 (isca) em 18/12/2026; este documento detalha como elas funcionam.
 A parte visual e de experiência está num documento irmão: `denreishinki-visual-ux-2026-12-20.md`, feito pela sessão de design visual.
 No fim, os dois viram uma ficha única no M12 e no M14.
 
@@ -109,8 +109,20 @@ Os capítulos marcados "a conferir" vieram de pesquisa com a wiki inacessível e
 | ORD-5 | Moeda da loja do Urahara | Fragmentos de máscara como troca · Moeda nova (Kan) agora · Moeda depois | **Fragmentos.** Não cria economia nova antes da hora. |
 | ORD-6 | A isca pode chamar um Menos? | Sim, a partir do Normal, com aviso · Só no Difícil · Não | **Sim, a partir do Normal, com aviso.** |
 
+### 4.1. Respostas às perguntas do visual (S1–S7) — `DECIDIDO` em 20/12/2026
+
+| # | Pergunta | Decisão |
+|---|---|---|
+| ORD-2 a ORD-6 | Tabela acima | Recomendações aprovadas: as duas formas de chegada com "não perturbe"; ao redor do jogador; a Plus vira Hollow; fragmentos de máscara como troca; Menos a partir do Normal, com aviso |
+| S1 | Janela em relógio do jogo ou cronômetro? | **Cronômetro** ("1:30"). Uma hora do Minecraft dura 50 s reais, então "até 13:30" não serve. O cartão mostra a hora do jogo em que a ordem chegou, como sabor |
+| S2 | "Não perturbe" manual ou automático? | **Os dois:** o aviso se adia sozinho enquanto o jogador constrói (só adia, não silencia); o "não perturbe" manual, no diário, silencia o alarme até ser desligado |
+| S3 | O radar do distintivo cria ordens? | **Não.** Só avisa Hollows que já existem por perto, inclusive os que nascem naturalmente |
+| S4 | Pedir apoio e aliados vendo a ordem | **Fica para o M15** (party). Até lá, vale o crédito por dano relevante da seção 3.6 |
+| S5 | Isca e construções; servidor | A isca e os Hollows de ordem **não quebram blocos**. A isca só chama Hollows contra quem a usou (e a party, quando existir). Uma opção de servidor desliga a isca |
+| S6 | Resgate no Pacífico | **Sim, sem Hollow:** no Pacífico só aparece o resgate da Plus (corrente e Konsō), com o mesmo SP |
+| S7 | Shinigami da ordem "já resolvida" | **Um Shinigami genérico** com várias falas sorteadas. Personagens com nome entram em eras futuras |
+
 ## 5. Perguntas em aberto (para calibrar no jogo)
 
 - Os valores de SP, os tempos e a frequência são provisórios.
-- Resgate de Plus no Pacífico.
-- A ordem "já resolvida": cada Shinigami NPC precisa de fala própria?
+- A percepção espiritual (M06-11F a H) ainda não existe no código. O "quente e frio" da faixa de Reiatsu é a primeira versão dela.
