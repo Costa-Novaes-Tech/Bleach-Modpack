@@ -9,7 +9,7 @@
     {"id": "fill", "type": "image", "texture": "ui/window_fill.png", "pos": [62, 52], "size": [798, 385]},
     {"id": "frame", "type": "image", "texture": "ui/window_frame.png", "pos": [58, 47], "size": [805, 393], "slice": [200, 40, 190, 40]},
     {"id": "header", "type": "image", "texture": "ui/header_plaque.png", "pos": [240, 2]},
-    {"id": "title", "type": "text", "text": "{title}", "font": "bleachmod:title", "uppercase": true, "pos": [459, 34], "align": "center", "valign": "middle", "shadow": false, "letter_spacing": -3, "max_width": 196},
+    {"id": "title", "type": "text", "text": "{title}", "font": "bleachmod:title", "uppercase": true, "pos": [461, 40], "align": "center", "valign": "middle", "shadow": false, "letter_spacing": -3, "max_width": 196},
 
     {"id": "diff_label", "type": "text", "text": "{diff_label}", "pos": [78, 82], "valign": "middle", "scale": 0.7, "max_width": 122, "visible_if": "diff_chosen"},
     {"id": "diff_change", "type": "button", "texture": "ui/button_wide.png", "states": ["normal", "hover", "pressed", "disabled"], "pos": [78, 94], "size": [128, 22], "enabled_if": "can_change_diff", "action": "diff_open", "translate": "screen.bleachmod.journal.difficulty.change", "scale": 0.7, "tooltip": "{diff_tip}", "visible_if": "diff_chosen"},
