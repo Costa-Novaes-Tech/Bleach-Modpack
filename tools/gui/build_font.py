@@ -7,6 +7,8 @@ Configuracao em tools/gui/fonts.json. Para cada folha:
   sheet   imagem em art-src/
   grid    tamanho do "pixel" da IA (a deteccao automatica confunde o espaco entre letras)
   rows    os caracteres de cada linha, na ordem em que aparecem
+  patch   (opcional) retoque em baixa resolucao aplicado depois da pixelizacao
+          (pixel opaco substitui, magenta 255,0,255 apaga); ver apply_patch
 
 Saida: assets/<ns>/textures/font/<nome>.png + assets/<ns>/font/<nome>.json.
 Cada texel da fonte vale 1 pixel de arte de uma tela com art_density 2, ou seja,
@@ -41,9 +43,30 @@ def runs(mask: np.ndarray) -> list[tuple[int, int]]:
     return out
 
 
+ERASE = (255, 0, 255)
+
+
+def apply_patch(img: Image.Image, path: Path) -> Image.Image:
+    """Retoque na resolucao final da folha ja pixelizada (mesmo tamanho).
+
+    Pixel opaco substitui o da folha; magenta puro (255, 0, 255) apaga. Retocar a
+    folha da IA direto desloca a grade detectada, entao correcoes de glifo vivem aqui."""
+    base = np.asarray(img).copy()
+    patch = np.asarray(Image.open(path).convert("RGBA"))
+    if patch.shape != base.shape:
+        raise SystemExit(f"{path.name}: retoque {patch.shape[1]}x{patch.shape[0]}, folha {base.shape[1]}x{base.shape[0]}")
+    opaque = patch[..., 3] > 0
+    erase = opaque & (patch[..., 0] == ERASE[0]) & (patch[..., 1] == ERASE[1]) & (patch[..., 2] == ERASE[2])
+    base[opaque & ~erase] = patch[opaque & ~erase]
+    base[erase] = 0
+    return Image.fromarray(base, "RGBA")
+
+
 def glyphs_from_sheet(sheet: dict, sources: Path) -> list[tuple[str, Image.Image, int]]:
     """Retorna (caractere, imagem recortada, linha de base relativa ao topo do recorte)."""
     img, _ = pixelate.convert(Image.open(sources / sheet["sheet"]), grid=sheet["grid"])
+    if "patch" in sheet:
+        img = apply_patch(img, sources / sheet["patch"])
     alpha = np.asarray(img)[..., 3] > 0
     # Linhas de texto: faixas separadas por pelo menos 1 linha vazia. Acentos podem
     # ficar separados da letra por 1 linha, entao juntamos faixas muito proximas.
