@@ -174,6 +174,17 @@ GPL-3.0 aceita MIT e LGPL. ARR e licenças NC não entram no pacote.
 
 Ferramentas de produção (fora do jogo): sons originais sintetizados (bipes, estalos, uivo) e a captura automática do diário (`-PjournalQa`) para conferir cada tela.
 
+**Ponto de partida no código** (levantamento da sessão principal, 20/12):
+
+| Peça do design | Reaproveita | Trabalho novo |
+|---|---|---|
+| Toast e pílula | `StoryToastManager` (toasts de história) | Variante "ordem" com ícone que treme, barra de tempo e fila (combate, construção) |
+| Faixa de Reiatsu e marcador | `TrackedQuestHud` (distância e bússola) | Modo área ("quente e frio") e o leque |
+| Tela das ordens | Layout JSON (image, text, rect, button, bar, entity; repeat, visible_if, state_if) e `QuestTimeline.ORDERS_ID` | Tela do aparelho com o radar (desenho próprio ou elemento novo) |
+| Aparelho na mão | GeckoLib e playerAnimator no projeto | Primeiro item com modelo GeckoLib na mão: renderizador de item novo |
+| Rasgo, anéis, alma subindo | Só existem as pétalas da Senbonzakura | Tipos de partícula próprios |
+| Avisos de erro ou recusa | `ActionFeedbackS2C` (chat e aviso no diário) | Nenhum: a ordem não usa esse canal |
+
 ## 5. Ordem de produção sugerida
 
 1. Toast, pílula e faixa de Reiatsu no HUD (usa a bússola que já existe).
