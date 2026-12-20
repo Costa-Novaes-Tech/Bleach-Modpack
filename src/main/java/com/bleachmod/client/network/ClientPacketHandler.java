@@ -49,6 +49,10 @@ public final class ClientPacketHandler {
         QuestRegistry.replaceFromNetwork(msg.sagasJson(), msg.questsJson());
     }
 
+    public static void handleKarakuraSites(com.bleachmod.common.network.s2c.KarakuraSitesS2C msg) {
+        ClientKarakuraSites.replace(msg);
+    }
+
     public static void handleToast(StoryToastS2C msg) {
         StoryToastManager.show(msg);
     }

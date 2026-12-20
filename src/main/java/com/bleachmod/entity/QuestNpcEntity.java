@@ -108,6 +108,12 @@ public final class QuestNpcEntity extends Mob {
         if (!level().isClientSide && player instanceof ServerPlayer serverPlayer) {
             com.bleachmod.common.quest.RukiaOpeningQuest.recoverMissingEncounter(serverPlayer, this);
             if (com.bleachmod.common.quest.StoryQuestService.interact(serverPlayer, this)) return InteractionResult.CONSUME;
+            if (("tessai".equals(getNpcId()) || "jinta".equals(getNpcId()))
+                    && com.bleachmod.common.quest.QuestRegistry.questsForNpc(getNpcId()).isEmpty()) {
+                serverPlayer.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                        "npc.bleachmod.ambient." + getNpcId()), false);
+                return InteractionResult.CONSUME;
+            }
             NetworkHandler.sendToPlayer(new OpenNpcQuestScreenS2C(getNpcId(), getId()), serverPlayer);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);

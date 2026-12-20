@@ -112,6 +112,8 @@ public class ModEntities {
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_HANATARO = registerNpc("hanataro");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_URURU = registerNpc("ururu");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_KON = registerNpc("kon");
+    public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_TESSAI = registerNpc("tessai");
+    public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_JINTA = registerNpc("jinta");
     public static final RegistryObject<EntityType<com.bleachmod.entity.CampaignTrainingActor>> TRAINING_URURU = registerTrainingActor("story_training_ururu");
     public static final RegistryObject<EntityType<com.bleachmod.entity.CampaignTrainingActor>> TRAINING_URAHARA = registerTrainingActor("story_training_urahara");
 

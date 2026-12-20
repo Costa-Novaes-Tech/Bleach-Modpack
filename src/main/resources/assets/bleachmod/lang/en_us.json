@@ -855,5 +855,14 @@
   "screen.bleachmod.journal.empty.zanpakuto.detail": "Once you choose your Zanpakutō in the Inner World, its missions appear in this section.",
   "screen.bleachmod.journal.empty.orders": "No orders available",
   "screen.bleachmod.journal.empty.orders.detail": "Orders are tasks that can repeat. When one is available, it shows up here.",
-  "screen.bleachmod.journal.talk_to": "Talk to %s"
+  "screen.bleachmod.journal.talk_to": "Talk to %s",
+  "entity.bleachmod.npc_tessai": "Tessai Tsukabishi",
+  "entity.bleachmod.npc_jinta": "Jinta Hanakari",
+  "npc.bleachmod.ambient.tessai": "Tessai: \"Another customer? The shop is always open, but the boss is never at the counter when he is needed.\"",
+  "npc.bleachmod.ambient.jinta": "Jinta: \"What? If you came for the hat and clogs, go talk to him. I just sweep the floor.\"",
+  "screen.bleachmod.journal.talk_at": "Talk to %s — %s m",
+  "message.bleachmod.story.dangai_arrival_gate": "You crossed the Dangai and reached the Rukongai Gate. The Senkaimon behind you leads back to Karakura.",
+  "message.bleachmod.story.dangai_arrival_soul": "You crossed the Dangai and arrived in the Soul Society.",
+  "message.bleachmod.story.dangai_back_shop": "The Senkaimon returned you to the underground of Urahara's shop.",
+  "message.bleachmod.story.dangai_back_spawn": "The Dangai returned you to your respawn point."
 }

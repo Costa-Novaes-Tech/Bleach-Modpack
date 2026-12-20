@@ -8,6 +8,7 @@ import com.bleachmod.entity.QuestNpcEntity;
 import com.bleachmod.registry.ModEntities;
 import com.bleachmod.server.events.QuestNavigationEvents;
 import com.bleachmod.server.world.BleachDimensions;
+import com.bleachmod.server.world.DangaiPassageService;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -39,6 +40,9 @@ public final class CampaignActivities {
         final UUID attempt;
         final int stage;
         UUID actor;
+        /** Dangai runs: the placed corridor's route, and whether the player was already sent into it. */
+        DangaiPassageService.Route dangai;
+        boolean entered;
         int ticks, elapsed, nextPoint, intensity, held, hidden;
         /** Max Health at the start of this stage; the Health limits scale with it, not with later changes. */
         float referenceMaxHealth, healthFloor;
@@ -51,9 +55,15 @@ public final class CampaignActivities {
             this.stage = stage;
         }
 
+        /** Where the player must be: the NPC's dimension, or the Dangai once a corridor run sent them in. */
+        net.minecraft.resources.ResourceLocation dimension() {
+            return entered ? BleachDimensions.DANGAI.location() : anchor.dimension();
+        }
+
         List<CampaignSites.Point> points() {
             if (site instanceof CampaignSites.Passage passage) return passage.points();
             if (site instanceof CampaignSites.Trail trail) return trail.points();
+            if (site instanceof CampaignSites.DangaiPassage && dangai != null) return dangai.points();
             return List.of();
         }
     }
@@ -76,7 +86,7 @@ public final class CampaignActivities {
         if (pending != null) { com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, pending); return; }
         var site = QuestRegistry.campaignSite(quest.getQuestKey());
         if (site == null) { tell(player, kind.pending()); return; }
-        if (MissionDifficultyService.blockedByPeaceful(player, quest)) { tell(player, MissionDifficultyService.PEACEFUL_BLOCKED); return; }
+        if (kind != CampaignMission.Activity.EXPEDITION && MissionDifficultyService.blockedByPeaceful(player, quest)) { tell(player, MissionDifficultyService.PEACEFUL_BLOCKED); return; }
         var target = StoryQuestService.target(player, quest, progress);
         if (target == null || !target.dimension().equals(player.level().dimension().location())
                 || !(player.serverLevel().getEntity(target.entityId()) instanceof QuestNpcEntity npc)
@@ -94,6 +104,10 @@ public final class CampaignActivities {
         progress.setStoryTargetUuid(anchor.entityId());
         progress.setEncounterStarted(true);
         ACTIVE.computeIfAbsent(player.server, ignored -> new HashMap<>()).put(player.getUUID(), run);
+        if (site instanceof CampaignSites.DangaiPassage) {
+            if (!DangaiPassageService.enter(player, run.dangai)) { fail(player, quest, progress, "message.bleachmod.story.unsafe_arrival"); return; }
+            run.entered = true;
+        }
         if (site instanceof CampaignSites.Cannon cannon) {
             if (stage == 0) updateGauge(player, progress, run, cannon);
             else {
@@ -113,6 +127,15 @@ public final class CampaignActivities {
                 tell(player, "message.bleachmod.story.travel_unavailable");
                 return false;
             }
+            tell(player, "message.bleachmod.story.dangai_context");
+        }
+        if (run.site instanceof CampaignSites.DangaiPassage) {
+            var route = DangaiPassageService.route(player.server);
+            if (data.getStatus().isInCombat() || route.isEmpty() || player.server.getLevel(BleachDimensions.DANGAI) == null) {
+                tell(player, "message.bleachmod.story.travel_unavailable");
+                return false;
+            }
+            run.dangai = route.get();
             tell(player, "message.bleachmod.story.dangai_context");
         }
         if (run.site instanceof CampaignSites.Cannon cannon && (data.getStatus().isInCombat()
@@ -173,7 +196,7 @@ public final class CampaignActivities {
             return;
         }
         if (!player.isAlive() || player.isSpectator() || !"shinigami".equals(data.getCharacter().getRace())
-                || !run.anchor.dimension().equals(player.level().dimension().location())
+                || !run.dimension().equals(player.level().dimension().location())
                 || !run.site.equals(QuestRegistry.campaignSite(quest.getQuestKey()))) {
             fail(player, quest, progress, "message.bleachmod.story.activity_retry");
             return;
@@ -347,7 +370,15 @@ public final class CampaignActivities {
             QuestNavigationEvents.refresh(player);
         }
         if (run.nextPoint != points.size() || run.kind == CampaignMission.Activity.RESCUE_DRILL) return;
-        if (run.site instanceof CampaignSites.Passage passage) {
+        if (run.site instanceof CampaignSites.DangaiPassage) {
+            var arrival = DangaiPassageService.arrive(player, run.dangai);
+            if (arrival == DangaiPassageService.Arrival.NONE) {
+                fail(player, quest, progress, "message.bleachmod.story.travel_unavailable");
+                return;
+            }
+            tell(player, arrival == DangaiPassageService.Arrival.SOUL_SOCIETY
+                    ? "message.bleachmod.story.dangai_arrival_soul" : "message.bleachmod.story.dangai_arrival_gate");
+        } else if (run.site instanceof CampaignSites.Passage passage) {
             if (data.getStatus().isInCombat() || !travelReady(player, passage)
                     || !moveTo(player, player.server.getLevel(BleachDimensions.SOUL_SOCIETY), passage.arrival())) {
                 fail(player, quest, progress, "message.bleachmod.story.travel_unavailable");
@@ -360,6 +391,7 @@ public final class CampaignActivities {
 
     public static boolean useBlock(ServerPlayer player, BlockPos pos) {
         if (!player.isAlive() || player.isSpectator() || !inRadius(player.position(), pos, 6)) return false;
+        if (DangaiPassageService.useBlock(player, pos)) return true;
         var data = PlayerCapability.get(player).orElse(null);
         if (data == null || !"shinigami".equals(data.getCharacter().getRace())) return false;
         var run = active(player);
@@ -396,7 +428,7 @@ public final class CampaignActivities {
     }
 
     private static QuestWaypoint marker(Run run, String id, BlockPos pos) {
-        return new QuestWaypoint(run.attempt, id, run.anchor.dimension(), pos, run.anchor.context());
+        return new QuestWaypoint(run.attempt, id, run.dimension(), pos, run.anchor.context());
     }
 
     public static void interrupt(ServerPlayer player) { interrupt(player, "message.bleachmod.story.activity_retry"); }
@@ -443,7 +475,10 @@ public final class CampaignActivities {
                 && safeArrival(player, player.server.overworld(), passage.returnArrival());
     }
 
-    private static boolean safeArrival(ServerPlayer player, ServerLevel level, BlockPos pos) {
+    /** True while the player has a live campaign activity (it ends on completion, failure, death and logout). */
+    public static boolean isRunning(ServerPlayer player) { return active(player) != null; }
+
+    public static boolean safeArrival(ServerPlayer player, ServerLevel level, BlockPos pos) {
         if (level == null || level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)) return false;
         var at = Vec3.atBottomCenterOf(pos);
         var box = player.getDimensions(Pose.STANDING).makeBoundingBox(at.x, at.y, at.z);

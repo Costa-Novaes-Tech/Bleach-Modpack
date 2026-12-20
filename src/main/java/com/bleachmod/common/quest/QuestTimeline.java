@@ -1,7 +1,15 @@
 package com.bleachmod.common.quest;
 
 import com.bleachmod.common.data.PlayerData;
+import com.bleachmod.common.quest.objectives.KillObjective;
 import com.bleachmod.common.technique.FirstZanpakutoChoice;
+import com.bleachmod.common.world.SitesView;
+import com.bleachmod.common.world.StoryLocations;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+
+import javax.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -140,5 +148,85 @@ public final class QuestTimeline {
     /** Availability as the server decides it; the filler rule (M14-05C) lives in QuestAvailabilityChecker. */
     private static boolean available(PlayerData data, Quest quest) {
         return QuestAvailabilityChecker.isAvailable(data, quest.getQuestKey());
+    }
+
+    // ---- "Where" (journal) and Track (HUD): one decision shared by both ----
+
+    public enum WhereKind {
+        /** Go and talk to the NPC standing at {@link Where#pos()} (offered mission, or accepted without a waypoint). */
+        TALK_AT,
+        /** Follow the accepted mission's waypoint. */
+        TRACK_WAYPOINT,
+        /** A named marker the HUD already special-cases (Kon's school, the Shrieker, the campaign markers). */
+        SPECIAL_MARKER,
+        /** Only the name is known. */
+        UNKNOWN
+    }
+
+    /**
+     * Result of {@link #where}. {@code nameKey} is a lang key, or empty when the quest has no NPC at all;
+     * {@code pos} is null when no place is known.
+     */
+    public record Where(WhereKind kind, String nameKey, @Nullable GlobalPos pos) {
+        public boolean hasPos() { return pos != null; }
+    }
+
+    /**
+     * Decides what the journal's "Where" line and the HUD's tracker show. Order: accepted waypoint (under its
+     * special marker name when the HUD has one) > special marker without a waypoint > the site of the
+     * offer/target context > the name alone.
+     *
+     * @param waypoint the accepted mission's waypoint, or null
+     */
+    public static Where where(Quest quest, QuestStatus status, @Nullable QuestWaypoint waypoint, SitesView view) {
+        boolean offering = status != QuestStatus.ACCEPTED && status != QuestStatus.SUCCESS && offeredByNpc(quest);
+        String npc = offering && !quest.getQuestGiver().isBlank() ? quest.getQuestGiver()
+                : quest.isStory() ? quest.getStory().targetNpc() : quest.getQuestGiver();
+        String nameKey = npc == null || npc.isBlank() ? "" : "entity.bleachmod.npc_" + npc;
+        boolean accepted = status == QuestStatus.ACCEPTED;
+        if (accepted) {
+            String special = specialName(quest, waypoint);
+            if (waypoint != null) {
+                GlobalPos at = GlobalPos.of(ResourceKey.create(Registries.DIMENSION, waypoint.dimension()), waypoint.pos());
+                return special != null ? new Where(WhereKind.SPECIAL_MARKER, special, at)
+                        : new Where(WhereKind.TRACK_WAYPOINT, nameKey, at);
+            }
+            if (special != null) {
+                GlobalPos at = quest.isStory() ? StoryLocations.locate(quest.getStory().targetContext(), view).orElse(null) : null;
+                return new Where(WhereKind.SPECIAL_MARKER, special, at);
+            }
+        }
+        if (quest.isStory() && (offering || accepted)) {
+            String context = offering ? quest.getStory().offerContext() : quest.getStory().targetContext();
+            var at = StoryLocations.locate(context, view);
+            if (at.isPresent()) return new Where(WhereKind.TALK_AT, nameKey, at.get());
+        }
+        return new Where(WhereKind.UNKNOWN, nameKey, null);
+    }
+
+    /** True when an NPC (giver, or a story mission started by talking) hands the mission out. */
+    public static boolean offeredByNpc(Quest q) {
+        return !q.getQuestGiver().isBlank() || (q.isStory() && q.getStory().startMode() == StoryQuestInfo.StartMode.NPC);
+    }
+
+    /** Name the HUD gives the special markers; null when the quest has none. Same names the HUD always used. */
+    @Nullable
+    private static String specialName(Quest quest, @Nullable QuestWaypoint waypoint) {
+        if (KonSchoolQuest.isStaged(quest)) {
+            return waypoint != null && KonSchoolQuest.HOLLOW_WAYPOINT.equals(waypoint.npcId())
+                    ? "entity.bleachmod.hollow" : "bleachmod.story.sub_04.school_marker";
+        }
+        if (waypoint == null) return null;
+        if (RukiaOpeningQuest.SHRIEKER_ACTOR.equals(waypoint.npcId()) && RukiaOpeningQuest.isChad(quest))
+            return "entity.bleachmod.story_shrieker";
+        if (!CampaignMission.manages(quest)) return null;
+        return switch (waypoint.npcId()) {
+            case CampaignMission.ENEMY_MARKER -> quest.getObjectives().size() > 1 && quest.getObjectives().get(1) instanceof KillObjective kill
+                    ? "entity." + kill.getEntityId().replace(':', '.') : null;
+            case CampaignMission.CHECKPOINT_MARKER -> "hud.bleachmod.campaign.checkpoint";
+            case CampaignMission.FINISH_MARKER -> "hud.bleachmod.campaign.finish";
+            case "story_training_ururu", "story_training_urahara" -> "entity.bleachmod." + waypoint.npcId();
+            default -> null;
+        };
     }
 }

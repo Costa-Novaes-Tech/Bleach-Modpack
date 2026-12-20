@@ -11,6 +11,9 @@ public final class BleachDimensions {
     public static final ResourceKey<Level> SOUL_SOCIETY = ResourceKey.create(Registries.DIMENSION, Reference.id("soul_society"));
     public static final ResourceKey<Level> HUECO_MUNDO = ResourceKey.create(Registries.DIMENSION, Reference.id("hueco_mundo"));
 
+    /** Datapack dimension for the Dangai corridor; present in every world (it is not part of the History Mode preset). */
+    public static final ResourceKey<Level> DANGAI = ResourceKey.create(Registries.DIMENSION, Reference.id("dangai"));
+
     private BleachDimensions() {
     }
 

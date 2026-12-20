@@ -5,9 +5,8 @@ import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.data.PlayerData;
 import com.bleachmod.common.progression.PathModel;
-import com.bleachmod.common.quest.KonSchoolQuest;
 import com.bleachmod.common.quest.CampaignMission;
-import com.bleachmod.common.quest.objectives.KillObjective;
+import com.bleachmod.common.quest.KonSchoolQuest;
 import com.bleachmod.common.quest.PlayerQuestData;
 import com.bleachmod.common.quest.Quest;
 import com.bleachmod.common.quest.QuestProgress;
@@ -123,22 +122,14 @@ public final class TrackedQuestHud {
 
     private static void renderNavigation(Minecraft mc, GuiGraphics g, Quest quest, QuestWaypoint waypoint,
                                          int x, int y, int width, boolean tracked, int height) {
-        boolean shrieker = waypoint != null && com.bleachmod.common.quest.RukiaOpeningQuest.SHRIEKER_ACTOR.equals(waypoint.npcId())
-                && com.bleachmod.common.quest.RukiaOpeningQuest.isChad(quest);
-        String nameKey = "entity.bleachmod.npc_" + (quest.isStory() ? quest.getStory().targetNpc() : quest.getQuestGiver());
-        if (KonSchoolQuest.isStaged(quest)) {
-            nameKey = waypoint != null && KonSchoolQuest.HOLLOW_WAYPOINT.equals(waypoint.npcId())
-                    ? "entity.bleachmod.hollow" : "bleachmod.story.sub_04.school_marker";
-        } else if (shrieker) nameKey = "entity.bleachmod.story_shrieker";
-        else if (waypoint != null && CampaignMission.manages(quest)) {
-            nameKey = switch (waypoint.npcId()) {
-                case CampaignMission.ENEMY_MARKER -> quest.getObjectives().get(1) instanceof KillObjective kill
-                        ? "entity." + kill.getEntityId().replace(':', '.') : nameKey;
-                case CampaignMission.CHECKPOINT_MARKER -> "hud.bleachmod.campaign.checkpoint";
-                case CampaignMission.FINISH_MARKER -> "hud.bleachmod.campaign.finish";
-                case "story_training_ururu", "story_training_urahara" -> "entity.bleachmod." + waypoint.npcId();
-                default -> nameKey;
-            };
+        var where = com.bleachmod.common.quest.QuestTimeline.where(quest, com.bleachmod.common.quest.QuestStatus.ACCEPTED,
+                waypoint, com.bleachmod.client.network.ClientKarakuraSites.view());
+        String nameKey = where.nameKey().isEmpty()
+                ? "entity.bleachmod.npc_" + (quest.isStory() ? quest.getStory().targetNpc() : quest.getQuestGiver())
+                : where.nameKey();
+        // A mission without a server waypoint still points at its story site when the site is known.
+        if (waypoint == null && where.pos() != null) {
+            waypoint = new QuestWaypoint(new java.util.UUID(0L, 0L), "site", where.pos().dimension().location(), where.pos().pos());
         }
         Component name = Component.translatable(nameKey);
         boolean sameDimension = waypoint != null && waypoint.dimension().equals(mc.player.level().dimension().location());

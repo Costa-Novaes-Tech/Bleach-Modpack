@@ -17,7 +17,7 @@ import java.util.Map;
 
 /** Map-authored coordinates and open balance parameters, kept outside player saves and the quest catalog. */
 public final class CampaignSites {
-    public sealed interface Site permits Training, Passage, Cannon, Trail {}
+    public sealed interface Site permits Training, Passage, DangaiPassage, Cannon, Trail {}
     /** Actor damage: a percentage of the stage's reference max Health, or (legacy) a fixed amount of HP. */
     public record Damage(boolean percent, double value) {
         public static Damage percent(double value) { return new Damage(true, value); }
@@ -31,6 +31,13 @@ public final class CampaignSites {
         }
     }
     public record Passage(List<Point> points, BlockPos arrival, BlockPos returnGate, BlockPos returnArrival) implements Site {}
+    /**
+     * The generated Dangai corridor ({@code "mode":"dangai"}): coordinates come from the placed story sites
+     * ({@link com.bleachmod.common.world.KarakuraSites}), not from this file, so the record carries none.
+     */
+    public record DangaiPassage() implements Site {
+        public static final String MODE = "dangai";
+    }
     public record Cannon(int arenaRadius, BlockPos arrival, int low, int high, int step, int holdTicks, int driftTicks) implements Site {}
     public record Trail(List<Point> points, BlockPos finishBlock, int timeTicks) implements Site {}
     public record Point(BlockPos pos, int radius) {}
@@ -63,13 +70,20 @@ public final class CampaignSites {
             case PREPARATION -> new Training(integer(value.get("arena_radius"), "arena_radius", 6, 128),
                     damage(value, "ururu_damage_pct", "ururu_damage", PrepTrainingBalance.URURU_DAMAGE_PCT),
                     damage(value, "urahara_damage_pct", "urahara_damage", PrepTrainingBalance.URAHARA_DAMAGE_PCT));
-            case EXPEDITION -> new Passage(points(value), block(value.getAsJsonArray("arrival"), "arrival"),
+            case EXPEDITION -> value.has("mode") ? dangai(value) : new Passage(points(value), block(value.getAsJsonArray("arrival"), "arrival"),
                     block(value.getAsJsonArray("return_gate"), "return_gate"), block(value.getAsJsonArray("return_arrival"), "return_arrival"));
             case CANNON -> cannon(value);
             case GALLERIES -> new Trail(points(value), null, 0);
             case RESCUE_DRILL -> new Trail(points(value), block(value.getAsJsonArray("finish_block"), "finish_block"),
                     integer(value.get("time_ticks"), "time_ticks", 1, 12000));
         };
+    }
+
+    private static Site dangai(JsonObject value) {
+        var mode = value.get("mode");
+        if (mode == null || !mode.isJsonPrimitive() || !DangaiPassage.MODE.equals(mode.getAsString()))
+            throw new IllegalArgumentException("mode must be \"" + DangaiPassage.MODE + "\"");
+        return new DangaiPassage();
     }
 
     private static Cannon cannon(JsonObject value) {

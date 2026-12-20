@@ -78,6 +78,11 @@ public final class IchigoHouseGeneration {
         plot.prepare(level);
         if (!template.placeInWorld(level, plot.origin(), plot.origin(), new StructurePlaceSettings()
                 .setIgnoreEntities(true).setKeepLiquids(false), level.random, Block.UPDATE_CLIENTS)) return;
+        // Register the house and the Karakura anchor for the story-site index (does not change placement).
+        var sites = com.bleachmod.common.world.KarakuraSites.get(event.getServer());
+        sites.setAnchor(plot.origin());
+        sites.record(event.getServer(), com.bleachmod.common.world.StorySite.ICHIGO_HOUSE, Level.OVERWORLD,
+                plot.origin(), java.util.Map.of(), false);
 
         RukiaHouseEncounter.placeRukia(rukia, plot.origin());
         rukia.setQuestContext(CONTEXT);

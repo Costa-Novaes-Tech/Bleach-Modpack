@@ -10,7 +10,16 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
+import com.bleachmod.common.world.KarakuraSites;
+import com.bleachmod.common.world.StorySite;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 /** The journal's mission line model (M14-05A/C): states, orders outside the arcs, locked arcs and filler position. */
 @GameTestHolder("bleachmod")
@@ -220,6 +229,118 @@ public final class QuestTimelineGameTests {
         helper.assertTrue(group.hasClaimable(), "The group must flag its pending reward");
         data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY).markStarterAsauchiGranted();
         helper.assertTrue(QuestTimeline.state(data, opening) == QuestTimeline.State.COMPLETED, "Delivered Asauchi must close the mission");
+        helper.succeed();
+    }
+
+    // ---- QuestTimeline.where: journal "Where" and HUD Track share one decision ----
+
+    private static final BlockPos CEMETERY_RUKIA = new BlockPos(100, 70, 200);
+    private static final BlockPos HOUSE_ORIGIN = new BlockPos(10, 64, 10);
+
+    private static KarakuraSites sites(boolean cemetery, boolean house) {
+        KarakuraSites sites = new KarakuraSites();
+        if (cemetery) sites.put(StorySite.CEMETERY, Level.OVERWORLD, new BlockPos(90, 64, 190),
+                Map.of("npc:rukia", CEMETERY_RUKIA), false);
+        if (house) sites.put(StorySite.ICHIGO_HOUSE, Level.OVERWORLD, HOUSE_ORIGIN, Map.of(), false);
+        return sites;
+    }
+
+    private static QuestWaypoint waypoint(String npc, BlockPos pos) {
+        return new QuestWaypoint(new UUID(1L, 2L), npc, new ResourceLocation("minecraft", "overworld"), pos);
+    }
+
+    private static Quest story(String key) {
+        Quest quest = QuestRegistry.getQuest(key);
+        if (quest == null || !quest.isStory()) throw new IllegalStateException("Story quest missing: " + key);
+        return quest;
+    }
+
+    private static final String CEMETERY_QUEST = "shinigami_substitute:5";
+
+    @GameTest(template = "empty")
+    public static void whereOfferedWithSiteTalksAtTheMarker(GameTestHelper helper) {
+        var where = QuestTimeline.where(story(CEMETERY_QUEST), QuestStatus.NOT_STARTED, null, sites(true, false));
+        helper.assertTrue(where.kind() == QuestTimeline.WhereKind.TALK_AT, "Offered mission with a site must be TALK_AT, got " + where.kind());
+        helper.assertTrue(where.pos() != null && where.pos().pos().equals(CEMETERY_RUKIA)
+                && where.pos().dimension().equals(Level.OVERWORLD), "TALK_AT must point at the site marker");
+        helper.assertTrue(where.nameKey().equals("entity.bleachmod.npc_rukia"), "Wrong NPC name key " + where.nameKey());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void whereAcceptedWaypointBeatsTheSite(GameTestHelper helper) {
+        BlockPos at = new BlockPos(-40, 70, 12);
+        var where = QuestTimeline.where(story(CEMETERY_QUEST), QuestStatus.ACCEPTED, waypoint("rukia", at), sites(true, false));
+        helper.assertTrue(where.kind() == QuestTimeline.WhereKind.TRACK_WAYPOINT, "Waypoint must win, got " + where.kind());
+        helper.assertTrue(where.pos() != null && where.pos().pos().equals(at), "Waypoint position expected");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void whereAcceptedWithoutWaypointUsesTheTargetSite(GameTestHelper helper) {
+        var where = QuestTimeline.where(story(CEMETERY_QUEST), QuestStatus.ACCEPTED, null, sites(true, false));
+        helper.assertTrue(where.kind() == QuestTimeline.WhereKind.TALK_AT && where.pos() != null
+                && where.pos().pos().equals(CEMETERY_RUKIA), "Accepted without waypoint must fall back to the target site");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void whereWithoutSiteIsUnknownWithTheName(GameTestHelper helper) {
+        var where = QuestTimeline.where(story(CEMETERY_QUEST), QuestStatus.NOT_STARTED, null, sites(false, false));
+        helper.assertTrue(where.kind() == QuestTimeline.WhereKind.UNKNOWN && where.pos() == null
+                && where.nameKey().equals("entity.bleachmod.npc_rukia"), "No site must give UNKNOWN with the name");
+        var accepted = QuestTimeline.where(story(CEMETERY_QUEST), QuestStatus.ACCEPTED, null, sites(false, false));
+        helper.assertTrue(accepted.kind() == QuestTimeline.WhereKind.UNKNOWN && accepted.pos() == null, "Accepted without site must be UNKNOWN");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void whereHouseContextResolvesByTheRukiaOffset(GameTestHelper helper) {
+        // The opening mission targets karakura_inicio; Rukia stands at the house origin plus RUKIA_OFFSET.
+        var where = QuestTimeline.where(story(RukiaOpeningQuest.KEY), QuestStatus.ACCEPTED, null, sites(false, true));
+        BlockPos expected = HOUSE_ORIGIN.offset(RukiaHouseEncounter.RUKIA_OFFSET);
+        helper.assertTrue(where.kind() == QuestTimeline.WhereKind.TALK_AT && where.pos() != null
+                && where.pos().pos().equals(expected) && where.pos().dimension().equals(Level.OVERWORLD),
+                "karakura_inicio must resolve to origin + RUKIA_OFFSET, got " + where);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void whereKonUsesTheSchoolMarkerName(GameTestHelper helper) {
+        Quest kon = story(KonSchoolQuest.KEY);
+        var plain = QuestTimeline.where(kon, QuestStatus.ACCEPTED, null, sites(true, true));
+        helper.assertTrue(plain.kind() == QuestTimeline.WhereKind.SPECIAL_MARKER
+                && plain.nameKey().equals("bleachmod.story.sub_04.school_marker"), "Kon without waypoint: school marker, got " + plain);
+        BlockPos at = new BlockPos(5, 70, 5);
+        var hollow = QuestTimeline.where(kon, QuestStatus.ACCEPTED, waypoint(KonSchoolQuest.HOLLOW_WAYPOINT, at), sites(true, true));
+        helper.assertTrue(hollow.kind() == QuestTimeline.WhereKind.SPECIAL_MARKER && hollow.nameKey().equals("entity.bleachmod.hollow")
+                && hollow.pos() != null && hollow.pos().pos().equals(at), "Kon hollow waypoint: hollow name at the waypoint");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void whereShriekerUsesItsOwnName(GameTestHelper helper) {
+        BlockPos at = new BlockPos(7, 70, 9);
+        var where = QuestTimeline.where(story(RukiaOpeningQuest.CHAD_KEY), QuestStatus.ACCEPTED,
+                waypoint(RukiaOpeningQuest.SHRIEKER_ACTOR, at), sites(true, true));
+        helper.assertTrue(where.kind() == QuestTimeline.WhereKind.SPECIAL_MARKER
+                && where.nameKey().equals("entity.bleachmod.story_shrieker") && where.pos() != null && where.pos().pos().equals(at),
+                "Shrieker waypoint must keep its name, got " + where);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void whereCampaignMarkersKeepTheirNames(GameTestHelper helper) {
+        Quest quest = story(CEMETERY_QUEST);
+        helper.assertTrue(CampaignMission.manages(quest), "The cemetery mission is expected to be a campaign encounter");
+        BlockPos at = new BlockPos(30, 70, 31);
+        var checkpoint = QuestTimeline.where(quest, QuestStatus.ACCEPTED, waypoint(CampaignMission.CHECKPOINT_MARKER, at), sites(true, false));
+        var finish = QuestTimeline.where(quest, QuestStatus.ACCEPTED, waypoint(CampaignMission.FINISH_MARKER, at), sites(true, false));
+        helper.assertTrue(checkpoint.kind() == QuestTimeline.WhereKind.SPECIAL_MARKER
+                && checkpoint.nameKey().equals("hud.bleachmod.campaign.checkpoint") && checkpoint.pos().pos().equals(at),
+                "Checkpoint marker name/position, got " + checkpoint);
+        helper.assertTrue(finish.kind() == QuestTimeline.WhereKind.SPECIAL_MARKER
+                && finish.nameKey().equals("hud.bleachmod.campaign.finish"), "Finish marker name, got " + finish);
         helper.succeed();
     }
 }

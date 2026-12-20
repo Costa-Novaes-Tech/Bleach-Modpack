@@ -855,5 +855,14 @@
   "screen.bleachmod.journal.empty.zanpakuto.detail": "Quando você escolher sua Zanpakutō no Mundo Interior, as missões dela aparecem nesta seção.",
   "screen.bleachmod.journal.empty.orders": "Nenhuma ordem disponível",
   "screen.bleachmod.journal.empty.orders.detail": "Ordens são tarefas que podem se repetir. Quando houver uma disponível, ela aparece aqui.",
-  "screen.bleachmod.journal.talk_to": "Fale com %s"
+  "screen.bleachmod.journal.talk_to": "Fale com %s",
+  "entity.bleachmod.npc_tessai": "Tessai Tsukabishi",
+  "entity.bleachmod.npc_jinta": "Jinta Hanakari",
+  "npc.bleachmod.ambient.tessai": "Tessai: \"Mais um cliente? A loja está sempre aberta, mas o patrão nunca está no balcão quando precisam dele.\"",
+  "npc.bleachmod.ambient.jinta": "Jinta: \"Que foi? Se veio atrás do chapéu e tamancos, vá falar com ele. Eu só varro o chão.\"",
+  "screen.bleachmod.journal.talk_at": "Fale com %s — %s m",
+  "message.bleachmod.story.dangai_arrival_gate": "Você atravessou o Dangai e chegou ao Portão do Rukongai. O Senkaimon atrás de você leva de volta a Karakura.",
+  "message.bleachmod.story.dangai_arrival_soul": "Você atravessou o Dangai e chegou à Soul Society.",
+  "message.bleachmod.story.dangai_back_shop": "O Senkaimon devolveu você ao subsolo da loja de Urahara.",
+  "message.bleachmod.story.dangai_back_spawn": "O Dangai devolveu você ao seu ponto de retorno."
 }

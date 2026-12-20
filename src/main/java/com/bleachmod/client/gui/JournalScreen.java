@@ -7,6 +7,8 @@ import com.bleachmod.client.gui.layout.LayoutScreen;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.c2s.*;
+import com.bleachmod.client.network.ClientKarakuraSites;
+import net.minecraft.core.GlobalPos;
 import com.bleachmod.common.quest.*;
 import net.minecraft.network.chat.Component;
 
@@ -336,26 +338,30 @@ public final class JournalScreen extends LayoutScreen {
     /** Who to see: the compass target of an accepted mission, otherwise the NPC that offers or closes it. */
     private Component whereText(PlayerData d, Quest q, QuestStatus status) {
         boolean offering = status != QuestStatus.ACCEPTED && status != QuestStatus.SUCCESS && offeredByNpc(q);
-        String npc = offering && !q.getQuestGiver().isBlank() ? q.getQuestGiver()
-                : q.isStory() ? q.getStory().targetNpc() : q.getQuestGiver();
-        if (npc == null || npc.isBlank()) return Component.literal("-");
-        Component name = Component.translatable("entity.bleachmod.npc_" + npc);
-        if (offering) return Component.translatable("screen.bleachmod.journal.talk_to", name);
-        if (status != QuestStatus.ACCEPTED || minecraft == null || minecraft.player == null) return name;
-        QuestWaypoint waypoint = d.getPlayerQuestData().getWaypoint(selected);
-        if (waypoint == null) return Component.translatable("hud.bleachmod.quests.location_unknown", name);
-        if (!waypoint.dimension().equals(minecraft.player.level().dimension().location())) {
-            Component dimension = switch (waypoint.dimension().toString()) {
+        QuestWaypoint waypoint = status == QuestStatus.ACCEPTED ? d.getPlayerQuestData().getWaypoint(selected) : null;
+        QuestTimeline.Where where = QuestTimeline.where(q, status, waypoint, ClientKarakuraSites.view());
+        if (where.nameKey().isEmpty()) return Component.literal("-");
+        Component name = Component.translatable(where.nameKey());
+        if (minecraft == null || minecraft.player == null || (status != QuestStatus.ACCEPTED && !offering)) {
+            return offering ? Component.translatable("screen.bleachmod.journal.talk_to", name) : name;
+        }
+        GlobalPos at = where.pos();
+        if (at == null) return offering ? Component.translatable("screen.bleachmod.journal.talk_to", name)
+                : Component.translatable("hud.bleachmod.quests.location_unknown", name);
+        if (!at.dimension().location().equals(minecraft.player.level().dimension().location())) {
+            Component dimension = switch (at.dimension().location().toString()) {
                 case "minecraft:overworld" -> Component.translatable("hud.bleachmod.quests.overworld");
                 case "minecraft:the_nether" -> Component.translatable("hud.bleachmod.quests.nether");
                 case "minecraft:the_end" -> Component.translatable("hud.bleachmod.quests.end");
                 case "bleachmod:soul_society" -> Component.translatable("hud.bleachmod.campaign.soul_society");
-                default -> Component.literal(waypoint.dimension().toString());
+                default -> Component.literal(at.dimension().location().toString());
             };
             return Component.translatable("hud.bleachmod.quests.other_dimension", name, dimension);
         }
-        return Component.translatable("hud.bleachmod.quests.distance", name,
-                waypoint.distanceMetres(minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ()));
+        long metres = Math.round(Math.sqrt(at.pos().distToCenterSqr(
+                minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ())));
+        return offering ? Component.translatable("screen.bleachmod.journal.talk_at", name, metres)
+                : Component.translatable("hud.bleachmod.quests.distance", name, metres);
     }
 
     @Override

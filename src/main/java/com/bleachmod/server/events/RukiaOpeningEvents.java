@@ -17,6 +17,9 @@ import net.minecraftforge.fml.common.Mod;
 /** Supplies persistent Karakura story anchors when a map has not authored them yet. */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public final class RukiaOpeningEvents {
+    /** Kon stands this far from the shop door: inside {@link KonSchoolQuest#START_RADIUS}, clear of the entrance. */
+    private static final int SHOP_KON_RADIUS = 5;
+
     private RukiaOpeningEvents() {}
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
@@ -40,11 +43,29 @@ public final class RukiaOpeningEvents {
     }
 
     private static void provisionKonRoute(ServerPlayer player) {
+        provisionKonRoute(player, com.bleachmod.common.world.KarakuraSites.get(player.server),
+                com.bleachmod.server.world.UraharaShopGeneration.DEFAULT, true);
+    }
+
+    /** Kon route against an explicit site index and placer (tests); without a shop it keeps the original behavior. */
+    public static void provisionKonRoute(ServerPlayer player, com.bleachmod.common.world.KarakuraSites sites,
+                                         com.bleachmod.server.world.UraharaShopGeneration.Placer placer, boolean sync) {
+        // With Urahara's shop in the world, Urahara stands at his marker and Kon waits by the shop door.
+        com.bleachmod.server.world.UraharaShopGeneration.ensure(player.server, sites, player, placer, sync);
+        var shop = sites.site(com.bleachmod.common.world.StorySite.URAHARA_SHOP).orElse(null);
+        if (shop != null && player.level().dimension() == shop.dimensionKey()) {
+            UraharaShopEvents.staffShop(player.server, sites);
+            var door = shop.marker("door").orElse(null);
+            if (door != null) provision(player, ModEntities.NPC_KON.get(), KonSchoolQuest.TARGET, KonSchoolQuest.SCHOOL,
+                    false, door, SHOP_KON_RADIUS);
+            return;
+        }
+        if (shop != null) return;
         provision(player, ModEntities.NPC_URAHARA.get(), KonSchoolQuest.GIVER, KonSchoolQuest.SHOP, false);
-        var shop = QuestNpcLocations.get(player.server).resolveContext(KonSchoolQuest.GIVER, KonSchoolQuest.SHOP,
+        var legacyShop = QuestNpcLocations.get(player.server).resolveContext(KonSchoolQuest.GIVER, KonSchoolQuest.SHOP,
                 Level.OVERWORLD.location(), null, player.getX(), player.getY(), player.getZ());
-        if (shop != null) provision(player, ModEntities.NPC_KON.get(), KonSchoolQuest.TARGET, KonSchoolQuest.SCHOOL,
-                false, shop.pos(), KonSchoolQuest.START_RADIUS + 12);
+        if (legacyShop != null) provision(player, ModEntities.NPC_KON.get(), KonSchoolQuest.TARGET, KonSchoolQuest.SCHOOL,
+                false, legacyShop.pos(), KonSchoolQuest.START_RADIUS + 12);
     }
 
     private static void provision(ServerPlayer player, EntityType<QuestNpcEntity> type, String npcId, String context, boolean reuseUnscoped) {
