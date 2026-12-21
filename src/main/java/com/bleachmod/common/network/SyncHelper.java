@@ -73,6 +73,13 @@ public final class SyncHelper {
 
     public static void questRegistry(ServerPlayer player) {
         NetworkHandler.sendToPlayer(new SyncQuestRegistryS2C(QuestRegistry.serializeSagas(), QuestRegistry.serializeQuests(), FormRegistry.serialize(), com.bleachmod.common.progression.PriceTable.serialize()), player);
+        NetworkHandler.sendToPlayer(new com.bleachmod.common.network.s2c.SyncOrderTemplatesS2C(com.bleachmod.common.order.OrderTemplateRegistry.serialize()), player);
+    }
+
+    /** Sends the player's Denreishinki orders to their own client. */
+    public static void orders(ServerPlayer player) {
+        PlayerCapability.get(player).ifPresent(data ->
+                NetworkHandler.sendToPlayer(new com.bleachmod.common.network.s2c.OrderSyncS2C(data.getOrders().save()), player));
     }
 
     public static void appearanceTo(ServerPlayer subject, ServerPlayer observer) {

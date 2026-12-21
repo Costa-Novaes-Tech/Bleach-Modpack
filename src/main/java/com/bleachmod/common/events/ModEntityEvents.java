@@ -24,6 +24,8 @@ public class ModEntityEvents {
     public static void registerAttributes(
             EntityAttributeCreationEvent event
     ) {
+        event.put(ModEntities.PLUS_SOUL.get(), com.bleachmod.entity.order.PlusSoulEntity.createAttributes().build());
+        event.put(ModEntities.ORDER_SHINIGAMI.get(), com.bleachmod.entity.order.OrderShinigamiEntity.createAttributes().build());
         event.put(ModEntities.ACIDWIRE.get(), com.bleachmod.entity.AcidwireEntity.createAttributes().build());
         event.put(ModEntities.STORY_SHRIEKER.get(), com.bleachmod.entity.StoryShriekerEntity.createAttributes().build());
         event.put(ModEntities.STORY_GRAND_FISHER.get(), com.bleachmod.entity.StoryGrandFisherEntity.createAttributes().build());

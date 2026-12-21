@@ -1,0 +1,17 @@
+{
+  "id": "purification_01",
+  "type": "purification",
+  "minEra": 1,
+  "maxEra": 99,
+  "weight": 33,
+  "enemies": [
+    { "entity": "bleachmod:hollow", "variant": "brute", "min": 1, "max": 1 }
+  ],
+  "sp": 25,
+  "fragments": 1,
+  "offerTicks": 6000,
+  "durationTicks": 0,
+  "areaRadius": 40,
+  "peacefulAllowed": false,
+  "plusChainTicks": 2400
+}

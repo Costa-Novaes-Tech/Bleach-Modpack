@@ -67,6 +67,16 @@ public class ModEntities {
                             .build("hollow_boss")
             );
 
+    public static final RegistryObject<EntityType<com.bleachmod.entity.order.PlusSoulEntity>> PLUS_SOUL =
+            ENTITY_TYPES.register("plus_soul", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.order.PlusSoulEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.8F).clientTrackingRange(10).build("plus_soul"));
+
+    public static final RegistryObject<EntityType<com.bleachmod.entity.order.OrderShinigamiEntity>> ORDER_SHINIGAMI =
+            ENTITY_TYPES.register("order_shinigami", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.order.OrderShinigamiEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.8F).clientTrackingRange(10).build("order_shinigami"));
+
     public static final RegistryObject<EntityType<com.bleachmod.entity.AcidwireEntity>> ACIDWIRE =
             ENTITY_TYPES.register("story_orihime_brother", () -> EntityType.Builder
                     .of(com.bleachmod.entity.AcidwireEntity::new, MobCategory.MONSTER)

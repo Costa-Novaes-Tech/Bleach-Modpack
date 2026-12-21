@@ -56,6 +56,30 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> RYUJIN_VOICE_NAME = SOUND_EVENTS.register("voice.ryujin_name",
             () -> SoundEvent.createFixedRangeEvent(Reference.id("voice.ryujin_name"), 64));
 
+    // Denreishinki orders: placeholders mapped to vanilla events in sounds.json until the art session adds bleachmod:order/<name> files.
+    public static final RegistryObject<SoundEvent> ORDER_BEEP = SOUND_EVENTS.register("order.beep",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.beep")));
+    public static final RegistryObject<SoundEvent> ORDER_DEVICE_OPEN = SOUND_EVENTS.register("order.device_open",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.device_open")));
+    public static final RegistryObject<SoundEvent> ORDER_DEVICE_CLOSE = SOUND_EVENTS.register("order.device_close",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.device_close")));
+    public static final RegistryObject<SoundEvent> ORDER_RIFT_CRACK = SOUND_EVENTS.register("order.rift_crack",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.rift_crack")));
+    public static final RegistryObject<SoundEvent> ORDER_HOLLOW_HOWL = SOUND_EVENTS.register("order.hollow_howl",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.hollow_howl")));
+    public static final RegistryObject<SoundEvent> ORDER_KONSO_SEAL = SOUND_EVENTS.register("order.konso_seal",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.konso_seal")));
+    public static final RegistryObject<SoundEvent> ORDER_SOUL_ASCEND = SOUND_EVENTS.register("order.soul_ascend",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.soul_ascend")));
+    public static final RegistryObject<SoundEvent> ORDER_LURE_CRUSH = SOUND_EVENTS.register("order.lure_crush",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.lure_crush")));
+    public static final RegistryObject<SoundEvent> ORDER_LURE_PULSE = SOUND_EVENTS.register("order.lure_pulse",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.lure_pulse")));
+    public static final RegistryObject<SoundEvent> ORDER_SKY_CRACK = SOUND_EVENTS.register("order.sky_crack",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.sky_crack")));
+    public static final RegistryObject<SoundEvent> ORDER_GARGANTA_OPEN = SOUND_EVENTS.register("order.garganta_open",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("order.garganta_open")));
+
     private ModSounds() {
     }
 }

@@ -176,5 +176,71 @@
         "stream": true
       }
     ]
+  },
+  "order.beep": {
+    "subtitle": "subtitles.bleachmod.order.beep",
+    "sounds": [
+      { "name": "bleachmod:order/beep" }
+    ]
+  },
+  "order.device_open": {
+    "subtitle": "subtitles.bleachmod.order.device_open",
+    "sounds": [
+      { "name": "bleachmod:order/device_open" }
+    ]
+  },
+  "order.device_close": {
+    "subtitle": "subtitles.bleachmod.order.device_close",
+    "sounds": [
+      { "name": "bleachmod:order/device_close" }
+    ]
+  },
+  "order.rift_crack": {
+    "subtitle": "subtitles.bleachmod.order.rift_crack",
+    "sounds": [
+      { "name": "bleachmod:order/rift_crack" }
+    ]
+  },
+  "order.hollow_howl": {
+    "subtitle": "subtitles.bleachmod.order.hollow_howl",
+    "sounds": [
+      { "name": "bleachmod:order/hollow_howl" }
+    ]
+  },
+  "order.konso_seal": {
+    "subtitle": "subtitles.bleachmod.order.konso_seal",
+    "sounds": [
+      { "name": "bleachmod:order/konso_seal" }
+    ]
+  },
+  "order.soul_ascend": {
+    "subtitle": "subtitles.bleachmod.order.soul_ascend",
+    "sounds": [
+      { "name": "bleachmod:order/soul_ascend" }
+    ]
+  },
+  "order.lure_crush": {
+    "subtitle": "subtitles.bleachmod.order.lure_crush",
+    "sounds": [
+      { "name": "bleachmod:order/lure_crush" }
+    ]
+  },
+  "order.lure_pulse": {
+    "subtitle": "subtitles.bleachmod.order.lure_pulse",
+    "sounds": [
+      { "name": "bleachmod:order/lure_pulse" }
+    ]
+  },
+  "order.sky_crack": {
+    "subtitle": "subtitles.bleachmod.order.sky_crack",
+    "sounds": [
+      { "name": "bleachmod:order/sky_crack" }
+    ]
+  },
+  "order.garganta_open": {
+    "subtitle": "subtitles.bleachmod.order.garganta_open",
+    "sounds": [
+      { "name": "bleachmod:order/garganta_open" }
+    ]
   }
 }

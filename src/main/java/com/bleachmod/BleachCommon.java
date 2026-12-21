@@ -25,6 +25,9 @@ public final class BleachCommon {
         ModEntities.ENTITY_TYPES.register(modBus);
         com.bleachmod.init.ModSounds.SOUND_EVENTS.register(modBus);
 
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.SERVER,
+                com.bleachmod.common.BleachServerConfig.SPEC, "bleachmod-server.toml");
+
         modBus.addListener(BleachCommon::commonSetup);
     }
 

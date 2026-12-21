@@ -200,48 +200,9 @@ public final class StoryQuestService {
         tag.putUUID("blc_quest_attempt", progress.getAttemptId());
     }
 
-    /**
-     * Search only loaded space near the authored anchor, without placing blocks or forcing chunks. The first pass keeps to
-     * the anchor's own height (dy +2..-3), which is right for arenas and flat ground; on uneven terrain it finds nothing,
-     * so an open-air anchor gets a second, wider pass over the sloped columns, reading their ground from the heightmap.
-     */
+    /** Placement search shared with orders and the lure; see {@link com.bleachmod.common.spawn.HollowSpawner#placeActor}. */
     static boolean placeActor(ServerPlayer player, Mob mob, BlockPos anchor, int minimum, int maximum, List<Mob> prepared) {
-        var level = player.serverLevel();
-        for (int radius = minimum; radius <= maximum; radius += 2) {
-            for (int angle = 0; angle < 360; angle += 30) {
-                BlockPos base = anchor.offset((int) Math.round(Math.cos(Math.toRadians(angle)) * radius), 0,
-                        (int) Math.round(Math.sin(Math.toRadians(angle)) * radius));
-                for (int dy = 2; dy >= -3; dy--) {
-                    if (fits(player, mob, base.offset(0, dy, 0), prepared)) return true;
-                }
-            }
-        }
-        if (!level.hasChunkAt(anchor) || level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, anchor).getY() > anchor.getY() + 4) {
-            return false; // Under a roof or underground (an arena): the ground above is not where the fight belongs.
-        }
-        for (int radius = minimum; radius <= maximum + 12; radius += 2) {
-            for (int angle = 0; angle < 360; angle += 15) {
-                BlockPos column = anchor.offset((int) Math.round(Math.cos(Math.toRadians(angle)) * radius), 0,
-                        (int) Math.round(Math.sin(Math.toRadians(angle)) * radius));
-                if (!level.hasChunkAt(column)) continue;
-                BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
-                int dy = ground.getY() - anchor.getY();
-                // Columns within the first pass's height band were already tried (flat ground adds nothing here).
-                if ((dy > 2 || dy < -3) && Math.abs(dy) <= 24 && fits(player, mob, ground, prepared)) return true;
-            }
-        }
-        return false;
-    }
-
-    /** Puts the mob at {@code pos} (feet) if the spot is solid below, free, dry, in the border and clear of the others. */
-    private static boolean fits(ServerPlayer player, Mob mob, BlockPos pos, List<Mob> prepared) {
-        var level = player.serverLevel();
-        if (!level.hasChunkAt(pos) || !level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)) return false;
-        mob.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5, player.getYRot(), 0);
-        return level.getWorldBorder().isWithinBounds(mob.getBoundingBox()) && level.noCollision(mob)
-                && !level.containsAnyLiquid(mob.getBoundingBox()) && mob.distanceToSqr(player) >= 16
-                && prepared.stream().noneMatch(other -> other.getBoundingBox().intersects(mob.getBoundingBox()))
-                && (!(mob instanceof com.bleachmod.entity.StoryMenosEntity) || com.bleachmod.entity.StoryMenosEntity.hasHeadroom(level, pos));
+        return com.bleachmod.common.spawn.HollowSpawner.placeActor(player, mob, anchor, minimum, maximum, prepared);
     }
 
     public static boolean interact(ServerPlayer player, QuestNpcEntity npc) {

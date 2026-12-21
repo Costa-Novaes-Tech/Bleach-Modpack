@@ -1,0 +1,17 @@
+{
+  "id": "fleeing_01",
+  "type": "fleeing",
+  "minEra": 1,
+  "maxEra": 99,
+  "weight": 22,
+  "enemies": [
+    { "entity": "bleachmod:hollow", "variant": "swift", "min": 1, "max": 1 }
+  ],
+  "sp": 30,
+  "fragments": 1,
+  "offerTicks": 6000,
+  "durationTicks": 3600,
+  "areaRadius": 40,
+  "peacefulAllowed": false,
+  "plusChainTicks": 2400
+}
