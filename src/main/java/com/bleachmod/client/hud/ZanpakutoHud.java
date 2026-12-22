@@ -60,7 +60,7 @@ public final class ZanpakutoHud {
             g.drawString(mc.font, Component.translatable("item.bleachmod." + identity), 8, 6, 0xDFF7FF, false);
             String mastery = com.bleachmod.common.evolution.FormNames.of(identity, form).getString() + " · " + MasteryFeedback.value(d.getCharacter().getMastery("zanpakuto", form)) + "/100";
             g.drawString(mc.font, mc.font.plainSubstrByWidth(mastery, width - 16), 8, 19, 0x89CDE8, false);
-            var keys = new net.minecraft.client.KeyMapping[]{ModKeybinds.TECHNIQUE_SLOT_1, ModKeybinds.TECHNIQUE_SLOT_2, ModKeybinds.TECHNIQUE_SLOT_3, ModKeybinds.TECHNIQUE_SLOT_4};
+            var keys = ModKeybinds.combatSlots();
             boolean unlocked = TransformationsHelper.isUnlocked(d, "zanpakuto", form);
             boolean asauchi = CharacterData.ASAUCHI.equals(identity) || TechniqueDefinitions.find(identity,form,1).isEmpty();
             if (asauchi) g.drawString(mc.font, Component.translatable("hud.bleachmod.asauchi.practice"), 8, 38, 0xFFFFFF, false);
