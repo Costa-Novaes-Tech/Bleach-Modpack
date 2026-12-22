@@ -19,11 +19,15 @@ public class PostureBodyGameTests {
 
     @GameTest(template = "empty", batch = "posture")
     public static void stanceFollowsPosture(GameTestHelper helper) {
-        check(helper, PostureStance.stance(CombatPosture.ZANJUTSU, false) == Stance.SWORD, "sword");
-        check(helper, PostureStance.stance(CombatPosture.ZANJUTSU, true) == Stance.NONE, "nozarashi keeps its pose");
-        check(helper, PostureStance.stance(CombatPosture.HAKUDA, false) == Stance.FISTS, "fists");
-        check(helper, PostureStance.stance(CombatPosture.QUINCY, false) == Stance.NONE, "quincy");
-        check(helper, PostureStance.stance(CombatPosture.NONE, false) == Stance.NONE, "none");
+        check(helper, PostureStance.stance(CombatPosture.ZANJUTSU, false, false) == Stance.SWORD, "sword");
+        check(helper, PostureStance.stance(CombatPosture.ZANJUTSU, true, false) == Stance.NONE, "nozarashi keeps its pose");
+        check(helper, PostureStance.stance(CombatPosture.HAKUDA, false, false) == Stance.FISTS, "fists");
+        check(helper, PostureStance.stance(CombatPosture.QUINCY, false, false) == Stance.NONE, "quincy");
+        check(helper, PostureStance.stance(CombatPosture.NONE, false, false) == Stance.NONE, "none");
+        check(helper, PostureStance.stance(CombatPosture.ZANJUTSU, false, true) == Stance.NONE, "Jinzen pauses the pose");
+        var status = new com.bleachmod.common.data.StatusData();
+        check(helper, status.updateSyncedMeditating(true) && !status.updateSyncedMeditating(true)
+                && status.updateSyncedMeditating(false), "Jinzen start and end are resent once");
         helper.succeed();
     }
 

@@ -1,6 +1,5 @@
 package com.bleachmod.client.input;
 
-import com.bleachmod.client.ClientVisualConfig;
 import com.bleachmod.client.posture.ClientPosture;
 import com.bleachmod.common.posture.PostureKeys;
 import net.minecraft.client.Minecraft;
@@ -14,7 +13,7 @@ public enum PostureKeyContext implements IKeyConflictContext {
         public boolean isActive() {
             Minecraft mc = Minecraft.getInstance();
             return mc.player != null && PostureKeys.inPosture(mc.screen != null, mc.player.isAlive(),
-                    ClientPosture.current(), ClientVisualConfig.COMBAT_BAR.get());
+                    ClientPosture.current());
         }
 
         @Override

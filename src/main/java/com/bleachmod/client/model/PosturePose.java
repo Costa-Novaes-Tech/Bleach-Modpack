@@ -58,7 +58,7 @@ public final class PosturePose {
         var data = PlayerCapability.get(p).orElse(null);
         if (data == null) return;
         var wanted = p.isSprinting() ? PostureStance.Stance.NONE
-                : PostureStance.stance(PostureService.of(p, data), NozarashiStance.shouldered(p));
+                : PostureStance.stance(PostureService.of(p, data), NozarashiStance.shouldered(p), data.getStatus().isShownMeditating());
         blend.advance(now, wanted, cut(p, data, partial), p.walkAnimation.speed() > .05F);
     }
 

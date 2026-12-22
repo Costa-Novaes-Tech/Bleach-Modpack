@@ -650,8 +650,13 @@ Ficha: [postura de combate](postura-combate-2026-12-22.md), com os desvios na se
 
 **Não verificado:** sons (a máquina não tem áudio), dois jogadores reais, latência, tempos de tocar e segurar C na mão, o modpack completo e a migração de um `options.txt` personalizado de verdade (só a regra foi testada).
 
-**Pendências pequenas:**
-- Em tela muito baixa (854×480), o texto da postura de guarda encosta na linha de recusa.
-- Barra de pulo do cavalo por cima da nossa barra.
-- "Ocupado" não mostra a esquiva antes do aperto; a recusa explica.
-- Durante o Jinzen, os outros jogadores ainda veem a pose de guarda.
+**Correções da revisão (22/12/2026):**
+- A opção da barra (`combatBar`) é só visual: desligada, a hotbar comum fica na tela e 1–4 continuam sendo técnicas. Antes, o jogador ficava sem elas.
+- O fundo cobre a barra inteira, até o item 9.
+- Em tela baixa, o escudo da guarda vai para o lado da mira e não encosta mais na recusa nem nos nomes.
+- O medidor de pulo do cavalo fica entre a barra e a vida da montaria.
+- Durante o Jinzen, a pose de combate pausa também para os outros jogadores (não visto com dois jogadores).
+
+**Pendência pequena:** "Ocupado" não mostra a esquiva antes do aperto; a recusa explica.
+
+**Teste instável, causa não achada:** `hydraExplosionHitsNearbyAreaButCannotPassWall` (Hyōrinmaru, anterior a este bloco) falhou em duas rodadas seguidas e depois passou em todas as outras: duas completas com o código novo, uma com o antigo e nove parciais, até a altura desse teste. Nas duas falhas o servidor começou os testes mais atrasado (7,4 s e 4,4 s, contra ~2,3 s), mas limitar a CPU não reproduziu o erro. O critério do teste não mudou; a mensagem agora mostra vida, idade e dificuldade para explicar a próxima ocorrência.

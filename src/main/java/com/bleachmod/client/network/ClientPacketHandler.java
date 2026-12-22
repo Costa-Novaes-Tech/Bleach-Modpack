@@ -120,6 +120,7 @@ public final class ClientPacketHandler {
                 data.load(nbt);
                 if (nbt.contains("senbonHud")) data.getStatus().readSenbonHud(nbt.getCompound("senbonHud"));
                 if(nbt.contains("benihimeHud"))data.getStatus().readBenihimeHud(nbt.getCompound("benihimeHud"));
+                if (nbt.contains("jinzen")) data.getStatus().setShownMeditating(nbt.getBoolean("jinzen"));
                 if (nbt.contains("posture")) data.getStatus().setShownPosture(
                         com.bleachmod.common.posture.CombatPosture.byId(nbt.getInt("posture")));
                 if (nbt.contains("guardView")) data.getGuard().readSnapshot(nbt.getCompound("guardView"));

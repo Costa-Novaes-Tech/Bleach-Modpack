@@ -11,7 +11,8 @@ public final class PostureStance {
     private PostureStance() { }
 
     /** Nozarashi keeps its shoulder carry and the Quincy has no body pose. */
-    public static Stance stance(CombatPosture posture, boolean shoulderedNozarashi) {
+    public static Stance stance(CombatPosture posture, boolean shoulderedNozarashi, boolean meditating) {
+        if (meditating) return Stance.NONE;
         return switch (posture) {
             case ZANJUTSU -> shoulderedNozarashi ? Stance.NONE : Stance.SWORD;
             case HAKUDA -> Stance.FISTS;

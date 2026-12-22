@@ -338,7 +338,7 @@ Os testes atuais `CarryGameTests`, `BetterCombatGameTests`, `TechniqueDefinition
 | Combo de socos | Só com a Zanpakutō na hotbar, embainhada no slot. Sem ela, os punhos sobem e o soco é o do Minecraft |
 | Efeitos ligados à espada | Erguer os punhos encerra Ignição e campos ativos, como já acontecia ao trocar de item. A forma continua |
 | Segurar C em Hakuda | Abaixa os punhos com a espada sacada; tocar C volta ao item anterior |
-| Barra desligada (`COMBAT_BAR`) | Tudo volta ao Minecraft: 1–4, F e Q são os originais, e as técnicas só saem por teclas remapeadas |
+| Barra desligada (`combatBar`) | Só visual: a hotbar comum fica na tela, e 1–4, F e Q seguem as regras da postura |
 | Asauchi | Medalhão, a frase e os itens 5–9 |
 | Mensagens de sucesso | Saíram do chat e da barra de ação; o estado "em uso" cobre o tapa-olho e a Sede de Batalha |
 
@@ -348,7 +348,7 @@ Os testes atuais `CarryGameTests`, `BetterCombatGameTests`, `TechniqueDefinition
 |---|---|
 | A espada na mão captura 1–4 durante a exploração | 5–9, C e a roda saem na hora; dica na primeira vez. É o ponto a testar primeiro com jogadores |
 | A marca de embainhada ficar presa no item | Limpeza em três pontos, com GameTest |
-| Mods do pack que leem 1–9 ou F direto, sem passar pelas teclas do Minecraft | Testar com o modpack completo; opção para desligar a troca da hotbar |
+| Mods do pack que leem 1–9 ou F direto, sem passar pelas teclas do Minecraft | Testar com o modpack completo; as teclas são remapeáveis |
 | O Better Combat mudar a leitura do NBT | A versão está fixada em 1.9.0 |
 | A pose brigar com combo, guarda ou cinemática | Prioridade abaixo de todas e saída ao atacar |
 | Quincy perder Hirenkyaku sem arco | PC-15, com aviso na primeira vez |

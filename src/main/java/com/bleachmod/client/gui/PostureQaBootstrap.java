@@ -193,6 +193,30 @@ public final class PostureQaBootstrap {
         press(5, ModKeybinds.POSTURE, 2);
         shot(80, "15-asauchi");
 
+        // Names with the guard up, the visual-only option and a horse under the bar.
+        kit("senbonzakura", "shikai", 4);
+        press(5, ModKeybinds.POSTURE, 2);
+        after(6, () -> KeyMapping.set(ModKeybinds.GUARD.getKey(), true));
+        shot(12, "28-guard-names");
+        after(2, () -> KeyMapping.set(ModKeybinds.GUARD.getKey(), false));
+        after(2, () -> com.bleachmod.client.ClientVisualConfig.COMBAT_BAR.set(false));
+        press(70, slots[0], 2);
+        shot(6, "29-bar-off-technique");
+        after(2, () -> com.bleachmod.client.ClientVisualConfig.COMBAT_BAR.set(true));
+        onServer(60, p -> {
+            var horse = net.minecraft.world.entity.EntityType.HORSE.create(p.serverLevel());
+            horse.moveTo(p.getX(), p.getY(), p.getZ(), 0, 0);
+            horse.setTamed(true);
+            horse.equipSaddle(null);
+            p.serverLevel().addFreshEntity(horse);
+            p.startRiding(horse, true);
+        });
+        after(20, () -> mc().options.keyJump.setDown(true));
+        shot(8, "30-horse");
+        after(1, () -> mc().options.keyJump.setDown(false));
+        onServer(2, p -> { var horse = p.getVehicle(); p.stopRiding(); if (horse != null) horse.discard(); p.teleportTo(0, -60, 0); });
+        after(20, () -> { });
+
         // 3. Form change, frame by frame.
         kit("senbonzakura", "shikai", 4);
         press(5, ModKeybinds.POSTURE, 2);

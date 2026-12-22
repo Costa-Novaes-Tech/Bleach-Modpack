@@ -85,7 +85,8 @@ public final class PostureService {
             SheathedWeapon.clear(player.getMainHandItem());
             SheathedWeapon.clear(player.getOffhandItem());
         }
-        return data.getStatus().updateSyncedPosture(of(player, data));
+        boolean meditation = data.getStatus().updateSyncedMeditating(com.bleachmod.common.technique.JinzenService.active(player));
+        return data.getStatus().updateSyncedPosture(of(player, data)) || meditation;
     }
 
     @SubscribeEvent

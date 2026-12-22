@@ -161,7 +161,7 @@ public final class ReleaseAndDragonGameTests {
         var blocks=new ArrayList<net.minecraft.core.BlockPos>();for(int x=-12;x<=12;x++)for(int y=0;y<5;y++){var pos=p.blockPosition().offset(x,y,8);blocks.add(pos);h.getLevel().setBlock(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);}
         TechniqueService.executeSlot(p,d,2);
         h.runAfterDelay(50,()->{try{
-            h.assertTrue(near.getHealth()<80 && side.getHealth()<80,"Impact did not spread damage around the wall contact");
+            h.assertTrue(near.getHealth()<80 && side.getHealth()<80,"Impact did not spread damage around the wall contact: near "+near.getHealth()+" alive "+near.isAlive()+" age "+near.tickCount+", side "+side.getHealth()+" alive "+side.isAlive()+" age "+side.tickCount+", difficulty "+h.getLevel().getDifficulty()+", hydras "+h.getLevel().getEntitiesOfClass(IceDragonEntity.class,p.getBoundingBox().inflate(40)).stream().map(i->i.impactMask()+"@"+i.tickCount).toList());
             h.assertTrue(blocked.getHealth()==80,"Explosion damaged through wall");
             var hydras=h.getLevel().getEntitiesOfClass(IceDragonEntity.class,p.getBoundingBox().inflate(12),IceDragonEntity::isAssault);
             h.assertTrue(hydras.size()==1 && hydras.get(0).impactMask()==7,"Missing synchronized impact state");

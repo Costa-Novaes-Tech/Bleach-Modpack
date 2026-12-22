@@ -72,6 +72,7 @@ public final class SyncHelper {
             tag.put("appearance", data.getAppearance().save());
             tag.put("guardView", data.getGuard().snapshot());
             tag.putInt("posture", com.bleachmod.common.posture.PostureService.of(player, data).id());
+            tag.putBoolean("jinzen", com.bleachmod.common.technique.JinzenService.active(player));
             NetworkHandler.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new AppearanceSyncS2C(player.getId(), tag));
         });
     }
@@ -103,6 +104,7 @@ public final class SyncHelper {
             tag.put("appearance", data.getAppearance().save());
             tag.put("guardView", data.getGuard().snapshot());
             tag.putInt("posture", com.bleachmod.common.posture.PostureService.of(subject, data).id());
+            tag.putBoolean("jinzen", com.bleachmod.common.technique.JinzenService.active(subject));
             NetworkHandler.sendToPlayer(new AppearanceSyncS2C(subject.getId(), tag), observer);
         });
     }

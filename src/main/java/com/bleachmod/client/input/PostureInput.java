@@ -162,7 +162,7 @@ public final class PostureInput {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null || !mc.player.isAlive()) return;
         if (ClientPosture.raw() == CombatPosture.HAKUDA) {
-            // 1-4 reach vanilla only out of the posture context (combat bar off).
+            // 1-4 still reach vanilla during the grace ticks of a new posture.
             for (int i = PostureKeyContext.IN_POSTURE.isActive() ? 4 : 0; i < PostureKeys.HOTBAR; i++) {
                 if (mc.options.keyHotbarSlots[i].getKey().equals(key)) lowerFists();
             }

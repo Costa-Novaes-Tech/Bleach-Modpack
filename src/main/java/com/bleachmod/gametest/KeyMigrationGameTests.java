@@ -93,11 +93,13 @@ public final class KeyMigrationGameTests {
 
     @GameTest(template = "empty", batch = "posture")
     public static void keyContextReturnSlotAndWheel(GameTestHelper h) {
-        h.assertTrue(PostureKeys.inPosture(false, true, CombatPosture.ZANJUTSU, true), "drawn");
-        h.assertTrue(!PostureKeys.inPosture(true, true, CombatPosture.ZANJUTSU, true)
-                && !PostureKeys.inPosture(false, false, CombatPosture.ZANJUTSU, true)
-                && !PostureKeys.inPosture(false, true, CombatPosture.NONE, true)
-                && !PostureKeys.inPosture(false, true, CombatPosture.HAKUDA, false), "out of posture");
+        h.assertTrue(PostureKeys.inPosture(false, true, CombatPosture.ZANJUTSU), "drawn");
+        h.assertTrue(!PostureKeys.inPosture(true, true, CombatPosture.ZANJUTSU)
+                && !PostureKeys.inPosture(false, false, CombatPosture.ZANJUTSU)
+                && !PostureKeys.inPosture(false, true, CombatPosture.NONE), "out of posture");
+        // The keys never depend on the combat bar option, which is only visual.
+        h.assertTrue(PostureKeys.inPosture(false, true, CombatPosture.HAKUDA)
+                && PostureKeys.inPosture(false, true, CombatPosture.QUINCY), "every posture has its keys");
         boolean[] weapon = new boolean[9], empty = new boolean[9];
         weapon[0] = true;
         h.assertTrue(PostureKeys.returnSlot(4, weapon, empty) == 4, "previous");

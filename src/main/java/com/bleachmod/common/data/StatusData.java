@@ -147,6 +147,15 @@ public class StatusData {
         syncedPosture = posture;
         return changed;
     }
+    private boolean shownMeditating, syncedMeditating;
+    /** Client copy: Jinzen in progress, so every observer drops the combat pose. */
+    public boolean isShownMeditating() { return shownMeditating; }
+    public void setShownMeditating(boolean meditating) { shownMeditating = meditating; }
+    public boolean updateSyncedMeditating(boolean meditating) {
+        boolean changed = syncedMeditating != meditating;
+        syncedMeditating = meditating;
+        return changed;
+    }
     public boolean allowPostureAction(long tick) {
         if (lastPostureTick != Long.MIN_VALUE && tick >= lastPostureTick && tick - lastPostureTick < 4) return false;
         lastPostureTick = tick;

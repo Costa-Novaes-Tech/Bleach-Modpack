@@ -39,10 +39,13 @@ public final class CombatBarHud {
     private static final long NAMES_MS = 3000, MESSAGE_MS = 1500, SHAKE_MS = 200, FLASH_MS = 300;
     /** Room the bar takes from the bottom; vanilla food, armor and air are pushed above it. */
     private static final int VANILLA_LIFT = 50;
+    /** Extra room for the horse jump meter, drawn between the bar and the food. */
+    private static final int JUMP_ROOM = 8, JUMP_RAISE = 21;
 
     private static final SlotStatus.Cooldown[] COOLDOWNS = new SlotStatus.Cooldown[4];
     private static final long[] READY_AT = new long[4];
     private static long ticks;
+    private static boolean jumpRaised;
 
     // What the last frame that drew the bar showed; null when it was not drawn.
     private static SlotState[] shownSlots;
@@ -110,9 +113,26 @@ public final class CombatBarHud {
         if (!replacesHotbar()) return;
         event.setCanceled(true);
         if (hotbar && Minecraft.getInstance().gui instanceof ForgeGui gui) {
-            gui.leftHeight = Math.max(gui.leftHeight, VANILLA_LIFT);
-            gui.rightHeight = Math.max(gui.rightHeight, VANILLA_LIFT);
+            int lift = VANILLA_LIFT + (Minecraft.getInstance().player.jumpableVehicle() != null ? JUMP_ROOM : 0);
+            gui.leftHeight = Math.max(gui.leftHeight, lift);
+            gui.rightHeight = Math.max(gui.rightHeight, lift);
         }
+    }
+
+    // Lowest priority: an overlay another listener cancels gets no Post, and the pose would leak.
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void raiseJumpMeter(RenderGuiOverlayEvent.Pre event) {
+        if (event.getOverlay() != VanillaGuiOverlay.JUMP_BAR.type() || !replacesHotbar()) return;
+        event.getGuiGraphics().pose().pushPose();
+        event.getGuiGraphics().pose().translate(0, -JUMP_RAISE, 0);
+        jumpRaised = true;
+    }
+
+    @SubscribeEvent
+    public static void restoreJumpMeter(RenderGuiOverlayEvent.Post event) {
+        if (!jumpRaised || event.getOverlay() != VanillaGuiOverlay.JUMP_BAR.type()) return;
+        event.getGuiGraphics().pose().popPose();
+        jumpRaised = false;
     }
 
     @SubscribeEvent
@@ -300,7 +320,7 @@ public final class CombatBarHud {
         int x = layout.slotsLeft();
         for (int row = 4; row <= 30; row++) {
             int left = row <= 22 ? x - 32 - (row - 4) * 12 / 18 : x - 44 + (row - 22) * 10 / 8;
-            int right = x + 134 + 36 - (row - 4) * 6 / 26;
+            int right = layout.right() + 8 - (row - 4) * 6 / 26;
             g.fill(left, y + row, right, y + row + 1, 0x78040810);
         }
     }

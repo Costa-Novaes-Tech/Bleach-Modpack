@@ -11,8 +11,8 @@ public final class PostureKeys {
     private PostureKeys() { }
 
     /** The IN_POSTURE key context; its negation is OUT_OF_POSTURE. */
-    public static boolean inPosture(boolean screenOpen, boolean alive, CombatPosture posture, boolean combatBar) {
-        return !screenOpen && alive && posture != CombatPosture.NONE && combatBar;
+    public static boolean inPosture(boolean screenOpen, boolean alive, CombatPosture posture) {
+        return !screenOpen && alive && posture != CombatPosture.NONE;
     }
 
     public enum Gesture { NONE, TAP, HOLD, DOUBLE_TAP }
