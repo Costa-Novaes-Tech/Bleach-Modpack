@@ -42,6 +42,13 @@ public final class SlotStatus {
             return raw == 0 ? 0 : Math.max(1, raw - Math.max(0, Math.min(SYNC_TICKS, now - at)));
         }
 
+        /** Whole seconds, with a tenth in the last one; null when over. */
+        public String label(double now) {
+            double left = remaining(now);
+            if (left <= 0) return null;
+            return left > 20 ? Integer.toString((int) Math.ceil(left / 20)) : String.format(java.util.Locale.ROOT, "%.1f", left / 20);
+        }
+
         /** Share of the curtain still down, against the largest value seen since the cooldown began. */
         public float fraction(double now) {
             return peak == 0 ? 0 : (float) Math.min(1, remaining(now) / peak);

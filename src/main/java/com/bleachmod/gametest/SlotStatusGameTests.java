@@ -97,4 +97,15 @@ public final class SlotStatusGameTests {
                 "Items do not hide below 340");
         h.succeed();
     }
+
+    @GameTest(template = "empty", batch = "posture")
+    public static void cooldownLabelCountsSecondsThenTenths(GameTestHelper h) {
+        var cooldown = new SlotStatus.Cooldown();
+        h.assertTrue(cooldown.label(0) == null, "Label with no cooldown");
+        cooldown.update(41, 0);
+        h.assertTrue("3".equals(cooldown.label(0)), "Seconds: " + cooldown.label(0));
+        cooldown.update(10, 0);
+        h.assertTrue("0.5".equals(cooldown.label(0)), "Tenths: " + cooldown.label(0));
+        h.succeed();
+    }
 }

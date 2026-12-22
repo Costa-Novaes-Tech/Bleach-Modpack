@@ -20,7 +20,8 @@ public final class GuardVisuals {
         var guard = data.getGuard();
         if (!guard.shownActive() && !guard.shownBroken() && guard.shownPosture() >= GuardPolicy.MAX) return;
         var mc = Minecraft.getInstance();
-        int x = width / 2, y = height / 2 + 22;
+        // On short screens the shield moves up, clear of the combat bar messages.
+        int x = width / 2, y = height / 2 + (height < 300 ? 6 : 22);
         com.bleachmod.common.visual.GuardShield.draw(guard.shownPosture() / GuardPolicy.MAX, guard.shownBroken(),
                 (px, py, w, h, color) -> g.fill(x + px, y + py, x + px + w, y + py + h, color));
         var text = guard.shownBroken() ? Component.translatable("hud.bleachmod.guard_broken")

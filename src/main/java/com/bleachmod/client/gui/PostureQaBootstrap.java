@@ -166,29 +166,29 @@ public final class PostureQaBootstrap {
         shot(35, "05-continuation");
         shot(90, "06-cooldown");
         press(2, slots[1], 2);
-        shot(4, "07-refusal-cooldown");
+        shot(1, "07-refusal-cooldown");
         refill();
         onServer(2, p -> { data(p).getResources().setCurrentReiatsu(12); sync(p); });
         shot(10, "08-no-energy");
         press(2, slots[3], 2);
-        shot(4, "09-refusal-energy");
+        shot(1, "09-refusal-energy");
         // An identity with no earlier purchases.
         kit("hyorinmaru", "shikai", 2);
         press(5, ModKeybinds.POSTURE, 2);
         press(90, slots[2], 2);
-        shot(4, "10-refusal-purchase");
+        shot(1, "10-refusal-purchase");
         press(40, slots[3], 2);
-        shot(4, "11-refusal-mastery");
+        shot(1, "11-refusal-mastery");
         after(40, () -> KeyMapping.set(ModKeybinds.GUARD.getKey(), true));
         press(8, slots[0], 2);
-        shot(3, "12-refusal-guard");
+        shot(1, "12-refusal-guard");
         after(2, () -> KeyMapping.set(ModKeybinds.GUARD.getKey(), false));
         press(40, ModKeybinds.KIDO, 2);
-        shot(4, "13-refusal-kido");
+        shot(1, "13-refusal-kido");
         kit("ryujin_jakka", "sealed", 2);
         press(5, ModKeybinds.POSTURE, 2);
         press(80, slots[2], 2);
-        shot(4, "14-no-technique");
+        shot(1, "14-no-technique");
         kit("asauchi", "sealed", 0);
         press(5, ModKeybinds.POSTURE, 2);
         shot(80, "15-asauchi");
@@ -207,7 +207,7 @@ public final class PostureQaBootstrap {
         shot(20, "19-hakuda-first-person");
         after(2, () -> mc().options.keyAttack.setDown(true));
         after(1, () -> KeyMapping.click(mc().options.keyAttack.getKey()));
-        shot(5, "20-hakuda-punch");
+        for (int i = 0; i < 6; i++) shot(1, "20-hakuda-punch-" + i);
         after(1, () -> mc().options.keyAttack.setDown(false));
         onServer(1, p -> command(p, "kill @e[type=!player]"));
         camera(CameraType.THIRD_PERSON_FRONT);
@@ -226,13 +226,17 @@ public final class PostureQaBootstrap {
 
         // 5. Quincy with the bow.
         onServer(3, p -> {
+            command(p, "clear @s");
             command(p, "bleachdev kit quincy");
+            command(p, "clear @s");
+            command(p, "item replace entity @s hotbar.0 with bleachmod:quincy_bow");
             data(p).getStatus().setHasCreatedCharacter(true);
             sync(p);
         });
+        slot(1);
         after(20, () -> mc().setScreen(null));
         press(5, ModKeybinds.POSTURE, 2);
-        shot(80, "27-quincy");
+        shot(20, "27-quincy");
         after(20, () -> mc().stop());
     }
 

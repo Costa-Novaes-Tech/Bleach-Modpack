@@ -136,7 +136,11 @@ public class PlayerData {
         return tag;
     }
 
+    /** Marks a network packet that carries only some sections: it is current data, never an old save to migrate. */
+    public static final String PARTIAL_SYNC = "partialSync";
+
     public void load(CompoundTag tag) {
+        boolean partial = tag.getBoolean(PARTIAL_SYNC);
         if (tag.contains("guard")) guard.load(tag.getCompound("guard"));
         else if (tag.contains("schemaVersion")) guard.reset(); // Legacy saves start with full posture.
         if (tag.contains("character")) {
@@ -157,12 +161,12 @@ public class PlayerData {
             playerQuestData.load(tag.getCompound("playerQuestData"));
         }
         if (tag.contains("attributes")) attributes.load(tag.getCompound("attributes"));
-        if (tag.contains("orders")) orders.load(tag.getCompound("orders")); else orders.load(new CompoundTag());
+        if (tag.contains("orders")) orders.load(tag.getCompound("orders")); else if (!partial) orders.load(new CompoundTag());
         if (tag.contains("quincy")) quincy.load(tag.getCompound("quincy"));
         if (tag.contains("attributes") || tag.contains("schemaVersion"))
             resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
         updateTransformationSkillLimits(character.getRace());
-        if (tag.contains("character") && !tag.getCompound("character").contains("unlockedForms")
+        if (!partial && tag.contains("character") && !tag.getCompound("character").contains("unlockedForms")
                 && CharacterData.RYUJIN.equals(character.getZanpakutoIdentity())) {
             character.unlockForm("sealed");
             if (skills.getLevel("zanpakuto") >= 1 || character.getMastery("zanpakuto", "shikai") > 0) character.unlockForm("shikai");
@@ -172,6 +176,7 @@ public class PlayerData {
             status.setIgnitionActive(false); // Retired sealed toggle must not survive the repertory migration.
         }
         dataLoaded = true;
+        if (partial) return;
         if (tag.getInt("schemaVersion") < 5 && tag.contains("character") && status.hasCreatedCharacter()) character.preserveLegacyTechniques();
         // Schema 10 (phase 1.4 a): Shikai/Bankai bought per Zanpakuto and techniques bought per slot.
         if (tag.contains("character") && tag.getInt("schemaVersion") < 10) character.migrateLegacyPurchases(skills.getLevel("zanpakuto"));

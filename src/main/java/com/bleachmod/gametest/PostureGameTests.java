@@ -196,4 +196,28 @@ public final class PostureGameTests {
         }
         h.succeed();
     }
+
+    /** Appearance packets have no schema version and used to run the old-save migrations on the client. */
+    @GameTest(template = "empty", batch = "posture")
+    public static void partialSyncNeverGrantsTechniques(GameTestHelper h) {
+        var server = new com.bleachmod.common.data.PlayerData();
+        server.initializeShinigami();
+        server.getStatus().setHasCreatedCharacter(true);
+        server.getCharacter().bindZanpakuto("hyorinmaru");
+        server.getCharacter().unlockForm("shikai");
+        server.getCharacter().purchaseForm("shikai");
+        server.getCharacter().setMastery("zanpakuto", "shikai", 45);
+        server.getCharacter().purchaseTechnique("shikai", 1);
+        var client = new com.bleachmod.common.data.PlayerData();
+        client.load(server.save());
+        var packet = new net.minecraft.nbt.CompoundTag();
+        packet.put("character", server.getCharacter().saveAppearance());
+        packet.putBoolean(com.bleachmod.common.data.PlayerData.PARTIAL_SYNC, true);
+        client.load(packet);
+        var character = client.getCharacter();
+        h.assertTrue(character.isTechniquePurchased("shikai", 1), "Purchase lost");
+        h.assertTrue(!character.isTechniquePurchased("shikai", 2) && !character.isTechniqueDiscovered("shikai", 4),
+                "Appearance packet granted techniques");
+        h.succeed();
+    }
 }

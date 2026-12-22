@@ -11,6 +11,7 @@
   ],
   "client": [
     "client.AbstractClientPlayerMixin",
+    "client.BetterCombatFistViewMixin",
     "client.HigashiDeathParticleMixin",
     "client.HigashiEntityRenderMixin",
     "client.HeldWeaponQaMixin",

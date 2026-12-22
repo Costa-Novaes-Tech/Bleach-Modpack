@@ -116,6 +116,7 @@ public final class ClientPacketHandler {
         if (nbt.contains("shunpoView")) com.bleachmod.client.model.ShunpoVisuals.accept(playerId, nbt.getCompound("shunpoView"));
         if (entity instanceof Player player) {
             PlayerCapability.get(player).ifPresent(data -> {
+                if (!nbt.contains("schemaVersion")) nbt.putBoolean(com.bleachmod.common.data.PlayerData.PARTIAL_SYNC, true);
                 data.load(nbt);
                 if (nbt.contains("senbonHud")) data.getStatus().readSenbonHud(nbt.getCompound("senbonHud"));
                 if(nbt.contains("benihimeHud"))data.getStatus().readBenihimeHud(nbt.getCompound("benihimeHud"));

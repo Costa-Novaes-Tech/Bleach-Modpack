@@ -143,7 +143,7 @@ record SlotState(SlotStatus.State state, Theme theme, @Nullable ResourceLocation
         var state = SlotStatus.of(new SlotStatus.Input(true, TechniqueProgression.available(character, form, slot),
                 character.isTechniquePurchased(form, slot), unlocked, (int) Math.ceil(cooldown.remaining(now)),
                 reiatsu, definition.cost(), inUse, continuation, busy(data)));
-        return new SlotState(state, formTheme(data), icon(identity, id), label,
+        return new SlotState(state, formTheme(data), icon(identity, id), state == SlotStatus.State.COOLDOWN ? cooldown.label(now) : label,
                 fraction(state, cooldown, now, reiatsu, definition.cost()), Component.translatable(nameKey));
     }
 
@@ -166,7 +166,7 @@ record SlotState(SlotStatus.State state, Theme theme, @Nullable ResourceLocation
         float reiatsu = reiatsu(data);
         var state = SlotStatus.of(new SlotStatus.Input(true, true, true, true, (int) Math.ceil(cooldown.remaining(now)),
                 reiatsu, definition.cost(), inUse, continuation, busy(data)));
-        return new SlotState(state, formTheme(data), icon("quincy", definition.id()), label,
+        return new SlotState(state, formTheme(data), icon("quincy", definition.id()), state == SlotStatus.State.COOLDOWN ? cooldown.label(now) : label,
                 fraction(state, cooldown, now, reiatsu, definition.cost()), Component.translatable(definition.nameKey()));
     }
 
