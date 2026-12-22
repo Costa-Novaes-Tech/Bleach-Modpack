@@ -36,6 +36,10 @@ public final class OrderInstance {
     public int spAward;
     public int fragmentAward;
     public boolean resolvedByOther;
+    /** The player reached the area and {@link OrderHooks.ArrivalDirector#begin} ran for this order. */
+    public boolean arrived;
+    /** PLUS_RESCUE: chain ticks at the start, for the "soul at risk" bar ({@link #plusChainTicks} counts down). */
+    public int plusChainTotal = OrderTemplate.DEFAULT_PLUS_CHAIN_TICKS;
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
@@ -59,6 +63,8 @@ public final class OrderInstance {
         tag.putInt("sp", spAward);
         tag.putInt("fragments", fragmentAward);
         tag.putBoolean("resolvedByOther", resolvedByOther);
+        tag.putBoolean("arrived", arrived);
+        tag.putInt("plusChainTotal", plusChainTotal);
         return tag;
     }
 
@@ -89,6 +95,8 @@ public final class OrderInstance {
         o.spAward = tag.getInt("sp");
         o.fragmentAward = tag.getInt("fragments");
         o.resolvedByOther = tag.getBoolean("resolvedByOther");
+        o.arrived = tag.getBoolean("arrived");
+        o.plusChainTotal = tag.contains("plusChainTotal", Tag.TAG_ANY_NUMERIC) ? tag.getInt("plusChainTotal") : Math.max(1, o.plusChainTicks);
         return o;
     }
 
@@ -117,6 +125,8 @@ public final class OrderInstance {
         buf.writeVarInt(spAward);
         buf.writeVarInt(fragmentAward);
         buf.writeBoolean(resolvedByOther);
+        buf.writeBoolean(arrived);
+        buf.writeVarInt(plusChainTotal);
     }
 
     public static OrderInstance read(FriendlyByteBuf buf) {
@@ -140,6 +150,8 @@ public final class OrderInstance {
         o.spAward = buf.readVarInt();
         o.fragmentAward = buf.readVarInt();
         o.resolvedByOther = buf.readBoolean();
+        o.arrived = buf.readBoolean();
+        o.plusChainTotal = buf.readVarInt();
         return o;
     }
 }

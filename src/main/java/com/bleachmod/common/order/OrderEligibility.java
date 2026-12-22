@@ -11,10 +11,13 @@ public final class OrderEligibility {
 
     private OrderEligibility() {}
 
-    public static OrderDeviceStage stage(PlayerData data) {
+    public static OrderDeviceStage stage(PlayerData data) { return stage(data, data == null ? null : data.getOrders()); }
+
+    /** Client callers pass the synced {@link OrderData}, because the client {@link PlayerData} does not carry it. */
+    public static OrderDeviceStage stage(PlayerData data, OrderData orders) {
         if (data == null || !Reference.RACE_SHINIGAMI.equals(data.getCharacter().getRace())) return OrderDeviceStage.NONE;
         if (isBornShinigami(data)) return OrderDeviceStage.OWN_DEVICE;
-        if (data.getOrders().ownDevice) return OrderDeviceStage.OWN_DEVICE;
+        if (orders != null && orders.ownDevice) return OrderDeviceStage.OWN_DEVICE;
         if (data.getPlayerQuestData().isCompleted(M1_KEY)) return OrderDeviceStage.RUKIA_RELAY;
         return OrderDeviceStage.NONE;
     }

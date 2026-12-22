@@ -84,6 +84,15 @@ public final class ModKeybinds {
             CATEGORY
     );
 
+    /** Denreishinki: track (and accept) the announced order. The G of the prototype already cycles forms; Y is free. */
+    public static final KeyMapping TRACK_ORDER = new KeyMapping(
+            "key.bleachmod.track_order",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_Y,
+            CATEGORY
+    );
+
     private ModKeybinds() {
     }
 }

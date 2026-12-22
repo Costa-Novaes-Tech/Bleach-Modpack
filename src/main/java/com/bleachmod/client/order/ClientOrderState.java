@@ -30,6 +30,15 @@ public final class ClientOrderState {
 
     public static OrderData get() { return data; }
 
+    /** Device stage of the local player (Rukia's relay, own device...), from the synced data. */
+    public static com.bleachmod.common.order.OrderDeviceStage stage() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return com.bleachmod.common.order.OrderDeviceStage.NONE;
+        return mc.player.getCapability(com.bleachmod.common.data.PlayerCapability.INSTANCE).resolve()
+                .map(player -> com.bleachmod.common.order.OrderEligibility.stage(player, data))
+                .orElse(com.bleachmod.common.order.OrderDeviceStage.NONE);
+    }
+
     /** Client level gameTime of the last {@link com.bleachmod.common.network.s2c.OrderSyncS2C}, -1 before any. */
     public static long lastSyncGameTime() { return lastSyncGameTime; }
 

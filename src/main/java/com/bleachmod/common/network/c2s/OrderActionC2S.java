@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 
 /** Journal, HUD and device requests about orders. The server never trusts the id: hooks re-validate. */
 public record OrderActionC2S(Action action, @Nullable UUID orderId) {
-    public enum Action { ACCEPT, TRACK, REQUEST, CLAIM, DISMISS, TOGGLE_DND, KONSO_START, KONSO_FINISH, LURE_CONFIRM }
+    public enum Action { ACCEPT, TRACK, REQUEST, CLAIM, DISMISS, TOGGLE_DND, KONSO_START, KONSO_FINISH, LURE_CONFIRM, TRADE_LURE }
 
     public static void encode(OrderActionC2S msg, FriendlyByteBuf buf) {
         buf.writeEnum(msg.action);
@@ -32,6 +32,7 @@ public record OrderActionC2S(Action action, @Nullable UUID orderId) {
                 case KONSO_START -> { if (msg.orderId != null) OrderHooks.KONSO.start(player, msg.orderId); }
                 case KONSO_FINISH -> { if (msg.orderId != null) OrderHooks.KONSO.finish(player, msg.orderId); }
                 case LURE_CONFIRM -> OrderHooks.LURE.confirm(player);
+                case TRADE_LURE -> OrderHooks.TRADE.tradeLure(player);
                 default -> OrderHooks.ORDERS.handle(player, msg.action, msg.orderId);
             }
         });

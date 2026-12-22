@@ -20,9 +20,15 @@ public final class OrderHooks {
 
     public interface LureHandler { void confirm(ServerPlayer p); }
 
+    /** Urahara trade: mask fragments for a Hollow lure. */
+    public interface TradeHandler { void tradeLure(ServerPlayer p); }
+
     public interface ArrivalDirector {
+        /** Once, when the player first enters the area of an ACTIVE order (the service sets {@code arrived} before calling). */
         void begin(ServerPlayer p, OrderInstance o);
+        /** Every server tick while the order is ACTIVE and arrived and the owner is in its dimension. */
         void tick(ServerPlayer p, OrderInstance o);
+        /** Once, when the order leaves ACTIVE for any reason (resolved, missed, dismissed, logout): remove what was staged. */
         void end(ServerPlayer p, OrderInstance o);
     }
 
@@ -32,6 +38,7 @@ public final class OrderHooks {
         @Override public void finish(ServerPlayer p, UUID id) { }
     };
     public static volatile LureHandler LURE = p -> { };
+    public static volatile TradeHandler TRADE = p -> { };
     public static volatile ArrivalDirector ARRIVAL = new ArrivalDirector() {
         @Override public void begin(ServerPlayer p, OrderInstance o) { }
         @Override public void tick(ServerPlayer p, OrderInstance o) { }

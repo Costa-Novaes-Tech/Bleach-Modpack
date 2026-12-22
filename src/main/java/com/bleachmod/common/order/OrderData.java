@@ -28,6 +28,8 @@ public final class OrderData {
     public boolean doNotDisturb;
     public boolean ownDevice;
     public boolean lureConfirmed;
+    /** Order shown in the compass and the tracked panel; null = none. */
+    @Nullable public UUID trackedOrder;
 
     @Nullable
     public OrderInstance find(UUID id) {
@@ -84,6 +86,7 @@ public final class OrderData {
         tag.putBoolean("doNotDisturb", doNotDisturb);
         tag.putBoolean("ownDevice", ownDevice);
         tag.putBoolean("lureConfirmed", lureConfirmed);
+        if (trackedOrder != null) tag.putUUID("trackedOrder", trackedOrder);
         return tag;
     }
 
@@ -106,5 +109,6 @@ public final class OrderData {
         doNotDisturb = tag.getBoolean("doNotDisturb");
         ownDevice = tag.getBoolean("ownDevice");
         lureConfirmed = tag.getBoolean("lureConfirmed");
+        trackedOrder = tag.hasUUID("trackedOrder") ? tag.getUUID("trackedOrder") : null;
     }
 }
