@@ -1,0 +1,366 @@
+# Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
+
+Etapa só de design. Nada aqui muda código. As decisões que precisam de aprovação estão na seção 9 (`IF-1` a `IF-17`).
+
+**Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
+
+**Em uma frase:** a qualidade que falta não é quantidade de partícula, é **caminho e tempo**. O protótipo da Corrente concentrada, da Senbonzakura, mostra isso no nosso cliente, com o mesmo dano de hoje.
+
+| Arquivo em [`impacto-e-fluidez/`](impacto-e-fluidez/) | O que mostra |
+|---|---|
+| **`senbonzakura-lado-a-lado.mp4`** | Comece por este: hoje e protótipo, no mesmo palco |
+| `senbonzakura-antes.mp4` e `senbonzakura-prototipo.mp4` | Os dois, separados, a 60 quadros por segundo |
+| `aviso-de-area.mp4` | Os três estados do aviso, em pétala, gelo e fogo |
+| `diagnostico-hoje.mp4` | Uma amostra de cada poder como está hoje |
+| `01-diagnostico.png` | Sequências de 13 técnicas, combos e transformações |
+| `02-antes-e-prototipo.png` | Quadro a quadro, a cada 0,25 s |
+| `03-aviso-de-area.png` | Aparece, enche, acerta e se desfaz |
+| `04-fluxo-rastro-e-pausa.png` | Anatomia, linha do tempo, rastro por arma e pausa |
+| `prototipo-fluxo.patch` | Código descartável do protótipo e da gravação em tempo exato. Referência: **não está aplicado** |
+
+Os vídeos e as pranchas 01 a 03 vêm do cliente real do mod. A 04 é um desenho.
+
+O patch tem como base o commit `e27e3f70` (`git apply`, sempre numa cópia). O protótipo só liga com `-Plab=1 -Plab.proto=true`; as cenas vêm de um arquivo passado em `-Plab.cases`, e os vídeos saem em `-Plab.out`.
+
+---
+
+## 1. Um defeito achado no caminho, já corrigido
+
+**As pétalas da Senbonzakura não apareciam no jogo desde 21/12** (commit `16fbc766`). A sessão-mãe corrigiu em `e27e3f70`, com teste de regressão, enquanto este documento era escrito.
+
+- `SenbonPetalParticle.java:25` e `OrderParticle.java:46` tinham, no mesmo pacote, uma classe interna `Registration` com o mesmo método `register`. Só o registro da segunda era chamado.
+- Sem registro, o Minecraft descartava cada pétala sem erro no log.
+- **Prova:** `createParticle` devolvia nulo e havia 0 partículas durante a técnica. Só renomear a classe trouxe as pétalas de volta.
+- A causa é o nome que o EventBus 6.0.5 gera: pacote, nome curto da classe, método e evento (`IEventListenerFactory.getUniqueName`, lido pela sessão-mãe). Dois iguais viram um só.
+- **Conferido no cliente real com `e27e3f70`:** as pétalas e as cinco partículas das ordens são criadas e aparecem na tela.
+- Uma varredura simples nos 396 assinantes estáticos não achou outro caso.
+
+O vídeo "antes" usa a versão **com** as pétalas consertadas, para a comparação ser justa.
+
+## 2. Diagnóstico
+
+### Como foi medido
+
+- Cliente real em `xvfb`, numa cópia fora do repositório. O relógio do jogo avança exatamente 1/30 ou 1/60 s por quadro gravado, então o vídeo é fluido mesmo com placa simulada.
+- Palco plano, três alvos parados e Maestria 100. Foram 54 cenas: 38 técnicas, 6 combos ou disparos e 10 transformações. Ficaram de fora as técnicas seladas e seis das liberadas.
+- O **tick do primeiro dano** foi medido por evento, contado da ativação.
+- As notas são **minhas**, dadas sobre sequências de quadros pela régua da seção 7. Servem para ordenar o trabalho.
+
+### Notas (0 a 12)
+
+| Poder | Técnicas | Combo | Shikai | Bankai | O que mais pesa |
+|---|---|---|---|---|---|
+| **Senbonzakura** | **3** | 6 | 6 | 10 | Dano sai no tick 1 e a nuvem surge inteira de uma vez |
+| **Ryūjin** | 5 | 7 | 5 | 10 | Chamas soltas; o tornado fere no tick 1 |
+| **Quincy** | 5 | 6 (arco) | — | 6 (Vollständig) | Efeito quase invisível a 10 blocos |
+| **Hyōrinmaru** | 6 | 6 | 5 | 10 | Forma boa, fim ruim |
+| **Benihime** | 6 | 6 | 5 | 10 | Fios finos e chapados, um ritmo só |
+| **Nozarashi** | 7 | **4** | não gravada | 9 (Berserk) | O peso está nas técnicas; o golpe comum não tem preparo |
+| *Protótipo Senbonzakura* | *11* | | | | *Perde um ponto por cobrir parte da primeira pessoa na saída, por ~0,2 s* |
+
+**As cinemáticas de Bankai já estão no nível.** O contraste é com o que o jogador vê o resto do tempo: técnica, golpe comum e Shikai.
+
+### Primeiro dano, em ticks (20 = 1 s)
+
+| Poder | Medido |
+|---|---|
+| Senbonzakura | Corte horizontal 1 · Corrente concentrada 1 · Prisão de pétalas 11 · Cinco cortes 0 · Jardim 6 · Hakuteiken 33 |
+| Hyōrinmaru | Dragão 10 · Corrente 8 · Zona 10 · Ryūsenka 11 · Hidra 25 · Erupção 20 |
+| Ryūjin | Rajada 14 · Leque 11 · Tornado 1 · Jōkaku 20 · Minami 46 · Corte de Vapor 40 |
+| Benihime | Nake 5 · Hiasobi 8 · Costura Final 12 |
+| Nozarashi | Corte Nozarashi 0 · Salto Esmagador 26 · Investida 6 · Corte que Racha o Mundo 21 |
+| Quincy | Arco 27 (depende de quanto segura) · Seele Schneider 3 · Licht Regen 6 |
+| Combos | 3 a 4 com Better Combat; **1** na Nozarashi |
+
+Dez técnicas não acertaram os alvos neste palco, não causam dano ou não tiveram o tick medido, e por isso ficam fora da tabela.
+
+### Causa no código
+
+| Sintoma | Causa |
+|---|---|
+| Nuvem sem corpo (Senbonzakura) | `SenbonPetalEffects.java:42` sorteia cada pétala numa reta. `SenbonPetalParticle.java:17` dá a cada uma vida própria de 24 a 34 ticks |
+| Dano antes da imagem | `SenbonzakuraTechniqueService.java:257` conta o pulso zero no tick da ativação. O corte (`:242`) também começa sem preparo |
+| Movimento em degraus | O servidor manda posições prontas a cada 2 a 5 ticks (`SenbonzakuraTechniqueService.java:255`, `RyujinTechniqueService.java:331`). O cliente não tem trajetória para interpolar |
+| Tornado de pontos | `RyujinTechniqueService.java:234` já calcula duas hélices, mas envia faíscas separadas |
+| Pescoços da hidra ficam em pé sem cabeça | `IceDragonRenderer.java:148` some com a cabeça no impacto. O pescoço só some 12 ticks depois, de uma vez (`:113`) |
+| Estacas crescem retas e apagam por igual | `ElementalActionVisuals.java:164` e `:166`: crescimento linear, sem passar do ponto nem assentar |
+| Nozarashi sem preparo no golpe comum | `BetterCombatCompat.java:33` a deixa fora do combo. Ela usa o balanço padrão do Minecraft |
+| Quincy sem gesto nas técnicas | `QuincyTechniqueService.java:270` e `:324` criam o projétil na hora, sem pose |
+
+**Já existe e será reaproveitado:** `RyujinFlowRenderer` desenha fitas ao longo de um caminho, e `BetterCombatCompat` já avisa cada golpe do combo.
+
+## 3. RV-7: corpo de fluxo
+
+### A ideia
+
+A **cabeça** segue pontos com hora marcada, ligados por uma curva suave. O **corpo é o lugar por onde a cabeça já passou**. Por isso ele nunca quebra, e mudar de tarefa é só acrescentar pontos.
+
+| Parte | Como é feita |
+|---|---|
+| Caminho | Pontos com tempo; velocidade contínua entre eles. O traço é gravado a cada 0,2 tick, igual em 30 ou 144 quadros por segundo |
+| Corpo | Cabeça pontuda e clara (1/5), ombro grosso, cauda longa, fina e escura |
+| Pétalas | Presas ao corpo em três tranças, mais um terço soltas. Apontam para a frente, giram, e esticam com a velocidade |
+| Massa | Uma fita translúcida por baixo fecha os vãos e segura a leitura de longe |
+| Soltas | Algumas pétalas se desprendem, caem e encolhem. É a acomodação |
+| Fim | A cauda termina de entrar na espada. Nada esmaece por igual |
+
+**Regras de leitura:** as pétalas abrem espaço na frente do alvo, e nenhuma é desenhada colada à câmera.
+
+### Tarefas
+
+`REUNIR → ATACAR → CONTORNAR → ATACAR → VOLTAR`, e também `GUARDAR` e `PRENDER`. Ativar a guarda durante o retorno, por exemplo, leva as mesmas pétalas para a volta do corpo.
+
+### Protótipo: o que foi provado
+
+- Três corpos com ritmos diferentes: 14 e 36, 25, e um fino que só acompanha.
+- **O mesmo dano:** 14,17 por alvo em três pulsos, nas duas versões.
+- A primeira tentativa tinha acertos a 5 ticks um do outro. Abaixo de 10 ticks, o Minecraft ignora dano igual, e o teste não mostraria erro. Os pulsos foram para **11 ticks de distância**, e isso vira regra.
+- Funciona em terceira pessoa, de perto e em primeira pessoa.
+
+### Rede: um pacote por uso
+
+`FlowCastS2C(dono, estilo, alvo ou nenhum, ponto mirado, semente)`, com cerca de 20 bytes. Hoje são 13 pacotes por uso, de cerca de 50 bytes.
+
+- Os tempos ficam numa tabela comum (`FlowTimeline`), lida pelo servidor para o dano e pelo cliente para a chegada.
+- `FlowTaskS2C` só existe quando o servidor muda a tarefa: guarda, cancelamento ou troca de alvo.
+- O cliente nunca informa posição nem acerto.
+- Quem chega no meio recebe a idade do uso e reconstrói o caminho.
+
+### Desempenho
+
+| Distância | Desenho | Meta por uso |
+|---|---|---|
+| até 16 blocos | Completo: até 1.300 pétalas, fita de 44 trechos | 1,0 ms |
+| 16 a 32 | 45% das pétalas, maiores | 0,5 ms |
+| 32 a 64 | Só a fita, 24 trechos | 0,1 ms |
+| acima de 64 | Nada | 0 |
+
+- Teto geral de 2.600 pétalas. O que passar cai um nível, começando pelo mais longe.
+- Partículas em "Reduzidas": metade. Em "Mínimas": fita e 15%.
+- **O protótipo ainda não cumpre a meta:** 2,2 a 4,6 ms de processador por quadro, em 4 núcleos virtuais e sem placa de vídeo. O caminho é trocar os objetos por números simples no laço das pétalas. O orçamento vigente é de 16,66 ms por quadro na Iris Xe.
+
+### Shaders
+
+As pétalas são recortadas (sem transparência) e usam o desenho de entidade. Isso dispensa ordenar e costuma ser respeitado pelos shaders. A fita e a marca no chão são translúcidas e são o ponto de risco: se sumirem no Oculus, usam a composição tardia do guia `08`, ou são desligadas. **Não foi testado com shader.**
+
+### Bibliotecas: nenhuma nova
+
+| Candidata | Licença | Por que não |
+|---|---|---|
+| Lodestone | LGPL-3.0, compatível; tem 1.20.1 Forge | Tem rastros, mas não o corpo que muda de tarefa, que é a parte difícil |
+| AAA Particles | MIT, compatível; tem 1.20.1 Forge | Efeito pronto, gravado; não segue alvo com tempo do servidor |
+| Veil | LGPL-3.0 | Sem versão 1.20.1 listada |
+| Photon | Licença própria | Já é só piloto opcional; não pode virar requisito |
+
+## 4. RV-1: pacote de impacto
+
+| Peça | Regra |
+|---|---|
+| **Pausa no acerto** | 65 ms no golpe comum, 100 ms no pesado; depois alcança o tempo real em ~135 ms. Só na tela de quem bateu e de quem apanhou |
+| O que congela | Pose dos dois e efeito do golpe. **Nunca** câmera, movimento, comando, som ou servidor |
+| Vários alvos | Uma pausa por golpe, no máximo a cada 8 ticks |
+| **Rastro por arma** | Seis formas, distintas até em preto e branco (prancha 04). Segue a ponta real da lâmina e some da base para a ponta em 5 ticks |
+| **Marca no chão** | Corte, cratera, gelo ou queimado, em blocos de 1/8. Dura 15 ticks e se desfaz bloco a bloco. Não altera o mundo |
+| **Reação do alvo** | Inclina na direção do golpe por 4 ticks. O vermelho do Minecraft cai para metade da força, para não achatar o modelo |
+| **Teto de brilho** | Clarão sobre o alvo: até 35% da área dele e 3 ticks. Nada branco e opaco na frente dele |
+| **Quadro de impacto** | 3 quadros (0,1 s): o cenário escurece e perde cor, os dois lutadores ficam nítidos. **Sem tela branca** |
+
+**Quadro de impacto só em:** Hakuteiken e Ikka Senjinka (Senbonzakura), Hidra (Hyōrinmaru), Corte de Vapor (Ryūjin), Costura Final (Benihime), Corte que Racha o Mundo (Nozarashi) e Sprenger (Quincy). Uma vez por uso, e só se acertar.
+
+O golpe usa um pacote curto, `ImpactS2C(quem bateu, alvo, peso, direção)`, enviado depois que o servidor confirma o dano.
+
+## 5. RV-2: aviso de área
+
+| Estado | O que se vê |
+|---|---|
+| **1. Aparece** (5 ticks) | O contorno corre em volta da área |
+| **2. Enche** | O desenho cresce do centro. **A frente toca a borda no tick do dano** |
+| **3. Acerta** (2 ticks) | O desenho acende uma vez e se desfaz em blocos por 12 ticks |
+
+| Poder | Forma |
+|---|---|
+| Senbonzakura | Flor de cinco pétalas |
+| Hyōrinmaru | Hexágono com ramos de geada |
+| Ryūjin | Borda de línguas de fogo |
+| Benihime | Círculo costurado, com pontos cruzados |
+| Nozarashi | Placa rachada, bordas quebradas |
+| Quincy | Pentagrama do próprio Sprenger |
+| Hollow e Menos | Garras; linha reta para o Cero |
+
+O contorno é sempre **igual à área real de dano**. Desenho por fora, gelo que passa da borda, por exemplo, é proibido.
+
+### Quem vê
+
+| Situação | Aviso |
+|---|---|
+| Ataque de inimigo que pode acertar você | Completo |
+| Sua própria técnica | Só o contorno fino |
+| Técnica de aliado | Contorno fino e apagado |
+| Quem está a mais de 48 blocos | Nada |
+
+### Onde aparece
+
+| Origem | Ataques |
+|---|---|
+| **Chefes** (preparo já existe) | Menos: pisão (24 ticks, raio 4,5), Cero (trava a mira em 35, dispara em 50), sucção (20). Grand Fisher: varredura (14) e investida (18). Renji: chicote (16) e varredura (22, meio círculo de raio 6) |
+| **Jogador** | Prisão de pétalas e Jardim; Sennen Hyōrō, Erupção e Zona Glacial; Jōkaku e Minami; Shibari e Costura Final; Salto Esmagador e Corte que Racha o Mundo; Sprenger |
+| **Não recebem** | Golpe comum, corte frontal, projétil e investida curta: o corpo é o aviso |
+
+Os chefes já têm `windupTicks` e a dificuldade já estica esse tempo (`StoryBossEntity.java:149`). O aviso lê o mesmo valor. O anel de partículas do pisão (`StoryMenosEntity.java:100`) dá lugar a ele.
+
+### Esquiva
+
+**A regra não muda:** 5 ticks, 15 de Stamina, 12 de intervalo. O que muda é a informação: "a frente encostou na borda" passa a ser o momento certo. Para isso valer, todo ataque com aviso precisa de **10 ticks ou mais** até o dano. Quem estiver abaixo ganha preparo ou não recebe aviso.
+
+## 6. RV-6: conforto visual
+
+| Opção | Valores | De fábrica |
+|---|---|---|
+| **Clarões** | Completos · Reduzidos · Desligados | **Reduzidos** (até 40% de força) |
+| **Tremor** | 0 a 100% | **50%** |
+| **Movimento** | Completo · Reduzido | Completo |
+| **Pausa no acerto** | Ligada · Desligada | Ligada |
+| **Aviso de área** | Normal · Alto contraste | Normal; não pode ser desligado |
+
+- **O limite de 3 clarões por segundo vale sempre**, em qualquer opção. Todo clarão passa por um ponto único (`FlashBudget`), que recusa o quarto. A referência é o critério WCAG 2.3.1.
+- "Movimento reduzido" tira tremor, quadro de impacto e câmera dirigida. O corpo de fluxo continua, com metade das pétalas soltas.
+- Na primeira abertura, copia o que o jogador já escolheu no Minecraft: esconder raios, efeitos de distorção e inclinação de dano.
+- **A corrigir junto:** a entrada do Berserk pisca em 24, 32 e 40 e clareia a tela a 92% em 46 (`CinematicDirector.java:235`). São quatro clarões em 1,1 s, no limite. `orderCameraShake` passa a obedecer à opção geral.
+
+## 7. RV-8: régua de fluidez
+
+Seis critérios, de 0 a 2. Conferidos em vídeo de 30 quadros por segundo ou mais, quadro a quadro.
+
+| Critério | 0 | 1 | 2 |
+|---|---|---|---|
+| **Antecipação** | Dano até o tick 2 | 3 a 7 ticks, ou só pose | 8 ticks ou mais, com corpo e efeito |
+| **Caminho** | Surge no destino | Percorre, com falhas | Corpo contínuo, da origem ao alvo |
+| **Contato** | Imagem e dano separados | Até 2 ticks de diferença | Até 1 tick, com reação do alvo |
+| **Acomodação** | Some de repente | Esmaece por igual | Volta, assenta ou se desfaz com direção |
+| **Ritmo** | Uma velocidade | Duas fases | Fases distintas e partes fora de sincronia |
+| **Leitura** | Alvo some | Coberto por até 5 quadros | Alvo e área sempre visíveis |
+
+**Tempos mínimos** (ticks):
+
+| | Antecipação | Ação | Acomodação |
+|---|---|---|---|
+| Golpe leve | 3 | 2 a 4 | 5 |
+| Golpe pesado | 7 | 3 a 5 | 9 |
+| Técnica comum | 8 | conforme a ficha | 10 |
+| Técnica-ápice | 14 | conforme a ficha | 16 |
+| Shikai | 10 | 8 | 12 |
+
+**Aceite:** 9 de 12 e nenhum zero. Técnica-ápice: 10. Cada entrega traz o vídeo e o tick medido do primeiro dano.
+
+## 8. Ordem das Zanpakutōs
+
+| # | Poder | Ganho | Esforço | Primeira entrega |
+|---|---|---|---|---|
+| 1 | **Senbonzakura** | Muito alto | Médio; o protótipo cobre a base | As quatro técnicas da Shikai; depois a Bankai |
+| 2 | **Ryūjin** | Alto | Médio | Tornado como duas fitas de fogo; Leque |
+| 3 | **Hyōrinmaru** | Alto | Baixo no começo | Hidra se parte da cabeça para a base; estacas passam do ponto e assentam. Depois, dragão e corrente |
+| 4 | **Quincy** | Alto | Médio | Pose e rastro nas quatro técnicas; Vollständig com carga visível |
+| 5 | **Benihime** | Médio | Médio | Fios com espessura e tempo próprio |
+| 6 | **Nozarashi** | Médio | Baixo | RV-1 no golpe comum. As técnicas ficam como estão |
+
+RV-1 vem antes de tudo, porque melhora os seis combos de uma vez.
+
+## 9. Decisões para o usuário
+
+| # | Decisão | Opções | Recomendação |
+|---|---|---|---|
+| **IF-1** | Pétalas sumidas | — | **Resolvida** em `e27e3f70`; nada a decidir |
+| **IF-2** | Congelamento visual | A. Exceção para RV-7 e RV-8 · B. Só RV-1, 2 e 6 agora · C. Tudo depois do arco do Substituto | **A**: sem ela, a Senbonzakura continua com 3 de 12. **Revisa a regra "Visual congelado"** |
+| **IF-3** | Corpo de fluxo | A. Renderizador próprio, um para todos · B. Lodestone · C. Mais partículas | **A**: provado no protótipo, sem dependência |
+| **IF-4** | Quando o dano cai | A. Quando a imagem chega; mesmo total · B. Como hoje, com a imagem atrasada · C. Meio-termo: primeiro acerto no tick 8 | **A**: é metade da sensação de fluidez. **Muda o jogo:** na Corrente concentrada, o primeiro acerto vai de 0 para 0,7 s e a técnica ocupa 1,85 s em vez de 1,2 s |
+| **IF-5** | Dano por segundo | A. Aceitar a queda e medir em jogo · B. Compensar no dano · C. Encurtar a recarga | **A**: o alvo também ganha tempo de reação; ajustar com números |
+| **IF-6** | Quem vê a pausa | A. Quem bateu e quem apanhou · B. Só quem bateu · C. Todos por perto | **A**: o golpe pesa nos dois lados sem travar a tela dos outros |
+| **IF-7** | Duração da pausa | A. 65 e 100 ms · B. 35 e 65 ms · C. 100 e 150 ms | **A**, com opção de desligar |
+| **IF-8** | Rastro | A. Seis formas · B. Uma forma, seis cores | **A**: também serve a quem não distingue cores |
+| **IF-9** | Nozarashi | A. Só rastro, pausa e marca no golpe comum · B. Não tocar · C. Refazer o combo | **A**. **Revisa "100% preservada intacta"** do índice de poderes, só por cima |
+| **IF-10** | Vermelho do dano | A. Metade da força · B. Como no Minecraft · C. Contorno | **A**: ainda avisa, sem achatar o modelo |
+| **IF-11** | Quadro de impacto | A. Escurecer, 0,1 s, sete técnicas · B. Alto contraste como na referência · C. Não ter | **A**: dá o peso sem clarão |
+| **IF-12** | Quem vê o aviso | A. Completo só para quem corre risco · B. Todos veem igual · C. Só ataques de chefe | **A**: menos ruído em grupo |
+| **IF-13** | Aviso entre jogadores | A. O rival vê completo · B. O rival não vê | **A**: sem aviso, a esquiva vira sorte |
+| **IF-14** | Preparo mínimo | A. 10 ticks para ter aviso · B. 8 · C. 14 | **A**: esquiva de 5 ticks e folga para a rede |
+| **IF-15** | Conforto de fábrica | A. Clarões reduzidos, tremor 50% · B. Tudo completo, com aviso · C. Perguntar na primeira vez | **A**: seguro sem exigir nada de ninguém |
+| **IF-16** | Aceite | A. 9 de 12, sem zero, com vídeo · B. Só recomendação | **A** |
+| **IF-17** | Ordem | A. A da seção 8 · B. Todas ao mesmo tempo | **A**: a base amadurece na Senbonzakura |
+
+### O que revisa algo já decidido
+
+- **"Visual congelado"** (`CLAUDE.md`): IF-2.
+- **"Nozarashi 100% preservada intacta"** (`00-INDICE-CANONICO`): IF-9.
+- **Tempo do servidor:** RV-1 prometia que ele não mudaria. A pausa cumpre isso. **IF-4 é outra coisa** e muda quando o dano cai.
+- **Nada mais.** M06-02S (dano não interrompe), M06-06I (cancelamento por técnica) e M14-03A (forma além da cor) são seguidos. O aviso cumpre a exigência de sinal do M09, seção 8.13.
+
+## 10. Plano de implementação
+
+Depois da postura de combate, porque as duas mexem em combo, pose e `NetworkHandler`.
+
+**Base comum (um subagente, primeiro)**
+
+| Arquivo | Conteúdo |
+|---|---|
+| `common/visual/FlowTimeline`, `FlowPathMath` | Tempos por estilo e curva, sem classe de cliente |
+| `common/network/s2c/FlowCastS2C`, `FlowTaskS2C`, `ImpactS2C`, `AreaWarningS2C`; `NetworkHandler` | Pacotes |
+| `client/comfort/VisualComfort`, `FlashBudget`; `ClientVisualConfig` | Opções e limite de clarões |
+| `client/flow/FlowRenderer`, `FlowBody`, `FlowStyle` | Desenho e níveis de detalhe |
+| `client/impact/ImpactClock`; `client/ground/GroundGlyph` | Pausa; aviso e marca com o mesmo desenho |
+| `lang/pt_br.json`, `en_us.json` | Todos os textos |
+
+**Fatias paralelas**
+
+| Fatia | Arquivos |
+|---|---|
+| 1. Senbonzakura | `client/flow/style/PetalStyle`, `SenbonzakuraTechniqueService`, `SenbonPetalEffects`, `SignatureChoreography` |
+| 2. Impacto | `client/impact/*`, `SenbonCombatVisuals`, `BetterCombatCompat`, reação do alvo |
+| 3. Aviso | `client/ground/style/*`, `StoryBossEntity`, `StoryMenosEntity`, `StoryGrandFisherEntity`, `StoryRenjiEntity` |
+| 4. Conforto | Tela de opções, `CinematicDirector`, `HollowBossEntranceEffects`, entradas de Bankai |
+| 5. Hyōrinmaru, parte fácil | `IceDragonRenderer`, `ElementalActionVisuals` |
+
+Ryūjin, Quincy e Benihime vêm numa segunda rodada, uma fatia cada. `SignatureChoreography` só pode ser tocada pela fatia 1 na primeira rodada.
+
+**GameTests novos**
+- cada estilo: o dano cai exatamente nos ticks da tabela, com o total de antes;
+- nenhum estilo tem dois acertos no mesmo alvo a menos de 11 ticks;
+- cancelar, morrer, trocar de forma ou de dimensão para o dano e encerra o fluxo;
+- alvo que morre ou some não quebra a técnica;
+- os pacotes vão e voltam; valor inválido é recusado;
+- a curva passa pelo alvo no tick do acerto, não tem salto, e dá o mesmo resultado a 30, 60 e 144 quadros;
+- a pausa alcança o tempo real antes do acerto seguinte;
+- a área do aviso é igual à do dano, e o fim é igual ao preparo, com dificuldade;
+- `FlashBudget` recusa o quarto clarão em um segundo;
+- **toda partícula do mod tem quem a desenhe**, e não há duas classes de registro com o mesmo nome no pacote. A segunda parte já é coberta por `EventSubscriberNamesRegression`.
+
+Mudam de tempo, por decisão, os testes atuais da Senbonzakura que contam dano no tick zero. Isso só pode acontecer com IF-4 aprovada, e a verificação continua tão rígida quanto antes.
+
+**Captura:** `-PfluxoQa=true`, em `run/fluxo-qa`. Reaproveita a gravação em tempo exato deste estudo: um arquivo de cenas, um vídeo por cena e o tick de cada dano no log.
+
+## 11. Riscos
+
+| Risco | Cuidado |
+|---|---|
+| Custo por quadro ainda acima da meta | Primeiro item da base; sem cumprir a meta, não entra |
+| Shader esconder a fita ou o aviso | Testar com Oculus antes da fatia 3; a forma cortada é a reserva |
+| Técnica mais lenta parecer mais fraca | IF-5: medir em luta real antes de ajustar |
+| Rede lenta separar imagem e dano | O cliente parte do tick do servidor; medir com 150 ms simulados |
+| Conflito com a postura | Começar só depois dela |
+| Terreno irregular | O protótipo é plano. O aviso precisa seguir o relevo e parar na borda |
+
+## 12. O que não entra
+
+- Cinemáticas novas (RV-3 a RV-5 esperam os chefes do próximo arco).
+- Mudança de dano, custo ou recarga. Só o tempo do dano, com IF-4.
+- Combo novo para a Nozarashi, técnicas de Hakuda ou Kidō.
+- Sons. Impacto precisa deles, e merecem pedido próprio.
+
+## 13. O que não foi verificado
+
+- **Os vídeos de referência não abriram nesta sessão.** Usei a decupagem já registrada. A comparação de nível com eles é pela descrição, não lado a lado.
+- Placa de vídeo real, Oculus, Shimmer, dois jogadores e latência.
+- Terreno irregular, alvo em movimento e o fluxo em lugar fechado.
+- A pausa foi aplicada ao fluxo e à pose de quem bate. **Falta a pose do alvo.**
+- Rastros por arma, reação do alvo, quadro de impacto e os avisos de Benihime, Nozarashi, Quincy e Hollow são projeto, sem protótipo.
+- O aviso foi gravado só como desenho, sem técnica ligada a ele.
+- A liberação da Shikai da Nozarashi não foi gravada.
