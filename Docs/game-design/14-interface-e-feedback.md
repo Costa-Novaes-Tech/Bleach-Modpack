@@ -109,7 +109,7 @@ Camadas de apresentação
 | Tela de NPC/missão (`NpcQuestScreen`) e do mentor de Shunpo | interação | Existe |
 | Tela de status (`StatusScreen`): SP, BP, formas e Mastery | K | Existe, mas só lista |
 | Roda de formas (`FormWheelScreen`) | Z | Existe |
-| Técnicas: 4 slots que mudam com a forma | H, N, B, C | Existe |
+| Técnicas: 4 slots que mudam com a forma | H, N, B, C | Existe; passa para 1–4 em postura (PC-10) |
 | Guarda, esquiva, carregar Reiatsu, trocar forma, descer | X, Alt, R, G, V | Existe |
 | Criação de personagem e confirmação de raça | — | Existe |
 | Modo Combate e Combat Hotbar de 9 slots (M06-01E/F) | — | **Não existe** |
@@ -180,6 +180,17 @@ Os outros comandos ficam fixos e valem em qualquer postura de combate:
 **Custo:** o jogador perde a liberdade de montar a própria barra com 9 técnicas. Em troca, escolhe quais Kidō preparar e quais técnicas de Hakuda comprar.
 
 **`DECIDIDO` em 18/12/2026:** opção D, "Adotar a postura". Revisa o M06-01E/F; registrado no M06 como **REV-CMB-01**. Detalhes ainda abertos para a ficha: tecla e gesto de erguer os punhos, tecla do Kidō, quantos Kidō cabem na roda e a postura de caça do Hollow.
+
+**Detalhes `DECIDIDOS` em 22/12/2026** (ficha: [postura de combate](../planejamento/postura-combate-2026-12-22.md), PC-1 a PC-16):
+
+| Ponto aberto | Decisão |
+|---|---|
+| Gesto e tecla dos punhos (PC-2) | **C:** tocar saca e guarda; segurar ergue os punhos |
+| Tecla do Kidō (PC-7) | **F**, só em postura; fora dela continua trocando de mão |
+| Kidō na roda (PC-8) | **Seis** |
+| Postura de caça do Hollow (PC-16) | A mesma tecla **C** |
+
+**Revisão da roda (PC-8):** a tabela acima dizia que segurar um pouco mais abriria a roda. Como segurar já recita, a roda passa a abrir com **F + roda do mouse**; girar cancela a recitação sem custo, e soltar só seleciona. As teclas 5–9 em postura estão no M06 (REV-CMB-02).
 
 ### M14-01B — Onde fica o guia
 
