@@ -1,7 +1,10 @@
 package com.bleachmod.client.hud;
 
+import com.bleachmod.client.gui.layout.GuiLayouts;
 import com.bleachmod.client.gui.layout.LayoutContext;
+import com.bleachmod.client.gui.layout.LayoutGeometry;
 import com.bleachmod.client.gui.layout.LayoutRenderer;
+import com.bleachmod.client.hud.posture.CombatBarHud;
 import com.bleachmod.common.CombatBalance;
 import com.bleachmod.common.data.AttributeData;
 import com.bleachmod.common.data.PlayerCapability;
@@ -18,6 +21,8 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 public final class ReiatsuHud {
     private static float shownCharge;
     private static long previousRender;
+
+    private static final int INFO_CLEARANCE = 104;
 
     private ReiatsuHud() {
     }
@@ -54,24 +59,27 @@ public final class ReiatsuHud {
                 .text("target_form", "quincy".equals(data.getCharacter().getRace()) ? net.minecraft.network.chat.Component.literal("Quincy") : com.bleachmod.common.evolution.FormNames.of(data.getCharacter(), data.getCharacter().getTargetForm()))
                 .flag("form_pending", data.getCharacter().hasPendingTarget())
                 .text("tp", (int) resources.getTrainingPoints())
-                .text("cooldowns", formatCooldowns(data))
                 .flag("stamina_exhausted", resources.isStaminaExhausted())
                 .flag("in_combat", data.getStatus().isHudInCombat());
 
         LayoutRenderer.render(g, mc.font, "hud_status", context, screenWidth, screenHeight);
-        LayoutRenderer.render(g, mc.font, "hud_info", context, screenWidth, screenHeight);
+        renderInfo(mc, g, context, screenWidth, screenHeight);
     }
 
-    private static String formatCooldowns(PlayerData data) {
-        if (data.getStatus().areHudCooldownsDisabled()) return "TEST";
-        int[] values = data.getStatus().getHudCooldowns();
-        String[] slots = {"1", "2", "3", "4"};
-        StringBuilder result = new StringBuilder();
-        for (int i = 0; i < slots.length; i++) {
-            if (i > 0) result.append("  ");
-            result.append(slots[i]).append(":").append(values[i] == 0 ? "OK" : (int) Math.ceil(values[i] / 20.0) + "s");
+    /** In posture the bar owns the bottom centre: a panel that would reach it moves above the bar and its names. */
+    private static void renderInfo(Minecraft mc, net.minecraft.client.gui.GuiGraphics g, LayoutContext context,
+                                   int screenWidth, int screenHeight) {
+        float lift = 0;
+        var layout = GuiLayouts.get("hud_info");
+        if (layout != null && CombatBarHud.visible()) {
+            var placement = LayoutGeometry.place(layout, screenWidth, screenHeight);
+            if (placement.x() + placement.width(layout) > CombatBarHud.left(screenWidth) - 4)
+                lift = Math.min(0, screenHeight - INFO_CLEARANCE - (placement.y() + placement.height(layout)));
         }
-        return result.toString();
+        g.pose().pushPose();
+        g.pose().translate(0, lift, 0);
+        LayoutRenderer.render(g, mc.font, "hud_info", context, screenWidth, screenHeight);
+        g.pose().popPose();
     }
 
     private static float computeHealthRatio(Minecraft mc, PlayerData data) {

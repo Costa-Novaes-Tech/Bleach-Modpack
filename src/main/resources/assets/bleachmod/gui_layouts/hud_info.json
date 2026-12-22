@@ -1,7 +1,7 @@
 {
   "anchor": "bottom_left",
   "offset": [6, -6],
-  "size": [150, 42],
+  "size": [150, 31],
   "responsive": [
     { "max_screen_width": 500, "offset": [6, -30] }
   ],
@@ -14,8 +14,6 @@
     { "id": "form_target_line", "type": "text", "translate": "hud.bleachmod.form_target",
       "args": ["{active_form}", "{target_form}"], "pos": [0, 11], "color": "#CAB7FF", "max_width": 150, "visible_if": "form_pending" },
     { "id": "tp_line", "type": "text", "translate": "hud.bleachmod.tp",
-      "args": ["{tp}"], "pos": [0, 22], "color": "#A0E8A0", "max_width": 150 },
-    { "id": "cooldowns_line", "type": "text", "translate": "hud.bleachmod.cooldowns",
-      "args": ["{cooldowns}"], "pos": [0, 33], "color": "#FFD090", "max_width": 150 }
+      "args": ["{tp}"], "pos": [0, 22], "color": "#A0E8A0", "max_width": 150 }
   ]
 }

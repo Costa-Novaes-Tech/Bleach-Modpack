@@ -1,5 +1,6 @@
 package com.bleachmod.client.hud;
 
+import com.bleachmod.client.ClientVisualConfig;
 import com.bleachmod.client.input.ModKeybinds;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.*;
@@ -16,6 +17,8 @@ public final class ZanpakutoHud {
 
     /** Upper edge in GUI pixels, also reserved by the quest tracker. */
     public static float topEdge(int width, int height) {
+        // With the panel off (the default) nothing is reserved.
+        if (!ClientVisualConfig.COMBAT_GUIDE_PANEL.get()) return height;
         float scale = Math.min(0.85F, Math.min(width / 500F, height / 275F));
         return Math.max(110 * scale, height - (66 + PANEL_HEIGHT) * scale);
     }
@@ -44,7 +47,7 @@ public final class ZanpakutoHud {
     }
 
     public static final IGuiOverlay OVERLAY = (gui, g, partialTick, w, h) -> {
-        var mc = Minecraft.getInstance(); if (mc.player == null || mc.options.hideGui) return;
+        var mc = Minecraft.getInstance(); if (mc.player == null || mc.options.hideGui || !ClientVisualConfig.COMBAT_GUIDE_PANEL.get()) return;
         // The guide panel would show through the mod's own windows (K, journal): hide it while one is open.
         if (mc.screen instanceof com.bleachmod.client.gui.layout.LayoutScreen) return;
         PlayerCapability.get(mc.player).ifPresent(d -> {
