@@ -249,6 +249,12 @@ Essas ações não ocuparão slots de técnicas.
 > - **Motivo:** as teclas 6–9 não se alcançam com a mão no WASD durante a luta; o protótipo já trabalha com 4 técnicas por forma; e na obra a liberação muda o repertório inteiro.
 > - **Fonte:** [M14, seção 12, M14-01A](14-interface-e-feedback.md#m14-01a--modo-combate-e-técnicas). O texto original abaixo fica como registro histórico.
 
+> **REV-CMB-02 — 22/12/2026 — segunda revisão do M06-01E, por decisão explícita do usuário ("Aprovar o pacote", PC-4 da [postura de combate](../planejamento/postura-combate-2026-12-22.md)).**
+>
+> - Em postura, só as teclas **1–4** deixam de ser itens. As teclas **5–9 continuam pegando o item da hotbar** e guardam a arma no mesmo gesto. A barra mostra esses itens em tamanho menor.
+> - A substituição visual da hotbar e o inventário intacto continuam valendo.
+> - **Motivo:** comida e poção ficam a uma tecla durante a luta, sem abrir mão das técnicas.
+
 ### M06-01E — DECIDIDO
 
 Ao ativar Combat Mode, a hotbar vanilla será visual e funcionalmente substituída pela **Combat Hotbar**.

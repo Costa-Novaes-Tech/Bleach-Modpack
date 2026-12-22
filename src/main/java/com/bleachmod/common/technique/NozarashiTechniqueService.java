@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.events.BleachEvents;
@@ -49,7 +50,7 @@ public final class NozarashiTechniqueService {
     private static Runtime runtime(ServerPlayer player) { return ACTIVE.computeIfAbsent(player.getUUID(), id -> new Runtime()); }
 
     public static boolean equipped(ServerPlayer p, PlayerData d) {
-        return CharacterData.NOZARASHI.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.NOZARASHI.get());
+        return !SheathedWeapon.is(p.getMainHandItem()) && CharacterData.NOZARASHI.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.NOZARASHI.get());
     }
     public static boolean eyepatchActive(ServerPlayer player) { var r = ACTIVE.get(player.getUUID()); return r != null && r.eyepatch; }
     public static boolean charging(ServerPlayer player) { var r = ACTIVE.get(player.getUUID()); return r != null && (r.chargeTicks > 0 || r.cleaverTicks >= 0); }
@@ -62,31 +63,34 @@ public final class NozarashiTechniqueService {
     }
 
     public static void executeSlot(ServerPlayer player, PlayerData data, int slot) {
-        if (NozarashiReleaseEffects.inCinematic(player)) return;
+        if (NozarashiReleaseEffects.inCinematic(player)) {
+            TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.BUSY, 0); return;
+        }
         if (!equipped(player, data) || !Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup())) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.requires_nozarashi"), true); return;
+            if (!equipped(player, data)) TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.NOT_DRAWN, 0);
+            else TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.technique.requires_nozarashi"));
+            return;
         }
         String form = data.getCharacter().getActiveForm();
         var definition = TechniqueDefinitions.require(CharacterData.NOZARASHI, form, slot);
         boolean sealed = Reference.FORM_SEALED.equals(form), bankai = Reference.FORM_BANKAI.equals(form);
         Runtime r = runtime(player);
         // The eyepatch is a toggle: removing it costs nothing up front, putting it back is always allowed.
-        if (sealed && slot == 3 && r.eyepatch) { setEyepatch(player, r, false); return; }
-        if (charging(player)) return;
+        if (sealed && slot == 3 && r.eyepatch) { setEyepatch(player, r, false, false); return; }
+        if (charging(player)) { TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.BUSY, 0); return; }
         StatusData status = data.getStatus();
         int cooldown = switch (slot) {
             case 1 -> status.getTechniqueSlot1CooldownTicks(); case 2 -> status.getTechniqueSlot2CooldownTicks();
             case 3 -> status.getTechniqueSlot3CooldownTicks(); default -> status.getTechniqueSlot4CooldownTicks();
         };
         if (cooldown > 0) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.cooldown", (cooldown + 19) / 20), true); return;
+            TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.COOLDOWN, (cooldown + 19) / 20); return;
         }
         if (sealed && slot == 4 && data.getResources().isStaminaExhausted()) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.nozarashi.kendo_exhausted"), true); return;
+            TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.nozarashi.kendo_exhausted")); return;
         }
-        if (!data.getResources().consumeReiatsu(definition.cost())) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.no_reiatsu", (int) definition.cost()), true); return;
-        }
+        if (TechniqueCost.refuse(player, slot, 0, data.getResources(), definition.cost())
+                || !data.getResources().consumeReiatsu(definition.cost())) return;
         switch (slot) {
             case 1 -> status.setTechniqueSlot1CooldownTicks(definition.cooldownTicks());
             case 2 -> status.setTechniqueSlot2CooldownTicks(definition.cooldownTicks());
@@ -97,7 +101,7 @@ public final class NozarashiTechniqueService {
         if (sealed) switch (slot) {
             case 1 -> brutalCut(player, forward);
             case 2 -> spiritualPressure(player, 6, 60, 1, false);
-            case 3 -> setEyepatch(player, r, true);
+            case 3 -> setEyepatch(player, r, true, false);
             default -> kendo(player, data, forward);
         } else if (!bankai) switch (slot) {
             case 1 -> nozarashiCut(player, forward);
@@ -112,7 +116,6 @@ public final class NozarashiTechniqueService {
             default -> { r.cleaverTicks = CLEAVER_WINDUP; r.cleaverDirection = forward;
                 player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, player.getSoundSource(), 1.2F, .7F); }
         }
-        player.displayClientMessage(Component.translatable(definition.nameKey()), true);
         SyncHelper.resources(player);
     }
 
@@ -170,7 +173,8 @@ public final class NozarashiTechniqueService {
         if (roar) { NozarashiReleaseEffects.roar(p, 2.5F); NozarashiReleaseEffects.shake(p, 7); BerserkVisuals.pillar(p, Vec3.directionFromRotation(0, p.getYRot()), 4); }
         else { p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, p.getSoundSource(), 2, .7F); NozarashiReleaseEffects.shake(p, 2); }
     }
-    private static void setEyepatch(ServerPlayer p, Runtime r, boolean active) {
+    /** notify is for changes the player did not ask for. */
+    private static void setEyepatch(ServerPlayer p, Runtime r, boolean active, boolean notify) {
         r.eyepatch = active;
         if (active) {
             BerserkVisuals.ring(p, p.position(), 2.5, 40, true);
@@ -179,7 +183,7 @@ public final class NozarashiTechniqueService {
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_ANGRY, p.getSoundSource(), 1.5F, .7F);
             NozarashiReleaseEffects.shake(p, 3);
         }
-        p.displayClientMessage(Component.translatable("message.bleachmod.nozarashi.eyepatch." + (active ? "off" : "on")), true);
+        if (notify) p.displayClientMessage(Component.translatable("message.bleachmod.nozarashi.eyepatch." + (active ? "off" : "on")), true);
     }
     private static void kendo(ServerPlayer p, PlayerData d, Vec3 forward) {
         float spent = d.getResources().spendAllStamina();
@@ -289,13 +293,13 @@ public final class NozarashiTechniqueService {
         Runtime r = ACTIVE.get(p.getUUID());
         if (r == null) return;
         if (!p.isAlive() || p.isSpectator() || !equipped(p, d)) {
-            if (r.eyepatch) setEyepatch(p, r, false);
+            if (r.eyepatch) setEyepatch(p, r, false, true);
             ACTIVE.remove(p.getUUID()); return;
         }
         long time = p.level().getGameTime();
         if (r.eyepatch) {
             if (!d.getResources().consumeReiatsu(TechniqueDefinitions.require(CharacterData.NOZARASHI, Reference.FORM_SEALED, 3).drainPerTick())) {
-                setEyepatch(p, r, false);
+                setEyepatch(p, r, false, true);
             } else if (p.tickCount % 6 == 0) BerserkVisuals.aura(p, 1);
         }
         if (r.thirstUntil != 0 && time >= r.thirstUntil) { r.thirstUntil = 0; r.thirst = 0; }

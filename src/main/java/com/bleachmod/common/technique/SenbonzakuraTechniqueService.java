@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import net.minecraft.core.BlockPos;
 import com.bleachmod.common.data.*;
@@ -63,7 +64,7 @@ public final class SenbonzakuraTechniqueService {
     }
     private SenbonzakuraTechniqueService() { }
     public static boolean equipped(ServerPlayer p,PlayerData d) {
-        return CharacterData.SENBONZAKURA.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.SENBONZAKURA.get());
+        return !SheathedWeapon.is(p.getMainHandItem()) && CharacterData.SENBONZAKURA.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.SENBONZAKURA.get());
     }
     private static boolean released(ServerPlayer p,PlayerData d) {
         String form=d.getCharacter().getActiveForm();
@@ -112,15 +113,18 @@ public final class SenbonzakuraTechniqueService {
                 ? SenbonPolicy.WARD_REDUCTION : 0;
     }
     public static boolean executeSlot(ServerPlayer p,PlayerData d,int slot) {
-        if (!TechniqueProgression.authorize(p,d,slot) || !released(p,d) || p.isUsingItem() || d.getStatus().isActionCharging()) return false;
+        if (!TechniqueProgression.authorize(p,d,slot)) return false;
+        if (d.getStatus().isActionCharging()) return refuse(p,slot,TechniqueRefusal.Reason.CHARGING);
+        if (p.isUsingItem()) return refuse(p,slot,TechniqueRefusal.Reason.BUSY);
+        if (!released(p,d)) return refuse(p,slot,TechniqueRefusal.Reason.OTHER);
         State s=state(p,d); long now=s.level.getGameTime();
-        if (s.attack!=null) return fail(p,"busy");
+        if (s.attack!=null) return fail(p,slot,"busy");
         boolean bankai=s.form.equals("bankai");
         if (bankai && slot==2 && s.field!=null) {
             Field field=s.field; long age=now-field.start; var def=TechniqueDefinitions.FLORAL_BLOOM;
             if (field.bloom>=0 || age<def.readyTicks() || age>=def.windowTicks()
-                    || !SenbonGeometry.inside(field.center,p.position(),SenbonPolicy.FIELD_RADIUS,4)) return fail(p,"field_wait");
-            if (!d.getResources().consumeReiatsu(def.cost())) return fail(p,"energy");
+                    || !SenbonGeometry.inside(field.center,p.position(),SenbonPolicy.FIELD_RADIUS,4)) return fail(p,slot,"field_wait");
+            if (TechniqueCost.refuse(p,slot,0,d.getResources(),def.cost()) || !d.getResources().consumeReiatsu(def.cost())) return false;
             field.bloom=now;
             field.bloomTicks=(int)Math.min(SenbonPolicy.BLOOM_WINDUP,Math.max(1,def.windowTicks()-age-1));
             SignatureAnimationService.play(p,"floral_bloom",Math.max(1,field.bloomTicks));
@@ -128,8 +132,8 @@ public final class SenbonzakuraTechniqueService {
         }
         if (bankai && slot==3 && scene(p)) {
             var def=TechniqueDefinitions.IKKA;
-            if (now-s.sceneStart<def.readyTicks()) return fail(p,"scene_wait");
-            if (!d.getResources().consumeReiatsu(def.cost())) return fail(p,"energy");
+            if (now-s.sceneStart<def.readyTicks()) return fail(p,slot,"scene_wait");
+            if (TechniqueCost.refuse(p,slot,0,d.getResources(),def.cost()) || !d.getResources().consumeReiatsu(def.cost())) return false;
             s.sceneStart=-1;
             s.attack=new Attack(Kind.IKKA_ATTACK,3,now,p.position().add(0,1,0),SenbonGeometry.forward(p.getYRot()));
             SignatureAnimationService.play(p,"ikka_senjinka");
@@ -137,14 +141,12 @@ public final class SenbonzakuraTechniqueService {
         }
         var definition=TechniqueDefinitions.require(CharacterData.SENBONZAKURA,s.form,slot);
         int cooldown=cooldown(d.getStatus(),slot);
-        if (cooldown>0) { p.displayClientMessage(Component.translatable("message.bleachmod.technique.cooldown",(cooldown+19)/20),true);return false; }
-        if ((!bankai && slot==4 && ward(p)) || (bankai && slot==2 && (s.field!=null || s.gardenPrison!=null))) return false;
-        if(bankai && slot==4 && (p.isPassenger() || p.isSleeping() || p.isFallFlying()))return false;
+        if (cooldown>0) { TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.COOLDOWN,(cooldown+19)/20);return false; }
+        if ((!bankai && slot==4 && ward(p)) || (bankai && slot==2 && (s.field!=null || s.gardenPrison!=null))) return refuse(p,slot,TechniqueRefusal.Reason.BUSY);
+        if(bankai && slot==4 && (p.isPassenger() || p.isSleeping() || p.isFallFlying()))return refuse(p,slot,TechniqueRefusal.Reason.OTHER);
         Vec3 convergence=!bankai && slot==3 ? aim(p,SenbonPolicy.CONVERGENCE_RANGE) : null;
-        if (!bankai && slot==3 && convergence==null) return fail(p,"invalid_target");
-        if (!d.getResources().consumeReiatsu(definition.cost())) {
-            p.displayClientMessage(Component.translatable("message.bleachmod.technique.no_reiatsu",(int)definition.cost()),true);return false;
-        }
+        if (!bankai && slot==3 && convergence==null) return fail(p,slot,"invalid_target");
+        if (TechniqueCost.refuse(p,slot,0,d.getResources(),definition.cost()) || !d.getResources().consumeReiatsu(definition.cost())) return false;
         setCooldown(d.getStatus(),slot,definition.cooldownTicks());
         Vec3 f=SenbonGeometry.forward(p.getYRot()),o=p.position().add(0,1.2,0);
         if (slot==1) s.attack=new Attack(Kind.CUT,slot,now,o,f);
@@ -158,7 +160,8 @@ public final class SenbonzakuraTechniqueService {
         SignatureAnimationService.play(p,definition.id());
         sync(p); return true;
     }
-    private static boolean fail(ServerPlayer p,String key) { p.displayClientMessage(Component.translatable("message.bleachmod.senbonzakura."+key),true);return false; }
+    private static boolean fail(ServerPlayer p,int slot,String key) { TechniqueRefusal.send(p,slot,Component.translatable("message.bleachmod.senbonzakura."+key));return false; }
+    private static boolean refuse(ServerPlayer p,int slot,TechniqueRefusal.Reason reason) { TechniqueRefusal.send(p,slot,reason,0);return false; }
     private static void sync(ServerPlayer p) { SyncHelper.resources(p); }
     private static Vec3 aim(ServerPlayer p,double range) {
         Vec3 eye=p.getEyePosition(),end=eye.add(p.getLookAngle().scale(range));

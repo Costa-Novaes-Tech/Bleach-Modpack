@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.TransformationsHelper;
@@ -37,35 +38,34 @@ public final class HyorinmaruTechniqueService {
     public static boolean hasBankaiZone(ServerPlayer p) { var f=FIELDS.get(p.getUUID());return f!=null && f.bankai && !f.barrier && p.level().getGameTime()<f.expires; }
     public static boolean isActive(ServerPlayer player) { return FIELDS.containsKey(player.getUUID()); }
     public static boolean equipped(ServerPlayer p, PlayerData d) {
-        return CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.HYORINMARU.get());
+        return !SheathedWeapon.is(p.getMainHandItem()) && CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.HYORINMARU.get());
     }
     public static void executeSlot(ServerPlayer player, PlayerData data, int slot) {
         if (!TechniqueProgression.authorize(player, data, slot)) return;
         if (slot < 1 || slot > 4 || !data.getStatus().hasCreatedCharacter() || !player.isAlive() || player.isSpectator()) return;
         if (!equipped(player, data) || !Reference.RACE_SHINIGAMI.equals(data.getCharacter().getRace())
                 || !Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup())) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.requires_hyorinmaru"), true); return;
+            if (!equipped(player, data)) TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.NOT_DRAWN, 0);
+            else TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.technique.requires_hyorinmaru"));
+            return;
         }
         String form = data.getCharacter().getActiveForm();
         boolean released = Reference.FORM_SHIKAI.equals(form) || Reference.FORM_BANKAI.equals(form);
-        if (!Reference.FORM_SEALED.equals(form) && !released) return;
+        if (!Reference.FORM_SEALED.equals(form) && !released) {
+            TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.FORM_LOCKED, 0); return;
+        }
         if (released && !TransformationsHelper.isUnlocked(data, Reference.GROUP_ZANPAKUTO, form)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.hyorinmaru.locked"), true); return;
+            TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.hyorinmaru.locked")); return;
         }
         StatusData status = data.getStatus();
         int cooldown = switch (slot) {
             case 1 -> status.getTechniqueSlot1CooldownTicks(); case 2 -> status.getTechniqueSlot2CooldownTicks();
             case 3 -> status.getTechniqueSlot3CooldownTicks(); default -> status.getTechniqueSlot4CooldownTicks();
         };
-        if (cooldown > 0) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.cooldown", (cooldown + 19) / 20), true); return;
-        }
         boolean bankai = Reference.FORM_BANKAI.equals(form);
         var definition = TechniqueDefinitions.require(CharacterData.HYORINMARU, form, slot);
         float cost = definition.cost();
-        if (!data.getResources().consumeReiatsu(cost)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.no_reiatsu", (int) cost), true); return;
-        }
+        if (TechniqueCost.refuse(player, slot, cooldown, data.getResources(), cost) || !data.getResources().consumeReiatsu(cost)) return;
         switch (slot) {
             case 1 -> status.setTechniqueSlot1CooldownTicks(definition.cooldownTicks());
             case 2 -> status.setTechniqueSlot2CooldownTicks(definition.cooldownTicks());
@@ -96,7 +96,6 @@ public final class HyorinmaruTechniqueService {
             }
         }
         player.serverLevel().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.GLASS_BREAK, player.getSoundSource(), 0.7F, bankai ? 0.7F : 1.2F);
-        player.displayClientMessage(Component.translatable("message.bleachmod.hyorinmaru." + (!released && slot >= 3 ? "sealed_" : "slot_") + slot), true);
         SyncHelper.resources(player);
     }
     private static void strike(ServerPlayer p, int slot, boolean released, boolean bankai, Vec3 forward) {

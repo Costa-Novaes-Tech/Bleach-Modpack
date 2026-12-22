@@ -27,21 +27,7 @@ public final class BleachClient {
     }
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
-        event.register(ModKeybinds.GUARD);
-        event.register(ModKeybinds.DODGE);
-        event.register(ModKeybinds.JOURNAL);
-        event.register(ModKeybinds.STATUS);
-        event.register(ModKeybinds.WHEEL);
-        event.register(ModKeybinds.CHARGE);
-        event.register(ModKeybinds.CYCLE_FORM);
-        event.register(ModKeybinds.DESCEND);
-        event.register(ModKeybinds.JINZEN);
-        event.register(ModKeybinds.TRACK_ORDER);
-
-        event.register(ModKeybinds.TECHNIQUE_SLOT_1);
-        event.register(ModKeybinds.TECHNIQUE_SLOT_2);
-        event.register(ModKeybinds.TECHNIQUE_SLOT_3);
-        event.register(ModKeybinds.TECHNIQUE_SLOT_4);
+        ModKeybinds.all().forEach(event::register);
     }
 
     private static void registerOverlays(RegisterGuiOverlaysEvent event) {
@@ -53,6 +39,7 @@ public final class BleachClient {
         event.registerAboveAll("bleach_damage", com.bleachmod.client.hud.DamageHud.OVERLAY);
         event.registerAboveAll("bleach_zanpakuto_guide", com.bleachmod.client.hud.ZanpakutoHud.OVERLAY);
         event.registerAboveAll("bleach_jinzen", com.bleachmod.client.hud.JinzenHud.OVERLAY);
+        event.registerAboveAll("bleach_combat_bar", com.bleachmod.client.hud.posture.CombatBarHud.OVERLAY);
     }
 
     private static void registerReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
@@ -80,6 +67,8 @@ public final class BleachClient {
         event.enqueueWork(com.bleachmod.client.cinematic.SenbonzakuraCinematicClient::init);
         event.enqueueWork(com.bleachmod.client.cinematic.RyujinBankaiEntranceClient::init);
         event.enqueueWork(com.bleachmod.client.berserk.NozarashiStance::init);
+        event.enqueueWork(com.bleachmod.client.model.PosturePose::init);
+        event.enqueueWork(com.bleachmod.client.input.PostureInput::init);
     }
 
     private static void registerItemProperties() {

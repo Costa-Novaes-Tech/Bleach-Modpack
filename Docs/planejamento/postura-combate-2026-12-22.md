@@ -1,6 +1,6 @@
 # Postura de combate e Combat Hotbar: sistema, controles e visual (22/12/2026)
 
-Etapa só de design. Nada aqui muda código. As decisões que precisam de aprovação estão na seção 7 (`PC-1` a `PC-16`).
+**`DECIDIDO` em 22/12/2026:** o usuário aprovou o pacote inteiro, PC-1 a PC-16, todos na opção A (seção 7). A implementação segue a seção 8; o andamento está na seção 5 da [revisão consolidada](revisao-consolidada-2026-12-18.md).
 
 **Ponto de partida, já `DECIDIDO`:** M14-01A opção D e REV-CMB-01 (a postura liga pelo gesto; teclas 1–4 por postura e forma; hotbar trocada só visualmente; Kidō com tecla própria), M06-01D, G e H, M06-07HD a HF (empunhar e embainhar), M06-08F (a empunhadura orienta o golpe básico), M07-C06 (forma independente da interface), M14-02A a D e M14-03A.
 
@@ -74,7 +74,7 @@ Não foram achadas as teclas atuais de BleachCraft: Rebirth, dos mods de Naruto 
 | Spell Engine | GPL-3.0-only, compatível | O que falta (tecla, anel e roda) é pequeno; traria um segundo sistema de feitiços |
 | Iron's Spells, Mine Mine no Mi | Todos os direitos reservados | Só referência de ideia; não copiar código nem arte |
 
-**Atenção:** o Modrinth lista o Better Combat como "todos os direitos reservados". Ele já é dependência externa do projeto; vale confirmar antes de publicar que o jar do mod não o embute.
+O Modrinth lista o Better Combat como "todos os direitos reservados". Conferido em 22/12/2026: ele é só dependência externa no `build.gradle`, sem jarJar, e não vai embutido no nosso jar.
 
 ## 3. O que o código tem hoje
 
@@ -262,9 +262,11 @@ Quando Blut existir, sair da postura Quincy o desliga e dissipa o arco (M06-09L/
 
 O resto detalha pontos que o M14-01A deixou abertos: gesto e tecla dos punhos (PC-2), tecla do Kidō (PC-7), quantos Kidō cabem na roda (PC-8) e postura do Hollow (PC-16).
 
-## 7. Decisões para o usuário
+## 7. Decisões
 
-| # | Decisão | Opções | Recomendação |
+**`DECIDIDO` em 22/12/2026:** PC-1 a PC-16, opção **A** em todas ("Aprovar o pacote"). A PC-4 e a PC-8 revisam regras anteriores (seção 6), registradas no M06 como REV-CMB-02 e no M14-01A.
+
+| # | Decisão | Opções | `DECIDIDO` |
 |---|---|---|---|
 | **PC-1** | Como se saca | A. Espada na mão = sacada; C é o atalho de sacar e guardar · B. Só com C: a espada selecionada fica embainhada até o gesto · C. Só selecionando o item | **A**: aproveita o que já existe e os outros já veem |
 | **PC-2** | Gesto dos punhos | A. Segurar C · B. Tecla própria · C. Socar com a mão vazia | **A**: a opção C entraria em postura ao quebrar bloco com a mão |

@@ -80,6 +80,18 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> ORDER_GARGANTA_OPEN = SOUND_EVENTS.register("order.garganta_open",
             () -> SoundEvent.createVariableRangeEvent(Reference.id("order.garganta_open")));
 
+    // Combat posture; files arrive with the body and sound slice.
+    public static final RegistryObject<SoundEvent> POSTURE_DRAW = SOUND_EVENTS.register("posture_draw",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("posture_draw")));
+    public static final RegistryObject<SoundEvent> POSTURE_SHEATHE = SOUND_EVENTS.register("posture_sheathe",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("posture_sheathe")));
+    public static final RegistryObject<SoundEvent> POSTURE_REFUSED = SOUND_EVENTS.register("posture_refused",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("posture_refused")));
+    public static final RegistryObject<SoundEvent> POSTURE_SLOT_FLIP = SOUND_EVENTS.register("posture_slot_flip",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("posture_slot_flip")));
+    public static final RegistryObject<SoundEvent> POSTURE_READY = SOUND_EVENTS.register("posture_ready",
+            () -> SoundEvent.createVariableRangeEvent(Reference.id("posture_ready")));
+
     private ModSounds() {
     }
 }

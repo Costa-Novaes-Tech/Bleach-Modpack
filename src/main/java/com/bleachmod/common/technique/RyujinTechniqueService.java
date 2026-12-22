@@ -4,9 +4,7 @@ import com.bleachmod.Reference;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.data.PlayerData;
 import com.bleachmod.common.events.BleachEvents;
-import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.SyncHelper;
-import com.bleachmod.common.network.s2c.ActionFeedbackS2C;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -109,21 +107,13 @@ public final class RyujinTechniqueService {
         return Reference.FORM_BANKAI.equals(data.getCharacter().getActiveForm());
     }
 
-    private static boolean ready(ServerPlayer player, PlayerData data, int cooldown, float cost) {
+    private static boolean ready(ServerPlayer player, PlayerData data, int slot, int cooldown, float cost) {
         if (!validOwner(player, data)) return false;
         if (!TechniqueService.isRyujinJakkaEquipped(player)) {
-            feedback(player, "requires_ryujin_jakka");
+            TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.NOT_DRAWN, 0);
             return false;
         }
-        if (cooldown > 0) {
-            feedback(player, "cooldown", (int) Math.ceil(cooldown / 20.0));
-            return false;
-        }
-        if (!data.getResources().canAffordReiatsu(cost)) {
-            feedback(player, "no_reiatsu", (int) cost);
-            return false;
-        }
-        return true;
+        return !TechniqueCost.refuse(player, slot, cooldown, data.getResources(), cost);
     }
 
     public static void executePaidTornado(ServerPlayer p,PlayerData d) {
@@ -137,10 +127,10 @@ public final class RyujinTechniqueService {
         boolean tornado = bankai(data);
         var definition = TechniqueDefinitions.require("ryujin_jakka", data.getCharacter().getActiveForm(), 3);
         float cost = definition.cost();
-        if (!ready(player, data, data.getStatus().getTechniqueSlot3CooldownTicks(), cost)) return;
+        if (!ready(player, data, 3, data.getStatus().getTechniqueSlot3CooldownTicks(), cost)) return;
         Runtime runtime = ACTIVE.computeIfAbsent(player.getUUID(), id -> new Runtime(player));
         if (runtime.area != null && !data.getStatus().areCooldownsDisabled()) {
-            feedback(player, "effect_active"); return;
+            refuse(player, 3, "effect_active"); return;
         }
         if (!data.getResources().consumeReiatsu(cost)) return;
         Vec3 direction = Vec3.directionFromRotation(0, player.getYRot()).normalize();
@@ -151,7 +141,6 @@ public final class RyujinTechniqueService {
         drawArea(runtime, origin);
         runtime.level.playSound(null, player.blockPosition(), SoundEvents.BLAZE_SHOOT,
                 player.getSoundSource(), 0.8F, tornado ? 0.7F : 1.0F);
-        feedback(player, tornado ? "flame_tornado" : "flame_wall");
         SyncHelper.resources(player);
     }
 
@@ -159,12 +148,12 @@ public final class RyujinTechniqueService {
         if (!TechniqueProgression.authorize(player, data, 4)) return;
         if (bankai(data)) return;
         var definition = TechniqueDefinitions.require("ryujin_jakka", data.getCharacter().getActiveForm(), 4);
-        if (!ready(player, data, data.getStatus().getTechniqueSlot4CooldownTicks(), definition.cost())) return;
+        if (!ready(player, data, 4, data.getStatus().getTechniqueSlot4CooldownTicks(), definition.cost())) return;
         Runtime runtime = ACTIVE.computeIfAbsent(player.getUUID(), id -> new Runtime(player));
         if (runtime.swarm != null) {
             runtime.swarm.bats.removeIf(bat -> !bat.isAlive() || bat.isRemoved());
             if (!runtime.swarm.bats.isEmpty() && !data.getStatus().areCooldownsDisabled()) {
-                feedback(player, "bats_active"); return;
+                refuse(player, 4, "bats_active"); return;
             }
             clearSwarm(runtime);
         }
@@ -172,7 +161,7 @@ public final class RyujinTechniqueService {
         runtime.swarm = swarm;
         for (int i = 0; i < BAT_COUNT; i++) {
             Bat bat = EntityType.BAT.create(runtime.level);
-            if (bat == null) { clearSwarm(runtime); feedback(player, "summon_failed"); return; }
+            if (bat == null) { clearSwarm(runtime); refuse(player, 4, "summon_failed"); return; }
             double angle = i * Math.PI * 2 / BAT_COUNT;
             Vec3 pos = player.position().add(Math.cos(angle), 1.3, Math.sin(angle));
             bat.moveTo(pos.x, pos.y, pos.z, player.getYRot(), 0);
@@ -186,13 +175,12 @@ public final class RyujinTechniqueService {
             swarm.bats.add(bat);
             if (!runtime.level.noCollision(bat, bat.getBoundingBox()) || !runtime.level.addFreshEntity(bat)) {
                 clearSwarm(runtime);
-                feedback(player, "summon_failed");
+                refuse(player, 4, "summon_failed");
                 return;
             }
         }
         if (!data.getResources().consumeReiatsu(definition.cost())) { clearSwarm(runtime); return; }
         data.getStatus().setTechniqueSlot4CooldownTicks(definition.cooldownTicks());
-        feedback(player, "flame_bats");
         SyncHelper.resources(player);
     }
 
@@ -397,8 +385,7 @@ public final class RyujinTechniqueService {
         }
     }
 
-    private static void feedback(ServerPlayer player, String key, Object... args) {
-        NetworkHandler.sendToPlayer(ActionFeedbackS2C.of(
-                Component.translatable("message.bleachmod.technique." + key, args)), player);
+    private static void refuse(ServerPlayer player, int slot, String key) {
+        TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.technique." + key));
     }
 }

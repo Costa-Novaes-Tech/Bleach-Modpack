@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.TransformationsHelper;
@@ -56,7 +57,7 @@ public final class BenihimeTechniqueService {
         }
     }
     private BenihimeTechniqueService() { }
-    public static boolean equipped(ServerPlayer p,PlayerData d){return CharacterData.BENIHIME.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.BENIHIME.get());}
+    public static boolean equipped(ServerPlayer p,PlayerData d){return !SheathedWeapon.is(p.getMainHandItem()) && CharacterData.BENIHIME.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.BENIHIME.get());}
     private static boolean valid(ServerPlayer p,PlayerData d){String form=d.getCharacter().getActiveForm();return p.isAlive() && !p.isSpectator() && d.getStatus().hasCreatedCharacter()
             && equipped(p,d) && Reference.RACE_SHINIGAMI.equals(d.getCharacter().getRace()) && "zanpakuto".equals(d.getCharacter().getActiveFormGroup())
             && (form.equals("sealed") || form.equals("shikai") || form.equals("bankai")) && TransformationsHelper.isUnlocked(d,"zanpakuto",form);}
@@ -108,33 +109,37 @@ public final class BenihimeTechniqueService {
     private static void hurt(State s,LivingEntity t,float damage,int slot){MasteryPracticeService.hurt(s.owner,t,s.owner.damageSources().playerAttack(s.owner),damage,slot);}
     private static int cooldown(StatusData d,int slot){return switch(slot){case 1->d.getTechniqueSlot1CooldownTicks();case 2->d.getTechniqueSlot2CooldownTicks();case 3->d.getTechniqueSlot3CooldownTicks();default->d.getTechniqueSlot4CooldownTicks();};}
     private static void cooldown(StatusData d,int slot,int ticks){switch(slot){case 1->d.setTechniqueSlot1CooldownTicks(ticks);case 2->d.setTechniqueSlot2CooldownTicks(ticks);case 3->d.setTechniqueSlot3CooldownTicks(ticks);default->d.setTechniqueSlot4CooldownTicks(ticks);}}
-    private static boolean fail(ServerPlayer p,String key){p.displayClientMessage(Component.translatable("message.bleachmod.benihime."+key),true);return false;}
+    private static boolean fail(ServerPlayer p,int slot,String key){TechniqueRefusal.send(p,slot,Component.translatable("message.bleachmod.benihime."+key));return false;}
+    private static boolean refuse(ServerPlayer p,int slot,TechniqueRefusal.Reason reason){TechniqueRefusal.send(p,slot,reason,0);return false;}
     public static boolean executeSlot(ServerPlayer p,PlayerData d,int slot){
-        if(!TechniqueProgression.authorize(p,d,slot) || !valid(p,d) || p.isUsingItem() || d.getStatus().isActionCharging())return false;
+        if(!TechniqueProgression.authorize(p,d,slot))return false;
+        if(d.getStatus().isActionCharging())return refuse(p,slot,TechniqueRefusal.Reason.CHARGING);
+        if(p.isUsingItem())return refuse(p,slot,TechniqueRefusal.Reason.BUSY);
+        if(!valid(p,d))return refuse(p,slot,TechniqueRefusal.Reason.OTHER);
         var s=state(p,d);boolean bankai=s.form.equals("bankai"),sealed=s.form.equals("sealed");long now=s.level.getGameTime();
-        if(s.action!=null)return fail(p,"busy");
-        if(cooldown(d.getStatus(),slot)>0)return fail(p,"cooldown");
+        if(s.action!=null)return fail(p,slot,"busy");
+        if(cooldown(d.getStatus(),slot)>0){TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.COOLDOWN,(cooldown(d.getStatus(),slot)+19)/20);return false;}
         if(s.net!=null && (now-s.net.start>=BenihimePolicy.NET_TICKS || p.position().distanceToSqr(s.net.center)>BenihimePolicy.AREA*BenihimePolicy.AREA))s.net=null;
-        if(!bankai && !sealed && slot==2 && ward(p))return fail(p,"busy");
-        if(bankai && slot==3 && d.getStatus().getBenihimePathCharges()==0)return fail(p,"cooldown");
+        if(!bankai && !sealed && slot==2 && ward(p))return fail(p,slot,"busy");
+        if(bankai && slot==3 && d.getStatus().getBenihimePathCharges()==0)return fail(p,slot,"cooldown");
         Vec3 origin=p.position().add(0,1,0),f=p.getLookAngle().normalize(),end=origin;LivingEntity recipient=p;
-        if(!bankai && !sealed && slot==3 || bankai && slot==1){end=bankai?aim(p,16):netAim(p);if(end==null)return fail(p,"target");}
+        if(!bankai && !sealed && slot==3 || bankai && slot==1){end=bankai?aim(p,16):netAim(p);if(end==null)return fail(p,slot,"target");}
         if(!bankai && !sealed && slot==4)end=s.net==null?aim(p,18):s.net.center;
-        if(bankai && slot==2){recipient=healingTarget(s);if(recipient.getHealth()>=recipient.getMaxHealth())return fail(p,"full_health");end=recipient.position().add(0,1,0);}
-        if(bankai && slot==3){end=pathEnd(p);if(end==null)return fail(p,"path");}
-        if(bankai && slot==4){end=netAim(p);if(end==null)return fail(p,"target");}
+        if(bankai && slot==2){recipient=healingTarget(s);if(recipient.getHealth()>=recipient.getMaxHealth())return fail(p,slot,"full_health");end=recipient.position().add(0,1,0);}
+        if(bankai && slot==3){end=pathEnd(p);if(end==null)return fail(p,slot,"path");}
+        if(bankai && slot==4){end=netAim(p);if(end==null)return fail(p,slot,"target");}
         if(sealed){
             if(slot==1||slot==2)end=aim(p,slot==1?4:22);
-            if(slot==3){recipient=aimedEnemy(s,18);if(recipient==null)return fail(p,"target");end=recipient.position();}
+            if(slot==3){recipient=aimedEnemy(s,18);if(recipient==null)return fail(p,slot,"target");end=recipient.position();}
             if(slot==4){
                 var enemy=aimedEnemy(s,BenihimePolicy.HADO91_RANGE);
                 end=enemy!=null?enemy.position():aim(p,BenihimePolicy.HADO91_RANGE);
-                if(end==null)return fail(p,"target");
+                if(end==null)return fail(p,slot,"target");
             }
         }
-        if(end==null)return fail(p,"target");
+        if(end==null)return fail(p,slot,"target");
         var def=TechniqueDefinitions.require(CharacterData.BENIHIME,s.form,slot);
-        if(!d.getResources().consumeReiatsu(def.cost()))return fail(p,"energy");if(bankai && slot==3){boolean last=d.getStatus().getBenihimePathCharges()==1;d.getStatus().useBenihimePath();s.path=null;if(last)cooldown(d.getStatus(),slot,def.cooldownTicks());}
+        if(TechniqueCost.refuse(p,slot,0,d.getResources(),def.cost()) || !d.getResources().consumeReiatsu(def.cost()))return false;if(bankai && slot==3){boolean last=d.getStatus().getBenihimePathCharges()==1;d.getStatus().useBenihimePath();s.path=null;if(last)cooldown(d.getStatus(),slot,def.cooldownTicks());}
         else cooldown(d.getStatus(),slot,def.cooldownTicks());
         if(!bankai && !sealed && slot==2){s.shield=BenihimePolicy.SHIELD_CAPACITY;s.shieldUntil=now+BenihimePolicy.SHIELD_TICKS;d.getGuard().release();}
 

@@ -18,7 +18,7 @@ public final class QuincyHud {
         g.fill(0,0,width,height,0xCC102333);g.fill(0,0,2,height,0xFF85D7F0);
         line(g,Component.translatable(advanced?"hud.bleachmod.quincy.vollstandig":"hud.bleachmod.quincy.title").getString(),6,0xDFF7FF);
         line(g,Component.translatable("hud.bleachmod.quincy.mastery",MasteryFeedback.value(advanced?q.getVollstandigMastery():q.getMastery())).getString(),19,0x89CDE8);
-        var keys=new net.minecraft.client.KeyMapping[]{ModKeybinds.TECHNIQUE_SLOT_1,ModKeybinds.TECHNIQUE_SLOT_2,ModKeybinds.TECHNIQUE_SLOT_3,ModKeybinds.TECHNIQUE_SLOT_4};
+        var keys=ModKeybinds.combatSlots();
         int[] cooldowns=data.getStatus().getHudCooldowns();
         for(var def:advanced?QuincyTechniques.ADVANCED:QuincyTechniques.ALL){int i=def.slot()-1;
             line(g,"["+keys[i].getTranslatedKeyMessage().getString()+"] "+Component.translatable(def.nameKey()).getString(),33+i*25,0xFFFFFF);

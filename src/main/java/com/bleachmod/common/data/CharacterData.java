@@ -159,7 +159,7 @@ public class CharacterData {
     public void setSenbonBlade(int mode) { senbonBlade = Math.max(0, Math.min(2, mode)); }
     private int carryState;
     public int getCarryState() { return carryState; }
-    public void setCarryState(int state) { carryState = Math.max(0, Math.min(3, state)); }
+    public void setCarryState(int state) { carryState = state >= 0 && state <= 3 ? state : 0; }
     public boolean isIceArmorVisual() { return iceArmorVisual; }
     public void setIceArmorVisual(boolean active) { iceArmorVisual = active; }
     public String getZanpakutoIdentity() { return zanpakutoIdentity; }

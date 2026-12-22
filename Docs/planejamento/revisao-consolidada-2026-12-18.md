@@ -629,3 +629,9 @@ Contratos: [sistema](denreishinki-sistema-2026-12-20.md) e [visual](denreishinki
 - O Distintivo de Substituto é só um gancho (`OrderDeviceStage.SUBSTITUTE_BADGE`).
 
 **Não verificado:** co-op com dois jogadores reais, sons (a máquina de captura não tem áudio), escolha de local em vilas e relevo natural durante o jogo, e a calibragem de SP por hora.
+
+### Postura de combate e Combat Hotbar — em andamento, aprovado em 22/12/2026
+
+Ficha: [postura de combate](postura-combate-2026-12-22.md). O usuário aprovou PC-1 a PC-16 (opção A em todas). Revisões registradas: REV-CMB-02 no M06 e a roda do Kidō no M14-01A.
+
+**Plano:** base comum (postura, marca de embainhada, motivo das recusas, fila de comando) e depois cinco fatias em paralelo: entrada, barra, corpo e som, Hakuda e recusas, ícones.

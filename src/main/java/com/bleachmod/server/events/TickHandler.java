@@ -26,7 +26,8 @@ public class TickHandler {
             return;
         }
         PlayerCapability.get(player).ifPresent(data -> {
-            if (com.bleachmod.common.ZanpakutoCarry.update(player, data)) SyncHelper.appearance(player);
+            boolean posture = com.bleachmod.common.posture.PostureService.tick(player, data);
+            if (com.bleachmod.common.ZanpakutoCarry.update(player, data) || posture) SyncHelper.appearance(player);
             if (!data.getStatus().hasCreatedCharacter()) {
                 com.bleachmod.common.technique.SenbonzakuraTechniqueService.cancel(player); com.bleachmod.common.technique.BenihimeTechniqueService.cancel(player);
                 return;
@@ -44,6 +45,7 @@ public class TickHandler {
             com.bleachmod.common.GuardService.tick(player, data);
             com.bleachmod.common.StaminaService.tick(player, data);
             com.bleachmod.common.DodgeService.tick(player, data);
+            com.bleachmod.common.technique.TechniqueInput.tick(player, data);
             com.bleachmod.common.technique.JinzenService.tick(player, data, player.level().getGameTime());
 
             float previousEnergy = data.getResources().getCurrentReiatsu();

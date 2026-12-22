@@ -66,6 +66,13 @@ public final class ClientPacketHandler {
         }
     }
 
+    public static void handleTechniqueResult(com.bleachmod.common.network.s2c.TechniqueResultS2C msg) {
+        Component text = msg.json() != null ? Component.Serializer.fromJson(msg.json())
+                : com.bleachmod.common.technique.TechniqueRefusal.text(
+                        new com.bleachmod.common.technique.TechniqueRefusal.Refusal(msg.reason(), msg.value()), msg.slot());
+        com.bleachmod.client.posture.ClientPosture.onRefusal(msg.slot(), msg.reason(), msg.value(), text);
+    }
+
     public static void handleOpenAppearanceEditor() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
@@ -112,6 +119,8 @@ public final class ClientPacketHandler {
                 data.load(nbt);
                 if (nbt.contains("senbonHud")) data.getStatus().readSenbonHud(nbt.getCompound("senbonHud"));
                 if(nbt.contains("benihimeHud"))data.getStatus().readBenihimeHud(nbt.getCompound("benihimeHud"));
+                if (nbt.contains("posture")) data.getStatus().setShownPosture(
+                        com.bleachmod.common.posture.CombatPosture.byId(nbt.getInt("posture")));
                 if (nbt.contains("guardView")) data.getGuard().readSnapshot(nbt.getCompound("guardView"));
                 if (nbt.contains("techniqueHud")) data.getStatus().readTechniqueHud(nbt.getCompound("techniqueHud"));
             });

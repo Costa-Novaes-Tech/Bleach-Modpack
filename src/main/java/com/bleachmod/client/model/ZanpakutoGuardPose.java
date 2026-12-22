@@ -3,6 +3,7 @@ package com.bleachmod.client.model;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.item.ZanpakutoItem;
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.mojang.math.Axis;
 import dev.kosmx.playerAnim.api.TransformType;
 import dev.kosmx.playerAnim.api.firstPerson.FirstPersonMode;
@@ -32,8 +33,8 @@ public final class ZanpakutoGuardPose {
     }
     public static void clear() { BLENDS.clear(); }
     private static InteractionHand weaponHand(AbstractClientPlayer p) {
-        if (p.getMainHandItem().getItem() instanceof ZanpakutoItem) return InteractionHand.MAIN_HAND;
-        if (p.getOffhandItem().getItem() instanceof ZanpakutoItem) return InteractionHand.OFF_HAND;
+        if (p.getMainHandItem().getItem() instanceof ZanpakutoItem && !SheathedWeapon.is(p.getMainHandItem())) return InteractionHand.MAIN_HAND;
+        if (p.getOffhandItem().getItem() instanceof ZanpakutoItem && !SheathedWeapon.is(p.getOffhandItem())) return InteractionHand.OFF_HAND;
         return null;
     }
     private static boolean available(AbstractClientPlayer p) {

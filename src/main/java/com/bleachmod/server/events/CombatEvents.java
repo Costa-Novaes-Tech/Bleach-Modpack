@@ -1,9 +1,11 @@
 package com.bleachmod.server.events;
+
 import com.bleachmod.Reference;
 import com.bleachmod.common.CombatBalance;
 import com.bleachmod.common.data.AttributeData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.NetworkHandler;
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.common.technique.TechniqueService;
 import com.bleachmod.common.network.s2c.DamageIndicatorS2C;
 import com.bleachmod.init.ModItems;
@@ -44,7 +46,7 @@ public final class CombatEvents {
                     event.setAmount(CombatBalance.outgoingDamage(event.getAmount(),
                         data.getAttributes().level(AttributeData.ZANJUTSU),
                         formBonus + ignitionBonus));
-                } else if (player.getMainHandItem().isEmpty()) {
+                } else if (bareHanded(player)) { // Hakuda posture or an ordinary empty hand
                     event.setAmount(CombatBalance.outgoingDamage(event.getAmount(),
                         data.getAttributes().level(AttributeData.HAKUDA), formBonus));
                 }
@@ -75,6 +77,10 @@ public final class CombatEvents {
         if (!isSupportedMeleeWeapon(player)) return;
         PlayerCapability.get(player).ifPresent(data -> {
             if (data.getStatus().hasCreatedCharacter() && event.getAmount() > 0) {
+                if (SheathedWeapon.is(player.getMainHandItem())) { // a punch: no sword effects
+                    NetworkHandler.sendToPlayer(new DamageIndicatorS2C(event.getAmount()), player);
+                    return;
+                }
                 com.bleachmod.common.technique.BenihimeTechniqueService.damageApplied(player,event.getEntity());
                 com.bleachmod.common.technique.MasteryPracticeService.damage(player, event.getEntity());
                 TechniqueService.applyIgnitionHit(player, data, event.getEntity());
@@ -90,7 +96,12 @@ public final class CombatEvents {
         return source.is(DamageTypes.PLAYER_ATTACK) && source.getDirectEntity() == source.getEntity();
     }
 
+    private static boolean bareHanded(ServerPlayer player) {
+        return player.getMainHandItem().isEmpty() || SheathedWeapon.is(player.getMainHandItem());
+    }
+
     private static boolean isZanjutsuWeapon(ServerPlayer player) {
+        if (SheathedWeapon.is(player.getMainHandItem())) return false;
         return player.getMainHandItem().is(ModItems.ASAUCHI.get())
                 || player.getMainHandItem().is(ModItems.RYUJIN_JAKKA.get())
                 || player.getMainHandItem().is(ModItems.HYORINMARU.get())
@@ -99,6 +110,6 @@ public final class CombatEvents {
     }
 
     private static boolean isSupportedMeleeWeapon(ServerPlayer player) {
-        return player.getMainHandItem().isEmpty() || isZanjutsuWeapon(player);
+        return bareHanded(player) || isZanjutsuWeapon(player);
     }
 }
