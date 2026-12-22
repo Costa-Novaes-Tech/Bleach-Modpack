@@ -16,19 +16,22 @@ Etapa só de design. Nada aqui muda código. As decisões que precisam de aprova
 | `02-antes-e-prototipo.png` | Quadro a quadro, a cada 0,25 s |
 | `03-aviso-de-area.png` | Aparece, enche, acerta e se desfaz |
 | `04-fluxo-rastro-e-pausa.png` | Anatomia, linha do tempo, rastro por arma e pausa |
+| `prototipo-fluxo.patch` | Código descartável do protótipo e da gravação em tempo exato. Referência: **não está aplicado** |
 
 Os vídeos e as pranchas 01 a 03 vêm do cliente real do mod. A 04 é um desenho.
+
+O patch tem como base o commit `e27e3f70` (`git apply`, sempre numa cópia). O protótipo só liga com `-Plab=1 -Plab.proto=true`; as cenas vêm de um arquivo passado em `-Plab.cases`, e os vídeos saem em `-Plab.out`.
 
 ---
 
 ## 1. Um defeito achado no caminho, já corrigido
 
-**As pétalas da Senbonzakura não apareciam no jogo desde 21/12** (commit `16fbc766`). A sessão da postura corrigiu em `e27e3f70`, com teste de regressão, enquanto este documento era escrito.
+**As pétalas da Senbonzakura não apareciam no jogo desde 21/12** (commit `16fbc766`). A sessão-mãe corrigiu em `e27e3f70`, com teste de regressão, enquanto este documento era escrito.
 
 - `SenbonPetalParticle.java:25` e `OrderParticle.java:46` tinham, no mesmo pacote, uma classe interna `Registration` com o mesmo método `register`. Só o registro da segunda era chamado.
 - Sem registro, o Minecraft descartava cada pétala sem erro no log.
 - **Prova:** `createParticle` devolvia nulo e havia 0 partículas durante a técnica. Só renomear a classe trouxe as pétalas de volta.
-- A causa é o nome que o EventBus 6.0.5 gera: pacote, nome curto da classe, método e evento (conferido no bytecode pela sessão-mãe). Dois iguais viram um só.
+- A causa é o nome que o EventBus 6.0.5 gera: pacote, nome curto da classe, método e evento (`IEventListenerFactory.getUniqueName`, lido pela sessão-mãe). Dois iguais viram um só.
 - **Conferido no cliente real com `e27e3f70`:** as pétalas e as cinco partículas das ordens são criadas e aparecem na tela.
 - Uma varredura simples nos 396 assinantes estáticos não achou outro caso.
 
