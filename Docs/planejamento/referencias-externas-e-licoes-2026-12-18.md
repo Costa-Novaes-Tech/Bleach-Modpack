@@ -91,6 +91,8 @@ Mecânicas do Tensura (segundo as páginas e a wiki lidas) traduzidas para este 
 
 ## 4. Concorrente: BleachCraft (crayoladev / IceeNetwork)
 
+> **22/12/2026:** seis vídeos novos (BleachCraft e Rise of the Fallen) analisados em [referencias-visuais-2026-12-22.md](referencias-visuais-2026-12-22.md).
+
 Fontes lidas em 18/12/2026: páginas do CurseForge, bleachcraft.net (home, abilities, download). Instagram e mapas não verificados.
 
 - **BleachCraft: Thousand-Year Block War** (1.20.1 Forge, MCreator): descontinuado.
