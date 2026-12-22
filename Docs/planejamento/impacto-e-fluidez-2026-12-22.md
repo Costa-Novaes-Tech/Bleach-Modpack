@@ -21,12 +21,12 @@ Os vídeos e as pranchas 01 a 03 vêm do cliente real do mod. A 04 é um desenho
 
 ---
 
-## 1. Um defeito para corrigir já
+## 1. Um defeito achado no caminho, já corrigido
 
-**As pétalas da Senbonzakura não aparecem no jogo desde 21/12** (commit `16fbc766`).
+**As pétalas da Senbonzakura não apareciam no jogo desde 21/12** (commit `16fbc766`). A sessão da postura corrigiu em `e27e3f70`, com teste de regressão, enquanto este documento era escrito.
 
-- `SenbonPetalParticle.java:25` e `OrderParticle.java:46` têm, no mesmo pacote, uma classe interna `Registration` com o mesmo método `register`. Só o registro da segunda é chamado.
-- Sem registro, o Minecraft descarta cada pétala sem erro no log.
+- `SenbonPetalParticle.java:25` e `OrderParticle.java:46` tinham, no mesmo pacote, uma classe interna `Registration` com o mesmo método `register`. Só o registro da segunda era chamado.
+- Sem registro, o Minecraft descartava cada pétala sem erro no log.
 - **Prova:** `createParticle` devolvia nulo e havia 0 partículas durante a técnica. Só renomear a classe trouxe as pétalas de volta.
 - A causa provável é o nome que o EventBus 6.0.5 gera a partir da classe e do método. O efeito e o conserto foram testados; o gerador de nomes não foi lido.
 - Uma varredura simples nos 396 assinantes estáticos não achou outro caso.
@@ -265,7 +265,7 @@ RV-1 vem antes de tudo, porque melhora os seis combos de uma vez.
 
 | # | Decisão | Opções | Recomendação |
 |---|---|---|---|
-| **IF-1** | Pétalas sumidas | A. Corrigir já, fora deste bloco · B. Esperar o bloco | **A**: é um defeito, e a correção é um nome |
+| **IF-1** | Pétalas sumidas | — | **Resolvida** em `e27e3f70`; nada a decidir |
 | **IF-2** | Congelamento visual | A. Exceção para RV-7 e RV-8 · B. Só RV-1, 2 e 6 agora · C. Tudo depois do arco do Substituto | **A**: sem ela, a Senbonzakura continua com 3 de 12. **Revisa a regra "Visual congelado"** |
 | **IF-3** | Corpo de fluxo | A. Renderizador próprio, um para todos · B. Lodestone · C. Mais partículas | **A**: provado no protótipo, sem dependência |
 | **IF-4** | Quando o dano cai | A. Quando a imagem chega; mesmo total · B. Como hoje, com a imagem atrasada · C. Meio-termo: primeiro acerto no tick 8 | **A**: é metade da sensação de fluidez. **Muda o jogo:** na Corrente concentrada, o primeiro acerto vai de 0 para 0,7 s e a técnica ocupa 1,85 s em vez de 1,2 s |
@@ -327,7 +327,7 @@ Ryūjin, Quincy e Benihime vêm numa segunda rodada, uma fatia cada. `SignatureC
 - a pausa alcança o tempo real antes do acerto seguinte;
 - a área do aviso é igual à do dano, e o fim é igual ao preparo, com dificuldade;
 - `FlashBudget` recusa o quarto clarão em um segundo;
-- **toda partícula do mod tem quem a desenhe**, e não há duas classes de registro com o mesmo nome no pacote. Teria pego o defeito da seção 1.
+- **toda partícula do mod tem quem a desenhe**, e não há duas classes de registro com o mesmo nome no pacote. A segunda parte já é coberta por `EventSubscriberNamesRegression`.
 
 Mudam de tempo, por decisão, os testes atuais da Senbonzakura que contam dano no tick zero. Isso só pode acontecer com IF-4 aprovada, e a verificação continua tão rígida quanto antes.
 
