@@ -661,4 +661,6 @@ Ficha: [postura de combate](postura-combate-2026-12-22.md), com os desvios na se
 
 **Teste instável, causa achada e corrigida:** `hydraExplosionHitsNearbyAreaButCannotPassWall` falhava porque a hidra nasce atrás do jogador, em um chunk que ainda não tinha tick de entidade. Com o servidor atrasado, o laço de testes pula a fila de chunks e gasta os 50 ticks do teste antes de o chunk ficar ativo; a hidra fica com `tickCount` 0. O `GameTestStage` (pacote `gametest`) agora força os chunks da cena, espera em tempo real até ficarem ativos e solta tudo no fim do teste. Critérios e prazos dos testes não mudaram. **Regra:** GameTest que cria entidade longe da estrutura e conta ticks chama o `GameTestStage` antes de criar a entidade.
 
+**Bloco aceito em 22/12/2026:** quatro rodadas conferidas pela sessão coordenadora com o mundo apagado, 650 GameTests em cada, e `regressionTest` sem falhas. O próximo bloco é o [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), etapa 2.
+
 **Ainda sem causa provada:** `clearingTargetDuringWindupCancelsTheOriginalAttack` falhou uma vez. A suspeita é a mesma (chefe sem tick), mas ninguém reproduziu. O teste usa o `GameTestStage`, e a mensagem de falha agora mostra o ataque, a vida do alvo e o `tickCount` do chefe.
