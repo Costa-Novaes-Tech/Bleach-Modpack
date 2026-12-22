@@ -25,6 +25,7 @@ public final class DevCommandTree {
                 .then(literal("kits").executes(ctx -> helpPage(ctx,"kits")))
                 .then(literal("cheats").executes(ctx -> helpPage(ctx,"cheats")))
                 .then(literal("progress").executes(ctx -> helpPage(ctx,"progress")))
+                .then(literal("orders").executes(ctx -> helpPage(ctx,"orders")))
                 .then(literal("legacy").executes(ctx -> helpPage(ctx,"legacy"))));
         root.then(targets(literal("status"), (ctx, p, d) -> { }));
         root.then(literal("kit").executes(DevCommandTree::help)
@@ -79,8 +80,41 @@ public final class DevCommandTree {
                     d.getCharacter().setFirstZanpakutoChosen(false);
                     d.getCharacter().setInnerWorldAwakened(false); // The Jinzen focus test is required again.
                 }))));
+        // Denreishinki QA: orders and the Hollow lure.
+        root.then(literal("order").executes(DevCommandTree::help)
+                .then(literal("offer").then(targets(orderType(), (ctx, p, d) -> devOrder(p, ctx, false))))
+                .then(literal("here").then(targets(orderType(), (ctx, p, d) -> devOrder(p, ctx, true))))
+                .then(targets(literal("clear"), (ctx, p, d) -> com.bleachmod.common.order.OrderService.clear(p))));
+        root.then(literal("lure").executes(DevCommandTree::help)
+                .then(targets(literal("start"), (ctx, p, d) -> {
+                    if (!com.bleachmod.common.order.LureService.start(p)) throw new IllegalArgumentException("A isca não pôde começar (desligada, bloqueada, Pacífico ou já ativa).");
+                }))
+                .then(targets(literal("menos"), (ctx, p, d) -> {
+                    if (!com.bleachmod.common.order.LureService.isActive(p)) throw new IllegalArgumentException("Nenhuma isca ativa.");
+                    com.bleachmod.common.order.LureService.forceMenos(p);
+                })));
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
+    }
+
+    private static RequiredArgumentBuilder<CommandSourceStack, String> orderType() {
+        return argument("type", StringArgumentType.word()).suggests((ctx, b) -> SharedSuggestionProvider.suggest(
+                java.util.Arrays.stream(com.bleachmod.common.order.OrderType.values()).map(t -> t.id()), b));
+    }
+
+    /** {@code here} places the order about 12 blocks ahead and accepts it, so it stages at once. */
+    private static void devOrder(ServerPlayer player, CommandContext<CommandSourceStack> ctx, boolean here) {
+        var type = com.bleachmod.common.order.OrderType.fromId(StringArgumentType.getString(ctx, "type"));
+        if (type == null) throw new IllegalArgumentException("Tipo de ordem desconhecido.");
+        var order = !here ? com.bleachmod.common.order.OrderService.offer(player, type)
+                : com.bleachmod.common.order.OrderService.offer(player, type, player.level().getGameTime(), () -> {
+                    var ahead = player.blockPosition().relative(player.getDirection(), 12);
+                    var ground = com.bleachmod.common.order.OrderSitePicker.surface(player.serverLevel(), ahead);
+                    return ground != null && Math.abs(ground.getY() - ahead.getY()) <= 8 ? ground : ahead;
+                });
+        if (order == null) throw new IllegalArgumentException("Nenhuma ordem ofertada: exige Denreishinki (M1), Overworld, menos de "
+                + com.bleachmod.common.order.OrderService.MAX_OFFERED + " ofertas pendentes, um modelo permitido e um local válido.");
+        if (here) com.bleachmod.common.order.OrderService.accept(player, order);
     }
 
     private static void completeQuest(ServerPlayer player, PlayerData data, String key) {
@@ -169,6 +203,12 @@ public final class DevCommandTree {
                     +"all: Reiatsu cheio, maestrias do kit máximas, mínimo 10000 pontos.\n"
                     +"Stamina normal. off não desfaz progresso concedido.\n"
                     +"Overrides terminam ao sair/morrer. Domínio e técnicas Quincy têm maestrias próprias; aquisição narrativa ainda é protótipo.";
+            case "orders" -> "Denreishinki — alvo opcional ao final; padrão: você.\n"
+                    +"/bleachdev order offer <tipo> [jogador] — oferta em local normal\n"
+                    +"/bleachdev order here <tipo> [jogador] — oferta ativa a ~12 blocos\n"
+                    +"/bleachdev order clear [jogador]\n"
+                    +"/bleachdev lure start|menos [jogador]\n"
+                    +"Tipos: purification, plus_rescue, pack, fleeing, resolved";
             case "progress" -> "Progressão administrativa — alterações ficam salvas.\n"
                     +"/bleachdev progress vollstandig [jogador] — concessão provisória Quincy; G ativar, V retornar\n/bleachdev progress max [jogador]\n"
                     +"/bleachdev progress points <quantidade> [jogador] — adicionar\n"
@@ -189,7 +229,8 @@ public final class DevCommandTree {
                     +"/bleachdev cheats all | cheats off\n"
                     +"/bleachdev status | reset combat\n"
                     +"/bleachdev progress max | progress points <quantidade>\n"
-                    +"Detalhes: /bleachdev help kits|cheats|progress|legacy";
+                    +"/bleachdev order offer|here <tipo> | order clear | lure start|menos\n"
+                    +"Detalhes: /bleachdev help kits|cheats|progress|orders|legacy";
         };
         ctx.getSource().sendSuccess(() -> Component.literal(text),false);
         return 1;

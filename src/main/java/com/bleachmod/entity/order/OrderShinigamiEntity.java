@@ -18,8 +18,30 @@ public class OrderShinigamiEntity extends PathfinderMob {
         setPersistenceRequired();
     }
 
+    private int leaveTicks = -1;
+
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0D).add(Attributes.MOVEMENT_SPEED, 0.2D);
+    }
+
+    public boolean isLeaving() { return leaveTicks >= 0; }
+
+    /** Stays for {@code ticks} more, then fades into soul light. */
+    public void leave(int ticks) { leaveTicks = Math.max(1, ticks); }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel server) || leaveTicks < 0) return;
+        if (leaveTicks <= 30 && leaveTicks % 3 == 0) {
+            server.sendParticles(com.bleachmod.init.ModParticles.SOUL_LIGHT.get(), getX(), getY() + 1, getZ(), 6, .3, .7, .3, .01);
+        }
+        if (--leaveTicks <= 0) discard();
+    }
+
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurt(source, amount);
     }
 
     @Override

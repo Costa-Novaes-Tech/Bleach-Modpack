@@ -29,7 +29,7 @@ public class ModEntityRenderers {
     public static void registerRenderers(
             EntityRenderersEvent.RegisterRenderers event
     ) {
-        event.registerEntityRenderer(ModEntities.PLUS_SOUL.get(), ctx -> new com.bleachmod.client.order.OrderActorRenderer(ctx, "plus_soul", true));
+        event.registerEntityRenderer(ModEntities.PLUS_SOUL.get(), com.bleachmod.client.order.PlusSoulRenderer::new);
         event.registerEntityRenderer(ModEntities.ORDER_SHINIGAMI.get(), ctx -> new com.bleachmod.client.order.OrderActorRenderer(ctx, "order_shinigami"));
         event.registerEntityRenderer(ModEntities.QUINCY_ARROW.get(), com.bleachmod.client.quincy.QuincyArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.SEELE_SCHNEIDER_PROJECTILE.get(), com.bleachmod.client.quincy.SeeleSchneiderRenderer::new);

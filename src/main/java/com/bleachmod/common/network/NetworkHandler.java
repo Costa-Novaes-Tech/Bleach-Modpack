@@ -94,6 +94,7 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.OrderAlertS2C.class, com.bleachmod.common.network.s2c.OrderAlertS2C::encode, com.bleachmod.common.network.s2c.OrderAlertS2C::decode, com.bleachmod.common.network.s2c.OrderAlertS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.LureStateS2C.class, com.bleachmod.common.network.s2c.LureStateS2C::encode, com.bleachmod.common.network.s2c.LureStateS2C::decode, com.bleachmod.common.network.s2c.LureStateS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.OrderActionC2S.class, com.bleachmod.common.network.c2s.OrderActionC2S::encode, com.bleachmod.common.network.c2s.OrderActionC2S::decode, com.bleachmod.common.network.c2s.OrderActionC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.OrderCueS2C.class, com.bleachmod.common.network.s2c.OrderCueS2C::encode, com.bleachmod.common.network.s2c.OrderCueS2C::decode, com.bleachmod.common.network.s2c.OrderCueS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendToServer(Object message) {

@@ -1,25 +1,32 @@
 package com.bleachmod.client.gui;
 
+import com.bleachmod.client.gui.layout.GuiLayout;
 import com.bleachmod.client.gui.layout.GuiLayouts;
 import com.bleachmod.client.gui.layout.LayoutContext;
 import com.bleachmod.client.gui.layout.LayoutGeometry;
 import com.bleachmod.client.gui.layout.LayoutScreen;
+import com.bleachmod.client.gui.order.DeviceScreenWidget;
+import com.bleachmod.client.order.ClientOrderState;
+import com.bleachmod.common.order.*;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.c2s.*;
 import com.bleachmod.client.network.ClientKarakuraSites;
 import net.minecraft.core.GlobalPos;
 import com.bleachmod.common.quest.*;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 
 /**
  * Mission line (M14-05A). Layout: gui_layouts/journal.json. Three columns: arcs / Zanpakuto chains / Orders on
  * the left, the timeline of the chosen group in the middle ({@link #ROWS} dots at a time) and the chosen mission
  * on the parchment (what happened, what to do, where, reward). The mission difficulty chooser takes the
- * parchment on the first opening and when the player presses "Trocar".
+ * parchment on the first opening and when the player presses "Trocar". On the Orders group the list shows the
+ * Denreishinki order cards and the parchment shows the device screen of the chosen order.
  */
 public final class JournalScreen extends LayoutScreen {
     static final int ROWS = 5;
@@ -50,9 +57,20 @@ public final class JournalScreen extends LayoutScreen {
     private int first;
     private int groupFirst;
     private boolean picking;
+    private UUID selectedOrder;
+    private boolean startOnOrders;
+    private int mouseX;
+    private int mouseY;
 
     public JournalScreen() {
         super(Component.translatable("screen.bleachmod.journal"), "journal");
+    }
+
+    /** Opens the journal on the Orders tab with the most urgent order selected. */
+    public static void openOnOrders() {
+        JournalScreen screen = new JournalScreen();
+        screen.startOnOrders = true;
+        net.minecraft.client.Minecraft.getInstance().setScreen(screen);
     }
 
     private PlayerData data() {
@@ -83,7 +101,30 @@ public final class JournalScreen extends LayoutScreen {
 
     private boolean choosing() {
         PlayerData d = data();
-        return d != null && (picking || !d.getPlayerQuestData().isDifficultyChosen());
+        // Orders do not use the mission difficulty, so that tab never forces the first-time chooser.
+        return d != null && (picking || (!d.getPlayerQuestData().isDifficultyChosen() && !ordersTab()));
+    }
+
+    /** True on the Orders group for a player who can receive orders. */
+    private boolean ordersTab() {
+        return QuestTimeline.ORDERS_ID.equals(selectedGroup) && ClientOrderState.stage() != OrderDeviceStage.NONE;
+    }
+
+    private long gameTime() {
+        return minecraft == null || minecraft.level == null ? 0L : minecraft.level.getGameTime();
+    }
+
+    /** The order cards of the open list, most urgent first. */
+    private List<OrderInstance> cards() {
+        return ordersTab() ? OrderCards.sorted(ClientOrderState.get().orders, gameTime()) : List.of();
+    }
+
+    private OrderInstance order() {
+        return ordersTab() && selectedOrder != null ? ClientOrderState.get().find(selectedOrder) : null;
+    }
+
+    private int rowCount() {
+        return cards().size() + entries().size();
     }
 
     @Override
@@ -98,6 +139,11 @@ public final class JournalScreen extends LayoutScreen {
             if (selectedGroup != null) break;
         }
         if (selectedGroup == null && !groups.isEmpty()) selectedGroup = groups.get(0).id();
+        if (startOnOrders) {
+            startOnOrders = false;
+            selectedGroup = QuestTimeline.ORDERS_ID;
+            picking = false;
+        }
         pickEntry();
     }
 
@@ -105,6 +151,12 @@ public final class JournalScreen extends LayoutScreen {
     private void pickEntry() {
         first = 0;
         selected = null;
+        selectedOrder = null;
+        var orders = cards();
+        if (!orders.isEmpty()) {
+            selectedOrder = orders.get(0).id;
+            return;
+        }
         var list = entries();
         for (var wanted : List.of(QuestTimeline.State.ACCEPTED, QuestTimeline.State.CLAIMABLE, QuestTimeline.State.AVAILABLE)) {
             for (var e : list) if (e.state() == wanted) { selected = e.key(); break; }
@@ -130,13 +182,15 @@ public final class JournalScreen extends LayoutScreen {
             if (group() == null) {
                 selectedGroup = groups.isEmpty() ? null : groups.get(0).id();
                 pickEntry();
-            } else if (quest() == null) pickEntry();
+            } else if (quest() == null && order() == null) pickEntry();
         }
+        // Orders arrive and leave while the journal is open.
+        if (ordersTab() && order() == null && (selectedOrder != null || (quest() == null && !cards().isEmpty()))) pickEntry();
         clampScroll();
     }
 
     private void clampScroll() {
-        first = Math.max(0, Math.min(first, Math.max(0, entries().size() - ROWS)));
+        first = Math.max(0, Math.min(first, Math.max(0, rowCount() - ROWS)));
         groupFirst = Math.max(0, Math.min(groupFirst, Math.max(0, groups.size() - GROUP_ROWS)));
     }
 
@@ -184,14 +238,19 @@ public final class JournalScreen extends LayoutScreen {
             ctx.flag("arc" + i + "_locked", !g.unlocked());
             ctx.flag("arc" + i + "_done", g.unlocked() && !g.entries().isEmpty()
                     && g.entries().stream().allMatch(e -> e.state() == QuestTimeline.State.COMPLETED));
+            int active = QuestTimeline.ORDERS_ID.equals(g.id()) ? OrderCards.activeCount(ClientOrderState.get()) : 0;
+            ctx.flag("arc" + i + "_badge", active > 0);
+            if (active > 0) ctx.text("arc" + i + "_badge", Integer.toString(active));
         }
 
         // Center: timeline of the selected group.
         QuestTimeline.Group g = group();
         boolean hasGroup = g != null && !choosing;
         ctx.flag("tl_visible", hasGroup);
-        boolean emptyGroup = hasGroup && g.isEmptyState();
+        List<OrderInstance> cards = hasGroup ? cards() : List.of();
+        boolean emptyGroup = hasGroup && g.isEmptyState() && cards.isEmpty();
         ctx.flag("tl_open", hasGroup && g.unlocked() && !emptyGroup);
+        ctx.flag("tl_timeline", hasGroup && g.unlocked() && !emptyGroup && cards.isEmpty());
         ctx.flag("tl_empty_on", emptyGroup);
         ctx.flag("empty_panel", emptyGroup);
         if (emptyGroup) {
@@ -209,8 +268,12 @@ public final class JournalScreen extends LayoutScreen {
         }
         List<QuestTimeline.Entry> list = entries();
         for (int i = 0; i < ROWS; i++) {
-            int index = first + i;
-            boolean visible = hasGroup && index < list.size();
+            // Order cards come first; any repeatable quest of the Orders group follows them.
+            int index = first + i - cards.size();
+            boolean card = hasGroup && index < 0;
+            ctx.flag("card" + i + "_visible", card);
+            if (card) card(ctx, i, cards.get(first + i));
+            boolean visible = hasGroup && index >= 0 && index < list.size();
             ctx.flag("row" + i + "_visible", visible);
             if (!visible) continue;
             QuestTimeline.Entry e = list.get(index);
@@ -224,7 +287,7 @@ public final class JournalScreen extends LayoutScreen {
             for (var s : QuestTimeline.State.values())
                 ctx.flag("row" + i + "_s_" + s.name().toLowerCase(Locale.ROOT), e.state() == s);
         }
-        int scrollable = Math.max(0, list.size() - ROWS);
+        int scrollable = Math.max(0, cards.size() + list.size() - ROWS);
         ctx.value("list_scroll", scrollable == 0 ? 0F : first / (float) scrollable);
         ctx.flag("can_up", first > 0);
         ctx.flag("can_down", first < scrollable);
@@ -317,10 +380,180 @@ public final class JournalScreen extends LayoutScreen {
         ctx.flag("can_track", valid && d.getPlayerQuestData().isAccepted(selected));
         boolean tracked = valid && selected.equals(d.getPlayerQuestData().getPreferredTrackedQuestId());
         ctx.text("track_label", Component.translatable(tracked ? "hud.bleachmod.quests.automatic" : "screen.bleachmod.journal.track"));
+        ordersContext(ctx, choosing, cards);
         boolean portuguese = minecraft != null && minecraft.getLanguageManager().getSelected().toLowerCase(Locale.ROOT).startsWith("pt");
         ctx.flag("stamp_pt", stampSuccess && portuguese);
         ctx.flag("stamp_en", stampSuccess && !portuguese);
         return ctx;
+    }
+
+    private static void card(LayoutContext ctx, int i, OrderInstance o, long now, Component place) {
+        ctx.text("card" + i + "_name", OrderCards.name(o));
+        ctx.text("card" + i + "_place", place);
+        ctx.text("card" + i + "_area", Component.translatable("bleachmod.order.area", o.areaRadius));
+        ctx.text("card" + i + "_tag", OrderCards.tagLabel(o, now));
+        for (OrderType type : OrderType.values())
+            ctx.flag("card" + i + "_t_" + type.id(), OrderCards.displayType(o) == type);
+        for (OrderCards.Tag tag : OrderCards.Tag.values())
+            ctx.flag("card" + i + "_g_" + tag.name().toLowerCase(Locale.ROOT), OrderCards.tag(o) == tag);
+    }
+
+    private void card(LayoutContext ctx, int i, OrderInstance o) {
+        card(ctx, i, o, gameTime(), placeText(o));
+        ctx.flag("card" + i + "_selected", o.id.equals(selectedOrder));
+        var hovered = interaction.hitAt(mouseX, mouseY);
+        ctx.flag("card" + i + "_hover", hovered != null && hovered.id().equals("card" + i));
+        ctx.flag("card" + i + "_missed", o.state == OrderState.MISSED);
+    }
+
+    private boolean sameDimension(OrderInstance o) {
+        return minecraft != null && minecraft.player != null
+                && o.dimension.equals(minecraft.player.level().dimension().location());
+    }
+
+    private double offsetX(OrderInstance o) {
+        return minecraft == null || minecraft.player == null ? 0 : o.center.getX() + 0.5 - minecraft.player.getX();
+    }
+
+    private double offsetZ(OrderInstance o) {
+        return minecraft == null || minecraft.player == null ? 0 : o.center.getZ() + 0.5 - minecraft.player.getZ();
+    }
+
+    /** Direction and distance rounded to 10 blocks; only the fact when it is another dimension. */
+    private Component placeText(OrderInstance o) {
+        if (!sameDimension(o)) return Component.translatable("bleachmod.order.journal.other_dimension");
+        return Component.translatable("bleachmod.order.journal.place",
+                OrderCards.directionName(offsetX(o), offsetZ(o)), OrderCards.roundedDistance(offsetX(o), offsetZ(o)));
+    }
+
+    /** The signal is a point once the player arrived; before that it is an area. */
+    private static boolean fixedSignal(OrderInstance o) {
+        return o.arrived || o.state == OrderState.CLAIMABLE;
+    }
+
+    private Component windowText(OrderInstance o) {
+        long left = OrderCards.remaining(o, gameTime());
+        return switch (o.state) {
+            case OFFERED -> Component.translatable("bleachmod.order.journal.window.answer", OrderCards.countdown(left));
+            case ACTIVE -> left < 0 ? Component.translatable("bleachmod.order.journal.window.open")
+                    : Component.translatable("bleachmod.order.journal.window.until", OrderCards.countdown(left));
+            case CLAIMABLE -> Component.translatable("bleachmod.order.journal.window.done");
+            case MISSED -> Component.translatable("bleachmod.order.journal.window.missed");
+        };
+    }
+
+    /** Parchment, buttons and report of the Orders tab. */
+    private void ordersContext(LayoutContext ctx, boolean choosing, List<OrderInstance> cards) {
+        boolean tab = ordersTab() && !choosing;
+        OrderData orders = ClientOrderState.get();
+        OrderDeviceStage stage = ClientOrderState.stage();
+        boolean device = stage == OrderDeviceStage.OWN_DEVICE || stage == OrderDeviceStage.SUBSTITUTE_BADGE;
+        OrderInstance o = tab ? order() : null;
+        long now = gameTime();
+
+        ctx.flag("start_on", !tab || quest() != null);
+        if (tab && !cards.isEmpty()) {
+            int active = OrderCards.activeCount(orders);
+            if (active > 0) ctx.text("tl_title", Component.translatable("bleachmod.order.journal.title_active", active));
+        }
+
+        ctx.flag("order_detail", o != null);
+        ctx.flag("order_radar", o != null && device);
+        ctx.flag("order_relay", o != null && !device);
+        ctx.flag("order_soul", o != null && OrderCards.displayType(o) == OrderType.PLUS_RESCUE
+                && (o.state == OrderState.OFFERED || o.state == OrderState.ACTIVE));
+        if (o != null) {
+            ctx.flag("has_brush", true);
+            ctx.text("order_title", OrderCards.name(o));
+            ctx.text("order_meta", Component.translatable(device ? "bleachmod.order.journal.sender" : "entity.bleachmod.npc_rukia")
+                    .copy().append(" · ").append(Component.translatable("bleachmod.order.journal.arrived_at", OrderCards.clock(o.arrivalDayTime))));
+            ctx.text("order_class", OrderCards.name(o));
+            ctx.text("order_local", placeText(o));
+            ctx.text("order_window", windowText(o));
+            ctx.text("order_signal", fixedSignal(o) ? Component.translatable("bleachmod.order.journal.signal.fixed")
+                    : Component.translatable("bleachmod.order.journal.signal.weak").copy().append(": ")
+                            .append(Component.translatable("bleachmod.order.area", o.areaRadius)));
+            int[] reward = OrderCards.reward(o, OrderTemplateRegistry::get, OrderTemplateRegistry::byType);
+            ctx.text("order_reward_sp", Component.translatable("bleachmod.order.journal.reward_sp", reward[0]));
+            ctx.text("order_reward_fragments", Component.translatable("bleachmod.order.journal.reward_fragments", reward[1]));
+            ctx.value("order_chain", OrderCards.chainRatio(o));
+            ctx.text("order_soul_state", o.plusTurned ? Component.translatable("bleachmod.order.toast.plus_turned") : Component.empty());
+
+            boolean tracked = o.id.equals(orders.trackedOrder);
+            ctx.text("order_track_label", Component.translatable(tracked
+                    ? "bleachmod.order.journal.tracked" : "bleachmod.order.journal.track"));
+            ctx.flag("order_can_track", !tracked && (o.state == OrderState.OFFERED || o.state == OrderState.ACTIVE));
+        }
+        ctx.flag("order_dismiss", o != null && o.state == OrderState.OFFERED);
+        ctx.flag("order_claim", o != null && o.state != OrderState.OFFERED);
+        ctx.flag("order_can_claim", o != null && o.state == OrderState.CLAIMABLE);
+
+        ctx.flag("order_dnd", tab);
+        ctx.text("order_dnd_label", Component.translatable(orders.doNotDisturb
+                ? "bleachmod.order.journal.dnd_on" : "bleachmod.order.journal.dnd_off"));
+        long wait = Math.max(0, orders.requestReadyAt - now);
+        ctx.flag("order_request", tab && device && quest() == null);
+        ctx.flag("order_can_request", wait == 0);
+        ctx.text("order_request_label", wait == 0 ? Component.translatable("bleachmod.order.journal.request")
+                : Component.translatable("bleachmod.order.journal.request_wait", OrderCards.countdown(wait)));
+
+        ctx.flag("order_report", tab);
+        var report = OrderCards.report(orders);
+        int line = 0;
+        for (var entry : report.entrySet()) {
+            ctx.text("report" + line, Component.translatable("bleachmod.order.journal.report.line",
+                    Component.translatable(OrderCards.typeKey(entry.getKey())), entry.getValue()));
+            line++;
+        }
+        if (tab && line == 0) ctx.text("report0", Component.translatable("bleachmod.order.journal.report.none"));
+        for (int i = 0; i < OrderType.values().length; i++) ctx.flag("report" + i + "_visible", tab && i < Math.max(1, line));
+        int seals = OrderCards.seals(OrderCards.total(orders));
+        for (int i = 0; i < OrderCards.SEAL_THRESHOLDS.length; i++) {
+            ctx.flag("seal" + i + "_on", tab && i < seals);
+            ctx.flag("seal" + i + "_off", tab && i >= seals);
+            ctx.text("seal" + i, Integer.toString(OrderCards.SEAL_THRESHOLDS[i]));
+        }
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.mouseX = mouseX;
+        this.mouseY = mouseY;
+        super.render(graphics, mouseX, mouseY, partialTick);
+        radar(graphics);
+    }
+
+    /** The radar over the device frame placed by the layout element "device". */
+    private void radar(GuiGraphics graphics) {
+        OrderInstance o = choosing() ? null : order();
+        OrderDeviceStage stage = ClientOrderState.stage();
+        var layout = GuiLayouts.get("journal");
+        if (o == null || layout == null || minecraft == null || minecraft.player == null
+                || (stage != OrderDeviceStage.OWN_DEVICE && stage != OrderDeviceStage.SUBSTITUTE_BADGE)) return;
+        for (var element : layout.elements()) {
+            if (!(element instanceof GuiLayout.Image frame) || !"device".equals(frame.common().id())) continue;
+            float yaw = minecraft.player.getYRot();
+            boolean here = sameDimension(o) && o.state != OrderState.MISSED;
+            boolean fixed = fixedSignal(o);
+            double dx = offsetX(o), dz = offsetZ(o);
+            var signal = Component.translatable(fixed ? "bleachmod.order.journal.signal.fixed" : "bleachmod.order.journal.signal.weak");
+            var header = Component.translatable("bleachmod.order.journal.screen_header",
+                    signal.getString().toUpperCase(Locale.ROOT));
+            var footer = !here ? placeText(o) : fixed ? Component.empty() : Component.translatable("bleachmod.order.area", o.areaRadius);
+            var placement = LayoutGeometry.place(layout, width, height);
+            graphics.pose().pushPose();
+            graphics.pose().translate(placement.x(), placement.y(), 0);
+            graphics.pose().scale(placement.scale(), placement.scale(), 1F);
+            DeviceScreenWidget.render(graphics, font, frame.common().x(), frame.common().y(), frame.w(), frame.h(), header, footer,
+                    new DeviceScreenWidget.Radar(here, OrderCards.relativeBearing(dx, dz, yaw), Math.sqrt(dx * dx + dz * dz),
+                            o.areaRadius, fixed, net.minecraft.util.Mth.wrapDegrees(180F - yaw)),
+                    net.minecraft.Util.getMillis());
+            graphics.pose().popPose();
+        }
+    }
+
+    private void sendOrder(OrderActionC2S.Action action, UUID id) {
+        NetworkHandler.sendToServer(new OrderActionC2S(action, id));
     }
 
     /** True when the server only accepts this mission from an NPC (giver set, or an NPC start mode). */
@@ -376,8 +609,15 @@ public final class JournalScreen extends LayoutScreen {
             return;
         }
         if (action.startsWith("row:")) {
+            var cards = cards();
             int index = first + Integer.parseInt(action.substring(4));
-            if (index < entries().size()) selected = entries().get(index).key();
+            if (index < cards.size()) {
+                selectedOrder = cards.get(index).id;
+                selected = null;
+            } else if (index - cards.size() < entries().size()) {
+                selected = entries().get(index - cards.size()).key();
+                selectedOrder = null;
+            }
             return;
         }
         if (action.startsWith("diff:")) {
@@ -407,6 +647,11 @@ public final class JournalScreen extends LayoutScreen {
                 if (d != null && quest() != null)
                     NetworkHandler.sendToServer(new SetTrackedQuestC2S(selected.equals(d.getPlayerQuestData().getPreferredTrackedQuestId()) ? "" : selected));
             }
+            case "order_track" -> { if (order() != null) sendOrder(OrderActionC2S.Action.TRACK, selectedOrder); }
+            case "order_claim" -> { if (order() != null) sendOrder(OrderActionC2S.Action.CLAIM, selectedOrder); }
+            case "order_dismiss" -> { if (order() != null) sendOrder(OrderActionC2S.Action.DISMISS, selectedOrder); }
+            case "order_request" -> sendOrder(OrderActionC2S.Action.REQUEST, null);
+            case "order_dnd" -> sendOrder(OrderActionC2S.Action.TOGGLE_DND, null);
             case "character" -> minecraft.setScreen(new StatusScreen());
             default -> {
             }

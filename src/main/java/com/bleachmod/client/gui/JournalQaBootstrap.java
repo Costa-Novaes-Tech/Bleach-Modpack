@@ -86,7 +86,7 @@ public final class JournalQaBootstrap {
         if (mc.player == null || !mc.hasSingleplayerServer()
                 || !mc.getSingleplayerServer().getWorldData().getLevelName().startsWith(PREFIX)) return;
         ticks++;
-        if (ticks > 900) finish("timeout");
+        if (ticks > 1200) finish("timeout");
         script(mc);
     }
 
@@ -142,9 +142,75 @@ public final class JournalQaBootstrap {
             case 475 -> { mc.options.hideGui = false; server(mc, JournalQaBootstrap::menosFight); }
             case 530 -> capture = "10-menos-boss-bar-hud";
             case 610 -> capture = "10b-menos-later";
-            case 620 -> finish("complete");
+            // 11. Orders tab (Denreishinki): fixtures are fed straight into the client state.
+            case 620 -> server(mc, p -> {
+                p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(80)).forEach(Entity::discard);
+                LINE.clear();
+            });
+            case 650 -> openOrders(mc, orderFixtures(mc, true, 4));
+            case 665 -> capture = "11-orders-all-tags";
+            case 670 -> journal(mc, "row:1");
+            case 680 -> capture = "12-orders-offer";
+            case 682 -> journal(mc, "row:2");
+            case 692 -> capture = "13-orders-claimable";
+            case 700 -> openOrders(mc, orderFixtures(mc, true, -1));
+            case 715 -> capture = "14-orders-plus-rescue-chain";
+            case 720 -> { mc.options.guiScale().set(3); mc.resizeDisplay(); openOrders(mc, orderFixtures(mc, true, -1)); }
+            case 735 -> capture = "15-orders-gui-scale-3";
+            case 740 -> { mc.options.guiScale().set(2); mc.resizeDisplay(); openOrders(mc, orderFixtures(mc, true, 0)); }
+            case 755 -> capture = "16-orders-empty";
+            case 760 -> openOrders(mc, orderFixtures(mc, false, 4));
+            case 775 -> capture = "17-orders-rukia-relay";
+            case 785 -> finish("complete");
             default -> { }
         }
+    }
+
+    private static void openOrders(Minecraft mc, net.minecraft.nbt.CompoundTag fixtures) {
+        mc.setScreen(null);
+        com.bleachmod.client.order.ClientOrderState.replace(fixtures);
+        JournalScreen.openOnOrders();
+    }
+
+    /** {@code count} of the four tag fixtures; -1 is a lone plus rescue with a half-eaten chain. */
+    private static net.minecraft.nbt.CompoundTag orderFixtures(Minecraft mc, boolean ownDevice, int count) {
+        var data = new com.bleachmod.common.order.OrderData();
+        data.ownDevice = ownDevice;
+        long now = mc.level.getGameTime();
+        if (count < 0) {
+            var o = fixture(mc, data, "plus_rescue", com.bleachmod.common.order.OrderState.ACTIVE, -90, 40, 0);
+            o.arrived = false;
+            o.plusChainTicks = 1300;
+            data.report.put("purification", 14);
+            data.report.put("plus_rescue", 6);
+            data.report.put("pack", 4);
+            data.report.put("fleeing", 2);
+            data.report.put("resolved", 1);
+        } else if (count > 0) {
+            fixture(mc, data, "fleeing", com.bleachmod.common.order.OrderState.ACTIVE, 90, -110, now + 1800);
+            fixture(mc, data, "plus_rescue", com.bleachmod.common.order.OrderState.OFFERED, -60, 30, now + 800);
+            var claim = fixture(mc, data, "purification", com.bleachmod.common.order.OrderState.CLAIMABLE, 0, 70, 0);
+            claim.spAward = 25;
+            claim.fragmentAward = 1;
+            fixture(mc, data, "pack", com.bleachmod.common.order.OrderState.MISSED, -120, -50, now);
+            data.report.put("purification", 3);
+            data.report.put("plus_rescue", 2);
+            data.requestReadyAt = now + 3200;
+        }
+        return data.save();
+    }
+
+    private static com.bleachmod.common.order.OrderInstance fixture(Minecraft mc, com.bleachmod.common.order.OrderData data,
+            String typeId, com.bleachmod.common.order.OrderState state, int dx, int dz, long expiresAt) {
+        var o = new com.bleachmod.common.order.OrderInstance();
+        o.type = com.bleachmod.common.order.OrderType.fromId(typeId);
+        o.templateId = typeId + "_01";
+        o.state = state;
+        o.center = mc.player.blockPosition().offset(dx, 0, dz);
+        o.expiresAt = expiresAt;
+        o.arrivalDayTime = 5667;
+        data.add(o);
+        return o;
     }
 
     private static void setup(Minecraft mc) {

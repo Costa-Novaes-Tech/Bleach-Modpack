@@ -29,6 +29,7 @@ public final class TrackedQuestHud {
     private static final int MUTED = 0xBDB5CA;
     private static final int LINE_HEIGHT = 11;
     private static final int MAX_CARDS = 3;
+    private static final int ORDER_RED = 0xE8584C;
 
     private TrackedQuestHud() {}
 
@@ -46,7 +47,8 @@ public final class TrackedQuestHud {
         List<Quest> accepted = data.getAcceptedQuestsForHud().stream()
                 .filter(q -> !q.isStory() || hasZanpakutoGuide).toList();
         PathModel.PathEntry path = PathTracker.current(playerData);
-        if (accepted.isEmpty() && path == null) return;
+        var order = com.bleachmod.client.order.OrderClientEvents.tracked();
+        if (accepted.isEmpty() && path == null && order == null) return;
         int width = Math.min(224, screenWidth / 2 - 12);
         var status = com.bleachmod.client.gui.layout.GuiLayouts.get("hud_status");
         if (status != null) {
@@ -59,6 +61,8 @@ public final class TrackedQuestHud {
         int bottom = Math.min(screenHeight - 65, screenHeight * 2 / 3);
         if (hasZanpakutoGuide) bottom = Math.min(bottom, (int) ZanpakutoHud.topEdge(screenWidth, screenHeight) - 6);
         if (bottom < 80) return;
+        // A tracked order takes the expanded slot; the quests collapse below it.
+        if (order != null) y = renderOrder(mc, graphics, order, x, y, width, bottom);
         if (!accepted.isEmpty()) {
             graphics.drawString(mc.font, Component.translatable("hud.bleachmod.quests.title", accepted.size()), x + 6, y, MUTED, false);
             y += 14;
@@ -66,7 +70,7 @@ public final class TrackedQuestHud {
         int shown = 0;
         for (Quest quest : accepted) {
             if (shown == MAX_CARDS) break;
-            boolean tracked = shown == 0;
+            boolean tracked = shown == 0 && order == null;
             QuestProgress progress = data.getProgress(quest.getQuestKey());
             List<FormattedCharSequence> titles = mc.font.split(Component.translatable(quest.getTitle()), width - 16);
             int titleLines = Math.min(titles.size(), tracked && bottom >= 120 ? 2 : 1);
@@ -103,6 +107,64 @@ public final class TrackedQuestHud {
         if (shown < accepted.size()) {
             graphics.drawString(mc.font, Component.translatable("hud.bleachmod.quests.more", accepted.size() - shown), x + 6, y, MUTED, false);
         }
+    }
+
+    /** The tracked Denreishinki order, with the same compass as a quest; returns the y below it. */
+    private static int renderOrder(Minecraft mc, GuiGraphics graphics, com.bleachmod.client.order.OrderClientEvents.Tracked tracked,
+                                   int x, int y, int width, int bottom) {
+        var order = tracked.order();
+        Component type = com.bleachmod.common.order.OrderCards.name(order);
+        Component heading = Component.translatable("bleachmod.order.toast.title", type);
+        List<Component> lines = new ArrayList<>();
+        if (!tracked.sameDimension())
+            lines.add(Component.translatable("hud.bleachmod.quests.other_dimension",
+                    Component.translatable("bleachmod.order.area", order.areaRadius), Component.literal(order.dimension.toString())));
+        else if (tracked.weak() && tracked.fanHalfAngle() > 0)
+            lines.add(Component.translatable("bleachmod.order.area", order.areaRadius));
+        else if (tracked.fleeing()) lines.add(Component.translatable("bleachmod.order.fleeing"));
+        else if (!tracked.weak()) lines.add(Component.literal(Math.round(tracked.distance()) + " m"));
+        if (order.type == com.bleachmod.common.order.OrderType.PACK && order.arrived)
+            lines.add(Component.translatable("bleachmod.order.pack_counter", order.kills, order.required));
+        if (order.expiresAt > 0) lines.add(Component.translatable("bleachmod.order.journal.field.window")
+                .append(": " + com.bleachmod.client.order.OrderSignal.countdown(order.expiresAt - mc.level.getGameTime())));
+        boolean chain = order.type == com.bleachmod.common.order.OrderType.PLUS_RESCUE && order.arrived && !order.plusTurned;
+        if (chain) lines.add(Component.translatable("bleachmod.order.journal.field.soul_at_risk"));
+        var titles = mc.font.split(heading, width - 16);
+        int titleLines = Math.min(titles.size(), 2);
+        int body = Math.max(24, lines.size() * LINE_HEIGHT);
+        int cardHeight = 8 + titleLines * LINE_HEIGHT + body + (chain ? 7 : 0);
+        if (y + cardHeight + 14 > bottom) return y;
+        graphics.fill(x, y, x + width, y + cardHeight, 0xD9171321);
+        graphics.fill(x, y, x + 2, y + cardHeight, 0xFF000000 | ORDER_RED);
+        int textY = y + 5;
+        for (int i = 0; i < titleLines; i++, textY += LINE_HEIGHT)
+            graphics.drawString(mc.font, titles.get(i), x + 8, textY, ORDER_RED, false);
+        int inset = 8;
+        if (tracked.sameDimension()) {
+            int cx = x + 18, cy = textY + 12;
+            double bearing = tracked.bearing(mc.player.getYRot()), fan = tracked.fanHalfAngle();
+            int color = (110 + (int) (145 * tracked.pulse())) << 24 | ORDER_RED;
+            compass(graphics, cx, cy, Math.toRadians(bearing), false, color);
+            for (double degrees = bearing - fan; fan > 0 && degrees <= bearing + fan; degrees += 6) {
+                int px = cx + (int) Math.round(Math.sin(Math.toRadians(degrees)) * 10);
+                int py = cy - (int) Math.round(Math.cos(Math.toRadians(degrees)) * 10);
+                graphics.fill(px - 1, py - 1, px + 1, py + 1, color);
+            }
+            inset = 34;
+        }
+        for (Component line : lines) {
+            graphics.drawString(mc.font, mc.font.plainSubstrByWidth(line.getString(), width - inset - 4), x + inset, textY + 2, MUTED, false);
+            textY += LINE_HEIGHT;
+        }
+        if (chain) {
+            long since = mc.level.getGameTime() - com.bleachmod.client.order.ClientOrderState.lastSyncGameTime();
+            int left = com.bleachmod.client.order.OrderSignal.chainTicks(order.plusChainTicks, since);
+            int links = 12, lit = (int) Math.ceil(links * Math.min(1.0, left / (double) Math.max(1, order.plusChainTotal)));
+            int link = (width - 16) / links, linkY = y + cardHeight - 8;
+            for (int i = 0; i < links; i++)
+                graphics.renderOutline(x + 8 + i * link, linkY, link + 1, 5, i < lit ? 0xFF000000 | ORDER_RED : 0xFF4A4358);
+        }
+        return y + cardHeight + 4;
     }
 
     /** One card in the quest style for the pinned path entry; returns the y below it. */
@@ -153,7 +215,7 @@ public final class TrackedQuestHud {
             double dx = waypoint.pos().getX() + .5 - mc.player.getX();
             double dz = waypoint.pos().getZ() + .5 - mc.player.getZ();
             compass(g, x + 10, y + height / 2, Math.toRadians(waypoint.relativeBearing(
-                    mc.player.getX(), mc.player.getZ(), mc.player.getYRot())), dx * dx + dz * dz < 1);
+                    mc.player.getX(), mc.player.getZ(), mc.player.getYRot())), dx * dx + dz * dz < 1, 0xFFE8C547);
         }
         var lines = mc.font.split(text, width - inset);
         int limit = Math.min(lines.size(), tracked && height >= 22 ? 2 : 1);
@@ -163,7 +225,7 @@ public final class TrackedQuestHud {
     }
 
     /** Fixed forward notch with a rotating destination needle; no inventory item required. */
-    private static void compass(GuiGraphics g, int cx, int cy, double angle, boolean arrived) {
+    private static void compass(GuiGraphics g, int cx, int cy, double angle, boolean arrived, int needle) {
         for (int degrees = 0; degrees < 360; degrees += 12) {
             double radians = Math.toRadians(degrees);
             int x = cx + (int) Math.round(Math.sin(radians) * 9);
@@ -174,18 +236,18 @@ public final class TrackedQuestHud {
         if (arrived) { g.fill(cx - 2, cy - 2, cx + 3, cy + 3, 0xFFE8C547); return; }
         int tipX = cx + (int) Math.round(Math.sin(angle) * 7);
         int tipY = cy - (int) Math.round(Math.cos(angle) * 7);
-        line(g, cx, cy, tipX, tipY);
+        line(g, cx, cy, tipX, tipY, needle);
         for (double wing : new double[]{-.65, .65})
             line(g, tipX, tipY, tipX - (int) Math.round(Math.sin(angle + wing) * 4),
-                    tipY + (int) Math.round(Math.cos(angle + wing) * 4));
+                    tipY + (int) Math.round(Math.cos(angle + wing) * 4), needle);
     }
 
-    private static void line(GuiGraphics g, int x1, int y1, int x2, int y2) {
+    private static void line(GuiGraphics g, int x1, int y1, int x2, int y2, int color) {
         int steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
         for (int i = 0; i <= steps; i++) {
             double t = steps == 0 ? 0 : (double) i / steps;
             int x = (int) Math.round(x1 + (x2 - x1) * t), y = (int) Math.round(y1 + (y2 - y1) * t);
-            g.fill(x, y, x + 1, y + 1, 0xFFE8C547);
+            g.fill(x, y, x + 1, y + 1, color);
         }
     }
 

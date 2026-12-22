@@ -123,10 +123,7 @@ public final class CemeteryAndCampaignNpcGameTests {
     private static void remote(FakePlayer p, GameTestHelper h, int x, int z) {
         floor(h, x - 40, z - 40, x + 40, z + 40);
         // The world seed is random per test world: natural hills, trees or water above the floor would hide it from the heightmap.
-        var air = Blocks.AIR.defaultBlockState();
-        for (BlockPos pos : BlockPos.betweenClosed(x - 30, 65, z - 30, x + 30, 100, z + 30)) {
-            if (!h.getLevel().getBlockState(pos).isAir()) h.getLevel().setBlock(pos, air, 2);
-        }
+        openSky(h, x - 30, z - 30, x + 30, z + 30);
         p.setPos(x + .5, 65, z + .5);
     }
 
