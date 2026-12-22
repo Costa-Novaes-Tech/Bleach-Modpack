@@ -1,5 +1,7 @@
 package com.bleachmod.common.quincy;
 
+import com.bleachmod.common.technique.TechniqueRefusal;
+import com.bleachmod.common.technique.TechniqueCost;
 
 
 import com.bleachmod.common.DodgePolicy;
@@ -80,29 +82,23 @@ public final class HirenkyakuService {
 
         // Action and stance blocks
 
-        if (data.getStatus().isDodging() || data.getStatus().isActionCharging()) {
+        if (data.getStatus().isDodging()) return refuse(player, TechniqueRefusal.Reason.DODGING);
+        if (data.getStatus().isActionCharging()) return refuse(player, TechniqueRefusal.Reason.CHARGING);
 
-            return false;
-
-        }
-
-        if (data.getGuard().active() || data.getGuard().broken()) {
-
-            return false;
-
-        }
+        if (data.getGuard().broken()) return refuse(player, TechniqueRefusal.Reason.GUARD_BROKEN);
+        if (data.getGuard().active()) return refuse(player, TechniqueRefusal.Reason.GUARD);
 
         if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)
 
                 || BenihimeTechniqueService.busy(player) || SenbonzakuraTechniqueService.busy(player)) {
 
-            return false;
+            return refuse(player, TechniqueRefusal.Reason.BUSY);
 
         }
 
         if (data.getStatus().getFlameDashTicks() > 0 || player.isPassenger()) {
 
-            return false;
+            return refuse(player, TechniqueRefusal.Reason.BUSY);
 
         }
 
@@ -111,7 +107,8 @@ public final class HirenkyakuService {
         // Check cooldown
 
         if (data.getStatus().getTechniqueSlot3CooldownTicks() > 0) {
-
+            TechniqueRefusal.send(player, 3, TechniqueRefusal.Reason.COOLDOWN,
+                    (data.getStatus().getTechniqueSlot3CooldownTicks() + 19) / 20);
             return false;
 
         }
@@ -122,17 +119,11 @@ public final class HirenkyakuService {
 
         var resources = data.getResources();
 
-        if (!resources.canAffordReiatsu(PE_COST)) {
-
-            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.low_reiatsu"), true);
-
-            return false;
-
-        }
+        if (TechniqueCost.refuse(player, 3, 0, resources, PE_COST)) return false;
 
         if (resources.getStamina() < STAMINA_COST) {
 
-            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.low_stamina"), true);
+            TechniqueRefusal.send(player, 3, Component.translatable("message.bleachmod.quincy.low_stamina"));
 
             return false;
 
@@ -266,7 +257,7 @@ public final class HirenkyakuService {
 
             // Nowhere to step safely
 
-            return false;
+            return refuse(player, TechniqueRefusal.Reason.OTHER);
 
         }
 
@@ -323,6 +314,11 @@ public final class HirenkyakuService {
 
         return true;
 
+    }
+
+    private static boolean refuse(ServerPlayer player, TechniqueRefusal.Reason reason) {
+        TechniqueRefusal.send(player, 3, reason, 0);
+        return false;
     }
 
 }

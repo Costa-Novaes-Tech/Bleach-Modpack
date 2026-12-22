@@ -86,8 +86,7 @@ public final class ElementalTechniqueService {
 
         var def=TechniqueDefinitions.require(identity,form,slot);
         if(def.id().equals("unavailable"))return;
-        if(cooldown(d,slot)>0){p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.bleachmod.technique.cooldown",(cooldown(d,slot)+19)/20),true);return;}
-        if(!d.getResources().canAffordReiatsu(def.cost())){p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.bleachmod.technique.no_reiatsu",(int)def.cost()),true);return;}
+        if(TechniqueCost.refuse(p,slot,cooldown(d,slot),d.getResources(),def.cost()))return;
         // Existing approved executors retain ownership of cost, dash, terrain and ice fields.
         if(ice && !form.equals("sealed") && ((slot==1 && !bankai) || slot==4)){
             HyorinmaruTechniqueService.executeSlot(p,d,slot);

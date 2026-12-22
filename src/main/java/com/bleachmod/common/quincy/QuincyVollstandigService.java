@@ -1,5 +1,7 @@
 package com.bleachmod.common.quincy;
 
+import com.bleachmod.common.technique.TechniqueRefusal;
+import com.bleachmod.common.technique.TechniqueCost;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.network.SyncHelper;
@@ -37,10 +39,13 @@ public final class QuincyVollstandigService {
     public static void toggle(ServerPlayer p,PlayerData d){
         if(ACTIVE.containsKey(p.getUUID())){stop(p,d);return;}
         if(!QuincyTechniqueService.isQuincy(d)||!d.getStatus().hasCreatedCharacter()||!p.isAlive()||p.isSpectator())return;
-        if(!d.getQuincy().hasVollstandig()){p.displayClientMessage(Component.translatable("message.bleachmod.quincy.vollstandig_locked"),true);return;}
-        if(d.getGuard().active()||d.getGuard().broken()||d.getStatus().isDodging()||p.isUsingItem()
-                ||ReleaseAnimationService.busy(p)||ElementalTechniqueService.busy(p)||d.getQuincy().isLichtRegenActive()
-                ||d.getQuincy().isSprengerActive()||!d.getResources().canAffordReiatsu(ENTRANCE_COST))return;
+        if(!d.getQuincy().hasVollstandig()){TechniqueRefusal.send(p,0,Component.translatable("message.bleachmod.quincy.vollstandig_locked"));return;}
+        if(d.getGuard().broken()){TechniqueRefusal.send(p,0,TechniqueRefusal.Reason.GUARD_BROKEN,0);return;}
+        if(d.getGuard().active()){TechniqueRefusal.send(p,0,TechniqueRefusal.Reason.GUARD,0);return;}
+        if(d.getStatus().isDodging()){TechniqueRefusal.send(p,0,TechniqueRefusal.Reason.DODGING,0);return;}
+        if(p.isUsingItem()||ReleaseAnimationService.busy(p)||ElementalTechniqueService.busy(p)||d.getQuincy().isLichtRegenActive()
+                ||d.getQuincy().isSprengerActive()){TechniqueRefusal.send(p,0,TechniqueRefusal.Reason.BUSY,0);return;}
+        if(TechniqueCost.refuse(p,0,0,d.getResources(),ENTRANCE_COST))return;
         ACTIVE.put(p.getUUID(),new State(p));SyncHelper.appearance(p);SyncHelper.resources(p);
     }
     public static void stop(ServerPlayer p,PlayerData d){
@@ -105,19 +110,19 @@ public final class QuincyVollstandigService {
         for(int i=0;i<4;i++)spawnAux(p,QuincyFormation.star(p.position(),p.getYRot(),i,p.level().getGameTime()),aim,1.5F,0);
         SyncHelper.appearance(p);}
     public static void execute(ServerPlayer p,PlayerData d,int slot,int forward,int left){
-        var s=ACTIVE.get(p.getUUID());if(s==null||!s.active||preparing(p))return;
-        int[] cd={d.getStatus().getTechniqueSlot1CooldownTicks(),d.getStatus().getTechniqueSlot2CooldownTicks(),d.getStatus().getTechniqueSlot3CooldownTicks(),d.getStatus().getTechniqueSlot4CooldownTicks()};if(cd[slot-1]>0)return;
+        var s=ACTIVE.get(p.getUUID());if(s==null||!s.active||preparing(p)){TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.BUSY,0);return;}
+        int[] cd={d.getStatus().getTechniqueSlot1CooldownTicks(),d.getStatus().getTechniqueSlot2CooldownTicks(),d.getStatus().getTechniqueSlot3CooldownTicks(),d.getStatus().getTechniqueSlot4CooldownTicks()};if(cd[slot-1]>0){TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.COOLDOWN,(cd[slot-1]+19)/20);return;}
         if(slot==3){
-            if(s.steps<=0)return;
+            if(s.steps<=0){TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.COOLDOWN,Math.max(1,(s.refill-p.level().getGameTime()+19)/20));return;}
             if(HirenkyakuService.execute(p,d,forward,left)){s.steps--;d.getStatus().setTechniqueSlot3CooldownTicks(s.steps>0?0:120);SyncHelper.appearance(p);SyncHelper.resources(p);}
             return;
         }
         float cost=slot==1?16:slot==2?25:40;
-        if(slot==2&&s.barrage>0||slot==4&&s.convergence!=null)return;
+        if(slot==2&&s.barrage>0||slot==4&&s.convergence!=null){TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.BUSY,0);return;}
         Vec3 endpoint=p.getEyePosition().add(p.getLookAngle().scale(slot==4?32:96));
-        if(slot==4){if(!p.serverLevel().hasChunksAt(net.minecraft.core.BlockPos.containing(p.getEyePosition()),net.minecraft.core.BlockPos.containing(endpoint)))return;var hit=p.level().clip(new ClipContext(p.getEyePosition(),endpoint,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));endpoint=hit.getLocation().add(0,.15,0);
-            if(!p.serverLevel().hasChunkAt(net.minecraft.core.BlockPos.containing(endpoint)))return;}
-        if(!d.getResources().consumeReiatsu(cost))return;
+        if(slot==4){if(!p.serverLevel().hasChunksAt(net.minecraft.core.BlockPos.containing(p.getEyePosition()),net.minecraft.core.BlockPos.containing(endpoint))){TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.OTHER,0);return;}var hit=p.level().clip(new ClipContext(p.getEyePosition(),endpoint,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));endpoint=hit.getLocation().add(0,.15,0);
+            if(!p.serverLevel().hasChunkAt(net.minecraft.core.BlockPos.containing(endpoint))){TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.OTHER,0);return;}}
+        if(TechniqueCost.refuse(p,slot,0,d.getResources(),cost)||!d.getResources().consumeReiatsu(cost))return;
         MasteryPracticeService.noteIntent(p);
         if(slot==1){var a=new QuincyArrowEntity(p.level(),p);a.configureVollstandig(1);a.setSpiritualDamage(12);Vec3 f=p.getLookAngle();a.shoot(f.x,f.y,f.z,3.6F,0);if(p.level().addFreshEntity(a)){track(p,a);satellites(p);}d.getStatus().setTechniqueSlot1CooldownTicks(120);}
         else if(slot==2){s.barrage=12;s.nextBarrage=p.level().getGameTime();d.getStatus().setTechniqueSlot2CooldownTicks(240);}
