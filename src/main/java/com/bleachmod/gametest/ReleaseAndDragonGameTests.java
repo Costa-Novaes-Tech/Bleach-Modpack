@@ -111,7 +111,7 @@ public final class ReleaseAndDragonGameTests {
     private static FakePlayer player(GameTestHelper h,String identity){
         var p=new FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"ReleasePilot"));
         var pos=h.absoluteVec(new Vec3(2.5,2,2.5));p.setPos(pos.x,h.getLevel().getMaxBuildHeight()-90,pos.z);p.setYRot(0);p.setOnGround(true);p.setNoGravity(true);
-        h.getLevel().getChunkAt(p.blockPosition());var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getCharacter().preserveLegacyTechniques();
+        GameTestStage.ahead(h,p.position(),48);var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getCharacter().preserveLegacyTechniques();
         d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(identity.equals("hyorinmaru")?ModItems.HYORINMARU.get():ModItems.RYUJIN_JAKKA.get()));return p;

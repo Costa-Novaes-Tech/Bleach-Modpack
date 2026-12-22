@@ -45,7 +45,7 @@ public final class AcidwireGameTests {
     public static void authoredClawHitsOnlyAtWindupAndCannotRepeatDuringCooldown(GameTestHelper h) {
         var pos = h.absolutePos(new BlockPos(2, 4, 2));
         var a = ModEntities.ACIDWIRE.get().create(h.getLevel());
-        a.setPos(pos.getX(), pos.getY(), pos.getZ()); stripAi(a); h.getLevel().addFreshEntity(a);
+        a.setPos(pos.getX(), pos.getY(), pos.getZ()); GameTestStage.around(h, a.position(), 16); stripAi(a); h.getLevel().addFreshEntity(a);
         var victim = EntityType.HUSK.create(h.getLevel()); victim.setNoAi(true); victim.setNoGravity(true);
         victim.setPos(a.getX(), a.getY(), a.getZ() + 2); h.getLevel().addFreshEntity(victim);
         a.setTarget(victim); float before = victim.getHealth();
@@ -63,7 +63,7 @@ public final class AcidwireGameTests {
     @GameTest(template = "campaign_arena", timeoutTicks = 80)
     public static void clawCanBeDodgedAndCancelRestoresIdle(GameTestHelper h) {
         var pos = h.absolutePos(new BlockPos(2, 4, 2));
-        var a = ModEntities.ACIDWIRE.get().create(h.getLevel()); a.setPos(pos.getX(),pos.getY(),pos.getZ());
+        var a = ModEntities.ACIDWIRE.get().create(h.getLevel()); a.setPos(pos.getX(),pos.getY(),pos.getZ()); GameTestStage.around(h, a.position(), 16);
         stripAi(a); h.getLevel().addFreshEntity(a);
         var victim = EntityType.HUSK.create(h.getLevel()); victim.setNoAi(true); victim.setNoGravity(true);
         victim.setPos(a.getX(), a.getY(), a.getZ()+2); h.getLevel().addFreshEntity(victim);

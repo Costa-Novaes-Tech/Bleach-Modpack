@@ -65,6 +65,7 @@ public final class OrderArrivalGameTests {
         var level = h.getLevel();
         BlockPos base = h.absolutePos(new BlockPos(1, 0, 1));
         BlockPos floor = new BlockPos(base.getX(), level.getMaxBuildHeight() - 45, base.getZ());
+        GameTestStage.around(h, net.minecraft.world.phys.Vec3.atCenterOf(floor), 24);
         for (int x = -22; x <= 22; x++) {
             for (int z = -22; z <= 22; z++) {
                 level.setBlockAndUpdate(floor.offset(x, 0, z), Blocks.STONE.defaultBlockState());

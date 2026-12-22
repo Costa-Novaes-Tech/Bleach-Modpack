@@ -128,7 +128,7 @@ public final class HakudaGameTests {
         var p = player(h);
         var at = h.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2, 2.5));
         p.setPos(at.x, h.getLevel().getMaxBuildHeight() - 40, at.z);
-        h.getLevel().getChunkAt(p.blockPosition());
+        GameTestStage.around(h, p.position(), 24);
         h.assertTrue(PostureService.raiseFists(p), "Fists refused");
         h.assertTrue(BetterCombatCompat.reachLimit(p) == BetterCombatCompat.HAKUDA_REACH, "Punch kept sword reach");
         var far = zombie(h);

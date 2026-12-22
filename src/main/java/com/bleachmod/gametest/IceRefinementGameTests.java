@@ -87,12 +87,12 @@ public final class IceRefinementGameTests {
     private static FakePlayer player(GameTestHelper h) {
         var p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "IcePolish")); data(p).initializeShinigami();
         data(p).getCharacter().bindZanpakuto("hyorinmaru"); data(p).getCharacter().preserveLegacyTechniques(); data(p).getCharacter().grantOwnedKit(); p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.HYORINMARU.get()));
-        BlockPos pos = h.absolutePos(new BlockPos(1,3,1)); p.setPos(pos.getX()+0.5,h.getLevel().getMaxBuildHeight()-64,pos.getZ()+0.5); p.setYRot(0); return p;
+        BlockPos pos = h.absolutePos(new BlockPos(1,3,1)); p.setPos(pos.getX()+0.5,h.getLevel().getMaxBuildHeight()-64,pos.getZ()+0.5); p.setYRot(0); GameTestStage.ahead(h,p.position(),40); return p;
     }
     private static Zombie mob(GameTestHelper h, FakePlayer p, int ahead) {
         var z = EntityType.ZOMBIE.create(h.getLevel()); z.setNoAi(true); z.setNoGravity(true);
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
-        z.setPos(p.getX(),p.getY(),p.getZ()+ahead); h.getLevel().getChunkAt(z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
+        z.setPos(p.getX(),p.getY(),p.getZ()+ahead); GameTestStage.at(h, z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
     }
 
     @GameTest(template="empty",timeoutTicks=70)

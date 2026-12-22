@@ -87,6 +87,7 @@ public final class HollowBossGameTests {
     private static Fixture fixture(GameTestHelper h, double distance, boolean naturalAi, boolean entrance) {
         var p = h.absolutePos(new BlockPos(1, 1, 1));
         int y = h.getLevel().getMaxBuildHeight() - 40;
+        GameTestStage.around(h, Vec3.atCenterOf(p.atY(y)), 24);
         var area = new AABB(p.getX() - 12, y - 2, p.getZ() - 12, p.getX() + 18, y + 12, p.getZ() + 24);
         h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, area,
                 mob -> mob.getTags().contains("boss_combat_fixture")).forEach(Entity::discard);
@@ -437,7 +438,8 @@ public final class HollowBossGameTests {
         f.boss.setTarget(null);
         h.runAfterDelay(35, () -> {
             h.assertTrue(f.boss.getAttack() == Attack.IDLE && f.target.getHealth() == 500,
-                    "Cleared target retained pending area damage");
+                    "Cleared target retained pending area damage: attack " + f.boss.getAttack() + ", target health "
+                            + f.target.getHealth() + ", boss ticks " + f.boss.tickCount);
             f.clear(); h.succeed();
         });
     }

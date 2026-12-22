@@ -19,7 +19,7 @@ public final class BetterCombatGameTests {
     private static PlayerData data(FakePlayer p){return PlayerCapability.get(p).orElseThrow(()->new IllegalStateException("Missing capability"));}
     private static FakePlayer player(GameTestHelper h){var p=new FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"CombatPilot"));
         var pos=h.absoluteVec(new Vec3(2.5,2,2.5));p.setPos(pos.x,h.getLevel().getMaxBuildHeight()-55,pos.z);p.setYRot(0);p.setXRot(0);p.setOnGround(true);p.setNoGravity(true);
-        h.getLevel().getChunkAt(p.blockPosition());data(p).initializeShinigami();p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.ASAUCHI.get()));return p;}
+        GameTestStage.around(h,p.position(),24);data(p).initializeShinigami();p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.ASAUCHI.get()));return p;}
     private static Zombie target(GameTestHelper h,FakePlayer p,double x,double z){var t=EntityType.ZOMBIE.create(h.getLevel());t.setPos(p.position().add(x,0,z));t.setNoAi(true);t.setNoGravity(true);t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));h.getLevel().addFreshEntity(t);return t;}
     private static void begin(FakePlayer p,int combo){((PlayerAttackProperties)p).setComboCount(combo);}
     private static void end(FakePlayer p){((PlayerAttackProperties)p).setComboCount(-1);}

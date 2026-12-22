@@ -22,7 +22,7 @@ public final class TechniqueDefinitionGameTests {
             if(definition.identity().equals("benihime") && java.util.List.of("path","senju_koten_taiho","six_rods").contains(definition.id()))continue;
             var p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "DefinitionTest"));
             var pos = h.absolutePos(new BlockPos(1, 1, 1)); p.setPos(pos.getX() + .5, h.getLevel().getMaxBuildHeight() - 20, pos.getZ() + .5);
-            h.getLevel().getChunkAt(p.blockPosition());
+            GameTestStage.ahead(h, p.position(), 40);
             var data = PlayerCapability.get(p).orElseThrow(() -> new IllegalStateException("Missing capability"));
             data.initializeShinigami(); data.getCharacter().bindZanpakuto(definition.identity()); data.getCharacter().preserveLegacyTechniques();
             data.getCharacter().unlockTechnique(definition.form(), definition.slot());

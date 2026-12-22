@@ -52,6 +52,7 @@ public final class LureGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos origin = helper.absolutePos(BlockPos.ZERO);
         BlockPos base = new BlockPos(origin.getX(), level.getMaxBuildHeight() - 14, origin.getZ());
+        GameTestStage.around(helper, net.minecraft.world.phys.Vec3.atCenterOf(base), FLOOR);
         for (int x = -FLOOR; x <= FLOOR; x++)
             for (int z = -FLOOR; z <= FLOOR; z++) level.setBlock(base.offset(x, 0, z), Blocks.STONE.defaultBlockState(), 2);
         return base.above();

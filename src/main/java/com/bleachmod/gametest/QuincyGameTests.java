@@ -375,6 +375,7 @@ public final class QuincyGameTests {
             // Position zombie behind the wall at X=10
             Vec3 zombiePos = h.absoluteVec(new Vec3(10.5, 2.0, 2.5));
             zombie.setPos(zombiePos);
+            GameTestStage.at(h, zombie.blockPosition());
             h.getLevel().addFreshEntity(zombie);
             float initialZombieHealth = zombie.getHealth();
 

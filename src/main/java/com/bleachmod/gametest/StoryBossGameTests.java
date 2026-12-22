@@ -79,6 +79,7 @@ public final class StoryBossGameTests {
         T boss = type.create(h.getLevel());
         var pos = h.absolutePos(new BlockPos(x, y, z));
         boss.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
+        GameTestStage.around(h, boss.position(), 24);
         strip(boss);
         h.getLevel().addFreshEntity(boss);
         return boss;
@@ -104,6 +105,7 @@ public final class StoryBossGameTests {
         renji.load(tag);
         var pos = h.absolutePos(new BlockPos(x, y, z));
         renji.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
+        GameTestStage.around(h, renji.position(), 24);
         strip(renji);
         h.getLevel().addFreshEntity(renji);
         h.assertTrue(renji.getPhase() == 2, "Saved phase 2 was not restored");

@@ -21,12 +21,13 @@ public final class MasteryGameTests {
         var p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "MasteryTest"));
         data(p).initializeShinigami(); p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.ASAUCHI.get()));
         var pos = h.absolutePos(new BlockPos(1, 3, 1)); p.setPos(pos.getX() + .5, h.getLevel().getMaxBuildHeight() - 64, pos.getZ() + .5); p.setYRot(0);
+        GameTestStage.around(h, p.position(), 24);
         return p;
     }
     private static Zombie target(GameTestHelper h, FakePlayer p) {
         var z = EntityType.ZOMBIE.create(h.getLevel()); z.setNoAi(true); z.setNoGravity(true);
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
-        z.setPos(p.getX(), p.getY(), p.getZ() + 2); h.getLevel().getChunkAt(z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
+        z.setPos(p.getX(), p.getY(), p.getZ() + 2); GameTestStage.at(h, z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
     }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void realPracticeCrossesThresholdWithoutPurchasingFormOrDebitingPoints(GameTestHelper h) {
@@ -75,7 +76,7 @@ public final class MasteryGameTests {
         // Isolate the selected target from nearby mobs created by parallel long-range kit fixtures.
         p.setPos(p.getX(), h.getLevel().getMaxBuildHeight() - 8, p.getZ());
         // The persistent GameTest world may retain earlier fixture mobs in this open-air cell.
-        h.getLevel().getChunkAt(p.blockPosition());
+        GameTestStage.around(h, p.position(), 24);
         h.getLevel().getEntitiesOfClass(Zombie.class, p.getBoundingBox().inflate(5, 2, 5)).forEach(Entity::discard);
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.HYORINMARU.get())); var z = target(h, p);
         h.runAfterDelay(5, () -> {

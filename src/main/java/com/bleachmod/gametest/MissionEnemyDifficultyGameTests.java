@@ -81,6 +81,7 @@ public final class MissionEnemyDifficultyGameTests {
         T boss = type.create(h.getLevel());
         var pos = h.absolutePos(new BlockPos(x, 4, z));
         boss.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
+        GameTestStage.around(h, boss.position(), 24);
         boss.goalSelector.removeAllGoals(g -> true);
         boss.targetSelector.removeAllGoals(g -> true);
         boss.setNoGravity(true);

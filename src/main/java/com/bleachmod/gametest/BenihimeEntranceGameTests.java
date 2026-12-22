@@ -34,7 +34,7 @@ public final class BenihimeEntranceGameTests {
         var pos = h.absolutePos(new BlockPos(2, 2, 2));
         p.setPos(pos.getX() + .5, h.getLevel().getMaxBuildHeight() - 110, pos.getZ() + .5);
         p.setYRot(0); p.setNoGravity(true); p.setOnGround(true);
-        h.getLevel().getChunkAt(p.blockPosition());
+        GameTestStage.ahead(h, p.position(), 32);
         var d = data(p); d.initializeShinigami(); d.getCharacter().bindZanpakuto("benihime");
         d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for (String form : List.of("shikai", "bankai")) {

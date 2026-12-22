@@ -126,6 +126,7 @@ public final class HollowVariantGameTests {
     public static void flyerNavigatesVerticallyAlongAerialPath(GameTestHelper h) {
         var mob = hollow(h, HollowVariant.FLYING);
         var pos = h.absolutePos(new BlockPos(1, 6, 1));
+        GameTestStage.around(h, net.minecraft.world.phys.Vec3.atCenterOf(pos), 16);
         mob.setPos(pos.getX(), pos.getY(), pos.getZ());
         mob.setPersistenceRequired();
         h.getLevel().addFreshEntity(mob);
@@ -143,6 +144,7 @@ public final class HollowVariantGameTests {
         var mob = hollow(h, HollowVariant.FLYING);
         // Open sky: down at the test plot the natural rock can bury the golem, which then loses health without any attack.
         var pos = h.absolutePos(new BlockPos(2, 12, 2)).atY(h.getLevel().getMaxBuildHeight() - 32);
+        GameTestStage.around(h, net.minecraft.world.phys.Vec3.atCenterOf(pos), 16);
         // The chosen target must stay: on its own the flyer switches to golems of neighboring tests.
         mob.targetSelector.removeAllGoals(goal -> true);
         var target = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(h.getLevel());
@@ -168,6 +170,7 @@ public final class HollowVariantGameTests {
             var mob = hollow(h, v);
             var target = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(h.getLevel());
             var pos = h.absolutePos(new BlockPos(1, 16, 1));
+            GameTestStage.at(h, pos, pos.east());
             mob.setPos(pos.getX(), pos.getY(), pos.getZ());
             target.setPos(pos.getX() + 1, pos.getY(), pos.getZ());
             h.getLevel().addFreshEntity(mob);
@@ -187,7 +190,7 @@ public final class HollowVariantGameTests {
         var target = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(h.getLevel());
         var pos = h.absolutePos(new BlockPos(1, 1, 1));
         double y = h.getLevel().getMaxBuildHeight() - 32;
-        h.getLevel().getChunkAt(new BlockPos(pos.getX(), (int)y, pos.getZ()));
+        GameTestStage.around(h, net.minecraft.world.phys.Vec3.atCenterOf(pos), 16);
         for (int x = -3; x <= 4; x++) for (int z = -3; z <= 3; z++) {
             h.getLevel().setBlockAndUpdate(new BlockPos(pos.getX() + x, (int)y - 1, pos.getZ() + z),
                     net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());

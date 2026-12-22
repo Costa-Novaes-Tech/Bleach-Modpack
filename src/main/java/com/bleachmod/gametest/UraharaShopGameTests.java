@@ -297,6 +297,7 @@ public final class UraharaShopGameTests {
                     chunks.add(new ChunkPos(cx, cz));
                 }
             }
+            GameTestStage.await(level, chunks);
             clear();
             // A leftover Urahara/Tessai from an earlier run would be found by context before the one under test.
             TestWorldReset.clearNpcContexts(level, KonSchoolQuest.SHOP, KonSchoolQuest.SCHOOL, "karakura_campo",

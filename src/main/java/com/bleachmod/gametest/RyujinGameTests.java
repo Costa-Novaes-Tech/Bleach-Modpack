@@ -135,6 +135,7 @@ public final class RyujinGameTests {
         BlockPos pos = helper.absolutePos(new BlockPos(1, 3, 1));
         player.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         player.setYRot(0);
+        GameTestStage.ahead(helper, player.position(), 40);
         return player;
     }
     private static PlayerData data(FakePlayer player) {
@@ -175,8 +176,6 @@ public final class RyujinGameTests {
         var p = player(helper); data(p).getCharacter().setActiveForm("zanpakuto", "shikai");
         // Other fixtures cast long-range skills in open air at maxHeight-64; isolate this negative control vertically.
         p.setPos(p.getX(), helper.getLevel().getMaxBuildHeight() - 24, p.getZ());
-        helper.getLevel().getChunkAt(BlockPos.containing(p.position().add(0, 0, 8)));
-        helper.getLevel().getChunkAt(BlockPos.containing(p.position().add(0, 0, -4)));
         var forward = target(helper, p.position().add(0, 0, 8));
         var behind = target(helper, p.position().add(0, 0, -4));
         var inner = target(helper, p.position().add(0, 0, 1));

@@ -15,7 +15,7 @@ public final class AssetBenchGameTests {
     private static FakePlayer player(GameTestHelper h) {
         var p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "AssetBench"));
         var pos = h.absolutePos(new BlockPos(1, 3, 1)); p.setPos(pos.getX() + .5, h.getLevel().getMaxBuildHeight() - 64, pos.getZ() + .5);
-        h.getLevel().getChunkAt(BlockPos.containing(p.position().add(0, 0, 10))); return p;
+        GameTestStage.around(h, p.position(), 24); return p;
     }
     @GameTest(template = "empty")
     public static void migratedCutsAndFieldsRetainFullDensityWithoutGameplayMutation(GameTestHelper h) {

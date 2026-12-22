@@ -27,7 +27,7 @@ public final class HollowCombatGameTests {
         var base = h.absolutePos(new BlockPos(1, 1, 1));
         int y = h.getLevel().getMaxBuildHeight() - 40;
         var level = h.getLevel();
-        level.getChunkAt(new BlockPos(base.getX(), y, base.getZ()));
+        GameTestStage.around(h, net.minecraft.world.phys.Vec3.atCenterOf(base.atY(y)), 24);
         // Tests run in separate batches. Remove stale fixtures if an earlier failed
         // run left entities above the template's automatic cleanup volume.
         var area = new AABB(base.getX() - 10, y - 3, base.getZ() - 10, base.getX() + 14, y + 12, base.getZ() + 14);

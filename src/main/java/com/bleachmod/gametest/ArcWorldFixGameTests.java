@@ -158,6 +158,9 @@ public final class ArcWorldFixGameTests {
         for (int x = (cx - half) >> 4; x <= (cx + half) >> 4; x++) {
             for (int z = (cz - half) >> 4; z <= (cz + half) >> 4; z++) level.setChunkForced(x, z, true);
         }
+        GameTestStage.await(level, net.minecraft.world.level.ChunkPos.rangeClosed(
+                new net.minecraft.world.level.ChunkPos((cx - half) >> 4, (cz - half) >> 4),
+                new net.minecraft.world.level.ChunkPos((cx + half) >> 4, (cz + half) >> 4)).toList());
         var stone = Blocks.STONE.defaultBlockState();
         var air = Blocks.AIR.defaultBlockState();
         for (int x = cx - half; x <= cx + half; x++) {

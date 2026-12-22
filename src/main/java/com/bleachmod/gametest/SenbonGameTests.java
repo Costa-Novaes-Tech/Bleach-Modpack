@@ -26,7 +26,7 @@ public final class SenbonGameTests {
         // Each scenario has its own batch: area attacks must not touch concurrent fixtures.
         Vec3 pos=h.absoluteVec(new Vec3(2.5,2,2.5)); p.setPos(pos.x,h.getLevel().getMaxBuildHeight()-30,pos.z);
         p.setYRot(0);p.setXRot(0);p.setOnGround(true);
-        for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) h.getLevel().getChunkAt(p.blockPosition().offset(x*16,0,z*16));
+        GameTestStage.around(h,p.position(),24);
         var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(CharacterData.SENBONZAKURA);
         d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);
@@ -117,7 +117,7 @@ public final class SenbonGameTests {
             h.assertTrue(data(p).getCharacter().getSenbonBlade()==2 && SenbonzakuraTechniqueService.hakuteiken(p),"White blade form did not persist after impact");done(h,p,t,beyond);});
     }
     private static void loadField(GameTestHelper h,FakePlayer p) {
-        for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)h.getLevel().getChunkAt(p.blockPosition().offset(x*16,0,z*16));
+        GameTestStage.around(h,p.position(),48);
     }
     @GameTest(template="empty",batch="senbon_7")
     public static void reachIsTransientUniqueAndRemovedWhenUnequipped(GameTestHelper h) {

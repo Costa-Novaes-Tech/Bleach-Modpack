@@ -38,6 +38,7 @@ public final class OrderProgressionGameTests {
         ServerPlayer player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "order_progression"));
         BlockPos base = helper.absolutePos(new BlockPos(1, 1, 1));
         BlockPos feet = new BlockPos(base.getX(), level.getMaxBuildHeight() - 30, base.getZ());
+        GameTestStage.around(helper, net.minecraft.world.phys.Vec3.atCenterOf(feet), 16);
         level.setBlockAndUpdate(feet.below(), Blocks.STONE.defaultBlockState());
         player.moveTo(feet.getX() + .5, feet.getY(), feet.getZ() + .5);
         if (shinigami) data(player).initializeShinigami();

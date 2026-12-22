@@ -53,7 +53,7 @@ public final class RyujinBankaiGameTests {
         p.setYRot(0);
         p.setNoGravity(true);
         p.setOnGround(true);
-        h.getLevel().getChunkAt(p.blockPosition());
+        GameTestStage.ahead(h, p.position(), 40);
         var d = data(p);
         d.initializeShinigami();
         d.getCharacter().bindZanpakuto("ryujin_jakka");
