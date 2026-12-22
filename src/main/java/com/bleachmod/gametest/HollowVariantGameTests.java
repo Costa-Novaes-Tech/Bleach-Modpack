@@ -141,7 +141,10 @@ public final class HollowVariantGameTests {
     @GameTest(template="empty", timeoutTicks=160)
     public static void flyerPursuesAndDamagesAnElevatedTarget(GameTestHelper h) {
         var mob = hollow(h, HollowVariant.FLYING);
-        var pos = h.absolutePos(new BlockPos(2, 12, 2));
+        // Open sky: down at the test plot the natural rock can bury the golem, which then loses health without any attack.
+        var pos = h.absolutePos(new BlockPos(2, 12, 2)).atY(h.getLevel().getMaxBuildHeight() - 32);
+        // The chosen target must stay: on its own the flyer switches to golems of neighboring tests.
+        mob.targetSelector.removeAllGoals(goal -> true);
         var target = net.minecraft.world.entity.EntityType.IRON_GOLEM.create(h.getLevel());
         target.setNoAi(true);
         target.setNoGravity(true);
@@ -153,6 +156,7 @@ public final class HollowVariantGameTests {
         mob.setTarget(target);
         h.succeedWhen(() -> {
             h.assertTrue(target.getHealth() < target.getMaxHealth(), "Flyer never reached and attacked the elevated target");
+            h.assertTrue(mob.getSuccessfulMeleeHits() > 0, "The target lost health without a flyer strike");
             mob.discard();
             target.discard();
         });

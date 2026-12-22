@@ -282,7 +282,8 @@ public final class SenbonGameTests {
         var p=player(h,"bankai");var d=data(p);
         loadField(h,p);
         var t=target(h,p,0,8);
-        t.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        // No armor on the head, but still covered: in daylight a bare zombie burns and loses extra health.
+        t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         t.getAttribute(Attributes.ARMOR).setBaseValue(0);
         ticks(h,p);
         final float[] hp={0,0,0,0,0};
@@ -329,12 +330,12 @@ public final class SenbonGameTests {
         List<Zombie> targets=new ArrayList<>();
         for(int i=0;i<20;i++) {
             var t=target(h,p,0,2+i*1.5);
-            t.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+            t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
             t.getAttribute(Attributes.ARMOR).setBaseValue(0);
             targets.add(t);
         }
         var occludedTarget=target(h,p,4,3);
-        occludedTarget.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        occludedTarget.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         occludedTarget.getAttribute(Attributes.ARMOR).setBaseValue(0);
 
         var wall=new ArrayList<BlockPos>();
@@ -384,11 +385,11 @@ public final class SenbonGameTests {
         h.assertTrue(p.isAlliedTo(teamAlly),"Team ally was not allied to caster");
 
         var convertingEnemy=target(h,p,-2,6);
-        convertingEnemy.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        convertingEnemy.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         convertingEnemy.getAttribute(Attributes.ARMOR).setBaseValue(0);
 
         var regularEnemy=target(h,p,0,6);
-        regularEnemy.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        regularEnemy.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         regularEnemy.getAttribute(Attributes.ARMOR).setBaseValue(0);
 
         ticks(h,p);
@@ -550,7 +551,7 @@ public final class SenbonGameTests {
     public static void lateGardenReactivationAtFivePointEightSecondsFinishesFullPrisonPhase(GameTestHelper h) {
         var p=player(h,"bankai");var d=data(p);loadField(h,p);
         var t=target(h,p,0,8);
-        t.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         t.getAttribute(Attributes.ARMOR).setBaseValue(0);
         ticks(h,p);
 

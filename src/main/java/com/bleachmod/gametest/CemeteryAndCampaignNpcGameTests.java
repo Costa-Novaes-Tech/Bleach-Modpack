@@ -70,7 +70,22 @@ public final class CemeteryAndCampaignNpcGameTests {
         }
     }
 
+    /**
+     * An NPC placed in a chunk loaded this very tick stays invisible to entity lookups until the chunk's pending promotion
+     * runs. When the index knows such an NPC, finish that work first; one that never shows up is still counted as missing.
+     */
+    private static void revealIndexed(GameTestHelper h, String npcId, String context) {
+        var level = h.getLevel();
+        var indexed = QuestNpcLocations.get(level.getServer()).resolveContext(npcId, context, Level.OVERWORLD.location(), null, 0, 0, 0);
+        if (indexed == null) return;
+        long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+        while (level.getEntity(indexed.entityId()) == null && System.nanoTime() < deadline) {
+            if (!level.getChunkSource().pollTask()) java.util.concurrent.locks.LockSupport.parkNanos(100_000L);
+        }
+    }
+
     private static ArrayList<QuestNpcEntity> npcs(GameTestHelper h, String npcId, String context) {
+        revealIndexed(h, npcId, context);
         var list = new ArrayList<QuestNpcEntity>();
         for (var e : h.getLevel().getAllEntities()) {
             if (e instanceof QuestNpcEntity npc && npc.isAlive() && npcId.equals(npc.getNpcId())
@@ -89,6 +104,19 @@ public final class CemeteryAndCampaignNpcGameTests {
     private static void floor(GameTestHelper h, int x0, int z0, int x1, int z1) {
         for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++)
             h.getLevel().setBlock(new BlockPos(x, 64, z), Blocks.STONE.defaultBlockState(), 2);
+    }
+
+    /** Removes everything natural above the stone floor (y 64) inside the box. */
+    private static void openSky(GameTestHelper h, int x0, int z0, int x1, int z1) {
+        var level = h.getLevel();
+        var air = Blocks.AIR.defaultBlockState();
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
+            level.getChunk(x >> 4, z >> 4);
+            for (int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1; y > 64; y--) {
+                var pos = new BlockPos(x, y, z);
+                if (!level.getBlockState(pos).isAir()) level.setBlock(pos, air, 2);
+            }
+        }
     }
 
     /** Moves the player to a floored remote spot, so "near the player" has ground to search. */
@@ -302,6 +330,9 @@ public final class CemeteryAndCampaignNpcGameTests {
     // ---- Uryu (06B) and Kon (07) ------------------------------------------------------------------------------
     private static BlockPos farAnchor(GameTestHelper h, KarakuraSites sites, int x, int z) {
         floor(h, x - 15, z - 15, x + 80, z + 100);
+        // The world seed is random: a forest or a mountain here can leave no spot for the NPC (Uryu needs a Menos' headroom).
+        openSky(h, x, z, x, z);
+        openSky(h, x + 25, z + 47, x + 80, z + 100); // Around MENOS_OFFSET and PRISON_OFFSET.
         BlockPos anchor = new BlockPos(x, groundY(h, x, z), z);
         sites.setAnchor(anchor);
         return anchor;
