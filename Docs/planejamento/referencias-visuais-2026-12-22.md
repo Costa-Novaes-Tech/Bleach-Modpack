@@ -93,7 +93,7 @@ Busca por nome e uso, não auditoria completa.
 | **RV-7** | **Corpo de fluxo:** um renderizador de curva com cabeça, corpo e cauda, animado a cada quadro. Primeiro a Senbonzakura; depois gelo, fogo e sangue com a mesma base | É a peça que falta para a fluidez. Uma só para todas as Zanpakutōs |
 | **RV-8** | **Régua de fluidez** para toda animação de corpo, técnica e transformação: antecipação, ação, acomodação, e nada que surja ou suma de repente | Vira critério de aceite, conferido em vídeo e não só em imagem parada |
 
-RV-7 e RV-8 nasceram do pedido do usuário de levar essa qualidade "em tudo": habilidades, combate e transformação. O design do pacote de impacto as detalha para aprovação.
+RV-7 e RV-8 nasceram do pedido do usuário de levar essa qualidade "em tudo": habilidades, combate e transformação. O [design do pacote de impacto](impacto-e-fluidez-2026-12-22.md) as detalha; o usuário aprovou as duas em 22/12/2026.
 
 **Ordem (RV-6, RV-1 e RV-2 aprovadas):** RV-6, RV-1 e RV-2 logo depois da postura de combate, porque melhoram todas as Zanpakutōs de uma vez. RV-3 a RV-5 entram com os chefes do próximo arco.
 

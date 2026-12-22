@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-Etapa só de design. Nada aqui muda código. As decisões que precisam de aprovação estão na seção 9 (`IF-1` a `IF-17`).
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A implementação ainda não começou.
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -105,6 +105,16 @@ A **cabeça** segue pontos com hora marcada, ligados por uma curva suave. O **co
 | Fim | A cauda termina de entrar na espada. Nada esmaece por igual |
 
 **Regras de leitura:** as pétalas abrem espaço na frente do alvo, e nenhuma é desenhada colada à câmera.
+
+### Ajuste aprovado (22/12/2026)
+
+Na comparação com a referência, o protótipo ainda tem cabeça apagada e meio magro. A versão final precisa de:
+
+- **cabeça bem mais clara** que o resto, a parte mais luminosa do fluxo, sem virar clarão (vale o limite da RV-6);
+- **meio mais cheio**, com massa contínua, sem vãos que deixem ver o fundo através do corpo;
+- cauda como está: longa, fina e escura.
+
+O alvo continua visível (critério "Leitura" da régua), e o ajuste cabe na mesma meta de desempenho.
 
 ### Tarefas
 
@@ -265,7 +275,7 @@ Seis critérios, de 0 a 2. Conferidos em vídeo de 30 quadros por segundo ou mai
 
 RV-1 vem antes de tudo, porque melhora os seis combos de uma vez.
 
-## 9. Decisões para o usuário
+## 9. Decisões (aprovadas em 22/12/2026, opção A em todas)
 
 | # | Decisão | Opções | Recomendação |
 |---|---|---|---|
