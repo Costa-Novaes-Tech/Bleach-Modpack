@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. A postura de combate já fechou os testes; o início da etapa 2 espera a confirmação do usuário.
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru.
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -386,6 +386,7 @@ Mudam de tempo, por decisão, os testes atuais da Senbonzakura que contam dano n
 | `nova-*.mp4` | A versão nova sozinha, em 1280×720 |
 | `01` a `03` (`.jpg`) | As três versões nos mesmos ticks |
 | `04-alvo-visivel.jpg` | O alvo entre os ticks 11 e 18, protótipo e nova |
+| `etapa-1-fluxo.patch` | O código desta etapa, **não aplicado**. Base: commit `ae0551c4` (`git apply`, sempre numa cópia). Conferido em cópias limpas de `ae0551c4` e de `71a3ba0c`. Já contém o protótipo: não some com `prototipo-fluxo.patch`. A versão nova liga com `-Plab=1 -Plab.proto=true -Plab.new=true`; `-Plab.bench=true` mede em vez de gravar |
 
 ### Desempenho
 
