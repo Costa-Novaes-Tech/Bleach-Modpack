@@ -2,9 +2,12 @@ package com.bleachmod.common.technique;
 
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.TransformationsHelper;
+import com.bleachmod.common.posture.SheathedWeapon;
+import com.bleachmod.common.technique.TechniqueRefusal.Reason;
+import com.bleachmod.common.technique.TechniqueRefusal.Refusal;
 import com.bleachmod.init.ModItems;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import java.util.Optional;
 
 /** Shared access rules; existing kits retain their own executors and costs. */
 public final class TechniqueProgression {
@@ -22,6 +25,7 @@ public final class TechniqueProgression {
         return available(character, form, slot) && character.isTechniquePurchased(form, slot);
     }
     public static boolean equipped(ServerPlayer player, PlayerData data) {
+        if (SheathedWeapon.is(player.getMainHandItem())) return false;
         return switch (data.getCharacter().getZanpakutoIdentity()) {
             case CharacterData.ASAUCHI -> player.getMainHandItem().is(ModItems.ASAUCHI.get());
             case CharacterData.RYUJIN -> player.getMainHandItem().is(ModItems.RYUJIN_JAKKA.get());
@@ -34,30 +38,46 @@ public final class TechniqueProgression {
     }
     public static boolean authorize(ServerPlayer player, PlayerData data, int slot) {
         if (player == null || data == null) return false;
-        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)) return false;
-        if (data.getStatus().isDodging() || data.getGuard().active() || data.getGuard().broken()) return false;
-        if (!data.getStatus().hasCreatedCharacter() || !player.isAlive() || player.isSpectator()
-                || !"shinigami".equals(data.getCharacter().getRace()) || slot < 1 || slot > 4) return false;
-        if (CharacterData.ASAUCHI.equals(data.getCharacter().getZanpakutoIdentity())) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.asauchi.no_techniques"), true); return false;
-        }
-        if (!equipped(player, data) || !"zanpakuto".equals(data.getCharacter().getActiveFormGroup())) return false;
-        String form = data.getCharacter().getActiveForm();
-        if (!TransformationsHelper.isUnlocked(data, "zanpakuto", form)) return false;
-        if (TechniqueDefinitions.find(data.getCharacter().getZanpakutoIdentity(), form, slot).map(d->d.id().equals("unavailable")).orElse(false)) return false;
-        if (TechniqueDefinitions.find(data.getCharacter().getZanpakutoIdentity(), form, slot).isEmpty()) {
-            player.displayClientMessage(Component.translatable("message.bleachmod."+data.getCharacter().getZanpakutoIdentity()+".sealed"), true); return false;
-        }
-        if (!available(data.getCharacter(), form, slot)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.mastery_required",
-                    TechniqueDefinitions.require(data.getCharacter().getZanpakutoIdentity(), form, slot).mastery()), true); return false;
-        }
-        if (!data.getCharacter().isTechniquePurchased(form, slot)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.purchase_required",
-                    com.bleachmod.common.progression.PriceTable.slot(data.getCharacter().getZanpakutoIdentity(), form, slot)), true); return false;
+        var refusal = refusal(player, data, slot);
+        if (refusal.isPresent()) {
+            if (!silent(player, data, slot))
+                TechniqueRefusal.send(player, slot, refusal.get().reason(), refusal.get().value());
+            return false;
         }
         MasteryPracticeService.noteIntent(player);
         return true;
+    }
+
+    private static boolean silent(ServerPlayer player, PlayerData data, int slot) {
+        return !data.getStatus().hasCreatedCharacter() || !player.isAlive() || player.isSpectator() || slot < 1 || slot > 4;
+    }
+
+    /** Pure: why authorize would say no. */
+    public static Optional<Refusal> refusal(ServerPlayer player, PlayerData data, int slot) {
+        if (player == null || data == null || silent(player, data, slot)) return no(Reason.OTHER, 0);
+        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)) return no(Reason.BUSY, 0);
+        if (data.getStatus().isDodging()) return no(Reason.DODGING, 0);
+        if (data.getGuard().broken()) return no(Reason.GUARD_BROKEN, 0);
+        if (data.getGuard().active()) return no(Reason.GUARD, 0);
+        CharacterData character = data.getCharacter();
+        if (!"shinigami".equals(character.getRace())) return no(Reason.OTHER, 0);
+        String identity = character.getZanpakutoIdentity();
+        if (CharacterData.ASAUCHI.equals(identity)) return no(Reason.ASAUCHI, 0);
+        if (!equipped(player, data)) return no(Reason.NOT_DRAWN, 0);
+        String form = character.getActiveForm();
+        if (!"zanpakuto".equals(character.getActiveFormGroup()) || !TransformationsHelper.isUnlocked(data, "zanpakuto", form))
+            return no(Reason.FORM_LOCKED, 0);
+        var definition = TechniqueDefinitions.find(identity, form, slot);
+        if (definition.isEmpty() || definition.get().id().equals("unavailable")) return no(Reason.NO_TECHNIQUE, slot);
+        if (!character.supportsForm(form)) return no(Reason.FORM_LOCKED, 0);
+        if (!available(character, form, slot)) return no(Reason.MASTERY, definition.get().mastery());
+        if (!character.isTechniquePurchased(form, slot))
+            return no(Reason.PURCHASE, com.bleachmod.common.progression.PriceTable.slot(identity, form, slot));
+        return Optional.empty();
+    }
+
+    private static Optional<Refusal> no(Reason reason, float value) {
+        return Optional.of(new Refusal(reason, value));
     }
     public static void unlockEligible(CharacterData character) {
         String form = character.getActiveForm();

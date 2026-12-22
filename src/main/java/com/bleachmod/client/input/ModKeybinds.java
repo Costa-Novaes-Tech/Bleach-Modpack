@@ -93,6 +93,12 @@ public final class ModKeybinds {
             CATEGORY
     );
 
+    /** Every mapping to register. */
+    public static java.util.List<KeyMapping> all() {
+        return java.util.List.of(GUARD, DODGE, JOURNAL, STATUS, WHEEL, CHARGE, CYCLE_FORM, DESCEND, JINZEN, TRACK_ORDER,
+                TECHNIQUE_SLOT_1, TECHNIQUE_SLOT_2, TECHNIQUE_SLOT_3, TECHNIQUE_SLOT_4);
+    }
+
     private ModKeybinds() {
     }
 }

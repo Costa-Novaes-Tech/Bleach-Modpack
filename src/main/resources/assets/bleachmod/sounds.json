@@ -242,5 +242,35 @@
     "sounds": [
       { "name": "bleachmod:order/garganta_open" }
     ]
+  },
+  "posture_draw": {
+    "subtitle": "subtitles.bleachmod.posture_draw",
+    "sounds": [
+      { "name": "bleachmod:posture/draw" }
+    ]
+  },
+  "posture_sheathe": {
+    "subtitle": "subtitles.bleachmod.posture_sheathe",
+    "sounds": [
+      { "name": "bleachmod:posture/sheathe" }
+    ]
+  },
+  "posture_refused": {
+    "subtitle": "subtitles.bleachmod.posture_refused",
+    "sounds": [
+      { "name": "bleachmod:posture/refused" }
+    ]
+  },
+  "posture_slot_flip": {
+    "subtitle": "subtitles.bleachmod.posture_slot_flip",
+    "sounds": [
+      { "name": "bleachmod:posture/slot_flip" }
+    ]
+  },
+  "posture_ready": {
+    "subtitle": "subtitles.bleachmod.posture_ready",
+    "sounds": [
+      { "name": "bleachmod:posture/ready" }
+    ]
   }
 }

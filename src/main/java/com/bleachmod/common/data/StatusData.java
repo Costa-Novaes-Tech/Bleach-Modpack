@@ -1,5 +1,7 @@
 package com.bleachmod.common.data;
 
+import com.bleachmod.common.posture.CombatPosture;
+import com.bleachmod.common.technique.TechniqueInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 
@@ -126,6 +128,29 @@ public class StatusData {
         return true;
     }
 
+    // Posture: all transient, never saved.
+    private boolean fistsRaised;
+    private CombatPosture shownPosture = CombatPosture.NONE, syncedPosture = CombatPosture.NONE;
+    private long lastPostureTick = Long.MIN_VALUE;
+    private TechniqueInput.Pending pendingTechnique;
+    public boolean isFistsRaised() { return fistsRaised; }
+    public void setFistsRaised(boolean raised) { fistsRaised = raised; }
+    /** Client copy of the server posture. */
+    public CombatPosture getShownPosture() { return shownPosture; }
+    public void setShownPosture(CombatPosture posture) { shownPosture = posture; }
+    public boolean updateSyncedPosture(CombatPosture posture) {
+        boolean changed = syncedPosture != posture;
+        syncedPosture = posture;
+        return changed;
+    }
+    public boolean allowPostureAction(long tick) {
+        if (lastPostureTick != Long.MIN_VALUE && tick >= lastPostureTick && tick - lastPostureTick < 4) return false;
+        lastPostureTick = tick;
+        return true;
+    }
+    public TechniqueInput.Pending getPendingTechnique() { return pendingTechnique; }
+    public void setPendingTechnique(TechniqueInput.Pending pending) { pendingTechnique = pending; }
+
     private boolean hasCreatedCharacter;
     private boolean actionCharging;
 
@@ -185,12 +210,14 @@ public class StatusData {
     public void clearTransformationState() {
         int combat = combatTicks, hudCombat = hudCombatTicks;
         long dodgeCooldown = nextDodgeTick;
+        boolean fists = fistsRaised;
         int slot1 = techniqueSlot1CooldownTicks;
         int slot2 = techniqueSlot2CooldownTicks;
         int slot3 = techniqueSlot3CooldownTicks;
         int slot4 = techniqueSlot4CooldownTicks, pathUses=benihimePathUses, shunpo = shunpoCooldownTicks;
         int charges = shunpoCharges, recharge = shunpoRechargeTicks, rechargeInterval = shunpoRechargeIntervalTicks;
         clearTransientState();
+        fistsRaised = fists;
         nextDodgeTick = dodgeCooldown;
         combatTicks = combat; hudCombatTicks = hudCombat;
         techniqueSlot1CooldownTicks = slot1;
@@ -367,6 +394,9 @@ public class StatusData {
 
     public void clearTransientState() {
         stopDodge();
+        fistsRaised = false;
+        pendingTechnique = null;
+        lastPostureTick = Long.MIN_VALUE;
         nextDodgeTick = Long.MIN_VALUE;
         staminaPosition = null;
         clearCombat();

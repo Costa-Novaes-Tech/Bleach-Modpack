@@ -19,6 +19,9 @@ import com.bleachmod.common.technique.ReleaseAnimationService;
 import com.bleachmod.common.technique.SenbonzakuraTechniqueService;
 
 import com.bleachmod.common.technique.TechniqueTargets;
+import com.bleachmod.common.technique.TechniqueRefusal;
+import com.bleachmod.common.technique.TechniqueRefusal.Reason;
+import com.bleachmod.common.technique.TechniqueRefusal.Refusal;
 
 import com.bleachmod.init.ModItems;
 
@@ -55,6 +58,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 
 import java.util.List;
+import java.util.Optional;
 
 import java.util.UUID;
 
@@ -153,53 +157,47 @@ public final class QuincyTechniqueService {
 
 
     /**
-
      * Authoritative technique check for Quincy slots.
-
      */
-
     public static boolean authorize(ServerPlayer player, PlayerData data, int slot) {
-
         if (player == null || data == null) return false;
-
-        if (!player.isAlive() || player.isSpectator()) return false;
-
-        if (!isQuincy(data)) return false;
-
-        if (slot < 1 || slot > 4 || QuincyVollstandigService.preparing(player)) return false;
-
-
-
-        // Action and stance blocks
-
-        if (data.getStatus().isDodging() || data.getStatus().isActionCharging()) return false;
-
-        if (data.getGuard().active() || data.getGuard().broken()) return false;
-
-        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)) return false;
-
-        if (BenihimeTechniqueService.busy(player) || SenbonzakuraTechniqueService.busy(player)) return false;
-
-
-
-        // Bow requirement for bow-based techniques (Slot 1 - Seele Schneider, Slot 2 - Licht Regen)
-
-        if ((slot == 1 || slot == 2) && !player.getMainHandItem().is(ModItems.QUINCY_BOW.get())) {
-
-            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.bow_required"), true);
-
+        var refusal = refusal(player, data, slot);
+        if (refusal.isPresent()) {
+            if (!silent(player, data, slot))
+                TechniqueRefusal.send(player, slot, refusal.get().reason(), refusal.get().value());
             return false;
-
         }
-
-
-
         MasteryPracticeService.noteIntent(player);
         return true;
-
     }
 
+    private static boolean silent(ServerPlayer player, PlayerData data, int slot) {
+        return !data.getStatus().hasCreatedCharacter() || !player.isAlive() || player.isSpectator() || slot < 1 || slot > 4;
+    }
 
+    /** Pure: why authorize would say no. */
+    public static Optional<Refusal> refusal(ServerPlayer player, PlayerData data, int slot) {
+        if (player == null || data == null || silent(player, data, slot) || !isQuincy(data)) return no(Reason.OTHER, 0);
+
+        // Action and stance blocks
+        if (QuincyVollstandigService.preparing(player)) return no(Reason.BUSY, 0);
+        if (data.getStatus().isDodging()) return no(Reason.DODGING, 0);
+        if (data.getStatus().isActionCharging()) return no(Reason.CHARGING, 0);
+        if (data.getGuard().broken()) return no(Reason.GUARD_BROKEN, 0);
+        if (data.getGuard().active()) return no(Reason.GUARD, 0);
+        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)
+                || BenihimeTechniqueService.busy(player) || SenbonzakuraTechniqueService.busy(player)) return no(Reason.BUSY, 0);
+
+        // Bow requirement for bow-based techniques (Slot 1 - Seele Schneider, Slot 2 - Licht Regen)
+        if ((slot == 1 || slot == 2) && !player.getMainHandItem().is(ModItems.QUINCY_BOW.get()))
+            return no(Reason.NOT_DRAWN, TechniqueRefusal.BOW);
+
+        return Optional.empty();
+    }
+
+    private static Optional<Refusal> no(Reason reason, float value) {
+        return Optional.of(new Refusal(reason, value));
+    }
 
     public static void executeSlot(ServerPlayer player, PlayerData data, int slot) {
 

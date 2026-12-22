@@ -1,8 +1,7 @@
 package com.bleachmod.common.network.c2s;
 
 import com.bleachmod.common.data.PlayerCapability;
-import com.bleachmod.common.quincy.QuincyTechniqueService;
-import com.bleachmod.common.technique.TechniqueService;
+import com.bleachmod.common.technique.TechniqueInput;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;
@@ -34,15 +33,8 @@ public record ExecuteTechniqueSlotC2S(int slot, int forward, int left) {
             if (player == null || message.slot < 1 || message.slot > 4) {
                 return;
             }
-            PlayerCapability.get(player).ifPresent(data -> {
-                if (data.getStatus().allowAction(player.level().getGameTime())) {
-                    if (QuincyTechniqueService.isQuincy(data)) {
-                        QuincyTechniqueService.executeSlot(player, data, message.slot, message.forward, message.left);
-                    } else {
-                        TechniqueService.executeSlot(player, data, message.slot);
-                    }
-                }
-            });
+            PlayerCapability.get(player).ifPresent(data ->
+                    TechniqueInput.request(player, data, message.slot, message.forward, message.left));
         });
         context.setPacketHandled(true);
     }
