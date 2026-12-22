@@ -34,6 +34,8 @@ public final class StoryQuestGameTests {
         BlockPos structurePos = helper.absolutePos(BlockPos.ZERO);
         var structure = (net.minecraft.world.level.block.entity.StructureBlockEntity) level.getBlockEntity(structurePos);
         BlockPos origin = structurePos.offset(structure.getStructurePos());
+        // Rukia's old spot, the lamp post and the Hollow's landing.
+        activateStage(helper, origin.offset(39, 2, 48), origin.offset(59, 2, 52), origin.offset(65, 1, 59));
         var npc = ModEntities.NPC_RUKIA.get().create(level);
         BlockPos previousPosition = origin.offset(39, 2, 48);
         npc.moveTo(previousPosition.getX() + .5, previousPosition.getY(), previousPosition.getZ() + .5);
@@ -46,6 +48,20 @@ public final class StoryQuestGameTests {
         var progress = PlayerCapability.get(player).orElseThrow(IllegalStateException::new)
                 .getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
         helper.runAfterDelay(24, () -> verifyClinicEntrance(helper, origin, npc, player, progress));
+    }
+
+    /**
+     * Finishes the pending chunk work until every position ticks entities. This batch opens a cold server, which catches up
+     * with a burst of ticks and leaves no time for chunk tasks: Rukia would not age and a spawned Hollow would be invisible to
+     * entity lookups. Waiting in test ticks does not help, because the burst spends them.
+     */
+    private static void activateStage(GameTestHelper helper, BlockPos... stage) {
+        var level = helper.getLevel();
+        long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(30);
+        while (!java.util.Arrays.stream(stage).allMatch(level::isPositionEntityTicking)) {
+            helper.assertTrue(System.nanoTime() < deadline, "The stage chunks never started ticking entities");
+            if (!level.getChunkSource().pollTask()) java.util.concurrent.locks.LockSupport.parkNanos(100_000L);
+        }
     }
 
     private static void verifyClinicEntrance(GameTestHelper helper, BlockPos origin, QuestNpcEntity npc,
