@@ -23,7 +23,9 @@ public final class SyncHelper {
             tag.put("senbonHud", com.bleachmod.common.technique.SenbonzakuraTechniqueService.hud(player));
             tag.put("benihimeHud",com.bleachmod.common.technique.BenihimeTechniqueService.hud(player));
             tag.put("guardView", data.getGuard().snapshot());
-            tag.put("techniqueHud", data.getStatus().techniqueHud());
+            CompoundTag hud = data.getStatus().techniqueHud();
+            hud.putInt("inUse", com.bleachmod.common.technique.NozarashiTechniqueService.inUse(player, data));
+            tag.put("techniqueHud", hud);
             NetworkHandler.sendToPlayer(new PlayerSyncS2C(player.getId(), tag), player);
         });
     }
@@ -37,7 +39,9 @@ public final class SyncHelper {
             tag.put("benihimeHud",com.bleachmod.common.technique.BenihimeTechniqueService.hud(player));
             tag.put("guardView", data.getGuard().snapshot());
             tag.put("status", data.getStatus().save());
-            tag.put("techniqueHud", data.getStatus().techniqueHud());
+            CompoundTag hud = data.getStatus().techniqueHud();
+            hud.putInt("inUse", com.bleachmod.common.technique.NozarashiTechniqueService.inUse(player, data));
+            tag.put("techniqueHud", hud);
             NetworkHandler.sendToPlayer(new ResourceSyncS2C(player.getId(), tag), player);
         });
     }

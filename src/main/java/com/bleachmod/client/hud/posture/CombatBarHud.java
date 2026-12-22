@@ -208,9 +208,14 @@ public final class CombatBarHud {
             shownSlots = null;
             var text = TechniqueRefusal.text(new TechniqueRefusal.Refusal(TechniqueRefusal.Reason.ASAUCHI, 0), 0);
             int medal = SlotPainter.medalWidth("sealed", 34);
-            int x = (width - medal - 6 - font.width(text)) / 2;
+            int x = layout.slotsLeft() - 4 - medal;
+            background(g, layout, y);
             SlotPainter.medal(g, "sealed", x, y - 2, 34);
-            g.drawString(font, text, x + medal + 6, y + 12, 0xFFF0F4FA, true);
+            var lines = font.split(text, 132);
+            for (int i = 0; i < lines.size(); i++)
+                g.drawString(font, lines.get(i), layout.slotsLeft() + 2, y + 17 - lines.size() * 5 + i * 10, 0xFFF0F4FA, true);
+            // Keys 5-9 still pick items.
+            if (layout.beltShown()) belt(mc, g, layout, y, theme);
             message(g, font, width, floor, now);
             return;
         }
@@ -251,8 +256,7 @@ public final class CombatBarHud {
             SlotPainter.medal(g, medal, layout.slotsLeft() - 4 - SlotPainter.medalWidth(medal, 34), y - 2, 34);
         }
 
-        KeyMapping[] keys = {ModKeybinds.TECHNIQUE_SLOT_1, ModKeybinds.TECHNIQUE_SLOT_2,
-                ModKeybinds.TECHNIQUE_SLOT_3, ModKeybinds.TECHNIQUE_SLOT_4};
+        KeyMapping[] keys = ModKeybinds.combatSlots();
         for (int i = 0; i < 4; i++) {
             var face = transition == null ? new FormTransition.Face(slots[i], 1, 1, false) : transition.face(i, slots[i], now);
             boolean refused = refusedSlot == i + 1 && now - refusedAt < SHAKE_MS;

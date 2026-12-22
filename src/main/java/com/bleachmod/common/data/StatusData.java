@@ -76,8 +76,12 @@ public class StatusData {
         if (values.length != 4) return;
         hudCooldowns = java.util.Arrays.stream(values).map(value -> Math.max(0, value)).toArray();
         hudCooldownsDisabled = tag.getBoolean("disabled");
+        hudInUse = tag.getInt("inUse");
         hudCombatTicks = Math.max(0, Math.min(COMBAT_IDLE_TICKS, tag.getInt("combatTicks")));
     }
+    private int hudInUse;
+    /** Client copy: bit n-1 is slot n kept running (toggle or timed effect). */
+    public boolean isHudInUse(int slot) { return (hudInUse & 1 << slot - 1) != 0; }
     public int[] getHudCooldowns() { return hudCooldowns.clone(); }
     public boolean areHudCooldownsDisabled() { return hudCooldownsDisabled; }
 

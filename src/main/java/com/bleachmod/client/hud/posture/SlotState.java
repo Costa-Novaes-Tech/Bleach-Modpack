@@ -136,7 +136,7 @@ record SlotState(SlotStatus.State state, Theme theme, @Nullable ResourceLocation
                 label = inUse ? seconds(view.getInt("path"))
                         : view.contains("pathCharges") ? Integer.toString(view.getInt("pathCharges")) : null;
             }
-        }
+        } else if (CharacterData.NOZARASHI.equals(identity)) inUse = data.getStatus().isHudInUse(slot);
 
         boolean unlocked = TransformationsHelper.isUnlocked(data, "zanpakuto", form);
         float reiatsu = reiatsu(data);

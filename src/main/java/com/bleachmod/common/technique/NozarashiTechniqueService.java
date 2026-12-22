@@ -53,6 +53,13 @@ public final class NozarashiTechniqueService {
         return !SheathedWeapon.is(p.getMainHandItem()) && CharacterData.NOZARASHI.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.NOZARASHI.get());
     }
     public static boolean eyepatchActive(ServerPlayer player) { var r = ACTIVE.get(player.getUUID()); return r != null && r.eyepatch; }
+    /** Slots still running, for the owner's bar: bit n-1 is slot n. */
+    public static int inUse(ServerPlayer player, PlayerData data) {
+        var r = ACTIVE.get(player.getUUID());
+        if (r == null) return 0;
+        String form = data.getCharacter().getActiveForm();
+        return r.eyepatch && "sealed".equals(form) || "shikai".equals(form) && player.level().getGameTime() < r.thirstUntil ? 1 << 2 : 0;
+    }
     public static boolean charging(ServerPlayer player) { var r = ACTIVE.get(player.getUUID()); return r != null && (r.chargeTicks > 0 || r.cleaverTicks >= 0); }
 
     /** Extra zanjutsu multiplier from the eyepatch limiter and Battle Thirst stacks. */
