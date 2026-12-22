@@ -28,7 +28,8 @@ Os vídeos e as pranchas 01 a 03 vêm do cliente real do mod. A 04 é um desenho
 - `SenbonPetalParticle.java:25` e `OrderParticle.java:46` tinham, no mesmo pacote, uma classe interna `Registration` com o mesmo método `register`. Só o registro da segunda era chamado.
 - Sem registro, o Minecraft descartava cada pétala sem erro no log.
 - **Prova:** `createParticle` devolvia nulo e havia 0 partículas durante a técnica. Só renomear a classe trouxe as pétalas de volta.
-- A causa provável é o nome que o EventBus 6.0.5 gera a partir da classe e do método. O efeito e o conserto foram testados; o gerador de nomes não foi lido.
+- A causa é o nome que o EventBus 6.0.5 gera: pacote, nome curto da classe, método e evento (conferido no bytecode pela sessão-mãe). Dois iguais viram um só.
+- **Conferido no cliente real com `e27e3f70`:** as pétalas e as cinco partículas das ordens são criadas e aparecem na tela.
 - Uma varredura simples nos 396 assinantes estáticos não achou outro caso.
 
 O vídeo "antes" usa a versão **com** as pétalas consertadas, para a comparação ser justa.
