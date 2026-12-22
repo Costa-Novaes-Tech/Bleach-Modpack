@@ -120,7 +120,8 @@ public final class NpcQuestScreen extends Screen {
             // Under the page arrows; on short screens it fits between them (the label scrolls).
             boolean roomy = panelHeight >= 214;
             Component label = Component.translatable("bleachmod.dialogue.urahara.trade_lure", OrderProgression.LURE_FRAGMENT_COST);
-            tradeLure = addRenderableWidget(Button.builder(label,
+            Component brief = Component.translatable("bleachmod.dialogue.urahara.trade_lure.short", OrderProgression.LURE_FRAGMENT_COST);
+            tradeLure = addRenderableWidget(Button.builder(brief,
                     button -> NetworkHandler.sendToServer(new OrderActionC2S(OrderActionC2S.Action.TRADE_LURE, null)))
                     .bounds(roomy ? left + 8 : left + 42, roomy ? top + 190 : top + 166,
                             roomy ? split - left - 16 : split - left - 84, 20)

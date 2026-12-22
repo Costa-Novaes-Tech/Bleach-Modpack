@@ -475,7 +475,8 @@ public final class JournalScreen extends LayoutScreen {
                             .append(Component.translatable("bleachmod.order.area", o.areaRadius)));
             int[] reward = OrderCards.reward(o, OrderTemplateRegistry::get, OrderTemplateRegistry::byType);
             ctx.text("order_reward_sp", Component.translatable("bleachmod.order.journal.reward_sp", reward[0]));
-            ctx.text("order_reward_fragments", Component.translatable("bleachmod.order.journal.reward_fragments", reward[1]));
+            ctx.text("order_reward_fragments", reward[1] == 0 ? Component.empty()
+                    : Component.translatable("bleachmod.order.journal.reward_fragments", reward[1]));
             ctx.value("order_chain", OrderCards.chainRatio(o));
             ctx.text("order_soul_state", o.plusTurned ? Component.translatable("bleachmod.order.toast.plus_turned") : Component.empty());
 

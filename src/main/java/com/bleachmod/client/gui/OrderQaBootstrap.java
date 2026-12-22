@@ -164,6 +164,9 @@ public final class OrderQaBootstrap {
 
     private static void script() {
         after(30, OrderQaBootstrap::setup);
+        // The class selection screen reopens until the created character reaches the client.
+        for (int i = 0; i < 30; i++) after(1, () -> mc().setScreen(null));
+        until("character", () -> mc().screen == null);
         // 1. Alerts: Rukia's relay, the pill with the weak signal, then the own device.
         offer(OrderType.PURIFICATION, 110);
         shot(30, "01-toast-rukia");
@@ -208,14 +211,16 @@ public final class OrderQaBootstrap {
         onServer(30, p -> {
             var soul = OrderArrivalDirector.plus(order.id);
             p.teleportTo(p.serverLevel(), soul.getX(), soul.getY(), soul.getZ() - 2, 0, 0);
-            look = soul.position().add(0, 1.3, 0);
+            lookMob = soul;
         });
+        after(15, () -> { });
         press(true);
         after(1, () -> { });
         shot(16, "11-konso-hold");
         until("konso", () -> order.state == OrderState.CLAIMABLE);
         shot(8, "12-soul-ascending");
         press(false);
+        after(1, () -> lookMob = null);
         offer(OrderType.PLUS_RESCUE, 60);
         arrive();
         hollowOut("rescue hollow 2");
@@ -257,6 +262,8 @@ public final class OrderQaBootstrap {
         // 7. The journal with the real server data.
         after(10, () -> JournalScreen.openOnOrders());
         shot(30, "19-journal-orders");
+        after(5, () -> ((JournalScreen) mc().screen).onAction("order_claim"));
+        shot(25, "19b-journal-claimed");
         after(5, () -> mc().setScreen(null));
 
         // 8. The device: first person closed and open, third person open, belt.

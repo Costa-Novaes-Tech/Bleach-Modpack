@@ -935,6 +935,7 @@
   "bleachmod.lure.disabled": "A isca está desligada neste servidor",
   "bleachmod.lure.locked": "Ainda não sabe usar a isca",
   "bleachmod.dialogue.urahara.trade_lure": "Trocar %s fragmentos de máscara por uma isca",
+  "bleachmod.dialogue.urahara.trade_lure.short": "Isca: %s fragmentos",
   "bleachmod.config.lure_enabled": "Isca de Hollow ligada (a isca pode ser usada)",
   "message.bleachmod.order.request.stage": "Pedir ordem exige um Denreishinki próprio.",
   "message.bleachmod.order.request.wait": "A Soul Society ainda não liberou outro pedido.",

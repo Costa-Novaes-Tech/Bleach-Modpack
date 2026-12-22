@@ -120,7 +120,9 @@ public final class OrderHud {
                 default -> "missed";
             };
             add(mc, lines, Component.translatable("bleachmod.order.toast." + key), accent, textW);
-            add(mc, lines, type, alert.kind == OrderAlertS2C.Kind.MISSED ? GREY : TEXT, textW);
+            // The "already resolved" title is the type name itself.
+            if (alert.kind != OrderAlertS2C.Kind.RESOLVED_BY_OTHER)
+                add(mc, lines, type, alert.kind == OrderAlertS2C.Kind.MISSED ? GREY : TEXT, textW);
         }
 
         int h = Math.max(30, 12 + lines.size() * 10 + (offer ? 4 : 0));

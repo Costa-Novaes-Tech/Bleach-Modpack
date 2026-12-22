@@ -609,3 +609,23 @@ Os personagens nascem onde aparecem no anime, e o arco vai da MAIN-SUB-01 à MAI
     - o custo dessas 250 inspeções pode causar um travamento único quando a loja é colocada;
     - o spawn da Soul Society fica colado numa parede;
     - o retorno no Modo História usa o item `travel_human_world` e leva à cidade, não ao subsolo.
+
+### Denreishinki jogável: ordens, isca e Menos — 22/12/2026
+
+Contratos: [sistema](denreishinki-sistema-2026-12-20.md) e [visual](denreishinki-visual-ux-2026-12-20.md). Schema do `PlayerData`: 14 (tag `orders`; save antigo começa vazio e nada é perdido).
+
+**Onde está cada parte:**
+- `common/order`: `OrderService` (ritmo, estados, crédito por dano), `OrderSitePicker` (local), `OrderRewards` (SP e contra grind), `OrderProgression` (aparelho na M4 e troca com o Urahara), `LureService` e `lure/` (isca), `arrival/` (chegada, alma Plus e Konsō).
+- `client/order`, `client/hud/OrderHud`, `client/hud/LureHud`, `client/gui/order`: aviso, faixa de Reiatsu, aba Ordens, aparelho e efeitos.
+- Modelos de ordem em `data/bleachmod/orders/*.json`, copiados para `<save>/bleachmod/orders`; `/bleachreload quests` recarrega.
+- Teste no jogo: `/bleachdev order offer|here <tipo>`, `/bleachdev order clear`, `/bleachdev lure start|menos`. Opção de servidor `lureEnabled` em `bleachmod-server.toml`.
+- Captura: `xvfb-run -a ./gradlew runClient -PorderQa=true`; as 34 imagens estão em [`denreishinki/captura-2026-12-22/`](denreishinki/captura-2026-12-22/).
+
+**Diferenças em relação aos documentos:**
+- "Acompanhar" usa a tecla **Y**: a G do protótipo já troca de forma.
+- Com pouca largura de tela, o aviso aparece à esquerda, abaixo do painel de status, e não no topo.
+- O Menos da isca rende 4 fragmentos de máscara, sem SP. A isca paga 3 SP por abate, até 48 abates por dia.
+- Todo Shinigami segue o caminho do Substituto: o personagem ainda não guarda a origem (`OrderEligibility.isBornShinigami`).
+- O Distintivo de Substituto é só um gancho (`OrderDeviceStage.SUBSTITUTE_BADGE`).
+
+**Não verificado:** co-op com dois jogadores reais, sons (a máquina de captura não tem áudio), escolha de local em vilas e relevo natural durante o jogo, e a calibragem de SP por hora.

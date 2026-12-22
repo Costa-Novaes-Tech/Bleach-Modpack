@@ -133,7 +133,9 @@ public final class OrderClientEvents {
         boolean beep = QUEUE.tick(ticks, new OrderAlertQueue.Context(combat, busy, data.doNotDisturb), alert -> {
             if (!alert.needsOrder()) return 0;
             OrderInstance order = data.find(alert.orderId);
-            return order != null && open(order) ? order.expiresAt : OrderAlertQueue.GONE;
+            // Once there, the offer is old news.
+            if (order == null || !open(order) || alert.kind == OrderAlertS2C.Kind.OFFER && order.arrived) return OrderAlertQueue.GONE;
+            return order.expiresAt;
         });
         if (beep) mc.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.ORDER_BEEP.get(), 1.0F, 1.0F));
         while (ModKeybinds.TRACK_ORDER.consumeClick()) if (mc.screen == null) track();

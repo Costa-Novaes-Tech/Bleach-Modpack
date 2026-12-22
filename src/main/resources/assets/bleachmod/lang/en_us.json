@@ -935,6 +935,7 @@
   "bleachmod.lure.disabled": "The lure is disabled on this server",
   "bleachmod.lure.locked": "You do not know how to use the lure yet",
   "bleachmod.dialogue.urahara.trade_lure": "Trade %s mask fragments for a lure",
+  "bleachmod.dialogue.urahara.trade_lure.short": "Lure: %s fragments",
   "bleachmod.config.lure_enabled": "Hollow lure enabled (the lure can be used)",
   "message.bleachmod.order.request.stage": "Requesting orders needs your own Denreishinki.",
   "message.bleachmod.order.request.wait": "The Soul Society has not cleared another request yet.",

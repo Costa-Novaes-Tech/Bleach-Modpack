@@ -179,7 +179,7 @@ O mapa de Zanpakutōs prende Shikai e Bankai à era (Z2) e põe a Bankai na era 
 
 ### M12-02 — Ordens do Denreishinki e isca de Hollow — `DECIDIDO` em 20/12/2026
 
-Ficha: [sistema do Denreishinki](../planejamento/denreishinki-sistema-2026-12-20.md). Resumo:
+Implementado em 22/12/2026 (andamento na seção 5 da [revisão consolidada](../planejamento/revisao-consolidada-2026-12-18.md)). Ficha: [sistema do Denreishinki](../planejamento/denreishinki-sistema-2026-12-20.md). Resumo:
 - Tipos da era 01: Purificação, Resgate de alma Plus, Matilha, Hollow em fuga e "já resolvida" (rara).
 - Ordens chegam sozinhas (~8–12 min) e a pedido (espera ~3 min), no máximo 2 pendentes; expiram sem punição.
 - Acontecem ao redor do jogador, a 48–160 blocos, preferindo pontos de interesse.
