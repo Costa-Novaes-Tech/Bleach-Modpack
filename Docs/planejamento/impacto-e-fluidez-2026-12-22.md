@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A implementação ainda não começou.
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) terminou e espera liberação: resultados na seção 14.
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -374,3 +374,82 @@ Mudam de tempo, por decisão, os testes atuais da Senbonzakura que contam dano n
 - Rastros por arma, reação do alvo, quadro de impacto e os avisos de Benihime, Nozarashi, Quincy e Hollow são projeto, sem protótipo.
 - O aviso foi gravado só como desenho, sem técnica ligada a ele.
 - A liberação da Shikai da Nozarashi não foi gravada.
+
+## 14. Resultados da etapa 1: desempenho e ajuste de imagem (22/12/2026)
+
+**A meta da seção 3 é cumprida na média, em todas as distâncias, com o ajuste de imagem aplicado.** Alguns quadros isolados ainda passam dela (p95, abaixo). Tudo foi feito numa cópia fora do repositório: nenhum código entrou.
+
+| Arquivo em [`etapa-1/`](impacto-e-fluidez/etapa-1/) | O que mostra |
+|---|---|
+| **`lado-a-lado-2-terceira-pessoa-do-jogo.mp4`** | Comece por este: hoje, protótipo e nova, na câmera real do jogo |
+| `lado-a-lado-1-lateral.mp4`, `lado-a-lado-3-primeira-pessoa.mp4` | O mesmo, na câmera do estudo e em primeira pessoa |
+| `nova-*.mp4` | A versão nova sozinha, em 1280×720 |
+| `01` a `03` (`.jpg`) | As três versões nos mesmos ticks |
+| `04-alvo-visivel.jpg` | O alvo entre os ticks 11 e 18, protótipo e nova |
+
+### Desempenho
+
+Milissegundos por quadro, um uso ativo, ticks 0 a 57. "Nosso" é o cálculo das pétalas mais o envio dos vértices: é o que a meta mede. "Desenho" é a placa simulada por software, que numa placa real sai do processador.
+
+| Distância | Meta | Protótipo: nosso, média / p95 | **Nova: nosso, média / p95** | Nova: desenho, média / p95 | Pétalas, protótipo → nova |
+|---|---|---|---|---|---|
+| Perto (~7 blocos) | 1,0 | 1,43 / 2,08 | **0,61 / 0,89** | 0,59 / 0,84 | 1.466 → 1.328 |
+| Primeira pessoa | 1,0 | 1,20 / 1,90 | **0,55 / 0,85** | 0,80 / 1,14 | 1.156 → 1.233 |
+| 24 blocos | 0,5 | 1,39 / 1,97 | **0,37 / 0,53** | 0,34 / 0,47 | 1.461 → 601 |
+| 48 blocos | 0,1 | 1,27 / 1,69 | **0,07 / 0,13** | 0,06 / 0,10 | 1.461 → só o corpo |
+| Perto, **primeiro uso** da sessão | 1,0 | 2,95 / 5,36 | **0,72 / 1,46** | 0,60 / 0,89 | |
+
+- **Máquina:** 4 núcleos virtuais Xeon a 2,1 GHz, Java 17, Mesa llvmpipe, 960×540, distância de visão 5. Mesmo palco, mesmas cenas e nenhum vídeo sendo gravado durante a medição.
+- **Amostra:** 254 quadros perto, cerca de 85 em cada uma das outras linhas. A contagem de pétalas inclui as soltas.
+- **Os 2,2 a 4,6 ms do estudo eram o total**, com o desenho por software junto. No mesmo critério, perto, em regime: 2,20 ms no protótipo e 1,20 na nova.
+- **Onde o p95 passa da meta:** 24 blocos (0,53), 48 blocos (0,13) e o primeiro uso perto (1,46).
+- A alocação caiu de 560 a 1.100 KB por quadro para cerca de 1 KB.
+- **Primeiro uso:** sem cuidado, custava 1,57 ms de média, porque o Java ainda não tinha otimizado o laço. Agora a técnica é calculada sem aparecer nos 5 s após entrar no mundo. Isso custa ~216 ms no total, ~2 ms por tick.
+- A marca no chão (`GroundGlyph`) não entra nesta conta.
+
+**De onde veio o ganho:** arrays simples no lugar de objetos; conta feita no espaço da câmera, com a matriz aplicada só às amostras da curva; seno e cosseno de cada pétala calculados uma vez; e dois desenhos por quadro.
+
+### Imagem
+
+| Pedido | O que mudou |
+|---|---|
+| Cabeça bem mais clara | Pétalas próprias, quase brancas, e um halo suave. Brilho das partes claras (p95, de 0 a 255): 176 → 222 na lateral, 183 → 224 em primeira pessoa |
+| Sem virar clarão | Branco estourado: no máximo 0,44% da tela. O halo enfraquece diante do alvo e perto da câmera |
+| Meio mais cheio | Um corpo **opaco** de pétalas sob as soltas, no lugar da fita translúcida |
+| Alvo visível | O fluxo abre espaço para o corpo inteiro do alvo, e não só para o peito |
+
+**Dois defeitos do protótipo, achados quadro a quadro:**
+1. O braço direito cobria a cabeça e o peito do alvo por ~14 quadros (0,23 s) antes do primeiro acerto. O estudo não tinha visto.
+2. Na câmera real do jogo, a espiral subia até a cabeça e tampava a visão do próprio jogador. Agora reúne na altura da cintura. Em primeira pessoa, reúne à frente e embaixo, com um braço para cada lado.
+
+O dano não mudou: ticks 14, 25 e 36, com 4,72 por acerto.
+
+### Régua (seção 7)
+
+Notas minhas, quadro a quadro, a 60 quadros por segundo.
+
+| Critério | Hoje | Protótipo | **Nova** | Por quê, na nova |
+|---|---|---|---|---|
+| Antecipação | 0 | 2 | **2** | Primeiro dano no tick 14, com pose e reunião das pétalas |
+| Caminho | 0 | 2 | **2** | Corpo contínuo, da espada ao alvo e de volta |
+| Contato | 0 | 1 | **1** | O risco do corte só aparece ~2 ticks depois do dano, preso pela pausa. O alvo só tem a reação padrão do Minecraft |
+| Acomodação | 1 | 2 | **2** | Volta para a espada; as soltas caem e encolhem |
+| Ritmo | 0 | 2 | **2** | Três corpos fora de sincronia, com fases distintas |
+| Leitura | 2 | 0 | **1** | Alvo principal visível. Em primeira pessoa, o fluxo cobre as pernas dele e os alvos ao lado por alguns quadros |
+| **Total** | **3** | **9, com um zero** | **10** | Passa no aceite: 9 e nenhum zero |
+
+O protótipo tinha recebido 11 no estudo. **Corrijo para 9 com um zero**, pelo alvo coberto e pelo contato atrasado: ele não passaria no aceite.
+
+### O que ainda fica abaixo da referência
+
+- **Contato fraco.** Falta o golpe pesar: reação do alvo, corte no tick exato e rastro. É o RV-1, na etapa 2.
+- **O aviso no chão e a chegada do personagem junto ao alvo não existem aqui.** Na referência, os dois ajudam a contar o golpe.
+- **O dono fica coberto da cintura para baixo por ~0,4 s** na saída, visto de trás.
+- **De frente para a câmera, a cabeça vira um tufo redondo** e perde a ponta.
+- **A luz não alcança o cenário:** o fluxo brilha, mas chão e personagens não respondem.
+
+A comparação usa a decupagem escrita das referências: os vídeos não foram abertos nesta etapa.
+
+### Não verificado
+
+Placa de vídeo real, Oculus e outros shaders, dois jogadores, rede lenta, vários usos ao mesmo tempo, alvo em movimento, terreno irregular e lugar fechado. O halo usa mistura aditiva e é o novo ponto de risco com shaders; o corpo e as pétalas são recortados. As opções de conforto ainda não estão ligadas ao halo: entram com a base comum.
