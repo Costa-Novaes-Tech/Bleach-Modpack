@@ -1,10 +1,11 @@
 package com.bleachmod.server.events;
 
-import com.bleachmod.common.posture.SheathedWeapon;import com.bleachmod.Reference;
+import com.bleachmod.Reference;
 import com.bleachmod.common.CombatBalance;
 import com.bleachmod.common.data.AttributeData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.NetworkHandler;
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.common.technique.TechniqueService;
 import com.bleachmod.common.network.s2c.DamageIndicatorS2C;
 import com.bleachmod.init.ModItems;

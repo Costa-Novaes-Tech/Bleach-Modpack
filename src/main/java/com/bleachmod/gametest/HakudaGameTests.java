@@ -93,6 +93,20 @@ public final class HakudaGameTests {
     }
 
     @GameTest(template = "empty", batch = "posture")
+    public static void sheathedSwordLendsNoEnchantment(GameTestHelper h) {
+        var stack = new ItemStack(ModItems.RYUJIN_JAKKA.get());
+        var sharpness = net.minecraft.world.item.enchantment.Enchantments.SHARPNESS;
+        stack.enchant(sharpness, 5);
+        float drawn = net.minecraft.world.item.enchantment.EnchantmentHelper.getDamageBonus(stack, net.minecraft.world.entity.MobType.UNDEFINED);
+        SheathedWeapon.mark(stack);
+        h.assertTrue(drawn > 0 && net.minecraft.world.item.enchantment.EnchantmentHelper.getDamageBonus(stack,
+                net.minecraft.world.entity.MobType.UNDEFINED) == 0 && stack.getEnchantmentLevel(sharpness) == 0, "Punch kept Sharpness");
+        SheathedWeapon.clear(stack);
+        h.assertTrue(stack.getEnchantmentLevel(sharpness) == 5, "Enchantment lost");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "posture")
     public static void sheathedStackUsesTheFistProfile(GameTestHelper h) {
         var stack = new ItemStack(ModItems.RYUJIN_JAKKA.get());
         var sword = WeaponRegistry.getAttributes(stack);
