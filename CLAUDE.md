@@ -34,7 +34,7 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
 - Nunca remova acesso de saves antigos: mudança de save ganha migração leniente e GameTest.
 - Prêmio de missão de capacidade só **disponibiliza**; quem compra é o jogador com SP (decisões D3, D5, R-1).
 - Todo GameTest existente tem de continuar passando; nunca desative nem afrouxe teste.
-- **Visual congelado**, só correções, até o arco do Substituto ficar jogável. Cinemáticas novas: só especificar.
+- **Visual congelado**, só correções, até o arco do Substituto ficar jogável. Exceção aprovada em 22/12/2026: o pacote `Docs/planejamento/impacto-e-fluidez-2026-12-22.md`. Cinemáticas novas: só especificar.
 - **Higiene adiada:** não reorganize o repositório, não mova evidências e não mexa em `GEMINI.md` nem em `.agents/` sem o usuário falar com a equipe.
 - Commit e push só na branch de trabalho da sessão. PR só se o usuário pedir.
 
