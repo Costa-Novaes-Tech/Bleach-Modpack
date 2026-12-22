@@ -630,8 +630,28 @@ Contratos: [sistema](denreishinki-sistema-2026-12-20.md) e [visual](denreishinki
 
 **Não verificado:** co-op com dois jogadores reais, sons (a máquina de captura não tem áudio), escolha de local em vilas e relevo natural durante o jogo, e a calibragem de SP por hora.
 
-### Postura de combate e Combat Hotbar — em andamento, aprovado em 22/12/2026
+### Postura de combate e Combat Hotbar — feita em 22/12/2026
 
-Ficha: [postura de combate](postura-combate-2026-12-22.md). O usuário aprovou PC-1 a PC-16 (opção A em todas). Revisões registradas: REV-CMB-02 no M06 e a roda do Kidō no M14-01A.
+Ficha: [postura de combate](postura-combate-2026-12-22.md), com os desvios na seção 8.1. O usuário aprovou PC-1 a PC-16 (opção A em todas). Revisões registradas: REV-CMB-02 no M06 e a roda do Kidō no M14-01A. Nenhuma mudança de schema: a postura não é salva.
 
-**Plano:** base comum (postura, marca de embainhada, motivo das recusas, fila de comando) e depois cinco fatias em paralelo: entrada, barra, corpo e som, Hakuda e recusas, ícones.
+**Como jogar:** C saca e guarda; segurar C ergue os punhos. Em postura, 1–4 são as técnicas, 5–9 pegam o item, F responde pelo Kidō (ainda sem feitiços). H, N e B ficaram livres.
+
+**Onde está cada parte:**
+- `common/posture`: `PostureService` (estado no servidor), `SheathedWeapon` (marca de embainhada no item), `PostureKeys` e `SlotStatus` (regras puras de tecla e de slot).
+- `common/technique`: `TechniqueRefusal` (motivos), `TechniqueInput` (fila de 6 ticks), `TechniqueCost`.
+- `client/posture`, `client/input/PostureInput` e `KeyMigration`, `client/hud/posture` (barra), `client/model/PosturePose`.
+- Ícones em `textures/gui/technique/<identidade>/<id>.png`; geradores de ícones e sons em `tools/posture`.
+- Opções no `bleachmod-client.toml`: barra, nomes sempre, painel antigo, reduzir movimento, apertar uma vez.
+- Captura: `xvfb-run -a ./gradlew runClient -PpostureQa=true` (`-PpostureQaWidth` e `-PpostureQaHeight` mudam o tamanho). Imagens em [`postura-combate/captura-2026-12-22/`](postura-combate/captura-2026-12-22/).
+
+**Erro antigo corrigido:** o pacote de aparência passava pelas migrações de save antigo a cada envio, e o cliente mostrava como compradas técnicas que o servidor recusava. Agora ele vai marcado como parcial (`PlayerData.PARTIAL_SYNC`).
+
+**Testes:** 650 GameTests em duas rodadas com o mundo apagado (eram 609) e `regressionTest` com 231 cenários.
+
+**Não verificado:** sons (a máquina não tem áudio), dois jogadores reais, latência, tempos de tocar e segurar C na mão, o modpack completo e a migração de um `options.txt` personalizado de verdade (só a regra foi testada).
+
+**Pendências pequenas:**
+- Em tela muito baixa (854×480), o texto da postura de guarda encosta na linha de recusa.
+- Barra de pulo do cavalo por cima da nossa barra.
+- "Ocupado" não mostra a esquiva antes do aperto; a recusa explica.
+- Durante o Jinzen, os outros jogadores ainda veem a pose de guarda.

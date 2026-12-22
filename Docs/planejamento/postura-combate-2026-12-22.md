@@ -231,7 +231,7 @@ O dano de Hakuda passa a olhar a postura, além da mão vazia. A mão vazia comu
 | O que os outros veem | Como |
 |---|---|
 | Embainhada, sacando, sacada | Já existe |
-| Punhos erguidos | Valor novo (4) em `carryState`, no mesmo pacote de aparência. Hoje o campo aceita de 0 a 3 |
+| Punhos erguidos | Campo próprio `posture` no pacote de aparência; `carryState` continua de 0 a 3 |
 | Guarda baixa com a espada | Pose do playerAnimator abaixo do combo (2000) e da guarda (3000); some ao atacar ou correr |
 | Recitação | Mãos juntas, anel e luz. Vem com os feitiços |
 | Som de sacar e guardar | Posicional, 16 blocos |
@@ -295,7 +295,7 @@ O resto detalha pontos que o M14-01A deixou abertos: gesto e tecla dos punhos (P
 | `common/posture/SheathedWeapon` | Marca de embainhada no item e retirada dos atributos de dano |
 | `common/technique/TechniqueRefusal` | Motivos; `authorize` passa a devolver o motivo |
 | `common/network/c2s/PostureC2S`, `s2c/TechniqueResultS2C`, `NetworkHandler` | Pedido de gesto e resposta |
-| `CharacterData`, `ZanpakutoCarry`, `StatusData` | `carryState` 4 e fila de 6 ticks |
+| `CharacterData`, `ZanpakutoCarry`, `StatusData` | Postura sincronizada em campo próprio e fila de 6 ticks |
 | `client/posture/ClientPosture` | Postura atual, lida pelas três fatias |
 | `lang/pt_br.json`, `en_us.json` | Todos os textos, para as fatias não disputarem o arquivo |
 
@@ -320,7 +320,7 @@ Duas fatias não podem tocar em `BleachClient`: a 1 registra também o overlay d
 - trocar de forma mantém a recarga por slot;
 - cada recusa devolve um motivo, e nenhum caminho de `authorize` fica mudo;
 - a fila executa uma vez só, expira em 6 ticks e não fura custo nem recarga;
-- `carryState` 4 vai e volta; valor desconhecido vira ausente;
+- a postura vai e volta no pacote; valor desconhecido vira nenhuma;
 - a migração cobre padrão, personalizado, arquivo sem as linhas e arquivo ilegível (lógica pura, sem cliente);
 - a regra de estado do slot (prioridade da 5.4) é função pura e testada caso a caso.
 
@@ -329,6 +329,18 @@ Os testes atuais `CarryGameTests`, `BetterCombatGameTests`, `TechniqueDefinition
 **Captura:** `xvfb-run -a ./gradlew runClient -PpostureQa=true`, em `run/posture-qa`, repetindo os sete protótipos: exploração, três formas, cada estado, transição quadro a quadro, Hakuda, F sem feitiço, terceira pessoa, tela a 1280×720 e a 854×480. No primeiro uso da pasta é preciso `onboardAccessibility:false` no `options.txt`; sem isso o cliente para na tela de acessibilidade.
 
 **Só dá para conferir jogando:** o tempo de segurar C e tocar F, a troca com latência real, e o que dois jogadores veem um do outro.
+
+### 8.1. O que ficou diferente na implementação
+
+| Ponto | Como ficou |
+|---|---|
+| PC-15 no servidor | Um GameTest antigo exige que Hirenkyaku e Sprenger funcionem sem o arco. A regra do servidor não mudou; quem exige o arco são as teclas 1–4, que só valem em postura |
+| Combo de socos | Só com a Zanpakutō na hotbar, embainhada no slot. Sem ela, os punhos sobem e o soco é o do Minecraft |
+| Efeitos ligados à espada | Erguer os punhos encerra Ignição e campos ativos, como já acontecia ao trocar de item. A forma continua |
+| Segurar C em Hakuda | Abaixa os punhos com a espada sacada; tocar C volta ao item anterior |
+| Barra desligada (`COMBAT_BAR`) | Tudo volta ao Minecraft: 1–4, F e Q são os originais, e as técnicas só saem por teclas remapeadas |
+| Asauchi | Medalhão, a frase e os itens 5–9 |
+| Mensagens de sucesso | Saíram do chat e da barra de ação; o estado "em uso" cobre o tapa-olho e a Sede de Batalha |
 
 ## 9. Riscos
 
