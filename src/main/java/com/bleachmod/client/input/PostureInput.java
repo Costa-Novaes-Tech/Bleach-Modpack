@@ -11,7 +11,6 @@ import com.bleachmod.common.network.c2s.ExecuteTechniqueSlotC2S;
 import com.bleachmod.common.network.c2s.PostureC2S;
 import com.bleachmod.common.posture.CombatPosture;
 import com.bleachmod.common.posture.PostureKeys;
-import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.common.technique.TechniqueRefusal;
 import com.bleachmod.init.ModItems;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -103,6 +102,8 @@ public final class PostureInput {
     }
 
     private static void toggleFists() {
+        // The server may move the selection to the sword: remember where to go back to.
+        if (ClientPosture.raw() == CombatPosture.NONE) previousSlot = Minecraft.getInstance().player.getInventory().selected;
         NetworkHandler.sendToServer(new PostureC2S(ClientPosture.raw() == CombatPosture.HAKUDA
                 ? PostureC2S.Action.LOWER_FISTS : PostureC2S.Action.RAISE_FISTS));
     }
@@ -167,11 +168,7 @@ public final class PostureInput {
             }
         }
         if (PostureKeyContext.IN_POSTURE.isActive() && mc.options.keyDrop.getKey().equals(key)) {
-            var held = mc.player.getMainHandItem();
-            boolean sword = SheathedWeapon.is(held) || PlayerCapability.get(mc.player)
-                    .map(d -> Reference.RACE_SHINIGAMI.equalsIgnoreCase(d.getCharacter().getRace())
-                            && held.is(ZanpakutoCarry.item(d.getCharacter().getZanpakutoIdentity()))).orElse(false);
-            if (sword) mc.player.displayClientMessage(
+            if (!mc.player.getMainHandItem().isEmpty()) mc.player.displayClientMessage(
                     Component.translatable("message.bleachmod.posture.drop_locked"), true);
         }
     }
