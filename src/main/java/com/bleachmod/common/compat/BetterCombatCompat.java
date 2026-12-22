@@ -1,5 +1,7 @@
 package com.bleachmod.common.compat;
 
+import com.bleachmod.common.posture.SheathedWeapon;
+import net.minecraft.resources.ResourceLocation;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.technique.*;
@@ -29,6 +31,11 @@ public final class BetterCombatCompat {
         Swing(ServerPlayer p){owner=p;tick=p.level().getGameTime();allowed=canAttack(p);}
     }
     private BetterCombatCompat(){ }
+    /** Fist profile of weapon_attributes/hakuda.json; no item has this id. */
+    public static final ResourceLocation HAKUDA=new ResourceLocation(Reference.MOD_ID,"hakuda");
+    public static final double HAKUDA_REACH=2.55;
+    /** Stacks whose swings the server validates: the pilot swords and the punch of a sheathed weapon. */
+    public static boolean controlled(ItemStack stack){return pilot(stack) || SheathedWeapon.is(stack);}
     public static boolean managed(ItemStack stack){return BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(Reference.MOD_ID);}
     public static boolean pilot(ItemStack stack){return stack.is(ModItems.ASAUCHI.get()) || stack.is(ModItems.RYUJIN_JAKKA.get()) || stack.is(ModItems.HYORINMARU.get()) || stack.is(ModItems.BENIHIME.get()) || stack.is(ModItems.SENBONZAKURA.get());}
     public static boolean excluded(ItemStack stack){return managed(stack) && !pilot(stack);}
@@ -38,9 +45,9 @@ public final class BetterCombatCompat {
             && PlayerCapability.get(p).map(BetterCombatCompat::stateAllows).orElse(true)
             && (!(p instanceof ServerPlayer server) || !com.bleachmod.common.technique.JinzenService.active(server) && !ReleaseAnimationService.busy(server) && !ElementalTechniqueService.busy(server) && !SenbonzakuraTechniqueService.busy(server) && !BenihimeTechniqueService.busy(server));}
     public static void comboChanged(Player player,int combo){
-        if(player instanceof ServerPlayer p && combo>=0 && pilot(p.getMainHandItem())){
+        if(player instanceof ServerPlayer p && combo>=0 && controlled(p.getMainHandItem())){
             CURRENT.set(new Swing(p));
-            if(CURRENT.get().allowed && combo>=0 && combo<=2 && p.getMainHandItem().is(ModItems.SENBONZAKURA.get())){
+            if(CURRENT.get().allowed && combo>=0 && combo<=2 && p.getMainHandItem().is(ModItems.SENBONZAKURA.get()) && !SheathedWeapon.is(p.getMainHandItem())){
                 Vec3 f=SenbonGeometry.forward(p.getYRot()),o=p.position().add(0,1.2,0);
                 float trailRadius=SenbonzakuraTechniqueService.hakuteiken(p) ? 2.8F : 1.5F;
                 var packet=new SenbonPetalsS2C(SenbonPetalsS2C.MELEE_TRAIL,o,f,trailRadius,0.0F,combo,(int)(p.level().getGameTime()*31+p.getId()),p.getId());
@@ -55,7 +62,7 @@ public final class BetterCombatCompat {
     public static void clear(){CURRENT.remove();}
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void attack(AttackEntityEvent event){
-        if(!(event.getEntity() instanceof ServerPlayer p) || !pilot(p.getMainHandItem()))return;
+        if(!(event.getEntity() instanceof ServerPlayer p) || !controlled(p.getMainHandItem()))return;
         if(!canAttack(p)){event.setCanceled(true);return;}
         var swing=current(p);if(swing==null)return;
         Entity target=event.getTarget();
@@ -65,6 +72,7 @@ public final class BetterCombatCompat {
         swing.targets.add(target.getId());
     }
     public static double reachLimit(ServerPlayer p){
+        if(SheathedWeapon.is(p.getMainHandItem()))return HAKUDA_REACH;
         double r=3.05;
         var reach=p.getAttribute(ForgeMod.ENTITY_REACH.get());
         if(p.getMainHandItem().is(ModItems.SENBONZAKURA.get()) && PlayerCapability.get(p).map(d->d.getCharacter().getZanpakutoIdentity().equals(CharacterData.SENBONZAKURA) && d.getCharacter().getActiveForm().equals("bankai")).orElse(false)

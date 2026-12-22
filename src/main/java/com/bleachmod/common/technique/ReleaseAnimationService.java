@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.network.SyncHelper;
@@ -67,7 +68,7 @@ public final class ReleaseAnimationService {
         var r=ACTIVE.get(p.getUUID());if(r==null)return;
         var d=PlayerCapability.get(p).orElse(null);
         if(d==null || !d.getStatus().hasCreatedCharacter() || !p.isAlive() || p.isSpectator() || !p.level().dimension().equals(r.dimension)
-                || !p.getMainHandItem().is(r.weapon) || !d.getCharacter().getZanpakutoIdentity().equals(r.identity)
+                || !p.getMainHandItem().is(r.weapon) || SheathedWeapon.is(p.getMainHandItem()) || !d.getCharacter().getZanpakutoIdentity().equals(r.identity)
                 || !d.getCharacter().getActiveForm().equals(r.committed?r.form:r.oldForm)) { cancel(p);return; }
         long age=p.level().getGameTime()-r.start;
         p.setSprinting(false);

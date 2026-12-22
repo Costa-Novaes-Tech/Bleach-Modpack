@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.data.PlayerData;
@@ -76,7 +77,7 @@ public final class JinzenService {
         boolean still = dx * dx + dz * dz <= JinzenSession.START_SPEED_SQ
                 && motion.x * motion.x + motion.z * motion.z <= JinzenSession.START_SPEED_SQ;
         StartResult result = gate(open, character != null && character.isFirstZanpakutoChosen(),
-                player.getMainHandItem().is(ModItems.ASAUCHI.get()), player.onGround(), still,
+                player.getMainHandItem().is(ModItems.ASAUCHI.get()) && !SheathedWeapon.is(player.getMainHandItem()), player.onGround(), still,
                 LAST_DAMAGE.getOrDefault(player.getUUID(), Long.MIN_VALUE), now);
         if (result == StartResult.STARTED) {
             JinzenSession session = new JinzenSession(!character.isInnerWorldAwakened(), now, random);
@@ -94,7 +95,7 @@ public final class JinzenService {
         if (active == null) return Outcome.NONE;
         JinzenSession session = active.session();
         if (!player.isAlive() || player.isSpectator() || player.getInventory().selected != active.slot()
-                || !player.getMainHandItem().is(ModItems.ASAUCHI.get()) || !player.onGround()
+                || !player.getMainHandItem().is(ModItems.ASAUCHI.get()) || SheathedWeapon.is(player.getMainHandItem()) || !player.onGround()
                 || horizontalSq(player.position(), active.origin()) > JinzenSession.MOVE_LIMIT_SQ) return cancel(player);
         int noise = session.noiseStartingAt(now);
         if (noise >= 0 && session.running()) warn(player, noise, now);

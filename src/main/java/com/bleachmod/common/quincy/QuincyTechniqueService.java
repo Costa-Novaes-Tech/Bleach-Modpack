@@ -1,5 +1,6 @@
 package com.bleachmod.common.quincy;
 
+import com.bleachmod.common.technique.TechniqueCost;
 
 
 import com.bleachmod.Reference;
@@ -268,19 +269,16 @@ public final class QuincyTechniqueService {
     public static void executeSeeleSchneider(ServerPlayer player, PlayerData data) {
 
         if (data.getStatus().getTechniqueSlot1CooldownTicks() > 0) {
-
+            TechniqueRefusal.send(player, 1, TechniqueRefusal.Reason.COOLDOWN,
+                    (data.getStatus().getTechniqueSlot1CooldownTicks() + 19) / 20);
             return;
 
         }
 
         var resources = data.getResources();
 
-        if (!resources.canAffordReiatsu(SEELE_PE_COST)) {
-
-            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.low_reiatsu"), true);
-
+        if (TechniqueCost.refuse(player, 1, 0, resources, SEELE_PE_COST)) {
             return;
-
         }
 
 
@@ -322,7 +320,8 @@ public final class QuincyTechniqueService {
     public static void executeLichtRegen(ServerPlayer player, PlayerData data) {
 
         if (data.getStatus().getTechniqueSlot2CooldownTicks() > 0) {
-
+            TechniqueRefusal.send(player, 2, TechniqueRefusal.Reason.COOLDOWN,
+                    (data.getStatus().getTechniqueSlot2CooldownTicks() + 19) / 20);
             return;
 
         }
@@ -330,19 +329,15 @@ public final class QuincyTechniqueService {
         var quincy = data.getQuincy();
 
         if (quincy.isLichtRegenActive()) {
-
+            TechniqueRefusal.send(player, 2, TechniqueRefusal.Reason.BUSY, 0);
             return;
 
         }
 
         var resources = data.getResources();
 
-        if (!resources.canAffordReiatsu(LICHT_REGEN_PE_COST)) {
-
-            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.low_reiatsu"), true);
-
+        if (TechniqueCost.refuse(player, 2, 0, resources, LICHT_REGEN_PE_COST)) {
             return;
-
         }
 
 
@@ -387,7 +382,7 @@ public final class QuincyTechniqueService {
 
                 // In preparation
 
-                player.displayClientMessage(Component.translatable("message.bleachmod.quincy.sprenger_preparing"), true);
+                TechniqueRefusal.send(player, 4, Component.translatable("message.bleachmod.quincy.sprenger_preparing"));
 
                 return;
 
@@ -406,6 +401,7 @@ public final class QuincyTechniqueService {
             // Expired without detonating
 
             dissolveSprenger(player, data, false);
+            TechniqueRefusal.send(player, 4, Component.translatable("message.bleachmod.quincy.sprenger_expired"));
 
             return;
 
@@ -416,7 +412,8 @@ public final class QuincyTechniqueService {
         // Check initial cooldown
 
         if (data.getStatus().getTechniqueSlot4CooldownTicks() > 0) {
-
+            TechniqueRefusal.send(player, 4, TechniqueRefusal.Reason.COOLDOWN,
+                    (data.getStatus().getTechniqueSlot4CooldownTicks() + 19) / 20);
             return;
 
         }
@@ -425,12 +422,8 @@ public final class QuincyTechniqueService {
 
         var resources = data.getResources();
 
-        if (!resources.canAffordReiatsu(SPRENGER_PE_COST)) {
-
-            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.low_reiatsu"), true);
-
+        if (TechniqueCost.refuse(player, 4, 0, resources, SPRENGER_PE_COST)) {
             return;
-
         }
 
 
@@ -459,7 +452,7 @@ public final class QuincyTechniqueService {
 
         if (vertices == null || vertices.size() != 5) {
 
-            player.displayClientMessage(Component.translatable("message.bleachmod.quincy.sprenger_invalid_terrain"), true);
+            TechniqueRefusal.send(player, 4, Component.translatable("message.bleachmod.quincy.sprenger_invalid_terrain"));
 
             return;
 
@@ -503,7 +496,6 @@ public final class QuincyTechniqueService {
 
                 SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.2F, 1.5F);
 
-        player.displayClientMessage(Component.translatable("message.bleachmod.quincy.sprenger_started"), true);
 
         SyncHelper.resources(player);
 
@@ -599,7 +591,6 @@ public final class QuincyTechniqueService {
 
                 SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.5F, 1.2F);
 
-        player.displayClientMessage(Component.translatable("message.bleachmod.quincy.sprenger_detonated"), true);
 
 
 
