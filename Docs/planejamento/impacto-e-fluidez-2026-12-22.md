@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) terminou e espera liberação: resultados na seção 14.
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. A postura de combate já fechou os testes; o início da etapa 2 espera a confirmação do usuário.
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
