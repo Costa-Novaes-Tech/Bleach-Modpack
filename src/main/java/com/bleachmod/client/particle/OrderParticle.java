@@ -43,7 +43,7 @@ public final class OrderParticle extends TextureSheetParticle {
     @Override public ParticleRenderType getRenderType() { return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT; }
 
     @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class Registration {
+    public static final class OrderRegistration {
         @SubscribeEvent
         public static void register(RegisterParticleProvidersEvent e) {
             reg(e, ModParticles.DARK_REIATSU.get(), 30, 0.18F, 0.4F, -0.01F);

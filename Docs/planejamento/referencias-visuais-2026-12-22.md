@@ -1,6 +1,6 @@
 # Referências visuais: Rise of the Fallen e BleachCraft (22/12/2026)
 
-Seis vídeos indicados pelo usuário. Complementa as [referências externas](referencias-externas-e-licoes-2026-12-18.md) e a [revisão dos vídeos de novembro](../poderes/historico/qa-stack/bleachcraft-videos-ecossistema-2026-11-05.md). As propostas da seção 4 **não estão aprovadas**.
+Seis vídeos indicados pelo usuário. Complementa as [referências externas](referencias-externas-e-licoes-2026-12-18.md) e a [revisão dos vídeos de novembro](../poderes/historico/qa-stack/bleachcraft-videos-ecossistema-2026-11-05.md). **RV-1, RV-2 e RV-6 foram aprovadas** pelo usuário em 22/12/2026 ("Aprovo o impacto"); as demais propostas da seção 4 aguardam.
 
 **Regra de uso:** estudar princípio, ritmo e direção de cena. Não copiar cena, modelo, textura, som, símbolo nem código. Nenhum quadro dos vídeos entra no repositório.
 
@@ -42,6 +42,30 @@ Seis vídeos indicados pelo usuário. Complementa as [referências externas](ref
 
 **Onde eles pecam:** o brilho cobre o alvo e o atacante em vários quadros; o tingimento vermelho do dano achata o modelo; o aviso de área é igual para todos os poderes.
 
+### Por que a Senbonzakura deles parece fluida
+
+Decupagem a 15 quadros por segundo (vídeo DfOOnJdxuDs, 0,2–4,2 s).
+
+| Tempo | O que acontece |
+|---|---|
+| 0–0,6 s | As pétalas giram rente ao corpo de Byakuya e viram uma espiral que engrossa. É a antecipação |
+| 0,6–0,9 s | Saem da espiral dois braços, um de cada lado |
+| ~0,9 s | O aviso vermelho aparece sob o alvo |
+| 0,9–1,7 s | Os braços fazem curvas largas e diferentes, e chegam ao alvo em momentos diferentes |
+| ~1,8 s | O aviso pisca amarelo; Byakuya some em riscos e reaparece junto do alvo |
+| 1,8–4 s | As fitas passam pelo alvo, dão a volta e atacam de novo. Não somem: **mudam de tarefa** |
+
+O que cria a fluidez:
+1. **Cada fluxo é um corpo só**, que percorre uma curva. Não são pétalas soltas.
+2. **O corpo tem anatomia:** cabeça clara e brilhante, meio grosso, cauda fina e mais escura.
+3. **As pétalas apontam para onde o fluxo vai.**
+4. **Nada nasce nem morre de repente:** sai do dono, passa pelo alvo, volta.
+5. **Dois fluxos nunca andam iguais.**
+
+**A nossa, no código:** `SenbonPetalEffects` sorteia posições a cada pacote. A forma `STREAM` são 36 pétalas em pontos aleatórios de uma linha reta, e cada `SenbonPetalParticle` segue por conta própria, girando e sumindo em 24 a 34 ticks. Não existe corpo, cabeça nem curva. **Mais partículas não resolvem isso: falta o caminho.**
+
+No golpe do Ichigo (DfddnWyROz3, 16–17,4 s) vale o mesmo cuidado: o arco se forma em ~0,3 s, o chão responde com um anel que cresce, e tudo se desfaz em blocos, sem esmaecer por igual.
+
 ## 3. Onde estamos
 
 | Princípio | Nosso mod hoje |
@@ -66,7 +90,11 @@ Busca por nome e uso, não auditoria completa.
 | **RV-4** | **Liberação vista pelo rival:** quem está perto vê a pose e a frase | Entra com a chamada de nome do M15 |
 | **RV-5** | **Entrada e fim de arena** para chefes de arco | Só em encontros da história, sem virar evento aleatório de mundo |
 | **RV-6** | **Opções:** reduzir clarões, tremor e movimento | Requisito de RV-1 e RV-5 |
+| **RV-7** | **Corpo de fluxo:** um renderizador de curva com cabeça, corpo e cauda, animado a cada quadro. Primeiro a Senbonzakura; depois gelo, fogo e sangue com a mesma base | É a peça que falta para a fluidez. Uma só para todas as Zanpakutōs |
+| **RV-8** | **Régua de fluidez** para toda animação de corpo, técnica e transformação: antecipação, ação, acomodação, e nada que surja ou suma de repente | Vira critério de aceite, conferido em vídeo e não só em imagem parada |
 
-**Ordem sugerida:** RV-6, RV-1 e RV-2 logo depois da postura de combate, porque melhoram todas as Zanpakutōs de uma vez. RV-3 a RV-5 entram com os chefes do próximo arco.
+RV-7 e RV-8 nasceram do pedido do usuário de levar essa qualidade "em tudo": habilidades, combate e transformação. O design do pacote de impacto as detalha para aprovação.
+
+**Ordem (RV-6, RV-1 e RV-2 aprovadas):** RV-6, RV-1 e RV-2 logo depois da postura de combate, porque melhoram todas as Zanpakutōs de uma vez. RV-3 a RV-5 entram com os chefes do próximo arco.
 
 **No bloco atual (postura):** servem só como régua de qualidade para pose, saque e troca de forma. O escopo aprovado (PC-1 a PC-16) não muda.

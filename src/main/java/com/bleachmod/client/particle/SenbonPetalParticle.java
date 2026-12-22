@@ -22,7 +22,7 @@ public final class SenbonPetalParticle extends TextureSheetParticle {
     @Override public int getLightColor(float partial) { return 0xF000F0; }
     @Override public ParticleRenderType getRenderType() { return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT; }
     @Mod.EventBusSubscriber(modid=Reference.MOD_ID, value=Dist.CLIENT, bus=Mod.EventBusSubscriber.Bus.MOD)
-    public static final class Registration {
+    public static final class PetalRegistration {
         @SubscribeEvent public static void register(RegisterParticleProvidersEvent e) {
             e.registerSpriteSet(ModParticles.SENBON_PETAL.get(), sprites ->
                     (SimpleParticleType type, ClientLevel level, double x,double y,double z,double dx,double dy,double dz) ->
