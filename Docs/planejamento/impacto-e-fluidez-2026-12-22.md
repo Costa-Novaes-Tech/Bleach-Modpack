@@ -818,6 +818,8 @@ O alvo dessas técnicas é outro jogador. As nove primeiras foram gravadas com o
 
 - **Testes (23/12/2026):** 677 de 677 GameTests em duas cópias com o mundo apagado, e `regressionTest` com 248 cenários. Cinco são novos: a abertura fere no tick 10; a zona fere em 10, 20, 30 e assim por diante, usada em ticks diferentes do relógio do mundo, só dentro do contorno e com o mesmo número de golpes; cancelar apaga o aviso. Dois testes do Florescer tardio mudaram de tempo, e um deles agora exige que ninguém seja ferido antes de meio segundo.
 - **A Zona Glacial conta do uso:** o último dano cai no tick 80 ou 120, e a zona dura esse tick a mais.
+- **Vídeos e quadros:** em [`preparo-meio-segundo/`](impacto-e-fluidez/preparo-meio-segundo/). O jogador da gravação aparece como rival, para o aviso sair marcado como risco. O aviso termina de encher junto com o dano; na Zona da Bankai, um quadro (1/30 s) depois.
+- **Neve sobre o aviso:** na Zona Glacial da Shikai, a neve cobre o meio do desenho aos poucos. A borda continua visível até o fim da gravação.
 - **Parede e Zona Glacial:** o que protege é uma parede entre o alvo e o dono, que pode andar. Por isso o contorno mostra o círculo inteiro, sem recortar atrás de paredes.
 
 ### Ficaram sem aviso
