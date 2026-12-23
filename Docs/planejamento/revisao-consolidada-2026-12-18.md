@@ -678,7 +678,7 @@ Documento: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), seções 15 a 1
 
 **Mudou no jogo:** o dano do Corte sai entre os ticks 8 e 13 (antes, 0 a 5) e o da Corrente em 14, 25 e 36 (antes, 0, 12 e 24). As duas prendem o jogador por mais tempo: 14 e 38 ticks. Dano, alcance, custo e recarga continuam iguais. Protocolo de rede 2.46.
 
-**Testes:** a sessão de implementação relatou 672 GameTests em duas rodadas com o mundo apagado e `regressionTest` com 248 cenários. A conferência da sessão coordenadora sobre o último commit (`ccd6fc63`) ainda estava rodando quando isto foi escrito; a anterior (`decdd0e4`) passou com 671 em duas rodadas e 248 cenários.
+**Testes da sessão coordenadora** sobre `ccd6fc63`: 672 GameTests em duas rodadas com o mundo apagado e `regressionTest` com 248 cenários.
 
 **Espera o usuário:** preparo de 10 ticks, com aviso, para a abertura do Jardim, o Florescer no fim do prazo e a Zona Glacial. A recomendação é deixar o combo do Renji como está.
 
