@@ -664,3 +664,26 @@ Ficha: [postura de combate](postura-combate-2026-12-22.md), com os desvios na se
 **Bloco aceito em 22/12/2026:** quatro rodadas conferidas pela sessão coordenadora com o mundo apagado, 650 GameTests em cada, e `regressionTest` sem falhas. O próximo bloco é o [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), etapa 2.
 
 **Ainda sem causa provada:** `clearingTargetDuringWindupCancelsTheOriginalAttack` falhou uma vez. A suspeita é a mesma (chefe sem tick), mas ninguém reproduziu. O teste usa o `GameTestStage`, e a mensagem de falha agora mostra o ataque, a vida do alvo e o `tickCount` do chefe.
+
+### Impacto e fluidez, etapa 2 — feita em 23/12/2026
+
+Documento: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), seções 15 a 18. Imagens e vídeos em [`impacto-e-fluidez/`](impacto-e-fluidez/).
+
+| Parte | O que entrou |
+|---|---|
+| A | Corpo de fluxo (`client/flow`) e opções de conforto visual |
+| B | Golpe comum: pausa, inclinação do alvo, marca, rastro e som na hora em que a lâmina chega |
+| C | As quatro técnicas da Shikai da Senbonzakura em pétalas contínuas |
+| D | Aviso de área dos chefes e de nove técnicas (`common/AreaWarnings`, `common/visual/WarningArea`, `client/ground/GroundGlyph`), linha de mira do Cero, Hidra e estacas da Hyōrinmaru |
+
+**Mudou no jogo:** o dano do Corte sai entre os ticks 8 e 13 (antes, 0 a 5) e o da Corrente em 14, 25 e 36 (antes, 0, 12 e 24). As duas prendem o jogador por mais tempo: 14 e 38 ticks. Dano, alcance, custo e recarga continuam iguais. Protocolo de rede 2.46.
+
+**Testes:** a sessão de implementação relatou 672 GameTests em duas rodadas com o mundo apagado e `regressionTest` com 248 cenários. A conferência da sessão coordenadora sobre o último commit (`ccd6fc63`) ainda estava rodando quando isto foi escrito; a anterior (`decdd0e4`) passou com 671 em duas rodadas e 248 cenários.
+
+**Espera o usuário:** preparo de 10 ticks, com aviso, para a abertura do Jardim, o Florescer no fim do prazo e a Zona Glacial. A recomendação é deixar o combo do Renji como está.
+
+**Não verificado:** placa de vídeo real, shaders, dois jogadores, rede lenta e o equilíbrio numa luta de verdade.
+
+**Fica para a segunda rodada:** Bankai da Senbonzakura, Ryūjin, Quincy e Benihime. Ainda há discos e arcos brancos do Minecraft no Corte que Racha o Mundo, na Costura Final e nos golpes do Renji e do Grand Fisher.
+
+**Testes instáveis a vigiar:** `convergenceWarnsThenDamagesOnlySixteenTargetsOnce` (Quincy) falhou uma vez com o servidor atrasado, sem causa achada.
