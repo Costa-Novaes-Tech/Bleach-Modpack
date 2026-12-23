@@ -67,6 +67,28 @@ public final class FlowRegression {
         }
         yes(HitReaction.lean(0, 0) == 0 && HitReaction.degrees(true, 1.8F) > HitReaction.degrees(false, 1.8F) && HitReaction.degrees(true, 12) < 4, "Lean angle");
     }
+    /** The reaction starts with the blade in the body, never on the wind-up, at any frame rate. */
+    public static void bladeContactIsWhereTheBladeEnters() {
+        double[] box = {-.3, 0, 1.9, .3, 1.95, 2.5}; // a target 2.2 blocks ahead
+        for (int side : new int[]{-1, 1}) for (int fps : new int[]{20, 30, 60, 144, 240}) {
+            double contact = -1, reaction = -1, dt = 20.0 / fps; double[] was = null;
+            for (double t = 0; t < 6 && contact < 0; t += dt) {
+                double[] at = swing(t, side); if (was != null) { double f = BladeContact.enters(was, at, box, BladeContact.REACH, 0, 2.2); if (f >= 0) { contact = t - dt * (1 - f); reaction = BladeContact.hold(contact, t); } } was = at;
+            }
+            double exact = -1; for (double t = 3; t < 6 && exact < 0; t += .002) if (BladeContact.touches(swing(t, side), box, BladeContact.REACH)) exact = t;
+            yes(contact > 3 && Math.abs(contact - exact) < .12, "Contact at " + contact + " instead of " + exact + ", " + fps + " fps"); yes(reaction >= contact && reaction - contact <= .5, "Reaction " + (reaction - contact) + " ticks after the contact, " + fps + " fps");
+        }
+        double[] back = swing(1, 1), before = swing(.8, 1); yes(!BladeContact.forward(before, back, 0, 2.2), "The wind-up counts as a blow");
+        double[] a = {0, 1, 0, 1, 1, 0}, b = {0, 1, 0, -1, 1, .1}, c = new double[6]; BladeContact.between(a, b, .5, c); yes(Math.abs(Math.sqrt(c[3] * c[3] + c[5] * c[5]) - 1) < .01 && c[5] > .9, "A fast blade goes around the guard, not through the body");
+        yes(BladeContact.enters(new double[]{0, 1, 0, 0, 1, 2.2}, new double[]{0, 1, 0, .1, 1, 2.2}, box, 0, 0, 2.2) < 0, "A blade already inside does not enter again");
+        yes(BladeContact.enters(new double[]{0, 1, .5, 0, 1, 1.5}, new double[]{0, 1, .8, 0, 1, 1.8}, box, 0, 0, 2.2) < 0 && BladeContact.enters(new double[]{0, 1, .8, 0, 1, 1.8}, new double[]{0, 1, 1.6, 0, 1, 2.6}, box, 0, 0, 2.2) >= 0, "A thrust lands when the metal goes in, not when the tip is near");
+        double[] aside = {1.9, 0, 1.6, 2.5, 1.95, 2.2}; for (int fps : new int[]{30, 60, 144}) { var pass = new BladeContact.Pass(); double dt = 20.0 / fps, over = -1; for (double t = 3 + dt; t < 5 && over < 0; t += dt) { pass.move(swing(t - dt, 1), swing(t, 1), aside, t - dt, t); if (pass.over()) over = t; } yes(over > 0 && pass.near() && Math.abs(pass.time - 4.02) < .12 && over - pass.time < .8, "Closest moment " + pass.time + ", noticed at " + over + ", " + fps + " fps"); }
+        for (String s : new String[]{null, "bettercombat:one_handed_stab", "bleachmod:benihime_slash", "bettercombat:one_handed_punch"}) yes(BladeContact.unseen(s) > 0 && BladeContact.unseen(s) <= 3, "Fixed wait of " + s);
+    }
+    /** Three ticks of wind-up behind the shoulder, then a sweep across the front. */
+    private static double[] swing(double t, int side) {
+        double angle = side * Math.toRadians(t < 3 ? 40 + 45 * t : 175 - 125 * (t - 3)), gx = .45 * Math.sin(angle), gz = .45 * Math.cos(angle); return new double[]{gx, 1.1, gz, gx + 1.7 * Math.sin(angle), 1, gz + 1.7 * Math.cos(angle)};
+    }
     /** The outline is the damage area: same edge ahead, to the sides and behind. */
     public static void warningAreaIsTheDamageArea() {
         var circle = WarningArea.circle(4.5); yes(circle.valid() && circle.contains(3, 3) && !circle.contains(3.3, 3.3) && circle.front(0, 4.5) == 1, "Circle");

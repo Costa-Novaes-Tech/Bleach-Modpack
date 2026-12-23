@@ -4,20 +4,20 @@ import com.bleachmod.client.ground.GroundGlyph;
 
 /** Six silhouettes, different in black and white too (IF-8). Rows of textures/entity/impact/trail.png, in this order. */
 public enum TrailShape {
-    /** A thin thread that tapers. */
-    KATANA(.66F, .10F, 0, 5, 0xFFFFFF, 0xA9B6C6, GroundGlyph.CUT, .7F),
-    /** A ribbon of petals with gaps. */
-    PETAL(.48F, .12F, 0, 5, 0xFFE3EE, 0xD0649B, GroundGlyph.CUT, .8F),
-    /** Straight splinters with a toothed edge. */
-    ICE(.50F, .34F, 0, 5, 0xF2FDFF, 0x5DB4E6, GroundGlyph.FROST, .9F),
-    /** A tongue that keeps rising after the cut. */
-    FIRE(.42F, .26F, .45F, 6, 0xFFC247, 0xC22A08, GroundGlyph.BURN, .9F),
-    /** Two parallel threads. */
-    THREAD(.40F, .08F, 0, 5, 0xFF8A97, 0xB00D2C, GroundGlyph.CUT, .8F),
-    /** A wide plate with a broken edge. */
-    PLATE(.62F, .04F, 0, 5, 0xFFF3D6, 0x8A7D63, GroundGlyph.CRATER, 1.5F);
+    /** A bright edge that thins out at both ends. */
+    KATANA(.56F, .10F, 0, 5, 0xFFFFFF, 0xB4C2D6, 0x9FC4FF, 0, GroundGlyph.CUT, .7F),
+    /** A stream of whole petals. */
+    PETAL(.44F, .20F, 0, 7, 0xFFFFFF, 0xF0A6C8, 0xFF8FC0, 7, GroundGlyph.CUT, .8F),
+    /** Facets with a toothed edge that shed splinters. */
+    ICE(.46F, .30F, 0, 6, 0xFFFFFF, 0x9ED4F5, 0x63C4FF, 9, GroundGlyph.FROST, .9F),
+    /** A bright core whose edge breaks into tongues and embers. */
+    FIRE(.34F, .40F, .55F, 7, 0xFFFFFF, 0xD0603A, 0xFF7A1E, 12, GroundGlyph.BURN, .9F),
+    /** Two threads of one arc. */
+    THREAD(.44F, .12F, 0, 6, 0xFFFFFF, 0xC04058, 0xFF2A4E, 4, GroundGlyph.CUT, .8F),
+    /** Torn air: heavy streaks with a broken edge, dust and chips. */
+    PLATE(.40F, .10F, 0, 6, 0xFFFFFF, 0xA8987C, 0xFFE2B0, 14, GroundGlyph.CRATER, 1.5F);
 
-    /** Where on the blade the trail begins (0 guard, 1 tip), how far it passes the tip, both in blade lengths; blocks it rises; ticks it lasts; color when new and when old. */
-    final float inner, outer, rise; final int life, fresh, old; final int mark; final float markSize;
-    TrailShape(float inner, float outer, float rise, int life, int fresh, int old, int mark, float markSize) { this.inner = inner; this.outer = outer; this.rise = rise; this.life = life; this.fresh = fresh; this.old = old; this.mark = mark; this.markSize = markSize; }
+    /** Where on the blade the trail begins (0 guard, 1 tip), how far it passes the tip, both in blade lengths; blocks it rises; ticks it lasts; tint when new and when old, tint of the light, loose pieces per swing. */
+    final float inner, outer, rise; final int life, fresh, old, light, pieces; final int mark; final float markSize;
+    TrailShape(float inner, float outer, float rise, int life, int fresh, int old, int light, int pieces, int mark, float markSize) { this.inner = inner; this.outer = outer; this.rise = rise; this.life = life; this.fresh = fresh; this.old = old; this.light = light; this.pieces = pieces; this.mark = mark; this.markSize = markSize; }
 }

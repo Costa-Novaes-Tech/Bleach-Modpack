@@ -1,5 +1,6 @@
 package com.bleachmod.client.hud.posture;
 
+import com.bleachmod.mixin.client.GuiMessageAccessor;
 import com.bleachmod.Reference;
 import com.bleachmod.client.ClientVisualConfig;
 import com.bleachmod.client.gui.layout.LayoutScreen;
@@ -349,12 +350,31 @@ public final class CombatBarHud {
         }
     }
 
+    /** Vanilla action bar messages are drawn right above the reserved height, where the names go: while one is up, the names step above it. */
+    private static final int MESSAGE_ROOM = 15;
+
+    public static int messageLift() {
+        return ((GuiMessageAccessor) Minecraft.getInstance().gui).bleachmod$overlayMessageTime() > 0 ? MESSAGE_ROOM : 0;
+    }
+
+    /** Text at x, narrower when it would pass {@code room}: a technique name is never cut. */
+    private static void fitted(GuiGraphics g, Font font, String text, int x, int y, int room, boolean right) {
+        int w = font.width(text);
+        float scale = Math.min(1F, room / (float) w);
+        g.pose().pushPose();
+        g.pose().translate(right ? x - w * scale : x, y + (1 - scale) * 4, 0);
+        g.pose().scale(scale, scale, 1);
+        g.drawString(font, text, 0, 0, 0xFFF0F4FA, true);
+        g.pose().popPose();
+    }
+
     private static void names(GuiGraphics g, Font font, PlayerData data, CombatPosture posture, SlotState[] slots,
                               KeyMapping[] keys, SlotState.Theme theme, int width, int floor, long now) {
         boolean recent = now >= namesFrom && now - namesFrom < NAMES_MS;
         boolean always = ClientVisualConfig.COMBAT_BAR_NAMES.get();
         if (transition != null || !recent && !always) return;
-        int cx = width / 2, half = Math.min(160, cx - 12);
+        int cx = width / 2, half = Math.min(200, cx - 12);
+        floor -= messageLift();
         boolean hakuda = posture == CombatPosture.HAKUDA;
         int lines = 0;
         if (hakuda) {
@@ -368,10 +388,8 @@ public final class CombatBarHud {
             lines = 2;
             for (int i = 0; i < 4; i++) {
                 if (slots[i].name() == null) continue;
-                String text = font.plainSubstrByWidth(keys[i].getTranslatedKeyMessage().getString() + "  "
-                        + slots[i].name().getString(), half);
-                int x = i % 2 == 0 ? cx - 6 - font.width(text) : cx + 8;
-                g.drawString(font, text, x, floor - 20 + i / 2 * 10, 0xFFF0F4FA, true);
+                String text = keys[i].getTranslatedKeyMessage().getString() + "  " + slots[i].name().getString();
+                fitted(g, font, text, i % 2 == 0 ? cx - 6 : cx + 8, floor - 20 + i / 2 * 10, half, i % 2 == 0);
             }
         }
         if (!recent) return;

@@ -28,7 +28,9 @@
     "client.BetterCombatSwingMixin",
     "client.LivingImpactMixin",
     "client.SwingPauseMixin",
-    "client.HurtOverlayMixin"
+    "client.HurtOverlayMixin",
+    "client.GuiMessageAccessor",
+    "client.NearParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -5,12 +5,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.joml.Quaternionf;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.*;
 
 /** Who was hit leans with the blow and holds the pose during the hit pause. The entity itself is never touched. */
 @Mixin(LivingEntityRenderer.class)
@@ -26,4 +27,12 @@ public abstract class LivingImpactMixin {
     @ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V"), index = 3)
     private float bleachmod$holdAge(Entity entity, float walk, float amount, float age, float yaw, float pitch) { return age - ImpactClock.lag(entity.getId(), Minecraft.getInstance().getFrameTime()); }
+    /** Minecraft kicks the legs and paints the body on the damage tick; both wait for the blade. */
+    @ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V"), index = 2)
+    private float bleachmod$holdKick(Entity entity, float walk, float amount, float age, float yaw, float pitch) { return ImpactClock.walk(entity.getId(), amount); }
+    @Inject(method = "getOverlayCoords", at = @At("HEAD"), cancellable = true)
+    private static void bleachmod$holdRed(LivingEntity entity, float white, CallbackInfoReturnable<Integer> cir) {
+        if (entity.deathTime == 0 && ImpactClock.waiting(entity.getId())) cir.setReturnValue(OverlayTexture.pack(OverlayTexture.u(white), OverlayTexture.v(false)));
+    }
 }

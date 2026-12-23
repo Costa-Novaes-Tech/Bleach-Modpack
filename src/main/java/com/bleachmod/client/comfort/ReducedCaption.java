@@ -38,7 +38,7 @@ public final class ReducedCaption {
         if (a < 4) return;
         var mc = Minecraft.getInstance();
         int reserved = mc.gui instanceof ForgeGui gui ? Math.max(gui.leftHeight, gui.rightHeight) : 0;
-        int y = textY(g.guiHeight(), reserved, CombatBarHud.visible());
+        int y = textY(g.guiHeight(), reserved + (CombatBarHud.visible() ? CombatBarHud.messageLift() : 0), CombatBarHud.visible());
         int half = mc.font.width(text) / 2 + 6, x = g.guiWidth() / 2;
         g.fill(x - half, y - PAD, x + half, y + LINE + PAD, (a * 155 / 255) << 24 | 0x0A0B12);
         g.drawCenteredString(mc.font, text, x, y, a << 24 | rgb);

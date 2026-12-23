@@ -134,6 +134,14 @@ public final class RyujinBankaiEntranceClient {
         return mc.player == null ? null : SCENES.get(mc.player.getId());
     }
 
+    /** Particles closer than this to the camera, in blocks, are not drawn while {@link #keepsEyeClear}. */
+    public static final double CLEAR = 2.5;
+
+    /** Our own entrance with reduced motion: the camera is among the flames instead of in front of them. */
+    public static boolean keepsEyeClear() {
+        return !SCENES.isEmpty() && com.bleachmod.client.comfort.VisualComfort.reducedMotion() && local() != null;
+    }
+
     public static boolean localEntranceActive() {
         return local() != null;
     }

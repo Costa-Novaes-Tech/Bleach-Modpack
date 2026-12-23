@@ -12,5 +12,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class BetterCombatSwingMixin {
     @Dynamic("Method supplied by Better Combat 1.9.0 AbstractClientPlayerEntityMixin")
     @Inject(method = "playAttackAnimation", at = @At("TAIL"), remap = false)
-    private void bleachmod$swing(String animation, AnimatedHand hand, float length, float upswing, CallbackInfo ci) { BladeTrail.swing((AbstractClientPlayer) (Object) this, length * upswing); }
+    private void bleachmod$swing(String animation, AnimatedHand hand, float length, float upswing, CallbackInfo ci) { BladeTrail.swing((AbstractClientPlayer) (Object) this, length * upswing, animation); if (com.bleachmod.client.flow.FluxoQaBootstrap.recording()) com.bleachmod.client.flow.FluxoQaBootstrap.swung((AbstractClientPlayer) (Object) this, animation, hand, length, upswing); }
 }
