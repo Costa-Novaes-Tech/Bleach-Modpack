@@ -27,7 +27,9 @@ public final class CombatEvents {
             float reduction = com.bleachmod.common.technique.IceArmorService.active(armored)
                     ? com.bleachmod.common.technique.IceArmorService.REDUCTION
                     : com.bleachmod.common.technique.ReleasePassives.resistance(armored);
-            reduction = Math.max(reduction, com.bleachmod.common.technique.SenbonzakuraTechniqueService.protection(armored, event.getSource()));
+            float ward = com.bleachmod.common.technique.SenbonzakuraTechniqueService.protection(armored, event.getSource());
+            if (ward > 0) com.bleachmod.common.technique.FlowService.block(armored, event.getSource().getSourcePosition());
+            reduction = Math.max(reduction, ward);
             event.setAmount(event.getAmount() * (1 - reduction));
             com.bleachmod.common.technique.NozarashiTechniqueService.onHurt(armored);
         }

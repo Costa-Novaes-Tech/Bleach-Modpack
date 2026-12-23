@@ -4,7 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class Reference {
     public static final String MOD_ID = "bleachmod";
-    public static final String NETWORK_PROTOCOL = "2.44"; // Impact and flow: FlowCastS2C, FlowTaskS2C, ImpactS2C, AreaWarningS2C, OwnParticlesS2C
+    public static final String NETWORK_PROTOCOL = "2.45"; // Impact and flow: FlowCastS2C, FlowTaskS2C, ImpactS2C, AreaWarningS2C, OwnParticlesS2C
 
     public static final String RACE_SHINIGAMI = "shinigami";
     public static final String RACE_QUINCY = "quincy";

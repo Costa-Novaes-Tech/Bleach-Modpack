@@ -41,7 +41,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class FluxoQaBootstrap {
     static final int FPS = Integer.getInteger("bleachmod.fluxoQaFps", 30);
-    /** action: s1..s4, combo, draw, release, flow, cancel, glyph0..glyph6 (glyph0o = my own), screen, screenAccess. */
+    /** action: s1..s4, combo, draw, release, flow, cancel, blow, glyph0..glyph6 (glyph0o = my own), screen, screenAccess. */
     record Case(String name, String id, String form, String cast, int ticks, String cam, double dist, String options) { }
     private static final List<Case> CASES = new ArrayList<>();
     private static boolean created, ready;
@@ -49,7 +49,7 @@ public final class FluxoQaBootstrap {
     private static Case run;
     private static volatile Vec3 origin;
     private static volatile boolean prepared;
-    private static long startTick;
+    private static long startTick, serverStart;
     private static Process encoder; private static OutputStream pipe; private static int frame;
     // virtual clock
     private static volatile boolean virtual; private static volatile long virtualNanos; private static long offset;
@@ -124,22 +124,22 @@ public final class FluxoQaBootstrap {
             return;
         }
         for (var x : mc.level.entitiesForRendering()) if (x instanceof com.bleachmod.entity.QuestNpcEntity || x instanceof net.minecraft.world.entity.player.Player && x != mc.player && !CROWD.contains(x)) { x.setPos(x.getX(), -300, x.getZ()); x.setInvisible(true); }
-        int age = (int) (mc.level.getGameTime() - startTick);
-        if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("FLUXO t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), FlowRenderer.buildNs / 1e6, FlowRenderer.vertices / 4); lastTick = age; script(mc, age); if (walking) server(p -> { if (!TARGETS.isEmpty()) { var t = TARGETS.get(0); double x = origin.x + .5 * Math.sin(age * .25); t.teleportTo(x, t.getY(), t.getZ()); } }); }
+        int age = (int) (com.bleachmod.client.impact.ImpactClock.ticks() - startTick); // the world's own time is set again by the server and may skip the tick of an action
+        if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("FLUXO t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), FlowRenderer.buildNs / 1e6, FlowRenderer.vertices / 4); lastTick = age; script(mc, age); if (strolling) stroll(mc, age); if (walking) server(p -> { if (!TARGETS.isEmpty()) { var t = TARGETS.get(0); double x = origin.x + .5 * Math.sin(age * .25); t.teleportTo(x, t.getY(), t.getZ()); } }); }
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
     }
 
     /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), crowd=N (N more players swing at the same time, to measure the trail). */
     private static void options(String text) {
-        var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0"));
+        var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
-        walking = Boolean.parseBoolean(o.get("move")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
+        walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
         Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
     }
 
     @SubscribeEvent public static void dmg(net.minecraftforge.event.entity.living.LivingDamageEvent e) {
-        if (enabled() && run != null && TARGETS.contains(e.getEntity())) LogUtils.getLogger().info("FLUXODMG {} t={} n={} a={}", run.name, e.getEntity().level().getGameTime() - startTick - 8, TARGETS.indexOf(e.getEntity()), e.getAmount());
+        if (enabled() && run != null && TARGETS.contains(e.getEntity())) LogUtils.getLogger().info("FLUXODMG {} t={} n={} a={}", run.name, e.getEntity().level().getGameTime() - serverStart - 8, TARGETS.indexOf(e.getEntity()), e.getAmount());
     }
     private static void script(Minecraft mc, int age) {
         int at = 8; var c = run;
@@ -157,8 +157,13 @@ public final class FluxoQaBootstrap {
             if (what.equals("flow")) { var target = mc.level.getEntity(TARGETS.get(0).getId()); FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(mc.player.getId(), 0, target.getId(), target.position().add(0, 1.1, 0), 7, 0)); continue; } // the look alone: no damage
             if (what.equals("screen")) { mc.setScreen(new com.bleachmod.client.comfort.VisualComfortScreen(null)); continue; }
             if (what.equals("screenAccess")) { mc.setScreen(new net.minecraft.client.gui.screens.AccessibilityOptionsScreen(null, mc.options)); continue; }
-            if (what.equals("cancel")) { FlowClient.task(new com.bleachmod.common.network.s2c.FlowTaskS2C(mc.player.getId(), com.bleachmod.common.network.s2c.FlowTaskS2C.CANCEL)); continue; }
+            if (what.equals("cancel")) { FlowClient.task(com.bleachmod.common.network.s2c.FlowTaskS2C.cancel(mc.player.getId())); continue; }
+            for (int k = 0; k < Math.min(casts, CROWD.size()) && what.startsWith("s"); k++) { // the same technique from the crowd: only its look, to measure several at once
+                var flow = com.bleachmod.common.visual.FlowTimeline.values()[new int[]{1, 0, 2, 3}[what.charAt(1) - '1']]; var from = CROWD.get(k); var to = mc.level.getEntity(TARGETS.get(k % TARGETS.size()).getId()); boolean aimed = flow == com.bleachmod.common.visual.FlowTimeline.PETAL_CUT || flow == com.bleachmod.common.visual.FlowTimeline.PETAL_STREAM;
+                FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(from.getId(), flow.ordinal(), aimed ? to.getId() : -1, to.position().add(0, 1.1, 0), 11 + k, 0));
+            }
             server(p -> { var d = PlayerCapability.get(p).orElse(null);
+                if (what.equals("blow")) { p.setInvulnerable(false); p.invulnerableTime = 0; p.hurt(p.damageSources().mobAttack(TARGETS.get(0)), 2); p.setInvulnerable(true); p.setHealth(p.getMaxHealth()); return; } // the target hits our player
                 if (what.startsWith("s")) { int slot = what.charAt(1) - '0';
                     d.getStatus().clearCooldowns(); d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu());
                     boolean q = QuincyTechniqueService.isQuincy(d);
@@ -173,7 +178,17 @@ public final class FluxoQaBootstrap {
         }
     }
 
-    private static boolean walking;
+    private static boolean walking, strolling, rough; private static int casts;
+    /** The target walks across, at the speed of a zombie, and our player keeps looking at it. */
+    private static void stroll(Minecraft mc, int age) {
+        server(p -> { if (TARGETS.isEmpty()) return; var t = TARGETS.get(0); double x = origin.x + 2.4 * Math.sin(age * .055); int top = -60; while (!p.serverLevel().getBlockState(new BlockPos((int) Math.floor(x), top, (int) Math.floor(t.getZ()))).isAir()) top++; t.teleportTo(x, Math.max(t.getY(), top), t.getZ()); if (rough && !t.hasEffect(net.minecraft.world.effect.MobEffects.LEVITATION)) t.setPos(x, top, t.getZ()); });
+        if (TARGETS.isEmpty() || !(mc.level.getEntity(TARGETS.get(0).getId()) instanceof LivingEntity t)) return; var way = t.getEyePosition().subtract(mc.player.getEyePosition()); mc.player.setYRot((float) Math.toDegrees(Math.atan2(-way.x, way.z))); mc.player.setXRot((float) -Math.toDegrees(Math.atan2(way.y - .4, way.horizontalDistance())));
+    }
+    /** Steps and holes between both fighters. */
+    private static void ruin(net.minecraft.server.level.ServerLevel l, int x, int z) {
+        var r = new Random(3); for (int dx = -9; dx <= 9; dx++) for (int dz = 2; dz <= 15; dz++) { double k = r.nextDouble(), hill = 1.1 * Math.sin(dx * .55 + 1) + 1.1 * Math.sin(dz * .5) + k * .8; int up = hill > 2.2 && dz > 9 ? 2 : hill > .7 ? 1 : 0; if (Math.abs(dx) < 2 && dz < 4) up = 0;
+            for (int h = 0; h < up; h++) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == up - 1 ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : net.minecraft.world.level.block.Blocks.DIRT).defaultBlockState(), 2); if (hill < -1.6) l.setBlock(new BlockPos(x + dx, -61, z + dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2); }
+    }
     private static int crowd; private static final List<net.minecraft.client.player.RemotePlayer> CROWD = new ArrayList<>();
     private static void crowd(Minecraft mc) {
         CROWD.forEach(p -> mc.level.removeEntity(p.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED)); CROWD.clear();
@@ -204,6 +219,7 @@ public final class FluxoQaBootstrap {
         }
         for (int dx = -22; dx <= 22; dx++) for (int h = 0; h < 4; h++) for (int dz : new int[]{34}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dx % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
         for (int dz = -14; dz <= 34; dz++) for (int h = 0; h < 4; h++) for (int dx : new int[]{22}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dz % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
+        if (rough) ruin(l, x, z);
         cmd(p, "time set " + 1800);
         for (int[] t : new int[][]{{-14, 40}, {-4, 42}, {9, 39}, {18, 41}, {28, 30}, {29, 18}, {27, 5}, {30, -8}})
             cmd(p, "place feature minecraft:" + (t[0] % 2 == 0 ? "spruce" : "oak") + " " + (x + t[0]) + " -60 " + (z + t[1]));
@@ -226,7 +242,7 @@ public final class FluxoQaBootstrap {
         if (!c.cast.startsWith("release")) {
             double z0 = c.dist;
             for (double[] t : c.cast.startsWith("combo") ? new double[][]{{0, 2.2}} : new double[][]{{0, z0}, {-2.6, z0 + 2.2}, {2.4, z0 + 1.4}}) {
-                Husk h = EntityType.HUSK.create(l); h.setPos(x + .5 + t[0], y, z + .5 + t[1]); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
+                Husk h = EntityType.HUSK.create(l); int top = y; while (!l.getBlockState(new BlockPos((int) Math.floor(x + .5 + t[0]), top, (int) Math.floor(z + .5 + t[1]))).isAir()) top++; h.setPos(x + .5 + t[0], top, z + .5 + t[1]); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
                 h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(2000); h.setHealth(2000); h.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(.6);
                 h.setYRot(180); h.setYHeadRot(180); h.setYBodyRot(180); l.addFreshEntity(h); TARGETS.add(h);
             }
@@ -246,7 +262,7 @@ public final class FluxoQaBootstrap {
             pipe = new BufferedOutputStream(encoder.getOutputStream(), 1 << 20); }
         } catch (IOException e) { throw new UncheckedIOException(e); }
         server(p -> { for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player) && !TARGETS.contains(e)) e.discard(); });
-        startTick = mc.level.getGameTime(); LogUtils.getLogger().info("FLUXO begin {}", startTick); crowd(mc); lastTick = -1; frame = 0; clockOn();
+        serverStart = mc.level.getGameTime(); startTick = com.bleachmod.client.impact.ImpactClock.ticks(); LogUtils.getLogger().info("FLUXO begin {}", startTick); crowd(mc); lastTick = -1; frame = 0; clockOn();
     }
     private static void end() {
         clockOff();
@@ -263,7 +279,7 @@ public final class FluxoQaBootstrap {
         if (e.phase == TickEvent.Phase.START) return;
         if (frame == 0) LogUtils.getLogger().info("FLUXO first {}", Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getFrameTime());
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
-        if (csv != null && !FlowClient.CASTS.isEmpty()) csv.println(run.name + "," + (Minecraft.getInstance().level.getGameTime() - FlowClient.CASTS.get(0).start) + "," + FlowRenderer.buildNs + "," + FlowRenderer.drawNs + "," + FlowRenderer.pieces + "," + FlowRenderer.vertices);
+        if (csv != null && !FlowClient.CASTS.isEmpty()) csv.println(run.name + "," + (com.bleachmod.client.impact.ImpactClock.now(0) - FlowClient.CASTS.get(0).start) + "," + FlowRenderer.buildNs + "," + FlowRenderer.drawNs + "," + FlowRenderer.pieces + "," + FlowRenderer.vertices);
         var mc = Minecraft.getInstance();
         if (!BENCH) try (var img = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
             byte[] b = new byte[img.getWidth() * img.getHeight() * 4];
@@ -281,7 +297,7 @@ public final class FluxoQaBootstrap {
     @SubscribeEvent(priority = EventPriority.LOWEST) public static void camera(ViewportEvent.ComputeCameraAngles e) {
         if (!enabled() || run == null || origin == null || (run.cam.equals("native") || run.cam.equals("first"))) return;
         var mc = Minecraft.getInstance(); Vec3 o = origin; Vec3 eye, at;
-        double t = pipe == null ? 0 : mc.level.getGameTime() - startTick + e.getPartialTick();
+        double t = pipe == null ? 0 : com.bleachmod.client.impact.ImpactClock.now((float) e.getPartialTick()) - startTick;
         switch (run.cam) {
             case "side" -> { eye = o.add(-9.5, 3.2, run.dist * .5 - 1); at = o.add(0, 1.3, run.dist * .5 + .5); }
             case "wide" -> { eye = o.add(-11, 6.5, -7); at = o.add(0, 1, run.dist * .6); }

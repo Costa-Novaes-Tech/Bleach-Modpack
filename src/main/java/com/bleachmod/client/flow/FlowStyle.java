@@ -12,7 +12,7 @@ public abstract class FlowStyle {
     final RenderType solid, glow; final float[] profile = new float[TONES + 1], r = new float[TONES + 1], g = new float[TONES + 1], b = new float[TONES + 1]; final float shadeR, shadeG, shadeB, glowG, glowB;
 
     /**
-     * @param solid 128x64 atlas: four 8x8 pieces on row 0, the same pieces lifted for the head on row 8, tiling core on row 16 (32 high) and lifted core on row 48
+     * @param solid 256x128 atlas: four 16x16 pieces on row 0 pointing up, the same pieces lifted for the head on row 16, tiling core on row 32 (64 high) and lifted core on row 96
      * @param glow 128x32 additive atlas: soft strip on column 0 (48 wide), cut on 52 (8 wide), round halo on 64 (32 wide)
      * @param stops places along the body, from 0 at the head to 1 at the tail, of each color
      * @param shade color of a piece turned away from the light

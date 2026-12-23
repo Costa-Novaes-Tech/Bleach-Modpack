@@ -42,8 +42,10 @@ public final class ImpactClock {
     /** Ticks this client really ran. The world's own time is set again by the server every second and may jump, which would tear a pause of one tick. */
     private static long ticks;
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e) { var mc = Minecraft.getInstance(); if (e.phase == TickEvent.Phase.END && mc.level != null && !mc.isPaused()) ticks++; }
-    static long ticks() { return ticks; }
-    private static double now(float partial) { return ticks + partial; }
+    public static long ticks() { return ticks; }
+    public static double now(float partial) { return ticks + partial; }
+    /** Now, for something a packet starts: the time of the picture on screen, as close as the clock can tell. */
+    public static double arrival() { double now = now(Minecraft.getInstance().getFrameTime()); return Math.abs(now - shown) < 2 ? shown : now; }
 
     /** Time of the last frame on screen. A pause starts there: packets arrive between frames, when the partial tick is already the next one, and the picture must never go back. */
     private static double shown = -1e9;
@@ -53,7 +55,7 @@ public final class ImpactClock {
     }
 
     public static void accept(ImpactS2C m) {
-        var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null) return; double now = now(mc.getFrameTime()); if (Math.abs(now - shown) < 2) now = shown;
+        var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null) return; double now = arrival(); if (m.flow() != null) { flow(m, now); return; }
         var who = mc.level.getEntity(m.attacker()); float walk = mc.level.getEntity(m.target()) instanceof LivingEntity body ? body.walkAnimation.speed(1) : 1;
         if (toucher == m.attacker() && touched == m.target() && now - touch < 2) { toucher = -1; land(new Blow(m, now, now, true, walk, null), now, touch, "touch"); return; }
         double due; boolean seen = false;
@@ -63,6 +65,13 @@ public final class ImpactClock {
         if (seen && mc.level.getEntity(m.target()) instanceof LivingEntity body && BladeTrail.replay(m.attacker(), box(body, 0, 0), blow.pass)) { pause(m, now); land(blow, now, blow.pass.time, "beside"); return; } // the strike is already behind us
         if (WAITING.size() >= MAX) WAITING.remove(0); WAITING.add(blow);
         if (!seen) pause(m, due); // known ahead: the pose holds exactly there
+    }
+    /** A blow of a flow: its head is on the body on the tick of the damage, so nothing waits. Who conducts it holds the pose only while the attack itself lasts; a prison that closes later does not stop his sword. */
+    private static void flow(ImpactS2C m, double now) {
+        if (!(Minecraft.getInstance().level.getEntity(m.target()) instanceof LivingEntity body)) return;
+        now = com.bleachmod.client.flow.FlowClient.hit(m, now); if (com.bleachmod.client.flow.FlowClient.conducted(m, now)) pause(m, now);
+        if (LEANS.size() >= MAX && !LEANS.containsKey(m.target())) LEANS.remove(LEANS.keySet().iterator().next());
+        LEANS.put(m.target(), new Lean(now, m.direction().x, m.direction().z, HitReaction.degrees(false, body.getBbHeight())));
     }
     /** The drawn blade went from {@code a} to {@code b}, in the world, between these two times. */
     static void swept(AbstractClientPlayer who, double[] a, double[] b, double from, double to) {

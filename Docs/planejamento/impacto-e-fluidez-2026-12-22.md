@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). A parte C está em andamento.
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C está pronta e espera a revisão** (seção 17).
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -615,3 +615,111 @@ Nos vídeos por arma: antes à esquerda e depois à direita; terceira pessoa em 
 ### Não verificado
 
 Placa de vídeo real, shaders, dois jogadores de verdade (na medição, os outros três são bonecos do cliente), rede lenta e terreno irregular. Em primeira pessoa, a Nozarashi usa o braço do Minecraft, separado do mundo: a espera de 2,5 ticks é fixa, ajustada pela imagem, e não medida. As legendas da Benihime, Hyōrinmaru e Quincy com movimento reduzido usam o mesmo código, mas não foram gravadas. O painel opcional de guia, se ligado, pode encostar no nome mais longo.
+
+---
+
+## 17. Etapa 2, parte C: as quatro técnicas da Shikai da Senbonzakura
+
+**As quatro técnicas usam o corpo de fluxo, e cada acerto cai no mesmo tick em que a cabeça das pétalas chega ao alvo.** Dano por acerto, número de acertos, alcance, custo e recarga são os de antes. A forma selada usa as mesmas quatro técnicas, então mudou junto. A Bankai não mudou.
+
+| Arquivo em [`parte-c/`](impacto-e-fluidez/parte-c/) | O que mostra |
+|---|---|
+| **`00-corrente-de-perto.jpg`** | Comece por esta: pernas à vista em terceira pessoa, centro livre em primeira |
+| `1` a `4` (`-antes-e-depois.mp4`), `01` a `04` (`.jpg`) | Cada técnica, antes e depois, nas duas câmeras |
+| `5-alvo-andando.mp4`, `05-alvo-andando.jpg` | O alvo anda de lado e o jogador o acompanha com a mira |
+| `6-terreno-irregular.mp4`, `06-terreno-irregular.jpg` | Degraus e buracos entre os dois |
+| `07-conforto-e-selada.jpg` | Clarões desligados com movimento reduzido, e a forma selada |
+
+### Quando o dano cai
+
+É a IF-4. **O que muda no jogo é esta tabela.** Tempos em ticks (20 = 1 s).
+
+| Técnica | Dano antes | Dano agora | Técnica ocupa: antes → agora | Dano por acerto na medição |
+|---|---|---|---|---|
+| Corte | 0 a 5, conforme o lado | **8 a 13; bem à frente, 10** | 6 → 14 | 8,27, um por alvo, antes e agora |
+| Corrente concentrada | 0, 12 e 24 | **14, 25 e 36** | 25 → 38 | 4,72, três vezes, antes e agora |
+| Convergência | 12, 32 e 52 | **12, 32 e 52: igual** | 12 → 12 | 3,54, três vezes, antes e agora |
+| Proteção | protege desde o tick 0 | **protege desde o tick 0: igual** | não ocupa | não causa dano |
+
+- **Corte:** a varredura é a mesma, da direita para a esquerda. Ela sai de onde o jogador está e olha no tick 8, e não no momento do clique.
+- **Corrente:** segue a mira, como antes. O dano continua valendo para quem está na linha no tick do acerto. Oito ticks antes de cada acerto, as pétalas escolhem o mais próximo da linha.
+- **Consequência aceita na IF-4 e na IF-5:** o alvo ganha tempo para sair, e o jogador fica mais tempo preso ao Corte e à Corrente. O efeito em luta real não foi medido.
+
+### Os cinco ajustes
+
+| Ajuste | Como ficou |
+|---|---|
+| Contato no tick do dano | O pacote sai no tick do servidor, com a idade do uso, e os dois lados contam o mesmo tempo. O corte luminoso, a inclinação, as pétalas que saltam e a pausa começam com a cabeça no alvo. Só aparecem se o servidor confirmou dano |
+| Cabeça, pétalas e ponta | Pétalas redesenhadas com o dobro da resolução, contorno, veio e entalhe. A cabeça termina numa ponta de duas pétalas cruzadas, que continua afiada vista de frente |
+| Saída em terceira pessoa | Um laço de cada lado do corpo, em vez de um anel na cintura. As pernas ficam à vista |
+| Primeira pessoa | Os laços ficam embaixo, nos cantos. O meio da tela fica livre até a cabeça chegar ao alvo |
+| Desempenho | p95 dentro da meta a 24 blocos e no limite dela a 48 (tabela abaixo) |
+
+**Por técnica:**
+- **Corte:** recuo para trás do ombro e duas frentes no mesmo ângulo, uma na distância do alvo e outra no resto do alcance.
+- **Convergência:** as pétalas abrem, fecham no alvo a cada acerto e giram em volta dele entre um e outro. Seguem o preso mais próximo do centro; os outros continuam com as partículas de antes. Sem ninguém preso, voltam para a espada.
+- **Proteção:** um anel aberto no meio, na frente do jogador, que anda e vira com ele. Fecha em cerca de 4 ticks. Quando segura um golpe, engrossa por um instante, solta pétalas e um risco claro marca o ponto.
+- **Terreno:** a cabeça sobe degraus de até 3 blocos em vez de atravessá-los.
+
+### Contato medido, em ticks
+
+Dano recebido pelo cliente contra a cabeça no centro do alvo principal, a 60 quadros por segundo. Um quadro vale 0,33 tick.
+
+| Situação | Acertos | Maior diferença |
+|---|---|---|
+| Alvo parado, nas duas câmeras e de lado | 27 | 0,34 |
+| Alvo andando | 21 | 0,34 |
+| Terreno irregular, com alvo andando | 17 | 0,29 |
+
+- A reação espera a cabeça quando o aviso chega antes dela.
+- **Alvos secundários:** no Corte, a varredura cruza cada um no tick dele, com até 1 tick de diferença. Na Corrente e na Convergência, a cabeça vai ao alvo principal. Os outros recebem o corte e as pétalas no tick certo, mas a cabeça passa a até 1,5 bloco na Corrente, e mais longe na Convergência.
+
+### Régua (seção 7)
+
+Notas minhas, quadro a quadro, a 60 quadros por segundo. O número entre parênteses é o de antes.
+
+| Critério | Corte | Corrente | Convergência | Proteção |
+|---|---|---|---|---|
+| Antecipação | 2 (0) | 2 (0) | 2 (1) | não se aplica: protege na hora |
+| Caminho | 2 (1) | 2 (0) | 2 (0) | 2 (0) |
+| Contato | 2 (1) | 2 (0) | 2 (1) | 2 (0) |
+| Acomodação | 2 (1) | 2 (1) | 2 (1) | 2 (1) |
+| Ritmo | 2 (0) | 2 (0) | 2 (0) | 2 (0) |
+| Leitura | 1 (2) | 1 (2) | 1 (2) | 2 (1) |
+| **Total** | **11 (5)** | **11 (3)** | **11 (5)** | **10 de 10 (2)** |
+
+A Leitura fica em 1 nas três primeiras porque o alvo principal está sempre visível, mas os do lado ficam cobertos por alguns quadros. Com alvo andando e em terreno irregular as notas são as mesmas: o contato e o caminho se mantêm.
+
+### Desempenho
+
+Milissegundos por quadro, média / p95, de todos os usos juntos. "Cálculo" é o que a meta mede. Mesma máquina da seção 14, 960×540, sem gravar vídeo.
+
+| Distância | Meta por uso | Corte | Corrente | Convergência | Proteção |
+|---|---|---|---|---|---|
+| Perto | 1,0 | 0,30 / 0,63 | 0,34 / 0,66 | 0,43 / 0,63 | 0,39 / 0,56 |
+| 24 blocos | 0,5 | 0,16 / 0,39 | 0,20 / 0,35 | 0,22 / 0,34 | 0,19 / 0,28 |
+| 48 blocos | 0,1 | 0,04 / 0,07 | 0,03 / 0,05 | 0,06 / 0,11 | 0,05 / 0,10 |
+
+| Usos ao mesmo tempo | Cálculo, todos juntos | Envio | Pétalas |
+|---|---|---|---|
+| 3 Correntes, perto | 0,70 / 1,30 | 0,76 / 1,44 | 2.601 |
+| 4 Correntes, perto | 0,54 / 1,16 | 0,66 / 1,32 | 2.599 |
+| 4 Convergências, perto | 0,70 / 1,17 | 0,89 / 1,44 | 2.778 |
+| 4 Correntes, 24 blocos | 0,46 / 0,94 | 0,48 / 0,93 | 1.543 |
+| 4 Correntes, 48 blocos (medição anterior ao último corte de custo) | 0,08 / 0,17 | 0,09 / 0,19 | só o corpo |
+
+- **Convergência a 48 blocos passa da meta por 0,01 no p95.** São diferenças do tamanho do ruído desta máquina.
+- O teto de 2.600 vale para as pétalas presas ao corpo; as soltas entram na contagem e passam dele. O uso mais distante cai para o corpo sem pétalas, por isso quatro usos custam menos que três.
+- Com vários usos, os outros jogadores são bonecos do cliente.
+- **Rede:** um pacote por uso e mais um só quando o alvo muda, a técnica volta para casa, é cancelada ou a parede segura um golpe. O Corte mandava 6 pacotes de pétalas por uso, a Corrente 13 e a Proteção 12. Cada acerto confirmado manda o aviso curto da parte B.
+
+### Testes
+
+- GameTests: **662 de 662, duas vezes, com o mundo apagado**, em duas cópias do projeto. Sete são novos: o dano da Corrente e o da Convergência caem só nos ticks da tabela, com o mesmo valor; a Convergência segue o preso mais próximo e volta para casa se não prende ninguém; o Corte sai para onde o jogador olha no fim do preparo; sair da forma para a técnica e o dano; se o alvo some, as pétalas vão ao seguinte; e a Proteção vale desde o primeiro tick.
+- Quatro testes que já existiam mudaram só de tempo, com a mesma exigência: `streamAndConvergenceDealDamage`, `shikaiCutCrossesRightTargetBeforeLeftTarget`, `sealedCutAndStreamUseExpandedRanges` e `streamKeepsFirstPulseWhenInitialTickIsDelayed`; o primeiro ainda ganhou a conferência de que não há dano antes da hora.
+- `regressionTest`: **247** cenários. Dois são novos: voltar para a espada, virar e andar não rasgam o corpo; e a cabeça do Corte acompanha a varredura do dano, com até 1 tick, de -60° a 60°.
+- Protocolo de rede: **2.45**. Servidor e cliente precisam da mesma versão.
+
+### Não verificado
+
+Placa de vídeo real, shaders, dois jogadores de verdade, rede lenta, lugar fechado e o equilíbrio em luta. O anel da Proteção é preso ao jogador e pode atravessar uma parede colada a ele. A Corrente que erra o alvo segue a mira, mas só foi conferida por teste, não em vídeo.

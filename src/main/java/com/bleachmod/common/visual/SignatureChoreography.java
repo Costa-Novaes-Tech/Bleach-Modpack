@@ -6,7 +6,7 @@ import java.util.Map;
 /** Presentation-only timelines for the remaining existing kits; never moves an entity. */
 public final class SignatureChoreography {
     public static final Map<String,Integer> LENGTHS=Map.ofEntries(
-        Map.entry("petal_cut",6),Map.entry("five_cuts",54),Map.entry("petal_stream",24),Map.entry("petal_convergence",12),Map.entry("petal_guard",12),
+        Map.entry("petal_cut",FlowTimeline.PETAL_CUT.pose),Map.entry("five_cuts",54),Map.entry("petal_stream",FlowTimeline.PETAL_STREAM.pose),Map.entry("petal_convergence",FlowTimeline.PETAL_CONVERGENCE.pose),Map.entry("petal_guard",FlowTimeline.PETAL_GUARD.pose),
         Map.entry("floral_garden",16),Map.entry("floral_bloom",16),Map.entry("senkei",20),Map.entry("ikka_senjinka",12),Map.entry("hakuteiken",26),
         Map.entry("cane_draw",16),Map.entry("byakurai",18),Map.entry("six_rods",20),Map.entry("gigai",12),Map.entry("senju_koten_taiho",24),Map.entry("nake",15),Map.entry("shield",12),Map.entry("shibari",20),Map.entry("hiasobi",28),Map.entry("dissection",24),Map.entry("reconstruction",30),Map.entry("final_stitch",60),Map.entry("path",6));
     private SignatureChoreography(){ }
@@ -16,6 +16,7 @@ public final class SignatureChoreography {
     private static double smooth(double t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
     public static RyujinChoreography.Pose sample(String kind,float age,int duration,float sign){
         if(!Float.isFinite(age)||duration<=0||age<=0||age>=duration)return empty();
+        var flow=flow(kind,duration);if(flow!=null)return follow(BEATS.get(flow),age,duration,sign);
         double t=duration<=0?1:Math.max(0,Math.min(1,age/duration));
         float w=Float.isFinite(age) && age>0 && age<duration?(float)(smooth(age/1.5)*smooth((duration-age)/2)):0;
         double a=t*Math.PI,roll=Math.sin(a);Vec3 arm=v(-1.2,-.2,-.15),support=v(-.8,.25,.25),body=Vec3.ZERO,leg=Vec3.ZERO,hand=v(-.05,.04,-.08),handRot=Vec3.ZERO;
@@ -37,6 +38,54 @@ public final class SignatureChoreography {
         }
         return pose(arm,support,body,leg,hand,handRot,w,sign);
     }
+    /** The flow this gesture belongs to; null for a basic swing, which borrows the name of a cut but not its time. */
+    public static FlowTimeline flow(String kind,int duration){var f=switch(kind){case "petal_cut"->FlowTimeline.PETAL_CUT;case "petal_stream"->FlowTimeline.PETAL_STREAM;case "petal_convergence"->FlowTimeline.PETAL_CONVERGENCE;case "petal_guard"->FlowTimeline.PETAL_GUARD;default->null;};return f!=null&&duration==f.pose?f:null;}
+    /** RV-8: wind up, strike a little past the mark, conduct what is still flying, receive the petals, settle. Each row: tick, arm, support arm, body, legs, blade. */
+    private static final Map<FlowTimeline,double[][]> BEATS=Map.of(
+        FlowTimeline.PETAL_STREAM,new double[][]{
+            {0,  0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0},
+            {4, -.35,.75,.35,     -.55,.35,.2,     .10,-.42,0,     .22,0,.04,  .35,.2,.1},
+            {9, -.55,.95,.45,     -.75,.45,.25,    .14,-.55,0,     .30,0,.05,  .5,.3,.15},
+            {12,-1.95,-.30,-.10,   .35,.15,.25,    .24,.34,0,     -.28,0,.04, -.35,0,-.1},
+            {14.5,-1.62,-.18,-.05, .25,.12,.22,    .20,.22,0,     -.22,0,.04, -.15,0,0},
+            {19,-1.70,.40,-.10,    .15,.12,.24,    .15,.02,0,     -.18,0,.04, -.1,.25,0},
+            {25,-1.55,-.50,.05,    .25,.12,.24,    .17,.28,0,     -.2,0,.04,  -.05,-.3,0},
+            {30,-1.95,.35,-.15,    .10,.15,.24,    .08,-.10,0,    -.15,0,.03, -.3,.2,0},
+            {36,-1.40,-.35,.10,    .30,.12,.24,    .22,.30,0,     -.22,0,.04,  .1,-.2,0},
+            {43,-1.25,.05,-.05,   -.05,.1,.12,     .07,.05,0,     -.08,0,.02, -.25,0,0},
+            {51,-1.05,.0,-.05,    -.10,.05,.08,    .02,-.03,0,     0,0,0,     -.35,0,0},
+            {57, 0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0}},
+        FlowTimeline.PETAL_CUT,new double[][]{
+            {0,  0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0},
+            {3.5,-.75,.80,.30,    -.50,.30,.20,    .06,-.34,0,     .16,0,.03,  .15,-.35,.2},
+            {6.8,-1.15,1.20,.15,  -.75,.42,.25,    .10,-.56,0,     .26,0,.05,  .10,-.7,.4},
+            {8.6,-1.35,.55,-.05,  -.20,.25,.25,    .10,-.18,0,     .0,0,.04,   .08,-.2,.1},
+            {10.2,-1.38,-.15,-.12, .15,.15,.25,    .09,.16,0,     -.16,0,.04,  .06,.15,-.1},
+            {12.8,-1.25,-.95,-.10, .35,.12,.24,    .07,.46,0,     -.26,0,.04,  .08,.65,-.4},
+            {17,-1.02,-.78,-.05,   .18,.10,.18,    .05,.30,0,     -.16,0,.03,  .02,.45,-.3},
+            {22,-.80,-.20,-.05,   -.05,.08,.10,    .02,.08,0,     -.05,0,.01, -.25,.1,-.05},
+            {28, 0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0}},
+        FlowTimeline.PETAL_CONVERGENCE,new double[][]{
+            {0,  0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0},
+            {3.5,-.55,.70,.25,    -.70,-.25,.15,   .05,-.32,0,     .16,0,.03,  .3,.2,.1},
+            {7.5,-1.60,.35,-.20,  -1.35,-.55,.20,  .10,.10,0,     -.14,0,.04, -.2,.2,0},
+            {12,-1.50,-.42,-.15,  -1.42,.38,.15,   .12,.05,0,     -.20,0,.04,  .05,-.15,.1},
+            {17,-1.38,-.34,-.12,  -1.25,.30,.14,   .08,.03,0,     -.14,0,.03,  .0,-.1,.05},
+            {26, 0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0}},
+        FlowTimeline.PETAL_GUARD,new double[][]{
+            {0,  0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0},
+            {3,-1.45,-.50,-.35,   -1.15,.28,.30,  -.10,-.20,0,     .12,0,.05, -.15,-.2,.6},
+            {6,-1.32,-.42,-.30,   -1.00,.24,.28,  -.06,-.16,0,     .10,0,.05, -.12,-.18,.75},
+            {13,-1.28,-.40,-.28,  -.90,.20,.24,   -.05,-.12,0,     .08,0,.04, -.10,-.15,.7},
+            {20, 0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0}});
+    private static RyujinChoreography.Pose follow(double[][] beats,float age,int duration,float sign){
+        int i=0;while(i<beats.length-2&&age>beats[i+1][0])i++;
+        double h=beats[i+1][0]-beats[i][0],s=Math.max(0,Math.min(1,(age-beats[i][0])/h)),s2=s*s,s3=s2*s;double[] o=new double[16];
+        for(int k=1;k<16;k++)o[k]=(2*s3-3*s2+1)*beats[i][k]+(s3-2*s2+s)*slope(beats,i,k)*h+(-2*s3+3*s2)*beats[i+1][k]+(s3-s2)*slope(beats,i+1,k)*h;
+        float w=(float)(smooth(age/2.5)*smooth((duration-age)/6.0));
+        return pose(v(o[1],o[2],o[3]),v(o[4],o[5],o[6]),v(o[7],o[8],o[9]),v(o[10],o[11],o[12]),v(-.03,.03,-.05),v(o[13],o[14],o[15]),w,sign);
+    }
+    private static double slope(double[][] b,int i,int k){return i==0||i==b.length-1?0:(b[i+1][k]-b[i-1][k])/(b[i+1][0]-b[i-1][0]);}
     private static RyujinChoreography.Pose pose(Vec3 a,Vec3 s,Vec3 b,Vec3 l,Vec3 h,Vec3 r,float w,float sign){
         return new RyujinChoreography.Pose(mirror(a,sign),mirror(s,sign),mirror(b,sign),mirror(l,sign),Vec3.ZERO,h.multiply(sign,1,1),mirror(r,sign),w);
     }

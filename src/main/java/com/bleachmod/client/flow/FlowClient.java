@@ -2,6 +2,7 @@ package com.bleachmod.client.flow;
 
 import com.bleachmod.Reference;
 import com.bleachmod.client.flow.style.PetalStyle;
+import com.bleachmod.client.impact.ImpactClock;
 import com.bleachmod.common.network.s2c.*;
 import com.bleachmod.common.visual.*;
 import net.minecraft.client.Minecraft;
@@ -18,21 +19,34 @@ import java.util.*;
 public final class FlowClient {
     private static final int MAX_CASTS = 16, WARM_TICKS = 100;
     static final List<FlowCast> CASTS = new ArrayList<>();
-    private static final Map<FlowTimeline, FlowStyle> STYLES = new EnumMap<>(FlowTimeline.class);
+    private static final FlowStyle PETALS = new PetalStyle();
     private static FlowCast dummy; private static double dummyNow; private static int warmed;
     private FlowClient() { }
 
-    private static FlowStyle style(FlowTimeline flow) { return STYLES.computeIfAbsent(flow, k -> switch (k) { case PETAL_STREAM -> new PetalStyle(); }); }
+    private static FlowStyle style(FlowTimeline flow) { return PETALS; }
 
     public static void cast(FlowCastS2C m) {
         var level = Minecraft.getInstance().level; if (level == null || level.getEntity(m.owner()) == null) return;
-        CASTS.removeIf(c -> c.message.owner() == m.owner()); if (CASTS.size() >= MAX_CASTS) CASTS.remove(0);
-        CASTS.add(new FlowCast(m, style(m.timeline()), level.getGameTime(), false));
+        CASTS.removeIf(c -> c.message.owner() == m.owner() && c.timeline == m.timeline()); if (CASTS.size() >= MAX_CASTS) CASTS.remove(0);
+        CASTS.add(new FlowCast(m, style(m.timeline()), ImpactClock.arrival(), false));
     }
     public static void task(FlowTaskS2C m) {
         var level = Minecraft.getInstance().level; if (level == null) return;
-        if (m.task() == FlowTaskS2C.CANCEL) for (var c : CASTS) if (c.message.owner() == m.owner()) c.cancel(Math.max(0, level.getGameTime() - c.start));
+        double now = ImpactClock.arrival();
+        for (var c : CASTS) if (c.message.owner() == m.owner() && (m.task() == FlowTaskS2C.CANCEL || c.timeline == m.timeline())) switch (m.task()) {
+            case FlowTaskS2C.CANCEL -> c.cancel(Math.max(0, now - c.start));
+            case FlowTaskS2C.HOME -> c.home(Math.max(0, now - c.start));
+            case FlowTaskS2C.AIM -> c.aim(m.target(), m.aim(), now - c.start);
+            default -> c.block(m.aim(), now - c.start);
+        }
     }
+    /** The server confirmed a blow of this flow: the moment, on the client's clock, when the head is on the body. It may be a fraction of a tick ahead. */
+    public static double hit(ImpactS2C m, double now) {
+        for (var c : CASTS) if (c.message.owner() == m.attacker() && c.timeline == m.flow()) return c.start + c.hit(m.target(), m.direction(), now - c.start);
+        return now;
+    }
+    /** Whether the attack is still being conducted, which is when the pose may hold. */
+    public static boolean conducted(ImpactS2C m, double now) { for (var c : CASTS) if (c.message.owner() == m.attacker() && c.timeline == m.flow()) return now - c.start <= c.timeline.lock + 1; return false; }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e) { CASTS.clear(); dummy = null; }
     @SubscribeEvent public static void respawn(ClientPlayerNetworkEvent.Clone e) { CASTS.clear(); }
 

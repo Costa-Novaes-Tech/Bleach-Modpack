@@ -1,6 +1,7 @@
 package com.bleachmod.client.model;
 
 import com.bleachmod.Reference;
+import com.bleachmod.client.impact.ImpactClock;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.visual.SignatureChoreography;
 import com.bleachmod.common.visual.RyujinChoreography;
@@ -41,16 +42,16 @@ public final class SignatureActionVisuals {
     public static void accept(int owner,CompoundTag tag){var level=Minecraft.getInstance().level;if(level==null)return;if(world!=level){clear();world=level;}
         String id=tag.getString("identity"),kind=tag.getString("kind"),form=tag.getString("form");int age=tag.getInt("age"),duration=tag.getInt("duration");
         if(!supported(id)||!List.of("sealed","shikai","bankai").contains(form)||SignatureChoreography.duration(kind)==0||duration<1||duration>60||age<0||age>=duration){VIEWS.remove(owner);return;}
-        if(VIEWS.size()>=24&&!VIEWS.containsKey(owner))VIEWS.remove(VIEWS.keySet().iterator().next());VIEWS.put(owner,new View(id,form,kind,duration,level.getGameTime()-age));
+        if(VIEWS.size()>=24&&!VIEWS.containsKey(owner))VIEWS.remove(VIEWS.keySet().iterator().next());VIEWS.put(owner,new View(id,form,kind,duration,ImpactClock.ticks()-age));
     }
     private static String identity(AbstractClientPlayer p){return p.getMainHandItem().is(ModItems.SENBONZAKURA.get())?"senbonzakura":p.getMainHandItem().is(ModItems.BENIHIME.get())?"benihime":"";}
     private static boolean available(AbstractClientPlayer p){return world==p.level()&&p.isAlive()&&!p.isSpectator()&&!p.isUsingItem()&&!p.isSleeping()&&!p.isFallFlying() && PlayerCapability.get(p).map(d->!d.getGuard().shownActive()&&!d.getGuard().shownBroken()&&!d.getStatus().isDodging()).orElse(false);}
     private static View view(AbstractClientPlayer p){if(!available(p))return null;var v=VIEWS.get(p.getId());if(v==null)v=MELEE.get(p.getId());
-        final var chosen=v;return chosen!=null&&chosen.identity.equals(identity(p))&&p.level().getGameTime()-chosen.start<chosen.duration&&PlayerCapability.get(p).map(d->d.getCharacter().getZanpakutoIdentity().equals(chosen.identity)&&d.getCharacter().getActiveForm().equals(chosen.form)).orElse(false)?chosen:null;
+        final var chosen=v;return chosen!=null&&chosen.identity.equals(identity(p))&&ImpactClock.ticks()-chosen.start<chosen.duration&&PlayerCapability.get(p).map(d->d.getCharacter().getZanpakutoIdentity().equals(chosen.identity)&&d.getCharacter().getActiveForm().equals(chosen.form)).orElse(false)?chosen:null;
     }
     public static boolean active(AbstractClientPlayer p){return view(p)!=null;}
     private static RyujinChoreography.Pose pose(AbstractClientPlayer p,View v,float partial){
-        float age=(float)(p.level().getGameTime()-v.start)+partial,sign=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
+        float age=(float)(ImpactClock.ticks()-v.start)+partial-ImpactClock.lag(p.getId(),partial),sign=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
         if(v.identity.equals("benihime")){
             if(v.kind.startsWith("melee_"))return com.bleachmod.common.visual.BenihimeChoreography.melee(v.kind.charAt(6)-'0',age,v.duration,sign);
             return com.bleachmod.common.visual.BenihimeChoreography.technique(v.kind,age,v.duration,sign);
@@ -66,7 +67,7 @@ public final class SignatureActionVisuals {
     }
     @SubscribeEvent public static void hand(RenderHandEvent e){var p=Minecraft.getInstance().player;if(p==null||e.getHand()!=InteractionHand.MAIN_HAND||ZanpakutoReleaseAnimation.active(p))return;var v=view(p);if(v!=null)RyujinActionVisuals.hand(e.getPoseStack(),pose(p,v,e.getPartialTick()));}
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
-        if(e.phase!=TickEvent.Phase.END)return;var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null){clear();return;}if(world!=mc.level){clear();world=mc.level;}if(mc.isPaused()||lastTick==mc.level.getGameTime())return;lastTick=mc.level.getGameTime();
+        if(e.phase!=TickEvent.Phase.END)return;var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null){clear();return;}if(world!=mc.level){clear();world=mc.level;}if(mc.isPaused())return;lastTick=ImpactClock.ticks();
         VIEWS.values().removeIf(v->lastTick-v.start>=v.duration);MELEE.values().removeIf(v->lastTick-v.start>=v.duration);COMBOS.keySet().removeIf(id->mc.level.getEntity(id)==null);LAST_SWING.keySet().removeIf(id->mc.level.getEntity(id)==null);
         int budget=192,scale=mc.options.particles().get()==net.minecraft.client.ParticleStatus.MINIMAL?4:mc.options.particles().get()==net.minecraft.client.ParticleStatus.DECREASED?2:1;
         for(var p:mc.level.players()){
@@ -75,6 +76,7 @@ public final class SignatureActionVisuals {
             // Vanilla swing replication supplies remote observers too; no BC hitbox/attributes are changed.
             if(!com.bleachmod.common.compat.BetterCombatCompat.pilot(p.getMainHandItem())&&p.swinging&&p.swingTime<=1&&(previous==null||previous<0||p.swingTime<previous)&&available(p)&&!VIEWS.containsKey(p.getId())&&MELEE.size()<24&&COMBOS.size()<24){int combo=COMBOS.merge(p.getId(),1,Integer::sum);String kind=id.equals("senbonzakura")?(combo%2==0?"petal_cut":"petal_stream"):"melee_"+Math.floorMod(combo-1,3);String form=PlayerCapability.get(p).map(d->d.getCharacter().getActiveForm()).orElse("sealed");MELEE.put(p.getId(),new View(id,form,kind,6,lastTick));}
             var v=view(p);if(v==null||ZanpakutoReleaseAnimation.active(p)||budget<=0)continue;
+            if(SignatureChoreography.flow(v.kind,v.duration)!=null)continue; // the flow already has its petals
             if(v.kind.startsWith("melee_")){
                 // A small blade-bound red trace; no technique ring or hitbox on a basic attack.
                 var gesture=pose(p,v,0);var forward=Vec3.directionFromRotation(0,p.getYRot());
