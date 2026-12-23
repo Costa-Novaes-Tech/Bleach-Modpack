@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru.
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A está pronta** (seção 15).
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -454,3 +454,63 @@ A comparação usa a decupagem escrita das referências: os vídeos não foram a
 ### Não verificado
 
 Placa de vídeo real, Oculus e outros shaders, dois jogadores, rede lenta, vários usos ao mesmo tempo, alvo em movimento, terreno irregular e lugar fechado. O halo usa mistura aditiva e é o novo ponto de risco com shaders; o corpo e as pétalas são recortados. As opções de conforto ainda não estão ligadas ao halo: entram com a base comum.
+
+## 15. Etapa 2, parte A: base comum e conforto visual
+
+**A base do fluxo e as opções de conforto estão no mod. Nenhuma técnica mudou ainda:** as da Senbonzakura entram na parte C.
+
+### O que entrou
+
+| Peça | O que faz |
+|---|---|
+| `FlowTimeline`, `FlowPath`, `FlowStage`, `PetalChoreography` | Tempos, curva e coreografia, sem classe de cliente. Os testes percorrem a mesma curva que o jogador vê |
+| `HitPause`, `ImpactClock` | Conta da pausa no acerto e quem a vê. Só falta ligar nas poses (parte B) |
+| `WarningArea`, `GroundGlyph` | A área do dano e o desenho usam a mesma conta. Círculo, meio círculo e linha; sete motivos (parte D liga aos ataques) |
+| `FlowCastS2C`, `FlowTaskS2C`, `ImpactS2C`, `AreaWarningS2C` | Quatro pacotes, com valor inválido recusado. Protocolo 2.42 → 2.43 |
+| `FlowRenderer`, `FlowStyle`, `PetalStyle` | O motor da etapa 1, separado da aparência de cada poder |
+| `VisualComfort`, `FlashBudget` | As opções e o limite de três clarões por segundo |
+
+- **Tetos:** 2.600 pétalas no total; o que passar perde um nível, começando pelo mais longe. As opções de partículas do Minecraft valem: metade em "Reduzidas", 15% em "Mínimas".
+- **Cancelar não faz sumir:** o corpo termina de entrar na cabeça, onde ela estava.
+- **Pausa:** só quem bateu e quem apanhou a veem (IF-6). O risco do corte já responde ao tempo real, e não ao tempo segurado.
+
+### Conforto
+
+Cinco opções, em **Mods → Bleach Mod → Config** ou no botão da tela de **Acessibilidade** do Minecraft. Na primeira abertura, copiam o que o jogador já escolheu no Minecraft.
+
+| Onde | O que mudou |
+|---|---|
+| Halo do fluxo | Segue "Clarões": 100%, 40% (de fábrica) ou nada |
+| Entrada do Berserk | Três clarões em vez de quatro (a pancada do tick 40 não pisca mais). A erupção vai a 60%, sem branco |
+| Tremor | Nozarashi, chefes Hollow, uivo e Garganta obedecem à opção |
+| Movimento reduzido | Sem tremor nem câmera dirigida nas entradas de Bankai, no golpe do Higashi e na Rukia. Metade das pétalas soltas. Tempos e regras não mudam |
+
+`orderCameraShake` continua valendo para as ordens, por cima da opção geral.
+
+### Imagens, em [`parte-a/`](impacto-e-fluidez/parte-a/)
+
+| Arquivo | O que mostra |
+|---|---|
+| `01-halo-por-opcao.jpg` e `fluxo-completos-reduzidos-desligados.mp4` | O mesmo fluxo com as três opções de clarão, com movimento reduzido e cancelado no meio |
+| `02-berserk-por-opcao.jpg` e `berserk-por-opcao.mp4` | A entrada do Berserk com tudo completo, de fábrica, e com clarões desligados e movimento reduzido |
+| `03-telas.png` | A tela de opções e o botão na Acessibilidade, em 854×480 |
+| `04-aviso-contraste.jpg` | O aviso de área em gelo, normal e em alto contraste |
+
+Para gravar de novo: `./gradlew runClient -PfluxoQa=true -PfluxoQaCases=<arquivo> -PfluxoQaOut=<pasta>`. O formato das cenas está no topo de `FluxoQaBootstrap`.
+
+### Testes e medição
+
+- GameTests: **650 de 650, duas vezes, com o mundo apagado.** `regressionTest`: **242** cenários, 11 novos: a cabeça chega ao alvo no tick de cada acerto, a curva é igual a 30 e 144 quadros por segundo, a pausa alcança o tempo real, os pacotes vão e voltam, e o quarto clarão em um segundo é recusado.
+- Custo do nosso cálculo por quadro, média / p95, na mesma máquina e no mesmo palco da etapa 1 (o envio dos vértices agora conta no desenho):
+
+| Distância | Meta | Em regime | Primeiro uso |
+|---|---|---|---|
+| Perto | 1,0 ms | 0,74 / 0,96 | 0,80 / 1,00 |
+| 24 blocos | 0,5 ms | 0,42 / 0,59 | 0,53 / 0,87 (só 17 quadros) |
+| 48 blocos | 0,1 ms | 0,07 / 0,11 | 0,10 / 0,14 |
+
+Perto ficou acima dos 0,61 ms da etapa 1. A máquina variou até 20% entre medições iguais, então não dá para dizer se foi o código. O p95 de 24 e 48 blocos ainda passa e é trabalho da parte C.
+
+### Não verificado
+
+Placa de vídeo real, shaders, dois jogadores e rede lenta. A importação das opções do Minecraft foi testada como conta, não numa instalação antiga de verdade. O tremor não foi medido em vídeo, nem a câmera das entradas de Ryūjin, Hyōrinmaru, Senbonzakura, Benihime, Quincy, Higashi e Rukia com movimento reduzido: só a do Berserk foi gravada. Narrador e teclado usam os componentes do Minecraft, mas não foram ouvidos nem percorridos.

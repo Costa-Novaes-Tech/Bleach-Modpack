@@ -1,0 +1,84 @@
+package com.bleachmod.common.visual;
+
+import com.bleachmod.common.network.s2c.*;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.phys.Vec3;
+import java.util.function.*;
+
+/** Rules of the flow base (RV-1, RV-2, RV-7) that do not need a client. */
+public final class FlowRegression {
+    private FlowRegression() { }
+    private static void yes(boolean value, String what) { if (!value) throw new AssertionError(what); }
+
+    public static void timelines() {
+        for (var flow : FlowTimeline.values()) {
+            yes(FlowTimeline.byId(flow.ordinal()) == flow, "Id of " + flow); yes(flow.hits() > 0 && flow.hit(0) >= 8, flow + " needs eight ticks of anticipation");
+            for (int i = 1; i < flow.hits(); i++) yes(flow.hit(i) - flow.hit(i - 1) >= FlowTimeline.MIN_HIT_GAP, flow + " has hits vanilla would ignore");
+            int last = flow.hit(flow.hits() - 1); yes(flow.lock > last && flow.pose >= flow.lock && flow.end >= flow.pose, flow + " ends before its last hit");
+            for (int t = 0, seen = 0; t <= flow.end; t++) if (flow.hitAt(t) >= 0) yes(flow.hitAt(t) == seen++, flow + " hit order");
+        }
+        yes(FlowTimeline.byId(-1) == null && FlowTimeline.byId(FlowTimeline.values().length) == null, "Unknown style accepted");
+    }
+
+    private static FlowStage stage(FlowTimeline flow, double distance, boolean first) { var s = new FlowStage(10, 64, -20, 10 + distance * .6, 65.1, -20 + distance * .8, first); PetalChoreography.plan(flow, s); return s; }
+    /** On the tick of every hit, the head of its striker is on the target. */
+    public static void headsArriveOnTheHits() {
+        double[] p = new double[6];
+        for (var flow : FlowTimeline.values()) for (boolean first : new boolean[]{false, true}) for (double distance : new double[]{2, 4, 8, 14}) {
+            var s = stage(flow, distance, first);
+            for (int i = 0; i < flow.hits(); i++) {
+                var path = s.bodies.get(PetalChoreography.striker(flow, i)).path(); path.advance(flow.hit(i)); path.sample(path.headArc(flow.hit(i)), p, 0);
+                double off = Math.sqrt(Math.pow(p[0] - s.anchor[3], 2) + Math.pow(p[1] - s.anchor[4], 2) + Math.pow(p[2] - s.anchor[5], 2)); yes(off < .15, flow + " hit " + i + " at " + distance + " blocks misses by " + off);
+            }
+        }
+    }
+    /** No jump between samples, and the same body at 30, 60 and 144 frames per second, with a target that walks in steps of one tick. */
+    public static void curveIsContinuousAtAnyFrameRate() {
+        double[] a = new double[6], b = new double[6];
+        for (var flow : FlowTimeline.values()) for (int body = 0; body < stage(flow, 8, false).bodies.size(); body++) {
+            var smooth = stage(flow, 8, false).bodies.get(body).path(); double limit = Math.min(flow.end, smooth.end()); smooth.advance(limit); double previous = 0;
+            for (double t = smooth.t0 + FlowPath.STEP; t <= limit; t += FlowPath.STEP) { double arc = smooth.headArc(t); yes(arc - previous < .9, flow + " body " + body + " jumps " + (arc - previous) + " at " + t); yes(arc >= previous, "Head went back"); previous = arc; }
+            for (int fps : new int[]{30, 144}) {
+                var other = stage(flow, 8, false).bodies.get(body).path(); for (double t = 0; t < limit; t += 20.0 / fps) other.advance(t); other.advance(limit);
+                yes(other.size() == smooth.size(), "Trace length depends on the frame rate");
+                for (double s = 0; s < smooth.headArc(limit); s += .7) { smooth.sample(s, a, 0); other.sample(s, b, 0); for (int k = 0; k < 6; k++) yes(Math.abs(a[k] - b[k]) < 1e-9, "Curve depends on the frame rate"); }
+            }
+        }
+    }
+    /** Cancelling holds the head where it is instead of making it jump home. */
+    public static void cancelStopsTheHead() {
+        var path = stage(FlowTimeline.PETAL_STREAM, 8, false).bodies.get(0).path(); path.advance(20); double arc = path.headArc(20); path.stop(20); path.advance(40);
+        yes(Math.abs(path.headArc(40) - arc) < 1e-9 && path.end() == 20, "Head kept moving after the cancel");
+    }
+    /** Holds, never goes back, and is in real time again before the next hit. */
+    public static void pauseCatchesUp() {
+        for (double hold : new double[]{HitPause.LIGHT, HitPause.HEAVY}) {
+            yes(hold + HitPause.CATCH_UP < HitPause.MIN_GAP && HitPause.MIN_GAP < FlowTimeline.MIN_HIT_GAP, "Pause longer than its gap"); double previous = 0;
+            for (double t = 0; t < 12; t += .05) { double v = HitPause.warp(t, hold); yes(v >= previous - 1e-9 && v <= t + 1e-9, "Pause goes back or ahead at " + t); if (t < hold) yes(v == 0, "Pause did not hold"); if (t >= hold + HitPause.CATCH_UP) yes(v == t, "Pause never caught up"); previous = v; }
+            for (var flow : FlowTimeline.values()) for (int i = 0; i < flow.hits(); i++) yes(HitPause.warp(flow, flow.hit(i), hold) == flow.hit(i) && Math.abs(HitPause.warp(flow, flow.hit(i) - .001, hold) - flow.hit(i)) < .01, "Pause delays the next hit");
+        }
+    }
+    /** The outline is the damage area: same edge ahead, to the sides and behind. */
+    public static void warningAreaIsTheDamageArea() {
+        var circle = WarningArea.circle(4.5); yes(circle.valid() && circle.contains(3, 3) && !circle.contains(3.3, 3.3) && circle.front(0, 4.5) == 1, "Circle");
+        var half = WarningArea.half(6, 90); yes(half.contains(-5, 0) && !half.contains(1, 0) && !half.contains(-6.1, 0), "Half circle at yaw 90 looks at -X");
+        var line = WarningArea.line(10, 2, 0); yes(line.contains(.9, 9.9) && !line.contains(1.1, 5) && !line.contains(0, -.1) && !line.contains(0, 10.1) && line.front(.5, 5) == .5, "Line");
+        yes(Math.abs(circle.inset(0, 4) - .5) < 1e-6 && Math.abs(line.inset(.9, 5) - .1) < 1e-6 && Math.abs(half.inset(-.25, 3) - .25) < 1e-6, "Distance to the edge");
+        for (var bad : new WarningArea[]{WarningArea.circle(0), WarningArea.circle(65), WarningArea.circle(Double.NaN), WarningArea.line(5, 0, 0), new WarningArea(3, 1, 0, 0), WarningArea.half(3, Float.NaN)}) yes(!bad.valid(), "Accepted " + bad);
+    }
+
+    private static <T> T trip(T m, BiConsumer<T, FriendlyByteBuf> encode, Function<FriendlyByteBuf, T> decode) {
+        var b = new FriendlyByteBuf(Unpooled.buffer()); try { encode.accept(m, b); T back = decode.apply(b); yes(b.readableBytes() == 0, "Unread bytes in " + m); return back; } finally { b.release(); }
+    }
+    public static void packets() {
+        Vec3 aim = new Vec3(29_999_900.25, 71.5, -1200.125), up = new Vec3(0, 1, 0);
+        var cast = new FlowCastS2C(4711, 0, FlowCastS2C.NO_TARGET, aim, -99, 12); yes(cast.valid() && trip(cast, FlowCastS2C::encode, FlowCastS2C::decode).equals(cast), "FlowCast");
+        for (var bad : new FlowCastS2C[]{new FlowCastS2C(-1, 0, 1, aim, 0, 0), new FlowCastS2C(1, 200, 1, aim, 0, 0), new FlowCastS2C(1, 0, -2, aim, 0, 0), new FlowCastS2C(1, 0, 1, new Vec3(Double.NaN, 0, 0), 0, 0), new FlowCastS2C(1, 0, 1, aim, 0, 999), new FlowCastS2C(1, 0, 1, aim, 0, -1)}) yes(!bad.valid(), "Accepted " + bad);
+        var task = new FlowTaskS2C(8, FlowTaskS2C.CANCEL); yes(task.valid() && trip(task, FlowTaskS2C::encode, FlowTaskS2C::decode).equals(task) && !new FlowTaskS2C(8, 9).valid() && !new FlowTaskS2C(-1, 0).valid(), "FlowTask");
+        var impact = new ImpactS2C(1, 2, ImpactS2C.HEAVY, up); yes(impact.valid() && trip(impact, ImpactS2C::encode, ImpactS2C::decode).equals(impact), "Impact");
+        yes(!new ImpactS2C(1, 2, 2, up).valid() && !new ImpactS2C(1, 2, 0, Vec3.ZERO).valid() && !new ImpactS2C(1, -1, 0, up).valid() && !new ImpactS2C(1, 2, 0, new Vec3(0, Double.POSITIVE_INFINITY, 0)).valid(), "Bad impact accepted");
+        var warning = new AreaWarningS2C(3, AreaWarningS2C.CLAW, WarningArea.line(20, 3, 45), aim, 24, 3); yes(warning.valid() && trip(warning, AreaWarningS2C::encode, AreaWarningS2C::decode).equals(warning), "AreaWarning");
+        yes(!new AreaWarningS2C(3, 0, WarningArea.circle(3), aim, AreaWarningS2C.MIN_FILL - 1, 0).valid() && !new AreaWarningS2C(3, 7, WarningArea.circle(3), aim, 20, 0).valid() && !new AreaWarningS2C(3, 0, WarningArea.circle(-3), aim, 20, 0).valid() && !new AreaWarningS2C(3, 0, WarningArea.circle(3), aim, 20, 21).valid(), "Bad warning accepted");
+    }
+}

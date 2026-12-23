@@ -26,6 +26,17 @@ import java.util.*;
 public final class MvpRegressionTest {
     private static int count;
     public static void main(String[] args) {
+        test("Flash budget refuses the fourth flash within a second and accepts after the window",com.bleachmod.client.comfort.VisualComfortRegression::fourthFlashIsRefused);
+        test("Continuous flashes take one place per episode and leak no keys",com.bleachmod.client.comfort.VisualComfortRegression::episodesAskOnce);
+        test("Visual comfort starts from Minecraft's accessibility choices",com.bleachmod.client.comfort.VisualComfortRegression::minecraftOptionsConversion);
+        test("Visual comfort texts exist in both languages",com.bleachmod.client.comfort.VisualComfortRegression::languageKeys);
+        test("Flow timelines give eight ticks of warning and hits vanilla never ignores",com.bleachmod.common.visual.FlowRegression::timelines);
+        test("A flow head is on the target at the tick of every hit",com.bleachmod.common.visual.FlowRegression::headsArriveOnTheHits);
+        test("Flow curves have no jump and do not depend on the frame rate",com.bleachmod.common.visual.FlowRegression::curveIsContinuousAtAnyFrameRate);
+        test("A cancelled flow stops where it is",com.bleachmod.common.visual.FlowRegression::cancelStopsTheHead);
+        test("The hit pause catches up before the next hit",com.bleachmod.common.visual.FlowRegression::pauseCatchesUp);
+        test("The area warning is the damage area",com.bleachmod.common.visual.FlowRegression::warningAreaIsTheDamageArea);
+        test("Flow, impact and warning packets round trip and refuse bad values",com.bleachmod.common.visual.FlowRegression::packets);
         test("Event handlers keep unique generated names, so none is silently replaced",com.bleachmod.common.EventSubscriberNamesRegression::uniqueHandlerNames);
         test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
         test("Benihime GeckoLib marionette Pass 6 assets and posture routing stay valid",com.bleachmod.client.model.BenihimeMarionetteRegression::verifyAssetsAndPostureRouting);

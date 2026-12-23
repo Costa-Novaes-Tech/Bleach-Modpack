@@ -17,7 +17,7 @@ public abstract class OpeningBossMouseMixin {
 
     @Inject(method = "turnPlayer", at = @At("HEAD"), cancellable = true)
     private void bleachmod$holdOpeningLook(CallbackInfo callback) {
-        if (!RukiaBossCamera.active()) return;
+        if (!RukiaBossCamera.directing()) return;
         accumulatedDX = 0;
         accumulatedDY = 0;
         lastMouseEventTime = Blaze3D.getTime();

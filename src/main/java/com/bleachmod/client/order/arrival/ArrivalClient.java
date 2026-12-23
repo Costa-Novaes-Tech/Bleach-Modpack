@@ -69,7 +69,7 @@ public final class ArrivalClient {
     @SubscribeEvent
     public static void camera(ViewportEvent.ComputeCameraAngles event) {
         if (shakeTicks <= 0) return;
-        float strength = 1.6F * shakeTicks / shakeLength;
+        float strength = 1.6F * shakeTicks / shakeLength * com.bleachmod.client.comfort.VisualComfort.shake();
         double t = (shakeLength - shakeTicks + event.getPartialTick()) * 2.7;
         event.setPitch(event.getPitch() + (float) Math.sin(t) * strength);
         event.setRoll(event.getRoll() + (float) Math.cos(t * 1.3) * strength);

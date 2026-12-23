@@ -40,7 +40,7 @@ public final class HollowBossEntranceEffects {
         float impact=Math.max(0,1-Math.abs(t-HollowBossEntrance.LAND)/8);
         float roar=Math.max(0,1-Math.abs(t-HollowBossEntrance.ROAR)/12)*.4F;
         float attenuation=1-Mth.clamp((float)(boss.distanceTo(Minecraft.getInstance().player)/28),0,1);
-        float amplitude=(impact+roar)*attenuation;
+        float amplitude=(impact+roar)*attenuation*com.bleachmod.client.comfort.VisualComfort.shake();
         event.setPitch(event.getPitch()+(float)Math.sin(t*2.1)*amplitude*.7F);
         event.setRoll(event.getRoll()+(float)Math.sin(t*1.7)*amplitude*.45F);
     }

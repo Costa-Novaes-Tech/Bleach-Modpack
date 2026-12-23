@@ -77,7 +77,7 @@ public final class HyorinmaruCinematicClient {
         if(fresh)com.bleachmod.client.model.HyorinmaruFrozenGround.forget(anchor);
         SCENES.put(id, new Scene(mc.level.getGameTime() - elapsed, anchor, Vec3.directionFromRotation(0, yaw), yaw));
 
-        if (fresh && mc.player != null && mc.player.getId() == id) {
+        if (fresh && mc.player != null && mc.player.getId() == id && !com.bleachmod.client.comfort.VisualComfort.reducedMotion()) {
             if (previousCameraType == null) {
                 previousCameraType = mc.options.getCameraType();
             }
@@ -271,6 +271,8 @@ public final class HyorinmaruCinematicClient {
             world = mc.level;
             return;
         }
+
+        if (cameraActive && com.bleachmod.client.comfort.VisualComfort.reducedMotion()) restoreCamera();
 
         // Se o jogador pressionar qualquer tecla de movimento, ataque, pulo ou uso, restaura a câmera imediatamente!
         if (cameraActive && mc.player != null && (mc.player.hurtTime > 0

@@ -80,6 +80,7 @@ public final class LureClient {
         float strength = 0;
         if (ClientOrderState.lure.phase == LureStateS2C.Phase.SKY_CRACK) strength = .2F;
         else if (ClientOrderState.lure.phase == LureStateS2C.Phase.MENOS && LureSky.menosAge() < 100) strength = .5F;
+        strength *= com.bleachmod.client.comfort.VisualComfort.shake();
         if (strength == 0) return;
         double time = mc.level.getGameTime() + event.getPartialTick();
         event.setPitch(event.getPitch() + (float) Math.sin(time * 2.9) * strength);

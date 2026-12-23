@@ -57,7 +57,7 @@ public final class QuincyVollstandigVisuals {
         if(e.phase!=TickEvent.Phase.END)return;var mc=Minecraft.getInstance();
         if(mc.level==null||world!=mc.level){clear();return;}
         VIEWS.entrySet().removeIf(v->world.getEntity(v.getKey())==null);
-        var v=local();if(v==null||age(v,0)>=QuincyVollstandigService.ENTRANCE||!mc.player.isAlive())restore();
+        var v=local();if(v==null||age(v,0)>=QuincyVollstandigService.ENTRANCE||!mc.player.isAlive()||com.bleachmod.client.comfort.VisualComfort.reducedMotion())restore();
         else if(previous==null){previous=mc.options.getCameraType();mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);}
     }
     @SubscribeEvent public static void camera(ViewportEvent.ComputeCameraAngles e){

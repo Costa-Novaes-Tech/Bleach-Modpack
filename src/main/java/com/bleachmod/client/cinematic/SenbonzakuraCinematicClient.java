@@ -153,7 +153,7 @@ public final class SenbonzakuraCinematicClient {
         }
         SCENES.put(id, new Scene(mc.level.getGameTime() - elapsed, anchor, forward, yaw));
 
-        if (fresh && mc.player != null && mc.player.getId() == id) {
+        if (fresh && mc.player != null && mc.player.getId() == id && !com.bleachmod.client.comfort.VisualComfort.reducedMotion()) {
             if (previousCameraType == null) {
                 previousCameraType = mc.options.getCameraType();
             }
@@ -569,6 +569,8 @@ public final class SenbonzakuraCinematicClient {
             world = mc.level;
             return;
         }
+
+        if (cameraActive && com.bleachmod.client.comfort.VisualComfort.reducedMotion()) restoreCamera(mc);
 
         // If player gives movement/attack input after combat lock (tick 60), smoothly restore camera
         if (cameraActive && mc.player != null) {

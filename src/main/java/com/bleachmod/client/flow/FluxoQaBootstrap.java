@@ -1,0 +1,286 @@
+package com.bleachmod.client.flow;
+
+import com.bleachmod.Reference;
+import com.bleachmod.client.ClientVisualConfig;
+import com.bleachmod.client.comfort.VisualComfort;
+import com.bleachmod.common.data.PlayerCapability;
+import com.bleachmod.common.data.PlayerData;
+import com.bleachmod.common.network.SyncHelper;
+import com.bleachmod.common.quincy.*;
+import com.bleachmod.common.technique.*;
+import com.bleachmod.mixin.client.CameraPositionAccessor;
+import com.mojang.logging.LogUtils;
+import net.minecraft.Util;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.*;
+import net.minecraftforge.fml.common.Mod;
+import java.io.*;
+import java.nio.*;
+import java.nio.file.*;
+import java.util.*;
+
+/**
+ * QA capture of flows, impact and comfort: -PfluxoQa=true -PfluxoQaCases=file -PfluxoQaOut=folder, in run/fluxo-qa.
+ * The game clock advances exactly 1/fps second per recorded frame, so the video is smooth even on a software renderer.
+ * One case per line: name zanpakuto form action[@tick],... ticks camera distance [option=value;...]
+ */
+@Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
+public final class FluxoQaBootstrap {
+    static final int FPS = Integer.getInteger("bleachmod.fluxoQaFps", 30);
+    /** action: s1..s4, combo, draw, release, flow, cancel, glyph0..glyph6 (glyph0o = my own), screen, screenAccess. */
+    record Case(String name, String id, String form, String cast, int ticks, String cam, double dist, String options) { }
+    private static final List<Case> CASES = new ArrayList<>();
+    private static boolean created, ready;
+    private static int index = -1, wait, lastTick;
+    private static Case run;
+    private static volatile Vec3 origin;
+    private static volatile boolean prepared;
+    private static long startTick;
+    private static Process encoder; private static OutputStream pipe; private static int frame;
+    // virtual clock
+    private static volatile boolean virtual; private static volatile long virtualNanos; private static long offset;
+
+    static boolean enabled() { return Boolean.getBoolean("bleachmod.fluxoQa"); }
+    static final boolean BENCH = Boolean.getBoolean("bleachmod.fluxoQaBench");
+    public static boolean recording() { return pipe != null; }
+    private FluxoQaBootstrap() { }
+
+    private static void load() {
+        try { for (String l : Files.readAllLines(Path.of(System.getProperty("bleachmod.fluxoQaCases")))) {
+            l = l.strip(); if (l.isEmpty() || l.startsWith("#")) continue;
+            var a = l.split("\\s+");
+            CASES.add(new Case(a[0], a[1], a[2], a[3], Integer.parseInt(a[4]), a[5], Double.parseDouble(a[6]), a.length > 7 ? a[7] : ""));
+        } } catch (IOException e) { throw new UncheckedIOException(e); }
+    }
+    private static void clockOn() {
+        long now = System.nanoTime() + offset; virtualNanos = now; virtual = true;
+    }
+    private static void clockOff() { offset = virtualNanos - System.nanoTime(); virtual = false; }
+
+    private static void server(java.util.function.Consumer<ServerPlayer> t) {
+        var mc = Minecraft.getInstance(); var s = mc.getSingleplayerServer(); var id = mc.player.getUUID();
+        s.execute(() -> { try { t.accept(s.getPlayerList().getPlayer(id)); } catch (Throwable e) { LogUtils.getLogger().error("FLUXO server task", e); } });
+    }
+    private static void cmd(ServerPlayer p, String c) {
+        p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4).withSuppressedOutput(), c);
+    }
+
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !enabled()) return;
+        var mc = Minecraft.getInstance();
+        if (!created && mc.screen instanceof TitleScreen) {
+            created = true; load();
+            Util.timeSource = () -> virtual ? virtualNanos : System.nanoTime() + offset;
+            var rules = new GameRules();
+            rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null); rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
+            rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
+            String n = "Fluxo-" + System.currentTimeMillis();
+            var settings = new LevelSettings(n, GameType.SURVIVAL, false, net.minecraft.world.Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
+            mc.createWorldOpenFlows().createFreshLevel(n, settings, new WorldOptions(102926, false, false),
+                    r -> r.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
+            return;
+        }
+        if (mc.player == null || !mc.hasSingleplayerServer()) return;
+        wait++;
+        if (!ready) {
+            mc.setScreen(null);
+            if (wait == 20) {
+                mc.options.pauseOnLostFocus = false; mc.options.framerateLimit().set(260); mc.options.enableVsync().set(false); LogUtils.getLogger().info("FLUXO GL {} | {} | java {}", org.lwjgl.opengl.GL11.glGetString(org.lwjgl.opengl.GL11.GL_RENDERER), org.lwjgl.opengl.GL11.glGetString(org.lwjgl.opengl.GL11.GL_VERSION), System.getProperty("java.version")); mc.getTutorial().stop(); mc.options.hideGui = true;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                server(p -> { p.serverLevel().setDayTime(1800); var d = PlayerCapability.get(p).orElse(null);
+                    d.initializeShinigami(); d.getStatus().setHasCreatedCharacter(true); p.setInvulnerable(true); SyncHelper.full(p); SyncHelper.progression(p); });
+            }
+            if (wait > 80) { ready = true; wait = 0; }
+            return;
+        }
+        if (mc.screen != null && run != null && !run.cast.startsWith("screen")) mc.setScreen(null);
+        if (run == null) {
+            if (wait < 5) return;
+            if (++index >= CASES.size()) { LogUtils.getLogger().info("FLUXO DONE"); Runtime.getRuntime().halt(0); }
+            run = CASES.get(index); options(run.options); prepared = false; wait = 0; mc.options.setCameraType(run.cam.equals("first") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK); var c = run; int i = index;
+            LogUtils.getLogger().info("FLUXO case {}", c.name);
+            server(p -> prepare(p, c, i));
+            return;
+        }
+        if (pipe == null) {
+            mc.player.setYRot(0); mc.player.setXRot(run.name.contains("s4") && run.id.equals("quincy") ? 9 : run.id.equals("quincy") ? 0 : 4); mc.player.yBodyRot = 0; mc.player.yHeadRot = 0;
+            if (prepared && wait > 70) begin(); // stage chunks and the previous case's particles settle
+            return;
+        }
+        for (var x : mc.level.entitiesForRendering()) if (x instanceof com.bleachmod.entity.QuestNpcEntity || x instanceof net.minecraft.world.entity.player.Player && x != mc.player) { x.setPos(x.getX(), -300, x.getZ()); x.setInvisible(true); }
+        int age = (int) (mc.level.getGameTime() - startTick);
+        if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("FLUXO t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), FlowRenderer.buildNs / 1e6, FlowRenderer.vertices / 4); lastTick = age; script(mc, age); }
+        if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
+    }
+
+    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it). */
+    private static void options(String text) {
+        var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false"));
+        for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
+        ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
+        ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
+        Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
+    }
+
+    @SubscribeEvent public static void dmg(net.minecraftforge.event.entity.living.LivingDamageEvent e) {
+        if (enabled() && run != null && TARGETS.contains(e.getEntity())) LogUtils.getLogger().info("FLUXODMG {} t={} n={} a={}", run.name, e.getEntity().level().getGameTime() - startTick - 8, TARGETS.indexOf(e.getEntity()), e.getAmount());
+    }
+    private static void script(Minecraft mc, int age) {
+        int at = 8; var c = run;
+        for (String part : c.cast.split(",")) {
+            String[] x = part.split("@"); int t = x.length > 1 ? Integer.parseInt(x[1]) : at; String what = x[0];
+            if (what.equals("combo")) { mc.options.keyAttack.setDown(age >= t && age < t + 60); if (c.id.equals("nozarashi") && age >= t && age < t + 60 && (age - t) % 20 == 0) net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey()); continue; }
+            if (what.equals("draw")) {
+                if (age == t) mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+                mc.options.keyUse.setDown(age >= t && age < t + 24);
+                if (age == t + 24 && mc.player.isUsingItem()) mc.gameMode.releaseUsingItem(mc.player);
+                continue;
+            }
+            if (age != t) continue;
+            if (what.startsWith("glyph")) { int k = what.charAt(5) - '0'; com.bleachmod.client.ground.GroundGlyph.warn(new com.bleachmod.common.network.s2c.AreaWarningS2C(what.length() > 6 ? mc.player.getId() : 0, k, com.bleachmod.common.visual.WarningArea.circle(3), origin.add(0, 0, 6), 26, 0)); continue; }
+            if (what.equals("flow")) { var target = mc.level.getEntity(TARGETS.get(0).getId()); FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(mc.player.getId(), 0, target.getId(), target.position().add(0, 1.1, 0), 7, 0)); continue; } // the look alone: no damage
+            if (what.equals("screen")) { mc.setScreen(new com.bleachmod.client.comfort.VisualComfortScreen(null)); continue; }
+            if (what.equals("screenAccess")) { mc.setScreen(new net.minecraft.client.gui.screens.AccessibilityOptionsScreen(null, mc.options)); continue; }
+            if (what.equals("cancel")) { FlowClient.task(new com.bleachmod.common.network.s2c.FlowTaskS2C(mc.player.getId(), com.bleachmod.common.network.s2c.FlowTaskS2C.CANCEL)); continue; }
+            server(p -> { var d = PlayerCapability.get(p).orElse(null);
+                if (what.startsWith("s")) { int slot = what.charAt(1) - '0';
+                    d.getStatus().clearCooldowns(); d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu());
+                    boolean q = QuincyTechniqueService.isQuincy(d);
+                    if (q) QuincyTechniqueService.executeSlot(p, d, slot, 1, 0); else {
+                        float r0 = d.getResources().getCurrentReiatsu(); TechniqueService.executeSlot(p, d, slot); String ok = SignatureAnimationService.snapshot(p).toString();
+                        LogUtils.getLogger().info("FLUXO cast {} slot {} -> {}", c.name, slot, ok); }
+                } else if (what.equals("release")) {
+                    if (QuincyTechniqueService.isQuincy(d)) QuincyVollstandigService.toggle(p, d);
+                    else { d.getCharacter().setSelectedForm("zanpakuto", c.form.equals("sealed") ? "shikai" : "bankai");
+                        com.bleachmod.server.events.FormModeHandler.instantTransform(p, d); }
+                } });
+        }
+    }
+
+    private static final List<LivingEntity> TARGETS = new ArrayList<>();
+    private static void prepare(ServerPlayer p, Case c, int i) {
+        var l = p.serverLevel();
+        TARGETS.forEach(net.minecraft.world.entity.Entity::discard); TARGETS.clear();
+        SenbonzakuraTechniqueService.cancel(p); SignatureAnimationService.cancel(p); ReleaseAnimationService.cancel(p);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+        int x = 200 + i * 160, z = 0; int y = -60;
+        p.teleportTo(l, x + .5, y, z + .5, 0, 4); p.setDeltaMovement(Vec3.ZERO);
+        for (int cx = -3; cx <= 3; cx++) for (int cz = -3; cz <= 3; cz++) l.getChunk((x >> 4) + cx, cz);
+        // Stage: stone court, a low wall and trees, for scale and parallax.
+        var r = new Random(7);
+        for (int dx = -22; dx <= 22; dx++) for (int dz = -14; dz <= 34; dz++) {
+            double k = r.nextDouble();
+            var b = Math.abs(dx) % 11 == 0 || (dz + 14) % 12 == 0 ? net.minecraft.world.level.block.Blocks.POLISHED_ANDESITE : k < .75 ? net.minecraft.world.level.block.Blocks.STONE_BRICKS : k < .9 ? net.minecraft.world.level.block.Blocks.CRACKED_STONE_BRICKS : net.minecraft.world.level.block.Blocks.ANDESITE;
+            l.setBlock(new BlockPos(x + dx, -61, z + dz), b.defaultBlockState(), 2);
+        }
+        for (int dx = -22; dx <= 22; dx++) for (int h = 0; h < 4; h++) for (int dz : new int[]{34}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dx % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
+        for (int dz = -14; dz <= 34; dz++) for (int h = 0; h < 4; h++) for (int dx : new int[]{22}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dz % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
+        cmd(p, "time set " + 1800);
+        for (int[] t : new int[][]{{-14, 40}, {-4, 42}, {9, 39}, {18, 41}, {28, 30}, {29, 18}, {27, 5}, {30, -8}})
+            cmd(p, "place feature minecraft:" + (t[0] % 2 == 0 ? "spruce" : "oak") + " " + (x + t[0]) + " -60 " + (z + t[1]));
+        for (var e : l.getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player)) e.discard();
+        var d = PlayerCapability.get(p).orElse(null);
+        String who = p.getGameProfile().getName();
+        if (c.id.equals("quincy")) {
+            cmd(p, "bleachdev kit quincy");
+            QuincyVollstandigService.stop(p, d); d.getQuincy().grantVollstandig();
+        } else {
+            if (QuincyTechniqueService.isQuincy(d)) cmd(p, "bleachdev kit shinigami " + c.id);
+            cmd(p, "bleachdev bankai " + who + " " + c.id);
+            for (String f : List.of("sealed", "shikai", "bankai")) { d.getCharacter().unlockForm(f); d.getCharacter().setMastery("zanpakuto", f, 100); }
+            d.getCharacter().grantOwnedKit(); d.getCharacter().preserveLegacyTechniques();
+            d.getCharacter().setActiveForm("zanpakuto", c.form); d.getCharacter().setSelectedForm("zanpakuto", c.form);
+        }
+        cmd(p, "bleachdev reiatsu free"); cmd(p, "bleachdev cooldowns clear");
+        d.getStatus().clearCooldowns(); d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu());
+        p.setHealth(p.getMaxHealth()); p.removeAllEffects();
+        if (!c.cast.startsWith("release")) {
+            double z0 = c.dist;
+            for (double[] t : c.cast.startsWith("combo") ? new double[][]{{0, 2.2}} : new double[][]{{0, z0}, {-2.6, z0 + 2.2}, {2.4, z0 + 1.4}}) {
+                Husk h = EntityType.HUSK.create(l); h.setPos(x + .5 + t[0], y, z + .5 + t[1]); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
+                h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(2000); h.setHealth(2000); h.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(.6);
+                h.setYRot(180); h.setYHeadRot(180); h.setYBodyRot(180); l.addFreshEntity(h); TARGETS.add(h);
+            }
+        }
+        SyncHelper.full(p); SyncHelper.appearance(p); SyncHelper.progression(p);
+        origin = new Vec3(x + .5, y, z + .5); prepared = true;
+    }
+
+    private static void begin() {
+        var mc = Minecraft.getInstance(); int w = mc.getMainRenderTarget().width, h = mc.getMainRenderTarget().height;
+        try {
+            Path out = Path.of(System.getProperty("bleachmod.fluxoQaOut")); Files.createDirectories(out);
+            if (BENCH) { csv = new PrintWriter(new BufferedWriter(new FileWriter(out.resolve("frames.csv").toFile(), true))); pipe = OutputStream.nullOutputStream(); } else {
+            encoder = new ProcessBuilder("ffmpeg", "-nostdin", "-loglevel", "error", "-f", "rawvideo", "-pixel_format", "rgba", "-video_size", w + "x" + h,
+                    "-framerate", "" + FPS, "-i", "pipe:0", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "-y", out.resolve(run.name + ".mp4").toString())
+                    .redirectError(out.resolve(run.name + ".log").toFile()).start();
+            pipe = new BufferedOutputStream(encoder.getOutputStream(), 1 << 20); }
+        } catch (IOException e) { throw new UncheckedIOException(e); }
+        server(p -> { for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player) && !TARGETS.contains(e)) e.discard(); });
+        startTick = mc.level.getGameTime(); lastTick = -1; frame = 0; clockOn();
+    }
+    private static void end() {
+        clockOff();
+        try { pipe.close(); if (BENCH) { csv.close(); csv = null; } else encoder.waitFor(); } catch (Exception e) { LogUtils.getLogger().error("FLUXO enc", e); }
+        pipe = null; var mc = Minecraft.getInstance(); mc.options.keyAttack.setDown(false); mc.options.keyUse.setDown(false);
+        LogUtils.getLogger().info("FLUXO end {} frames={} lost={}", run.name, frame, TARGETS.stream().map(t -> 2000 - t.getHealth()).toList());
+        if (mc.screen != null) mc.setScreen(null);
+        run = null; wait = 0;
+    }
+
+    private static PrintWriter csv;
+    @SubscribeEvent public static void frame(TickEvent.RenderTickEvent e) {
+        if (!enabled() || pipe == null) return;
+        if (e.phase == TickEvent.Phase.START) return;
+        if (csv != null && !FlowClient.CASTS.isEmpty()) csv.println(run.name + "," + (Minecraft.getInstance().level.getGameTime() - FlowClient.CASTS.get(0).start) + "," + FlowRenderer.buildNs + "," + FlowRenderer.drawNs + "," + FlowRenderer.pieces + "," + FlowRenderer.vertices);
+        var mc = Minecraft.getInstance();
+        if (!BENCH) try (var img = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+            byte[] b = new byte[img.getWidth() * img.getHeight() * 4];
+            ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().put(img.getPixelsRGBA()); pipe.write(b); frame++;
+        } catch (IOException ex) { LogUtils.getLogger().error("FLUXO pipe", ex); }
+        long before = virtualNanos / 50_000_000L; virtualNanos += 1_000_000_000L / FPS;
+        // Do not outrun the integrated server: it paces itself on the same virtual clock.
+        var s = mc.getSingleplayerServer();
+        if (s != null && virtualNanos / 50_000_000L != before) {
+            long limit = System.nanoTime() + 400_000_000L; int t = s.getTickCount();
+            while (s.getTickCount() == t && System.nanoTime() < limit) Thread.onSpinWait();
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST) public static void camera(ViewportEvent.ComputeCameraAngles e) {
+        if (!enabled() || run == null || origin == null || (run.cam.equals("native") || run.cam.equals("first"))) return;
+        var mc = Minecraft.getInstance(); Vec3 o = origin; Vec3 eye, at;
+        double t = pipe == null ? 0 : mc.level.getGameTime() - startTick + e.getPartialTick();
+        switch (run.cam) {
+            case "side" -> { eye = o.add(-9.5, 3.2, run.dist * .5 - 1); at = o.add(0, 1.3, run.dist * .5 + .5); }
+            case "wide" -> { eye = o.add(-11, 6.5, -7); at = o.add(0, 1, run.dist * .6); }
+            case "d24" -> { eye = o.add(-24, 6, 4); at = o.add(0, 1.5, 4); }
+            case "d48" -> { eye = o.add(-47, 11, 4); at = o.add(0, 1.5, 4); }
+            case "far" -> { eye = o.add(-17, 11, -15); at = o.add(0, 2, 4); }
+            case "hero" -> { eye = o.add(-6.0, 3.0, -1.6); at = o.add(-.1, 1.25, run.dist * .5); }
+            case "duel" -> { eye = o.add(-3.4, 1.7, 1.6); at = o.add(0, 1.15, 1.5); }
+            case "top" -> { eye = o.add(-.5, 6.2, -2.6); at = o.add(0, 0, 5.0); }
+            case "close" -> { eye = o.add(-4.6, 2.2, 1.0); at = o.add(0, 1.2, 3.4); }
+            case "body" -> { eye = o.add(-3.2, 1.9, 3.0); at = o.add(0, 1.05, .6); }
+            case "front" -> { eye = o.add(-2.6, 1.8, 5.2); at = o.add(0, 1.4, 0); }
+            default -> { eye = o.add(-4.2, 3.0, -5.2); at = o.add(.4, 1.2, run.dist * .7); } // "back"
+        }
+        ((CameraPositionAccessor) e.getCamera()).bleachmod$setPosition(eye);
+        Vec3 v = at.subtract(eye).normalize();
+        e.setYaw((float) Math.toDegrees(Math.atan2(-v.x, v.z))); e.setPitch((float) -Math.toDegrees(Math.asin(v.y))); e.setRoll(0);
+    }
+}

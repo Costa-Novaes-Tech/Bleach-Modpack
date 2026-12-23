@@ -146,7 +146,7 @@ public final class RyujinBankaiEntranceClient {
 
     private static boolean cameraActive() {
         var mc = Minecraft.getInstance();
-        return local() != null && cameraEnabled && !CinematicDirector.localActive()
+        return local() != null && cameraEnabled && !com.bleachmod.client.comfort.VisualComfort.reducedMotion() && !CinematicDirector.localActive()
                 && mc.screen == null && mc.getCameraEntity() == mc.player;
     }
 

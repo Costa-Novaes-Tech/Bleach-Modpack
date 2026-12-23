@@ -30,6 +30,11 @@ public final class RukiaBossCamera {
         return activeBoss() != null;
     }
 
+    /** The static shot and the held look; off with reduced motion, while the movement lock stays. */
+    public static boolean directing() {
+        return active() && !com.bleachmod.client.comfort.VisualComfort.reducedMotion();
+    }
+
     static HollowBossEntity activeBoss() {
         var mc = Minecraft.getInstance();
         return boss != null && !boss.isRemoved() && mc.player != null && mc.player.isAlive()
@@ -66,7 +71,7 @@ public final class RukiaBossCamera {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void camera(ViewportEvent.ComputeCameraAngles event) {
-        if (!active()) return;
+        if (!directing()) return;
         ((CameraPositionAccessor) event.getCamera()).bleachmod$setPosition(shot.eye());
         event.setYaw(shot.yaw());
         event.setPitch(shot.pitch());
@@ -75,7 +80,7 @@ public final class RukiaBossCamera {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void fov(ViewportEvent.ComputeFov event) {
-        if (active() && event.usedConfiguredFov()) event.setFOV(58);
+        if (directing() && event.usedConfiguredFov()) event.setFOV(58);
     }
 
     @SubscribeEvent
@@ -96,12 +101,12 @@ public final class RukiaBossCamera {
 
     @SubscribeEvent
     public static void hand(RenderHandEvent event) {
-        if (active()) event.setCanceled(true);
+        if (directing()) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void player(RenderPlayerEvent.Pre event) {
-        if (active() && event.getEntity() == Minecraft.getInstance().player) event.setCanceled(true);
+        if (directing() && event.getEntity() == Minecraft.getInstance().player) event.setCanceled(true);
     }
 
     private record Shot(Vec3 eye, float yaw, float pitch) {}

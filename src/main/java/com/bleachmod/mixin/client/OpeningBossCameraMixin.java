@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class OpeningBossCameraMixin {
     @Inject(method = {"bobHurt", "bobView"}, at = @At("HEAD"), cancellable = true)
     private void bleachmod$keepOpeningFrameStill(PoseStack pose, float partial, CallbackInfo callback) {
-        if (RukiaBossCamera.active()) callback.cancel();
+        if (RukiaBossCamera.directing()) callback.cancel();
     }
 }
