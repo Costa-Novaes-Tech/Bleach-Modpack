@@ -30,7 +30,8 @@
     "client.SwingPauseMixin",
     "client.HurtOverlayMixin",
     "client.GuiMessageAccessor",
-    "client.NearParticleMixin"
+    "client.NearParticleMixin",
+    "client.OwnParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

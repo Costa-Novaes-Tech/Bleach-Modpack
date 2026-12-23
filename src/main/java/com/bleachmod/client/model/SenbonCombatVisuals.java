@@ -207,7 +207,8 @@ public final class SenbonCombatVisuals {
                     velocity = velocity.add(forward.scale(0.04));
                 }
 
-                mc.level.addParticle(particle, p.x, p.y, p.z, velocity.x, velocity.y, velocity.z);
+                final Vec3 at = p, go = velocity;
+                com.bleachmod.client.comfort.OwnParticles.of(player == mc.player, () -> mc.level.addParticle(particle, at.x, at.y, at.z, go.x, go.y, go.z));
                 particleBudget--;
             }
 

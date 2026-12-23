@@ -146,12 +146,21 @@ public final class NozarashiTechniqueService {
             }
         } finally { IN_TECHNIQUE.set(false); }
     }
+    /** The damage lands on the click, but the blade only reaches the body about three ticks later; the blood and the blast of the blow wait for it. */
+    public static final int HAMMER_FALL = 3;
+    private record Hammer(ServerPlayer owner, LivingEntity target, Vec3 at, float strength, long due) { }
+    private static final List<Hammer> HAMMERS = new java.util.ArrayList<>();
+    public static int fallingHammers(ServerPlayer p) { return (int) HAMMERS.stream().filter(h -> h.owner == p).count(); }
+    private static void landHammers(ServerPlayer p) {
+        if (HAMMERS.isEmpty()) return; long time = p.level().getGameTime();
+        for (var it = HAMMERS.iterator(); it.hasNext(); ) { var h = it.next(); if (h.owner.isRemoved()) { it.remove(); continue; } if (h.owner != p || time < h.due) continue; it.remove(); if (h.target.level() == p.level()) BerserkVisuals.impact(p, h.target.isAlive() ? h.target.position() : h.at, h.strength); }
+    }
     /** Every plain blow with Nozarashi lands like a hammer: crater, rubble and a dull metallic crash. */
     public static void meleeHammer(ServerPlayer p, PlayerData d, LivingEntity target) {
         if (IN_TECHNIQUE.get() || !equipped(p, d) || !Reference.GROUP_ZANPAKUTO.equals(d.getCharacter().getActiveFormGroup())) return;
         String form = d.getCharacter().getActiveForm();
         float strength = Reference.FORM_BANKAI.equals(form) ? 2.2F : Reference.FORM_SHIKAI.equals(form) ? 1.6F : 1F;
-        BerserkVisuals.impact(p, target.position(), strength);
+        HAMMERS.add(new Hammer(p, target, target.position(), strength, p.level().getGameTime() + HAMMER_FALL));
         BerserkTerrain.crater(p, target.position(), BerserkTerrain.hammerRadius(form), BerserkTerrain.hammerDepth(form));
         p.serverLevel().playSound(null, target.blockPosition(), SoundEvents.ANVIL_LAND, p.getSoundSource(), .5F + strength * .25F, .5F);
         if (strength > 2) { p.serverLevel().playSound(null, target.blockPosition(), SoundEvents.GENERIC_EXPLODE, p.getSoundSource(), .6F, .8F); NozarashiReleaseEffects.shake(p, 2); }
@@ -297,6 +306,7 @@ public final class NozarashiTechniqueService {
     }
 
     public static void tick(ServerPlayer p, PlayerData d) {
+        landHammers(p);
         Runtime r = ACTIVE.get(p.getUUID());
         if (r == null) return;
         if (!p.isAlive() || p.isSpectator() || !equipped(p, d)) {

@@ -53,4 +53,19 @@ public final class ImpactGameTests {
             MasteryPracticeService.hurt(p, t, p.damageSources().playerAttack(p), 4, 2); h.assertTrue(t.getHealth() < 500 && ImpactService.last() == null, "Technique damage was announced as a basic hit");
         } finally { t.discard(); } h.succeed();
     }
+    @GameTest(template = "empty", batch = "impact_hammer")
+    public static void hammerBloodWaitsForTheBladeButDamageDoesNot(GameTestHelper h) {
+        var p = player(h, ModItems.NOZARASHI.get(), CharacterData.NOZARASHI, "shikai"); var t = target(h, p, 0, 2);
+        p.attack(t); h.assertTrue(t.getHealth() < 500 && NozarashiTechniqueService.fallingHammers(p) == 1, "The damage must land at once and the blast must wait");
+        NozarashiTechniqueService.tick(p, data(p)); h.assertTrue(NozarashiTechniqueService.fallingHammers(p) == 1, "The blast came before the blade");
+        h.runAfterDelay(NozarashiTechniqueService.HAMMER_FALL, () -> { NozarashiTechniqueService.tick(p, data(p)); boolean landed = NozarashiTechniqueService.fallingHammers(p) == 0; t.discard(); h.assertTrue(landed, "The blast never came"); h.succeed(); });
+    }
+    @GameTest(template = "empty", batch = "impact_own_particles")
+    public static void ownParticlesKeepTheirOptions(GameTestHelper h) {
+        for (var particle : new net.minecraft.core.particles.ParticleOptions[]{com.bleachmod.common.visual.BerserkVisuals.BLOOD_LARGE, com.bleachmod.common.visual.BerserkVisuals.EMBER, net.minecraft.core.particles.ParticleTypes.FLAME}) {
+            var b = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer()); var sent = new com.bleachmod.common.network.s2c.OwnParticlesS2C(particle, 1, 2, 3, 7, .1F, .2F, .3F, .4F); com.bleachmod.common.network.s2c.OwnParticlesS2C.encode(sent, b); var got = com.bleachmod.common.network.s2c.OwnParticlesS2C.decode(b);
+            h.assertTrue(got.valid() && got.count() == 7 && got.x() == 1 && got.speed() == .4F && got.particle().writeToString().equals(particle.writeToString()) && b.readableBytes() == 0, "Changed on the way: " + particle.writeToString());
+        }
+        h.assertTrue(!new com.bleachmod.common.network.s2c.OwnParticlesS2C(net.minecraft.core.particles.ParticleTypes.FLAME, Double.NaN, 0, 0, 1, 0, 0, 0, 0).valid(), "Accepted a place that is not a number"); h.succeed();
+    }
 }

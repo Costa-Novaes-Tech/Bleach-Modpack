@@ -101,6 +101,7 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.FlowTaskS2C.class, com.bleachmod.common.network.s2c.FlowTaskS2C::encode, com.bleachmod.common.network.s2c.FlowTaskS2C::decode, com.bleachmod.common.network.s2c.FlowTaskS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.ImpactS2C.class, com.bleachmod.common.network.s2c.ImpactS2C::encode, com.bleachmod.common.network.s2c.ImpactS2C::decode, com.bleachmod.common.network.s2c.ImpactS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.AreaWarningS2C.class, com.bleachmod.common.network.s2c.AreaWarningS2C::encode, com.bleachmod.common.network.s2c.AreaWarningS2C::decode, com.bleachmod.common.network.s2c.AreaWarningS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.OwnParticlesS2C.class, com.bleachmod.common.network.s2c.OwnParticlesS2C::encode, com.bleachmod.common.network.s2c.OwnParticlesS2C::decode, com.bleachmod.common.network.s2c.OwnParticlesS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendToServer(Object message) {

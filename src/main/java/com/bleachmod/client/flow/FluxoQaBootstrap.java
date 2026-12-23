@@ -56,6 +56,8 @@ public final class FluxoQaBootstrap {
 
     static boolean enabled() { return Boolean.getBoolean("bleachmod.fluxoQa"); }
     static final boolean BENCH = Boolean.getBoolean("bleachmod.fluxoQaBench");
+    /** Position in the recording, in frames, of a moment so many ticks away from the frame being drawn. */
+    public static double frameAt(double ticks) { return frame + ticks * FPS / 20; }
     public static boolean recording() { return pipe != null; }
     private FluxoQaBootstrap() { }
 
@@ -296,6 +298,6 @@ public final class FluxoQaBootstrap {
         }
         ((CameraPositionAccessor) e.getCamera()).bleachmod$setPosition(eye);
         Vec3 v = at.subtract(eye).normalize();
-        e.setYaw((float) Math.toDegrees(Math.atan2(-v.x, v.z))); e.setPitch((float) -Math.toDegrees(Math.asin(v.y))); e.setRoll(0);
+        e.setYaw((float) Math.toDegrees(Math.atan2(-v.x, v.z))); e.setPitch((float) -Math.toDegrees(Math.asin(v.y))); e.setRoll(0); ((CameraPositionAccessor) e.getCamera()).bleachmod$setRotation(e.getYaw(), e.getPitch()); // or every particle would keep facing our player's eyes
     }
 }

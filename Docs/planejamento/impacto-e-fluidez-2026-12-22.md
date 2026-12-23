@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B, na segunda versão, está pronta para revisão** (seção 16).
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). A parte C está em andamento.
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -543,7 +543,9 @@ Placa de vídeo real, shaders, dois jogadores e rede lenta. A importação das o
 Na estocada, a ponta quase não anda: o rastro vira uma lança ao longo da lâmina. O rastro só começa quando a lâmina avança; o preparo não deixa traço.
 
 - **Quem anuncia é o servidor**, uma vez por golpe que causou dano. Golpe sem dano e dano de técnica não anunciam nada.
-- **Em primeira pessoa** a lâmina chega antes do dano, até 1,2 tick nesta medição. Por isso a pose segura no contato sem esperar o servidor, e a reação aparece com a lâmina ainda no corpo. Se o golpe não causar dano, a pose segura do mesmo jeito, mas não há reação.
+- **Em primeira pessoa** a lâmina chega antes do dano, até 1,3 tick nesta medição. Por isso a pose segura no contato sem esperar o servidor, e a reação aparece com a lâmina ainda no corpo. Se o golpe não causar dano, a pose segura do mesmo jeito, mas não há reação.
+- **Nozarashi:** o sangue e a explosão da martelada saem 3 ticks depois do dano, com a lâmina no corpo. O arco branco do Minecraft, que saía antes dela, não aparece mais nessa arma. O dano, o som e a cratera no terreno continuam no tick de hoje.
+- **Relógio próprio:** o servidor reacerta o tempo do mundo a cada segundo, e isso podia rasgar uma pausa de 1 tick. A pausa e o rastro contam os ticks do próprio cliente.
 - **Punhos:** têm pausa e reação, sem rastro nem marca. **Criaturas do GeckoLib** não inclinam.
 - **Quadro de impacto** não entrou: é só das técnicas de ápice.
 
@@ -553,30 +555,31 @@ Medida nas gravações com alvo parado, a 60 quadros por segundo. "Na tela" desc
 
 | Arma | Golpe | 3ª pessoa: contato após o dano | 3ª pessoa: diferença | 1ª pessoa: contato após o dano | 1ª pessoa: diferença real | 1ª pessoa: na tela |
 |---|---|---|---|---|---|---|
-| Katana | corte da direita | +1,91 | +0,09 | -0,85 | +0,85 | +0,15 |
-| Katana | corte da esquerda | +1,67 | +0,01 | -0,56 | +0,56 | +0,15 |
-| Katana | estocada | +1,63 | +0,05 | -0,94 | +0,94 | +0,15 |
-| Senbonzakura | corte da direita | +1,21 | +0,13 | -0,59 | +0,59 | +0,15 |
-| Senbonzakura | corte da esquerda | +1,60 | +0,06 | -0,30 | +0,30 | +0,15 |
-| Senbonzakura | estocada | +1,39 | +0,15 | -0,69 | +0,69 | +0,01 |
-| Hyōrinmaru | estocada | +1,61 | +0,05 | -0,87 | +0,87 | +0,15 |
-| Hyōrinmaru | corte da esquerda | +1,02 | +0,15 | -0,69 | +0,69 | +0,01 |
-| Hyōrinmaru | corte da direita | +1,51 | +0,15 | -1,06 | +1,06 | +0,06 |
-| Ryūjin | corte de cima | +0,81 | +0,15 | -1,06 | +1,06 | +0,06 |
-| Ryūjin | corte da direita | +1,43 | +0,15 | -0,67 | +0,67 | +0,01 |
-| Ryūjin | estocada | +0,61 | +0,05 | -0,70 | +0,70 | +0,04 |
-| Benihime | 1ª estocada | +1,26 | +0,06 | -1,06 | +1,06 | +0,06 |
-| Benihime | 2ª estocada | +1,05 | +0,15 | -1,23 | +1,23 | +0,15 |
-| Benihime | corte | +1,07 | +0,15 | -0,70 | +0,70 | +0,02 |
-| Nozarashi | martelada | +2,74 | +0,15 | +2,50 (espera fixa) | não medida | não medida |
+| Katana | corte da direita | +1,44 | +0,15 | -0,87 | +0,87 | +0,15 |
+| Katana | corte da esquerda | +1,01 | +0,15 | -0,53 | +0,53 | +0,15 |
+| Katana | estocada | +0,81 | +0,15 | -0,87 | +0,87 | +0,15 |
+| Senbonzakura | corte da direita | +1,58 | +0,08 | -0,69 | +0,69 | +0,01 |
+| Senbonzakura | corte da esquerda | +1,40 | +0,15 | -0,36 | +0,36 | +0,02 |
+| Senbonzakura | estocada | +1,38 | +0,15 | -0,70 | +0,70 | +0,02 |
+| Hyōrinmaru | estocada | +1,70 | +0,15 | -0,35 | +0,35 | +0,01 |
+| Hyōrinmaru | corte da esquerda | +2,10 | +0,15 | +1,22 | +0,10 | +0,10 |
+| Hyōrinmaru | corte da direita | +1,43 | +0,15 | +1,36 | +0,15 | +0,15 |
+| Ryūjin | corte de cima | +0,79 | +0,15 | +3,00 | 0,00 | 0,00 |
+| Ryūjin | corte da direita | +1,74 | +0,15 | -1,21 | +1,21 | +0,15 |
+| Ryūjin | estocada | +1,29 | +0,05 | -1,25 | +1,25 | +0,15 |
+| Benihime | 1ª estocada | +1,09 | +0,15 | -1,01 | +1,01 | +0,01 |
+| Benihime | 2ª estocada | +0,98 | +0,02 | -0,52 | +0,52 | +0,15 |
+| Benihime | corte | +1,15 | +0,15 | -0,60 | +0,60 | +0,15 |
+| Nozarashi | martelada | +2,88 | +0,12 | +2,50 (espera fixa) | não medida | não medida |
 
-Somando alvo parado e andando, nas duas câmeras: 66 golpes, 54 com toque medido, 9 com a lâmina passando ao lado, 3 da Nozarashi em primeira pessoa (espera fixa, sem medição) e 0 que chegaram ao limite. Maior diferença na tela: 0,30.
+Somando alvo parado e andando, nas duas câmeras: 66 golpes, 56 com toque medido, 5 com a lâmina passando ao lado, 3 da Nozarashi em primeira pessoa (espera fixa, sem medição) e 2 que chegaram ao limite. Maior diferença na tela: 0,15.
 
 ### Conforto e interface
 
 - **Nomes com movimento reduzido:** Ryūjin, Benihime, Senbonzakura, Quincy e Hyōrinmaru voltam a mostrar o nome do ataque, acima da barra de técnicas. Só a legenda volta. Se a câmera foi desligada por outra opção, ou se o jogador andou, atacou ou apanhou, continua como era: sem nome.
 - **Barra de combate:** os nomes das técnicas sobem quando há mensagem do jogo, como "Zanpakuto liberada". Nome comprido não é mais cortado: usa mais largura e, se ainda não couber, encolhe.
 - **Fogo gigante na entrada da Ryūjin:** com a câmera dirigida, ele não aparece na gravação, porque a câmera fica fora das chamas. Com movimento reduzido a câmera fica no jogador, no meio delas. Agora, nesse modo, partícula a menos de 2,5 blocos da câmera não é desenhada durante a entrada.
+- **Partículas do próprio poder em primeira pessoa:** as que nascem a menos de 1,6 bloco do olho do dono não são desenhadas para ele: aura da Ryūjin e da Hyōrinmaru, sangue e fumaça da Nozarashi, pétalas da Senbonzakura. Partículas do Minecraft, de outros mods e de outros jogadores não mudam, e os outros continuam vendo tudo. Isso usa um pacote novo, `OwnParticlesS2C` (protocolo 2.44).
 - **"O limite de 3 clarões por segundo vale sempre" não era verdade para tudo.** Ele cobre só os clarões de tela cheia. O texto agora diz "clarões de tela".
 - **Efeitos de mundo acima de 3 por segundo** (levantamento por leitura do código, nada foi mudado): só as riscas do Shunpo (`ShunpoVisuals`), que saltam cerca de 13 vezes por segundo durante 0,25 s, numa área pequena e sem mudar de brilho. A Hydra fica no limite, com três impactos em 1 s. A Ryūjin chega a 1,8 por segundo.
 
@@ -595,19 +598,19 @@ Nos vídeos por arma: antes à esquerda e depois à direita; terceira pessoa em 
 
 ### Testes e medição
 
-- GameTests: **653 de 653, duas vezes, com o mundo apagado**, em duas cópias do projeto lado a lado. Três são novos: o golpe é anunciado uma vez, com a direção certa; o da Nozarashi é pesado; golpe sem dano e dano de técnica não são anunciados.
+- GameTests: **655 de 655, duas vezes, com o mundo apagado**, em duas cópias do projeto lado a lado. Cinco são novos: o golpe é anunciado uma vez, com a direção certa; o da Nozarashi é pesado; golpe sem dano e dano de técnica não são anunciados; a explosão da martelada espera a lâmina, e o dano não; as partículas do dono chegam iguais.
 - `regressionTest`: **245** cenários, três novos: a reação segura e depois assenta; o nome do ataque fica fora das barras; e a reação começa com a lâmina no corpo, nunca no preparo, de 20 a 240 quadros por segundo.
 - Dano medido nos vídeos, antes e depois: o mesmo valor (5,9 selada, 7,1 liberada) e o mesmo intervalo entre golpes, 13 ticks nas espadas e 20 na Nozarashi. O começo da sequência varia 1 ou 2 ticks de uma gravação para outra, com e sem a mudança, porque cliente e servidor não andam sempre juntos.
 - Custo do rastro por quadro, em ms, média / p95, no processador (sem placa de vídeo):
 
 | Jogadores atacando | Arma | Cálculo | Envio | Quadriláteros |
 |---|---|---|---|---|
-| 1 | Katana | 0,20 / 0,62 | 0,11 / 0,17 | 78 |
-| 1 | Ryūjin | 0,21 / 0,51 | 0,16 / 0,24 | 95 |
-| 1 | Senbonzakura | 0,18 / 0,37 | 0,10 / 0,15 | 87 |
-| 4 | Katana | 0,38 / 0,77 | 0,22 / 0,39 | 312 |
-| 4 | Ryūjin | 0,26 / 0,44 | 0,19 / 0,30 | 380 |
-| 4 | Senbonzakura | 0,32 / 0,63 | 0,19 / 0,32 | 349 |
+| 1 | Katana | 0,42 / 0,83 | 0,28 / 0,26 | 78 |
+| 1 | Ryūjin | 0,37 / 1,12 | 0,18 / 0,33 | 95 |
+| 1 | Senbonzakura | 0,30 / 0,55 | 0,12 / 0,20 | 88 |
+| 4 | Katana | 0,57 / 1,05 | 0,53 / 0,45 | 312 |
+| 4 | Ryūjin | 0,68 / 2,61 | 0,43 / 0,72 | 380 |
+| 4 | Senbonzakura | 0,29 / 0,72 | 0,34 / 0,33 | 349 |
 
 ### Não verificado
 

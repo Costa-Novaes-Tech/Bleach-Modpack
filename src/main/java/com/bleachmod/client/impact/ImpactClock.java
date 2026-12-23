@@ -39,7 +39,11 @@ public final class ImpactClock {
     private static int touched = -1, toucher = -1; private static double touch = -1e9;
     private ImpactClock() { }
 
-    private static double now(float partial) { var level = Minecraft.getInstance().level; return level == null ? 0 : level.getGameTime() + partial; }
+    /** Ticks this client really ran. The world's own time is set again by the server every second and may jump, which would tear a pause of one tick. */
+    private static long ticks;
+    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e) { var mc = Minecraft.getInstance(); if (e.phase == TickEvent.Phase.END && mc.level != null && !mc.isPaused()) ticks++; }
+    static long ticks() { return ticks; }
+    private static double now(float partial) { return ticks + partial; }
 
     /** Time of the last frame on screen. A pause starts there: packets arrive between frames, when the partial tick is already the next one, and the picture must never go back. */
     private static double shown = -1e9;
@@ -83,14 +87,14 @@ public final class ImpactClock {
     }
     private static void land(Blow blow, double at, double contact, String how) {
         var mc = Minecraft.getInstance(); var m = blow.message; if (mc.level == null || !(mc.level.getEntity(m.target()) instanceof LivingEntity body)) return; var who = mc.level.getEntity(m.attacker());
-        if (QA) LogUtils.getLogger().info("FLUXOHIT {} seen={} confirmed={} contact={} reaction={} difference={} onScreen={}", BladeTrail.swingName(m.attacker()), how, blow.confirmed, contact, at, at - contact, at - (m.attacker() == attacker && at > start ? at - start - HitPause.warp(at - start, hold) : 0) - contact);
+        if (QA) LogUtils.getLogger().info("FLUXOHIT {} seen={} confirmed={} contact={} reaction={} difference={} onScreen={} frame={}", BladeTrail.swingName(m.attacker()), how, blow.confirmed, contact, at, at - contact, at - (m.attacker() == attacker && at > start ? at - start - HitPause.warp(at - start, hold) : 0) - contact, com.bleachmod.client.flow.FluxoQaBootstrap.frameAt(contact - now(mc.getFrameTime())));
         // Away from the attacker, and with the sweep of the blade when its trail is running.
         Vec3 way = m.direction(), sweep = BladeTrail.sweep(m.attacker()); way = way.add(sweep.x * .9, 0, sweep.z * .9).multiply(1, 0, 1); way = way.lengthSqr() < 1e-3 ? m.direction() : way.normalize();
         if (LEANS.size() >= MAX && !LEANS.containsKey(m.target())) LEANS.remove(LEANS.keySet().iterator().next());
         LEANS.put(m.target(), new Lean(at, way.x, way.z, HitReaction.degrees(m.weight() == ImpactS2C.HEAVY, body.getBbHeight())));
         var weapon = who instanceof LivingEntity l ? BladeTrail.shape(l) : null; if (weapon == null) return; // fists leave no mark
         var ground = mc.level.clip(new ClipContext(body.position().add(0, .3, 0), body.position().add(0, -1.6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, body)); if (ground.getType() == HitResult.Type.MISS || ground.getDirection() != net.minecraft.core.Direction.UP) return;
-        GroundGlyph.mark(weapon.mark, ground.getLocation(), weapon.markSize, Math.atan2(way.z, way.x), weapon == TrailShape.PLATE && blow.seen ? SLAM + (m.attacker() == attacker && at == start ? hold : 0) : 0, m.attacker() * 31 + (int) mc.level.getGameTime());
+        GroundGlyph.mark(weapon.mark, ground.getLocation(), weapon.markSize, Math.atan2(way.z, way.x), weapon == TrailShape.PLATE && blow.seen ? SLAM + (m.attacker() == attacker && at == start ? hold : 0) : 0, m.attacker() * 31 + (int) ticks);
     }
 
     /** Hurt by a blow whose blade is still on the way: the red and the kick of the legs wait for it too. */

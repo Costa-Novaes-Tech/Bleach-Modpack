@@ -9,4 +9,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface CameraPositionAccessor {
     @Invoker("setPosition")
     void bleachmod$setPosition(Vec3 position);
+    @Invoker("setRotation")
+    void bleachmod$setRotation(float yaw, float pitch);
 }
