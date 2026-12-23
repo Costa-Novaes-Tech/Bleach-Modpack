@@ -88,7 +88,7 @@ public final class QuincyVollstandigGameTests {
             h.assertTrue(victims.stream().allMatch(z->z.getHealth()==20),"Warning does not deal immediate damage");
             h.runAfterDelay(30,()->{try{
                 QuincyVollstandigService.tick(p,d);
-                h.assertTrue(victims.stream().filter(z->z.getHealth()<20).count()==16,"Detonation applies to at most sixteen targets");
+                h.assertTrue(victims.stream().filter(z->z.getHealth()<20).count()==16,"Detonation applies to at most sixteen targets: "+victims.stream().filter(z->z.getHealth()<20).count()+" hurt, "+h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,new net.minecraft.world.phys.AABB(center,center).inflate(12)).size()+" living around");
                 var health=victims.stream().map(z->z.getHealth()).toList();QuincyVollstandigService.tick(p,d);
                 h.assertTrue(health.equals(victims.stream().map(z->z.getHealth()).toList()),"Convergence cannot detonate twice");
                 h.succeed();

@@ -56,7 +56,7 @@ public final class FlowClient {
      */
     @SubscribeEvent public static void warm(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END || warmed >= WARM_TICKS || Minecraft.getInstance().level == null || !CASTS.isEmpty()) return;
-        warmed++;
+        warmed++; if (warmed % 8 == 0) com.bleachmod.client.ground.GroundGlyph.rehearse();
         for (int k = 0; k < 2; k++) {
             var flow = FlowTimeline.PETAL_STREAM;
             if (dummy == null || dummyNow > flow.pose) { dummy = new FlowCast(new FlowCastS2C(0, flow.ordinal(), FlowCastS2C.NO_TARGET, new Vec3(0, 1, 8), 1, 0), style(flow), 0, true); dummyNow = 0; }

@@ -49,7 +49,7 @@ public final class SenbonzakuraTechniqueService {
     }
     private static final class State {
         final ServerPlayer owner; final ServerLevel level; final String form; final long created;
-        Attack attack; Field field; Prison prison; GardenPrison gardenPrison; long wardUntil,hakuUntil,sceneStart=-1; boolean hakuFlightGranted; int budget; long budgetTick=Long.MIN_VALUE;
+        int warning; Attack attack; Field field; Prison prison; GardenPrison gardenPrison; long wardUntil,hakuUntil,sceneStart=-1; boolean hakuFlightGranted; int budget; long budgetTick=Long.MIN_VALUE;
         State(ServerPlayer p,String form) { owner=p;level=p.serverLevel();this.form=form;created=level.getGameTime(); }
         void draw(int type,Vec3 o,Vec3 f,double radius,double progress,int pattern) {
             long now=level.getGameTime(); if (budgetTick!=now) { budgetTick=now;budget=0; }
@@ -127,6 +127,7 @@ public final class SenbonzakuraTechniqueService {
             if (TechniqueCost.refuse(p,slot,0,d.getResources(),def.cost()) || !d.getResources().consumeReiatsu(def.cost())) return false;
             field.bloom=now;
             field.bloomTicks=(int)Math.min(SenbonPolicy.BLOOM_WINDUP,Math.max(1,def.windowTicks()-age-1));
+            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.FIELD_RADIUS).between(-SenbonPolicy.FIELD_VERTICAL_REACH,SenbonPolicy.FIELD_VERTICAL_REACH),field.center,1.2F,field.bloomTicks,0); // refused when it is too late for ten ticks
             SignatureAnimationService.play(p,"floral_bloom",Math.max(1,field.bloomTicks));
             sync(p); return true;
         }
@@ -204,7 +205,7 @@ public final class SenbonzakuraTechniqueService {
             if (s.form.equals("bankai") && hakuteiken(p) && reach.getModifier(HAKU_REACH_ID)==null) reach.addTransientModifier(new AttributeModifier(HAKU_REACH_ID,"Senbonzakura Hakuteiken reach",SenbonPolicy.HAKU_REACH_BONUS,AttributeModifier.Operation.ADDITION));
             else if (!s.form.equals("bankai") || !hakuteiken(p)) reach.removeModifier(HAKU_REACH_ID);
         }
-        if (d.getGuard().broken()) { if (s.attack!=null) switch (s.attack.kind) { case CUT -> FlowService.home(p,FlowTimeline.PETAL_CUT); case STREAM_ATTACK -> FlowService.home(p,FlowTimeline.PETAL_STREAM); case CONVERGENCE -> FlowService.home(p,FlowTimeline.PETAL_CONVERGENCE); default -> { } } stopAttack(s); }
+        if (d.getGuard().broken()) { if (s.attack!=null) switch (s.attack.kind) { case CUT -> FlowService.home(p,FlowTimeline.PETAL_CUT); case STREAM_ATTACK -> FlowService.home(p,FlowTimeline.PETAL_STREAM); case CONVERGENCE -> { FlowService.home(p,FlowTimeline.PETAL_CONVERGENCE);com.bleachmod.common.AreaWarnings.end(s.warning); } default -> { } } stopAttack(s); }
         if (s.sceneStart>=0 && !scene(p)) s.sceneStart=-1;
         if (s.attack!=null) tickAttack(s);
         if (s.prison!=null) tickPrison(s);
@@ -251,7 +252,8 @@ public final class SenbonzakuraTechniqueService {
             case PETAL_CUT -> { Vec3 f=SenbonGeometry.forward(p.getYRot());
                 var front=targets(s,p.position().add(0,1.2,0),SenbonPolicy.CUT_RANGE).stream().max(Comparator.comparingDouble(t->{var way=t.position().subtract(p.position()).multiply(1,0,1).normalize();return way.dot(f);})).filter(t->t.position().subtract(p.position()).multiply(1,0,1).normalize().dot(f)>.7).orElse(null);
                 FlowService.cast(p,flow,front,p.position().add(f.scale(5)).add(0,1.1,0)); }
-            case PETAL_CONVERGENCE -> FlowService.cast(p,flow,null,convergence.add(0,1,0));
+            case PETAL_CONVERGENCE -> { FlowService.cast(p,flow,null,convergence.add(0,1,0));
+                s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.CONVERGENCE_RADIUS).between(-3,3),convergence,.3F,flow.hit(0),0); }
             case PETAL_GUARD -> FlowService.cast(p,flow,null,p.position().add(SenbonGeometry.forward(p.getYRot()).scale(4)).add(0,1.1,0));
         }
     }
@@ -648,6 +650,7 @@ public final class SenbonzakuraTechniqueService {
         SignatureAnimationService.cancel(p,CharacterData.SENBONZAKURA);FlowService.cancel(p);
         State s=ACTIVE.remove(p.getUUID());
         if(s!=null) {
+            com.bleachmod.common.AreaWarnings.end(s.warning);
             if(s.attack!=null && s.attack.kind==Kind.HAKU) s.attack.dashOrigin=null;
             stopAttack(s);
             s.hakuUntil=0;

@@ -37,7 +37,7 @@ public final class NozarashiTechniqueService {
     private static final class Runtime {
         boolean eyepatch;
         long thirstUntil; float thirst;
-        int leapTicks = -1;
+        int leapTicks = -1, warning;
         int chargeTicks; Vec3 chargeDirection = Vec3.ZERO; final Set<UUID> chargeHits = new HashSet<>();
         int furyHits, furyDelay;
         int cleaverTicks = -1; Vec3 cleaverDirection = Vec3.ZERO;
@@ -121,6 +121,7 @@ public final class NozarashiTechniqueService {
             case 2 -> { r.furyHits = 3; r.furyDelay = 0; }
             case 3 -> spiritualPressure(player, 10, 100, 2, true);
             default -> { r.cleaverTicks = CLEAVER_WINDUP; r.cleaverDirection = forward;
+                r.warning = com.bleachmod.common.AreaWarnings.technique(player, com.bleachmod.common.network.s2c.AreaWarningS2C.CRACK, com.bleachmod.common.visual.WarningArea.line(CLEAVER_RANGE + .5, 5, player.getYRot()).between(-3.5, 3.5), player.position().subtract(forward.scale(.5)), player.getEyeHeight(), CLEAVER_WINDUP + 1, 0);
                 player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, player.getSoundSource(), 1.2F, .7F); }
         }
         SyncHelper.resources(player);
@@ -313,6 +314,7 @@ public final class NozarashiTechniqueService {
         Runtime r = ACTIVE.get(p.getUUID());
         if (r == null) return;
         if (!p.isAlive() || p.isSpectator() || !equipped(p, d)) {
+            com.bleachmod.common.AreaWarnings.end(r.warning);
             if (r.eyepatch) setEyepatch(p, r, false, true);
             ACTIVE.remove(p.getUUID()); return;
         }
@@ -358,7 +360,7 @@ public final class NozarashiTechniqueService {
         if (r != null && p.level().getGameTime() < r.thirstUntil && amount > 0) p.heal(amount * THIRST_LIFESTEAL);
     }
 
-    public static void cancel(ServerPlayer player) { ACTIVE.remove(player.getUUID()); FALL_GRACE.remove(player.getUUID()); }
+    public static void cancel(ServerPlayer player) { var r = ACTIVE.remove(player.getUUID()); if (r != null) com.bleachmod.common.AreaWarnings.end(r.warning); FALL_GRACE.remove(player.getUUID()); }
     @SubscribeEvent public static void fall(LivingFallEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         var r = ACTIVE.get(p.getUUID()); Long grace = FALL_GRACE.remove(p.getUUID());

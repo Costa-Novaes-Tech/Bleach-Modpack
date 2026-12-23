@@ -1,5 +1,7 @@
 package com.bleachmod.entity;
 
+import com.bleachmod.common.network.s2c.AreaWarningS2C;
+import com.bleachmod.common.visual.WarningArea;
 import com.bleachmod.Reference;
 import com.bleachmod.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
@@ -97,6 +99,8 @@ public final class StoryGrandFisherEntity extends StoryBossEntity {
         chargeVictims.clear();
         Vec3 direction = target.position().subtract(position()).multiply(1, 0, 1);
         chargeDirection = direction.lengthSqr() < 1.0E-4 ? forward() : direction.normalize();
+        if (attack == SWEEP) warn(WarningArea.arc(SWEEP_REACH, SWEEP_ARC_DEGREES, attackYaw()).between(-2.3, getBbHeight()), position(), SWEEP_IMPACT_TICK, SWEEP_IMPACT_TICK, getEyeHeight(), 1.62F);
+        if (attack == CHARGE) warn(WarningArea.dash(CHARGE_SPEED, chargeSteps(), getBbWidth() + .5 + WarningArea.PLAYER, attackYaw()).between(-2.3, getBbHeight()), position(), CHARGE_WINDUP_TICKS, CHARGE_DASH_END_TICK, AreaWarningS2C.NO_WALLS, 0);
         playSound(attack == CHARGE ? SoundEvents.RAVAGER_ROAR : SoundEvents.IRON_GOLEM_ATTACK, 1.2F, .5F);
     }
     @Override protected void onAttackEnd(int attack) { chargeVictims.clear(); }
@@ -127,6 +131,10 @@ public final class StoryGrandFisherEntity extends StoryBossEntity {
         Vec3 front = position().add(forward().scale(SWEEP_REACH * .6));
         particles(ParticleTypes.SWEEP_ATTACK, front.x, getY() + 1.6, front.z, 3, 1.2, .4, 1.2, 0);
         playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.2F, .5F);
+    }
+    /** How many steps the dash will hurt: it stops at the first step that does not fit, and that step still hurts. */
+    private int chargeSteps() {
+        Vec3 step = chargeDirection.scale(CHARGE_SPEED); int steps = CHARGE_DASH_END_TICK - CHARGE_WINDUP_TICKS + 1; for (int i = 1; i < steps; i++) if (!level().noCollision(this, getBoundingBox().move(step.scale(i)))) return i; return steps;
     }
     private void dash() {
         Vec3 step = chargeDirection.scale(CHARGE_SPEED);

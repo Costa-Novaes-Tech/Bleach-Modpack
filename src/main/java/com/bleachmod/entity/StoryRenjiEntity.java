@@ -1,5 +1,7 @@
 package com.bleachmod.entity;
 
+import com.bleachmod.common.network.s2c.AreaWarningS2C;
+import com.bleachmod.common.visual.WarningArea;
 import com.bleachmod.init.ModItems;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -94,6 +96,11 @@ public final class StoryRenjiEntity extends StoryBossEntity {
         };
     }
 
+    @Override protected void onAttackStart(int attack, LivingEntity target) {
+        if (attack == WHIP) warn(WarningArea.capsule(WHIP_REACH, WHIP_WIDTH + WarningArea.PLAYER, attackYaw()).between(-2.3, getBbHeight()), position(), WHIP_IMPACT_TICK, WHIP_IMPACT_TICK, 1.2F, WarningArea.BODY);
+        if (attack == SWEEP) warn(WarningArea.arc(SWEEP_RADIUS, SWEEP_ARC_DEGREES, attackYaw()).between(-2.3, getBbHeight()), position(), SWEEP_IMPACT_TICK, SWEEP_IMPACT_TICK, getEyeHeight(), 1.62F);
+    }
+
     @Override protected void onAttackTick(int attack, int tick) {
         switch (attack) {
             case COMBO -> {
@@ -107,7 +114,6 @@ public final class StoryRenjiEntity extends StoryBossEntity {
                 if (tick == WHIP_IMPACT_TICK) whip();
             }
             case SWEEP -> {
-                if (tick < SWEEP_IMPACT_TICK && tick % 5 == 0) ring(ParticleTypes.CRIT, position(), SWEEP_RADIUS, 20);
                 if (tick == SWEEP_IMPACT_TICK) sweep();
             }
             default -> { }

@@ -164,7 +164,7 @@ public final class ElementalActionVisuals {
                 double grow=Mth.clamp(age/35,0,1),r=v.radius-(v.radius*.25)*Mth.clamp((age-35)/25,0,1);
                 for(int i=0;i<18;i++){double a=i*Math.PI/9;var p=origin.add(Math.cos(a)*r,0,Math.sin(a)*r);spike(b,matrix,p,new Vec3(-Math.cos(a),0,-Math.sin(a)),1.2,grow*(12+(i%3)),1);}
             }else if(v.kind.equals("ice_eruption")){
-                int index=0;for(var point:v.crystals){double distance=point.subtract(v.origin).dot(v.forward);double grow=Mth.clamp((age-12-distance*30/32)/8,0,1),fade=1-Mth.clamp((age-65)/25,0,1);
+                int index=0;for(var point:v.crystals){double distance=point.subtract(v.origin).dot(v.forward);double grow=com.bleachmod.common.visual.HydraMotion.stake(age-12-distance*30/32),fade=1-Mth.clamp((age-65)/25,0,1);
                     spike(b,matrix,point.subtract(camera),v.forward,1.1+distance*.035,(8+(index++%4)*2)*grow,fade);}
             }else if(v.kind.equals("ryusenka") && age>=18 && age<64){
                 for(int id:v.targets){var target=mc.level.getEntity(id);if(target==null)continue;var center=target.position().subtract(camera);

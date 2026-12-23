@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C foi aceita**, com um ajuste de cor já feito (seção 17). A parte D está em andamento.
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C foi aceita**, com um ajuste de cor já feito (seção 17). **A parte D está pronta e espera a revisão** (seção 18).
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -721,9 +721,119 @@ Milissegundos por quadro, média / p95, de todos os usos juntos. "Cálculo" é o
 - GameTests: **662 de 662, duas vezes, com o mundo apagado**, em duas cópias do projeto. Sete são novos: o dano da Corrente e o da Convergência caem só nos ticks da tabela, com o mesmo valor; a Convergência segue o preso mais próximo e volta para casa se não prende ninguém; o Corte sai para onde o jogador olha no fim do preparo; sair da forma para a técnica e o dano; se o alvo some, as pétalas vão ao seguinte; e a Proteção vale desde o primeiro tick.
 - Quatro testes que já existiam mudaram só de tempo, com a mesma exigência: `streamAndConvergenceDealDamage`, `shikaiCutCrossesRightTargetBeforeLeftTarget`, `sealedCutAndStreamUseExpandedRanges` e `streamKeepsFirstPulseWhenInitialTickIsDelayed`; o primeiro ainda ganhou a conferência de que não há dano antes da hora.
 - `regressionTest`: **247** cenários. Dois são novos: voltar para a espada, virar e andar não rasgam o corpo; e a cabeça do Corte acompanha a varredura do dano, com até 1 tick, de -60° a 60°.
-- **Teste da flecha Quincy** (`quincyArrowTrajectoryContinuityAndCancellation`): falhou uma vez, na suíte que rodava quando faltou memória, e passou em todas as outras. Causa **não encontrada**: os dez passos da flecha rodam de uma vez, no mesmo tick, e nada no código dela muda a queda. O teste agora ativa os 48 blocos à frente antes de atirar e, se falhar, diz a velocidade, a mira, o lugar e o que a flecha atravessou. A exigência é a mesma.
+- **Teste da flecha Quincy** (`quincyArrowTrajectoryContinuityAndCancellation`): falhou às vezes, e a causa **foi encontrada na parte D**. A flecha voa 36 blocos por cima das cenas de outros testes e, às vezes, encontrava blocos deixados por eles. Não era a memória nem a flecha. O teste agora atira do alto, longe das outras cenas, e diz os valores se falhar. A exigência é a mesma.
 - Protocolo de rede: **2.45**. Servidor e cliente precisam da mesma versão.
 
 ### Não verificado
 
 Placa de vídeo real, shaders, dois jogadores de verdade, rede lenta, lugar fechado e o equilíbrio em luta. O anel da Proteção é preso ao jogador e pode atravessar uma parede colada a ele. A Corrente que erra o alvo segue a mira, mas só foi conferida por teste, não em vídeo.
+
+---
+
+## 18. Etapa 2, parte D: aviso de área e gelo da Hyōrinmaru
+
+**Os sete ataques de área dos chefes avisam onde vão ferir e quando.** O contorno é a área real, e a frente encosta na borda no tick do dano, em qualquer dificuldade. Dano, alcance, custo, recarga e tempo do dano são os de antes.
+
+| Arquivo em [`parte-d/`](impacto-e-fluidez/parte-d/) | O que mostra |
+|---|---|
+| **`01-chefes-de-cima.jpg`** | Comece por esta: as sete formas, do começo ao fim |
+| `02-chefes-primeira-pessoa.jpg`, `03-chefes-antes-e-depois.jpg` | O que o jogador vê, e a comparação com antes |
+| `1-menos.mp4`, `2-grand-fisher.mp4`, `3-renji.mp4` | Antes e depois, nas duas câmeras |
+| `04-terreno-conforto-interrompido.jpg` | Terreno irregular, movimento reduzido sem clarões, alto contraste e ataque interrompido |
+| `05-hidra.jpg`, `06-estacas.jpg`, `4-hyorinmaru.mp4` | Antes e depois do gelo |
+
+### Chefes
+
+| Ataque | Forma e tamanho | Frente encosta na borda | No difícil |
+|---|---|---|---|
+| Menos, pisão | Círculo de 4,5 | tick 24 | 20 |
+| Menos, Cero | Onde o feixe passa na altura do corpo: uma elipse em volta do ponto travado | aparece no 35, chega no 50 | 12 ticks de aviso |
+| Menos, sucção | Círculo de 3, o que fere. O puxão alcança 10, mas não fere | tick 30; fica até o 60 | 27 |
+| Grand Fisher, varredura | 120° de 4,5 | tick 14 | 12 |
+| Grand Fisher, investida | A faixa inteira da corrida, até a primeira parede | tick 18; fica até o 30 | 15 |
+| Renji, chicote | Faixa de 9 por 1,8 | tick 16 | 14 |
+| Renji, varredura | Meio círculo de 6 | tick 22 | 19 |
+
+- **O contorno conta o corpo do jogador.** Ele mostra onde os pés não podem estar. Por isso o chicote, de 1,2 de largura, tem 1,8 no chão.
+- **O aviso lê o mesmo preparo do ataque**, com a dificuldade. Mudar um muda o outro.
+- **Relevo:** cada pedaço fica na altura do chão. Onde há parede, buraco ou um canto que o ataque não alcança, o desenho para.
+- **Interromper, matar ou tirar o chefe do mundo** desfaz o desenho na hora, sem clarão.
+- Os anéis de partículas do pisão e da varredura do Renji saíram, porque o aviso os substitui.
+
+### Quem vê
+
+| Situação | O que aparece |
+|---|---|
+| O ataque pode ferir você | Contorno, enchimento e golpe |
+| É a sua técnica | Contorno fino |
+| Não pode ferir você: aliado, ou o chefe da missão de outro | Contorno fino e apagado |
+| A mais de 48 blocos do centro | Nada. Quem chega perto depois também não vê |
+
+**Conforto:** com movimento reduzido, o contorno aparece inteiro e some por igual. Sem clarões, o golpe não acende. O alto contraste usa branco e amarelo. O aviso não pode ser desligado.
+
+### Técnicas de jogador
+
+| Técnica | Área | Aviso até |
+|---|---|---|
+| Convergência (Senbonzakura) | Círculo de 5 | tick 12 |
+| Florescer do Jardim | Círculo de 35 | até 16, se reativado com 10 ou mais pela frente |
+| Sennen Hyōrō | Círculo de 10 | tick 40, quando o frio prende; o dano vem no 50 |
+| Erupção de gelo | Cone de 32 | 42; a frente é a própria onda, que sai no 12 |
+| Jōkaku | Círculo de 6 | tick 20; fica até o 120 |
+| Shibari | Círculo de 10 | tick 20 |
+| Costura Final | Círculo de 12 | tick 12; fica até o 60 |
+| Corte que Racha o Mundo | Faixa de 30 por 5 | tick 21 |
+| Sprenger | Círculo de 6 | tick 30; fica até explodir ou dissolver |
+
+O alvo dessas técnicas é outro jogador. **Em vídeo só foi visto o contorno do dono, na Erupção.** A versão completa das técnicas não foi gravada.
+
+### Ficaram sem aviso
+
+Aumentar o preparo muda o jogo e fica para decidir com o usuário.
+
+| Ataque | Tempo hoje | Precisaria | Por quê |
+|---|---|---|---|
+| Abertura do Jardim (raio 35, dano 6) | 6 | 10 | Rápido demais para ler |
+| Florescer reativado no fim do prazo | 1 a 9 | 10 | O prazo do Jardim encurta o preparo |
+| Zona Glacial (raio 10 ou 30) | 0 a 9 | 10 | O primeiro dano segue o relógio do mundo, não o uso |
+| Renji, combo | 8 | 10 | Golpe comum: o corpo é o aviso. O segundo golpe cai no 16 |
+| Salto Esmagador | a partir de 4 | — | O lugar só se sabe ao cair |
+| Minami | — | — | Quem fere são os soldados, que andam |
+
+### Hyōrinmaru
+
+- **Hidra:** antes o pescoço encolhia depois do impacto. Agora se parte elo por elo, da cabeça para a base, em 12 ticks. Cada elo se solta, gira, cai e derrete. Com movimento reduzido, cai sem girar.
+- **Estacas da Erupção:** passam 22% do tamanho, voltam um pouco abaixo dele e assentam em 13 ticks. Antes subiam devagar, por 8 ticks, depois do dano; agora estão inteiras em menos de 5.
+- **Dano igual, nos mesmos ticks:** 24, 34 e 44 na Hidra; de 24 a 26 e 56 na Erupção, nas gravações de antes e de depois.
+
+### Custo
+
+Milissegundos por quadro, com o desenho por software junto. Mesma máquina das outras seções, 960×540.
+
+| Cena | Média / p95 | Pedaços desenhados |
+|---|---|---|
+| 1 pisão | 0,26 / 0,54 | 1.079 |
+| 4 pisões | 0,75 / 1,88 | 3.237 |
+| 1 varredura do Renji | 0,36 / 0,78 | 994 |
+| 4 varreduras do Renji | 0,92 / 1,89 | 3.062 |
+| 4 investidas | 0,86 / 1,87 | 2.936 |
+| 4 pisões, em primeira pessoa | 1,01 / 2,55 | 3.237 |
+| 1 círculo de 35 blocos | 0,32 / 0,64 | 1.300 |
+
+- **Ao aparecer**, o relevo é calculado uma vez: de 2 a 7 ms. O círculo de 35 blocos custa 18 ms e pode ser sentido como um engasgo; só acontece com um Florescer inimigo.
+- A primeira versão custava 6,4 ms no p95 com 4 pisões. Células vizinhas iguais viraram um desenho só.
+
+### Testes
+
+- GameTests: **671 de 671, duas vezes, com o mundo apagado**, uma cópia por vez. Nove são novos: em seis ataques, o chão em volta é coberto de alvos, e só quem está dentro do contorno é ferido, no tick em que a frente chega; interromper, matar ou remover o chefe apaga o aviso; ataque rápido demais não avisa; e a Convergência avisa até ser cancelada. A sucção não tem esse teste de área. Nas três dificuldades, o aviso do pisão termina junto com o preparo.
+- **Dois testes antigos da Quincy** falharam uma vez cada nas rodadas desta parte. O da flecha está corrigido (seção 17). O outro, `convergenceWarnsThenDamagesOnlySixteenTargetsOnce`, falhou com o servidor 445 ticks atrasado; não achei a causa, e a mensagem agora diz quantos foram feridos. Nenhuma exigência mudou.
+- **Um erro achado por eles:** na investida, os cantos de cada passo do dano eram maiores que o contorno. O desenho foi corrigido; o dano não mudou.
+- `regressionTest`: **248** cenários, um novo: a Hidra se parte da cabeça para a base e a estaca passa do ponto uma vez. O teste das áreas ganhou as quatro formas novas, a altura e os limites; o dos pacotes, oito valores inválidos.
+- Protocolo de rede: **2.46**.
+
+### Não verificado
+
+- Placa de vídeo real, shaders, dois jogadores de verdade e rede lenta. O desenho no chão é translúcido e é o ponto de risco com shaders.
+- O contorno supõe um jogador de altura e largura comuns. Um alvo maior é ferido um pouco fora dele.
+- **Em primeira pessoa, o aviso do Cero quase não entra na tela:** a área fica debaixo dos pés de quem é mirado e só aparece olhando para baixo ou saindo dela. O som da trava continua sendo o sinal principal ali.
+- Os chefes nas missões reais: as gravações usam chefes soltos num palco.

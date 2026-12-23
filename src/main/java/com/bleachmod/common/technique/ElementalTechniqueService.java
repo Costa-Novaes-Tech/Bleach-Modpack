@@ -39,7 +39,8 @@ public final class ElementalTechniqueService {
         final java.util.Map<UUID,LivingEntity> cocoons=new HashMap<>();
         final Set<UUID> ruptured=new HashSet<>();
         final List<Vec3> crystals=new ArrayList<>();
-        void cleanup(){soldiers.forEach(Entity::discard);if(hydra!=null)hydra.discard();}
+        int warning;
+        void cleanup(){com.bleachmod.common.AreaWarnings.end(warning);soldiers.forEach(Entity::discard);if(hydra!=null)hydra.discard();}
         final List<AbstractSkeleton> soldiers=new ArrayList<>();
         final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension;
         final Map<UUID,Long> nextHit=new HashMap<>();
@@ -114,6 +115,14 @@ public final class ElementalTechniqueService {
             default->{duration=16;gesture=16;radius=6;}
         }
         var accepted=add(p,d,kind,slot,duration,gesture,origin,radius);
+        // Those that touch the body reach half a player further than their radius. The rest of the kit hurts too soon, or has no fixed place.
+        double touch=com.bleachmod.common.visual.WarningArea.PLAYER/2;
+        accepted.warning=switch(kind){
+            case "jokaku"->com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.FIRE,com.bleachmod.common.visual.WarningArea.circle(radius+touch).between(-2.8,5),origin,1,20,100);
+            case "sennen"->com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.ICE,com.bleachmod.common.visual.WarningArea.circle(radius+touch).between(-2.8,12),origin,1,40,45); // the cold that slows comes ten ticks before the first wound
+            case "ice_eruption"->com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.ICE,com.bleachmod.common.visual.WarningArea.cone(radius,1.4,.577,p.getYRot(),12/42.0),origin,1,42,0);
+            default->0;
+        };
         p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
         SyncHelper.resources(p);
     }

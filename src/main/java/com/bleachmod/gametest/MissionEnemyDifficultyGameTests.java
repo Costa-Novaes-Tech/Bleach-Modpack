@@ -145,6 +145,8 @@ public final class MissionEnemyDifficultyGameTests {
         var t = trial(h, ModEntities.STORY_MENOS.get(), d, 8, 2, 3);
         int impact = StoryMenosEntity.STOMP_IMPACT_TICK;
         watchHit(h, t, StoryMenosEntity.STOMP, impact + 14);
+        var warning = com.bleachmod.common.AreaWarnings.of(t.boss);
+        h.assertTrue(warning != null && warning.fill() == expectedImpact(d, impact), "The warning does not end with the wind-up: " + warning);
         h.runAfterDelay(3, () -> {
             float expectedMax = (float) (t.baseMaxHealth * d.health());
             h.assertTrue(Math.abs(t.boss.getMaxHealth() - expectedMax) < .01F, "Boss max health " + t.boss.getMaxHealth() + " != " + expectedMax);

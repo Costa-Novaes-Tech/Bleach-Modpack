@@ -62,6 +62,7 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
     /** Pre-impact length of the current attack in logical ticks (0 = not scaled) and in real ticks at the owner's mission difficulty. */
     private int windupBase, windupReal;
     private boolean missionHealthApplied;
+    private int warning;
 
     protected StoryBossEntity(EntityType<? extends StoryBossEntity> type, Level level, BossEvent.BossBarColor color) {
         super(type, level);
@@ -87,6 +88,16 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
      */
     protected int windupTicks(int attack) { return 0; }
     protected int maxPhase() { return 1; }
+    /**
+     * Shows everyone near where the attack in progress will hurt. {@code hit}: its tick of damage, on the same logical clock as {@link #windupTicks}, so the difficulty stretches both together.
+     * {@code last}: the last tick that still hurts there. See AreaWarningS2C for {@code eye} and {@code body}. Refused below ten real ticks.
+     */
+    protected void warn(com.bleachmod.common.visual.WarningArea area, Vec3 center, int hit, int last, float eye, float body) {
+        com.bleachmod.common.AreaWarnings.end(warning); int fill = realTick(hit) - realAttackAge;
+        warning = com.bleachmod.common.AreaWarnings.announce(this, com.bleachmod.common.network.s2c.AreaWarningS2C.CLAW, area, center, eye, body, fill, realTick(last) - realTick(hit), this::canTarget);
+    }
+    /** First real tick on which the logical clock has reached this one. */
+    private int realTick(int logical) { return windupBase <= 0 || windupReal == windupBase ? logical : logical <= windupBase ? (logical * windupReal + windupBase - 1) / windupBase : windupReal + logical - windupBase; }
     protected boolean canBegin(int attack, LivingEntity target) { return true; }
     protected void onAttackStart(int attack, LivingEntity target) { }
     protected void onAttackEnd(int attack) { }
@@ -160,6 +171,7 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         entityData.set(ATTACK_TICK, 0);
         attackTarget = null;
         realAttackAge = 0;
+        com.bleachmod.common.AreaWarnings.end(warning); warning = 0;
         if (old != IDLE) onAttackEnd(old);
     }
 
@@ -311,7 +323,7 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         }
     }
 
-    @Override public void remove(RemovalReason reason) { bossBar.removeAllPlayers(); super.remove(reason); }
+    @Override public void remove(RemovalReason reason) { com.bleachmod.common.AreaWarnings.end(warning); warning = 0; bossBar.removeAllPlayers(); super.remove(reason); }
     @Override public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
         if (!getPersistentData().hasUUID(Reference.TAG_QUEST_OWNER)

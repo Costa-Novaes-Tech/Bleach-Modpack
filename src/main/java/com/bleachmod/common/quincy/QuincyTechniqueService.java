@@ -469,6 +469,8 @@ public final class QuincyTechniqueService {
 
 
         quincy.startSprenger(centerPos, vertices, currentTick);
+        // Thirty ticks to arm; from then on the owner chooses when, so the outline stays until it goes off or dissolves.
+        SPRENGER_WARNINGS.put(player.getUUID(), com.bleachmod.common.AreaWarnings.technique(player, com.bleachmod.common.network.s2c.AreaWarningS2C.STAR, com.bleachmod.common.visual.WarningArea.circle(SPRENGER_RADIUS).between(-1, SPRENGER_HEIGHT), new Vec3(centerPos.getX() + .5, centerPos.getY(), centerPos.getZ() + .5), 1, SPRENGER_PREP_TICKS, SPRENGER_EXPIRATION_TICKS - SPRENGER_PREP_TICKS));
 
 
 
@@ -630,7 +632,9 @@ public final class QuincyTechniqueService {
 
 
 
+    private static final java.util.Map<UUID, Integer> SPRENGER_WARNINGS = new java.util.HashMap<>();
     public static void removeSprengerNodes(ServerLevel level, UUID ownerId, BlockPos center) {
+        var warning = SPRENGER_WARNINGS.remove(ownerId); if (warning != null) com.bleachmod.common.AreaWarnings.end(warning);
 
         AABB box = center != null
 

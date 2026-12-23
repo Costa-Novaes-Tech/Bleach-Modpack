@@ -1,5 +1,7 @@
 package com.bleachmod.entity;
 
+import com.bleachmod.common.network.s2c.AreaWarningS2C;
+import com.bleachmod.common.visual.WarningArea;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -83,6 +85,12 @@ public final class StoryMenosEntity extends StoryBossEntity {
     }
     @Override protected void onAttackStart(int attack, LivingEntity target) {
         if (attack == CERO) aimAt(target);
+        switch (attack) {
+            case STOMP -> warn(WarningArea.circle(STOMP_RADIUS).between(-2.3, 2), position().add(forward().scale(STOMP_FORWARD)), STOMP_IMPACT_TICK, STOMP_IMPACT_TICK, .6F, .6F);
+            // The pull reaches further, but only this circle hurts; it does until the inhale ends.
+            case INHALE -> warn(WarningArea.circle(INHALE_DAMAGE_RADIUS).between(-4.8, 5), position(), INHALE_WINDUP_TICKS + INHALE_DAMAGE_INTERVAL, INHALE_PULL_END_TICK, AreaWarningS2C.NO_WALLS, 0);
+            default -> { }
+        }
         playSound(attack == CERO ? SoundEvents.BEACON_ACTIVATE : SoundEvents.RAVAGER_ROAR, 2F, .5F);
     }
 
@@ -97,7 +105,6 @@ public final class StoryMenosEntity extends StoryBossEntity {
         switch (attack) {
             case STOMP -> {
                 Vec3 point = position().add(forward().scale(STOMP_FORWARD));
-                if (tick < STOMP_IMPACT_TICK && tick % 6 == 0) ring(ParticleTypes.CRIT, point, STOMP_RADIUS, 24);
                 if (tick == STOMP_IMPACT_TICK) stomp(point);
             }
             case CERO -> ceroTick(tick);
@@ -125,7 +132,10 @@ public final class StoryMenosEntity extends StoryBossEntity {
             double size = tick / (double) CERO_FIRE_TICK;
             particles(CERO_RED, mouth.x, mouth.y, mouth.z, 3 + (int) (size * 8), .4 * size + .1, .4 * size + .1, .4 * size + .1, 0);
         }
-        if (tick == CERO_LOCK_TICK) playSound(SoundEvents.ENDERMAN_STARE, 2F, .5F);
+        if (tick == CERO_LOCK_TICK) { // only now is the place known
+            playSound(SoundEvents.ENDERMAN_STARE, 2F, .5F); Vec3 mouth = head(); double height = mouth.y - getY();
+            warn(WarningArea.beam(CERO_LENGTH, CERO_WIDTH + WarningArea.PLAYER, (float) Math.toDegrees(Math.atan2(-ceroDirection.x, ceroDirection.z)), height, ceroDirection.y), new Vec3(mouth.x, getY(), mouth.z), CERO_FIRE_TICK, CERO_FIRE_TICK, (float) height, WarningArea.BODY);
+        }
         if (tick == CERO_FIRE_TICK) fireCero();
     }
     private void fireCero() {

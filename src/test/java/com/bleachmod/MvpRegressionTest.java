@@ -37,6 +37,7 @@ public final class MvpRegressionTest {
         test("Flows go home, turn and walk without tearing",com.bleachmod.common.visual.FlowRegression::newTasksDoNotTearTheBody);
         test("The head of the petal cut follows the damage sweep",com.bleachmod.common.visual.FlowRegression::cutHeadFollowsTheDamageSweep);
         test("The hit pause catches up before the next hit",com.bleachmod.common.visual.FlowRegression::pauseCatchesUp);
+        test("The hydra breaks from the head down and stakes settle",com.bleachmod.common.visual.FlowRegression::iceBreaksAndSettles);
         test("The area warning is the damage area",com.bleachmod.common.visual.FlowRegression::warningAreaIsTheDamageArea);
         test("Flow, impact and warning packets round trip and refuse bad values",com.bleachmod.common.visual.FlowRegression::packets);
         test("Who is hit leans, holds and stands up again",com.bleachmod.common.visual.FlowRegression::reactionHoldsThenSettles);

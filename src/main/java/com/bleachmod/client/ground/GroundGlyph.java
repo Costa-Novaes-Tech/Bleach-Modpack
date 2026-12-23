@@ -2,12 +2,15 @@ package com.bleachmod.client.ground;
 
 import com.bleachmod.Reference;
 import com.bleachmod.client.comfort.VisualComfort;
+import com.bleachmod.client.impact.ImpactClock;
 import com.bleachmod.common.network.s2c.AreaWarningS2C;
 import com.bleachmod.common.visual.WarningArea;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.*;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -21,7 +24,7 @@ import java.util.*;
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class GroundGlyph {
-    private static final int MAX = 24, SWEEP = 5, FLASH = 2, FADE = 12, MARK = 15; private static final float CELL = .125F; private static final double VISIBLE = 48;
+    private static final int MAX = 24, SWEEP = 5, FLASH = 2, FADE = 12, MARK = 15; private static final float CELL = .125F; 
     /** Nothing, faint texture, line of the motif, outline. */
     private static final byte NONE = 0, FAINT = 1, LINE = 2, RIM = 3;
     private static final int[][] COLORS = {{0xFF8FBF, 0xFFE3EF}, {0x6FC8F2, 0xE6FBFF}, {0xF0661E, 0xFFD36B}, {0xB5122B, 0xFF9AA6}, {0xB9A58A, 0xFFF1D6}, {0x4FA8FF, 0xE0F2FF}, {0x7D2BD6, 0xE3C4FF}};
@@ -33,27 +36,51 @@ public final class GroundGlyph {
     }
     /** Cells are computed once, when the drawing appears. front: 0..1 from the origin of the blow; turn: 0..1 around the outline. */
     private static final class Glyph {
-        Vec3 at; long start; int fill, motif, count; boolean outlineOnly, mark; float delay; float dim = 1; float[] x, z, front, turn, noise; byte[] kind;
-        void room(int n) { x = new float[n]; z = new float[n]; front = new float[n]; turn = new float[n]; noise = new float[n]; kind = new byte[n]; }
-        void put(double px, double pz, double f, double a, double h, byte k) { x[count] = (float) px; z[count] = (float) pz; front[count] = (float) f; turn[count] = (float) a; noise[count] = (float) h; kind[count++] = k; }
+        Vec3 at; double start; int id, fill, hold, motif, count; boolean outlineOnly, mark; float delay, end = Float.POSITIVE_INFINITY, cell = CELL; float dim = 1; float[] x, y, z, front, turn, noise; byte[] kind;
+        void room(int n) { x = new float[n]; y = new float[n]; z = new float[n]; front = new float[n]; turn = new float[n]; noise = new float[n]; kind = new byte[n]; }
+        void put(double px, double py, double pz, double f, double a, double h, byte k) {
+            if (count == x.length) { int n = Math.max(64, count * 2); x = Arrays.copyOf(x, n); y = Arrays.copyOf(y, n); z = Arrays.copyOf(z, n); front = Arrays.copyOf(front, n); turn = Arrays.copyOf(turn, n); noise = Arrays.copyOf(noise, n); kind = Arrays.copyOf(kind, n); }
+            x[count] = (float) px; y[count] = (float) py; z[count] = (float) pz; front[count] = (float) f; turn[count] = (float) a; noise[count] = (float) h; kind[count++] = k;
+        }
     }
     private static final List<Glyph> ALL = new ArrayList<>();
     private GroundGlyph() { }
 
-    public static void warn(AreaWarningS2C m) {
-        var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null || mc.player.position().distanceToSqr(m.center()) > VISIBLE * VISIBLE) return;
-        var source = mc.level.getEntity(m.source()); var g = new Glyph(); g.at = m.center(); g.start = mc.level.getGameTime() - m.age(); g.fill = m.fill(); g.motif = m.motif();
-        boolean own = source == mc.player, ally = !own && source != null && mc.player.isAlliedTo(source); g.outlineOnly = own || ally; g.dim = ally ? .5F : 1; // IF-12: complete only for who is at risk
-        var area = m.area(); int n = (int) Math.ceil(area.reach() / CELL) + 1; if (area.shape() == WarningArea.LINE) n = (int) Math.ceil(Math.hypot(area.reach(), area.width() / 2) / CELL) + 1; g.room(Math.min(4 * n * n, area(area)));
-        for (int i = -n; i < n; i++) for (int j = -n; j < n; j++) {
-            double px = (i + .5) * CELL, pz = (j + .5) * CELL; if (!area.contains(px, pz) || g.count == g.x.length) continue;
-            double front = area.front(px, pz), a = Math.atan2(area.side(px, pz), area.ahead(px, pz)) / (Math.PI * 2) + .5;
-            g.put(px - CELL / 2, pz - CELL / 2, front, a, hash(i, j), area.inset(px, pz) < .2 ? RIM : motif(m.motif(), front, a, area.reach(), i, j));
+    public static void warn(AreaWarningS2C m) { if (Minecraft.getInstance().level == null || Minecraft.getInstance().player == null) return; long began = System.nanoTime(); add(build(m)); warnNs = System.nanoTime() - began; }
+    /** The first warning of a session has to cost the same as the tenth: Java only optimizes what already ran. Computed and thrown away, a few times after joining. */
+    public static void rehearse() { var p = Minecraft.getInstance().player; if (p != null) build(new AreaWarningS2C(1, 0, 0, WarningArea.circle(4), p.position(), 1.6F, .9F, 20, 0, 0, true)); }
+    private static Glyph build(AreaWarningS2C m) {
+        var mc = Minecraft.getInstance();
+        var g = new Glyph(); g.id = m.id(); g.at = m.center(); g.start = ImpactClock.arrival() - m.age(); g.fill = m.fill(); g.hold = m.hold(); g.motif = m.motif();
+        boolean own = m.source() == mc.player.getId(); g.outlineOnly = !m.risk(); g.dim = own || m.risk() ? 1 : .5F; // IF-12: complete only for who is at risk
+        var area = m.area(); double[] box = area.bounds(); double size = (box[2] - box[0]) * (box[3] - box[1]); if (area.shape() >= WarningArea.LINE) size = area.reach() * (area.width() + area.slope() * (area.shape() == WarningArea.CONE ? area.reach() : 0));
+        double cell = size < 170 ? CELL : size < 800 ? CELL * 2 : CELL * 4, thick = Math.max(.2, cell * 1.1); g.cell = (float) cell; g.room(1024); boolean dense = cell < .5; var ground = new Ground(mc, m, cell < .5 ? .5 : 1);
+        for (int i = (int) Math.floor(box[0] / cell); i <= box[2] / cell; i++) for (int j = (int) Math.floor(box[1] / cell); j <= box[3] / cell; j++) {
+            double px = (i + .5) * cell, pz = (j + .5) * cell; if (area.shape() != WarningArea.BEAM && !area.contains(px, Mth.clamp(0, area.low(), area.high()), pz)) continue;
+            double py = 0, a = Math.atan2(area.side(px, pz), area.ahead(px, pz)) / (Math.PI * 2) + .5; if (area.shape() == WarningArea.BEAM) { py = ground.height(px, pz); if (Double.isNaN(py) || !area.contains(px, py, pz)) continue; }
+            double front = area.front(px, py, pz); byte k = area.rim(px, Mth.clamp(py, area.low(), area.high()), pz, thick) ? RIM : motif(m.motif(), front, a, area.reach(), i, j); if (k != RIM && (g.outlineOnly || !dense && k == NONE)) continue;
+            if (area.shape() != WarningArea.BEAM) { py = ground.height(px, pz); if (Double.isNaN(py) || !area.contains(px, py, pz)) continue; } // last, because it is the slow part
+            g.put(px - cell / 2, py, pz - cell / 2, front, a, hash(i, j), k);
         }
-        add(g);
+        return g;
     }
-    /** Cells the area can hold, with room for the ragged border. */
-    private static int area(WarningArea a) { double blocks = a.shape() == WarningArea.LINE ? (a.reach() + 1) * (a.width() + 1) : Math.PI * (a.reach() + .5) * (a.reach() + .5); return (int) (blocks / (CELL * CELL)) + 64; }
+    /** The attack was interrupted. */
+    public static void end(int id) { double now = ImpactClock.arrival(); for (var g : ALL) if (!g.mark && g.id == id) g.end = Math.min(g.end, (float) (now - g.start)); }
+
+    /** Height of the ground around the center, two rays per block. No number where there is a wall, a hole, or a corner the attack cannot see: the drawing stops there. */
+    private static final class Ground {
+        final Minecraft mc; final AreaWarningS2C m; final double step; final Map<Long, Double> known = new HashMap<>();
+        Ground(Minecraft mc, AreaWarningS2C m, double step) { this.mc = mc; this.m = m; this.step = step; }
+        double height(double dx, double dz) {
+            double x = m.center().x + dx, z = m.center().z + dz; long i = (long) Math.floor(x / step), j = (long) Math.floor(z / step); return known.computeIfAbsent(i << 32 ^ j & 0xFFFFFFFFL, k -> look((i + .5) * step, (j + .5) * step));
+        }
+        private double look(double x, double z) {
+            double y = m.center().y, top = y + Math.min(m.area().high(), 2.8) + .02, bottom = y + m.area().low() - .02; if (!mc.level.hasChunkAt(net.minecraft.core.BlockPos.containing(x, y, z))) return Double.NaN;
+            var hit = mc.level.clip(new ClipContext(new Vec3(x, top, z), new Vec3(x, bottom, z), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player)); if (hit.getType() == HitResult.Type.MISS || hit.isInside() || hit.getDirection() != net.minecraft.core.Direction.UP) return Double.NaN;
+            double h = hit.getLocation().y; if (m.eye() >= 0) { var from = m.center().add(0, m.eye(), 0); if (mc.level.clip(new ClipContext(from, new Vec3(x, h + m.body(), z), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player)).getType() != HitResult.Type.MISS) return Double.NaN; }
+            return h - y;
+        }
+    }
 
     /** Marks a blow leaves: a gash, a patch of frost, a burn, a crater with cracks. */
     public static final int CUT = 0, FROST = 1, BURN = 2, CRATER = 3;
@@ -61,7 +88,7 @@ public final class GroundGlyph {
 
     /** Appears with the blow, stays, and breaks apart cell by cell. The world does not change. {@code delay}: ticks until the blade arrives. */
     public static void mark(int kind, Vec3 at, double size, double yaw, double delay, int seed) {
-        var level = Minecraft.getInstance().level; if (level == null) return; var g = new Glyph(); g.at = at; g.start = level.getGameTime(); g.delay = (float) delay; g.mark = true; g.motif = kind; int n = (int) Math.ceil(size * 1.3 / CELL) + 1; g.room(4 * n * n); double c = Math.cos(yaw), s = Math.sin(yaw);
+        var level = Minecraft.getInstance().level; if (level == null) return; var g = new Glyph(); g.at = at; g.start = ImpactClock.arrival(); g.delay = (float) delay; g.mark = true; g.motif = kind; int n = (int) Math.ceil(size * 1.3 / CELL) + 1; g.room(4 * n * n); double c = Math.cos(yaw), s = Math.sin(yaw);
         for (int i = -n; i < n; i++) for (int j = -n; j < n; j++) {
             double px = (i + .5) * CELL, pz = (j + .5) * CELL, along = px * c + pz * s, side = pz * c - px * s, r = Math.sqrt(px * px + pz * pz) / size, a = Math.atan2(side, along), h = hash(i + seed, j - seed); byte k = NONE;
             switch (kind) {
@@ -70,7 +97,7 @@ public final class GroundGlyph {
                 case BURN -> { double edge = .72 + .24 * Math.sin(a * 5 + seed) * Math.cos(a * 3); if (r < edge) k = r > edge - .16 && h > .45 ? LINE : h > .12 ? FAINT : NONE; }
                 default -> { double ray = Math.abs((a + Math.PI * 2 + .25 * Math.sin(r * 6 + seed)) % (Math.PI * 2 / 7) - Math.PI / 7); if (r < .42 + .1 * h) k = h > .8 ? LINE : FAINT; else if (r < 1.25 && ray * r < .06 * (1.35 - r)) k = FAINT; else if (r > .42 && r < .56 && h > .4) k = LINE; }
             }
-            if (k != NONE) g.put(px - CELL / 2, pz - CELL / 2, Math.min(1, r), 0, hash(i, j), k);
+            if (k != NONE) g.put(px - CELL / 2, 0, pz - CELL / 2, Math.min(1, r), 0, hash(i, j), k);
         }
         add(g);
     }
@@ -87,33 +114,42 @@ public final class GroundGlyph {
             case AreaWarningS2C.STAR -> { double s = Math.abs((a + Math.PI / 5) % (Math.PI * 2 / 5) - Math.PI / 5); yield Math.abs(r * Math.cos(s + Math.PI / 5 * 1.0) - .31) < .035; }
             case AreaWarningS2C.CLAW -> Math.abs((r * Math.sin(a) * 3.4 + .4 * r * Math.cos(a) + 10) % 1 - .5) < .1 && Math.abs(r * Math.cos(a)) < .75;
             default -> Math.abs(r - (.52 + .34 * Math.abs(Math.cos(2.5 * a)))) < .04 || Math.abs(Math.sin(2.5 * a)) < .09 && r < .5; };
-        return line ? LINE : (i + j & 3) == 0 ? FAINT : NONE;
+        return line ? LINE : (i & 3) == 0 ? FAINT : NONE;
     }
 
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ALL.clear(); }
+    /** Counters for the QA capture: time to compute the last warning, and to draw the last frame. */
+    public static long warnNs, drawNs; public static int cells;
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ALL.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null) { ALL.clear(); return; }
-        float partial = e.getPartialTick(); long time = mc.level.getGameTime(); var cam = e.getCamera().getPosition(); var m = e.getPoseStack().last().pose(); var buffers = mc.renderBuffers().bufferSource(); var out = buffers.getBuffer(CellType.TYPE); boolean contrast = VisualComfort.highContrastWarnings();
-        for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); float t = time - g.start + partial - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : g.fill + FLASH + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else warning(g, t, contrast, cam, m, out); }
-        buffers.endBatch(CellType.TYPE);
+        long began = System.nanoTime(); cells = 0; double now = ImpactClock.now(e.getPartialTick()); var cam = e.getCamera().getPosition(); var m = e.getPoseStack().last().pose(); var buffers = mc.renderBuffers().bufferSource(); var out = buffers.getBuffer(CellType.TYPE); boolean contrast = VisualComfort.highContrastWarnings();
+        for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); float t = (float) (now - g.start) - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : Math.min(g.end, g.fill + FLASH + g.hold) + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else warning(g, t, contrast, cam, m, out); }
+        flush(m, out); buffers.endBatch(CellType.TYPE); drawNs = System.nanoTime() - began;
     }
     private static void mark(Glyph g, float t, Vec3 cam, Matrix4f m, VertexConsumer out) {
         float open = Math.min(1, (t + .5F) / 1.5F), gone = (t - 5) / (MARK - 5F); int[] c = MARKS[g.motif]; boolean fresh = t < 2.5F;
         for (int i = 0; i < g.count; i++) if (g.front[i] <= open && g.noise[i] > gone) { boolean line = g.kind[i] == LINE; cell(g, i, line == (fresh || g.motif != CUT) ? c[0] : c[1], line ? 220 : 170, cam, m, out); }
     }
+    /** Outline, filling, blow. While the place goes on hurting, the outline and the lines of the motif stay. Less motion: the outline is there at once and it fades evenly. No flashes: the blow does not light up. */
     private static void warning(Glyph g, float t, boolean contrast, Vec3 cam, Matrix4f m, VertexConsumer out) {
-        float filled = Math.min(1, t / g.fill), after = t - g.fill, sweep = t / SWEEP, edge = .2F; int body = contrast ? CONTRAST_INSIDE : COLORS[g.motif][0], light = contrast ? CONTRAST : COLORS[g.motif][1];
+        float filled = Math.min(1, t / g.fill), after = t - g.fill, sweep = VisualComfort.reducedMotion() ? 1 : t / SWEEP, edge = .2F, gone = (t - Math.min(g.end, g.fill + FLASH + g.hold)) / FADE, flash = VisualComfort.flash(); boolean cut = g.end < g.fill, soft = VisualComfort.reducedMotion(); int body = contrast ? CONTRAST_INSIDE : COLORS[g.motif][0], light = contrast ? CONTRAST : COLORS[g.motif][1];
         for (int i = 0; i < g.count; i++) {
-            byte k = g.kind[i]; int color, alpha;
-            if (k == RIM) { if (g.turn[i] > sweep || after > FLASH && g.noise[i] < (after - FLASH) / FADE) continue; color = light; alpha = 230; }
-            else if (g.outlineOnly) continue;
-            else if (after < 0) { if (g.front[i] > filled) continue; boolean front = g.front[i] > filled - edge / 2; color = front || k == LINE ? light : body; alpha = front ? 235 : k == LINE ? 200 : k == FAINT ? 130 : 62; }
-            else { if (after > FLASH && g.noise[i] < (after - FLASH) / FADE) continue; boolean lit = after < FLASH; color = lit && k >= FAINT ? light : body; alpha = lit ? k >= FAINT ? 220 : 110 : k >= FAINT ? 150 : 50; }
-            cell(g, i, color, (int) (alpha * (contrast ? 1 : g.dim)), cam, m, out);
+            byte k = g.kind[i]; int color, alpha; if (gone > 0 && !soft && g.noise[i] < gone) continue;
+            if (k == RIM) { if (g.turn[i] > sweep) continue; color = light; alpha = 230; }
+            else if (after < 0 || cut) { if (g.front[i] > filled) continue; boolean front = !cut && g.front[i] > filled - edge / 2; color = front || k == LINE ? light : body; alpha = front ? 235 : k == LINE ? 200 : k == FAINT ? 130 : 62; }
+            else { boolean lit = after < FLASH && flash > 0; color = lit && k >= FAINT || k == LINE ? light : body; alpha = lit ? k >= FAINT ? 150 + (int) (70 * flash) : 62 + (int) (48 * flash) : k == LINE ? 170 : k == FAINT ? 90 : g.hold > 0 ? 30 : 50; }
+            if (gone > 0 && soft) alpha *= Math.max(0, 1 - gone); cell(g, i, color, (int) (alpha * (contrast ? 1 : g.dim)), cam, m, out);
         }
     }
+    // Cells of one row that look the same become a single strip: most of a warning is that.
+    private static float runX, runY, runZ, runEnd, runWide; private static int runColor, runAlpha = -1;
     private static void cell(Glyph g, int i, int color, int alpha, Vec3 cam, Matrix4f m, VertexConsumer out) {
-        float x = (float) (g.at.x + g.x[i] - cam.x), y = (float) (g.at.y + .015 - cam.y), z = (float) (g.at.z + g.z[i] - cam.z); int r = color >> 16 & 255, gr = color >> 8 & 255, b = color & 255;
-        out.vertex(m, x, y, z).color(r, gr, b, alpha).endVertex(); out.vertex(m, x, y, z + CELL).color(r, gr, b, alpha).endVertex(); out.vertex(m, x + CELL, y, z + CELL).color(r, gr, b, alpha).endVertex(); out.vertex(m, x + CELL, y, z).color(r, gr, b, alpha).endVertex();
+        float x = (float) (g.at.x + g.x[i] - cam.x), y = (float) (g.at.y + g.y[i] + .015 - cam.y), z = (float) (g.at.z + g.z[i] - cam.z);
+        if (alpha == runAlpha && color == runColor && Math.abs(x - runX) < 1e-3F && Math.abs(y - runY) < 1e-3F && Math.abs(z - runEnd) < 1e-3F && g.cell == runWide) { runEnd = z + g.cell; return; }
+        flush(m, out); runX = x; runY = y; runZ = z; runEnd = z + g.cell; runWide = g.cell; runColor = color; runAlpha = alpha;
+    }
+    private static void flush(Matrix4f m, VertexConsumer out) {
+        if (runAlpha < 0) return; int r = runColor >> 16 & 255, g = runColor >> 8 & 255, b = runColor & 255, a = runAlpha; float x = runX, y = runY, z = runZ, s = runWide; runAlpha = -1; cells++;
+        out.vertex(m, x, y, z).color(r, g, b, a).endVertex(); out.vertex(m, x, y, runEnd).color(r, g, b, a).endVertex(); out.vertex(m, x + s, y, runEnd).color(r, g, b, a).endVertex(); out.vertex(m, x + s, y, z).color(r, g, b, a).endVertex();
     }
 }
