@@ -680,7 +680,7 @@ Documento: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), seções 15 a 1
 
 **Testes da sessão coordenadora** sobre `ccd6fc63`: 672 GameTests em duas rodadas com o mundo apagado e `regressionTest` com 248 cenários.
 
-**Espera o usuário:** preparo de 10 ticks, com aviso, para a abertura do Jardim, o Florescer no fim do prazo e a Zona Glacial. A recomendação é deixar o combo do Renji como está.
+**Aprovado pelo usuário em 23/12/2026:** preparo de 10 ticks, com aviso, na abertura do Jardim, no Florescer do fim do prazo e na Zona Glacial, que agora conta o tempo a partir do uso. O dano total é o mesmo. O combo do Renji fica como está.
 
 **Não verificado:** placa de vídeo real, shaders, dois jogadores, rede lenta e o equilíbrio numa luta de verdade.
 

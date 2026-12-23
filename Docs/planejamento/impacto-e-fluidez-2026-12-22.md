@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, foi aceita em 23/12/2026**, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C foi aceita**, com um ajuste de cor já feito (seção 17). **A parte D foi aceita**, com o fechamento de quatro ajustes (seção 18). **Falta o usuário decidir** o preparo dos ataques com menos de 10 ticks (seção 18, "Ficaram sem aviso").
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, foi aceita em 23/12/2026**, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C foi aceita**, com um ajuste de cor já feito (seção 17). **A parte D foi aceita**, com o fechamento de quatro ajustes (seção 18). O usuário aprovou, no mesmo dia, 10 ticks de preparo com aviso para três técnicas que eram rápidas demais (seção 18, "Preparo de meio segundo").
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -791,7 +791,9 @@ O disco branco era a partícula de explosão do jogo. No lugar dela saem poeira 
 | Técnica | Área | Aviso até |
 |---|---|---|
 | Convergência (Senbonzakura) | Círculo de 5 | tick 12 |
-| Florescer do Jardim | Círculo de 35 | até 16, se reativado com 10 ou mais pela frente |
+| Abertura do Jardim | Círculo de 35 | tick 10 |
+| Florescer do Jardim | Círculo de 35 | tick 16; no fim do prazo, entre 10 e 16 |
+| Zona Glacial | Círculo de 10 na Shikai, 30 na Bankai | tick 10; fica até o 80 ou 120 |
 | Sennen Hyōrō | Círculo de 10 | tick 40, quando o frio prende; o dano vem no 50 |
 | Erupção de gelo | Cone de 32 | 42; a frente é a própria onda, que sai no 12 |
 | Jōkaku | Círculo de 6 | tick 20; fica até o 120 |
@@ -800,24 +802,31 @@ O disco branco era a partícula de explosão do jogo. No lugar dela saem poeira 
 | Corte que Racha o Mundo | Faixa de 30 por 5 | tick 21 |
 | Sprenger | Círculo de 6 | tick 30; fica até explodir ou dissolver |
 
-O alvo dessas técnicas é outro jogador. As nove foram gravadas com o aviso marcado como risco. A gravação achou três erros de desenho, já corrigidos:
+O alvo dessas técnicas é outro jogador. As nove primeiras foram gravadas com o aviso marcado como risco (a abertura do Jardim e a Zona Glacial vieram depois). A gravação achou três erros de desenho, já corrigidos:
 
 - **Florescer do Jardim:** o círculo de 35 aparecia só em listras. Agora a área toda é preenchida.
 - **Corte que Racha o Mundo:** a rachadura abria como uma cunha e pintava metade da faixa. Agora corre em ziguezague pelo meio.
 - **Erupção e Sennen Hyōrō:** quem estava dentro da Erupção só via azul por mais de 3 segundos. Nas duas, as estacas a menos de uns 5 blocos da câmera ficam mais transparentes.
 
+### Preparo de meio segundo (aprovado pelo usuário em 23/12/2026)
+
+| Técnica | Primeiro dano antes | Agora | O que não mudou |
+|---|---|---|---|
+| Abertura do Jardim | tick 6 | tick 10 | Raio 35, dano 6. O Florescer continua liberado no 40 |
+| Florescer no fim do prazo | 1 a 9 ticks depois de reativar | nunca menos de 10 | Prazo de 120 ticks para reativar. O último pode terminar até 10 ticks depois dele |
+| Zona Glacial | 0 a 9 ticks, pelo relógio do mundo | tick 10, contado do uso | Dano a cada 10 ticks: 8 vezes na Shikai e 12 na Bankai, como antes |
+
+- **Testes (23/12/2026):** 677 de 677 GameTests em duas cópias com o mundo apagado, e `regressionTest` com 248 cenários. Cinco são novos: a abertura fere no tick 10; a zona fere em 10, 20, 30 e assim por diante, usada em ticks diferentes do relógio do mundo, só dentro do contorno e com o mesmo número de golpes; cancelar apaga o aviso. Dois testes do Florescer tardio mudaram de tempo, e um deles agora exige que ninguém seja ferido antes de meio segundo.
+- **A Zona Glacial conta do uso:** o último dano cai no tick 80 ou 120, e a zona dura esse tick a mais.
+- **Parede e Zona Glacial:** o que protege é uma parede entre o alvo e o dono, que pode andar. Por isso o contorno mostra o círculo inteiro, sem recortar atrás de paredes.
+
 ### Ficaram sem aviso
 
-Aumentar o preparo muda o jogo e fica para decidir com o usuário.
-
-| Ataque | Tempo hoje | Precisaria | Por quê |
-|---|---|---|---|
-| Abertura do Jardim (raio 35, dano 6) | 6 | 10 | Rápido demais para ler |
-| Florescer reativado no fim do prazo | 1 a 9 | 10 | O prazo do Jardim encurta o preparo |
-| Zona Glacial (raio 10 ou 30) | 0 a 9 | 10 | O primeiro dano segue o relógio do mundo, não o uso |
-| Renji, combo | 8 | 10 | Golpe comum: o corpo é o aviso. O segundo golpe cai no 16 |
-| Salto Esmagador | a partir de 4 | — | O lugar só se sabe ao cair |
-| Minami | — | — | Quem fere são os soldados, que andam |
+| Ataque | Tempo | Por quê |
+|---|---|---|
+| Renji, combo | 8; o segundo golpe cai no 16 | Golpe comum: o corpo é o aviso. Fica como está |
+| Salto Esmagador | a partir de 4 | O lugar só se sabe ao cair |
+| Minami | — | Quem fere são os soldados, que andam |
 
 ### Hyōrinmaru
 

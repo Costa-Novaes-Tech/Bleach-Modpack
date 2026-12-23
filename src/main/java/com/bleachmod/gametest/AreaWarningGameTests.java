@@ -109,4 +109,41 @@ public final class AreaWarningGameTests {
             h.runAfterDelay(StoryMenosEntity.CERO_LOCK_TICK + 2, () -> { var v = AreaWarnings.of(other); h.assertTrue(v != null, "No second warning"); other.kill(); boolean over = AreaWarnings.open(v.id()) == null; other.discard(); t.discard(); h.assertTrue(over, "Dead, but the line stayed"); h.succeed(); });
         });
     }
+
+    /** The ticks, counted from {@code cast}, on which somebody lost health. It runs {@code power} and looks right after, because the tasks of one tick have no fixed order. Call it while the test is being set up: a task for every tick cannot be added from inside another task. */
+    private static List<Integer> wounds(GameTestHelper h, LivingEntity v, long[] cast, Runnable power) {
+        var found = new ArrayList<Integer>(); var last = new float[]{v.getHealth()};
+        h.onEachTick(() -> { power.run(); if (v.getHealth() < last[0]) found.add((int) (h.getLevel().getGameTime() - cast[0])); last[0] = v.getHealth(); }); return found;
+    }
+    @GameTest(template = EMPTY, batch = "warning_garden", timeoutTicks = 60)
+    public static void theOpeningOfTheGardenGivesHalfASecond(GameTestHelper h) {
+        var p = caster(h, CharacterData.SENBONZAKURA, ModItems.SENBONZAKURA.get(), "bankai"); var d = PlayerCapability.get(p).orElseThrow(IllegalStateException::new); var in = dummy(h, p, 0, 8); var out = dummy(h, p, 0, 36);
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p, d, 2), "Garden refused"); var hurt = wounds(h, in, new long[]{h.getLevel().getGameTime()}, () -> SenbonzakuraTechniqueService.tick(p, d)); var w = AreaWarnings.of(p);
+        h.assertTrue(w != null && w.fill() == 10 && w.area().reach() == (float) SenbonPolicy.FIELD_RADIUS && w.area().contains(0, 8) && !w.area().contains(0, 36), "Not the area or the time of the opening: " + w);
+        h.runAfterDelay(30, () -> { boolean safe = out.getHealth() == 500; SenbonzakuraTechniqueService.cancel(p); in.discard(); out.discard(); h.assertTrue(hurt.equals(List.of(10)), "Hurt on ticks " + hurt); h.assertTrue(safe, "Hurt outside the outline"); h.succeed(); });
+    }
+    /** The clock of the world must not matter: the zone is cast on different ticks of its cycle of ten. */
+    private static void zone(GameTestHelper h, String form, int radius, int count, int offset) {
+        var p = caster(h, CharacterData.HYORINMARU, ModItems.HYORINMARU.get(), form); var d = PlayerCapability.get(p).orElseThrow(IllegalStateException::new); var in = dummy(h, p, 0, radius - 2); var out = dummy(h, p, 0, radius + 1);
+        var cast = new long[1]; var hurt = wounds(h, in, cast, () -> HyorinmaruTechniqueService.tick(p, d)); int wait = (int) Math.floorMod(offset - h.getLevel().getGameTime(), 10L) + 1;
+        h.runAfterDelay(wait, () -> {
+            cast[0] = h.getLevel().getGameTime(); HyorinmaruTechniqueService.executeSlot(p, d, 4); var w = AreaWarnings.of(p); int last = count * HyorinmaruTechniqueService.ZONE_PULSE;
+            h.assertTrue(w != null && w.fill() == 10 && w.fill() + w.hold() == last && w.area().contains(0, radius - 2) && !w.area().contains(0, radius + 1), "Not the area or the time of the zone: " + w);
+            h.runAfterDelay(last + 3, () -> {
+                boolean safe = out.getHealth() == 500, over = !HyorinmaruTechniqueService.isActive(p); HyorinmaruTechniqueService.cancel(p); in.discard(); out.discard(); var due = new ArrayList<Integer>(); for (int i = 1; i <= count; i++) due.add(i * 10);
+                h.assertTrue(hurt.equals(due), "Hurt on ticks " + hurt); h.assertTrue(safe, "Hurt outside the outline"); h.assertTrue(over, "The zone stayed"); h.succeed();
+            });
+        });
+    }
+    @GameTest(template = EMPTY, batch = "warning_zone_0", timeoutTicks = 130)
+    public static void theGlacialZoneHurtsHalfASecondAfterTheCast(GameTestHelper h) { zone(h, "shikai", HyorinmaruTechniqueService.SHIKAI_ZONE_RADIUS, 8, 0); }
+    @GameTest(template = EMPTY, batch = "warning_zone_3", timeoutTicks = 130)
+    public static void theGlacialZoneIgnoresTheClockOfTheWorld(GameTestHelper h) { zone(h, "shikai", HyorinmaruTechniqueService.SHIKAI_ZONE_RADIUS, 8, 3); }
+    @GameTest(template = EMPTY, batch = "warning_zone_9", timeoutTicks = 170)
+    public static void theGlacialZoneOfTheBankaiHasTheSameWoundsAsBefore(GameTestHelper h) { zone(h, "bankai", HyorinmaruTechniqueService.BANKAI_ZONE_RADIUS, 12, 9); }
+    @GameTest(template = EMPTY, batch = "warning_zone_stop", timeoutTicks = 40)
+    public static void cancellingTheGlacialZoneEndsItsWarning(GameTestHelper h) {
+        var p = caster(h, CharacterData.HYORINMARU, ModItems.HYORINMARU.get(), "shikai"); var d = PlayerCapability.get(p).orElseThrow(IllegalStateException::new); HyorinmaruTechniqueService.executeSlot(p, d, 4); var w = AreaWarnings.of(p); h.assertTrue(w != null, "No warning");
+        HyorinmaruTechniqueService.cancel(p); h.assertTrue(AreaWarnings.open(w.id()) == null, "Cancelled, but the warning stayed"); h.succeed();
+    }
 }

@@ -273,15 +273,16 @@ public final class SenbonGameTests {
         }finally{for(var pos:wall)h.getLevel().removeBlock(pos,false);}done(h,p,front,side,back,outside,covered);});
     }
     @GameTest(template="empty",batch="senbon_garden_deadline",timeoutTicks=150)
-    public static void lateGardenReactivationFinishesBeforeSixSecondDeadline(GameTestHelper h) {
+    public static void lateGardenReactivationStillGivesHalfASecond(GameTestHelper h) {
         var p=player(h,"bankai");var d=data(p);var t=target(h,p,0,8);ticks(h,p);final float[] initial={0};
         SenbonzakuraTechniqueService.executeSlot(p,d,2);
         h.runAfterDelay(30,()->initial[0]=t.getHealth());
         h.runAfterDelay(118,()->h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,2),"Reactivation inside the six-second window was refused"));
-        h.runAfterDelay(122,()->{h.assertTrue(t.getHealth()<initial[0],"Late reactivation lost its final explosion");
-            h.assertTrue(!SenbonzakuraTechniqueService.hud(p).contains("fieldRemaining"),"Bloom survived six-second deadline");done(h,p,t);});
+        h.runAfterDelay(126,()->h.assertTrue(t.getHealth()==initial[0],"Late reactivation left less than half a second to leave"));
+        h.runAfterDelay(129,()->{h.assertTrue(t.getHealth()<initial[0],"Late reactivation lost its final explosion");
+            h.assertTrue(!SenbonzakuraTechniqueService.hud(p).contains("fieldRemaining"),"Bloom kept the field open");done(h,p,t);});
     }
-    @GameTest(template="empty",batch="senbon_garden_prison_damage",timeoutTicks=180)
+    @GameTest(template="empty",batch="senbon_garden_prison_damage",timeoutTicks=200)
     public static void gardenPrisonDealsFiveBurstPlusThreePulsesForTotalFourteen(GameTestHelper h) {
         var p=player(h,"bankai");var d=data(p);
         loadField(h,p);
@@ -572,22 +573,22 @@ public final class SenbonGameTests {
         SenbonzakuraTechniqueService.executeSlot(p,d,2);
         h.runAfterDelay(116,()->h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,2),"Reactivation at 5.8s was refused"));
 
-        h.runAfterDelay(125,()->h.assertTrue(prisonStart[0]>0,"Garden prison failed to start after 5.8s reactivation"));
+        h.runAfterDelay(132,()->h.assertTrue(prisonStart[0]>0,"Garden prison failed to start after 5.8s reactivation"));
 
-        h.runAfterDelay(145,()->{
+        h.runAfterDelay(152,()->{
             hpSamples[1]=t.getHealth();
             float pulse1=hpSamples[0]-hpSamples[1];
             h.assertTrue(Math.abs(pulse1-4.5F)<0.01F,"Late prison pulse 1 was not 4.5 net HP: was "+pulse1);
         });
-        h.runAfterDelay(165,()->{
+        h.runAfterDelay(172,()->{
             hpSamples[2]=t.getHealth();
             float pulse2=hpSamples[1]-hpSamples[2];
             h.assertTrue(Math.abs(pulse2-4.5F)<0.01F,"Late prison pulse 2 was not 4.5 net HP: was "+pulse2);
         });
-        h.runAfterDelay(178,()->{
+        h.runAfterDelay(185,()->{
             h.assertTrue(SenbonzakuraTechniqueService.hud(p).contains("gardenPrison"),"Late prison died before tick 60");
         });
-        h.runAfterDelay(185,()->{
+        h.runAfterDelay(192,()->{
             hpSamples[3]=t.getHealth();
             float pulse3=hpSamples[2]-hpSamples[3];
             h.assertTrue(Math.abs(pulse3-4.5F)<0.01F,"Late prison pulse 3 was not 4.5 net HP: was "+pulse3);

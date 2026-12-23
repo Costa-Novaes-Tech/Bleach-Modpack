@@ -126,9 +126,10 @@ public final class SenbonzakuraTechniqueService {
                     || !SenbonGeometry.inside(field.center,p.position(),SenbonPolicy.FIELD_RADIUS,4)) return fail(p,slot,"field_wait");
             if (TechniqueCost.refuse(p,slot,0,d.getResources(),def.cost()) || !d.getResources().consumeReiatsu(def.cost())) return false;
             field.bloom=now;
-            field.bloomTicks=(int)Math.min(SenbonPolicy.BLOOM_WINDUP,Math.max(1,def.windowTicks()-age-1));
-            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.FIELD_RADIUS).between(-SenbonPolicy.FIELD_VERTICAL_REACH,SenbonPolicy.FIELD_VERTICAL_REACH),field.center,1.2F,field.bloomTicks,0); // refused when it is too late for ten ticks
-            SignatureAnimationService.play(p,"floral_bloom",Math.max(1,field.bloomTicks));
+            // Late in the window it is shorter, but never too short to be read: the last one may end up to half a second after the window.
+            field.bloomTicks=(int)Math.max(SenbonPolicy.BLOOM_MIN_WINDUP,Math.min(SenbonPolicy.BLOOM_WINDUP,def.windowTicks()-age-1));
+            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.FIELD_RADIUS).between(-SenbonPolicy.FIELD_VERTICAL_REACH,SenbonPolicy.FIELD_VERTICAL_REACH),field.center,1.2F,field.bloomTicks,0);
+            SignatureAnimationService.play(p,"floral_bloom",field.bloomTicks);
             sync(p); return true;
         }
         if (bankai && slot==3 && scene(p)) {
@@ -154,7 +155,8 @@ public final class SenbonzakuraTechniqueService {
         else if (!bankai && slot==2) s.attack=new Attack(Kind.STREAM_ATTACK,slot,now,o,p.getLookAngle().normalize());
         else if (!bankai && slot==3) s.attack=new Attack(Kind.CONVERGENCE,slot,now,convergence,f);
         else if (!bankai) { s.wardUntil=now+SenbonPolicy.WARD_TICKS;d.getGuard().release(); }
-        else if (slot==2) s.field=new Field(p.position(),now);
+        else if (slot==2) { s.field=new Field(p.position(),now);
+            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.FIELD_RADIUS).between(-3,3),s.field.center,1,SenbonPolicy.FIELD_OPEN_TICKS,0); }
         else if (slot==3) { s.sceneStart=now;s.wardUntil=0; }
         else { s.sceneStart=-1;s.wardUntil=0;s.attack=new Attack(Kind.HAKU,slot,now,o,f);enableHakuFlight(p,s); }
         p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,p.getSoundSource(),.6F,bankai?.7F:1.3F);
@@ -511,10 +513,11 @@ public final class SenbonzakuraTechniqueService {
             return;
         }
         if (age>=TechniqueDefinitions.FLORAL_BLOOM.windowTicks()) { s.field=null;sync(s.owner);return; }
-        if (age<6 && age%2==0) s.draw(GUARD,s.owner.position(),f,1.5,age/6.0,0);
-        if (age>=6 && !field.opened) { pulse(s,field.center,SenbonPolicy.FIELD_RADIUS,SenbonPolicy.FIELD_OPEN_DAMAGE,2);field.opened=true; }
-        if (age>=6 && age<18 && age%2==0) s.draw(RADIAL,field.center,f,SenbonPolicy.FIELD_RADIUS,(age-5)/12.0,2);
-        else if (age>=18 && age%2==0) s.draw(FIELD,field.center,f,SenbonPolicy.FIELD_RADIUS,.5,0);
+        int open=SenbonPolicy.FIELD_OPEN_TICKS;
+        if (age<open && age%2==0) s.draw(GUARD,s.owner.position(),f,1.5,age/(double)open,0);
+        if (age>=open && !field.opened) { pulse(s,field.center,SenbonPolicy.FIELD_RADIUS,SenbonPolicy.FIELD_OPEN_DAMAGE,2);field.opened=true; }
+        if (age>=open && age<open+12 && age%2==0) s.draw(RADIAL,field.center,f,SenbonPolicy.FIELD_RADIUS,(age-open+1)/12.0,2);
+        else if (age>=open+12 && age%2==0) s.draw(FIELD,field.center,f,SenbonPolicy.FIELD_RADIUS,.5,0);
     }
     private static void tickGardenPrison(State s) {
         GardenPrison prison=s.gardenPrison;
