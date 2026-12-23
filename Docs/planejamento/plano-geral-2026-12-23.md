@@ -60,7 +60,7 @@ O que há nela, segundo os commits e o [plano mestre dele](https://github.com/Co
 
 Origem: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), seções 8 a 12 e 18.
 
-**Em andamento:** [plano de 1a e 1b, sem o Hakuteiken](impacto-fluidez-rodada-2a-2026-12-23.md), à espera de aprovação.
+**Em andamento:** [plano de 1a e 1b, sem o Hakuteiken](impacto-fluidez-rodada-2a-2026-12-23.md), aprovado em 23/12/2026.
 
 | Fatia | O que falta | Risco com o B0 |
 |---|---|---|

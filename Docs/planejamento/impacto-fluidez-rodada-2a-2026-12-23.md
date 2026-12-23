@@ -1,6 +1,6 @@
 # Impacto e fluidez, rodada 2: discos brancos e Bankai da Senbonzakura (23/12/2026)
 
-**Estado:** plano, à espera de aprovação. Nenhum código do mod mudou.
+**Estado:** aprovado em 23/12/2026 com as três recomendações, "se é assim que funciona na obra". A conferência está na seção 7 e trouxe dois ajustes: a esfera do Gōkei no Jardim e as quatro fileiras no Senkei.
 Bloco B1, fatias 1a e 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md).
 
 **Fora daqui:** Hakuteiken, Ryūjin, Quincy e Benihime, que esperam a conversa sobre a branch de poderes. Os arquivos principais deste plano não foram mexidos naquela branch, menos um: a Costura Final, onde a troca é de uma linha.
@@ -41,13 +41,13 @@ As pétalas sobem dos dois lados, juntam-se e fazem os cinco cortes sem parar: o
 1. **Durante o aviso (0,5 s):** pétalas correm rente ao chão, do jogador para fora, em braços curvos.
 2. **No dano:** um jorro sobe do chão embaixo de cada inimigo atingido. É o contato que falta.
 3. **O jardim aberto:** tapete mais cheio perto do jogador e ralo na borda, com ondulação lenta.
-4. **Ao florescer:** as pétalas se levantam e fecham uma gaiola giratória em cada preso, que aperta em cada pulso de dano. Os 4 mais próximos ganham a gaiola completa; os outros, uma simples, por desempenho.
+4. **Ao florescer:** as pétalas se levantam e fecham uma **esfera** giratória em cada preso, que encolhe em cada pulso de dano. É o Gōkei da obra. Os 4 mais próximos ganham a esfera completa; os outros, uma simples, por desempenho.
 
 Nenhum tempo muda.
 
 ### Senkei e Ikka Senjinka (sem prévia)
 
-1. **Senkei:** espadas com volume, lâmina e guarda, em três alturas. Sobem do chão uma após a outra, em onda, e giram devagar em volta do jogador.
+1. **Senkei:** espadas com volume, lâmina e guarda, em **quatro fileiras flutuantes**, uma acima da outra. Formam-se uma após a outra, em onda, e giram devagar em volta do jogador e de quem está perto.
 2. **Ikka, preparo:** as espadas viram a ponta para os inimigos da área. O chão mostra o aviso.
 3. **Ikka, golpe:** elas mergulham **nos inimigos**, em grupos, e se desfazem em pétalas no tick do dano.
 4. **Sem inimigo na área:** caem no chão à frente e viram pétalas.
@@ -104,3 +104,19 @@ Eu reviso cada entrega, rodo os testes e mando os vídeos de antes e depois.
 - De onde vem o arco claro em volta do jogador no Corte que Racha o Mundo. Investigar no passo 1.
 
 **Arquivos:** [vídeo lado a lado](impacto-e-fluidez/rodada-2-bankai-senbonzakura/cinco-cortes-lado-a-lado.mp4), [primeira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/cinco-cortes-primeira-pessoa.mp4), [câmera lenta](impacto-e-fluidez/rodada-2-bankai-senbonzakura/cinco-cortes-previa-camera-lenta.mp4), [imagem em primeira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/02-cinco-cortes-primeira-pessoa.jpg). O código da prévia está em `previa-cinco-cortes.patch`, na mesma pasta; não é a versão final.
+
+## 7. Conferência com a obra (23/12/2026)
+
+Feita por busca na internet, em páginas de fãs. Não conferi no mangá nem no anime, e as páginas mais completas não abriram para leitura direta.
+
+| Ponto do plano | Na obra | Veredito |
+|---|---|---|
+| Pétalas nascem do chão na Bankai | A espada é solta e afunda; lâminas gigantes sobem do chão e se desfazem em pétalas | **Bate** |
+| Ikka Senjinka mira os inimigos | As espadas voam todas de uma vez para o alvo | **Bate.** O jogo de hoje é que está errado |
+| Senkei | Espadas brilhantes em volta dos dois lutadores. Uma fonte fala em quatro fileiras; as fontes divergem no número de espadas | **Ajustado** para quatro fileiras |
+| Florescer do Jardim | O Gōkei cerca o oponente com uma esfera de pétalas que encolhe | **Ajustado** de gaiola para esfera |
+| Cinco cortes e Jardim floral | Não achei golpes com esses nomes | **Criação do mod**, já existente. Só o desenho muda |
+| Pétalas assentam no chão no fim | Não achei confirmação | **Adaptação** |
+| 0,4 s de preparo | Não vem da obra | **Regra do jogo**, a mesma da Shikai |
+
+Fontes: [Neoseeker](https://bleach.neoseeker.com/wiki/Senbonzakura), [Moegirlpedia](https://zh.moegirl.org.cn/en/%E6%9C%BD%E6%9C%A8%E7%99%BD%E5%93%89), [Manga Lounge](https://mangalounge.com/news/anime/bleach/byakuya-kuchiki/), [Baidu](https://baike.baidu.com/en/item/Kuchiki%20Byakuya/1540288).
