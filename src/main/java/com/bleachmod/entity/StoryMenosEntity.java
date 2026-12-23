@@ -121,7 +121,7 @@ public final class StoryMenosEntity extends StoryBossEntity {
                     || blocked(point.add(0, .6, 0), victim.position().add(0, .6, 0))) continue;
             strike(victim, STOMP_DAMAGE, .9);
         }
-        particles(ParticleTypes.EXPLOSION, point.x, getY() + .2, point.z, 3, 1.5, .1, 1.5, 0);
+        if (level() instanceof ServerLevel server) com.bleachmod.common.visual.GroundBurst.raise(server, new Vec3(point.x, getY(), point.z), 1.6, 70);
         playSound(SoundEvents.GENERIC_EXPLODE, 2F, .55F);
     }
 

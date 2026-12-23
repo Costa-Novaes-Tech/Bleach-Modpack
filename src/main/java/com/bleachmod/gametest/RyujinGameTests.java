@@ -56,11 +56,13 @@ public final class RyujinGameTests {
     public static void spiritFlameExpiresInWorld(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        GameTestStage.at(helper, pos); // an expired flame waits while its chunk is unloaded, by design
         level.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
         level.removeBlock(pos, false);
         helper.assertTrue(com.bleachmod.common.technique.SpiritFlameService.get(level).place(level, pos, UUID.randomUUID()), "World flame not placed");
         helper.runAfterDelay(125, () -> {
-            helper.assertTrue(level.getBlockState(pos).isAir(), "World tick did not remove expired flame");
+            boolean loaded = level.hasChunkAt(pos);
+            helper.assertTrue(level.getBlockState(pos).isAir(), "World tick did not remove expired flame, chunk loaded: " + loaded);
             helper.succeed();
         });
     }

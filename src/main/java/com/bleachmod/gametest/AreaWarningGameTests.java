@@ -95,4 +95,18 @@ public final class AreaWarningGameTests {
         SenbonzakuraTechniqueService.cancel(p); h.assertTrue(AreaWarnings.open(w.id()) == null, "Cancelled, but the warning stayed");
         d.getStatus().clearCooldowns(); h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p, d, 1), "Cut refused"); boolean quiet = AreaWarnings.of(p) == null; SenbonzakuraTechniqueService.cancel(p); h.assertTrue(quiet, "A frontal cut needs no warning"); h.succeed();
     }
+
+    /** The line in the air is the axis of the beam: from the mouth, through the middle of who was locked, and nothing stays when the boss is stopped or dies. */
+    @GameTest(template = EMPTY, batch = "warning_cero_line", timeoutTicks = 120)
+    public static void ceroLineIsTheAxisOfTheBeamAndLeavesWithTheBoss(GameTestHelper h) {
+        var menos = boss(h, ModEntities.STORY_MENOS.get(), 1); var t = dummy(h, menos, 5, 11); h.assertTrue(menos.beginAttack(StoryMenosEntity.CERO, t), "Cero refused"); var middle = t.position().add(0, t.getBbHeight() / 2, 0); 
+        h.runAfterDelay(StoryMenosEntity.CERO_LOCK_TICK + 2, () -> {
+            var w = AreaWarnings.of(menos); h.assertTrue(w != null && w.area().shape() == WarningArea.BEAM, "No warning after the lock"); double off = 0; var mouth = menos.getEyePosition();
+            for (double s = 0; s <= StoryMenosEntity.CERO_LENGTH; s += 2) { double[] p = w.area().axis(s); off = Math.max(off, w.center().add(p[0], p[1], p[2]).distanceTo(mouth.add(menos.getCeroDirection().scale(s)))); }
+            h.assertTrue(off < .02, "The line is " + off + " blocks away from the beam"); double reach = mouth.distanceTo(middle); double[] p = w.area().axis(reach); h.assertTrue(w.center().add(p[0], p[1], p[2]).distanceTo(middle) < .05, "The line misses who was locked");
+            h.assertTrue(Math.abs(w.area().beam() - StoryMenosEntity.CERO_WIDTH) < 1e-6, "The line is wider than the beam"); menos.cancelAttack(); h.assertTrue(AreaWarnings.open(w.id()) == null, "Interrupted, but the line stayed"); menos.discard();
+            var other = boss(h, ModEntities.STORY_MENOS.get(), 1); h.assertTrue(other.beginAttack(StoryMenosEntity.CERO, t), "Second Cero refused");
+            h.runAfterDelay(StoryMenosEntity.CERO_LOCK_TICK + 2, () -> { var v = AreaWarnings.of(other); h.assertTrue(v != null, "No second warning"); other.kill(); boolean over = AreaWarnings.open(v.id()) == null; other.discard(); t.discard(); h.assertTrue(over, "Dead, but the line stayed"); h.succeed(); });
+        });
+    }
 }

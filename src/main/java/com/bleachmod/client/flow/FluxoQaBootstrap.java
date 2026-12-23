@@ -119,7 +119,7 @@ public final class FluxoQaBootstrap {
             return;
         }
         if (pipe == null) {
-            mc.player.setYRot(0); mc.player.setXRot(run.name.contains("s4") && run.id.equals("quincy") ? 9 : run.id.equals("quincy") ? 0 : 4); mc.player.yBodyRot = 0; mc.player.yHeadRot = 0;
+            mc.player.setYRot(0); mc.player.setXRot(run.name.contains("olhando") ? -28 : run.name.contains("s4") && run.id.equals("quincy") ? 9 : run.id.equals("quincy") ? 0 : 4); mc.player.yBodyRot = 0; mc.player.yHeadRot = 0;
             if (prepared && wait > 70) begin(); // stage chunks and the previous case's particles settle
             return;
         }
@@ -133,7 +133,7 @@ public final class FluxoQaBootstrap {
     private static void options(String text) {
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
-        walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
+        walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
         Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
     }
@@ -288,7 +288,7 @@ public final class FluxoQaBootstrap {
         if (e.phase == TickEvent.Phase.START) return;
         if (frame == 0) LogUtils.getLogger().info("FLUXO first {}", Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getFrameTime());
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
-        if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.drawNs + "," + com.bleachmod.client.ground.GroundGlyph.warnNs + "," + com.bleachmod.client.ground.GroundGlyph.cells);
+        if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.drawNs + "," + com.bleachmod.client.ground.GroundGlyph.warnNs + "," + com.bleachmod.client.ground.GroundGlyph.cells + "," + java.lang.management.ManagementFactory.getGarbageCollectorMXBeans().stream().mapToLong(b -> b.getCollectionTime()).sum());
         if (csv != null && !FlowClient.CASTS.isEmpty()) csv.println(run.name + "," + (com.bleachmod.client.impact.ImpactClock.now(0) - FlowClient.CASTS.get(0).start) + "," + FlowRenderer.buildNs + "," + FlowRenderer.drawNs + "," + FlowRenderer.pieces + "," + FlowRenderer.vertices);
         var mc = Minecraft.getInstance();
         if (!BENCH) try (var img = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
@@ -317,6 +317,8 @@ public final class FluxoQaBootstrap {
             case "hero" -> { eye = o.add(-6.0, 3.0, -1.6); at = o.add(-.1, 1.25, run.dist * .5); }
             case "duel" -> { eye = o.add(-3.4, 1.7, 1.6); at = o.add(0, 1.15, 1.5); }
             case "arena" -> { eye = o.add(-9.5, 6.8, run.dist * .5 - 4.5); at = o.add(0, .8, run.dist * .5); }
+            case "rival" -> { eye = o.add(1.2, 1.62, run.dist - .8); at = o.add(0, .6, 0); }
+            case "sky" -> { eye = o.add(-11, 17, run.dist * .5 - 9); at = o.add(0, 0, run.dist * .5 + 1); }
             case "top" -> { eye = o.add(-.5, 6.2, -2.6); at = o.add(0, 0, 5.0); }
             case "close" -> { eye = o.add(-4.6, 2.2, 1.0); at = o.add(0, 1.2, 3.4); }
             case "body" -> { eye = o.add(-3.2, 1.9, 3.0); at = o.add(0, 1.05, .6); }

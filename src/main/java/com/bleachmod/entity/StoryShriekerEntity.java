@@ -115,7 +115,7 @@ public final class StoryShriekerEntity extends StoryBossEntity {
                 bombVictims.add(victim.getUUID());
                 strike(victim, BOMB_DAMAGE, 0);
             }
-            particles(ParticleTypes.EXPLOSION, point.x, point.y + .3, point.z, 1, 0, 0, 0, 0);
+            if (level() instanceof net.minecraft.server.level.ServerLevel server) com.bleachmod.common.visual.GroundBurst.raise(server, point, .7, 26);
         }
         playSound(SoundEvents.GENERIC_EXPLODE, 1F, 1.2F);
     }

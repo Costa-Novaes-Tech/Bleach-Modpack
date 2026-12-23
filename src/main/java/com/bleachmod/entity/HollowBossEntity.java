@@ -340,7 +340,7 @@ public class HollowBossEntity extends HollowEntity {
             victim.knockback(.45 + .45 * (1 - distance / SLAM_RADIUS), impactPosition.x - victim.getX(), impactPosition.z - victim.getZ());
         }
         groundParticles(impactPosition, 90);
-        ((ServerLevel)level()).sendParticles(ParticleTypes.EXPLOSION, impactPosition.x, getY() + .15, impactPosition.z, 1, 0, 0, 0, 0);
+        com.bleachmod.common.visual.GroundBurst.raise((ServerLevel)level(), new Vec3(impactPosition.x, getY(), impactPosition.z), 1.4, 45);
         level().playSound(null, impactPosition.x, getY(), impactPosition.z, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.5F, .65F);
     }
     private void groundParticles(Vec3 at, int count) {

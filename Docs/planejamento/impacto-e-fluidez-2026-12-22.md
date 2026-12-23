@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C foi aceita**, com um ajuste de cor já feito (seção 17). **A parte D está pronta e espera a revisão** (seção 18).
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C foi aceita**, com um ajuste de cor já feito (seção 17). **A parte D foi aceita**; o fechamento, com quatro ajustes, está pronto e espera a revisão (seção 18).
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -741,6 +741,9 @@ Placa de vídeo real, shaders, dois jogadores de verdade, rede lenta, lugar fech
 | `1-menos.mp4`, `2-grand-fisher.mp4`, `3-renji.mp4` | Antes e depois, nas duas câmeras |
 | `04-terreno-conforto-interrompido.jpg` | Terreno irregular, movimento reduzido sem clarões, alto contraste e ataque interrompido |
 | `05-hidra.jpg`, `06-estacas.jpg`, `4-hyorinmaru.mp4` | Antes e depois do gelo |
+| **`07-cero-linha.jpg`**, `6-cero.mp4` | A linha de mira do Cero, antes e depois, nas duas câmeras |
+| `08-pisao.jpg` | O pisão do Menos sem o disco branco |
+| **`09-tecnicas-como-rival.jpg`**, `5-tecnicas-como-rival.mp4` | As nove técnicas como o rival as vê, de cima e de dentro |
 
 ### Chefes
 
@@ -759,6 +762,18 @@ Placa de vídeo real, shaders, dois jogadores de verdade, rede lenta, lugar fech
 - **Relevo:** cada pedaço fica na altura do chão. Onde há parede, buraco ou um canto que o ataque não alcança, o desenho para.
 - **Interromper, matar ou tirar o chefe do mundo** desfaz o desenho na hora, sem clarão.
 - Os anéis de partículas do pisão e da varredura do Renji saíram, porque o aviso os substitui.
+
+### Linha de mira do Cero
+
+- **Da trava (35) ao disparo (50)**, uma linha no ar vai da boca do Menos ao ponto travado e segue além dele, no eixo do feixe, até a primeira parede.
+- **Começa como um fio e engrossa** até a largura do feixe, sem passar dela. Um trecho claro corre por ela e chega com o dano.
+- **Para quem é mirado**, o que se vê são as duas bordas, que abrem para os lados e se juntam na boca do Menos. O meio da tela fica quase transparente.
+- **Olhando reto**, a boca do Menos fica fora da tela, e as bordas são finas. Olhando para o Menos, lê-se melhor.
+- Interromper ou matar o Menos apaga a linha em 5 ticks. Valem as mesmas opções de conforto. A elipse no chão ficou.
+
+### Pisão e outras explosões
+
+O disco branco era a partícula de explosão do jogo. No lugar dela saem poeira e lascas do próprio chão. A troca também foi feita na bomba do Shrieker e na pancada do `HollowBossEntity`, mas **essas duas não foram vistas em vídeo**.
 
 ### Quem vê
 
@@ -785,7 +800,11 @@ Placa de vídeo real, shaders, dois jogadores de verdade, rede lenta, lugar fech
 | Corte que Racha o Mundo | Faixa de 30 por 5 | tick 21 |
 | Sprenger | Círculo de 6 | tick 30; fica até explodir ou dissolver |
 
-O alvo dessas técnicas é outro jogador. **Em vídeo só foi visto o contorno do dono, na Erupção.** A versão completa das técnicas não foi gravada.
+O alvo dessas técnicas é outro jogador. As nove foram gravadas com o aviso marcado como risco. A gravação achou três erros de desenho, já corrigidos:
+
+- **Florescer do Jardim:** o círculo de 35 aparecia só em listras. Agora a área toda é preenchida.
+- **Corte que Racha o Mundo:** a rachadura abria como uma cunha e pintava metade da faixa. Agora corre em ziguezague pelo meio.
+- **Erupção e Sennen Hyōrō:** quem estava dentro da Erupção só via azul por mais de 3 segundos. Nas duas, as estacas a menos de uns 5 blocos da câmera ficam mais transparentes.
 
 ### Ficaram sem aviso
 
@@ -812,21 +831,24 @@ Milissegundos por quadro, com o desenho por software junto. Mesma máquina das o
 
 | Cena | Média / p95 | Pedaços desenhados |
 |---|---|---|
-| 1 pisão | 0,26 / 0,54 | 1.079 |
-| 4 pisões | 0,75 / 1,88 | 3.237 |
-| 1 varredura do Renji | 0,36 / 0,78 | 994 |
-| 4 varreduras do Renji | 0,92 / 1,89 | 3.062 |
-| 4 investidas | 0,86 / 1,87 | 2.936 |
-| 4 pisões, em primeira pessoa | 1,01 / 2,55 | 3.237 |
-| 1 círculo de 35 blocos | 0,32 / 0,64 | 1.300 |
+| 1 pisão | 0,27 / 0,54 | 1.079 |
+| 4 pisões | 0,74 / 1,68 | 3.237 |
+| 1 varredura do Renji | 0,31 / 0,57 | 992 |
+| 4 varreduras do Renji | 0,96 / 1,89 | 3.062 |
+| 4 investidas | 0,65 / 1,26 | 2.925 |
+| 4 pisões, em primeira pessoa | 0,87 / 1,87 | 3.237 |
+| Florescer, 35 blocos | 1,06 / 1,93 | 3.625 |
 
-- **Ao aparecer**, o relevo é calculado uma vez: de 2 a 7 ms. O círculo de 35 blocos custa 18 ms e pode ser sentido como um engasgo; só acontece com um Florescer inimigo.
+- **O relevo do círculo de 35 blocos, que custava 18 ms de uma vez, agora é dividido em uns 11 quadros**, do centro para a borda. O primeiro quadro, com a montagem, ficou entre 2,8 e 4,0 ms em 12 rodadas; os seguintes, perto de 2.
+- **A frente nunca passa por um pedaço sem relevo:** o que já deveria aparecer é calculado na hora, mesmo acima do limite.
+- **Sobram picos soltos** de 5 a 10 ms, e um de 22. Caem em quadros quaisquer, até em avisos pequenos e com o relevo já pronto. Nos picos medidos depois, a limpeza de memória do Java não estava rodando. Parecem da máquina, que desenha por software, mas não provei a causa.
 - A primeira versão custava 6,4 ms no p95 com 4 pisões. Células vizinhas iguais viraram um desenho só.
 
 ### Testes
 
-- GameTests: **671 de 671, duas vezes, com o mundo apagado**, uma cópia por vez. Nove são novos: em seis ataques, o chão em volta é coberto de alvos, e só quem está dentro do contorno é ferido, no tick em que a frente chega; interromper, matar ou remover o chefe apaga o aviso; ataque rápido demais não avisa; e a Convergência avisa até ser cancelada. A sucção não tem esse teste de área. Nas três dificuldades, o aviso do pisão termina junto com o preparo.
+- GameTests: **672 de 672, duas vezes, com o mundo apagado**, uma cópia por vez. Dez são novos. Um confere a linha do Cero: mesmo eixo do feixe, e some ao interromper ou matar o Menos. Nos outros nove: em seis ataques, o chão em volta é coberto de alvos, e só quem está dentro do contorno é ferido, no tick em que a frente chega; interromper, matar ou remover o chefe apaga o aviso; ataque rápido demais não avisa; e a Convergência avisa até ser cancelada. A sucção não tem esse teste de área. Nas três dificuldades, o aviso do pisão termina junto com o preparo.
 - **Dois testes antigos da Quincy** falharam uma vez cada nas rodadas desta parte. O da flecha está corrigido (seção 17). O outro, `convergenceWarnsThenDamagesOnlySixteenTargetsOnce`, falhou com o servidor 445 ticks atrasado; não achei a causa, e a mensagem agora diz quantos foram feridos. Nenhuma exigência mudou.
+- **Um teste antigo da Ryūjin Jakka**, `spiritFlameExpiresInWorld`, falhou uma vez no fechamento, e as duas suítes foram refeitas. Causa provável, não provada: a chama vencida só é limpa com o pedaço do mundo carregado, e o teste não o mantinha carregado. Agora mantém; a exigência é a mesma.
 - **Um erro achado por eles:** na investida, os cantos de cada passo do dano eram maiores que o contorno. O desenho foi corrigido; o dano não mudou.
 - `regressionTest`: **248** cenários, um novo: a Hidra se parte da cabeça para a base e a estaca passa do ponto uma vez. O teste das áreas ganhou as quatro formas novas, a altura e os limites; o dos pacotes, oito valores inválidos.
 - Protocolo de rede: **2.46**.
@@ -835,5 +857,5 @@ Milissegundos por quadro, com o desenho por software junto. Mesma máquina das o
 
 - Placa de vídeo real, shaders, dois jogadores de verdade e rede lenta. O desenho no chão é translúcido e é o ponto de risco com shaders.
 - O contorno supõe um jogador de altura e largura comuns. Um alvo maior é ferido um pouco fora dele.
-- **Em primeira pessoa, o aviso do Cero quase não entra na tela:** a área fica debaixo dos pés de quem é mirado e só aparece olhando para baixo ou saindo dela. O som da trava continua sendo o sinal principal ali.
+- A visão do rival foi gravada com uma câmera dentro da área e o aviso forçado como risco, não com um segundo jogador.
 - Os chefes nas missões reais: as gravações usam chefes soltos num palco.

@@ -68,6 +68,10 @@ public record WarningArea(int shape, float reach, float width, float yaw, float 
         for (int i = 0, n = Math.round(reach / start); i < n; i++) if (dx >= Math.min(ux * i, ux * (i + 1)) - h && dx <= Math.max(ux * i, ux * (i + 1)) + h && dz >= Math.min(uz * i, uz * (i + 1)) - h && dz <= Math.max(uz * i, uz * (i + 1)) + h) return i * start;
         return Double.POSITIVE_INFINITY;
     }
+    /** A place on the line of a BEAM, so many blocks from its mouth, as an offset from the center. */
+    public double[] axis(double along) { double a = Math.toRadians(yaw), flat = Math.sqrt(1 - slope * slope) * along; return new double[]{-Math.sin(a) * flat, start + slope * along, Math.cos(a) * flat}; }
+    /** Width of the beam itself, without the body it may touch. */
+    public double beam() { return Math.max(.1, width - PLAYER); }
     /** From the middle of a body that stands there to the beam. */
     private double away(double dx, double dy, double dz) {
         double flat = Math.sqrt(1 - slope * slope), x = ahead(dx, dz), y = dy + BODY - start, z = side(dx, dz), t = Math.max(0, Math.min(reach, x * flat + y * slope)); x -= t * flat; y -= t * slope; return Math.sqrt(x * x + y * y + z * z);

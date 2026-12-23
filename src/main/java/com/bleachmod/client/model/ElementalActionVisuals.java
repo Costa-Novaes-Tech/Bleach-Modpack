@@ -151,6 +151,8 @@ public final class ElementalActionVisuals {
     }
     private static void spike(VertexConsumer b,org.joml.Matrix4f m,Vec3 base,Vec3 direction,double width,double height,double alpha){
         if(height<.01 || alpha<.01)return;
+        // The base is relative to the camera: who stands inside the ice still has to see out of it.
+        alpha*=.14+.86*Mth.clamp((Math.sqrt(base.x*base.x+base.z*base.z)-width-1)/4,0,1);
         Vec3 tip=base.add(direction.scale(height*.15)).add(0,height,0);
         Vec3[] ring={base.add(-width,0,-width),base.add(width,0,-width),base.add(width,0,width),base.add(-width,0,width)};
         int[] colors={0x5EBFE9,0xBDEFFF,0x83D2F3,0xDDF9FF};
