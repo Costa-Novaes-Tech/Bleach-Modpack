@@ -161,6 +161,7 @@ public final class QuincyVollstandigV11GameTests {
         player.setPos(helper.absoluteVec(new Vec3(2.5, 3.0, 2.5)));
         player.setYRot(0.0F);
         player.setXRot(0.0F);
+        GameTestStage.ahead(helper, player.position(), 48); // the arrow flies thirty-six blocks in one go
         var data = com.bleachmod.common.data.PlayerCapability.get(player).resolve().orElseThrow();
         data.initializeQuincy();
         var bow = (com.bleachmod.common.quincy.QuincyBowItem) com.bleachmod.init.ModItems.QUINCY_BOW.get();
@@ -203,7 +204,8 @@ public final class QuincyVollstandigV11GameTests {
             for (int i = 0; i < 10; i++) {
                 central.tick();
             }
-            helper.assertTrue(Math.abs(central.getDeltaMovement().y - initialVy) < 0.001, "Arrow must maintain zero gravity flight (vertical velocity unchanged)");
+            helper.assertTrue(Math.abs(central.getDeltaMovement().y - initialVy) < 0.001, "Arrow must maintain zero gravity flight (vertical velocity unchanged): " + initialVy + " -> " + central.getDeltaMovement().y
+                    + ", pitch " + player.getXRot() + ", at " + central.position() + ", removed " + central.isRemoved() + ", wet " + central.isInWater() + ", pierced " + central.piercedEntityCount() + "/" + central.piercedBlockCount());
 
             spawned.forEach(net.minecraft.world.entity.Entity::discard);
             com.bleachmod.common.quincy.QuincyVollstandigService.stop(player, data);

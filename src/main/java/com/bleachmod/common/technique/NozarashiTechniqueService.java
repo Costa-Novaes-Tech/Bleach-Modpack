@@ -146,24 +146,27 @@ public final class NozarashiTechniqueService {
             }
         } finally { IN_TECHNIQUE.set(false); }
     }
-    /** The damage lands on the click, but the blade only reaches the body about three ticks later; the blood and the blast of the blow wait for it. */
+    /** The damage lands on the click, but the blade only reaches the body about three ticks later; the blood, the crash and the crater of the blow wait for it. The crater opens where the target stood when it was hurt, with the size of that moment. */
     public static final int HAMMER_FALL = 3;
-    private record Hammer(ServerPlayer owner, LivingEntity target, Vec3 at, float strength, long due) { }
+    private record Hammer(ServerPlayer owner, net.minecraft.server.level.ServerLevel level, LivingEntity target, Vec3 at, String form, float strength, long due) { }
     private static final List<Hammer> HAMMERS = new java.util.ArrayList<>();
     public static int fallingHammers(ServerPlayer p) { return (int) HAMMERS.stream().filter(h -> h.owner == p).count(); }
     private static void landHammers(ServerPlayer p) {
         if (HAMMERS.isEmpty()) return; long time = p.level().getGameTime();
-        for (var it = HAMMERS.iterator(); it.hasNext(); ) { var h = it.next(); if (h.owner.isRemoved()) { it.remove(); continue; } if (h.owner != p || time < h.due) continue; it.remove(); if (h.target.level() == p.level()) BerserkVisuals.impact(p, h.target.isAlive() ? h.target.position() : h.at, h.strength); }
+        for (var it = HAMMERS.iterator(); it.hasNext(); ) { var h = it.next(); if (h.owner.isRemoved()) { it.remove(); continue; } if (h.owner != p || time < h.due) continue; it.remove(); if (h.level == p.level()) land(p, h); }
+    }
+    private static void land(ServerPlayer p, Hammer h) {
+        BerserkVisuals.hammer(p, h.target.isAlive() && h.target.level() == h.level ? h.target.position() : h.at, h.strength); var at = net.minecraft.core.BlockPos.containing(h.at);
+        BerserkTerrain.crater(p, h.at, BerserkTerrain.hammerRadius(h.form), BerserkTerrain.hammerDepth(h.form));
+        h.level.playSound(null, at, SoundEvents.ANVIL_LAND, p.getSoundSource(), .5F + h.strength * .25F, .5F);
+        if (h.strength > 2) { h.level.playSound(null, at, SoundEvents.GENERIC_EXPLODE, p.getSoundSource(), .6F, .8F); NozarashiReleaseEffects.shake(p, 2); }
     }
     /** Every plain blow with Nozarashi lands like a hammer: crater, rubble and a dull metallic crash. */
     public static void meleeHammer(ServerPlayer p, PlayerData d, LivingEntity target) {
         if (IN_TECHNIQUE.get() || !equipped(p, d) || !Reference.GROUP_ZANPAKUTO.equals(d.getCharacter().getActiveFormGroup())) return;
         String form = d.getCharacter().getActiveForm();
         float strength = Reference.FORM_BANKAI.equals(form) ? 2.2F : Reference.FORM_SHIKAI.equals(form) ? 1.6F : 1F;
-        HAMMERS.add(new Hammer(p, target, target.position(), strength, p.level().getGameTime() + HAMMER_FALL));
-        BerserkTerrain.crater(p, target.position(), BerserkTerrain.hammerRadius(form), BerserkTerrain.hammerDepth(form));
-        p.serverLevel().playSound(null, target.blockPosition(), SoundEvents.ANVIL_LAND, p.getSoundSource(), .5F + strength * .25F, .5F);
-        if (strength > 2) { p.serverLevel().playSound(null, target.blockPosition(), SoundEvents.GENERIC_EXPLODE, p.getSoundSource(), .6F, .8F); NozarashiReleaseEffects.shake(p, 2); }
+        HAMMERS.add(new Hammer(p, p.serverLevel(), target, target.position(), form, strength, p.level().getGameTime() + HAMMER_FALL));
     }
 
     // ---- Sealed ----

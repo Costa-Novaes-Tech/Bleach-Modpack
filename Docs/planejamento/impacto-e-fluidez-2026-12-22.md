@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C está pronta e espera a revisão** (seção 17).
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B também** (seção 16). **A parte C foi aceita**, com um ajuste de cor já feito (seção 17). A parte D está em andamento.
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -544,7 +544,7 @@ Na estocada, a ponta quase não anda: o rastro vira uma lança ao longo da lâmi
 
 - **Quem anuncia é o servidor**, uma vez por golpe que causou dano. Golpe sem dano e dano de técnica não anunciam nada.
 - **Em primeira pessoa** a lâmina chega antes do dano, até 1,3 tick nesta medição. Por isso a pose segura no contato sem esperar o servidor, e a reação aparece com a lâmina ainda no corpo. Se o golpe não causar dano, a pose segura do mesmo jeito, mas não há reação.
-- **Nozarashi:** o sangue e a explosão da martelada saem 3 ticks depois do dano, com a lâmina no corpo. O arco branco do Minecraft, que saía antes dela, não aparece mais nessa arma. O dano, o som e a cratera no terreno continuam no tick de hoje.
+- **Nozarashi:** o sangue, o som de bigorna e a cratera da martelada saem 3 ticks depois do dano, com a lâmina no corpo. O dano continua no clique. A cratera usa o lugar do alvo e o tamanho do momento do golpe, então quebra os mesmos blocos; se o jogador sair do mundo ou trocar de dimensão nesses 3 ticks, ela não abre. O disco branco atrás do alvo era a explosão do Minecraft: no golpe comum, deu lugar a poeira clara e lascas ([`05-nozarashi-sem-disco.jpg`](impacto-e-fluidez/parte-b/05-nozarashi-sem-disco.jpg)). Nas técnicas ela continua. O arco branco do Minecraft também não aparece mais nessa arma.
 - **Relógio próprio:** o servidor reacerta o tempo do mundo a cada segundo, e isso podia rasgar uma pausa de 1 tick. A pausa e o rastro contam os ticks do próprio cliente.
 - **Punhos:** têm pausa e reação, sem rastro nem marca. **Criaturas do GeckoLib** não inclinam.
 - **Quadro de impacto** não entrou: é só das técnicas de ápice.
@@ -629,6 +629,9 @@ Placa de vídeo real, shaders, dois jogadores de verdade (na medição, os outro
 | `5-alvo-andando.mp4`, `05-alvo-andando.jpg` | O alvo anda de lado e o jogador o acompanha com a mira |
 | `6-terreno-irregular.mp4`, `06-terreno-irregular.jpg` | Degraus e buracos entre os dois |
 | `07-conforto-e-selada.jpg` | Clarões desligados com movimento reduzido, e a forma selada |
+| `08-cor-das-petalas.jpg` | Etapa 1, primeira versão desta parte e versão final, nos mesmos ticks e nas duas câmeras |
+
+**Cor:** a primeira versão desta parte saiu vinho, com contorno escuro. Voltou ao rosa da etapa 1: cabeça quase branca, meio rosa claro e cheio, só a cauda escura. Só mudaram a textura e a cor; forma, tempo e número de pétalas são os mesmos.
 
 ### Quando o dano cai
 
@@ -650,7 +653,7 @@ Placa de vídeo real, shaders, dois jogadores de verdade (na medição, os outro
 | Ajuste | Como ficou |
 |---|---|
 | Contato no tick do dano | O pacote sai no tick do servidor, com a idade do uso, e os dois lados contam o mesmo tempo. O corte luminoso, a inclinação, as pétalas que saltam e a pausa começam com a cabeça no alvo. Só aparecem se o servidor confirmou dano |
-| Cabeça, pétalas e ponta | Pétalas redesenhadas com o dobro da resolução, contorno, veio e entalhe. A cabeça termina numa ponta de duas pétalas cruzadas, que continua afiada vista de frente |
+| Cabeça, pétalas e ponta | Pétalas redesenhadas com o dobro da resolução, veio e entalhe. O contorno é um rosa pouco mais escuro que o miolo. A cabeça termina numa ponta de duas pétalas cruzadas, que continua afiada vista de frente |
 | Saída em terceira pessoa | Um laço de cada lado do corpo, em vez de um anel na cintura. As pernas ficam à vista |
 | Primeira pessoa | Os laços ficam embaixo, nos cantos. O meio da tela fica livre até a cabeça chegar ao alvo |
 | Desempenho | p95 dentro da meta a 24 blocos e no limite dela a 48 (tabela abaixo) |
@@ -718,6 +721,7 @@ Milissegundos por quadro, média / p95, de todos os usos juntos. "Cálculo" é o
 - GameTests: **662 de 662, duas vezes, com o mundo apagado**, em duas cópias do projeto. Sete são novos: o dano da Corrente e o da Convergência caem só nos ticks da tabela, com o mesmo valor; a Convergência segue o preso mais próximo e volta para casa se não prende ninguém; o Corte sai para onde o jogador olha no fim do preparo; sair da forma para a técnica e o dano; se o alvo some, as pétalas vão ao seguinte; e a Proteção vale desde o primeiro tick.
 - Quatro testes que já existiam mudaram só de tempo, com a mesma exigência: `streamAndConvergenceDealDamage`, `shikaiCutCrossesRightTargetBeforeLeftTarget`, `sealedCutAndStreamUseExpandedRanges` e `streamKeepsFirstPulseWhenInitialTickIsDelayed`; o primeiro ainda ganhou a conferência de que não há dano antes da hora.
 - `regressionTest`: **247** cenários. Dois são novos: voltar para a espada, virar e andar não rasgam o corpo; e a cabeça do Corte acompanha a varredura do dano, com até 1 tick, de -60° a 60°.
+- **Teste da flecha Quincy** (`quincyArrowTrajectoryContinuityAndCancellation`): falhou uma vez, na suíte que rodava quando faltou memória, e passou em todas as outras. Causa **não encontrada**: os dez passos da flecha rodam de uma vez, no mesmo tick, e nada no código dela muda a queda. O teste agora ativa os 48 blocos à frente antes de atirar e, se falhar, diz a velocidade, a mira, o lugar e o que a flecha atravessou. A exigência é a mesma.
 - Protocolo de rede: **2.45**. Servidor e cliente precisam da mesma versão.
 
 ### Não verificado

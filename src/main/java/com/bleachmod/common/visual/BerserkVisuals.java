@@ -21,6 +21,8 @@ public final class BerserkVisuals {
     public static final ParticleOptions BLOOD_LARGE = new DustParticleOptions(new Vector3f(1F, .08F, .05F), 2.4F);
     public static final ParticleOptions BLOOD_DARK = new DustParticleOptions(new Vector3f(.35F, 0, 0), 2.0F);
     public static final ParticleOptions EMBER = new DustColorTransitionOptions(new Vector3f(1F, .25F, .05F), new Vector3f(.12F, 0, 0), 1.2F);
+    /** The torn air of Nozarashi's trail: pale dust, and smaller darker chips. */
+    private static final ParticleOptions DUST = new DustParticleOptions(new Vector3f(.80F, .77F, .72F), 1.7F), CHIP = new DustParticleOptions(new Vector3f(.45F, .42F, .39F), .8F);
     /** 11x9 skull silhouette for the release pillar; '#' emits, '.' is empty. Row 0 is the top. */
     private static final String[] SKULL = {
             "...#####...", ".#########.", "###########", "##..###..##", "##..###..##",
@@ -52,14 +54,18 @@ public final class BerserkVisuals {
     }
 
     /** Hammer blow landing on a target: crater ring, rubble and a burst of blood-red reiatsu. */
-    public static int impact(ServerPlayer owner, Vec3 point, float strength) {
+    public static int impact(ServerPlayer owner, Vec3 point, float strength) { return impact(owner, point, strength, true); }
+    /** A plain blow has no explosion: its white puff was a flat disc behind the target. Dust and chips of the trail's own colors rise instead. */
+    public static int hammer(ServerPlayer owner, Vec3 point, float strength) { return impact(owner, point, strength, false); }
+    private static int impact(ServerPlayer owner, Vec3 point, float strength, boolean blast) {
         VisualFrame frame = VisualFrame.overdrive(owner, point, 400);
         int n = (int) (20 * strength);
         dense(frame, BLOOD_LARGE, point.add(0, .4, 0), n, .5, .3, .5, .08);
         dense(frame, debris(owner, point), point.add(0, .2, 0), n, .7, .2, .7, .3);
         dense(frame, EMBER, point.add(0, .5, 0), n / 2, .6, .4, .6, .12);
         dense(frame, ParticleTypes.LARGE_SMOKE, point.add(0, .2, 0), Math.max(1, n / 4), .5, .1, .5, .03);
-        if (strength >= 1.5F) dense(frame, ParticleTypes.EXPLOSION, point.add(0, .3, 0), 1, 0, 0, 0, 0);
+        if (blast) { if (strength >= 1.5F) dense(frame, ParticleTypes.EXPLOSION, point.add(0, .3, 0), 1, 0, 0, 0, 0); }
+        else { dense(frame, DUST, point.add(0, .25, 0), n, .8, .15, .8, .02); dense(frame, CHIP, point.add(0, .4, 0), n / 2, .6, .3, .6, .1); }
         for (int i = 0; i < 16; i++) {
             double angle = i * Math.PI / 8;
             dense(frame, BLOOD, point.add(Math.cos(angle) * 1.4 * strength, .15, Math.sin(angle) * 1.4 * strength), 2, .1, .05, .1, .02);

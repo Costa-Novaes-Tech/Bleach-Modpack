@@ -56,9 +56,10 @@ public final class ImpactGameTests {
     @GameTest(template = "empty", batch = "impact_hammer")
     public static void hammerBloodWaitsForTheBladeButDamageDoesNot(GameTestHelper h) {
         var p = player(h, ModItems.NOZARASHI.get(), CharacterData.NOZARASHI, "shikai"); var t = target(h, p, 0, 2);
-        p.attack(t); h.assertTrue(t.getHealth() < 500 && NozarashiTechniqueService.fallingHammers(p) == 1, "The damage must land at once and the blast must wait");
+        var ground = net.minecraft.core.BlockPos.containing(t.position()).below(); h.getLevel().setBlockAndUpdate(ground, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
+        p.attack(t); h.assertTrue(!h.getLevel().getBlockState(ground).isAir(), "The crater came before the blade"); h.assertTrue(t.getHealth() < 500 && NozarashiTechniqueService.fallingHammers(p) == 1, "The damage must land at once and the blast must wait");
         NozarashiTechniqueService.tick(p, data(p)); h.assertTrue(NozarashiTechniqueService.fallingHammers(p) == 1, "The blast came before the blade");
-        h.runAfterDelay(NozarashiTechniqueService.HAMMER_FALL, () -> { NozarashiTechniqueService.tick(p, data(p)); boolean landed = NozarashiTechniqueService.fallingHammers(p) == 0; t.discard(); h.assertTrue(landed, "The blast never came"); h.succeed(); });
+        h.runAfterDelay(NozarashiTechniqueService.HAMMER_FALL, () -> { NozarashiTechniqueService.tick(p, data(p)); boolean landed = NozarashiTechniqueService.fallingHammers(p) == 0, open = h.getLevel().getBlockState(ground).isAir(); t.discard(); h.getLevel().setBlockAndUpdate(ground, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()); h.assertTrue(landed, "The blast never came"); h.assertTrue(open, "The crater never opened"); h.succeed(); });
     }
     @GameTest(template = "empty", batch = "impact_own_particles")
     public static void ownParticlesKeepTheirOptions(GameTestHelper h) {
