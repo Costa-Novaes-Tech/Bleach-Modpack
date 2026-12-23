@@ -1,5 +1,7 @@
 # Revisão consolidada antes do código — 18/12/2026
 
+> **O que falta e em que ordem:** [plano geral de 23/12/2026](plano-geral-2026-12-23.md). Este documento guarda as decisões e o que já foi feito.
+
 Pedido do usuário: "Revisar antes" de começar o código da fatia vertical (fase 1.4).
 
 O documento tem três partes:

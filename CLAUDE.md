@@ -5,7 +5,7 @@ Bibliotecas: GeckoLib, Better Combat, playerAnimator, Cloth Config. Projeto em e
 Converse e documente em **PT-BR**. Código e comentários de código em inglês, como já está.
 
 ## Mapa do código (`src/main/java/com/bleachmod`)
-- `common/data`: capability do jogador. `PlayerData` (NBT `schemaVersion` 10), `CharacterData` (formas, técnicas, compras por Zanpakutō), `SkillsData`, `ResourcesData` (SP = `trainingPoints`).
+- `common/data`: capability do jogador. `PlayerData` (NBT `schemaVersion` 14), `CharacterData` (formas, técnicas, compras por Zanpakutō), `SkillsData`, `ResourcesData` (SP = `trainingPoints`).
 - `common/ProgressionService`: compras (atributos, Shunpo, Shikai/Bankai por Zanpakutō, técnica por slot) e ofertas da ficha.
 - `common/progression/PriceTable`: preços em `<save>/bleachmod/progression/prices.json`.
 - `common/technique`: `TechniqueDefinitions` (kits por identidade/forma/slot), `TechniqueProgression` (disponível × usável), serviços por Zanpakutō.
@@ -39,7 +39,8 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
 - Commit e push só na branch de trabalho da sessão. PR só se o usuário pedir.
 
 ## Onde estão as decisões
-- Estado e próximo passo: `Docs/planejamento/revisao-consolidada-2026-12-18.md` (seção 5 = andamento da fase 1.4).
+- **O que falta e em que ordem: `Docs/planejamento/plano-geral-2026-12-23.md`.** Leia antes de escolher o próximo bloco e atualize ao começar e ao terminar um. O plano detalhado de cada bloco só é feito na hora de executá-lo.
+- O que já foi feito: `Docs/planejamento/revisao-consolidada-2026-12-18.md` (seção 5 = andamento, bloco a bloco).
 - Economia de SP e preços: `Docs/planejamento/orcamento-sp-2026-12-18.md`. Zanpakutōs por era: `Docs/planejamento/mapa-zanpakutos-por-era-2026-12-18.md`.
 - Módulos de game design: `Docs/game-design/00-mapa-modular.md` (M12 missões, M14 interface, M06 combate).
 - Para trabalho de game design, use a skill `bleach-game-design`.
