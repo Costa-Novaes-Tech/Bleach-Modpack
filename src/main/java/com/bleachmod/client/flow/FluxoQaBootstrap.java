@@ -123,15 +123,15 @@ public final class FluxoQaBootstrap {
         }
         for (var x : mc.level.entitiesForRendering()) if (x instanceof com.bleachmod.entity.QuestNpcEntity || x instanceof net.minecraft.world.entity.player.Player && x != mc.player) { x.setPos(x.getX(), -300, x.getZ()); x.setInvisible(true); }
         int age = (int) (mc.level.getGameTime() - startTick);
-        if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("FLUXO t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), FlowRenderer.buildNs / 1e6, FlowRenderer.vertices / 4); lastTick = age; script(mc, age); }
+        if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("FLUXO t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), FlowRenderer.buildNs / 1e6, FlowRenderer.vertices / 4); lastTick = age; script(mc, age); if (walking) server(p -> { if (!TARGETS.isEmpty()) { var t = TARGETS.get(0); double x = origin.x + .5 * Math.sin(age * .25); t.teleportTo(x, t.getY(), t.getZ()); } }); }
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
     }
 
-    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it). */
+    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side). */
     private static void options(String text) {
-        var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false"));
+        var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false"));
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
-        ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
+        walking = Boolean.parseBoolean(o.get("move")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
         Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
     }
@@ -171,6 +171,7 @@ public final class FluxoQaBootstrap {
         }
     }
 
+    private static boolean walking;
     private static final List<LivingEntity> TARGETS = new ArrayList<>();
     private static void prepare(ServerPlayer p, Case c, int i) {
         var l = p.serverLevel();

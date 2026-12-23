@@ -1033,5 +1033,5 @@
   "options.bleachmod.comfort.area.high_contrast": "High contrast",
   "options.bleachmod.comfort.area.tooltip": "Look of the area warning on the ground.",
   "options.bleachmod.comfort.note.area": "The area warning cannot be turned off.",
-  "options.bleachmod.comfort.note.flashes": "The limit of 3 flashes per second always applies."
+  "options.bleachmod.comfort.note.flashes": "The limit of 3 full-screen flashes per second always applies."
 }

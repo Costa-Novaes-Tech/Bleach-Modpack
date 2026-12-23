@@ -88,7 +88,9 @@ public final class BenihimeEntranceClient {
     public static boolean localEntranceActive(){return local()!=null&&!local().bench;}
     public static void captureFollowing(String label){if(dev()&&recording==2)pendingCapture=label;}
     public static void endRecording(){if(dev()){recording=0;pendingCapture=null;}}
-    private static boolean cameraActive(){var mc=Minecraft.getInstance();return local()!=null&&!following(local())&&(local().bench||com.bleachmod.client.ClientVisualConfig.BENIHIME_CAMERA.get())&&cameraEnabled&&!com.bleachmod.client.comfort.VisualComfort.reducedMotion()&&!CinematicDirector.localActive()&&mc.screen==null&&mc.getCameraEntity()==mc.player;}
+    private static boolean cameraActive(){return directed()&&!com.bleachmod.client.comfort.VisualComfort.reducedMotion();}
+    /** The local entrance is still being presented: camera option on, not cancelled, overridden or covered. */
+    private static boolean directed(){var mc=Minecraft.getInstance();return local()!=null&&!following(local())&&(local().bench||com.bleachmod.client.ClientVisualConfig.BENIHIME_CAMERA.get())&&cameraEnabled&&!CinematicDirector.localActive()&&mc.screen==null&&mc.getCameraEntity()==mc.player;}
     private static void restore(){var mc=Minecraft.getInstance();if(previous!=null&&mc.options.getCameraType()==CameraType.THIRD_PERSON_BACK)mc.options.setCameraType(previous);previous=null;}
     private static void clear(){restore();BenihimeEntranceAudio.clear();for(int id:List.copyOf(SCENES.keySet()))com.bleachmod.client.compat.PhotonPilotBridge.stopScene("benihime_"+id);SCENES.clear();MARIONETTES.clear();world=null;paused=-1;recording=0;lastCapture=-1;pendingCapture=null;benchTicks=0;captureSerial=0;inspection=-1;autoInspect=false;benchFollow=null;}
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e){clear();}
@@ -427,6 +429,12 @@ public final class BenihimeEntranceClient {
                 if(value>shade){shade=value;brightest=scene;}
             }
             if(shade>0&&brightest!=null)spotlight(e,brightest,shade);
+        }
+        if(com.bleachmod.client.comfort.VisualComfort.reducedMotion()&&directed()){
+            double t=age(local(),e.getPartialTick());
+            if(t>28&&t<65)com.bleachmod.client.comfort.ReducedCaption.draw(e.getGuiGraphics(),"Bankai",1F,0xeee2df);
+            if(t>461&&t<545)com.bleachmod.client.comfort.ReducedCaption.draw(e.getGuiGraphics(),"Kannonbiraki Benihime Aratame",1F,0xeee2df);
+            return;
         }
         if(!cameraActive())return;var g=e.getGuiGraphics();int h=(int)(g.guiHeight()*.06);g.fill(0,0,g.guiWidth(),h,0xff000000);g.fill(0,g.guiHeight()-h,g.guiWidth(),g.guiHeight(),0xff000000);
         if(local().bench)g.drawString(Minecraft.getInstance().font,"BENIHIME QA / CLIENTE FORGE REAL / tick "+(int)age(local(),e.getPartialTick())+" / "+angle,8,5,0xffffff,false);

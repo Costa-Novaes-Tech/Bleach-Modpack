@@ -33,7 +33,7 @@ public final class GroundGlyph {
     }
     /** Cells are computed once, when the drawing appears. front: 0..1 from the origin of the blow; turn: 0..1 around the outline. */
     private static final class Glyph {
-        Vec3 at; long start; int fill, motif, count; boolean outlineOnly, mark; float dim = 1; float[] x, z, front, turn, noise; byte[] kind;
+        Vec3 at; long start; int fill, motif, count; boolean outlineOnly, mark; float delay; float dim = 1; float[] x, z, front, turn, noise; byte[] kind;
         void room(int n) { x = new float[n]; z = new float[n]; front = new float[n]; turn = new float[n]; noise = new float[n]; kind = new byte[n]; }
         void put(double px, double pz, double f, double a, double h, byte k) { x[count] = (float) px; z[count] = (float) pz; front[count] = (float) f; turn[count] = (float) a; noise[count] = (float) h; kind[count++] = k; }
     }
@@ -55,12 +55,22 @@ public final class GroundGlyph {
     /** Cells the area can hold, with room for the ragged border. */
     private static int area(WarningArea a) { double blocks = a.shape() == WarningArea.LINE ? (a.reach() + 1) * (a.width() + 1) : Math.PI * (a.reach() + .5) * (a.reach() + .5); return (int) (blocks / (CELL * CELL)) + 64; }
 
-    /** Gash of a cut: appears at once, stays, and breaks apart cell by cell. The world does not change. */
-    public static void mark(Vec3 at, double length, double yaw) {
-        var level = Minecraft.getInstance().level; if (level == null) return; var g = new Glyph(); g.at = at; g.start = level.getGameTime(); g.mark = true; int n = (int) Math.ceil(length / CELL) + 1; g.room(4 * n * n); double c = Math.cos(yaw), s = Math.sin(yaw);
+    /** Marks a blow leaves: a gash, a patch of frost, a burn, a crater with cracks. */
+    public static final int CUT = 0, FROST = 1, BURN = 2, CRATER = 3;
+    private static final int[][] MARKS = {{0xFFE9F2, 0x6E6874}, {0xF2FDFF, 0x9BD8F2}, {0xFFB347, 0x2A1712}, {0xE8DFC8, 0x3B352E}};
+
+    /** Appears with the blow, stays, and breaks apart cell by cell. The world does not change. {@code delay}: ticks until the blade arrives. */
+    public static void mark(int kind, Vec3 at, double size, double yaw, double delay, int seed) {
+        var level = Minecraft.getInstance().level; if (level == null) return; var g = new Glyph(); g.at = at; g.start = level.getGameTime(); g.delay = (float) delay; g.mark = true; g.motif = kind; int n = (int) Math.ceil(size * 1.3 / CELL) + 1; g.room(4 * n * n); double c = Math.cos(yaw), s = Math.sin(yaw);
         for (int i = -n; i < n; i++) for (int j = -n; j < n; j++) {
-            double px = (i + .5) * CELL, pz = (j + .5) * CELL, along = px * c + pz * s, side = pz * c - px * s;
-            if (Math.abs(along) < length && Math.abs(side + .12 * Math.sin(along * 2)) < .16 * (1 - Math.abs(along) / length)) g.put(px - CELL / 2, pz - CELL / 2, Math.abs(along) / length, 0, hash(i, j), LINE);
+            double px = (i + .5) * CELL, pz = (j + .5) * CELL, along = px * c + pz * s, side = pz * c - px * s, r = Math.sqrt(px * px + pz * pz) / size, a = Math.atan2(side, along), h = hash(i + seed, j - seed); byte k = NONE;
+            switch (kind) {
+                case CUT -> { if (Math.abs(along) < size && Math.abs(side + .12 * Math.sin(along * 2)) < .16 * (1 - Math.abs(along) / size)) k = LINE; r = Math.abs(along) / size; }
+                case FROST -> { double sector = Math.PI / 3, t = Math.abs((a + Math.PI * 2) % sector - sector / 2); if (r < 1 && t * r < .07) k = LINE; else if (r < .8 - .35 * t && h > .35) k = FAINT; }
+                case BURN -> { double edge = .72 + .24 * Math.sin(a * 5 + seed) * Math.cos(a * 3); if (r < edge) k = r > edge - .16 && h > .45 ? LINE : h > .12 ? FAINT : NONE; }
+                default -> { double ray = Math.abs((a + Math.PI * 2 + .25 * Math.sin(r * 6 + seed)) % (Math.PI * 2 / 7) - Math.PI / 7); if (r < .42 + .1 * h) k = h > .8 ? LINE : FAINT; else if (r < 1.25 && ray * r < .06 * (1.35 - r)) k = FAINT; else if (r > .42 && r < .56 && h > .4) k = LINE; }
+            }
+            if (k != NONE) g.put(px - CELL / 2, pz - CELL / 2, Math.min(1, r), 0, hash(i, j), k);
         }
         add(g);
     }
@@ -84,11 +94,12 @@ public final class GroundGlyph {
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ALL.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null) { ALL.clear(); return; }
         float partial = e.getPartialTick(); long time = mc.level.getGameTime(); var cam = e.getCamera().getPosition(); var m = e.getPoseStack().last().pose(); var buffers = mc.renderBuffers().bufferSource(); var out = buffers.getBuffer(CellType.TYPE); boolean contrast = VisualComfort.highContrastWarnings();
-        for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); float t = time - g.start + partial; if (t > (g.mark ? MARK : g.fill + FLASH + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else warning(g, t, contrast, cam, m, out); }
+        for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); float t = time - g.start + partial - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : g.fill + FLASH + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else warning(g, t, contrast, cam, m, out); }
         buffers.endBatch(CellType.TYPE);
     }
     private static void mark(Glyph g, float t, Vec3 cam, Matrix4f m, VertexConsumer out) {
-        float open = Math.min(1, (t + .5F) / 1.5F), gone = (t - 5) / (MARK - 5F); for (int i = 0; i < g.count; i++) if (g.front[i] < open && g.noise[i] > gone) cell(g, i, t < 2.5F ? 0xFFE9F2 : 0xC9507F, 215, cam, m, out);
+        float open = Math.min(1, (t + .5F) / 1.5F), gone = (t - 5) / (MARK - 5F); int[] c = MARKS[g.motif]; boolean fresh = t < 2.5F;
+        for (int i = 0; i < g.count; i++) if (g.front[i] <= open && g.noise[i] > gone) { boolean line = g.kind[i] == LINE; cell(g, i, line == (fresh || g.motif != CUT) ? c[0] : c[1], line ? 220 : 170, cam, m, out); }
     }
     private static void warning(Glyph g, float t, boolean contrast, Vec3 cam, Matrix4f m, VertexConsumer out) {
         float filled = Math.min(1, t / g.fill), after = t - g.fill, sweep = t / SWEEP, edge = .2F; int body = contrast ? CONTRAST_INSIDE : COLORS[g.motif][0], light = contrast ? CONTRAST : COLORS[g.motif][1];

@@ -59,6 +59,14 @@ public final class FlowRegression {
             for (var flow : FlowTimeline.values()) for (int i = 0; i < flow.hits(); i++) yes(HitPause.warp(flow, flow.hit(i), hold) == flow.hit(i) && Math.abs(HitPause.warp(flow, flow.hit(i) - .001, hold) - flow.hit(i)) < .01, "Pause delays the next hit");
         }
     }
+    /** The body snaps into the lean, holds it while the pause lasts, settles back without passing the other way, and giants hardly move. */
+    public static void reactionHoldsThenSettles() {
+        for (double hold : new double[]{0, HitPause.LIGHT, HitPause.HEAVY}) {
+            double previous = 1; for (double t = HitReaction.SNAP; t < 12; t += .05) { double k = HitReaction.lean(t, hold == 0 ? t : HitPause.warp(t, hold)); yes(k >= 0 && k <= previous + 1e-9, "Lean grows again at " + t); if (t < hold) yes(k == 1, "Lean let go during the pause"); previous = k; }
+            yes(previous == 0, "Body never stood up again");
+        }
+        yes(HitReaction.lean(0, 0) == 0 && HitReaction.degrees(true, 1.8F) > HitReaction.degrees(false, 1.8F) && HitReaction.degrees(true, 12) < 4, "Lean angle");
+    }
     /** The outline is the damage area: same edge ahead, to the sides and behind. */
     public static void warningAreaIsTheDamageArea() {
         var circle = WarningArea.circle(4.5); yes(circle.valid() && circle.contains(3, 3) && !circle.contains(3.3, 3.3) && circle.front(0, 4.5) == 1, "Circle");

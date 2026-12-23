@@ -75,6 +75,8 @@ public final class SenbonzakuraCinematicClient {
     private static net.minecraft.client.multiplayer.ClientLevel world;
     private static CameraType previousCameraType;
     private static boolean cameraActive = false;
+    /** Local entrance not yet cancelled; outlives the camera so reduced motion keeps the caption. */
+    private static boolean captionLive = false;
     private static Method cameraPositionMethod;
     private static boolean reenteringPlayerRender = false;
 
@@ -153,12 +155,15 @@ public final class SenbonzakuraCinematicClient {
         }
         SCENES.put(id, new Scene(mc.level.getGameTime() - elapsed, anchor, forward, yaw));
 
-        if (fresh && mc.player != null && mc.player.getId() == id && !com.bleachmod.client.comfort.VisualComfort.reducedMotion()) {
-            if (previousCameraType == null) {
-                previousCameraType = mc.options.getCameraType();
+        if (fresh && mc.player != null && mc.player.getId() == id) {
+            captionLive = true;
+            if (!com.bleachmod.client.comfort.VisualComfort.reducedMotion()) {
+                if (previousCameraType == null) {
+                    previousCameraType = mc.options.getCameraType();
+                }
+                cameraActive = true;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             }
-            cameraActive = true;
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         }
     }
 
@@ -179,12 +184,14 @@ public final class SenbonzakuraCinematicClient {
         SenbonzakuraEntranceAudio.stop(id);
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && mc.player.getId() == id) {
+            captionLive = false;
             restoreCamera(mc);
         }
     }
 
     private static void clear() {
         SCENES.clear();
+        captionLive = false;
         SenbonzakuraEntranceAudio.clear();
         restoreCamera(Minecraft.getInstance());
     }
@@ -473,6 +480,13 @@ public final class SenbonzakuraCinematicClient {
             renderSpotlightPenumbra(event, targetScene, shade);
         }
 
+        if (com.bleachmod.client.comfort.VisualComfort.reducedMotion() && captionLive) {
+            var scene = local();
+            var line = scene == null || !mc.player.isAlive() ? null : SenbonAtmosphere.subtitle(age(scene, event.getPartialTick()));
+            if (line != null) com.bleachmod.client.comfort.ReducedCaption.draw(event.getGuiGraphics(),
+                    Component.translatable(line.translationKey()).getString(), line.alpha(), 0xF0F4F8);
+            return;
+        }
         if (!cameraActive) return;
         var s = local();
         if (s == null) return;
@@ -573,7 +587,7 @@ public final class SenbonzakuraCinematicClient {
         if (cameraActive && com.bleachmod.client.comfort.VisualComfort.reducedMotion()) restoreCamera(mc);
 
         // If player gives movement/attack input after combat lock (tick 60), smoothly restore camera
-        if (cameraActive && mc.player != null) {
+        if ((cameraActive || captionLive) && mc.player != null) {
             var s = local();
             if (s != null && (mc.level.getGameTime() - s.start) >= 60) {
                 if (mc.player.hurtTime > 0
@@ -585,6 +599,7 @@ public final class SenbonzakuraCinematicClient {
                         || mc.options.keyUse.isDown()
                         || mc.options.keyJump.isDown()
                         || CinematicDirector.localActive()) {
+                    captionLive = false;
                     restoreCamera(mc);
                 }
             }
@@ -601,6 +616,7 @@ public final class SenbonzakuraCinematicClient {
                 SenbonzakuraEntranceAudio.stop(id);
                 it.remove();
                 if (mc.player != null && mc.player.getId() == id) {
+                    captionLive = false;
                     restoreCamera(mc);
                 }
                 continue;

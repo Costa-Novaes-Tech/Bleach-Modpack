@@ -1033,5 +1033,5 @@
   "options.bleachmod.comfort.area.high_contrast": "Alto contraste",
   "options.bleachmod.comfort.area.tooltip": "Aparência do aviso de área no chão.",
   "options.bleachmod.comfort.note.area": "O aviso de área não pode ser desligado.",
-  "options.bleachmod.comfort.note.flashes": "O limite de 3 clarões por segundo vale sempre."
+  "options.bleachmod.comfort.note.flashes": "O limite de 3 clarões de tela por segundo vale sempre."
 }

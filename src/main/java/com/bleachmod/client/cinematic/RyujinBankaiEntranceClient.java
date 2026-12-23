@@ -145,8 +145,13 @@ public final class RyujinBankaiEntranceClient {
     }
 
     private static boolean cameraActive() {
+        return directed() && !com.bleachmod.client.comfort.VisualComfort.reducedMotion();
+    }
+
+    /** The local entrance is still being presented: not cancelled, overridden or covered by a screen. */
+    private static boolean directed() {
         var mc = Minecraft.getInstance();
-        return local() != null && cameraEnabled && !com.bleachmod.client.comfort.VisualComfort.reducedMotion() && !CinematicDirector.localActive()
+        return local() != null && cameraEnabled && !CinematicDirector.localActive()
                 && mc.screen == null && mc.getCameraEntity() == mc.player;
     }
 
@@ -383,6 +388,12 @@ public final class RyujinBankaiEntranceClient {
 
     @SubscribeEvent
     public static void onGuiRender(RenderGuiEvent.Post event) {
+        if (com.bleachmod.client.comfort.VisualComfort.reducedMotion() && directed()) {
+            var scene = local();
+            com.bleachmod.client.comfort.ReducedCaption.draw(event.getGuiGraphics(), "Bankai", RyujinBankaiTimeline.speechAlpha(rawAge(scene,0),scene.viewTicks,12,32), 0xFFF1D5);
+            com.bleachmod.client.comfort.ReducedCaption.draw(event.getGuiGraphics(), "Zanka no Tachi", RyujinBankaiTimeline.speechAlpha(rawAge(scene,0),scene.viewTicks,60,50), 0xFFF1D5);
+            return;
+        }
         if (!cameraActive()) return;
         var s = local();
         if (s == null) return;

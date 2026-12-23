@@ -58,6 +58,7 @@ public final class BleachClient {
         event.enqueueWork(BleachClient::registerItemProperties);
         event.enqueueWork(com.bleachmod.client.comfort.VisualComfortEvents::importMinecraftOptions);
         event.enqueueWork(com.bleachmod.client.compat.BetterCombatClientCompat::init);
+        event.enqueueWork(com.bleachmod.client.impact.AnimationPause::init);
         event.enqueueWork(com.bleachmod.client.model.ZanpakutoGuardPose::init);
         event.enqueueWork(com.bleachmod.client.model.ZanpakutoReleaseAnimation::init);
         event.enqueueWork(com.bleachmod.client.model.ElementalActionVisuals::init);

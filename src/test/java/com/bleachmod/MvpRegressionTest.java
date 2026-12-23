@@ -37,6 +37,8 @@ public final class MvpRegressionTest {
         test("The hit pause catches up before the next hit",com.bleachmod.common.visual.FlowRegression::pauseCatchesUp);
         test("The area warning is the damage area",com.bleachmod.common.visual.FlowRegression::warningAreaIsTheDamageArea);
         test("Flow, impact and warning packets round trip and refuse bad values",com.bleachmod.common.visual.FlowRegression::packets);
+        test("Who is hit leans, holds and stands up again",com.bleachmod.common.visual.FlowRegression::reactionHoldsThenSettles);
+        test("Captions of reduced motion stay clear of the HUD and the crosshair",com.bleachmod.client.comfort.ReducedCaptionRegression::captionClearsHudAndCrosshair);
         test("Event handlers keep unique generated names, so none is silently replaced",com.bleachmod.common.EventSubscriberNamesRegression::uniqueHandlerNames);
         test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
         test("Benihime GeckoLib marionette Pass 6 assets and posture routing stay valid",com.bleachmod.client.model.BenihimeMarionetteRegression::verifyAssetsAndPostureRouting);

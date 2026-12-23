@@ -1,0 +1,19 @@
+package com.bleachmod.mixin.client;
+
+import com.bleachmod.client.impact.BladeTrail;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.*;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.*;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** The trail follows the blade where it was really drawn, in both views. */
+@Mixin(ItemInHandRenderer.class)
+public abstract class HeldBladeMixin {
+    @Inject(method = "renderItem", at = @At("HEAD"))
+    private void bleachmod$blade(LivingEntity entity, ItemStack item, ItemDisplayContext context, boolean left, PoseStack stack, MultiBufferSource buffers, int light, CallbackInfo ci) {
+        BladeTrail.capture(entity, item, context, left, stack);
+    }
+}

@@ -1,6 +1,6 @@
 # Impacto e fluidez: diagnóstico, corpo de fluxo e plano (22/12/2026)
 
-**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A está pronta** (seção 15).
+**Status: aprovado pelo usuário em 22/12/2026**, com a opção A em `IF-2` a `IF-17` e um ajuste de imagem no corpo de fluxo (seção 3, "Ajuste aprovado"). A etapa 1 (desempenho e imagem) foi aceita: resultados na seção 14. **A etapa 2, a implementação, está em andamento** desde 22/12/2026, em quatro partes: A, base comum e conforto; B, impacto; C, Shikai da Senbonzakura; D, aviso de área e a parte fácil da Hyōrinmaru. **A parte A foi aceita** (seção 15) e **a parte B está pronta para revisão** (seção 16).
 
 **Ponto de partida:** RV-1 (impacto), RV-2 (aviso de área) e RV-6 (conforto) já foram aprovadas nas [referências visuais](referencias-visuais-2026-12-22.md). Este documento as detalha e propõe RV-7 (corpo de fluxo) e RV-8 (régua). A implementação vem depois da [postura de combate](postura-combate-2026-12-22.md).
 
@@ -514,3 +514,52 @@ Perto ficou acima dos 0,61 ms da etapa 1. A máquina variou até 20% entre medi�
 ### Não verificado
 
 Placa de vídeo real, shaders, dois jogadores e rede lenta. A importação das opções do Minecraft foi testada como conta, não numa instalação antiga de verdade. O tremor não foi medido em vídeo, nem a câmera das entradas de Ryūjin, Hyōrinmaru, Senbonzakura, Benihime, Quincy, Higashi e Rukia com movimento reduzido: só a do Berserk foi gravada. Narrador e teclado usam os componentes do Minecraft, mas não foram ouvidos nem percorridos.
+
+## 16. Etapa 2, parte B: impacto do golpe básico
+
+**Todo golpe básico de espada agora tem rastro, pausa, reação do alvo e marca no chão, inclusive o da Nozarashi. Dano, alcance e tempo de ataque são os mesmos.** As técnicas não mudaram.
+
+### O que entrou
+
+| Peça | O que faz |
+|---|---|
+| Rastro da lâmina | Segue a lâmina de verdade, em volta do golpe, e some na volta do braço. O fim do preparo pode deixar um traço curto acima da cabeça. Aço na katana selada, pétalas na Senbonzakura, gelo na Hyōrinmaru, fogo na Ryūjin, vermelho na Benihime e uma placa larga na Nozarashi |
+| Pausa no acerto | 1,3 tick no golpe leve e 2 no da Nozarashi. Só a imagem segura, e só para quem bateu e quem apanhou. Nunca duas pausas em menos de 8 ticks |
+| Reação do alvo | O corpo inclina para longe do golpe e volta em 4 ticks: 11° no leve, 19° no pesado, menos em gigantes |
+| Marca no chão | Corte, geada, queimadura ou cratera, com o motor da parte A |
+| Vermelho do dano | Metade da força de antes (IF-10), para a cor do golpe aparecer |
+
+- **Quem anuncia é o servidor**, uma vez por golpe que causou dano. Golpe sem dano e dano de técnica não anunciam nada.
+- **Punhos:** têm pausa e reação, sem rastro nem marca.
+- **Criaturas do GeckoLib** não inclinam: o desenho delas não passa pelo mesmo caminho. Pausa e marca valem.
+- **Quadro de impacto** não entrou: é só das técnicas de ápice.
+
+### Conforto
+
+- **Nomes com movimento reduzido:** Ryūjin, Benihime, Senbonzakura, Quincy e Hyōrinmaru voltam a mostrar o nome do ataque, acima da barra de técnicas. Só a legenda volta. Se a câmera foi desligada por outra opção, ou se o jogador andou, atacou ou apanhou, continua como era: sem nome.
+- **"O limite de 3 clarões por segundo vale sempre" não era verdade para tudo.** Ele cobre só os clarões de tela cheia. O texto agora diz "clarões de tela".
+- **Efeitos de mundo acima de 3 por segundo** (levantamento por leitura do código, nada foi mudado): só as riscas do Shunpo (`ShunpoVisuals`), que saltam cerca de 13 vezes por segundo durante 0,25 s, numa área pequena e sem mudar de brilho. A Hydra fica no limite, com três impactos em 1 s. A Ryūjin chega a 1,8 por segundo.
+
+### Imagens, em [`parte-b/`](impacto-e-fluidez/parte-b/)
+
+Nos vídeos por arma: antes à esquerda e depois à direita; terceira pessoa em cima e primeira embaixo; alvo parado, alvo andando e câmera lenta dos dois.
+
+| Arquivo | O que mostra |
+|---|---|
+| `1-katana.mp4` a `6-nozarashi.mp4` | Antes e depois de cada família de arma |
+| `7-pausa-katana.mp4` e `8-pausa-nozarashi.mp4` | Pausa desligada e ligada |
+| `01-terceira-pessoa-alvo-andando.jpg` | As seis armas, quadro a quadro |
+| `02-primeira-pessoa-alvo-parado.jpg` | As seis armas em primeira pessoa |
+| `03-pausa-ligada-e-desligada.jpg` | A pausa, quadro a quadro |
+| `04-legendas-com-movimento-reduzido.jpg` | Ryūjin e Senbonzakura em 1280×720 e 854×480 |
+
+### Testes
+
+- GameTests: **653 de 653, duas vezes, com o mundo apagado.** Três novos: o golpe é anunciado uma vez, com a direção certa; o da Nozarashi é pesado; golpe sem dano e dano de técnica não são anunciados.
+- `regressionTest`: **244** cenários, dois novos: a reação segura e depois assenta, e o nome do ataque fica fora das barras.
+- **Três defeitos achados na conferência e corrigidos:** a pausa segurava o alvo e a Nozarashi, mas não o corpo de quem bate com espada; o rastro da katana sumia em parte dos golpes com a pausa ligada; e um golpe sem dano ficava aberto até o fim do tick, então uma técnica no mesmo tick saía como golpe básico.
+- Dano medido nos vídeos, antes e depois: o mesmo valor (5,9 selada, 7,1 liberada). O intervalo entre golpes é o mesmo, 13 ticks nas espadas e 20 na Nozarashi. O começo da sequência varia 1 ou 2 ticks de uma gravação para outra, com e sem a mudança, porque cliente e servidor não andam sempre juntos.
+
+### Não verificado
+
+Placa de vídeo real, shaders, dois jogadores (o rastro dos outros e a pausa de quem apanha), rede lenta e terreno irregular. As legendas da Benihime, Hyōrinmaru e Quincy com movimento reduzido usam o mesmo código, mas não foram gravadas. Em alguns golpes o rastro é visto de lado e fica fino. O painel opcional de guia, se ligado, pode encostar no nome mais longo.

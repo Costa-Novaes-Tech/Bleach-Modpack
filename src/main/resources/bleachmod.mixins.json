@@ -7,7 +7,8 @@
   "mixins": [
     "BetterCombatPlayerMixin",
     "BetterCombatRegistryMixin",
-    "BetterCombatHandMixin"
+    "BetterCombatHandMixin",
+    "PlayerAttackEndMixin"
   ],
   "client": [
     "client.AbstractClientPlayerMixin",
@@ -20,7 +21,14 @@
     "client.MusicManagerAccess",
     "client.CameraPositionAccessor",
     "client.OpeningBossMouseMixin",
-    "client.OpeningBossCameraMixin"
+    "client.OpeningBossCameraMixin",
+    "client.AnimationStackMixin",
+    "client.AnimationProcessorMixin",
+    "client.HeldBladeMixin",
+    "client.BetterCombatSwingMixin",
+    "client.LivingImpactMixin",
+    "client.SwingPauseMixin",
+    "client.HurtOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -199,7 +199,7 @@ public final class FlowRenderer {
     /** The blow leaves in the direction the head was going: that is what reads as a cut, not a pop. */
     private static void burst(FlowCast c, double t, FlowBody b) {
         b.path.advance(t); b.path.sample(b.path.headArc(t), RAW, 0); double[] a = RAW, o = c.anchor;
-        if (!c.warmUp) GroundGlyph.mark(new Vec3(o[3], o[4] - c.half * 1.38, o[5]), 1.1, c.hits * 1.1 + .5);
+        if (!c.warmUp) GroundGlyph.mark(GroundGlyph.CUT, new Vec3(o[3], o[4] - c.half * 1.38, o[5]), 1.1, c.hits * 1.1 + .5, 0, c.hits);
         for (int i = VisualComfort.reducedMotion() ? 17 : 0; i < 34; i++) { double k = .35 + .75 * c.random.nextDouble(); c.stray(o[3] + c.spread(.35), o[4] + c.spread(.35), o[5] + c.spread(.35), a[3] * k + c.spread(.26), a[4] * k + c.spread(.26), a[5] * k + c.spread(.26), t, 9 + c.random.nextFloat() * 14, .06F + .4F * c.random.nextFloat()); }
     }
     private static void strays(FlowCast c, double now, int lod) {
