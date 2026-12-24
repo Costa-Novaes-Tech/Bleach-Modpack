@@ -1,6 +1,6 @@
 # Hakuteiken: o que é na obra e plano (24/12/2026)
 
-**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Prévia aprovada no mesmo dia (seção 6). Versão final entregue (seção 7), à espera da revisão.
+**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Prévia aprovada no mesmo dia (seção 6). Versão final entregue e conferida pela sessão principal no mesmo dia (seção 7): regras, vídeos, 702 GameTests em duas rodadas e 260 cenários de regressão.
 Fecha a fatia 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md). Pacote anterior: [rodada 2](impacto-fluidez-rodada-2a-2026-12-23.md).
 
 ## 1. O que é na obra
@@ -181,7 +181,7 @@ Outro jogador vendo a técnica (o corpo segue um relógio próprio, não a posi�
 
 ## 7. Entrega da versão final
 
-**Pronta em 24/12/2026, à espera da revisão.**
+**Pronta e conferida em 24/12/2026.**
 
 ![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-final-antes-e-depois.jpg)
 

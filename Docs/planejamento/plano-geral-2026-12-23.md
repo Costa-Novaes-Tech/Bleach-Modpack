@@ -65,15 +65,16 @@ O que há nela, segundo os commits e o [plano mestre dele](https://github.com/Co
 Origem: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), seções 8 a 12 e 18.
 
 **Feito em 24/12/2026:** [1a e 1b, sem o Hakuteiken](impacto-fluidez-rodada-2a-2026-12-23.md). Conferido com 696 GameTests em duas rodadas e 260 cenários de regressão.
-**Aprovado em 24/12/2026, em produção:** [Hakuteiken](hakuteiken-2026-12-24.md), a última técnica da 1b.
+**Feito em 24/12/2026:** [Hakuteiken](hakuteiken-2026-12-24.md), que fecha a 1b. 702 GameTests em duas rodadas e 260 cenários de regressão.
+**Em produção:** prévia da [Benihime](benihime-2026-12-24.md) (1e).
 
 | Fatia | O que falta | Risco com o B0 |
 |---|---|---|
 | **1a. Discos e arcos brancos** do Minecraft (**feito em 24/12/2026**) | Corte que Racha o Mundo, Costura Final, golpes do Renji e do Grand Fisher | Baixo; a Costura Final fica num arquivo que a outra branch mudou |
-| **1b. Senbonzakura, Bankai** (**três de quatro feitas**) | Cinco cortes, Jardim floral, Senkei e Ikka prontos. Falta o Hakuteiken | Só o Hakuteiken |
+| **1b. Senbonzakura, Bankai** (**feito em 24/12/2026**) | Cinco cortes, Jardim floral, Senkei, Ikka e Hakuteiken | Só o Hakuteiken |
 | **1c. Ryūjin** | Chamas soltas; o Tornado fere no tick 1. Tornado como fitas de fogo e Leque | Alto |
 | **1d. Quincy** | Efeito quase invisível a 10 blocos. Pose e rastro nas quatro técnicas, Vollständig com carga visível | Alto |
-| **1e. Benihime** ([plano](benihime-2026-12-24.md), **aprovado em 24/12/2026**) | A próxima, depois do Hakuteiken. Fios finos e chapados; dois defeitos de regra achados (Dissecação e Abertura de caminho) | Baixo: efeitos em classes novas, sem tocar na boneca |
+| **1e. Benihime** ([plano](benihime-2026-12-24.md), **aprovado em 24/12/2026**) | Em produção. Fios finos e chapados; dois defeitos de regra achados (Dissecação e Abertura de caminho) | Baixo: efeitos em classes novas, sem tocar na boneca |
 | **1f. Sobras** | Dragão e corrente da Hyōrinmaru; liberação da Shikai da Nozarashi, nunca gravada; punhos sem rastro nem marca; criaturas do GeckoLib não se inclinam ao apanhar | Médio |
 
 **Regra mantida:** não muda dano, custo nem recarga. O tempo do dano só muda com aprovação.
