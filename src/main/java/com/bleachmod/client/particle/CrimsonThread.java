@@ -26,22 +26,23 @@ final class CrimsonThread {
     }
 
     /** What is sewn is ink, not light: a black stroke whose edge is barely crimson. */
-    static boolean ink; static final int INK = 0x0E0309; private static int edge = 0x3C0716;
+    static boolean ink; /** The strips of the net: black and flat too, but with a crimson outline by day and by night, and a halo that carries them in the dark. */ static boolean strips; private static double dark; private static final int NET_EDGE = 0xC41638, NET_FAR = 0x5E0A1E;
+    static final int INK = 0x0E0309; private static int edge = 0x3C0716;
     /** By day ink reads by itself; in the dark its crimson edge does it. {@code light}: 0..1, where the camera is. */
-    static void lit(double light) { edge = SenkeiSwords.mix(0xD01640, 0x3C0716, clamp((light - .25) / .45)); }
+    static void lit(double light) { dark = 1 - clamp((light - .25) / .45); edge = SenkeiSwords.mix(0xD01640, 0x3C0716, clamp((light - .25) / .45)); }
     static int border() { return edge; }
     static void cord(int n, double away) { if (ink) cord(n, away, INK, INK); else cord(n, away, BODY, CORE); }
     /** {@code away}: distance to the whole drawing, which decides how much of it is drawn. */
     static void cord(int n, double away, int body, int core) {
-        double least = away * .0012, rim = .026 + away * .0016; boolean far = away > 34, near = away < 18;
+        if (strips && body == INK && away >= 44) body = NET_FAR; double least = away * .0012, rim = .026 + away * .0016; boolean far = away > 34, near = away < 18;
         for (int i = 0; i < n; i++) {
             int a = Math.max(0, i - 1) * 4, b = Math.min(n - 1, i + 1) * 4, o = i * 4; double x = P[o], y = P[o + 1], z = P[o + 2], tx = P[b] - P[a], ty = P[b + 1] - P[a + 1], tz = P[b + 2] - P[a + 2], lx = ty * z - tz * y, ly = tz * x - tx * z, lz = tx * y - ty * x, l = Math.sqrt(lx * lx + ly * ly + lz * lz), room = room(x, y, z);
             if (l < 1e-7) { if (i > 0) { L[o] = L[o - 4]; L[o + 1] = L[o - 3]; L[o + 2] = L[o - 2]; } else { L[o] = 1; L[o + 1] = L[o + 2] = 0; } } else { L[o] = lx / l; L[o + 1] = ly / l; L[o + 2] = lz / l; } L[o + 3] = P[o + 3] <= 0 ? 0 : Math.max(least, P[o + 3] * room) * (room < .03 ? 0 : 1);
         }
         for (int i = 1; i < n; i++) {
             int p = i * 4 - 4, q = i * 4; double w0 = L[p + 3], w1 = L[q + 3]; if (w0 <= 0 && w1 <= 0) continue;
-            if (light && ink) return; if (light) { double h0 = w0 * 2.4 + .09 * Math.min(1, w0 * 40), h1 = w1 * 2.4 + .09 * Math.min(1, w1 * 40); int c = (int) (78 * glow); for (int k = -1; k <= 1; k += 2) { at(p, 0, 1, HALO, c); at(p, h0 * k, 1, HALO, 0); at(q, h1 * k, 1, HALO, 0); at(q, 0, 1, HALO, c); quads++; } continue; }
-            double d0 = far(p), d1 = far(q), back = .05 + away * .006, k0 = 1 + (back + w0) / d0, k1 = 1 + (back + w1) / d1; if (away < 44) strip(p, (w0 + rim * Math.min(1, w0 * 30)) * k0, k0, q, (w1 + rim * Math.min(1, w1 * 30)) * k1, k1, body == INK ? edge : DARK, body == INK ? edge : DARK);
+            if (light && body == INK && !strips) return; if (light && strips && body == INK) { double h0 = w0 * 1.9 + .10 * Math.min(1, w0 * 30), h1 = w1 * 1.9 + .10 * Math.min(1, w1 * 30); int c = (int) ((46 + 80 * dark) * glow); for (int k = -1; k <= 1; k += 2) { at(p, w0 * .8 * k, 1, HALO, c); at(p, h0 * k, 1, HALO, 0); at(q, h1 * k, 1, HALO, 0); at(q, w1 * .8 * k, 1, HALO, c); quads++; } continue; } if (light) { double h0 = w0 * 2.4 + .09 * Math.min(1, w0 * 40), h1 = w1 * 2.4 + .09 * Math.min(1, w1 * 40); int c = (int) (78 * glow); for (int k = -1; k <= 1; k += 2) { at(p, 0, 1, HALO, c); at(p, h0 * k, 1, HALO, 0); at(q, h1 * k, 1, HALO, 0); at(q, 0, 1, HALO, c); quads++; } continue; }
+            double d0 = far(p), d1 = far(q), back = .05 + away * .006, k0 = 1 + (back + w0) / d0, k1 = 1 + (back + w1) / d1; if (away < 44) strip(p, (w0 + rim * Math.min(1, w0 * 30)) * k0, k0, q, (w1 + rim * Math.min(1, w1 * 30)) * k1, k1, body == INK ? strips ? NET_EDGE : edge : DARK, body == INK ? strips ? NET_EDGE : edge : DARK);
             if (far) { strip(p, w0, 1, q, w1, 1, body, body); continue; } int edge = SenkeiSwords.mix(body, DARK, .45); half(p, w0, q, w1, edge, body, 1); half(p, w0, q, w1, SenkeiSwords.mix(body, DARK, .25), body, -1);
             if (near) { double f0 = 1 - Math.min(.3, w0 + .01) / d0, f1 = 1 - Math.min(.3, w1 + .01) / d1; strip(p, w0 * .22, f0, q, w1 * .22, f1, core, core); }
         }
@@ -66,11 +67,15 @@ final class CrimsonThread {
     static void solid(double x, double y, double z, double r, double push, int c, double jag, double seed) { disc(x, y, z, r, push, c, 255, 255, jag, seed); }
     static void shine(double x, double y, double z, double r, int c, double power) { face(x, y, z); disc(x, y, z, r, 0, c, (int) Math.min(255, 255 * power), 0, 0, 0); }
 
-    /** A dark ball with a crimson rim and fire inside. {@code heat}: 0 just lit, 1 about to go. */
+    /** A smooth black ball, with a round shine on top and the fire inside it. {@code heat}: 0 just lit, 1 about to go. */
     static void bead(double x, double y, double z, double r, double heat, double away) {
-        double room = room(x, y, z); r = Math.max(r * room, away * .002) * (room < .03 ? 0 : 1); if (r <= 0) return; if (light) { shine(x, y, z, r * (2.3 + heat), FIRE, .55 * glow * (.5 + .5 * heat)); return; }
-        face(x, y, z); if (away > 38) { solid(x, y, z, r * 1.24, r * .3, HALO, 0, 0); solid(x, y, z, r * .8, 0, FIRE, 0, 0); return; } /* a dot, from there */ solid(x, y, z, r * 1.24, r * .3, HALO, 0, 0); solid(x, y, z, r, 0, SenkeiSwords.mix(0x2C0508, 0x9A1A08, heat), 0, 0); double low = r * .22; solid(x - ux * low, y - uy * low, z - uz * low, r * (.55 + .28 * heat), -r * .3, FIRE, .35, x + z); solid(x - ux * low, y - uy * low, z - uz * low, r * (.26 + .28 * heat), -r * .5, PALE, .2, 1); if (away < 18) solid(x + ux * r * .52 - sx * r * .3, y + uy * r * .52, z + uz * r * .52 - sz * r * .3, r * .16, -r * .6, 0xFFFFFF, 0, 0);
+        double room = room(x, y, z); r = Math.max(r * room, away * .002) * (room < .03 ? 0 : 1); if (r <= 0) return; if (light) { shine(x, y, z, r * (1.5 + .5 * heat), FIRE, .34 * glow * (.4 + .6 * heat)); return; }
+        face(x, y, z); if (away > 34) { solid(x, y, z, r * 1.12, r * .3, INK, 0, 0); solid(x, y, z, r * .55, 0, FIRE, 0, 0); return; }
+        ball(x, y, z, r * 1.10, r * .3, NET_EDGE); ball(x, y, z, r, 0, INK); double low = r * .16, big = .42 + .26 * heat; solid(x - ux * low, y - uy * low, z - uz * low, r * big, -r * .3, 0xC8400E, .30, x + z); solid(x - ux * low * 1.2, y - uy * low * 1.2, z - uz * low * 1.2, r * big * .74, -r * .4, FIRE, .5, x - z); solid(x - ux * low * 1.5, y - uy * low * 1.5, z - uz * low * 1.5, r * big * .42, -r * .5, PALE, .4, 1);
+        if (away < 24) solid(x + ux * r * .60 - sx * r * .22, y + uy * r * .60, z + uz * r * .60 - sz * r * .22, r * .17, -r * .6, 0xFFFFFF, 0, 0);
     }
+    /** Sixteen sides: smooth. */
+    private static void ball(double x, double y, double z, double r, double push, int c) { double d = Math.max(.3, Math.sqrt(x * x + y * y + z * z)), k = 1 + push / d; x *= k; y *= k; z *= k; r *= k; for (int i = 0; i < 16; i += 2) { vertex(x, y, z, c, 255); for (int j = 0; j < 3; j++) { double t = (i + j) * Math.PI / 8, cos = Math.cos(t) * r, sin = Math.sin(t) * r; vertex(x + sx * cos + ux * sin, y + uy * sin, z + sz * cos + uz * sin, c, 255); } quads++; } }
     /** A tongue of flame from a place, leaning: outline, crimson, orange and a pale heart. {@code bend}: how much its point is behind. */
     static void flame(double x, double y, double z, double tall, double wide, double leanX, double leanZ, double bend, double away) {
         double room = room(x, y + tall * .5, z); tall *= .35 + .65 * room; wide *= room; if (tall < .04 || wide < .01) return; if (light) { shine(x, y + tall * .45, z, tall * .62, FIRE, .30 * glow); return; }
