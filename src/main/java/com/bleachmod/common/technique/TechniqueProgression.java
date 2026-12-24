@@ -59,6 +59,8 @@ public final class TechniqueProgression {
         if (data.getStatus().isDodging()) return no(Reason.DODGING, 0);
         if (data.getGuard().broken()) return no(Reason.GUARD_BROKEN, 0);
         if (data.getGuard().active()) return no(Reason.GUARD, 0);
+        // B4: no technique is used inside an Inner World (nothing to fight, and some change the terrain).
+        if (com.bleachmod.server.world.BleachDimensions.isInnerWorld(player.level().dimension())) return no(Reason.OTHER, 0);
         CharacterData character = data.getCharacter();
         if (!"shinigami".equals(character.getRace())) return no(Reason.OTHER, 0);
         String identity = character.getZanpakutoIdentity();
@@ -83,7 +85,9 @@ public final class TechniqueProgression {
         String form = character.getActiveForm();
         for (int slot = 1; slot <= 4; slot++) if (available(character, form, slot)) character.unlockTechnique(form, slot);
         // Practical milestones only make things available (D5): the SP purchase in ProgressionService still applies.
-        if (character.getMastery("zanpakuto", "sealed") >= SHIKAI_MASTERY) character.unlockForm("shikai");
+        // B4: a sword with a ready questline gets its Shikai from the trial instead (ShikaiTrial).
+        if (!ShikaiTrial.required(character.getZanpakutoIdentity())
+                && character.getMastery("zanpakuto", "sealed") >= SHIKAI_MASTERY) character.unlockForm("shikai");
         if (character.isFormDiscovered("shikai") && character.getMastery("zanpakuto", "shikai") >= BANKAI_MASTERY
                 && com.bleachmod.common.progression.BankaiEraGate.allows(character, character.getZanpakutoIdentity())) character.unlockForm("bankai");
         // Before the era the discovery simply waits: CharacterData re-checks Mastery when the personal era rises.

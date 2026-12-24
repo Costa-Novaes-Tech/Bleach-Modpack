@@ -8,6 +8,7 @@ import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.common.network.s2c.JinzenStateS2C;
 import com.bleachmod.init.ModItems;
+import com.bleachmod.server.world.InnerWorldService;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -30,12 +31,17 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class JinzenService {
     private JinzenService() {}
 
-    public enum StartResult { STARTED, NOT_OPEN, NEUTRAL, NO_ASAUCHI, NOT_GROUNDED, MOVING, RECENT_DAMAGE, ALREADY_RUNNING }
+    public enum StartResult { STARTED, NOT_OPEN, NEUTRAL, NO_ASAUCHI, NOT_GROUNDED, MOVING, RECENT_DAMAGE, ALREADY_RUNNING,
+        /** Already inside an Inner World: the key now holds the way out. */
+        LEAVING,
+        /** B4, a chosen sword with a ready questline: it must be drawn in hand, and the moment must be a calm one. */
+        NO_SWORD, IN_COMBAT, NOT_SAFE, UNAVAILABLE }
 
     /** What a tick or a click did to the meditation of a player. */
     public enum Outcome { NONE, RUNNING, BROKEN, CANCELLED, AWAKENED, OPENED }
 
-    private record Active(JinzenSession session, Vec3 origin, int slot) {}
+    /** {@code innerWorld} is the chosen sword's identity when this meditation leads into its Inner World, else null. */
+    private record Active(JinzenSession session, Vec3 origin, int slot, String innerWorld) {}
 
     private static final Map<UUID, Active> ACTIVE = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> LAST_DAMAGE = new ConcurrentHashMap<>();
@@ -69,24 +75,72 @@ public final class JinzenService {
 
     /** The client asked to start meditating. Validates, then opens the session and tells the client. */
     public static StartResult start(ServerPlayer player, PlayerData data, long now, Random random) {
+        if (InnerWorldService.beginExit(player)) return StartResult.LEAVING;
         if (active(player)) return StartResult.ALREADY_RUNNING;
+        if (leadsInside(data)) return startInnerWorld(player, data, now, random);
         boolean open = FirstZanpakutoChoice.isOpen(data) && player.isAlive() && !player.isSpectator();
         CharacterData character = data == null ? null : data.getCharacter();
-        double dx = player.getX() - player.xo, dz = player.getZ() - player.zo;
-        Vec3 motion = player.getDeltaMovement();
-        boolean still = dx * dx + dz * dz <= JinzenSession.START_SPEED_SQ
-                && motion.x * motion.x + motion.z * motion.z <= JinzenSession.START_SPEED_SQ;
+        boolean still = still(player);
         StartResult result = gate(open, character != null && character.isFirstZanpakutoChosen(),
                 player.getMainHandItem().is(ModItems.ASAUCHI.get()) && !SheathedWeapon.is(player.getMainHandItem()), player.onGround(), still,
                 LAST_DAMAGE.getOrDefault(player.getUUID(), Long.MIN_VALUE), now);
         if (result == StartResult.STARTED) {
             JinzenSession session = new JinzenSession(!character.isInnerWorldAwakened(), now, random);
-            ACTIVE.put(player.getUUID(), new Active(session, player.position(), player.getInventory().selected));
+            ACTIVE.put(player.getUUID(), new Active(session, player.position(), player.getInventory().selected, null));
             NetworkHandler.sendToPlayer(JinzenStateS2C.start(session.duration(), session.focusTest()), player);
         } else if (result != StartResult.NOT_OPEN) {
             player.displayClientMessage(Component.translatable("message.bleachmod.jinzen." + result.name().toLowerCase(java.util.Locale.ROOT)), true);
         }
         return result;
+    }
+
+    private static boolean still(ServerPlayer player) {
+        double dx = player.getX() - player.xo, dz = player.getZ() - player.zo;
+        Vec3 motion = player.getDeltaMovement();
+        return dx * dx + dz * dz <= JinzenSession.START_SPEED_SQ
+                && motion.x * motion.x + motion.z * motion.z <= JinzenSession.START_SPEED_SQ;
+    }
+
+    /** B4: a Shinigami whose chosen first Zanpakuto has a ready questline. Nobody else's meditation changes. */
+    private static boolean leadsInside(PlayerData data) {
+        return data != null && data.getStatus().hasCreatedCharacter()
+                && com.bleachmod.Reference.RACE_SHINIGAMI.equals(data.getCharacter().getRace())
+                && data.getCharacter().isFirstZanpakutoChosen()
+                && ShikaiTrial.required(data.getCharacter().getZanpakutoIdentity());
+    }
+
+    /** The chosen sword, drawn, in the main hand. */
+    private static boolean holds(ServerPlayer player, String identity) {
+        return FirstZanpakutoChoice.option(identity)
+                .map(option -> player.getMainHandItem().is(FirstZanpakutoChoice.sword(option))).orElse(false)
+                && !SheathedWeapon.is(player.getMainHandItem());
+    }
+
+    /** Same protections as the first meditation (ground, still, no recent damage, sword in hand), and never around combat. */
+    private static StartResult startInnerWorld(ServerPlayer player, PlayerData data, long now, Random random) {
+        if (!player.isAlive() || player.isSpectator()) return StartResult.NOT_OPEN;
+        String identity = data.getCharacter().getZanpakutoIdentity();
+        StartResult result = gate(true, false, true, player.onGround(), still(player),
+                LAST_DAMAGE.getOrDefault(player.getUUID(), Long.MIN_VALUE), now);
+        if (!holds(player, identity)) result = StartResult.NO_SWORD;
+        if (result == StartResult.STARTED) result = refusal(InnerWorldService.check(player, data, identity));
+        if (result == StartResult.STARTED) {
+            JinzenSession session = new JinzenSession(false, now, random);
+            ACTIVE.put(player.getUUID(), new Active(session, player.position(), player.getInventory().selected, identity));
+            NetworkHandler.sendToPlayer(JinzenStateS2C.start(session.duration(), false), player);
+        } else {
+            player.displayClientMessage(Component.translatable("message.bleachmod.jinzen." + result.name().toLowerCase(java.util.Locale.ROOT)), true);
+        }
+        return result;
+    }
+
+    private static StartResult refusal(InnerWorldService.Block block) {
+        return switch (block) {
+            case OK -> StartResult.STARTED;
+            case IN_COMBAT -> StartResult.IN_COMBAT;
+            case NOT_SAFE, INSIDE -> StartResult.NOT_SAFE;
+            case UNAVAILABLE -> StartResult.UNAVAILABLE;
+        };
     }
 
     /** Per-tick upkeep: cancel conditions first, then the timing. */
@@ -95,7 +149,8 @@ public final class JinzenService {
         if (active == null) return Outcome.NONE;
         JinzenSession session = active.session();
         if (!player.isAlive() || player.isSpectator() || player.getInventory().selected != active.slot()
-                || !player.getMainHandItem().is(ModItems.ASAUCHI.get()) || SheathedWeapon.is(player.getMainHandItem()) || !player.onGround()
+                || !(active.innerWorld() == null ? player.getMainHandItem().is(ModItems.ASAUCHI.get()) && !SheathedWeapon.is(player.getMainHandItem())
+                        : holds(player, active.innerWorld()) && !data.getStatus().isInCombat()) || !player.onGround()
                 || horizontalSq(player.position(), active.origin()) > JinzenSession.MOVE_LIMIT_SQ) return cancel(player);
         int noise = session.noiseStartingAt(now);
         if (noise >= 0 && session.running()) warn(player, noise, now);
@@ -112,6 +167,7 @@ public final class JinzenService {
 
     /** The key was released: the attempt is cancelled with no penalty. */
     public static Outcome stop(ServerPlayer player) {
+        InnerWorldService.cancelExit(player);
         return active(player) ? cancel(player) : Outcome.NONE;
     }
 
@@ -139,6 +195,15 @@ public final class JinzenService {
         }
         if (state == JinzenSession.State.CANCELLED) return Outcome.CANCELLED;
         NetworkHandler.sendToPlayer(JinzenStateS2C.end(JinzenStateS2C.PASSED), player);
+        if (active.innerWorld() != null) {
+            InnerWorldService.Block block = InnerWorldService.enter(player, data, active.innerWorld());
+            if (block != InnerWorldService.Block.OK) {
+                player.displayClientMessage(Component.translatable("message.bleachmod.jinzen."
+                        + refusal(block).name().toLowerCase(java.util.Locale.ROOT)), true);
+                return Outcome.CANCELLED;
+            }
+            return Outcome.OPENED;
+        }
         if (active.session().focusTest()) {
             data.getCharacter().setInnerWorldAwakened(true);
             player.displayClientMessage(Component.translatable("message.bleachmod.jinzen.awakened"), false);

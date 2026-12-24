@@ -76,7 +76,7 @@ public final class OrderBaseGameTests {
         helper.assertTrue(Reference.RACE_SHINIGAMI.equals(loaded.getCharacter().getRace()), "Race lost");
         helper.assertTrue(loaded.getResources().getTrainingPoints() == 77f, "SP lost");
         helper.assertTrue(loaded.getPlayerQuestData().isCompleted(OrderEligibility.M1_KEY), "Quest completion lost");
-        helper.assertTrue(loaded.save().getInt("schemaVersion") == 14, "Reload must write schema 14");
+        helper.assertTrue(loaded.save().getInt("schemaVersion") == 15, "Reload must write schema 15");
         helper.succeed();
     }
 

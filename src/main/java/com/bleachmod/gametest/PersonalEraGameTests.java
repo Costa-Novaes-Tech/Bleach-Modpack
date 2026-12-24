@@ -223,7 +223,7 @@ public final class PersonalEraGameTests {
         PlayerData fresh = new PlayerData();
         fresh.getCharacter().raisePersonalEra(6);
         CompoundTag tag = fresh.save();
-        h.assertTrue(tag.getInt("schemaVersion") == 14, "Save schema should be 14");
+        h.assertTrue(tag.getInt("schemaVersion") == 15, "Save schema should be 15");
         PlayerData again = new PlayerData(); again.load(tag);
         h.assertTrue(again.getCharacter().getPersonalEra() == 6, "Schema 11 era must not be recomputed");
         h.succeed();

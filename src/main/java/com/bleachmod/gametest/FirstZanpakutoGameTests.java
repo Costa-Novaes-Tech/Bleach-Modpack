@@ -177,7 +177,7 @@ public final class FirstZanpakutoGameTests {
         h.assertTrue(again.getCharacter().isAsauchiReleaseLegacy() && ProgressionService.canPurchaseForm(again, "shikai"), "Discovered Asauchi Shikai is no longer purchasable");
         PlayerData plain = asSchema11(fresh());
         h.assertTrue(!plain.getCharacter().isAsauchiReleaseLegacy() && !plain.getCharacter().isFirstZanpakutoChosen(), "Plain Asauchi save got flags");
-        h.assertTrue(plain.save().getInt("schemaVersion") == 14, "Save not written as schema 14");
+        h.assertTrue(plain.save().getInt("schemaVersion") == 15, "Save not written as schema 15");
         h.succeed();
     }
 
