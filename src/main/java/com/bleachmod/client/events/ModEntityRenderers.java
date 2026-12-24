@@ -40,6 +40,7 @@ public class ModEntityRenderers {
         event.registerEntityRenderer(ModEntities.GRAND_FISHER_LURE.get(), com.bleachmod.client.model.GrandFisherLureRenderer::new);
         event.registerEntityRenderer(ModEntities.STORY_MENOS.get(), com.bleachmod.client.model.StoryMenosRenderer::new);
         event.registerEntityRenderer(ModEntities.STORY_RENJI_KARAKURA.get(), com.bleachmod.client.model.StoryRenjiRenderer::new);
+        com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.register(event);
         event.registerEntityRenderer(ModEntities.TRAINING_URURU.get(), TrainingActorRenderer::new);
         event.registerEntityRenderer(ModEntities.TRAINING_URAHARA.get(), TrainingActorRenderer::new);
         event.registerEntityRenderer(ModEntities.ICE_DRAGON.get(), com.bleachmod.client.model.IceDragonRenderer::new);
@@ -62,6 +63,7 @@ public class ModEntityRenderers {
     public static void registerLayerDefinitions(
             EntityRenderersEvent.RegisterLayerDefinitions event
     ) {
+        com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.register(event);
         event.registerLayerDefinition(com.bleachmod.client.model.IceArmorLayer.LAYER, com.bleachmod.client.model.IceArmorLayer::createLayer);
         event.registerLayerDefinition(com.bleachmod.client.model.ZanpakutoSheathLayer.LAYER, com.bleachmod.client.model.ZanpakutoSheathLayer::createLayer);
     }

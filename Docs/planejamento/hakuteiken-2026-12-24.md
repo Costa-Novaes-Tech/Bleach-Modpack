@@ -271,16 +271,18 @@ Cálculo por quadro em ms, média / p95, sem o desenho da placa. O aviso agora t
 | **2** | Asas nascendo | Uma onda de pétalas vem do chão e dos lados, toma a forma das asas e vira luz, no mesmo tempo de preparo |
 | **3** | Asas abertas | Penas soltas, com espaço entre elas, duas caudas longas e contorno roxo mais fino |
 | **4** | Rastro e fim | Muitas pétalas brancas ficam no caminho e caem; mais pétalas no fim |
-| **5** | Arco | Dourado claro |
+| **5** | Arco | ~~Dourado claro~~ Da mesma luz da ave (correção do usuário, 24/12) |
 
 **Não entra:** o quadro branco com desenho em tinta e o fundo vermelho-escuro, que é o cenário daquela batalha.
 **Não muda:** dano, custo, recarga, alcance, largura, tempos e o tick de cada acerto. Continuam as opções de clarões, de movimento reduzido e de partículas.
 
 ### Entrega do acabamento (24/12/2026)
 
+**Aprovado pelo usuário em 24/12/2026, com uma correção já feita:** o anel não é dourado na obra; tem a cor da ave. Os vídeos `hakuteiken-acabamento-` são de antes da correção e ainda o mostram dourado; `hakuteiken-anel-branco.jpg` e `.mp4` mostram como ficou.
+
 **O que se vê**
 - **Preparo:** pétalas brancas e rosadas saem do chão e dos lados, tomam a forma das asas e viram luz, com fios brancos do peito às pontas. Em primeira pessoa, elas passam pelos dois lados.
-- **Asas abertas:** 30 lanças de luz por lado, com céu entre as pontas, peito em V, duas caudas longas, contorno roxo mais fino e arco dourado claro. Na forma ativa, as mesmas asas menores e translúcidas.
+- **Asas abertas:** 30 lanças de luz por lado, com céu entre as pontas, peito em V, duas caudas longas, contorno roxo mais fino e o arco, da mesma luz da ave. Na forma ativa, as mesmas asas menores e translúcidas.
 - **Investida:** ave de luz com bico, olho, crista, asas em camadas e leque de cauda. A espada sai da ponta do bico. Em primeira pessoa, o bico e a lâmina ficam à frente e as asas dos dois lados.
 - **Rastro e fim:** pétalas brancas ficam no caminho e caem; a ave e as asas se desfazem em pétalas.
 

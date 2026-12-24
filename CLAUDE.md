@@ -34,7 +34,7 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
 - Nunca remova acesso de saves antigos: mudança de save ganha migração leniente e GameTest.
 - Prêmio de missão de capacidade só **disponibiliza**; quem compra é o jogador com SP (decisões D3, D5, R-1).
 - Todo GameTest existente tem de continuar passando; nunca desative nem afrouxe teste.
-- **Visual novo liberado** (o congelamento acabou em 24/12/2026, por decisão do usuário). Fidelidade à obra em primeiro lugar, adaptação funcional, bonita e com o melhor desempenho possível; cobrir a tela não é problema. Todo visual novo começa pelo agente `bleach-designer` (estudo da obra, desenho e ficha), e a produção vem depois da aprovação do usuário.
+- **Visual novo liberado** (o congelamento acabou em 24/12/2026, por decisão do usuário). Fidelidade à obra em primeiro lugar, adaptação funcional, bonita e com o melhor desempenho possível; cobrir a tela não é problema. Todo visual novo começa pelo agente `bleach-designer` (estudo da obra, desenho e ficha), e a produção vem depois da aprovação do usuário. **Ver os quadros do mangá e do anime citados é obrigatório** (pedido do usuário, 24/12/2026): resumo em texto não basta, e nada é chamado de fiel sem a comparação lado a lado. Não espere o usuário lembrar da obra.
 - **Higiene adiada:** não reorganize o repositório, não mova evidências e não mexa em `GEMINI.md` nem em `.agents/` sem o usuário falar com a equipe.
 - Commit e push só na branch de trabalho da sessão. PR só se o usuário pedir.
 

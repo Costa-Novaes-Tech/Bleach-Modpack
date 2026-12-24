@@ -1,0 +1,112 @@
+package com.bleachmod.client.spirit;
+
+import com.bleachmod.entity.ZanpakutoSpiritEntity.Stance;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.*;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.util.*;
+
+/** The two spirits as the renderer moves them, without a client: bones, textures, cloth that stays outside, and time that does not depend on the frames. */
+public final class SpiritModelRegression {
+    private SpiritModelRegression() { }
+    private record Actor(SpiritMotion motion, ModelPart body, SpiritMotion.Frame frame) { }
+    private record Box(String name, Matrix4f model, Matrix4f inverse, float[] c) { }
+    /** Pixels something that hangs may sink into something solid. A sixteenth of a block each. */
+    private static final float SKIN_DEEP = 1.3F;
+
+    private static Actor actor(boolean doll) {
+        var root = LayerDefinition.create(PlayerModel.createMesh(CubeDeformation.NONE, false), 64, 64).bakeRoot(); var pieces = (doll ? SpiritGeometry.benihime() : SpiritGeometry.senbonzakura()).bakeRoot();
+        ModelPart head = root.getChild("head"), body = root.getChild("body"), right = root.getChild("right_leg"), left = root.getChild("left_leg"); var frame = new SpiritMotion.Frame(); frame.seed = 3;
+        return new Actor(doll ? new BenihimeMotion(pieces, head, body, right, left) : new SenbonzakuraMotion(pieces, head, body, right, left), root, frame);
+    }
+    private static void at(Actor a, double time, Stance stance, double since, double walked) { var f = a.frame; f.time = 1000 + time; f.pose = stance; f.poseTime = (float) (time - since); f.z = walked; f.yaw = 0; a.motion.update(f); }
+
+    public static void bonesAndTexturesExist() {
+        for (boolean doll : new boolean[]{false, true}) {
+            var motion = actor(doll).motion; for (String bone : doll ? SpiritGeometry.BENIHIME : SpiritGeometry.SENBONZAKURA) check(motion.part(bone.substring(bone.indexOf('/') + 1)) != null, bone);
+            for (String bone : doll ? List.of("lock_r_2", "lock_l_2", "bag_r", "bag_l", "loop_r", "ear_l", "skirt_2", "thread_5", "sword") : List.of("tail_3", "sode_r", "sode_l", "sash_r_1", "sash_l_1", "crest", "sword")) motion.part(bone);
+            String name = doll ? "benihime" : "senbonzakura"; var skin = read(name); var pieces = read(name + "_pieces"); check(skin.getWidth() == 64 && skin.getHeight() == 64 && pieces.getWidth() == 128 && pieces.getHeight() == 64, name + " sheet size");
+        }
+    }
+    /** Only face, neck and hands: nothing on her limbs or below the collar has the color of porcelain. */
+    public static void dollIsDressed() {
+        var skin = read("benihime"); for (int y = 16; y < 64; y++) for (int x = 0; x < 64; x++) { boolean collar = y < 26 && x >= 20 && x < 28; int p = skin.getRGB(x, y); if (!collar && p >>> 24 > 0) check((p >> 8 & 255) < 90, "bare skin at " + x + "," + y); }
+        var a = actor(true); for (var stance : Stance.values()) for (double t = 0; t < 60; t += 1) { at(a, t, stance, 0, 0); for (int i = 0; i < 2; i++) { String s = i == 0 ? "r" : "l"; check(a.motion.part("arm_" + s).visible && a.motion.part("fore_" + s).visible, "sleeve missing"); check(a.motion.elbow[i].distance(a.motion.shoulder[i]) < SpiritMotion.UPPER + .01F && a.motion.elbow[i].distance(a.motion.hand[i]) < SpiritMotion.LOWER + .01F, "arm longer than its sleeve"); } }
+    }
+    public static void nothingHangsThroughTheBody() {
+        for (boolean doll : new boolean[]{false, true}) for (var stance : Stance.values()) for (boolean reduced : new boolean[]{false, true}) {
+            var a = actor(doll); a.frame.reduced = reduced; boolean walking = stance == Stance.WALK || stance == Stance.GUARD; int n = 0; double walked = 0;
+            for (double t = 0; t < 130; t += .5) {
+                var now = t < 20 ? Stance.IDLE : stance; double since = t < 20 ? 0 : 20; if (stance.ticks > 0 && t >= 20 + stance.ticks) { now = stance.next(); since = 20 + stance.ticks; } if (walking && t > 40 && t < 100) walked += .035;
+                at(a, t, now, since, walked); if (n++ % 2 == 0) cross(a, doll, stance + (reduced ? " reduced" : "") + " at " + t);
+            }
+        }
+    }
+    private static void cross(Actor a, boolean doll, String when) {
+        var solid = new ArrayList<Box>(); for (String name : doll ? List.of("body", "head", "skirt_0", "arm_r", "arm_l", "fore_r", "fore_l") : List.of("body", "head", "hips", "leg_r", "leg_l", "arm_r", "arm_l", "fore_r", "fore_l")) solid.addAll(boxes(a.motion.part(name), name));
+        for (String name : doll ? List.of("back_0", "back_1", "back_2", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "bag_r", "bag_l") : List.of("tail_0", "tail_1", "tail_2", "tail_3", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "ribbon_r_0", "ribbon_r_1", "ribbon_l_0", "ribbon_l_1", "sash_r_0", "sash_r_1", "sash_l_0", "sash_l_1", "sode_r", "sode_l"))
+            for (var box : boxes(a.motion.part(name), name)) for (int i = 0; i <= 2; i++) for (int j = 0; j <= 4; j++) for (int k = 0; k <= 2; k++) {
+                var c = box.c; var p = box.model.transformPosition(new Vector3f(c[0] + (c[3] - c[0]) * i / 2, c[1] + (c[4] - c[1]) * j / 4, c[2] + (c[5] - c[2]) * k / 2).div(16));
+                for (var s : solid) {
+                    // Where it is sewn: the roots of the hair, and a sleeve with its own arm.
+                    if (name.equals("tail_0") && s.name.contains("knot") || name.equals("back_0") && s.name.startsWith("head") || name.startsWith("bag") && (s.name.startsWith("fore_" + name.charAt(4)) || s.name.startsWith("arm_" + name.charAt(4)))) continue;
+                    var q = s.inverse.transformPosition(new Vector3f(p)).mul(16); float deep = Math.min(Math.min(Math.min(q.x - s.c[0], s.c[3] - q.x), Math.min(q.y - s.c[1], s.c[4] - q.y)), Math.min(q.z - s.c[2], s.c[5] - q.z));
+                    check(deep < SKIN_DEEP, name + " is " + deep + " px inside " + s.name + ", " + when);
+                }
+            }
+    }
+    private static List<Box> boxes(ModelPart part, String name) {
+        var all = new ArrayList<Box>(); part.visit(new PoseStack(), (pose, path, i, c) -> { if (path.contains("bow") || path.contains("star")) return; var m = new Matrix4f(pose.pose()); all.add(new Box(name + path, m, new Matrix4f(m).invert(), new float[]{c.minX, c.minY, c.minZ, c.maxX, c.maxY, c.maxZ})); }); return all;
+    }
+    /** The fast drawing puts every vertex where the model parts would. */
+    public static void meshDrawsWhatThePartsWouldDraw() {
+        for (boolean doll : new boolean[]{false, true}) {
+            var a = actor(doll); for (double t = 0; t < 50; t += .5) at(a, t, t < 20 ? Stance.GUARD : Stance.ATTACK, t < 20 ? 0 : 20, 0); var pieces = a.motion.part("");
+            var slow = new Drawn(); pieces.render(new PoseStack(), slow, 7, 9); var fast = new Drawn(); (doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces)).render(new PoseStack(), fast, 7, 9, false);
+            var left = sorted(slow.vertices); var right = sorted(fast.vertices); check(left.size() == right.size() && left.size() > 1500, "vertex count " + left.size() + " " + right.size());
+            for (int i = 0; i < left.size(); i++) for (int k = 0; k < 8; k++) check(Math.abs(left.get(i)[k] - right.get(i)[k]) < 2e-3F, "vertex " + i + " value " + k + ": " + left.get(i)[k] + " " + right.get(i)[k]);
+            // Seen from three blocks away: about half of it, and every side that looks at the camera.
+            var far = new PoseStack(); far.translate(.3, -1, -3); var whole = new Drawn(); pieces.render(far, whole, 7, 9); var seen = new Drawn(); (doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces)).render(far, seen, 7, 9, true);
+            int looking = 0; for (int i = 0; i < whole.vertices.size(); i += 4) { var v = whole.vertices.get(i); if (v[0] * v[5] + v[1] * v[6] + v[2] * v[7] < -1e-3F) looking++; }
+            check(seen.vertices.size() / 4 >= looking && seen.vertices.size() < whole.vertices.size() * .72, "sides seen: " + seen.vertices.size() / 4 + " of " + whole.vertices.size() / 4 + ", looking " + looking);
+        }
+    }
+    /** Sides by sides: a side is its four vertices in order, and sides are matched by their place in the texture and in space. */
+    private static List<float[]> sorted(List<float[]> vertices) {
+        var sides = new ArrayList<List<float[]>>(); for (int i = 0; i < vertices.size(); i += 4) sides.add(vertices.subList(i, i + 4));
+        Comparator<List<float[]>> order = Comparator.comparingInt(s -> 0); for (int c : new int[]{3, 4, 0, 1, 2}) { int k = c; order = order.thenComparingInt(s -> Math.round(s.stream().map(v -> v[k]).reduce(0F, Float::sum) * 500)); }
+        sides.sort(order); return sides.stream().flatMap(List::stream).toList();
+    }
+    private static final class Drawn implements com.mojang.blaze3d.vertex.VertexConsumer {
+        final List<float[]> vertices = new ArrayList<>(); private float[] v;
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer vertex(double x, double y, double z) { v = new float[8]; v[0] = (float) x; v[1] = (float) y; v[2] = (float) z; return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer color(int r, int g, int b, int a) { check(r == 255 && a == 255, "color"); return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer uv(float a, float b) { v[3] = a; v[4] = b; return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer overlayCoords(int a, int b) { check(a == 9, "overlay"); return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer uv2(int a, int b) { check(a == 7, "light"); return this; }
+        @Override public com.mojang.blaze3d.vertex.VertexConsumer normal(float x, float y, float z) { v[5] = x; v[6] = y; v[7] = z; return this; }
+        @Override public void endVertex() { vertices.add(v); }
+        @Override public void defaultColor(int r, int g, int b, int a) { }
+        @Override public void unsetDefaultColor() { }
+    }
+    /** Whoever arrives in the middle of an attack sees the same arm and the same blade. */
+    public static void lateObserverSeesTheSameMoment() {
+        for (boolean doll : new boolean[]{false, true}) for (var stance : List.of(Stance.GUARD, Stance.ATTACK, Stance.NAME)) {
+            var early = actor(doll); for (double t = 0; t <= 42; t += .25) at(early, t, t < 30 ? Stance.IDLE : stance, t < 30 ? 0 : 30, 0); var late = actor(doll); at(late, 42, stance, 30, 0);
+            check(early.motion.hand[0].distance(late.motion.hand[0]) < .7F && early.motion.hand[1].distance(late.motion.hand[1]) < .7F && Math.abs(early.motion.sword.dot(late.motion.sword)) > .998F, doll + " " + stance + " differs for a late observer: " + early.motion.hand[0].distance(late.motion.hand[0]) + " " + early.motion.hand[1].distance(late.motion.hand[1]));
+        }
+    }
+    public static void movementDoesNotDependOnFrames() {
+        for (boolean doll : new boolean[]{false, true}) {
+            var slow = actor(doll); var fast = actor(doll); for (int i = 0; i <= 80; i++) at(slow, i, i < 40 ? Stance.GUARD : Stance.ATTACK, i < 40 ? 0 : 40, 0); for (int i = 0; i <= 640; i++) at(fast, i / 8.0, i < 320 ? Stance.GUARD : Stance.ATTACK, i < 320 ? 0 : 40, 0);
+            for (String bone : doll ? List.of("lock_r_2", "back_2", "bag_r", "skirt_0", "head") : List.of("tail_3", "sash_r_1", "sode_r", "head")) { var p = slow.motion.part(bone); var q = fast.motion.part(bone); double far = Math.sqrt(Math.pow(p.x - q.x, 2) + Math.pow(p.y - q.y, 2) + Math.pow(p.z - q.z, 2)); check(far < 2 && Double.isFinite(far), bone + " is " + far + " px away at 20 frames per second"); }
+        }
+    }
+    private static BufferedImage read(String name) { try (var in = SpiritModelRegression.class.getResourceAsStream("/assets/bleachmod/textures/entity/spirit/" + name + ".png")) { check(in != null, name + ".png is missing"); return ImageIO.read(in); } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); } }
+    private static void check(boolean ok, String what) { if (!ok) throw new AssertionError(what); }
+}
