@@ -167,7 +167,7 @@ Imagens comparadas com as referências. O desenho segue como está, com dois aju
 
 ## 12. Passo 1 produzido: os dois espíritos no jogo (24/12)
 
-**Aprovado pelo usuário em 24/12/2026, com cinco ajustes de aparência**, vistos na comparação com o anime e o mangá: na Senbonzakura, a flor da testa em pétalas largas, as placas douradas das bochechas e a armadura do peito continuando nos ombros; na Benihime, laços de cabelo grossos e lábios claros. Os ajustes prontos estão no fim desta seção; o passo 2 vai para a seção 13.
+**Aprovado pelo usuário em 24/12/2026, com cinco ajustes de aparência**, vistos na comparação com o anime e o mangá: na Senbonzakura, a flor da testa em pétalas largas, as placas douradas das bochechas e a armadura do peito continuando nos ombros; na Benihime, laços de cabelo grossos e lábios claros. Os ajustes prontos estão no fim desta seção; o passo 2 está na seção 13.
 
 ![Frente, lado, costas e rosto](espiritos-previa-quadro.jpg)
 ![Poses](espiritos-previa-poses.jpg)
@@ -228,6 +228,8 @@ Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espirito
 
 ### Os cinco ajustes (24/12)
 
+**Aprovados pelo usuário em 24/12/2026, com uma correção:** a Benihime da obra não tem mangas. Conferido no cap. 664, no ep. 408 e na arte do *Brave Souls*: os braços são nus do ombro ao pulso, com mãos articuladas. O critério 3 da ficha ("só rosto, pescoço e mãos") estava errado; passa a ser rosto, pescoço, braços e mãos, com tronco e saia cobertos.
+
 ![Depois dos ajustes](espiritos-ajuste-quadro.jpg)
 ![A 10 blocos, de noite, a 24 blocos e com a boneca](espiritos-ajuste-distancias.jpg)
 
@@ -266,3 +268,62 @@ Quadros vistos: Senbonzakura nos eps. 231, 252, 254 e 263 e na arte do jogo *Bra
 - Além de 30 blocos entra um corpo simples, sem dedos, laços detalhados nem física de cabelo. A troca aparece se alguém procurar por ela.
 - A tabela de custo mais acima é a da primeira prévia.
 - **Testes:** 728 de 728 GameTests (com mundo de teste novo) e 281 de 281 regressões.
+
+## 13. Passo 2 produzido: o espelho e três pares de árvores (24/12)
+
+![A avenida de quatro pontos, de dia e de noite](espelho-previa-quadro.jpg)
+![O mesmo ponto sem e com o reflexo](espelho-previa-comparacao.jpg)
+
+Vídeo: [a avenida, com e sem reflexo, de dia e de noite](espelho-previa-avenida.mp4).
+
+**Como ver no jogo:** `/bleachdev mirror open` sobe a avenida no ar, perto do jogador. `open plain` sobe sem o reflexo. `clear` desfaz tudo e devolve o jogador ao lugar de antes. Sair ou fechar o servidor também desfaz; se o jogo travar com ela aberta, os blocos ficam lá em cima. Não há missão, entrada pelo Jinzen, dimensão nem save.
+
+**O que se vê**
+- Cada árvore continua, embaixo da água, numa espada de 16 blocos, com o fio virado para dentro da avenida. O samurai continua na espada dele. O jogador não tem reflexo.
+- O reflexo é uma segunda construção, como na seção 3. Ele fica certo de qualquer ponto, porque está mesmo ali.
+- A espada do samurai acompanha quando ele anda. É desenhada junto com ele, sem entidade nova.
+
+**Medida, mesmo ponto e mesma cena** (tempo do quadro inteiro, mediana de 52 quadros, média de duas rodadas, 854 x 480):
+
+| Olho | Com reflexo | Sem reflexo | Chão de pedra no lugar do espelho |
+|---|---|---|---|
+| Do alto | 20,9 ms | 19,9 ms | 20,2 ms |
+| Rente ao chão | 16,9 ms | 17,2 ms | 18,6 ms |
+| De longe | 16,8 ms | 15,6 ms | 17,4 ms |
+| Primeira pessoa | 17,3 ms | 16,8 ms | 19,3 ms |
+| Andando | 19,0 ms | 19,1 ms | 18,8 ms |
+| Rente ao chão, de noite | 18,5 ms | 17,8 ms | 20,7 ms |
+| **Média** | **18,2 ms** | **17,7 ms** | **19,2 ms** |
+
+O reflexo custa em média 0,5 ms (3%). A mesma cena variou até 4 ms entre uma rodada e outra, então a diferença está dentro do ruído: dá para dizer que o reflexo é barato, não o valor exato dele. O chão de espelho também não saiu mais caro que um chão de pedra.
+
+**Contra os limites da seção 6**
+
+| Ponto | Limite | Aqui |
+|---|---|---|
+| Blocos de árvores e lâminas | Perto de 15 mil | 3.822 em três pares (593 por árvore, 44 por lâmina). Dez pares dão perto de 12,7 mil, por conta |
+| Montagem | Em partes, antes da entrada | 900 blocos por tick no comando. A avenida inteira de uma vez, com 7.543 blocos: 15 ms típicos, 109 ms na primeira |
+| Troca no momento do nome | Perto de 3 mil por par | Perto de 2,5 mil por par, por conta. **A troca em si não foi feita nem medida:** é do passo 3 |
+| Espírito | 1 por jogador, sem partícula constante | Cumprido |
+
+Nada passou do limite, então não proponho corte agora. Se a troca do nome travar, vale o que a seção 6 já diz: trocar só os 5 pares mais próximos.
+
+**O que está mais fraco ou não foi visto**
+- O céu, a lua, a névoa rosa e a luz são do passo 3. Aqui aparece o céu comum do mundo: de dia a água fica azul-acinzentada, e não o roxo-escuro do desenho. De noite ela já fica como no desenho.
+- Do alto e de longe se vê a borda do chão. Na dimensão a névoa cobre isso.
+- As espadas não têm o halo rosa do desenho. Só o fio brilha. O halo seria desenho extra por cima dos blocos e não foi feito nem medido.
+- O reflexo não mostra pétalas, golpes nem o ataque do samurai: a espada dele fica parada, em pé.
+- Só três pares foram medidos. A avenida completa, com dez, ainda não.
+- Não testei com shaders nem numa placa de vídeo de verdade: aqui o desenho é feito pelo processador, o que pesa muito mais. Vale a comparação entre as colunas, não o número absoluto.
+
+**Testes:** 731 de 731 GameTests, 3 novos (o bloco, o tamanho e o espaço livre da avenida, subir só no ar e não deixar nada). 282 de 282 regressões, 1 nova (faces no mesmo plano).
+
+**Junto, dois consertos da parte A:** o broche dourado do ombro piscava em listras por estar no mesmo plano do quimono, e foi afastado. As ombreiras voltaram ao teste de atravessamento, contra tudo menos o próprio braço. O teste passou a usar o tamanho desenhado das peças, e a junta do ombro tem folga própria de 2,8 px, porque gira dentro do tronco. No ataque a ombreira entrava um pouco demais na cabeça; ficou mais baixa. Os vídeos dos espíritos são de antes desses dois consertos; o quadro parado é de depois.
+
+**Aprovado pelo usuário em 24/12**, junto da construção do mundo completo da Senbonzakura com três ajustes, achados na comparação com o desenho:
+
+1. **As lâminas parecem postes.** Têm de se ler como katanas: fio limpo, ponta inclinada e brilho rosa, como no desenho.
+2. **As árvores estão simples demais.** Falta a base alargada do tronco e uma copa irregular e pendente.
+3. **A água fica azul-acinzentada de dia.** Na dimensão ela é sempre roxo-escura.
+
+Entram também os 10 pares, o céu com a lua, a névoa e a luz, e a cena do nome, medida antes do acabamento. O resultado vai para a seção 14.

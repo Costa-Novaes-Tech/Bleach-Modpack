@@ -18,6 +18,8 @@ public final class SpiritModelRegression {
     private record Box(String name, Matrix4f model, Matrix4f inverse, float[] c) { }
     /** Pixels something that hangs may sink into something solid. A sixteenth of a block each. */
     private static final float SKIN_DEEP = 1.3F;
+    /** The shoulder of the samurai turns in its joint, which is inside the trunk: that much of its armor is always in there, and no more in any stance. */
+    private static final float JOINT_DEEP = 2.8F;
 
     private static Actor actor(boolean doll) {
         var pieces = (doll ? SpiritGeometry.benihime() : SpiritGeometry.senbonzakura()).bakeRoot(); var frame = new SpiritMotion.Frame(); frame.seed = 3; return new Actor(doll ? new BenihimeMotion(pieces) : new SenbonzakuraMotion(pieces), frame);
@@ -56,21 +58,49 @@ public final class SpiritModelRegression {
         }
     }
     private static void cross(Actor a, boolean doll, String when) {
-        var solid = new ArrayList<Box>(); for (String name : doll ? List.of("body", "head", "skirt_0", "arm_r", "arm_l", "fore_r", "fore_l") : List.of("body", "head", "hips", "leg_r", "leg_l", "arm_r", "arm_l", "fore_r", "fore_l")) solid.addAll(boxes(a.motion.part(name), name));
-        for (String name : doll ? List.of("back_0", "back_1", "back_2", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "bag_r", "bag_l") : List.of("tail_0", "tail_1", "tail_2", "tail_3", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "ribbon_r_0", "ribbon_r_1", "ribbon_l_0", "ribbon_l_1", "sash_r_0", "sash_r_1", "sash_l_0", "sash_l_1"))
-            for (var box : boxes(a.motion.part(name), name)) for (int i = 0; i <= 2; i++) for (int j = 0; j <= 4; j++) for (int k = 0; k <= 2; k++) {
+        var solid = new ArrayList<Box>(); for (String name : doll ? List.of("body", "head", "skirt_0", "arm_r", "arm_l", "fore_r", "fore_l") : List.of("body", "head", "hips", "leg_r", "leg_l", "arm_r", "arm_l", "fore_r", "fore_l")) solid.addAll(boxes(a.motion.part(name), name, doll));
+        for (String name : doll ? List.of("back_0", "back_1", "back_2", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "bag_r", "bag_l") : List.of("tail_0", "tail_1", "tail_2", "tail_3", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "ribbon_r_0", "ribbon_r_1", "ribbon_l_0", "ribbon_l_1", "sash_r_0", "sash_r_1", "sash_l_0", "sash_l_1", "sode_r", "sode_l"))
+            for (var box : boxes(a.motion.part(name), name, doll)) for (int i = 0; i <= 2; i++) for (int j = 0; j <= 4; j++) for (int k = 0; k <= 2; k++) {
                 var c = box.c; var p = box.model.transformPosition(new Vector3f(c[0] + (c[3] - c[0]) * i / 2, c[1] + (c[4] - c[1]) * j / 4, c[2] + (c[5] - c[2]) * k / 2).div(16));
                 for (var s : solid) {
                     // Where it is sewn: the roots of the hair, and a sleeve with its own arm.
                     if (name.equals("tail_0") && s.name.contains("knot") || name.equals("back_0") && s.name.startsWith("head") || name.startsWith("bag") && (s.name.startsWith("fore_" + name.charAt(4)) || s.name.startsWith("arm_" + name.charAt(4)))) continue;
+                    // The shoulder plates are worn by their own arm.
+                    if (name.startsWith("sode") && (s.name.startsWith("arm_" + name.charAt(5)) || s.name.startsWith("fore_" + name.charAt(5)))) continue;
                     var q = s.inverse.transformPosition(new Vector3f(p)).mul(16); float deep = Math.min(Math.min(Math.min(q.x - s.c[0], s.c[3] - q.x), Math.min(q.y - s.c[1], s.c[4] - q.y)), Math.min(q.z - s.c[2], s.c[5] - q.z));
-                    check(deep < SKIN_DEEP, name + " is " + deep + " px inside " + s.name + ", " + when);
+                    check(deep < (name.startsWith("sode") && s.name.startsWith("body") ? JOINT_DEEP : SKIN_DEEP), name + " is " + deep + " px inside " + s.name + ", " + when);
                 }
             }
     }
-    private static List<Box> boxes(ModelPart part, String name) {
-        var all = new ArrayList<Box>(); part.visit(new PoseStack(), (pose, path, i, c) -> { if (path.contains("bow") || path.contains("star")) return; var m = new Matrix4f(pose.pose()); all.add(new Box(name + path, m, new Matrix4f(m).invert(), new float[]{c.minX, c.minY, c.minZ, c.maxX, c.maxY, c.maxZ})); }); return all;
+    private static final Map<String, float[]> DOLL = SpiritGeometry.benihimeBoxes(), SAMURAI = SpiritGeometry.senbonzakuraBoxes();
+    private static List<Box> boxes(ModelPart part, String name, boolean doll) { return boxes(part, name, doll, List.of("bow", "star")); }
+    /** With the size that is drawn: a model part only keeps the whole pixels its texture was laid out for. */
+    private static List<Box> boxes(ModelPart part, String name, boolean doll, List<String> but) {
+        var all = new ArrayList<Box>(); part.visit(new PoseStack(), (pose, path, i, c) -> {
+            if (but.stream().anyMatch(path::contains)) return; String whole = name + path, bone = whole.substring(whole.lastIndexOf('/') + 1); var b = (doll ? DOLL : SAMURAI).get(bone); int o = i * SpiritMesh.STRIDE; if (b[o + 16] > 1) return; // only the far body, or the mirror
+            var m = new Matrix4f(pose.pose()); all.add(new Box(whole + "#" + i, m, new Matrix4f(m).invert(), Arrays.copyOfRange(b, o, o + 6)));
+        }); return all;
     }
+    /** Two sides in the same plane, one over the other, flicker in stripes. Looked for in every stance, where neither is covered by something else. Not in the thread: its pieces are one color. */
+    public static void noTwoSidesShareAPlane() {
+        for (boolean doll : new boolean[]{false, true}) for (var stance : Stance.values()) {
+            var a = actor(doll); for (double t = 0; t < 60; t += .5) { at(a, t, t < 10 ? Stance.IDLE : stance, t < 10 ? 0 : 10, stance == Stance.WALK ? t * .035 : 0); if (t % 5 == 0) flat(boxes(a.motion.part(""), "", doll, List.of("thread")), (doll ? "benihime " : "senbonzakura ") + stance + " at " + t); }
+        }
+    }
+    private static void flat(List<Box> all, String when) {
+        for (var a : all) for (int side = 0; side < 6; side++) {
+            int axis = side % 3, u = (axis + 1) % 3, v = (axis + 2) % 3; float way = side < 3 ? -1 : 1, plane = a.c[side]; var normal = a.model.transformDirection(new Vector3f().setComponent(axis, way));
+            for (var b : all) {
+                if (a == b) continue; var n = b.inverse.transformDirection(new Vector3f(normal)); int on = n.maxComponent(); if (Math.abs(n.get(on)) < .99999F) continue; float level = b.c[n.get(on) > 0 ? on + 3 : on];
+                // A point of this side that is on the side of the other one as well, and in the open.
+                for (int i = 1; i < 8; i++) for (int k = 1; k < 8; k++) {
+                    var at = new Vector3f().setComponent(axis, plane).setComponent(u, a.c[u] + (a.c[u + 3] - a.c[u]) * i / 8).setComponent(v, a.c[v] + (a.c[v + 3] - a.c[v]) * k / 8); var p = a.model.transformPosition(new Vector3f(at).div(16)); var q = b.inverse.transformPosition(new Vector3f(p)).mul(16);
+                    if (Math.abs(q.get(on) - level) > .02F || !inside(b, q, on)) continue; var out = new Vector3f(normal).mul(.03F / 16).add(p); if (all.stream().noneMatch(s -> inside(s, s.inverse.transformPosition(new Vector3f(out)).mul(16), -1))) throw new AssertionError(a.name + " and " + b.name + " share a side, " + when);
+                }
+            }
+        }
+    }
+    private static boolean inside(Box box, Vector3f p, int but) { for (int i = 0; i < 3; i++) if (i != but && (p.get(i) < box.c[i] || p.get(i) > box.c[i + 3])) return false; return true; }
     /** The fast drawing puts every vertex where the model parts would. */
     public static void meshDrawsWhatThePartsWouldDraw() {
         for (boolean doll : new boolean[]{false, true}) {
