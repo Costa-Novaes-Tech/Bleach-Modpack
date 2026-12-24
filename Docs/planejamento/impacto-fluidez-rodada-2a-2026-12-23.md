@@ -295,7 +295,7 @@ Morte do jogador, troca de forma e logout soltam tudo na hora. O preso que morre
 
 ### Testes
 
-- GameTests: **694 de 694, duas vezes, com o mundo apagado**, já com o passo 4 junto. Quatro são deste passo: cada acerto é avisado e os presos do desenho são os do servidor, nos ticks de antes (10, 62, 82, 102 e 122 com reativação no 46); o Florescer tardio; quem morre ou sai perde a esfera; e o Jardim que não floresce some no fim do prazo.
+- GameTests: **696 de 696, duas vezes, com o mundo apagado**, já com o passo 4 e as correções seguintes juntos. Quatro são deste passo: cada acerto é avisado e os presos do desenho são os do servidor, nos ticks de antes (10, 62, 82, 102 e 122 com reativação no 46); o Florescer tardio; quem morre ou sai perde a esfera; e o Jardim que não floresce some no fim do prazo.
 - `regressionTest`: **260**, um deste passo: braços na frente do aviso, tapete denso no centro, jorro no tick do dano e esfera que aperta e encolhe em cada pulso.
 - Dois testes gerais de fluxo pulam o Jardim: não há cabeça que vá a um alvo nem volta para a mão. O cenário novo cobre os dois pontos.
 - **Antes das duas rodadas limpas, cada rodada teve uma falha fora deste passo**, em testes diferentes: `missionSixBStartsOnUnevenGroundWithoutAnAnchor` e `convergenceWarnsThenDamagesOnlySixteenTargetsOnce` (este já conhecido). Cada um passou na outra rodada, com o mesmo código. Não achei a causa. O teste da missão agora diz o estado se falhar; a exigência é a mesma.
