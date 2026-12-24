@@ -98,6 +98,8 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 ### B3. Acabamento do arco do Substituto
 
+**Proposta de 24/12/2026, espera aprovação:** [a primeira hora com cara de Bleach](b3-visual-2026-12-24.md), com o levantamento de tudo o que o fim do congelamento visual destravou. Começa pelos chefes.
+
 | Item | Detalhe |
 |---|---|
 | Chefes definitivos | Shrieker, Grand Fisher, Menos e Renji usam modelos emprestados. As animações seguem os tempos já aprovados |
