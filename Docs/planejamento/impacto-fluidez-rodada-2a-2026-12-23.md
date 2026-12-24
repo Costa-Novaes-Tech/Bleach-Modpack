@@ -309,52 +309,55 @@ Morte do jogador, troca de forma e logout soltam tudo na hora. O preso que morre
 
 ## 11. Entrega do passo 4: Senkei e Ikka Senjinka (24/12/2026)
 
-A seção 10 fica reservada para o Jardim floral (passo 3), feito em paralelo.
+**Segunda versão, com katanas.** O usuário aprovou a prévia da forma e da formação ("Katanas aprovadas"). O mergulho e os vídeos finais ainda esperam revisão. Dano, custo, recarga, janela, tick do dano, alcance, alvos e aviso no chão não mudaram. O pacote de rede é o mesmo da primeira versão (`SenkeiS2C`).
 
-**Pronto, à espera da revisão.** As espadas da Ikka agora vão nos inimigos, com aviso no chão. Tempo, dano, raio, custo, recarga, bônus, janela e regra de parede são os mesmos.
-
-![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-antes-e-depois.jpg)
+![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-antes-e-depois.jpg)
 
 | Momento | O que se vê |
 |---|---|
-| **Senkei** | 56 espadas de luz com lâmina, guarda e cabo, em quatro fileiras. Formam-se em onda em 18 ticks e giram devagar, uma fileira contra a outra |
-| **Ikka, preparo** (12 ticks) | O aviso enche a área real, de raio 14. As espadas recuam e viram a ponta para quem seria ferido |
-| **Ikka, golpe** | Mergulham de todos os lados. Até quatro entram em cada alvo no tick do dano; as outras cravam no chão em volta e todas viram pétalas |
-| **Ninguém na área** | Caem no chão à frente e viram pétalas |
+| **Espada** | Katana de luz: lâmina fina de um gume, quase reta, com a curva perto da ponta; ponta cortada em ângulo, guarda quadrada pequena, cabo de um quarto do total. Miolo quase branco, contorno magenta igual dos dois lados e brilho em volta |
+| **Senkei** | 192 espadas com a ponta para baixo, em quatro fileiras de 48. O raio vai de 13,6 embaixo a 10,3 em cima (a Ikka alcança 14), com quem usou e os inimigos dentro. Uma nuvem de pétalas se junta em espadas, em onda, com um brilho curto em cada uma |
+| **Ikka, preparo** (12 ticks) | As espadas deitam e apontam para quem seria ferido |
+| **Ikka, golpe** | Convergem com um rastro curto. Por alvo, até 4 entram no corpo no tick do dano, 16 cravam no chão em volta e o resto se desfaz no ar ao redor. Clarão branco-rosa no alvo e explosão de pétalas |
 
-- **Alvos:** a mira e o dano usam a mesma conta do servidor, refeita a cada tick. Quem está atrás de parede não é mirado. Se um alvo morre ou outro entra na área, só as espadas necessárias mudam de rumo.
-- **Corpo:** os braços abrem com a onda do Senkei. Na Ikka, o braço sobe na mira e desce no tick do dano.
-- **Rede: 2.49**, com um pacote novo (`SenkeiS2C`). Servidor e cliente precisam da mesma versão.
-- **Hakuteiken e a liberação da Bankai** não foram tocados.
+- **Clarão:** passa pelo `FlashBudget` e ocupa um lugar só, seja qual for o número de alvos.
+- **Véu rosa** atrás de cada fileira: de dia tem 40% da força da noite, para não pintar o céu.
+- **Fundo escuro:** só para quem está dentro da arena e quase nada junto ao chão. Força inteira com clarões completos, metade com reduzidos (o padrão), nenhuma com clarões desligados ou movimento reduzido. Entra em 18 ticks e sai em 9, sem piscar.
+- **Paredes, teto e chão:** as espadas encostam na parede em vez de entrar nela, sobem com o terreno, e a fileira que não cabe sob o teto não aparece.
 
 ### Régua
 
-Notas minhas: antecipação 2, caminho 2, contato 2, acomodação 2, ritmo 2, **leitura 1**. **Total: 11 de 12.** Em primeira pessoa, as espadas cobrem parte dos alvos laterais por uns três quadros no impacto; o alvo principal continua visível.
+Notas minhas: antecipação 2, caminho 2, contato 2, acomodação 2, ritmo 2, **leitura 1**. **Total: 11 de 12.** As espadas cobrem parte dos alvos por três a quatro quadros no impacto, e por uns cinco em lugar fechado.
 
-**Contato:** as pontas chegam no tick do dano por construção, e um teste exige isso de 1 a 32 alvos, inclusive andando. Nos vídeos, a diferença foi de até um quadro (0,67 tick).
+Em primeira pessoa, há espadas visíveis em todos os quadros até o dano. Antes sumiam por uns 4 ticks.
 
 ### Desempenho
 
-Cálculo por quadro em ms, média / p95, sem placa de vídeo.
+Cálculo e montagem por quadro em ms, média / p95, sem o tempo de desenho da placa.
 
-| Distância | Meta | 1 alvo | 16 alvos |
-|---|---|---|---|
-| Perto | 1,0 | 0,65 / 1,09 | 0,58 / 0,96 |
-| 24 blocos | 0,5 | 0,38 / 0,59 | 0,32 / 0,53 |
-| 48 blocos | 0,1 | 0,08 / 0,11 | 0,09 / 0,13 |
+| Distância | Meta (média) | 1 alvo | 16 alvos | Dois Senkei, 16 alvos |
+|---|---|---|---|---|
+| Perto | 1,0 | 0,50 / 0,72 | 0,40 / 0,75 | 0,76 / 1,37 |
+| 24 blocos | 0,5 | 0,33 / 0,56 | 0,25 / 0,43 | **0,56 / 0,88** |
+| 48 blocos | 0,1 | 0,08 / 0,16 | 0,08 / 0,16 | não medido |
 
-A média cumpre a meta sempre. O p95 passa um pouco a 24 e a 48 blocos, e perto com 1 alvo.
+- Um Senkei cumpre a meta em todas as distâncias. Dois ao mesmo tempo passam um pouco a 24 blocos.
+- Os números da primeira versão incluíam o desenho e não servem de comparação direta.
+- Sobra um pico raro perto: em uma das medições, um quadro chegou a 9 ms. A causa não foi investigada.
+- As colunas de 16 alvos e a de dois Senkei a 24 blocos são de antes do último ajuste, que só dividiu a medição das paredes entre os quadros.
 
-### Testes e casos
+### Testes
 
-- **Oito GameTests novos:** aviso igual à área do dano, na horizontal e na altura; espadas só em quem é ferido, com parede, morte e entrada no meio do preparo; ninguém na área; troca de forma, atordoamento, logout, morte e fim da janela. Os dois testes antigos do Senkei e da Ikka não mudaram.
-- **Cinco cenários de regressão novos** (`SenkeiRegression`).
-- **[Casos gravados](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-casos.jpg):** 16 alvos, ninguém na área, atordoamento, troca de forma, terreno irregular e conforto.
+696 GameTests e 259 cenários de regressão passam. Três cenários de `SenkeiRegression` fixavam a forma antiga e foram trocados por regras de mesma força ou mais fortes:
 
-**Conforto:** com movimento reduzido, as fileiras não giram, formam-se juntas e soltam metade das pétalas. Sem clarões, o halo fica em um terço do máximo. Com partículas no mínimo, uma pétala por espada.
+- **`rowsFormInAWave`**: ponta para baixo em vez de para cima. Novo: fileiras com ao menos 40 espadas, cada uma mais estreita que a de baixo, a primeira a menos de 1 bloco do alcance da Ikka.
+- **`everyTargetIsReachedOnTheHit`**: ponta para baixo no começo. Novo: a espada do chão termina no chão e a do ar fica em volta do alvo.
+- **`changingTargetsMovesOnlyWhatItMust`**: o mínimo de espadas que não mudam de rumo segue a mesma proporção (36 de 56, agora 124 de 192).
+
+**Fora dos arquivos combinados:** `FluxoQaBootstrap`, só para gravar e medir: opções `night` e `indoors`, câmeras `blade` e `hall`, e um segundo Senkei só visual.
 
 ### Não verificado
 
-Placa de vídeo real, shaders, dois jogadores, rede lenta e lugar fechado: as fileiras têm 11 blocos de altura e entram no teto e nas paredes. Morte e logout têm teste no servidor, sem vídeo. O desenho antigo das fitas (`SenbonConstructGeometry`) ficou no código porque dois testes de regressão ainda o conferem; o jogo não o usa mais no Senkei nem na Ikka.
+Placa de vídeo real, shaders, dois jogadores reais e rede lenta. No terreno irregular gravado, os degraus ficam quase todos dentro da arena, então a subida das espadas com o chão foi pouco exercitada. O desenho antigo das fitas (`SenbonConstructGeometry`) continua no código porque a liberação da Bankai e dois testes ainda o usam.
 
-**Vídeos:** [lado a lado](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-ikka-lado-a-lado.mp4), [primeira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-primeira-lado-a-lado.mp4), [quem leva o golpe](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-alvo-lado-a-lado.mp4), [sem inimigos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-sem-inimigos.mp4), [câmera lenta](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-camera-lenta.mp4).
+**Vídeos:** lado a lado em [terceira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-terceira-pessoa-lado-a-lado.mp4), [primeira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-primeira-pessoa-lado-a-lado.mp4) e [visto pelo alvo](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-visto-pelo-alvo-lado-a-lado.mp4); [câmera lenta](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-camera-lenta.mp4), [16 alvos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-dezesseis-alvos.mp4), [sem inimigos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-sem-inimigos.mp4), [lugar fechado](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-lugar-fechado.mp4), [terreno irregular](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-terreno-irregular.mp4), [noite](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-noite.mp4), [movimento reduzido](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-movimento-reduzido.mp4). [Quadro dos casos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-casos.jpg). Os arquivos `senkei-*` são da primeira versão.
