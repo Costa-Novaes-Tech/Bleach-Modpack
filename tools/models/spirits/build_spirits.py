@@ -90,6 +90,18 @@ def over(*painters):
     return paint
 
 
+def limb(top=.6, bottom=.5):
+    """A smooth porcelain limb: light from above and in front, a soft shadow behind and along both edges, darker where it goes into a joint."""
+    def paint(f):
+        side = {"front": .1, "back": -.2, "left": 0, "right": 0}.get(f.side, 0)
+        for y in range(f.h):
+            for x in range(f.w):
+                if not f.wall: f.put(x, y, tone("porcelain", .74 if f.side == "top" else .2)); continue
+                round_ = -.13 if f.w > 2 and x in (0, f.w - 1) else .07; k = y / max(1, f.h - 1)
+                f.put(x, y, tone("porcelain", top + (bottom - top) * k + side + round_ - (.12 if y == f.h - 1 else 0)))
+    return paint
+
+
 def rows(ramp, ys, t=.55, sides=None, dash=0):
     """Bands on the walls; negative rows count from the bottom."""
     def paint(f):
@@ -313,8 +325,8 @@ def senbonzakura():
 
 
 def benihime():
-    s = Sheet("benihime"); hair = strands("hair_b"); tip = strands("hair_b", True); red = cloth("crimson", 4, .22, .54); F = {"h": ("hair_b", .4), "p": ("porcelain", .56), "P": ("porcelain", .8), "s": ("porcelain", .34), "v": "cbbfc6", "b": "e6cdc6", "k": ("ink", .45), "c": ("crimson", .55)}; K = {"w": ("stitch", .6), "k": ("ink", .4), "c": ("crimson", .75), "b": ("brass", .65)}
-    hem = over(rows("brass", (-2,), .58), rows("ink", (-1,), .4)); stitches = lambda f: [f.put(x, 1, tone("stitch", .6)) for x in range(0, f.w, 2)] if f.wall else None
+    s = Sheet("benihime"); hair = strands("hair_b"); tip = strands("hair_b", True); F = {"h": ("hair_b", .4), "p": ("porcelain", .56), "P": ("porcelain", .8), "s": ("porcelain", .34), "v": "cbbfc6", "b": "e6cdc6", "k": ("ink", .45), "c": ("crimson", .55)}; K = {"w": ("stitch", .6), "k": ("ink", .4), "c": ("crimson", .75), "b": ("brass", .65)}
+    hem = over(rows("brass", (-2,), .58), rows("ink", (-1,), .4))
     s.part("head")
     s.box(-4, -8, -4, 8, 8, 8, over(hair, art("front", "hhhPPhhh/hhPPPPhh/hpPPPPph/ppPPPPpp/pvvppvvp/pbppppbp/spppppps/sspppps" + "s", F), lambda f: [f.put(x, y, tone("porcelain", .3)) for x in range(8) for y in range(8)] if f.side == "bottom" else None), far=1)
     s.box(-4.45, -9.0, -4.5, 8.9, 1.9, 9.0, hair, px=(9, 2, 9), far=1); s.box(-4.5, -7.2, -1.6, 9, 7.4, 6.2, hair, px=(9, 7, 6), far=1)
@@ -346,16 +358,20 @@ def benihime():
     s.part("skirt_2", (0, 4.5, 0), (0, 0, 0), "skirt_1"); s.box(-5.25, 0, -3.6, 10.5, 4.5, 7.2, over(cloth("crimson", 4, .24, .33), hem, art("front", ".......w.../.........../.......w...", K)), px=(11, 5, 7), far=1)
     for side in (1, -1):
         t = "l" if side > 0 else "r"
-        s.part(f"arm_{t}"); s.box(-2.3, -2.15, -2.3, 4.6, 7.4, 4.6, over(red, stitches), "upper", (5, 7, 5), far=1)
-        s.part(f"fore_{t}"); s.box(-2.55, -2.1, -2.55, 5.1, 6.3, 5.1, over(red, rows("brass", (-1,), .6), lambda f: [f.put(x, y, tone("ink", .3)) for x in range(f.w) for y in range(f.h)] if f.side == "bottom" else None), "sleeve", (5, 6, 5), far=1)
-        s.box(-.85, 3.9, -.95, 1.7, 1.1, 1.9, flat("joint", .4, .6, 0), "wrist", (2, 1, 2)); s.box(-.95, 4.8, -1.55, 1.9, 2.1, 3.1, flat("porcelain", .4, .62, .02), "palm", (2, 2, 3), far=1)
+        # Where the robe ends: a crimson edge around the shoulder, and a few stitches, only there.
+        s.part(f"cava_{t}", (side * 3.55, -.35, 0), (0, 0, side * 5), "body"); s.box(-.7, 0, -2.3, 1.4, 5.6, 4.6, over(cloth("crimson", 4, .34, .66), dots("lip", [(1 if side < 0 else 0, y) for y in (2, 4)], "front", .02), dots("lip", [(0 if side < 0 else 1, y) for y in (2, 4)], "back", .02)), "cava" + t, (2, 6, 5), far=1)
+        # Bare arms of a doll: a round shoulder in its socket, a line at each joint and a thin ring at the wrist.
+        s.part(f"arm_{t}"); s.box(-1.5, -1.45, -1.5, 3.0, 2.75, 3.0, limb(.7, .56), "ball", (3, 3, 3), far=1); s.box(-1.05, -1.8, -1.05, 2.1, .5, 2.1, limb(.72, .72), "ball_top", (2, 1, 2))
+        s.box(-1.33, 1.2, -1.33, 2.66, .22, 2.66, flat("joint", .4, .55, 0), "line", (3, 1, 3)); s.box(-1.2, 1.35, -1.2, 2.4, 2.4, 2.4, limb(.62, .5), "upper", (3, 3, 3), far=1)
+        s.part(f"fore_{t}"); s.box(-1.12, -.95, -1.12, 2.24, 1.5, 2.24, limb(.56, .5), "elbow", (2, 2, 2), far=1); s.box(-1.25, .5, -1.25, 2.5, .22, 2.5, flat("joint", .4, .55, 0), "line", (3, 1, 3))
+        s.box(-1.1, .65, -1.1, 2.2, 1.7, 2.2, limb(.64, .58), "fore_top", (3, 2, 3), far=1); s.box(-.96, 2.2, -1.0, 1.92, 1.85, 2.0, limb(.58, .5), "fore_low", (3, 2, 3), far=1)
+        s.box(-1.08, 3.95, -1.14, 2.16, .3, 2.28, flat("joint", .5, .72, 0), "ring", (2, 1, 2)); s.box(-.85, 4.1, -.95, 1.7, .9, 1.9, flat("joint", .4, .6, 0), "wrist", (2, 1, 2)); s.box(-.95, 4.8, -1.55, 1.9, 2.1, 3.1, flat("porcelain", .4, .62, .02), "palm", (2, 2, 3), far=1)
         inward = -side
         s.part(f"fingers_{t}", (0, 6.85, 0), (0, 0, 0), f"fore_{t}")
         for z in (-1.1, 0, 1.1): s.box(-.42, -.1, z - .4, .84, 1.6, .8, over(flat("porcelain", .42, .66, 0), rows("joint", (0,), .5)), "finger", (1, 2, 1))
         s.part(f"tips_{t}", (0, 1.45, 0), (0, 0, 0), f"fingers_{t}")
         for z in (-1.1, 0, 1.1): s.box(-.38, -.05, z - .35, .76, 1.4, .7, over(flat("porcelain", .42, .66, 0), rows("joint", (0,), .5)), "finger", (1, 2, 1))
         s.part(f"thumb_{t}", (inward * .5, 5.4, -1.5), (-28, 0, -inward * 16), f"fore_{t}"); s.box(-.4, -.1, -.45, .8, 1.9, .8, over(flat("porcelain", .42, .66, 0), rows("joint", (0,), .5)), "finger", (1, 2, 1))
-        s.part(f"bag_{t}"); s.box(-1.35, -.4, -2.8, 2.7, 8.6, 5.6, over(red, hem), "bag", (3, 9, 6), far=1)
         for i, (w, l, d) in enumerate(((2.1, 9.6, 1.3), (2.0, 9.2, 1.2), (1.7, 7.6, 1.0))): s.part(f"lock_{t}_{i}"); s.box(-w / 2, -.3, -d / 2, w, l + .6, d, tip if i == 2 else hair, f"lock{i}", (2, (10, 10, 8)[i], 1), far=1)
         s.box(-1.1, -.5, -.75, 2.2, .9, 1.5, flat("crimson", .5, .8, 0), "tie", (2, 1, 2))
     for i, (w, l, d) in enumerate(((7.2, 7.5, 1.8), (6.4, 7.5, 1.6), (5.2, 6.5, 1.3))): s.part(f"back_{i}"); s.box(-w / 2, -.5, -d / 2, w, l + .9, d, tip if i == 2 else hair, px=((7, 8, 2), (6, 8, 2), (5, 7, 1))[i], far=1)

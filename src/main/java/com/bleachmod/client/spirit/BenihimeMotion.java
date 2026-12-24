@@ -9,7 +9,7 @@ import java.lang.Math;
 
 import static com.bleachmod.client.spirit.SpiritPose.Ease.*;
 
-/** The doll: glides without a step, her arms are pulled by strings, and head, plaits and sleeves come after the body. */
+/** The doll: glides without a step, her bare arms are pulled by strings, and head, plaits and the free arm come after the body. */
 final class BenihimeMotion extends SpiritMotion {
     static final float SCALE = .98F;
     private static SpiritPose limp() { return new SpiritPose().right(-7.4F, 10.5F, -2.8F).left(7.5F, 10.7F, -2.4F).sword(-.1F, .5F, -.86F, 0, .86F, .5F).poles(-.7F, 0, .8F, .7F, 0, .8F).grip(1, .35F); }
@@ -18,7 +18,7 @@ final class BenihimeMotion extends SpiritMotion {
     private static final SpiritPose IDLE = limp(), HOLD = pulling();
     /** The hand goes to the sword, takes the thread out of it and pulls. */
     private static final Key[] GUARD = { new Key(0, SOFT, meeting().line(0)), new Key(7, SOFT, meeting().line(0)), new Key(7.1F, EVEN, meeting()), new Key(12, IN, pulling().left(5.0F, 3.0F, -8.2F).head(3, 0, 0)), new Key(15, OUT, pulling().left(8.5F, -2.9F, -5.6F).torso(-1, -8, 2.5F).head(1, 5, -8)), new Key(20, SOFT, HOLD) };
-    /** The body turns first; the arm is thrown after it, then the sleeve, and the head falls last. The edge lands at {@link #CUT}. */
+    /** The body turns first; the arm is thrown after it, then the free arm and the hair, and the head falls last. The edge lands at {@link #CUT}. */
     static final float CUT = 11F;
     private static final Key[] ATTACK = {
         new Key(0, SOFT, pulling().line(0).left(7.4F, 3.0F, -6.0F).grip(1, .3F)),
@@ -35,15 +35,15 @@ final class BenihimeMotion extends SpiritMotion {
         new Key(27, IN, limp().left(8.2F, 6.2F, -5.6F).grip(1, .15F).head(12, 0, 4).torso(4, 0, 0)), new Key(33, OUT, limp().left(8.1F, 7.6F, -4.6F).grip(1, .2F).head(15, 0, 6).torso(5, 0, 0)),
         new Key(38, IN, limp().head(15, 0, 6).torso(4, 0, 0)), new Key(47, SOFT, limp().head(14, 0, 5).torso(3, 0, 0)), new Key(60, SOFT, IDLE) };
 
-    private final SpiritChain backHair = new SpiritChain(SpiritChain.Side.BACK, .85F, 7.5F, 7.5F, 6.5F), thread = new SpiritChain(SpiritChain.Side.ANY, .1F, 1, 1, 1, 1, 1, 1); private final SpiritChain[] locks = new SpiritChain[2], bags = new SpiritChain[2];
-    private final Spring nod = spring(), look = spring(), tilt = spring(), hemBack = spring(), hemSide = spring(), hemTurn = spring(), plaits = spring(), plaitsNod = spring();
+    private final SpiritChain backHair = new SpiritChain(SpiritChain.Side.BACK, .85F, 7.5F, 7.5F, 6.5F), thread = new SpiritChain(SpiritChain.Side.ANY, .1F, 1, 1, 1, 1, 1, 1); private final SpiritChain[] locks = new SpiritChain[2];
+    private final Spring nod = spring(), look = spring(), tilt = spring(), hemBack = spring(), hemSide = spring(), hemTurn = spring(), plaits = spring(), plaitsNod = spring(); private final SpiritPose turned = new SpiritPose();
     /** 1 while the thread is held; then it falls and thins out. */
     private float spool; private boolean held;
     private final SpiritChain.Obstacle ground = (c, p, half) -> { if (p.y > 23.7F) p.y = 23.7F; };
 
     BenihimeMotion(ModelPart pieces) {
         super(pieces, SpiritGeometry.BENIHIME, SCALE); backHair.weight = .85F; backHair.air = .86F; chains.add(backHair); chains.add(thread); thread.weight = .5F; thread.air = .82F;
-        for (int i = 0; i < 2; i++) { chains.add(locks[i] = new SpiritChain(SpiritChain.Side.FRONT, .66F, 9.6F, 9.2F, 7.6F)); locks[i].air = .72F; locks[i].breeze = .5F; locks[i].top = 3.6F; locks[i].weight = 1.1F; locks[i].lane = i == 0 ? -1 : 1; chains.add(bags[i] = new SpiritChain(SpiritChain.Side.ANY, 1.45F, 8.2F)); bags[i].air = .80F; bags[i].breeze = .4F; }
+        for (int i = 0; i < 2; i++) { chains.add(locks[i] = new SpiritChain(SpiritChain.Side.FRONT, .66F, 9.6F, 9.2F, 7.6F)); locks[i].air = .72F; locks[i].breeze = .5F; locks[i].top = 3.6F; locks[i].weight = 1.1F; locks[i].lane = i == 0 ? -1 : 1; }
     }
     @Override void sample(Stance pose, float t, double time, SpiritPose out) {
         switch (pose) { case GUARD -> SpiritPose.play(GUARD, t, out); case ATTACK -> SpiritPose.play(ATTACK, t, out); case NAME -> SpiritPose.play(NAME, t, out); default -> out.set(IDLE); }
@@ -65,6 +65,11 @@ final class BenihimeMotion extends SpiritMotion {
         v[l] += (1.0F * glide + .7F * pull * string(9, t, 12)) * free; v[l + 1] -= (3.6F * glide + 2.5F * pull * string(3, t, 12)) * free; v[l + 2] -= (1.6F * glide + 2.1F * pull * string(4, t, 12)) * free; v[SpiritPose.GRIP_L] += .25F * pull * string(5, t, 11) * free;
         v[2] += 1.8F * pull * string(6, t, 13);
         if (f.pose == Stance.GUARD && f.poseTime > 24 && !reduced) { float n = (f.poseTime - 24) % 64; if (n < 14) { float tug = (float) Math.exp(-.3F * n) * Mth.sin(.9F * n); v[l + 1] -= 1.6F * tug; v[r + 1] -= .4F * tug; } }
+        // The free arm hangs in its joint: a turn of the chest reaches it a little late. Told from the clock of the stance, so that whoever arrives in the middle sees the same.
+        if (f.pose == Stance.ATTACK) {
+            SpiritPose.play(ATTACK, f.poseTime, turned); float late = turned.v[1]; SpiritPose.play(ATTACK, Math.max(0, f.poseTime - 2.6F), turned); late = Mth.clamp(turned.v[1] - late, -26, 26) * (reduced ? .3F : 1);
+            float c = Mth.cos(rad(late)), n = Mth.sin(rad(late)), x = v[l], z = v[l + 2]; v[l] = Math.max(Math.min(x, 6.2F), c * x + n * z); v[l + 2] = c * z - n * x;
+        }
         // The head falls to one side, hangs there, and is pulled up again in two goes.
         float wantRoll = v[7], wantPitch = v[5], wantYaw = v[6], stiff = .085F, keep = .80F;
         if (reduced) wantRoll += f.pose == Stance.IDLE ? 7 : 0;
@@ -92,8 +97,6 @@ final class BenihimeMotion extends SpiritMotion {
         feed(backHair, skull(0, -6.7F, 5.4F, at), dt, steps, this);
         for (int i = 0; i < 2; i++) {
             feed(locks[i], skull((i == 0 ? -1 : 1) * 3.95F, -7.6F, -5.1F, at), dt, steps, this);
-            // The hanging part of the sleeve starts under the forearm, wherever under is.
-            var way = to.set(hand[i]).sub(elbow[i]).div(LOWER); float down = Math.max(0, way.y); fore[i].transform(at.set(0, 2.7F, 1.0F)).add(elbow[i]); at.z += 3.3F * down * down; at.y -= 1.2F * down * down; lie(i); bags[i].half = Math.abs(across.x) * 1.35F + Math.abs(across.z) * 2.8F + .1F; bags[i].wide = Math.abs(across.x) * 2.8F + Math.abs(across.z) * 1.35F + .1F; feed(bags[i], at, dt, steps, this);
         }
         // Thread: from the pommel to the fingers; once it is let go the free end falls.
         sword.transform(at.set(0, 3.0F, 0)).add(hand[0]); fore[1].transform(to.set(.5F, 7.9F, -.9F)).add(elbow[1]); boolean hold = now.v[SpiritPose.LINE] >= .5F;
@@ -102,12 +105,8 @@ final class BenihimeMotion extends SpiritMotion {
     }
     private static void feed(SpiritChain c, Vector3f at, float dt, int steps, SpiritChain.Obstacle solid, Vector3f wind) { if (!c.settled) c.drop(at); if (steps > 0) c.step(dt, steps, at, wind, solid); }
     private void feed(SpiritChain c, Vector3f at, float dt, int steps, SpiritChain.Obstacle solid) { feed(c, at, dt, steps, solid, wind); }
-    private final Vector3f across = new Vector3f();
-    /** The broad side of a hanging sleeve follows the forearm as soon as the forearm lies. */
-    private void lie(int i) { var way = to.set(hand[i]).sub(elbow[i]).div(LOWER); float lie = smooth((Mth.sqrt(way.x * way.x + way.z * way.z) - .35F) / .4F), side = -way.z < -.2F ? -1 : 1; across.set(Mth.lerp(lie, 1, -way.z * side), 0, Mth.lerp(lie, 0, way.x * side)); if (across.lengthSquared() < .01F) across.set(1, 0, 0); across.normalize(); }
     @Override void drape(Frame f) {
-        drape(backHair, "back_", headTurn); for (int i = 0; i < 2; i++) { String s = i == 0 ? "r" : "l"; drape(locks[i], "lock_" + s + "_", headTurn);
-            lie(i); var hangs = new Vector3f(bags[i].at[1]).sub(bags[i].at[0]).normalize(); place(part("bag_" + s), bags[i].at[0], SpiritPose.basis(hangs, across, q)); }
+        drape(backHair, "back_", headTurn); for (int i = 0; i < 2; i++) { String s = i == 0 ? "r" : "l"; drape(locks[i], "lock_" + s + "_", headTurn); }
         for (int i = 0; i < thread.count; i++) { var p = part("thread_" + i); p.visible = spool > .02F && f.detail == 0; if (!p.visible) continue; var d = to.set(thread.at[i + 1]).sub(thread.at[i]); float far = d.length(); if (far < .01F) { p.visible = false; continue; } p.xScale = p.zScale = .30F * smooth(spool); p.yScale = far + .08F; place(p, thread.at[i], SpiritPose.basis(d.div(far), at.set(1, 0, 0), q)); }
     }
 
@@ -116,5 +115,6 @@ final class BenihimeMotion extends SpiritMotion {
     }
     @Override float width(float y) { return y < 10.4F ? 4.5F : 4.6F + (y - 10.4F) * .07F; }
     @Override float skullDepth(boolean front) { return front ? 4.55F : 4.65F; }
-    @Override float sleeve() { return 3.0F; }
+    @Override float sleeve() { return 1.75F; }
+    @Override float joint() { return 5.4F; }
 }
