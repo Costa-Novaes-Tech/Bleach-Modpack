@@ -275,3 +275,37 @@ Cálculo por quadro em ms, média / p95, sem o desenho da placa. O aviso agora t
 
 **Não entra:** o quadro branco com desenho em tinta e o fundo vermelho-escuro, que é o cenário daquela batalha.
 **Não muda:** dano, custo, recarga, alcance, largura, tempos e o tick de cada acerto. Continuam as opções de clarões, de movimento reduzido e de partículas.
+
+### Entrega do acabamento (24/12/2026)
+
+**O que se vê**
+- **Preparo:** pétalas brancas e rosadas saem do chão e dos lados, tomam a forma das asas e viram luz, com fios brancos do peito às pontas. Em primeira pessoa, elas passam pelos dois lados.
+- **Asas abertas:** 30 lanças de luz por lado, com céu entre as pontas, peito em V, duas caudas longas, contorno roxo mais fino e arco dourado claro. Na forma ativa, as mesmas asas menores e translúcidas.
+- **Investida:** ave de luz com bico, olho, crista, asas em camadas e leque de cauda. A espada sai da ponta do bico. Em primeira pessoa, o bico e a lâmina ficam à frente e as asas dos dois lados.
+- **Rastro e fim:** pétalas brancas ficam no caminho e caem; a ave e as asas se desfazem em pétalas.
+
+**Escala do projeto (avaliação própria, pelas gravações): 11/12.** Antecipação 2, caminho 2, contato 2, acomodação 2, ritmo 2, leitura 1. A leitura perde um ponto porque, da câmera logo atrás do jogador, a ave cobre boa parte da tela e o corpo ainda parece arredondado.
+
+**Custo médio por quadro, sem o desenho da placa de vídeo, em três rodadas**
+
+| Caso | Meta | Medido | Mediana |
+|---|---|---|---|
+| Perto | 1,0 ms | 0,62 a 0,84 | 0,49 a 0,54 |
+| 24 blocos | 0,5 ms | 0,25 a 0,47 | 0,25 |
+| 48 blocos | 0,1 ms | 0,07 a 0,22 | 0,07 a 0,09 |
+| Duas formas | 1,0 ms | 0,47 a 1,04 | 0,40 a 0,47 |
+
+A meta de 48 blocos e a de duas formas foram passadas em uma medição cada, com picos isolados. A causa provável é a máquina, dividida com outro cliente do jogo; não foi confirmada. A primeira rodada é anterior às penas do dorso. O primeiro uso depois de abrir o jogo custa mais: 1,2 a 2,8 ms de média.
+
+**Testes:** 707 GameTests e 271 de regressão, cinco deles novos (`HakuteikenRegression`). Dano, ticks dos acertos e distância percorrida iguais aos da versão anterior nas gravações; corte e dano no mesmo instante.
+
+**Diferenças em relação ao pedido**
+- O corpo some porque deixa de ser desenhado durante a investida: as pernas não cabem dentro da ave.
+- Se a câmera fica dentro da ave, como na visão do alvo atravessado, o corpo dela não é desenhado naquele instante, para não tapar a tela com uma cor só.
+- Nos dois primeiros quadros da investida, a espada ainda está erguida e aparece ao lado da cabeça.
+
+**Casos gravados:** dia, noite, lado, frente, cima, primeira pessoa, visão do alvo, com e sem Senkei, 3 e 16 alvos, forma, voo, fim, movimento reduzido, partículas no mínimo, parede e interrupção no preparo. Os de 16 alvos, parede, opções e interrupção são de antes dos dois últimos ajustes (penas do dorso e pétalas em primeira pessoa).
+
+**Não verificado:** placa de vídeo real (só renderização por software), servidor com vários jogadores, e shaders ou outros mods visuais.
+
+**Mídia:** `hakuteiken-acabamento-antes-e-depois.jpg`, `-momentos.jpg`, `-completo.mp4` e `-lado-a-lado.mp4`, em `impacto-e-fluidez/rodada-2-bankai-senbonzakura/`.
