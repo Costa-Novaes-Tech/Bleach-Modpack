@@ -361,7 +361,7 @@ public final class JournalScreen extends LayoutScreen {
         boolean compatible = p == null || p.matchesDefinition(q);
         boolean retryOpening = valid && RukiaOpeningQuest.isStaged(q) && !RukiaOpeningQuest.isChad(q)
                 && RukiaOpeningQuest.isRetryPending(p);
-        boolean begin = valid && q.isStory() && p != null && p.getStatus() == QuestStatus.ACCEPTED && !p.isEncounterStarted()
+        boolean begin = valid && q.isStory() && com.bleachmod.common.quest.ZanpakutoQuestline.identity(q.getQuestKey()) == null && p != null && p.getStatus() == QuestStatus.ACCEPTED && !p.isEncounterStarted()
                 && (!RukiaOpeningQuest.isStaged(q) || retryOpening)
                 && !CampaignMission.startsAtNpc(q)
                 && (!(KonSchoolQuest.isStaged(q) || CampaignMission.isEncounter(q))
@@ -576,6 +576,7 @@ public final class JournalScreen extends LayoutScreen {
         QuestTimeline.Where where = QuestTimeline.where(q, status, waypoint, ClientKarakuraSites.view());
         if (where.nameKey().isEmpty()) return Component.literal("-");
         Component name = Component.translatable(where.nameKey());
+        if (com.bleachmod.common.quest.ZanpakutoQuestline.identity(q.getQuestKey()) != null) return name; // B4: no place to find.
         if (minecraft == null || minecraft.player == null || (status != QuestStatus.ACCEPTED && !offering)) {
             return offering ? Component.translatable("screen.bleachmod.journal.talk_to", name) : name;
         }

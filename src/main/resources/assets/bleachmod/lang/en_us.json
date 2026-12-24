@@ -1071,7 +1071,7 @@
   "bleachmod.story.zan_senbonzakura_02.name": "The bond with Senbonzakura",
   "bleachmod.story.zan_senbonzakura_02.desc": "Fight with the sealed sword, at 20 sealed Mastery. A fight against Hollows only counts if no enemy takes your health.",
   "bleachmod.story.zan_senbonzakura_02.objective": "Win fights without being hit.",
-  "screen.bleachmod.journal.where.inner_world": "Inner World (meditate with the sword)",
+  "screen.bleachmod.journal.where.inner_world": "Inner World",
   "screen.bleachmod.journal.where.hollows": "Wherever Hollows are",
   "message.bleachmod.bond.won": "The fight counted for the bond (%s/%s).",
   "message.bleachmod.bond.hit": "You were hit: this fight does not count.",

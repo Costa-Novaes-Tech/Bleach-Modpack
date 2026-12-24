@@ -118,6 +118,7 @@ public final class StoryQuestService {
         QuestProgress progress = data.getPlayerQuestData().getProgress(key);
         if (progress == null || progress.getStatus() != QuestStatus.ACCEPTED || !progress.matchesDefinition(quest)
                 || progress.isEncounterStarted() || !quest.getPrerequisites().evaluate(data)) return;
+        if (ZanpakutoQuestline.identity(key) != null) return; // B4: the questline runs itself.
         Component pending = pendingReason(quest);
         if (pending != null) { com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, pending); return; }
         if (MissionDifficultyService.blockedByPeaceful(player, quest)) {

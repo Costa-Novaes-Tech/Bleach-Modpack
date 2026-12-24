@@ -1071,7 +1071,7 @@
   "bleachmod.story.zan_senbonzakura_02.name": "O vínculo com Senbonzakura",
   "bleachmod.story.zan_senbonzakura_02.desc": "Lute com a espada selada, com 20 de Maestria selada. A luta contra Hollows só vale se nenhum inimigo tirar a sua vida.",
   "bleachmod.story.zan_senbonzakura_02.objective": "Vença lutas sem ser atingido.",
-  "screen.bleachmod.journal.where.inner_world": "Mundo Interior (medite com a espada)",
+  "screen.bleachmod.journal.where.inner_world": "Mundo Interior",
   "screen.bleachmod.journal.where.hollows": "Onde houver Hollows",
   "message.bleachmod.bond.won": "A luta contou para o vínculo (%s/%s).",
   "message.bleachmod.bond.hit": "Você foi atingido: esta luta não conta.",
