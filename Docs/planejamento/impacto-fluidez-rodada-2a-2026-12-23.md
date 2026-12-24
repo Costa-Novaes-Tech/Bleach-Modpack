@@ -234,6 +234,8 @@ A média cumpre a meta sempre. O p95 passou um pouco na primeira medição, pert
 
 ## 11. Entrega do passo 4: Senkei e Ikka Senjinka (24/12/2026)
 
+A seção 10 fica reservada para o Jardim floral (passo 3), feito em paralelo.
+
 **Pronto, à espera da revisão.** As espadas da Ikka agora vão nos inimigos, com aviso no chão. Tempo, dano, raio, custo, recarga, bônus, janela e regra de parede são os mesmos.
 
 ![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-antes-e-depois.jpg)
@@ -274,7 +276,7 @@ A média cumpre a meta sempre. O p95 passa um pouco a 24 e a 48 blocos, e perto 
 - **Cinco cenários de regressão novos** (`SenkeiRegression`).
 - **[Casos gravados](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-casos.jpg):** 16 alvos, ninguém na área, atordoamento, troca de forma, terreno irregular e conforto.
 
-**Conforto:** com movimento reduzido, as fileiras não giram, formam-se juntas e soltam metade das pétalas. Sem clarões, o halo cai para menos da metade. Com partículas no mínimo, uma pétala por espada.
+**Conforto:** com movimento reduzido, as fileiras não giram, formam-se juntas e soltam metade das pétalas. Sem clarões, o halo fica em um terço do máximo. Com partículas no mínimo, uma pétala por espada.
 
 ### Não verificado
 
