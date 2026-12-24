@@ -283,12 +283,12 @@ public final class FluxoQaBootstrap {
         for (var e : l.getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player)) e.discard();
         var d = PlayerCapability.get(p).orElse(null);
         String who = p.getGameProfile().getName();
-        boolean boss = BOSSES.contains(c.id), spirit = spirits(c); if (c.id.equals("quincy")) {
+        boolean boss = BOSSES.contains(c.id), spirit = spirits(c); String kit = spirit && c.id.endsWith("benihime") ? "benihime" : boss || spirit ? "senbonzakura" : c.id; if (c.id.equals("quincy")) {
             cmd(p, "bleachdev kit quincy");
             QuincyVollstandigService.stop(p, d); d.getQuincy().grantVollstandig();
         } else {
-            if (QuincyTechniqueService.isQuincy(d)) cmd(p, "bleachdev kit shinigami " + (boss || spirit ? "senbonzakura" : c.id));
-            cmd(p, "bleachdev bankai " + who + " " + (boss || spirit ? "senbonzakura" : c.id));
+            if (QuincyTechniqueService.isQuincy(d)) cmd(p, "bleachdev kit shinigami " + kit);
+            cmd(p, "bleachdev bankai " + who + " " + kit);
             for (String f : List.of("sealed", "shikai", "bankai")) { d.getCharacter().unlockForm(f); d.getCharacter().setMastery("zanpakuto", f, 100); }
             d.getCharacter().grantOwnedKit(); d.getCharacter().preserveLegacyTechniques();
             d.getCharacter().setActiveForm("zanpakuto", c.form); d.getCharacter().setSelectedForm("zanpakuto", c.form);

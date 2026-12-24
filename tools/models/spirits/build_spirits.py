@@ -336,7 +336,7 @@ def skin(name):
     if name == "senbonzakura":
         k = {"r": ("mask", .5), "R": ("mask", .75), "s": ("mask", .2), "g": ("gold", .6), "k": ("black", .3), "w": ("white", .55), "W": ("white", .75), "h": ("hair_s", .4), "p": ("purple", .5)}
         put(0, 0, 8, 8, 8, over(strands("hair_s"), art("front", "hhhhhhhh/hhhhhhhh/srrrrrrs/skkrrkks/sgrrrrgs/sgrkkrgs/ssrkkrss/ksskkssk", k), lambda f: [f.put(x, y, tone("black", .3)) for x in range(8) for y in range(8)] if f.side == "bottom" else None))
-        put(16, 16, 8, 12, 4, over(cloth("purple", 3, .4, .62), art("front", "p.wwkw../..wwkw../..wkkw../..wkww../..wkww../..wkkw../..wwkw../..wwkw../..wkkw../..wkww../..wwww../..wwww..", k)))
+        put(16, 16, 8, 12, 4, over(cloth("purple", 3, .4, .62), art("front", "p.wwkw../..wwkw../..wkkw../..wkww../..wkww../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw..", k)))
         for u, v in ((0, 16), (16, 48)): put(u, v, 4, 12, 4, over(cloth("purple", 3, .3, .5), lambda f: [f.put(x, y, tone("armor", (.6, .34)[y % 2] - .02 * y)) for x in range(f.w) for y in range(6, 11)] if f.wall else None, rows("black", (-1,), .4)))
         for u, v in ((40, 16), (32, 48)): put(u, v, 4, 12, 4, cloth("purple", 3, .3, .6))
     else:
