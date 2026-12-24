@@ -3,7 +3,7 @@ package com.bleachmod.common.visual;
 import com.bleachmod.common.technique.SenbonPolicy;
 
 /**
- * Shape and rhythm of the light of the Hakuteiken: two wings made of loose lances of light, two long tails from the waist, a breast in V and a golden arc behind the head. Pure numbers, without Minecraft.
+ * Shape and rhythm of the light of the Hakuteiken: two wings made of loose lances of light, two long tails from the waist, a breast in V and an arc behind the head. Pure numbers, without Minecraft.
  * A place is right, up and back of the base of the neck, in blocks. Two poses are mixed: spread in the preparation, and swept back in the dash, where they are the wings of the {@link LightBird}.
  */
 public final class WhiteWings {

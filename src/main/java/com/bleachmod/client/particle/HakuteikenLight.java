@@ -28,7 +28,7 @@ import java.lang.Math;
 import java.util.*;
 
 /**
- * The light of the Hakuteiken: wings of loose lances of white energy, born from a tide of petals, two tails, a breast in V and a golden arc behind the head; in the dash the whole body goes inside a bird of light; and the cut on each body. Everything is a white core over a thin violet
+ * The light of the Hakuteiken: wings of loose lances of white energy, born from a tide of petals, two tails, a breast in V and an arc of the same light behind the head; in the dash the whole body goes inside a bird of light; and the cut on each body. Everything is a white core over a thin violet
  * outline, unlit, so it reads against the sky by day and does not darken by night. The shapes are in {@link WhiteWings}, {@link LightBird} and {@link WhitePetals}; the server says when each beat happens, and everything drawn is a function of the time, so whatever ends leaves nothing behind.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
@@ -36,7 +36,7 @@ public final class HakuteikenLight {
     /** What the body is doing, for its pose. */
     public static final int NONE = -1, PREPARE = 0, DASH = 1, FORM = 2;
     private static final int MAX = 12, CUTS = 24; private static final double FADE = 8, CUT_LIFE = 6, PETALS = 18, END = WhitePetals.SHED + 4, LAND = 6, FORM_SIZE = .47, SIZE = .95, BIRD_SIZE = 1.25, /** The bird is centered behind the neck: its beak ends at half of the blade. */ BEHIND = 1.22;
-    private static final int CORE = 0xFFFFFF, SHADE = 0xD9CDFF, RIM = 0x7B4DE8, HALO = 0xA98BFF, GOLD = 0xFFF1B0, GOLD_RIM = 0xC8952B, GOLD_HALO = 0xFFD66B, ROSE = 0xFFC4E2, HOLLOW = 0x2B1450;
+    private static final int CORE = 0xFFFFFF, SHADE = 0xD9CDFF, RIM = 0x7B4DE8, HALO = 0xA98BFF, ROSE = 0xFFC4E2, HOLLOW = 0x2B1450;
     private static final class Cast {
         final int owner; double prepared = Double.NaN, dash = Double.NaN, stop = Double.NaN, form = Double.NaN, fade = Double.NaN; double sx, sy, sz, fx, fz = 1, ground; float yaw;
         /** Base of the neck and the axes of the torso as it was last drawn: right, up, back; in the world. */
@@ -165,7 +165,7 @@ public final class HakuteikenLight {
     }
     private static boolean light; private static double glow; private static int tint = 255, quads0;
     private static boolean glass(Cast c, double now) { return !Double.isNaN(c.form) && now - c.form > LAND * .5 || c.again && now - c.prepared < WhiteWings.OPENS; }
-    /** Colors of the outline and of the halo; {@code bare}: no outline. */ private static int rimmed = RIM, halo = HALO; private static boolean bare;
+    /** No outline. */ private static boolean bare;
     private static double ox, oy, oz, rx, ry, rz, ux, uy, uz, bx, by, bz, size;
     /** 0..1: how much of it is still there after the form ended. */
     private static double left(Cast c, double now) { return Double.isNaN(c.fade) ? 1 : 1 - WhiteWings.smooth((now - c.fade) / FADE); }
@@ -230,9 +230,9 @@ public final class HakuteikenLight {
         double full = size; size = 1 - .22 * formed; for (int side = -1; side <= 1; side += 2) for (int part = 0; part < 4; part++) { WhiteWings.breast(part < 2, part % 2, grown, S); for (int j = 0; j < 3; j++) put(j * 4, S[j * 4] * side * size, S[j * 4 + 1] * size, S[j * 4 + 2] * size, S[j * 4 + 3] * size); ribbon(3, bx, by, bz, part % 2 == 0 ? CORE : SHADE, CORE, away, .8); } size = full;
     }
     private static void arc(double closed, int lod, double away, double scale) {
-        int n = WhiteWings.arcs(lod), k = 0; double full = size; size = scale; rimmed = GOLD_RIM; halo = GOLD_HALO;
-        for (int half = 0; half < 2; half++) { k = 0; for (int i = 0; i <= n / 2; i++) { WhiteWings.arc(half == 0 ? i / (n - 1.0) : 1 - i / (n - 1.0), closed, A, 0); if (A[3] < 0) break; put(k++ * 4, A[0] * size, A[1] * size, A[2] * size, Math.max(.005, A[3]) * size * (lod == 2 ? 2 : 1)); } if (k > 1) ribbon(k, bx, by, bz, GOLD, GOLD, away, .8); }
-        size = full; rimmed = RIM; halo = HALO;
+        int n = WhiteWings.arcs(lod), k = 0; double full = size; size = scale;
+        for (int half = 0; half < 2; half++) { k = 0; for (int i = 0; i <= n / 2; i++) { WhiteWings.arc(half == 0 ? i / (n - 1.0) : 1 - i / (n - 1.0), closed, A, 0); if (A[3] < 0) break; put(k++ * 4, A[0] * size, A[1] * size, A[2] * size, Math.max(.005, A[3]) * size * (lod == 2 ? 2 : 1)); } if (k > 1) ribbon(k, bx, by, bz, CORE, CORE, away, .8); }
+        size = full;
     }
 
     // ---- the wings are born ----
@@ -381,10 +381,10 @@ public final class HakuteikenLight {
             double vx = x / d, vy = y / d, vz = z / d, dot = nx * vx + ny * vy + nz * vz, sign = dot > 0 ? -1 : 1, mx = nx * sign * .55 - vx, my = ny * sign * .55 - vy, mz = nz * sign * .55 - vz, lx = ty * mz - tz * my, ly = tz * mx - tx * mz, lz = tx * my - ty * mx, l = Math.sqrt(lx * lx + ly * ly + lz * lz); if (l < 1e-9) { had = false; continue; } lx /= l; ly /= l; lz /= l;
             if (had) {
                 double s = i / (n - 1.0), q = (i - 1) / (n - 1.0);
-                if (light) { int c0 = (int) (70 * glow), wide = 0; double h0 = pw * 2.2 + .10 * Math.min(1, near + .1), h1 = w * 2.2 + .10 * Math.min(1, near + .1); for (int k = -1; k <= 1; k += 2) { SenkeiSwords.light(px, py, pz, halo, c0); SenkeiSwords.light(px + plx * h0 * k, py + ply * h0 * k, pz + plz * h0 * k, halo, wide); SenkeiSwords.light(x + lx * h1 * k, y + ly * h1 * k, z + lz * h1 * k, halo, wide); SenkeiSwords.light(x, y, z, halo, i == n - 1 ? c0 / 3 : c0); quads++; } }
+                if (light) { int c0 = (int) (70 * glow), wide = 0; double h0 = pw * 2.2 + .10 * Math.min(1, near + .1), h1 = w * 2.2 + .10 * Math.min(1, near + .1); for (int k = -1; k <= 1; k += 2) { SenkeiSwords.light(px, py, pz, HALO, c0); SenkeiSwords.light(px + plx * h0 * k, py + ply * h0 * k, pz + plz * h0 * k, HALO, wide); SenkeiSwords.light(x + lx * h1 * k, y + ly * h1 * k, z + lz * h1 * k, HALO, wide); SenkeiSwords.light(x, y, z, HALO, i == n - 1 ? c0 / 3 : c0); quads++; } }
                 else {
                     int c0 = SenkeiSwords.mix(root, tip, q), c1 = SenkeiSwords.mix(root, tip, s); double w0 = Math.max(least, pw), w1 = Math.max(least * .5, w); quad(px, py, pz, plx, ply, plz, w0, c0, x, y, z, lx, ly, lz, w1, c1);
-                    if (!bare) { double pd = Math.sqrt(px * px + py * py + pz * pz), k0 = 1 + push / pd, k1 = 1 + push / d, over = i == n - 1 ? rim * 1.2 / Math.max(.01, Math.sqrt(tx * tx + ty * ty + tz * tz)) : 0; quad(px * k0, py * k0, pz * k0, plx, ply, plz, (w0 + rim * (near > .5 ? Math.min(1, .2 + pd / 4) : 1)) * k0, rimmed, (x + tx * over) * k1, (y + ty * over) * k1, (z + tz * over) * k1, lx, ly, lz, (w1 + rim * (i == n - 1 ? .35 : 1) * (near > .5 ? Math.min(1, .2 + d / 4) : 1)) * k1, rimmed); }
+                    if (!bare) { double pd = Math.sqrt(px * px + py * py + pz * pz), k0 = 1 + push / pd, k1 = 1 + push / d, over = i == n - 1 ? rim * 1.2 / Math.max(.01, Math.sqrt(tx * tx + ty * ty + tz * tz)) : 0; quad(px * k0, py * k0, pz * k0, plx, ply, plz, (w0 + rim * (near > .5 ? Math.min(1, .2 + pd / 4) : 1)) * k0, RIM, (x + tx * over) * k1, (y + ty * over) * k1, (z + tz * over) * k1, lx, ly, lz, (w1 + rim * (i == n - 1 ? .35 : 1) * (near > .5 ? Math.min(1, .2 + d / 4) : 1)) * k1, RIM); }
                 }
             }
             px = x; py = y; pz = z; pw = w; plx = lx; ply = ly; plz = lz; had = true;
