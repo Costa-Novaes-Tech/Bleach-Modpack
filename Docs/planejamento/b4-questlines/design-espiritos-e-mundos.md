@@ -1,6 +1,6 @@
 # B4: desenho dos dois espíritos e dos dois Mundos Interiores (24/12/2026)
 
-**Estado:** proposta para aprovação. Nada foi programado nem testado no jogo.
+**Estado:** aprovado pelo usuário em 24/12/2026, com os dois ajustes da seção 11 e o jogador sem reflexo até ouvir o nome (seção 9). Em produção: passo 1 da seção 8, os dois espíritos.
 Plano do bloco: [b4-questlines-shikai](../b4-questlines-shikai-2026-12-24.md). Rascunhos das texturas: pasta `rascunhos/`.
 
 ![Espíritos](espiritos.jpg)

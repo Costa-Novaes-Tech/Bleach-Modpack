@@ -27,7 +27,7 @@ As imagens e os capítulos não foram lidos; conferir antes de desenhar os espí
 
 ## 3. Proposta
 
-**Desenho pronto em 24/12, esperando aprovação:** [espíritos e Mundos Interiores](b4-questlines/design-espiritos-e-mundos.md). Ele substitui o esboço abaixo no visual; as regras das missões continuam as mesmas.
+**Desenho aprovado em 24/12:** [espíritos e Mundos Interiores](b4-questlines/design-espiritos-e-mundos.md). Ele substitui o esboço abaixo no visual; as regras das missões continuam as mesmas.
 
 ![Esboço](b4-questlines/esboco.jpg)
 
