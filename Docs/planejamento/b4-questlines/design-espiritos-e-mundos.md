@@ -164,3 +164,64 @@ Imagens comparadas com as referências. O desenho segue como está, com dois aju
 
 1. **A costura da Benihime parece rachadura de lava,** no chão e no céu. Precisa ler como pano costurado: menos brilho por dentro, borda de tecido dobrada e pontos de linha cruzando também o chão, não só o céu.
 2. **Os olhos dela:** usar a pálpebra clara com um traço fino embaixo, e não um bloco escuro inteiro.
+
+## 12. Passo 1 produzido: os dois espíritos no jogo (24/12)
+
+Espera a aprovação do usuário pelos vídeos. O passo 2 não começou.
+
+![Frente, lado, costas e rosto](espiritos-previa-quadro.jpg)
+![Poses](espiritos-previa-poses.jpg)
+![A 10 blocos e ao lado da boneca da Bankai](espiritos-previa-10blocos-e-boneca.jpg)
+
+Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espiritos-previa-benihime.mp4). Cada um tem parado, andar, guarda, ataque (normal e 4x mais lento), nome, 10 blocos e noite.
+
+### O que se vê
+
+| | Senbonzakura | Benihime |
+|---|---|---|
+| **Parado** | Respira pouco. De vez em quando a ponta da espada bate no ar e o rosto se vira: impaciência | Imóvel. A cabeça cai de lado, balança e é puxada de volta em dois trancos |
+| **Andar** | O pé de apoio fica parado no chão; o tronco não cede | Desliza. Os braços ficam pendurados pelos cotovelos e mudam de altura em trancos, um de cada vez |
+| **Guarda** | Espada em pé diante do rosto | Tira a linha carmesim do cabo da espada e puxa; dá um puxão de vez em quando |
+| **Ataque** | Corte curto do ombro ao quadril; o golpe cai no tick 9,5 | O corpo gira antes; braço, manga e cabeça vêm depois; o golpe cai no tick 11 |
+| **Nome** | Baixa a espada e se curva | Abre a mão, a linha cai e some, a cabeça baixa |
+
+- Cabelo, mangas, faixa e linha têm peso e colisão: nada disso é animação gravada.
+- Para ver no jogo: `/bleachdev spirit summon <senbonzakura ou benihime> [pose]`, `spirit pose <idle, guard, walk, attack ou name>` e `spirit clear`.
+- As peças e as quatro texturas saem de `tools/models/spirits/build_spirits.py`.
+
+### O que mudou em relação à ficha
+
+- **Os dois ganharam cotovelo.** Com braço reto, a espada não fica em pé diante do rosto nem os braços da boneca parecem puxados por fio.
+- Rabo de cavalo em 4 partes, e não 3, para a curva não quebrar. O samurai tem também mechas e fitas soltas, vistas na imagem oficial.
+- 77 e 100 caixas, contra as 60 e 80 previstas. De perto, o custo cabe no teto, com pouca folga.
+
+### Critérios de aceite
+
+| # | Critério | Resultado |
+|---|---|---|
+| 1 | A 10 blocos, em 1080p, dá para dizer quem é só pela forma | **Sim** de frente, na captura. De noite, os laços da Benihime quase somem contra o céu preto |
+| 2 | A máscara lê como rosto vermelho com ouro | **Sim** |
+| 3 | Só rosto, pescoço e mãos aparecem na Benihime | **Sim**. Ela não tem pernas desenhadas, e um teste confere as texturas e as mangas em todas as poses |
+| 4 | Combina com a boneca da Bankai, sem mudar a boneca | **Sim**, lado a lado no jogo. Nenhum arquivo da boneca mudou |
+| 5 | Cabelo, mangas e faixa não atravessam o corpo | **Sim, com tolerância de 1,3 px** (0,08 bloco), conferida por teste em todas as poses. O pior caso dura poucos quadros, no ataque. O teste não olha a manga contra o próprio braço, nem o rabo e o cabelo na raiz |
+
+### Custo e testes
+
+| Média por quadro | Senbonzakura | Benihime |
+|---|---|---|
+| Perto | 0,28 ms | 0,29 ms |
+| 48 blocos | 0,23 ms | 0,43 ms (mediana 0,20) |
+
+- Medido sem placa de vídeo, com tudo desenhado pelo processador, a 60 quadros. Inclui o envio ao desenho, que aqui pesa mais que num computador comum.
+- **A 48 blocos ainda não é "quase nada".** Mover o corpo e desenhar as peças custa perto de 0,06 ms; o resto é o preço de qualquer personagem do Minecraft. A média da Benihime subiu por duas travadas em 134 quadros, de causa não encontrada.
+- Depois da medição, só mudou a posição da ombreira do samurai.
+- **GameTests:** 716 de 716, 6 novos (nascer, trocar de pose, andar e parar, salvar e carregar, não ferir nem ser ferido, comando). **Regressões:** 278 de 278, 6 novas (ossos e texturas, vestida, atravessamento, desenho rápido igual ao original, quem chega no meio, mesma animação a 20 e a 160 quadros).
+- Com o mundo de GameTest reaproveitado, o teste das seis hastes da Benihime falhou duas vezes. Uma laje de pedra de outro teste, ainda não identificado, ficou no céu e tapou a mira. Com o mundo novo, tudo passa.
+
+### O que não foi verificado
+
+- **Computador com placa de vídeo**, com som, sombras e outros mods.
+- **Dois jogadores de verdade** na mesma cena. Quem chega no meio foi conferido só por teste do esqueleto.
+- **Movimento reduzido em vídeo.** Tem versão própria e passa no teste de atravessamento, mas ninguém olhou.
+- **A página da Bleach Wiki**, que recusou o acesso. A máscara, a gola e as fitas vieram de uma imagem oficial da Senbonzakura no MyAnimeList; para a Benihime não vi imagem nova, segui a ficha.
+- O `/summon` cria os espíritos, mas eles não são gravados no mundo: somem ao sair. É de propósito neste passo.
