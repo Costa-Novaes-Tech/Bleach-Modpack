@@ -74,4 +74,28 @@ public final class BenihimeArtGameTests {
         h.runAfterDelay(76, () -> p.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY));
         h.runAfterDelay(80, () -> { h.assertTrue(BenihimeArtService.running(p) == 0 && of(told, BenihimeArtS2C.END).size() == 3 && of(told, BenihimeArtS2C.BLAST).isEmpty() && t.getHealth() == 1000, "Putting the sword away kept the fire"); done(h, p, t); });
     }
+    private static float hit(FakePlayer p, LivingEntity by, float amount) { var e = new net.minecraftforge.event.entity.living.LivingHurtEvent(p, p.damageSources().mobAttack(by), amount); net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(e); return e.getAmount(); }
+    @GameTest(template = "empty", batch = "art_shield", timeoutTicks = 120)
+    public static void shieldTellsEveryBlowWhatIsLeftAndHowItEnded(GameTestHelper h) {
+        var told = new ArrayList<BenihimeArtS2C>(); var p = player(h, told); var d = data(p); var t = target(h, p, 0, 3); h.assertTrue(BenihimeTechniqueService.executeSlot(p, d, 2), "Shield refused");
+        h.runAfterDelay(6, () -> { h.assertTrue(Math.abs(hit(p, t, 10) - 1.5) < .001, "The rule of the shield changed"); t.setPos(p.position().add(0, 0, -3)); h.assertTrue(hit(p, t, 10) == 10, "It stopped a blow from behind"); });
+        h.runAfterDelay(10, () -> {
+            var touch = of(told, BenihimeArtS2C.TOUCH); h.assertTrue(touch.size() == 1 && Math.abs(touch.get(0).size() - 15.5) < .001 && touch.get(0).to().z > p.getZ() + 2, "Touches told: " + touch); var state = of(told, BenihimeArtS2C.SHIELD); h.assertTrue(state.get(0).size() == 24 && Math.abs(state.get(state.size() - 1).size() - 15.5) < .001, "Who arrives late is not told how worn it is");
+            t.setPos(p.position().add(0, 0, 3)); hit(p, t, 10); hit(p, t, 10); h.assertTrue(!BenihimeTechniqueService.ward(p), "It should have broken");
+        });
+        h.runAfterDelay(14, () -> { var gone = of(told, BenihimeArtS2C.BREAK); h.assertTrue(gone.size() == 1 && gone.get(0).size() == 0 && of(told, BenihimeArtS2C.END).isEmpty() && BenihimeArtService.running(p) == 0, "It broke, but was told otherwise"); d.getStatus().clearCooldowns(); d.getResources().setCurrentReiatsu(100); h.assertTrue(BenihimeTechniqueService.executeSlot(p, d, 2), "Second shield refused"); });
+        h.runAfterDelay(100, () -> { h.assertTrue(of(told, BenihimeArtS2C.BREAK).size() == 1 && of(told, BenihimeArtS2C.END).size() == 1 && of(told, BenihimeArtS2C.END).get(0).age() == BenihimePolicy.SHIELD_TICKS && BenihimeArtService.running(p) == 0, "Its time was over, but was told otherwise"); done(h, p, t); });
+    }
+    @GameTest(template = "empty", batch = "art_shield_together", timeoutTicks = 80)
+    public static void shieldStaysWhileOtherArtsRunAndGoesWithTheForm(GameTestHelper h) {
+        var told = new ArrayList<BenihimeArtS2C>(); var other = new ArrayList<BenihimeArtS2C>(); var p = player(h, told); var q = player(h, other); q.setPos(p.position().add(3, 0, 0)); var d = data(p); var t = target(h, p, 0, 9); h.assertTrue(BenihimeTechniqueService.executeSlot(p, d, 2) && BenihimeTechniqueService.executeSlot(q, data(q), 2) && BenihimeTechniqueService.executeSlot(p, d, 1), "Arts refused");
+        h.runAfterDelay(16, () -> { h.assertTrue(BenihimeTechniqueService.executeSlot(p, d, 3), "Shibari refused behind the shield"); hit(p, t, 4); });
+        h.runAfterDelay(40, () -> { h.assertTrue(BenihimeTechniqueService.ward(p) && BenihimeArtService.running(p) == 2 && BenihimeArtService.running(q) == 1 && of(told, BenihimeArtS2C.TOUCH).size() == 1 && of(other, BenihimeArtS2C.TOUCH).isEmpty() && !of(told, BenihimeArtS2C.HELD).isEmpty(), "Shield and net, or both players, got mixed"); d.getCharacter().setActiveForm("zanpakuto", "sealed"); });
+        h.runAfterDelay(44, () -> { h.assertTrue(BenihimeArtService.running(p) == 0 && BenihimeArtService.running(q) == 1 && of(told, BenihimeArtS2C.BREAK).isEmpty(), "Another form kept its arts, or took those of someone else"); BenihimeTechniqueService.cancel(q); BenihimeArtService.watch(q, null); done(h, p, t); });
+    }
+    @GameTest(template = "empty", batch = "art_lash", timeoutTicks = 60)
+    public static void eachBeadOfTheThreadIsToldWithItsBlow(GameTestHelper h) {
+        var told = new ArrayList<BenihimeArtS2C>(); var p = player(h, told); var near = target(h, p, 0, 3); var far = target(h, p, 1, 12); var back = target(h, p, 0, -3); h.assertTrue(BenihimeTechniqueService.executeSlot(p, data(p), 4), "Hiasobi refused");
+        h.runAfterDelay(35, () -> { var hits = of(told, BenihimeArtS2C.HIT); h.assertTrue(hits.stream().map(BenihimeArtS2C::age).toList().equals(List.of(8, 18, 28)), "Blows on other ticks: " + hits); for (var hit : hits) h.assertTrue(new HashSet<>(hit.targets()).equals(Set.of(near.getId(), far.getId())), "Wrong bodies: " + hit); h.assertTrue(of(told, BenihimeArtS2C.END).size() == 1 && BenihimeArtService.running(p) == 0 && back.getHealth() == 1000, "The thread stayed"); done(h, p, near, far, back); });
+    }
 }

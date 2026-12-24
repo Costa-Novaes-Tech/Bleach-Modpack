@@ -37,6 +37,8 @@ public final class BenihimeArtService {
     static void change(int id, int task, double size, Collection<? extends LivingEntity> targets) { var a = ACTIVE.get(id); if (a == null || a.over) return; a.task = task; a.since = a.level.getGameTime(); a.size = (float) size; a.targets = ids(targets); a.changed = true; }
     /** These were hurt on this tick. */
     static void hurt(int id, int task, Vec3 at, Collection<? extends LivingEntity> targets) { var a = ACTIVE.get(id); if (a == null || a.over) return; a.events.add(a.message(task, at, ids(targets))); if (task == BenihimeArtS2C.BLAST) a.over = true; }
+    /** The shield took a blow from there. With nothing left, it breaks. */
+    static void touched(int id, Vec3 from, float left) { var a = ACTIVE.get(id); if (a == null || a.over) return; a.size = Math.max(0, left); var way = from.subtract(a.owner.position()); if (way.lengthSqr() > 30 * 30) from = a.owner.position().add(way.normalize().scale(30)); a.over = left <= 0; a.events.add(new BenihimeArtS2C(a.id, a.owner.getId(), a.over ? BenihimeArtS2C.BREAK : BenihimeArtS2C.TOUCH, (int) Math.min(BenihimeArtS2C.MAX_AGE, a.level.getGameTime() - a.since), a.owner.position(), from, a.size, List.of())); }
     /** Harmless when it is already over. */
     static void end(int id, Vec3 at) { var a = ACTIVE.get(id); if (a == null || a.over) return; a.over = true; a.events.add(a.message(BenihimeArtS2C.END, at == null ? a.to : at, List.of())); }
     private static List<Integer> ids(Collection<? extends LivingEntity> targets) { return targets.stream().limit(BenihimeArtS2C.MAX_TARGETS).map(LivingEntity::getId).distinct().toList(); }
@@ -46,7 +48,7 @@ public final class BenihimeArtService {
         if (e.phase != TickEvent.Phase.END || ACTIVE.isEmpty()) return;
         for (var a : ACTIVE.values()) {
             var players = a.level.players(); a.told.removeIf(p -> !players.contains(p) || p.isRemoved()); var state = a.state(); var watcher = WATCHERS.get(a.owner.getUUID());
-            for (var p : players) { boolean fresh = !a.told.contains(p); if (fresh && (p.position().distanceToSqr(a.to) > RANGE * RANGE && p.position().distanceToSqr(a.from) > RANGE * RANGE)) continue;
+            for (var p : players) { boolean fresh = !a.told.contains(p); if (fresh && (p.position().distanceToSqr(a.to) > RANGE * RANGE && p.position().distanceToSqr(a.owner.position()) > RANGE * RANGE)) continue;
                 if (fresh || a.changed) { a.told.add(p); NetworkHandler.sendToPlayer(state, p); } for (var event : a.events) NetworkHandler.sendToPlayer(event, p); }
             if (watcher != null) { watcher.accept(state); a.events.forEach(watcher); } a.events.clear(); a.changed = false;
         }
