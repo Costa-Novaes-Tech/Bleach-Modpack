@@ -129,11 +129,11 @@ public final class FluxoQaBootstrap {
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
     }
 
-    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), crowd=N (N more players swing at the same time, to measure the trail). */
+    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), night=true, indoors=true (a closed hall), crowd=N (N more players swing at the same time, to measure the trail). */
     private static void options(String text) {
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
-        walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
+        walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); night = Boolean.parseBoolean(o.get("night")); indoors = Boolean.parseBoolean(o.get("indoors")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
         Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
     }
@@ -184,6 +184,11 @@ public final class FluxoQaBootstrap {
 
     private static boolean walking, strolling, rough; private static int casts, bosses, foes = -1;
     /** That many targets around our player, the first one straight ahead. */
+    private static boolean night, indoors;
+    /** Eight blocks to each side and seven high, with lamps. */
+    private static void hall(net.minecraft.server.level.ServerLevel l, int x, int z) {
+        for (int a = -9; a <= 9; a++) for (int b = -9; b <= 13; b++) for (int h = 0; h <= 7; h++) if (Math.abs(a) == 9 || b == -9 || b == 13 || h == 7) l.setBlock(new BlockPos(x + a, -60 + h, z + b), (h == 7 && Math.floorMod(a, 4) == 0 && Math.floorMod(b, 4) == 0 ? net.minecraft.world.level.block.Blocks.SEA_LANTERN : net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS).defaultBlockState(), 2);
+    }
     private static double[][] ring(int n, double r) { var at = new double[n][]; for (int i = 0; i < n; i++) { double a = Math.PI * 2 * i / n, d = i % 2 == 0 ? r : r + 3; at[i] = new double[]{Math.sin(a) * d, Math.cos(a) * d}; } return at; }
     private static final List<String> BOSSES = List.of("menos", "fisher", "renji"); // attacks are b1, b2, b3 and b4, on our player
     /** The target walks across, at the speed of a zombie, and our player keeps looking at it. */
@@ -227,7 +232,7 @@ public final class FluxoQaBootstrap {
         for (int dx = -22; dx <= 22; dx++) for (int h = 0; h < 4; h++) for (int dz : new int[]{34}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dx % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
         for (int dz = -14; dz <= 34; dz++) for (int h = 0; h < 4; h++) for (int dx : new int[]{22}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dz % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
         if (rough) ruin(l, x, z);
-        cmd(p, "time set " + 1800);
+        cmd(p, "time set " + (night ? 18000 : 1800)); if (indoors) hall(l, x, z);
         for (int[] t : new int[][]{{-14, 40}, {-4, 42}, {9, 39}, {18, 41}, {28, 30}, {29, 18}, {27, 5}, {30, -8}})
             cmd(p, "place feature minecraft:" + (t[0] % 2 == 0 ? "spruce" : "oak") + " " + (x + t[0]) + " -60 " + (z + t[1]));
         for (var e : l.getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player)) e.discard();
@@ -320,6 +325,8 @@ public final class FluxoQaBootstrap {
             case "d48" -> { eye = o.add(-47, 11, 4); at = o.add(0, 1.5, 4); }
             case "far" -> { eye = o.add(-17, 11, -15); at = o.add(0, 2, 4); }
             case "away" -> { eye = o.add(-34, 20, -28); at = o.add(0, 1, 4); }
+            case "blade" -> { eye = o.add(11.0, 2.4, 1.6); at = o.add(13.6, 2.0, .9); }
+            case "hall" -> { eye = o.add(-7.6, 5.4, -7.4); at = o.add(1, .6, 5); }
             case "hero" -> { eye = o.add(-6.0, 3.0, -1.6); at = o.add(-.1, 1.25, run.dist * .5); }
             case "duel" -> { eye = o.add(-3.4, 1.7, 1.6); at = o.add(0, 1.15, 1.5); }
             case "arena" -> { eye = o.add(-9.5, 6.8, run.dist * .5 - 4.5); at = o.add(0, .8, run.dist * .5); }

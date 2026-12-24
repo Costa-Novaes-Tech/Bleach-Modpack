@@ -21,7 +21,8 @@ import org.joml.Matrix4f;
 import java.util.*;
 
 /**
- * The swords of light of the Senkei: four floating rows that form in a wave and turn slowly around the caster, and the same swords diving into their targets in Ikka Senjinka.
+ * The swords of light of the Senkei: four rows of katana, points down, that condense out of a cloud of petals in a wave and close an arena around the caster and his enemies; and the same swords laid down and
+ * shot at their targets in Ikka Senjinka. Each one is a white core in a magenta outline, and every row hangs in its own veil of light, so they read as light by day too.
  * The server says what they do and since when; everything drawn here is a function of the time, so whatever ends leaves nothing behind.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
@@ -29,28 +30,31 @@ public final class SenkeiSwords {
     private static final class Types extends RenderType {
         private Types() { super("", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 0, false, false, () -> { }, () -> { }); }
         static final RenderType BLADE = create("bleachmod_senkei_blade", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1 << 18, false, false, CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(NO_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_DEPTH_WRITE).createCompositeState(false));
+        static final RenderType VEIL = create("bleachmod_senkei_veil", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1 << 16, false, false, CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
         static final RenderType LIGHT = create("bleachmod_senkei_light", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1 << 16, false, false, CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(LIGHTNING_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
     }
-    private static final int N = SenkeiFormation.COUNT, MAX = 8; private static final double WINDOW = 160, PETAL = 24, LATE = 8, CLEAR = .9;
+    private static final int N = SenkeiFormation.COUNT, MAX = 8; private static final double WINDOW = 160, PETAL = 24, LATE = 8, CLEAR = .9, ROOM = 2.5, GLINT = 3, FLASH = 3; private static final int BINS = SenkeiFormation.PER_ROW;
     private static final class Cast {
         final int owner; double began, ikka = Double.NaN, hit = Double.NaN, end = Double.NaN, seen; double cx, cy, cz; boolean placed;
         final double[][] from = new double[N][6], goal = new double[N][3], old = new double[N][3]; final double[] swapped = new double[N]; final int[] aim = new int[N], nth = new int[N], of = new int[N]; int[] ids = {}, share; double[][] body = {}; double fx, fz = 1; double[] ground;
+        /** How far each row reaches in each direction before a wall: as it is, and as it is drawn, since it follows the caster softly. Zero where a row is over the ceiling. */
+        final double[][] room = new double[SenkeiFormation.ROWS][BINS], open = new double[SenkeiFormation.ROWS][BINS]; double rx = Double.NaN, ry, rz; int measured; final boolean[] hidden = new boolean[N]; final double[][] struck = new double[8][]; int hits;
         Cast(int owner) { this.owner = owner; Arrays.fill(swapped, -1e9); Arrays.fill(aim, -1); }
     }
     private static final Map<Integer, Cast> CASTS = new LinkedHashMap<>();
     /** Cost of the last frame in nanoseconds, and quads, for the QA capture. */
-    public static long costNs; public static int quads;
+    public static long costNs, drawNs; public static int quads;
     private SenkeiSwords() { }
 
     public static void accept(SenkeiS2C m) {
         var mc = Minecraft.getInstance(); if (mc.level == null) return; double now = ImpactClock.arrival(); var c = CASTS.get(m.owner());
         if (m.task() == SenkeiS2C.END) { if (c != null && Double.isNaN(c.end) && Double.isNaN(c.hit)) c.end = now; return; }
-        if (m.task() == SenkeiS2C.HIT) { if (c != null && !Double.isNaN(c.ikka)) c.hit = now; for (int k = 0; k < m.targets().size(); k++) struck(mc, m.targets().get(k), m.center(), k < 8); return; }
+        if (m.task() == SenkeiS2C.HIT) { if (c != null && !Double.isNaN(c.ikka)) { c.hit = now; for (int id : m.targets()) if (c.hits < c.struck.length && mc.level.getEntity(id) instanceof LivingEntity b) c.struck[c.hits++] = new double[]{b.getX(), b.getY() + b.getBbHeight() * .55, b.getZ(), b.getBbHeight()}; } for (int k = 0; k < m.targets().size(); k++) struck(mc, m.targets().get(k), m.center(), k < 8); return; }
         if (c == null || m.task() == SenkeiS2C.STAND || !Double.isNaN(c.end) || !Double.isNaN(c.hit)) { if (CASTS.size() >= MAX && c == null) CASTS.remove(CASTS.keySet().iterator().next()); CASTS.put(m.owner(), c = new Cast(m.owner())); c.began = now - m.age(); }
         if (m.task() == SenkeiS2C.STAND) return;
         boolean first = Double.isNaN(c.ikka); if (first) {
             c.ikka = now - m.age(); if (!c.placed) { c.cx = m.center().x; c.cy = m.center().y; c.cz = m.center().z; c.placed = true; if (c.ikka - c.began < SenkeiFormation.FORMED + 5) c.began = c.ikka - SenkeiFormation.FORMED - 5; } // who arrives late finds them standing
-            double turned = turned(c, c.ikka); for (int i = 0; i < N; i++) { SenkeiFormation.stand(i, c.ikka - c.began, turned, c.from[i]); c.from[i][0] += c.cx; c.from[i][1] += c.cy; c.from[i][2] += c.cz; }
+            double turned = turned(c, c.ikka); if (Double.isNaN(c.rx)) measure(mc, c, true); for (int i = 0; i < N; i++) { c.hidden[i] = !stand(c, i, c.ikka - c.began, turned, c.from[i]); if (c.hidden[i]) stand(c, i % SenkeiFormation.PER_ROW, c.ikka - c.began, turned, c.from[i]); }
             var who = mc.level.getEntity(m.owner()); double yaw = Math.toRadians(who == null ? 0 : who.getYRot()); c.fx = -Math.sin(yaw); c.fz = Math.cos(yaw);
         }
         int[] before = null; if (c.share != null && c.ids.length > 0) { before = new int[N]; for (int i = 0; i < N; i++) before[i] = c.ids[c.share[i]]; }
@@ -69,16 +73,34 @@ public final class SenkeiSwords {
     /** Less motion: the rows stand still. */
     private static double turned(Cast c, double now) { return VisualComfort.reducedMotion() ? 0 : SenkeiFormation.turned(now - c.began); }
 
+    /** One row per frame, only when the caster has moved: how far it is to the walls at its height. */
+    private static void measure(Minecraft mc, Cast c, boolean all) {
+        boolean moved = Double.isNaN(c.rx) || Math.abs(c.cx - c.rx) + Math.abs(c.cy - c.ry) + Math.abs(c.cz - c.rz) > 1.5; if (moved && c.measured >= SenkeiFormation.ROWS || Double.isNaN(c.rx)) { c.measured = 0; c.rx = c.cx; c.ry = c.cy; c.rz = c.cz; }
+        while (c.measured < SenkeiFormation.ROWS) {
+            int row = c.measured++; double y = c.ry + SenkeiFormation.height(row) + SenkeiFormation.LENGTH * .6, reach = SenkeiFormation.radius(row); boolean shut = mc.level.clip(new ClipContext(new Vec3(c.rx, c.ry + 1, c.rz), new Vec3(c.rx, y, c.rz), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player)).getType() != HitResult.Type.MISS;
+            for (int b = 0; b < BINS; b++) { double a = 2 * Math.PI * b / BINS, free = 0; if (!shut) { var from = new Vec3(c.rx, y, c.rz); var hit = mc.level.clip(new ClipContext(from, from.add(Math.cos(a) * (reach + .5), 0, Math.sin(a) * (reach + .5)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player)); free = hit.getType() == HitResult.Type.MISS ? reach : Math.min(reach, hit.getLocation().distanceTo(from) - .5); } c.room[row][b] = free < ROOM ? 0 : free; if (all) c.open[row][b] = c.room[row][b]; }
+            if (!all) break;
+        }
+    }
+    /** False where there is no room for it. */
+    private static boolean stand(Cast c, int i, double t, double turned, double[] out) {
+        SenkeiFormation.stand(i, t, turned, out); int row = SenkeiFormation.row(i); double turn = SenkeiFormation.angle(i, turned) / (2 * Math.PI) * BINS; int b = Math.floorMod((int) Math.floor(turn), BINS); double f = turn - Math.floor(turn), a = c.open[row][b], z = c.open[row][(b + 1) % BINS], free = a == 0 || z == 0 ? 0 : a + (z - a) * f, k = Math.max(ROOM, free) / SenkeiFormation.radius(row);
+        out[0] = c.cx + out[0] * k; out[1] += c.cy; out[2] = c.cz + out[2] * k; return free > 0;
+    }
+
     // ---- one frame ----
     private static VertexConsumer out; private static Matrix4f view; private static double camX, camY, camZ; private static float lookX, lookY, lookZ;
     private static final double[] P = new double[6];
 
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || CASTS.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null) { CASTS.clear(); return; }
-        long start = System.nanoTime(); quads = 0; double now = ImpactClock.now(e.getPartialTick()); var cam = e.getCamera().getPosition(); camX = cam.x; camY = cam.y; camZ = cam.z; var l = e.getCamera().getLookVector(); lookX = l.x(); lookY = l.y(); lookZ = l.z(); view = e.getPoseStack().last().pose(); var buffers = mc.renderBuffers().bufferSource();
+        long start = System.nanoTime(), drawing = 0; quads = 0; double now = ImpactClock.now(e.getPartialTick()); var cam = e.getCamera().getPosition(); camX = cam.x; camY = cam.y; camZ = cam.z; var l = e.getCamera().getLookVector(); lookX = l.x(); lookY = l.y(); lookZ = l.z(); view = e.getPoseStack().last().pose(); var buffers = mc.renderBuffers().bufferSource();
         for (var it = CASTS.values().iterator(); it.hasNext(); ) if (!step(mc, it.next(), now, e.getPartialTick())) it.remove();
-        for (int pass = 0; pass < 2; pass++) { var type = pass == 0 ? Types.BLADE : Types.LIGHT; out = buffers.getBuffer(type); for (var c : CASTS.values()) draw(c, now, pass == 1); buffers.endBatch(type); }
-        out = null; costNs = System.nanoTime() - start;
+        for (int pass = 0; pass < 3; pass++) {
+            var type = pass == 0 ? Types.VEIL : pass == 1 ? Types.BLADE : Types.LIGHT; out = buffers.getBuffer(type); for (var c : CASTS.values()) if (c.placed) { if (pass == 0) veil(c, now); else draw(c, now, pass == 2); if (pass == 2) flash(c, now); }
+            long from = System.nanoTime(); buffers.endBatch(type); drawing += System.nanoTime() - from;
+        }
+        out = null; drawNs = drawing; costNs = System.nanoTime() - start - drawing;
     }
     /** Follows the caster and the targets. False when nothing of it is left. */
     private static boolean step(Minecraft mc, Cast c, double now, float partial) {
@@ -87,6 +109,7 @@ public final class SenkeiSwords {
         var who = mc.level.getEntity(c.owner); if (Double.isNaN(c.ikka) && Double.isNaN(c.end)) {
             if (who == null) { if (c.placed) c.end = now; return c.placed; }
             double x = Mth.lerp(partial, who.xo, who.getX()), y = Mth.lerp(partial, who.yo, who.getY()), z = Mth.lerp(partial, who.zo, who.getZ()), dx = x - c.cx, dy = y - c.cy, dz = z - c.cz, k = !c.placed || dx * dx + dy * dy + dz * dz > 100 ? 1 : 1 - Math.exp(-.35 * Math.max(0, now - c.seen)); c.cx += dx * k; c.cy += dy * k; c.cz += dz * k; c.placed = true;
+            measure(mc, c, Double.isNaN(c.rx)); double soft = 1 - Math.exp(-.3 * Math.max(0, now - c.seen)); for (int r = 0; r < c.open.length; r++) for (int b = 0; b < BINS; b++) { double to = c.room[r][b], was = c.open[r][b]; c.open[r][b] = to == 0 || was == 0 ? to : was + (to - was) * soft; }
         }
         c.seen = now; if (Double.isNaN(c.ikka) || !Double.isNaN(c.end) || !Double.isNaN(c.hit) && now > c.hit + 1) return true;
         for (int k = 0; k < c.ids.length; k++) if (mc.level.getEntity(c.ids[k]) instanceof LivingEntity b) c.body[k] = new double[]{Mth.lerp(partial, b.xo, b.getX()), Mth.lerp(partial, b.yo, b.getY()), Mth.lerp(partial, b.zo, b.getZ()), b.getBbWidth(), b.getBbHeight()}; // who died is hit where he fell
@@ -103,20 +126,52 @@ public final class SenkeiSwords {
     }
     private static double arrives(Cast c, int i) { return SenkeiFormation.arrives(i, c.ids.length > 0 && c.nth[i] < SenkeiFormation.IN_BODY); }
 
+    /** 0..1: how much of the formation still stands, for what hangs around it. */
+    private static double standing(Cast c, double now) { double k = 1; if (!Double.isNaN(c.ikka)) k = 1 - SenkeiFormation.smooth((now - c.ikka - 1) / 8); if (!Double.isNaN(c.end)) k = Math.min(k, 1 - SenkeiFormation.smooth((now - c.end) / 5)); return k; }
+    private static final double[] SKY_R = {15.2, 15.2, 15.2, 14.6, 8, 0}, SKY_Y = {.2, 3, 7, 16.5, 21.5, 23}, SKY_A = {0, .22, .58, .62, .5, .42};
+    /** What hangs around the rows: the veil of light of each one, and, for who is inside with full flashes, a night behind them, clear near the ground, where enemies and warnings are. */
+    private static void veil(Cast c, double now) {
+        double k = standing(c, now); if (k <= 0) return; double ox = c.cx - camX, oy = c.cy - camY, oz = c.cz - camZ, away = Math.sqrt(ox * ox + oy * oy + oz * oz); if (away > 64) return; boolean still = VisualComfort.reducedMotion(), far = away > 36; double t = now - c.began;
+        double out = Math.sqrt(ox * ox + oz * oz), dark = still || VisualComfort.flash() < 1 ? 0 : 1 - SenkeiFormation.smooth((out - 10.5) / 3);
+        if (dark > 0) { int step = 2; dark *= k * SenkeiFormation.smooth(t / SenkeiFormation.FORMED); for (int b = 0; b < BINS; b += step) for (int h = 0; h + 1 < SKY_R.length; h++) {
+            int n = (b + step) % BINS; double ca = COS[b], sa = SIN[b], cb = COS[n], sb = SIN[n], r = SKY_R[h], q = SKY_R[h + 1];
+            veil(ox + ca * r, oy + SKY_Y[h], oz + sa * r, ox + cb * r, oy + SKY_Y[h], oz + sb * r, ox + cb * q, oy + SKY_Y[h + 1], oz + sb * q, ox + ca * q, oy + SKY_Y[h + 1], oz + sa * q, 0x0B0718, SKY_A[h] * dark, SKY_A[h + 1] * dark); } }
+        int step = far ? 2 : 1; for (int row = 0; row < SenkeiFormation.ROWS; row++) { double low = oy + SenkeiFormation.height(row), high = low + SenkeiFormation.LENGTH; double[] open = c.open[row];
+            for (int b = 0; b < BINS; b += step) { int n = (b + step) % BINS; double ra = open[b], rb = open[n]; if (ra == 0 || rb == 0 || Math.abs(ra - rb) > 3) continue; double ax = ox + COS[b] * ra, az = oz + SIN[b] * ra, bx = ox + COS[n] * rb, bz = oz + SIN[n] * rb; if (ax * lookX + low * lookY + az * lookZ < -4) continue;
+                double a = (ax * COS[b] + az * SIN[b] < 0 ? .12 : .34) * k * (still ? SenkeiFormation.smooth(t / 10) : SenkeiFormation.smooth((t - SenkeiFormation.born(row * SenkeiFormation.PER_ROW + b) - 3) / 5)); if (a <= .01) continue;
+                veil(ax, low + .3, az, bx, low + .3, bz, bx, high - .4, bz, ax, high - .4, az, 0xE63FA6, a, a); if (far) continue; veil(ax, low - .5, az, bx, low - .5, bz, bx, low + .3, bz, ax, low + .3, az, 0xE63FA6, 0, a); veil(ax, high - .4, az, bx, high - .4, bz, bx, high + .4, bz, ax, high + .4, az, 0xE63FA6, a, 0); }
+        }
+    }
+    private static final double[] COS = new double[BINS], SIN = new double[BINS]; static { for (int b = 0; b < BINS; b++) { COS[b] = Math.cos(2 * Math.PI * b / BINS); SIN[b] = Math.sin(2 * Math.PI * b / BINS); } }
+    private static void veil(double ax, double ay, double az, double bx, double by, double bz, double cx, double cy, double cz, double dx, double dy, double dz, int color, double from, double to) {
+        int r = color >> 16 & 255, g = color >> 8 & 255, b = color & 255, f = (int) (from * 255), t = (int) (to * 255); out.vertex(view, (float) ax, (float) ay, (float) az).color(r, g, b, f).endVertex(); out.vertex(view, (float) bx, (float) by, (float) bz).color(r, g, b, f).endVertex(); out.vertex(view, (float) cx, (float) cy, (float) cz).color(r, g, b, t).endVertex(); out.vertex(view, (float) dx, (float) dy, (float) dz).color(r, g, b, t).endVertex(); quads++;
+    }
+    /** The blow: a rosy light on each body, for three ticks. It takes one place of the flash budget, whatever the number of bodies. */
+    private static void flash(Cast c, double now) {
+        if (Double.isNaN(c.hit) || c.hits == 0) return; double age = now - c.hit; if (age > FLASH + 1) return; float power = com.bleachmod.client.comfort.FlashBudget.level("ikka" + c.owner, (float) Math.max(0, Math.min(1, 1.3 - Math.max(0, age) / FLASH))); if (power <= .02F) return;
+        for (int h = 0; h < c.hits; h++) { double x = c.struck[h][0] - camX, y = c.struck[h][1] - camY, z = c.struck[h][2] - camZ, d = Math.sqrt(x * x + y * y + z * z); if (d < 1.5 || d > 64) continue; double near = Math.max(.3, 1 - .7 / d); x *= near; y *= near; z *= near; double sx = -z / d, sz = x / d, l = Math.max(.01, Math.hypot(sx, sz)); sx /= l; sz /= l; double ux = -sz * y / d, uy = (sz * x - sx * z) / d, uz = sx * y / d, r = c.struck[h][3] * (.9 + .5 * age / FLASH), in = r * .4; int a = (int) (215 * power);
+            for (int s = 0; s < 8; s++) { double p = s * Math.PI / 4, q = p + Math.PI / 4, cp = Math.cos(p) * r, sp = Math.sin(p) * r, cq = Math.cos(q) * r, sq = Math.sin(q) * r, m = in / r;
+                light(x, y, z, 0xFFE2F2, a); light(x + (sx * cp + ux * sp) * m, y + uy * sp * m, z + (sz * cp + uz * sp) * m, 0xFF8CCB, a * 3 / 5); light(x + (sx * cq + ux * sq) * m, y + uy * sq * m, z + (sz * cq + uz * sq) * m, 0xFF8CCB, a * 3 / 5); light(x, y, z, 0xFFE2F2, a);
+                light(x + (sx * cp + ux * sp) * m, y + uy * sp * m, z + (sz * cp + uz * sp) * m, 0xFF8CCB, a * 3 / 5); light(x + sx * cp + ux * sp, y + uy * sp, z + sz * cp + uz * sp, 0xFF4FB0, 0); light(x + sx * cq + ux * sq, y + uy * sq, z + sz * cq + uz * sq, 0xFF4FB0, 0); light(x + (sx * cq + ux * sq) * m, y + uy * sq * m, z + (sz * cq + uz * sq) * m, 0xFF8CCB, a * 3 / 5); quads += 2; } }
+    }
+
     private static void draw(Cast c, double now, boolean light) {
-        double dx = c.cx - camX, dy = c.cy + 3 - camY, dz = c.cz - camZ, away = Math.sqrt(dx * dx + dy * dy + dz * dz); if (!c.placed || away > 64) return; int lod = away < 18 ? 0 : away < 34 ? 1 : 2; if (light && lod == 2) return;
-        boolean still = VisualComfort.reducedMotion(); float glow = light ? .25F + .55F * VisualComfort.flash() : 0;
-        int petals = light || lod == 2 ? 0 : switch (Minecraft.getInstance().options.particles().get()) { case ALL -> lod == 0 ? 8 : 3; case DECREASED -> lod == 0 ? 4 : 2; case MINIMAL -> 1; }; if (still) petals = (petals + 1) / 2;
-        double turned = turned(c, Double.isNaN(c.end) ? now : Math.min(now, c.end)), frozen = Double.isNaN(c.end) ? now : Math.min(now, c.end);
+        double dx = c.cx - camX, dy = c.cy + 3 - camY, dz = c.cz - camZ, away = Math.sqrt(dx * dx + dy * dy + dz * dz); if (away > 64) return; int lod = away < 18 ? 0 : away < 36 ? 1 : 2; if (light && lod == 2) return;
+        boolean still = VisualComfort.reducedMotion(), flying = !Double.isNaN(c.ikka); float glow = light ? .25F + .55F * VisualComfort.flash() : 0;
+        int petals = light || lod == 2 ? 0 : switch (Minecraft.getInstance().options.particles().get()) { case ALL -> lod == 0 ? 4 : 2; case DECREASED -> lod == 0 ? 2 : 1; case MINIMAL -> 1; }; boolean minimal = petals == 1 && lod == 0; if (still) petals = (petals + 1) / 2;
+        double frozen = Double.isNaN(c.end) ? now : Math.min(now, c.end), turned = turned(c, frozen), age0 = frozen - c.began;
         for (int i = 0; i < N; i++) {
-            double fall = falls(c, i), age = now - fall, grown = still ? SenkeiFormation.smooth((frozen - c.began) / 10) : SenkeiFormation.grown(i, frozen - c.began); if (grown <= 0 || age > SenkeiFormation.FALL + PETAL) continue;
-            if (Double.isNaN(c.ikka)) { SenkeiFormation.stand(i, frozen - c.began, turned, P); P[0] += c.cx; P[1] += c.cy; P[2] += c.cz; }
-            else SenkeiFormation.dive(i, Math.min(frozen, fall) - c.ikka, arrives(c, i), c.from[i], c.goal[i], P);
-            double x = P[0] - camX, y = P[1] - camY, z = P[2] - camZ; if (x * lookX + y * lookY + z * lookZ < -SenkeiFormation.LENGTH - 1) continue;
+            double fall = falls(c, i), age = now - fall, grown = still ? SenkeiFormation.smooth(age0 / 10) : SenkeiFormation.grown(i, age0), before = still ? 9 : SenkeiFormation.born(i) - age0; if (grown <= 0 && before > 6 || age > SenkeiFormation.FALL + PETAL) continue; double t = Math.min(frozen, fall) - c.ikka, trail = 0;
+            if (!flying) { if (!stand(c, i, age0, turned, P)) continue; }
+            else { double arrives = arrives(c, i), leaves = SenkeiFormation.leaves(i); SenkeiFormation.dive(i, t, arrives, c.from[i], c.goal[i], P); if (c.hidden[i]) grown = SenkeiFormation.smooth(t / 5); trail = Math.max(0, Math.min(1, (t - leaves) / 2)) * (now > fall ? Math.max(0, 1 - age / 1.5) : 1); }
+            double x = P[0] - camX, y = P[1] - camY, z = P[2] - camZ; if (x * lookX + y * lookY + z * lookZ < -SenkeiFormation.LENGTH - 1) continue; double near = Math.sqrt(x * x + y * y + z * z);
             double whole = age <= 0 ? 1 : 1 - SenkeiFormation.smooth(age / SenkeiFormation.FALL), tall = SenkeiFormation.LENGTH * grown * whole; if (grown < 1) { double k = SenkeiFormation.LENGTH * (1 - grown); x -= P[3] * k; y -= P[4] * k; z -= P[5] * k; }
-            if (whole > .03 && clear(x, y, z, tall)) sword(i, x, y, z, P[3], P[4], P[5], tall, Math.min(1, grown * 1.6) * Math.min(1, whole * 1.5), lod, light, glow);
-            if (petals > 0 && age > 0) for (int k = 0; k < petals; k++) petal(i, k, age, x, y, z, P, c.cy - 1 - camY, still);
-            else if (petals > 0 && grown < 1 && !still) for (int k = 0; k < Math.min(3, petals); k++) gather(i, k, grown, x, y, z);
+            if (grown > 0 && whole > .03 && clear(x, y, z, tall)) {
+                double wide = Math.min(1, grown * 1.6) * Math.min(1, whole * 1.5); if (!light) sword(i, x, y, z, P[3], P[4], P[5], tall, wide, near < 9 && lod == 0 ? 0 : near < 24 ? 1 : near < 40 ? 2 : 3);
+                else { double since = -before - 5, glint = still || flying || since < 0 || since > GLINT ? 0 : (1 - since / GLINT) * VisualComfort.flash(); if (near < 20 || glint > 0 || trail > 0) halo(x, y, z, P[3], P[4], P[5], tall, (.30 + .5 * glint) * wide, trail * 3.2, glow * (float) (1 + 1.6 * glint)); }
+            }
+            if (petals > 0 && age > 0) for (int k = 0; k < petals; k++) petal(i, k, age, x, y, z, P, c.cy - camY, still);
+            else if (petals > 0 && grown < 1 && !still && !flying) for (int k = 0; k < (minimal ? 1 : lod == 0 ? petals * 3 : petals * 4); k++) gather(i, k, 1 - Math.max(0, Math.min(1, (before + 4) / 10)), P);
         }
     }
     /** Not across the eyes of who is looking, whoever that is. */
@@ -125,28 +180,46 @@ public final class SenkeiSwords {
     }
 
     // ---- shapes, relative to the camera ----
-    private static final float GRIP = .19F, GUARD = .225F, HEEL = .215F, NECK = .86F;
-    /** Point, direction, length left. From the pommel: grip, square guard, and a blade with a ridge, so its four faces take the light apart. */
-    private static void sword(int i, double px, double py, double pz, double ax, double ay, double az, double tall, double wide, int lod, boolean light, float glow) {
-        double bx = px - ax * tall, by = py - ay * tall, bz = pz - az * tall; // pommel
-        // The flat of the blade: across the radius of its row while it stands, and it only rolls as much as the turn asks.
-        double a0 = 2 * Math.PI * (i % SenkeiFormation.PER_ROW) / SenkeiFormation.PER_ROW, tx = -Math.sin(a0), tz = Math.cos(a0), k = Math.abs(ax * tx + az * tz), sx = tx * (1 - k), sy = k, sz = tz * (1 - k), d = sx * ax + sy * ay + sz * az; sx -= ax * d; sy -= ay * d; sz -= az * d; double l = Math.sqrt(sx * sx + sy * sy + sz * sz); if (l < 1e-4) return; sx /= l; sy /= l; sz /= l;
-        double nx = ay * sz - az * sy, ny = az * sx - ax * sz, nz = ax * sy - ay * sx, w = .15 * wide, h = .05 * wide;
-        if (light) { ribbon(px, py, pz, bx + ax * tall * HEEL, by + ay * tall * HEEL, bz + az * tall * HEEL, .42 * wide, glow); return; }
-        double hx = bx + ax * tall * HEEL, hy = by + ay * tall * HEEL, hz = bz + az * tall * HEEL, qx = bx + ax * tall * NECK, qy = by + ay * tall * NECK, qz = bz + az * tall * NECK;
-        if (lod == 2) { // a single blade turned to the camera
-            double cx = ay * pz - az * py, cy = az * px - ax * pz, cz = ax * py - ay * px, c = Math.max(1e-4, Math.sqrt(cx * cx + cy * cy + cz * cz)), m = .13 * wide / c; quad(bx - cx * m, by - cy * m, bz - cz * m, 0xE58ABF, bx + cx * m, by + cy * m, bz + cz * m, 0xE58ABF, px, py, pz, 0xFFF2FA, px, py, pz, 0xFFF2FA); return;
-        }
-        if (lod == 1) { // the flat of the blade: its thickness is thinner than a pixel from here
-            double lit = Math.abs(nx * .35 + ny * .75 + nz * .56); int flat = mix(0xF39CCB, 0xFFE3F2, lit), rim = mix(0xFFB9DD, 0xFFFFFF, lit);
-            for (int side = -1; side <= 1; side += 2) { double s = w * side; quad(hx, hy, hz, flat, hx + sx * s, hy + sy * s, hz + sz * s, rim, qx + sx * s, qy + sy * s, qz + sz * s, rim, qx, qy, qz, flat); quad(qx, qy, qz, flat, qx + sx * s, qy + sy * s, qz + sz * s, rim, px, py, pz, 0xFFFFFF, px, py, pz, 0xFFFFFF); }
-        } else for (int side = -1; side <= 1; side += 2) for (int face = -1; face <= 1; face += 2) {
-            double lit = Math.abs((nx * face * .94 + sx * side * .34) * .35 + (ny * face * .94 + sy * side * .34) * .75 + (nz * face * .94 + sz * side * .34) * .56); int ridge = mix(0xE874B4, 0xFFC9E6, lit), edge = mix(0xFFC2E2, 0xFFFFFF, .35 + .65 * lit); double s = w * side, n = h * face;
-            quad(hx + sx * s, hy + sy * s, hz + sz * s, edge, hx + nx * n, hy + ny * n, hz + nz * n, ridge, qx + nx * n, qy + ny * n, qz + nz * n, ridge, qx + sx * s, qy + sy * s, qz + sz * s, edge);
-            quad(qx + sx * s, qy + sy * s, qz + sz * s, edge, qx + nx * n, qy + ny * n, qz + nz * n, ridge, px, py, pz, 0xFFFFFF, px, py, pz, 0xFFFFFF);
-        }
-        double gx = bx + ax * tall * GUARD, gy = by + ay * tall * GUARD, gz = bz + az * tall * GUARD; box(gx, gy, gz, ax, ay, az, .045 * wide, sx, sy, sz, .30 * wide, nx, ny, nz, .10 * wide, 0xF7A9D3, 0xC2559A, lod == 0);
-        if (lod == 0) { double m = tall * GRIP * .5; box(bx + ax * m, by + ay * m, bz + az * m, ax, ay, az, m, sx, sy, sz, .05 * wide, nx, ny, nz, .05 * wide, 0xA64B8C, 0x6E2C66, false); }
+    /** Along the sword, from the pommel: where the guard is, where the blade begins, where the slanted point begins. */
+    private static final double GUARD = .25, HEEL = .27, KISSAKI = .925, CURVE = .062;
+    private static final int CORE = 0xFFF4FB, RIM = 0xFF4FB4, SPINE = 0xFFC9E6;
+    /** The blade bends away from its edge, more and more towards the point. */
+    private static double bend(double u) { double x = Math.max(0, (u - HEEL) / (1 - HEEL)); return -CURVE * x * x; }
+    private static double bx, by, bz, ax, ay, az, sx, sy, sz, nx, ny, nz, TALL;
+    /** A corner of the profile: so far along, so far towards the edge, so far out of its plane. Result in Q. */
+    private static double q0, q1, q2;
+    private static void at(double u, double side, double off) { double b = side + bend(u) * TALL; q0 = bx + ax * TALL * u + sx * b + nx * off; q1 = by + ay * TALL * u + sy * b + ny * off; q2 = bz + az * TALL * u + sz * b + nz * off; }
+    private static void put(double u, double side, double off, int color) { at(u, side, off); vertex(q0, q1, q2, color); }
+    private static void sword(int i, double px, double py, double pz, double dx, double dy, double dz, double tall, double wide, int lod) {
+        ax = dx; ay = dy; az = dz; TALL = tall; bx = px - ax * tall; by = py - ay * tall; bz = pz - az * tall; double mx = (px + bx) * .5, my = (py + by) * .5, mz = (pz + bz) * .5, near = Math.sqrt(mx * mx + my * my + mz * mz);
+        int k0 = i % SenkeiFormation.PER_ROW; double tx = -SIN[k0], tz = COS[k0]; // the edge looks along the row
+        if (lod == 0) { double k = Math.abs(ax * tx + az * tz); sx = tx * (1 - k); sy = k; sz = tz * (1 - k); double d = sx * ax + sy * ay + sz * az; sx -= ax * d; sy -= ay * d; sz -= az * d; }
+        else { sx = ay * mz - az * my; sy = az * mx - ax * mz; sz = ax * my - ay * mx; if (sx * tx + sz * tz < 0) { sx = -sx; sy = -sy; sz = -sz; } } // the profile always shows
+        double l = Math.sqrt(sx * sx + sy * sy + sz * sz); if (l < 1e-5) return; sx /= l; sy /= l; sz /= l; nx = ay * sz - az * sy; ny = az * sx - ax * sz; nz = ax * sy - ay * sx; if (nx * mx + ny * my + nz * mz > 0) { nx = -nx; ny = -ny; nz = -nz; } // towards the camera
+        if (lod == 0) { solid(wide); return; }
+        double core = Math.max(.052, near * .0019) * wide, rim = core + Math.max(.042, near * .0021) * wide, lift = .02 + near * .0015;
+        if (lod == 3) { profile(core * 1.5, 0, 0xFFB4DE, 1); return; }
+        profile(rim, 0, RIM, lod); profile(core, lift, CORE, lod == 2 ? 2 : 1);
+    }
+    /** Flat silhouette of a katana: long hilt, small guard, curved blade, point cut at a slant towards the back. {@code lod} 1: whole, 2: two pieces of blade, 3 and more: one. */
+    private static void profile(double w, double off, int color, int lod) {
+        if (lod == 1 && off == 0 || lod == 1) { band(HEEL, .55, w, w, off, color); band(.55, .78, w, w, off, color); band(.78, KISSAKI, w, w, off, color); }
+        else band(HEEL, KISSAKI, w, w, off, color);
+        put(KISSAKI, -w, off, color); put(KISSAKI, w, off, color); put(1 + w * .15, -w * .8, off, color); put(1 + w * .15, -w * .8, off, color); quads++;
+        band(0, GUARD, w * .92, w * .92, off, color); double g = w + .085 * Math.min(1, w * 12), h = (.028 + w * .22) / Math.max(.3, TALL); band(GUARD - h, GUARD + h, g, g, off * 1.05, color);
+    }
+    private static void band(double u, double v, double wu, double wv, double off, int color) { put(u, -wu, off, color); put(u, wu, off, color); put(v, wv, off, color); put(v, -wv, off, color); quads++; }
+    /** Close by it has a body: a back, a ridge on each side and one edge; a square guard; a wrapped hilt. */
+    private static void solid(double wide) {
+        double w = .062 * wide, t = .026 * wide, ridge = -.018 * wide; double[] along = {HEEL, .45, .63, .79, KISSAKI};
+        for (int s = -1; s <= 1; s += 2) { int flat = s > 0 ? 0xFFE3F3 : 0xFFD3EC; for (int k = 0; k < 4; k++) { double u = along[k], v = along[k + 1];
+                put(u, w, 0, 0xFFFFFF); put(u, ridge, t * s, flat); put(v, ridge, t * s, flat); put(v, w, 0, 0xFFFFFF); put(u, ridge, t * s, SPINE); put(u, -w, t * s * .7, 0xFF86C9); put(v, -w, t * s * .7, 0xFF86C9); put(v, ridge, t * s, SPINE); quads += 2; }
+            put(KISSAKI, w, 0, 0xFFFFFF); put(KISSAKI, ridge, t * s, 0xFFFFFF); put(1, -w * .85, 0, 0xFFFFFF); put(1, -w * .85, 0, 0xFFFFFF); put(KISSAKI, ridge, t * s, SPINE); put(KISSAKI, -w, t * s * .7, RIM); put(1, -w * .85, 0, 0xFFFFFF); put(1, -w * .85, 0, 0xFFFFFF); quads += 2; }
+        for (int k = 0; k < 4; k++) { put(along[k], -w, t * .7, RIM); put(along[k], -w, -t * .7, RIM); put(along[k + 1], -w, -t * .7, RIM); put(along[k + 1], -w, t * .7, RIM); quads++; }
+        double g = TALL * GUARD; box(bx + ax * g, by + ay * g, bz + az * g, ax, ay, az, .024 * wide, sx, sy, sz, .15 * wide, nx, ny, nz, .125 * wide, 0xFFE9F5, 0xE8529F, true);
+        for (int k = 0; k < 7; k++) { double m = TALL * GUARD * (k + .5) / 7, thick = k % 2 == 0 ? 1 : .86; box(bx + ax * m, by + ay * m, bz + az * m, ax, ay, az, TALL * GUARD / 14, sx, sy, sz, .054 * wide * thick, nx, ny, nz, .042 * wide * thick, k % 2 == 0 ? 0xFFDDF0 : 0xF07CBE, k % 2 == 0 ? 0xF58FC8 : 0xC94A95, k == 0); }
+        // The outline of light, behind it.
+        double keep = .07 * wide; profile(w + .035 * wide, -keep, RIM, 1);
     }
     /** Two of its axes make the long sides; {@code caps} closes the ends of the first one. */
     private static void box(double x, double y, double z, double ax, double ay, double az, double a, double sx, double sy, double sz, double s, double nx, double ny, double nz, double n, int bright, int dark, boolean caps) {
@@ -157,21 +230,22 @@ public final class SenkeiSwords {
             if (caps) quad(x - sx - nx + ax * k, y - sy - ny + ay * k, z - sz - nz + az * k, dark, x + sx - nx + ax * k, y + sy - ny + ay * k, z + sz - nz + az * k, dark, x + sx + nx + ax * k, y + sy + ny + ay * k, z + sz + nz + az * k, dark, x - sx + nx + ax * k, y - sy + ny + ay * k, z - sz + nz + az * k, dark);
         }
     }
-    /** Halo of a blade: bright along the middle, nothing at both sides. */
-    private static void ribbon(double x, double y, double z, double bx, double by, double bz, double wide, float glow) {
-        double dx = x - bx, dy = y - by, dz = z - bz, cx = dy * z - dz * y, cy = dz * x - dx * z, cz = dx * y - dy * x, c = Math.sqrt(cx * cx + cy * cy + cz * cz); if (c < 1e-4) return; double m = wide / c; cx *= m; cy *= m; cz *= m; int a = (int) (110 * glow); if (a <= 0) return;
-        for (int k = -1; k <= 1; k += 2) { light(bx, by, bz, a); light(bx + cx * k, by + cy * k, bz + cz * k, 0); light(x + cx * k * .3, y + cy * k * .3, z + cz * k * .3, 0); light(x, y, z, a); quads++; }
+    /** Light around a sword, and behind one that flies: bright along the middle, nothing at both sides. {@code tail}: blocks behind the pommel. */
+    private static void halo(double x, double y, double z, double dx, double dy, double dz, double tall, double wide, double tail, float glow) {
+        double cx = dy * z - dz * y, cy = dz * x - dx * z, cz = dx * y - dy * x, c = Math.sqrt(cx * cx + cy * cy + cz * cz); if (c < 1e-4) return; double m = wide / c; cx *= m; cy *= m; cz *= m; int a = (int) Math.min(200, 95 * glow); if (a <= 0) return; double hx = x - dx * tall, hy = y - dy * tall, hz = z - dz * tall;
+        for (int k = -1; k <= 1; k += 2) { light(hx, hy, hz, RIM, a); light(hx + cx * k, hy + cy * k, hz + cz * k, RIM, 0); light(x + cx * k * .5, y + cy * k * .5, z + cz * k * .5, RIM, 0); light(x, y, z, RIM, a); quads++;
+            if (tail > .1) { double tx = hx - dx * tail, ty = hy - dy * tail, tz = hz - dz * tail; light(hx, hy, hz, 0xFF9AD6, Math.min(255, a * 2)); light(hx + cx * k * .5, hy + cy * k * .5, hz + cz * k * .5, RIM, 0); light(tx, ty, tz, RIM, 0); light(tx, ty, tz, RIM, 0); quads++; } }
     }
-    private static void light(double x, double y, double z, int a) { out.vertex(view, (float) x, (float) y, (float) z).color(255, 96, 176, a).endVertex(); }
+    private static void light(double x, double y, double z, int c, int a) { out.vertex(view, (float) x, (float) y, (float) z).color(c >> 16 & 255, c >> 8 & 255, c & 255, a).endVertex(); }
     /** A piece of a broken sword: it leaves the blade, keeps some of its way, then drifts down and closes on the ground. {@code floor}: relative to the camera. */
     private static void petal(int i, int k, double age, double x, double y, double z, double[] p, double floor, boolean still) {
-        int seed = i * 16 + k; double at = (k + .5) / 8 * SenkeiFormation.LENGTH, born = 1.8 * at / SenkeiFormation.LENGTH, t = age - born, life = PETAL * (.55 + .4 * SenkeiFormation.hash(seed, 21)); if (t <= 0 || t >= life) return;
-        double a = SenkeiFormation.hash(seed, 22) * 6.283, push = still ? .02 : .05 + .13 * SenkeiFormation.hash(seed, 23), run = (1 - Math.exp(-.17 * t)) / .17, up = still ? 0 : .04 + .12 * SenkeiFormation.hash(seed, 24), sway = still ? 0 : .10 * Math.sin(t * .4 + a);
-        double px = x - p[3] * at + (Math.cos(a) * push + p[3] * .05) * run + sway, pz = z - p[5] * at + (Math.sin(a) * push + p[5] * .05) * run, py = Math.max(floor + .05, y - p[4] * at + up * run - .010 * t * t); leaf(seed, px, py, pz, a + t * .22, t * .3 + a, .115 * Math.min(1, t) * Math.min(1, (life - t) / 6));
+        int seed = i * 16 + k; double at = (k + .5) / 4 * SenkeiFormation.LENGTH, born = 1.8 * at / SenkeiFormation.LENGTH, t = age - born, life = PETAL * (.55 + .4 * SenkeiFormation.hash(seed, 21)); if (t <= 0 || t >= life) return;
+        double a = SenkeiFormation.hash(seed, 22) * 6.283, push = still ? .02 : .08 + .26 * SenkeiFormation.hash(seed, 23), run = (1 - Math.exp(-.24 * t)) / .24, up = still ? 0 : .06 + .2 * SenkeiFormation.hash(seed, 24), sway = still ? 0 : .10 * Math.sin(t * .4 + a);
+        double px = x - p[3] * at + (Math.cos(a) * push + p[3] * .05) * run + sway, pz = z - p[5] * at + (Math.sin(a) * push + p[5] * .05) * run, py = Math.max(floor + .05, y - p[4] * at + up * run - .010 * t * t); leaf(seed, px, py, pz, a + t * .22, t * .3 + a, .145 * Math.min(1, t) * Math.min(1, (life - t) / 6));
     }
-    /** Petals that come together into a sword that is still growing. */
-    private static void gather(int i, int k, double grown, double x, double y, double z) {
-        int seed = i * 16 + k + 8; double a = SenkeiFormation.hash(seed, 25) * 6.283 + grown * 3, r = 1.5 * (1 - grown) + .1; leaf(seed, x + Math.cos(a) * r, y - SenkeiFormation.LENGTH * .5 * SenkeiFormation.hash(seed, 26) - .6 * (1 - grown), z + Math.sin(a) * r, a, a * 2, .10 * Math.sin(Math.PI * Math.min(1, grown * 1.1)));
+    /** The cloud a sword condenses from: its petals swirl in from all around, and are in the blade when it is whole. {@code k01}: 0 far away, 1 there. */
+    private static void gather(int i, int k, double k01, double[] p) {
+        int seed = i * 16 + k + 8; double a = SenkeiFormation.hash(seed, 25) * 6.283 + k01 * 2.6, away = 1 - k01, r = (.3 + 2.1 * SenkeiFormation.hash(seed, 28)) * away * away + .04, up = SenkeiFormation.LENGTH * SenkeiFormation.hash(seed, 26); leaf(seed, p[0] - camX - p[3] * up + Math.cos(a) * r, p[1] - camY - p[4] * up + (SenkeiFormation.hash(seed, 29) - .6) * 2.4 * away, p[2] - camZ - p[5] * up + Math.sin(a) * r, a, a * 2, .21 * Math.min(1, k01 * 4) * Math.min(1, away * 3));
     }
     private static void leaf(int seed, double x, double y, double z, double yaw, double roll, double size) {
         if (size <= .004 || x * x + y * y + z * z < .8) return; double cx = Math.cos(yaw), sx = Math.sin(yaw), cr = Math.cos(roll), sr = Math.sin(roll), lx = cx * size, ly = sr * size * .6, lz = sx * size, wx = -sx * cr * size * .62, wy = sr * size * .5 + cr * size * .2, wz = cx * cr * size * .62; double tone = SenkeiFormation.hash(seed, 27); int body = mix(0xF08CC0, 0xFFD3EA, tone), tip = mix(0xFFC4E2, 0xFFF6FB, tone);
