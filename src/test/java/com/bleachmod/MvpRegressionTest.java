@@ -72,6 +72,7 @@ public final class MvpRegressionTest {
         test("Spirits keep every bone and texture",com.bleachmod.client.spirit.SpiritModelRegression::bonesAndTexturesExist);
         test("The doll of Benihime shows only face, neck and hands",com.bleachmod.client.spirit.SpiritModelRegression::dollIsDressed);
         test("Hair, sleeves and sash of the spirits stay outside of the body",com.bleachmod.client.spirit.SpiritModelRegression::nothingHangsThroughTheBody);
+        test("No two sides of the spirits lie in the same plane",com.bleachmod.client.spirit.SpiritModelRegression::noTwoSidesShareAPlane);
         test("The fast drawing of the spirits matches their model parts",com.bleachmod.client.spirit.SpiritModelRegression::meshDrawsWhatThePartsWouldDraw);
         test("A late observer sees the same moment of a spirit",com.bleachmod.client.spirit.SpiritModelRegression::lateObserverSeesTheSameMoment);
         test("Spirits move alike at twenty and at many frames",com.bleachmod.client.spirit.SpiritModelRegression::movementDoesNotDependOnFrames);

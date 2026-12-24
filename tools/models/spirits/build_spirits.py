@@ -245,7 +245,7 @@ def ring(s, tag, side, n, rx, ry, girth, depth, centre, tilt, tex, px):
     """A thick band of hair bent into a loop with a small hole: n pieces around an ellipse."""
     pts = [(side * (centre[0] + rx * math.cos(a) * math.cos(tilt) - ry * math.sin(a) * math.sin(tilt)), centre[1] + rx * math.cos(a) * math.sin(tilt) + ry * math.sin(a), centre[2]) for a in (math.pi + 2 * math.pi * i / n for i in range(n + 1))]
     for i in range(n):
-        (ax, ay, az), (bx, by, _) = pts[i], pts[i + 1]; long = math.hypot(bx - ax, by - ay) + girth * .55; thick = girth - .16 * (i % 2); deep = depth - .16 * (i % 2)
+        (ax, ay, az), (bx, by, _) = pts[i], pts[i + 1]; long = math.hypot(bx - ax, by - ay) + girth * .55; thick = girth - .16 * (i % 2); deep = depth - .1 * (i % 4)
         s.part(f"{tag}_{i}", ((ax + bx) / 2, (ay + by) / 2, az), (0, 0, math.degrees(math.atan2(-(bx - ax), by - ay))), tag)
         s.box(-thick / 2, -long / 2, -deep / 2, thick, long, deep, lambda f: silk(f, side), f"{tex}{side}", px)
 
@@ -257,9 +257,9 @@ def senbonzakura():
     s = Sheet("senbonzakura"); hair = strands("hair_s"); tip = strands("hair_s", True); gold = flat("gold", .5, .85, .06); G = {"g": ("gold", .72), "G": ("gold", .95), "k": ("black", .35), "d": ("gold", .35), "r": ("mask", .5), "R": ("mask", .85), "s": ("mask", .2), "w": ("white", .6), "a": ("armor", .8), "p": ("purple", .5), "D": ("gold", .14), "W": ("gold", 1)}
     s.part("head")
     s.box(-4, -8, -4, 8, 8, 8, over(hair, lambda f: [f.put(x, y, tone("black", .3)) for x in range(8) for y in range(8)] if f.side in ("bottom", "front") else None), far=1)
-    s.box(-4.35, -8.55, -3.4, 8.7, 6.6, 7.8, hair, far=1); s.box(-4.35, -8.55, -4.4, 8.7, 2.6, 1.2, hair, px=(9, 3, 1))
+    s.box(-4.35, -8.55, -3.4, 8.7, 6.6, 7.8, hair, far=1); s.box(-4.42, -8.62, -4.4, 8.84, 2.67, 1.2, hair, px=(9, 3, 1))
     # The mask: red, gold over both cheeks, and a black mouth that climbs around the nostrils.
-    s.box(-3.6, -5.6, -4.75, 7.2, 5.6, .95, over(flat("mask", .4, .66, .02), art("front", "skkkrrkkks/skkkrrkkks/gkkkRRkkkg/ggrrRRrrgg/gGgrRRrgGg/ggrkkkkrgg/rrkkkkkkrr/srkkkkkkrs", G)), px=(10, 8, 1), far=1)
+    s.box(-3.6, -5.6, -4.75, 7.2, 5.68, .95, over(flat("mask", .4, .66, .02), art("front", "skkkrrkkks/skkkrrkkks/gkkkRRkkkg/ggrrRRrrgg/gGgrRRrgGg/ggrkkkkrgg/rrkkkkkkrr/srkkkkkkrs", G)), px=(10, 8, 1), far=1)
     s.box(-.65, -4.5, -5.45, 1.3, 2.1, .95, flat("mask", .62, .98, 0), px=(1, 2, 1)); s.box(-1.35, -2.95, -5.35, 2.7, .7, .9, flat("black", .5, .7, .02), px=(3, 1, 1))
     s.box(-2.3, -2.6, -5.75, 4.6, 2.75, 1.9, flat("black", .3, .66, .03), px=(5, 3, 2)); s.box(-1.45, -.1, -5.4, 2.9, 1.1, 1.8, flat("black", .3, .6, .02), px=(3, 1, 2))
     s.box(-1.9, -2.3, -6.0, 3.8, 1.05, .4, art("front", "dGgGGgGd/_G____G_", G), px=(8, 2, 1)); s.box(-1.25, -.8, -5.98, 2.5, .55, .38, art("front", "dGGd", G), px=(4, 1, 1))
@@ -276,13 +276,13 @@ def senbonzakura():
     for side in (1, -1): # the two thin loops of the ribbon
         t = "l" if side > 0 else "r"
         s.part(f"loop_{t}", (side * 1.3, -2.3, -.6), (18, 0, side * 34), "knot"); s.box(-.4, -3.9, -.3, .8, 3.9, .6, flat("white", .42, .7), "loop", (1, 4, 1))
-        s.part(f"loop_end_{t}", (0, -3.7, 0), (0, 0, -side * 58), f"loop_{t}"); s.box(-.38, -2.5, -.28, .76, 2.7, .56, flat("white", .5, .85), "loop_end", (1, 3, 1))
+        s.part(f"loop_end_{t}", (0, -3.7, 0), (0, 0, -side * 58), f"loop_{t}"); s.box(-.38, -2.5, -.24, .76, 2.7, .48, flat("white", .5, .85), "loop_end", (1, 3, 1))
     s.part("body")
     s.box(-4, 0, -2, 8, 12, 4, over(cloth("purple", 3, .4, .62), art("front", "p.wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw../..wkkw..", G)), far=1)
     s.box(-4.75, .5, -2.85, 9.5, 6.6, 5.7, plates, px=(10, 7, 6), far=1); s.box(-2.7, -.75, -2.5, 5.4, 1.9, 5.0, over(cloth("purple", 3, .4, .62), art("front", "wwkkw/wkkww", G)), px=(5, 2, 5))
     s.part("star", (0, 3.1, -3.0), (0, 0, 45), "body"); s.box(-.85, -.85, -.35, 1.7, 1.7, .7, petal, px=(2, 2, 1))
     s.part("star_top", (0, 3.1, -3.0), (0, 0, 0), "body"); s.box(-.4, -1.6, -.3, .8, 3.4, .6, petal, px=(1, 3, 1))
-    for side in (1, -1): s.part(f"clasp_{'l' if side > 0 else 'r'}", (side * 3.9, .1, 0), (0, 0, side * 16), "body"); s.box(-1.0, -.55, -2.0, 2.0, 1.1, 4.0, over(flat("gold", .45, .8, .04), dots("gold", [(0, 1), (1, 1), (0, 2), (1, 2)], "top", .4)), "clasp", (2, 1, 4))
+    for side in (1, -1): s.part(f"clasp_{'l' if side > 0 else 'r'}", (side * 3.9, .1, 0), (0, 0, side * 16), "body"); s.box(-1.0, -.55, -2.25, 2.0, 1.1, 4.5, over(flat("gold", .45, .8, .04), dots("gold", [(0, 1), (1, 1), (0, 2), (1, 2)], "top", .4)), "clasp", (2, 1, 4))
     s.part("sash", (0, 0, 0), (0, 0, 0), "body"); s.box(-4.5, 9.1, -2.65, 9, 2.7, 5.3, over(flat("white", .34, .56, .03), rows("white", (1,), .24)), px=(9, 3, 5), far=1); s.box(-1.5, 9.3, -3.7, 3, 2.3, 1.3, flat("white", .3, .7, .03), px=(3, 2, 1))
     s.part("hips"); s.box(-4.45, 11.3, -2.75, 8.9, 3.4, 5.5, cloth("purple", 3, .34, .52), px=(9, 3, 5))
     for side in (1, -1):
@@ -297,9 +297,9 @@ def senbonzakura():
         s.part(f"fore_{t}"); s.box(-2.35, -1.9, -2.35, 4.7, 5.0, 4.7, over(cloth("purple", 3, .4, .56), rows("white", (1, 3), .5)), "cuff", (5, 5, 5), far=1)
         s.box(-1.95, 2.5, -1.95, 3.9, 2.3, 3.9, over(flat("armor", .3, .62, .03), rows("armor", (1,), .95)), "gauntlet", (4, 2, 4), far=1); s.box(-1.45, 4.5, -1.6, 2.9, 2.3, 3.2, flat("armor", .12, .4, .04), "fist", (3, 2, 3), far=1)
         # The same plates go on over the shoulder and lie close around the arm.
-        s.part(f"sode_{t}"); s.box(-2.75, -2.75, -2.85, 5.5, 5.9, 5.7, lames, "sode", (6, 6, 6), far=1); s.box(-2.95, 2.75, -3.05, 5.9, .75, 6.1, flat("gold", .45, .75, .04), "sode_hem", (6, 1, 6))
+        s.part(f"sode_{t}"); s.box(-2.75, -2.55, -2.85, 5.5, 5.7, 5.7, lames, "sode", (6, 6, 6), far=1); s.box(-2.95, 2.75, -3.05, 5.9, .75, 6.1, flat("gold", .45, .75, .04), "sode_hem", (6, 1, 6))
     s.part("sword"); s.box(-.5, -2.1, -.62, 1, 5.2, 1.24, over(flat("purple", .5, .7, 0), rows("white", (1, 3), .35)), "grip", (1, 5, 1), far=1); s.box(-1.6, -2.75, -1.6, 3.2, .7, 3.2, flat("gold", .4, .7), "tsuba", (3, 1, 3))
-    s.box(-.32, -3.5, -.6, .64, .8, 1.2, gold, "habaki", (1, 1, 1)); s.box(-.2, -11.4, -.62, .4, 8.0, 1.24, over(flat("steel", .55, .7, .02)), "blade", (1, 8, 1), far=1)
+    s.box(-.32, -3.5, -.7, .64, .8, 1.4, gold, "habaki", (1, 1, 1)); s.box(-.2, -11.4, -.62, .4, 8.0, 1.24, over(flat("steel", .55, .7, .02)), "blade", (1, 8, 1), far=1)
     s.part("blade_end", (0, -11.3, 0), (4, 0, 0), "sword"); s.box(-.18, -6.6, -.6, .36, 6.7, 1.16, flat("steel", .6, .85, .02), "blade_tip", (1, 7, 1)); s.box(-.15, -7.7, -.2, .3, 1.2, .72, flat("steel", .8, 1, 0), "point", (1, 1, 1))
     # His image in the mirror is the sword he is, hanging from the floor. Same pixels, twice the size.
     s.part("image")
@@ -348,7 +348,7 @@ def benihime():
         t = "l" if side > 0 else "r"
         s.part(f"arm_{t}"); s.box(-2.3, -2.15, -2.3, 4.6, 7.4, 4.6, over(red, stitches), "upper", (5, 7, 5), far=1)
         s.part(f"fore_{t}"); s.box(-2.55, -2.1, -2.55, 5.1, 6.3, 5.1, over(red, rows("brass", (-1,), .6), lambda f: [f.put(x, y, tone("ink", .3)) for x in range(f.w) for y in range(f.h)] if f.side == "bottom" else None), "sleeve", (5, 6, 5), far=1)
-        s.box(-.85, 3.9, -.95, 1.7, 1.1, 1.9, flat("joint", .4, .6, 0), "wrist", (2, 1, 2)); s.box(-.95, 4.8, -1.5, 1.9, 2.1, 3.0, flat("porcelain", .4, .62, .02), "palm", (2, 2, 3), far=1)
+        s.box(-.85, 3.9, -.95, 1.7, 1.1, 1.9, flat("joint", .4, .6, 0), "wrist", (2, 1, 2)); s.box(-.95, 4.8, -1.55, 1.9, 2.1, 3.1, flat("porcelain", .4, .62, .02), "palm", (2, 2, 3), far=1)
         inward = -side
         s.part(f"fingers_{t}", (0, 6.85, 0), (0, 0, 0), f"fore_{t}")
         for z in (-1.1, 0, 1.1): s.box(-.42, -.1, z - .4, .84, 1.6, .8, over(flat("porcelain", .42, .66, 0), rows("joint", (0,), .5)), "finger", (1, 2, 1))
