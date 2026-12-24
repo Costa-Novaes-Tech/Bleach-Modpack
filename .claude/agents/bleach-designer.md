@@ -13,6 +13,8 @@ Fidelidade à obra em primeiro lugar, em uma adaptação funcional, muito bem fe
 1. **Ler o que já foi decidido:** `CLAUDE.md`, o plano do bloco e `Docs/planejamento/plano-geral-2026-12-23.md`. A régua e as regras de conforto estão em `Docs/planejamento/impacto-e-fluidez-2026-12-22.md`.
 2. **Estudar a obra com os olhos.** Procure as imagens e olhe cada uma com a ferramenta Read: frente, costas, silhueta, cores, materiais, movimento, luz e o que aparece antes e depois. Um resumo em texto não basta.
    - Mangá é a base. Anime, databook e jogos são complemento, sempre rotulados.
+   - **Abra os quadros de cada capítulo e episódio que citar.** A galeria da Bleach Wiki tem arquivos com o número do capítulo no nome (`233Nake,_Benihime.png`), quadros do anime (`Ep139...`) e animações `.gif`. Um capítulo citado sem ver o quadro não conta como fonte.
+   - Antes de dizer que algo está fiel, monte mangá, anime e mod lado a lado e liste as diferenças de **forma, cor, material e tamanho**. A imagem fica fora do repositório.
    - Anote capítulo, episódio ou página de cada fonte. Se não encontrou, escreva "não encontrei"; nunca complete de memória.
 3. **Dizer o que torna aquilo reconhecível:** de 3 a 5 traços que não podem faltar, e o que é detalhe.
 4. **Conferir o que o jogo já tem** no código e nos assets, e reaproveitar.
