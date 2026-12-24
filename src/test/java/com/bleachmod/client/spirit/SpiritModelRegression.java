@@ -49,7 +49,7 @@ public final class SpiritModelRegression {
     }
     private static void cross(Actor a, boolean doll, String when) {
         var solid = new ArrayList<Box>(); for (String name : doll ? List.of("body", "head", "skirt_0", "arm_r", "arm_l", "fore_r", "fore_l") : List.of("body", "head", "hips", "leg_r", "leg_l", "arm_r", "arm_l", "fore_r", "fore_l")) solid.addAll(boxes(a.motion.part(name), name));
-        for (String name : doll ? List.of("back_0", "back_1", "back_2", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "bag_r", "bag_l") : List.of("tail_0", "tail_1", "tail_2", "tail_3", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "ribbon_r_0", "ribbon_r_1", "ribbon_l_0", "ribbon_l_1", "sash_r_0", "sash_r_1", "sash_l_0", "sash_l_1"))
+        for (String name : doll ? List.of("back_0", "back_1", "back_2", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "bag_r", "bag_l") : List.of("tail_0", "tail_1", "tail_2", "tail_3", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "ribbon_r_0", "ribbon_r_1", "ribbon_l_0", "ribbon_l_1", "sash_r_0", "sash_r_1", "sash_l_0", "sash_l_1", "sode_r", "sode_l"))
             for (var box : boxes(a.motion.part(name), name)) for (int i = 0; i <= 2; i++) for (int j = 0; j <= 4; j++) for (int k = 0; k <= 2; k++) {
                 var c = box.c; var p = box.model.transformPosition(new Vector3f(c[0] + (c[3] - c[0]) * i / 2, c[1] + (c[4] - c[1]) * j / 4, c[2] + (c[5] - c[2]) * k / 2).div(16));
                 for (var s : solid) {
