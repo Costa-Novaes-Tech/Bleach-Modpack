@@ -1,6 +1,6 @@
 # B4: a questline das duas primeiras Zanpakutōs e a prova da Shikai (24/12/2026)
 
-**Estado:** proposta, esperando a aprovação do usuário.
+**Estado:** aprovado pelo usuário em 24/12/2026, com as cinco recomendações. O congelamento visual acabou de vez, não só neste bloco. Em andamento: estudo e desenho dos dois espíritos e dos dois cenários, pelo agente `bleach-designer`.
 Bloco B4 do [plano geral](plano-geral-2026-12-23.md). Regras de origem: [mapa das Zanpakutōs](mapa-zanpakutos-por-era-2026-12-18.md) (H1 a H10), M07-02A e [orçamento de SP](orcamento-sp-2026-12-18.md).
 
 ## 1. Por que este bloco agora

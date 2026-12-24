@@ -8,7 +8,7 @@
 | Responsável pela decisão | Equipe do Bleach Mod |
 | Motivo da abertura | Fase 1.2 do [diagnóstico de 18/12/2026](../planejamento/diagnostico-e-direcao-2026-12-18.md). Por volta de 170 regras de outros módulos deixam para o M14 "comando, feedback e apresentação", e nada disso tinha dono |
 | Decisões recebidas | M14-01A (opção D, postura), B, C e D e M14-02A a D e M14-03A a C `DECIDIDOS` em 18/12/2026, incluindo a lista de preparos. M14-04A e B (contato interior por raça e personalização) `DECIDIDOS` em 19/12/2026, só especificação; M14-04C (carrossel da escolha da Zanpakutō) para a etapa de design. M14-05A a F (linha de missões e dificuldade de missão) `DECIDIDOS` em 19/12/2026. M14-01A revisa o M06-01E/F (nota REV-CMB-01 no M06) |
-| Congelamento visual | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
+| Congelamento visual *(acabou em 24/12/2026)* | HUD e telas são necessários para o arco Substituto ser jogável, então ficam **dentro** do escopo permitido. Efeitos, modelos e cinemáticas continuam congelados |
 | Realização | Somente documentação |
 
 ## 2. Objetivo
