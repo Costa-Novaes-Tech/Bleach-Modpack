@@ -16,7 +16,7 @@ import static com.bleachmod.common.visual.CrimsonNet.*;
 import static com.bleachmod.common.visual.CrimsonWard.*;
 
 /**
- * Chikasumi no Tate: mist closes into a thick hexagon in front of its user. Every blow it stops rings around the place it touched and leaves cracks there, more the more it took. Out of time it goes back to mist; with nothing left it bursts in pieces.
+ * Chikasumi no Tate: mist closes into a full crimson plate in front of its user, a tall uneven hexagon with no frame and nothing drawn inside. Every blow it stops bites pieces off its edge and leaves cracks, more the more it took. Out of time it goes back to mist; with nothing left it bursts in pieces.
  * Drawn by {@link BenihimeArts}, in its passes. The server says when it is up, what touches it and what is left.
  */
 final class BenihimeWard {
@@ -56,7 +56,7 @@ final class BenihimeWard {
     }
     /** Seen through its user's eyes it is as large as the screen, whatever its shape, and a blow lands on it where it came from. */
     static double[] eye(RenderLevelStageEventView v) {
-        double far = 1.3, tall = v.tall * far * .97 / (REACH * Math.sqrt(3) / 2), wide = Math.min(v.wide * far * .97 / REACH, tall * 1.45); return new double[]{BenihimeArts.camX + v.look.x * far, BenihimeArts.camY + v.look.y * far, BenihimeArts.camZ + v.look.z * far, -v.left.x() * wide, -v.left.y() * wide, -v.left.z() * wide, v.up.x() * tall, v.up.y() * tall, v.up.z() * tall, v.look.x, v.look.y, v.look.z};
+        double far = 1.3, tall = v.tall * far * .97 / 1.5, wide = Math.min(v.wide * far * .97 / REACH, tall * 1.45); return new double[]{BenihimeArts.camX + v.look.x * far, BenihimeArts.camY + v.look.y * far, BenihimeArts.camZ + v.look.z * far, -v.left.x() * wide, -v.left.y() * wide, -v.left.z() * wide, v.up.x() * tall, v.up.y() * tall, v.up.z() * tall, v.look.x, v.look.y, v.look.z};
     }
     record RenderLevelStageEventView(Vec3 look, Vector3f left, Vector3f up, double wide, double tall) { }
 
@@ -70,66 +70,65 @@ final class BenihimeWard {
         for (var w : WARDS.values()) {
             if (!place(mc, w, partial, eye)) continue; double age = now - w.start, over = Double.isNaN(w.end) ? -1 : now - w.end, formed = still ? smooth(age / FORM) : clamp(age / FORM); own = w.own ? 6 : 1;
             if (w.broke && over >= 0) { if (pass != 1) burst(w, over, pass == 2, still, sparks); continue; }
-            double left = over < 0 ? 1 : 1 - smooth(over / FADE), there = formed * left * (1 - .75 * w.shut), worn = 1 - clamp(w.left / BenihimePolicy.SHIELD_CAPACITY); if (pass == 1) { glass(w, now, there, worn, still); continue; }
-            if (pass == 0 || away < 30) { rim(w, formed, left, 1 - .6 * w.shut, over >= 0, pass == 2); if (there > .3) cracks(w, now, there); }
-            rings(w, now, there, still); if (!still && away < 30) mist(w, age, over, pass == 2, sparks);
+            double left = over < 0 ? 1 : 1 - smooth(over / FADE), there = formed * left * (1 - .75 * w.shut), worn = 1 - clamp(w.left / BenihimePolicy.SHIELD_CAPACITY); double grown = over >= 0 ? .55 + .45 * left : formed * (1.12 - .12 * formed); if (pass == 1) { plate(w, now, grown, there, worn, still); continue; }
+            if (pass == 0) { side(w, now, grown, there); if (there > .3) cracks(w, now, there); }
+            blows(w, now, there, still, sparks); if (!still && away < 30) mist(w, age, over, pass == 2, sparks);
         }
         own = 1;
     }
-    /** The hexagon has a front and a back edge and a band between them: that is its thickness. It grows from its corners, and goes back into them. */
-    private static void rim(Ward w, double formed, double left, double strong, boolean ending, boolean light) {
-        double grown = Math.min(1, formed * 1.15) * left; if (grown <= .02) return; double wide = (w.own ? .024 : .062) * strong * (ending ? .4 + .6 * left : 1); boolean plain = away > 34; int n = plain ? 2 : 5;
-        for (int c = 0; c < 6; c++) { double a = c * Math.PI / 3, b = a + Math.PI / 3, x0 = Math.cos(a) * REACH, y0 = Math.sin(a) * REACH, x1 = Math.cos(b) * REACH, y1 = Math.sin(b) * REACH;
-            for (int half = 0; half < (grown >= 1 ? 1 : 2); half++) for (int back = 0; back < (plain || light ? 1 : 2); back++) {
-                double from = half == 0 ? 0 : 1, to = grown >= 1 ? 1 : half == 0 ? grown / 2 : 1 - grown / 2; for (int j = 0; j < n; j++) { double u = from + (to - from) * j / (n - 1), k = back == 0 ? 1 : .955; point(w, j, (x0 + (x1 - x0) * u) * k, (y0 + (y1 - y0) * u) * k, back == 0 ? 0 : -THICK, back == 0 ? wide : wide * .5); } cord(n, away);
-            }
-            if (!light && !plain && !w.own && grown >= 1) for (int j = 0; j < 4; j++) { double u = j / 4.0, v = u + .25; band(w, x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, x0 + (x1 - x0) * v, y0 + (y1 - y0) * v); }
-            if (away < 26) { point(w, 0, x0, y0, .01, wide * .35 * grown); point(w, 1, x0 * .55, y0 * .55, .01, wide * .22 * grown); point(w, 2, x0 * (1 - .82 * grown), y0 * (1 - .82 * grown), .01, 0); cord(3, away); } // ribs, that leave the middle open
-        }
+    /** Four places along each side of it. Where a blow bit off a piece it is no longer where it was. */
+    private static final int ROUND = 24; private static final double[] EX = new double[ROUND + 1], EY = new double[ROUND + 1];
+    private static int outline(Ward w, double now, double grown) {
+        int step = away > 34 ? 4 : away > 18 ? 2 : 1, n = 0; for (int i = 0; i < ROUND; i += step) {
+            int c = i / 4, d = (c + 1) % 6; double u = i % 4 / 4.0, x = CX[c] + (CX[d] - CX[c]) * u, y = CY[c] + (CY[d] - CY[c]) * u, lost = i % 4 == 0 ? 0 : .035 * hash(i, 81); if (step < 4) for (double[] t : w.touches) lost += clamp(1 - Math.hypot(x - t[0], y - t[1]) / 2.6) * Math.min(.34, .10 + .025 * t[3]) * (hash(i * 3, (int) (t[3] * 7)) < .45 ? .15 : .5 + .8 * hash(i, (int) (t[3] * 7) + 3)) * smooth((now - t[2]) / 1.5);
+            double k = (1 - Math.min(.20, lost)) * grown; EX[n] = x * k; EY[n++] = y * k; } EX[n] = EX[0]; EY[n] = EY[0]; return n;
     }
-    private static void band(Ward w, double x0, double y0, double x1, double y1) { corner(w, x0, y0, 0, BODY); corner(w, x1, y1, 0, BODY); corner(w, x1 * .955, y1 * .955, -THICK, DEEP); corner(w, x0 * .955, y0 * .955, -THICK, DEEP); quads++; }
+    /** What gives it body: the cut of the plate all around, dark, and a line where it ends. Its user does not see this. */
+    private static void side(Ward w, double now, double grown, double strong) {
+        if (w.own || grown <= .02 || strong < .5) return; int n = outline(w, now, grown); double thin = .018 + away * .0016; for (int i = 0; i < n; i++) { corner(w, EX[i], EY[i], 0, RED_LOW); corner(w, EX[i + 1], EY[i + 1], 0, RED_LOW); corner(w, EX[i + 1], EY[i + 1], -THICK, RED_END); corner(w, EX[i], EY[i], -THICK, RED_END); quads++; if (away > 40) continue; double k = 1 + thin; corner(w, EX[i], EY[i], -.01, DARK); corner(w, EX[i + 1], EY[i + 1], -.01, DARK); corner(w, EX[i + 1] * k, EY[i + 1] * k, -.01, DARK); corner(w, EX[i] * k, EY[i] * k, -.01, DARK); quads++; }
+    }
     private static void corner(Ward w, double x, double y, double out, int c) { at(w, x, y, out); vertex(Q[0], Q[1], Q[2], c, 255); }
 
-    private static final double[] STEPS = {0, .45, .78, 1};
-    private static void glass(Ward w, double now, double there, double worn, boolean still) {
-        if (there <= .02) return; double[] alpha = w.own ? new double[]{.04, .09, .19, .38} : new double[]{.05, .11, .22, .42}; double wave = still ? 1 : 1 + .10 * Math.sin(now * .35); int split = away > 20 ? 1 : 2;
-        for (int c = 0; c < 6; c++) for (int h = 0; h < split; h++) for (int s = 0; s < 3; s++) { double a = c * Math.PI / 3, u0 = h / (double) split, u1 = (h + 1.0) / split, ax = REACH * (Math.cos(a) * (1 - u0) + Math.cos(a + Math.PI / 3) * u0), ay = REACH * (Math.sin(a) * (1 - u0) + Math.sin(a + Math.PI / 3) * u0), bx = REACH * (Math.cos(a) * (1 - u1) + Math.cos(a + Math.PI / 3) * u1), by = REACH * (Math.sin(a) * (1 - u1) + Math.sin(a + Math.PI / 3) * u1);
-            int in = (int) (255 * alpha[s] * there * wave * (1 - .35 * worn)), out = (int) (255 * alpha[s + 1] * there * wave * (1 - .35 * worn)), shade = c % 2 == 0 ? BODY : SenkeiSwords.mix(BODY, DEEP, .35); pane(w, ax * STEPS[s], ay * STEPS[s], shade, in); pane(w, bx * STEPS[s], by * STEPS[s], shade, in); pane(w, bx * STEPS[s + 1], by * STEPS[s + 1], shade, out); pane(w, ax * STEPS[s + 1], ay * STEPS[s + 1], shade, out); quads++; }
+    /** The plate: full crimson. From outside its user is a shadow behind it; he sees through it, darker towards its edge. */
+    private static void plate(Ward w, double now, double grown, double there, double worn, boolean still) {
+        if (there <= .02 || grown <= .02) return; int n = outline(w, now, grown), rows = away > 34 ? 1 : 3; double fade = Math.min(1, there * 1.4); for (int r = 0; r < rows; r++) { double a = r / (double) rows, b = (r + 1.0) / rows; int in = (int) (255 * fade * (w.own ? .15 + .17 * a * a : .88)), out = (int) (255 * fade * (w.own ? .15 + .17 * b * b : .88)); for (int i = 0; i < n; i++) { pane(w, EX[i] * a, EY[i] * a, tint(EX[i] * a, EY[i] * a, i, w.own), in); pane(w, EX[i + 1] * a, EY[i + 1] * a, tint(EX[i + 1] * a, EY[i + 1] * a, i, w.own), in); pane(w, EX[i + 1] * b, EY[i + 1] * b, tint(EX[i + 1] * b, EY[i + 1] * b, i, w.own), out); pane(w, EX[i] * b, EY[i] * b, tint(EX[i] * b, EY[i] * b, i, w.own), out); quads++; } }
     }
+    /** Lit from above, the same on every side of a corner: it is one plate, and nothing meets in its middle. */
+    private static int tint(double x, double y, int i, boolean own) { return own ? SenkeiSwords.mix(RED, RED_LIT, .5) : SenkeiSwords.mix(RED_LOW, RED_LIT, clamp(.52 + .26 * y + .10 * x)); }
     private static void pane(Ward w, double x, double y, int c, int alpha) { at(w, x, y, 0); vertex(Q[0], Q[1], Q[2], c, Math.min(255, alpha)); }
 
     /** From every place that was touched, as many and as long as what it took. */
     private static void cracks(Ward w, double now, double there) {
         if (light || away > 30) return; for (int t = 0; t < w.touches.size(); t++) { double[] touch = w.touches.get(t); double grown = smooth((now - touch[2]) / 2.5); int n = 2 + (int) Math.min(5, touch[3] / 1.7);
-            for (int i = 0; i < n; i++) { double turn = (i + .7 * hash(i, t + 3)) * 2 * Math.PI / n + t, l = (.35 + .085 * touch[3]) * (.7 + .6 * hash(i, t + 9)) * grown, x = touch[0], y = touch[1]; point(w, 0, x, y, .02, .024 * own() * there); int used = 1;
-                for (int j = 1; j < 5; j++) { turn += (hash(i * 5 + j, t + 11) - .5) * 1.3; double nx = x + Math.cos(turn) * l / 4, ny = y + Math.sin(turn) * l / 4; if (edge(nx, ny) > .97) break; x = nx; y = ny; point(w, used++, x, y, .02, .024 * own() * there * (1 - j / 4.4)); } if (used > 1) cord(used, away, DARK, CORE); } }
+            for (int i = 0; i < n; i++) { double turn = (i + .7 * hash(i, t + 3)) * 2 * Math.PI / n + t, l = (.35 + .085 * touch[3]) * (.7 + .6 * hash(i, t + 9)) * grown, x = touch[0], y = touch[1]; point(w, 0, x, y, .02, .020 * own() * there); int used = 1;
+                for (int j = 1; j < 5; j++) { turn += (hash(i * 5 + j, t + 11) - .5) * 1.3; double nx = x + Math.cos(turn) * l / 4, ny = y + Math.sin(turn) * l / 4; if (edge(nx, ny) > .97) break; x = nx; y = ny; point(w, used++, x, y, .02, .020 * own() * there * (1 - j / 4.4)); } if (used > 1) cord(used, away, VEIN, VEIN); } }
     }
-    private static double own() { return own > 1 ? .62 : 1; }
-    /** Three rings run from the place of the blow, and the face gives way there and comes back. */
-    private static void rings(Ward w, double now, double there, boolean still) {
-        for (int t = 0; t < w.touches.size(); t++) { double[] touch = w.touches.get(t); double age = now - touch[2]; if (age < 0 || age > RING || there <= .1) continue;
-            for (int ring = 0; ring < (away > 26 ? 1 : 3); ring++) { double k = (age - ring * 1.6) / (RING - 3.2); if (k <= 0 || k >= 1) continue; double r = still ? .30 + .22 * ring : .12 + 1.05 * (1 - (1 - k) * (1 - k)), thin = (1 - k) * .046 * own() * (1 - .2 * ring); int used = 0;
-                for (int j = 0; j <= 16; j++) { double a = j * Math.PI / 8, x = touch[0] + Math.cos(a) * r, y = touch[1] + Math.sin(a) * r; if (edge(x, y) > .96) { if (used > 1) cord(used, away); used = 0; continue; } point(w, used++, x, y, .03 + (still ? 0 : .05 * Math.sin(k * 9)), thin); } if (used > 1) cord(used, away); }
-            if (light) { float power = BenihimeArts.flash("ward" + w.owner, Math.max(0, 1 - age / 3)); if (power > .02F) { at(w, touch[0], touch[1], .05); shine(Q[0], Q[1], Q[2], w.own ? .4 : .75, HALO, .7 * power); } }
+    private static double own() { return own > 1 ? .26 : 1; }
+    /** A blow bites pieces off its edge, and the plate shakes once around the place. */
+    private static void blows(Ward w, double now, double there, boolean still, int sparks) {
+        for (int t = 0; t < w.touches.size(); t++) { double[] touch = w.touches.get(t); double age = now - touch[2]; if (age < 0 || age > 15 || there <= .1) continue;
+            if (light) { float power = BenihimeArts.flash("ward" + w.owner, Math.max(0, 1 - age / 3)); if (power > .02F) { at(w, touch[0], touch[1], .05); shine(Q[0], Q[1], Q[2], w.own ? .3 : .6, RED_LIT, .45 * power); } continue; }
+            double k = age / RING; if (k < 1 && away < 30) { double r = still ? .4 : .10 + .85 * (1 - (1 - k) * (1 - k)), thin = (1 - k) * .040 * own(); int used = 0; for (int j = 0; j <= 16; j++) { double a = j * Math.PI / 8, x = touch[0] + Math.cos(a) * r, y = touch[1] + Math.sin(a) * r; if (edge(x, y) > .9) { if (used > 1) cord(used, away, RED_LOW, RED_LOW); used = 0; continue; } point(w, used++, x, y, .03, thin); } if (used > 1) cord(used, away, RED_LOW, RED_LOW); }
+            double e = Math.max(.15, edge(touch[0], touch[1])), ex = touch[0] / e, ey = touch[1] / e; int n = Math.min(4, 1 + (int) (touch[3] / 3)) * sparks; for (int i = 0; i < n; i++) { double u = (hash(i, t + 41) - .5) * 1.1, x = ex * .93 - ey * u * .35, y = ey * .93 + ex * u * .35; at(w, x, y, .06); double out = .07 + .06 * hash(i, t + 42), sx = (rx * ex + ux * ey) * .06, sy = (ry * ex + uy * ey) * .06 + .07, sz = (rz * ex + uz * ey) * .06; BenihimeArts.splinter(i + t * 13, age, Q[0], Q[1], Q[2], sx + fx * out, sy, sz + fz * out, w.own ? .10 : .30, away); }
         }
     }
     /** What it is made of: drops that swirl in to its edge, and rise from it when its time is over. */
     private static void mist(Ward w, double age, double over, boolean light, int sparks) {
         boolean ending = over >= 0; if (light || !ending && age > FORM + 3) return; int n = 14 * sparks; double scale = w.own ? .22 : 1;
         for (int i = 0; i < n; i++) { double a = hash(i, 61) * 2 * Math.PI, k = ending ? (over - 5 * hash(i, 62)) / (FADE - 2) : (age - 2.5 * hash(i, 62)) / (FORM - .5); if (k <= 0 || k >= 1) continue; double e = 1 / Math.max(.6, edge(Math.cos(a), Math.sin(a))), r = ending ? e : e * (1 + 1.1 * (1 - k) * (1 - k)), turn = ending ? 0 : 1.6 * (1 - k); a += turn; double x = Math.cos(a) * r, y = Math.sin(a) * r + (ending ? .9 * k : 0);
-            at(w, Math.max(-REACH * 1.6, Math.min(REACH * 1.6, x)), y, ending ? .1 * k : .5 * (1 - k) * (hash(i, 63) - .3)); double s = .085 * scale * (.6 + .8 * hash(i, 64)) * Math.min(1, k * 5) * Math.min(1, (1 - k) * 3); face(Q[0], Q[1], Q[2]); solid(Q[0], Q[1], Q[2], s * 1.35, .06, DARK, 0, 0); solid(Q[0], Q[1], Q[2], s, 0, i % 7 == 0 ? CORE : BODY, 0, 0); }
+            at(w, Math.max(-REACH * 1.6, Math.min(REACH * 1.6, x)), y, ending ? .1 * k : .5 * (1 - k) * (hash(i, 63) - .3)); double s = .085 * scale * (.6 + .8 * hash(i, 64)) * Math.min(1, k * 5) * Math.min(1, (1 - k) * 3); face(Q[0], Q[1], Q[2]); solid(Q[0], Q[1], Q[2], s * 1.35, .06, DARK, 0, 0); solid(Q[0], Q[1], Q[2], s, 0, i % 3 == 0 ? RED_LIT : RED, 0, 0); }
     }
     /** Broken: thick pieces with a pale edge, thrown from the last blow. */
     private static void burst(Ward w, double t, boolean light, boolean still, int sparks) {
-        double[] last = w.touches.isEmpty() ? new double[]{0, 0} : w.touches.get(w.touches.size() - 1); if (light) { float power = BenihimeArts.flash("ward" + w.owner, Math.max(0, 1 - t / 4)); if (power > .02F) { at(w, last[0], last[1], .1); shine(Q[0], Q[1], Q[2], w.own ? .3 : 1.7, HALO, .75 * power); } return; }
+        double[] last = w.touches.isEmpty() ? new double[]{0, 0} : w.touches.get(w.touches.size() - 1); if (light) { float power = BenihimeArts.flash("ward" + w.owner, Math.max(0, 1 - t / 4)); if (power > .02F) { at(w, last[0], last[1], .1); shine(Q[0], Q[1], Q[2], w.own ? .3 : 1.5, RED_LIT, .6 * power); } return; }
         int rows = sparks == 1 ? 1 : 2; for (int c = 0; c < 6; c++) for (int row = 0; row < rows; row++) for (int h = 0; h < rows; h++) {
-            int i = c * 4 + row * 2 + h; double life = BREAK * (.6 + .4 * hash(i, 71)), k = t / life; if (k >= 1) continue; double a = c * Math.PI / 3, r0 = rows == 1 ? .15 : row == 0 ? .10 : .56, r1 = rows == 1 ? .97 : row == 0 ? .54 : .98, u0 = h / (double) rows, u1 = (h + 1.0) / rows; double[] x = new double[4], y = new double[4]; for (int v = 0; v < 4; v++) { double r = REACH * (v == 0 || v == 1 ? r0 : r1), u = v == 0 || v == 3 ? u0 : u1; x[v] = r * (Math.cos(a) * (1 - u) + Math.cos(a + Math.PI / 3) * u); y[v] = r * (Math.sin(a) * (1 - u) + Math.sin(a + Math.PI / 3) * u); }
+            int i = c * 4 + row * 2 + h; double life = BREAK * (.6 + .4 * hash(i, 71)), k = t / life; if (k >= 1) continue; double r0 = rows == 1 ? .15 : row == 0 ? .10 : .56, r1 = rows == 1 ? .97 : row == 0 ? .54 : .98, u0 = h / (double) rows, u1 = (h + 1.0) / rows; double[] x = new double[4], y = new double[4]; for (int v = 0; v < 4; v++) { double r = v == 0 || v == 1 ? r0 : r1, u = v == 0 || v == 3 ? u0 : u1; x[v] = r * (CX[c] * (1 - u) + CX[(c + 1) % 6] * u); y[v] = r * (CY[c] * (1 - u) + CY[(c + 1) % 6] * u); }
             double mx = (x[0] + x[1] + x[2] + x[3]) / 4, my = (y[0] + y[1] + y[2] + y[3]) / 4, dx = mx - last[0], dy = my - last[1], d = Math.max(.2, Math.hypot(dx, dy)), run = still ? t * .25 : (1 - Math.exp(-.22 * t)) / .22, push = (.10 + .12 * hash(i, 72)) / Math.sqrt(d + .3);
             double gx = mx + dx / d * push * run, gy = my + dy / d * push * run - (w.own ? .012 : .010) * t * t, out = -(.02 + .10 * hash(i, 73)) * run * (w.own ? .2 : 1), spin = still ? 0 : (hash(i, 74) - .5) * .45 * t, tip = still ? 0 : (hash(i, 75) - .5) * .5 * t, keep = (1 - k * k) * .94;
             double[][] p = new double[4][3]; for (int v = 0; v < 4; v++) { double px = (x[v] - mx) * keep, py = (y[v] - my) * keep, qx = px * Math.cos(spin) - py * Math.sin(spin), qy = px * Math.sin(spin) + py * Math.cos(spin); double x1 = gx + qx * Math.cos(tip), lift = qx * Math.sin(tip) * (w.own ? .3 : 1); double base = w.own ? (depth(mx) - FRONT) * deep : depth(mx); base += out + lift; p[v][0] = ox + rx * x1 + ux * (gy + qy) + fx * base; p[v][1] = oy + ry * x1 + uy * (gy + qy) + fy * base; p[v][2] = oz + rz * x1 + uz * (gy + qy) + fz * base; }
-            { vertex(p[0][0], p[0][1], p[0][2], DEEP, 255); vertex(p[1][0], p[1][1], p[1][2], BODY, 255); vertex(p[2][0], p[2][1], p[2][2], BODY, 255); vertex(p[3][0], p[3][1], p[3][2], DEEP, 255); quads++; } if (away < 26) { for (int v = 0; v <= 4; v++) set(v, p[v % 4][0], p[v % 4][1], p[v % 4][2], (w.own ? .012 : .030) * (1 - k)); cord(5, away); }
+            { vertex(p[0][0], p[0][1], p[0][2], RED, 255); vertex(p[1][0], p[1][1], p[1][2], RED_LIT, 255); vertex(p[2][0], p[2][1], p[2][2], RED, 255); vertex(p[3][0], p[3][1], p[3][2], RED_LOW, 255); quads++; } if (away < 26) { for (int v = 0; v <= 4; v++) set(v, p[v % 4][0], p[v % 4][1], p[v % 4][2], (w.own ? .012 : .030) * (1 - k)); cord(5, away, RED_END, RED_END); }
         }
     }
     /** For {@link BenihimeArts#rehearse}. */
-    static void rehearse(double t) { var w = new Ward(-1, 0, 9); w.placed = true; w.end = 0; w.last[2] = 6; w.last[3] = w.last[7] = 1; w.last[11] = 1; w.touches.add(new double[]{.3, .2, 0, 7}); place(null, w, 0, null); rim(w, .6, 1, 1, false, light); rim(w, 1, 1, 1, false, light); cracks(w, t, 1); rings(w, t, 1, false); glass(w, t, 1, .5, false); mist(w, t % 5, -1, light, 3); burst(w, t, light, false, 3); }
+    static void rehearse(double t) { var w = new Ward(-1, 0, 9); w.placed = true; w.end = 0; w.last[2] = 6; w.last[3] = w.last[7] = 1; w.last[11] = 1; w.touches.add(new double[]{.3, .2, 0, 7}); place(null, w, 0, null); if (!light) { side(w, t, 1, 1); cracks(w, t, 1); plate(w, t, 1, 1, .5, false); } blows(w, t, 1, false, 3); mist(w, t % 5, -1, light, 3); burst(w, t, light, false, 3); }
 }

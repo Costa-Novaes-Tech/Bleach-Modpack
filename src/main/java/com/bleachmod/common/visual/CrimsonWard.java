@@ -3,7 +3,7 @@ package com.bleachmod.common.visual;
 import static com.bleachmod.common.visual.CrimsonNet.*;
 
 /**
- * Shape of the shield of Benihime, free of Minecraft types. A hexagon that bends around the front of its user and covers exactly the directions the rule stops: sixty degrees to each side of where he looks, nothing behind.
+ * Shape of the shield of Benihime, free of Minecraft types. A tall uneven hexagon that bends around the front of its user and covers exactly the directions the rule stops: sixty degrees to each side of where he looks, nothing behind.
  * Places on it are {@code x} to his right and {@code y} up from its middle.
  */
 public final class CrimsonWard {
@@ -14,8 +14,12 @@ public final class CrimsonWard {
     private CrimsonWard() { }
     /** Blocks in front of him at this distance from the middle. */
     public static double depth(double x) { double u = Math.min(1, Math.abs(x) / REACH); return FRONT - (FRONT - SIDE) * u * u; }
+    /** Its six corners: tall, uneven, with a peak that is not in the middle. Its sides stand at its whole reach, which is what the rule stops. */
+    public static final double[] CX = {.28, REACH, REACH, .34, -REACH, -REACH}, CY = {1.80, .86, -.66, -1.42, -.80, .62};
     /** 1 on the edge, less inside. */
-    public static double edge(double x, double y) { double flat = REACH * Math.sqrt(3) / 2; return Math.max(Math.abs(y) / flat, (Math.abs(x) * Math.sqrt(3) / 2 + Math.abs(y) / 2) / flat); }
+    public static double edge(double x, double y) {
+        double most = 0; for (int c = 0; c < 6; c++) { int d = (c + 1) % 6; double nx = CY[c] - CY[d], ny = CX[d] - CX[c]; most = Math.max(most, (x * nx + y * ny) / (CX[c] * nx + CY[c] * ny)); } return most;
+    }
     /** Where a blow lands: {@code right}, {@code up} and {@code ahead} say where it comes from, from the feet of the user. */
     public static void contact(double right, double up, double ahead, double[] out) {
         double x = 0, far = Math.max(.01, Math.hypot(right, ahead)), slope = right / Math.max(.05, ahead); for (int i = 0; i < 24; i++) x += (Math.max(-REACH, Math.min(REACH, slope * depth(x))) - x) * .5;
