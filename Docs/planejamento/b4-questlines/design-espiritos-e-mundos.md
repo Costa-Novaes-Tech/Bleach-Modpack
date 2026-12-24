@@ -320,4 +320,10 @@ Nada passou do limite, então não proponho corte agora. Se a troca do nome trav
 
 **Junto, dois consertos da parte A:** o broche dourado do ombro piscava em listras por estar no mesmo plano do quimono, e foi afastado. As ombreiras voltaram ao teste de atravessamento, contra tudo menos o próprio braço. O teste passou a usar o tamanho desenhado das peças, e a junta do ombro tem folga própria de 2,8 px, porque gira dentro do tronco. No ataque a ombreira entrava um pouco demais na cabeça; ficou mais baixa. Os vídeos dos espíritos são de antes desses dois consertos; o quadro parado é de depois.
 
-**Parado aqui.** Espera a aprovação do usuário pelos vídeos. O passo 3 não começou.
+**Aprovado pelo usuário em 24/12**, junto da construção do mundo completo da Senbonzakura com três ajustes, achados na comparação com o desenho:
+
+1. **As lâminas parecem postes.** Têm de se ler como katanas: fio limpo, ponta inclinada e brilho rosa, como no desenho.
+2. **As árvores estão simples demais.** Falta a base alargada do tronco e uma copa irregular e pendente.
+3. **A água fica azul-acinzentada de dia.** Na dimensão ela é sempre roxo-escura.
+
+Entram também os 10 pares, o céu com a lua, a névoa e a luz, e a cena do nome, medida antes do acabamento. O resultado vai para a seção 14.
