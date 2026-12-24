@@ -186,7 +186,9 @@ public final class ArcWorldFixGameTests {
             com.bleachmod.common.quest.CampaignMission.begin(player, quest, -1);
             var progress = data.getPlayerQuestData().getProgress(key);
             helper.assertTrue(progress != null && progress.isEncounterStarted() && progress.getObjectiveProgress(0) == 1,
-                    "06B must start on uneven ground without an anchor");
+                    "06B must start on uneven ground without an anchor: " + (progress == null ? "no progress" : "started " + progress.isEncounterStarted() + ", stage " + progress.getObjectiveProgress(0) + ", "
+                            + progress.getStatus() + ", same catalog " + progress.matchesDefinition(quest)) + ", difficulty " + level.getDifficulty() + ", Uryu known " + (level.getEntity(uryu.getUUID()) == uryu)
+                            + ", ground " + (level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(cx + 12, 0, cz)).getY() - floorY));
             var menos = level.getEntitiesOfClass(com.bleachmod.entity.StoryMenosEntity.class,
                     new net.minecraft.world.phys.AABB(cx - 40, floorY - 5, cz - 40, cx + 40, floorY + 40, cz + 40)).stream().findFirst().orElse(null);
             helper.assertTrue(menos != null && menos.getY() >= floorY + rim + 1 - 1e-6

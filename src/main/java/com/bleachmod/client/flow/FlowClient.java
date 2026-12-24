@@ -40,6 +40,8 @@ public final class FlowClient {
             default -> c.block(m.aim(), now - c.start);
         }
     }
+    /** Who the bloom of this caster holds. */
+    public static void captives(PetalCaptivesS2C m) { double now = ImpactClock.arrival(); for (var c : CASTS) if (c.message.owner() == m.owner() && c.timeline == FlowTimeline.PETAL_BLOOM) c.captives(m.targets(), Math.max(0, now - c.start)); }
     /** The server confirmed a blow of this flow: the moment, on the client's clock, when the head is on the body. It may be a fraction of a tick ahead. */
     public static double hit(ImpactS2C m, double now) {
         for (var c : CASTS) if (c.message.owner() == m.attacker() && c.timeline == m.flow()) return c.start + c.hit(m.target(), m.direction(), now - c.start);

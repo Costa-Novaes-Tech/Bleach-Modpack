@@ -30,6 +30,10 @@ public final class SenbonGardenFloor {
     private static net.minecraft.client.multiplayer.ClientLevel world;
     private static final RenderType PETAL=RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath("minecraft","textures/particle/cherry_0.png"));
     private SenbonGardenFloor(){ }
+    /** Height of the ground at this place, from four blocks above to five below, or not a number. The garden of the Bankai lays its carpet on it. */
+    public static double ground(double x,double y,double z){var mc=Minecraft.getInstance();if(mc.level==null||!mc.level.hasChunkAt(BlockPos.containing(x,y,z)))return Double.NaN;
+        var under=BlockPos.containing(x,y-.01,z);if(mc.level.getBlockState(under.above()).isAir()&&mc.level.getBlockState(under).isCollisionShapeFullBlock(mc.level,under))return under.getY()+1; // level with the middle: no need to look for it
+        var hit=mc.level.clip(new ClipContext(new Vec3(x,y+4,z),new Vec3(x,y-5,z),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mc.player));return hit.getType()==HitResult.Type.MISS||hit.isInside()?Double.NaN:hit.getLocation().y;}
     public static void accept(SenbonPetalsS2C m){var mc=Minecraft.getInstance();if(mc.level==null)return;
         if(!(m.shape()==FIELD||m.shape()==FLOWER||m.shape()==RADIAL&&m.pattern()==2||m.shape()==RISE&&m.pattern()==2))return;
         if(world!=mc.level){FIELDS.clear();world=mc.level;}

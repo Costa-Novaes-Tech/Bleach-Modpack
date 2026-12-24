@@ -28,6 +28,7 @@ public final class FlowRegression {
         double[] p = new double[6];
         for (var flow : FlowTimeline.values()) for (boolean first : new boolean[]{false, true}) for (double distance : new double[]{2, 4, 7, 14}) {
             if ((flow == FlowTimeline.PETAL_CUT || flow == FlowTimeline.PETAL_FIVE) && distance > 8) continue; // out of its range
+            if (flow.area()) { for (int i = 0; i < flow.hits(); i++) yes(PetalChoreography.striker(flow, i) < 0, flow + " has no head: the garden has its own test"); continue; }
             var s = stage(flow, distance, first);
             for (int i = 0; i < flow.hits(); i++) {
                 var path = s.bodies.get(PetalChoreography.striker(flow, i)).path(); path.advance(flow.hit(i)); path.sample(path.headArc(flow.hit(i)), p, 0);
@@ -57,7 +58,7 @@ public final class FlowRegression {
     public static void newTasksDoNotTearTheBody() {
         double[] p = new double[6], q = new double[6];
         for (var flow : FlowTimeline.values()) for (int body = 0; body < stage(flow, 8, false).bodies.size(); body++) for (double at : new double[]{6.3, 13, 21.7}) {
-            var s = stage(flow, 8, false); var path = s.bodies.get(body).path(); path.advance(at); path.home(at, 11); path.advance(at + 11); double was = path.headArc(at - 1);
+            var s = stage(flow, 8, false); var path = s.bodies.get(body).path(); if (flow.area()) continue; /* it never goes to the hand: it lies down where it is, see FlowCast.home */ path.advance(at); path.home(at, 11); path.advance(at + 11); double was = path.headArc(at - 1);
             for (double t = at - 1 + FlowPath.STEP; t <= at + 11; t += FlowPath.STEP) { double arc = path.headArc(t); yes(arc - was < 1.1, flow + " body " + body + " jumps " + (arc - was) + " going home at " + at); was = arc; }
             path.sample(path.headArc(at + 11), p, 0); yes(Math.sqrt(Math.pow(p[0] - s.anchor[6], 2) + Math.pow(p[1] - s.anchor[7], 2) + Math.pow(p[2] - s.anchor[8], 2)) < .05, flow + " does not end in the hand");
         }
@@ -92,6 +93,18 @@ public final class FlowRegression {
                 path.sample(0, p, 0); yes(p[1] < .1, "Not born on the ground"); path.sample(path.headArc(end), p, 0); yes(p[1] < .25 && end < FlowTimeline.PETAL_FIVE.end - 30, "Does not rest on the ground"); }
         }
         for (double at : new double[]{9, 30, 50, 60}) { var s = stage(FlowTimeline.PETAL_FIVE, 5, false); for (var b : s.bodies) { var path = b.path(); path.advance(at); path.fall(at, 9); path.advance(at + 9); double was = path.headArc(at - 1); for (double t = at - 1 + FlowPath.STEP; t <= at + 9; t += FlowPath.STEP) { double arc = path.headArc(t); yes(arc - was < 1.1, "Jumps " + (arc - was) + " when it falls at " + at); was = arc; } path.sample(path.headArc(at + 9), p, 0); yes(Math.abs(p[1] - s.anchor[1]) < .25, "Stopped in the air at " + p[1]); } }
+    }
+    /** The arms run with the front of the warning, the carpet is crowded in the middle, whoever is hurt has petals coming out of the ground on that tick, and the sphere closes on the first blow and is smaller after each one. */
+    public static void gardenOpensBloomsAndShrinksOnTheBlows() {
+        double[] p = new double[6]; double radius = PetalChoreography.GARDEN, open = FlowTimeline.PETAL_GARDEN.hit(0); var s = new FlowStage(0, 0, 0, 0, 0, 1, false); PetalChoreography.plan(FlowTimeline.PETAL_GARDEN, s); yes(s.bodies.size() == PetalChoreography.ARMS, "Arms");
+        for (var b : s.bodies) { var path = b.path(); path.advance(20); double was = 0; for (double t = 1; t <= open; t += .25) { path.sample(path.headArc(t), p, 0); double r = Math.hypot(p[0], p[2]); yes(Math.abs(r - PetalGarden.front(radius, t)) < .5 && r > was && r <= radius + .3, "At " + t + " the arm is at " + r); yes(p[1] > .1 && p[1] < .7, "The arm leaves the ground: " + p[1]); was = r; } path.sample(path.headArc(20), p, 0); yes(Math.hypot(p[0], p[2]) <= radius && p[1] < .2, "The arm does not lie down inside the garden"); }
+        int near = 0, count = 1500; double was = 0; for (int i = 0; i < count; i++) { double r = PetalGarden.lies(radius, i, count); yes(r > was && r <= radius, "Carpet order"); was = r; if (r < radius / 3) near++; } yes(near / (double) count > .22, "Only " + near + " petals in the middle third; spread evenly they would be a ninth");
+        int out = 0; for (int i = 0; i < 36; i++) { double born = PetalGarden.springBorn(i, 36); yes(born >= 0 && born <= 5, "Spring"); if (born == 0) out++; } yes(out >= 10 && PetalGarden.springHeight(1) > .9 && PetalGarden.springHeight(.5) > .4, "Nothing touches the body on the blow"); double top = 0; for (double a = 0; a < 25; a += .1) top = Math.max(top, PetalGarden.springHeight(a)); yes(top > 1.6 && top < 3 && PetalGarden.springHeight(18) == 0, "Spring reaches " + top);
+        var bloom = FlowTimeline.PETAL_BLOOM; double size = PetalGarden.size(1.8, .6), before = 9; yes(size > 1.4 && size < 1.9, "Size " + size);
+        for (int k = 0; k < bloom.hits(); k++) { double at = bloom.hit(k), blow = PetalGarden.radius(at); for (double t = at - 4; t < at + 5; t += .05) yes(PetalGarden.radius(t) >= blow - 1e-9, "Tighter at " + t + " than on the blow at " + at); double rest = PetalGarden.radius(k + 1 < bloom.hits() ? at + 10 : at + 5); yes(rest < before - .1 && blow < rest * .8, "Did not shrink on blow " + k); before = rest; yes(blow * size < 1.2, "On the blow the petals are still " + blow * size + " blocks away"); }
+        double previous = PetalGarden.radius(0); for (double t = 0; t < 90; t += .05) { double r = PetalGarden.radius(t); yes(Math.abs(r - previous) < .02, "The sphere jumps at " + t); previous = r; }
+        for (double from : new double[]{0, 3, 6}) for (double high : new double[]{0, .5, 1}) { yes(PetalGarden.risen(from, from, high) == 0 && PetalGarden.risen(bloom.hit(0), from, high) == 1, "Late bloom: the sphere is not closed on the first blow"); double w = 0; for (double t = from; t < 20; t += .1) { double k = PetalGarden.risen(t, from, high); yes(k >= w, "Petal goes back"); w = k; } }
+        var held = new PetalCaptivesS2C(9, new int[]{4, 700, 3}); var back = trip(held, PetalCaptivesS2C::encode, PetalCaptivesS2C::decode); yes(held.valid() && back.owner() == 9 && java.util.Arrays.equals(back.targets(), held.targets()) && new PetalCaptivesS2C(9, new int[0]).valid() && !new PetalCaptivesS2C(9, new int[17]).valid() && !new PetalCaptivesS2C(-1, new int[0]).valid() && !new PetalCaptivesS2C(1, new int[]{-2}).valid(), "Captives");
     }
     /** Holds, never goes back, and is in real time again before the next hit. */
     public static void pauseCatchesUp() {

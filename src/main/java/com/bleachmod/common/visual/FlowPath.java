@@ -21,6 +21,8 @@ public final class FlowPath {
     private final double[] anchor;
     public FlowPath(double t0, double[] anchor, boolean carried) { this.t0 = t0; this.anchor = anchor; this.carried = carried; }
     public void ground(Ground g) { ground = g; }
+    /** Instead of only climbing what is in the way, the head keeps its height over the ground, up and down. The ground is not a number where there is none. */
+    public void hug(Ground g) { ground = g; hugs = true; } private boolean hugs;
 
     public void knot(double t, int on, double ahead, double left, double up) {
         if (knots == kt.length) { int c = knots * 2; kt = java.util.Arrays.copyOf(kt, c); kx = java.util.Arrays.copyOf(kx, c); ky = java.util.Arrays.copyOf(ky, c); kz = java.util.Arrays.copyOf(kz, c); base = java.util.Arrays.copyOf(base, c); }
@@ -71,7 +73,8 @@ public final class FlowPath {
             double at = Math.min(t0 + n * STEP, kt[knots - 1]); int i = 0; while (i < knots - 2 && at > kt[i + 1]) i++;
             double d = kt[i + 1] - kt[i], s = Math.max(0, Math.min(1, (at - kt[i]) / d));
             x[n] = head(i, s, d, 0); y[n] = head(i, s, d, 1); z[n] = head(i, s, d, 2);
-            if (ground != null && !carried) { double want = Math.max(0, ground.above(x[n], y[n], z[n]) - y[n]); lift += (want - lift) * .3; y[n] += lift; }
+            if (hugs) { double floor = ground.above(x[n], anchor[1] + lift, z[n]); if (!Double.isNaN(floor)) lift += (floor - anchor[1] - lift) * .35; y[n] += lift; }
+            else if (ground != null && !carried) { double want = Math.max(0, ground.above(x[n], y[n], z[n]) - y[n]); lift += (want - lift) * .3; y[n] += lift; }
             if (n == 0) arc[n] = 0; else { double a = x[n] - x[n - 1], b = y[n] - y[n - 1], c = z[n] - z[n - 1]; arc[n] = arc[n - 1] + Math.sqrt(a * a + b * b + c * c); }
             n++;
         }

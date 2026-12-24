@@ -8,9 +8,20 @@ public final class PetalChoreography {
     private static final int WALL = 60;
     private PetalChoreography() { }
 
-    /** Which body lands this hit. */
-    public static int striker(FlowTimeline flow, int hit) { return switch (flow) { case PETAL_STREAM, PETAL_CONVERGENCE -> hit == 1 ? 1 : 0; case PETAL_CUT, PETAL_GUARD, PETAL_FIVE -> 0; }; }
-    public static void plan(FlowTimeline flow, FlowStage s) { switch (flow) { case PETAL_STREAM -> stream(flow, s); case PETAL_CUT -> cut(s); case PETAL_CONVERGENCE -> convergence(flow, s); case PETAL_GUARD -> guard(s); case PETAL_FIVE -> five(s); } }
+    /** Radius of the garden, the same as the damage. */
+    public static final double GARDEN = 35;
+    public static final int ARMS = 8;
+    /** Curved arms, low over the ground, from the caster to the edge. Every head is on the front of the warning. */
+    private static void garden(FlowStage s) {
+        for (int arm = 0; arm < ARMS; arm++) {
+            double turn = arm * Math.PI * 2 / ARMS + .2 * PetalGarden.hash(arm, 5); var p = s.body(.5 + .12 * PetalGarden.hash(arm, 9), 14, 110, 0); double hit = FlowTimeline.PETAL_GARDEN.hit(0);
+            for (double t = 0; t <= hit; t += 1) { double r = Math.max(.8, PetalGarden.front(GARDEN, t)), a = turn + .5 * Math.log(r / .8); s.owner(p, t, Math.cos(a) * r, Math.sin(a) * r, .34 + .16 * Math.sin(t * 1.3 + arm)); }
+            double a = turn + .5 * Math.log(GARDEN / .8); for (int i = 1; i <= 3; i++) { double k = a + .055 * i, r = GARDEN - .3 * (i - 1); s.owner(p, hit + i * (.25 + .25 * i), Math.cos(k) * r, Math.sin(k) * r, .3 - .08 * i); } // turns along the edge and lies down
+        }
+    }
+    /** Which body lands this hit, or -1 when none does: the petals come out of the ground under everybody. */
+    public static int striker(FlowTimeline flow, int hit) { return switch (flow) { case PETAL_STREAM, PETAL_CONVERGENCE -> hit == 1 ? 1 : 0; case PETAL_CUT, PETAL_GUARD, PETAL_FIVE -> 0; case PETAL_GARDEN, PETAL_BLOOM -> -1; }; }
+    public static void plan(FlowTimeline flow, FlowStage s) { switch (flow) { case PETAL_STREAM -> stream(flow, s); case PETAL_CUT -> cut(s); case PETAL_CONVERGENCE -> convergence(flow, s); case PETAL_GUARD -> guard(s); case PETAL_FIVE -> five(s); case PETAL_GARDEN -> garden(s); case PETAL_BLOOM -> { } } }
 
     /** Three bodies with their own beats: a high right arm, a low left one, and a thin accent over the top. */
     private static void stream(FlowTimeline t, FlowStage s) {
