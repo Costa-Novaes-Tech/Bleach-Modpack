@@ -22,5 +22,7 @@ public final class ModBlocks {
             SpiritFlameService.contact(level, pos, entity);
         }
     });
+    /** Floor of the inner world of Senbonzakura. No item: it is placed only by its own place. */
+    public static final RegistryObject<Block> INNER_MIRROR = BLOCKS.register("inner_mirror", com.bleachmod.common.world.mirror.MirrorBlock::new);
     private ModBlocks() { }
 }

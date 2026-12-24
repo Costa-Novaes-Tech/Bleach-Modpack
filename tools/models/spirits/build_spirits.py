@@ -207,7 +207,7 @@ class Sheet:
     def __init__(self, name): self.name, self.parts, self.tiles, self.boxes = name, [], {}, 0
     def part(self, name, at=(0, 0, 0), rot=(0, 0, 0), parent=None): self.parts.append([name, parent, at, rot, []]); return name
     def box(self, x, y, z, w, h, d, paint, tex=None, px=None, far=0):
-        """far: 0 only close, 1 everywhere, 2 only far away. px: texels when they are not the size rounded up. Boxes with the same tex share their pixels."""
+        """far: 0 only close, 1 everywhere, 2 only far away, 3 only in the mirror. px: texels when they are not the size rounded up. Boxes with the same tex share their pixels."""
         px = px or tuple(max(1, int(round(v))) for v in (w, h, d)); key = tex or f"{self.name}{self.boxes}"; self.boxes += 1
         self.tiles.setdefault(key, (px, paint)); assert self.tiles[key][0] == px, (key, px)
         self.parts[-1][4].append((x, y, z, w, h, d, px, key, far))
@@ -298,9 +298,12 @@ def senbonzakura():
         s.box(-1.95, 2.5, -1.95, 3.9, 2.3, 3.9, over(flat("armor", .3, .62, .03), rows("armor", (1,), .95)), "gauntlet", (4, 2, 4), far=1); s.box(-1.45, 4.5, -1.6, 2.9, 2.3, 3.2, flat("armor", .12, .4, .04), "fist", (3, 2, 3), far=1)
         # The same plates go on over the shoulder and lie close around the arm.
         s.part(f"sode_{t}"); s.box(-2.75, -2.75, -2.85, 5.5, 5.9, 5.7, lames, "sode", (6, 6, 6), far=1); s.box(-2.95, 2.75, -3.05, 5.9, .75, 6.1, flat("gold", .45, .75, .04), "sode_hem", (6, 1, 6))
-    s.part("sword"); s.box(-.5, -2.1, -.62, 1, 5.2, 1.24, over(flat("purple", .5, .7, 0), rows("white", (1, 3), .35)), px=(1, 5, 1), far=1); s.box(-1.6, -2.75, -1.6, 3.2, .7, 3.2, flat("gold", .4, .7), px=(3, 1, 3))
-    s.box(-.32, -3.5, -.6, .64, .8, 1.2, gold, px=(1, 1, 1)); s.box(-.2, -11.4, -.62, .4, 8.0, 1.24, over(flat("steel", .55, .7, .02)), px=(1, 8, 1), far=1)
-    s.part("blade_end", (0, -11.3, 0), (4, 0, 0), "sword"); s.box(-.18, -6.6, -.6, .36, 6.7, 1.16, flat("steel", .6, .85, .02), px=(1, 7, 1)); s.box(-.15, -7.7, -.2, .3, 1.2, .72, flat("steel", .8, 1, 0), px=(1, 1, 1))
+    s.part("sword"); s.box(-.5, -2.1, -.62, 1, 5.2, 1.24, over(flat("purple", .5, .7, 0), rows("white", (1, 3), .35)), "grip", (1, 5, 1), far=1); s.box(-1.6, -2.75, -1.6, 3.2, .7, 3.2, flat("gold", .4, .7), "tsuba", (3, 1, 3))
+    s.box(-.32, -3.5, -.6, .64, .8, 1.2, gold, "habaki", (1, 1, 1)); s.box(-.2, -11.4, -.62, .4, 8.0, 1.24, over(flat("steel", .55, .7, .02)), "blade", (1, 8, 1), far=1)
+    s.part("blade_end", (0, -11.3, 0), (4, 0, 0), "sword"); s.box(-.18, -6.6, -.6, .36, 6.7, 1.16, flat("steel", .6, .85, .02), "blade_tip", (1, 7, 1)); s.box(-.15, -7.7, -.2, .3, 1.2, .72, flat("steel", .8, 1, 0), "point", (1, 1, 1))
+    # His image in the mirror is the sword he is, hanging from the floor. Same pixels, twice the size.
+    s.part("image")
+    for y, sx, sy, sz, tex, px in ((.2, 2.2, 10, 2.7, "grip", (1, 5, 1)), (10.2, 6.2, 1.3, 6.2, "tsuba", (3, 1, 3)), (11.5, 1.4, 1.6, 2.6, "habaki", (1, 1, 1)), (13.1, .9, 13, 2.7, "blade", (1, 8, 1)), (26.0, .8, 11, 2.5, "blade_tip", (1, 7, 1)), (37.0, .6, 2, 1.5, "point", (1, 1, 1))): s.box(-sx / 2, y, -sz / 2, sx, sy, sz, None, tex, px, far=3)
     for i, (w, l, d) in enumerate(((5.0, 6, 3.3), (5.5, 8, 3.4), (4.7, 8.5, 2.7), (3.3, 7, 1.9))): s.part(f"tail_{i}"); s.box(-w / 2, -.7, -d / 2, w, l + 1.2, d, tip if i == 3 else hair, far=1)
     for t in "rl":
         for i, (w, l, d) in enumerate(((1.5, 6, 1.3), (1.4, 5.5, 1.2), (1.15, 5, 1.0))): s.part(f"lock_{t}_{i}"); s.box(-w / 2, -.3, -d / 2, w, l + .6, d, tip if i == 2 else hair, f"lock{i}", (2 if i < 2 else 1, 6 if i < 2 else 5, 1))

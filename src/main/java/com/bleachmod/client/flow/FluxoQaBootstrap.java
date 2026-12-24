@@ -122,7 +122,7 @@ public final class FluxoQaBootstrap {
         }
         if (pipe == null) {
             mc.player.setYRot(0); mc.player.setXRot(run.name.contains("olhando") ? -28 : run.name.contains("s4") && run.id.equals("quincy") ? 9 : run.id.equals("quincy") ? 0 : pitch); mc.player.yBodyRot = 0; mc.player.yHeadRot = 0;
-            if (prepared && wait > 70) begin(); // stage chunks and the previous case's particles settle
+            if (prepared && wait > (mirror.isEmpty() ? 70 : 240)) begin(); // stage chunks and the previous case's particles settle
             return;
         }
         for (var x : mc.level.entitiesForRendering()) if (x instanceof com.bleachmod.entity.QuestNpcEntity || x instanceof net.minecraft.world.entity.player.Player && x != mc.player && !CROWD.contains(x)) { x.setPos(x.getX(), -300, x.getZ()); x.setInvisible(true); }
@@ -135,7 +135,7 @@ public final class FluxoQaBootstrap {
     private static void options(String text) {
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
-        aside = Float.parseFloat(o.getOrDefault("aside", "0")); facing = Float.parseFloat(o.getOrDefault("facing", "180")); fast = Boolean.parseBoolean(o.get("fast")); Minecraft.getInstance().options.graphicsMode().set(fast ? GraphicsStatus.FAST : GraphicsStatus.FANCY);
+        mirror = o.getOrDefault("mirror", ""); aside = Float.parseFloat(o.getOrDefault("aside", "0")); facing = Float.parseFloat(o.getOrDefault("facing", "180")); fast = Boolean.parseBoolean(o.get("fast")); Minecraft.getInstance().options.graphicsMode().set(fast ? GraphicsStatus.FAST : GraphicsStatus.FANCY);
         var arm = o.getOrDefault("hand", "right").equals("left") ? net.minecraft.world.entity.HumanoidArm.LEFT : net.minecraft.world.entity.HumanoidArm.RIGHT; if (Minecraft.getInstance().options.mainHand().get() != arm) { Minecraft.getInstance().options.mainHand().set(arm); Minecraft.getInstance().options.broadcastOptions(); }
         pitch = Float.parseFloat(o.getOrDefault("pitch", "4")); walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); line = Boolean.parseBoolean(o.get("line")); turn = Boolean.parseBoolean(o.get("turn")); block = o.getOrDefault("block", ""); forms = Boolean.parseBoolean(o.get("forms")); victims = Integer.parseInt(o.getOrDefault("targets", foes < 0 ? "3" : "" + foes)); night = Boolean.parseBoolean(o.get("night")); indoors = Boolean.parseBoolean(o.get("indoors")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
@@ -239,6 +239,8 @@ public final class FluxoQaBootstrap {
         renderer.render(who, who.getYRot(), e.getPartialTick(), pose, type -> { long asked = System.nanoTime(); var b = buffers.getBuffer(type); sent[0] += System.nanoTime() - asked; return b; }, 0xF000F0); long all = System.nanoTime() - began; pose.popPose();
         csv.println("corpo " + run.name + "/" + net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(who.getType()).getPath() + "," + all + "," + sent[0]);
     }
+    /** mirror=reflect|plain|ground: the case happens on the avenue, high in the air, or on a floor of stone in its place. The camera may be stage/x/y/z/x/y/z[/blocks per tick ahead], from the middle of the floor: the eye and what it looks at. */
+    private static String mirror = ""; private static final int STAGE = 200;
     private static float aside, facing; private static boolean fast;
     private static Vec3[] orbit(String cam, Vec3 o, double t, float partial) {
         var a = cam.split("/"); double angle = Math.toRadians(Double.parseDouble(a[1]) + (a.length > 5 ? Double.parseDouble(a[5]) * t : 0)), r = Double.parseDouble(a[2]); var level = Minecraft.getInstance().level;
@@ -329,7 +331,10 @@ public final class FluxoQaBootstrap {
             }
         }
         SyncHelper.full(p); SyncHelper.appearance(p); SyncHelper.progression(p);
-        origin = new Vec3(x + .5, y, z + .5); prepared = true;
+        if (!mirror.isEmpty()) { var middle = new BlockPos(x, STAGE, z); long began = System.nanoTime(); com.bleachmod.common.world.mirror.MirrorStage.now(l, middle, mirror.equals("reflect"), true); LogUtils.getLogger().info("FLUXO mirror {} built in {} ms, blocks above, below and in all {} {} {}", mirror, (System.nanoTime() - began) / 1e6, com.bleachmod.common.world.mirror.MirrorAvenue.build(true).stream().filter(q -> q.at().getY() > 0).count(), com.bleachmod.common.world.mirror.MirrorAvenue.build(true).stream().filter(q -> q.at().getY() < 0).count(), com.bleachmod.common.world.mirror.MirrorAvenue.build(true).size());
+            if (mirror.equals("ground")) for (var part : com.bleachmod.common.world.mirror.MirrorAvenue.build(false)) if (part.at().getY() == 0) l.setBlock(middle.offset(part.at()), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+            double up = STAGE + 1 - y; p.teleportTo(l, x + .5, STAGE + 1, z + .5, 0, 4); for (var t : TARGETS) t.teleportTo(t.getX(), t.getY() + up, t.getZ()); }
+        origin = new Vec3(x + .5, mirror.isEmpty() ? y : STAGE + 1, z + .5); prepared = true;
     }
 
     private static void begin() {
@@ -355,10 +360,11 @@ public final class FluxoQaBootstrap {
         run = null; wait = 0;
     }
 
-    private static PrintWriter csv;
+    private static PrintWriter csv; private static long painting;
     @SubscribeEvent public static void frame(TickEvent.RenderTickEvent e) {
         if (!enabled() || pipe == null) return;
-        if (e.phase == TickEvent.Phase.START) return;
+        if (e.phase == TickEvent.Phase.START) { if (csv != null) { org.lwjgl.opengl.GL11.glFinish(); painting = System.nanoTime(); } return; }
+        if (csv != null) { org.lwjgl.opengl.GL11.glFinish(); csv.println("quadro " + run.name + "," + (System.nanoTime() - painting)); if (frame++ % 60 == 0) LogUtils.getLogger().info("FLUXO chunks {} {}", run.name, Minecraft.getInstance().levelRenderer.getChunkStatistics()); }
         if (frame == 0) LogUtils.getLogger().info("FLUXO first {}", Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getFrameTime());
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
         if (csv != null && com.bleachmod.client.particle.BenihimeArts.drawn > 0) csv.println("beni " + run.name + "," + com.bleachmod.client.particle.BenihimeArts.costNs + "," + com.bleachmod.client.particle.BenihimeArts.drawn);
@@ -384,7 +390,7 @@ public final class FluxoQaBootstrap {
         if (!enabled() || run == null || origin == null || (run.cam.equals("native") || run.cam.equals("first"))) return;
         var mc = Minecraft.getInstance(); Vec3 o = origin; Vec3 eye, at;
         double t = pipe == null ? 0 : com.bleachmod.client.impact.ImpactClock.now((float) e.getPartialTick()) - startTick;
-        if (run.cam.startsWith("orbit/")) { var way = orbit(run.cam, o, t, (float) e.getPartialTick()); eye = way[0]; at = way[1]; } else switch (run.cam) {
+        if (run.cam.startsWith("stage/")) { var a = run.cam.split("/"); double far = a.length > 7 ? Double.parseDouble(a[7]) * t : 0; eye = o.add(Double.parseDouble(a[1]), Double.parseDouble(a[2]), Double.parseDouble(a[3]) + far); at = o.add(Double.parseDouble(a[4]), Double.parseDouble(a[5]), Double.parseDouble(a[6]) + far); } else if (run.cam.startsWith("orbit/")) { var way = orbit(run.cam, o, t, (float) e.getPartialTick()); eye = way[0]; at = way[1]; } else switch (run.cam) {
             case "side" -> { eye = o.add(-9.5, 3.2, run.dist * .5 - 1); at = o.add(0, 1.3, run.dist * .5 + .5); }
             case "track" -> { var who = mc.player.getPosition((float) e.getPartialTick()); eye = who.add(-5.2, 2.1, 2.6); at = who.add(0, 1.2, .4); }
             case "wide" -> { eye = o.add(-11, 6.5, -7); at = o.add(0, 1, run.dist * .6); }

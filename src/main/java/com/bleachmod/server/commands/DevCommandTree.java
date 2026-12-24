@@ -107,6 +107,7 @@ public final class DevCommandTree {
                 .then(literal("info").executes(ctx -> innerWorldInfo(ctx, ctx.getSource().getPlayerOrException()))
                         .then(argument("targets", EntityArgument.player())
                                 .executes(ctx -> innerWorldInfo(ctx, EntityArgument.getPlayer(ctx, "targets"))))));
+        MirrorCommands.attach(root);
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
     }
@@ -266,6 +267,7 @@ public final class DevCommandTree {
                     +"/bleachdev progress max | progress points <quantidade>\n"
                     +"/bleachdev order offer|here <tipo> | order clear | lure start|menos\n"
                     +"/bleachdev spirit summon <espírito> [pose] | spirit pose <pose> | spirit clear\n"
+                    +"/bleachdev mirror open [plain] | mirror clear\n"
                     +"Detalhes: /bleachdev help kits|cheats|progress|orders|legacy";
         };
         ctx.getSource().sendSuccess(() -> Component.literal(text),false);

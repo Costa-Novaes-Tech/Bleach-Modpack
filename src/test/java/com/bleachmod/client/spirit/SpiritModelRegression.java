@@ -75,15 +75,15 @@ public final class SpiritModelRegression {
     public static void meshDrawsWhatThePartsWouldDraw() {
         for (boolean doll : new boolean[]{false, true}) {
             var a = actor(doll); for (double t = 0; t < 50; t += .5) at(a, t, t < 20 ? Stance.GUARD : Stance.ATTACK, t < 20 ? 0 : 20, 0); var pieces = a.motion.part("");
-            var slow = new Drawn(); pieces.render(new PoseStack(), slow, 7, 9); var fast = new Drawn(); (doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces)).render(new PoseStack(), fast, 7, 9, false, false);
+            var slow = new Drawn(); pieces.render(new PoseStack(), slow, 7, 9); var fast = new Drawn(); (doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces)).render(new PoseStack(), fast, 7, 9, false, false, false);
             var left = sorted(slow.vertices); var right = sorted(fast.vertices); check(left.size() == right.size() && left.size() > 1500, "vertex count " + left.size() + " " + right.size());
             for (int i = 0; i < left.size(); i++) for (int k = 0; k < 8; k++) check(Math.abs(left.get(i)[k] - right.get(i)[k]) < 2e-3F, "vertex " + i + " value " + k + ": " + left.get(i)[k] + " " + right.get(i)[k]);
             // Seen from three blocks away: about half of it, and every side that looks at the camera.
-            var far = new PoseStack(); far.translate(.3, -1, -3); var whole = new Drawn(); pieces.render(far, whole, 7, 9); var seen = new Drawn(); (doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces)).render(far, seen, 7, 9, true, false);
+            var far = new PoseStack(); far.translate(.3, -1, -3); var whole = new Drawn(); pieces.render(far, whole, 7, 9); var seen = new Drawn(); (doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces)).render(far, seen, 7, 9, true, false, false);
             int looking = 0; for (int i = 0; i < whole.vertices.size(); i += 4) { var v = whole.vertices.get(i); if (v[0] * v[5] + v[1] * v[6] + v[2] * v[7] < -1e-3F) looking++; }
             check(seen.vertices.size() / 4 >= looking && seen.vertices.size() < whole.vertices.size() * .72, "sides seen: " + seen.vertices.size() / 4 + " of " + whole.vertices.size() / 4 + ", looking " + looking);
             // The body of the distance: far fewer boxes, but head, trunk, both hands, sword and every hanging silhouette are there.
-            var plain = new Drawn(); (doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces)).render(new PoseStack(), plain, 7, 9, false, true); check(plain.vertices.size() < slow.vertices.size() * .6 && plain.vertices.size() > 400, "simple body: " + plain.vertices.size() + " of " + slow.vertices.size());
+            var plain = new Drawn(); (doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces)).render(new PoseStack(), plain, 7, 9, false, true, false); check(plain.vertices.size() < slow.vertices.size() * .6 && plain.vertices.size() > 400, "simple body: " + plain.vertices.size() + " of " + slow.vertices.size());
         }
     }
     /** Sides by sides: a side is its four vertices in order, and sides are matched by their place in the texture and in space. */

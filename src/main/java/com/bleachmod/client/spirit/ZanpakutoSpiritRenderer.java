@@ -34,10 +34,11 @@ public final class ZanpakutoSpiritRenderer extends MobRenderer<ZanpakutoSpiritEn
     @Override public ResourceLocation getTextureLocation(ZanpakutoSpiritEntity spirit) { return texture; }
     @Override protected void scale(ZanpakutoSpiritEntity spirit, PoseStack pose, float partial) { pose.scale(size, size, size); }
     /** Loops, tail and sword reach out of the body that can be hit. */
-    @Override public boolean shouldRender(ZanpakutoSpiritEntity spirit, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) { return super.shouldRender(spirit, frustum, x, y, z) || spirit.shouldRender(x, y, z) && frustum.isVisible(spirit.getBoundingBox().inflate(1.2)); }
+    @Override public boolean shouldRender(ZanpakutoSpiritEntity spirit, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) { return super.shouldRender(spirit, frustum, x, y, z) || spirit.shouldRender(x, y, z) && frustum.isVisible(spirit.getBoundingBox().inflate(1.2).expandTowards(0, spirit.isBenihime() ? 0 : -3, 0)); }
 
     @Override public void render(ZanpakutoSpiritEntity spirit, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         model.far = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(spirit.position()) > FAR * FAR;
+        model.reflect(spirit, partial, size);
         if (!model.far || spirit.isInvisible() || shouldShowName(spirit)) { super.render(spirit, yaw, partial, pose, buffers, light); return; }
         model.move(spirit, 0, 0, partial); pose.pushPose(); pose.mulPose(Axis.YP.rotationDegrees(180 - model.yaw(spirit, partial))); pose.scale(-size, -size, size); pose.translate(0, -1.501F, 0);
         model.renderToBuffer(pose, buffers.getBuffer(model.renderType(texture)), light, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1); pose.popPose();
@@ -55,8 +56,16 @@ public final class ZanpakutoSpiritRenderer extends MobRenderer<ZanpakutoSpiritEn
         }
     }
     static final class Body extends EntityModel<ZanpakutoSpiritEntity> {
-        private final Map<ZanpakutoSpiritEntity, Actor> actors = new WeakHashMap<>(); private final ModelPart pieces; private final SpiritMesh mesh; private final boolean doll; private SpiritMotion current; private boolean far;
+        private final Map<ZanpakutoSpiritEntity, Actor> actors = new WeakHashMap<>(); private final ModelPart pieces; private final SpiritMesh mesh; private final boolean doll; private SpiritMotion current; private boolean far, image;
         private Body(ModelPart pieces, boolean doll) { this.pieces = pieces; mesh = doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces); this.doll = doll; }
+        /** Over the mirror the samurai has an image under it: a sword. As deep below the water as he is above it. */
+        private void reflect(ZanpakutoSpiritEntity spirit, float partial, float size) {
+            image = false; if (doll) return; double y = Mth.lerp(partial, spirit.yo, spirit.getY()); var at = new net.minecraft.core.BlockPos.MutableBlockPos();
+            for (int down = 0; down < 4; down++) {
+                var state = spirit.level().getBlockState(at.set(spirit.getBlockX(), Mth.floor(y - .01) - down, spirit.getBlockZ())); if (state.isAir()) continue;
+                image = state.is(com.bleachmod.init.ModBlocks.INNER_MIRROR.get()) && state.getValue(com.bleachmod.common.world.mirror.MirrorBlock.REFLECT); if (image) pieces.getChild("image").setPos(0, 24 + (float) (y - at.getY() - 1) * 32 / size, 0); return;
+            }
+        }
         private float yaw(ZanpakutoSpiritEntity spirit, float partial) { return Mth.rotLerp(partial, spirit.yBodyRotO, spirit.yBodyRot); }
         @Override public void setupAnim(ZanpakutoSpiritEntity spirit, float walk, float amount, float age, float yaw, float pitch) { move(spirit, yaw, pitch, Minecraft.getInstance().getFrameTime()); }
         private void move(ZanpakutoSpiritEntity spirit, float lookYaw, float lookPitch, float partial) {
@@ -66,6 +75,6 @@ public final class ZanpakutoSpiritRenderer extends MobRenderer<ZanpakutoSpiritEn
             // Far away one new shape per tick is enough, as long as the bones still hold this body and not another one.
             if (far && current == actor.motion && f.time >= actor.shaped && f.time - actor.shaped < 1) return; actor.shaped = f.time; current = actor.motion; current.update(f);
         }
-        @Override public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a) { mesh.render(pose, buffer, light, overlay, RenderSystem.getProjectionMatrix().m33() == 0, far); }
+        @Override public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a) { mesh.render(pose, buffer, light, overlay, RenderSystem.getProjectionMatrix().m33() == 0, far, image); }
     }
 }
