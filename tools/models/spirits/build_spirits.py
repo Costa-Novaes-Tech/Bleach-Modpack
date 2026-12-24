@@ -183,13 +183,14 @@ def torn(f):
             for x in range(f.w): f.cut(x, y)
 
 
-def silk(f):
-    """A thick band of hair: one sheen along it and lighter rims, which keep its shape against a night sky."""
+def silk(f, rim=None):
+    """A thick band of nearly black hair. rim: the side (-1 or 1) that is the outline of the loop, the only one that catches light."""
     for y in range(f.h):
         for x in range(f.w):
-            t = (.3, .5, .24, .4)[x % 4] + (.1 if y % 3 == 1 else 0)
-            if f.wall and x in (0, f.w - 1): t = .66
-            if f.side == "top": t = .62 - .24 * (x % 2)
+            t = (.24, .42, .18, .34)[x % 4] + (.1 if y % 3 == 1 else 0)
+            if rim and f.side == ("left" if rim > 0 else "right"): t = .7 - .12 * (x % 2)
+            if rim and (f.side == "front" and x == (f.w - 1 if rim > 0 else 0) or f.side == "back" and x == (0 if rim > 0 else f.w - 1)): t = .82
+            if not rim and f.side == "top": t = .7 - .25 * (x % 2)
             f.put(x, y, tone("hair_b", t))
 
 
@@ -246,7 +247,7 @@ def ring(s, tag, side, n, rx, ry, girth, depth, centre, tilt, tex, px):
     for i in range(n):
         (ax, ay, az), (bx, by, _) = pts[i], pts[i + 1]; long = math.hypot(bx - ax, by - ay) + girth * .55; thick = girth - .16 * (i % 2); deep = depth - .16 * (i % 2)
         s.part(f"{tag}_{i}", ((ax + bx) / 2, (ay + by) / 2, az), (0, 0, math.degrees(math.atan2(-(bx - ax), by - ay))), tag)
-        s.box(-thick / 2, -long / 2, -deep / 2, thick, long, deep, silk, tex, px)
+        s.box(-thick / 2, -long / 2, -deep / 2, thick, long, deep, lambda f: silk(f, side), f"{tex}{side}", px)
 
 
 def mirrored(text): return "/".join(r[::-1] for r in text.split("/"))
@@ -263,10 +264,10 @@ def senbonzakura():
     s.box(-2.3, -2.6, -5.75, 4.6, 2.75, 1.9, flat("black", .3, .66, .03), px=(5, 3, 2)); s.box(-1.45, -.1, -5.4, 2.9, 1.1, 1.8, flat("black", .3, .6, .02), px=(3, 1, 2))
     s.box(-1.9, -2.3, -6.0, 3.8, 1.05, .4, art("front", "dGgGGgGd/_G____G_", G), px=(8, 2, 1)); s.box(-1.25, -.8, -5.98, 2.5, .55, .38, art("front", "dGGd", G), px=(4, 1, 1))
     # The flower on the forehead: five broad petals beaten out of one plate, lying on the brow with its point over the nose.
-    wing = "______/______/______/gg___g/DGggGG/gGGWGG/DDgGGG/ggDDgg/_gGggD/______"
-    s.part("crest", (0, -4.35, -5.0), (-7, 0, 0), "head")
+    wing = "______/______/g_____/gg__gD/DGggGG/gGGWGG/DDgGGW/ggDDgG/_gGggg/______"
+    s.part("crest", (0, -4.35, -5.35), (-6, 0, 0), "head")
     for side in (1, -1): s.part(f"petal_{'l' if side > 0 else 'r'}", (0, 0, 0), (0, -side * 5, 0), "crest"); s.box(0 if side > 0 else -4.6, -5.7, -.45, 4.6, 5.8, .6, beaten(mirrored(wing) if side > 0 else wing, G), px=(6, 10, 1), far=1)
-    s.part("petal_mid", (0, .1, -.35), (-3, 0, 0), "crest"); s.box(-2.15, -5.7, -.6, 4.3, 6.1, .9, beaten("__g_g__/_gGDGg_/DgGGGgD/DGGWGGD/DGGWGGD/DGGWGGD/DgGWGgD/_DgGgD_/__DGD__/___g___", G), px=(7, 10, 1), far=1)
+    s.part("petal_mid", (0, .1, -.35), (-3, 0, 0), "crest"); s.box(-1.7, -5.4, -.6, 3.4, 5.8, .9, beaten("_g_g_/gGDGg/gGWGg/gGWGg/gGWGg/DGWGD/DgWgD/_gWg_/_DGD_/__g__", G), px=(5, 10, 1), far=1)
     for side in (1, -1): # riveted plates over the ears, their front leaf standing out from the hair
         t = "l" if side > 0 else "r"
         s.part(f"plate_{t}", (side * 4.45, -5.0, -.6), (0, side * 6, side * 4), "head"); s.box(-.4, -1.6, -1.2, .9, 3.2, 2.8, over(flat("gold", .42, .8, .04), dots("gold", [(1, 0), (1, 2)], "left" if side > 0 else "right", .15)), "plate", (1, 3, 3))
