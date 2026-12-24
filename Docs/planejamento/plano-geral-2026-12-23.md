@@ -189,7 +189,7 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 ## 6. Com a equipe
 
 - **Levar o trabalho para a `main`:** esta branch tem mais de 130 commits à frente dela e nenhum atrás. Quanto mais esperar, mais difícil fica para os outros.
-- **B0:** a conversa com o João Pedro. Entram nela dois avisos: a boneca gigante da Bankai da Benihime **deve perder as mangas**, como na obra (decisão do usuário em 24/12; modelo do João Pedro, não mexer antes de combinar), e as asas do Hakuteiken mudaram.
+- **B0:** a conversa com o João Pedro. Entram nela dois avisos: a boneca gigante da Bankai da Benihime **deve perder as mangas**, como na obra (decisão do usuário em 24/12, confirmada junto da aprovação do espírito sem mangas; modelo do João Pedro, não mexer antes de combinar), e as asas do Hakuteiken mudaram.
 - **Higiene do repositório:** adiada até o usuário falar com a equipe.
 - **Mapas:** posições definitivas da Soul Society para o B6.
 - **`Docs/README.md`:** descreve o projeto de setembro e outubro. Atualizar junto da higiene.
