@@ -54,7 +54,9 @@ O que há nela, segundo os commits e o [plano mestre dele](https://github.com/Co
 
 **Comparação feita em 24/12:** [resultado, com imagens](comparacao-branch-joao-pedro-2026-12-24.md). Recomendação: trazer por partes, com o corpo articulado como bloco próprio. Hakuteiken, Ryūjin (menos o Exército e o manto) e Benihime podem deixar de esperar; Quincy espera.
 
-**Falta:** a conversa com ele. Ninguém junta nada antes disso.
+**Já veio:** as correções de multiplayer e de áudio das Bankais, aprovadas pelo usuário em 24/12.
+
+**Falta:** a conversa com ele. O resto espera por ela.
 
 **Outras branches com commits fora daqui**, a conferir se ainda interessam: `codex/design-poderes-criaturas` (28), `codex/ryujin-bankai-sol-selamento` (25), `feat/Jigui/classes` (1) e `codex/dimensions` (1). Podem já ter sido superadas.
 

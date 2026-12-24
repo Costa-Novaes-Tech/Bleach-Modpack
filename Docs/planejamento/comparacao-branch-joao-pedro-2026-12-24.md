@@ -1,6 +1,6 @@
 # Comparação com a branch do João Pedro (B0)
 
-Data: 24/12/2026. Somente leitura: **nada foi juntado**. Comparados `origin/Feature-Poderes-bankais` (`c3ce6778`, parada desde 04/12) e a nossa branch (`c176a3c6`). Ponto comum: `38b315cd`, de 24/11.
+Data: 24/12/2026. A comparação foi somente de leitura. Depois dela, o usuário aprovou trazer duas correções (seção 8); **a branch não foi juntada**. Comparados `origin/Feature-Poderes-bankais` (`c3ce6778`, parada desde 04/12) e a nossa branch (`c176a3c6`). Ponto comum: `38b315cd`, de 24/11.
 
 ## 1. Em resumo
 
@@ -98,3 +98,20 @@ Não foi testado com as duas versões juntas; é leitura do código.
 5. O Exército mais forte foi pensado para equilíbrio ou para aparência?
 
 **Não verificado:** as duas versões juntas, a versão dele com o shaderpack e dois jogadores conectados.
+
+## 8. O que já veio (24/12, aprovado pelo usuário)
+
+As duas correções foram reescritas no nosso código a partir das dele (`f5422d9c` e `acc63b0b`).
+
+**Multiplayer.** Os outros jogadores passam a receber: personagem criado (sem isso, viam a skin comum do Minecraft), esquiva, carga e Vollständig.
+- As duas cópias do pacote de aparência viraram uma só, `SyncHelper.appearanceTag`.
+- A carga também é publicada ao trocar de forma. Na versão dele, ela ficaria presa na tela dos outros.
+- Ficaram fora o kit Carmesim, que não existe aqui, e o estado do Licht Regen, que ninguém lê e não é publicado quando começa.
+
+**Áudio.**
+- Benihime: as legendas "Bankai" e "Kannonbiraki Benihime Aratame" seguem o tempo da gravação, e não o do servidor. Vale também para a legenda do movimento reduzido.
+- Ryūjin: a música começa mesmo com até 2 s de atraso, não para ao abrir um menu ou ao se mexer, e abaixa aos poucos na hora da voz.
+
+**Testes:** 692 GameTests em duas rodadas (2 novos) e 259 cenários de regressão, todos passando.
+
+**Falta conferir jogando:** dois jogadores conectados e o som em si. O ambiente de testes não toca áudio.

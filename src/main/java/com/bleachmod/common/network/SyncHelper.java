@@ -58,21 +58,7 @@ public final class SyncHelper {
 
     public static void appearance(ServerPlayer player) {
         PlayerCapability.get(player).ifPresent(data -> {
-            com.bleachmod.common.ZanpakutoCarry.update(player, data);
-            CompoundTag tag = new CompoundTag();
-            tag.put("character", data.getCharacter().saveAppearance());
-            tag.put("releaseView", com.bleachmod.common.technique.ReleaseAnimationService.snapshot(player));
-            tag.put("benihimeEntrance", com.bleachmod.common.technique.BenihimeEntranceService.snapshot(player));
-            tag.put("hyorinmaruCinematic", com.bleachmod.common.technique.HyorinmaruCinematicService.snapshot(player));
-            tag.put("senbonzakuraCinematic", com.bleachmod.common.technique.SenbonzakuraCinematicService.snapshot(player));
-            tag.put("quincyForm",com.bleachmod.common.quincy.QuincyVollstandigService.snapshot(player));
-            tag.put("ryujinBankaiEntrance", com.bleachmod.common.technique.RyujinBankaiEntranceService.snapshot(player));
-            tag.put("signatureView", com.bleachmod.common.technique.SignatureAnimationService.snapshot(player));
-            tag.put("elementalView", com.bleachmod.common.technique.ElementalTechniqueService.snapshot(player));
-            tag.put("appearance", data.getAppearance().save());
-            tag.put("guardView", data.getGuard().snapshot());
-            tag.putInt("posture", com.bleachmod.common.posture.PostureService.of(player, data).id());
-            tag.putBoolean("jinzen", com.bleachmod.common.technique.JinzenService.active(player));
+            CompoundTag tag = appearanceTag(player, data);
             NetworkHandler.CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new AppearanceSyncS2C(player.getId(), tag));
         });
     }
@@ -90,23 +76,31 @@ public final class SyncHelper {
 
     public static void appearanceTo(ServerPlayer subject, ServerPlayer observer) {
         PlayerCapability.get(subject).ifPresent(data -> {
-            com.bleachmod.common.ZanpakutoCarry.update(subject, data);
-            CompoundTag tag = new CompoundTag();
-            tag.put("character", data.getCharacter().saveAppearance());
-            tag.put("releaseView", com.bleachmod.common.technique.ReleaseAnimationService.snapshot(subject));
-            tag.put("benihimeEntrance", com.bleachmod.common.technique.BenihimeEntranceService.snapshot(subject));
-            tag.put("hyorinmaruCinematic", com.bleachmod.common.technique.HyorinmaruCinematicService.snapshot(subject));
-            tag.put("senbonzakuraCinematic", com.bleachmod.common.technique.SenbonzakuraCinematicService.snapshot(subject));
-            tag.put("quincyForm",com.bleachmod.common.quincy.QuincyVollstandigService.snapshot(subject));
-            tag.put("ryujinBankaiEntrance", com.bleachmod.common.technique.RyujinBankaiEntranceService.snapshot(subject));
-            tag.put("signatureView", com.bleachmod.common.technique.SignatureAnimationService.snapshot(subject));
-            tag.put("elementalView", com.bleachmod.common.technique.ElementalTechniqueService.snapshot(subject));
-            tag.put("appearance", data.getAppearance().save());
-            tag.put("guardView", data.getGuard().snapshot());
-            tag.putInt("posture", com.bleachmod.common.posture.PostureService.of(subject, data).id());
-            tag.putBoolean("jinzen", com.bleachmod.common.technique.JinzenService.active(subject));
+            CompoundTag tag = appearanceTag(subject, data);
             NetworkHandler.sendToPlayer(new AppearanceSyncS2C(subject.getId(), tag), observer);
         });
+    }
+
+    /** What everybody around may see of this player. Also applied by the player's own client. */
+    public static CompoundTag appearanceTag(ServerPlayer player, PlayerData data) {
+        com.bleachmod.common.ZanpakutoCarry.update(player, data);
+        CompoundTag tag = new CompoundTag();
+        tag.put("character", data.getCharacter().saveAppearance());
+        tag.put("releaseView", com.bleachmod.common.technique.ReleaseAnimationService.snapshot(player));
+        tag.put("benihimeEntrance", com.bleachmod.common.technique.BenihimeEntranceService.snapshot(player));
+        tag.put("hyorinmaruCinematic", com.bleachmod.common.technique.HyorinmaruCinematicService.snapshot(player));
+        tag.put("senbonzakuraCinematic", com.bleachmod.common.technique.SenbonzakuraCinematicService.snapshot(player));
+        tag.put("quincyForm",com.bleachmod.common.quincy.QuincyVollstandigService.snapshot(player));
+        tag.put("ryujinBankaiEntrance", com.bleachmod.common.technique.RyujinBankaiEntranceService.snapshot(player));
+        tag.put("signatureView", com.bleachmod.common.technique.SignatureAnimationService.snapshot(player));
+        tag.put("elementalView", com.bleachmod.common.technique.ElementalTechniqueService.snapshot(player));
+        tag.put("appearance", data.getAppearance().save());
+        tag.put("guardView", data.getGuard().snapshot());
+        tag.putInt("posture", com.bleachmod.common.posture.PostureService.of(player, data).id());
+        tag.putBoolean("jinzen", com.bleachmod.common.technique.JinzenService.active(player));
+        tag.put("statusView", data.getStatus().observerSnapshot());
+        tag.put("quincyView", data.getQuincy().observerSnapshot());
+        return tag;
     }
 
     public static PlayerData require(ServerPlayer player) {
