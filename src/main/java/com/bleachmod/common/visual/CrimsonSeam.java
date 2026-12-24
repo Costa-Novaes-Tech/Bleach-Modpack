@@ -35,7 +35,7 @@ public final class CrimsonSeam {
     public static void curve(double u, double[] out) { double s = u * 2 - 1; out[0] = s * HALF; out[1] = 1.0 * Math.sin(s * 2.5); }
 
     /** The cut on a body, {@code t} ticks after it was made: it springs open, is laced, and stays laced while the body is exposed. 0..1.1. */
-    public static double gash(double t) { return t < 0 ? 0 : t < 2 ? 1.12 * smooth((t + .7) / 2.2) : (1.12 - .12 * smooth((t - 2) / 2)) * (1 - .72 * smooth((t - 5) / 6)); }
+    public static double gash(double t) { return t < 0 ? 0 : t < 2 ? 1.12 * smooth((t + .7) / 2.2) : (1.12 - .12 * smooth((t - 2) / 2)) * (1 - smooth((t - 5) / 6)); }
     /** How much of its lace is in. */
     public static double laced(double t) { return smooth((t + 1) / 4); }
     /** The lace comes out over the last ticks, one stitch after the other. */

@@ -25,7 +25,12 @@ final class CrimsonThread {
         double d = Math.sqrt(x * x + y * y + z * z), k = own > 1 ? 1 : clamp((d - .7) / 2.6); if (!aiming || d < .01) return k; double dot = (x * lookX + y * lookY + z * lookZ) / d; return dot < .97 ? k : k * (.25 + .75 * smooth((Math.acos(Math.min(1, dot)) - .015) / .11));
     }
 
-    static void cord(int n, double away) { cord(n, away, BODY, CORE); }
+    /** What is sewn is ink, not light: a black stroke whose edge is barely crimson. */
+    static boolean ink; static final int INK = 0x0E0309; private static int edge = 0x3C0716;
+    /** By day ink reads by itself; in the dark its crimson edge does it. {@code light}: 0..1, where the camera is. */
+    static void lit(double light) { edge = SenkeiSwords.mix(0xD01640, 0x3C0716, clamp((light - .25) / .45)); }
+    static int border() { return edge; }
+    static void cord(int n, double away) { if (ink) cord(n, away, INK, INK); else cord(n, away, BODY, CORE); }
     /** {@code away}: distance to the whole drawing, which decides how much of it is drawn. */
     static void cord(int n, double away, int body, int core) {
         double least = away * .0012, rim = .026 + away * .0016; boolean far = away > 34, near = away < 18;
@@ -35,8 +40,8 @@ final class CrimsonThread {
         }
         for (int i = 1; i < n; i++) {
             int p = i * 4 - 4, q = i * 4; double w0 = L[p + 3], w1 = L[q + 3]; if (w0 <= 0 && w1 <= 0) continue;
-            if (light) { double h0 = w0 * 2.4 + .09 * Math.min(1, w0 * 40), h1 = w1 * 2.4 + .09 * Math.min(1, w1 * 40); int c = (int) (78 * glow); for (int k = -1; k <= 1; k += 2) { at(p, 0, 1, HALO, c); at(p, h0 * k, 1, HALO, 0); at(q, h1 * k, 1, HALO, 0); at(q, 0, 1, HALO, c); quads++; } continue; }
-            double d0 = far(p), d1 = far(q), back = .05 + away * .006, k0 = 1 + (back + w0) / d0, k1 = 1 + (back + w1) / d1; if (away < 44) strip(p, (w0 + rim * Math.min(1, w0 * 30)) * k0, k0, q, (w1 + rim * Math.min(1, w1 * 30)) * k1, k1, DARK, DARK);
+            if (light && ink) return; if (light) { double h0 = w0 * 2.4 + .09 * Math.min(1, w0 * 40), h1 = w1 * 2.4 + .09 * Math.min(1, w1 * 40); int c = (int) (78 * glow); for (int k = -1; k <= 1; k += 2) { at(p, 0, 1, HALO, c); at(p, h0 * k, 1, HALO, 0); at(q, h1 * k, 1, HALO, 0); at(q, 0, 1, HALO, c); quads++; } continue; }
+            double d0 = far(p), d1 = far(q), back = .05 + away * .006, k0 = 1 + (back + w0) / d0, k1 = 1 + (back + w1) / d1; if (away < 44) strip(p, (w0 + rim * Math.min(1, w0 * 30)) * k0, k0, q, (w1 + rim * Math.min(1, w1 * 30)) * k1, k1, body == INK ? edge : DARK, body == INK ? edge : DARK);
             if (far) { strip(p, w0, 1, q, w1, 1, body, body); continue; } int edge = SenkeiSwords.mix(body, DARK, .45); half(p, w0, q, w1, edge, body, 1); half(p, w0, q, w1, SenkeiSwords.mix(body, DARK, .25), body, -1);
             if (near) { double f0 = 1 - Math.min(.3, w0 + .01) / d0, f1 = 1 - Math.min(.3, w1 + .01) / d1; strip(p, w0 * .22, f0, q, w1 * .22, f1, core, core); }
         }

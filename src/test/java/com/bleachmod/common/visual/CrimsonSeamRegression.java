@@ -22,6 +22,6 @@ public final class CrimsonSeamRegression {
     /** The slits of who is healed shut on ticks ten, twenty and thirty; the seam of who is exposed stays until the sixtieth. */
     public static void bodiesAreSewnOnTheirTicks() {
         for (int k = 0; k < 3; k++) yes(CrimsonSeam.wound(k, 10 * (k + 1) - 5) == 1 && CrimsonSeam.wound(k, 10 * (k + 1)) == 0, "Slit " + k);
-        yes(CrimsonSeam.gash(-.1) == 0 && CrimsonSeam.gash(1.5) > .9, "The cut does not open on its tick"); for (double t = 14; t < 50; t++) yes(CrimsonSeam.gash(t) > .2 && CrimsonSeam.laced(t) == 1 && CrimsonSeam.unpicked(t) == 0, "The seam is not there at " + t); yes(CrimsonSeam.unpicked(CrimsonSeam.EXPOSED) == 1, "The seam outlives the exposure");
+        yes(CrimsonSeam.gash(-.1) == 0 && CrimsonSeam.gash(1.5) > .9, "The cut does not open on its tick"); for (double t = 14; t < 50; t++) yes(CrimsonSeam.gash(t) == 0 && CrimsonSeam.laced(t) == 1 && CrimsonSeam.unpicked(t) == 0, "The seam is not there at " + t); yes(CrimsonSeam.unpicked(CrimsonSeam.EXPOSED) == 1, "The seam outlives the exposure");
     }
 }
