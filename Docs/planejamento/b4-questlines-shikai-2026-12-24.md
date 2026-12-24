@@ -16,7 +16,7 @@ Bloco B4 do [plano geral](plano-geral-2026-12-23.md). Regras de origem: [mapa da
 |---|---|
 | Jinzen: meditar com a espada para entrar no Mundo Interior e lutar com o espírito | Obra, pelo resumo da Bleach Wiki |
 | Saber o nome não basta: é preciso conhecer o espírito | Obra, idem |
-| Senbonzakura como samurai de máscara dourada, quimono lilás e armadura vermelha | **Só do anime**, no arco das Zanpakutōs. Pela regra D05, é complemento rotulado |
+| Senbonzakura como samurai de **máscara vermelha** com testeira de ouro, quimono roxo e armadura vermelha | **Só do anime**, no arco das Zanpakutōs. Pela regra D05, é complemento rotulado |
 | Benihime como mulher de tranças em laço e quimono vermelho, com jeito de boneca, saindo de uma cortina preta | Obra: é a figura da Bankai do Urahara |
 | Benihime "não é boazinha" | Obra: é como o Urahara a descreve |
 | Os cenários dos dois Mundos Interiores | **Criação nossa.** Não encontrei nenhum dos dois na obra. Usamos os símbolos de cada espada |
@@ -26,6 +26,8 @@ As imagens e os capítulos não foram lidos; conferir antes de desenhar os espí
 **Fontes:** Bleach Wiki, páginas Zanpakutō, Senbonzakura (espírito) e Kisuke Urahara.
 
 ## 3. Proposta
+
+**Desenho pronto em 24/12, esperando aprovação:** [espíritos e Mundos Interiores](b4-questlines/design-espiritos-e-mundos.md). Ele substitui o esboço abaixo no visual; as regras das missões continuam as mesmas.
 
 ![Esboço](b4-questlines/esboco.jpg)
 
