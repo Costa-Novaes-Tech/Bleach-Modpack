@@ -40,6 +40,11 @@ public final class MvpRegressionTest {
         test("The hit pause catches up before the next hit",com.bleachmod.common.visual.FlowRegression::pauseCatchesUp);
         test("The hydra breaks from the head down and stakes settle",com.bleachmod.common.visual.FlowRegression::iceBreaksAndSettles);
         test("The area warning is the damage area",com.bleachmod.common.visual.FlowRegression::warningAreaIsTheDamageArea);
+        test("The segmented whip reaches the end of its strip on the damage",com.bleachmod.common.visual.BossStrikeRegression::whipReachesTheEndOnTheHit);
+        test("Boss sweeps cover their arc within a tick and nothing behind",com.bleachmod.common.visual.BossStrikeRegression::sweepsCoverTheirArcAndNothingBehind);
+        test("The boss attack clock is smooth at any frame rate and difficulty",com.bleachmod.common.visual.BossStrikeRegression::bossClockIsSmooth);
+        test("The light in the crack runs with the damage",com.bleachmod.common.visual.BossStrikeRegression::crackLightRunsWithTheDamage);
+        test("No heavy blow or boss strike draws vanilla white discs",com.bleachmod.common.visual.BossStrikeRegression::noWhiteDiscs);
         test("Flow, impact and warning packets round trip and refuse bad values",com.bleachmod.common.visual.FlowRegression::packets);
         test("Who is hit leans, holds and stands up again",com.bleachmod.common.visual.FlowRegression::reactionHoldsThenSettles);
         test("Blade contact is where the blade enters the body",com.bleachmod.common.visual.FlowRegression::bladeContactIsWhereTheBladeEnters);

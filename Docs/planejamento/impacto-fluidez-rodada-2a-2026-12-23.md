@@ -121,7 +121,35 @@ Feita por busca na internet, em páginas de fãs. Não conferi no mangá nem no 
 
 Fontes: [Neoseeker](https://bleach.neoseeker.com/wiki/Senbonzakura), [Moegirlpedia](https://zh.moegirl.org.cn/en/%E6%9C%BD%E6%9C%A8%E7%99%BD%E5%93%89), [Manga Lounge](https://mangalounge.com/news/anime/bleach/byakuya-kuchiki/), [Baidu](https://baike.baidu.com/en/item/Kuchiki%20Byakuya/1540288).
 
-## 8. Entrega do passo 2: Cinco cortes (24/12/2026)
+
+## 8. Passo 1 feito: discos brancos (24/12/2026)
+
+![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-antes-e-depois.jpg)
+
+**Nenhum dos cinco golpes desenha mais disco branco do Minecraft.** Dano, área, custo, recarga e avisos são os mesmos.
+
+| Golpe | O que se vê agora | Régua |
+|---|---|---|
+| **Corte que Racha o Mundo** | Um risco vermelho corre pela mesma rachadura do aviso, com lascas e poeira | 10 |
+| **Costura Final** | Os 24 fios arrebentam no meio, encolhem e soltam faíscas vermelhas | 9 |
+| **Chicote do Renji** | Lâmina de placas farpadas: estica até o fim da faixa no tick do dano e recolhe | 11 |
+| **Varredura do Renji** | A mesma lâmina corre o meio círculo, sem nada atrás dele | 11 |
+| **Garra do Grand Fisher** | Quatro riscos paralelos; o braço dá a volta junto | 11 |
+
+Notas minhas, quadro a quadro, a 30 quadros por segundo. Todos têm 1 em Contato, porque o alvo só tem a reação padrão do Minecraft. O Corte perde 1 em Leitura, pelo sangue na frente dos alvos; a Costura, 1 em Caminho e 1 em Ritmo.
+
+- **O arco claro em volta do jogador** é o rastro da lâmina da Nozarashi (`BladeTrail`), do próprio mod, e não um disco do Minecraft. Continua. Ele chegava 3 ticks depois do dano; agora o braço começa a descer 3 ticks antes, e a lâmina bate no chão junto com o dano.
+- **Os outros golpes pesados da Nozarashi** (Fúria, Shikai, liberação) também perderam a explosão, por usarem os mesmos efeitos. O risco que corre só existe no Corte que Racha o Mundo, o único com aviso no chão.
+- **Rede:** nada novo. O cliente desenha a partir do aviso de área e do relógio de ataque que os chefes já sincronizavam.
+- **Partículas**, pico médio de três usos, medido tick a tick com a versão antiga e a nova: Corte 4.422 → 4.265; Costura 582 → 500. Varredura e garra não usam mais nenhuma; o chicote manteve só as faíscas.
+- **Conforto:** com movimento reduzido, a rachadura acende inteira e apaga por igual, e os fios não voam. Partículas no mínimo cortam as faíscas para uma por fio. Sem clarões, some a luz acima da rachadura.
+- **Testes novos:** cinco cenários de regressão (`BossStrikeRegression`) e um GameTest de custo.
+
+**Não verificado:** placa de vídeo real, shaders, dois jogadores e terreno irregular. Numa vala aberta pelo golpe, o risco fica na altura do chão antigo. A liberação da Bankai e os golpes da Shikai não foram gravados. O tempo de desenho por quadro das peças novas não foi medido.
+
+**Vídeos lado a lado:** [Corte](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-racha-mundo-lado-a-lado.mp4), [Costura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-costura-lado-a-lado.mp4), [chicote](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-lado-a-lado.mp4), [varredura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-varredura-lado-a-lado.mp4), [garra](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-fisher-garra-lado-a-lado.mp4).
+
+## 9. Entrega do passo 2: Cinco cortes (24/12/2026)
 
 **Pronto, à espera da revisão.** As pétalas nascem do chão dos dois lados, fazem os cinco cortes sem sumir entre eles, caem em dois arcos e ficam deitadas no chão até se fecharem. Não saem da espada nem voltam para ela.
 
@@ -176,9 +204,9 @@ A média cumpre a meta sempre. O p95 passou um pouco na primeira medição, pert
 
 ### Testes
 
-- GameTests: **681 de 681, duas vezes, com o mundo apagado.** Quatro novos: nada fere no preparo, os cinco acertos caem na tabela com o dano de antes; sair da forma no preparo não fere ninguém; o atordoamento para a técnica no preparo e entre dois cortes; se o alvo some, as pétalas vão ao próximo.
+- GameTests: **682 de 682, duas vezes, com o mundo apagado**, já com o passo 1 junto. Quatro são deste passo: nada fere no preparo, os cinco acertos caem na tabela com o dano de antes; sair da forma no preparo não fere ninguém; o atordoamento para a técnica no preparo e entre dois cortes; se o alvo some, as pétalas vão ao próximo.
 - `fiveCutsReachForwardButNeverHitBehind` mudou só o prazo, de 60 para 68.
-- `regressionTest`: **249**, um novo, sobre contato, viradas e pouso.
+- `regressionTest`: **254**, um deste passo, sobre contato, viradas e pouso.
 
 ### Limites e o que não foi verificado
 

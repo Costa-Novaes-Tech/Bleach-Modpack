@@ -110,6 +110,15 @@ public final class BladeTrail {
         captureNs += System.nanoTime() - began;
     }
 
+    // The weapon of a story boss is not a held item: its renderer says where it is. One boss may leave several trails, so they have keys of their own, below zero.
+    private static final int LANES = 8;
+    private static int entity(int key) { return key < 0 ? (-1 - key) / LANES : key; }
+    /** From {@code guard} to {@code tip}, in the world. {@code first}: a new cut begins here. {@code back}: ticks ago, since a fast weapon needs several positions per frame. */
+    public static void boss(int id, int lane, TrailShape shape, Vec3 guard, Vec3 tip, double back, boolean first) {
+        var t = track(-1 - (id * LANES + lane)); if (first || t.shape != shape) { t.count = 0; t.head = -1; t.shape = shape; } double now = clock(id, Minecraft.getInstance().getFrameTime()) - back; if (t.count > 0 && now - t.time[t.head] < .02) return;
+        t.head = (t.head + 1) % SAMPLES; t.count = Math.min(SAMPLES, t.count + 1); double[] a = t.at[t.head]; a[0] = guard.x; a[1] = guard.y; a[2] = guard.z; a[3] = tip.x; a[4] = tip.y; a[5] = tip.z; t.time[t.head] = now; t.cut[t.head] = true;
+    }
+
     @SubscribeEvent public static void stage(RenderLevelStageEvent e) {
         var mc = Minecraft.getInstance(); if (mc.level == null) { clear(); return; }
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) { e.getPoseStack().last().pose().invert(UNVIEW); var c = e.getCamera().getPosition(); camX = c.x; camY = c.y; camZ = c.z; worldScale = e.getProjectionMatrix().m11(); level = true; return; }
@@ -118,8 +127,8 @@ public final class BladeTrail {
         for (int pass = 0; pass < 2; pass++) {
             if (pass == 1 && light <= 0) break; out = null;
             for (var it = TRACKS.entrySet().iterator(); it.hasNext(); ) {
-                var entry = it.next(); var t = entry.getValue(); var who = mc.level.getEntity(entry.getKey()); if (who == null) { it.remove(); continue; } if (t.count < 2 || t.shape == null || who.distanceToSqr(camX, camY, camZ) > RANGE * RANGE) continue;
-                if (t.view && !(who == mc.player && mc.options.getCameraType().isFirstPerson())) continue; double now = clock(entry.getKey(), e.getPartialTick()); if (now - t.time[t.head] > t.shape.life + 1) continue;
+                var entry = it.next(); var t = entry.getValue(); int id = entity(entry.getKey()); var who = mc.level.getEntity(id); if (who == null) { it.remove(); continue; } if (t.count < 2 || t.shape == null || who.distanceToSqr(camX, camY, camZ) > RANGE * RANGE) continue;
+                if (t.view && !(who == mc.player && mc.options.getCameraType().isFirstPerson())) continue; double now = clock(id, e.getPartialTick()); if (now - t.time[t.head] > t.shape.life + 1) continue;
                 EVEN = t.even; if (pass == 0) t.shaped = arc(t, now) > 0; if (!t.shaped) continue; if (out == null) out = buffers.getBuffer(pass == 0 ? BODY : LIGHT); ribbon(t, view, out, pass == 1 ? light : 0);
             }
             if (pass == 0) out = loose(ImpactClock.ticks() + e.getPartialTick(), view, out, buffers);
@@ -161,7 +170,7 @@ public final class BladeTrail {
     private static final float[] IN = new float[3], OUT = new float[3], LAST_IN = new float[3], LAST_OUT = new float[3];
     /** {@code light} 0: the body. Otherwise the additive layer at that strength. */
     private static void ribbon(Track t, Matrix4f view, VertexConsumer out, float light) {
-        var shape = t.shape; quads += COLUMNS - 1; float row = shape.ordinal() / (float) ROWS, lastU = 0; int lastColor = 0, lastAlpha = 0; boolean glow = light > 0; double widen = thrusts(t) && !t.view && Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 1.35 : 1;
+        var shape = t.shape; quads += COLUMNS - 1; float row = shape.row() / (float) ROWS, lastU = 0; int lastColor = 0, lastAlpha = 0; boolean glow = light > 0; double widen = thrusts(t) && !t.view && Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 1.35 : 1;
         for (int i = 0; i < COLUMNS; i++) {
             double[] c = EVEN[i], q = EVEN[Math.min(COLUMNS - 1, i + 1)], p = EVEN[Math.max(0, i - 1)]; double bx = c[3] - c[0], by = c[4] - c[1], bz = c[5] - c[2], length = Math.max(.01, Math.sqrt(bx * bx + by * by + bz * bz)), vx = p[3] - q[3], vy = p[4] - q[4], vz = p[5] - q[5], v = Math.max(1e-6, Math.sqrt(vx * vx + vy * vy + vz * vz));
             // A thrust moves along the blade, and a ribbon between guard and tip would have no width: there the trail is a strip that faces the camera.

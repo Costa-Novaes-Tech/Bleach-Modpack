@@ -4,7 +4,7 @@ import com.bleachmod.Reference;
 import com.bleachmod.client.comfort.VisualComfort;
 import com.bleachmod.client.impact.ImpactClock;
 import com.bleachmod.common.network.s2c.AreaWarningS2C;
-import com.bleachmod.common.visual.WarningArea;
+import com.bleachmod.common.visual.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
@@ -36,7 +36,7 @@ public final class GroundGlyph {
     }
     /** Cells are computed once, when the drawing appears. front: 0..1 from the origin of the blow; turn: 0..1 around the outline. */
     private static final class Glyph {
-        Vec3 at; double start; int id, fill, hold, motif, count; boolean outlineOnly, mark; Ground ground; long[] order; int ready; WarningArea beam; float reach; float delay, end = Float.POSITIVE_INFINITY, cell = CELL; float dim = 1; float[] x, y, z, front, turn, noise; byte[] kind; boolean[] known;
+        Vec3 at; double start; int id, fill, hold, motif, count; boolean outlineOnly, mark; Ground ground; long[] order; int ready; WarningArea beam; float reach; GroundBurst burst; float delay, end = Float.POSITIVE_INFINITY, cell = CELL; float dim = 1; float[] x, y, z, front, turn, noise; byte[] kind; boolean[] known;
         void room(int n) { x = new float[n]; y = new float[n]; z = new float[n]; front = new float[n]; turn = new float[n]; noise = new float[n]; kind = new byte[n]; known = new boolean[n]; }
         void put(double px, double py, double pz, double f, double a, double h, byte k) {
             if (count == x.length) { int n = Math.max(64, count * 2); x = Arrays.copyOf(x, n); y = Arrays.copyOf(y, n); z = Arrays.copyOf(z, n); front = Arrays.copyOf(front, n); turn = Arrays.copyOf(turn, n); noise = Arrays.copyOf(noise, n); kind = Arrays.copyOf(kind, n); known = Arrays.copyOf(known, n); }
@@ -62,7 +62,7 @@ public final class GroundGlyph {
             g.put(px - cell / 2, py, pz - cell / 2, front, a, hash(i, j), k);
         }
         if (area.shape() == WarningArea.BEAM) { g.beam = area; g.reach = (float) aim(mc, m); g.ready = g.count; return g; }
-        g.ground = ground; return g;
+        g.ground = ground; g.burst = GroundBurst.of(m, ground::height); return g;
     }
     /** Tick on which a cell may be drawn for the first time: the outline runs around, the filling grows from the origin. */
     private static float needed(Glyph g, int i) { return g.kind[i] == RIM ? VisualComfort.reducedMotion() ? 0 : g.turn[i] * SWEEP : g.front[i] * g.fill; }
@@ -122,8 +122,8 @@ public final class GroundGlyph {
 
     /** The crack of a long strip: it zigzags down the middle and splits to both sides. Around a center, one crack would open like a wedge. */
     private static byte crack(double along, double side, double half, int i) {
-        double u = along / 4 - Math.floor(along / 4); int k = (int) Math.floor(along / 4), sign = (k & 1) == 0 ? 1 : -1; double middle = sign * (u - .5) * half * .5, branch = -sign * half * .25 + sign * -1 * u * half * 1.6;
-        return Math.abs(side - middle) < .19 || u < .45 && Math.abs(side - branch) < .13 ? LINE : (i & 3) == 0 ? FAINT : NONE;
+        double u = along / CrackLine.STRETCH - Math.floor(along / CrackLine.STRETCH);
+        return Math.abs(side - CrackLine.middle(along, half)) < .19 || u < CrackLine.BRANCH && Math.abs(side - CrackLine.branch(along, half)) < .13 ? LINE : (i & 3) == 0 ? FAINT : NONE;
     }
     /** Shape first, color second, so the kind of danger reads without telling colors apart. r: 0..1; turn: 0..1. */
     private static byte motif(int motif, double r, double turn, double reach, int i, int j) {
@@ -146,7 +146,7 @@ public final class GroundGlyph {
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ALL.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null) { ALL.clear(); return; }
         long began = System.nanoTime(); cells = 0; double now = ImpactClock.now(e.getPartialTick()); var cam = e.getCamera().getPosition(); var m = e.getPoseStack().last().pose(); var buffers = mc.renderBuffers().bufferSource(); var out = buffers.getBuffer(CellType.TYPE); boolean contrast = VisualComfort.highContrastWarnings();
-        long until = began + BUDGET - spent; spent = 0; for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); if (g.ground != null) settle(g, (float) (now - g.start), until); float t = (float) (now - g.start) - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : Math.min(g.end, g.fill + FLASH + g.hold) + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else { warning(g, t, contrast, cam, m, out); if (g.beam != null) { flush(m, out); line(g, t, contrast, cam, m, out); } } }
+        long until = began + BUDGET - spent; spent = 0; for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); if (g.ground != null) settle(g, (float) (now - g.start), until); float t = (float) (now - g.start) - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : Math.min(g.end, g.fill + FLASH + g.hold) + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else { warning(g, t, contrast, cam, m, out); if (g.beam != null) { flush(m, out); line(g, t, contrast, cam, m, out); } if (g.burst != null && g.end >= g.burst.at - 1.5F) { flush(m, out); g.burst.draw(t, g.at, cam, m, out); } } }
         flush(m, out); buffers.endBatch(CellType.TYPE); drawNs = System.nanoTime() - began;
     }
     private static void mark(Glyph g, float t, Vec3 cam, Matrix4f m, VertexConsumer out) {

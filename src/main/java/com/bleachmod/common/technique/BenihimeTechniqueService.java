@@ -267,7 +267,7 @@ public final class BenihimeTechniqueService {
                 if(age>=BenihimePolicy.FINAL_TICKS){
                     BerserkTerrain.crater(s.owner,a.end,6,1,1.8);
                     s.level.playSound(null,BlockPos.containing(a.end),SoundEvents.GENERIC_EXPLODE,s.owner.getSoundSource(),.85F,.7F);
-                    s.level.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION,a.end.x,a.end.y+1,a.end.z,12,5,.4,5,.05);
+                    s.draw(SURGERY,a.end.add(0,-8,0),a.end.add(0,-8,0),0,1,0); // the still threads go away: the client breaks them into red sparks (GroundBurst)
                     s.action=null;
                 }
             }
