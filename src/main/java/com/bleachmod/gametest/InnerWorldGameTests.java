@@ -532,6 +532,28 @@ public final class InnerWorldGameTests {
     }
 
     @GameTest(template = "empty", batch = "inner_world")
+    public static void whatDoesNotFitOutsideWaitsInTheSaveInsteadOfTheGround(GameTestHelper h) {
+        try (var seam = new Seam()) {
+            var p = traveller(h, SENBON);
+            enter(p, SENBON);
+            for (int i = 0; i < p.getInventory().items.size(); i++)
+                if (p.getInventory().items.get(i).isEmpty()) p.getInventory().items.set(i, new ItemStack(Items.COBBLESTONE, 64));
+            p.inventoryMenu.setCarried(new ItemStack(Items.DIAMOND, 17));
+            MinecraftForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedOutEvent(p));
+            tick(p);
+            h.assertTrue(!p.data().getInnerWorld().inside() && p.data().getInnerWorld().held().size() == 1
+                    && p.getInventory().countItem(Items.DIAMOND) == 0, "A full inventory lost or dropped the stack");
+            tick(p);
+            h.assertTrue(p.data().getInnerWorld().held().size() == 1, "The waiting stack vanished");
+            p.getInventory().items.set(30, ItemStack.EMPTY);
+            tick(p);
+            h.assertTrue(p.getInventory().countItem(Items.DIAMOND) == 17 && p.data().getInnerWorld().held().isEmpty(),
+                    "Not handed over when there was room");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "inner_world")
     public static void aDisconnectKeepsTheCursorAndCraftingItems(GameTestHelper h) {
         try (var seam = new Seam()) {
             var p = traveller(h, SENBON);

@@ -1063,5 +1063,6 @@
   "message.bleachmod.inner_world.limit": "A névoa se fecha e o leva de volta ao centro.",
   "message.bleachmod.inner_world.expelled": "Este mundo não é seu; você foi mandado embora.",
   "message.bleachmod.jinzen.released": "Sele a sua Zanpakutō antes de meditar.",
-  "message.bleachmod.jinzen.technique": "Espere a técnica terminar antes de meditar."
+  "message.bleachmod.jinzen.technique": "Espere a técnica terminar antes de meditar.",
+  "message.bleachmod.inner_world.held": "Sua mochila está cheia: %s pilha(s) do Mundo Interior serão entregues quando houver espaço."
 }

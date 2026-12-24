@@ -1063,5 +1063,6 @@
   "message.bleachmod.inner_world.limit": "The mist closes and carries you back to the middle.",
   "message.bleachmod.inner_world.expelled": "This world is not yours; you were sent away.",
   "message.bleachmod.jinzen.released": "Seal your Zanpakuto before meditating.",
-  "message.bleachmod.jinzen.technique": "Wait for the technique to end before meditating."
+  "message.bleachmod.jinzen.technique": "Wait for the technique to end before meditating.",
+  "message.bleachmod.inner_world.held": "Your inventory is full: %s stack(s) from the Inner World will be handed over when there is room."
 }

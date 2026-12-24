@@ -279,13 +279,14 @@ public final class InnerWorldService {
         if (way == Way.NONE) return Way.NONE;
 
         // Items first: the player is still in adventure mode, where a full inventory never swallows a stack.
-        giveHeld(player, data);
+        int waiting = giveHeld(player, data);
         restore(player, data, session);
         stay.end();
         LIVE.remove(player.getUUID());
         player.setDeltaMovement(Vec3.ZERO);
         player.fallDistance = 0;
         say(player, way == Way.ORIGIN ? "message.bleachmod.inner_world.left" : "message.bleachmod.inner_world.left_elsewhere");
+        if (waiting > 0) player.displayClientMessage(Component.translatable("message.bleachmod.inner_world.held", waiting), false);
         SyncHelper.full(player);
         SyncHelper.resources(player);
         return way;
@@ -386,15 +387,21 @@ public final class InnerWorldService {
         if (!stack.isEmpty()) data.getInnerWorld().held().add(stack.save(new CompoundTag()));
     }
 
-    /** Hands over what did not fit inside; what still does not fit is dropped at the player's feet, outside. */
-    private static void giveHeld(ServerPlayer player, PlayerData data) {
+    /**
+     * Hands over what did not fit inside. What still does not fit stays in the player's save until there is room: on the
+     * ground it could despawn or be taken by somebody else. Returns how many stacks are still waiting.
+     */
+    private static int giveHeld(ServerPlayer player, PlayerData data) {
         ListTag held = data.getInnerWorld().held();
-        while (!held.isEmpty()) {
-            ItemStack stack = ItemStack.of(held.getCompound(0));
-            held.remove(0);
+        for (int i = 0; i < held.size(); ) {
+            ItemStack stack = ItemStack.of(held.getCompound(i));
+            // Never offered to a creative inventory without room: it would swallow the stack.
+            if (player.getAbilities().instabuild && player.getInventory().getFreeSlot() < 0) break;
             player.getInventory().add(stack);
-            if (!stack.isEmpty()) player.drop(stack, false);
+            if (stack.isEmpty()) held.remove(i);
+            else held.set(i++, stack.save(new CompoundTag()));
         }
+        return held.size();
     }
 
     // ---- upkeep ----
