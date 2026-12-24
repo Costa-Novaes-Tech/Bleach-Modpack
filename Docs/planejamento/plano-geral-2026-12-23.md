@@ -70,7 +70,7 @@ Origem: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), seções 8 a 12 e 
 **Acabamento do Hakuteiken feito e aprovado em 24/12/2026**, por um vídeo de referência do usuário (seção 8 do plano dele).
 
 **Direção do usuário para o visual das técnicas (24/12/2026):** fidelidade à obra em primeiro lugar, em uma adaptação funcional, bonita e com o melhor desempenho possível. Cobrir a tela não é problema.
-**Em produção:** [Benihime](benihime-2026-12-24.md) (1e). Shikai completa e **aprovada em 24/12/2026**; seguem a Bankai, a Costura Final e a correção do material da Shikai pelos quadros do mangá (seção 10 do plano dela).
+**Em produção:** [Benihime](benihime-2026-12-24.md) (1e). Shikai completa e **aprovada em 24/12/2026**; Bankai e Costura Final **aprovadas em 24/12/2026**; falta a correção do material da Shikai pelos quadros do mangá (seção 10 do plano dela).
 
 | Fatia | O que falta | Risco com o B0 |
 |---|---|---|
@@ -114,7 +114,7 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 ### B4. Shikai e questlines da Benihime e da Senbonzakura
 
-**Aprovado em 24/12/2026, com as cinco recomendações:** [a voz, o vínculo e o nome](b4-questlines-shikai-2026-12-24.md). É o próximo bloco, antes da Ryūjin (1c) e das sobras (1f).
+**Aprovado em 24/12/2026, com as cinco recomendações:** [a voz, o vínculo e o nome](b4-questlines-shikai-2026-12-24.md). Espíritos no jogo **aprovados em 24/12/2026** com cinco ajustes de aparência; em seguida, o teste do chão de espelho. É o próximo bloco, antes da Ryūjin (1c) e das sobras (1f).
 
 - A Shikai é descoberta com Maestria 20 e não respeita arco nenhum. A regra H6 pede uma janela entre os arcos 02 e 03: **falta o arco exato**.
 - Prova da Shikai pelo Jinzen; a meditação depois da escolha hoje só mostra uma mensagem.

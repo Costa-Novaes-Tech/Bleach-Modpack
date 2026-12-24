@@ -167,7 +167,7 @@ Imagens comparadas com as referências. O desenho segue como está, com dois aju
 
 ## 12. Passo 1 produzido: os dois espíritos no jogo (24/12)
 
-Espera a aprovação do usuário pelos vídeos. O passo 2 não começou.
+**Aprovado pelo usuário em 24/12/2026, com cinco ajustes de aparência**, vistos na comparação com o anime e o mangá: na Senbonzakura, a flor da testa em pétalas largas, as placas douradas das bochechas e a armadura do peito continuando nos ombros; na Benihime, laços de cabelo grossos e lábios claros. O passo 2 está liberado.
 
 ![Frente, lado, costas e rosto](espiritos-previa-quadro.jpg)
 ![Poses](espiritos-previa-poses.jpg)
