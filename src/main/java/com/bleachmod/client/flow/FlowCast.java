@@ -13,7 +13,7 @@ final class FlowCast {
     static final int STRAYS = 256;
     final FlowCastS2C message; final FlowTimeline timeline; final FlowStyle style; final Random random;
     final double start; final boolean viewerFights, warmUp; final List<FlowBody> bodies = new ArrayList<>(3);
-    double end; double far; int lod;
+    double end; double far; int lod; /** From here on what touches the ground stays on it. */ double rests; double sprung;
     /** Confirmed blows: when, whom, and where the petals were going. */
     static final int CUES = 8; final double[] cueAt = new double[CUES], cueX = new double[CUES], cueY = new double[CUES], cueZ = new double[CUES]; final int[] cueOn = new int[CUES]; final boolean[] cueDone = new boolean[CUES]; int cues; double struck = -1e9;
     /** Last blow the wall took: when, and where. */
@@ -25,7 +25,7 @@ final class FlowCast {
     final float[] vx = new float[STRAYS], vy = new float[STRAYS], vz = new float[STRAYS], life = new float[STRAYS], ph = new float[STRAYS], spin = new float[STRAYS], size = new float[STRAYS], tone = new float[STRAYS]; private int next;
 
     FlowCast(FlowCastS2C m, FlowStyle style, double now, boolean warmUp) {
-        message = m; this.style = style; timeline = m.timeline(); start = now - m.age(); random = new Random(m.seed()); this.warmUp = warmUp; end = timeline.end; Arrays.fill(born, -1e9); Arrays.fill(cueAt, -1e9); target = m.target(); aim = place = m.aim();
+        message = m; this.style = style; timeline = m.timeline(); start = now - m.age(); random = new Random(m.seed()); this.warmUp = warmUp; end = timeline.end; sprung = m.age(); rests = timeline.settles() ? timeline.lock : Double.POSITIVE_INFINITY; Arrays.fill(born, -1e9); Arrays.fill(cueAt, -1e9); target = m.target(); aim = place = m.aim();
         var mc = Minecraft.getInstance(); int self = mc.player == null ? -1 : mc.player.getId(); viewerFights = self == m.owner() || self == m.target();
         Entity owner = warmUp ? null : mc.level.getEntity(m.owner()); double ox = owner == null ? 0 : owner.getX(), oy = owner == null ? 0 : owner.getY(), oz = owner == null ? 0 : owner.getZ();
         stage = new FlowStage(ox, oy, oz, m.aim().x, m.aim().y, m.aim().z, !warmUp && self == m.owner() && mc.options.getCameraType().isFirstPerson()); anchor = stage.anchor;
@@ -34,21 +34,30 @@ final class FlowCast {
     }
 
     /** The cut follows the look until it starts to sweep, and the wall for as long as it stands. The others go where the target is. */
-    private boolean follows(double now) { return timeline == FlowTimeline.PETAL_GUARD || timeline == FlowTimeline.PETAL_CUT && now <= FlowTimeline.CUT_SWEEP; }
+    private boolean follows(double now) { return timeline == FlowTimeline.PETAL_GUARD || timeline == FlowTimeline.PETAL_CUT && now <= FlowTimeline.CUT_SWEEP || timeline == FlowTimeline.PETAL_FIVE && now <= FlowTimeline.CUT_SWEEP; }
     private void look(Entity o, float partial) { var way = Vec3.directionFromRotation(0, o.getViewYRot(partial)); stage.face(way.x, way.z); }
 
     /** Where both ends are now. An entity that left keeps its last place, so the flow still finishes. */
     void follow(float partial, double now) {
         var level = Minecraft.getInstance().level; Entity o = level.getEntity(message.owner()), t = target < 0 ? null : level.getEntity(target);
-        if (o != null) { anchor[0] = Mth.lerp(partial, o.xo, o.getX()); anchor[1] = Mth.lerp(partial, o.yo, o.getY()); anchor[2] = Mth.lerp(partial, o.zo, o.getZ()); }
+        double pace = now - followed; followed = now; if (timeline == FlowTimeline.PETAL_FIVE && now > FlowTimeline.CUT_SWEEP) { if (o != null) between(o, partial, now, pace); }
+        else if (o != null) { anchor[0] = Mth.lerp(partial, o.xo, o.getX()); anchor[1] = Mth.lerp(partial, o.yo, o.getY()); anchor[2] = Mth.lerp(partial, o.zo, o.getZ()); }
         double x = anchor[3], y = anchor[4], z = anchor[5];
         if (t != null) { x = Mth.lerp(partial, t.xo, t.getX()); y = Mth.lerp(partial, t.yo, t.getY()) + t.getBbHeight() * .58; z = Mth.lerp(partial, t.zo, t.getZ()); half = t.getBbHeight() * .42F; }
         else if (target < 0 && timeline == FlowTimeline.PETAL_STREAM && o != null) { if (now <= timeline.lock) { var way = o.getViewVector(partial); x = anchor[0] + way.x * reach; y = anchor[1] + o.getEyeHeight() - .2 + way.y * reach; z = anchor[2] + way.z * reach; } }
+        else if (target < 0 && timeline == FlowTimeline.PETAL_FIVE) { x = anchor[0] + anchor[FlowPath.FACE] * 5; y = anchor[1] + 1.1; z = anchor[2] + anchor[FlowPath.FACE + 1] * 5; }
         else if (target < 0) { x = place.x; y = place.y; z = place.z; }
         double k = FlowStyle.smooth((now - switched) / 5); if (k < 1) { x = hx + (x - hx) * k; y = hy + (y - hy) * k; z = hz + (z - hz) * k; } // a new target is reached in five ticks, not in one frame
         anchor[3] = x; anchor[4] = y; anchor[5] = z; double dx = x - anchor[0], dz = z - anchor[2], flat = Math.sqrt(dx * dx + dz * dz);
-        if (o != null && follows(now)) look(o, partial); else if (timeline != FlowTimeline.PETAL_CUT && timeline != FlowTimeline.PETAL_GUARD && flat > 1) stage.face(dx, dz);
+        if (o != null && follows(now)) look(o, partial); else if (timeline != FlowTimeline.PETAL_FIVE && timeline != FlowTimeline.PETAL_CUT && timeline != FlowTimeline.PETAL_GUARD && flat > 1) stage.face(dx, dz);
         if (now < timeline.lock) stage.reach(flat); stage.hilt();
+    }
+    private double followed;
+    /** The server reads the place and the look of the caster when each of the five cuts starts and keeps them until it ends. Between two cuts the stage walks to where the caster is, and gets there right on the next one. */
+    private void between(Entity o, float partial, double now, double pace) {
+        int cut = (int) Math.floor((now - FlowTimeline.CUT_SWEEP) / SenbonGeometry.CUT_SPACING); double into = now - FlowTimeline.CUT_SWEEP - cut * SenbonGeometry.CUT_SPACING; if (now >= rests || cut >= 4 || into < SenbonGeometry.CUT_TICKS - 1 || pace <= 0) return;
+        double k = Math.min(1, pace / Math.max(pace, SenbonGeometry.CUT_SPACING - into + pace)); anchor[0] += (Mth.lerp(partial, o.xo, o.getX()) - anchor[0]) * k; anchor[1] += (Mth.lerp(partial, o.yo, o.getY()) - anchor[1]) * k; anchor[2] += (Mth.lerp(partial, o.zo, o.getZ()) - anchor[2]) * k;
+        double was = Math.toDegrees(Math.atan2(-anchor[FlowPath.FACE], anchor[FlowPath.FACE + 1])), yaw = Math.toRadians(was + Mth.wrapDegrees(o.getViewYRot(partial) - was) * k); stage.face(-Math.sin(yaw), Math.cos(yaw));
     }
     /** Another target, or a place. */
     void aim(int target, Vec3 place, double now) { this.target = target; this.place = place; switched = now; hx = anchor[3]; hy = anchor[4]; hz = anchor[5]; }
@@ -80,12 +89,18 @@ final class FlowCast {
         double x = anchor[0], y = anchor[1] + 1.15, z = anchor[2], wall = stage.firstPerson ? 2.3 : 1.35; var way = new Vec3(from.x - x, 0, from.z - z); if (way.lengthSqr() < 1e-4) return; way = way.normalize(); x += way.x * wall; z += way.z * wall; blocked = now; blockX = x; blockY = y + (stage.firstPerson ? .3 : 0); blockZ = z; blockTilt = random.nextBoolean() ? 1 : -1;
         for (int i = com.bleachmod.client.comfort.VisualComfort.reducedMotion() ? 20 : 0; i < 56; i++) { double a = random.nextDouble() * Math.PI * 2, r = .3 + .5 * random.nextDouble(), side = Math.cos(a) * r, up = Math.sin(a) * r; stray(x - way.z * side, y + up, z + way.x * side, -way.z * side * .75 + way.x * .2, up * .7 + .05, way.x * side * .75 + way.z * .2, now, 9 + random.nextFloat() * 10, .05F + .35F * random.nextFloat()); }
     }
-    void home(double now) { double last = 0; for (var b : bodies) { b.path.home(Math.max(now, b.born + 1.2), 11); last = Math.max(last, b.path.end()); } end = Math.min(end, last + 22); }
+    void home(double now) { double last = 0; if (timeline.settles()) rests = Math.min(rests, now); for (var b : bodies) { if (timeline.settles()) b.path.fall(Math.max(now, b.born + 1.2), 9); else b.path.home(Math.max(now, b.born + 1.2), 11); last = Math.max(last, b.path.end()); } end = Math.min(end, last + (timeline.settles() ? 45 : 22)); }
 
     void stray(double x, double y, double z, double vx, double vy, double vz, double born, float life, float tone) {
-        int i = next; next = (i + 1) & (STRAYS - 1); sx[i] = x; sy[i] = y; sz[i] = z; this.vx[i] = (float) vx; this.vy[i] = (float) vy; this.vz[i] = (float) vz; this.born[i] = born; this.life[i] = life;
+        int i = next; next = (i + 1) & (STRAYS - 1); sx[i] = x; sy[i] = y; sz[i] = z; this.vx[i] = (float) vx; this.vy[i] = (float) vy; this.vz[i] = (float) vz; this.born[i] = born; this.life[i] = life; flat[i] = false;
         ph[i] = random.nextFloat() * 6.28F; spin[i] = (random.nextFloat() - .5F) * .9F; size[i] = .7F + random.nextFloat() * .5F; this.tone[i] = tone;
     }
+    /** A petal that lies on the ground, if there is any under this place. */
+    void lay(double x, double y, double z, double vx, double vz, double born) {
+        var level = Minecraft.getInstance().level; var at = new net.minecraft.core.BlockPos.MutableBlockPos(Mth.floor(x), Mth.floor(y + .3), Mth.floor(z));
+        for (int i = 0; i < 4; i++, at.move(0, -1, 0)) { var shape = level.getBlockState(at).getCollisionShape(level, at); if (shape.isEmpty()) continue; double top = at.getY() + shape.max(net.minecraft.core.Direction.Axis.Y); if (top > y + .8) return; int mine = next; stray(x, top + .015 + random.nextFloat() * .03, z, vx, 0, vz, born, 26 + random.nextFloat() * 16, .15F + .5F * random.nextFloat()); flat[mine] = true; size[mine] *= 1.25F; return; }
+    }
+    final boolean[] flat = new boolean[STRAYS];
     double spread(double s) { return random.nextGaussian() * s * .6; }
     void cancel(double now) { for (var b : bodies) b.path.stop(now); end = Math.min(end, now + 24); }
 }

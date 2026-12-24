@@ -10,11 +10,15 @@ public enum FlowTimeline {
     PETAL_CUT(14, 28, 50, 10),
     PETAL_CONVERGENCE(12, 26, 98, 12, 32, 52),
     /** No hit: it protects from the first tick, and the petals close the wall as fast as they can. */
-    PETAL_GUARD(0, 20, 84);
+    PETAL_GUARD(0, 20, 84),
+    /** Bankai: five sweeps of six ticks, twelve apart, after one wind-up. The hits of this table are the ones straight ahead. */
+    PETAL_FIVE(62, 78, 124, 10, 22, 34, 46, 58);
 
     /** Tick when the cut starts to sweep, after its wind-up. Up to here it follows the look of the caster. */
     public static final int CUT_SWEEP = 8;
 
+    /** The petals of the Bankai belong to the ground: they rise from it and rest on it, and never go to the hand. */
+    public boolean settles() { return this == PETAL_FIVE; }
     /** Vanilla ignores equal damage inside ten ticks: hits on the same target are never closer than this. */
     public static final int MIN_HIT_GAP = 11;
     private static final FlowTimeline[] ALL = values();

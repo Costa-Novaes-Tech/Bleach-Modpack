@@ -5,7 +5,7 @@ import java.util.Random;
 
 /** One flow: its path and its pieces, in flat arrays so a frame allocates nothing. */
 final class FlowBody {
-    final FlowPath path; final double radius, length, born, shedRate; double lastShed; final int count;
+    final FlowPath path; final double radius, length, born, shedRate; double lastShed, lastRest = -1e9; final int count;
     final float[] q, cos, sin, rad, slip, spin, phase, size, skip; final byte[] sprite;
 
     FlowBody(FlowStage.Body plan, Random r) {

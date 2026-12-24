@@ -65,7 +65,7 @@ public final class SenbonGameTests {
         h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Combo refused");
         final int[] hits={0};final float[] previous={1000};
         h.onEachTick(()->{if(front.getHealth()<previous[0])hits[0]++;previous[0]=front.getHealth();});
-        h.runAfterDelay(60,()->{h.assertTrue(hits[0]==5,"Expected five distinct hits, got "+hits[0]);
+        h.runAfterDelay(68,()->{h.assertTrue(hits[0]==5,"Expected five distinct hits, got "+hits[0]);
             h.assertTrue(back.getHealth()==1000,"Combo hit behind owner");
             h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Combo did not finish");done(h,p,front,back);});
     }
@@ -696,5 +696,35 @@ public final class SenbonGameTests {
         h.assertTrue(SenbonzakuraTechniqueService.protection(p,p.damageSources().mobAttack(t))==.45F && FlowService.active(p,FlowTimeline.PETAL_GUARD),"Ward waits for its petals");
         h.runAfterDelay(58,()->h.assertTrue(SenbonzakuraTechniqueService.ward(p) && FlowService.active(p,FlowTimeline.PETAL_GUARD),"Wall fell before the ward"));
         h.runAfterDelay(62,()->{h.assertTrue(!SenbonzakuraTechniqueService.ward(p),"Ward got longer");done(h,p,t);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_five",timeoutTicks=100)
+    public static void fiveCutsWindUpThenHurtOnTheirTableAsMuchAsBefore(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,5);var side=target(h,p,2.4,6.4);var measure=target(h,p,0,-6);ticks(h,p);int announced=FlowService.hits();
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Five cuts refused");var wounds=wounds(h,p,t);var other=wounds(h,p,side);
+        h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_FIVE) && FlowService.target(p,FlowTimeline.PETAL_FIVE)==t.getId(),"Petals do not go to who is ahead");
+        h.runAfterDelay(FlowTimeline.CUT_SWEEP-1,()->h.assertTrue(t.getHealth()==1000 && side.getHealth()==1000,"Hurt during the wind-up"));
+        h.runAfterDelay(68,()->{same(h,wounds,FlowTimeline.PETAL_FIVE);h.assertTrue(ticksOf(other).equals("[11, 21, 35]"),"At the side: "+ticksOf(other));
+            h.assertTrue(FlowService.hits()-announced==8,"Announced "+(FlowService.hits()-announced)+" blows of eight");h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Five cuts never let go");
+            MasteryPracticeService.hurt(p,measure,p.damageSources().playerAttack(p),5,1);h.assertTrue(Math.abs(1000-measure.getHealth()-wounds.get(0)[1])<.05F,"One cut took "+wounds.get(0)[1]+" and five points of damage take "+(1000-measure.getHealth()));done(h,p,t,side,measure);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_five_form",timeoutTicks=60)
+    public static void leavingTheBankaiDuringTheWindUpOfTheFiveCutsHurtsNobody(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,5);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Five cuts refused");
+        h.runAfterDelay(4,()->data(p).getCharacter().setActiveForm("zanpakuto","sealed"));
+        h.runAfterDelay(6,()->h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_FIVE) && !SenbonzakuraTechniqueService.busy(p),"Petals survived the form"));
+        h.runAfterDelay(40,()->{h.assertTrue(t.getHealth()==1000,"Hurt after the cancel");done(h,p,t);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_five_stun",timeoutTicks=100)
+    public static void aStunStopsTheFiveCutsDuringTheWindUpAndBetweenTwoCuts(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,5);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Five cuts refused");Runnable stun=()->{var g=data(p).getGuard();g.reset();g.request(h.getLevel().getGameTime());g.absorb(1e6F);h.assertTrue(g.broken(),"Not stunned");};
+        h.runAfterDelay(4,stun);h.runAfterDelay(6,()->h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_FIVE) && !SenbonzakuraTechniqueService.busy(p),"Petals survived the stun"));
+        h.runAfterDelay(20,()->{h.assertTrue(t.getHealth()==1000,"Hurt after the stun");data(p).getGuard().reset();data(p).getStatus().clearCooldowns();data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu());h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Second use refused");
+            var wounds=wounds(h,p,t);h.runAfterDelay(28,stun);h.runAfterDelay(60,()->{h.assertTrue(ticksOf(wounds).equals("[10, 22]"),"Hurt on ticks "+ticksOf(wounds));done(h,p,t);});});
+    }
+    @GameTest(template="empty",batch="senbon_flow_five_next",timeoutTicks=100)
+    public static void theNextOfTheFiveCutsGoesToWhoIsStillThere(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,4);var next=target(h,p,1.5,6);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Five cuts refused");
+        h.runAfterDelay(11,()->t.discard());h.runAfterDelay(16,()->h.assertTrue(FlowService.target(p,FlowTimeline.PETAL_FIVE)==next.getId(),"Petals kept following who left"));
+        h.runAfterDelay(68,()->done(h,p,next));
     }
 }

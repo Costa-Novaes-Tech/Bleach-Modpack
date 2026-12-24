@@ -41,7 +41,7 @@ public final class SignatureActionVisuals {
     private static boolean supported(String id){return id.equals("senbonzakura")||id.equals("benihime");}
     public static void accept(int owner,CompoundTag tag){var level=Minecraft.getInstance().level;if(level==null)return;if(world!=level){clear();world=level;}
         String id=tag.getString("identity"),kind=tag.getString("kind"),form=tag.getString("form");int age=tag.getInt("age"),duration=tag.getInt("duration");
-        if(!supported(id)||!List.of("sealed","shikai","bankai").contains(form)||SignatureChoreography.duration(kind)==0||duration<1||duration>60||age<0||age>=duration){VIEWS.remove(owner);return;}
+        if(!supported(id)||!List.of("sealed","shikai","bankai").contains(form)||SignatureChoreography.duration(kind)==0||duration<1||duration>SignatureChoreography.LONGEST||age<0||age>=duration){VIEWS.remove(owner);return;}
         if(VIEWS.size()>=24&&!VIEWS.containsKey(owner))VIEWS.remove(VIEWS.keySet().iterator().next());VIEWS.put(owner,new View(id,form,kind,duration,ImpactClock.ticks()-age));
     }
     private static String identity(AbstractClientPlayer p){return p.getMainHandItem().is(ModItems.SENBONZAKURA.get())?"senbonzakura":p.getMainHandItem().is(ModItems.BENIHIME.get())?"benihime":"";}

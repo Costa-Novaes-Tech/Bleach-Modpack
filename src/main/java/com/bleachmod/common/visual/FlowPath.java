@@ -36,6 +36,13 @@ public final class FlowPath {
         n = Math.min(n, (int) Math.floor((t - t0) / STEP) + 1); knots = k; at[1] -= lift; for (int i = 0; i < 3; i++) next[i] = at[i] + at[i + 3] * speed * 1.5;
         free(t, at); free(t + 1.5, next); if (carried) knot(t + ticks, OWNER, HILT_AHEAD, HILT_LEFT, HILT_UP); else knot(t + ticks, HILT, 0, 0, 0);
     }
+    /** Like {@link #home}, but it drops where it is and slides to a stop on the ground: for petals that never go to the hand. */
+    public void fall(double t, double ticks) {
+        if (stopped < t || t >= kt[knots - 1] || t <= t0 + 1) return; advance(t);
+        double[] at = new double[6], next = new double[6]; double arc = headArc(t), speed = Math.min(1.6, arc - headArc(t - 1)); sample(arc, at, 0); int k = 0; while (k < knots && kt[k] < t) k++;
+        n = Math.min(n, (int) Math.floor((t - t0) / STEP) + 1); knots = k; at[1] -= lift; double floor = anchor[1] + .18, high = Math.max(0, at[1] - floor); free(t, at);
+        double[][] way = {{.18, 1.5, 0}, {.6, 3.2, .62}, {1, 4.2, 1}}; for (double[] w : way) { next[0] = at[0] + at[3] * speed * w[1]; next[1] = Math.max(floor, floor + high * (1 - w[2]) + (w[2] == 0 ? at[4] * speed * .8 : 0)); next[2] = at[2] + at[5] * speed * w[1]; free(t + ticks * w[0], next); }
+    }
     public static final double HILT_AHEAD = .55, HILT_LEFT = -.36, HILT_UP = 1.12;
     private void free(double t, double[] p) { // the place now, written as an offset from where the caster stands
         double fx = anchor[FACE], fz = anchor[FACE + 1], x = p[0] - anchor[0], z = p[2] - anchor[2]; knot(t, OWNER, fx * x + fz * z, fz * x - fx * z, p[1] - anchor[1]);
