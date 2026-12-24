@@ -1,6 +1,6 @@
 # Hakuteiken: o que é na obra e plano (24/12/2026)
 
-**Estado:** plano, à espera da aprovação do usuário. Nada foi implementado.
+**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Em produção: a prévia.
 Fecha a fatia 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md). Pacote anterior: [rodada 2](impacto-fluidez-rodada-2a-2026-12-23.md).
 
 ## 1. O que é na obra
