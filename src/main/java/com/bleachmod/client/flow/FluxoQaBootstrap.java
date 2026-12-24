@@ -288,6 +288,7 @@ public final class FluxoQaBootstrap {
         if (e.phase == TickEvent.Phase.START) return;
         if (frame == 0) LogUtils.getLogger().info("FLUXO first {}", Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getFrameTime());
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
+        if (csv != null) { if (com.bleachmod.client.model.StoryRenjiRenderer.costNs > 0) csv.println("placas " + run.name + "," + com.bleachmod.client.model.StoryRenjiRenderer.costNs); if (com.bleachmod.client.ground.GroundGlyph.burstNs > 0) csv.println("fim " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.burstNs); com.bleachmod.client.model.StoryRenjiRenderer.costNs = com.bleachmod.client.ground.GroundGlyph.burstNs = 0; }
         if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.drawNs + "," + com.bleachmod.client.ground.GroundGlyph.warnNs + "," + com.bleachmod.client.ground.GroundGlyph.cells + "," + java.lang.management.ManagementFactory.getGarbageCollectorMXBeans().stream().mapToLong(b -> b.getCollectionTime()).sum());
         if (csv != null && !FlowClient.CASTS.isEmpty()) csv.println(run.name + "," + (com.bleachmod.client.impact.ImpactClock.now(0) - FlowClient.CASTS.get(0).start) + "," + FlowRenderer.buildNs + "," + FlowRenderer.drawNs + "," + FlowRenderer.pieces + "," + FlowRenderer.vertices);
         var mc = Minecraft.getInstance();
@@ -314,6 +315,7 @@ public final class FluxoQaBootstrap {
             case "d24" -> { eye = o.add(-24, 6, 4); at = o.add(0, 1.5, 4); }
             case "d48" -> { eye = o.add(-47, 11, 4); at = o.add(0, 1.5, 4); }
             case "far" -> { eye = o.add(-17, 11, -15); at = o.add(0, 2, 4); }
+            case "away" -> { eye = o.add(-34, 20, -28); at = o.add(0, 1, 4); }
             case "hero" -> { eye = o.add(-6.0, 3.0, -1.6); at = o.add(-.1, 1.25, run.dist * .5); }
             case "duel" -> { eye = o.add(-3.4, 1.7, 1.6); at = o.add(0, 1.15, 1.5); }
             case "arena" -> { eye = o.add(-9.5, 6.8, run.dist * .5 - 4.5); at = o.add(0, .8, run.dist * .5); }

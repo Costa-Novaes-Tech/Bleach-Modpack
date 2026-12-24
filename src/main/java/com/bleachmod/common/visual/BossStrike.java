@@ -14,6 +14,8 @@ public final class BossStrike {
         if (t < hit) { double u = clamp((t - hit + 2) / 2); return CLOSED + (reach - CLOSED) * Math.pow(u, 2.8); }
         return CLOSED + (reach - CLOSED) * (1 - smooth((t - hit - 2.5) / 9));
     }
+    /** While the point flies out it leaves a streak: from the moment the blade has left the raised sword until it stops at the end of the strip. */
+    public static boolean lashing(double t, double hit) { return t > hit - .9 && t <= hit + .1; }
     /** Sideways swing of the blade so far along it (0 hand, 1 tip), in blocks: slack while it flies, straight on the hit, loose again on the way home. */
     public static double wave(double t, double hit, double along) {
         double out = t < hit ? .55 * clamp(t - hit + 2) * clamp((hit - t) / 1.2) : .5 * smooth((t - hit) / 5) * (1 - smooth((t - hit - 7) / 5));

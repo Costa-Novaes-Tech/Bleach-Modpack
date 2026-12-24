@@ -132,7 +132,7 @@ Fontes: [Neoseeker](https://bleach.neoseeker.com/wiki/Senbonzakura), [Moegirlped
 |---|---|---|
 | **Corte que Racha o Mundo** | Um risco vermelho corre pela mesma rachadura do aviso, com lascas e poeira | 10 |
 | **Costura Final** | Os 24 fios arrebentam no meio, encolhem e soltam faíscas vermelhas | 9 |
-| **Chicote do Renji** | Lâmina de placas farpadas: estica até o fim da faixa no tick do dano e recolhe | 11 |
+| **Chicote do Renji** | Lâmina de placas farpadas, de miolo escuro e fio claro, com um rastro avermelhado: estica até o fim da faixa no tick do dano e recolhe | 11 |
 | **Varredura do Renji** | A mesma lâmina corre o meio círculo, sem nada atrás dele | 11 |
 | **Garra do Grand Fisher** | Quatro riscos paralelos; o braço dá a volta junto | 11 |
 
@@ -145,6 +145,22 @@ Notas minhas, quadro a quadro, a 30 quadros por segundo. Todos têm 1 em Contato
 - **Conforto:** com movimento reduzido, a rachadura acende inteira e apaga por igual, e os fios não voam. Partículas no mínimo cortam as faíscas para uma por fio. Sem clarões, some a luz acima da rachadura.
 - **Testes novos:** cinco cenários de regressão (`BossStrikeRegression`) e um GameTest de custo.
 
-**Não verificado:** placa de vídeo real, shaders, dois jogadores e terreno irregular. Numa vala aberta pelo golpe, o risco fica na altura do chão antigo. A liberação da Bankai e os golpes da Shikai não foram gravados. O tempo de desenho por quadro das peças novas não foi medido.
+**Não verificado:** placa de vídeo real, shaders, dois jogadores e terreno irregular. Numa vala aberta pelo golpe, o risco fica na altura do chão antigo. A liberação da Bankai e os golpes da Shikai não foram gravados.
 
-**Vídeos lado a lado:** [Corte](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-racha-mundo-lado-a-lado.mp4), [Costura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-costura-lado-a-lado.mp4), [chicote](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-lado-a-lado.mp4), [varredura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-varredura-lado-a-lado.mp4), [garra](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-fisher-garra-lado-a-lado.mp4).
+**Correção depois da revisão:** a primeira versão do chicote era cinza sobre pedra cinza e valia 1 em Leitura (10 no total). Com o miolo escuro, o fio claro, placas 9% maiores e o rastro da mesma cor da varredura, passa a 2. O rastro corre com a ponta, por baixo das placas, e some em 6 ticks. Movimento, tempo, dano, área e aviso não mudaram.
+
+**Tempo de desenho**, média / p95, em milissegundos por quadro, no mesmo critério da etapa 2 (nosso cálculo mais o envio dos vértices):
+
+| Peça | Perto (meta 1,0) | 24 blocos (meta 0,5) | 48 blocos (meta 0,1) |
+|---|---|---|---|
+| Chicote, placas | 0,14 / 0,20 | 0,22 / 0,27 | 0,08 / 0,13 |
+| Chicote, rastro | 0,06 / 0,27 | 0,06 / 0,19 | não desenha |
+| Varredura, placas | 0,20 / 0,27 | 0,18 / 0,26 | 0,06 / 0,10 |
+| Varredura, rastro | 0,07 / 0,25 | 0,07 / 0,21 | não desenha |
+| Garra, quatro riscos | 0,15 / 0,50 | 0,21 / 0,50 | não desenha |
+| Rachadura | 0,11 / 0,31 | 0,04 / 0,15 | 0,01 / 0,04 |
+| Fios | 0,02 / 0,13 | 0,01 / 0,12 | 0,01 / 0,12 |
+
+Todas cumprem a meta na média. A 48 blocos, o p95 do chicote e o dos fios passam um pouco. Para chegar lá, além de 32 blocos as placas perdem as bordas e o cordão, e a rachadura fica só com o leito vermelho. Máquina virtual de 4 núcleos com placa simulada por software, depois de aquecer; houve quadros isolados de até 4,5 ms. O rastro inclui cerca de 0,04 ms da espada do próprio jogador. O chicote a 24 blocos foi medido antes da última otimização das placas.
+
+**Vídeos lado a lado:** [Corte](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-racha-mundo-lado-a-lado.mp4), [Costura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-costura-lado-a-lado.mp4), [chicote](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-lado-a-lado.mp4) (e [visto por quem leva o golpe](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-primeira-pessoa.mp4)), [varredura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-varredura-lado-a-lado.mp4), [garra](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-fisher-garra-lado-a-lado.mp4).

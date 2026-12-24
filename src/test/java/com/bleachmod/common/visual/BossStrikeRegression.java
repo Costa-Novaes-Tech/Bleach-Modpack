@@ -16,6 +16,7 @@ public final class BossStrikeRegression {
         double hit = StoryRenjiEntity.WHIP_IMPACT_TICK, reach = StoryRenjiEntity.WHIP_REACH; yes(Math.abs(BossStrike.whip(hit, hit, reach) - reach) < 1e-9, "The lash is not at the end of the strip on the tick of the damage");
         for (double d = 1.5; d <= reach; d += .25) { double at = d; double off = when(hit, t -> BossStrike.whip(t, hit, reach) >= at - 1e-9); yes(off <= 1e-6 && off >= -1.5 && (d < 2.5 || off >= -1), "At " + d + " blocks the blade passes " + off + " ticks from the damage"); }
         for (double t = 0; t <= hit; t += .1) for (double s = 0; s <= 1; s += .05) yes(Math.abs(BossStrike.wave(t, hit, s)) <= StoryRenjiEntity.WHIP_WIDTH / 2, "The lash swings out of its strip");
+        for (double t = 0; t < StoryRenjiEntity.WHIP_TOTAL_TICKS; t += .05) if (BossStrike.lashing(t, hit)) yes(BossStrike.whip(t, hit, reach) >= 2.5 && Math.abs(t - hit) <= 1, "The streak starts before the blade has left the raised sword"); yes(BossStrike.lashing(hit, hit), "No streak on the tick of the damage");
         yes(BossStrike.whip(StoryRenjiEntity.WHIP_TOTAL_TICKS - 8, hit, reach) <= BossStrike.CLOSED + .01, "The blade never comes home"); steady(t -> BossStrike.whip(t, hit, reach), 5);
     }
     /** The weapon waits on the first edge, so there the moment that counts is when it leaves. */

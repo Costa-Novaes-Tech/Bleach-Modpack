@@ -142,11 +142,11 @@ public final class GroundGlyph {
     /** Only for the capture: shows the techniques of our own player as a rival sees them. */
     public static boolean asRival;
     /** Counters for the QA capture: time to compute the last warning, and to draw the last frame. */
-    public static long warnNs, drawNs; public static int cells;
+    public static long warnNs, drawNs, burstNs; public static int cells;
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ALL.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null) { ALL.clear(); return; }
         long began = System.nanoTime(); cells = 0; double now = ImpactClock.now(e.getPartialTick()); var cam = e.getCamera().getPosition(); var m = e.getPoseStack().last().pose(); var buffers = mc.renderBuffers().bufferSource(); var out = buffers.getBuffer(CellType.TYPE); boolean contrast = VisualComfort.highContrastWarnings();
-        long until = began + BUDGET - spent; spent = 0; for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); if (g.ground != null) settle(g, (float) (now - g.start), until); float t = (float) (now - g.start) - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : Math.min(g.end, g.fill + FLASH + g.hold) + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else { warning(g, t, contrast, cam, m, out); if (g.beam != null) { flush(m, out); line(g, t, contrast, cam, m, out); } if (g.burst != null && g.end >= g.burst.at - 1.5F) { flush(m, out); g.burst.draw(t, g.at, cam, m, out); } } }
+        long until = began + BUDGET - spent; spent = 0; for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); if (g.ground != null) settle(g, (float) (now - g.start), until); float t = (float) (now - g.start) - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : Math.min(g.end, g.fill + FLASH + g.hold) + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else { warning(g, t, contrast, cam, m, out); if (g.beam != null) { flush(m, out); line(g, t, contrast, cam, m, out); } if (g.burst != null && g.end >= g.burst.at - 1.5F) { flush(m, out); long from = System.nanoTime(); g.burst.draw(t, g.at, cam, m, out); burstNs += System.nanoTime() - from; } } }
         flush(m, out); buffers.endBatch(CellType.TYPE); drawNs = System.nanoTime() - began;
     }
     private static void mark(Glyph g, float t, Vec3 cam, Matrix4f m, VertexConsumer out) {

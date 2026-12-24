@@ -115,8 +115,8 @@ public final class BladeTrail {
     private static int entity(int key) { return key < 0 ? (-1 - key) / LANES : key; }
     /** From {@code guard} to {@code tip}, in the world. {@code first}: a new cut begins here. {@code back}: ticks ago, since a fast weapon needs several positions per frame. */
     public static void boss(int id, int lane, TrailShape shape, Vec3 guard, Vec3 tip, double back, boolean first) {
-        var t = track(-1 - (id * LANES + lane)); if (first || t.shape != shape) { t.count = 0; t.head = -1; t.shape = shape; } double now = clock(id, Minecraft.getInstance().getFrameTime()) - back; if (t.count > 0 && now - t.time[t.head] < .02) return;
-        t.head = (t.head + 1) % SAMPLES; t.count = Math.min(SAMPLES, t.count + 1); double[] a = t.at[t.head]; a[0] = guard.x; a[1] = guard.y; a[2] = guard.z; a[3] = tip.x; a[4] = tip.y; a[5] = tip.z; t.time[t.head] = now; t.cut[t.head] = true;
+        if (tip.distanceToSqr(camX, camY, camZ) > RANGE * RANGE) return; long began = System.nanoTime(); var t = track(-1 - (id * LANES + lane)); if (first || t.shape != shape) { t.count = 0; t.head = -1; t.shape = shape; } double now = clock(id, Minecraft.getInstance().getFrameTime()) - back; if (t.count > 0 && now - t.time[t.head] < .02) return;
+        t.head = (t.head + 1) % SAMPLES; t.count = Math.min(SAMPLES, t.count + 1); double[] a = t.at[t.head]; a[0] = guard.x; a[1] = guard.y; a[2] = guard.z; a[3] = tip.x; a[4] = tip.y; a[5] = tip.z; t.time[t.head] = now; t.cut[t.head] = true; captureNs += System.nanoTime() - began;
     }
 
     @SubscribeEvent public static void stage(RenderLevelStageEvent e) {
