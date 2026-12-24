@@ -45,12 +45,18 @@ public final class MvpRegressionTest {
         test("Benihime net falls on the tick that binds",com.bleachmod.common.visual.CrimsonNetRegression::netFallsOnTheTickThatBinds);
         test("Hiasobi beads light up along the cords before the blast",com.bleachmod.common.visual.CrimsonNetRegression::fireRunsAlongTheCords);
         test("Nake crescent flies with its damage",com.bleachmod.common.visual.CrimsonNetRegression::crescentFliesWithTheDamage);
+        test("Benihime shield is as wide as its rule",com.bleachmod.common.visual.CrimsonNetRegression::shieldIsAsWideAsItsRule);
         test("Benihime art packets round trip and refuse bad values",com.bleachmod.common.visual.CrimsonNetRegression::packets);
         test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
         test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);
         test("Ikka swords come from every side",com.bleachmod.common.visual.SenkeiRegression::swordsComeFromEverySide);
         test("Ikka targets that change move only the swords they must",com.bleachmod.common.visual.SenkeiRegression::changingTargetsMovesOnlyWhatItMust);
         test("Senkei packets round trip and refuse bad values",com.bleachmod.common.visual.SenkeiRegression::packets);
+        test("Hakuteiken bird hides the swordsman and its beak is on the blade",com.bleachmod.common.visual.HakuteikenRegression::birdHidesTheBody);
+        test("Hakuteiken bird has wings from every side and stays over the ground",com.bleachmod.common.visual.HakuteikenRegression::wingsFromEverySide);
+        test("Hakuteiken wings are loose lances, whole before the dash",com.bleachmod.common.visual.HakuteikenRegression::looseLances);
+        test("Hakuteiken petals come from the ground, take the shape of the wings and end",com.bleachmod.common.visual.HakuteikenRegression::petals);
+        test("Hakuteiken light has a ceiling at each distance",com.bleachmod.common.visual.HakuteikenRegression::ceiling);
         test("The segmented whip reaches the end of its strip on the damage",com.bleachmod.common.visual.BossStrikeRegression::whipReachesTheEndOnTheHit);
         test("Boss sweeps cover their arc within a tick and nothing behind",com.bleachmod.common.visual.BossStrikeRegression::sweepsCoverTheirArcAndNothingBehind);
         test("The boss attack clock is smooth at any frame rate and difficulty",com.bleachmod.common.visual.BossStrikeRegression::bossClockIsSmooth);

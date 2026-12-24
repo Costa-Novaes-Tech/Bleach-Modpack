@@ -41,10 +41,17 @@ public final class CrimsonNetRegression {
     public static void crescentFliesWithTheDamage() {
         for (int tick = 0; tick < 20; tick++) yes(Math.abs(CrimsonNet.flown(tick, 14) - Math.min(BenihimePolicy.SHOT_RANGE, (tick + 1) * 1.2)) < 1e-9, "Tick " + tick); yes(CrimsonNet.flown(9, 5) == 5, "It goes through a wall");
     }
+    /** The shield covers the directions the rule stops, no more and no less, and a blow lands on the side it came from. */
+    public static void shieldIsAsWideAsItsRule() {
+        double edge = Math.toDegrees(Math.atan2(CrimsonWard.REACH, CrimsonWard.depth(CrimsonWard.REACH))); yes(Math.abs(edge - 60) < .01, "Its corners are at " + edge); double[] at = new double[2];
+        for (int turn = -90; turn <= 90; turn += 2) { double a = Math.toRadians(turn); boolean stops = com.bleachmod.common.GuardPolicy.inFront(0, new Vec3(-Math.sin(a) * 3, 0, Math.cos(a) * 3)); if (Math.abs(Math.abs(turn) - 60) > 1) yes(stops == Math.abs(turn) < edge, "Rule and shape disagree at " + turn); if (!stops) continue;
+            CrimsonWard.contact(Math.sin(a) * 3, 1.4, Math.cos(a) * 3, at); yes(CrimsonWard.edge(at[0], at[1]) <= .861 && Math.signum(Math.round(at[0] * 100)) == Math.signum(turn), "A blow from " + turn + " lands at " + at[0]); if (Math.abs(turn) < 40) yes(Math.abs(Math.toDegrees(Math.atan2(at[0], CrimsonWard.depth(at[0]))) - turn) < 1.5, "A blow from " + turn + " is off"); }
+        yes(CrimsonWard.edge(CrimsonWard.REACH, 0) == 1 && CrimsonWard.edge(0, 0) == 0, "Edge");
+    }
     public static void packets() {
-        var at = new Vec3(1.5, 64, -3); for (int task = BenihimeArtS2C.NAKE; task <= BenihimeArtS2C.END; task++) {
+        var at = new Vec3(1.5, 64, -3); for (int task = BenihimeArtS2C.NAKE; task <= BenihimeArtS2C.BREAK; task++) {
             var m = new BenihimeArtS2C(9, 4, task, 12, at, at.add(3, 0, 9), 7.5F, List.of(3, 8)); yes(m.valid(), "Refused " + task); var b = new FriendlyByteBuf(Unpooled.buffer()); try { BenihimeArtS2C.encode(m, b); yes(m.equals(BenihimeArtS2C.decode(b)) && b.readableBytes() == 0, "Changed on the way " + task); } finally { b.release(); } }
-        for (var bad : List.of(new BenihimeArtS2C(0, 4, 0, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, -1, 0, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 7, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 0, 201, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 0, 0, at, at.add(65, 0, 0), 1, List.of()),
+        for (var bad : List.of(new BenihimeArtS2C(0, 4, 0, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, -1, 0, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 11, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 0, 201, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 0, 0, at, at.add(65, 0, 0), 1, List.of()),
                 new BenihimeArtS2C(1, 4, 0, 0, at, new Vec3(Double.NaN, 0, 0), 1, List.of()), new BenihimeArtS2C(1, 4, 0, 0, at, at, Float.NaN, List.of()), new BenihimeArtS2C(1, 4, 0, 0, at, at, 25, List.of()), new BenihimeArtS2C(1, 4, 2, 0, at, at, 1, List.of(2, 2)), new BenihimeArtS2C(1, 4, 2, 0, at, at, 1, List.of(-2)))) yes(!bad.valid(), "Accepted " + bad);
     }
 }

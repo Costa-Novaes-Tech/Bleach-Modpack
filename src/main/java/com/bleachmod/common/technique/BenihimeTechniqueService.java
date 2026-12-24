@@ -46,7 +46,7 @@ public final class BenihimeTechniqueService {
     private static final class State {
         final ServerPlayer owner;final ServerLevel level;final String form;int warning;Action action;Net net;Corridor path;
         LivingEntity bound;long boundUntil,decoyUntil;net.minecraft.world.entity.decoration.ArmorStand decoy;
-        float shield;long shieldUntil,buffUntil,nextSelf,nextAura,frameTick=Long.MIN_VALUE;int charges,frames;final Map<UUID,Long> exposed=new HashMap<>();
+        float shield;int ward;long shieldUntil,buffUntil,nextSelf,nextAura,frameTick=Long.MIN_VALUE;int charges,frames;final Map<UUID,Long> exposed=new HashMap<>();
         State(ServerPlayer p,String form){owner=p;level=p.serverLevel();this.form=form;nextSelf=level.getGameTime()+20;nextAura=level.getGameTime()+40;}
         void draw(int kind,Vec3 o,Vec3 end,double radius,double progress,int variant){
             long now=level.getGameTime();if(frameTick!=now){frameTick=now;frames=0;}
@@ -94,6 +94,7 @@ public final class BenihimeTechniqueService {
     private static double netRadius(Net net,long now){return BenihimePolicy.netRadius(now-net.start);}
     /** Whatever was being drawn of these goes with them. */
     private static void dropNet(State s){if(s.net!=null)BenihimeArtService.end(s.net.art,null);s.net=null;}
+    private static void dropWard(State s){BenihimeArtService.end(s.ward,null);s.ward=0;}
     private static void dropAction(State s){if(s.action!=null)BenihimeArtService.end(s.action.art,s.action.slot==1?s.action.end:null);s.action=null;}
     /** Radial field visibility comes from the field, independently of the caster's direction or position. */
     private static List<LivingEntity> netTargets(State s,Vec3 center,double radius){
@@ -144,10 +145,11 @@ public final class BenihimeTechniqueService {
         var def=TechniqueDefinitions.require(CharacterData.BENIHIME,s.form,slot);
         if(TechniqueCost.refuse(p,slot,0,d.getResources(),def.cost()) || !d.getResources().consumeReiatsu(def.cost()))return false;if(bankai && slot==3){boolean last=d.getStatus().getBenihimePathCharges()==1;d.getStatus().useBenihimePath();s.path=null;if(last)cooldown(d.getStatus(),slot,def.cooldownTicks());}
         else cooldown(d.getStatus(),slot,def.cooldownTicks());
-        if(!bankai && !sealed && slot==2){s.shield=BenihimePolicy.SHIELD_CAPACITY;s.shieldUntil=now+BenihimePolicy.SHIELD_TICKS;d.getGuard().release();}
+        if(!bankai && !sealed && slot==2){s.shield=BenihimePolicy.SHIELD_CAPACITY;s.shieldUntil=now+BenihimePolicy.SHIELD_TICKS;d.getGuard().release();dropWard(s);s.ward=BenihimeArtService.open(p,BenihimeArtS2C.SHIELD,p.position(),p.position(),s.shield);}
 
         else {s.action=new Action(slot,now,origin,f,end);if(!sealed && !bankai && slot==3)s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.STITCH,com.bleachmod.common.visual.WarningArea.circle(BenihimePolicy.NET_RADIUS).between(-3,3),end,.9F,20,0);if(bankai && slot==4)s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.STITCH,com.bleachmod.common.visual.WarningArea.circle(BenihimePolicy.FINAL_RADIUS).between(-3,3),end,.9F,12,BenihimePolicy.FINAL_TICKS-12);if(bankai && slot==2||sealed && slot==3)s.action.recipient=recipient.getUUID();if(!bankai && !sealed && slot==4 && s.net!=null){s.action.detonationNet=s.net;s.action.radius=netRadius(s.net,now);s.action.art=s.net.art;BenihimeArtService.change(s.net.art,BenihimeArtS2C.FIRE,s.action.radius,s.net.captured.keySet().stream().map(s.level::getEntity).filter(LivingEntity.class::isInstance).map(LivingEntity.class::cast).toList());s.net=null;}
             if(s.form.equals("shikai") && slot==1)s.action.art=BenihimeArtService.open(p,BenihimeArtS2C.NAKE,origin,s.level.clip(new ClipContext(origin,origin.add(f.scale(BenihimePolicy.SHOT_RANGE)),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getLocation(),0);
+            if(s.form.equals("shikai") && slot==4 && s.action.detonationNet==null)s.action.art=BenihimeArtService.open(p,BenihimeArtS2C.LASH,origin,end,0);
             if(s.form.equals("shikai") && slot==3)s.action.art=BenihimeArtService.open(p,BenihimeArtS2C.NET,p.position(),end,(float)BenihimePolicy.NET_RADIUS);}
         s.level.playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,p.getSoundSource(),.65F,bankai?.65F:1.15F);SignatureAnimationService.play(p,def.id(),!bankai && !sealed && slot==4 && s.action.detonationNet!=null?16:com.bleachmod.common.visual.SignatureChoreography.duration(def.id()));SyncHelper.resources(p);return true;
     }
@@ -174,7 +176,7 @@ public final class BenihimeTechniqueService {
     }
     public static void tick(ServerPlayer p,PlayerData d){
         if(!valid(p,d)){cancel(p);return;}var s=state(p,d);long now=s.level.getGameTime();
-        s.exposed.values().removeIf(until->until<=now);if(s.buffUntil<=now)s.charges=0;if(s.shieldUntil<=now)s.shield=0;
+        s.exposed.values().removeIf(until->until<=now);if(s.buffUntil<=now)s.charges=0;if(s.shieldUntil<=now){s.shield=0;dropWard(s);}
         if(d.getGuard().broken() && s.action!=null){dropAction(s);com.bleachmod.common.AreaWarnings.end(s.warning);SignatureAnimationService.cancel(p,CharacterData.BENIHIME);}
         if(s.action!=null)tickAction(s,now);
         if(s.net!=null)tickNet(s,now);
@@ -185,7 +187,6 @@ public final class BenihimeTechniqueService {
                 s.bound.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,8,s.bound instanceof ServerPlayer || !s.bound.canChangeDimensions()?1:4,false,false,true));}
         }
         if(s.decoy!=null && (now>=s.decoyUntil||!s.decoy.isAlive()||p.distanceToSqr(s.decoy)>32*32)){s.decoy.discard();s.decoy=null;}
-        if(ward(p) && now%4==0)s.draw(SHIELD,p.position(),p.position(),1.6,s.shield/BenihimePolicy.SHIELD_CAPACITY,0);
         if(s.charges>0 && now%4==0)s.draw(BUFF,p.position(),p.position(),1,(s.buffUntil-now)/(double)BenihimePolicy.BUFF_TICKS,s.charges);
         if(s.form.equals("bankai")){
             if(now%2==0){var a=s.action;s.draw(QUEEN,p.position(),a==null?p.position():a.end,BenihimePolicy.AREA,a==null?0:(now-a.start)/(double)(a.slot==1?24:a.slot==2?30:a.slot==3?6:60),a==null?0:a.slot);}
@@ -234,9 +235,8 @@ public final class BenihimeTechniqueService {
             case 3->{if(age>=20){dropNet(s);s.net=new Net(a.end,now,a.art);var bound=netTargets(s,a.end,BenihimePolicy.NET_RADIUS);BenihimeArtService.change(a.art,BenihimeArtS2C.HELD,BenihimePolicy.NET_RADIUS,bound);for(var t:bound){s.net.captured.put(t.getUUID(),t.position());MasteryPracticeService.control(s.owner,t,3);}s.action=null;}}
             case 4->{
                 if(a.detonationNet==null){
-                    s.draw(THREAD_LASH,a.origin,a.end,5,age/28.0,0);
-                    if(age==8 || age==18 || age==28)for(var t:threadTargets(s,a)){hurt(s,t,6,4);t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,12,1,false,false,true));}
-                    if(age>=28)s.action=null;return;
+                    if(age==8 || age==18 || age==28){var cut=threadTargets(s,a);for(var t:cut){hurt(s,t,6,4);t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,12,1,false,false,true));}BenihimeArtService.hurt(a.art,BenihimeArtS2C.HIT,a.end,cut);}
+                    if(age>=28)dropAction(s);return;
                 }
                 restrainNet(s,a.detonationNet,a.radius,now);
                 if(age>=16){var burnt=netTargets(s,a.end,a.radius);for(var t:burnt)hurt(s,t,BenihimePolicy.BLAST_DAMAGE,4);BenihimeArtService.hurt(a.art,BenihimeArtS2C.BLAST,a.end,burnt);s.action=null;}
@@ -312,7 +312,7 @@ public final class BenihimeTechniqueService {
     private static void tickPath(State s,long now){var path=s.path;if(now-path.start>=BenihimePolicy.PATH_TICKS || s.owner.position().distanceToSqr(path.from)>BenihimePolicy.AREA*BenihimePolicy.AREA || s.owner.position().distanceToSqr(path.to)>BenihimePolicy.AREA*BenihimePolicy.AREA){s.path=null;return;}
         if(now%4!=0 && now!=path.start)return;s.draw(CORRIDOR,path.from,path.to,1,1,0);
         for(var other:ACTIVE.values())if(other!=s && other.shield>0 && other.level==s.level && TechniqueTargets.allowed(s.owner,other.owner)
-                && other.owner.getBoundingBox().inflate(1.5).clip(path.from.add(0,1,0),path.to.add(0,1,0)).isPresent()){other.shield=0;SyncHelper.resources(other.owner);}
+                && other.owner.getBoundingBox().inflate(1.5).clip(path.from.add(0,1,0),path.to.add(0,1,0)).isPresent()){other.shield=0;BenihimeArtService.touched(other.ward,s.owner.position().add(0,1,0),0);SyncHelper.resources(other.owner);}
         for(var projectile:s.level.getEntitiesOfClass(Projectile.class,new AABB(path.from,path.to).inflate(1.5)))
             if(projectile.getOwner() instanceof LivingEntity attacker && TechniqueTargets.allowed(s.owner,attacker) && projectile.getBoundingBox().inflate(.8).clip(path.from.add(0,1,0),path.to.add(0,1,0)).isPresent())projectile.discard();
         var travellers=new LinkedHashSet<ServerPlayer>(s.level.players());travellers.add(s.owner);
@@ -332,13 +332,14 @@ public final class BenihimeTechniqueService {
                 || !(com.bleachmod.common.GuardService.blockable(source) || source.is(DamageTypeTags.IS_PROJECTILE)))return;
         Vec3 from=source.getSourcePosition();if(from==null || !com.bleachmod.common.GuardPolicy.inFront(p.getYRot(),from.subtract(p.position())))return;
         State s=current(p);float absorbed=Math.min(s.shield,event.getAmount()*BenihimePolicy.SHIELD_REDUCTION);s.shield-=absorbed;event.setAmount(event.getAmount()-absorbed);
+        if(absorbed>0)BenihimeArtService.touched(s.ward,source.getDirectEntity()==null?from:source.getDirectEntity().getBoundingBox().getCenter(),s.shield);
         if(absorbed>0 && source.getEntity() instanceof LivingEntity attacker)MasteryPracticeService.control(p,attacker,2);
         s.level.playSound(null,p.blockPosition(),s.shield<=0?SoundEvents.SHIELD_BREAK:SoundEvents.SHIELD_BLOCK,p.getSoundSource(),.7F,.8F);SyncHelper.resources(p);
     }
     public static CompoundTag hud(ServerPlayer p){var tag=new CompoundTag();var s=current(p);if(s==null)return tag;long now=s.level.getGameTime();
         tag.putInt("pathCharges",PlayerCapability.get(p).map(d->d.getStatus().getBenihimePathCharges()).orElse(3));tag.putInt("shield",(int)Math.ceil(Math.max(0,s.shield)));if(s.net!=null)tag.putInt("net",(int)Math.max(0,BenihimePolicy.NET_TICKS-(now-s.net.start)));
         tag.putInt("charges",s.buffUntil>now?s.charges:0);if(s.path!=null)tag.putInt("path",(int)Math.max(0,BenihimePolicy.PATH_TICKS-(now-s.path.start)));return tag;}
-    public static void cancel(ServerPlayer p){SignatureAnimationService.cancel(p,CharacterData.BENIHIME);var s=ACTIVE.remove(p.getUUID());if(s!=null){dropNet(s);dropAction(s);com.bleachmod.common.AreaWarnings.end(s.warning);if(s.decoy!=null)s.decoy.discard();s.draw(CLEAR,p.position(),p.position(),0,0,0);}}
+    public static void cancel(ServerPlayer p){SignatureAnimationService.cancel(p,CharacterData.BENIHIME);var s=ACTIVE.remove(p.getUUID());if(s!=null){dropNet(s);dropAction(s);dropWard(s);com.bleachmod.common.AreaWarnings.end(s.warning);if(s.decoy!=null)s.decoy.discard();s.draw(CLEAR,p.position(),p.position(),0,0,0);}}
     @SubscribeEvent public static void discardSavedGigai(net.minecraftforge.event.entity.EntityJoinLevelEvent event){
         if(event.getLevel() instanceof ServerLevel && event.getEntity().getPersistentData().getBoolean("bleachmod_gigai"))event.setCanceled(true);
     }

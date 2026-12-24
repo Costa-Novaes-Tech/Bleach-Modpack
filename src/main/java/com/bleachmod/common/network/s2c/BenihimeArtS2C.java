@@ -9,14 +9,16 @@ import java.util.*;
 import java.util.function.Supplier;
 
 /**
- * One crimson art of Benihime, told when it changes and never while it only moves. The first four are what it is doing now, for {@code age} ticks, and are enough for who arrives in the middle; the last three happen on their own tick. Presentation only.
+ * One crimson art of Benihime, told when it changes and never while it only moves. The first six are what it is doing now, for {@code age} ticks, and are enough for who arrives in the middle; the others happen on their own tick. Presentation only.
  * NAKE: the crescent flies {@code from} there {@code to} there. NET: thrown by its owner, it will be on the ground at {@code to}. HELD: it is there and holds {@code targets}. FIRE: the point touched it, and it stopped at the radius {@code size}.
- * HIT: the crescent really hurt {@code targets}. BLAST: so did the fire, and the net is gone. END: it stopped at {@code to}, whatever it was doing.
+ * SHIELD: it stands in front of its owner and can still take {@code size}. LASH: a thread with three beads, {@code from} there {@code to} there.
+ * HIT: the crescent, or the bead whose turn it is, really hurt {@code targets}. BLAST: so did the fire, and the net is gone. END: it stopped at {@code to}, whatever it was doing.
+ * TOUCH: the shield took a blow that came from {@code to}, and {@code size} is left. BREAK: that was more than it could take.
  */
 public record BenihimeArtS2C(int id, int owner, int task, int age, Vec3 from, Vec3 to, float size, List<Integer> targets) {
-    public static final int NAKE = 0, NET = 1, HELD = 2, FIRE = 3, HIT = 4, BLAST = 5, END = 6, MAX_TARGETS = 64, MAX_AGE = 200;
+    public static final int NAKE = 0, NET = 1, HELD = 2, FIRE = 3, SHIELD = 4, LASH = 5, HIT = 6, BLAST = 7, END = 8, TOUCH = 9, BREAK = 10, MAX_TARGETS = 64, MAX_AGE = 200;
     public boolean valid() {
-        return id > 0 && owner >= 0 && task >= NAKE && task <= END && age >= 0 && age <= MAX_AGE && finite(from) && finite(to) && from.distanceToSqr(to) <= 64 * 64 && Float.isFinite(size) && size >= 0 && size <= 24
+        return id > 0 && owner >= 0 && task >= NAKE && task <= BREAK && age >= 0 && age <= MAX_AGE && finite(from) && finite(to) && from.distanceToSqr(to) <= 64 * 64 && Float.isFinite(size) && size >= 0 && size <= 24
                 && targets.size() <= MAX_TARGETS && targets.stream().allMatch(t -> t >= 0) && new HashSet<>(targets).size() == targets.size();
     }
     private static boolean finite(Vec3 p) { return Double.isFinite(p.x) && Double.isFinite(p.y) && Double.isFinite(p.z); }

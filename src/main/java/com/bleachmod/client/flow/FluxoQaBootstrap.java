@@ -41,7 +41,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class FluxoQaBootstrap {
     static final int FPS = Integer.getInteger("bleachmod.fluxoQaFps", 30);
-    /** action: s1..s4, combo, draw, stun, seal, release, flow, cancel, blow, glyph0..glyph6 (glyph0o = my own; glyph7 = the widest one, thirty-five blocks), screen, screenAccess. */
+    /** action: s1..s4, combo, draw, stun, seal, release, flow, cancel, blow (blow12: as strong as that), arrow, glyph0..glyph6 (glyph0o = my own; glyph7 = the widest one, thirty-five blocks), screen, screenAccess. */
     record Case(String name, String id, String form, String cast, int ticks, String cam, double dist, String options) { }
     private static final List<Case> CASES = new ArrayList<>();
     private static boolean created, ready;
@@ -131,11 +131,12 @@ public final class FluxoQaBootstrap {
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
     }
 
-    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), targets=N (more than three stand in front), night=true, indoors=true (a closed hall), crowd=N (N more players swing at the same time, to measure the trail), line=true (three targets straight ahead, at 3, 9 and 15 blocks), turn=true (our player looks from side to side while the attack is prepared), block=wall|roof|step (six blocks ahead; right over the head; a step of one block), pitch=N (degrees our player looks down), forms=true (the crowd wears the form of the Hakuteiken). */
+    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), targets=N (more than three stand in front), night=true, indoors=true (a closed hall), crowd=N (N more players swing at the same time, to measure the trail), line=true (three targets straight ahead, at 3, 9 and 15 blocks), turn=true (our player looks from side to side while the attack is prepared), hand=left, casts=N with Benihime (N of the crowd use the same art: only its look), block=wall|roof|step|low (low: a ceiling three blocks high; six blocks ahead; right over the head; a step of one block), pitch=N (degrees our player looks down), forms=true (the crowd wears the form of the Hakuteiken). */
     private static void options(String text) {
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
         aside = Float.parseFloat(o.getOrDefault("aside", "0")); facing = Float.parseFloat(o.getOrDefault("facing", "180")); fast = Boolean.parseBoolean(o.get("fast")); Minecraft.getInstance().options.graphicsMode().set(fast ? GraphicsStatus.FAST : GraphicsStatus.FANCY);
+        var arm = o.getOrDefault("hand", "right").equals("left") ? net.minecraft.world.entity.HumanoidArm.LEFT : net.minecraft.world.entity.HumanoidArm.RIGHT; if (Minecraft.getInstance().options.mainHand().get() != arm) { Minecraft.getInstance().options.mainHand().set(arm); Minecraft.getInstance().options.broadcastOptions(); }
         pitch = Float.parseFloat(o.getOrDefault("pitch", "4")); walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); line = Boolean.parseBoolean(o.get("line")); turn = Boolean.parseBoolean(o.get("turn")); block = o.getOrDefault("block", ""); forms = Boolean.parseBoolean(o.get("forms")); victims = Integer.parseInt(o.getOrDefault("targets", foes < 0 ? "3" : "" + foes)); night = Boolean.parseBoolean(o.get("night")); indoors = Boolean.parseBoolean(o.get("indoors")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
         Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
@@ -145,6 +146,7 @@ public final class FluxoQaBootstrap {
         if (enabled() && run != null && (TARGETS.contains(e.getEntity()) || e.getEntity() instanceof ServerPlayer)) LogUtils.getLogger().info("FLUXODMG {} t={} n={} a={}", run.name, e.getEntity().level().getGameTime() - serverStart - 8, TARGETS.indexOf(e.getEntity()), e.getAmount());
     }
     private static void script(Minecraft mc, int age) {
+        LATER.removeIf(l -> { if (l.tick > age) return false; com.bleachmod.client.particle.BenihimeArts.accept(l.message); return true; });
         int at = 8; var c = run;
         for (String part : c.cast.split(",")) {
             String[] x = part.split("@"); int t = x.length > 1 ? Integer.parseInt(x[1]) : at; String what = x[0];
@@ -170,12 +172,14 @@ public final class FluxoQaBootstrap {
             if (what.equals("cancel")) { FlowClient.task(com.bleachmod.common.network.s2c.FlowTaskS2C.cancel(mc.player.getId())); continue; }
             if (what.equals("s3") && c.id.equals("senbonzakura") && c.form.equals("bankai")) { // the swords of more casters: the look alone
                 for (int k = 0; k < Math.min(casts, CROWD.size()); k++) { var from = CROWD.get(k); com.bleachmod.client.particle.SenkeiSwords.accept(new com.bleachmod.common.network.s2c.SenkeiS2C(from.getId(), t < 25 ? com.bleachmod.common.network.s2c.SenkeiS2C.STAND : com.bleachmod.common.network.s2c.SenkeiS2C.AIM, 0, from.position(), t < 25 ? List.of() : TARGETS.stream().map(net.minecraft.world.entity.Entity::getId).toList())); }
+            } else if (c.id.equals("benihime")) { if (what.length() == 2 && what.startsWith("s")) for (int k = 0; k < Math.min(casts, CROWD.size()); k++) other(mc, k, what.charAt(1) - '0', age);
             } else for (int k = 0; k < Math.min(casts, CROWD.size()) && what.startsWith("s"); k++) { // the same technique from the crowd: only its look, to measure several at once
                 var flow = c.form.equals("bankai") ? com.bleachmod.common.visual.FlowTimeline.PETAL_FIVE : com.bleachmod.common.visual.FlowTimeline.values()[new int[]{1, 0, 2, 3}[what.charAt(1) - '1']]; var from = CROWD.get(k); var to = mc.level.getEntity(TARGETS.get(k % TARGETS.size()).getId()); boolean aimed = flow == com.bleachmod.common.visual.FlowTimeline.PETAL_FIVE || flow == com.bleachmod.common.visual.FlowTimeline.PETAL_CUT || flow == com.bleachmod.common.visual.FlowTimeline.PETAL_STREAM;
                 FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(from.getId(), flow.ordinal(), aimed ? to.getId() : -1, to.position().add(0, 1.1, 0), 11 + k, 0));
             }
             server(p -> { var d = PlayerCapability.get(p).orElse(null);
-                if (what.equals("blow")) { p.setInvulnerable(false); p.invulnerableTime = 0; p.hurt(p.damageSources().mobAttack(TARGETS.get(0)), 2); p.setInvulnerable(true); p.setHealth(p.getMaxHealth()); return; } // the target hits our player
+                if (what.equals("arrow")) { var from = TARGETS.get(TARGETS.size() - 1); var arrow = new net.minecraft.world.entity.projectile.Arrow(p.level(), from); var way = p.position().add(0, 1.2, 0).subtract(arrow.position()); arrow.shoot(way.x, way.y + way.horizontalDistance() * .06, way.z, 1.8F, 0); p.setInvulnerable(false); p.invulnerableTime = 0; p.level().addFreshEntity(arrow); return; } // a real one, from the last target
+                if (what.startsWith("blow")) { p.setInvulnerable(false); p.invulnerableTime = 0; p.hurt(p.damageSources().mobAttack(TARGETS.get(0)), what.length() > 4 ? Float.parseFloat(what.substring(4)) : 2); p.setInvulnerable(true); p.setHealth(p.getMaxHealth()); return; } // the target hits our player
                 if (what.startsWith("b") && what.length() == 2) { for (var b : TARGETS) LogUtils.getLogger().info("FLUXO boss {} attack {} -> {}", c.name, what, ((com.bleachmod.entity.StoryBossEntity) b).beginAttack(what.charAt(1) - '0', p)); return; }
                 if (what.equals("stop")) { TARGETS.forEach(b -> ((com.bleachmod.entity.StoryBossEntity) b).cancelAttack()); return; }
                 if (what.startsWith("s")) { int slot = what.charAt(1) - '0';
@@ -192,6 +196,19 @@ public final class FluxoQaBootstrap {
         }
     }
 
+    /** What a second Benihime would be told to draw, on the same ticks as the server. */
+    private record Later(int tick, com.bleachmod.common.network.s2c.BenihimeArtS2C message) { }
+    private static final List<Later> LATER = new ArrayList<>(); private static final int[] NETS = new int[32]; private static int arts = 1_000_000;
+    private static void other(Minecraft mc, int k, int slot, int age) {
+        var who = CROWD.get(k); int id = who.getId(), art = ++arts; var from = who.position().add(0, 1, 0); var ids = TARGETS.stream().limit(16).map(net.minecraft.world.entity.Entity::getId).toList(); var middle = TARGETS.isEmpty() ? from.add(0, -1, 9) : TARGETS.get(0).position().add(1.5 * k + 1.5, 0, 1);
+        java.util.function.BiConsumer<Integer, com.bleachmod.common.network.s2c.BenihimeArtS2C> at = (t, m) -> LATER.add(new Later(age + t, m));
+        if (slot == 1) { at.accept(1, art(art, id, 0, 1, from, from.add(0, 0, 14), 0, List.of())); at.accept(12, art(art, id, 8, 12, from, from.add(0, 0, 14), 0, List.of())); }
+        else if (slot == 2) { at.accept(1, art(art, id, 4, 1, who.position(), who.position(), 24, List.of())); at.accept(81, art(art, id, 8, 80, who.position(), who.position(), 0, List.of())); }
+        else if (slot == 3) { NETS[k] = art; at.accept(1, art(art, id, 1, 1, who.position(), middle, 10, List.of())); at.accept(20, art(art, id, 2, 0, who.position(), middle, 10, ids)); }
+        else if (NETS[k] != 0) { at.accept(1, art(NETS[k], id, 3, 1, who.position(), middle, 7.6F, ids)); at.accept(16, art(NETS[k], id, 7, 16, who.position(), middle, 7.6F, ids)); NETS[k] = 0; }
+        else { at.accept(1, art(art, id, 5, 1, from, from.add(0, 0, 16), 0, List.of())); for (int t : new int[]{8, 18, 28}) at.accept(t, art(art, id, 6, t, from, from.add(0, 0, 16), 0, ids.subList(0, Math.min(2, ids.size())))); at.accept(29, art(art, id, 8, 28, from, from.add(0, 0, 16), 0, List.of())); }
+    }
+    private static com.bleachmod.common.network.s2c.BenihimeArtS2C art(int id, int owner, int task, int age, Vec3 from, Vec3 to, float size, List<Integer> targets) { return new com.bleachmod.common.network.s2c.BenihimeArtS2C(id, owner, task, age, from, to, size, targets); }
     private static float pitch = 4; private static boolean walking, strolling, rough; private static int casts, bosses, foes = -1, victims;
     /** That many targets around our player, the first one straight ahead. */
     private static boolean night, indoors, line, turn, forms; private static String block = "";
@@ -258,7 +275,8 @@ public final class FluxoQaBootstrap {
         for (int dx = -22; dx <= 22; dx++) for (int h = 0; h < 4; h++) for (int dz : new int[]{34}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dx % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
         for (int dz = -14; dz <= 34; dz++) for (int h = 0; h < 4; h++) for (int dx : new int[]{22}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dz % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
         if (rough) ruin(l, x, z);
-        for (int a = -3; a <= 3 && !block.isEmpty(); a++) for (int b = 0; b < 3; b++) l.setBlock(block.equals("wall") ? new BlockPos(x + a, -60 + b, z + 6) : block.equals("roof") ? new BlockPos(x + a, -58, z + b - 1) : new BlockPos(x + a, -60, z + 6 + b), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
+        for (int a = -3; a <= 3 && !block.isEmpty() && !block.equals("low"); a++) for (int b = 0; b < 3; b++) l.setBlock(block.equals("wall") ? new BlockPos(x + a, -60 + b, z + 6) : block.equals("roof") ? new BlockPos(x + a, -58, z + b - 1) : new BlockPos(x + a, -60, z + 6 + b), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
+        for (int a = -13; a <= 13 && block.equals("low"); a++) for (int b = -4; b <= 24; b++) l.setBlock(new BlockPos(x + a, -57, z + b), net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS.defaultBlockState(), 2);
         cmd(p, "time set " + (night ? 18000 : 1800)); if (indoors) hall(l, x, z);
         for (int[] t : new int[][]{{-14, 40}, {-4, 42}, {9, 39}, {18, 41}, {28, 30}, {29, 18}, {27, 5}, {30, -8}})
             cmd(p, "place feature minecraft:" + (t[0] % 2 == 0 ? "spruce" : "oak") + " " + (x + t[0]) + " -60 " + (z + t[1]));
@@ -312,7 +330,7 @@ public final class FluxoQaBootstrap {
             pipe = new BufferedOutputStream(encoder.getOutputStream(), 1 << 20); }
         } catch (IOException e) { throw new UncheckedIOException(e); }
         server(p -> { for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player) && !TARGETS.contains(e)) e.discard(); });
-        serverStart = mc.level.getGameTime(); startTick = com.bleachmod.client.impact.ImpactClock.ticks(); LogUtils.getLogger().info("FLUXO begin {}", startTick); crowd(mc); lastTick = -1; frame = 0; clockOn();
+        serverStart = mc.level.getGameTime(); startTick = com.bleachmod.client.impact.ImpactClock.ticks(); LogUtils.getLogger().info("FLUXO begin {}", startTick); LATER.clear(); Arrays.fill(NETS, 0); crowd(mc); lastTick = -1; frame = 0; clockOn();
     }
     private static void end() {
         clockOff();

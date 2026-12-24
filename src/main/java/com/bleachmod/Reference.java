@@ -4,7 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class Reference {
     public static final String MOD_ID = "bleachmod";
-    public static final String NETWORK_PROTOCOL = "2.52"; // Benihime: BenihimeArtS2C, one message per change of an art
+    public static final String NETWORK_PROTOCOL = "2.53"; // Benihime: BenihimeArtS2C also tells the shield and the thread
 
     public static final String RACE_SHINIGAMI = "shinigami";
     public static final String RACE_QUINCY = "quincy";
