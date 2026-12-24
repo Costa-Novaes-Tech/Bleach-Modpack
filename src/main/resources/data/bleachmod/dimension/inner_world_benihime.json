@@ -1,16 +1,7 @@
 {
   "type": "bleachmod:inner_world_benihime",
   "generator": {
-    "type": "minecraft:flat",
-    "settings": {
-      "biome": "minecraft:the_void",
-      "lakes": false,
-      "features": false,
-      "structure_overrides": [],
-      "layers": [
-        { "block": "minecraft:air", "height": 63 },
-        { "block": "minecraft:smooth_basalt", "height": 1 }
-      ]
-    }
+    "type": "bleachmod:sewn_ground",
+    "biome_source": { "type": "minecraft:fixed", "biome": "minecraft:the_void" }
   }
 }

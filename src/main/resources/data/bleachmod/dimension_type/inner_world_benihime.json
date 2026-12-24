@@ -16,5 +16,5 @@
   "min_y": 0,
   "height": 128,
   "infiniburn": "#minecraft:infiniburn_overworld",
-  "effects": "minecraft:the_end"
+  "effects": "bleachmod:inner_world_benihime"
 }

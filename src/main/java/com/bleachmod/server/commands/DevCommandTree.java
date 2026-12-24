@@ -111,6 +111,7 @@ public final class DevCommandTree {
                         .then(argument("targets", EntityArgument.player())
                                 .executes(ctx -> innerWorldInfo(ctx, EntityArgument.getPlayer(ctx, "targets"))))));
         MirrorCommands.attach(root);
+        SewnCommands.attach(root);
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
     }
