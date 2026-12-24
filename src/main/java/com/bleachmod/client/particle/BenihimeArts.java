@@ -21,12 +21,12 @@ import static com.bleachmod.client.particle.CrimsonThread.*;
 import static com.bleachmod.common.visual.CrimsonNet.*;
 
 /**
- * The crimson arts of the Shikai of Benihime. Nake: a crescent leaves the cut and cracks into splinters on whoever it hurts. Shibari: a net is thrown from the blade, opens over the area, falls on it and wraps each body it holds, while it tightens.
- * Chikasumi no Tate is in {@link BenihimeWard}. Hiasobi alone: a thread leaves the blade with three beads, and one bursts on each of its three blows. Hiasobi over that net: the point touches it, beads of fire light up one after the other along the cords, and it all blows up. The server says what begins, who is held and who is hurt; every place is a function of the time, so whatever ends leaves nothing behind.
+ * The crimson arts of Benihime. Nake: a crescent leaves the cut and cracks into splinters on whoever it hurts. Shibari: a net is thrown from the blade, opens over the area, falls on it and wraps each body it holds, while it tightens.
+ * Chikasumi no Tate is in {@link BenihimeWard}, and what the Bankai sews in {@link BenihimeSeams}. Hiasobi alone: a thread leaves the blade with three beads, and one bursts on each of its three blows. Hiasobi over that net: the point touches it, beads of fire light up one after the other along the cords, and it all blows up. The server says what begins, who is held and who is hurt; every place is a function of the time, so whatever ends leaves nothing behind.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class BenihimeArts {
-    private static final int MAX = 24; private static final double LOOSE = 9, SPLINTER = 15, BURN = 17, FAR = 34, SPAN = 1.45;
+    private static final int MAX = 24; private static final double LOOSE = 9, SPLINTER = 15, BURN = 17, FAR = 34, /* from here on only the outline of things; it is measured to the nearest edge */ LAST_FAR = 38, SPAN = 1.45;
     private static final class Art {
         final int id, owner, task; double start; Vec3 from, to; double held = Double.NaN, fire = Double.NaN, blast = Double.NaN, end = Double.NaN, size = BenihimePolicy.NET_RADIUS;
         // the crescent
@@ -47,7 +47,7 @@ public final class BenihimeArts {
 
     public static void accept(BenihimeArtS2C m) {
         var mc = Minecraft.getInstance(); if (mc.level == null) return; double now = ImpactClock.arrival(), began = now - m.age(); var a = ARTS.get(m.id()); int task = m.task();
-        if (BenihimeWard.accept(m, now)) return; if (a == null) { if (task > BenihimeArtS2C.LASH) return; if (ARTS.size() >= MAX) ARTS.remove(ARTS.keySet().iterator().next()); a = new Art(m, began); ARTS.put(m.id(), a); if (a.nake()) aim(mc, a); else if (!a.lash()) land(mc, a); }
+        if (BenihimeWard.accept(m, now) || BenihimeSeams.accept(mc, m, now)) return; if (a == null) { if (task > BenihimeArtS2C.LASH) return; if (ARTS.size() >= MAX) ARTS.remove(ARTS.keySet().iterator().next()); a = new Art(m, began); ARTS.put(m.id(), a); if (a.nake()) aim(mc, a); else if (!a.lash()) land(mc, a); }
         switch (task) {
             case BenihimeArtS2C.HELD -> { if (!Double.isNaN(a.held)) return; a.held = began; hold(a, m.targets()); if (QA) log("held age=%.2f", now - a.start); }
             case BenihimeArtS2C.FIRE -> { if (!Double.isNaN(a.fire)) return; if (Double.isNaN(a.held)) hold(a, m.targets()); a.fire = began; a.size = Math.max(1, m.size()); var who = mc.level.getEntity(a.owner); var way = (who == null ? a.from : who.position()).subtract(a.to); a.entry = entry(way.x, way.z); a.lit = lights(a.entry); }
@@ -86,12 +86,12 @@ public final class BenihimeArts {
     // ---- one frame ----
     static double camX, camY, camZ; private static boolean still; private static int sparks; private static float partial;
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return; drawn = 0; if (ARTS.isEmpty() && BenihimeWard.idle()) return; var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null) { clear(); return; }
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return; drawn = 0; if (ARTS.isEmpty() && BenihimeWard.idle() && BenihimeSeams.idle()) return; var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null) { clear(); return; }
         long start = System.nanoTime(), drawing = 0; partial = e.getPartialTick(); double now = ImpactClock.now(partial); var cam = e.getCamera().getPosition(); camX = cam.x; camY = cam.y; camZ = cam.z; still = VisualComfort.reducedMotion(); sparks = switch (mc.options.particles().get()) { case ALL -> 3; case DECREASED -> 2; case MINIMAL -> 1; }; quads = 0;
-        ARTS.values().removeIf(a -> !step(mc, a, now)); BenihimeWard.step(now); double[] eye = BenihimeWard.eye(new BenihimeWard.RenderLevelStageEventView(new Vec3(e.getCamera().getLookVector()), e.getCamera().getLeftVector(), e.getCamera().getUpVector(), 1 / e.getProjectionMatrix().m00(), 1 / e.getProjectionMatrix().m11())); var look = e.getCamera().getLookVector(); var buffers = mc.renderBuffers().bufferSource();
+        ARTS.values().removeIf(a -> !step(mc, a, now)); BenihimeWard.step(now); BenihimeSeams.step(mc, now, e.getCamera(), 1 / e.getProjectionMatrix().m00(), 1 / e.getProjectionMatrix().m11(), partial, still, sparks); double[] eye = BenihimeWard.eye(new BenihimeWard.RenderLevelStageEventView(new Vec3(e.getCamera().getLookVector()), e.getCamera().getLeftVector(), e.getCamera().getUpVector(), 1 / e.getProjectionMatrix().m00(), 1 / e.getProjectionMatrix().m11())); var look = e.getCamera().getLookVector(); var buffers = mc.renderBuffers().bufferSource();
         var model = com.mojang.blaze3d.systems.RenderSystem.getModelViewStack(); model.pushPose(); model.mulPoseMatrix(e.getPoseStack().last().pose()); com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
         for (int pass = 0; pass < 3; pass++) { // solid, the glass of the shields, light
-            begin(pass == 2, look.x(), look.y(), look.z()); int before = quads; if (pass != 1) for (var a : ARTS.values()) { mine = own(a, mc); aiming = mine && a.nake(); if (a.nake()) nake(a, now); else if (a.lash()) lash(a, now); else net(mc, a, now); } aiming = false; BenihimeWard.draw(mc, now, partial, pass, eye, still, sparks); if (quads == before) { SenkeiSwords.drop(); continue; }
+            begin(pass == 2, look.x(), look.y(), look.z()); int before = quads; if (pass != 1) for (var a : ARTS.values()) { mine = own(a, mc); aiming = mine && a.nake(); if (a.nake()) nake(a, now); else if (a.lash()) lash(a, now); else net(mc, a, now); } aiming = false; if (pass != 1) BenihimeSeams.draw(mc, now); BenihimeWard.draw(mc, now, partial, pass, eye, still, sparks); if (quads == before) { SenkeiSwords.drop(); continue; }
             long from = System.nanoTime(); var type = light ? SenkeiSwords.Types.LIGHT : pass == 1 ? SenkeiSwords.Types.VEIL : SenkeiSwords.Types.BLADE; SenkeiSwords.hand(buffers.getBuffer(type)); buffers.endBatch(type); drawing += System.nanoTime() - from;
         }
         model.popPose(); com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix(); drawn = quads; drawNs = drawing; costNs = System.nanoTime() - start - drawing;
@@ -140,7 +140,7 @@ public final class BenihimeArts {
         int n = (k < 6 ? 4 : 2) * sparks; for (int i = 0; i < n; i++) { double turn = hash(i, 11 + k) * 6.283, push = .06 + .16 * hash(i, 12 + k); splinter(i + k * 31, t, x + a.s[0] * Math.cos(turn) * .3, y + Math.sin(turn) * .4 * big, z + a.s[2] * Math.cos(turn) * .3, a.fx * .26 + a.s[0] * Math.cos(turn) * push, a.fy * .2 + Math.sin(turn) * push + .07, a.fz * .26 + a.s[2] * Math.cos(turn) * push, .30 * big, away); }
     }
     /** A curved claw that flies on, slows down, turns and closes. */
-    private static void splinter(int seed, double t, double x, double y, double z, double vx, double vy, double vz, double size, double away) {
+    static void splinter(int seed, double t, double x, double y, double z, double vx, double vy, double vz, double size, double away) {
         double life = SPLINTER * (.55 + .45 * hash(seed, 3)); if (t >= life || light && away > 18 || away > FAR && seed % 3 != 0) return; double run = still ? t * .4 : (1 - Math.exp(-.20 * t)) / .20, left = 1 - Math.pow(t / life, 2.2), l = size * (.7 + .8 * hash(seed, 4)) * left, spin = still ? 0 : (hash(seed, 5) - .5) * .5 * t, v = Math.max(.01, Math.sqrt(vx * vx + vy * vy + vz * vz)), dx = vx / v, dy = vy / v, dz = vz / v, c = Math.cos(spin + seed), s = Math.sin(spin + seed);
         double qx = -dz, qz = dx, q = Math.max(.01, Math.hypot(qx, qz)); qx /= q; qz /= q; double ax = dx * c + qx * s * .6, ay = dy * c + s * .8, az = dz * c + qz * s * .6, wx = -dx * s + qx * c * .6, wy = -dy * s + c * .8, wz = -dz * s + qz * c * .6; x += vx * run; y += vy * run - .006 * t * t; z += vz * run;
         for (int j = 0; j < 4; j++) { double u = j / 1.5 - 1, bow = .38 * (1 - u * u); set(j, x + (ax * u + wx * bow) * l, y + (ay * u + wy * bow) * l, z + (az * u + wz * bow) * l, .15 * l * (j == 0 ? .5 : j == 3 ? 0 : 1)); } cord(4, away);
@@ -168,7 +168,7 @@ public final class BenihimeArts {
     private static void field(Art a, boolean falling, double t, double at, double r, double loose, boolean burst, double lit, double away) {
         int parts = away < 14 ? 3 : away < 34 ? 2 : 1; double open = falling ? BenihimePolicy.NET_RADIUS * spread(t) : r, fresh = falling ? 0 : Double.isNaN(a.held) ? 0 : Math.exp(-(at - a.held) / 3), width = .052 * (1 + .55 * fresh);
         for (int e = 0; e < EDGES.length; e++) {
-            int i = EDGES[e][0], j = EDGES[e][1]; double span = length(i, j) * open, w = width * clamp((span - .10) / .9); boolean rim = i >= RIM && j >= RIM; if (rim) w = Math.max(w, .03 * clamp((open - .8) / 1.5)); if (w < .004 || light && away > 30 || away > FAR && !rim && e % 2 == 0) continue; // from there a cord is one pixel wide
+            int i = EDGES[e][0], j = EDGES[e][1]; double span = length(i, j) * open, w = width * clamp((span - .10) / .9); boolean rim = i >= RIM && j >= RIM; if (rim) w = Math.max(w, .03 * clamp((open - .8) / 1.5)); if (w < .004 || light && away > 30 || away > FAR && !rim && e % (away > LAST_FAR ? 4 : 2) != 1) continue; // from there a cord is one pixel wide
             double from = 0, to = 1, up = 0; if (loose > 0) { double late = burst ? hash(e, 7) * 1.2 : hash(e, 7) * 4, k = clamp((loose - late) / (burst ? 2.6 : LOOSE - 4)); if (k >= 1) continue; double u = .25 + .5 * hash(e, 8); from = u * k; to = 1 - (1 - u) * k; up = (burst ? 1.6 : .35) * k; w *= 1 - .5 * k; }
             for (int p = 0; p <= parts; p++) {
                 double u = from + (to - from) * p / parts, x = X[i] + (X[j] - X[i]) * u, z = Z[i] + (Z[j] - Z[i]) * u; double[] c = O;
@@ -182,7 +182,7 @@ public final class BenihimeArts {
     private static final double[] TALL = {1.10, 1.00, .78, .54, .33, .12, .02}, WIDE = {.12, .66, .70, .84, .74, .80, 1.3};
     /** The net around one body: a hood of crossed cords that starts wide, closes on it, and stays with it while the net shrinks. */
     private static void wrap(Art a, double[] b, int k, double age, double now, double free, double lit, boolean inside) {
-        double x = b[0] - camX, y = b[1] - camY, z = b[2] - camZ, away = away(x, y + b[4] / 2, z); if (away > 64) return; if (away > FAR) { if (light || k >= 12) return; for (int c = 0; c < 3; c++) { corner(0, 1, c, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); corner(1, 3, c + 1, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); corner(2, 5, c, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); cord(3, away); } return; } boolean plain = away > 22 || a.bodies.length > 8 && away > 12; int columns = plain ? 3 : 4; double tight = smooth(age / 6), wide = 1 + 1.15 * (1 - tight) + (still ? 0 : .035 * Math.sin(now * .55 + k)) + .8 * smooth(free / LOOSE), sink = smooth(free / LOOSE), w = .030 * Mth.clamp(b[4] / 1.8, .7, 1.8) * (1 - sink); if (w <= .002) return; int hot = lit < 0 ? BODY : SenkeiSwords.mix(BODY, FIRE, .5 * smooth((lit - 11) / 4)), heart = lit < 0 ? CORE : SenkeiSwords.mix(CORE, PALE, smooth((lit - 11) / 4));
+        double x = b[0] - camX, y = b[1] - camY, z = b[2] - camZ, away = away(x, y + b[4] / 2, z); if (away > 64) return; if (away > FAR) { if (light || k >= (away > LAST_FAR ? 6 : 12)) return; for (int c = 0; c < 3; c++) { corner(0, 1, c, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); corner(1, 3, c + 1, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); corner(2, 5, c, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); cord(3, away); } return; } boolean plain = away > 22 || a.bodies.length > 8 && away > 12; int columns = plain ? 3 : 4; double tight = smooth(age / 6), wide = 1 + 1.15 * (1 - tight) + (still ? 0 : .035 * Math.sin(now * .55 + k)) + .8 * smooth(free / LOOSE), sink = smooth(free / LOOSE), w = .030 * Mth.clamp(b[4] / 1.8, .7, 1.8) * (1 - sink); if (w <= .002) return; int hot = lit < 0 ? BODY : SenkeiSwords.mix(BODY, FIRE, .5 * smooth((lit - 11) / 4)), heart = lit < 0 ? CORE : SenkeiSwords.mix(CORE, PALE, smooth((lit - 11) / 4));
         for (int level = inside ? 3 : 0; level + 1 < TALL.length; level++) for (int c = 0; c < columns; c++) for (int side = 0; side < 2; side++) { corner(0, level, c, columns, x, y, z, b, k, wide, tight, sink, w); corner(1, level + 1, side == 0 ? c : c + (level % 2 == 0 ? -1 : 1), columns, x, y, z, b, k, wide, tight, sink, w); cord(2, away, hot, heart); }
         for (int level = 3; level < 4; level++) if (!inside) for (int c = 0; c < columns; c++) { corner(0, level, c, columns, x, y, z, b, k, wide, tight, sink, w * .9); corner(1, level, c + 1, columns, x, y, z, b, k, wide, tight, sink, w * .9); cord(2, away, hot, heart); }
     }
@@ -193,7 +193,7 @@ public final class BenihimeArts {
         if (burst && gone > 1) return; double[] n = {a.to.x + X[a.entry] * r, ground(a, a.entry, r) + .12, a.to.z + Z[a.entry] * r}; double run = smooth((t - FUSE + .8) / (FIRST - FUSE + .8)), tail = smooth((t - FIRST - 1) / 3); double[] tip = BladeTrail.point(a.owner, HELD) ? HELD : null;
         if (tip != null && mine) onBlade(HELD);
         if (tip != null && run > 0 && tail < 1) { for (int j = 0; j < 9; j++) { double u = tail + (Math.max(tail, run) - tail) * j / 8; set(j, tip[0] + (n[0] - tip[0]) * u - camX, tip[1] + (n[1] - tip[1]) * (1 - (1 - u) * (1 - u)) - camY, tip[2] + (n[2] - tip[2]) * u - camZ, .05 * left * (j == 0 ? .3 : 1)); } cord(9, away, SenkeiSwords.mix(BODY, FIRE, .5), PALE); if (run < 1) bead(P[32], P[33], P[34], .16, .6, away); }
-        int every = r < 2.2 ? 4 : r < 4.5 ? 2 : 1; double size = Mth.clamp(.10 + r * .022, .14, .30) * left; for (int i = 0; i < NODES; i++) { if (i != a.entry && (i % every != 0 || away > FAR && i % 3 != 0)) continue; double since = t - a.lit[i]; if (since <= 0) continue; double pop = still ? 1 : since < 1.2 ? 1.25 * smooth(since / .8) : 1.25 - .25 * smooth((since - 1.2) / 1.2), heat = clamp(since / Math.max(1, FIRE_TICKS - a.lit[i])), x = a.to.x + X[i] * r - camX, y = ground(a, i, r) + .10 + size - camY, z = a.to.z + Z[i] * r - camZ; if (sparks > 1 && away < 34) { double d = 1 + size * 1.3 / Math.max(1, away(x, y, z)); flame(x * d, (y + size * .3) * d, z * d, size * (2.2 + 1.8 * heat), size * .85, 0, 0, still ? i : i + t * .8, away); } bead(x, y, z, size * pop, heat, away); }
+        int every = r < 2.2 ? 4 : r < 4.5 ? 2 : 1; double size = Mth.clamp(.10 + r * .022, .14, .30) * left; for (int i = 0; i < NODES; i++) { if (i != a.entry && (i % every != 0 || away > FAR && i % (away > LAST_FAR ? 5 : 3) != 0)) continue; double since = t - a.lit[i]; if (since <= 0) continue; double pop = still ? 1 : since < 1.2 ? 1.25 * smooth(since / .8) : 1.25 - .25 * smooth((since - 1.2) / 1.2), heat = clamp(since / Math.max(1, FIRE_TICKS - a.lit[i])), x = a.to.x + X[i] * r - camX, y = ground(a, i, r) + .10 + size - camY, z = a.to.z + Z[i] * r - camZ; if (sparks > 1 && away < 34) { double d = 1 + size * 1.3 / Math.max(1, away(x, y, z)); flame(x * d, (y + size * .3) * d, z * d, size * (2.2 + 1.8 * heat), size * .85, 0, 0, still ? i : i + t * .8, away); } bead(x, y, z, size * pop, heat, away); }
         for (int k = 0; k < a.bodies.length && k < 16 && away < FAR; k++) { double[] b = a.seen[k]; if (b == null || !Double.isNaN(a.freed[k])) continue; for (int i = 0; i < 3; i++) { double since = t - LAST + 3.4 - i * 1.3; if (since <= 0) continue; double turn = i * 2.1 + k, d = b[3] * .85; bead(b[0] + Math.cos(turn) * d - camX, b[1] + b[4] * (.22 + .27 * i) - camY, b[2] + Math.sin(turn) * d - camZ, .11 * left * smooth(since), clamp(since / 3), away); } }
     }
 
@@ -235,7 +235,7 @@ public final class BenihimeArts {
         double size = a.size, big = Mth.clamp(.62 + size * .05, .65, 1.1), cx = a.to.x - camX, cy = a.to.y - camY, cz = a.to.z - camZ;
         if (light && away > FAR) { flash("hiasobi" + a.id, 0); return; } if (light) { float power = flash("hiasobi" + a.id, Math.max(0, 1 - t / 4)); if (power > .02F) { shine(cx, cy + 1.2, cz, 2 + size * .55, FIRE, .60 * power); for (int k = 0; k < a.bodies.length && k < 8; k++) if (a.seen[k] != null) shine(a.seen[k][0] - camX, a.seen[k][1] + 1 - camY, a.seen[k][2] - camZ, 1.9, FIRE, .5 * power); } }
         if (t < 7) { double ring = size * (.72 + .28 * smooth((t + .4) / 1.4)), w = .20 * big * (1 - smooth(t / 7)); int n = 9; for (int q = 0; q < 4; q++) { for (int j = 0; j < n; j++) { double turn = (q + j / (n - 1.0)) * Math.PI / 2; set(j, cx + Math.cos(turn) * ring, ground(a, cx + camX + Math.cos(turn) * ring, cz + camZ + Math.sin(turn) * ring) + .18 - camY, cz + Math.sin(turn) * ring, w); } cord(n, away, FIRE, PALE); } }
-        int every = size < 2.2 ? 5 : size < 4.5 ? 3 : sparks == 3 ? 1 : 2; if (away > FAR) every *= 3; else if (away > 30) every *= 2; for (int i = 0; i < NODES; i += every) { double s = (t - 1.6 * hash(i, 41)) / (8 + 6 * hash(i, 42)); if (s <= 0 || s >= 1) continue; tongue(a.to.x + X[i] * size * .94 - camX, ground(a, i, size * .94) - camY, a.to.z + Z[i] * size * .94 - camZ, big * (1.1 + 1.3 * hash(i, 43)), .36 * big, s, i, t, away); }
+        int every = size < 2.2 ? 5 : size < 4.5 ? 3 : sparks == 3 ? 1 : 2; if (away > LAST_FAR) every *= 5; else if (away > FAR) every *= 3; else if (away > 30) every *= 2; for (int i = 0; i < NODES; i += every) { double s = (t - 1.6 * hash(i, 41)) / (8 + 6 * hash(i, 42)); if (s <= 0 || s >= 1) continue; tongue(a.to.x + X[i] * size * .94 - camX, ground(a, i, size * .94) - camY, a.to.z + Z[i] * size * .94 - camZ, big * (1.1 + 1.3 * hash(i, 43)), .36 * big, s, i, t, away); }
         double p = (t + .3) / 15; if (p < 1) { pillar(cx, cy, cz, Math.min(a.roof, 9 * big), 1.65 * big * Math.min(1, .3 + .7 * a.roof / (9 * big)), p, t, 5, away); }
         for (int k = 0, shown = 0; k < a.bodies.length && shown < (away > FAR ? 3 : 16); k++) { double[] b = a.seen[k]; if (b == null) continue; boolean hurt = false; for (int id : a.burnt) hurt |= id == a.bodies[k]; if (!hurt) continue; shown++; double x = b[0] - camX, y = b[1] - camY, z = b[2] - camZ, d = Math.max(.5, Math.hypot(x, z)), tall = Mth.clamp(b[4] / 1.8, .7, 2), s = (t - .3 * hash(k, 44)) / (12 + 3 * hash(k, 45)); if (s <= 0 || s >= 1) continue; double back = b[3] * .5 + .55;
             pillar(x + x / d * back, y, z + z / d * back, Math.min(a.roof, 4.6 * tall), tall * Math.min(1, .3 + .7 * a.roof / (4.6 * tall)), s, t, k + 20, away); for (int i = 0; i < (shown > 8 ? 0 : 4); i++) { double turn = i * 1.571 + k, dx = Math.cos(turn), dz = Math.sin(turn), front = -(dx * x + dz * z) / d; tongue(x + dx * (b[3] + .35), y, z + dz * (b[3] + .35), tall * (1.5 - .75 * Math.max(0, front)), .30 * tall, Math.min(1, s * 1.25), i + k * 5, t, away); } }
@@ -254,24 +254,25 @@ public final class BenihimeArts {
     private static boolean rehearsing; private static int turn; private static final Art[] DUMMY = new Art[3];
     /** Java only optimizes what already ran, and the first art of a session must cost the same as the tenth: for five seconds after joining, every part of them is computed a few times per tick and thrown away. */
     public static void rehearse() {
-        var mc = Minecraft.getInstance(); if (!ARTS.isEmpty() || !BenihimeWard.idle() || mc.player == null) return; long until = System.nanoTime() + 3_000_000; camX = camY = camZ = 0; sparks = 3; rehearsing = true;
+        var mc = Minecraft.getInstance(); if (!ARTS.isEmpty() || !BenihimeWard.idle() || !BenihimeSeams.idle() || mc.player == null) return; long until = System.nanoTime() + 3_000_000; camX = camY = camZ = 0; sparks = 3; rehearsing = true;
         if (DUMMY[0] == null) {
             var net = DUMMY[0] = new Art(new BenihimeArtS2C(1, -1, BenihimeArtS2C.NET, 0, Vec3.ZERO, new Vec3(0, -1, 9), 10, List.of()), 0); hold(net, List.of(-2, -3)); net.seen[0] = new double[]{1, -1, 9, .6, 1.95}; net.seen[1] = new double[]{-3, -1, 7, .6, 1.95}; net.burnt = new int[]{-2, -3}; net.entry = RIM; net.lit = lights(RIM); net.tip[1] = net.tip[4] = 1; net.tip[2] = 1; net.aimed = true;
             var cut = DUMMY[1] = new Art(new BenihimeArtS2C(2, -1, BenihimeArtS2C.NAKE, 0, new Vec3(0, 0, 2), new Vec3(0, 0, 16), 0, List.of()), 0); aim(mc, cut); cut.blows.add(new double[]{0, 0, -1, 6, 1.95, .6});
             var fire = DUMMY[2] = new Art(new BenihimeArtS2C(3, -1, BenihimeArtS2C.LASH, 0, new Vec3(0, 0, 1), new Vec3(0, 0, 15), 0, List.of()), 0); for (int k = 0; k < 2; k++) { fire.pulses[k] = 0; fire.places[k] = new double[]{0, 0, 5}; fire.cut[k] = List.of(new double[]{1, -1, 6, 1.95, .6}); }
         }
         var net = DUMMY[0]; while (System.nanoTime() < until) {
-            int k = turn++; begin(k % 2 == 1, 0, 0, 1); double t = k / 2 % 20; aiming = k % 8 == 7; switch (k / 2 % 5) {
+            int k = turn++; begin(k % 2 == 1, 0, 0, 1); double t = k / 2 % 20; aiming = k % 8 == 7; switch (k / 2 % 8) {
                 case 0 -> { net.held = net.fire = net.blast = Double.NaN; net(mc, net, t); }
                 case 1 -> { net.held = 0; net.fire = net.blast = Double.NaN; net(mc, net, t * 4); }
                 case 2 -> { net.held = -30; net.fire = 0; net.size = 7; net.blast = k % 3 == 0 ? 16 : Double.NaN; net(mc, net, k % 3 == 0 ? 16 + t * .8 : Math.min(15.9, t)); }
                 case 3 -> { DUMMY[1].end = k % 3 == 0 ? 0 : Double.NaN; nake(DUMMY[1], t * .5); lash(DUMMY[2], t); }
-                default -> BenihimeWard.rehearse(t * .8);
+                case 4 -> BenihimeWard.rehearse(t * .8);
+                default -> BenihimeSeams.rehearse(mc, k / 2, t);
             } SenkeiSwords.drop();
         }
         light = aiming = rehearsing = false; quads = 0;
     }
-    private static void clear() { ARTS.clear(); BenihimeWard.clear(); }
+    private static void clear() { ARTS.clear(); BenihimeWard.clear(); BenihimeSeams.clear(); }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e) { clear(); }
     @SubscribeEvent public static void unload(net.minecraftforge.event.level.LevelEvent.Unload e) { if (e.getLevel().isClientSide()) clear(); }
 }

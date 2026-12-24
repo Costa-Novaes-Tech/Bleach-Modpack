@@ -91,7 +91,7 @@ public final class SignatureActionVisuals {
                 continue;
             }
             if(v.kind.equals("hakuteiken"))continue; // its light and its petals are drawn by HakuteikenLight
-            if(id.equals("benihime")&&!v.kind.equals("reconstruction"))continue; // no dust from the hand: the arts are drawn on their own, and it covered the aim
+            if(id.equals("benihime"))continue; // no dust from the hand: the arts are drawn on their own, and it covered the aim
             boolean petal=id.equals("senbonzakura");int age=(int)(lastTick-v.start);var f=Vec3.directionFromRotation(0,p.getYRot());var side=new Vec3(-f.z,0,f.x);
             for(int i=0;i<12/scale && budget>0;i++){
                 double a=i*Math.PI*2/(12/scale)+age*.18;Vec3 at;

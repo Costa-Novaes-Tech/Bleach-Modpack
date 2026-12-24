@@ -165,6 +165,7 @@ public final class FluxoQaBootstrap {
             if (what.equals("slay")) { server(p -> { TARGETS.get(0).kill(); TARGETS.get(1).discard(); }); continue; } // one dies and another is gone
             if (what.equals("seal")) { server(p -> { PlayerCapability.get(p).orElse(null).getCharacter().setActiveForm("zanpakuto", "sealed"); SyncHelper.appearance(p); }); continue; }
             if (what.equals("drain")) { server(p -> PlayerCapability.get(p).orElse(null).getResources().setCurrentReiatsu(0)); continue; }
+            if (what.equals("wound")) { server(p -> p.setHealth(6)); continue; } // something to heal
             if (what.equals("die")) { server(p -> { p.setInvulnerable(false); p.kill(); }); continue; }
             if (what.equals("rise")) { mc.player.getAbilities().flying = true; mc.player.onUpdateAbilities(); mc.player.setDeltaMovement(0, .55, .25); continue; }
             if (what.equals("cancel")) { FlowClient.task(com.bleachmod.common.network.s2c.FlowTaskS2C.cancel(mc.player.getId())); continue; }
@@ -369,6 +370,7 @@ public final class FluxoQaBootstrap {
             case "arena" -> { eye = o.add(-9.5, 6.8, run.dist * .5 - 4.5); at = o.add(0, .8, run.dist * .5); }
             case "rival" -> { eye = o.add(1.2, 1.62, run.dist - .8); at = o.add(0, .6, 0); }
             case "captive" -> { var held = TARGETS.isEmpty() ? null : mc.level.getEntity(TARGETS.get(0).getId()); eye = held == null ? o.add(0, 1.6, run.dist) : held.getEyePosition((float) e.getPartialTick()); at = o.add(0, 1.2, 0); if (held != null) { held.setInvisible(true); GardenRenderer.captiveView = held.getId(); } }
+            case "foe" -> { eye = o.add(-2.7, 1.9, run.dist - 2.4); at = o.add(0, 1.0, run.dist); }
             case "sky" -> { eye = o.add(-11, 17, run.dist * .5 - 9); at = o.add(0, 0, run.dist * .5 + 1); }
             case "top" -> { eye = o.add(-.5, 6.2, -2.6); at = o.add(0, 0, 5.0); }
             case "close" -> { eye = o.add(-4.6, 2.2, 1.0); at = o.add(0, 1.2, 3.4); }

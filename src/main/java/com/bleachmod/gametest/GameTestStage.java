@@ -7,11 +7,13 @@ import net.minecraft.gametest.framework.GameTestListener;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
@@ -32,7 +34,7 @@ final class GameTestStage {
     private static final Map<GameTestInfo, Stage> OPEN = new HashMap<>();
     private static long nextKey;
 
-    private record Stage(long key, Set<ChunkPos> chunks) { }
+    private record Stage(long key, Set<ChunkPos> chunks, Map<BlockPos, BlockState> before) { }
 
     private GameTestStage() { }
 
@@ -55,18 +57,31 @@ final class GameTestStage {
     }
 
     /** Only the chunks that hold these positions. */
-    static void at(GameTestHelper helper, BlockPos... positions) {
+    static Stage at(GameTestHelper helper, BlockPos... positions) {
         var chunks = new LinkedHashSet<ChunkPos>();
         for (BlockPos position : positions) chunks.add(new ChunkPos(position));
-        open(helper, chunks);
+        return open(helper, chunks);
     }
 
-    private static void open(GameTestHelper helper, Set<ChunkPos> chunks) {
+    /**
+     * Puts these blocks, and what was there comes back when the test ends, passed or failed: the test world is kept between runs,
+     * and a floor left in the sky stops the line of sight of other tests.
+     */
+    static void build(GameTestHelper helper, Collection<BlockPos> positions, BlockState state) {
+        Stage stage = at(helper, positions.toArray(BlockPos[]::new));
+        for (BlockPos position : positions) {
+            BlockPos fixed = position.immutable();
+            stage.before.putIfAbsent(fixed, helper.getLevel().getBlockState(fixed));
+            helper.getLevel().setBlockAndUpdate(fixed, state);
+        }
+    }
+
+    private static Stage open(GameTestHelper helper, Set<ChunkPos> chunks) {
         GameTestInfo test = ObfuscationReflectionHelper.getPrivateValue(GameTestHelper.class, helper, "f_127595_");
         if (test == null) throw new IllegalStateException("Test info not found");
         Stage stage = OPEN.get(test);
         if (stage == null) {
-            stage = new Stage(nextKey++, new LinkedHashSet<>());
+            stage = new Stage(nextKey++, new LinkedHashSet<>(), new LinkedHashMap<>());
             OPEN.put(test, stage);
             test.addListener(new Release());
         }
@@ -74,6 +89,7 @@ final class GameTestStage {
         for (ChunkPos chunk : chunks)
             if (stage.chunks.add(chunk)) source.addRegionTicket(TICKET, chunk, ENTITY_TICKING, stage.key);
         await(helper.getLevel(), chunks);
+        return stage;
     }
 
     /** For tests that already keep their own chunks loaded: only waits. */
@@ -98,6 +114,7 @@ final class GameTestStage {
         private static void release(GameTestInfo test) {
             Stage stage = OPEN.remove(test);
             if (stage == null) return;
+            stage.before.forEach(test.getLevel()::setBlockAndUpdate);
             var source = test.getLevel().getChunkSource();
             for (ChunkPos chunk : stage.chunks) source.removeRegionTicket(TICKET, chunk, ENTITY_TICKING, stage.key);
         }

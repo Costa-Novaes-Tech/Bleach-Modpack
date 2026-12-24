@@ -14,11 +14,15 @@ import java.util.function.Supplier;
  * SHIELD: it stands in front of its owner and can still take {@code size}. LASH: a thread with three beads, {@code from} there {@code to} there.
  * HIT: the crescent, or the bead whose turn it is, really hurt {@code targets}. BLAST: so did the fire, and the net is gone. END: it stopped at {@code to}, whatever it was doing.
  * TOUCH: the shield took a blow that came from {@code to}, and {@code size} is left. BREAK: that was more than it could take.
+ * The Bankai. CUT: needles go {@code from} there to open {@code to}. EXPOSED: those {@code targets} stay opened, by {@code size} cuts, for sixty ticks. MEND: its owner sews up {@code targets}; with {@code size} 0 it is one stitch, already over. PATH: the way {@code to} there is being torn open. WAY: it is open, {@code from} there; {@code size} 1 is through the air. STITCH: the last stitch, around {@code to}.
+ * There a HIT is a cut, a pulse of the cure or a pulse of the last stitch, with whoever it reached, and BLAST is the last of them. PASS: {@code targets} went through the way.
  */
 public record BenihimeArtS2C(int id, int owner, int task, int age, Vec3 from, Vec3 to, float size, List<Integer> targets) {
-    public static final int NAKE = 0, NET = 1, HELD = 2, FIRE = 3, SHIELD = 4, LASH = 5, HIT = 6, BLAST = 7, END = 8, TOUCH = 9, BREAK = 10, MAX_TARGETS = 64, MAX_AGE = 200;
+    public static final int NAKE = 0, NET = 1, HELD = 2, FIRE = 3, SHIELD = 4, LASH = 5, HIT = 6, BLAST = 7, END = 8, TOUCH = 9, BREAK = 10, CUT = 11, EXPOSED = 12, MEND = 13, PATH = 14, WAY = 15, STITCH = 16, PASS = 17, MAX_TARGETS = 64, MAX_AGE = 200;
+    /** What it is doing, and not something that happened. */
+    public boolean state() { return task <= LASH || task >= CUT && task <= STITCH; }
     public boolean valid() {
-        return id > 0 && owner >= 0 && task >= NAKE && task <= BREAK && age >= 0 && age <= MAX_AGE && finite(from) && finite(to) && from.distanceToSqr(to) <= 64 * 64 && Float.isFinite(size) && size >= 0 && size <= 24
+        return id > 0 && owner >= 0 && task >= NAKE && task <= PASS && age >= 0 && age <= MAX_AGE && finite(from) && finite(to) && from.distanceToSqr(to) <= 64 * 64 && Float.isFinite(size) && size >= 0 && size <= 24
                 && targets.size() <= MAX_TARGETS && targets.stream().allMatch(t -> t >= 0) && new HashSet<>(targets).size() == targets.size();
     }
     private static boolean finite(Vec3 p) { return Double.isFinite(p.x) && Double.isFinite(p.y) && Double.isFinite(p.z); }

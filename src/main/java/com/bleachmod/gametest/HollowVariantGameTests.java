@@ -191,10 +191,9 @@ public final class HollowVariantGameTests {
         var pos = h.absolutePos(new BlockPos(1, 1, 1));
         double y = h.getLevel().getMaxBuildHeight() - 32;
         GameTestStage.around(h, net.minecraft.world.phys.Vec3.atCenterOf(pos), 16);
-        for (int x = -3; x <= 4; x++) for (int z = -3; z <= 3; z++) {
-            h.getLevel().setBlockAndUpdate(new BlockPos(pos.getX() + x, (int)y - 1, pos.getZ() + z),
-                    net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
-        }
+        var floor = new java.util.ArrayList<BlockPos>();
+        for (int x = -3; x <= 4; x++) for (int z = -3; z <= 3; z++) floor.add(new BlockPos(pos.getX() + x, (int)y - 1, pos.getZ() + z));
+        GameTestStage.build(h, floor, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
         mob.setPos(pos.getX(), y, pos.getZ());
         // Outside the sum of the two collision radii, but inside melee reach.
         // Overlapping floating fixtures repel each other before the contact tick.

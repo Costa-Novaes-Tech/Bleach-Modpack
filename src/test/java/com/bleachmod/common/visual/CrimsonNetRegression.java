@@ -49,9 +49,9 @@ public final class CrimsonNetRegression {
         yes(CrimsonWard.edge(CrimsonWard.REACH, 0) == 1 && CrimsonWard.edge(0, 0) == 0, "Edge");
     }
     public static void packets() {
-        var at = new Vec3(1.5, 64, -3); for (int task = BenihimeArtS2C.NAKE; task <= BenihimeArtS2C.BREAK; task++) {
+        var at = new Vec3(1.5, 64, -3); for (int task = BenihimeArtS2C.NAKE; task <= BenihimeArtS2C.PASS; task++) {
             var m = new BenihimeArtS2C(9, 4, task, 12, at, at.add(3, 0, 9), 7.5F, List.of(3, 8)); yes(m.valid(), "Refused " + task); var b = new FriendlyByteBuf(Unpooled.buffer()); try { BenihimeArtS2C.encode(m, b); yes(m.equals(BenihimeArtS2C.decode(b)) && b.readableBytes() == 0, "Changed on the way " + task); } finally { b.release(); } }
-        for (var bad : List.of(new BenihimeArtS2C(0, 4, 0, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, -1, 0, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 11, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 0, 201, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 0, 0, at, at.add(65, 0, 0), 1, List.of()),
+        for (var bad : List.of(new BenihimeArtS2C(0, 4, 0, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, -1, 0, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 18, 0, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 0, 201, at, at, 1, List.of()), new BenihimeArtS2C(1, 4, 0, 0, at, at.add(65, 0, 0), 1, List.of()),
                 new BenihimeArtS2C(1, 4, 0, 0, at, new Vec3(Double.NaN, 0, 0), 1, List.of()), new BenihimeArtS2C(1, 4, 0, 0, at, at, Float.NaN, List.of()), new BenihimeArtS2C(1, 4, 0, 0, at, at, 25, List.of()), new BenihimeArtS2C(1, 4, 2, 0, at, at, 1, List.of(2, 2)), new BenihimeArtS2C(1, 4, 2, 0, at, at, 1, List.of(-2)))) yes(!bad.valid(), "Accepted " + bad);
     }
 }

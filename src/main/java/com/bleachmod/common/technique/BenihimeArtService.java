@@ -22,7 +22,7 @@ import java.util.function.Consumer;
 public final class BenihimeArtService {
     private static final double RANGE = 96;
     private static final class Art {
-        final int id; final ServerPlayer owner; final ServerLevel level; final Vec3 from, to; int task; long since; float size; List<Integer> targets = List.of(); boolean changed, over;
+        final int id; final ServerPlayer owner; final ServerLevel level; Vec3 from, to; int task; long since; float size; List<Integer> targets = List.of(); boolean changed, over;
         /** Players as objects: who dies comes back as another one, with an empty screen. */
         final Set<ServerPlayer> told = Collections.newSetFromMap(new IdentityHashMap<>()); final List<BenihimeArtS2C> events = new ArrayList<>();
         Art(int id, ServerPlayer owner, int task, Vec3 from, Vec3 to, float size) { this.id = id; this.owner = owner; level = owner.serverLevel(); this.task = task; this.from = from; this.to = to; this.size = size; since = level.getGameTime(); }
@@ -35,6 +35,12 @@ public final class BenihimeArtService {
     /** Returns the id to follow it with; 0 is nobody. */
     static int open(ServerPlayer p, int task, Vec3 from, Vec3 to, float size) { next = next == Integer.MAX_VALUE ? 1 : next + 1; ACTIVE.put(next, new Art(next, p, task, from, to, size)); return next; }
     static void change(int id, int task, double size, Collection<? extends LivingEntity> targets) { var a = ACTIVE.get(id); if (a == null || a.over) return; a.task = task; a.since = a.level.getGameTime(); a.size = (float) size; a.targets = ids(targets); a.changed = true; }
+    /** The same art goes on somewhere else. */
+    static void move(int id, int task, Vec3 from, Vec3 to, double size) { var a = ACTIVE.get(id); if (a == null || a.over) return; a.from = from; a.to = to; change(id, task, size, List.of()); }
+    /** A single stitch on that body, and nothing more to tell. */
+    static void stitch(ServerPlayer p, LivingEntity on) { int id = open(p, BenihimeArtS2C.MEND, on.position(), on.position(), 0); change(id, BenihimeArtS2C.MEND, 0, List.of(on)); ACTIVE.get(id).over = true; }
+    /** Of those it holds, only these stay, and its age goes on. With none left it is over, and there is nothing to end on the screen. */
+    static void keep(int id, java.util.function.IntPredicate stays) { var a = ACTIVE.get(id); if (a == null || a.over) return; var left = a.targets.stream().filter(stays::test).toList(); if (left.size() == a.targets.size()) return; a.targets = left; a.changed = true; a.over = left.isEmpty(); }
     /** These were hurt on this tick. */
     static void hurt(int id, int task, Vec3 at, Collection<? extends LivingEntity> targets) { var a = ACTIVE.get(id); if (a == null || a.over) return; a.events.add(a.message(task, at, ids(targets))); if (task == BenihimeArtS2C.BLAST) a.over = true; }
     /** The shield took a blow from there. With nothing left, it breaks. */

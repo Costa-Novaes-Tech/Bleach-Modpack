@@ -47,6 +47,9 @@ public final class MvpRegressionTest {
         test("Nake crescent flies with its damage",com.bleachmod.common.visual.CrimsonNetRegression::crescentFliesWithTheDamage);
         test("Benihime shield is as wide as its rule",com.bleachmod.common.visual.CrimsonNetRegression::shieldIsAsWideAsItsRule);
         test("Benihime art packets round trip and refuse bad values",com.bleachmod.common.visual.CrimsonNetRegression::packets);
+        test("Benihime last seam stays inside its area",com.bleachmod.common.visual.CrimsonSeamRegression::lastSeamStaysInsideItsArea);
+        test("Each pulse of the last stitch closes its section",com.bleachmod.common.visual.CrimsonSeamRegression::eachPulseClosesItsSection);
+        test("Benihime sews bodies on the ticks of its rules",com.bleachmod.common.visual.CrimsonSeamRegression::bodiesAreSewnOnTheirTicks);
         test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
         test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);
         test("Ikka swords come from every side",com.bleachmod.common.visual.SenkeiRegression::swordsComeFromEverySide);
