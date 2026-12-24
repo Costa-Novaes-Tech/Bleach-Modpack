@@ -21,15 +21,15 @@ import static com.bleachmod.client.particle.CrimsonThread.*;
 import static com.bleachmod.common.visual.CrimsonNet.*;
 
 /**
- * The crimson arts of Benihime. Nake: a crescent leaves the cut and cracks into splinters on whoever it hurts. Shibari: a net is thrown from the blade, opens over the area, falls on it and wraps each body it holds, while it tightens.
+ * The crimson arts of Benihime. Nake: a torn sheet of red leaves the cut, its smooth front where it hurts, and goes to shreds on whoever it meets. Shibari: a net is thrown from the blade, opens over the area, falls on it and wraps each body it holds, while it tightens.
  * Chikasumi no Tate is in {@link BenihimeWard}, and what the Bankai sews in {@link BenihimeSeams}. Hiasobi alone: a thread leaves the blade with three beads, and one bursts on each of its three blows. Hiasobi over that net: the point touches it, beads of fire light up one after the other along the cords, and it all blows up. The server says what begins, who is held and who is hurt; every place is a function of the time, so whatever ends leaves nothing behind.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class BenihimeArts {
-    private static final int MAX = 24; private static final double LOOSE = 9, SPLINTER = 15, BURN = 17, FAR = 34, /* from here on only the outline of things; it is measured to the nearest edge */ LAST_FAR = 38, SPAN = 1.45;
+    private static final int MAX = 24; private static final double LOOSE = 9, SPLINTER = 15, BURN = 17, SHEET = 4.4, FAR = 34, /* from here on only the outline of things; it is measured to the nearest edge */ LAST_FAR = 38, SPAN = 2.1;
     private static final class Art {
         final int id, owner, task; double start; Vec3 from, to; double held = Double.NaN, fire = Double.NaN, blast = Double.NaN, end = Double.NaN, size = BenihimePolicy.NET_RADIUS;
-        // the crescent
+        // the sheet of Nake
         double fx, fy, fz, reach; double[] s, o; int hits; final List<double[]> blows = new ArrayList<>(); 
         // the net
         final double[] tip = new double[6]; boolean aimed; double high = 5.5, roof = 99; final float[] ground = new float[CELLS * CELLS]; int sounded; { Arrays.fill(ground, Float.NaN); } int[] bodies = {}; double[] freed = {}; double[][] seen = {}; double[] lit; int entry; int[] burnt = {};
@@ -122,29 +122,31 @@ public final class BenihimeArts {
     // ---- Nake ----
     private static void nake(Art a, double now) {
         double x0 = a.from.x - camX, y0 = a.from.y - camY, z0 = a.from.z - camZ, age = now - a.start, gone = Double.isNaN(a.end) ? -1 : now - a.end, run = flown(age, a.reach), half = SPAN * (aiming ? .85 : 1), away = away(x0 + a.fx * run, y0 + a.fy * run, z0 + a.fz * run); if (away > 80) return;
-        double grown = .40 + .60 * smooth((age - .4) / 2), hx = x0 + a.fx * run, hy = y0 + a.fy * run, hz = z0 + a.fz * run, h = half * grown, bx = hx - a.o[0] * h * .74, by = hy - a.o[1] * h * .74, bz = hz - a.o[2] * h * .74;
-        if (gone < 0) {
-            crescent(bx, by, bz, a.s, a.o, h, aiming ? clamp((run - 1) / 3) : 1, a.hits, away);
-            for (int i = 0; i < 5; i++) { double u = (i - 2) * .40, in = .30 * Math.sqrt(1 - u * u) - .02, long0 = Math.min(Math.max(0, run - 1.4), (still ? 1.0 : 2.1) * (1 - .22 * Math.abs(i - 2)) * (.8 + .4 * hash(i, a.id))), px = bx + a.s[0] * h * u + a.o[0] * h * (.74 * (1 - u * u) - in), py = by + a.s[1] * h * u + a.o[1] * h * (.74 * (1 - u * u) - in), pz = bz + a.s[2] * h * u + a.o[2] * h * (.74 * (1 - u * u) - in); if (long0 < .2) continue;
-                for (int j = 0; j < 4; j++) { double k = j / 3.0; set(j, px - a.fx * long0 * k, py - a.fy * long0 * k, pz - a.fz * long0 * k, .065 * h * (1 - k) * (1 - .22 * Math.abs(i - 2))); } cord(4, away); }
-        } else if (gone < SPLINTER) { int n = 5 * sparks; for (int i = 0; i < n; i++) { double u = (i + .5) / n * 2 - 1, b = .74 * (1 - u * u); splinter(i + a.id * 7, gone, bx + a.s[0] * h * u + a.o[0] * h * b, by + a.s[1] * h * u + a.o[1] * h * b, bz + a.s[2] * h * u + a.o[2] * h * b, a.fx * .30 + a.s[0] * u * .16, a.fy * .30 + a.s[1] * u * .16 + .05, a.fz * .30 + a.s[2] * u * .16, .34 * h, away); } }
-        if (!aiming && age < 6) { // the cut itself, around the shoulder, in the plane of the crescent: it is drawn from high to low with the sword, and closes the same way
-            double head = smooth((age - .2) / 2.6), tail = smooth((age - 2.4) / 3.4); if (head > tail + .03) { for (int j = 0; j < 12; j++) { double u = tail + (head - tail) * j / 11, turn = 1.35 - 2.5 * u, c = Math.cos(turn) * 1.95, s = Math.sin(turn) * 1.55, w = .13 * Math.pow(Math.sin(Math.PI * (.08 + .84 * j / 11.0)), .8) * (1 - .5 * tail); set(j, x0 + a.fx * c + a.s[0] * s, y0 + .25 + a.fy * c + a.s[1] * s, z0 + a.fz * c + a.s[2] * s, w); } cord(12, away(x0, y0, z0)); } }
+        double grown = .45 + .55 * smooth((age - .2) / 2), hx = x0 + a.fx * run, hy = y0 + a.fy * run, hz = z0 + a.fz * run, h = half * grown, wave = still ? a.id : now * .7 + a.id, tall = Math.min(SHEET, .6 + run * .9), torn = gone < 0 ? 0 : smooth(gone / 6);
+        sheet(hx, hy, hz, a.s, a.o, a.fx, a.fy, a.fz, h, tall, torn, wave, a.id, away); // its front is where it already hurt
+        if (gone >= 0 && gone < SPLINTER) { int n = 6 * sparks; for (int i = 0; i < n; i++) { double u = (i + .5) / n * 2 - 1, b = -.60 * u * u, back = tall * .7 * hash(i, a.id); splinter(i + a.id * 7, gone, hx + a.s[0] * h * u + a.o[0] * h * b - a.fx * back, hy + a.s[1] * h * u + a.o[1] * h * b - a.fy * back, hz + a.s[2] * h * u + a.o[2] * h * b - a.fz * back, a.fx * .24 + a.s[0] * u * .14, a.fy * .24 + a.s[1] * u * .14 + .05, a.fz * .24 + a.s[2] * u * .14, .42 * h, away); } }
+        if (!aiming && age < 7) sweep(a, age, x0, y0 + .25, z0);
         for (int b = 0; b < a.blows.size() && b < 16; b++) blow(a, a.blows.get(b), b, now);
     }
-    /** What the crescent does to a body: a short star of cuts beside it, and splinters that go on with the blow. */
+    /** The cut itself, around the shoulder, in the plane of the sheet: a sector of the same red that opens from high to low behind the sword, torn where it began. */
+    private static void sweep(Art a, double age, double x, double y, double z) {
+        if (light) return; double head = smooth((age - .2) / 2.6), tail = smooth((age - 2.6) / 4); if (head <= tail + .03) return; int n = 10; double ox = 0, oy = 0, oz = 0, ix = 0, iy = 0, iz = 0; int before = 0;
+        for (int j = 0; j <= n; j++) { double u = tail + (head - tail) * j / n, turn = 1.45 - 2.7 * u, c = Math.cos(turn), s = Math.sin(turn), out = 2.05, deep = Math.sin(Math.PI * Math.min(1, .12 + .88 * j / n)) * (j % 2 == 0 ? 1.15 : .62) * (1 - .6 * tail), in = Math.max(.75, out - .12 - deep); double qx = x + (a.fx * c + a.s[0] * s) * out, qy = y + (a.fy * c + a.s[1] * s) * out, qz = z + (a.fz * c + a.s[2] * s) * out, wx = x + (a.fx * c + a.s[0] * s) * in, wy = y + (a.fy * c + a.s[1] * s) * in, wz = z + (a.fz * c + a.s[2] * s) * in; int tint = j % 2 == 0 ? RED : RED_LOW;
+            if (j > 0) { vertex(ox, oy, oz, RED_LIT, 255); vertex(qx, qy, qz, RED_LIT, 255); vertex(wx, wy, wz, tint, 255); vertex(ix, iy, iz, before, 255); quads++; } ox = qx; oy = qy; oz = qz; ix = wx; iy = wy; iz = wz; before = tint; }
+    }
+    /** What the sheet does to a body: short dark red cuts beside it, and shreds that go on with the blow. */
     private static void blow(Art a, double[] at, int k, double now) {
         double t = now - at[0]; if (t > SPLINTER) return; double x = at[1] - camX, y = at[2] + at[4] * .55 - camY, z = at[3] - camZ, away = away(x, y, z), big = Mth.clamp(at[4] / 1.8, .7, 2); if (away > 64) return;
         if (t < 5) { double open = smooth((t + .8) / 1.6), thin = 1 - smooth(t / 5); for (int i = 0; i < 5; i++) { double turn = i * 1.2566 + .5 + k, c = Math.cos(turn), s = Math.sin(turn), in = .30 * big, out = (.75 + .75 * hash(i, k + a.id)) * big * open; // it leaves the middle of the body clear
-            for (int j = 0; j < 3; j++) { double r = in + out * j / 2; set(j, x + (a.s[0] * c - a.fx * .25) * r - a.fx * .35, y + (a.s[1] * c + s * .8) * r, z + (a.s[2] * c - a.fz * .25) * r - a.fz * .35, .085 * big * thin * (2 - j) / 2); } cord(3, away); } }
-        if (light) { float power = flash("nake" + a.id, Math.max(0, 1 - t / 3)); if (power > .02F) shine(x - a.fx * .4, y, z - a.fz * .4, 1.15 * big, HALO, .65 * power); }
+            for (int j = 0; j < 3; j++) { double r = in + out * j / 2; set(j, x + (a.s[0] * c - a.fx * .25) * r - a.fx * .35, y + (a.s[1] * c + s * .8) * r, z + (a.s[2] * c - a.fz * .25) * r - a.fz * .35, .13 * big * thin * (2 - j) / 2); } cord(3, away, RED, RED); } }
+        if (light) { float power = flash("nake" + a.id, Math.max(0, 1 - t / 3)); if (power > .02F) shine(x - a.fx * .4, y, z - a.fz * .4, 1.0 * big, RED_LIT, .45 * power); }
         int n = (k < 6 ? 4 : 2) * sparks; for (int i = 0; i < n; i++) { double turn = hash(i, 11 + k) * 6.283, push = .06 + .16 * hash(i, 12 + k); splinter(i + k * 31, t, x + a.s[0] * Math.cos(turn) * .3, y + Math.sin(turn) * .4 * big, z + a.s[2] * Math.cos(turn) * .3, a.fx * .26 + a.s[0] * Math.cos(turn) * push, a.fy * .2 + Math.sin(turn) * push + .07, a.fz * .26 + a.s[2] * Math.cos(turn) * push, .30 * big, away); }
     }
     /** A curved claw that flies on, slows down, turns and closes. */
     static void splinter(int seed, double t, double x, double y, double z, double vx, double vy, double vz, double size, double away) {
         double life = SPLINTER * (.55 + .45 * hash(seed, 3)); if (t >= life || light && away > 18 || away > FAR && seed % 3 != 0) return; double run = still ? t * .4 : (1 - Math.exp(-.20 * t)) / .20, left = 1 - Math.pow(t / life, 2.2), l = size * (.7 + .8 * hash(seed, 4)) * left, spin = still ? 0 : (hash(seed, 5) - .5) * .5 * t, v = Math.max(.01, Math.sqrt(vx * vx + vy * vy + vz * vz)), dx = vx / v, dy = vy / v, dz = vz / v, c = Math.cos(spin + seed), s = Math.sin(spin + seed);
         double qx = -dz, qz = dx, q = Math.max(.01, Math.hypot(qx, qz)); qx /= q; qz /= q; double ax = dx * c + qx * s * .6, ay = dy * c + s * .8, az = dz * c + qz * s * .6, wx = -dx * s + qx * c * .6, wy = -dy * s + c * .8, wz = -dz * s + qz * c * .6; x += vx * run; y += vy * run - .006 * t * t; z += vz * run;
-        for (int j = 0; j < 4; j++) { double u = j / 1.5 - 1, bow = .38 * (1 - u * u); set(j, x + (ax * u + wx * bow) * l, y + (ay * u + wy * bow) * l, z + (az * u + wz * bow) * l, .15 * l * (j == 0 ? .5 : j == 3 ? 0 : 1)); } cord(4, away);
+        for (int j = 0; j < 4; j++) { double u = j / 1.5 - 1, bow = .38 * (1 - u * u); set(j, x + (ax * u + wx * bow) * l, y + (ay * u + wy * bow) * l, z + (az * u + wz * bow) * l, (ink ? .15 : .19) * l * (j == 0 ? .5 : j == 3 ? 0 : 1)); } if (ink) cord(4, away); else if (!light) cord(4, away, RED, RED);
     }
 
     // ---- Shibari, and Hiasobi over it ----

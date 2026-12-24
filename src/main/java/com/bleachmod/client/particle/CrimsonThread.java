@@ -5,7 +5,7 @@ import static com.bleachmod.common.visual.CrimsonNet.*;
 
 /**
  * The crimson stroke every art of Benihime is made of: a round cord with a dark outline, a crimson body that is brighter along its middle, a pale core and a halo. It always turns its width to whoever looks, so it has the same thickness from every side.
- * Also the solids built the same way: a crescent with a real edge and thickness, a bead of fire, a tongue of flame. Unlit, so it reads the same by day and by night. Everything is relative to the camera.
+ * Also the solids built the same way: the torn sheet of Nake, a bead of fire, a tongue of flame. Unlit, so it reads the same by day and by night. Everything is relative to the camera.
  */
 final class CrimsonThread {
     static final int DARK = 0x26040E, DEEP = 0x8E0A2A, BODY = 0xE3143F, CORE = 0xFFD0D8, HALO = 0xFF2450, FIRE = 0xFF7A24, PALE = 0xFFE9B0;
@@ -80,26 +80,31 @@ final class CrimsonThread {
                 if (i > 0) { int deep = k == 1 ? SenkeiSwords.mix(c, DEEP, .8 * (1 - s)) : c; vertex(px - ax * pw, py, pz - az * pw, deep, 255); vertex(px + ax * pw, py, pz + az * pw, deep, 255); vertex(qx + ax * qw, qy, qz + az * qw, c, 255); vertex(qx - ax * qw, qy, qz - az * qw, c, 255); quads++; } px = qx; py = qy; pz = qz; pw = qw; } }
     }
 
-    // ---- the crescent ----
-    private static final int SECTIONS = 17; private static final double[][] RING = new double[SECTIONS][12]; private static final double[] MID = new double[SECTIONS * 3];
+    // ---- the sheet of Nake ----
+    static final int RED = 0xAE1024, RED_LIT = 0xC8162C, RED_LOW = 0x7C0A1A, RED_END = 0x560612, VEIN = 0x3E0510;
+    /** Its long points, uneven and few: between them it is whole. */
+    private static final double[] TEETH = {0, .8, 0, 0, 1.25, 0, .95, 0, 0, 1.1, 0, 0, .9, 1.0, 0};
+    private static final int COLUMNS = 15; private static final double[] FRONT = new double[COLUMNS * 3], LONG = new double[COLUMNS], FULL = new double[COLUMNS]; private static final double[] ROW = {0, .32, .70, 1}, SWELL = {0, 1, .6, 0}; private static final double[] M = new double[3];
     /**
-     * A blade of energy with a real edge: a lens in section, pale where it cuts and dark behind. {@code s}: along the cut; {@code o}: where its belly points. Both are unit and square to each other. {@code half}: half of its span. {@code cracks}: how many places already gave way.
+     * A sheet of solid red, thick as cloth in the wind: its front edge is smooth and curved, its back edge is torn in long uneven points, and dark veins run back along it. No light, no pale heart.
+     * {@code x, y, z}: the middle of its front, which is where it reaches. {@code s}: along the cut; {@code o}: where its belly points; {@code f}: the way it flies. {@code half}: half of its span; {@code tall}: how far back it hangs; {@code torn}: 0 whole, 1 nothing left.
      */
-    static void crescent(double x, double y, double z, double[] s, double[] o, double half, double thin, int cracks, double away) {
-        double nx = s[1] * o[2] - s[2] * o[1], ny = s[2] * o[0] - s[0] * o[2], nz = s[0] * o[1] - s[1] * o[0], rim = .035 + away * .0022;
-        for (int i = 0; i < SECTIONS; i++) {
-            double u = i / (SECTIONS - 1.0) * 2 - 1, belly = .74 * half * (1 - u * u), full = Math.pow(1 - Math.pow(Math.abs(u), 1.9), .85), crack = i == 5 && cracks > 0 || i == 11 && cracks > 1 || i == 8 && cracks > 2 ? .22 : 1, w = .40 * half * full * thin * crack, t = Math.max(.12 * half * Math.sqrt(full) * thin * crack, away * .0016 * full);
-            double ex = x + s[0] * half * u + o[0] * belly, ey = y + s[1] * half * u + o[1] * belly, ez = z + s[2] * half * u + o[2] * belly, mx = ex - o[0] * w * .45, my = ey - o[1] * w * .45, mz = ez - o[2] * w * .45; double[] r = RING[i];
-            r[0] = ex; r[1] = ey; r[2] = ez; r[3] = mx + nx * t; r[4] = my + ny * t; r[5] = mz + nz * t; r[6] = ex - o[0] * w; r[7] = ey - o[1] * w; r[8] = ez - o[2] * w; r[9] = mx - nx * t; r[10] = my - ny * t; r[11] = mz - nz * t; MID[i * 3] = mx; MID[i * 3 + 1] = my; MID[i * 3 + 2] = mz;
-        }
-        if (light) { for (int i = 0; i < SECTIONS; i++) set(i, MID[i * 3], MID[i * 3 + 1], MID[i * 3 + 2], .17 * half * (1 - Math.pow(Math.abs(i / (SECTIONS - 1.0) * 2 - 1), 2)) * thin); cord(SECTIONS, away); return; }
-        int[] tone = {CORE, BODY, DEEP, SenkeiSwords.mix(BODY, DEEP, .45)};
-        for (int i = 1; i < SECTIONS; i++) for (int f = 0; f < 4; f++) {
-            int a = f * 3, b = (f + 1) % 4 * 3; double[] p = RING[i - 1], q = RING[i]; vertex(p[a], p[a + 1], p[a + 2], tone[f], 255); vertex(p[b], p[b + 1], p[b + 2], tone[(f + 1) % 4], 255); vertex(q[b], q[b + 1], q[b + 2], tone[(f + 1) % 4], 255); vertex(q[a], q[a + 1], q[a + 2], tone[f], 255); quads++;
-            out(p, i - 1, a, rim); out(p, i - 1, b, rim); out(q, i, b, rim); out(q, i, a, rim); quads++; // the same shape, a little larger and behind: the outline
+    static void sheet(double x, double y, double z, double[] s, double[] o, double fx, double fy, double fz, double half, double tall, double torn, double wave, int seed, double away) {
+        if (light || torn >= 1) return; double nx = s[1] * o[2] - s[2] * o[1], ny = s[2] * o[0] - s[0] * o[2], nz = s[0] * o[1] - s[1] * o[0], rim = .022 + away * .0018; int step = away > 34 ? 2 : 1, rows = away > 34 ? 1 : 3;
+        for (int k = 0; k < COLUMNS; k++) { double u = k * 2.0 / (COLUMNS - 1) - 1, belly = -.60 * half * u * u, full = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.4)), .7); FULL[k] = full; FRONT[k * 3] = x + s[0] * half * u + o[0] * belly; FRONT[k * 3 + 1] = y + s[1] * half * u + o[1] * belly; FRONT[k * 3 + 2] = z + s[2] * half * u + o[2] * belly;
+            LONG[k] = tall * (.22 + .78 * full) * (TEETH[k] > 0 ? TEETH[k] * (.85 + .3 * hash(k, seed)) : .50 + .16 * hash(k, seed)) * (1 - torn * (.75 + .25 * hash(k, seed + 1))); }
+        for (int k = 0; k + step < COLUMNS; k += step) {
+            int q = k + step; for (int side = -1; side <= 1; side += 2) { for (int r = 0; r < rows; r++) { double t0 = rows == 1 ? 0 : ROW[r], t1 = rows == 1 ? 1 : ROW[r + 1]; int c0 = tone(r, k, rows), c1 = tone(r + 1, k, rows); put(k, t0, side, s, fx, fy, fz, nx, ny, nz, half, wave, c0); put(q, t0, side, s, fx, fy, fz, nx, ny, nz, half, wave, c0); put(q, t1, side, s, fx, fy, fz, nx, ny, nz, half, wave, c1); put(k, t1, side, s, fx, fy, fz, nx, ny, nz, half, wave, c1); quads++; }
+                if (away < 18 && k > 0 && q < COLUMNS - 1) { double w = .16 + .16 * hash(k, seed + 2), a = .10 + .25 * hash(k, seed + 3); vein(k, a, 0, side, s, fx, fy, fz, nx, ny, nz, half, wave); vein(k, a + .3, w, side, s, fx, fy, fz, nx, ny, nz, half, wave); vein(k, .93, 0, side, s, fx, fy, fz, nx, ny, nz, half, wave); vein(k, a + .3, -w, side, s, fx, fy, fz, nx, ny, nz, half, wave); quads++; } }
+            if (away < 44) { for (int e = 0; e < 2; e++) { double dx = e == 0 ? o[0] : -fx, dy = e == 0 ? o[1] : -fy, dz = e == 0 ? o[2] : -fz, t = e; at(k, t, 0, s, fx, fy, fz, nx, ny, nz, half, wave); double ax = M[0], ay = M[1], az = M[2]; at(q, t, 0, s, fx, fy, fz, nx, ny, nz, half, wave); double r = rim * (e == 0 ? 1 : 1.6); vertex(ax, ay, az, DARK, 255); vertex(M[0], M[1], M[2], DARK, 255); vertex(M[0] + dx * r, M[1] + dy * r, M[2] + dz * r, DARK, 255); vertex(ax + dx * r, ay + dy * r, az + dz * r, DARK, 255); quads++; } }
         }
     }
-    private static void out(double[] r, int i, int a, double rim) {
-        double mx = (r[0] + r[6]) / 2, my = (r[1] + r[7]) / 2, mz = (r[2] + r[8]) / 2, dx = r[a] - mx, dy = r[a + 1] - my, dz = r[a + 2] - mz, l = Math.sqrt(dx * dx + dy * dy + dz * dz), k = l < 1e-4 ? 0 : rim / l, x = r[a] + dx * k, y = r[a + 1] + dy * k, z = r[a + 2] + dz * k, back = 1 + .55 / Math.max(1, Math.sqrt(x * x + y * y + z * z)); vertex(x * back, y * back, z * back, DARK, 255);
+    private static int tone(int row, int k, int rows) { int c = row == 0 ? RED_LIT : rows == 1 ? RED_LOW : row == 1 ? RED : row == 2 ? RED_LOW : RED_END; return k % 2 == 0 ? c : SenkeiSwords.mix(c, VEIN, .22); }
+    /** A place on it: {@code t} from its front to its torn end; {@code side}: which of its faces, 0 between them. */
+    private static void at(double k, double t, int side, double[] s, double fx, double fy, double fz, double nx, double ny, double nz, double half, double wave) {
+        int a = (int) Math.min(COLUMNS - 2, k), b = a + 1; double m = k - a, u = k * 2.0 / (COLUMNS - 1) - 1, l = (LONG[a] + (LONG[b] - LONG[a]) * m) * t, full = FULL[a] + (FULL[b] - FULL[a]) * m, wild = Math.sin(a * 2.7) * .10 * l * t, thick = (t < .32 ? t / .32 : t < .7 ? 1 - (t - .32) * 1.05 : (1 - t) * 2) * .085 * half * full * side, bow = .11 * half * full * Math.sin(Math.PI * t) + Math.sin(k * 1.9 + wave) * .05 * half * t, out = u * l * .10 + wild;
+        M[0] = FRONT[a * 3] + (FRONT[b * 3] - FRONT[a * 3]) * m - fx * l + nx * (thick + bow) + s[0] * out; M[1] = FRONT[a * 3 + 1] + (FRONT[b * 3 + 1] - FRONT[a * 3 + 1]) * m - fy * l + ny * (thick + bow) + s[1] * out; M[2] = FRONT[a * 3 + 2] + (FRONT[b * 3 + 2] - FRONT[a * 3 + 2]) * m - fz * l + nz * (thick + bow) + s[2] * out;
     }
+    private static void put(int k, double t, int side, double[] s, double fx, double fy, double fz, double nx, double ny, double nz, double half, double wave, int c) { at(k, t, side, s, fx, fy, fz, nx, ny, nz, half, wave); vertex(M[0], M[1], M[2], c, 255); }
+    private static void vein(double k, double t, double w, int side, double[] s, double fx, double fy, double fz, double nx, double ny, double nz, double half, double wave) { at(k + .5 + w, t, side, s, fx, fy, fz, nx, ny, nz, half, wave); double e = .014 * side; vertex(M[0] + nx * e, M[1] + ny * e, M[2] + nz * e, VEIN, 255); }
 }
