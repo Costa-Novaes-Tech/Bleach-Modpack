@@ -94,6 +94,7 @@ public final class DevCommandTree {
                     com.bleachmod.common.order.LureService.forceMenos(p);
                 })));
         SpiritCommands.attach(root);
+        MirrorCommands.attach(root);
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
     }
@@ -232,6 +233,7 @@ public final class DevCommandTree {
                     +"/bleachdev progress max | progress points <quantidade>\n"
                     +"/bleachdev order offer|here <tipo> | order clear | lure start|menos\n"
                     +"/bleachdev spirit summon <espírito> [pose] | spirit pose <pose> | spirit clear\n"
+                    +"/bleachdev mirror open [plain] | mirror clear\n"
                     +"Detalhes: /bleachdev help kits|cheats|progress|orders|legacy";
         };
         ctx.getSource().sendSuccess(() -> Component.literal(text),false);

@@ -10,7 +10,7 @@ import java.util.*;
  * per side, nothing is allocated, and sides that look away from the camera are not sent. The bones stay ordinary model parts.
  */
 final class SpiritMesh {
-    /** {@code boxes}: per box, two corners, the texture edges u0..u5 and v0..v2, 1 when its texture has holes, through which its far sides are seen, and where it is drawn: 0 only close, 1 everywhere, 2 only far away. */
+    /** {@code boxes}: per box, two corners, the texture edges u0..u5 and v0..v2, 1 when its texture has holes, through which its far sides are seen, and where it is drawn: 0 only close, 1 everywhere, 2 only far away, 3 only as the image in the mirror. */
     private static final class Bone {
         final ModelPart part; final float[] boxes; final List<Bone> children = new ArrayList<>(); boolean far;
         Bone(ModelPart part, float[] boxes) { this.part = part; this.boxes = boxes; }
@@ -26,8 +26,10 @@ final class SpiritMesh {
         root.mark();
     }
     /** {@code far}: the simple body of the distance. {@code hide}: leave out what looks away. Only where the camera is at the origin and sees in perspective, as in the world. */
-    void render(PoseStack pose, VertexConsumer out, int light, int overlay, boolean hide, boolean far) { this.hide = hide; this.far = far; render(root, pose, out, light, overlay); }
-    private boolean hide, far;
+    void render(PoseStack pose, VertexConsumer out, int light, int overlay, boolean hide, boolean far, boolean image) { this.hide = hide; this.far = far; this.image = image; render(root, pose, out, light, overlay); }
+    private boolean hide, far, image;
+    /** The sword in the mirror keeps a light of its own, as the blades under the trees do, or the night would hide it. */
+    private static final int IMAGE_LIGHT = 12 << 4;
     private void render(Bone bone, PoseStack pose, VertexConsumer out, int light, int overlay) {
         if (!bone.part.visible || far && !bone.far) return; pose.pushPose(); bone.part.translateAndRotate(pose);
         if (bone.boxes.length > 0) boxes(bone.boxes, pose.last(), out, light, overlay);
@@ -36,14 +38,15 @@ final class SpiritMesh {
     private void boxes(float[] b, PoseStack.Pose pose, VertexConsumer out, int light, int overlay) {
         var m = pose.pose(); var n = pose.normal(); n.transform(nx.set(1, 0, 0)); n.transform(ny.set(0, 1, 0)); n.transform(nz.set(0, 0, 1));
         for (int o = 0; o < b.length; o += STRIDE) {
-            if (b[o + 16] == (far ? 0 : 2)) continue;
+            float where = b[o + 16]; if (where == 3 ? !image : where == (far ? 0 : 2)) continue;
+            int lit = where == 3 ? light & ~0xFFFF | java.lang.Math.max(light & 0xFFFF, IMAGE_LIGHT) : light;
             for (int i = 0; i < 8; i++) { m.transformPosition(b[o + ((i & 1) == 0 ? 0 : 3)] / 16, b[o + ((i & 2) == 0 ? 1 : 4)] / 16, b[o + ((i & 4) == 0 ? 2 : 5)] / 16, p); x[i] = p.x; y[i] = p.y; z[i] = p.z; }
             float u0 = b[o + 6], u1 = b[o + 7], u2 = b[o + 8], u3 = b[o + 9], u4 = b[o + 10], u5 = b[o + 11], v0 = b[o + 12], v1 = b[o + 13], v2 = b[o + 14];
             // Bit 0 to 5: the sides at the near and far end of each axis that can be seen.
             int seen = 63; if (hide && b[o + 15] == 0) seen = facing(1, 0) | facing(2, 2) | facing(4, 4);
-            if ((seen & 4) != 0) side(out, 5, 4, 0, 1, u1, v0, u2, v1, ny, -1, light, overlay); if ((seen & 8) != 0) side(out, 3, 2, 6, 7, u2, v1, u3, v0, ny, 1, light, overlay);
-            if ((seen & 1) != 0) side(out, 0, 4, 6, 2, u0, v1, u1, v2, nx, -1, light, overlay); if ((seen & 16) != 0) side(out, 1, 0, 2, 3, u1, v1, u2, v2, nz, -1, light, overlay);
-            if ((seen & 2) != 0) side(out, 5, 1, 3, 7, u2, v1, u4, v2, nx, 1, light, overlay); if ((seen & 32) != 0) side(out, 4, 5, 7, 6, u4, v1, u5, v2, nz, 1, light, overlay);
+            if ((seen & 4) != 0) side(out, 5, 4, 0, 1, u1, v0, u2, v1, ny, -1, lit, overlay); if ((seen & 8) != 0) side(out, 3, 2, 6, 7, u2, v1, u3, v0, ny, 1, lit, overlay);
+            if ((seen & 1) != 0) side(out, 0, 4, 6, 2, u0, v1, u1, v2, nx, -1, lit, overlay); if ((seen & 16) != 0) side(out, 1, 0, 2, 3, u1, v1, u2, v2, nz, -1, lit, overlay);
+            if ((seen & 2) != 0) side(out, 5, 1, 3, 7, u2, v1, u4, v2, nx, 1, lit, overlay); if ((seen & 32) != 0) side(out, 4, 5, 7, 6, u4, v1, u5, v2, nz, 1, lit, overlay);
         }
     }
     private int facing(int corner, int bit) {

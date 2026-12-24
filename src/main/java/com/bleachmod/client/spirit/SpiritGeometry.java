@@ -21,7 +21,7 @@ final class SpiritGeometry {
         float a = 128, b = 64; pending.add(new float[]{x, y, z, x + w, y + h, z + d, u / a, (u + td) / a, (u + td + tw) / a, (u + td + 2 * tw) / a, (u + 2 * td + tw) / a, (u + 2 * td + 2 * tw) / a, v / b, (v + td) / b, (v + td + th) / b, holes, far}); return this;
     }
 
-    /** 75 boxes. */
+    /** 81 boxes. */
     static Map<String, float[]> senbonzakuraBoxes() { return senbonzakuraBones().boxes; }
     private static SpiritGeometry senbonzakuraBones() {
         var g = new SpiritGeometry();
@@ -54,23 +54,24 @@ final class SpiritGeometry {
         g.box(-2.1F, -2.1F, -2.1F, 4.2F, 7.4F, 4.2F, 104, 26, 4, 7, 4, 0, 1).bone("arm_r", "", 0, 0, 0, 0, 0, 0);
         g.box(-2.35F, -1.9F, -2.35F, 4.7F, 5, 4.7F, 28, 28, 5, 5, 5, 0, 1).box(-1.95F, 2.5F, -1.95F, 3.9F, 2.3F, 3.9F, 110, 44, 4, 2, 4, 0, 1).box(-1.45F, 4.5F, -1.6F, 2.9F, 2.3F, 3.2F, 82, 46, 3, 2, 3, 0, 1).bone("fore_r", "", 0, 0, 0, 0, 0, 0);
         g.box(-2.75F, -2.75F, -2.85F, 5.5F, 5.9F, 5.7F, 16, 16, 6, 6, 6, 0, 1).box(-2.95F, 2.75F, -3.05F, 5.9F, 0.75F, 6.1F, 0, 39, 6, 1, 6, 0, 0).bone("sode_r", "", 0, 0, 0, 0, 0, 0);
-        g.box(-0.5F, -2.1F, -0.62F, 1, 5.2F, 1.24F, 12, 29, 1, 5, 1, 0, 1).box(-1.6F, -2.75F, -1.6F, 3.2F, 0.7F, 3.2F, 94, 46, 3, 1, 3, 0, 0).box(-0.32F, -3.5F, -0.6F, 0.64F, 0.8F, 1.2F, 24, 39, 1, 1, 1, 0, 0).box(-0.2F, -11.4F, -0.62F, 0.4F, 8, 1.24F, 120, 26, 1, 8, 1, 0, 1).bone("sword", "", 0, 0, 0, 0, 0, 0);
-        g.box(-0.18F, -6.6F, -0.6F, 0.36F, 6.7F, 1.16F, 96, 28, 1, 7, 1, 0, 0).box(-0.15F, -7.7F, -0.2F, 0.3F, 1.2F, 0.72F, 24, 41, 1, 1, 1, 0, 0).bone("blade_end", "sword", 0, -11.3F, 0, 4, 0, 0);
+        g.box(-0.5F, -2.1F, -0.62F, 1, 5.2F, 1.24F, 100, 28, 1, 5, 1, 0, 1).box(-1.6F, -2.75F, -1.6F, 3.2F, 0.7F, 3.2F, 94, 46, 3, 1, 3, 0, 0).box(-0.32F, -3.5F, -0.6F, 0.64F, 0.8F, 1.2F, 24, 39, 1, 1, 1, 0, 0).box(-0.2F, -11.4F, -0.62F, 0.4F, 8, 1.24F, 120, 26, 1, 8, 1, 0, 1).bone("sword", "", 0, 0, 0, 0, 0, 0);
+        g.box(-0.18F, -6.6F, -0.6F, 0.36F, 6.7F, 1.16F, 124, 26, 1, 7, 1, 0, 0).box(-0.15F, -7.7F, -0.2F, 0.3F, 1.2F, 0.72F, 24, 41, 1, 1, 1, 0, 0).bone("blade_end", "sword", 0, -11.3F, 0, 4, 0, 0);
+        g.box(-1.1F, 0.2F, -1.35F, 2.2F, 10, 2.7F, 100, 28, 1, 5, 1, 0, 3).box(-3.1F, 10.2F, -3.1F, 6.2F, 1.3F, 6.2F, 94, 46, 3, 1, 3, 0, 3).box(-0.7F, 11.5F, -1.3F, 1.4F, 1.6F, 2.6F, 24, 39, 1, 1, 1, 0, 3).box(-0.45F, 13.1F, -1.35F, 0.9F, 13, 2.7F, 120, 26, 1, 8, 1, 0, 3).box(-0.4F, 26, -1.25F, 0.8F, 11, 2.5F, 124, 26, 1, 7, 1, 0, 3).box(-0.3F, 37, -0.75F, 0.6F, 2, 1.5F, 24, 41, 1, 1, 1, 0, 3).bone("image", "", 0, 0, 0, 0, 0, 0);
         g.box(-2.5F, -0.7F, -1.65F, 5, 7.2F, 3.3F, 72, 28, 5, 7, 3, 0, 1).bone("tail_0", "", 0, 0, 0, 0, 0, 0);
         g.box(-2.75F, -0.7F, -1.7F, 5.5F, 9.2F, 3.4F, 40, 16, 6, 9, 3, 0, 1).bone("tail_1", "", 0, 0, 0, 0, 0, 0);
         g.box(-2.35F, -0.7F, -1.35F, 4.7F, 9.7F, 2.7F, 0, 16, 5, 10, 3, 0, 1).bone("tail_2", "", 0, 0, 0, 0, 0, 0);
         g.box(-1.65F, -0.7F, -0.95F, 3.3F, 8.2F, 1.9F, 48, 28, 3, 8, 2, 1, 1).bone("tail_3", "", 0, 0, 0, 0, 0, 0);
         g.box(-0.75F, -0.3F, -0.65F, 1.5F, 6.6F, 1.3F, 0, 29, 2, 6, 1, 0, 0).bone("lock_r_0", "", 0, 0, 0, 0, 0, 0);
         g.box(-0.7F, -0.3F, -0.6F, 1.4F, 6.1F, 1.2F, 6, 29, 2, 6, 1, 0, 0).bone("lock_r_1", "", 0, 0, 0, 0, 0, 0);
-        g.box(-0.575F, -0.3F, -0.5F, 1.15F, 5.6F, 1, 100, 28, 1, 5, 1, 1, 0).bone("lock_r_2", "", 0, 0, 0, 0, 0, 0);
-        g.box(-0.7F, -0.2F, -0.2F, 1.4F, 7.3F, 0.4F, 124, 26, 1, 7, 1, 0, 0).bone("ribbon_r_0", "", 0, 0, 0, 0, 0, 0);
+        g.box(-0.575F, -0.3F, -0.5F, 1.15F, 5.6F, 1, 12, 29, 1, 5, 1, 1, 0).bone("lock_r_2", "", 0, 0, 0, 0, 0, 0);
+        g.box(-0.7F, -0.2F, -0.2F, 1.4F, 7.3F, 0.4F, 96, 28, 1, 7, 1, 0, 0).bone("ribbon_r_0", "", 0, 0, 0, 0, 0, 0);
         g.box(-0.8F, -0.2F, -0.2F, 1.6F, 6.3F, 0.4F, 120, 35, 2, 6, 1, 0, 0).bone("ribbon_r_1", "", 0, 0, 0, 0, 0, 0);
         g.box(-1, -0.2F, -0.28F, 2, 5.8F, 0.56F, 110, 37, 2, 6, 1, 0, 1).bone("sash_r_0", "", 0, 0, 0, 0, 0, 0);
         g.box(-1.25F, -0.2F, -0.28F, 2.5F, 6.8F, 0.56F, 88, 28, 3, 7, 1, 1, 1).bone("sash_r_1", "", 0, 0, 0, 0, 0, 0);
         g.box(-0.75F, -0.3F, -0.65F, 1.5F, 6.6F, 1.3F, 0, 29, 2, 6, 1, 0, 0).bone("lock_l_0", "", 0, 0, 0, 0, 0, 0);
         g.box(-0.7F, -0.3F, -0.6F, 1.4F, 6.1F, 1.2F, 6, 29, 2, 6, 1, 0, 0).bone("lock_l_1", "", 0, 0, 0, 0, 0, 0);
-        g.box(-0.575F, -0.3F, -0.5F, 1.15F, 5.6F, 1, 100, 28, 1, 5, 1, 1, 0).bone("lock_l_2", "", 0, 0, 0, 0, 0, 0);
-        g.box(-0.7F, -0.2F, -0.2F, 1.4F, 7.3F, 0.4F, 124, 26, 1, 7, 1, 0, 0).bone("ribbon_l_0", "", 0, 0, 0, 0, 0, 0);
+        g.box(-0.575F, -0.3F, -0.5F, 1.15F, 5.6F, 1, 12, 29, 1, 5, 1, 1, 0).bone("lock_l_2", "", 0, 0, 0, 0, 0, 0);
+        g.box(-0.7F, -0.2F, -0.2F, 1.4F, 7.3F, 0.4F, 96, 28, 1, 7, 1, 0, 0).bone("ribbon_l_0", "", 0, 0, 0, 0, 0, 0);
         g.box(-0.8F, -0.2F, -0.2F, 1.6F, 6.3F, 0.4F, 120, 35, 2, 6, 1, 0, 0).bone("ribbon_l_1", "", 0, 0, 0, 0, 0, 0);
         g.box(-1, -0.2F, -0.28F, 2, 5.8F, 0.56F, 110, 37, 2, 6, 1, 0, 1).bone("sash_l_0", "", 0, 0, 0, 0, 0, 0);
         g.box(-1.25F, -0.2F, -0.28F, 2.5F, 6.8F, 0.56F, 88, 28, 3, 7, 1, 1, 1).bone("sash_l_1", "", 0, 0, 0, 0, 0, 0);
@@ -82,9 +83,9 @@ final class SpiritGeometry {
     static final String[] SENBONZAKURA = {
         "/head", "head/crest", "crest/petal_l", "crest/petal_r", "crest/petal_mid", "head/plate_l", "plate_l/leaf_l", "head/plate_r", "plate_r/leaf_r", "head/knot", "knot/loop_l", "loop_l/loop_end_l",
         "knot/loop_r", "loop_r/loop_end_r", "/body", "body/star", "body/star_top", "body/clasp_l", "body/clasp_r", "body/sash", "/hips", "/leg_l", "/arm_l", "/fore_l",
-        "/sode_l", "/leg_r", "/arm_r", "/fore_r", "/sode_r", "/sword", "sword/blade_end", "/tail_0", "/tail_1", "/tail_2", "/tail_3", "/lock_r_0",
-        "/lock_r_1", "/lock_r_2", "/ribbon_r_0", "/ribbon_r_1", "/sash_r_0", "/sash_r_1", "/lock_l_0", "/lock_l_1", "/lock_l_2", "/ribbon_l_0", "/ribbon_l_1", "/sash_l_0",
-        "/sash_l_1"
+        "/sode_l", "/leg_r", "/arm_r", "/fore_r", "/sode_r", "/sword", "sword/blade_end", "/image", "/tail_0", "/tail_1", "/tail_2", "/tail_3",
+        "/lock_r_0", "/lock_r_1", "/lock_r_2", "/ribbon_r_0", "/ribbon_r_1", "/sash_r_0", "/sash_r_1", "/lock_l_0", "/lock_l_1", "/lock_l_2", "/ribbon_l_0", "/ribbon_l_1",
+        "/sash_l_0", "/sash_l_1"
     };
     /** 104 boxes. */
     static Map<String, float[]> benihimeBoxes() { return benihimeBones().boxes; }
