@@ -24,5 +24,8 @@ public final class ModBlocks {
     });
     /** Floor of the inner world of Senbonzakura. No item: it is placed only by its own place. */
     public static final RegistryObject<Block> INNER_MIRROR = BLOCKS.register("inner_mirror", com.bleachmod.common.world.mirror.MirrorBlock::new);
+    /** Floor of the inner world of Benihime: porcelain plates and the seam of cloth between them. No items either. */
+    public static final RegistryObject<Block> SEWN_FLOOR = BLOCKS.register("sewn_floor", com.bleachmod.common.world.sewn.SewnFloorBlock::new);
+    public static final RegistryObject<Block> SEWN_SEAM = BLOCKS.register("sewn_seam", com.bleachmod.common.world.sewn.SewnSeamBlock::new);
     private ModBlocks() { }
 }

@@ -73,7 +73,7 @@ public final class ZanpakutoSpiritRenderer extends MobRenderer<ZanpakutoSpiritEn
             var f = actor.frame; f.time = actor.now(spirit, partial); f.x = Mth.lerp(partial, spirit.xo, spirit.getX()); f.y = Mth.lerp(partial, spirit.yo, spirit.getY()); f.z = Mth.lerp(partial, spirit.zo, spirit.getZ());
             f.yaw = yaw(spirit, partial); f.lookYaw = lookYaw; f.lookPitch = lookPitch; f.pose = spirit.getStance(); f.poseTime = (float) Math.max(0, f.time - actor.began); f.reduced = VisualComfort.reducedMotion(); f.seed = Math.floorMod(spirit.getUUID().hashCode(), 9973); f.detail = far ? 1 : 0;
             // Far away one new shape per tick is enough, as long as the bones still hold this body and not another one.
-            if (far && current == actor.motion && f.time >= actor.shaped && f.time - actor.shaped < 1) return; actor.shaped = f.time; current = actor.motion; current.update(f);
+            if (far && current == actor.motion && f.time >= actor.shaped && f.time - actor.shaped < 1) return; actor.shaped = f.time; current = actor.motion; current.update(f); SpiritHands.remember(spirit, current, f, doll ? BenihimeMotion.SCALE : SenbonzakuraMotion.SCALE);
         }
         @Override public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a) { mesh.render(pose, buffer, light, overlay, RenderSystem.getProjectionMatrix().m33() == 0, far, image); }
     }
