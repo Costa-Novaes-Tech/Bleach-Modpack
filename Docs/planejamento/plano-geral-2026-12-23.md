@@ -98,7 +98,7 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 ### B3. Acabamento do arco do Substituto
 
-**Proposta de 24/12/2026, espera aprovação:** [a primeira hora com cara de Bleach](b3-visual-2026-12-24.md), com o levantamento de tudo o que o fim do congelamento visual destravou. Começa pelos chefes.
+**Aprovado em 24/12/2026, começa depois do B4:** [a primeira hora com cara de Bleach](b3-visual-2026-12-24.md), com o levantamento de tudo o que o fim do congelamento visual destravou. Começa pelos chefes.
 
 | Item | Detalhe |
 |---|---|
@@ -201,5 +201,5 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 | **D-1** | A segunda rodada espera a conversa sobre a branch de poderes? | **Só em parte:** começar por 1a e 1b sem o Hakuteiken. Ryūjin, Quincy e Benihime esperam |
 | ~~**D-2**~~ | ~~O congelamento visual acabou?~~ | **Decidido em 24/12/2026: acabou, para tudo.** Visual novo começa pelo agente `bleach-designer` |
 | ~~**D-3**~~ | ~~Em qual arco a Shikai abre (H6)?~~ | **Decidido em 24/12/2026:** ao concluir o arco do Substituto |
-| **D-4** | A ordem da seção 2 está boa? | Principal alternativa: adiantar o B4 para antes do B3, com jogo novo antes de acabamento |
+| ~~**D-4**~~ | ~~A ordem da seção 2 está boa?~~ | **Decidido em 24/12/2026:** terminar o B4 inteiro, depois o B3 visual (chefes, rostos e telas, Ryūjin 1c, locais, sobras 1f) |
 | **D-5** | Quando juntar com a `main`? | Depois do B0 e antes do B6 |
