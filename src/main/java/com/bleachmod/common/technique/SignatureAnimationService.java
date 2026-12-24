@@ -21,7 +21,7 @@ public final class SignatureAnimationService {
     private SignatureAnimationService(){ }
     public static void play(ServerPlayer p,String kind){play(p,kind,SignatureChoreography.duration(kind));}
     public static void play(ServerPlayer p,String kind,int duration){
-        var d=PlayerCapability.get(p).orElse(null);if(d==null || SignatureChoreography.duration(kind)==0 || duration<1 || duration>60)return;
+        var d=PlayerCapability.get(p).orElse(null);if(d==null || SignatureChoreography.duration(kind)==0 || duration<1 || duration>SignatureChoreography.LONGEST)return;
         String id=d.getCharacter().getZanpakutoIdentity();if(!List.of(CharacterData.SENBONZAKURA,CharacterData.BENIHIME).contains(id) || !TechniqueProgression.equipped(p,d))return;
         ACTIVE.put(p.getUUID(),new Gesture(p,id,d.getCharacter().getActiveForm(),kind,duration,p.level().getGameTime(),p.level().dimension()));SyncHelper.appearance(p);
     }

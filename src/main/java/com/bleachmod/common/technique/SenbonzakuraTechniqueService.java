@@ -161,7 +161,7 @@ public final class SenbonzakuraTechniqueService {
         else { s.sceneStart=-1;s.wardUntil=0;s.attack=new Attack(Kind.HAKU,slot,now,o,f);enableHakuFlight(p,s); }
         p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,p.getSoundSource(),.6F,bankai?.7F:1.3F);
         SignatureAnimationService.play(p,definition.id());
-        if (!bankai) launch(s,FLOWS[slot-1],convergence);
+        if (!bankai) launch(s,FLOWS[slot-1],convergence); else if (slot==1) launch(s,FlowTimeline.PETAL_FIVE,null);
         sync(p); return true;
     }
     /** Of the slots of the Shikai, which the sealed sword shares. */
@@ -207,7 +207,7 @@ public final class SenbonzakuraTechniqueService {
             if (s.form.equals("bankai") && hakuteiken(p) && reach.getModifier(HAKU_REACH_ID)==null) reach.addTransientModifier(new AttributeModifier(HAKU_REACH_ID,"Senbonzakura Hakuteiken reach",SenbonPolicy.HAKU_REACH_BONUS,AttributeModifier.Operation.ADDITION));
             else if (!s.form.equals("bankai") || !hakuteiken(p)) reach.removeModifier(HAKU_REACH_ID);
         }
-        if (d.getGuard().broken()) { if (s.attack!=null) switch (s.attack.kind) { case CUT -> FlowService.home(p,FlowTimeline.PETAL_CUT); case STREAM_ATTACK -> FlowService.home(p,FlowTimeline.PETAL_STREAM); case CONVERGENCE -> { FlowService.home(p,FlowTimeline.PETAL_CONVERGENCE);com.bleachmod.common.AreaWarnings.end(s.warning); } default -> { } } stopAttack(s); }
+        if (d.getGuard().broken()) { if (s.attack!=null) switch (s.attack.kind) { case CUT -> FlowService.home(p,s.form.equals("bankai")?FlowTimeline.PETAL_FIVE:FlowTimeline.PETAL_CUT); case STREAM_ATTACK -> FlowService.home(p,FlowTimeline.PETAL_STREAM); case CONVERGENCE -> { FlowService.home(p,FlowTimeline.PETAL_CONVERGENCE);com.bleachmod.common.AreaWarnings.end(s.warning); } default -> { } } stopAttack(s); }
         if (s.sceneStart>=0 && !scene(p)) s.sceneStart=-1;
         if (s.attack!=null) tickAttack(s);
         if (s.prison!=null) tickPrison(s);
@@ -246,14 +246,17 @@ public final class SenbonzakuraTechniqueService {
     private static List<LivingEntity> captives(State s,Vec3 center) {
         return targets(s,center,SenbonPolicy.CONVERGENCE_RADIUS+2).stream().filter(t->SenbonGeometry.inside(center,t.position(),SenbonPolicy.CONVERGENCE_RADIUS,3) && clearLine(s,center,t)).sorted(Comparator.comparingDouble(t->t.distanceToSqr(center))).toList();
     }
+    /** Who stands closest to where the caster looks, inside the range of a cut. */
+    private static LivingEntity ahead(State s) {
+        ServerPlayer p=s.owner;Vec3 f=SenbonGeometry.forward(p.getYRot());
+        return targets(s,p.position().add(0,1.2,0),SenbonPolicy.CUT_RANGE).stream().max(Comparator.comparingDouble(t->{var way=t.position().subtract(p.position()).multiply(1,0,1).normalize();return way.dot(f);})).filter(t->t.position().subtract(p.position()).multiply(1,0,1).normalize().dot(f)>.7).orElse(null);
+    }
     /** One packet with everything the petals will do. */
     private static void launch(State s,FlowTimeline flow,Vec3 convergence) {
         ServerPlayer p=s.owner;Vec3 eye=p.getEyePosition().add(0,-.2,0);
         switch(flow) {
             case PETAL_STREAM -> { Vec3 end=streamEnd(s,eye,p.getLookAngle().normalize());var line=line(s,eye,end);FlowService.cast(p,flow,line.isEmpty()?null:line.get(0),end); }
-            case PETAL_CUT -> { Vec3 f=SenbonGeometry.forward(p.getYRot());
-                var front=targets(s,p.position().add(0,1.2,0),SenbonPolicy.CUT_RANGE).stream().max(Comparator.comparingDouble(t->{var way=t.position().subtract(p.position()).multiply(1,0,1).normalize();return way.dot(f);})).filter(t->t.position().subtract(p.position()).multiply(1,0,1).normalize().dot(f)>.7).orElse(null);
-                FlowService.cast(p,flow,front,p.position().add(f.scale(5)).add(0,1.1,0)); }
+            case PETAL_CUT, PETAL_FIVE -> FlowService.cast(p,flow,ahead(s),p.position().add(SenbonGeometry.forward(p.getYRot()).scale(5)).add(0,1.1,0));
             case PETAL_CONVERGENCE -> { FlowService.cast(p,flow,null,convergence.add(0,1,0));
                 s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.CONVERGENCE_RADIUS).between(-3,3),convergence,.3F,flow.hit(0),0); }
             case PETAL_GUARD -> FlowService.cast(p,flow,null,p.position().add(SenbonGeometry.forward(p.getYRot()).scale(4)).add(0,1.1,0));
@@ -272,16 +275,19 @@ public final class SenbonzakuraTechniqueService {
         switch(a.kind) {
             case CUT -> {
                 if (!bankai) { tickPetalCut(s,a,age-FlowTimeline.CUT_SWEEP);return; }
+                // The same five sweeps as before, after one wind-up. The petals choose who to go through on their way to each one.
+                if (age>STREAM_AIM && FlowTimeline.PETAL_FIVE.hitAt(age+STREAM_AIM)>=0) FlowService.aim(s.owner,FlowTimeline.PETAL_FIVE,ahead(s),s.owner.position().add(SenbonGeometry.forward(s.owner.getYRot()).scale(5)).add(0,1.1,0));
+                age-=FlowTimeline.CUT_SWEEP;if (age<0) return;
                 int cut=age/SenbonGeometry.CUT_SPACING,step=age%SenbonGeometry.CUT_SPACING;
                 if (cut>=5) { s.attack=null;return; }
                 if (step>=SenbonGeometry.CUT_TICKS) return;
                 if (a.cut!=cut) { a.cut=cut;a.hits.clear();a.origin=s.owner.position().add(0,1.2,0);a.forward=SenbonGeometry.forward(s.owner.getYRot());
                     s.level.playSound(null,s.owner.blockPosition(),SoundEvents.PLAYER_ATTACK_SWEEP,s.owner.getSoundSource(),.8F,1.1F-cut*.08F); }
                 double previous=(double)step/SenbonGeometry.CUT_TICKS,progress=(step+1.0)/SenbonGeometry.CUT_TICKS;
-                s.draw(ARC,a.origin,a.forward,SenbonPolicy.CUT_RANGE,progress,cut);
+                Vec3 way=SenbonGeometry.cut(Vec3.ZERO,a.forward,cut,progress,1).subtract(SenbonGeometry.cut(Vec3.ZERO,a.forward,cut,previous,1));
                 for (LivingEntity t:targets(s,a.origin,SenbonPolicy.CUT_RANGE+1))
                     if (!a.hits.contains(t.getUUID()) && intersectsCut(a,t,cut,previous,progress)) {
-                        a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.BANKAI_CUT_DAMAGE,1);
+                        a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.BANKAI_CUT_DAMAGE,1,FlowTimeline.PETAL_FIVE,way);
                     }
                 if (cut==4 && step==SenbonGeometry.CUT_TICKS-1) s.attack=null;
             }

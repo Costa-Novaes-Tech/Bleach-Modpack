@@ -41,7 +41,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class FluxoQaBootstrap {
     static final int FPS = Integer.getInteger("bleachmod.fluxoQaFps", 30);
-    /** action: s1..s4, combo, draw, release, flow, cancel, blow, glyph0..glyph6 (glyph0o = my own; glyph7 = the widest one, thirty-five blocks), screen, screenAccess. */
+    /** action: s1..s4, combo, draw, stun, seal, release, flow, cancel, blow, glyph0..glyph6 (glyph0o = my own; glyph7 = the widest one, thirty-five blocks), screen, screenAccess. */
     record Case(String name, String id, String form, String cast, int ticks, String cam, double dist, String options) { }
     private static final List<Case> CASES = new ArrayList<>();
     private static boolean created, ready;
@@ -157,9 +157,11 @@ public final class FluxoQaBootstrap {
             if (what.equals("flow")) { var target = mc.level.getEntity(TARGETS.get(0).getId()); FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(mc.player.getId(), 0, target.getId(), target.position().add(0, 1.1, 0), 7, 0)); continue; } // the look alone: no damage
             if (what.equals("screen")) { mc.setScreen(new com.bleachmod.client.comfort.VisualComfortScreen(null)); continue; }
             if (what.equals("screenAccess")) { mc.setScreen(new net.minecraft.client.gui.screens.AccessibilityOptionsScreen(null, mc.options)); continue; }
+            if (what.equals("stun")) { server(p -> { var g = PlayerCapability.get(p).orElse(null).getGuard(); g.reset(); g.request(p.level().getGameTime()); g.absorb(1e6F); }); continue; } // the guard breaks: stunned
+            if (what.equals("seal")) { server(p -> { PlayerCapability.get(p).orElse(null).getCharacter().setActiveForm("zanpakuto", "sealed"); SyncHelper.appearance(p); }); continue; }
             if (what.equals("cancel")) { FlowClient.task(com.bleachmod.common.network.s2c.FlowTaskS2C.cancel(mc.player.getId())); continue; }
             for (int k = 0; k < Math.min(casts, CROWD.size()) && what.startsWith("s"); k++) { // the same technique from the crowd: only its look, to measure several at once
-                var flow = com.bleachmod.common.visual.FlowTimeline.values()[new int[]{1, 0, 2, 3}[what.charAt(1) - '1']]; var from = CROWD.get(k); var to = mc.level.getEntity(TARGETS.get(k % TARGETS.size()).getId()); boolean aimed = flow == com.bleachmod.common.visual.FlowTimeline.PETAL_CUT || flow == com.bleachmod.common.visual.FlowTimeline.PETAL_STREAM;
+                var flow = c.form.equals("bankai") ? com.bleachmod.common.visual.FlowTimeline.PETAL_FIVE : com.bleachmod.common.visual.FlowTimeline.values()[new int[]{1, 0, 2, 3}[what.charAt(1) - '1']]; var from = CROWD.get(k); var to = mc.level.getEntity(TARGETS.get(k % TARGETS.size()).getId()); boolean aimed = flow == com.bleachmod.common.visual.FlowTimeline.PETAL_FIVE || flow == com.bleachmod.common.visual.FlowTimeline.PETAL_CUT || flow == com.bleachmod.common.visual.FlowTimeline.PETAL_STREAM;
                 FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(from.getId(), flow.ordinal(), aimed ? to.getId() : -1, to.position().add(0, 1.1, 0), 11 + k, 0));
             }
             server(p -> { var d = PlayerCapability.get(p).orElse(null);

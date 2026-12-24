@@ -27,7 +27,7 @@ public final class FlowRegression {
     public static void headsArriveOnTheHits() {
         double[] p = new double[6];
         for (var flow : FlowTimeline.values()) for (boolean first : new boolean[]{false, true}) for (double distance : new double[]{2, 4, 7, 14}) {
-            if (flow == FlowTimeline.PETAL_CUT && distance > 8) continue; // out of its range
+            if ((flow == FlowTimeline.PETAL_CUT || flow == FlowTimeline.PETAL_FIVE) && distance > 8) continue; // out of its range
             var s = stage(flow, distance, first);
             for (int i = 0; i < flow.hits(); i++) {
                 var path = s.bodies.get(PetalChoreography.striker(flow, i)).path(); path.advance(flow.hit(i)); path.sample(path.headArc(flow.hit(i)), p, 0);
@@ -72,6 +72,26 @@ public final class FlowRegression {
             for (double t = 6; t < 16 && crossed < 0; t += .05) { path.sample(path.headArc(t), p, 0); double x = p[0] - s.anchor[0], z = p[2] - s.anchor[2], ahead = x * s.anchor[9] + z * s.anchor[10], left = x * s.anchor[10] - z * s.anchor[9]; if (t > 6.9 && ahead > 0 && Math.toDegrees(Math.atan2(left, ahead)) >= degrees) crossed = t; }
             double touch = 6 * (degrees - 8.5 + 70) / 140, damage = FlowTimeline.CUT_SWEEP + Math.floor(Math.max(0, touch)); yes(crossed > 0 && Math.abs(crossed - damage) <= 1, "At " + degrees + " degrees the head crosses at " + crossed + " and the damage lands at " + damage);
         }
+    }
+    /** The five cuts of the Bankai: whoever the server's sweep hurts, straight ahead or at the sides, has a head of petals there within a tick; the head never turns tighter than its own body; and it is born and rests on the ground. */
+    public static void fiveCutsFollowTheDamageAndNeverKink() {
+        for (var pose : SignatureChoreography.LENGTHS.entrySet()) yes(pose.getValue() <= SignatureChoreography.LONGEST, "Both sides refuse the pose of " + pose.getKey()); yes(SignatureChoreography.flow("five_cuts", SignatureChoreography.duration("five_cuts")) == FlowTimeline.PETAL_FIVE, "The body does not follow the five cuts");
+        double[] p = new double[6], q = new double[6]; var forward = new Vec3(0, 0, 1); var origin = new Vec3(0, 1.2, 0);
+        for (boolean first : new boolean[]{false, true}) for (double distance : new double[]{4, 5, 6, 7}) {
+            var s = new FlowStage(0, 0, 0, 0, 1.1, distance, first); PetalChoreography.plan(FlowTimeline.PETAL_FIVE, s); for (var b : s.bodies) b.path().advance(FlowTimeline.PETAL_FIVE.end); int hurt = 0;
+            for (double[] at : new double[][]{{0, distance}, {-2.6, distance + 2.2}, {2.4, distance + 1.4}, {-1.5, distance}, {1.5, distance}, {-3, distance * .8}, {3, distance * .8}}) {
+                if (Math.hypot(at[0], at[1]) > 8.3) continue; var box = new net.minecraft.world.phys.AABB(at[0] - .3, 0, at[1] - .3, at[0] + .3, 1.95, at[1] + .3).inflate(.45);
+                for (int cut = 0; cut < 5; cut++) { int damage = -1;
+                    for (int step = 0; step < SenbonGeometry.CUT_TICKS && damage < 0; step++) for (double r = 1; r <= 8 && damage < 0; r += .5) { var a = SenbonGeometry.cut(origin, forward, cut, step / 6.0, r); var b = SenbonGeometry.cut(origin, forward, cut, (step + 1) / 6.0, r); if (box.contains(a) || box.contains(b) || box.clip(a, b).isPresent()) damage = FlowTimeline.CUT_SWEEP + SenbonGeometry.CUT_SPACING * cut + step; }
+                    if (damage < 0) continue; hurt++; double best = 99, when = 0; for (var b : s.bodies) for (double t = damage - 2; t <= damage + 2; t += .05) { b.path().sample(b.path().headArc(t), p, 0); double d = Math.hypot(p[0] - at[0], p[2] - at[1]); if (d < best) { best = d; when = t; } }
+                    yes(best < 2.1 && Math.abs(when - damage) <= 1.001, "Cut " + cut + " hurts " + at[0] + ", " + at[1] + " at " + damage + " and the petals pass at " + when + ", " + best + " blocks away");
+                } }
+            yes(hurt >= 15, "Only " + hurt + " blows measured");
+            for (var b : s.bodies) { var path = b.path(); double end = path.end();
+                for (double t = path.t0 + 6; t < end - 3; t += .1) { double arc = path.headArc(t); path.sample(arc, p, 0); path.sample(arc - .7, q, 0); double turn = Math.acos(Math.max(-1, Math.min(1, p[3] * q[3] + p[4] * q[4] + p[5] * q[5]))); yes(.7 / Math.max(1e-6, turn) > b.radius(), "The body folds at " + t + ", " + distance + " blocks, radius " + .7 / turn); }
+                path.sample(0, p, 0); yes(p[1] < .1, "Not born on the ground"); path.sample(path.headArc(end), p, 0); yes(p[1] < .25 && end < FlowTimeline.PETAL_FIVE.end - 30, "Does not rest on the ground"); }
+        }
+        for (double at : new double[]{9, 30, 50, 60}) { var s = stage(FlowTimeline.PETAL_FIVE, 5, false); for (var b : s.bodies) { var path = b.path(); path.advance(at); path.fall(at, 9); path.advance(at + 9); double was = path.headArc(at - 1); for (double t = at - 1 + FlowPath.STEP; t <= at + 9; t += FlowPath.STEP) { double arc = path.headArc(t); yes(arc - was < 1.1, "Jumps " + (arc - was) + " when it falls at " + at); was = arc; } path.sample(path.headArc(at + 9), p, 0); yes(Math.abs(p[1] - s.anchor[1]) < .25, "Stopped in the air at " + p[1]); } }
     }
     /** Holds, never goes back, and is in real time again before the next hit. */
     public static void pauseCatchesUp() {

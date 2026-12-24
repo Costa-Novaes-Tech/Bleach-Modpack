@@ -164,3 +164,69 @@ Notas minhas, quadro a quadro, a 30 quadros por segundo. Todos têm 1 em Contato
 Todas cumprem a meta na média. A 48 blocos, o p95 do chicote e o dos fios passam um pouco. Para chegar lá, além de 32 blocos as placas perdem as bordas e o cordão, e a rachadura fica só com o leito vermelho. Máquina virtual de 4 núcleos com placa simulada por software, depois de aquecer; houve quadros isolados de até 4,5 ms. O rastro inclui cerca de 0,04 ms da espada do próprio jogador. O chicote a 24 blocos foi medido antes da última otimização das placas.
 
 **Vídeos lado a lado:** [Corte](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-racha-mundo-lado-a-lado.mp4), [Costura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-costura-lado-a-lado.mp4), [chicote](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-lado-a-lado.mp4) (e [visto por quem leva o golpe](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-primeira-pessoa.mp4)), [varredura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-varredura-lado-a-lado.mp4), [garra](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-fisher-garra-lado-a-lado.mp4).
+
+## 9. Entrega do passo 2: Cinco cortes (24/12/2026)
+
+**Pronto, à espera da revisão.** As pétalas nascem do chão dos dois lados, fazem os cinco cortes sem sumir entre eles, caem em dois arcos e ficam deitadas no chão até se fecharem. Não saem da espada nem voltam para ela.
+
+![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/cinco-cortes-final-antes-e-depois.jpg)
+
+| Arquivo | O que mostra |
+|---|---|
+| [Lado a lado](impacto-e-fluidez/rodada-2-bankai-senbonzakura/cinco-cortes-final-lado-a-lado.mp4) | Antes e depois, nas três câmeras |
+| [Câmera lenta](impacto-e-fluidez/rodada-2-bankai-senbonzakura/cinco-cortes-final-camera-lenta.mp4) | Um terço da velocidade: a técnica e a pose |
+| [Corpo](impacto-e-fluidez/rodada-2-bankai-senbonzakura/cinco-cortes-final-corpo.jpg) | A pose nos cinco cortes |
+| [Casos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/cinco-cortes-final-casos.jpg) | Alvo a 3 blocos, alvo andando em terreno irregular, atordoamento, troca de forma, conforto |
+
+### O que mudou no jogo
+
+| | Antes | Agora |
+|---|---|---|
+| Dano no alvo à frente (ticks) | no clique, e a cada 12 | **10, 22, 34, 46 e 58** |
+| Dano, alcance, intervalo, custo e recarga | | iguais. Nos três alvos da gravação, o total foi idêntico |
+| Rede | 2.46 | **2.47**: servidor e cliente precisam da mesma versão |
+
+### Os defeitos da prévia
+
+- **Bico nas viradas:** cada virada é um laço aberto. Um teste exige que a curva nunca seja mais fechada que a grossura da massa, de 4 a 7 blocos.
+- **Queda dura:** duas quedas em arco e uma camada de pétalas no chão, que segue o piso.
+- **Alvos laterais:** a frente cruza cada um no tick dele (tabela abaixo).
+- **Pose:** um limite antigo recusava gestos com mais de 60 ticks, sem avisar. A pose da prévia também não tocava. O limite agora é 80.
+- **Mira:** antes de cada corte as pétalas escolhem de novo quem está à frente. Durante o corte o palco fica parado, como no servidor.
+
+### Contato, em ticks
+
+| Situação | Alvo principal | Laterais |
+|---|---|---|
+| 5 blocos, quatro câmeras | 0,34 | 0,80 |
+| 3 blocos | 1,00, só no quinto corte | 0,80 |
+| Alvo andando, terreno irregular | 0,32 | **1,10** |
+
+### Régua
+
+Notas minhas. Antecipação 2, caminho 2, contato 2, acomodação 2, ritmo 2, **leitura 1**: os alvos laterais ficam cobertos por alguns quadros. **Total: 11 de 12.**
+
+### Desempenho
+
+Cálculo por quadro em ms, média / p95, duas medições na mesma máquina, sem placa de vídeo.
+
+| Distância | Meta | Primeira | Segunda |
+|---|---|---|---|
+| Perto | 1,0 | 0,62 / 1,04 | 0,51 / 0,84 |
+| 24 blocos | 0,5 | 0,32 / 0,59 | 0,28 / 0,39 |
+| 48 blocos | 0,1 | 0,05 / 0,10 | 0,03 / 0,05 |
+
+A média cumpre a meta sempre. O p95 passou um pouco na primeira medição, perto e a 24 blocos. Quatro usos ao mesmo tempo: 1,04 / 1,57 perto, 0,70 / 1,09 a 24 e 0,11 / 0,17 a 48.
+
+### Testes
+
+- GameTests: **682 de 682, duas vezes, com o mundo apagado**, já com o passo 1 junto. Quatro são deste passo: nada fere no preparo, os cinco acertos caem na tabela com o dano de antes; sair da forma no preparo não fere ninguém; o atordoamento para a técnica no preparo e entre dois cortes; se o alvo some, as pétalas vão ao próximo.
+- `fiveCutsReachForwardButNeverHitBehind` mudou só o prazo, de 60 para 68.
+- `regressionTest`: **254**, um deste passo, sobre contato, viradas e pouso.
+
+### Limites e o que não foi verificado
+
+- **Com o alvo a menos de 4 blocos**, a primeira virada é mais fechada que a massa: não há espaço para abrir mais em 0,3 s.
+- Placa de vídeo real, shaders, dois jogadores, rede lenta e o equilíbrio em luta.
+- Morte e logout durante a técnica não foram gravados. Usam o mesmo cancelamento da troca de forma, que foi.
+- No terceiro, no quarto e no quinto corte, as pétalas passam rente aos pés de alguns alvos laterais que não são feridos. O corte do servidor passa por baixo do chão ali, como antes.

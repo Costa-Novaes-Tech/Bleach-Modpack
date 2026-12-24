@@ -106,8 +106,9 @@ public final class FlowRenderer {
             core(n, lod == 0 ? 2 : 1, cut / visible, visible, R, now, lod);
             if (lod < RIBBON) { pieces(b, n, cut, headS + cut, visible, R, now, speed, grow, lod); if (over == 0) tip(R, (float) grow); if (over < 3 && glow > 0) glow(n, R, glow * (float) (Math.min(1, (now - b.born) / 5) * (1 - over / 3))); }
             if (over == 0 && lod < RIBBON) shed(c, b, path, headS, visible, speed, R, now);
+            if (now > c.rests && lod < RIBBON) rest(c, b, path, headS + cut, cut, visible, now);
         }
-        if (lod < RIBBON) { strays(c, now, lod); cuts(c, raw); }
+        if (lod < RIBBON) { if (c.timeline.settles()) spring(c, now); strays(c, now, lod); cuts(c, raw); }
         if (QA) c.measure(raw);
     }
     private static float vx(double x, double y, double z) { return (float) (m00 * x + m10 * y + m20 * z); }
@@ -209,6 +210,18 @@ public final class FlowRenderer {
         while (b.lastShed < now) { b.lastShed += 1 / (b.shedRate * (.6 + speed) * (VisualComfort.reducedMotion() ? .5 : 1)); double q = .12 + .8 * c.random.nextDouble(), abs = headS - q * visible; if (abs < .3) continue; path.sample(abs, a, 0); double s = profile(q) * R, k = .16 + .2 * speed * c.random.nextDouble();
             c.stray(a[0] + c.spread(s), a[1] + c.spread(s), a[2] + c.spread(s), a[3] * k + c.spread(.05), a[4] * k + c.spread(.05), a[5] * k + c.spread(.05), now, 13 + c.random.nextFloat() * 16, (float) q); }
     }
+    /** While the mass gathers, loose petals keep coming out of the ground at both sides of the caster and turn upwards. */
+    private static void spring(FlowCast c, double now) {
+        double[] born = c.stage.firstPerson ? PetalChoreography.BORN_IN_SIGHT : PetalChoreography.BORN; double fx = c.anchor[FlowPath.FACE], fz = c.anchor[FlowPath.FACE + 1];
+        while (c.sprung < Math.min(now, Math.min(c.rests, FlowTimeline.CUT_SWEEP + 1))) { c.sprung += 1 / (11 * Math.max(.15, share) * (VisualComfort.reducedMotion() ? .5 : 1)); double a = c.random.nextDouble() * Math.PI * 2, r = .25 + .75 * Math.sqrt(c.random.nextDouble()), ahead = born[0] + Math.cos(a) * r, left = born[1] * (c.random.nextBoolean() ? 1 : -1) + Math.sin(a) * r;
+            c.stray(c.anchor[0] + fx * ahead + fz * left, c.anchor[1] + .04, c.anchor[2] + fz * ahead - fx * left, -Math.sin(a) * .09, .16 + .2 * c.random.nextDouble(), Math.cos(a) * .09, now, 11 + c.random.nextFloat() * 9, .1F + .5F * c.random.nextFloat()); }
+    }
+    /** What runs low over the ground leaves petals on it, a little to the sides, still sliding the way it went. */
+    private static void rest(FlowCast c, FlowBody b, FlowPath path, double front, double cut, double visible, double now) {
+        double[] a = RAW; if (b.lastRest < c.rests) b.lastRest = c.rests;
+        while (b.lastRest < now) { b.lastRest += 1 / (b.radius * 26 * Math.max(.15, share)); double abs = front - cut - c.random.nextDouble() * (visible - cut); if (abs < .3) continue; path.sample(abs, a, 0); if (a[1] - c.anchor[1] > 1.3) continue;
+            double k = .05 + .16 * c.random.nextDouble(); c.lay(a[0] + c.spread(1.7), a[1], a[2] + c.spread(1.7), a[3] * k + c.spread(.05), a[5] * k + c.spread(.05), now); }
+    }
     /** The blow leaves in the direction the head was going: that is what reads as a cut, not a pop. */
     private static void burst(FlowCast c, int cue) {
         var body = Minecraft.getInstance().level.getEntity(c.cueOn[cue]); if (body == null) return; double t = c.cueAt[cue], h = body.getBbHeight(), x = body.getX(), y = body.getY() + h * .58, z = body.getZ(), ax = c.cueX[cue], ay = c.cueY[cue], az = c.cueZ[cue];
@@ -218,6 +231,10 @@ public final class FlowRenderer {
     private static void strays(FlowCast c, double now, int lod) {
         for (int i = 0; i < FlowCast.STRAYS; i += lod + 1) {
             float a = (float) (now - c.born[i]), life = c.life[i]; if (a > life || a < 0) continue; float ph = c.ph[i], e = (float) Math.exp(-.16 * a), k = (1 - e) / .16F;
+            if (c.flat[i]) { // on the ground: slides, stops, and closes up at the end
+                double lx = c.sx[i] + c.vx[i] * k - camX, ly = c.sy[i] - camY, lz = c.sz[i] + c.vz[i] * k - camZ; float x = vx(lx, ly, lz), y = vy(lx, ly, lz), z = vz(lx, ly, lz); if (z > 0) continue; float close = near(x, y, z); if (close < .05F) continue;
+                float turn = ph + c.spin[i] * 2 * (1 - e), s = close * c.size[i] * .1F * Math.min(1, a * .5F) * Math.min(1, (life - a) / (life * .35F)) * (lod == 0 ? 1 : 1.5F), dx = Mth.cos(turn), dz = Mth.sin(turn); piece(x, y, z, vx(dx, 0, dz), vy(dx, 0, dz), vz(dx, 0, dz), ux, uy, uz, .12F * Mth.sin(ph * 5), s * 1.2F, s, i & 3, c.tone[i], .9F); pieces++; continue;
+            }
             double wx = c.sx[i] + c.vx[i] * k + Mth.sin(a * .33F + ph) * .012F * a - camX, wy = c.sy[i] + c.vy[i] * k - .0016F * a * a - camY, wz = c.sz[i] + c.vz[i] * k + Mth.cos(a * .27F + ph) * .012F * a - camZ;
             float x = vx(wx, wy, wz), y = vy(wx, wy, wz), z = vz(wx, wy, wz); if (z > 0) continue; float close = near(x, y, z); if (close < .05F) continue;
             float dx = c.vx[i] * e + Mth.cos(a * .33F + ph) * .02F, dy = c.vy[i] * e - .02F, dz = c.vz[i] * e + Mth.sin(a * .29F + ph) * .02F, l = 1 / (float) Math.sqrt(dx * dx + dy * dy + dz * dz + 1e-9F); dx *= l; dy *= l; dz *= l;
