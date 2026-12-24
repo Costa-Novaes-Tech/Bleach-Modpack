@@ -289,7 +289,6 @@ public final class NozarashiTechniqueService {
     private static void worldCleaver(ServerPlayer p, Vec3 forward) {
         for (LivingEntity t : targets(p, p.position().add(forward.scale(CLEAVER_RANGE / 2)), CLEAVER_RANGE / 2 + 2))
             if (inCone(p, t, p.position(), forward, CLEAVER_RANGE, 2.5, 0)) hit(p, t, CLEAVER_DAMAGE, 4, forward.scale(1.2), .9);
-        p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         BerserkVisuals.crescent(p, forward, 8, 8, true);
         BerserkVisuals.fissure(p, p.position(), forward, CLEAVER_RANGE, true);
         BerserkVisuals.impact(p, p.position().add(forward.scale(4)), 2.5F);
@@ -345,6 +344,7 @@ public final class NozarashiTechniqueService {
             p.setDeltaMovement(0, Math.min(p.getDeltaMovement().y, 0), 0); p.hurtMarked = true;
             if (r.cleaverTicks % 2 == 0) BerserkVisuals.ring(p, p.position(), .8 + r.cleaverTicks * .2, 32, true);
             if (r.cleaverTicks % 5 == 0) BerserkVisuals.aura(p, 3);
+            if (r.cleaverTicks == HAMMER_FALL) p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true); // only the arm: the blade takes these ticks to come down, and has to be on the ground when the damage lands
             if (r.cleaverTicks-- == 0) { r.cleaverTicks = -1; worldCleaver(p, r.cleaverDirection); }
         }
         if (r.idle()) ACTIVE.remove(p.getUUID());

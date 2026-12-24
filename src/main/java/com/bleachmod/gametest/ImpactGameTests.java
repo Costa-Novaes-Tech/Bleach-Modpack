@@ -61,6 +61,14 @@ public final class ImpactGameTests {
         NozarashiTechniqueService.tick(p, data(p)); h.assertTrue(NozarashiTechniqueService.fallingHammers(p) == 1, "The blast came before the blade");
         h.runAfterDelay(NozarashiTechniqueService.HAMMER_FALL, () -> { NozarashiTechniqueService.tick(p, data(p)); boolean landed = NozarashiTechniqueService.fallingHammers(p) == 0, open = h.getLevel().getBlockState(ground).isAir(); t.discard(); h.getLevel().setBlockAndUpdate(ground, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()); h.assertTrue(landed, "The blast never came"); h.assertTrue(open, "The crater never opened"); h.succeed(); });
     }
+    /** Particles each heavy blow asked for while it still had explosions. One emitter spawned forty-eight more on the client. */
+    @GameTest(template = "empty", batch = "impact_heavy_cost")
+    public static void heavyBlowsCostNoMoreThanWithExplosions(GameTestHelper h) {
+        var p = player(h, ModItems.NOZARASHI.get(), CharacterData.NOZARASHI, "shikai"); Vec3 at = p.position(), ahead = new Vec3(0, 0, 1);
+        float[] strength = {1.2F, 1.4F, 1.5F, 1.8F, 2.2F, 2.5F}; int[] before = {43, 47, 50, 56, 66, 72}; for (int i = 0; i < strength.length; i++) { int now = com.bleachmod.common.visual.BerserkVisuals.impact(p, at, strength[i]); h.assertTrue(now > 0 && now <= before[i], "Impact " + strength[i] + ": " + now + " instead of " + before[i]); }
+        int crescent = com.bleachmod.common.visual.BerserkVisuals.crescent(p, ahead, 8, 8, true), shikai = com.bleachmod.common.visual.BerserkVisuals.fissure(p, at, ahead, 12, false), bankai = com.bleachmod.common.visual.BerserkVisuals.fissure(p, at, ahead, 12, true), pillar = com.bleachmod.common.visual.BerserkVisuals.pillar(p, ahead, 4);
+        h.assertTrue(crescent > 0 && crescent <= 454, "Crescent: " + crescent); h.assertTrue(shikai > 0 && shikai <= 244, "Fissure: " + shikai); h.assertTrue(bankai > 0 && bankai <= 344, "Bankai fissure: " + bankai); h.assertTrue(pillar > 0 && pillar <= 581 + 48, "Pillar: " + pillar); h.succeed();
+    }
     @GameTest(template = "empty", batch = "impact_own_particles")
     public static void ownParticlesKeepTheirOptions(GameTestHelper h) {
         for (var particle : new net.minecraft.core.particles.ParticleOptions[]{com.bleachmod.common.visual.BerserkVisuals.BLOOD_LARGE, com.bleachmod.common.visual.BerserkVisuals.EMBER, net.minecraft.core.particles.ParticleTypes.FLAME}) {

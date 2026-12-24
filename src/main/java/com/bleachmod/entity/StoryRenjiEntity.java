@@ -159,7 +159,6 @@ public final class StoryRenjiEntity extends StoryBossEntity {
         for (double d = 1; d <= WHIP_REACH; d += .75) {
             Vec3 at = start.add(forward().scale(d));
             particles(ParticleTypes.CRIT, at.x, at.y, at.z, 2, .1, .1, .1, .05);
-            particles(ParticleTypes.SWEEP_ATTACK, at.x, at.y, at.z, 1, 0, 0, 0, 0);
         }
         playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.2F, .7F);
     }
@@ -170,7 +169,6 @@ public final class StoryRenjiEntity extends StoryBossEntity {
             if (!reaches(victim, SWEEP_RADIUS) || facingDot(victim.position()) < minDot - 1.0E-6) continue;
             strike(victim, SWEEP_DAMAGE, .9);
         }
-        ring(ParticleTypes.SWEEP_ATTACK, position(), SWEEP_RADIUS * .8, 10);
         playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.4F, .6F);
     }
 

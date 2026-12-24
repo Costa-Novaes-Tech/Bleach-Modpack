@@ -128,8 +128,6 @@ public final class StoryGrandFisherEntity extends StoryBossEntity {
             if (!reaches(victim, SWEEP_REACH) || facingDot(victim.position()) < minDot) continue;
             strike(victim, SWEEP_DAMAGE, .9);
         }
-        Vec3 front = position().add(forward().scale(SWEEP_REACH * .6));
-        particles(ParticleTypes.SWEEP_ATTACK, front.x, getY() + 1.6, front.z, 3, 1.2, .4, 1.2, 0);
         playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.2F, .5F);
     }
     /** How many steps the dash will hurt: it stops at the first step that does not fit, and that step still hurts. */
