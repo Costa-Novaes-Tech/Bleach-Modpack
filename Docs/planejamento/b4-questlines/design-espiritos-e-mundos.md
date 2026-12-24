@@ -192,7 +192,7 @@ Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espirito
 ### O que mudou em relação à ficha
 
 - **Os dois ganharam cotovelo.** Com braço reto, a espada não fica em pé diante do rosto nem os braços da boneca parecem puxados por fio.
-- Rabo de cavalo em 4 partes, e não 3, para a curva não quebrar. O samurai tem também mechas e fitas soltas, vistas na imagem oficial.
+- Rabo de cavalo em 4 partes, e não 3, para a curva não quebrar. O samurai tem também mechas e fitas soltas, vistas na imagem de referência.
 - 77 e 100 caixas, contra as 60 e 80 previstas. De perto, o custo cabe no teto, com pouca folga.
 
 ### Critérios de aceite
@@ -213,7 +213,7 @@ Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espirito
 | 48 blocos | 0,23 ms | 0,43 ms (mediana 0,20) |
 
 - Medido sem placa de vídeo, com tudo desenhado pelo processador, a 60 quadros. Inclui o envio ao desenho, que aqui pesa mais que num computador comum.
-- **A 48 blocos ainda não é "quase nada".** Mover o corpo e desenhar as peças custa perto de 0,06 ms; o resto é o preço de qualquer personagem do Minecraft. A média da Benihime subiu por duas travadas em 134 quadros, de causa não encontrada.
+- **A 48 blocos ainda não é "quase nada".** Mover o corpo e desenhar as peças custa perto de 0,06 ms; o resto é o desenho comum do Minecraft e o envio, que não medi com outro personagem para comparar. A média da Benihime subiu por duas travadas em 134 quadros, de causa não encontrada.
 - Depois da medição, só mudou a posição da ombreira do samurai.
 - **GameTests:** 716 de 716, 6 novos (nascer, trocar de pose, andar e parar, salvar e carregar, não ferir nem ser ferido, comando). **Regressões:** 278 de 278, 6 novas (ossos e texturas, vestida, atravessamento, desenho rápido igual ao original, quem chega no meio, mesma animação a 20 e a 160 quadros).
 - Com o mundo de GameTest reaproveitado, o teste das seis hastes da Benihime falhou duas vezes. Uma laje de pedra de outro teste, ainda não identificado, ficou no céu e tapou a mira. Com o mundo novo, tudo passa.
@@ -223,5 +223,5 @@ Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espirito
 - **Computador com placa de vídeo**, com som, sombras e outros mods.
 - **Dois jogadores de verdade** na mesma cena. Quem chega no meio foi conferido só por teste do esqueleto.
 - **Movimento reduzido em vídeo.** Tem versão própria e passa no teste de atravessamento, mas ninguém olhou.
-- **A página da Bleach Wiki**, que recusou o acesso. A máscara, a gola e as fitas vieram de uma imagem oficial da Senbonzakura no MyAnimeList; para a Benihime não vi imagem nova, segui a ficha.
+- **A página da Bleach Wiki**, que recusou o acesso. A máscara, a gola e as fitas vieram de uma imagem da Senbonzakura no MyAnimeList; para a Benihime não vi imagem nova, segui a ficha.
 - O `/summon` cria os espíritos, mas eles não são gravados no mundo: somem ao sair. É de propósito neste passo.
