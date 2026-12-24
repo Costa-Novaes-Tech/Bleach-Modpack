@@ -1,6 +1,6 @@
 # Hakuteiken: o que é na obra e plano (24/12/2026)
 
-**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Prévia entregue (seção 6), à espera de aprovação.
+**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Prévia aprovada no mesmo dia (seção 6); em produção: a versão final.
 Fecha a fatia 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md). Pacote anterior: [rodada 2](impacto-fluidez-rodada-2a-2026-12-23.md).
 
 ## 1. O que é na obra
@@ -103,7 +103,7 @@ Fecha a fatia 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [
 
 ## 6. Entrega da prévia
 
-**Pronta em 24/12/2026, à espera da aprovação do usuário.** A etapa 2 não começou.
+**Aprovada pelo usuário em 24/12/2026**, com uma correção para a etapa 2: a investida passa a andar os 16 blocos de verdade. As asas do preparo ficam como estão, também para quem usa. Conferida pela sessão principal: 699 GameTests em duas rodadas e 260 cenários de regressão.
 
 ![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-previa-antes-e-depois.jpg)
 
@@ -167,13 +167,13 @@ A 48 blocos, a soma dos dois (0,16) passa da meta. Perto, houve um pico isolado 
 
 ### Problema antigo, para decidir
 
-**No jogo real, a investida costuma andar menos de 16 blocos.** A posição atrasada do cliente puxa o jogador um passo para trás. Nas quatro investidas medidas, a perda foi de 1,6 a 4,8 blocos, e o alvo a 15 blocos escapou em duas de três. Isso também aconteceu na gravação de antes. Os testes não mostram porque usam um jogador sem cliente. Não corrigi: mudaria o alcance real. **Recomendo corrigir na etapa 2, com aval.**
+**No jogo real, a investida costuma andar menos de 16 blocos.** A posição atrasada do cliente puxa o jogador um passo para trás. Nas quatro investidas medidas, a perda foi de 1,6 a 4,8 blocos, e o alvo a 15 blocos escapou em duas de três. Isso também aconteceu na gravação de antes. Os testes não mostram porque usam um jogador sem cliente. Não corrigi: mudaria o alcance real. **Aval dado pelo usuário em 24/12/2026: corrigir na etapa 2.**
 
 ### O que falta (etapa 2)
 
 Reunião das espadas do Senkei, lâmina que acende do cabo à ponta, pausa e quadro de impacto, forma translúcida que abre no voo, rastro branco nos golpes e fim em pétalas. A forma atual usa asas menores e opacas.
 
-**Ponto para olhar na prévia:** na câmera normal de terceira pessoa, as asas abertas cobrem parte do que está à frente por cerca de meio segundo.
+**Decidido:** na câmera normal de terceira pessoa, as asas abertas cobrem parte do que está à frente por cerca de meio segundo. O usuário preferiu deixar assim.
 
 ### Não verificado
 
