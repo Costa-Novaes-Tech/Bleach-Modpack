@@ -727,4 +727,40 @@ public final class SenbonGameTests {
         h.runAfterDelay(11,()->t.discard());h.runAfterDelay(16,()->h.assertTrue(FlowService.target(p,FlowTimeline.PETAL_FIVE)==next.getId(),"Petals kept following who left"));
         h.runAfterDelay(68,()->done(h,p,next));
     }
+    /** Garden and bloom with the reactivation at this tick; the scene ends it. */
+    private static void bloom(GameTestHelper h,FakePlayer p,int at) {
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Garden refused");h.runAfterDelay(at,()->h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Bloom refused"));
+    }
+    private static java.util.Set<Integer> held(FakePlayer p) { return java.util.Arrays.stream(FlowService.captives(p)).boxed().collect(java.util.stream.Collectors.toSet()); }
+    @GameTest(template="empty",batch="senbon_flow_garden",timeoutTicks=200)
+    public static void gardenTellsEveryBlowAndHoldsTheSameOnesAsThePetals(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,6);var side=target(h,p,-5,9);ticks(h,p);loadField(h,p);int announced=FlowService.hits();bloom(h,p,46);var wounds=wounds(h,p,t);var other=wounds(h,p,side);
+        h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_GARDEN),"No petals for the garden");
+        h.runAfterDelay(12,()->h.assertTrue(FlowService.hits()-announced==2,"The opening told "+(FlowService.hits()-announced)+" blows of two"));
+        h.runAfterDelay(48,()->h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_BLOOM) && held(p).equals(java.util.Set.of(t.getId(),side.getId())) && FlowService.captives(p)[0]==t.getId(),"While it winds up the petals gather around "+held(p)));
+        h.runAfterDelay(100,()->h.assertTrue(held(p).size()==2,"Spheres lost: "+held(p)));
+        h.runAfterDelay(130,()->{h.assertTrue(ticksOf(wounds).equals("[10, 62, 82, 102, 122]") && ticksOf(other).equals(ticksOf(wounds)),"Hurt on ticks "+ticksOf(wounds)+" and "+ticksOf(other));
+            for(int i=1;i<5;i++)h.assertTrue((int)wounds.get(i)[0]==46+FlowTimeline.PETAL_BLOOM.hit(i-1),"Blow "+i+" is not in the table of the bloom");
+            h.assertTrue(FlowService.hits()-announced==10,"Told "+(FlowService.hits()-announced)+" blows of ten");h.assertTrue(held(p).isEmpty() && !FlowService.active(p,FlowTimeline.PETAL_GARDEN),"Something stayed on the screen");done(h,p,t,side);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_garden_late",timeoutTicks=200)
+    public static void aLateBloomClosesTheSpheresOnItsFirstBlow(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,6);ticks(h,p);loadField(h,p);bloom(h,p,115);var wounds=wounds(h,p,t);
+        h.runAfterDelay(117,()->h.assertTrue(held(p).contains(t.getId()),"No petals around the captive"));
+        h.runAfterDelay(130,()->{h.assertTrue(ticksOf(wounds).equals("[10, 125]"),"Hurt on ticks "+ticksOf(wounds));h.assertTrue(held(p).contains(t.getId()),"Sphere lost");});
+        h.runAfterDelay(140,()->{SenbonzakuraTechniqueService.cancel(p);h.assertTrue(held(p).isEmpty() && !FlowService.active(p,FlowTimeline.PETAL_BLOOM) && !FlowService.active(p,FlowTimeline.PETAL_GARDEN),"Petals survived the cancel");done(h,p,t);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_garden_leave",timeoutTicks=200)
+    public static void whoDiesOrLeavesTheBloomLosesTheSphereAtOnce(GameTestHelper h) {
+        var p=player(h,"bankai");var stays=target(h,p,0,6);var dies=target(h,p,4,7);var leaves=target(h,p,-4,7);ticks(h,p);loadField(h,p);bloom(h,p,46);
+        h.runAfterDelay(70,()->{h.assertTrue(held(p).size()==3,"Held "+held(p));dies.setHealth(0);leaves.setPos(leaves.getX(),leaves.getY()+12,leaves.getZ());});
+        h.runAfterDelay(73,()->h.assertTrue(held(p).equals(java.util.Set.of(stays.getId())),"Still held: "+held(p)));
+        h.runAfterDelay(76,()->data(p).getCharacter().setActiveForm("zanpakuto","sealed"));
+        h.runAfterDelay(79,()->{h.assertTrue(held(p).isEmpty() && !FlowService.active(p,FlowTimeline.PETAL_GARDEN),"Petals survived the form");done(h,p,stays,dies,leaves);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_garden_unused",timeoutTicks=170)
+    public static void aGardenThatNeverBloomsGoesAwayWithItsWindow(GameTestHelper h) {
+        var p=player(h,"bankai");ticks(h,p);loadField(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Garden refused");
+        h.runAfterDelay(110,()->h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_GARDEN),"The carpet left before the garden"));h.runAfterDelay(123,()->{h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_GARDEN),"The carpet stayed");done(h,p);});
+    }
 }

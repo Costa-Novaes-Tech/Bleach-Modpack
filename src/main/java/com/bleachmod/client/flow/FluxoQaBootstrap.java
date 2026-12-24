@@ -113,7 +113,7 @@ public final class FluxoQaBootstrap {
         if (run == null) {
             if (wait < 5) return;
             if (++index >= CASES.size()) { LogUtils.getLogger().info("FLUXO DONE"); Runtime.getRuntime().halt(0); }
-            run = CASES.get(index); options(run.options); prepared = false; wait = 0; mc.options.setCameraType(run.cam.equals("first") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK); var c = run; int i = index;
+            GardenRenderer.captiveView = -1; run = CASES.get(index); options(run.options); prepared = false; wait = 0; mc.options.setCameraType(run.cam.equals("first") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK); var c = run; int i = index;
             LogUtils.getLogger().info("FLUXO case {}", c.name);
             server(p -> prepare(p, c, i));
             return;
@@ -129,11 +129,11 @@ public final class FluxoQaBootstrap {
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
     }
 
-    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), crowd=N (N more players swing at the same time, to measure the trail). */
+    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), targets=N (more than three stand around), crowd=N (N more players swing at the same time, to measure the trail). */
     private static void options(String text) {
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
-        walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
+        walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); victims = Integer.parseInt(o.getOrDefault("targets", "3")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
         Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
     }
@@ -158,6 +158,7 @@ public final class FluxoQaBootstrap {
             if (what.equals("screen")) { mc.setScreen(new com.bleachmod.client.comfort.VisualComfortScreen(null)); continue; }
             if (what.equals("screenAccess")) { mc.setScreen(new net.minecraft.client.gui.screens.AccessibilityOptionsScreen(null, mc.options)); continue; }
             if (what.equals("stun")) { server(p -> { var g = PlayerCapability.get(p).orElse(null).getGuard(); g.reset(); g.request(p.level().getGameTime()); g.absorb(1e6F); }); continue; } // the guard breaks: stunned
+            if (what.equals("slay")) { server(p -> { TARGETS.get(0).kill(); TARGETS.get(1).discard(); }); continue; } // one dies and another is gone
             if (what.equals("seal")) { server(p -> { PlayerCapability.get(p).orElse(null).getCharacter().setActiveForm("zanpakuto", "sealed"); SyncHelper.appearance(p); }); continue; }
             if (what.equals("cancel")) { FlowClient.task(com.bleachmod.common.network.s2c.FlowTaskS2C.cancel(mc.player.getId())); continue; }
             for (int k = 0; k < Math.min(casts, CROWD.size()) && what.startsWith("s"); k++) { // the same technique from the crowd: only its look, to measure several at once
@@ -182,7 +183,7 @@ public final class FluxoQaBootstrap {
         }
     }
 
-    private static boolean walking, strolling, rough; private static int casts, bosses;
+    private static boolean walking, strolling, rough; private static int casts, bosses, victims;
     private static final List<String> BOSSES = List.of("menos", "fisher", "renji"); // attacks are b1, b2, b3 and b4, on our player
     /** The target walks across, at the speed of a zombie, and our player keeps looking at it. */
     private static void stroll(Minecraft mc, int age) {
@@ -252,10 +253,14 @@ public final class FluxoQaBootstrap {
         }
         if (!c.cast.startsWith("release") && !boss) {
             double z0 = c.dist;
-            for (double[] t : c.cast.startsWith("combo") ? new double[][]{{0, 2.2}} : new double[][]{{0, z0}, {-2.6, z0 + 2.2}, {2.4, z0 + 1.4}}) {
+            for (double[] t : c.cast.startsWith("combo") ? new double[][]{{0, 2.2}} : new double[][]{{0, z0}, {-2.6, z0 + 2.2}, {2.4, z0 + 1.4}}) { if (TARGETS.size() >= victims) break;
                 Husk h = EntityType.HUSK.create(l); int top = y; while (!l.getBlockState(new BlockPos((int) Math.floor(x + .5 + t[0]), top, (int) Math.floor(z + .5 + t[1]))).isAir()) top++; h.setPos(x + .5 + t[0], top, z + .5 + t[1]); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
                 h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(2000); h.setHealth(2000); h.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(.6);
                 h.setYRot(180); h.setYHeadRot(180); h.setYBodyRot(180); l.addFreshEntity(h); TARGETS.add(h);
+            }
+            for (int k = 3; k < victims; k++) { // a crowd in front, up to twenty blocks away, inside the court
+                Husk h = EntityType.HUSK.create(l); double a = k * 2.399963, far = 5 + 15 * Math.sqrt((k - 2.5) / 24); h.setPos(x + .5 + Math.sin(a) * far * .9, y, z + .5 + 6 + Math.cos(a) * far * .8); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
+                h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(2000); h.setHealth(2000); l.addFreshEntity(h); TARGETS.add(h);
             }
         }
         SyncHelper.full(p); SyncHelper.appearance(p); SyncHelper.progression(p);
@@ -320,6 +325,7 @@ public final class FluxoQaBootstrap {
             case "duel" -> { eye = o.add(-3.4, 1.7, 1.6); at = o.add(0, 1.15, 1.5); }
             case "arena" -> { eye = o.add(-9.5, 6.8, run.dist * .5 - 4.5); at = o.add(0, .8, run.dist * .5); }
             case "rival" -> { eye = o.add(1.2, 1.62, run.dist - .8); at = o.add(0, .6, 0); }
+            case "captive" -> { var held = TARGETS.isEmpty() ? null : mc.level.getEntity(TARGETS.get(0).getId()); eye = held == null ? o.add(0, 1.6, run.dist) : held.getEyePosition((float) e.getPartialTick()); at = o.add(0, 1.2, 0); if (held != null) { held.setInvisible(true); GardenRenderer.captiveView = held.getId(); } }
             case "sky" -> { eye = o.add(-11, 17, run.dist * .5 - 9); at = o.add(0, 0, run.dist * .5 + 1); }
             case "top" -> { eye = o.add(-.5, 6.2, -2.6); at = o.add(0, 0, 5.0); }
             case "close" -> { eye = o.add(-4.6, 2.2, 1.0); at = o.add(0, 1.2, 3.4); }

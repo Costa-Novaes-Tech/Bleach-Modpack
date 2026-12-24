@@ -27,12 +27,12 @@ import java.util.*;
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class FlowRenderer {
-    private static final BufferBuilder SOLID_BUF = new BufferBuilder(1 << 18), GLOW_BUF = new BufferBuilder(1 << 14);
+    static final BufferBuilder SOLID_BUF = new BufferBuilder(1 << 18); private static final BufferBuilder GLOW_BUF = new BufferBuilder(1 << 14);
     /** Two casts at full detail; and the levels that have no pieces, or nothing at all. */
     private static final int SAMPLES = 72, MAX_PIECES = 2600, RIBBON = 2, HIDDEN = 3;
     /** From far away a body thinner than this is not worth its time. */
     private static final double THIN = .3;
-    private static final boolean QA = Boolean.getBoolean("bleachmod.fluxoQa") && !Boolean.getBoolean("bleachmod.fluxoQaBench");
+    static final boolean QA = Boolean.getBoolean("bleachmod.fluxoQa") && !Boolean.getBoolean("bleachmod.fluxoQaBench");
     /** Share of the pieces kept from sixteen blocks on; they are bigger there, so the body stays full. */
     private static final float MIDDLE = .34F;
     private static final float GLOW_POWER = .36F;
@@ -42,10 +42,10 @@ public final class FlowRenderer {
 
     // ---- frame ----
     private static final double[] RAW = new double[6];
-    private static final float[] PX = new float[SAMPLES + 1], PY = new float[SAMPLES + 1], PZ = new float[SAMPLES + 1], TX = new float[SAMPLES + 1], TY = new float[SAMPLES + 1], TZ = new float[SAMPLES + 1], NX = new float[SAMPLES + 1], NY = new float[SAMPLES + 1], NZ = new float[SAMPLES + 1], BX = new float[SAMPLES + 1], BY = new float[SAMPLES + 1], BZ = new float[SAMPLES + 1];
+    static final float[] PX = new float[SAMPLES + 1], PY = new float[SAMPLES + 1], PZ = new float[SAMPLES + 1], TX = new float[SAMPLES + 1], TY = new float[SAMPLES + 1], TZ = new float[SAMPLES + 1], NX = new float[SAMPLES + 1], NY = new float[SAMPLES + 1], NZ = new float[SAMPLES + 1], BX = new float[SAMPLES + 1], BY = new float[SAMPLES + 1], BZ = new float[SAMPLES + 1];
     // view matrix, camera, target and light in view space, constant normal
-    private static float m00, m01, m02, m10, m11, m12, m20, m21, m22, gx, gy, gz, glen, half, hx, hy, hz, ux, uy, uz; private static double camX, camY, camZ;
-    private static FlowStyle LOOK; private static float share = 1;
+    static float m00, m01, m02, m10, m11, m12, m20, m21, m22, gx, gy, gz, glen, half, hx, hy, hz, ux, uy, uz; static double camX, camY, camZ;
+    static FlowStyle LOOK; private static float share = 1;
 
     /** Counters of the last frame, for the QA capture: build and draw time in nanoseconds, pieces and vertices. */
     public static long buildNs, drawNs; public static int pieces, vertices;
@@ -54,7 +54,7 @@ public final class FlowRenderer {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || FlowClient.CASTS.isEmpty()) return;
         var mc = Minecraft.getInstance(); if (mc.level == null) { FlowClient.CASTS.clear(); return; }
         long t0 = System.nanoTime(); pieces = 0; vertices = 0; float partial = e.getPartialTick(); double time = ImpactClock.now(partial); var cam = e.getCamera().getPosition(); view(cam.x, cam.y, cam.z, e.getPoseStack().last().pose());
-        var casts = FlowClient.CASTS; for (int i = casts.size() - 1; i >= 0; i--) { var c = casts.get(i); if (time - c.start > c.end) casts.remove(i); else { c.follow(partial, time - c.start); c.far = distance(c); } }
+        var casts = FlowClient.CASTS; for (int i = casts.size() - 1; i >= 0; i--) { var c = casts.get(i); if (time - c.start > c.end) casts.remove(i); else { c.now = time - c.start; c.follow(partial, c.now); c.far = distance(c); } }
         detail(casts, switch (mc.options.particles().get()) { case ALL -> 1F; case DECREASED -> .5F; case MINIMAL -> .15F; }); long drawing = 0;
         FlowStyle style = null;
         for (int k = 0; k < casts.size(); k++) { // one pass per style; casts of the same style share the two draw calls
@@ -87,23 +87,25 @@ public final class FlowRenderer {
     }
 
     private static double distance(FlowCast c) { // to the owner-target segment
+        if (c.timeline == FlowTimeline.PETAL_BLOOM) { double best = 1e9; for (var h : c.held) if (h.seen) best = Math.min(best, Math.sqrt(Mth.square(h.x - camX) + Mth.square(h.y - camY) + Mth.square(h.z - camZ))); return best; } // to the nearest captive
         double[] a = c.anchor; double dx = a[3] - a[0], dy = a[4] - a[1], dz = a[5] - a[2], px = camX - a[0], py = camY - a[1], pz = camZ - a[2], l = dx * dx + dy * dy + dz * dz, k = l < 1e-6 ? 0 : Mth.clamp((px * dx + py * dy + pz * dz) / l, 0, 1);
-        px -= dx * k; py -= dy * k; pz -= dz * k; return Math.sqrt(px * px + py * py + pz * pz);
+        px -= dx * k; py -= dy * k; pz -= dz * k; double d = Math.sqrt(px * px + py * py + pz * pz); return c.timeline == FlowTimeline.PETAL_GARDEN ? Math.max(0, d - 8) : d; // the garden comes to who stands outside of it
     }
 
     /** {@code raw} is real time and drives what answers the blow; {@code now} may be held by the hit pause and drives the bodies. */
     private static void draw(FlowCast c, double raw, double now) {
         int lod = c.lod; LOOK = c.style;
-        double wx = c.anchor[3] - camX, wy = c.anchor[4] - camY, wz = c.anchor[5] - camZ; gx = vx(wx, wy, wz); gy = vy(wx, wy, wz); gz = vz(wx, wy, wz); glen = (float) Math.sqrt(gx * gx + gy * gy + gz * gz); half = c.half;
+        aimAt(c.anchor[3] - camX, c.anchor[4] - camY, c.anchor[5] - camZ, c.half);
         for (int i = 0; i < FlowCast.CUES; i++) if (!c.cueDone[i] && raw >= c.cueAt[i] && c.cueAt[i] > -1) { c.cueDone[i] = true; if (lod < RIBBON) burst(c, i); }
         double since = raw - c.blocked, swell = since < 0 || since > 7 ? 0 : (VisualComfort.reducedMotion() ? .25 : .7) * Math.min(1, since / .7) * (1 - FlowStyle.smooth(since / 7)); // the wall takes the blow
+        if (c.timeline == FlowTimeline.PETAL_GARDEN) { GardenRenderer.carpet(c, now, Math.max(.2F, share)); GardenRenderer.springs(c, now, lod, share); } else if (c.timeline == FlowTimeline.PETAL_BLOOM) GardenRenderer.spheres(c, now, lod, share);
         for (int k = 0; k < c.bodies.size(); k++) { var b = c.bodies.get(k);
             if (now <= b.born) continue; var path = b.path; path.advance(now); if (path.size() < 2 || lod == RIBBON && b.radius < THIN) continue;
             double headS = path.headArc(now), end = path.end(), over = Math.max(0, now - end), cut = over == 0 ? 0 : over * Math.max(1.2, path.headArc(end) - path.headArc(end - 1)); // once home, the rest keeps flowing into the hilt
             double visible = Math.min(b.length * (.55 + .45 * FlowStyle.smooth((now - b.born) / 12)), headS + cut); if (cut >= visible || visible < .05) continue;
-            double speed = Math.max(.05, headS - path.headArc(now - 1)), squeeze = Mth.clamp(Math.pow(.95 / speed, .15), .88, 1.15), grow = (.2 + .8 * FlowStyle.smooth((now - b.born) / 15)) * (1 - .5 * FlowStyle.smooth(over / 6)); float R = (float) (b.radius * squeeze * grow * (1 + swell));
-            int n = lod == 0 ? SAMPLES : lod == 1 ? 30 : 14; float glow = GLOW_POWER * VisualComfort.flash(); curve(path, headS + cut, visible, n, now);
-            core(n, lod == 0 ? 2 : 1, cut / visible, visible, R, now, lod);
+            double speed = Math.max(.05, headS - path.headArc(now - 1)), squeeze = Mth.clamp(Math.pow(.95 / speed, .15), .88, 1.15), grow = (.2 + .8 * FlowStyle.smooth((now - b.born) / (c.timeline == FlowTimeline.PETAL_GARDEN ? 3 : 15))) * (1 - .5 * FlowStyle.smooth(over / 6)); float R = (float) (b.radius * squeeze * grow * (1 + swell));
+            int n = lod == 0 ? c.bodies.size() > 4 ? 40 : SAMPLES : lod == 1 ? c.bodies.size() > 4 ? 18 : 30 : c.bodies.size() > 4 ? 10 : 14; float glow = GLOW_POWER * VisualComfort.flash(); curve(path, headS + cut, visible, n, now);
+            core(n, lod == 0 && c.bodies.size() <= 4 ? 2 : 1, cut / visible, visible, R, now, lod);
             if (lod < RIBBON) { pieces(b, n, cut, headS + cut, visible, R, now, speed, grow, lod); if (over == 0) tip(R, (float) grow); if (over < 3 && glow > 0) glow(n, R, glow * (float) (Math.min(1, (now - b.born) / 5) * (1 - over / 3))); }
             if (over == 0 && lod < RIBBON) shed(c, b, path, headS, visible, speed, R, now);
             if (now > c.rests && lod < RIBBON) rest(c, b, path, headS + cut, cut, visible, now);
@@ -111,9 +113,11 @@ public final class FlowRenderer {
         if (lod < RIBBON) { if (c.timeline.settles()) spring(c, now); strays(c, now, lod); cuts(c, raw); }
         if (QA) c.measure(raw);
     }
-    private static float vx(double x, double y, double z) { return (float) (m00 * x + m10 * y + m20 * z); }
-    private static float vy(double x, double y, double z) { return (float) (m01 * x + m11 * y + m21 * z); }
-    private static float vz(double x, double y, double z) { return (float) (m02 * x + m12 * y + m22 * z); }
+    /** Whom {@link #miss} keeps readable: the middle of the body, from the camera, and half its height. */
+    static void aimAt(double wx, double wy, double wz, float tall) { gx = vx(wx, wy, wz); gy = vy(wx, wy, wz); gz = vz(wx, wy, wz); glen = (float) Math.sqrt(gx * gx + gy * gy + gz * gz); half = tall; }
+    static float vx(double x, double y, double z) { return (float) (m00 * x + m10 * y + m20 * z); }
+    static float vy(double x, double y, double z) { return (float) (m01 * x + m11 * y + m21 * z); }
+    static float vz(double x, double y, double z) { return (float) (m02 * x + m12 * y + m22 * z); }
 
     /** Samples position, tangent and a twisted frame, head to tail, already in view space. */
     private static void curve(FlowPath path, double front, double visible, int n, double now) {
@@ -129,15 +133,15 @@ public final class FlowRenderer {
         }
     }
     /** How far from the target a point appears on screen, in blocks at the target's distance. Large when the point is behind the target. */
-    private static float miss(float x, float y, float z) {
+    static float miss(float x, float y, float z) {
         float vx = gx / glen, vy = gy / glen, vz = gz / glen, along = x * vx + y * vy + z * vz; if (along > glen + .3F || along < .4F) return 9;
         float k = glen / along, a = (x - vx * along) * k, b = (y - vy * along) * k, c = (z - vz * along) * k, h = a * ux + b * uy + c * uz; // as seen at the target's distance
         h = h > half ? half : h < -half ? -half : h; a -= ux * h; b -= uy * h; c -= uz * h; return (float) Math.sqrt(a * a + b * b + c * c); // a capsule: head to feet, not only the chest
     }
-    private static float near(float x, float y, float z) { float d = (float) Math.sqrt(x * x + y * y + z * z); return d > 3F ? 1 : (float) FlowStyle.smooth((d - 1.3) / 1.7); }
+    static float near(float x, float y, float z) { float d = (float) Math.sqrt(x * x + y * y + z * z); return d > 3F ? 1 : (float) FlowStyle.smooth((d - 1.3) / 1.7); }
 
     /** Opaque body under the petals: closes every gap. Cutout, so it needs no sorting. It narrows in front of the target and next to the camera. */
-    private static void core(int n, int step, double from, double visible, float R, double now, int lod) {
+    static void core(int n, int step, double from, double visible, float R, double now, int lod) {
         float ax = 0, ay = 0, az = 0, aw = 0, bw = 0, cw = 0, au = 0, ar = 0, ag = 0, ab = 0; boolean open = false; float wide = lod == RIBBON ? 1.05F : .86F;
         for (int i = 0; i <= n; i += step) {
             double un = i / (double) n; if (un < from) continue; float x = PX[i], y = PY[i], z = PZ[i];
@@ -177,7 +181,7 @@ public final class FlowRenderer {
         piece(x, y, z, TX[0], TY[0], TZ[0], NX[0], NY[0], NZ[0], 0, l * grow, w, 1, 0, 1); piece(x, y, z, TX[0], TY[0], TZ[0], NX[0], NY[0], NZ[0], 1.5708F, l * grow, w, 1, 0, 1); pieces += 2;
     }
     /** l: long axis (unit); r: any vector not parallel to it, to build the plane; roll turns the petal around l. */
-    private static void piece(float x, float y, float z, float lx, float ly, float lz, float rx, float ry, float rz, float roll, float sl, float sw, int sprite, float u, float rad) {
+    static void piece(float x, float y, float z, float lx, float ly, float lz, float rx, float ry, float rz, float roll, float sl, float sw, int sprite, float u, float rad) {
         float ax = ly * rz - lz * ry, ay = lz * rx - lx * rz, az = lx * ry - ly * rx, k = 1 / (float) Math.sqrt(ax * ax + ay * ay + az * az + 1e-9F); ax *= k; ay *= k; az *= k;
         float bx = ay * lz - az * ly, by = az * lx - ax * lz, bz = ax * ly - ay * lx, c = Mth.cos(roll), s = Mth.sin(roll), wx = (ax * c + bx * s) * sw, wy = (ay * c + by * s) * sw, wz = (az * c + bz * s) * sw;
         float lit = Math.abs((ax * s - bx * c) * hx + (ay * s - by * c) * hy + (az * s - bz * c) * hz); int t = (int) (u * FlowStyle.TONES);
@@ -186,7 +190,7 @@ public final class FlowRenderer {
         lx *= sl; ly *= sl; lz *= sl; float u0 = sprite * .0625F, u1 = u0 + .0625F, v0 = u < FlowStyle.HEAD ? .125F : 0, v1 = v0 + .125F;
         v(SOLID_BUF, x - lx + wx, y - ly + wy, z - lz + wz, cr, cg, cb, u0, v1); v(SOLID_BUF, x - lx - wx, y - ly - wy, z - lz - wz, cr, cg, cb, u1, v1); v(SOLID_BUF, x + lx - wx, y + ly - wy, z + lz - wz, cr, cg, cb, u1, v0); v(SOLID_BUF, x + lx + wx, y + ly + wy, z + lz + wz, cr, cg, cb, u0, v0);
     }
-    private static void v(BufferBuilder o, float x, float y, float z, float r, float g, float b, float u, float v) { o.vertex(x, y, z, r, g, b, 1, u, v, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, ux, uy, uz); vertices++; }
+    static void v(BufferBuilder o, float x, float y, float z, float r, float g, float b, float u, float v) { o.vertex(x, y, z, r, g, b, 1, u, v, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, ux, uy, uz); vertices++; }
 
     /** Soft light around the head only: the brightest part of the flow, but it dims in front of the target instead of flashing over it. */
     private static void glow(int n, float R, float power) {

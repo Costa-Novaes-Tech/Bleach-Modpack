@@ -23,7 +23,7 @@ public final class FlowService {
     /** Petals are seen from here; past sixty-four blocks nothing is drawn, but who walks closer already has the cast. */
     private static final double RANGE = 96;
     private static final class Running {
-        final FlowTimeline flow; final int seed; final long start; int target; Vec3 aim; boolean sent;
+        final FlowTimeline flow; final int seed; final long start; int[] captives = {}; int target; Vec3 aim; boolean sent;
         Running(FlowTimeline flow, int target, Vec3 aim, long start, int seed) { this.flow = flow; this.target = target; this.aim = aim; this.start = start; this.seed = seed; }
         int age(ServerLevel l) { return (int) (l.getGameTime() - start); }
     }
@@ -31,20 +31,29 @@ public final class FlowService {
     private static final Map<UUID, Caster> ACTIVE = new HashMap<>();
     private FlowService() { }
 
-    public static void cast(ServerPlayer p, FlowTimeline flow, LivingEntity target, Vec3 aim) {
+    public static void cast(ServerPlayer p, FlowTimeline flow, LivingEntity target, Vec3 aim) { cast(p, flow, target, aim, 0); }
+    /** {@code from}: tick of its table where it starts, for a wind-up shorter than usual. */
+    public static void cast(ServerPlayer p, FlowTimeline flow, LivingEntity target, Vec3 aim, int from) {
         var level = p.serverLevel(); var caster = ACTIVE.get(p.getUUID()); if (caster == null || caster.owner != p || caster.level != level) ACTIVE.put(p.getUUID(), caster = new Caster(p, level, new ArrayList<>()));
         caster.flows.removeIf(r -> r.flow == flow || r.age(level) > r.flow.end);
-        var run = new Running(flow, id(target), aim, level.getGameTime(), (int) (level.getGameTime() * 31 + p.getId())); caster.flows.add(run);
+        var run = new Running(flow, id(target), aim, level.getGameTime() - from, (int) (level.getGameTime() * 31 + p.getId())); caster.flows.add(run);
     }
     /** A key is handled between two ticks, but damage always lands on one. The cast leaves on the tick too, with its age, so both sides count the same time and the head is on the body when the damage is told. */
     @SubscribeEvent public static void announce(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.START && !ACTIVE.isEmpty()) for (var caster : ACTIVE.values()) for (var r : caster.flows) if (!r.sent) { r.sent = true; near(caster, message(caster, r)); }
+        if (e.phase != TickEvent.Phase.START && !ACTIVE.isEmpty()) for (var caster : ACTIVE.values()) for (var r : caster.flows) if (!r.sent) { r.sent = true; near(caster, message(caster, r)); if (r.captives.length > 0) near(caster, new PetalCaptivesS2C(caster.owner.getId(), r.captives)); }
     }
     private static FlowCastS2C message(Caster c, Running r) { return new FlowCastS2C(c.owner.getId(), r.flow.ordinal(), r.target, r.aim, r.seed, Math.min(r.flow.end, r.age(c.level))); }
     /** Follows somebody else from now on, or a place. Says nothing when it already does. */
     public static void aim(ServerPlayer p, FlowTimeline flow, LivingEntity target, Vec3 aim) {
         var run = running(p, flow); if (run == null || run.target == id(target)) return; run.target = id(target); run.aim = aim; if (run.sent) near(ACTIVE.get(p.getUUID()), new FlowTaskS2C(p.getId(), flow.ordinal(), FlowTaskS2C.AIM, run.target, aim));
     }
+    /** Who the bloom holds now, nearest first. Says nothing when nothing changed. */
+    public static void captives(ServerPlayer p, Collection<? extends net.minecraft.world.entity.Entity> held) {
+        var run = running(p, FlowTimeline.PETAL_BLOOM); if (run == null) return; int[] ids = held.stream().limit(PetalCaptivesS2C.MAX).mapToInt(net.minecraft.world.entity.Entity::getId).toArray(); if (Arrays.equals(ids, run.captives)) return;
+        run.captives = ids; if (run.sent) near(ACTIVE.get(p.getUUID()), new PetalCaptivesS2C(p.getId(), ids));
+    }
+    /** For tests: who the petals hold on the clients. */
+    public static int[] captives(ServerPlayer p) { var run = running(p, FlowTimeline.PETAL_BLOOM); return run == null ? new int[0] : run.captives; }
     /** Nobody left to hold: back to the sword. */
     public static void home(ServerPlayer p, FlowTimeline flow) {
         var run = running(p, flow); if (run == null) return; var caster = ACTIVE.get(p.getUUID()); caster.flows.remove(run); near(caster, new FlowTaskS2C(p.getId(), flow.ordinal(), FlowTaskS2C.HOME, FlowCastS2C.NO_TARGET, Vec3.ZERO));
@@ -75,7 +84,7 @@ public final class FlowService {
     /** Who arrives halfway rebuilds the path from the age. */
     @SubscribeEvent public static void seen(PlayerEvent.StartTracking e) {
         if (!(e.getTarget() instanceof ServerPlayer p) || !(e.getEntity() instanceof ServerPlayer viewer)) return; var caster = ACTIVE.get(p.getUUID()); if (caster == null || caster.owner != p || caster.level != p.level()) return;
-        for (var r : caster.flows) if (r.sent && r.age(caster.level) <= r.flow.end) NetworkHandler.sendToPlayer(message(caster, r), viewer);
+        for (var r : caster.flows) if (r.sent && r.age(caster.level) <= r.flow.end) { NetworkHandler.sendToPlayer(message(caster, r), viewer); if (r.captives.length > 0) NetworkHandler.sendToPlayer(new PetalCaptivesS2C(p.getId(), r.captives), viewer); }
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e) { if (e.getEntity() instanceof ServerPlayer p) cancel(p); }
     @SubscribeEvent public static void stop(ServerStoppingEvent e) { ACTIVE.clear(); }

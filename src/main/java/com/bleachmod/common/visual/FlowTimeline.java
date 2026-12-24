@@ -12,13 +12,19 @@ public enum FlowTimeline {
     /** No hit: it protects from the first tick, and the petals close the wall as fast as they can. */
     PETAL_GUARD(0, 20, 84),
     /** Bankai: five sweeps of six ticks, twelve apart, after one wind-up. The hits of this table are the ones straight ahead. */
-    PETAL_FIVE(62, 78, 124, 10, 22, 34, 46, 58);
+    PETAL_FIVE(62, 78, 124, 10, 22, 34, 46, 58),
+    /** The garden: arms of petals run over the ground with the front of the warning, and who is hurt has a spring under the feet. The carpet stays until the server sends it home. */
+    PETAL_GARDEN(11, 16, 260, 10),
+    /** The garden blooms: a sphere closes around each captive on the first blow and shrinks on the others. A bloom with less time to wind up starts later in this table. */
+    PETAL_BLOOM(77, 77, 114, 16, 36, 56, 76);
 
     /** Tick when the cut starts to sweep, after its wind-up. Up to here it follows the look of the caster. */
     public static final int CUT_SWEEP = 8;
 
     /** The petals of the Bankai belong to the ground: they rise from it and rest on it, and never go to the hand. */
     public boolean settles() { return this == PETAL_FIVE; }
+    /** The blow comes out of the ground under each one, wherever they are: there is no head that lands it. */
+    public boolean area() { return this == PETAL_GARDEN || this == PETAL_BLOOM; }
     /** Vanilla ignores equal damage inside ten ticks: hits on the same target are never closer than this. */
     public static final int MIN_HIT_GAP = 11;
     private static final FlowTimeline[] ALL = values();
