@@ -48,6 +48,7 @@ public final class DodgeService {
         } else {
             SyncHelper.resources(p);
         }
+        SyncHelper.appearance(p);
         return true;
     }
 
@@ -79,5 +80,6 @@ public final class DodgeService {
         Vec3 velocity = p.getDeltaMovement();
         p.setDeltaMovement(0, velocity.y, 0);
         p.hurtMarked = true;
+        SyncHelper.appearance(p);
     }
 }

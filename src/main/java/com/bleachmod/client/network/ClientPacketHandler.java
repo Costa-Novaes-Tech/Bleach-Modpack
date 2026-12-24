@@ -124,6 +124,8 @@ public final class ClientPacketHandler {
                 if (nbt.contains("posture")) data.getStatus().setShownPosture(
                         com.bleachmod.common.posture.CombatPosture.byId(nbt.getInt("posture")));
                 if (nbt.contains("guardView")) data.getGuard().readSnapshot(nbt.getCompound("guardView"));
+                if (nbt.contains("statusView")) data.getStatus().readObserverSnapshot(nbt.getCompound("statusView"));
+                if (nbt.contains("quincyView")) data.getQuincy().readObserverSnapshot(nbt.getCompound("quincyView"));
                 if (nbt.contains("techniqueHud")) data.getStatus().readTechniqueHud(nbt.getCompound("techniqueHud"));
             });
         }

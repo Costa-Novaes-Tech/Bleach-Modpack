@@ -431,6 +431,21 @@ public class StatusData {
         flameDashHitEntities.clear();
     }
 
+    /** The part of this state that other players' clients need. Whoever changes it publishes it with SyncHelper.appearance. */
+    public CompoundTag observerSnapshot() {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("hasCreatedCharacter", hasCreatedCharacter);
+        tag.putBoolean("dodging", dodging);
+        tag.putBoolean("actionCharging", actionCharging);
+        return tag;
+    }
+
+    public void readObserverSnapshot(CompoundTag tag) {
+        hasCreatedCharacter = tag.getBoolean("hasCreatedCharacter");
+        dodging = tag.getBoolean("dodging");
+        actionCharging = tag.getBoolean("actionCharging");
+    }
+
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("hasCreatedCharacter", hasCreatedCharacter);
