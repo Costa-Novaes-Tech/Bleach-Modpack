@@ -1046,5 +1046,14 @@
   "options.bleachmod.comfort.area.high_contrast": "Alto contraste",
   "options.bleachmod.comfort.area.tooltip": "Aparência do aviso de área no chão.",
   "options.bleachmod.comfort.note.area": "O aviso de área não pode ser desligado.",
-  "options.bleachmod.comfort.note.flashes": "O limite de 3 clarões de tela por segundo vale sempre."
+  "options.bleachmod.comfort.note.flashes": "O limite de 3 clarões de tela por segundo vale sempre.",
+  "message.bleachmod.jinzen.no_sword": "Segure a sua Zanpakutō desembainhada para meditar.",
+  "message.bleachmod.jinzen.in_combat": "Você não consegue meditar no meio de uma luta.",
+  "message.bleachmod.jinzen.not_safe": "Este não é um momento seguro para meditar.",
+  "message.bleachmod.jinzen.unavailable": "Sua alma não responde neste lugar.",
+  "message.bleachmod.inner_world.entered": "Você entrou no seu Mundo Interior. Segure a tecla do Jinzen para sair.",
+  "message.bleachmod.inner_world.left": "Você despertou onde meditava.",
+  "message.bleachmod.inner_world.left_elsewhere": "O lugar onde você meditava não está livre; você despertou em outro ponto.",
+  "message.bleachmod.inner_world.limit": "A névoa se fecha e o leva de volta ao centro.",
+  "message.bleachmod.inner_world.expelled": "Este mundo não é seu; você foi mandado embora."
 }

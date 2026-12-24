@@ -1046,5 +1046,14 @@
   "options.bleachmod.comfort.area.high_contrast": "High contrast",
   "options.bleachmod.comfort.area.tooltip": "Look of the area warning on the ground.",
   "options.bleachmod.comfort.note.area": "The area warning cannot be turned off.",
-  "options.bleachmod.comfort.note.flashes": "The limit of 3 full-screen flashes per second always applies."
+  "options.bleachmod.comfort.note.flashes": "The limit of 3 full-screen flashes per second always applies.",
+  "message.bleachmod.jinzen.no_sword": "Hold your drawn Zanpakuto to meditate.",
+  "message.bleachmod.jinzen.in_combat": "You cannot meditate in the middle of a fight.",
+  "message.bleachmod.jinzen.not_safe": "This is not a safe moment to meditate.",
+  "message.bleachmod.jinzen.unavailable": "Your soul does not answer in this place.",
+  "message.bleachmod.inner_world.entered": "You entered your Inner World. Hold the Jinzen key to leave.",
+  "message.bleachmod.inner_world.left": "You woke up where you were meditating.",
+  "message.bleachmod.inner_world.left_elsewhere": "The place where you meditated is not free; you woke up somewhere else.",
+  "message.bleachmod.inner_world.limit": "The mist closes and carries you back to the middle.",
+  "message.bleachmod.inner_world.expelled": "This world is not yours; you were sent away."
 }

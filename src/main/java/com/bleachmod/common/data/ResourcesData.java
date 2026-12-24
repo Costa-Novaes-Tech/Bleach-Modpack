@@ -31,6 +31,10 @@ public class ResourcesData {
         return true;
     }
     public boolean isStaminaExhausted() { return staminaExhausted; }
+    /** Puts back a stamina value read earlier (leaving an Inner World must not rest the player). */
+    public void restoreStamina(float value) {
+        if (Float.isFinite(value)) stamina = Mth.clamp(value, 0, maxStamina);
+    }
     public void fillStamina() { stamina = maxStamina; staminaRestTicks = 0; staminaExhausted = false; }
     /** Basic attacks remain possible at zero; charge available stamina and postpone recovery. */
     public void spendBasicAttackStamina() {

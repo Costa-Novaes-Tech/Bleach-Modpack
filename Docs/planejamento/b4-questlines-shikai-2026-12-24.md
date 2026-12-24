@@ -121,3 +121,27 @@ Um duelo no Mundo Interior. O objetivo é ser reconhecido, não matar o espírit
 - Compensação na Shikai para quem recebe a Bankai tarde (Z6): é equilíbrio, melhor depois de uma sessão de jogo real (B2).
 - Perda e recuperação da espada, troca de Zanpakutō e prova da Bankai.
 - Zabimaru, Sode no Shirayuki e Zangetsu: ainda não têm técnicas (B8). O sistema fica pronto para recebê-las.
+
+## 8. Base dos Mundos Interiores (passo 2)
+
+### 8.1 Caminhos de saída e de falha (levantados antes de programar)
+
+A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquivo só, sem descompasso se o servidor cair.
+
+| Caminho | O que acontece |
+|---|---|
+| Tecla do Jinzen lá dentro (segurar 2 s) / `leave` | Volta à origem |
+| Queda de conexão (`PlayerLoggedOutEvent`) | Devolve o cursor e a grade de criação à mochila; a volta é no próximo login |
+| Reinício ou queda do servidor | A memória zera; sessão salva sem registro vivo = volta no primeiro tick |
+| Morte (`LivingDeathEvent`, `/kill`) | Morte cancelada antes de estatística, itens e XP; volta no tick seguinte |
+| Totem (`LivingUseTotemEvent`) | Cancelado, para o totem não ser gasto |
+| `/tp` para outra dimensão | O tick vê a dimensão errada e devolve à origem |
+| `/tp` dentro da dimensão, ou andar além do limite | Volta ao centro do lugar do jogador |
+| Origem bloqueada / dimensão de origem ausente | Lugar seguro perto / ponto de renascer / spawn do mundo |
+| Teleporte de volta recusado (outro mod) | A sessão continua e tenta de novo |
+| Dimensão sem sessão (`/tp` de fora, sessão perdida) | Mandado ao ponto de renascer |
+| `/spawnpoint` lá dentro (`PlayerSetSpawnEvent`) | Recusado |
+| Teleporte de entrada recusado | A sessão é apagada; nada mudou |
+| Item jogado, ou que não coube na mochila | Volta à mochila no tick; o resto é entregue na saída |
+| Uso de item, bloco, entidade, balde, cama, pérola, coro | Recusado |
+| Entrada de entidade na dimensão (`EntityJoinLevelEvent`) | Só jogador, espírito e item caído |

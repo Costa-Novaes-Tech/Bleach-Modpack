@@ -94,8 +94,42 @@ public final class DevCommandTree {
                     com.bleachmod.common.order.LureService.forceMenos(p);
                 })));
         SpiritCommands.attach(root);
+        // B4: the Inner World base. "enter" skips the sword and the questline switch, never the safety checks.
+        root.then(literal("innerworld").executes(DevCommandTree::help)
+                .then(literal("enter").then(targets(argument("identity", StringArgumentType.word())
+                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(com.bleachmod.common.technique.ShikaiTrial.WITH_QUESTLINE, b)),
+                    (ctx, p, d) -> enterInnerWorld(p, d, StringArgumentType.getString(ctx, "identity"))))
+                    .then(targets(literal("bound"), (ctx, p, d) -> enterInnerWorld(p, d, d.getCharacter().getZanpakutoIdentity()))))
+                .then(targets(literal("leave"), (ctx, p, d) -> {
+                    if (com.bleachmod.server.world.InnerWorldService.leave(p, d) == com.bleachmod.server.world.InnerWorldService.Way.NONE)
+                        throw new IllegalArgumentException("Nenhuma estadia no Mundo Interior para encerrar.");
+                }))
+                .then(literal("info").executes(ctx -> innerWorldInfo(ctx, ctx.getSource().getPlayerOrException()))
+                        .then(argument("targets", EntityArgument.player())
+                                .executes(ctx -> innerWorldInfo(ctx, EntityArgument.getPlayer(ctx, "targets"))))));
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
+    }
+
+    private static void enterInnerWorld(ServerPlayer player, PlayerData data, String identity) {
+        var block = com.bleachmod.server.world.InnerWorldService.enter(player, data, identity);
+        if (block != com.bleachmod.server.world.InnerWorldService.Block.OK) throw new IllegalArgumentException("Entrada recusada: " + block);
+    }
+
+    private static int innerWorldInfo(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
+        var data = PlayerCapability.get(player).orElse(null);
+        if (data == null) return 0;
+        var session = data.getInnerWorld().session();
+        int slot = com.bleachmod.server.world.InnerWorldSlots.get(player.server).slot(player.getUUID());
+        var center = com.bleachmod.server.world.InnerWorldSlots.center(slot);
+        var origin = session.getCompound("origin");
+        String text = player.getGameProfile().getName() + ": lugar " + slot + " (" + center.getX() + ", " + center.getZ() + "), "
+                + (data.getInnerWorld().inside() ? "dentro de " + session.getString("world") + "; origem " + origin.getString("dimension")
+                        + String.format(java.util.Locale.ROOT, " %.2f %.2f %.2f", origin.getDouble("x"), origin.getDouble("y"), origin.getDouble("z"))
+                        : "fora")
+                + "; itens retidos " + data.getInnerWorld().held().size() + ".";
+        ctx.getSource().sendSuccess(() -> Component.literal(text), false);
+        return 1;
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> orderType() {

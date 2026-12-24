@@ -65,7 +65,7 @@ public final class MissionDifficultyGameTests {
         var progress = quests.getProgress(KEY);
         helper.assertTrue(progress != null && progress.getStatus() == QuestStatus.ACCEPTED, "Accepted mission lost on load");
         helper.assertTrue(progress.getAttemptDifficulty() == MissionDifficulty.NORMAL, "Old attempt must stay NORMAL");
-        helper.assertTrue(loaded.save().getInt("schemaVersion") == 14, "Reload must write schema 14");
+        helper.assertTrue(loaded.save().getInt("schemaVersion") == 15, "Reload must write schema 15");
         helper.succeed();
     }
 

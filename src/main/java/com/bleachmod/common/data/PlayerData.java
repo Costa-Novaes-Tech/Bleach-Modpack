@@ -26,6 +26,8 @@ public class PlayerData {
     private final com.bleachmod.common.order.OrderData orders = new com.bleachmod.common.order.OrderData();
 
     public com.bleachmod.common.order.OrderData getOrders() { return orders; }
+    private final InnerWorldData innerWorld = new InnerWorldData();
+    public InnerWorldData getInnerWorld() { return innerWorld; }
 
     public AttributeData getAttributes() { return attributes; }
 
@@ -122,7 +124,7 @@ public class PlayerData {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schemaVersion", 14);
+        tag.putInt("schemaVersion", 15);
         tag.put("guard", guard.save());
         tag.put("attributes", attributes.save());
         tag.put("quincy", quincy.save());
@@ -133,6 +135,7 @@ public class PlayerData {
         tag.put("status", status.save());
         tag.put("playerQuestData", playerQuestData.save());
         tag.put("orders", orders.save());
+        tag.put("innerWorld", innerWorld.save());
         return tag;
     }
 
@@ -162,6 +165,7 @@ public class PlayerData {
         }
         if (tag.contains("attributes")) attributes.load(tag.getCompound("attributes"));
         if (tag.contains("orders")) orders.load(tag.getCompound("orders")); else if (!partial) orders.load(new CompoundTag());
+        if (tag.contains("innerWorld")) innerWorld.load(tag.getCompound("innerWorld")); else if (!partial) innerWorld.load(new CompoundTag());
         if (tag.contains("quincy")) quincy.load(tag.getCompound("quincy"));
         if (tag.contains("attributes") || tag.contains("schemaVersion"))
             resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
@@ -188,6 +192,7 @@ public class PlayerData {
         // Schema 13 (M14-05D): mission difficulty. Older saves need nothing written: PlayerQuestData reads NORMAL and
         // "not chosen" (the choice shows on the next journal opening) and accepted attempts without one stay on NORMAL.
         // Schema 14 (Denreishinki orders): the "orders" tag is new; an older save reads an empty OrderData, nothing is taken away.
+        // Schema 15 (B4, Inner Worlds): the "innerWorld" tag is new; an older or damaged one reads "not inside".
     }
 
     public void copyFrom(PlayerData other) {

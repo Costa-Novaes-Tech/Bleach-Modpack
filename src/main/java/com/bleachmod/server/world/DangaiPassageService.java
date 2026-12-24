@@ -229,9 +229,16 @@ public final class DangaiPassageService {
     }
 
     private static boolean toRespawn(ServerPlayer player) {
+        return toRespawn(player, mover);
+    }
+
+    /** The bed or anchor when usable, else the world spawn. Shared with the Inner Worlds, which pass their own mover. */
+    static boolean toRespawn(ServerPlayer player, Mover mover) {
         MinecraftServer server = player.server;
         BlockPos bed = player.getRespawnPosition();
-        ServerLevel level = bed == null ? null : server.getLevel(player.getRespawnDimension());
+        // An Inner World is never a respawn point: the way out of one must not lead back into it.
+        ServerLevel level = bed == null || BleachDimensions.isInnerWorld(player.getRespawnDimension()) ? null
+                : server.getLevel(player.getRespawnDimension());
         if (level != null) {
             var spot = findSafe(bed, 0, 2, 2, 2, pos -> CampaignActivities.safeArrival(player, level, pos));
             if (spot.isPresent()) {
