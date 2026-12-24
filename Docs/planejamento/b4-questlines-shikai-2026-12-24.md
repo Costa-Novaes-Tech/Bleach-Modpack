@@ -97,6 +97,8 @@ Um duelo no Mundo Interior. O objetivo é ser reconhecido, não matar o espírit
 | **3. Missões 1 e 2** | Conversas, contagem das lutas, textos em PT-BR e inglês | Testes e imagens |
 | **4. Duelos** | Primeiro Senbonzakura, depois Benihime | Vídeo de cada um |
 
+**Ordem ajustada em 24/12/2026, a pedido do usuário:** o passo 2 começa já, em paralelo com a prévia do chão de espelho, num lugar vazio. A trava nova da Shikai fica pronta mas desligada até as missões existirem, para ninguém ficar sem caminho. Missões e duelos continuam esperando a aprovação do visual.
+
 **Quando começa:** a prévia depois que o acabamento do Hakuteiken for entregue, porque as gravações usam a mesma máquina. Os duelos esperam a Shikai da Benihime pronta.
 
 ### Critérios de aceite

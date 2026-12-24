@@ -228,9 +228,9 @@ public final class FluxoQaBootstrap {
             e.setPos(x + aside + TARGETS.size() * 2.4, y, z + c.dist); e.setYRot(facing); e.setYHeadRot(facing); e.setYBodyRot(facing); e.setUUID(new UUID(4, 40 + TARGETS.size())); l.addFreshEntity(e); TARGETS.add(e);
         }
     }
-    /** While measuring: every spirit and one common character are drawn once more in the same frame and by the same call. "sem envio" leaves out handing the buffer to the card. */
+    /** While measuring: every spirit and one common character are drawn once more by the same call, before the game draws them, so that this is the drawing that moves hair and cloth. "sem envio" leaves out handing the buffer to the card. */
     @SubscribeEvent public static void weigh(net.minecraftforge.client.event.RenderLevelStageEvent e) {
-        if (csv == null || run == null || !spirits(run) || e.getStage() != net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
+        if (csv == null || run == null || !spirits(run) || e.getStage() != net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_CUTOUT_BLOCKS) return;
         var mc = Minecraft.getInstance(); var eye = e.getCamera().getPosition(); var buffers = mc.renderBuffers().bufferSource();
         for (var who : mc.level.entitiesForRendering()) if (who instanceof com.bleachmod.entity.ZanpakutoSpiritEntity || who instanceof com.bleachmod.entity.StoryRenjiEntity) weigh(who, mc.getEntityRenderDispatcher().getRenderer(who), e, eye, buffers);
     }

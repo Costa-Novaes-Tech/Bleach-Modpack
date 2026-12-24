@@ -91,7 +91,7 @@ final class SenbonzakuraMotion extends SpiritMotion {
     @Override void hang(Frame f, float dt, int steps) {
         skull(0, -11.5F, 4.4F, at); headTurn.transform(tail.lead.set(0, .05F, 1).normalize()); feed(tail, dt, steps);
         for (int i = 0; i < 2; i++) { float side = i == 0 ? -1 : 1;
-            skull(side * 4.15F, -6.5F, -4.9F, at); headTurn.transform(locks[i].lead.set(side * .05F, 1, .02F)); feed(locks[i], dt, steps); skull(side * 3.5F, -8.7F, 4.6F, at); feed(ribbons[i], dt, steps);
+            skull(side * 4.1F, -4.9F, -4.85F, at); headTurn.transform(locks[i].lead.set(side * .05F, 1, .02F)); feed(locks[i], dt, steps); skull(side * 3.5F, -8.7F, 4.6F, at); feed(ribbons[i], dt, steps);
             chest(side * .95F, 10.6F, -3.85F - .12F * i, at); hips.transform(sashes[i].lead.set(side * .24F, 1, -.04F).normalize()); feed(sashes[i], dt, steps); }
     }
     private void feed(SpiritChain c, float dt, int steps) { if (!c.settled) c.drop(at); if (steps > 0) c.step(dt, steps, at, wind, this); }
