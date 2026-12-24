@@ -107,6 +107,19 @@ public final class DevCommandTree {
                 .then(literal("info").executes(ctx -> innerWorldInfo(ctx, ctx.getSource().getPlayerOrException()))
                         .then(argument("targets", EntityArgument.player())
                                 .executes(ctx -> innerWorldInfo(ctx, EntityArgument.getPlayer(ctx, "targets"))))));
+        // The two scenes of the inner world of Senbonzakura, without its quest.
+        root.then(literal("innerworld").then(literal("scene").executes(DevCommandTree::help)
+                .then(targets(literal("arrival"), (ctx, p, d) -> {
+                    if (d.getInnerWorld().inside() && com.bleachmod.server.world.InnerWorldService.leave(p, d) == com.bleachmod.server.world.InnerWorldService.Way.NONE)
+                        throw new IllegalArgumentException("A estadia atual não pôde ser encerrada.");
+                    com.bleachmod.server.world.MirrorWorldPlaces.visit(p);
+                }))
+                .then(targets(literal("name"), (ctx, p, d) -> {
+                    if (!com.bleachmod.server.world.MirrorWorldPlaces.name(p)) throw new IllegalArgumentException("Só dentro do Mundo Interior da Senbonzakura e uma vez por visita: use antes 'scene arrival' ou 'scene trees'.");
+                }))
+                .then(targets(literal("trees"), (ctx, p, d) -> {
+                    if (!com.bleachmod.server.world.MirrorWorldPlaces.again(p)) throw new IllegalArgumentException("Só dentro do Mundo Interior da Senbonzakura.");
+                }))));
         MirrorCommands.attach(root);
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));

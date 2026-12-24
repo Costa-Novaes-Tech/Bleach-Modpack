@@ -82,6 +82,8 @@ public final class ClientPacketHandler {
         });
     }
 
+    public static void handleMirrorWorld(com.bleachmod.common.network.s2c.MirrorWorldS2C msg) { com.bleachmod.client.world.MirrorWorldClient.accept(msg); }
+
     public static void handleJinzenState(com.bleachmod.common.network.s2c.JinzenStateS2C msg) {
         com.bleachmod.client.hud.JinzenHud.onState(msg);
     }

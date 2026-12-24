@@ -128,6 +128,7 @@ public final class JinzenService {
             JinzenSession session = new JinzenSession(false, now, random);
             ACTIVE.put(player.getUUID(), new Active(session, player.position(), player.getInventory().selected, identity));
             NetworkHandler.sendToPlayer(JinzenStateS2C.start(session.duration(), false), player);
+            if (com.bleachmod.common.data.CharacterData.SENBONZAKURA.equals(identity)) com.bleachmod.server.world.MirrorWorldPlaces.prepare(player); // raised a little per tick while they meditate
         } else {
             player.displayClientMessage(Component.translatable("message.bleachmod.jinzen." + result.name().toLowerCase(java.util.Locale.ROOT)), true);
         }

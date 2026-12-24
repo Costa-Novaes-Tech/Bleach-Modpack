@@ -24,5 +24,7 @@ public final class ModBlocks {
     });
     /** Floor of the inner world of Senbonzakura. No item: it is placed only by its own place. */
     public static final RegistryObject<Block> INNER_MIRROR = BLOCKS.register("inner_mirror", com.bleachmod.common.world.mirror.MirrorBlock::new);
+    /** The blossom of the cherry trees of the inner world: whole and pink, without the green of the common leaf, and with no petals of its own. */
+    public static final RegistryObject<Block> INNER_BLOSSOM = BLOCKS.register("inner_blossom", () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(-1, 3_600_000).noLootTable().sound(net.minecraft.world.level.block.SoundType.CHERRY_LEAVES).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).isValidSpawn((state, level, pos, type) -> false)));
     private ModBlocks() { }
 }
