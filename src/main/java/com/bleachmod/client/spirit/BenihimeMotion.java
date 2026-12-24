@@ -41,8 +41,8 @@ final class BenihimeMotion extends SpiritMotion {
     private float spool; private boolean held;
     private final SpiritChain.Obstacle ground = (c, p, half) -> { if (p.y > 23.7F) p.y = 23.7F; };
 
-    BenihimeMotion(ModelPart pieces, ModelPart head, ModelPart body, ModelPart legR, ModelPart legL) {
-        super(pieces, SpiritGeometry.BENIHIME, head, body, legR, legL, SCALE); backHair.weight = .85F; backHair.air = .86F; chains.add(backHair); chains.add(thread); thread.weight = .5F; thread.air = .82F;
+    BenihimeMotion(ModelPart pieces) {
+        super(pieces, SpiritGeometry.BENIHIME, SCALE); backHair.weight = .85F; backHair.air = .86F; chains.add(backHair); chains.add(thread); thread.weight = .5F; thread.air = .82F;
         for (int i = 0; i < 2; i++) { chains.add(locks[i] = new SpiritChain(SpiritChain.Side.FRONT, .66F, 9.6F, 9.2F, 7.6F)); locks[i].air = .72F; locks[i].breeze = .5F; locks[i].top = 3.6F; locks[i].weight = 1.1F; locks[i].lane = i == 0 ? -1 : 1; chains.add(bags[i] = new SpiritChain(SpiritChain.Side.ANY, 1.45F, 8.2F)); bags[i].air = .80F; bags[i].breeze = .4F; }
     }
     @Override void sample(Stance pose, float t, double time, SpiritPose out) {
@@ -114,8 +114,6 @@ final class BenihimeMotion extends SpiritMotion {
     @Override float depth(float y, boolean front) {
         float robe = y < 5.8F ? front ? 2.35F : 2.9F : y < 10.8F ? front ? 3.35F : 4.7F : 2.95F + (y - 10.8F) * .075F + (front ? 0 : y < 16.5F ? 1.2F : 0), lag = y < 12 ? 0 : (hemBack.x * (y - 14) * .015F); return robe + (front ? Math.max(0, -lag) : Math.max(0, lag));
     }
-    private static final String[][] TRIFLES = {{"lid_r", "lid_l", "face", "thumb_r", "thumb_l", "tips_r", "tips_l"}, {"fingers_r", "fingers_l", "ear_r", "ear_l", "bow"}};
-    @Override String[][] trifles() { return TRIFLES; }
     @Override float width(float y) { return y < 10.4F ? 4.5F : 4.6F + (y - 10.4F) * .07F; }
     @Override float skullDepth(boolean front) { return front ? 4.55F : 4.65F; }
     @Override float sleeve() { return 3.0F; }

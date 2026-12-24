@@ -10,25 +10,33 @@ import java.util.*;
  * per side, nothing is allocated, and sides that look away from the camera are not sent. The bones stay ordinary model parts.
  */
 final class SpiritMesh {
-    /** {@code boxes}: per box, two corners, the texture edges u0..u5 and v0..v2, and 1 when its texture has holes, through which its far sides are seen. */
-    private record Bone(ModelPart part, float[] boxes, List<Bone> children) { }
+    /** {@code boxes}: per box, two corners, the texture edges u0..u5 and v0..v2, 1 when its texture has holes, through which its far sides are seen, and where it is drawn: 0 only close, 1 everywhere, 2 only far away. */
+    private static final class Bone {
+        final ModelPart part; final float[] boxes; final List<Bone> children = new ArrayList<>(); boolean far;
+        Bone(ModelPart part, float[] boxes) { this.part = part; this.boxes = boxes; }
+        /** Whether it or anything it carries is part of the simple body. */
+        boolean mark() { for (int i = 16; i < boxes.length; i += STRIDE) far |= boxes[i] > 0; for (var c : children) far |= c.mark(); return far; }
+    }
+    static final int STRIDE = 17;
     private final Bone root; private final float[] x = new float[8], y = new float[8], z = new float[8]; private final Vector3f p = new Vector3f(), nx = new Vector3f(), ny = new Vector3f(), nz = new Vector3f();
 
     SpiritMesh(ModelPart pieces, String[] bones, Map<String, float[]> boxes) {
-        var made = new HashMap<String, Bone>(); root = new Bone(pieces, new float[0], new ArrayList<>()); made.put("", root);
-        for (String bone : bones) { int cut = bone.indexOf('/'); String name = bone.substring(cut + 1); var parent = made.get(bone.substring(0, cut)); var b = new Bone(parent.part.getChild(name), boxes.getOrDefault(name, new float[0]), new ArrayList<>()); parent.children.add(b); made.put(name, b); }
+        var made = new HashMap<String, Bone>(); root = new Bone(pieces, new float[0]); made.put("", root);
+        for (String bone : bones) { int cut = bone.indexOf('/'); String name = bone.substring(cut + 1); var parent = made.get(bone.substring(0, cut)); var b = new Bone(parent.part.getChild(name), boxes.getOrDefault(name, new float[0])); parent.children.add(b); made.put(name, b); }
+        root.mark();
     }
-    /** {@code hide}: leave out what looks away. Only where the camera is at the origin and sees in perspective, as in the world. */
-    void render(PoseStack pose, VertexConsumer out, int light, int overlay, boolean hide) { this.hide = hide; render(root, pose, out, light, overlay); }
-    private boolean hide;
+    /** {@code far}: the simple body of the distance. {@code hide}: leave out what looks away. Only where the camera is at the origin and sees in perspective, as in the world. */
+    void render(PoseStack pose, VertexConsumer out, int light, int overlay, boolean hide, boolean far) { this.hide = hide; this.far = far; render(root, pose, out, light, overlay); }
+    private boolean hide, far;
     private void render(Bone bone, PoseStack pose, VertexConsumer out, int light, int overlay) {
-        if (!bone.part.visible) return; pose.pushPose(); bone.part.translateAndRotate(pose);
+        if (!bone.part.visible || far && !bone.far) return; pose.pushPose(); bone.part.translateAndRotate(pose);
         if (bone.boxes.length > 0) boxes(bone.boxes, pose.last(), out, light, overlay);
         for (int i = 0; i < bone.children.size(); i++) render(bone.children.get(i), pose, out, light, overlay); pose.popPose();
     }
     private void boxes(float[] b, PoseStack.Pose pose, VertexConsumer out, int light, int overlay) {
         var m = pose.pose(); var n = pose.normal(); n.transform(nx.set(1, 0, 0)); n.transform(ny.set(0, 1, 0)); n.transform(nz.set(0, 0, 1));
-        for (int o = 0; o < b.length; o += 16) {
+        for (int o = 0; o < b.length; o += STRIDE) {
+            if (b[o + 16] == (far ? 0 : 2)) continue;
             for (int i = 0; i < 8; i++) { m.transformPosition(b[o + ((i & 1) == 0 ? 0 : 3)] / 16, b[o + ((i & 2) == 0 ? 1 : 4)] / 16, b[o + ((i & 4) == 0 ? 2 : 5)] / 16, p); x[i] = p.x; y[i] = p.y; z[i] = p.z; }
             float u0 = b[o + 6], u1 = b[o + 7], u2 = b[o + 8], u3 = b[o + 9], u4 = b[o + 10], u5 = b[o + 11], v0 = b[o + 12], v1 = b[o + 13], v2 = b[o + 14];
             // Bit 0 to 5: the sides at the near and far end of each axis that can be seen.

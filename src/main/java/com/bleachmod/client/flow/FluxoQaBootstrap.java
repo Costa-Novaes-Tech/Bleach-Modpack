@@ -162,7 +162,7 @@ public final class FluxoQaBootstrap {
             if (what.equals("flow")) { var target = mc.level.getEntity(TARGETS.get(0).getId()); FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(mc.player.getId(), 0, target.getId(), target.position().add(0, 1.1, 0), 7, 0)); continue; } // the look alone: no damage
             if (what.equals("screen")) { mc.setScreen(new com.bleachmod.client.comfort.VisualComfortScreen(null)); continue; }
             if (what.equals("screenAccess")) { mc.setScreen(new net.minecraft.client.gui.screens.AccessibilityOptionsScreen(null, mc.options)); continue; }
-            if (spirits(c)) { var stance = com.bleachmod.entity.ZanpakutoSpiritEntity.Stance.byId(what); if (stance != null) server(p -> TARGETS.forEach(s -> ((com.bleachmod.entity.ZanpakutoSpiritEntity) s).setStance(stance))); continue; }
+            if (spirits(c)) { var stance = com.bleachmod.entity.ZanpakutoSpiritEntity.Stance.byId(what); if (stance != null) server(p -> TARGETS.forEach(s -> { if (s instanceof com.bleachmod.entity.ZanpakutoSpiritEntity spirit) spirit.setStance(stance); })); continue; }
             if (what.equals("stun")) { server(p -> { var g = PlayerCapability.get(p).orElse(null).getGuard(); g.reset(); g.request(p.level().getGameTime()); g.absorb(1e6F); }); continue; } // the guard breaks: stunned
             if (what.equals("slay")) { server(p -> { TARGETS.get(0).kill(); TARGETS.get(1).discard(); }); continue; } // one dies and another is gone
             if (what.equals("seal")) { server(p -> { PlayerCapability.get(p).orElse(null).getCharacter().setActiveForm("zanpakuto", "sealed"); SyncHelper.appearance(p); }); continue; }
@@ -227,6 +227,17 @@ public final class FluxoQaBootstrap {
             if (!c.id.endsWith("both") && !net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(type).getPath().equals(c.id)) continue; var e = type.create(l);
             e.setPos(x + aside + TARGETS.size() * 2.4, y, z + c.dist); e.setYRot(facing); e.setYHeadRot(facing); e.setYBodyRot(facing); e.setUUID(new UUID(4, 40 + TARGETS.size())); l.addFreshEntity(e); TARGETS.add(e);
         }
+    }
+    /** While measuring: every spirit and one common character are drawn once more in the same frame and by the same call. "sem envio" leaves out handing the buffer to the card. */
+    @SubscribeEvent public static void weigh(net.minecraftforge.client.event.RenderLevelStageEvent e) {
+        if (csv == null || run == null || !spirits(run) || e.getStage() != net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
+        var mc = Minecraft.getInstance(); var eye = e.getCamera().getPosition(); var buffers = mc.renderBuffers().bufferSource();
+        for (var who : mc.level.entitiesForRendering()) if (who instanceof com.bleachmod.entity.ZanpakutoSpiritEntity || who instanceof com.bleachmod.entity.StoryRenjiEntity) weigh(who, mc.getEntityRenderDispatcher().getRenderer(who), e, eye, buffers);
+    }
+    private static <T extends net.minecraft.world.entity.Entity> void weigh(T who, net.minecraft.client.renderer.entity.EntityRenderer<? super T> renderer, net.minecraftforge.client.event.RenderLevelStageEvent e, Vec3 eye, net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers) {
+        var pose = e.getPoseStack(); var at = who.getPosition(e.getPartialTick()).subtract(eye); pose.pushPose(); pose.translate(at.x, at.y, at.z); long[] sent = {0}; long began = System.nanoTime();
+        renderer.render(who, who.getYRot(), e.getPartialTick(), pose, type -> { long asked = System.nanoTime(); var b = buffers.getBuffer(type); sent[0] += System.nanoTime() - asked; return b; }, 0xF000F0); long all = System.nanoTime() - began; pose.popPose();
+        csv.println("corpo " + run.name + "/" + net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(who.getType()).getPath() + "," + all + "," + sent[0]);
     }
     private static float aside, facing; private static boolean fast;
     private static Vec3[] orbit(String cam, Vec3 o, double t, float partial) {
@@ -304,6 +315,7 @@ public final class FluxoQaBootstrap {
             e.setPos(bx, top, z + .5 + c.dist); e.goalSelector.removeAllGoals(g -> true); e.targetSelector.removeAllGoals(g -> true); e.setYRot(180); e.setYHeadRot(180); e.setYBodyRot(180); l.addFreshEntity(e); TARGETS.add(e);
         }
         if (spirit) spirits(l, c, x + .5, y, z + .5);
+        if (spirit && BENCH) { var e = com.bleachmod.registry.ModEntities.STORY_RENJI_KARAKURA.get().create(l); e.setPos(x + .5 + aside - 2.4, y, z + .5 + c.dist); e.setNoAi(true); e.setInvulnerable(true); l.addFreshEntity(e); TARGETS.add(e); } // the common character
         if (!c.cast.startsWith("release") && !boss && !spirit) {
             double z0 = c.dist;
             for (double[] t : c.cast.startsWith("combo") ? new double[][]{{0, 2.2}} : line ? victims > 3 ? file(victims) : new double[][]{{0, 3}, {0, 9}, {0, 15}} : foes < 0 ? new double[][]{{0, z0}, {-2.6, z0 + 2.2}, {2.4, z0 + 1.4}} : ring(foes, z0)) { if (TARGETS.size() >= victims) break;
@@ -349,7 +361,6 @@ public final class FluxoQaBootstrap {
         if (e.phase == TickEvent.Phase.START) return;
         if (frame == 0) LogUtils.getLogger().info("FLUXO first {}", Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getFrameTime());
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
-        if (csv != null && com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.drawn > 0) csv.println("espirito " + run.name + "," + com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.costNs + "," + com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.sendNs + "," + com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.moveNs + "," + com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.pieceNs + "," + com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.drawn); com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.costNs = com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.sendNs = com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.moveNs = com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.pieceNs = com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.drawn = 0;
         if (csv != null && com.bleachmod.client.particle.BenihimeArts.drawn > 0) csv.println("beni " + run.name + "," + com.bleachmod.client.particle.BenihimeArts.costNs + "," + com.bleachmod.client.particle.BenihimeArts.drawn);
         if (csv != null) { if (com.bleachmod.client.particle.HakuteikenLight.quads > 0) csv.println("haku " + run.name + "," + com.bleachmod.client.particle.HakuteikenLight.costNs + "," + com.bleachmod.client.particle.HakuteikenLight.quads); if (com.bleachmod.client.particle.SenkeiSwords.quads > 0) csv.println("senkei " + run.name + "," + com.bleachmod.client.particle.SenkeiSwords.costNs + "," + com.bleachmod.client.particle.SenkeiSwords.quads); com.bleachmod.client.particle.SenkeiSwords.quads = 0; if (com.bleachmod.client.model.StoryRenjiRenderer.costNs > 0) csv.println("placas " + run.name + "," + com.bleachmod.client.model.StoryRenjiRenderer.costNs); if (com.bleachmod.client.ground.GroundGlyph.burstNs > 0) csv.println("fim " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.burstNs); com.bleachmod.client.model.StoryRenjiRenderer.costNs = com.bleachmod.client.ground.GroundGlyph.burstNs = 0; }
         if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso-calculo " + run.name + "," + (com.bleachmod.client.ground.GroundGlyph.drawNs - com.bleachmod.client.ground.GroundGlyph.sendNs));

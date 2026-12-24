@@ -3,41 +3,44 @@ package com.bleachmod.client.spirit;
 import com.bleachmod.Reference;
 import com.bleachmod.client.comfort.VisualComfort;
 import com.bleachmod.entity.ZanpakutoSpiritEntity;
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
+import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import java.util.*;
 
-/** A player model with a layer of pieces over it. Each spirit in sight keeps its own {@link SpiritMotion}. */
-public final class ZanpakutoSpiritRenderer extends HumanoidMobRenderer<ZanpakutoSpiritEntity, PlayerModel<ZanpakutoSpiritEntity>> {
-    public static final ModelLayerLocation SENBONZAKURA = new ModelLayerLocation(Reference.id("spirit_senbonzakura"), "pieces"), BENIHIME = new ModelLayerLocation(Reference.id("spirit_benihime"), "pieces");
-    /** Beyond the first distance cloth and hair stop being simulated and only what makes the shape is drawn; beyond the second one the smallest pieces are left out. */
-    static final double STILL = 30, PLAIN = 20;
-    /** For the capture that measures: nanoseconds of the whole body, how many of them went into sending what was already in the buffer to the card, into moving the body and into its pieces, and bodies, since it last read them. */
-    public static long costNs, sendNs, moveNs, pieceNs; public static int drawn; private static final boolean MEASURE = Boolean.getBoolean("bleachmod.fluxoQa");
+/** One texture and one body of boxes per spirit. Each spirit in sight keeps its own {@link SpiritMotion}. */
+public final class ZanpakutoSpiritRenderer extends MobRenderer<ZanpakutoSpiritEntity, ZanpakutoSpiritRenderer.Body> {
+    public static final ModelLayerLocation SENBONZAKURA = new ModelLayerLocation(Reference.id("spirit_senbonzakura"), "main"), BENIHIME = new ModelLayerLocation(Reference.id("spirit_benihime"), "main");
+    /** Beyond this many blocks only the simple body is drawn, straight into the buffer, and cloth and hair are not simulated. */
+    static final double FAR = 30;
 
     public static void register(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(com.bleachmod.registry.ModEntities.SPIRIT_SENBONZAKURA.get(), c -> new ZanpakutoSpiritRenderer(c, false)); event.registerEntityRenderer(com.bleachmod.registry.ModEntities.SPIRIT_BENIHIME.get(), c -> new ZanpakutoSpiritRenderer(c, true));
     }
     public static void register(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) { event.registerLayerDefinition(SENBONZAKURA, SpiritGeometry::senbonzakura); event.registerLayerDefinition(BENIHIME, SpiritGeometry::benihime); }
 
-    private final ResourceLocation skin, pieces;
+    private final ResourceLocation texture; private final float size;
     private ZanpakutoSpiritRenderer(EntityRendererProvider.Context context, boolean doll) {
-        super(context, new Body(context, doll), .5F); String name = doll ? "benihime" : "senbonzakura"; skin = Reference.id("textures/entity/spirit/" + name + ".png"); pieces = Reference.id("textures/entity/spirit/" + name + "_pieces.png"); addLayer(new Pieces(this));
+        super(context, new Body(context.bakeLayer(doll ? BENIHIME : SENBONZAKURA), doll), .5F); texture = Reference.id("textures/entity/spirit/" + (doll ? "benihime" : "senbonzakura") + ".png"); size = doll ? BenihimeMotion.SCALE : SenbonzakuraMotion.SCALE;
     }
-    @Override public ResourceLocation getTextureLocation(ZanpakutoSpiritEntity spirit) { return skin; }
-    @Override protected void scale(ZanpakutoSpiritEntity spirit, PoseStack pose, float partial) { float s = spirit.isBenihime() ? BenihimeMotion.SCALE : SenbonzakuraMotion.SCALE; pose.scale(s, s, s); }
+    @Override public ResourceLocation getTextureLocation(ZanpakutoSpiritEntity spirit) { return texture; }
+    @Override protected void scale(ZanpakutoSpiritEntity spirit, PoseStack pose, float partial) { pose.scale(size, size, size); }
     /** Loops, tail and sword reach out of the body that can be hit. */
     @Override public boolean shouldRender(ZanpakutoSpiritEntity spirit, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) { return super.shouldRender(spirit, frustum, x, y, z) || spirit.shouldRender(x, y, z) && frustum.isVisible(spirit.getBoundingBox().inflate(1.2)); }
+
     @Override public void render(ZanpakutoSpiritEntity spirit, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        if (!MEASURE) { super.render(spirit, yaw, partial, pose, buffers, light); return; }
-        long began = System.nanoTime(); super.render(spirit, yaw, partial, pose, type -> { long asked = System.nanoTime(); var buffer = buffers.getBuffer(type); sendNs += System.nanoTime() - asked; return buffer; }, light); costNs += System.nanoTime() - began; drawn++;
+        model.far = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(spirit.position()) > FAR * FAR;
+        if (!model.far || spirit.isInvisible() || shouldShowName(spirit)) { super.render(spirit, yaw, partial, pose, buffers, light); return; }
+        model.move(spirit, 0, 0, partial); pose.pushPose(); pose.mulPose(Axis.YP.rotationDegrees(180 - model.yaw(spirit, partial))); pose.scale(-size, -size, size); pose.translate(0, -1.501F, 0);
+        model.renderToBuffer(pose, buffers.getBuffer(model.renderType(texture)), light, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1); pose.popPose();
     }
 
     /** One moving body and what it needs to follow the stance on a clock without jumps. */
@@ -51,25 +54,18 @@ public final class ZanpakutoSpiritRenderer extends HumanoidMobRenderer<Zanpakuto
             return now;
         }
     }
-    private static final class Body extends PlayerModel<ZanpakutoSpiritEntity> {
-        private final Map<ZanpakutoSpiritEntity, Actor> actors = new WeakHashMap<>(); private final ModelPart pieces; private final SpiritMesh mesh; private final boolean doll; private SpiritMotion current;
-        Body(EntityRendererProvider.Context context, boolean doll) { this(context.bakeLayer(ModelLayers.PLAYER), context.bakeLayer(doll ? BENIHIME : SENBONZAKURA), doll); }
-        private Body(ModelPart root, ModelPart pieces, boolean doll) { super(root, false); this.pieces = pieces; mesh = doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces); this.doll = doll; setAllVisible(false); jacket.visible = leftSleeve.visible = rightSleeve.visible = leftPants.visible = rightPants.visible = false; head.visible = body.visible = true; leftLeg.visible = rightLeg.visible = !doll; }
-        @Override public void setupAnim(ZanpakutoSpiritEntity spirit, float walk, float amount, float age, float yaw, float pitch) {
-            float partial = Minecraft.getInstance().getFrameTime(); var actor = actors.computeIfAbsent(spirit, s -> new Actor(doll ? new BenihimeMotion(pieces, head, body, rightLeg, leftLeg) : new SenbonzakuraMotion(pieces, head, body, rightLeg, leftLeg)));
+    static final class Body extends EntityModel<ZanpakutoSpiritEntity> {
+        private final Map<ZanpakutoSpiritEntity, Actor> actors = new WeakHashMap<>(); private final ModelPart pieces; private final SpiritMesh mesh; private final boolean doll; private SpiritMotion current; private boolean far;
+        private Body(ModelPart pieces, boolean doll) { this.pieces = pieces; mesh = doll ? SpiritGeometry.benihimeMesh(pieces) : SpiritGeometry.senbonzakuraMesh(pieces); this.doll = doll; }
+        private float yaw(ZanpakutoSpiritEntity spirit, float partial) { return Mth.rotLerp(partial, spirit.yBodyRotO, spirit.yBodyRot); }
+        @Override public void setupAnim(ZanpakutoSpiritEntity spirit, float walk, float amount, float age, float yaw, float pitch) { move(spirit, yaw, pitch, Minecraft.getInstance().getFrameTime()); }
+        private void move(ZanpakutoSpiritEntity spirit, float lookYaw, float lookPitch, float partial) {
+            var actor = actors.computeIfAbsent(spirit, s -> new Actor(doll ? new BenihimeMotion(pieces) : new SenbonzakuraMotion(pieces)));
             var f = actor.frame; f.time = actor.now(spirit, partial); f.x = Mth.lerp(partial, spirit.xo, spirit.getX()); f.y = Mth.lerp(partial, spirit.yo, spirit.getY()); f.z = Mth.lerp(partial, spirit.zo, spirit.getZ());
-            f.yaw = Mth.rotLerp(partial, spirit.yBodyRotO, spirit.yBodyRot); f.lookYaw = yaw; f.lookPitch = pitch; f.pose = spirit.getStance(); f.poseTime = (float) Math.max(0, f.time - actor.began); f.reduced = VisualComfort.reducedMotion(); f.seed = Math.floorMod(spirit.getUUID().hashCode(), 9973);
-            double far = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(spirit.position()); f.detail = far > STILL ? 1 : 0;
+            f.yaw = yaw(spirit, partial); f.lookYaw = lookYaw; f.lookPitch = lookPitch; f.pose = spirit.getStance(); f.poseTime = (float) Math.max(0, f.time - actor.began); f.reduced = VisualComfort.reducedMotion(); f.seed = Math.floorMod(spirit.getUUID().hashCode(), 9973); f.detail = far ? 1 : 0;
             // Far away one new shape per tick is enough, as long as the bones still hold this body and not another one.
-            if (f.detail == 1 && current == actor.motion && f.time >= actor.shaped && f.time - actor.shaped < 1) return; actor.shaped = f.time; current = actor.motion; long began = MEASURE ? System.nanoTime() : 0; current.update(f); if (MEASURE) moveNs += System.nanoTime() - began; current.plain(far > STILL ? 2 : far > PLAIN ? 1 : 0);
+            if (far && current == actor.motion && f.time >= actor.shaped && f.time - actor.shaped < 1) return; actor.shaped = f.time; current = actor.motion; current.update(f);
         }
-        @Override protected Iterable<ModelPart> headParts() { return List.of(head); }
-        @Override protected Iterable<ModelPart> bodyParts() { return doll ? List.of(body) : List.of(body, rightLeg, leftLeg); }
-    }
-    private final class Pieces extends RenderLayer<ZanpakutoSpiritEntity, PlayerModel<ZanpakutoSpiritEntity>> {
-        Pieces(RenderLayerParent<ZanpakutoSpiritEntity, PlayerModel<ZanpakutoSpiritEntity>> parent) { super(parent); }
-        @Override public void render(PoseStack pose, MultiBufferSource buffers, int light, ZanpakutoSpiritEntity spirit, float walk, float amount, float partial, float age, float yaw, float pitch) {
-            if (spirit.isInvisible()) return; var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(pieces)); long began = MEASURE ? System.nanoTime() : 0; ((Body) getParentModel()).mesh.render(pose, buffer, light, LivingEntityRenderer.getOverlayCoords(spirit, 0), com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix().m33() == 0); if (MEASURE) pieceNs += System.nanoTime() - began;
-        }
+        @Override public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, float r, float g, float b, float a) { mesh.render(pose, buffer, light, overlay, RenderSystem.getProjectionMatrix().m33() == 0, far); }
     }
 }

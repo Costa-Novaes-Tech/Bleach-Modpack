@@ -16,7 +16,7 @@ abstract class SpiritMotion implements SpiritChain.Obstacle {
     /** What the renderer knows about this frame. {@code time} runs in ticks and {@code poseTime} counts from the start of the pose. */
     static final class Frame { double time, x, y, z; float yaw, poseTime, lookYaw, lookPitch; Stance pose = Stance.IDLE; boolean reduced; int seed; /** 0 close, 1 without cloth physics. */ int detail; }
 
-    final Map<String, ModelPart> parts = new HashMap<>(); final ModelPart head, body, legR, legL; final float scale;
+    final Map<String, ModelPart> parts = new HashMap<>(); final float scale;
     final SpiritPose now = new SpiritPose(), aim = new SpiritPose(), from = new SpiritPose();
     final List<SpiritChain> chains = new ArrayList<>(); private final List<Spring> springs = new ArrayList<>(); final Vector3f wind = new Vector3f();
     private double last = Double.NaN, blendAt = -1e9, px, py, pz; private float lastYaw, blendTicks; private Stance pose;
@@ -28,8 +28,8 @@ abstract class SpiritMotion implements SpiritChain.Obstacle {
     final Vector3f[] shoulder = {new Vector3f(), new Vector3f()}, elbow = {new Vector3f(), new Vector3f()}, hand = {new Vector3f(), new Vector3f()};
     final Quaternionf[] upper = {new Quaternionf(), new Quaternionf()}, fore = {new Quaternionf(), new Quaternionf()}; final Quaternionf sword = new Quaternionf();
 
-    SpiritMotion(ModelPart pieces, String[] bones, ModelPart head, ModelPart body, ModelPart legR, ModelPart legL, float scale) {
-        this.head = head; this.body = body; this.legR = legR; this.legL = legL; this.scale = scale;
+    SpiritMotion(ModelPart pieces, String[] bones, float scale) {
+        this.scale = scale;
         parts.put("", pieces); for (String bone : bones) { int cut = bone.indexOf('/'); String name = bone.substring(cut + 1); parts.put(name, part(bone.substring(0, cut)).getChild(name)); }
     }
     ModelPart part(String name) { var p = parts.get(name); if (p == null) throw new NoSuchElementException(name); return p; }
@@ -85,7 +85,7 @@ abstract class SpiritMotion implements SpiritChain.Obstacle {
     private void solve() {
         var v = now.v; turn(v[0], v[1], v[2], torso); hip.set(0, 12 + v[SpiritPose.HIP], v[SpiritPose.HIP + 1]); hips.identity().slerp(torso, .3F); chest(0, 0, 0, neck);
         headTurn.identity().slerp(torso, .35F).mul(turn(v[5], v[6], v[7], new Quaternionf())); headTurn.conjugate(headBack); torso.conjugate(torsoBack);
-        place(body, neck, torso); place(head, neck, headTurn); part("body").copyFrom(body); part("head").copyFrom(head);
+        place(part("body"), neck, torso); place(part("head"), neck, headTurn);
         arm(0, SpiritPose.HAND_R, SpiritPose.POLE_R, v[SpiritPose.TWIST_R]); arm(1, SpiritPose.HAND_L, SpiritPose.POLE_L, v[SpiritPose.TWIST_L]);
         torso.mul(sword.set(v[SpiritPose.SWORD], v[SpiritPose.SWORD + 1], v[SpiritPose.SWORD + 2], v[SpiritPose.SWORD + 3]), sword); place(part("sword"), hand[0], sword);
         for (int i = 0; i < 2; i++) { place(part(i == 0 ? "arm_r" : "arm_l"), shoulder[i], upper[i]); place(part(i == 0 ? "fore_r" : "fore_l"), elbow[i], fore[i]); }
@@ -104,11 +104,6 @@ abstract class SpiritMotion implements SpiritChain.Obstacle {
     void drape(SpiritChain c, String name, Quaternionf facing) {
         for (int i = 0; i < c.count; i++) { down.set(c.at[i + 1]).sub(c.at[i]); if (down.lengthSquared() < 1e-6F) down.set(0, 1, 0); down.normalize(); facing.transform(across.set(1, 0, 0)); place(part(name + i), c.at[i], SpiritPose.basis(down, across, q)); }
     }
-
-    private int plain;
-    /** What nobody could see from there is not drawn: 0 everything, 1 without the first group of trifles, 2 without both. */
-    final void plain(int far) { if (far == plain) return; plain = far; var all = trifles(); for (int i = 0; i < 2; i++) for (String name : all[i]) part(name).visible = far <= i; }
-    abstract String[][] trifles();
 
     /** Half the depth and half the width of the clothes at that height, below and above the hips. */
     abstract float depth(float y, boolean front);

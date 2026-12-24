@@ -36,11 +36,11 @@ final class SenbonzakuraMotion extends SpiritMotion {
         new Key(53, SOFT, stand().torso(-1, 0, 0)), new Key(60, SOFT, IDLE) };
 
     private final SpiritChain tail = new SpiritChain(SpiritChain.Side.BACK, 1.6F, 6, 8, 8.5F, 7); private final SpiritChain[] locks = new SpiritChain[2], ribbons = new SpiritChain[2], sashes = new SpiritChain[2];
-    private final Spring[] guards = {spring(), spring()}, swings = {spring(), spring()}; private final Spring loops = spring();
+    private final Spring loops = spring();
     private float phase, step; private final float[] legs = new float[2], lift = new float[2];
 
-    SenbonzakuraMotion(ModelPart pieces, ModelPart head, ModelPart body, ModelPart legR, ModelPart legL) {
-        super(pieces, SpiritGeometry.SENBONZAKURA, head, body, legR, legL, SCALE); tail.root = .30F; tail.weight = .8F; tail.air = .9F; chains.add(tail);
+    SenbonzakuraMotion(ModelPart pieces) {
+        super(pieces, SpiritGeometry.SENBONZAKURA, SCALE); tail.root = .30F; tail.weight = .8F; tail.air = .9F; chains.add(tail);
         for (int i = 0; i < 2; i++) {
             chains.add(locks[i] = new SpiritChain(SpiritChain.Side.FRONT, .62F, 6, 5.5F, 5)); locks[i].air = .74F; locks[i].breeze = .6F; locks[i].top = 4; locks[i].root = .16F; locks[i].lane = i == 0 ? -1 : 1;
             chains.add(ribbons[i] = new SpiritChain(SpiritChain.Side.BACK, .3F, 7, 6)); ribbons[i].air = .84F; ribbons[i].weight = .6F; ribbons[i].breeze = 1.5F;
@@ -77,15 +77,14 @@ final class SenbonzakuraMotion extends SpiritMotion {
     /** Lifts the point of the sword without moving the hand. */
     private void twist(float degrees) { int s = SpiritPose.SWORD; var v = now.v; var q = new Quaternionf().rotationX(rad(degrees)).mul(new Quaternionf(v[s], v[s + 1], v[s + 2], v[s + 3])); v[s] = q.x; v[s + 1] = q.y; v[s + 2] = q.z; v[s + 3] = q.w; }
 
-    private final Vector3f at = new Vector3f(), to = new Vector3f(); private final Quaternionf q = new Quaternionf();
+    private final Vector3f at = new Vector3f();
     @Override void dress(Frame f) {
         var v = now.v; at.set(0, -12, 0); hips.transform(at).add(hip); place(part("hips"), at, hips);
         for (int i = 0; i < 2; i++) {
-            float side = i == 0 ? -1 : 1, angle = legs[i] + rad(v[SpiritPose.LEG_R + i]); var leg = i == 0 ? legR : legL; float out = Math.abs(v[SpiritPose.LEG_R + i]) * .12F;
-            leg.setPos(side * 1.9F, 12 + v[SpiritPose.HIP] * .5F - lift[i], v[SpiritPose.HIP + 1] * .5F); leg.setRotation(angle, side * -.05F, -side * rad(out)); part(i == 0 ? "leg_r" : "leg_l").copyFrom(leg);
-            // Shoulder guard: hinged on the shoulder, always outside of the arm, and a little late. With the arm up it comes in over the shoulder.
-            var arm = torsoBack.transform(at.set(elbow[i]).sub(shoulder[i])).div(UPPER); var cuff = torsoBack.transform(to.set(hand[i]).sub(elbow[i])).mul(.35F).add(arm.x * UPPER, arm.y * UPPER, arm.z * UPPER); float clear = (float) Math.toDegrees(Math.atan2(Math.max(arm.x * UPPER, cuff.x) * side + 1.5F, Math.max(1.6F, Math.max(arm.y * UPPER, cuff.y) + 1.9F))) + 14 * smooth(.8F - arm.y), open = Math.min(74, Math.max(guards[i].step(Math.max(13, clear + 3), .22F, .72F, dt), clear)), fore = swings[i].step((float) Math.toDegrees(Math.asin(Mth.clamp(arm.z, -1, 1))) * .42F, .2F, .74F, dt);
-            float lifted = smooth(.8F - arm.y); chest(side * (8.8F - 1.0F * lifted), .1F - 2.6F * lifted, 0, at); torso.mul(q.rotationZYX(-side * rad(open), 0, rad(fore)), q); place(part(i == 0 ? "sode_r" : "sode_l"), at, q);
+            float side = i == 0 ? -1 : 1, angle = legs[i] + rad(v[SpiritPose.LEG_R + i]); var leg = part(i == 0 ? "leg_r" : "leg_l"); float out = Math.abs(v[SpiritPose.LEG_R + i]) * .12F;
+            leg.setPos(side * 1.9F, 12 + v[SpiritPose.HIP] * .5F - lift[i], v[SpiritPose.HIP + 1] * .5F); leg.setRotation(angle, side * -.05F, -side * rad(out));
+            // The armor of the shoulder is worn by the arm: it goes where the arm goes.
+            place(part(i == 0 ? "sode_r" : "sode_l"), shoulder[i], upper[i]);
             float late = loops.step(turning * 1.4F + ahead * 1.5F, .3F, .8F, dt * .5F); var loop = part(i == 0 ? "loop_r" : "loop_l"); var rest = loop.getInitialPose(); loop.zRot = rest.zRot - rad(late * 1.6F); loop.xRot = rest.xRot + rad(Math.abs(late) * 2);
         }
     }
@@ -102,8 +101,6 @@ final class SenbonzakuraMotion extends SpiritMotion {
         if (y < 12.8F) return y < 1 ? 2.5F : y < 6.4F ? front ? 3.3F : 2.85F : y < 9 ? 2.8F : front ? 3.4F : 2.75F;
         float swing = 0; for (int i = 0; i < 2; i++) { float a = Mth.sin(legs[i] + rad(now.v[SpiritPose.LEG_R + i])) * (y - 12); swing = Math.max(swing, front ? -a : a); } return 3.5F + swing + (front ? .5F : -.5F) * now.v[SpiritPose.HIP + 1];
     }
-    private static final String[][] TRIFLES = {{"cheek_r", "cheek_l", "star_top"}, {"star", "loop_end_r", "loop_end_l", "ribbon_r_0", "ribbon_r_1", "ribbon_l_0", "ribbon_l_1"}};
-    @Override String[][] trifles() { return TRIFLES; }
     @Override float width(float y) { return 4.7F; }
     @Override float skullDepth(boolean front) { return front ? 4.55F : 4.45F; }
     @Override float sleeve() { return 2.75F; }
