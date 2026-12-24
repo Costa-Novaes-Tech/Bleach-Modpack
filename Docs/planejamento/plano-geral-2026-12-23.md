@@ -26,7 +26,7 @@
 | **B0** | Conciliar a branch de poderes da equipe | Mexe nos mesmos arquivos do B1. Deixar para depois é fazer trabalho duas vezes | Conversa com o João Pedro |
 | **B1** | Impacto e fluidez, segunda rodada | Já aprovado pelo usuário para planejar | B0 para Quincy, Benihime e Ryūjin; o resto pode começar |
 | **B2** | Sessão de jogo de verdade | Quase tudo o que "falta verificar" só sai jogando. Pode correr em paralelo | Computador do usuário e um amigo |
-| **B3** | Acabamento do arco do Substituto | Deixa a primeira hora de jogo com cara de pronta | Fim do congelamento visual (D-2) |
+| **B3** | Acabamento do arco do Substituto | Deixa a primeira hora de jogo com cara de pronta | — |
 | **B4** | Shikai e questlines das duas primeiras Zanpakutōs | Hoje a escolha leva a uma questline vazia | Decisão H6 (D-3) |
 | **B5** | Punhos, Kidō e técnicas por feitos | As teclas e a barra já esperam por eles | Fichas de técnica |
 | **B6** | Arco da Soul Society | Continuação da campanha; o maior bloco | B3 e B4; mapa da equipe |
@@ -66,6 +66,10 @@ Origem: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), seções 8 a 12 e 
 
 **Feito em 24/12/2026:** [1a e 1b, sem o Hakuteiken](impacto-fluidez-rodada-2a-2026-12-23.md). Conferido com 696 GameTests em duas rodadas e 260 cenários de regressão.
 **Feito em 24/12/2026:** [Hakuteiken](hakuteiken-2026-12-24.md), que fecha a 1b. 702 GameTests em duas rodadas e 260 cenários de regressão.
+
+**Acabamento do Hakuteiken em produção**, por um vídeo de referência do usuário (seção 8 do plano dele).
+
+**Direção do usuário para o visual das técnicas (24/12/2026):** fidelidade à obra em primeiro lugar, em uma adaptação funcional, bonita e com o melhor desempenho possível. Cobrir a tela não é problema.
 **Em produção:** [Benihime](benihime-2026-12-24.md) (1e). Prévia aprovada (Nake, Shibari e Hiasobi com rede); segue o resto da Shikai.
 
 | Fatia | O que falta | Risco com o B0 |
@@ -109,6 +113,8 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 | Prólogo da era 00 | Ainda não existe; 300 SP dele estão na primeira missão |
 
 ### B4. Shikai e questlines da Benihime e da Senbonzakura
+
+**Aprovado em 24/12/2026, com as cinco recomendações:** [a voz, o vínculo e o nome](b4-questlines-shikai-2026-12-24.md). É o próximo bloco, antes da Ryūjin (1c) e das sobras (1f).
 
 - A Shikai é descoberta com Maestria 20 e não respeita arco nenhum. A regra H6 pede uma janela entre os arcos 02 e 03: **falta o arco exato**.
 - Prova da Shikai pelo Jinzen; a meditação depois da escolha hoje só mostra uma mensagem.
@@ -191,7 +197,7 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 | # | Decisão | Recomendação |
 |---|---|---|
 | **D-1** | A segunda rodada espera a conversa sobre a branch de poderes? | **Só em parte:** começar por 1a e 1b sem o Hakuteiken. Ryūjin, Quincy e Benihime esperam |
-| **D-2** | O congelamento visual valia "até o arco do Substituto ficar jogável". Ele já é jogável. Acabou? | **Encerrar por bloco**, começando pelo B3, e não liberar tudo de uma vez |
-| **D-3** | Em qual arco a Shikai abre (H6)? | Decidir no plano do B4 |
+| ~~**D-2**~~ | ~~O congelamento visual acabou?~~ | **Decidido em 24/12/2026: acabou, para tudo.** Visual novo começa pelo agente `bleach-designer` |
+| ~~**D-3**~~ | ~~Em qual arco a Shikai abre (H6)?~~ | **Decidido em 24/12/2026:** ao concluir o arco do Substituto |
 | **D-4** | A ordem da seção 2 está boa? | Principal alternativa: adiantar o B4 para antes do B3, com jogo novo antes de acabamento |
 | **D-5** | Quando juntar com a `main`? | Depois do B0 e antes do B6 |
