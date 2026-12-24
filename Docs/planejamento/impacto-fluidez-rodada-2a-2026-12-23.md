@@ -1,6 +1,6 @@
 # Impacto e fluidez, rodada 2: discos brancos e Bankai da Senbonzakura (23/12/2026)
 
-**Estado:** aprovado em 23/12/2026 com as três recomendações, "se é assim que funciona na obra". A conferência está na seção 7 e trouxe dois ajustes: a esfera do Gōkei no Jardim e as quatro fileiras no Senkei.
+**Estado:** concluído e conferido em 24/12/2026; o Hakuteiken segue em [plano próprio](hakuteiken-2026-12-24.md). Aprovado em 23/12/2026 com as três recomendações, "se é assim que funciona na obra". A conferência está na seção 7 e trouxe dois ajustes: a esfera do Gōkei no Jardim e as quatro fileiras no Senkei.
 Bloco B1, fatias 1a e 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md).
 
 **Fora daqui:** Hakuteiken, Ryūjin, Quincy e Benihime, que esperam a conversa sobre a branch de poderes. Os arquivos principais deste plano não foram mexidos naquela branch, menos um: a Costura Final, onde a troca é de uma linha.
@@ -309,7 +309,7 @@ Morte do jogador, troca de forma e logout soltam tudo na hora. O preso que morre
 
 ## 11. Entrega do passo 4: Senkei e Ikka Senjinka (24/12/2026)
 
-**Segunda versão, com katanas.** O usuário aprovou a prévia da forma e da formação ("Katanas aprovadas"). O mergulho e os vídeos finais ainda esperam revisão. Dano, custo, recarga, janela, tick do dano, alcance, alvos e aviso no chão não mudaram. O pacote de rede é o mesmo da primeira versão (`SenkeiS2C`).
+**Segunda versão, com katanas.** O usuário aprovou a prévia da forma e da formação ("Katanas aprovadas"). A sessão principal revisou o mergulho e os vídeos finais. Dano, custo, recarga, janela, tick do dano, alcance, alvos e aviso no chão não mudaram. O pacote de rede é o mesmo da primeira versão (`SenkeiS2C`).
 
 ![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/katana-antes-e-depois.jpg)
 
