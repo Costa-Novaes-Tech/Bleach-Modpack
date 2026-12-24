@@ -93,6 +93,7 @@ public final class DevCommandTree {
                     if (!com.bleachmod.common.order.LureService.isActive(p)) throw new IllegalArgumentException("Nenhuma isca ativa.");
                     com.bleachmod.common.order.LureService.forceMenos(p);
                 })));
+        SpiritCommands.attach(root);
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
     }
@@ -230,6 +231,7 @@ public final class DevCommandTree {
                     +"/bleachdev status | reset combat\n"
                     +"/bleachdev progress max | progress points <quantidade>\n"
                     +"/bleachdev order offer|here <tipo> | order clear | lure start|menos\n"
+                    +"/bleachdev spirit summon <espírito> [pose] | spirit pose <pose> | spirit clear\n"
                     +"Detalhes: /bleachdev help kits|cheats|progress|orders|legacy";
         };
         ctx.getSource().sendSuccess(() -> Component.literal(text),false);
