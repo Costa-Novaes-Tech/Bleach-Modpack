@@ -105,6 +105,7 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.AreaWarningEndS2C.class, com.bleachmod.common.network.s2c.AreaWarningEndS2C::encode, com.bleachmod.common.network.s2c.AreaWarningEndS2C::decode, com.bleachmod.common.network.s2c.AreaWarningEndS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.SenkeiS2C.class, com.bleachmod.common.network.s2c.SenkeiS2C::encode, com.bleachmod.common.network.s2c.SenkeiS2C::decode, com.bleachmod.common.network.s2c.SenkeiS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.PetalCaptivesS2C.class, com.bleachmod.common.network.s2c.PetalCaptivesS2C::encode, com.bleachmod.common.network.s2c.PetalCaptivesS2C::decode, com.bleachmod.common.network.s2c.PetalCaptivesS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.HakuteikenS2C.class, com.bleachmod.common.network.s2c.HakuteikenS2C::encode, com.bleachmod.common.network.s2c.HakuteikenS2C::decode, com.bleachmod.common.network.s2c.HakuteikenS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendToServer(Object message) {

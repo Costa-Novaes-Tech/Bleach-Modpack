@@ -1,6 +1,6 @@
 # Hakuteiken: o que é na obra e plano (24/12/2026)
 
-**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Em produção: a prévia.
+**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Prévia entregue (seção 6), à espera de aprovação.
 Fecha a fatia 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md). Pacote anterior: [rodada 2](impacto-fluidez-rodada-2a-2026-12-23.md).
 
 ## 1. O que é na obra
@@ -100,3 +100,81 @@ Fecha a fatia 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [
 - **Branch do João Pedro:** ela acrescenta 93 linhas em `SenbonHakuteikenVisuals`, para o corpo articulado. Trocar as asas torna parte disso desnecessária. **Avisar antes de começar.**
 - **Aviso que gira:** os avisos de hoje têm direção fixa. É preciso confirmar se dá para acompanhar a mira sem piscar.
 - **Transparência:** asas grandes e translúcidas podem brigar com água, vidro e shaders. Placa de vídeo real continua sem teste.
+
+## 6. Entrega da prévia
+
+**Pronta em 24/12/2026, à espera da aprovação do usuário.** A etapa 2 não começou.
+
+![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-previa-antes-e-depois.jpg)
+
+![Momentos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-previa-momentos.jpg)
+
+**Vídeos:** lado a lado em [terceira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-previa-terceira-pessoa-lado-a-lado.mp4) e em [primeira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-previa-primeira-pessoa-lado-a-lado.mp4); [aviso que segue a mira](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-previa-aviso-segue-a-mira.mp4), como o inimigo vê.
+
+### O que se vê
+
+| Parte | Prévia |
+|---|---|
+| **Preparo** | Flutua meio bloco. Algumas pétalas entram na espada |
+| **Lâmina** | Branca, com luz própria e contorno violeta, igual de dia e de noite |
+| **Asas** | 26 pontas de energia por asa, de tamanhos desiguais, que abrem uma por uma do corpo para fora. Prontas no tick 27 |
+| **Arco e cintura** | O arco fecha das duas pontas para o alto. A energia da cintura vem das costas e se encontra na frente |
+| **Investida** | Corpo inclinado, espada à frente, asas para trás. Um corte branco e pétalas em cada ferido |
+| **Primeira pessoa** | Lâmina e pontas das asas nas bordas. O corte aparece sobre o alvo ferido |
+| **Aviso** | Faixa de 16 blocos que gira com a mira e trava na saída |
+
+Saíram o anel rosa do chão, o rastro no chão, o confete das asas e a nuvem de pétalas na frente da mira. O modelo 3D antigo ficou no repositório, sem ser desenhado.
+
+### O aviso que gira
+
+**O sistema de antes não permitia:** a direção era fixa, e refazer o aviso a cada giro recomeçaria o desenho. Agora a faixa é montada uma vez e só gira, sem piscar nas gravações. A regra da mira não mudou. Na diagonal a faixa fica mais larga porque a área de dano também fica: já era assim.
+
+### Regra, antes e depois
+
+Registro do servidor, contado a partir do uso, com alvos na linha:
+
+| | 3 blocos | 9 blocos | 15 blocos | Fim |
+|---|---|---|---|---|
+| Antes | tick 30, 29,04 | tick 34, 29,04 | tick 38, 29,04 | tick 39, a 16 blocos |
+| Prévia | tick 30, 29,04 | tick 34, 29,04 | tick 38, 29,04 | tick 39, a 16 blocos |
+
+**Consequência da altura nova:** antes, a descida também feria quem estivesse no ar perto da saída, até uns 5 blocos. Agora só fere perto do chão.
+
+### Contato, em ticks
+
+Diferença até o aviso do dano no cliente, em 17 acertos gravados:
+
+- **Corte sobre o alvo:** 0, porque começa quando o aviso chega.
+- **Ponta da espada:** de -0,7 a +0,7 em 15 acertos; **+1,3 em dois**, acima do limite de 1 tick.
+
+### Custo
+
+Cálculo por quadro em ms, média / p95, sem o desenho da placa. Uma técnica, três alvos.
+
+| Distância | Meta (média) | Asas, corte e rastro | Aviso no chão |
+|---|---|---|---|
+| Perto | 1,0 | 0,41 / 0,73 | 0,20 / 0,58 |
+| 24 blocos | 0,5 | 0,13 / 0,23 | 0,10 / 0,17 |
+| 48 blocos | 0,1 | 0,07 / 0,14 | 0,09 / 0,12 |
+
+A 48 blocos, a soma dos dois (0,16) passa da meta. Perto, houve um pico isolado de 3,8 ms, sem causa investigada.
+
+### Testes
+
+- GameTests: **699 de 699**. Três são novos: tick e dano de cada acerto, altura do preparo e aviso igual à área de dano na diagonal. Nenhum teste antigo mudou.
+- `regressionTest`: 260 de 260.
+- Protocolo de rede: **2.51**, por causa do pacote novo `HakuteikenS2C`. `FlowTimeline` não mudou.
+
+### Problema antigo, para decidir
+
+**No jogo real, a investida costuma andar menos de 16 blocos.** A posição atrasada do cliente puxa o jogador um passo para trás. Nas quatro investidas medidas, a perda foi de 1,6 a 4,8 blocos, e o alvo a 15 blocos escapou em duas de três. Isso também aconteceu na gravação de antes. Os testes não mostram porque usam um jogador sem cliente. Não corrigi: mudaria o alcance real. **Recomendo corrigir na etapa 2, com aval.**
+
+### O que falta (etapa 2)
+
+Reunião das espadas do Senkei, lâmina que acende do cabo à ponta, pausa e quadro de impacto, forma translúcida que abre no voo, rastro branco nos golpes e fim em pétalas. A forma atual usa asas menores e opacas.
+
+**Ponto para olhar na prévia:** na câmera normal de terceira pessoa, as asas abertas cobrem parte do que está à frente por cerca de meio segundo.
+
+### Não verificado
+
+Outro jogador vendo a técnica (o corpo segue um relógio próprio, não a posição do servidor), placa de vídeo real, shaders, rede lenta, duas formas ativas, parede, teto baixo, degrau, atordoamento, troca de forma, morte e fim do Reiatsu em vídeo. Parede e cancelamento são cobertos pelos GameTests. Movimento reduzido com partículas no mínimo foi gravado e conferido.

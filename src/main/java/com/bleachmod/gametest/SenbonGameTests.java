@@ -813,4 +813,33 @@ public final class SenbonGameTests {
         var p=player(h,"bankai");ticks(h,p);loadField(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Garden refused");
         h.runAfterDelay(110,()->h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_GARDEN),"The carpet left before the garden"));h.runAfterDelay(123,()->{h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_GARDEN),"The carpet stayed");done(h,p);});
     }
+    /** Tick of every blow, damage, end of the dash and where it leaves the caster, for bodies straight ahead at 3, 9 and 15 blocks. Presentation work must never move these numbers. */
+    @GameTest(template="empty",batch="senbon_haku_ledger",timeoutTicks=80)
+    public static void hakuteikenKeepsTheTickAndTheDamageOfEveryBlow(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();var bodies=List.of(target(h,p,0,3),target(h,p,0,9),target(h,p,0,15),target(h,p,1.5,6),target(h,p,1.6,12));ticks(h,p);
+        var ledger=new ArrayList<String>();float[] before=new float[5];Arrays.fill(before,1000);long[] cast={-1};boolean[] over={false};
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");cast[0]=h.getLevel().getGameTime();
+        AFTER.computeIfAbsent(p.getUUID(),k->new ArrayList<>()).add(()->{long t=h.getLevel().getGameTime()-cast[0];
+            for(int i=0;i<5;i++){float hp=bodies.get(i).getHealth();if(hp<before[i])ledger.add(i+"@"+t+"="+String.format(Locale.ROOT,"%.2f",before[i]-hp));before[i]=hp;}
+            if(!over[0] && !SenbonzakuraTechniqueService.busy(p)){over[0]=true;var way=p.position().subtract(start);ledger.add(String.format(Locale.ROOT,"end@%d y=%.2f z=%.2f",t,way.y,way.z));}});
+        h.runAfterDelay(60,()->{h.assertTrue(ledger.equals(List.of("0@30=29.04","3@32=29.04","1@34=29.04","2@38=29.04","end@39 y=0.00 z=16.00")),"Ledger changed: "+ledger);done(h,p,bodies.toArray(new LivingEntity[0]));});
+    }
+    /** H-1: half a block over the ground, never more; and the strip on the ground is there from the start and goes away with the technique. */
+    @GameTest(template="empty",batch="senbon_haku_hover",timeoutTicks=70)
+    public static void hakuteikenPreparesHalfABlockOverTheGround(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();ticks(h,p);double[] top={0};h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");
+        AFTER.computeIfAbsent(p.getUUID(),k->new ArrayList<>()).add(()->top[0]=Math.max(top[0],p.getY()-start.y));var warning=com.bleachmod.common.AreaWarnings.of(p);
+        h.assertTrue(warning!=null && warning.area().aimed() && warning.area().reach()==16 && warning.fill()==SenbonPolicy.HAKU_WINDUP,"No strip that follows the aim");
+        h.runAfterDelay(20,()->h.assertTrue(Math.abs(p.getY()-start.y-.5)<.01,"Prepares at "+(p.getY()-start.y)));
+        h.runAfterDelay(45,()->{h.assertTrue(top[0]<=.51,"Rose to "+top[0]);h.assertTrue(Math.abs(p.getY()-start.y)<.01,"Did not come back to the ground");h.assertTrue(com.bleachmod.common.AreaWarnings.open(warning.id())==null,"The strip stayed");done(h,p);});
+    }
+    /** The strip and the damage are the same place, also when the dash goes askew: there the box, square to the world, is wider. The look turns after the cast, and the strip read with the final look still tells the truth. */
+    @GameTest(template="empty",batch="senbon_haku_strip",timeoutTicks=70)
+    public static void hakuteikenHurtsExactlyWhereItsStripSays(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();float yaw=-45;double k=Math.sqrt(.5);var bodies=new ArrayList<LivingEntity>();double[][] at={{8,0},{8,2.1},{8,-2.1},{8,2.35},{12,-2.35},{-.4,.2},{15.8,1},{16.3,0}};
+        for(var a:at)bodies.add(target(h,p,k*a[0]+k*a[1],k*a[0]-k*a[1]));ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");var cast=com.bleachmod.common.AreaWarnings.of(p).area();
+        var strip=com.bleachmod.common.visual.WarningArea.aim(cast.reach(),cast.width(),yaw).between(cast.low(),cast.high());h.runAfterDelay(15,()->p.setYRot(yaw));
+        h.runAfterDelay(45,()->{for(int i=0;i<at.length;i++){var way=bodies.get(i).position().subtract(start);boolean said=strip.contains(way.x,way.y,way.z),hurt=bodies.get(i).getHealth()<1000;h.assertTrue(said==hurt,"Body "+i+": strip "+said+", damage "+hurt);}
+            h.assertTrue(bodies.get(1).getHealth()<1000 && bodies.get(3).getHealth()==1000,"The width changed");done(h,p,bodies.toArray(new LivingEntity[0]));});
+    }
 }

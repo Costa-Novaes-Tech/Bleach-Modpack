@@ -3,7 +3,7 @@ package com.bleachmod.client.model;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.data.PlayerCapability;
-import com.bleachmod.common.network.s2c.SenbonPetalsS2C;
+import com.bleachmod.client.particle.HakuteikenLight;
 import com.bleachmod.init.ModParticles;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -70,28 +70,10 @@ public final class SenbonHakuteikenVisuals {
             "petal_streams"
     };
 
+    /** 0: preparation, 1: dash, 2: form; see {@link HakuteikenLight}, which draws the wings. */
     private static final class ActiveState {
-        final int ownerId;
-        Vec3 origin;
-        Vec3 forward;
-        float progress;
         int pattern;
-        long castStartTick;
-        long phaseBornTick;
-        long untilTick;
         final HakuteikenAnimatable animatable = new HakuteikenAnimatable();
-        boolean poseTriggered;
-
-        ActiveState(int ownerId, Vec3 origin, Vec3 forward, float progress, int pattern, long now, long until) {
-            this.ownerId = ownerId;
-            this.origin = origin;
-            this.forward = forward;
-            this.progress = progress;
-            this.pattern = pattern;
-            this.castStartTick = now;
-            this.phaseBornTick = now;
-            this.untilTick = until;
-        }
     }
 
     private static final Map<Integer, ActiveState> STATES = new LinkedHashMap<>();
@@ -116,74 +98,6 @@ public final class SenbonHakuteikenVisuals {
                 : null;
     }
 
-    public static void accept(SenbonPetalsS2C m) {
-        if (m.shape() != SenbonPetalsS2C.WINGS) {
-            return;
-        }
-        var mc = Minecraft.getInstance();
-        if (mc.level == null) {
-            return;
-        }
-        long now = mc.level.getGameTime();
-        int ownerId = m.ownerId();
-        if (!STATES.containsKey(ownerId) && STATES.size() >= 24) {
-            STATES.remove(STATES.keySet().iterator().next());
-        }
-        ActiveState existing = STATES.get(ownerId);
-        Vec3 fwd = m.forward().lengthSqr() > 1.0E-4 ? m.forward().normalize() : new Vec3(0, 0, -1);
-        boolean newlyEnteredTransform = false;
-        if (existing == null) {
-            existing = new ActiveState(ownerId, m.origin(), fwd, m.progress(), m.pattern(), now, now + 8);
-            STATES.put(ownerId, existing);
-        } else {
-            if (existing.pattern != m.pattern()) {
-                if (m.pattern() == 2) {
-                    newlyEnteredTransform = true;
-                }
-                existing.phaseBornTick = now;
-            }
-            existing.origin = m.origin();
-            existing.forward = fwd;
-            existing.progress = m.progress();
-            existing.pattern = m.pattern();
-            existing.untilTick = now + 8;
-        }
-
-        if (newlyEnteredTransform) {
-            existing.phaseBornTick = now;
-            spawnImpactPetalSea(mc.level, m.origin());
-        } else if (existing.pattern != 2 && !existing.poseTriggered && mc.level.getEntity(ownerId) instanceof AbstractClientPlayer clientPlayer) {
-            triggerPlayerPose(clientPlayer);
-            existing.poseTriggered = true;
-        }
-    }
-
-    private static void spawnImpactPetalSea(net.minecraft.client.multiplayer.ClientLevel level, Vec3 impact) {
-        for (int i = 0; i < 128; i++) {
-            double angle = (i / 128.0) * Math.PI * 2.0 + (level.random.nextDouble() - 0.5) * 0.15;
-            double dist = 0.4 + level.random.nextDouble() * 6.6;
-            double px = impact.x + Math.cos(angle) * dist;
-            double py = impact.y + 0.05 + level.random.nextDouble() * 0.45;
-            double pz = impact.z + Math.sin(angle) * dist;
-            double speed = 0.04 + level.random.nextDouble() * 0.16;
-            double vx = Math.cos(angle) * speed;
-            double vy = 0.02 + level.random.nextDouble() * 0.08;
-            double vz = Math.sin(angle) * speed;
-            level.addParticle(ModParticles.SENBON_PETAL.get(), px, py, pz, vx, vy, vz);
-        }
-    }
-
-    public static void triggerPlayerPose(AbstractClientPlayer player) {
-        var layer = getLayer(player);
-        if (layer == null) {
-            return;
-        }
-        var anim = PlayerAnimationRegistry.getAnimation(DASH_ANIM);
-        if (anim != null) {
-            layer.setAnimation(new KeyframeAnimationPlayer(anim));
-        }
-    }
-
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) {
@@ -194,131 +108,12 @@ public final class SenbonHakuteikenVisuals {
             STATES.clear();
             return;
         }
-        long now = mc.level.getGameTime();
-        STATES.values().removeIf(s -> s.untilTick < now);
-
+        STATES.keySet().removeIf(id -> HakuteikenLight.phase(id) == HakuteikenLight.NONE);
         for (AbstractClientPlayer player : mc.level.players()) {
-            boolean hakuActive = PlayerCapability.get(player).map(d ->
-                    CharacterData.SENBONZAKURA.equals(d.getCharacter().getZanpakutoIdentity())
-                            && Reference.FORM_BANKAI.equals(d.getCharacter().getActiveForm())
-                            && d.getCharacter().getSenbonBlade() == 2
-            ).orElse(false);
-            if (hakuActive) {
-                ActiveState state = STATES.get(player.getId());
-                if (state == null) {
-                    Vec3 fwd = player.getForward();
-                    state = new ActiveState(player.getId(), player.position(), fwd, 1.0F, 2, now, now + 20);
-                    STATES.put(player.getId(), state);
-                } else {
-                    state.untilTick = Math.max(state.untilTick, now + 20);
-                    state.pattern = 2;
-                }
-                spawnAngelWingPetals(mc.level, player, state, now);
-            }
+            int phase = HakuteikenLight.phase(player.getId());
+            if (phase == HakuteikenLight.NONE) continue;
+            STATES.computeIfAbsent(player.getId(), id -> new ActiveState()).pattern = phase;
         }
-    }
-
-    private static void spawnAngelWingPetals(net.minecraft.client.multiplayer.ClientLevel level, AbstractClientPlayer player, ActiveState state, long now) {
-        Vec3 pos = player.position();
-        float yawRad = (float) Math.toRadians(player.yBodyRot);
-        // Player right vector (+X local) and back vector (+Z local) in world space
-        double rx = -Math.cos(yawRad);
-        double rz = -Math.sin(yawRad);
-        double bx = Math.sin(yawRad);
-        double bz = -Math.cos(yawRad);
-
-        int countPerWing = state.pattern == 1 ? 5 : 3;
-        for (int side = -1; side <= 1; side += 2) {
-            for (int i = 0; i < countPerWing; i++) {
-                double u = (i + 0.5) / countPerWing;
-                // Follow the angelic S-curve arch from shoulder (0.3m) out to wingtip (2.1m)
-                double span = (0.35 + 1.80 * u) * side;
-                double archY = 1.25 + 0.68 * Math.sin(u * Math.PI * 0.72) - (i % 2 == 0 ? 0.15 : 0.45 * u);
-                double depth = 0.25 + 0.15 * u;
-                double jitterX = (level.random.nextDouble() - 0.5) * 0.18;
-                double jitterY = (level.random.nextDouble() - 0.5) * 0.18;
-                double jitterZ = (level.random.nextDouble() - 0.5) * 0.18;
-
-                double px = pos.x + rx * span + bx * depth + jitterX;
-                double py = pos.y + archY + jitterY;
-                double pz = pos.z + rz * span + bz * depth + jitterZ;
-
-                double vx = rx * (0.025 * side) + bx * (state.pattern == 1 ? 0.08 : 0.02) + (level.random.nextDouble() - 0.5) * 0.02;
-                double vy = 0.015 - 0.03 * u + (level.random.nextDouble() - 0.5) * 0.015;
-                double vz = rz * (0.025 * side) + bz * (state.pattern == 1 ? 0.08 : 0.02) + (level.random.nextDouble() - 0.5) * 0.02;
-
-                level.addParticle(ModParticles.SENBON_PETAL.get(), px, py, pz, vx, vy, vz);
-                if (state.pattern == 2 && (i % 2 == 0)) {
-                    level.addParticle(ModParticles.SENBON_PETAL.get(), px, py, pz, vx * 0.5, -0.045, vz * 0.5);
-                }
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onRenderPlayer(RenderPlayerEvent.Post event) {
-        if (!(event.getEntity() instanceof AbstractClientPlayer player)) {
-            return;
-        }
-        if (player.isInvisible() || player.isSpectator() || !player.isAlive()) {
-            return;
-        }
-        ActiveState state = STATES.get(player.getId());
-        if (state == null) {
-            return;
-        }
-        var mc = Minecraft.getInstance();
-        if (mc.level == null) {
-            return;
-        }
-        long now = mc.level.getGameTime();
-        float pt = event.getPartialTick();
-
-        if (RENDERER == null) {
-            RENDERER = new HakuteikenRenderer();
-        }
-
-        String clip = state.pattern == 1 ? "dash" : (state.pattern == 0 && state.progress >= 0.0F ? "windup" : "idle");
-        double animTick = Math.max(0.0, (now - state.phaseBornTick) + pt);
-        state.animatable.setClip(clip);
-        state.animatable.setTick(animTick);
-
-        PoseStack pose = event.getPoseStack();
-        pose.pushPose();
-
-        // 1. Apply LivingEntityRenderer setupRotations so wings rotate 1:1 with player body yaw!
-        float bodyYaw = Mth.rotLerp(pt, player.yBodyRotO, player.yBodyRot);
-        pose.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
-        pose.scale(-1.0F, -1.0F, 1.0F);
-        pose.scale(0.9375F, 0.9375F, 0.9375F);
-        pose.translate(0.0F, -1.501F, 0.0F);
-
-        // 2. Lock directly to the player's torso model part (exact Elytra architecture):
-        // Transfers 100% of player torso pitch, roll, crouching, and PlayerAnimator pose,
-        // eliminating any air gap and guaranteeing strict mathematical symmetry at X=0.00!
-        event.getRenderer().getModel().body.translateAndRotate(pose);
-
-        // 3. Cancel the LivingEntityRenderer (-1, -1, 1) inverted scale so GeckoLib
-        // renders the Bedrock model right-side up (+Y points up into the sky):
-        pose.scale(-1.0F, -1.0F, 1.0F);
-
-        // 4. Map from Minecraft body space to Blockbench space (neck at Y=24):
-        pose.translate(0.0, -1.5, 0.0);
-
-        // Windup emergence scaling if pattern == 0
-        if (state.pattern == 0) {
-            float windupScale = Mth.clamp(0.78F + 0.22F * state.progress, 0.78F, 1.0F);
-            pose.translate(0.0, 1.3125, 0.128);
-            pose.scale(windupScale, windupScale, windupScale);
-            pose.translate(0.0, -1.3125, -0.128);
-        }
-
-        MultiBufferSource buffers = event.getMultiBufferSource();
-        RenderType rt = RenderType.entityTranslucent(HakuteikenModel.TEX);
-        VertexConsumer consumer = buffers.getBuffer(rt);
-        RENDERER.render(pose, state.animatable, buffers, rt, consumer, event.getPackedLight());
-
-        pose.popPose();
     }
 
     public static HakuteikenRenderer getOrCreateRenderer() {
@@ -385,6 +180,9 @@ public final class SenbonHakuteikenVisuals {
         );
     }
 
+    /** How far the body leans in the dash, in radians. */
+    private static final float LEAN = 0.98F;
+
     private static final class DirectPoseAnimation implements IAnimation {
         private final AbstractClientPlayer player;
 
@@ -395,7 +193,7 @@ public final class SenbonHakuteikenVisuals {
         @Override
         public boolean isActive() {
             ActiveState s = STATES.get(player.getId());
-            return s != null && s.pattern != 2 && !ZanpakutoReleaseAnimation.active(player);
+            return s != null && (s.pattern != 2 || HakuteikenLight.settled(player.getId(), 0) < 5) && !ZanpakutoReleaseAnimation.active(player);
         }
 
         @Override
@@ -420,105 +218,41 @@ public final class SenbonHakuteikenVisuals {
             boolean backLeg = part.equals(sign > 0 ? "leftLeg" : "rightLeg");
             boolean mainItem = part.equals(sign > 0 ? "rightItem" : "leftItem");
 
-            if (state.pattern == 2) {
-                // Dynamic Winged Combat Mode:
-                // - Unlocks full vertical head pitch with crosshair
-                // - Yields to attack swings / Better Combat combos
-                // - Fluid arm locomotion during sprinting/walking
-                // - Soaring flight posture when airborne, grounded Chūdan-no-kamae when standing
-                boolean isMoving = player.getDeltaMovement().horizontalDistanceSqr() > 0.005;
-                boolean isGrounded = player.onGround();
-                boolean isAttacking = player.swinging || player.attackAnim > 0.0F;
-                float armWeight = isAttacking ? 0.0F : (isMoving ? 0.38F : 0.88F);
-
-                if (type == TransformType.ROTATION) {
-                    if (part.equals("body") || part.equals("torso")) {
-                        return mix(value, isMoving ? 0.08F : 0.14F, 0.0F, 0.0F, 0.85F);
-                    }
-                    if (part.equals("head")) {
-                        float lookPitch = (float) Math.toRadians(player.getXRot());
-                        return mix(value, lookPitch - 0.04F, 0.0F, 0.0F, 0.75F);
-                    }
-                    if (mainArm) {
-                        return mix(value, -1.32F, -0.18F * sign, 0.10F * sign, armWeight);
-                    }
-                    if (supportArm) {
-                        return mix(value, -1.22F, 0.38F * sign, -0.16F * sign, armWeight);
-                    }
-                    if (mainItem || part.equals("rightItem") || part.equals("leftItem")) {
-                        return mix(value, -0.05F, 0.0F, -0.04F * sign, armWeight);
-                    }
-                    if (!isMoving) {
-                        if (isGrounded) {
-                            if (mainLeg) return mix(value, -0.38F, 0.10F * sign, 0.06F * sign, 0.85F);
-                            if (backLeg) return mix(value, 0.32F, -0.10F * sign, -0.06F * sign, 0.85F);
-                        } else {
-                            // Airborne trailing flight posture
-                            if (mainLeg) return mix(value, 0.22F, 0.04F * sign, 0.02F * sign, 0.80F);
-                            if (backLeg) return mix(value, 0.28F, -0.04F * sign, -0.02F * sign, 0.80F);
-                        }
-                    }
-                }
-                if (type == TransformType.POSITION && (part.equals("rightItem") || part.equals("leftItem"))) {
-                    return mix(value, -0.10F * sign, -0.05F, 0.15F, armWeight);
-                }
-                if (type == TransformType.BEND && (mainArm || supportArm)) {
-                    return mix(value, 0.0F, 0.0F, 0.0F, armWeight);
-                }
-                return value;
-            }
-
-            boolean isDash = state.pattern == 1;
-            float phaseAge = (float) (player.level().getGameTime() - state.phaseBornTick) + partialTick;
-            float leap = smooth(phaseAge / 10.0F);
-            float hover = smooth((phaseAge - 10.0F) / 18.0F);
-            float dash = isDash ? smooth(phaseAge / 2.5F) : 0.0F;
-            float w = isDash ? Mth.clamp(1.0F - smooth((phaseAge - 9.0F) / 3.0F), 0.0F, 1.0F) : smooth(phaseAge / 2.0F);
+            boolean isDash = state.pattern != 0;
+            float age = (float) HakuteikenLight.since(player.getId(), partialTick);
+            // Sword gathered in front of the chest, then raised beside the head: the threat; and in the dash the whole body lies along the way behind the point.
+            float ready = smooth((age - 9.0F) / 8.0F);
+            float still = 0.03F * Mth.sin(age * 0.22F);
+            float dash = isDash ? smooth((age + 0.6F) / 1.8F) : 0.0F;
+            float w = state.pattern == 2 ? 1.0F - smooth((float) HakuteikenLight.settled(player.getId(), partialTick) / 4.0F)
+                    : isDash ? 1.0F : smooth(age / 3.0F);
 
             if (type == TransformType.ROTATION) {
                 if (part.equals("body")) {
-                    float rx = isDash
-                            ? 0.38F
-                            : Mth.lerp(hover, -0.18F * (1.0F - leap) + 0.04F * leap, 0.18F);
-                    return mix(value, rx, 0.0F, 0.0F, w);
+                    return mix(value, Mth.lerp(dash, 0.04F * ready, -LEAN), 0.0F, 0.0F, w);
+                }
+                if (part.equals("torso")) {
+                    return mix(value, Mth.lerp(dash, -0.06F * ready, 0.10F), Mth.lerp(dash, -0.16F * ready, 0.0F) * sign, 0.0F, w);
                 }
                 if (part.equals("head")) {
-                    float rx = isDash
-                            ? -0.14F
-                            : Mth.lerp(hover, -0.22F * (1.0F - leap), 0.16F);
-                    return mix(value, rx, 0.0F, 0.0F, w);
+                    return mix(value, Mth.lerp(dash, -0.04F, -LEAN + 0.15F), 0.0F, 0.0F, isDash ? w : 0.0F);
                 }
                 if (mainArm) {
-                    float rx = isDash
-                            ? -1.36F
-                            : Mth.lerp(hover, -2.25F * (1.0F - leap) - 1.85F * leap, -1.65F);
-                    float ry = sign * (isDash ? 0.12F : Mth.lerp(hover, 0.05F, 0.10F));
-                    float rz = sign * (isDash ? -0.10F : Mth.lerp(hover, 0.15F, 0.25F));
-                    return mix(value, rx, ry, rz, w);
+                    return mix(value, Mth.lerp(dash, Mth.lerp(ready, -1.15F, -1.55F) + still, -1.57F - LEAN * 0.80F),
+                            sign * Mth.lerp(dash, Mth.lerp(ready, -0.35F, 0.30F), -0.05F), sign * Mth.lerp(dash, 0.05F, 0.0F), w);
                 }
                 if (supportArm) {
-                    float rx = isDash
-                            ? 0.72F
-                            : Mth.lerp(hover, -0.85F * (1.0F - leap), -0.65F);
-                    float ry = sign * (isDash ? 0.25F : 0.35F);
-                    float rz = sign * (isDash ? -0.35F : -0.55F);
-                    return mix(value, rx, ry, rz, w);
+                    return mix(value, Mth.lerp(dash, Mth.lerp(ready, -1.05F, 0.12F) - still, 0.55F),
+                            sign * Mth.lerp(dash, Mth.lerp(ready, 0.45F, 0.0F), 0.0F), sign * Mth.lerp(dash, Mth.lerp(ready, 0.0F, -0.42F), -0.30F), w);
                 }
                 if (mainItem) {
-                    float rx = isDash
-                            ? -1.32F
-                            : Mth.lerp(hover, 0.18F * (1.0F - leap), -0.85F);
-                    return mix(value, rx, 0.0F, 0.0F, w);
+                    return mix(value, Mth.lerp(dash, Mth.lerp(ready, 0.0F, 0.20F), -1.25F), 0.0F, 0.0F, w);
                 }
                 if (mainLeg) {
-                    float rx = isDash ? -0.46F : Mth.lerp(hover, 0.36F * (1.0F - leap), -0.15F);
-                    float rz = sign * (isDash ? 0.09F : 0.08F);
-                    return mix(value, rx, 0.0F, rz, w);
+                    return mix(value, Mth.lerp(dash, -0.10F * ready, 0.18F), 0.0F, sign * 0.05F, w);
                 }
                 if (backLeg) {
-                    float rx = isDash ? 0.56F : Mth.lerp(hover, -0.38F * (1.0F - leap), 0.15F);
-                    float rz = sign * (isDash ? -0.10F : -0.08F);
-                    return mix(value, rx, 0.0F, rz, w);
+                    return mix(value, Mth.lerp(dash, 0.22F * ready, 0.42F), 0.0F, -sign * 0.05F, w);
                 }
             }
             return value;

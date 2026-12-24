@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.TransformationsHelper;
 import com.bleachmod.common.network.*;
+import com.bleachmod.common.network.s2c.HakuteikenS2C;
 import com.bleachmod.common.network.s2c.SenbonPetalsS2C;
 import com.bleachmod.common.visual.*;
 import com.bleachmod.init.ModItems;
@@ -31,7 +32,7 @@ public final class SenbonzakuraTechniqueService {
     private static final class Attack {
         final Kind kind; final int slot; final long start; Vec3 origin, forward;
         final Set<UUID> hits=new HashSet<>(); int cut=-1,pulse=-1;
-        int dashTicks; double travelled, groundY, dashStartY; long movedAt=Long.MIN_VALUE; Vec3 dashOrigin,lastPosition;
+        int dashTicks; boolean told; double travelled, groundY, dashStartY; long movedAt=Long.MIN_VALUE; Vec3 dashOrigin,lastPosition;
         Attack(Kind k,int s,long now,Vec3 o,Vec3 f) { kind=k;slot=s;start=now;origin=o;forward=f;groundY=o.y-1.2;dashStartY=groundY; }
     }
     private static final class Field {
@@ -162,7 +163,9 @@ public final class SenbonzakuraTechniqueService {
         else if (slot==2) { s.field=new Field(p.position(),now);
             s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.FIELD_RADIUS).between(-3,3),s.field.center,1,SenbonPolicy.FIELD_OPEN_TICKS,0); }
         else if (slot==3) { s.sceneStart=now;s.wardUntil=0;SenkeiService.open(p); }
-        else { s.sceneStart=-1;s.wardUntil=0;s.attack=new Attack(Kind.HAKU,slot,now,o,f);enableHakuFlight(p,s); }
+        else { s.sceneStart=-1;s.wardUntil=0;s.attack=new Attack(Kind.HAKU,slot,now,o,f);enableHakuFlight(p,s);
+            // The strip follows the look, like the dash does, until it leaves; it stays while the dash runs.
+            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.aim(SenbonPolicy.HAKU_RANGE,SenbonPolicy.HAKU_WIDTH,net.minecraft.util.Mth.wrapDegrees(p.getYRot())).between(SenbonPolicy.HAKU_LOW,SenbonPolicy.HAKU_HIGH),p.position(),1.3F,SenbonPolicy.HAKU_WINDUP,SenbonPolicy.HAKU_DASH_TICKS); }
         p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,p.getSoundSource(),.6F,bankai?.7F:1.3F);
         SignatureAnimationService.play(p,definition.id());
         if (!bankai) launch(s,FLOWS[slot-1],convergence); else if (slot==1) launch(s,FlowTimeline.PETAL_FIVE,null); else if (slot==2) FlowService.cast(p,FlowTimeline.PETAL_GARDEN,null,s.field.center);
@@ -219,8 +222,6 @@ public final class SenbonzakuraTechniqueService {
         if (s.field!=null) tickField(s);
         Vec3 f=SenbonGeometry.forward(p.getYRot());
         if (!scene(p) && (s.attack==null || s.attack.kind!=Kind.IKKA_ATTACK)) SenkeiService.end(p); // the window closed, a stun, or the white blade took its place
-        if (hakuteiken(p) && s.attack==null && p.tickCount%3==0) s.draw(WINGS,p.position(),f,4,(now%40)/40.0,2);
-        if (hakuteiken(p) && s.attack==null && p.tickCount%10==0) s.draw(FIELD,p.position(),f,SenbonPolicy.HAKU_IMPACT_RADIUS,1.0,3);
         if (!s.form.equals("sealed") && now-s.created<12 && p.tickCount%4==0) s.draw(RADIAL,p.position(),f,3,(now-s.created+1)/12.0,0);
         if (s.form.equals("bankai") && p.tickCount%8==0) s.draw(AURA,p.position(),f,1,(now%80)/80.0,0);
         int blade=(s.attack!=null && s.attack.kind==Kind.HAKU) || hakuteiken(p) ? 2 : scene(p) ? 1 : 0;
@@ -325,11 +326,11 @@ public final class SenbonzakuraTechniqueService {
                     ServerPlayer p=s.owner;
                     a.forward=SenbonGeometry.forward(p.getYRot());
                     double targetY;
-                    if (age < SenbonPolicy.HAKU_LEAP_TICKS) {
-                        double leapFrac=Math.sin(((age+1.0)/SenbonPolicy.HAKU_LEAP_TICKS)*(Math.PI/2.0));
-                        targetY=a.groundY+leapFrac*SenbonPolicy.HAKU_LEAP_HEIGHT;
+                    if (age < SenbonPolicy.HAKU_RISE_TICKS) {
+                        double risen=Math.sin(((age+1.0)/SenbonPolicy.HAKU_RISE_TICKS)*(Math.PI/2.0));
+                        targetY=a.groundY+risen*SenbonPolicy.HAKU_HOVER_HEIGHT;
                     } else {
-                        targetY=a.groundY+SenbonPolicy.HAKU_LEAP_HEIGHT;
+                        targetY=a.groundY+SenbonPolicy.HAKU_HOVER_HEIGHT;
                     }
                     double dy=targetY-p.getY();
                     if(Math.abs(dy)>1e-4) {
@@ -341,14 +342,10 @@ public final class SenbonzakuraTechniqueService {
                     p.fallDistance=0;
                     p.setDeltaMovement(0,0,0);
                     p.hurtMarked=true;
-                    if(age < SenbonPolicy.HAKU_LEAP_TICKS || age == SenbonPolicy.HAKU_WINDUP - 1) p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
+                    if(age < SenbonPolicy.HAKU_RISE_TICKS || age == SenbonPolicy.HAKU_WINDUP - 1) p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
                     a.lastPosition=p.position();
                     a.origin=p.position().add(0,1.2,0);
-                    double wingProg = age < SenbonPolicy.HAKU_LEAP_TICKS
-                            ? age / (double) SenbonPolicy.HAKU_LEAP_TICKS
-                            : 1.0;
-                    if(age%2==0)s.draw(WINGS,p.position(),a.forward,5.0,wingProg,0);
-                    if(age%3==0)s.draw(RISE,new Vec3(p.getX(),a.groundY,p.getZ()),a.forward,3.0,wingProg,0);
+                    if(!a.told) { a.told=true;light(s,HakuteikenS2C.PREPARE,age,p.position(),0); }
                 } else tickHakuDash(s,a);
             }
         }
@@ -375,6 +372,7 @@ public final class SenbonzakuraTechniqueService {
             a.dashOrigin=new Vec3(p.getX(),a.groundY,p.getZ());
             a.dashStartY=p.getY();
             a.forward=SenbonGeometry.forward(p.getYRot());
+            light(s,HakuteikenS2C.DASH,0,p.position(),0);
             s.level.playSound(null,p.blockPosition(),SoundEvents.PLAYER_ATTACK_STRONG,p.getSoundSource(),1,.6F);
         }
         boolean blocked=false;int steps=(int)Math.ceil(SenbonPolicy.HAKU_STEP/SenbonPolicy.HAKU_SUBSTEP);
@@ -405,10 +403,6 @@ public final class SenbonzakuraTechniqueService {
         p.setSprinting(false);stopHorizontal(p);
         // Vanilla owner correction also updates the connection's accepted position; clients never supply the endpoint.
         p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
-        if(a.travelled>.01) {
-            if(a.dashTicks%2==1)s.draw(WINGS,p.position(),a.forward,4,1,1);
-            s.draw(LANCE,a.dashOrigin.add(0,1.2,0),a.forward,a.travelled,1,0);
-        }
         if(blocked || a.dashTicks>=SenbonPolicy.HAKU_DASH_TICKS || a.travelled>=SenbonPolicy.HAKU_RANGE-.001)stopAttack(s);
     }
     private static void dashHits(State s,Attack a,Vec3 from,Vec3 to) {
@@ -417,11 +411,17 @@ public final class SenbonzakuraTechniqueService {
             if(a.hits.size()>=SenbonPolicy.MAX_TARGETS)break;
             double projection=t.position().subtract(a.dashOrigin).dot(a.forward);
             if(projection<0 || projection>SenbonPolicy.HAKU_RANGE || a.hits.contains(t.getUUID()) || !s.owner.hasLineOfSight(t) || !clearLine(s,from,t))continue;
-            var box=t.getBoundingBox().inflate(1.25,.4,1.25);
+            var box=t.getBoundingBox().inflate(SenbonPolicy.HAKU_REACH_ASIDE,.4,SenbonPolicy.HAKU_REACH_ASIDE);
             if(box.contains(from) || box.contains(to) || box.clip(from,to).isPresent()) {
-                a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.HAKU_DAMAGE,4);
+                a.hits.add(t.getUUID());Vec3 stood=t.position();
+                if(MasteryPracticeService.hurt(s.owner,t,s.owner.damageSources().playerAttack(s.owner),SenbonPolicy.HAKU_DAMAGE,4))light(s,HakuteikenS2C.HIT,0,stood,t.getId());
             }
         }
+    }
+    /** One beat of the light of the Hakuteiken, for everybody near. */
+    private static void light(State s,int task,int age,Vec3 at,int target) {
+        var m=new HakuteikenS2C(s.owner.getId(),task,Math.max(0,Math.min(HakuteikenS2C.MAX_AGE,age)),at,net.minecraft.util.Mth.wrapDegrees(s.owner.getYRot()),(float)s.attack.groundY,target);
+        for(ServerPlayer viewer:s.level.players())if(viewer.position().distanceToSqr(s.owner.position())<=96*96)NetworkHandler.sendToPlayer(m,viewer);
     }
     private static void stopHorizontal(ServerPlayer p) {
         p.setDeltaMovement(0,p.getDeltaMovement().y,0);p.hurtMarked=true;
@@ -458,16 +458,13 @@ public final class SenbonzakuraTechniqueService {
             if(s.attack.dashOrigin!=null) {
                 stopHorizontal(p);
                 Vec3 impact=p.position();
-                s.draw(RADIAL,impact.add(0,1,0),s.attack.forward,SenbonPolicy.CUT_RANGE,1.0,2);
-                s.draw(FLOWER,impact,s.attack.forward,SenbonPolicy.HAKU_IMPACT_RADIUS,1.0,4);
-                s.draw(FIELD,impact,s.attack.forward,SenbonPolicy.HAKU_IMPACT_RADIUS,1.0,3);
-                s.draw(RISE,impact,s.attack.forward,SenbonPolicy.HAKU_IMPACT_RADIUS,1.0,2);
-                s.draw(WINGS,impact,s.attack.forward,4,1.0,2);
+                light(s,HakuteikenS2C.STOP,0,impact,0);
                 s.level.playSound(null,p.blockPosition(),SoundEvents.GENERIC_EXPLODE,p.getSoundSource(),.85F,1.15F);
                 s.level.playSound(null,p.blockPosition(),SoundEvents.AMETHYST_CLUSTER_BREAK,p.getSoundSource(),1.0F,.75F);
                 s.hakuUntil=s.level.getGameTime()+SenbonPolicy.HAKU_FORM_TICKS;
                 enableHakuFlight(p,s);
-            }
+            } else light(s,HakuteikenS2C.STOP,0,p.position(),0);
+            com.bleachmod.common.AreaWarnings.end(s.warning);
         }
         s.attack=null;
     }

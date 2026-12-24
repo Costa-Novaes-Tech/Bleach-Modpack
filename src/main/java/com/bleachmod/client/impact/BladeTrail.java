@@ -54,6 +54,8 @@ public final class BladeTrail {
     /** A swing began. */
     public static void swing(AbstractClientPlayer p, float upswing, String animation) { var t = track(p.getId()); t.swing = ImpactClock.ticks(); t.strike = -1000; t.end = -1000; t.name = animation; t.seed = (int) t.swing * 31 + p.getId(); }
     static String swingName(int id) { var t = TRACKS.get(id); return t == null ? null : t.name; }
+    /** Guard and tip of the held blade as they were drawn last, in the world; null when it is not on screen, or only in the first person hand. */
+    public static double[] held(int id) { var t = TRACKS.get(id); return t == null || t.view || t.count == 0 || Math.abs(clock(id, Minecraft.getInstance().getFrameTime()) - t.time[t.head]) > 1.5 ? null : t.at[t.head]; }
     /** Was this blade on screen just now? */
     static boolean drawn(int id, double now) { var t = TRACKS.get(id); return t != null && t.count > 1 && t.shape != null && Math.abs(now - t.time[t.head]) < 1.5; }
     /** Walks the strike that already happened when the server answers; true when the blade is past the body, or has stopped. */

@@ -26,7 +26,8 @@ import java.util.*;
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class SenkeiSwords {
-    private static final class Types extends RenderType {
+    /** Shared with {@link HakuteikenLight}. */
+    static final class Types extends RenderType {
         private Types() { super("", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 0, false, false, () -> { }, () -> { }); }
         static final RenderType BLADE = create("bleachmod_senkei_blade", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1 << 18, false, false, CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(NO_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_DEPTH_WRITE).createCompositeState(false));
         static final RenderType VEIL = create("bleachmod_senkei_veil", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 1 << 16, false, false, CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
@@ -194,7 +195,7 @@ public final class SenkeiSwords {
     private static void corner(double x, double y, double z, int abgr) {
         if (used + 4 > corners.length) corners = Arrays.copyOf(corners, corners.length * 2); corners[used] = Float.floatToRawIntBits((float) x); corners[used + 1] = Float.floatToRawIntBits((float) y); corners[used + 2] = Float.floatToRawIntBits((float) z); corners[used + 3] = abgr; used += 4;
     }
-    private static void hand(VertexConsumer to) {
+    static void hand(VertexConsumer to) {
         if (used == 0) return;
         if (to instanceof BufferBuilder builder && java.nio.ByteOrder.nativeOrder() == java.nio.ByteOrder.LITTLE_ENDIAN) { if (block.capacity() < used * 4) block = com.mojang.blaze3d.platform.MemoryTracker.resize(block, corners.length * 4); block.clear(); block.asIntBuffer().put(corners, 0, used); block.limit(used * 4); builder.putBulkData(block); }
         else for (int i = 0; i < used; i += 4) { int c = corners[i + 3]; to.vertex(Float.intBitsToFloat(corners[i]), Float.intBitsToFloat(corners[i + 1]), Float.intBitsToFloat(corners[i + 2])).color(c & 255, c >> 8 & 255, c >> 16 & 255, c >>> 24).endVertex(); }
@@ -264,7 +265,7 @@ public final class SenkeiSwords {
         for (int k = -1; k <= 1; k += 2) { light(hx, hy, hz, RIM, a); light(hx + cx * k, hy + cy * k, hz + cz * k, RIM, 0); light(x + cx * k * .5, y + cy * k * .5, z + cz * k * .5, RIM, 0); light(x, y, z, RIM, a); quads++;
             if (tail > .1) { double tx = hx - dx * tail, ty = hy - dy * tail, tz = hz - dz * tail; light(hx, hy, hz, 0xFF9AD6, Math.min(255, a * 2)); light(hx + cx * k * .5, hy + cy * k * .5, hz + cz * k * .5, RIM, 0); light(tx, ty, tz, RIM, 0); light(tx, ty, tz, RIM, 0); quads++; } }
     }
-    private static void light(double x, double y, double z, int c, int a) { corner(x, y, z, swapped(c) | a << 24); }
+    static void light(double x, double y, double z, int c, int a) { corner(x, y, z, swapped(c) | a << 24); }
     /** A piece of a broken sword: it leaves the blade, keeps some of its way, then drifts down and closes on the ground. {@code floor}: relative to the camera. */
     private static void petal(int i, int k, double age, double x, double y, double z, double[] p, double floor, boolean still) {
         int seed = i * 16 + k; double at = (k + .5) / 4 * SenkeiFormation.LENGTH, born = 1.8 * at / SenkeiFormation.LENGTH, t = age - born, life = PETAL * (.55 + .4 * SenkeiFormation.hash(seed, 21)); if (t <= 0 || t >= life) return;
@@ -275,13 +276,13 @@ public final class SenkeiSwords {
     private static void gather(int i, int k, double k01, double[] p) {
         int seed = i * 16 + k + 8; double a = SenkeiFormation.hash(seed, 25) * 6.283 + k01 * 2.6, away = 1 - k01, r = (.3 + 2.1 * SenkeiFormation.hash(seed, 28)) * away * away + .04, up = SenkeiFormation.LENGTH * SenkeiFormation.hash(seed, 26); leaf(seed, p[0] - camX - p[3] * up + Mth.cos((float) a) * r, p[1] - camY - p[4] * up + (SenkeiFormation.hash(seed, 29) - .6) * 2.4 * away, p[2] - camZ - p[5] * up + Mth.sin((float) a) * r, a, a * 2, .21 * Math.min(1, k01 * 4) * Math.min(1, away * 3));
     }
-    private static void leaf(int seed, double x, double y, double z, double yaw, double roll, double size) {
+    static void leaf(int seed, double x, double y, double z, double yaw, double roll, double size) {
         if (size <= .004 || x * x + y * y + z * z < .8) return; double cx = Mth.cos((float) yaw), sx = Mth.sin((float) yaw), cr = Mth.cos((float) roll), sr = Mth.sin((float) roll), lx = cx * size, ly = sr * size * .6, lz = sx * size, wx = -sx * cr * size * .62, wy = sr * size * .5 + cr * size * .2, wz = cx * cr * size * .62; double tone = SenkeiFormation.hash(seed, 27); int body = mix(0xF08CC0, 0xFFD3EA, tone), tip = mix(0xFFC4E2, 0xFFF6FB, tone);
         quad(x - lx, y - ly, z - lz, body, x + wx - lx * .1, y + wy, z + wz - lz * .1, body, x + lx, y + ly, z + lz, tip, x - wx - lx * .1, y - wy, z - wz - lz * .1, body);
     }
     private static void quad(double ax, double ay, double az, int a, double bx, double by, double bz, int b, double cx, double cy, double cz, int c, double dx, double dy, double dz, int d) { vertex(ax, ay, az, a); vertex(bx, by, bz, b); vertex(cx, cy, cz, c); vertex(dx, dy, dz, d); quads++; }
-    private static void vertex(double x, double y, double z, int c) { corner(x, y, z, swapped(c) | 0xFF000000); }
-    private static int mix(int a, int b, double f) { f = Math.max(0, Math.min(1, f)); int r = 0; for (int s = 0; s <= 16; s += 8) r |= (int) ((a >> s & 255) * (1 - f) + (b >> s & 255) * f) << s; return r; }
+    static void vertex(double x, double y, double z, int c) { corner(x, y, z, swapped(c) | 0xFF000000); }
+    static int mix(int a, int b, double f) { f = Math.max(0, Math.min(1, f)); int r = 0; for (int s = 0; s <= 16; s += 8) r |= (int) ((a >> s & 255) * (1 - f) + (b >> s & 255) * f) << s; return r; }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e) { CASTS.clear(); }
     @SubscribeEvent public static void unload(net.minecraftforge.event.level.LevelEvent.Unload e) { if (e.getLevel().isClientSide()) CASTS.clear(); }
 }
