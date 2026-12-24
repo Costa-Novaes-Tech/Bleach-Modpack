@@ -7,6 +7,7 @@ import com.bleachmod.common.technique.FirstZanpakutoChoice;
 import com.bleachmod.common.technique.JinzenService;
 import com.bleachmod.common.technique.JinzenService.Outcome;
 import com.bleachmod.common.technique.JinzenService.StartResult;
+import com.bleachmod.common.technique.SenbonzakuraTechniqueService;
 import com.bleachmod.common.technique.ShikaiTrial;
 import com.bleachmod.common.technique.TechniqueProgression;
 import com.bleachmod.common.technique.TechniqueRefusal;
@@ -531,6 +532,28 @@ public final class InnerWorldGameTests {
     }
 
     @GameTest(template = "empty", batch = "inner_world")
+    public static void whatDoesNotFitOutsideWaitsInTheSaveInsteadOfTheGround(GameTestHelper h) {
+        try (var seam = new Seam()) {
+            var p = traveller(h, SENBON);
+            enter(p, SENBON);
+            for (int i = 0; i < p.getInventory().items.size(); i++)
+                if (p.getInventory().items.get(i).isEmpty()) p.getInventory().items.set(i, new ItemStack(Items.COBBLESTONE, 64));
+            p.inventoryMenu.setCarried(new ItemStack(Items.DIAMOND, 17));
+            MinecraftForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedOutEvent(p));
+            tick(p);
+            h.assertTrue(!p.data().getInnerWorld().inside() && p.data().getInnerWorld().held().size() == 1
+                    && p.getInventory().countItem(Items.DIAMOND) == 0, "A full inventory lost or dropped the stack");
+            tick(p);
+            h.assertTrue(p.data().getInnerWorld().held().size() == 1, "The waiting stack vanished");
+            p.getInventory().items.set(30, ItemStack.EMPTY);
+            tick(p);
+            h.assertTrue(p.getInventory().countItem(Items.DIAMOND) == 17 && p.data().getInnerWorld().held().isEmpty(),
+                    "Not handed over when there was room");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "inner_world")
     public static void aDisconnectKeepsTheCursorAndCraftingItems(GameTestHelper h) {
         try (var seam = new Seam()) {
             var p = traveller(h, SENBON);
@@ -675,6 +698,117 @@ public final class InnerWorldGameTests {
             InnerWorldService.tickPlayer(p, p.data(), later + InnerWorldService.EXIT_HOLD_TICKS);
             InnerWorldService.tickPlayer(p, p.data(), later + InnerWorldService.EXIT_HOLD_TICKS + 1);
             h.assertTrue(at(p, h.getLevel(), origin) && !p.data().getInnerWorld().inside(), "Holding the key did not leave");
+        }
+        h.succeed();
+    }
+
+    // ---- the world border ----
+
+    /** Shrinks the border of one Inner World for one synchronous test body. */
+    private static void border(ServerLevel level, double size, Runnable body) {
+        var border = level.getWorldBorder();
+        double before = border.getSize();
+        InnerWorldService.forgetAll();
+        border.setSize(size);
+        try {
+            body.run();
+        } finally {
+            border.setSize(before);
+            InnerWorldService.forgetAll();
+        }
+    }
+
+    private static BlockPos visit(Traveller p) {
+        return InnerWorldService.visitCenter(p.data().getInnerWorld().session());
+    }
+
+    /** A border of 1200 blocks holds nine places: the middle one and the ring around it (indexes 0 to 8). */
+    @GameTest(template = "empty", batch = "inner_world")
+    public static void aSmallBorderLendsPlacesInsteadOfRefusing(GameTestHelper h) {
+        try (var seam = new Seam()) {
+            var level = inner(h, SENBON);
+            var slots = InnerWorldSlots.get(level.getServer());
+            border(level, 1200, () -> {
+                var far = traveller(h, SENBON);
+                while (slots.slot(far.getUUID()) < 9) far = traveller(h, SENBON);
+                int own = slots.slot(far.getUUID());
+                var origin = far.position();
+                h.assertTrue(enter(far, SENBON) == InnerWorldService.Block.OK, "A player whose place is outside was refused");
+                h.assertTrue(level.getWorldBorder().isWithinBounds(visit(far)) && !visit(far).equals(InnerWorldSlots.center(own))
+                        && slots.slot(far.getUUID()) == own, "Wrong borrowed place, or the own place changed");
+                h.assertTrue(InnerWorldService.leave(far, far.data()) == Way.ORIGIN && at(far, h.getLevel(), origin),
+                        "Could not come home from a borrowed place");
+
+                var taken = new ArrayList<BlockPos>();
+                var inside = new ArrayList<Traveller>();
+                for (int i = 0; i < 9; i++) {
+                    var p = traveller(h, SENBON);
+                    h.assertTrue(enter(p, SENBON) == InnerWorldService.Block.OK, "Visitor " + i + " of nine refused");
+                    h.assertTrue(!taken.contains(visit(p)), "Two visitors in one place");
+                    taken.add(visit(p));
+                    inside.add(p);
+                }
+                h.assertTrue(enter(traveller(h, SENBON), SENBON) == InnerWorldService.Block.UNAVAILABLE, "A tenth visitor got in");
+                for (var p : inside) InnerWorldService.leave(p, p.data());
+            });
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "inner_world")
+    public static void aDropInABorrowedPlaceStillComesHome(GameTestHelper h) {
+        try (var seam = new Seam()) {
+            var level = inner(h, SENBON);
+            border(level, 200, () -> {
+                var holder = traveller(h, SENBON);
+                var slots = InnerWorldSlots.get(level.getServer());
+                while (slots.slot(holder.getUUID()) == 0) holder = traveller(h, SENBON);
+                wound(holder);
+                var origin = holder.position();
+                h.assertTrue(enter(holder, SENBON) == InnerWorldService.Block.OK && visit(holder).equals(InnerWorldSlots.center(0)),
+                        "Did not borrow the only place");
+                tick(holder);
+                h.assertTrue(inside(holder) && holder.position().distanceTo(Vec3.atBottomCenterOf(visit(holder))) < 8,
+                        "The borrowed place is not treated as the visit's place");
+                MinecraftForge.EVENT_BUS.post(new PlayerEvent.PlayerLoggedOutEvent(holder));
+                tick(holder);
+                h.assertTrue(at(holder, h.getLevel(), origin) && sameVitals(holder), "A drop in a borrowed place lost the way home");
+            });
+        }
+        h.succeed();
+    }
+
+    // ---- release and technique ----
+
+    @GameTest(template = "empty", batch = "inner_world")
+    public static void onlyASealedAndIdleSwordGoesInside(GameTestHelper h) {
+        try (var seam = new Seam()) {
+            var p = traveller(h, SENBON);
+            var character = p.data().getCharacter();
+            for (String form : List.of("shikai", "bankai")) {
+                character.unlockForm(form);
+                character.setActiveForm("zanpakuto", form);
+                h.assertTrue(enter(p, SENBON) == InnerWorldService.Block.RELEASED, "Entered in " + form);
+            }
+            character.setActiveForm("zanpakuto", "sealed");
+            p.data().getStatus().setFlameDashTicks(10);
+            h.assertTrue(enter(p, SENBON) == InnerWorldService.Block.BUSY, "Entered in the middle of a technique");
+            p.data().getStatus().setFlameDashTicks(0);
+            character.grantOwnedKit();
+            character.setZanpakutoMastery(SENBON, "sealed", 100);
+            p.data().getResources().fillReiatsu();
+            h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p, p.data(), 1) && SenbonzakuraTechniqueService.busy(p),
+                    "Control: the sealed cut did not start");
+            h.assertTrue(enter(p, SENBON) == InnerWorldService.Block.BUSY, "Entered while the blade was cutting");
+            ShikaiTrial.useForTest(Set.of(SENBON));
+            h.assertTrue(JinzenService.start(p, p.data(), 5000, new Random(1)) == StartResult.TECHNIQUE, "Meditated mid-technique");
+            SenbonzakuraTechniqueService.cancel(p);
+            character.setActiveForm("zanpakuto", "shikai");
+            h.assertTrue(JinzenService.start(p, p.data(), 5100, new Random(1)) == StartResult.RELEASED, "Meditated released");
+            character.setActiveForm("zanpakuto", "sealed");
+            h.assertTrue(enter(p, SENBON) == InnerWorldService.Block.OK, "The sealed, idle sword was refused");
+            InnerWorldService.leave(p, p.data());
+            JinzenService.forget(p);
         }
         h.succeed();
     }

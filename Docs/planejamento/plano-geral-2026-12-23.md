@@ -98,6 +98,8 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 ### B3. Acabamento do arco do Substituto
 
+**Proposta de 24/12/2026, espera aprovação:** [a primeira hora com cara de Bleach](b3-visual-2026-12-24.md), com o levantamento de tudo o que o fim do congelamento visual destravou. Começa pelos chefes.
+
 | Item | Detalhe |
 |---|---|
 | Chefes definitivos | Shrieker, Grand Fisher, Menos e Renji usam modelos emprestados. As animações seguem os tempos já aprovados |
@@ -114,7 +116,7 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 ### B4. Shikai e questlines da Benihime e da Senbonzakura
 
-**Aprovado em 24/12/2026, com as cinco recomendações:** [a voz, o vínculo e o nome](b4-questlines-shikai-2026-12-24.md). Espíritos no jogo **aprovados em 24/12/2026** com cinco ajustes de aparência; em seguida, o teste do chão de espelho. É o próximo bloco, antes da Ryūjin (1c) e das sobras (1f).
+**Aprovado em 24/12/2026, com as cinco recomendações:** [a voz, o vínculo e o nome](b4-questlines-shikai-2026-12-24.md). Espíritos no jogo **aprovados em 24/12/2026** com cinco ajustes de aparência; em seguida, o teste do chão de espelho (**aprovado em 24/12**). Base das dimensões **revisada e pronta em 24/12**, com a trava da Shikai ainda desligada; mundo da Senbonzakura em produção. É o próximo bloco, antes da Ryūjin (1c) e das sobras (1f).
 
 - A Shikai é descoberta com Maestria 20 e não respeita arco nenhum. A regra H6 pede uma janela entre os arcos 02 e 03: **falta o arco exato**.
 - Prova da Shikai pelo Jinzen; a meditação depois da escolha hoje só mostra uma mensagem.
