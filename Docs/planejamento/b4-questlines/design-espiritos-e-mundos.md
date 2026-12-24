@@ -167,7 +167,7 @@ Imagens comparadas com as referências. O desenho segue como está, com dois aju
 
 ## 12. Passo 1 produzido: os dois espíritos no jogo (24/12)
 
-**Aprovado pelo usuário em 24/12/2026, com cinco ajustes de aparência**, vistos na comparação com o anime e o mangá: na Senbonzakura, a flor da testa em pétalas largas, as placas douradas das bochechas e a armadura do peito continuando nos ombros; na Benihime, laços de cabelo grossos e lábios claros. O passo 2 está liberado.
+**Aprovado pelo usuário em 24/12/2026, com cinco ajustes de aparência**, vistos na comparação com o anime e o mangá: na Senbonzakura, a flor da testa em pétalas largas, as placas douradas das bochechas e a armadura do peito continuando nos ombros; na Benihime, laços de cabelo grossos e lábios claros. Os ajustes prontos estão no fim desta seção; o passo 2 vai para a seção 13.
 
 ![Frente, lado, costas e rosto](espiritos-previa-quadro.jpg)
 ![Poses](espiritos-previa-poses.jpg)
@@ -225,3 +225,44 @@ Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espirito
 - **Movimento reduzido em vídeo.** Tem versão própria e passa no teste de atravessamento, mas ninguém olhou.
 - **A página da Bleach Wiki**, que recusou o acesso. A máscara, a gola e as fitas vieram de uma imagem da Senbonzakura no MyAnimeList; para a Benihime não vi imagem nova, segui a ficha.
 - O `/summon` cria os espíritos, mas eles não são gravados no mundo: somem ao sair. É de propósito neste passo.
+
+### Os cinco ajustes (24/12)
+
+![Depois dos ajustes](espiritos-ajuste-quadro.jpg)
+![A 10 blocos, de noite, a 24 blocos e com a boneca](espiritos-ajuste-distancias.jpg)
+
+Vídeos: [Senbonzakura](espiritos-ajuste-senbonzakura.mp4) e [Benihime](espiritos-ajuste-benihime.mp4).
+
+Quadros vistos: Senbonzakura nos eps. 231, 252, 254 e 263 e na arte do jogo *Brave Souls*; Benihime no cap. 664, no ep. 408 e na arte do *Brave Souls*. Ficaram só na pasta temporária.
+
+| Pedido | O que foi feito |
+|---|---|
+| **1. Enfeite da testa** | Placa de cinco pétalas colada na testa, com a ponta sobre o nariz. As mechas saem por baixo dela |
+| **2. Máscara** | Ouro nas duas bochechas, preto da boca até as narinas, dentes de ouro com presas |
+| **3. Ombros** | A armadura de lâminas do peito segue sobre o ombro e veste o braço, com friso de ouro. Ela gira junto com o braço, então não há placa para atravessar |
+| **4. Cabelo da Benihime** | Laços grossos de furo pequeno, topo cheio, coques com fita lilás perto das orelhas. Quase preto, com um fio claro só no contorno |
+| **5. Boca da Benihime** | Rosa pálido |
+
+**O que ainda difere da obra:**
+
+| | Senbonzakura | Benihime |
+|---|---|---|
+| **Forma** | As pétalas têm pontas em degrau, não curvas. A boca é reta; na obra, faz um arco para baixo | O rosto é quadrado e o queixo não afina. Os laços têm quinas |
+| **Cor** | Os olhos são duas faixas pretas; na obra, só sombra sob a placa | A pele é porcelana clara, como a da boneca da Bankai; no mangá é mais rosada |
+| **Material** | O ouro não tem o brilho liso do metal | O cabelo não tem mechas soltas nem cílios desenhados |
+| **Tamanho** | Os ombros são mais estreitos que na arte do jogo | Os laços são menores, em relação à cabeça, que no mangá |
+
+**Custo, medido ao lado de um personagem comum (o Renji da campanha), na mesma cena e pela mesma chamada:**
+
+| Média por quadro | Senbonzakura | Benihime | Renji |
+|---|---|---|---|
+| Perto (4 blocos) | 0,20 ms | 0,32 ms | 0,38 ms |
+| Perto, sem o envio | 0,20 ms | 0,14 ms | 0,15 ms |
+| 48 blocos | 0,07 ms | 0,18 ms | 0,33 ms |
+| 48 blocos, sem o envio | 0,06 ms | 0,05 ms | 0,18 ms |
+
+- **Os dois custam menos que um personagem comum.** A 48 blocos caiu de 0,23 e 0,43 ms para 0,07 e 0,18.
+- A Benihime passa um pouco do teto de 0,3 de perto. A diferença é o envio, que cobra de cada corpo o desenho do anterior: ela vem logo depois do samurai. O trabalho dela mesma é 0,14.
+- Além de 30 blocos entra um corpo simples, sem dedos, laços detalhados nem física de cabelo. A troca aparece se alguém procurar por ela.
+- A tabela de custo mais acima é a da primeira prévia.
+- **Testes:** 728 de 728 GameTests (com mundo de teste novo) e 281 de 281 regressões.
