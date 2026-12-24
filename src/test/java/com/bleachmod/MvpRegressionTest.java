@@ -2411,15 +2411,17 @@ public final class MvpRegressionTest {
             try {
                 JsonObject catalog = StoryQuestDefaults.bundled();
                 var snapshot = QuestRegistry.parse(catalog.get("sagas").toString(), catalog.get("quests").toString());
-                // 28 approved M13 missions + the two Zanpakuto inner-world stubs (Benihime, Senbonzakura) merged in phase 1.4 (commit 20f08b57).
-                eq(30, snapshot.quests().size());
+                // 28 approved M13 missions + missions 1 and 2 of the Senbonzakura and Benihime questlines (B4).
+                eq(32, snapshot.quests().size());
+                eq(2, snapshot.order().get("zanpakuto_benihime").size());
+                eq(2, snapshot.order().get("zanpakuto_senbonzakura").size());
                 eq(10, snapshot.order().get("shinigami_substitute").size());
                 eq(18, snapshot.order().get("shinigami_soul_society").size());
                 String doc = java.nio.file.Files.readString(java.nio.file.Path.of("Docs/game-design/13-campanhas-e-sidequests.md"));
                 doc = doc.substring(doc.indexOf("### 10.32."), doc.indexOf("### 10.33."));
                 var matcher = java.util.regex.Pattern.compile("\\| \\d+ \\| (MAIN-[A-Z0-9-]+) \\|").matcher(doc);
                 List<String> expected = new ArrayList<>(); while (matcher.find()) expected.add(matcher.group(1));
-                expected.addAll(List.of("MAIN-ZAN-BENIHIME-01", "MAIN-ZAN-SENBONZAKURA-01"));
+                expected.addAll(List.of("MAIN-ZAN-BENIHIME-01", "MAIN-ZAN-BENIHIME-02", "MAIN-ZAN-SENBONZAKURA-01", "MAIN-ZAN-SENBONZAKURA-02"));
                 eq(expected, snapshot.quests().values().stream().map(q -> q.getStory().id()).toList());
                 // Phase 1.4 c: Substitute missions carry SP (TPS) prizes from the SP budget; XP stays only on Orihime. Others have none.
                 yes(snapshot.quests().values().stream().allMatch(q -> !q.isRepeatable()
@@ -2458,7 +2460,7 @@ public final class MvpRegressionTest {
                 java.nio.file.Files.writeString(root.resolve("sagas/soul_society.json"), "obsolete saga");
                 java.nio.file.Files.writeString(root.resolve("quests/shinigami_substitute/99.json"), "obsolete quest");
                 var snapshot = QuestRegistry.prepare(root);
-                eq(30, snapshot.quests().size()); eq(4, snapshot.sagas().size()); // + Benihime and Senbonzakura inner-world sagas (commit 20f08b57)
+                eq(32, snapshot.quests().size()); eq(4, snapshot.sagas().size()); // 28 M13 + two missions in each Zanpakuto saga (B4)
                 yes(snapshot.quests().values().stream().allMatch(Quest::isStory));
                 yes(!snapshot.quests().containsKey("rukia_npc_test"));
                 var reversed = new ArrayList<>(snapshot.quests().values());
@@ -2543,7 +2545,10 @@ public final class MvpRegressionTest {
                 // First-Zanpakuto stubs are not part of the personal order: they open only through the Inner World choice.
                 var stubs = QuestRegistry.allQuests().stream()
                         .filter(q -> FirstZanpakutoChoice.isStubQuest(q.getQuestKey())).toList();
-                eq(FirstZanpakutoChoice.STUB_QUEST_KEYS, stubs.stream().map(Quest::getQuestKey).collect(java.util.stream.Collectors.toSet()));
+                // Mission 1 is accepted by the choice and mission 2 by the questline (B4): neither is ever offered.
+                var hidden = new java.util.HashSet<>(FirstZanpakutoChoice.STUB_QUEST_KEYS);
+                hidden.addAll(List.of("zanpakuto_benihime:2", "zanpakuto_senbonzakura:2"));
+                eq(hidden, stubs.stream().map(Quest::getQuestKey).collect(java.util.stream.Collectors.toSet()));
                 var sequence = QuestRegistry.allQuests().stream()
                         .filter(q -> !FirstZanpakutoChoice.isStubQuest(q.getQuestKey())).toList();
                 for (int i = 0; i < sequence.size(); i++) {
