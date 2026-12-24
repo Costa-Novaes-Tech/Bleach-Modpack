@@ -66,6 +66,10 @@ Origem: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md), seções 8 a 12 e 
 
 **Feito em 24/12/2026:** [1a e 1b, sem o Hakuteiken](impacto-fluidez-rodada-2a-2026-12-23.md). Conferido com 696 GameTests em duas rodadas e 260 cenários de regressão.
 **Feito em 24/12/2026:** [Hakuteiken](hakuteiken-2026-12-24.md), que fecha a 1b. 702 GameTests em duas rodadas e 260 cenários de regressão.
+
+**Acabamento do Hakuteiken em produção**, por um vídeo de referência do usuário (seção 8 do plano dele).
+
+**Direção do usuário para o visual das técnicas (24/12/2026):** fidelidade à obra em primeiro lugar, em uma adaptação funcional, bonita e com o melhor desempenho possível. Cobrir a tela não é problema.
 **Em produção:** [Benihime](benihime-2026-12-24.md) (1e). Prévia aprovada (Nake, Shibari e Hiasobi com rede); segue o resto da Shikai.
 
 | Fatia | O que falta | Risco com o B0 |

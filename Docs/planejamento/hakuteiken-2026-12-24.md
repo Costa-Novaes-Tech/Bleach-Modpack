@@ -258,3 +258,20 @@ Cálculo por quadro em ms, média / p95, sem o desenho da placa. O aviso agora t
 - Duas pessoas usando a técnica ao mesmo tempo: medi a técnica de um jogador ao lado de outra forma ativa.
 - No quadro de impacto, as nuvens não escurecem, e quem está em volta continua nítido.
 
+
+## 8. Acabamento pela referência do usuário
+
+**Aprovado em 24/12/2026.** O usuário mandou um vídeo da técnica no anime e pediu a comparação. A sequência já era a mesma; a força, não. O vídeo é só para estudo e não entra no repositório.
+
+**Direção do usuário:** ser fiel à obra e fazer uma adaptação bem feita, funcional e bonita, com o melhor desempenho possível. **Cobrir a tela não é problema.** Vale para este acabamento e para as próximas técnicas.
+
+| | O que muda | Como fica |
+|---|---|---|
+| **1** | Investida | O corpo some dentro de um **pássaro de luz**: cabeça e bico, espada saindo na ponta, asas para trás |
+| **2** | Asas nascendo | Uma onda de pétalas vem do chão e dos lados, toma a forma das asas e vira luz, no mesmo tempo de preparo |
+| **3** | Asas abertas | Penas soltas, com espaço entre elas, duas caudas longas e contorno roxo mais fino |
+| **4** | Rastro e fim | Muitas pétalas brancas ficam no caminho e caem; mais pétalas no fim |
+| **5** | Arco | Dourado claro |
+
+**Não entra:** o quadro branco com desenho em tinta e o fundo vermelho-escuro, que é o cenário daquela batalha.
+**Não muda:** dano, custo, recarga, alcance, largura, tempos e o tick de cada acerto. Continuam as opções de clarões, de movimento reduzido e de partículas.
