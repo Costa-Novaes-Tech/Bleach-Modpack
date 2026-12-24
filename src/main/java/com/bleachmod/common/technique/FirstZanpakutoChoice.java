@@ -50,7 +50,8 @@ public final class FirstZanpakutoChoice {
 
     /** Stub questlines owned by this service: they are never offered by an NPC, the journal or the quest panel. */
     public static boolean isStubQuest(String questKey) {
-        return STUB_QUEST_KEYS.contains(questKey);
+        // B4: the later missions of a sword are started by the questline too.
+        return STUB_QUEST_KEYS.contains(questKey) || com.bleachmod.common.quest.ZanpakutoQuestline.identity(questKey) != null;
     }
 
     /** A Shinigami with a created character who finished the opening quest. */

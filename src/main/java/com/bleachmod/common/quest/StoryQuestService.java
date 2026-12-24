@@ -27,6 +27,9 @@ public final class StoryQuestService {
 
     public static Component pendingReason(Quest quest) {
         if (!quest.isStory()) return null;
+        // B4: a sword's missions stay "in preparation" until its questline is switched on (ShikaiTrial).
+        String sword = ZanpakutoQuestline.identity(quest.getQuestKey());
+        if (sword != null && com.bleachmod.common.technique.ShikaiTrial.required(sword)) return null;
         if (!quest.getStory().pendingContent().isBlank())
             return Component.translatable("message.bleachmod.story.pending", Component.translatable(quest.getStory().pendingContent()));
         for (var objective : quest.getObjectives()) {

@@ -92,7 +92,7 @@ public final class QuestParser {
         if ("STORY".equals(json.get("type").getAsString()))
             return new com.bleachmod.common.quest.objectives.StoryObjective(
                     com.bleachmod.common.quest.objectives.StoryObjective.Action.valueOf(json.get("action").getAsString()),
-                    json.get("description").getAsString());
+                    json.get("description").getAsString(), json.get("count").getAsInt());
         String id = json.has("entity")
                 ? json.get("entity").getAsString()
                 : json.get("item").getAsString();
