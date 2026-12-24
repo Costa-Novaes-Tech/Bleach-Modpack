@@ -14,7 +14,7 @@ final class CrimsonThread {
     /** Second pass: only what glows. */
     static boolean light; static double glow; static int quads;
     /** Seen by its own user, in first person: nothing gets thick in front of the aim. */
-    static boolean aiming; private static double lookX, lookY, lookZ;
+    static boolean aiming; /** How much thicker than usual a stroke may be right by the camera: the shield of who looks is there on purpose. */ static double own = 1; private static double lookX, lookY, lookZ;
     private static final double[] L = new double[24 * 4]; // sideways, and the width after all limits
     private CrimsonThread() { }
 
@@ -22,7 +22,7 @@ final class CrimsonThread {
     static void set(int i, double x, double y, double z, double half) { P[i * 4] = x; P[i * 4 + 1] = y; P[i * 4 + 2] = z; P[i * 4 + 3] = half; }
     /** 0..1: thin by the camera, and thinner still across the aim. */
     static double room(double x, double y, double z) {
-        double d = Math.sqrt(x * x + y * y + z * z), k = clamp((d - .7) / 2.6); if (!aiming || d < .01) return k; double dot = (x * lookX + y * lookY + z * lookZ) / d; return dot < .97 ? k : k * (.25 + .75 * smooth((Math.acos(Math.min(1, dot)) - .015) / .11));
+        double d = Math.sqrt(x * x + y * y + z * z), k = own > 1 ? 1 : clamp((d - .7) / 2.6); if (!aiming || d < .01) return k; double dot = (x * lookX + y * lookY + z * lookZ) / d; return dot < .97 ? k : k * (.25 + .75 * smooth((Math.acos(Math.min(1, dot)) - .015) / .11));
     }
 
     static void cord(int n, double away) { cord(n, away, BODY, CORE); }
@@ -56,6 +56,8 @@ final class CrimsonThread {
         if (r <= .003) return; double d = Math.max(.3, Math.sqrt(x * x + y * y + z * z)), k = 1 + push / d; x *= k; y *= k; z *= k; r *= k;
         for (int i = 0; i < 8; i += 2) { vertex(x, y, z, c, a); for (int j = 0; j < 3; j++) { double t = (i + j) * Math.PI / 4 + seed, q = r * (jag <= 0 ? 1 : 1 + jag * ((i + j) % 2 == 0 ? .55 : -.30) + jag * .35 * (hash((i + j) % 8, (int) (seed * 97)) - .5)), cos = Math.cos(t) * q, sin = Math.sin(t) * q; vertex(x + sx * cos + ux * sin, y + uy * sin, z + sz * cos + uz * sin, c, rim); } quads++; }
     }
+    /** After {@link #face}: a direction in the plane of the screen. */
+    static double[] side(double c, double s) { return new double[]{sx * c + ux * s, uy * s, sz * c + uz * s}; }
     static void solid(double x, double y, double z, double r, double push, int c, double jag, double seed) { disc(x, y, z, r, push, c, 255, 255, jag, seed); }
     static void shine(double x, double y, double z, double r, int c, double power) { face(x, y, z); disc(x, y, z, r, 0, c, (int) Math.min(255, 255 * power), 0, 0, 0); }
 
