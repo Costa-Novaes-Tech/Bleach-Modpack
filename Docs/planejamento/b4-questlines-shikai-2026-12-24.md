@@ -176,7 +176,7 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 
 ### 8.4 Verificado e não verificado
 
-- **GameTests:** 763 (35 em `InnerWorldGameTests`, no lote `inner_world`). **Regressão:** 280.
+- **GameTests:** 763 (35 em `InnerWorldGameTests`, no lote `inner_world`). **Regressão:** 281 depois do merge.
 - O lote próprio existe porque, no lote comum, os testes novos deslocavam a grade e o teste do Hirenkyaku caía sobre o piso de 7 x 7 deixado por um vizinho. O problema é antigo e continua lá.
 - **Servidor dedicado real, mundo criado antes das dimensões, com um e com dois clientes reais.** Itens, XP, vida, fome, modo e posição iguais depois de: sair; reiniciar o servidor; queda do cliente; `kill -9` no servidor; `/kill` com mochila cheia e XP; `/kill` com totem na mão (totem mantido); `/tp` para o Nether. Nenhuma tela de morte e nenhuma morte no placar `deathCount`.
 - No mesmo servidor: `/tp` de volta sem sessão manda ao spawn; com a origem tapada o jogador sai em cima dos blocos; mochila cheia, item recebido, pilha largada (Ctrl+Q), pilha no cursor e cliente derrubado não perdem nada; segurar M sai; dois jogadores ficam a 512 blocos e a saída de um não move o outro; borda de 700 empresta o lugar e recusa o segundo visitante.
