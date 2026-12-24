@@ -223,7 +223,7 @@ public final class SenbonHakuteikenVisuals {
             // Sword gathered in front of the chest, then raised beside the head: the threat; and in the dash the whole body lies along the way behind the point.
             float ready = smooth((age - 9.0F) / 8.0F);
             float still = 0.03F * Mth.sin(age * 0.22F);
-            float dash = isDash ? smooth((age + 0.6F) / 1.8F) : 0.0F;
+            float dash = isDash ? 0.62F + 0.38F * smooth(age / 1.4F) : 0.62F * smooth((age - 26.0F) / 4.0F);
             float w = state.pattern == 2 ? 1.0F - smooth((float) HakuteikenLight.settled(player.getId(), partialTick) / 4.0F)
                     : isDash ? 1.0F : smooth(age / 3.0F);
 
@@ -235,7 +235,7 @@ public final class SenbonHakuteikenVisuals {
                     return mix(value, Mth.lerp(dash, -0.06F * ready, 0.10F), Mth.lerp(dash, -0.16F * ready, 0.0F) * sign, 0.0F, w);
                 }
                 if (part.equals("head")) {
-                    return mix(value, Mth.lerp(dash, -0.04F, -LEAN + 0.15F), 0.0F, 0.0F, isDash ? w : 0.0F);
+                    return mix(value, Mth.lerp(dash, -0.04F, -LEAN + 0.15F), 0.0F, 0.0F, isDash ? w : w * smooth((age - 26.0F) / 4.0F));
                 }
                 if (mainArm) {
                     return mix(value, Mth.lerp(dash, Mth.lerp(ready, -1.15F, -1.55F) + still, -1.57F - LEAN * 0.80F),

@@ -14,6 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class HeldBladeMixin {
     @Inject(method = "renderItem", at = @At("HEAD"))
     private void bleachmod$blade(LivingEntity entity, ItemStack item, ItemDisplayContext context, boolean left, PoseStack stack, MultiBufferSource buffers, int light, CallbackInfo ci) {
-        BladeTrail.capture(entity, item, context, left, stack);
+        BladeTrail.capture(entity, item, context, left, stack); com.bleachmod.client.particle.HakuteikenLight.kindle(entity, item, context, left, stack, buffers);
     }
 }

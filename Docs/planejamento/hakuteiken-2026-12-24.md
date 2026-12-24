@@ -1,6 +1,6 @@
 # Hakuteiken: o que é na obra e plano (24/12/2026)
 
-**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Prévia aprovada no mesmo dia (seção 6); em produção: a versão final.
+**Estado:** aprovado pelo usuário em 24/12/2026, com as três recomendações (H-1 A, H-2 A, H-3 A). Prévia aprovada no mesmo dia (seção 6). Versão final entregue (seção 7), à espera da revisão.
 Fecha a fatia 1b do [plano geral](plano-geral-2026-12-23.md). Regras e régua: [Impacto e fluidez](impacto-e-fluidez-2026-12-22.md). Pacote anterior: [rodada 2](impacto-fluidez-rodada-2a-2026-12-23.md).
 
 ## 1. O que é na obra
@@ -178,3 +178,83 @@ Reunião das espadas do Senkei, lâmina que acende do cabo à ponta, pausa e qua
 ### Não verificado
 
 Outro jogador vendo a técnica (o corpo segue um relógio próprio, não a posição do servidor), placa de vídeo real, shaders, rede lenta, duas formas ativas, parede, teto baixo, degrau, atordoamento, troca de forma, morte e fim do Reiatsu em vídeo. Parede e cancelamento são cobertos pelos GameTests. Movimento reduzido com partículas no mínimo foi gravado e conferido.
+
+## 7. Entrega da versão final
+
+**Pronta em 24/12/2026, à espera da revisão.**
+
+![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-final-antes-e-depois.jpg)
+
+![Momentos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-final-momentos.jpg)
+
+| Arquivo | O que mostra |
+|---|---|
+| [Completo](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-final-completo.mp4) | Com e sem o Senkei, noite, forma, voo e fim |
+| Lado a lado: [terceira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-final-terceira-pessoa-lado-a-lado.mp4), [primeira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-final-primeira-pessoa-lado-a-lado.mp4) | Antes e versão final |
+| Casos: [vídeo](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-final-casos.mp4), [quadro](impacto-e-fluidez/rodada-2-bankai-senbonzakura/hakuteiken-final-casos.jpg) | Os casos da seção 5, mais 16 alvos, visto pelo alvo e movimento reduzido |
+
+### O que entrou depois da prévia
+
+| Momento | O que se vê |
+|---|---|
+| **Reunião** | Com o Senkei aberto, as katanas ficam brancas e voam para dentro da espada. Sem ele, pétalas. O Senkei termina na mesma hora de antes |
+| **Lâmina** | Acende do cabo à ponta, do tick 10 ao 16, com um clarão curto (só em terceira pessoa) |
+| **Primeiro acerto** | Pausa de 0,1 s na pose e no corte. O cenário escurece e perde cor por 0,1 s, só para quem bate e quem apanha. Sem tela branca |
+| **Forma** | Asas menores e translúcidas, que abrem inteiras no voo. Rastro branco nos golpes |
+| **Fim** | As asas se desfazem em pétalas, que caem até o chão |
+| **Aviso** | Fecha onde uma parede ou um degrau para a investida |
+
+A pausa não segura o movimento, a câmera nem o dano. Com movimento reduzido, não há quadro de impacto nem batida de asa. Tremor não existe em nenhum modo.
+
+### Alcance corrigido
+
+**Causa, confirmada no código e por teste:** no fim de cada tick, o Minecraft devolve o jogador ao ponto onde o tick começou. O avanço só voltava quando o cliente confirmava. Quanto mais lenta a conexão, maior a perda: sem nenhuma resposta do cliente, só o alvo a 3 blocos era ferido.
+
+**Correção:** cada passo da investida sai de onde o anterior terminou, e o servidor guarda esse ponto. O que o cliente diz sobre a própria posição não encurta nem alonga o caminho.
+
+| | Antes | Agora |
+|---|---|---|
+| Cliente real, gravando | 11,2 a 14,4 blocos em 4 investidas | 16,00 em todas as de caminho livre |
+| Cliente real, sem gravar | 14,25 a 15,98 em 6 | 16,00 em 6 |
+| Servidor, cliente que nunca responde | Só o alvo a 3 blocos | 3, 9 e 15 blocos, nos ticks 30, 34 e 38 |
+| Servidor, cliente que mente a posição | **26,8 blocos** | 16,00 |
+
+A última linha era uma brecha antiga, que a mesma correção fechou. Dano, custo, recarga, largura e fim no tick 39 não mudaram. Ser levado para longe continua encerrando a investida.
+
+**Diferença pequena:** um deslocamento de até 3 blocos no meio da investida, que antes desviava a linha, agora é ignorado. Acima disso, ela termina, como antes.
+
+### Contato, em ticks
+
+Nas gravações entregues, 43 acertos: o corte aparece junto com o aviso do dano, e a ponta da espada fica entre -0,7 e +0,7. Numa gravação anterior do degrau, um acerto ficou em +1,3, no alvo a 3 blocos; ao gravar de novo, deu 0,7. A 30 quadros por segundo, a medida tem passo de 0,67 tick.
+
+### Régua
+
+Notas minhas: antecipação 2, caminho 2, contato 2, acomodação 2, ritmo 2, **leitura 1**. **Total: 11 de 12.** Com muitos alvos em fila, as asas e os cortes cobrem parte deles durante a investida.
+
+### Custo
+
+Cálculo por quadro em ms, média / p95, sem o desenho da placa. O aviso agora também é medido sem ele; na seção 6, vinha junto.
+
+| | Meta (média) | Asas, corte e rastro | Aviso | Soma das médias |
+|---|---|---|---|---|
+| Perto | 1,0 | 0,54 / 1,17 | 0,12 / 0,21 | 0,66 |
+| 24 blocos | 0,5 | 0,18 / 0,24 | 0,06 / 0,15 | 0,24 |
+| 48 blocos | 0,1 | 0,05 / 0,09 | 0,04 / 0,10 | **0,09** |
+| Duas formas, perto | 1,0 | 0,28 / 0,32 | 0,04 / 0,12 | 0,32 |
+
+**Os picos isolados continuam:** até 8,7 ms perto. Quase todos caem no primeiro uso da sessão, quando o Java ainda está otimizando o código; no segundo uso, o p95 cai para 0,33. O desenho passou a ser ensaiado na entrada do mundo, mas isso não os eliminou.
+
+### Testes
+
+- GameTests: **702 de 702**. Três são novos: cliente lento, cliente que mente e técnica interrompida. Os dois primeiros falham com o código de antes. Nenhum teste antigo nem da prévia mudou.
+- `regressionTest`: 260 de 260.
+- Protocolo de rede: continua **2.51**. Nenhum pacote mudou desde a prévia.
+
+### Não verificado
+
+- Outro jogador real vendo a técnica. Para ele, o corpo segue um relógio próprio durante a investida.
+- Conexão lenta de verdade: só foi simulada no servidor.
+- Placa de vídeo real, shaders, água e vidro atrás das asas translúcidas.
+- Duas pessoas usando a técnica ao mesmo tempo: medi a técnica de um jogador ao lado de outra forma ativa.
+- No quadro de impacto, as nuvens não escurecem, e quem está em volta continua nítido.
+

@@ -46,7 +46,7 @@ public final class SenkeiService {
     private static void near(Running r, Object message) { for (var viewer : r.level.players()) if (viewer.position().distanceToSqr(r.owner.position()) <= RANGE * RANGE) NetworkHandler.sendToPlayer(message, viewer); }
     /** On the tick, with its age: a key is handled between two ticks, but the damage lands on one. */
     @SubscribeEvent public static void announce(TickEvent.ServerTickEvent e) { if (e.phase == TickEvent.Phase.END) for (var r : ACTIVE.values()) if (r.unsent) { r.unsent = false; near(r, r.message()); } }
-    @SubscribeEvent public static void seen(PlayerEvent.StartTracking e) { if (e.getTarget() instanceof ServerPlayer p && e.getEntity() instanceof ServerPlayer viewer) { var r = running(p); if (r != null && !r.unsent) NetworkHandler.sendToPlayer(r.message(), viewer); } }
+    @SubscribeEvent public static void seen(PlayerEvent.StartTracking e) { if (e.getTarget() instanceof ServerPlayer p && e.getEntity() instanceof ServerPlayer viewer) { SenbonzakuraTechniqueService.seen(p, viewer); var r = running(p); if (r != null && !r.unsent) NetworkHandler.sendToPlayer(r.message(), viewer); } }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e) { if (e.getEntity() instanceof ServerPlayer p) end(p); }
     @SubscribeEvent public static void stop(ServerStoppingEvent e) { ACTIVE.clear(); }
 }

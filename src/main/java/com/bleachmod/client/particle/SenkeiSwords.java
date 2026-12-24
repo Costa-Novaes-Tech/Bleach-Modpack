@@ -38,7 +38,7 @@ public final class SenkeiSwords {
         final int owner; double began, ikka = Double.NaN, hit = Double.NaN, end = Double.NaN, seen; double cx, cy, cz; boolean placed;
         final double[][] from = new double[N][6], goal = new double[N][3], old = new double[N][3]; final double[] swapped = new double[N]; final int[] aim = new int[N], nth = new int[N], of = new int[N]; int[] ids = {}, share; double[][] body = {}; double fx, fz = 1; double[] ground;
         /** How far each row reaches in each direction before a wall: as it is, and as it is drawn, since it follows the caster softly. Zero where a row is over the ceiling. */
-        final double[][] room = new double[SenkeiFormation.ROWS][BINS], open = new double[SenkeiFormation.ROWS][BINS]; /** How much each direction rises over the ground there, and how far the hilts are from a wall. */ final double[] rise = new double[BINS], lift = new double[BINS]; final double[][] gap = new double[SenkeiFormation.ROWS][BINS]; final double[] push = new double[N]; double rx = Double.NaN, ry, rz; int measured; final boolean[] known = new boolean[SenkeiFormation.ROWS * 2]; final boolean[] hidden = new boolean[N]; final double[][] struck = new double[8][]; int hits; boolean free;
+        final double[][] room = new double[SenkeiFormation.ROWS][BINS], open = new double[SenkeiFormation.ROWS][BINS]; /** How much each direction rises over the ground there, and how far the hilts are from a wall. */ final double[] rise = new double[BINS], lift = new double[BINS]; final double[][] gap = new double[SenkeiFormation.ROWS][BINS]; final double[] push = new double[N]; double rx = Double.NaN, ry, rz; int measured; final boolean[] known = new boolean[SenkeiFormation.ROWS * 2]; final boolean[] hidden = new boolean[N]; final double[][] struck = new double[8][]; int hits; boolean free; /** When they start to go into the white blade, and where it is. */ double into = Double.NaN, ix, iy, iz;
         Cast(int owner) { this.owner = owner; Arrays.fill(swapped, -1e9); Arrays.fill(aim, -1); for (int r = 0; r < open.length; r++) { Arrays.fill(open[r], SenkeiFormation.radius(r)); Arrays.fill(room[r], SenkeiFormation.radius(r)); Arrays.fill(gap[r], SPARE); } }
     }
     private static final Map<Integer, Cast> CASTS = new LinkedHashMap<>();
@@ -61,6 +61,13 @@ public final class SenkeiSwords {
         int[] ids = m.targets().stream().mapToInt(Integer::intValue).toArray(); c.share = SenkeiFormation.share(ids, before); c.ids = ids; c.body = new double[ids.length][]; int[] count = new int[Math.max(1, ids.length)]; for (int i = 0; i < N; i++) if (ids.length > 0) c.nth[i] = count[c.share[i]]++;
         for (int i = 0; i < N; i++) { int to = ids.length == 0 ? -2 : ids[c.share[i]]; if (ids.length > 0) c.of[i] = count[c.share[i]]; if (!first && c.aim[i] != to) { System.arraycopy(c.goal[i], 0, c.old[i], 0, 3); c.swapped[i] = now; } c.aim[i] = to; }
         if (ids.length == 0 && c.ground == null) { c.ground = new double[N]; for (int i = 0; i < N; i++) c.ground[i] = ground(mc, c, i); }
+    }
+    /** The white blade calls them: from now on they are light that goes into it. True when there were any. */
+    static boolean gather(int owner, double now) { var c = CASTS.get(owner); if (c == null || !c.placed || !Double.isNaN(c.end) || !Double.isNaN(c.hit) || !Double.isNaN(c.ikka)) return false; c.into = c.end = now; return true; }
+    /** 0..1 of the way of this one, bent and faster at the end; 1: it is in the blade. Moves P. */
+    private static double gathered(Cast c, int i, double now) {
+        double k = Math.max(0, Math.min(1, (now - c.into - 3.2 * SenkeiFormation.hash(i, 31)) / 6.3)); if (k <= 0 || k >= 1) return k; double go = k * k * (1.6 - .6 * k), x = c.ix - P[0], z = c.iz - P[2], bow = Math.sin(Math.PI * k) * .16 * (SenkeiFormation.hash(i, 32) < .5 ? -1 : 1); double dx = x - P[3] * 2, dy = c.iy - P[1] - P[4] * 2, dz = z - P[5] * 2;
+        P[0] += x * go - z * bow; P[1] += (c.iy - P[1]) * go + Math.sin(Math.PI * k) * .5; P[2] += z * go + x * bow; double l = Math.max(.01, Math.sqrt(dx * dx + dy * dy + dz * dz)), turn = SenkeiFormation.smooth(k * 2.2); P[3] += (dx / l - P[3]) * turn; P[4] += (dy / l - P[4]) * turn; P[5] += (dz / l - P[5]) * turn; l = Math.max(.01, Math.sqrt(P[3] * P[3] + P[4] * P[4] + P[5] * P[5])); P[3] /= l; P[4] /= l; P[5] /= l; return k;
     }
     private static final double[] G = new double[3];
     private static double ground(Minecraft mc, Cast c, int i) {
@@ -115,6 +122,7 @@ public final class SenkeiSwords {
             for (int b = 0; b < BINS; b++) { c.lift[b] += (c.rise[b] - c.lift[b]) * soft; if (Math.abs(c.lift[b]) < .01) c.lift[b] = 0; }
             c.free = true; for (double up : c.lift) if (up > 0) c.free = false; for (int r = 0; r < c.open.length && c.free; r++) for (double reach : c.open[r]) if (reach < SenkeiFormation.radius(r) - .02) { c.free = false; break; }
         }
+        if (!Double.isNaN(c.into) && who != null) { double[] held = HakuteikenLight.held(c.owner); double yaw = Math.toRadians(who.getViewYRot(partial)); c.ix = held != null ? (held[0] + held[3]) * .5 : Mth.lerp(partial, who.xo, who.getX()) - Math.cos(yaw) * .7 - Math.sin(yaw) * .3; c.iy = held != null ? (held[1] + held[4]) * .5 : Mth.lerp(partial, who.yo, who.getY()) + .9; c.iz = held != null ? (held[2] + held[5]) * .5 : Mth.lerp(partial, who.zo, who.getZ()) - Math.sin(yaw) * .7 + Math.cos(yaw) * .3; }
         c.seen = now; if (Double.isNaN(c.ikka) || !Double.isNaN(c.end) || !Double.isNaN(c.hit) && now > c.hit + 1) return true;
         for (int k = 0; k < c.ids.length; k++) if (mc.level.getEntity(c.ids[k]) instanceof LivingEntity b) c.body[k] = new double[]{Mth.lerp(partial, b.xo, b.getX()), Mth.lerp(partial, b.yo, b.getY()), Mth.lerp(partial, b.zo, b.getZ()), b.getBbWidth(), b.getBbHeight()}; // who died is hit where he fell
         double t = now - c.ikka; for (int i = 0; i < N; i++) {
@@ -126,7 +134,7 @@ public final class SenkeiSwords {
     }
     /** When this sword starts to fall apart. */
     private static double falls(Cast c, int i) {
-        if (!Double.isNaN(c.end)) return c.end + SenkeiFormation.hash(i, 11); if (Double.isNaN(c.hit)) return Double.POSITIVE_INFINITY; return Math.max(c.hit, c.ikka + arrives(c, i));
+        if (!Double.isNaN(c.into)) return Double.POSITIVE_INFINITY; if (!Double.isNaN(c.end)) return c.end + SenkeiFormation.hash(i, 11); if (Double.isNaN(c.hit)) return Double.POSITIVE_INFINITY; return Math.max(c.hit, c.ikka + arrives(c, i));
     }
     private static double arrives(Cast c, int i) { return SenkeiFormation.arrives(i, c.ids.length > 0 && c.nth[i] < SenkeiFormation.IN_BODY); }
 
@@ -162,22 +170,23 @@ public final class SenkeiSwords {
                 light(x + (sx * cp + ux * sp) * m, y + uy * sp * m, z + (sz * cp + uz * sp) * m, 0xFF8CCB, a * 3 / 5); light(x + sx * cp + ux * sp, y + uy * sp, z + sz * cp + uz * sp, 0xFF4FB0, 0); light(x + sx * cq + ux * sq, y + uy * sq, z + sz * cq + uz * sq, 0xFF4FB0, 0); light(x + (sx * cq + ux * sq) * m, y + uy * sq * m, z + (sz * cq + uz * sq) * m, 0xFF8CCB, a * 3 / 5); quads += 2; } }
     }
 
-    private static void draw(Cast c, double now, boolean light) {
+    private static void draw(Cast c, double now, boolean light) { swords(c, now, light); pale = 0; }
+    private static void swords(Cast c, double now, boolean light) {
         double dx = c.cx - camX, dy = c.cy + 3 - camY, dz = c.cz - camZ, away = Math.sqrt(dx * dx + dy * dy + dz * dz); if (away > 64) return; int lod = away < 18 ? 0 : away < 36 ? 1 : 2; if (light && lod == 2) return;
         boolean still = VisualComfort.reducedMotion(), flying = !Double.isNaN(c.ikka); float glow = light ? .25F + .55F * VisualComfort.flash() : 0, close = (float) Math.min(1, (18 - away) / 4);
         int petals = light || lod == 2 ? 0 : switch (Minecraft.getInstance().options.particles().get()) { case ALL -> lod == 0 ? 4 : 2; case DECREASED -> lod == 0 ? 2 : 1; case MINIMAL -> 1; }; boolean minimal = petals == 1 && lod == 0; if (still) petals = (petals + 1) / 2;
         double frozen = Double.isNaN(c.end) ? now : Math.min(now, c.end), turned = turned(c, frozen), age0 = frozen - c.began;
         for (int i = 0; i < N; i++) {
             double fall = falls(c, i), age = now - fall, grown = still ? SenkeiFormation.smooth(age0 / 10) : SenkeiFormation.grown(i, age0), before = still ? 9 : SenkeiFormation.born(i) - age0; if (light && lod == 1 && (flying ? now < c.ikka + 7 : still || before + 5 > 0 || before + 5 < -GLINT)) continue; if (grown <= 0 && before > 6 || age > SenkeiFormation.FALL + PETAL) continue; double t = Math.min(frozen, fall) - c.ikka, trail = 0;
-            if (!flying) { if (!stand(c, i, age0, turned, P)) continue; }
+            double into = 0; if (!flying) { if (!stand(c, i, age0, turned, P)) continue; if (!Double.isNaN(c.into)) { into = gathered(c, i, now); if (into >= 1) continue; trail = into * .8; } }
             else if (c.hidden[i] && c.nth[i] >= SenkeiFormation.IN_BODY) continue; // it had no room to stand: under a low ceiling fewer of them fly, and the targets stay in sight
             else { double arrives = arrives(c, i), leaves = SenkeiFormation.leaves(i); SenkeiFormation.dive(i, t, arrives, c.from[i], c.goal[i], P); if (c.hidden[i]) grown = SenkeiFormation.smooth(t / 5);
                 if (c.push[i] > 0) { double k = c.push[i] * SenkeiFormation.smooth(t / 5) * (1 - SenkeiFormation.smooth((t - leaves) / (arrives - leaves))); P[0] += P[3] * k; P[1] += P[4] * k; P[2] += P[5] * k; } // a wall behind it: it lies down inwards, its hilt stays in the room
                 trail = Math.max(0, Math.min(1, (t - leaves) / 2)) * (now > fall ? Math.max(0, 1 - age / 1.5) : 1); }
-            double x = P[0] - camX, y = P[1] - camY, z = P[2] - camZ; if (x * lookX + y * lookY + z * lookZ < -SenkeiFormation.LENGTH - 1) continue; double near = Math.sqrt(x * x + y * y + z * z);
-            double whole = age <= 0 ? 1 : 1 - SenkeiFormation.smooth(age / SenkeiFormation.FALL), tall = SenkeiFormation.LENGTH * grown * whole; if (grown < 1) { double k = SenkeiFormation.LENGTH * (1 - grown); x -= P[3] * k; y -= P[4] * k; z -= P[5] * k; }
+            double x = P[0] - camX, y = P[1] - camY, z = P[2] - camZ; if (x * lookX + y * lookY + z * lookZ < -SenkeiFormation.LENGTH - 1) continue; double near = Math.sqrt(x * x + y * y + z * z); pale = Math.min(1, into * 2.5); if (into > 0) grown *= Math.max(.05, Math.min(1, (near - 1.4) / 4)); // they turn into light, and none crosses the eyes
+            double whole = age <= 0 ? 1 : 1 - SenkeiFormation.smooth(age / SenkeiFormation.FALL), tall = SenkeiFormation.LENGTH * grown * whole * (1 - .72 * into); if (grown < 1) { double k = SenkeiFormation.LENGTH * (1 - grown); x -= P[3] * k; y -= P[4] * k; z -= P[5] * k; }
             if (grown > 0 && whole > .03 && clear(x, y, z, tall)) {
-                double wide = Math.min(1, grown * 1.6) * Math.min(1, whole * 1.5); if (!light) sword(i, x, y, z, P[3], P[4], P[5], tall, wide, lod == 2 ? 3 : near < 9 && lod == 0 ? 0 : near < 24 ? 1 : 2);
+                double wide = (into > 0 ? (1 - .4 * into) * Math.min(1, .1 + 1.5 * tall / SenkeiFormation.LENGTH) : 1) * Math.min(1, grown * 1.6) * Math.min(1, whole * 1.5); if (!light) sword(i, x, y, z, P[3], P[4], P[5], tall, wide, lod == 2 ? 3 : near < 9 && lod == 0 ? 0 : near < 24 ? 1 : 2);
                 else { double since = -before - 5, glint = still || flying || since < 0 || since > GLINT ? 0 : (1 - since / GLINT) * VisualComfort.flash(); if (lod == 0 || glint > 0 || trail > 0) halo(x, y, z, P[3], P[4], P[5], tall, (.30 + .5 * glint) * wide, trail * 3.2, glow * (float) (Math.max(close, Math.max(glint, trail)) + 1.6 * glint)); }
             }
             if (petals > 0 && age > 0) for (int k = 0; k < petals; k++) petal(i, k, age, x, y, z, P, c.cy - camY, still);
@@ -191,15 +200,19 @@ public final class SenkeiSwords {
 
     // ---- corners: gathered here and handed over in one piece, four integers each, as POSITION_COLOR lays them out ----
     private static int[] corners = new int[1 << 14]; private static int used; private static java.nio.ByteBuffer block = com.mojang.blaze3d.platform.MemoryTracker.create(1 << 16);
-    private static int swapped(int rgb) { return (rgb & 255) << 16 | rgb & 0xFF00 | rgb >> 16 & 255; }
-    private static void corner(double x, double y, double z, int abgr) {
+    static int swapped(int rgb) { return (rgb & 255) << 16 | rgb & 0xFF00 | rgb >> 16 & 255; }
+    static void corner(double x, double y, double z, int abgr) {
         if (used + 4 > corners.length) corners = Arrays.copyOf(corners, corners.length * 2); corners[used] = Float.floatToRawIntBits((float) x); corners[used + 1] = Float.floatToRawIntBits((float) y); corners[used + 2] = Float.floatToRawIntBits((float) z); corners[used + 3] = abgr; used += 4;
     }
-    static void hand(VertexConsumer to) {
+    /** Whatever was gathered is not drawn. */
+    static void drop() { used = 0; }
+    static void hand(VertexConsumer to) { hand(to, false); }
+    /** {@code keep}: the same corners go once more. */
+    static void hand(VertexConsumer to, boolean keep) {
         if (used == 0) return;
         if (to instanceof BufferBuilder builder && java.nio.ByteOrder.nativeOrder() == java.nio.ByteOrder.LITTLE_ENDIAN) { if (block.capacity() < used * 4) block = com.mojang.blaze3d.platform.MemoryTracker.resize(block, corners.length * 4); block.clear(); block.asIntBuffer().put(corners, 0, used); block.limit(used * 4); builder.putBulkData(block); }
         else for (int i = 0; i < used; i += 4) { int c = corners[i + 3]; to.vertex(Float.intBitsToFloat(corners[i]), Float.intBitsToFloat(corners[i + 1]), Float.intBitsToFloat(corners[i + 2])).color(c & 255, c >> 8 & 255, c >> 16 & 255, c >>> 24).endVertex(); }
-        used = 0;
+        if (!keep) used = 0;
     }
 
     // ---- shapes, relative to the camera ----
@@ -265,7 +278,7 @@ public final class SenkeiSwords {
         for (int k = -1; k <= 1; k += 2) { light(hx, hy, hz, RIM, a); light(hx + cx * k, hy + cy * k, hz + cz * k, RIM, 0); light(x + cx * k * .5, y + cy * k * .5, z + cz * k * .5, RIM, 0); light(x, y, z, RIM, a); quads++;
             if (tail > .1) { double tx = hx - dx * tail, ty = hy - dy * tail, tz = hz - dz * tail; light(hx, hy, hz, 0xFF9AD6, Math.min(255, a * 2)); light(hx + cx * k * .5, hy + cy * k * .5, hz + cz * k * .5, RIM, 0); light(tx, ty, tz, RIM, 0); light(tx, ty, tz, RIM, 0); quads++; } }
     }
-    static void light(double x, double y, double z, int c, int a) { corner(x, y, z, swapped(c) | a << 24); }
+    static void light(double x, double y, double z, int c, int a) { if (pale > 0) c = mix(c, 0xD9CCFF, pale); corner(x, y, z, swapped(c) | a << 24); }
     /** A piece of a broken sword: it leaves the blade, keeps some of its way, then drifts down and closes on the ground. {@code floor}: relative to the camera. */
     private static void petal(int i, int k, double age, double x, double y, double z, double[] p, double floor, boolean still) {
         int seed = i * 16 + k; double at = (k + .5) / 4 * SenkeiFormation.LENGTH, born = 1.8 * at / SenkeiFormation.LENGTH, t = age - born, life = PETAL * (.55 + .4 * SenkeiFormation.hash(seed, 21)); if (t <= 0 || t >= life) return;
@@ -281,7 +294,9 @@ public final class SenkeiSwords {
         quad(x - lx, y - ly, z - lz, body, x + wx - lx * .1, y + wy, z + wz - lz * .1, body, x + lx, y + ly, z + lz, tip, x - wx - lx * .1, y - wy, z - wz - lz * .1, body);
     }
     private static void quad(double ax, double ay, double az, int a, double bx, double by, double bz, int b, double cx, double cy, double cz, int c, double dx, double dy, double dz, int d) { vertex(ax, ay, az, a); vertex(bx, by, bz, b); vertex(cx, cy, cz, c); vertex(dx, dy, dz, d); quads++; }
-    static void vertex(double x, double y, double z, int c) { corner(x, y, z, swapped(c) | 0xFF000000); }
+    /** 0..1: how much of its color a sword has lost to the white. */
+    private static double pale;
+    static void vertex(double x, double y, double z, int c) { corner(x, y, z, swapped(pale > 0 ? mix(c, c == RIM ? 0xB79BFF : 0xFFFFFF, pale) : c) | 0xFF000000); }
     static int mix(int a, int b, double f) { f = Math.max(0, Math.min(1, f)); int r = 0; for (int s = 0; s <= 16; s += 8) r |= (int) ((a >> s & 255) * (1 - f) + (b >> s & 255) * f) << s; return r; }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e) { CASTS.clear(); }
     @SubscribeEvent public static void unload(net.minecraftforge.event.level.LevelEvent.Unload e) { if (e.getLevel().isClientSide()) CASTS.clear(); }

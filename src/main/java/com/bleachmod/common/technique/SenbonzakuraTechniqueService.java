@@ -342,7 +342,7 @@ public final class SenbonzakuraTechniqueService {
                     p.fallDistance=0;
                     p.setDeltaMovement(0,0,0);
                     p.hurtMarked=true;
-                    if(age < SenbonPolicy.HAKU_RISE_TICKS || age == SenbonPolicy.HAKU_WINDUP - 1) p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
+                    if(age < SenbonPolicy.HAKU_RISE_TICKS || age == SenbonPolicy.HAKU_WINDUP - 1) { p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());p.connection.resetPosition(); }
                     a.lastPosition=p.position();
                     a.origin=p.position().add(0,1.2,0);
                     if(!a.told) { a.told=true;light(s,HakuteikenS2C.PREPARE,age,p.position(),0); }
@@ -368,6 +368,8 @@ public final class SenbonzakuraTechniqueService {
         a.movedAt=now;
         if(p.isPassenger() || p.isSleeping() || p.isFallFlying()
                 || (a.lastPosition!=null && p.position().distanceToSqr(a.lastPosition)>9)) { stopAttack(s);return; }
+        // The dash belongs to the server: it goes on from where its last step ended. Minecraft puts the body back where the tick began until the client answers, and what the client says must neither shorten the way nor lengthen it.
+        if(a.dashOrigin!=null && a.lastPosition!=null)p.setPos(a.lastPosition);
         if(a.dashOrigin==null) {
             a.dashOrigin=new Vec3(p.getX(),a.groundY,p.getZ());
             a.dashStartY=p.getY();
@@ -403,6 +405,7 @@ public final class SenbonzakuraTechniqueService {
         p.setSprinting(false);stopHorizontal(p);
         // Vanilla owner correction also updates the connection's accepted position; clients never supply the endpoint.
         p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
+        p.connection.resetPosition(); // this is where the tick ends, not where it began
         if(blocked || a.dashTicks>=SenbonPolicy.HAKU_DASH_TICKS || a.travelled>=SenbonPolicy.HAKU_RANGE-.001)stopAttack(s);
     }
     private static void dashHits(State s,Attack a,Vec3 from,Vec3 to) {
@@ -422,6 +425,11 @@ public final class SenbonzakuraTechniqueService {
     private static void light(State s,int task,int age,Vec3 at,int target) {
         var m=new HakuteikenS2C(s.owner.getId(),task,Math.max(0,Math.min(HakuteikenS2C.MAX_AGE,age)),at,net.minecraft.util.Mth.wrapDegrees(s.owner.getYRot()),(float)s.attack.groundY,target);
         for(ServerPlayer viewer:s.level.players())if(viewer.position().distanceToSqr(s.owner.position())<=96*96)NetworkHandler.sendToPlayer(m,viewer);
+    }
+    /** Who starts to see somebody halfway through the preparation. The form needs nothing: it goes with the synced blade. */
+    public static void seen(ServerPlayer p,ServerPlayer viewer) {
+        State s=current(p);if(s==null || s.attack==null || s.attack.kind!=Kind.HAKU || !s.attack.told || s.attack.dashOrigin!=null)return;
+        NetworkHandler.sendToPlayer(new HakuteikenS2C(p.getId(),HakuteikenS2C.PREPARE,(int)Math.min(SenbonPolicy.HAKU_WINDUP,s.level.getGameTime()-s.attack.start),p.position(),net.minecraft.util.Mth.wrapDegrees(p.getYRot()),(float)s.attack.groundY,0),viewer);
     }
     private static void stopHorizontal(ServerPlayer p) {
         p.setDeltaMovement(0,p.getDeltaMovement().y,0);p.hurtMarked=true;
@@ -450,7 +458,7 @@ public final class SenbonzakuraTechniqueService {
             double drop=s.attack.groundY-p.getY();
             if(drop<-1e-3 && s.level.noCollision(p,p.getBoundingBox().expandTowards(0,drop,0))) {
                 p.move(net.minecraft.world.entity.MoverType.SELF,new Vec3(0,drop,0));
-                p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
+                p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());p.connection.resetPosition();
             }
             p.fallDistance=0;
             p.setDeltaMovement(0,0,0);

@@ -54,8 +54,6 @@ public final class BladeTrail {
     /** A swing began. */
     public static void swing(AbstractClientPlayer p, float upswing, String animation) { var t = track(p.getId()); t.swing = ImpactClock.ticks(); t.strike = -1000; t.end = -1000; t.name = animation; t.seed = (int) t.swing * 31 + p.getId(); }
     static String swingName(int id) { var t = TRACKS.get(id); return t == null ? null : t.name; }
-    /** Guard and tip of the held blade as they were drawn last, in the world; null when it is not on screen, or only in the first person hand. */
-    public static double[] held(int id) { var t = TRACKS.get(id); return t == null || t.view || t.count == 0 || Math.abs(clock(id, Minecraft.getInstance().getFrameTime()) - t.time[t.head]) > 1.5 ? null : t.at[t.head]; }
     /** Was this blade on screen just now? */
     static boolean drawn(int id, double now) { var t = TRACKS.get(id); return t != null && t.count > 1 && t.shape != null && Math.abs(now - t.time[t.head]) < 1.5; }
     /** Walks the strike that already happened when the server answers; true when the blade is past the body, or has stopped. */
@@ -131,7 +129,7 @@ public final class BladeTrail {
             for (var it = TRACKS.entrySet().iterator(); it.hasNext(); ) {
                 var entry = it.next(); var t = entry.getValue(); int id = entity(entry.getKey()); var who = mc.level.getEntity(id); if (who == null) { it.remove(); continue; } if (t.count < 2 || t.shape == null || who.distanceToSqr(camX, camY, camZ) > RANGE * RANGE) continue;
                 if (t.view && !(who == mc.player && mc.options.getCameraType().isFirstPerson())) continue; double now = clock(id, e.getPartialTick()); if (now - t.time[t.head] > t.shape.life + 1) continue;
-                EVEN = t.even; if (pass == 0) t.shaped = arc(t, now) > 0; if (!t.shaped) continue; if (out == null) out = buffers.getBuffer(pass == 0 ? BODY : LIGHT); ribbon(t, view, out, pass == 1 ? light : 0);
+                EVEN = t.even; if (pass == 0) t.shaped = arc(t, now) > 0; if (!t.shaped) continue; if (out == null) out = buffers.getBuffer(pass == 0 ? BODY : LIGHT); white = t.shape == TrailShape.PETAL && com.bleachmod.client.particle.HakuteikenLight.phase(id) == com.bleachmod.client.particle.HakuteikenLight.FORM; ribbon(t, view, out, pass == 1 ? light : 0);
             }
             if (pass == 0) out = loose(ImpactClock.ticks() + e.getPartialTick(), view, out, buffers);
             if (out != null) { long t = System.nanoTime(); buffers.endBatch(pass == 0 ? BODY : LIGHT); spent += System.nanoTime() - t; }
@@ -169,10 +167,12 @@ public final class BladeTrail {
     }
     private static double length(double[] c) { double x = c[3] - c[0], y = c[4] - c[1], z = c[5] - c[2]; return Math.sqrt(x * x + y * y + z * z); }
 
+    /** The blade of the Hakuteiken cuts in white. */
+    private static boolean white;
     private static final float[] IN = new float[3], OUT = new float[3], LAST_IN = new float[3], LAST_OUT = new float[3];
     /** {@code light} 0: the body. Otherwise the additive layer at that strength. */
     private static void ribbon(Track t, Matrix4f view, VertexConsumer out, float light) {
-        var shape = t.shape; quads += COLUMNS - 1; float row = shape.row() / (float) ROWS, lastU = 0; int lastColor = 0, lastAlpha = 0; boolean glow = light > 0; double widen = thrusts(t) && !t.view && Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 1.35 : 1;
+        var shape = t.shape; quads += COLUMNS - 1; float row = (white ? TrailShape.KATANA : shape).row() / (float) ROWS, lastU = 0; int lastColor = 0, lastAlpha = 0; boolean glow = light > 0; double widen = thrusts(t) && !t.view && Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 1.35 : 1;
         for (int i = 0; i < COLUMNS; i++) {
             double[] c = EVEN[i], q = EVEN[Math.min(COLUMNS - 1, i + 1)], p = EVEN[Math.max(0, i - 1)]; double bx = c[3] - c[0], by = c[4] - c[1], bz = c[5] - c[2], length = Math.max(.01, Math.sqrt(bx * bx + by * by + bz * bz)), vx = p[3] - q[3], vy = p[4] - q[4], vz = p[5] - q[5], v = Math.max(1e-6, Math.sqrt(vx * vx + vy * vy + vz * vz));
             // A thrust moves along the blade, and a ribbon between guard and tip would have no width: there the trail is a strip that faces the camera.
@@ -184,8 +184,8 @@ public final class BladeTrail {
             sx *= wide / s; sy *= wide / s; sz *= wide / s;
             for (int k = 0; k < 3; k++) { double g = c[k], b = k == 0 ? bx : k == 1 ? by : bz, side = k == 0 ? sx : k == 1 ? sy : sz, tip = c[k + 3], up = k == 1 && !t.view ? rise : 0; IN[k] = (float) (lerp(g + b * from, tip - side, thrust) + up * .5 - origin(t, k)); OUT[k] = (float) (lerp(g + b * outer, tip + side, thrust) + up - origin(t, k)); }
             // The texture's alpha says when each pixel goes: raising the bar with age makes the trail fall apart from its far end.
-            double gone = Math.min(1, age * (.62 + .5 * u) + .25 * u * u * u); int alpha = (int) Math.max(26, 255 * CUTOFF / Math.max(CUTOFF, gone)), color = mix(shape.fresh, shape.old, age); float tu = (float) (1 - u);
-            if (gone >= 1) alpha = 0; if (glow) { double k = light * .62 * (1 - age) * (1 - age) * (1 - .6 * u); color = scale(shape.light, k); alpha = 255; }
+            double gone = Math.min(1, age * (.62 + .5 * u) + .25 * u * u * u); int alpha = (int) Math.max(26, 255 * CUTOFF / Math.max(CUTOFF, gone)), color = mix(white ? 0xFFFFFF : shape.fresh, white ? 0xB9A4FF : shape.old, age); float tu = (float) (1 - u);
+            if (gone >= 1) alpha = 0; if (glow) { double k = light * .62 * (1 - age) * (1 - age) * (1 - .6 * u); color = scale(white ? 0xA98BFF : shape.light, k); alpha = 255; }
             if (i > 0) { vertex(out, view, t.view, LAST_OUT, lastU, row + .002F, lastColor, lastAlpha); vertex(out, view, t.view, OUT, tu, row + .002F, color, alpha); vertex(out, view, t.view, IN, tu, row + 1F / ROWS - .002F, color, alpha); vertex(out, view, t.view, LAST_IN, lastU, row + 1F / ROWS - .002F, lastColor, lastAlpha); }
             System.arraycopy(IN, 0, LAST_IN, 0, 3); System.arraycopy(OUT, 0, LAST_OUT, 0, 3); lastU = tu; lastColor = color; lastAlpha = alpha;
         }

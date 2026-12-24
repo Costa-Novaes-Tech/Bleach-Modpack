@@ -70,7 +70,7 @@ public final class GroundGlyph {
      * It stops turning when the blow leaves.
      */
     private static final class Aim {
-        final AreaWarningS2C message; Ground ground; double x, z, yaw = Double.NaN, wide = 1, sin, cos = 1, gx = Double.NaN, gz; boolean locked; Aim(AreaWarningS2C m) { message = m; x = m.center().x; z = m.center().z; }
+        final AreaWarningS2C message; Ground ground; double x, z, yaw = Double.NaN, wide = 1, sin, cos = 1, gx = Double.NaN, gz; boolean locked; /** Every cell has been looked at. */ boolean whole; /** How much of its length is left before what would stop the body. */ double far = 1; Aim(AreaWarningS2C m) { message = m; x = m.center().x; z = m.center().z; }
     }
     private static void aimed(Minecraft mc, AreaWarningS2C m, Glyph g) {
         var area = m.area(); double half = area.width() / 2, thick = .2; g.room(1024); g.aim = new Aim(m); int sides = (int) Math.ceil(half / CELL), n = (int) Math.ceil(area.reach() / CELL);
@@ -81,14 +81,19 @@ public final class GroundGlyph {
         g.ready = g.count;
     }
     /** Where it points on this frame. */
-    private static void follow(Glyph g, float partial) {
+    private static void follow(Glyph g, float partial, float t) {
         var a = g.aim; var mc = Minecraft.getInstance(); double x = a.x, z = a.z, yaw = Double.isNaN(a.yaw) ? a.message.area().yaw() : a.yaw; var who = mc.level.getEntity(a.message.source());
-        if (!a.locked && who != null) { x = Mth.lerp(partial, who.xo, who.getX()); z = Mth.lerp(partial, who.zo, who.getZ()); yaw = who.getViewYRot(partial); } if (yaw == a.yaw && x == a.x && z == a.z) return; a.x = x; a.z = z; a.yaw = yaw; double r = Math.toRadians(yaw); a.sin = Math.sin(r); a.cos = Math.cos(r); a.wide = WarningArea.square(yaw);
+        if (!a.locked && who != null) { x = Mth.lerp(partial, who.xo, who.getX()); z = Mth.lerp(partial, who.zo, who.getZ()); yaw = who.getViewYRot(partial); } boolean same = yaw == a.yaw && x == a.x && z == a.z; if (a.whole && same) return; a.whole = true; a.x = x; a.z = z; a.yaw = yaw; double r = Math.toRadians(yaw); a.sin = Math.sin(r); a.cos = Math.cos(r); a.wide = WarningArea.square(yaw); if (!same) a.far = free(mc, a) / a.message.area().reach();
         if (Double.isNaN(a.gx) || Math.abs(x - a.gx) + Math.abs(z - a.gz) > .5) { a.gx = x; a.gz = z; var m = a.message; a.ground = new Ground(mc, new AreaWarningS2C(m.id(), m.source(), m.motif(), m.area(), new Vec3(x, m.center().y, z), m.eye(), m.body(), m.fill(), m.hold(), m.age(), m.risk()), .5); }
-        for (int i = 0; i < g.count; i++) { double side = (g.x[i] + CELL / 2) * a.wide, ahead = g.z[i] + CELL / 2, h = a.ground.height(a.cos * side - a.sin * ahead + x - a.gx, a.sin * side + a.cos * ahead + z - a.gz); g.known[i] = !Double.isNaN(h); if (g.known[i]) g.y[i] = (float) h; }
+        for (int i = 0; i < g.count; i++) { if (same && g.known[i]) continue; if (needed(g, i) > t + 1) { a.whole = false; continue; } /* its ground is found when its turn comes: never all of it in one frame */ double side = (g.x[i] + CELL / 2) * a.wide, ahead = (g.z[i] + CELL / 2) * a.far, h = a.ground.height(a.cos * side - a.sin * ahead + x - a.gx, a.sin * side + a.cos * ahead + z - a.gz); g.known[i] = !Double.isNaN(h); if (g.known[i]) g.y[i] = (float) h; }
+    }
+    /** The body stops at the first block in its way, so the strip closes there: as far as the blow still gets from that place. */
+    private static double free(Minecraft mc, Aim a) {
+        double reach = a.message.area().reach(), best = reach; for (int s = -1; s <= 1; s++) for (double up : new double[]{.12, 1, 1.7}) { var from = new Vec3(a.x + a.cos * .29 * s, a.message.center().y + up, a.z + a.sin * .29 * s); var hit = mc.level.clip(new ClipContext(from, from.add(-a.sin * (reach + .3), 0, a.cos * (reach + .3)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player)); if (hit.getType() != HitResult.Type.MISS) best = Math.min(best, hit.getLocation().distanceTo(from) - .3 + a.message.area().width() / 2); }
+        return Math.max(1, best);
     }
     /** The blow left, from here and that way: the strip stays where it is going to hurt. */
-    public static void lock(int source, float yaw, Vec3 from) { for (var g : ALL) if (g.aim != null && g.aim.message.source() == source && !g.aim.locked) { g.aim.x = from.x; g.aim.z = from.z; g.aim.gx = Double.NaN; g.aim.yaw = Double.NaN; var m = g.aim.message; var a = m.area(); var fixed = new Aim(new AreaWarningS2C(m.id(), m.source(), m.motif(), new WarningArea(a.shape(), a.reach(), a.width(), Mth.wrapDegrees(yaw), a.start(), a.slope(), a.low(), a.high()), new Vec3(from.x, m.center().y, from.z), m.eye(), m.body(), m.fill(), m.hold(), m.age(), m.risk())); fixed.locked = true; g.aim = fixed; } }
+    public static void lock(int source, float yaw, Vec3 from) { for (var g : ALL) if (g.aim != null && g.aim.message.source() == source && !g.aim.locked) { var m = g.aim.message; var a = m.area(); var fixed = new Aim(new AreaWarningS2C(m.id(), m.source(), m.motif(), new WarningArea(a.shape(), a.reach(), a.width(), Mth.wrapDegrees(yaw), a.start(), a.slope(), a.low(), a.high()), new Vec3(from.x, m.center().y, from.z), m.eye(), m.body(), m.fill(), m.hold(), m.age(), m.risk())); fixed.locked = true; fixed.ground = g.aim.ground; fixed.gx = g.aim.gx; fixed.gz = g.aim.gz; g.aim = fixed; } }
     /** Tick on which a cell may be drawn for the first time: the outline runs around, the filling grows from the origin. */
     private static float needed(Glyph g, int i) { return g.kind[i] == RIM ? VisualComfort.reducedMotion() ? 0 : g.turn[i] * SWEEP : g.front[i] * g.fill; }
     /** The height of the ground is the slow part. It is found a few cells at a time, in the order they are needed, for at most this long per frame; only what is due right now does not wait. */
@@ -167,12 +172,12 @@ public final class GroundGlyph {
     /** Only for the capture: shows the techniques of our own player as a rival sees them. */
     public static boolean asRival;
     /** Counters for the QA capture: time to compute the last warning, and to draw the last frame. */
-    public static long warnNs, drawNs, burstNs; public static int cells;
+    public static long warnNs, drawNs, burstNs, /** Of drawNs, what the card took. */ sendNs; public static int cells;
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ALL.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null) { ALL.clear(); return; }
         long began = System.nanoTime(); cells = 0; double now = ImpactClock.now(e.getPartialTick()); var cam = e.getCamera().getPosition(); var m = e.getPoseStack().last().pose(); var buffers = mc.renderBuffers().bufferSource(); var out = buffers.getBuffer(CellType.TYPE); boolean contrast = VisualComfort.highContrastWarnings();
-        long until = began + BUDGET - spent; spent = 0; for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); if (g.ground != null) settle(g, (float) (now - g.start), until); float t = (float) (now - g.start) - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : Math.min(g.end, g.fill + FLASH + g.hold) + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else if (g.aim != null) { follow(g, e.getPartialTick()); flush(m, out); var a = g.aim; turned = true; turnSin = (float) a.sin; turnCos = (float) a.cos; turnWide = (float) a.wide; turnX = (float) (a.x - cam.x); turnY = (float) (g.at.y - cam.y); turnZ = (float) (a.z - cam.z); warning(g, t, contrast, cam, m, out); flush(m, out); turned = false; } else { warning(g, t, contrast, cam, m, out); if (g.beam != null) { flush(m, out); line(g, t, contrast, cam, m, out); } if (g.burst != null && g.end >= g.burst.at - 1.5F) { flush(m, out); long from = System.nanoTime(); g.burst.draw(t, g.at, cam, m, out); burstNs += System.nanoTime() - from; } } }
-        flush(m, out); buffers.endBatch(CellType.TYPE); drawNs = System.nanoTime() - began;
+        long until = began + BUDGET - spent; spent = 0; for (int i = ALL.size() - 1; i >= 0; i--) { var g = ALL.get(i); if (g.ground != null) settle(g, (float) (now - g.start), until); float t = (float) (now - g.start) - g.delay; if (t < 0) continue; if (t > (g.mark ? MARK : Math.min(g.end, g.fill + FLASH + g.hold) + FADE)) { ALL.remove(i); continue; } if (g.mark) mark(g, t, cam, m, out); else if (g.aim != null) { follow(g, e.getPartialTick(), t); flush(m, out); var a = g.aim; turned = true; turnSin = (float) a.sin; turnCos = (float) a.cos; turnWide = (float) a.wide; turnFar = (float) a.far; turnX = (float) (a.x - cam.x); turnY = (float) (g.at.y - cam.y); turnZ = (float) (a.z - cam.z); warning(g, t, contrast, cam, m, out); flush(m, out); turned = false; } else { warning(g, t, contrast, cam, m, out); if (g.beam != null) { flush(m, out); line(g, t, contrast, cam, m, out); } if (g.burst != null && g.end >= g.burst.at - 1.5F) { flush(m, out); long from = System.nanoTime(); g.burst.draw(t, g.at, cam, m, out); burstNs += System.nanoTime() - from; } } }
+        flush(m, out); sendNs = System.nanoTime(); buffers.endBatch(CellType.TYPE); drawNs = System.nanoTime() - began; sendNs = System.nanoTime() - sendNs;
     }
     private static void mark(Glyph g, float t, Vec3 cam, Matrix4f m, VertexConsumer out) {
         float open = Math.min(1, (t + .5F) / 1.5F), gone = (t - 5) / (MARK - 5F); int[] c = MARKS[g.motif]; boolean fresh = t < 2.5F;
@@ -218,8 +223,8 @@ public final class GroundGlyph {
     // Cells of one row that look the same become a single strip: most of a warning is that.
     private static float runX, runY, runZ, runEnd, runWide; private static int runColor, runAlpha = -1;
     /** A strip that turns is drawn along its own axis: x to its side, z ahead. */
-    private static boolean turned; private static float turnSin, turnCos, turnWide, turnX, turnY, turnZ;
-    private static void turn(float x, float y, float z, int r, int g, int b, int a, Matrix4f m, VertexConsumer out) { x *= turnWide; out.vertex(m, turnX + turnCos * x - turnSin * z, turnY + y, turnZ + turnSin * x + turnCos * z).color(r, g, b, a).endVertex(); }
+    private static boolean turned; private static float turnSin, turnCos, turnWide, turnFar, turnX, turnY, turnZ;
+    private static void turn(float x, float y, float z, int r, int g, int b, int a, Matrix4f m, VertexConsumer out) { x *= turnWide; z *= turnFar; out.vertex(m, turnX + turnCos * x - turnSin * z, turnY + y, turnZ + turnSin * x + turnCos * z).color(r, g, b, a).endVertex(); }
     private static void cell(Glyph g, int i, int color, int alpha, Vec3 cam, Matrix4f m, VertexConsumer out) {
         float x = turned ? g.x[i] : (float) (g.at.x + g.x[i] - cam.x), y = turned ? g.y[i] + .015F : (float) (g.at.y + g.y[i] + .015 - cam.y), z = turned ? g.z[i] : (float) (g.at.z + g.z[i] - cam.z);
         if (alpha == runAlpha && color == runColor && Math.abs(x - runX) < 1e-3F && Math.abs(y - runY) < 1e-3F && Math.abs(z - runEnd) < 1e-3F && g.cell == runWide) { runEnd = z + g.cell; return; }

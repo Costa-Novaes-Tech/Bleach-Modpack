@@ -10,7 +10,7 @@ public final class WhiteWings {
     /** Streaks of light per wing, and points along each one. */
     public static final int STREAKS = 26, JOINTS = 5;
     /** Ticks from the cast: the wings start to unfold, the last streak is whole, the arc closes, the waist burns. All of it stands before the dash. */
-    public static final double OPENS = 13, STREAK = 4.5, ARC = 19, WAIST = 18, WHOLE = 27; public static final int DASH = SenbonPolicy.HAKU_WINDUP;
+    public static final double OPENS = 13, /** The blade lights up, from the guard to the point. */ KINDLE = 10, WHITE = 16, STREAK = 4.5, ARC = 19, WAIST = 18, WHOLE = 27; public static final int DASH = SenbonPolicy.HAKU_WINDUP;
     private static final double[][] FOLDED = {{.10, -.22, .20}, {.22, .42, .42}, {.48, .52, .52}, {.62, -.10, .46}}, SPREAD = {{.10, -.25, .20}, {.62, .85, .55}, {1.55, 1.30, .58}, {2.45, 1.52, .22}}, SWEPT = {{.10, -.10, .10}, {.78, .42, .22}, {1.12, .50, .95}, {1.22, .34, 1.75}};
     private WhiteWings() { }
 

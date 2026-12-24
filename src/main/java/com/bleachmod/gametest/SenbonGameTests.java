@@ -842,4 +842,40 @@ public final class SenbonGameTests {
         h.runAfterDelay(45,()->{for(int i=0;i<at.length;i++){var way=bodies.get(i).position().subtract(start);boolean said=strip.contains(way.x,way.y,way.z),hurt=bodies.get(i).getHealth()<1000;h.assertTrue(said==hurt,"Body "+i+": strip "+said+", damage "+hurt);}
             h.assertTrue(bodies.get(1).getHealth()<1000 && bodies.get(3).getHealth()==1000,"The width changed");done(h,p,bodies.toArray(new LivingEntity[0]));});
     }
+    /** Minecraft puts a player back where the tick began, and only gives the ground gained back when the client answers. Here the real connection ticks and no answer ever comes, as with a very slow client. */
+    private static void slow(GameTestHelper h,FakePlayer p,Runnable after) {
+        var link=new net.minecraft.server.network.ServerGamePacketListenerImpl(h.getLevel().getServer(),new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),p);
+        h.onEachTick(()->{p.tickCount++;link.tick();after.run();});
+    }
+    @GameTest(template="empty",batch="senbon_haku_slow",timeoutTicks=80)
+    public static void hakuteikenGoesAllTheWayWithASlowClient(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();var bodies=List.of(target(h,p,0,3),target(h,p,0,9),target(h,p,0,15),target(h,p,0,17.5));var ledger=new ArrayList<String>();float[] before={1000,1000,1000,1000};long[] cast={-1};boolean[] over={false};
+        slow(h,p,()->{if(cast[0]<0)return;long t=h.getLevel().getGameTime()-cast[0];for(int i=0;i<4;i++){float hp=bodies.get(i).getHealth();if(hp<before[i])ledger.add(i+"@"+t);before[i]=hp;}
+            if(!over[0] && !SenbonzakuraTechniqueService.busy(p)){over[0]=true;ledger.add(String.format(Locale.ROOT,"end@%d z=%.2f",t,p.getZ()-start.z));}});
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");cast[0]=h.getLevel().getGameTime();
+        h.runAfterDelay(60,()->{h.assertTrue(ledger.equals(List.of("0@30","1@34","2@38","end@39 z=16.00")),"Slow client: "+ledger);done(h,p,bodies.toArray(new LivingEntity[0]));});
+    }
+    /** What a client says of its own place neither adds to the dash nor takes from it. Being taken far away still ends it. */
+    @GameTest(template="empty",batch="senbon_haku_place",timeoutTicks=100)
+    public static void hakuteikenDoesNotListenToTheClientAndEndsWhenTakenAway(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();var beyond=target(h,p,0,17.8);var aside=target(h,p,4,8);ticks(h,p);boolean[] taken={false};
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");long cast=h.getLevel().getGameTime();
+        AFTER.computeIfAbsent(p.getUUID(),k->new ArrayList<>()).add(()->{long t=h.getLevel().getGameTime()-cast;if(t>=30 && t<39)p.setPos(p.getX()+(t%2==0?1.5:-1.5),p.getY(),p.getZ()+1.2);});
+        h.runAfterDelay(45,()->{h.assertTrue(Math.abs(p.getZ()-start.z-16)<.01 && Math.abs(p.getX()-start.x)<.01,"Ended at "+p.position().subtract(start));h.assertTrue(beyond.getHealth()==1000 && aside.getHealth()==1000,"The client reached farther");
+            SenbonzakuraTechniqueService.cancel(p);AFTER.remove(p.getUUID());data(p).getStatus().clearCooldowns();data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu());p.setPos(start);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Second refused");});
+        h.runAfterDelay(77,()->{h.assertTrue(SenbonzakuraTechniqueService.busy(p),"Not dashing yet");p.setPos(p.getX()+8,p.getY(),p.getZ());});
+        h.runAfterDelay(79,()->{h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Went on after being taken away");done(h,p,beyond,aside);});
+    }
+    /** Interrupted while it is prepared, or sealed during the form: no blow, no strip, no white blade, no flight. */
+    @GameTest(template="empty",batch="senbon_haku_clean",timeoutTicks=110)
+    public static void anInterruptedHakuteikenLeavesNothingBehind(GameTestHelper h) {
+        var p=player(h,"bankai");var d=data(p);var t=target(h,p,0,5);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,4),"Hakuteiken refused");var strip=com.bleachmod.common.AreaWarnings.of(p);
+        h.runAfterDelay(15,()->{var g=d.getGuard();g.reset();g.request(h.getLevel().getGameTime());g.absorb(1e6F);});
+        h.runAfterDelay(18,()->{h.assertTrue(!SenbonzakuraTechniqueService.busy(p) && !SenbonzakuraTechniqueService.hakuteiken(p) && d.getCharacter().getSenbonBlade()==0,"The stun did not end it");h.assertTrue(com.bleachmod.common.AreaWarnings.open(strip.id())==null,"The strip stayed");});
+        h.runAfterDelay(45,()->{h.assertTrue(t.getHealth()==1000,"It hurt after the stun");d.getGuard().reset();d.getStatus().clearCooldowns();d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu());h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,4),"Second refused");});
+        h.runAfterDelay(92,()->{h.assertTrue(SenbonzakuraTechniqueService.hakuteiken(p) && p.getAbilities().mayfly,"No form");
+            // Whoever arrives later is told of the form by the appearance alone.
+            h.assertTrue(d.getCharacter().saveAppearance().getInt("senbonBlade")==2,"A late viewer would not see the white blade");d.getCharacter().setActiveForm("zanpakuto","sealed");});
+        h.runAfterDelay(95,()->{h.assertTrue(!SenbonzakuraTechniqueService.hakuteiken(p) && d.getCharacter().getSenbonBlade()==0 && !p.getAbilities().mayfly,"The form survived the seal");done(h,p,t);});
+    }
 }

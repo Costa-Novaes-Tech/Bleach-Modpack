@@ -75,6 +75,8 @@ public final class ImpactClock {
     }
     /** A weapon that is not a held blade, already on the body when the server confirms it: only the lean, and nothing waits. */
     public static void struck(LivingEntity body, Vec3 way) { if (LEANS.size() >= MAX && !LEANS.containsKey(body.getId())) LEANS.remove(LEANS.keySet().iterator().next()); LEANS.put(body.getId(), new Lean(arrival(), way.x, way.z, HitReaction.degrees(true, body.getBbHeight()))); }
+    /** The heavy pause for a weapon like that: poses and the cut hold; nothing that moves, and never the damage. */
+    public static void hold(int by, int on) { var self = Minecraft.getInstance().player; double at = arrival(); if (self == null || !VisualComfort.hitPause() || self.getId() != by && self.getId() != on || at - start < HitPause.MIN_GAP) return; attacker = by; target = on; start = at; hold = HitPause.HEAVY; }
     /** The drawn blade went from {@code a} to {@code b}, in the world, between these two times. */
     static void swept(AbstractClientPlayer who, double[] a, double[] b, double from, double to) {
         var mc = Minecraft.getInstance(); float partial = mc.getFrameTime(); double real = now(partial);

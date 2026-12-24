@@ -108,7 +108,7 @@ public final class BleachClient {
                 if (item == ModItems.BENIHIME.get() && !identity.equals(com.bleachmod.common.data.CharacterData.BENIHIME)) return 0.0F;
                 String form=data.getCharacter().getActiveForm();
                 if (item == ModItems.SENBONZAKURA.get() && Reference.FORM_BANKAI.equals(form)
-                        && data.getCharacter().getSenbonBlade() > 0) return data.getCharacter().getSenbonBlade() == 2 ? 4.0F : 3.0F;
+                        && data.getCharacter().getSenbonBlade() > 0 && !(data.getCharacter().getSenbonBlade() == 2 && com.bleachmod.client.particle.HakuteikenLight.lit(player.getId()) < 1)) return data.getCharacter().getSenbonBlade() == 2 ? 4.0F : 3.0F;
                 if (Reference.FORM_BANKAI.equals(form)) {
                     return 2.0F;
                 }
