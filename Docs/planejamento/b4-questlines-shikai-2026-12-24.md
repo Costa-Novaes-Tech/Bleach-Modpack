@@ -147,3 +147,35 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 | Item jogado, ou que não coube na mochila | Volta à mochila no tick; o resto é entregue na saída |
 | Uso de item, bloco, entidade, balde, cama, pérola, coro | Recusado |
 | Entrada de entidade na dimensão (`EntityJoinLevelEvent`) | Só jogador, espírito e item caído |
+
+### 8.2 O que mudou (24/12/2026)
+
+- Dimensões `bleachmod:inner_world_senbonzakura` e `inner_world_benihime`: hora fixa, bioma vazio, um piso provisório em y=63. Aparecem em mundos antigos.
+- `InnerWorldService` (entrar, sair, limite), `InnerWorldRules` (proteções), `InnerWorldSlots` (um lugar por jogador, a 1024 blocos).
+- Save no schema 15, campo `innerWorld` (sessão e itens retidos). Saves antigos leem "fora".
+- `ShikaiTrial` é o único lugar da trava. A lista `READY` está **vazia**: a Shikai continua na Maestria 20 e o Jinzen não leva a lugar nenhum.
+  Quando a missão 3 existir, ela chama `ShikaiTrial.pass`; o arco do Substituto concluído é a era pessoal 2, que já existia.
+- `/bleachdev innerworld enter <espada>|bound`, `leave` e `info`. O comando pula a espada e a trava, nunca a segurança.
+
+### 8.3 Decisões tomadas aqui (todas fáceis de reverter)
+
+| Decisão | Por quê |
+|---|---|
+| Sair: segurar a tecla do Jinzen por 2 s; ignorada nos 3 s depois de entrar | Toque acidental ou tecla ainda presa da entrada |
+| Lá dentro o jogador fica em modo aventura, sem os efeitos de antes (voltam iguais) | Nada se quebra e nenhum efeito corre |
+| Na saída voltam também reiatsu e stamina | O lugar não descansa ninguém |
+| Sem técnica nem liberação lá dentro | Algumas mudam o terreno; o duelo abre a exceção dele |
+| Sem dano do mundo lá dentro; valem `/kill` e golpe de espírito | Armadura não se gasta |
+| Uso de item recusado (comer, beber, arco, pérola) | A saída devolve a vida e a fome de antes; o item gasto se perderia |
+| Quem não tem sessão é expulso, inclusive operador | "Quem aparecer sem sessão é mandado embora"; quem for construir o cenário entra pelo comando |
+| Recusa a entrada em combate, com mob caçando, montado, puxando mob, em chamas, com isca ou missão ativa, ou no Dangai | Não se foge de luta |
+| Limite do lugar: 48 blocos do centro, volta com mensagem | O duelo pede 80 x 80 |
+
+### 8.4 Verificado e não verificado
+
+- **GameTests:** 756 (28 novos em `InnerWorldGameTests`, no lote `inner_world`). **Regressão:** 280.
+- O lote próprio existe porque, no lote comum, os testes novos deslocavam a grade e o teste do Hirenkyaku caía sobre o piso de 7 x 7 deixado por um vizinho. O problema é antigo e continua lá.
+- **Servidor dedicado real com cliente real**, num mundo criado antes das dimensões: entrar; reiniciar o servidor com o jogador dentro; queda do cliente; `kill -9` no servidor. Nos três voltou à origem com posição, olhar, vida, fome, XP, modo, inventário e efeito iguais (a duração do efeito segue correndo depois da volta). Largar um item com Q devolveu o item. Segurar M saiu; um toque não.
+- **Não verificado:** morte real e totem num cliente (só pelos ganchos do Forge); dois clientes ao mesmo tempo; `/tp` real e portais; mundo aberto em modo um jogador; entrada pelo Jinzen num cliente (está desligada); inventário aberto na hora da queda num cliente.
+- Os jogadores falsos do Forge não trocam de dimensão, não morrem e não sofrem dano: nos testes o teleporte é um modelo.
+- **Para quem ligar a trava:** a tela da ficha ainda diz que a Shikai vem da Maestria 20; o texto precisa mudar junto. E os critérios "do arco à Shikai comprada" dependem das missões.
