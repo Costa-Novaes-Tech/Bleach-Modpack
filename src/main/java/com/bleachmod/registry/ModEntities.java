@@ -108,6 +108,15 @@ public class ModEntities {
                     .of(com.bleachmod.entity.StoryRenjiEntity::new, MobCategory.MONSTER)
                     .sized(.6F, 1.95F).clientTrackingRange(12).updateInterval(1).build("story_renji_karakura"));
 
+    /** Zanpakuto spirits (B4). Hair, loops and sleeves do not count as the body. Never written into a chunk. */
+    public static final RegistryObject<EntityType<com.bleachmod.entity.ZanpakutoSpiritEntity>> SPIRIT_SENBONZAKURA = registerSpirit("spirit_senbonzakura", .7F, 2.1F);
+    public static final RegistryObject<EntityType<com.bleachmod.entity.ZanpakutoSpiritEntity>> SPIRIT_BENIHIME = registerSpirit("spirit_benihime", .6F, 1.95F);
+
+    private static RegistryObject<EntityType<com.bleachmod.entity.ZanpakutoSpiritEntity>> registerSpirit(String id, float width, float height) {
+        return ENTITY_TYPES.register(id, () -> EntityType.Builder.of(com.bleachmod.entity.ZanpakutoSpiritEntity::new, MobCategory.MISC)
+                .sized(width, height).clientTrackingRange(10).updateInterval(1).noSave().build(id));
+    }
+
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_SADO_YASUTORA = registerNpc("sado_yasutora");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_ICHIGO = registerNpc("ichigo");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_ORIHIME = registerNpc("orihime");
