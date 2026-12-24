@@ -228,6 +228,8 @@ Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espirito
 
 ### Os cinco ajustes (24/12)
 
+**Aprovados pelo usuário em 24/12/2026, com uma correção:** a Benihime da obra não tem mangas. Conferido no cap. 664, no ep. 408 e na arte do *Brave Souls*: os braços são nus do ombro ao pulso, com mãos articuladas. O critério 3 da ficha ("só rosto, pescoço e mãos") estava errado; passa a ser rosto, pescoço, braços e mãos, com tronco e saia cobertos.
+
 ![Depois dos ajustes](espiritos-ajuste-quadro.jpg)
 ![A 10 blocos, de noite, a 24 blocos e com a boneca](espiritos-ajuste-distancias.jpg)
 
