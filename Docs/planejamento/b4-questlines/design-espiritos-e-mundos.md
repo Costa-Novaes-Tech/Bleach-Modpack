@@ -31,8 +31,8 @@ As imagens são desenho próprio, feito por um renderizador fora do jogo, com ca
 | Vermelho no rosto e três pétalas de ouro na testa | Dois laços grandes no alto e dois pequenos ao lado do rosto |
 | Boca preta com duas fileiras de dentes de ouro | Olhos fechados, sempre |
 | Rabo de cavalo que passa da cintura, laço branco com duas alças | Duas mechas escuras na frente, até a barra |
-| Ombreiras largas, roxo com listras brancas | Mãos de porcelana com juntas; costura clara no ombro e na frente |
-| Faixa branca que termina em rosa rasgado | Vestida por inteiro: só rosto, pescoço e mãos aparecem |
+| Ombreiras largas, roxo com listras brancas | Braços nus de porcelana, com linha de junta no ombro, no cotovelo e no pulso; pontinhos de costura só na cava |
+| Faixa branca que termina em rosa rasgado | Quimono fechado no tronco e na saia: só rosto, pescoço, braços e mãos aparecem |
 
 Os rostos não são os do Byakuya nem do Urahara. A Benihime usa a mesma família de cores da boneca da Bankai (marfim, carmesim, preto, ouro). A boneca não muda.
 
@@ -45,9 +45,9 @@ Os rostos não são os do Byakuya nem do Urahara. A Benihime usa a mesma famíli
 | Peças extras | Uma camada com textura própria de 128x64. Cerca de 60 caixas no samurai e 80 nela, com corpo e espada |
 | Escala | Senbonzakura 1,06; Benihime 0,98; jogador 0,94 |
 | Altura com o cabelo | 2,5 blocos e 2,45 blocos |
-| Área de acerto (largura x altura) | 0,7 x 2,1 e 0,6 x 1,95. Cabelo, laços e mangas **não** contam |
+| Área de acerto (largura x altura) | 0,7 x 2,1 e 0,6 x 1,95. Cabelo e laços **não** contam |
 | Ossos extras, samurai | Rabo de cavalo em 3 partes, 2 ombreiras, 2 pontas da faixa |
-| Ossos extras, Benihime | 2 mechas, 2 mangas pendentes, laços presos à cabeça, saia |
+| Ossos extras, Benihime | 2 mechas, laços presos à cabeça, saia |
 
 ### Poses e jeito de andar
 
@@ -56,7 +56,7 @@ Os rostos não são os do Byakuya nem do Urahara. A Benihime usa a mesma famíli
 | **Parado** | Reto, espada baixa. O cabelo se mexe devagar | Imóvel. A cabeça cai de lado de vez em quando, com atraso |
 | **Guarda** | Espada em pé diante do rosto: anuncia as pétalas | Mão esquerda erguida puxando a linha: anuncia a rede |
 | **Andar** | Passos lentos, tronco firme. Rabo e faixa chegam depois | Desliza, sem passo e sem balanço. Os braços vão em pequenos trancos, como marionete |
-| **Ataque** | Corte curto e direto, volta logo à guarda | O corpo vai antes; a manga e a cabeça chegam depois |
+| **Ataque** | Corte curto e direto, volta logo à guarda | O corpo vai antes; o braço livre, o cabelo e a cabeça chegam depois |
 | **Nome dito** | Espada baixa e uma reverência curta | Solta a linha. Os olhos continuam fechados |
 
 ## 3. Mundo da Senbonzakura: o espelho que diz a verdade
@@ -130,9 +130,9 @@ O chão claro faz a rede, os avisos e o quimono vermelho aparecerem bem.
 
 1. A 10 blocos, em 1920x1080, dá para dizer quem é cada espírito só pela forma.
 2. A máscara lê como rosto vermelho com ouro, e não como capacete dourado.
-3. Nenhuma pele da Benihime aparece além de rosto, pescoço e mãos, em nenhuma pose.
+3. Nenhuma pele da Benihime aparece além de rosto, pescoço, braços e mãos, em nenhuma pose. Tronco e saia sempre cobertos.
 4. Ela combina com a boneca da Bankai lado a lado, sem mudar a boneca.
-5. Cabelo, mangas e faixa não atravessam o corpo ao andar, cortar e guardar.
+5. Cabelo, braços e faixa não atravessam o corpo ao andar, cortar e guardar.
 6. Uma captura parada de cada mundo, sem espírito, já diz de que espada ele é.
 7. O reflexo não pisca nem some ao correr e ao pular, com gráficos rápidos e fabulosos.
 8. Ninguém vê a costura do chão como sangue.
@@ -182,10 +182,10 @@ Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espirito
 | **Parado** | Respira pouco. De vez em quando a ponta da espada bate no ar e o rosto se vira: impaciência | Imóvel. A cabeça cai de lado, balança e é puxada de volta em dois trancos |
 | **Andar** | O pé de apoio fica parado no chão; o tronco não cede | Desliza. Os braços ficam pendurados pelos cotovelos e mudam de altura em trancos, um de cada vez |
 | **Guarda** | Espada em pé diante do rosto | Tira a linha carmesim do cabo da espada e puxa; dá um puxão de vez em quando |
-| **Ataque** | Corte curto do ombro ao quadril; o golpe cai no tick 9,5 | O corpo gira antes; braço, manga e cabeça vêm depois; o golpe cai no tick 11 |
+| **Ataque** | Corte curto do ombro ao quadril; o golpe cai no tick 9,5 | O corpo gira antes; a espada, o braço livre, o cabelo e a cabeça vêm depois; o golpe cai no tick 11 |
 | **Nome** | Baixa a espada e se curva | Abre a mão, a linha cai e some, a cabeça baixa |
 
-- Cabelo, mangas, faixa e linha têm peso e colisão: nada disso é animação gravada.
+- Cabelo, faixa e linha têm peso e colisão: nada disso é animação gravada.
 - Para ver no jogo: `/bleachdev spirit summon <senbonzakura ou benihime> [pose]`, `spirit pose <idle, guard, walk, attack ou name>` e `spirit clear`.
 - As peças e as quatro texturas saem de `tools/models/spirits/build_spirits.py`.
 
@@ -201,9 +201,9 @@ Vídeos: [Senbonzakura](espiritos-previa-senbonzakura.mp4) e [Benihime](espirito
 |---|---|---|
 | 1 | A 10 blocos, em 1080p, dá para dizer quem é só pela forma | **Sim** de frente, na captura. De noite, os laços da Benihime quase somem contra o céu preto |
 | 2 | A máscara lê como rosto vermelho com ouro | **Sim** |
-| 3 | Só rosto, pescoço e mãos aparecem na Benihime | **Sim**. Ela não tem pernas desenhadas, e um teste confere as texturas e as mangas em todas as poses |
+| 3 | Só rosto, pescoço, braços e mãos aparecem na Benihime | **Sim**, depois da correção no fim desta seção. Ela não tem pernas desenhadas, e um teste confere caixa por caixa |
 | 4 | Combina com a boneca da Bankai, sem mudar a boneca | **Sim**, lado a lado no jogo. Nenhum arquivo da boneca mudou |
-| 5 | Cabelo, mangas e faixa não atravessam o corpo | **Sim, com tolerância de 1,3 px** (0,08 bloco), conferida por teste em todas as poses. O pior caso dura poucos quadros, no ataque. O teste não olha a manga contra o próprio braço, nem o rabo e o cabelo na raiz |
+| 5 | Cabelo, braços e faixa não atravessam o corpo | **Sim, com tolerância de 1,3 px** (0,08 bloco), conferida por teste em todas as poses. O pior caso dura poucos quadros, no ataque. O teste não olha o braço contra o próprio ombro e cotovelo, nem o rabo e o cabelo na raiz |
 
 ### Custo e testes
 
@@ -268,6 +268,33 @@ Quadros vistos: Senbonzakura nos eps. 231, 252, 254 e 263 e na arte do jogo *Bra
 - Além de 30 blocos entra um corpo simples, sem dedos, laços detalhados nem física de cabelo. A troca aparece se alguém procurar por ela.
 - A tabela de custo mais acima é a da primeira prévia.
 - **Testes:** 728 de 728 GameTests (com mundo de teste novo) e 281 de 281 regressões.
+
+### A Benihime sem mangas (24/12)
+
+![Benihime sem mangas, ao lado do jogador](espiritos-ajuste2-quadro.jpg)
+
+Vídeo: [todas as poses](espiritos-ajuste2-benihime.mp4). Revistos antes de desenhar: cap. 664, ep. 408 e a arte do *Brave Souls*.
+
+- **Braços nus do ombro ao pulso**, na porcelana do rosto, com luz de cima, sombra atrás e nas bordas. O ombro é arredondado em degraus.
+- **Jeito de boneca:** linha de junta no ombro e no cotovelo, anel fino no pulso, mãos como antes.
+- **Quimono:** termina numa borda carmesim na cava, com poucos pontinhos de costura. Sem ouro no braço. Gola, tronco e saia continuam fechados.
+- **Movimento:** no ataque, o braço livre atrasa em relação ao tronco. Quem chega no meio do golpe vê a mesma pose. Os trancos de marionete continuam.
+- **Ombros um pouco mais perto do corpo**, para o braço fino não ficar solto.
+- **De longe** (além de 30 blocos) também sem manga.
+
+**O que ainda difere da obra:** o braço é feito de caixas, então cotovelo e ombro têm quinas; na obra são lisos e mais compridos. A pele segue mais clara que no mangá.
+
+**Custo medido de novo, na mesma cena de antes:**
+
+| Média por quadro | Senbonzakura | Benihime | Renji |
+|---|---|---|---|
+| Perto (4 blocos) | 0,23 ms | 0,34 ms | 0,42 ms |
+| Perto, sem o envio | 0,22 ms | 0,15 ms | 0,17 ms |
+| 48 blocos | 0,09 ms | 0,19 ms | 0,35 ms |
+
+Os três subiram perto de 10%, inclusive o Renji, que não mudou: a máquina estava mais lenta nesta rodada. Em relação a ele, a Benihime custa o mesmo que antes, e continua um pouco acima do teto de 0,3 ms de perto.
+
+**Testes:** 759 de 759 GameTests e 282 de 282 regressões. O teste de roupa aceita pele nos braços e agora também confere que o tronco só abre na garganta. O teste de atravessamento passou a olhar os braços contra tronco, cabeça, saia, cabelo e o outro braço, com o mesmo limite de 1,3 px.
 
 ## 13. Passo 2 produzido: o espelho e três pares de árvores (24/12)
 

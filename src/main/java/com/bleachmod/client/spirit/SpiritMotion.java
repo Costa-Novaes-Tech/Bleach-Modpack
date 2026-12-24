@@ -92,7 +92,7 @@ abstract class SpiritMotion implements SpiritChain.Obstacle {
     }
     /** Two bones from the shoulder to where the hand should be; the elbow goes to the side of its pole. */
     private void arm(int i, int target, int pole, float twist) {
-        var v = now.v; var s = t0.set(i == 0 ? -6 : 6, 2, 0); var n = t1.set(v[target], v[target + 1], v[target + 2]).sub(s); float far = Mth.clamp(n.length(), 3.2F, UPPER + LOWER - .06F); n.normalize();
+        var v = now.v; var s = t0.set(i == 0 ? -joint() : joint(), 2, 0); var n = t1.set(v[target], v[target + 1], v[target + 2]).sub(s); float far = Mth.clamp(n.length(), 3.2F, UPPER + LOWER - .06F); n.normalize();
         var p = t2.set(v[pole], v[pole + 1], v[pole + 2]); p.fma(-p.dot(n), n).normalize(); float a = (UPPER * UPPER - LOWER * LOWER + far * far) / (2 * far), h = Mth.sqrt(Math.max(0, UPPER * UPPER - a * a));
         var hinge = new Vector3f(n).cross(p); var e = new Vector3f(n).mul(a).fma(h, p); var w = new Vector3f(n).mul(far).sub(e).normalize(); var u = new Vector3f(e).normalize();
         SpiritPose.basis(u, new Vector3f(hinge), upper[i]); torso.mul(upper[i], upper[i]); SpiritPose.basis(w, hinge, fore[i]).rotateY(rad(twist)); torso.mul(fore[i], fore[i]);
@@ -125,7 +125,9 @@ abstract class SpiritMotion implements SpiritChain.Obstacle {
             }
         }
     }
-    /** Radius of a sleeve. */
+    /** How far out the shoulder turns. */
+    float joint() { return 6; }
+    /** Radius of an arm with what it wears. */
     abstract float sleeve();
     /** Hair in front of the body goes over the arm, never around its outer side. */
     private void limb(SpiritChain c, Vector3f p, Vector3f a, Vector3f b, float r) {
