@@ -1,0 +1,211 @@
+package com.bleachmod.client.particle;
+
+import com.bleachmod.Reference;
+import com.bleachmod.client.comfort.*;
+import com.bleachmod.client.ground.GroundGlyph;
+import com.bleachmod.client.impact.*;
+import com.bleachmod.common.network.s2c.BenihimeArtS2C;
+import com.bleachmod.common.technique.BenihimePolicy;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.*;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.*;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import java.util.*;
+import static com.bleachmod.client.particle.CrimsonThread.*;
+import static com.bleachmod.common.visual.CrimsonNet.*;
+
+/**
+ * The crimson arts of the Shikai of Benihime. Nake: a crescent leaves the cut and cracks into splinters on whoever it hurts. Shibari: a net is thrown from the blade, opens over the area, falls on it and wraps each body it holds, while it tightens.
+ * Hiasobi over that net: the point touches it, beads of fire light up one after the other along the cords, and it all blows up. The server says what begins, who is held and who is hurt; every place is a function of the time, so whatever ends leaves nothing behind.
+ */
+@Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
+public final class BenihimeArts {
+    private static final int MAX = 24; private static final double LOOSE = 9, SPLINTER = 15, BURN = 17, FAR = 34, SPAN = 1.45;
+    private static final class Art {
+        final int id, owner, task; double start; Vec3 from, to; double held = Double.NaN, fire = Double.NaN, blast = Double.NaN, end = Double.NaN, size = BenihimePolicy.NET_RADIUS;
+        // the crescent
+        double fx, fy, fz, reach; double[] s, o; int hits; final List<double[]> blows = new ArrayList<>(); 
+        // the net
+        final double[] tip = new double[6]; boolean aimed; double high = 5.5; final double[] ground = new double[NODES]; int sounded; int[] bodies = {}; double[] freed = {}; double[][] seen = {}; double[] lit; int entry; int[] burnt = {};
+        Art(BenihimeArtS2C m, double start) { id = m.id(); owner = m.owner(); task = m.task() == BenihimeArtS2C.NAKE ? BenihimeArtS2C.NAKE : BenihimeArtS2C.NET; this.start = start; from = m.from(); to = m.to(); }
+        boolean nake() { return task == BenihimeArtS2C.NAKE; }
+        double over() { return !Double.isNaN(blast) ? blast : end; }
+    }
+    private static final Map<Integer, Art> ARTS = new LinkedHashMap<>();
+    /** Cost of the last frame in nanoseconds, and quads, for the QA capture. */
+    public static long costNs, drawNs; public static int drawn; private static final boolean QA = Boolean.getBoolean("bleachmod.fluxoQa");
+    private BenihimeArts() { }
+
+    public static void accept(BenihimeArtS2C m) {
+        var mc = Minecraft.getInstance(); if (mc.level == null) return; double now = ImpactClock.arrival(), began = now - m.age(); var a = ARTS.get(m.id()); int task = m.task();
+        if (a == null) { if (task > BenihimeArtS2C.FIRE) return; if (ARTS.size() >= MAX) ARTS.remove(ARTS.keySet().iterator().next()); a = new Art(m, began); ARTS.put(m.id(), a); if (a.nake()) aim(mc, a); else land(mc, a); }
+        switch (task) {
+            case BenihimeArtS2C.HELD -> { if (!Double.isNaN(a.held)) return; a.held = began; hold(a, m.targets()); if (QA) log("held age=%.2f", now - a.start); }
+            case BenihimeArtS2C.FIRE -> { if (!Double.isNaN(a.fire)) return; if (Double.isNaN(a.held)) hold(a, m.targets()); a.fire = began; a.size = Math.max(1, m.size()); var who = mc.level.getEntity(a.owner); var way = (who == null ? a.from : who.position()).subtract(a.to); a.entry = entry(way.x, way.z); a.lit = lights(a.entry); }
+            case BenihimeArtS2C.HIT -> { a.start = Math.min(a.start, began); a.hits++; // never behind the damage it is doing
+                for (int id : m.targets()) if (mc.level.getEntity(id) instanceof LivingEntity b) { a.blows.add(new double[]{now, m.to().x, m.to().y, m.to().z, b.getBbHeight(), b.getBbWidth()}); ImpactClock.struck(b, new Vec3(a.fx, 0, a.fz)); if (QA) log("hit age=%.2f crescent=%.2f body=%.2f", now - a.start, flown(now - a.start, a.reach), m.to().subtract(a.from).multiply(1, 0, 1).dot(new Vec3(a.fx, 0, a.fz))); } }
+            case BenihimeArtS2C.BLAST -> { a.blast = now; a.burnt = m.targets().stream().mapToInt(Integer::intValue).toArray(); if (QA) log("blast age=%.2f", now - a.fire); if (mc.player != null) GroundGlyph.mark(GroundGlyph.BURN, a.to, Math.min(4, 1.2 + a.size * .3), 0, 0, a.id);
+                for (int k = 0; k < a.burnt.length; k++) if (mc.level.getEntity(a.burnt[k]) instanceof LivingEntity b) { var way = b.position().subtract(a.to).multiply(1, 0, 1); ImpactClock.struck(b, way.lengthSqr() < 1e-3 ? new Vec3(0, 0, 1) : way.normalize()); if (k < 6 && a.size > 4) GroundGlyph.mark(GroundGlyph.BURN, b.position(), 1.3, 0, 0, a.burnt[k]); } }
+            case BenihimeArtS2C.END -> { if (Double.isNaN(a.over())) { a.end = now; if (a.nake()) a.reach = Math.min(a.reach, Math.max(0, m.to().distanceTo(a.from))); } }
+            default -> { }
+        }
+    }
+    private static void log(String text, Object... values) { com.mojang.logging.LogUtils.getLogger().info("FLUXOBENI " + String.format(Locale.ROOT, text, values)); }
+    private static void hold(Art a, List<Integer> ids) { a.bodies = ids.stream().mapToInt(Integer::intValue).toArray(); a.freed = new double[ids.size()]; Arrays.fill(a.freed, Double.NaN); a.seen = new double[ids.size()][]; }
+    private static boolean own(Art a, Minecraft mc) { return mc.player != null && mc.player.getId() == a.owner && mc.getCameraEntity() == mc.player && mc.options.getCameraType().isFirstPerson(); }
+
+    /** The plane of the cut: from over the shoulder of the sword to the other hip. For its own user, in first person, it is flatter and opens under the aim. */
+    private static void aim(Minecraft mc, Art a) {
+        var way = a.to.subtract(a.from); a.reach = way.length(); var who = mc.level.getEntity(a.owner); var f = a.reach < .01 ? who == null ? new Vec3(0, 0, 1) : who.getLookAngle() : way.normalize(); if (a.reach >= BenihimePolicy.SHOT_RANGE - .01) a.reach = BenihimePolicy.SHOT_RANGE; a.fx = f.x; a.fy = f.y; a.fz = f.z;
+        double yaw = Math.toRadians(who == null ? Math.toDegrees(Math.atan2(-f.x, f.z)) : who.getYRot()), hand = who instanceof Player p && p.getMainArm() == HumanoidArm.LEFT ? -1 : 1, roll = Math.toRadians(own(a, mc) ? 16 : 52), tilt = Math.toRadians(36);
+        var right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw)); var up = right.cross(f).normalize(); right = f.cross(up).normalize(); var s = right.scale(Math.cos(roll) * hand).add(up.scale(Math.sin(roll))); var n = s.cross(f); if (n.dot(up) > 0) n = n.scale(-1); var o = f.scale(Math.cos(tilt)).add(n.scale(Math.sin(tilt))); a.s = new double[]{s.x, s.y, s.z}; a.o = new double[]{o.x, o.y, o.z};
+    }
+    /** How high the net may open, and the ground under each node. */
+    private static void land(Minecraft mc, Art a) { var c = a.to.add(0, .5, 0); var hit = mc.level.clip(new ClipContext(c, c.add(0, 6, 0), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player)); a.high = hit.getType() == HitResult.Type.MISS ? 5.5 : Mth.clamp(hit.getLocation().y - a.to.y - .5, .8, 5.5); for (int i = 0; i < NODES; i++) a.ground[i] = sound(mc, a, i, radius(a, ImpactClock.now(0))); a.tip[0] = a.from.x; a.tip[1] = a.from.y + 1.5; a.tip[2] = a.from.z; }
+    private static double sound(Minecraft mc, Art a, int i, double r) { double x = a.to.x + X[i] * r, z = a.to.z + Z[i] * r; var hit = mc.level.clip(new ClipContext(new Vec3(x, a.to.y + 2.2, z), new Vec3(x, a.to.y - 3, z), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player)); return hit.getType() == HitResult.Type.MISS ? a.to.y : hit.getLocation().y; }
+    private static double radius(Art a, double now) { return !Double.isNaN(a.fire) ? a.size : Double.isNaN(a.held) ? BenihimePolicy.NET_RADIUS : BenihimePolicy.netRadius(Math.max(0, now - a.held)); }
+
+    // ---- one frame ----
+    private static double camX, camY, camZ; private static boolean still; private static int sparks; private static float partial;
+    @SubscribeEvent public static void render(RenderLevelStageEvent e) {
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return; drawn = 0; if (ARTS.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null) { ARTS.clear(); return; }
+        long start = System.nanoTime(), drawing = 0; partial = e.getPartialTick(); double now = ImpactClock.now(partial); var cam = e.getCamera().getPosition(); camX = cam.x; camY = cam.y; camZ = cam.z; still = VisualComfort.reducedMotion(); sparks = switch (mc.options.particles().get()) { case ALL -> 3; case DECREASED -> 2; case MINIMAL -> 1; }; quads = 0;
+        ARTS.values().removeIf(a -> !step(mc, a, now)); var look = e.getCamera().getLookVector(); var buffers = mc.renderBuffers().bufferSource();
+        var model = com.mojang.blaze3d.systems.RenderSystem.getModelViewStack(); model.pushPose(); model.mulPoseMatrix(e.getPoseStack().last().pose()); com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
+        for (int pass = 0; pass < 2; pass++) {
+            begin(pass == 1, look.x(), look.y(), look.z()); int before = quads; for (var a : ARTS.values()) { aiming = own(a, mc); if (a.nake()) nake(a, now); else net(mc, a, now); } aiming = false; if (quads == before) { SenkeiSwords.drop(); continue; }
+            long from = System.nanoTime(); var type = light ? SenkeiSwords.Types.LIGHT : SenkeiSwords.Types.BLADE; SenkeiSwords.hand(buffers.getBuffer(type)); buffers.endBatch(type); drawing += System.nanoTime() - from;
+        }
+        model.popPose(); com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix(); drawn = quads; drawNs = drawing; costNs = System.nanoTime() - start - drawing;
+    }
+    private static final double[] HELD = new double[6], O = new double[3];
+    /** False when nothing of it is left. */
+    private static boolean step(Minecraft mc, Art a, double now) {
+        double over = a.over(); if (!Double.isNaN(over) && now - over > (a.nake() ? SPLINTER : Double.isNaN(a.blast) ? LOOSE + 4 : BURN + 5)) return false;
+        if (a.nake()) {
+            if (Double.isNaN(a.end) && flown(now - a.start, a.reach) >= a.reach) a.end = now; return true;
+        }
+        if (Double.isNaN(over)) { // the last word never came
+            if (!Double.isNaN(a.fire) ? now - a.fire > FIRE_TICKS + 6 : !Double.isNaN(a.held) ? now - a.held > BenihimePolicy.NET_TICKS + 4 : now - a.start > FALL + 8) a.end = now;
+        }
+        if (now - a.start < THROWN && BladeTrail.point(a.owner, HELD)) { System.arraycopy(HELD, 0, a.tip, 0, 6); a.aimed = true; }
+        if (!Double.isNaN(a.held) && Double.isNaN(over)) for (int k = 0; k < 3; k++) { int i = a.sounded++ % NODES; a.ground[i] += (sound(mc, a, i, radius(a, now)) - a.ground[i]) * .7; }
+        for (int k = 0; k < a.bodies.length; k++) if (Double.isNaN(a.freed[k])) {
+            if (mc.level.getEntity(a.bodies[k]) instanceof LivingEntity b && b.isAlive() && Math.hypot(b.getX() - a.to.x, b.getZ() - a.to.z) <= 14 && Math.abs(b.getY() - a.to.y) <= 5) { double[] at = a.seen[k] == null ? a.seen[k] = new double[5] : a.seen[k]; at[0] = Mth.lerp(partial, b.xo, b.getX()); at[1] = Mth.lerp(partial, b.yo, b.getY()); at[2] = Mth.lerp(partial, b.zo, b.getZ()); at[3] = b.getBbWidth(); at[4] = b.getBbHeight(); } else a.freed[k] = now;
+        }
+        return true;
+    }
+    private static double away(double x, double y, double z) { return Math.sqrt(x * x + y * y + z * z); }
+
+    // ---- Nake ----
+    private static void nake(Art a, double now) {
+        double x0 = a.from.x - camX, y0 = a.from.y - camY, z0 = a.from.z - camZ, age = now - a.start, gone = Double.isNaN(a.end) ? -1 : now - a.end, run = flown(age, a.reach), half = SPAN * (aiming ? .85 : 1), away = away(x0 + a.fx * run, y0 + a.fy * run, z0 + a.fz * run); if (away > 80) return;
+        double grown = .40 + .60 * smooth((age - .4) / 2), hx = x0 + a.fx * run, hy = y0 + a.fy * run, hz = z0 + a.fz * run, h = half * grown, bx = hx - a.o[0] * h * .74, by = hy - a.o[1] * h * .74, bz = hz - a.o[2] * h * .74;
+        if (gone < 0) {
+            crescent(bx, by, bz, a.s, a.o, h, aiming ? clamp((run - 1) / 3) : 1, a.hits, away);
+            for (int i = 0; i < 5; i++) { double u = (i - 2) * .40, in = .30 * Math.sqrt(1 - u * u) - .02, long0 = Math.min(Math.max(0, run - 1.4), (still ? 1.0 : 2.1) * (1 - .22 * Math.abs(i - 2)) * (.8 + .4 * hash(i, a.id))), px = bx + a.s[0] * h * u + a.o[0] * h * (.74 * (1 - u * u) - in), py = by + a.s[1] * h * u + a.o[1] * h * (.74 * (1 - u * u) - in), pz = bz + a.s[2] * h * u + a.o[2] * h * (.74 * (1 - u * u) - in); if (long0 < .2) continue;
+                for (int j = 0; j < 4; j++) { double k = j / 3.0; set(j, px - a.fx * long0 * k, py - a.fy * long0 * k, pz - a.fz * long0 * k, .065 * h * (1 - k) * (1 - .22 * Math.abs(i - 2))); } cord(4, away); }
+        } else if (gone < SPLINTER) { int n = 5 * sparks; for (int i = 0; i < n; i++) { double u = (i + .5) / n * 2 - 1, b = .74 * (1 - u * u); splinter(i + a.id * 7, gone, bx + a.s[0] * h * u + a.o[0] * h * b, by + a.s[1] * h * u + a.o[1] * h * b, bz + a.s[2] * h * u + a.o[2] * h * b, a.fx * .30 + a.s[0] * u * .16, a.fy * .30 + a.s[1] * u * .16 + .05, a.fz * .30 + a.s[2] * u * .16, .34 * h, away); } }
+        if (!aiming && age < 6) { // the cut itself, around the shoulder, in the plane of the crescent: it is drawn from high to low with the sword, and closes the same way
+            double head = smooth((age - .2) / 2.6), tail = smooth((age - 2.4) / 3.4); if (head > tail + .03) { for (int j = 0; j < 12; j++) { double u = tail + (head - tail) * j / 11, turn = 1.35 - 2.5 * u, c = Math.cos(turn) * 1.95, s = Math.sin(turn) * 1.55, w = .13 * Math.pow(Math.sin(Math.PI * (.08 + .84 * j / 11.0)), .8) * (1 - .5 * tail); set(j, x0 + a.fx * c + a.s[0] * s, y0 + .25 + a.fy * c + a.s[1] * s, z0 + a.fz * c + a.s[2] * s, w); } cord(12, away(x0, y0, z0)); } }
+        for (int b = 0; b < a.blows.size() && b < 16; b++) blow(a, a.blows.get(b), b, now);
+    }
+    /** What the crescent does to a body: a short star of cuts beside it, and splinters that go on with the blow. */
+    private static void blow(Art a, double[] at, int k, double now) {
+        double t = now - at[0]; if (t > SPLINTER) return; double x = at[1] - camX, y = at[2] + at[4] * .55 - camY, z = at[3] - camZ, away = away(x, y, z), big = Mth.clamp(at[4] / 1.8, .7, 2); if (away > 64) return;
+        if (t < 5) { double open = smooth((t + .8) / 1.6), thin = 1 - smooth(t / 5); for (int i = 0; i < 5; i++) { double turn = i * 1.2566 + .5 + k, c = Math.cos(turn), s = Math.sin(turn), in = .30 * big, out = (.75 + .75 * hash(i, k + a.id)) * big * open; // it leaves the middle of the body clear
+            for (int j = 0; j < 3; j++) { double r = in + out * j / 2; set(j, x + (a.s[0] * c - a.fx * .25) * r - a.fx * .35, y + (a.s[1] * c + s * .8) * r, z + (a.s[2] * c - a.fz * .25) * r - a.fz * .35, .085 * big * thin * (2 - j) / 2); } cord(3, away); } }
+        if (light) { float power = FlashBudget.level("nake" + a.id, (float) Math.max(0, 1 - t / 3)); if (power > .02F) shine(x - a.fx * .4, y, z - a.fz * .4, 1.15 * big, HALO, .65 * power); }
+        int n = (k < 6 ? 4 : 2) * sparks; for (int i = 0; i < n; i++) { double turn = hash(i, 11 + k) * 6.283, push = .06 + .16 * hash(i, 12 + k); splinter(i + k * 31, t, x + a.s[0] * Math.cos(turn) * .3, y + Math.sin(turn) * .4 * big, z + a.s[2] * Math.cos(turn) * .3, a.fx * .26 + a.s[0] * Math.cos(turn) * push, a.fy * .2 + Math.sin(turn) * push + .07, a.fz * .26 + a.s[2] * Math.cos(turn) * push, .30 * big, away); }
+    }
+    /** A curved claw that flies on, slows down, turns and closes. */
+    private static void splinter(int seed, double t, double x, double y, double z, double vx, double vy, double vz, double size, double away) {
+        double life = SPLINTER * (.55 + .45 * hash(seed, 3)); if (t >= life || light && away > 18) return; double run = still ? t * .4 : (1 - Math.exp(-.20 * t)) / .20, left = 1 - Math.pow(t / life, 2.2), l = size * (.7 + .8 * hash(seed, 4)) * left, spin = still ? 0 : (hash(seed, 5) - .5) * .5 * t, v = Math.max(.01, Math.sqrt(vx * vx + vy * vy + vz * vz)), dx = vx / v, dy = vy / v, dz = vz / v, c = Math.cos(spin + seed), s = Math.sin(spin + seed);
+        double qx = -dz, qz = dx, q = Math.max(.01, Math.hypot(qx, qz)); qx /= q; qz /= q; double ax = dx * c + qx * s * .6, ay = dy * c + s * .8, az = dz * c + qz * s * .6, wx = -dx * s + qx * c * .6, wy = -dy * s + c * .8, wz = -dz * s + qz * c * .6; x += vx * run; y += vy * run - .006 * t * t; z += vz * run;
+        for (int j = 0; j < 4; j++) { double u = j / 1.5 - 1, bow = .38 * (1 - u * u); set(j, x + (ax * u + wx * bow) * l, y + (ay * u + wy * bow) * l, z + (az * u + wz * bow) * l, .15 * l * (j == 0 ? .5 : j == 3 ? 0 : 1)); } cord(4, away);
+    }
+
+    // ---- Shibari, and Hiasobi over it ----
+    private static final double[][] CORD = new double[4][3]; private static final double[] CENTER = new double[3];
+    private static void net(Minecraft mc, Art a, double now) {
+        double over = a.over(), at = Double.isNaN(over) ? now : Math.min(now, over), loose = Double.isNaN(over) ? 0 : now - over, r = radius(a, at), cx = a.to.x - camX, cy = a.to.y - camY, cz = a.to.z - camZ, far = away(cx, cy, cz), away = Math.max(1, far - r * .8); if (away > 80) return; boolean burst = !Double.isNaN(a.blast);
+        CENTER[0] = a.to.x; CENTER[1] = a.to.y; CENTER[2] = a.to.z; double t = at - a.start; boolean falling = Double.isNaN(a.held) && Double.isNaN(a.fire); if (falling) throwing(a, t, loose, away); double lit = Double.isNaN(a.fire) ? -1 : at - a.fire;
+        if (loose < LOOSE + 4) field(a, falling, t, at, r, loose, burst, lit, away);
+        if (a.bodies.length > 0 && loose < LOOSE + 4) for (int k = 0; k < a.bodies.length; k++) { double[] b = a.seen[k]; if (b == null || hidden(mc, a.bodies[k])) continue; double free = !Double.isNaN(a.freed[k]) ? Math.max(loose, now - a.freed[k]) : loose; if (free > LOOSE) continue; wrap(a, b, k, at - (Double.isNaN(a.held) ? a.fire - 20 : a.held), at, burst ? free * 2 : free, lit); }
+        if (lit >= 0 && loose < 5) beads(a, lit, r, burst ? 1 : 1 - smooth(loose / 5), burst, loose, away);
+        if (burst) blast(mc, a, now - a.blast, away);
+    }
+    /** The one who looks from inside does not see the cords around his own eyes. */
+    private static boolean hidden(Minecraft mc, int id) { return com.bleachmod.client.flow.FluxoQaBootstrap.captive() == id || mc.getCameraEntity() != null && mc.getCameraEntity().getId() == id && mc.options.getCameraType().isFirstPerson(); }
+
+    /** Cords come out of the whole blade and wind around it; then they pull the net after them. */
+    private static void throwing(Art a, double t, double loose, double away) {
+        double left = 1 - smooth(loose / 4); if (left <= 0) return; if (t < THROWN + 1.5 && a.aimed) { double grow = smooth(t / THROWN) * (1 - smooth((t - THROWN) / 1.5)) * left, gx = a.tip[3], gy = a.tip[4], gz = a.tip[5], dx = a.tip[0] - gx, dy = a.tip[1] - gy, dz = a.tip[2] - gz, l = Math.max(.1, Math.sqrt(dx * dx + dy * dy + dz * dz)), h = Math.max(.01, Math.hypot(dx, dz)), qx = -dz / h, qz = dx / h, px = -dy * qz / l, py = (dx * qz - dz * qx) / l, pz = dy * qx / l;
+            for (int i = 0; i < 3; i++) { for (int j = 0; j < 8; j++) { double u = j / 7.0, turn = i * 2.094 + u * 5 + (still ? 0 : t * .9), w = (.05 + .24 * u) * grow, c = Math.cos(turn) * w, s = Math.sin(turn) * w, k = u * (1 + .25 * grow); set(j, gx + dx * k + qx * c + px * s - camX, gy + dy * k + py * s - camY, gz + dz * k + qz * c + pz * s - camZ, .034 * grow * (1 - .6 * u)); } cord(8, away(a.tip[0] - camX, a.tip[1] - camY, a.tip[2] - camZ)); } }
+        if (t > THROWN && t < 13) { double[] tip = BladeTrail.point(a.owner, HELD) ? HELD : a.tip; double gone = smooth((t - 8) / 5), grow = smooth((t - THROWN) / 1.5) * left; for (int i = 0; i < 3; i++) { int n = RIM + (i * 5 + a.id) % 16; place(X[n] * .5, Z[n] * .5, .5, t, a.tip, CENTER, a.high, a.ground[n], still, O); for (int j = 0; j < 7; j++) { double u = gone + (1 - gone) * j / 6; set(j, tip[0] + (O[0] - tip[0]) * u - camX, tip[1] + (O[1] - tip[1]) * u + Math.sin(Math.PI * u) * (.5 + i * .3) - camY, tip[2] + (O[2] - tip[2]) * u - camZ, .045 * grow * (1 - gone) * (j == 0 ? .2 : 1)); } cord(7, away); } }
+    }
+    private static void field(Art a, boolean falling, double t, double at, double r, double loose, boolean burst, double lit, double away) {
+        int parts = away < 14 ? 3 : away < 34 ? 2 : 1; double open = falling ? BenihimePolicy.NET_RADIUS * spread(t) : r, fresh = falling ? 0 : Double.isNaN(a.held) ? 0 : Math.exp(-(at - a.held) / 3), width = .052 * (1 + .55 * fresh);
+        for (int e = 0; e < EDGES.length; e++) {
+            int i = EDGES[e][0], j = EDGES[e][1]; double span = length(i, j) * open, w = width * clamp((span - .10) / .9); boolean rim = i >= RIM && j >= RIM; if (rim) w = Math.max(w, .03 * clamp((open - .8) / 1.5)); if (w < .004 || light && away > 30 || away > FAR && !rim && e % 2 == 0) continue; // from there a cord is one pixel wide
+            double from = 0, to = 1, up = 0; if (loose > 0) { double late = burst ? hash(e, 7) * 1.2 : hash(e, 7) * 4, k = clamp((loose - late) / (burst ? 2.6 : LOOSE - 4)); if (k >= 1) continue; double u = .25 + .5 * hash(e, 8); from = u * k; to = 1 - (1 - u) * k; up = (burst ? 1.6 : .35) * k; w *= 1 - .5 * k; }
+            for (int p = 0; p <= parts; p++) {
+                double u = from + (to - from) * p / parts, x = X[i] + (X[j] - X[i]) * u, z = Z[i] + (Z[j] - Z[i]) * u, g = a.ground[i] + (a.ground[j] - a.ground[i]) * u; double[] c = O;
+                if (falling) place(x, z, R[i] + (R[j] - R[i]) * u, Math.min(FALL, t), a.tip, CENTER, a.high, g + .06, still, c);
+                else { c[0] = a.to.x + x * r; c[1] = g + .06; c[2] = a.to.z + z * r; double lift = 0; if (away < FAR) for (double[] b : a.seen) if (b != null) { double dx = c[0] - b[0], dz = c[2] - b[2], q = dx * dx + dz * dz, reach = 1.5 + b[3]; if (q < reach * reach) lift = Math.max(lift, b[4] * .55 * (1 - Math.sqrt(q) / reach)); } c[1] += lift; }
+                set(p, c[0] - camX, c[1] + up - camY, c[2] - camZ, w * (1 + .5 * (2 * u - 1) * (2 * u - 1))); // thicker where the cords meet
+            }
+            double hot = lit < 0 ? 0 : clamp((lit - Math.max(a.lit[i], a.lit[j])) / 2); cord(parts + 1, away, hot > 0 ? SenkeiSwords.mix(BODY, FIRE, hot * .55) : BODY, hot > 0 ? SenkeiSwords.mix(CORE, PALE, hot) : CORE);
+        }
+    }
+    private static final double[] TALL = {1.10, 1.00, .78, .54, .33, .12, .02}, WIDE = {.12, .66, .70, .84, .74, .80, 1.3};
+    /** The net around one body: a hood of crossed cords that starts wide, closes on it, and stays with it while the net shrinks. */
+    private static void wrap(Art a, double[] b, int k, double age, double now, double free, double lit) {
+        double x = b[0] - camX, y = b[1] - camY, z = b[2] - camZ, away = away(x, y + b[4] / 2, z); if (away > 64) return; if (away > FAR) { if (light || k >= 12) return; for (int c = 0; c < 3; c++) { corner(0, 1, c, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); corner(1, 3, c + 1, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); corner(2, 5, c, 3, x, y, z, b, k, 1, 1, smooth(free / LOOSE), .05); cord(3, away); } return; } boolean plain = away > 22 || a.bodies.length > 8 && away > 12; int columns = plain ? 3 : 4; double tight = smooth(age / 6), wide = 1 + 1.15 * (1 - tight) + (still ? 0 : .035 * Math.sin(now * .55 + k)) + .8 * smooth(free / LOOSE), sink = smooth(free / LOOSE), w = .030 * Mth.clamp(b[4] / 1.8, .7, 1.8) * (1 - sink); if (w <= .002) return; int hot = lit < 0 ? BODY : SenkeiSwords.mix(BODY, FIRE, .5 * smooth((lit - 11) / 4)), heart = lit < 0 ? CORE : SenkeiSwords.mix(CORE, PALE, smooth((lit - 11) / 4));
+        for (int level = 0; level + 1 < TALL.length; level++) for (int c = 0; c < columns; c++) for (int side = 0; side < 2; side++) { corner(0, level, c, columns, x, y, z, b, k, wide, tight, sink, w); corner(1, level + 1, side == 0 ? c : c + (level % 2 == 0 ? -1 : 1), columns, x, y, z, b, k, wide, tight, sink, w); cord(2, away, hot, heart); }
+        for (int level = 3; level < 4; level++) for (int c = 0; c < columns; c++) { corner(0, level, c, columns, x, y, z, b, k, wide, tight, sink, w * .9); corner(1, level, c + 1, columns, x, y, z, b, k, wide, tight, sink, w * .9); cord(2, away, hot, heart); }
+    }
+    private static void corner(int i, int level, int c, int columns, double x, double y, double z, double[] b, int k, double wide, double tight, double sink, double w) { double turn = (c + (level % 2) * .5) * 2 * Math.PI / columns + k * .8 + level * .12, d = WIDE[level] * b[3] * wide * (level == 0 ? 1 : 1 + .10 * (hash(level * 7 + c, k) - .5)); set(i, x + Math.cos(turn) * d, y + b[4] * TALL[level] * (1 - .55 * sink) + .5 * (1 - tight) * TALL[level], z + Math.sin(turn) * d, w * (level == 0 ? .8 : 1)); }
+
+    /** The fire runs from the point to the net, and from knot to knot, until every bead is ready. */
+    private static void beads(Art a, double t, double r, double left, boolean burst, double gone, double away) {
+        if (burst && gone > 1) return; double[] n = {a.to.x + X[a.entry] * r, a.ground[a.entry] + .12, a.to.z + Z[a.entry] * r}; double run = smooth((t - FUSE + .8) / (FIRST - FUSE + .8)), tail = smooth((t - FIRST - 1) / 3); double[] tip = BladeTrail.point(a.owner, HELD) ? HELD : null;
+        if (tip != null && aiming) System.arraycopy(HELD, 3, HELD, 0, 3); // for its own user it leaves the guard, and stays under the aim
+        if (tip != null && run > 0 && tail < 1) { for (int j = 0; j < 9; j++) { double u = tail + (Math.max(tail, run) - tail) * j / 8; set(j, tip[0] + (n[0] - tip[0]) * u - camX, tip[1] + (n[1] - tip[1]) * (1 - (1 - u) * (1 - u)) - camY, tip[2] + (n[2] - tip[2]) * u - camZ, .05 * left * (j == 0 ? .3 : 1)); } cord(9, away, SenkeiSwords.mix(BODY, FIRE, .5), PALE); if (run < 1) bead(P[32], P[33], P[34], .16, .6, away); }
+        int every = r < 2.2 ? 4 : r < 4.5 ? 2 : 1; double size = Mth.clamp(.10 + r * .022, .14, .30) * left; for (int i = 0; i < NODES; i++) { if (i != a.entry && (i % every != 0 || away > FAR && i % 3 != 0)) continue; double since = t - a.lit[i]; if (since <= 0) continue; double pop = still ? 1 : since < 1.2 ? 1.25 * smooth(since / .8) : 1.25 - .25 * smooth((since - 1.2) / 1.2), heat = clamp(since / Math.max(1, FIRE_TICKS - a.lit[i])), x = a.to.x + X[i] * r - camX, y = a.ground[i] + .10 + size - camY, z = a.to.z + Z[i] * r - camZ; if (sparks > 1 && away < 34) { double d = 1 + size * 1.3 / Math.max(1, away(x, y, z)); flame(x * d, (y + size * .3) * d, z * d, size * (2.2 + 1.8 * heat), size * .85, 0, 0, still ? i : i + t * .8, away); } bead(x, y, z, size * pop, heat, away); }
+        for (int k = 0; k < a.bodies.length && k < 16 && away < FAR; k++) { double[] b = a.seen[k]; if (b == null || !Double.isNaN(a.freed[k])) continue; for (int i = 0; i < 3; i++) { double since = t - LAST + 3.4 - i * 1.3; if (since <= 0) continue; double turn = i * 2.1 + k, d = b[3] * .85; bead(b[0] + Math.cos(turn) * d - camX, b[1] + b[4] * (.22 + .27 * i) - camY, b[2] + Math.sin(turn) * d - camZ, .11 * left * smooth(since), clamp(since / 3), away); } }
+    }
+
+    /** Fire where every knot was, a pillar in the middle and one behind each body, so nobody disappears inside. All of it inside the area that hurts. */
+    private static void blast(Minecraft mc, Art a, double t, double away) {
+        double size = a.size, big = Mth.clamp(.62 + size * .05, .65, 1.1), cx = a.to.x - camX, cy = a.to.y - camY, cz = a.to.z - camZ;
+        if (light && away > FAR) { FlashBudget.level("hiasobi" + a.id, 0); return; } if (light) { float power = FlashBudget.level("hiasobi" + a.id, (float) Math.max(0, 1 - t / 4)); if (power > .02F) { shine(cx, cy + 1.2, cz, 2 + size * .55, FIRE, .60 * power); for (int k = 0; k < a.bodies.length && k < 8; k++) if (a.seen[k] != null) shine(a.seen[k][0] - camX, a.seen[k][1] + 1 - camY, a.seen[k][2] - camZ, 1.9, FIRE, .5 * power); } }
+        if (t < 7) { double ring = size * (.72 + .28 * smooth((t + .4) / 1.4)), w = .20 * big * (1 - smooth(t / 7)); int n = 9; for (int q = 0; q < 4; q++) { for (int j = 0; j < n; j++) { double turn = (q + j / (n - 1.0)) * Math.PI / 2; int near = RIM + Math.floorMod((int) Math.round((turn - 4 * .37 * 2 * Math.PI / 16) / (2 * Math.PI) * 16), 16); set(j, cx + Math.cos(turn) * ring, a.ground[near] + .18 - camY, cz + Math.sin(turn) * ring, w); } cord(n, away, FIRE, PALE); } }
+        int every = size < 2.2 ? 5 : size < 4.5 ? 3 : sparks == 3 ? 1 : 2; if (away > FAR) every *= 3; else if (away > 30) every *= 2; for (int i = 0; i < NODES; i += every) { double s = (t - 1.6 * hash(i, 41)) / (8 + 6 * hash(i, 42)); if (s <= 0 || s >= 1) continue; tongue(a.to.x + X[i] * size * .94 - camX, a.ground[i] - camY, a.to.z + Z[i] * size * .94 - camZ, big * (1.1 + 1.3 * hash(i, 43)), .36 * big, s, i, t, away); }
+        double p = (t + .3) / 15; if (p < 1) { pillar(cx, cy, cz, 9 * big, 1.65 * big, p, t, 5, away); }
+        for (int k = 0, shown = 0; k < a.bodies.length && shown < (away > FAR ? 3 : 16); k++) { double[] b = a.seen[k]; if (b == null) continue; boolean hurt = false; for (int id : a.burnt) hurt |= id == a.bodies[k]; if (!hurt) continue; shown++; double x = b[0] - camX, y = b[1] - camY, z = b[2] - camZ, d = Math.max(.5, Math.hypot(x, z)), tall = Mth.clamp(b[4] / 1.8, .7, 2), s = (t - .3 * hash(k, 44)) / (12 + 3 * hash(k, 45)); if (s <= 0 || s >= 1) continue; double back = b[3] * .5 + .55;
+            pillar(x + x / d * back, y, z + z / d * back, 4.6 * tall, 1.0 * tall, s, t, k + 20, away); for (int i = 0; i < (shown > 8 ? 0 : 4); i++) { double turn = i * 1.571 + k, dx = Math.cos(turn), dz = Math.sin(turn), front = -(dx * x + dz * z) / d; tongue(x + dx * (b[3] + .35), y, z + dz * (b[3] + .35), tall * (1.5 - .75 * Math.max(0, front)), .30 * tall, Math.min(1, s * 1.25), i + k * 5, t, away); } }
+        int n = 7 * sparks; for (int i = 0; i < n; i++) { double turn = hash(i, 51) * 6.283, d = Math.sqrt(hash(i, 52)) * size * .8, push = .05 + .10 * hash(i, 53); splinter(i + 700 + a.id, t, cx + Math.cos(turn) * d, cy + .4, cz + Math.sin(turn) * d, Math.cos(turn) * push, .20 + .22 * hash(i, 54), Math.sin(turn) * push, .30 * big, away); }
+    }
+    private static double rise(double s) { return smooth(s * 6 + .25) * (1 - Math.pow(s, 2.4)); }
+    private static void tongue(double x, double y, double z, double tall, double wide, double s, int seed, double t, double away) { if (s >= 1) return; flame(x, y + (s > .55 ? (s - .55) * 1.4 * tall : 0), z, tall * rise(s), wide * (1 - .55 * s * s), (hash(seed, 46) - .5) * .5, (hash(seed, 47) - .5) * .5, still ? seed : seed + t * .7, away); }
+    /** A tall flame with two smaller ones at its foot, and dark smoke over them. */
+    private static void pillar(double x, double y, double z, double tall, double wide, double s, double t, int seed, double away) {
+        tongue(x, y, z, tall, wide, s, seed, t, away); double l = Math.max(.5, Math.hypot(x, z)); for (int k = -1; k <= 1; k += 2) tongue(x - z / l * wide * .85 * k, y, z + x / l * wide * .85 * k, tall * (.52 + .1 * k), wide * .62, Math.min(1, s * 1.15), seed + 2 + k, t, away);
+        if (light || sparks == 1 || away > 40) return; for (int i = 0; i < sparks + 2; i++) { double q = (s * 1.5 - .10 * i); if (q <= .30 || q >= 1) continue; double turn = hash(seed, i) * 6.283, px = x + Math.cos(turn) * wide * (.4 + .6 * q), pz = z + Math.sin(turn) * wide * (.4 + .6 * q), py = y + tall * (.55 + .75 * q) * (.6 + .4 * hash(i, seed)), r = wide * .42 * smooth((q - .30) * 5) * (1 - q * q) * room(px, py, pz); int c = SenkeiSwords.mix(DEEP, 0x3A0812, (q - .3) / .7); face(px, py, pz); solid(px, py, pz, r * 1.14, .25, DARK, .10, turn); solid(px, py, pz, r, 0, c, .10, turn); }
+    }
+
+    /** Java only optimizes what already ran: after joining, a whole net and a crescent are computed a few times and thrown away. */
+    private static Art dummy; public static void rehearse() {
+        if (!ARTS.isEmpty() || Minecraft.getInstance().player == null) return; long until = System.nanoTime() + 1_500_000; camX = camY = camZ = 0; sparks = 3; if (dummy == null) { dummy = new Art(new BenihimeArtS2C(1, 0, BenihimeArtS2C.NET, 0, Vec3.ZERO, new Vec3(0, -1, 9), 10, List.of()), 0); dummy.seen = new double[][]{{1, -1, 9, .6, 1.95}}; dummy.bodies = new int[]{-1}; dummy.lit = lights(RIM); CENTER[2] = 9; }
+        for (int k = 0; k < 12 && System.nanoTime() < until; k++) { begin(k % 2 == 1, 0, 0, 1); field(dummy, k % 3 == 0, 14, 5, 8, 0, false, k % 3 == 1 ? 12 : -1, 4 + k * 3); wrap(dummy, dummy.seen[0], 0, k, k, 0, -1); crescent(0, 0, 6, new double[]{1, 0, 0}, new double[]{0, 0, 1}, 1.3, 1, k % 4, 6); flame(0, 0, 6, 2, .4, 0, 0, k, 6); bead(0, 0, 6, .3, .5, 6); } light = false; quads = 0; SenkeiSwords.drop();
+    }
+    @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e) { ARTS.clear(); }
+    @SubscribeEvent public static void unload(net.minecraftforge.event.level.LevelEvent.Unload e) { if (e.getLevel().isClientSide()) ARTS.clear(); }
+}

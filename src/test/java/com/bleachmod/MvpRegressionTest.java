@@ -41,6 +41,11 @@ public final class MvpRegressionTest {
         test("The hit pause catches up before the next hit",com.bleachmod.common.visual.FlowRegression::pauseCatchesUp);
         test("The hydra breaks from the head down and stakes settle",com.bleachmod.common.visual.FlowRegression::iceBreaksAndSettles);
         test("The area warning is the damage area",com.bleachmod.common.visual.FlowRegression::warningAreaIsTheDamageArea);
+        test("Benihime net is one mesh as wide as its area",com.bleachmod.common.visual.CrimsonNetRegression::meshIsWholeAndAsWideAsTheArea);
+        test("Benihime net falls on the tick that binds",com.bleachmod.common.visual.CrimsonNetRegression::netFallsOnTheTickThatBinds);
+        test("Hiasobi beads light up along the cords before the blast",com.bleachmod.common.visual.CrimsonNetRegression::fireRunsAlongTheCords);
+        test("Nake crescent flies with its damage",com.bleachmod.common.visual.CrimsonNetRegression::crescentFliesWithTheDamage);
+        test("Benihime art packets round trip and refuse bad values",com.bleachmod.common.visual.CrimsonNetRegression::packets);
         test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
         test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);
         test("Ikka swords come from every side",com.bleachmod.common.visual.SenkeiRegression::swordsComeFromEverySide);

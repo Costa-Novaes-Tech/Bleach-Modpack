@@ -58,6 +58,8 @@ public final class FluxoQaBootstrap {
     static final boolean BENCH = Boolean.getBoolean("bleachmod.fluxoQaBench");
     /** Position in the recording, in frames, of a moment so many ticks away from the frame being drawn. */
     public static double frameAt(double ticks) { return frame + ticks * FPS / 20; }
+    /** The body the camera is looking from, or -1. */
+    public static int captive() { return GardenRenderer.captiveView; }
     public static boolean recording() { return pipe != null; }
     private FluxoQaBootstrap() { }
 
@@ -119,7 +121,7 @@ public final class FluxoQaBootstrap {
             return;
         }
         if (pipe == null) {
-            mc.player.setYRot(0); mc.player.setXRot(run.name.contains("olhando") ? -28 : run.name.contains("s4") && run.id.equals("quincy") ? 9 : run.id.equals("quincy") ? 0 : 4); mc.player.yBodyRot = 0; mc.player.yHeadRot = 0;
+            mc.player.setYRot(0); mc.player.setXRot(run.name.contains("olhando") ? -28 : run.name.contains("s4") && run.id.equals("quincy") ? 9 : run.id.equals("quincy") ? 0 : pitch); mc.player.yBodyRot = 0; mc.player.yHeadRot = 0;
             if (prepared && wait > 70) begin(); // stage chunks and the previous case's particles settle
             return;
         }
@@ -129,11 +131,11 @@ public final class FluxoQaBootstrap {
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
     }
 
-    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), targets=N (more than three stand in front), night=true, indoors=true (a closed hall), crowd=N (N more players swing at the same time, to measure the trail), line=true (three targets straight ahead, at 3, 9 and 15 blocks), turn=true (our player looks from side to side while the attack is prepared), block=wall|roof|step (six blocks ahead; right over the head; a step of one block), forms=true (the crowd wears the form of the Hakuteiken). */
+    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), targets=N (more than three stand in front), night=true, indoors=true (a closed hall), crowd=N (N more players swing at the same time, to measure the trail), line=true (three targets straight ahead, at 3, 9 and 15 blocks), turn=true (our player looks from side to side while the attack is prepared), block=wall|roof|step (six blocks ahead; right over the head; a step of one block), pitch=N (degrees our player looks down), forms=true (the crowd wears the form of the Hakuteiken). */
     private static void options(String text) {
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
-        walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); line = Boolean.parseBoolean(o.get("line")); turn = Boolean.parseBoolean(o.get("turn")); block = o.getOrDefault("block", ""); forms = Boolean.parseBoolean(o.get("forms")); victims = Integer.parseInt(o.getOrDefault("targets", foes < 0 ? "3" : "" + foes)); night = Boolean.parseBoolean(o.get("night")); indoors = Boolean.parseBoolean(o.get("indoors")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
+        pitch = Float.parseFloat(o.getOrDefault("pitch", "4")); walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); line = Boolean.parseBoolean(o.get("line")); turn = Boolean.parseBoolean(o.get("turn")); block = o.getOrDefault("block", ""); forms = Boolean.parseBoolean(o.get("forms")); victims = Integer.parseInt(o.getOrDefault("targets", foes < 0 ? "3" : "" + foes)); night = Boolean.parseBoolean(o.get("night")); indoors = Boolean.parseBoolean(o.get("indoors")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
         Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
     }
@@ -188,7 +190,7 @@ public final class FluxoQaBootstrap {
         }
     }
 
-    private static boolean walking, strolling, rough; private static int casts, bosses, foes = -1, victims;
+    private static float pitch = 4; private static boolean walking, strolling, rough; private static int casts, bosses, foes = -1, victims;
     /** That many targets around our player, the first one straight ahead. */
     private static boolean night, indoors, line, turn, forms; private static String block = "";
     /** Eight blocks to each side and seven high, with lamps. */
@@ -311,6 +313,7 @@ public final class FluxoQaBootstrap {
         if (e.phase == TickEvent.Phase.START) return;
         if (frame == 0) LogUtils.getLogger().info("FLUXO first {}", Minecraft.getInstance().level.getGameTime() + Minecraft.getInstance().getFrameTime());
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
+        if (csv != null && com.bleachmod.client.particle.BenihimeArts.drawn > 0) csv.println("beni " + run.name + "," + com.bleachmod.client.particle.BenihimeArts.costNs + "," + com.bleachmod.client.particle.BenihimeArts.drawn);
         if (csv != null) { if (com.bleachmod.client.particle.HakuteikenLight.quads > 0) csv.println("haku " + run.name + "," + com.bleachmod.client.particle.HakuteikenLight.costNs + "," + com.bleachmod.client.particle.HakuteikenLight.quads); if (com.bleachmod.client.particle.SenkeiSwords.quads > 0) csv.println("senkei " + run.name + "," + com.bleachmod.client.particle.SenkeiSwords.costNs + "," + com.bleachmod.client.particle.SenkeiSwords.quads); com.bleachmod.client.particle.SenkeiSwords.quads = 0; if (com.bleachmod.client.model.StoryRenjiRenderer.costNs > 0) csv.println("placas " + run.name + "," + com.bleachmod.client.model.StoryRenjiRenderer.costNs); if (com.bleachmod.client.ground.GroundGlyph.burstNs > 0) csv.println("fim " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.burstNs); com.bleachmod.client.model.StoryRenjiRenderer.costNs = com.bleachmod.client.ground.GroundGlyph.burstNs = 0; }
         if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso-calculo " + run.name + "," + (com.bleachmod.client.ground.GroundGlyph.drawNs - com.bleachmod.client.ground.GroundGlyph.sendNs));
         if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.drawNs + "," + com.bleachmod.client.ground.GroundGlyph.warnNs + "," + com.bleachmod.client.ground.GroundGlyph.cells + "," + java.lang.management.ManagementFactory.getGarbageCollectorMXBeans().stream().mapToLong(b -> b.getCollectionTime()).sum());

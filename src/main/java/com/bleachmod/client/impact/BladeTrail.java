@@ -54,6 +54,11 @@ public final class BladeTrail {
     /** A swing began. */
     public static void swing(AbstractClientPlayer p, float upswing, String animation) { var t = track(p.getId()); t.swing = ImpactClock.ticks(); t.strike = -1000; t.end = -1000; t.name = animation; t.seed = (int) t.swing * 31 + p.getId(); }
     static String swingName(int id) { var t = TRACKS.get(id); return t == null ? null : t.name; }
+    /** Where the point of this blade is in the world, as it was drawn last, into {@code out}; the guard goes into the next three. False when it is not on screen. */
+    public static boolean point(int id, double[] out) {
+        var t = TRACKS.get(id); if (t == null || t.count == 0 || Math.abs(ImpactClock.now(Minecraft.getInstance().getFrameTime()) - t.time[t.head]) > 4) return false; double[] a = t.at[t.head]; var tip = new Vector3f((float) a[3], (float) a[4], (float) a[5]); var guard = new Vector3f((float) a[0], (float) a[1], (float) a[2]);
+        if (!t.view) { System.arraycopy(a, 3, out, 0, 3); System.arraycopy(a, 0, out, 3, 3); return true; } UNVIEW.transformPosition(tip); UNVIEW.transformPosition(guard); out[0] = tip.x + camX; out[1] = tip.y + camY; out[2] = tip.z + camZ; out[3] = guard.x + camX; out[4] = guard.y + camY; out[5] = guard.z + camZ; return true;
+    }
     /** Was this blade on screen just now? */
     static boolean drawn(int id, double now) { var t = TRACKS.get(id); return t != null && t.count > 1 && t.shape != null && Math.abs(now - t.time[t.head]) < 1.5; }
     /** Walks the strike that already happened when the server answers; true when the blade is past the body, or has stopped. */

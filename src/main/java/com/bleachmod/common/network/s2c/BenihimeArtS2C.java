@@ -1,0 +1,35 @@
+package com.bleachmod.common.network.s2c;
+
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.network.NetworkEvent;
+import java.util.*;
+import java.util.function.Supplier;
+
+/**
+ * One crimson art of Benihime, told when it changes and never while it only moves. The first four are what it is doing now, for {@code age} ticks, and are enough for who arrives in the middle; the last three happen on their own tick. Presentation only.
+ * NAKE: the crescent flies {@code from} there {@code to} there. NET: thrown by its owner, it will be on the ground at {@code to}. HELD: it is there and holds {@code targets}. FIRE: the point touched it, and it stopped at the radius {@code size}.
+ * HIT: the crescent really hurt {@code targets}. BLAST: so did the fire, and the net is gone. END: it stopped at {@code to}, whatever it was doing.
+ */
+public record BenihimeArtS2C(int id, int owner, int task, int age, Vec3 from, Vec3 to, float size, List<Integer> targets) {
+    public static final int NAKE = 0, NET = 1, HELD = 2, FIRE = 3, HIT = 4, BLAST = 5, END = 6, MAX_TARGETS = 64, MAX_AGE = 200;
+    public boolean valid() {
+        return id > 0 && owner >= 0 && task >= NAKE && task <= END && age >= 0 && age <= MAX_AGE && finite(from) && finite(to) && from.distanceToSqr(to) <= 64 * 64 && Float.isFinite(size) && size >= 0 && size <= 24
+                && targets.size() <= MAX_TARGETS && targets.stream().allMatch(t -> t >= 0) && new HashSet<>(targets).size() == targets.size();
+    }
+    private static boolean finite(Vec3 p) { return Double.isFinite(p.x) && Double.isFinite(p.y) && Double.isFinite(p.z); }
+    public static void encode(BenihimeArtS2C m, FriendlyByteBuf b) {
+        b.writeVarInt(m.id); b.writeVarInt(m.owner); b.writeByte(m.task); b.writeVarInt(m.age); write(b, m.from); write(b, m.to); b.writeFloat(m.size); b.writeByte(m.targets.size()); for (int t : m.targets) b.writeVarInt(t);
+    }
+    public static BenihimeArtS2C decode(FriendlyByteBuf b) {
+        int id = b.readVarInt(), owner = b.readVarInt(), task = b.readUnsignedByte(), age = b.readVarInt(); Vec3 from = read(b), to = read(b); float size = b.readFloat(); int n = b.readUnsignedByte(); if (n > MAX_TARGETS) throw new io.netty.handler.codec.DecoderException("Too many targets");
+        var targets = new ArrayList<Integer>(n); for (int i = 0; i < n; i++) targets.add(b.readVarInt()); return new BenihimeArtS2C(id, owner, task, age, from, to, size, List.copyOf(targets));
+    }
+    private static void write(FriendlyByteBuf b, Vec3 v) { b.writeDouble(v.x); b.writeDouble(v.y); b.writeDouble(v.z); }
+    private static Vec3 read(FriendlyByteBuf b) { return new Vec3(b.readDouble(), b.readDouble(), b.readDouble()); }
+    public static void handle(BenihimeArtS2C m, Supplier<NetworkEvent.Context> s) {
+        var c = s.get(); c.enqueueWork(() -> { if (m.valid()) DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.bleachmod.client.particle.BenihimeArts.accept(m)); }); c.setPacketHandled(true);
+    }
+}
