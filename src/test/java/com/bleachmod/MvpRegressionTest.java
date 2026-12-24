@@ -40,6 +40,11 @@ public final class MvpRegressionTest {
         test("The hit pause catches up before the next hit",com.bleachmod.common.visual.FlowRegression::pauseCatchesUp);
         test("The hydra breaks from the head down and stakes settle",com.bleachmod.common.visual.FlowRegression::iceBreaksAndSettles);
         test("The area warning is the damage area",com.bleachmod.common.visual.FlowRegression::warningAreaIsTheDamageArea);
+        test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
+        test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);
+        test("Ikka swords come from every side",com.bleachmod.common.visual.SenkeiRegression::swordsComeFromEverySide);
+        test("Ikka targets that change move only the swords they must",com.bleachmod.common.visual.SenkeiRegression::changingTargetsMovesOnlyWhatItMust);
+        test("Senkei packets round trip and refuse bad values",com.bleachmod.common.visual.SenkeiRegression::packets);
         test("The segmented whip reaches the end of its strip on the damage",com.bleachmod.common.visual.BossStrikeRegression::whipReachesTheEndOnTheHit);
         test("Boss sweeps cover their arc within a tick and nothing behind",com.bleachmod.common.visual.BossStrikeRegression::sweepsCoverTheirArcAndNothingBehind);
         test("The boss attack clock is smooth at any frame rate and difficulty",com.bleachmod.common.visual.BossStrikeRegression::bossClockIsSmooth);

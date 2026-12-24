@@ -230,3 +230,54 @@ A média cumpre a meta sempre. O p95 passou um pouco na primeira medição, pert
 - Placa de vídeo real, shaders, dois jogadores, rede lenta e o equilíbrio em luta.
 - Morte e logout durante a técnica não foram gravados. Usam o mesmo cancelamento da troca de forma, que foi.
 - No terceiro, no quarto e no quinto corte, as pétalas passam rente aos pés de alguns alvos laterais que não são feridos. O corte do servidor passa por baixo do chão ali, como antes.
+
+
+## 11. Entrega do passo 4: Senkei e Ikka Senjinka (24/12/2026)
+
+**Pronto, à espera da revisão.** As espadas da Ikka agora vão nos inimigos, com aviso no chão. Tempo, dano, raio, custo, recarga, bônus, janela e regra de parede são os mesmos.
+
+![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-antes-e-depois.jpg)
+
+| Momento | O que se vê |
+|---|---|
+| **Senkei** | 56 espadas de luz com lâmina, guarda e cabo, em quatro fileiras. Formam-se em onda em 18 ticks e giram devagar, uma fileira contra a outra |
+| **Ikka, preparo** (12 ticks) | O aviso enche a área real, de raio 14. As espadas recuam e viram a ponta para quem seria ferido |
+| **Ikka, golpe** | Mergulham de todos os lados. Até quatro entram em cada alvo no tick do dano; as outras cravam no chão em volta e todas viram pétalas |
+| **Ninguém na área** | Caem no chão à frente e viram pétalas |
+
+- **Alvos:** a mira e o dano usam a mesma conta do servidor, refeita a cada tick. Quem está atrás de parede não é mirado. Se um alvo morre ou outro entra na área, só as espadas necessárias mudam de rumo.
+- **Corpo:** os braços abrem com a onda do Senkei. Na Ikka, o braço sobe na mira e desce no tick do dano.
+- **Rede: 2.49**, com um pacote novo (`SenkeiS2C`). Servidor e cliente precisam da mesma versão.
+- **Hakuteiken e a liberação da Bankai** não foram tocados.
+
+### Régua
+
+Notas minhas: antecipação 2, caminho 2, contato 2, acomodação 2, ritmo 2, **leitura 1**. **Total: 11 de 12.** Em primeira pessoa, as espadas cobrem parte dos alvos laterais por uns três quadros no impacto; o alvo principal continua visível.
+
+**Contato:** as pontas chegam no tick do dano por construção, e um teste exige isso de 1 a 32 alvos, inclusive andando. Nos vídeos, a diferença foi de até um quadro (0,67 tick).
+
+### Desempenho
+
+Cálculo por quadro em ms, média / p95, sem placa de vídeo.
+
+| Distância | Meta | 1 alvo | 16 alvos |
+|---|---|---|---|
+| Perto | 1,0 | 0,65 / 1,09 | 0,58 / 0,96 |
+| 24 blocos | 0,5 | 0,38 / 0,59 | 0,32 / 0,53 |
+| 48 blocos | 0,1 | 0,08 / 0,11 | 0,09 / 0,13 |
+
+A média cumpre a meta sempre. O p95 passa um pouco a 24 e a 48 blocos, e perto com 1 alvo.
+
+### Testes e casos
+
+- **Oito GameTests novos:** aviso igual à área do dano, na horizontal e na altura; espadas só em quem é ferido, com parede, morte e entrada no meio do preparo; ninguém na área; troca de forma, atordoamento, logout, morte e fim da janela. Os dois testes antigos do Senkei e da Ikka não mudaram.
+- **Cinco cenários de regressão novos** (`SenkeiRegression`).
+- **[Casos gravados](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-casos.jpg):** 16 alvos, ninguém na área, atordoamento, troca de forma, terreno irregular e conforto.
+
+**Conforto:** com movimento reduzido, as fileiras não giram, formam-se juntas e soltam metade das pétalas. Sem clarões, o halo cai para menos da metade. Com partículas no mínimo, uma pétala por espada.
+
+### Não verificado
+
+Placa de vídeo real, shaders, dois jogadores, rede lenta e lugar fechado: as fileiras têm 11 blocos de altura e entram no teto e nas paredes. Morte e logout têm teste no servidor, sem vídeo. O desenho antigo das fitas (`SenbonConstructGeometry`) ficou no código porque dois testes de regressão ainda o conferem; o jogo não o usa mais no Senkei nem na Ikka.
+
+**Vídeos:** [lado a lado](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-ikka-lado-a-lado.mp4), [primeira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-primeira-lado-a-lado.mp4), [quem leva o golpe](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-alvo-lado-a-lado.mp4), [sem inimigos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-sem-inimigos.mp4), [câmera lenta](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-camera-lenta.mp4).
