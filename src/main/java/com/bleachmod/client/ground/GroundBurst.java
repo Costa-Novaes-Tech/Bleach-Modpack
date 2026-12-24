@@ -15,6 +15,8 @@ import java.util.function.DoubleBinaryOperator;
  */
 final class GroundBurst {
     private static final int THREADS = 24, SPARKS = 4; private static final double STEP = .5, SNAP = 6, SPARK = 13;
+    /** Farther than this the crack is its red bed alone. */
+    private static final double FAR = 32;
     /** Tick of the warning on which it happens. */
     final float at; private final WarningArea area; private final double[] middle, branch;
     private GroundBurst(float at, WarningArea area, double[] middle, double[] branch) { this.at = at; this.area = area; this.middle = middle; this.branch = branch; }
@@ -36,19 +38,19 @@ final class GroundBurst {
 
     // ---- the light in the crack: a dark red bed, a bright thread in it, and a low curtain so it also reads from eye height ----
     private void crack(double since, double ox, double oy, double oz, Matrix4f m, VertexConsumer out) {
-        if (since < -CrackLine.RUN || since > CrackLine.LIFE) return; double half = area.width() / 2, reach = area.reach(); boolean still = VisualComfort.reducedMotion(); float light = VisualComfort.flash();
+        if (since < -CrackLine.RUN || since > CrackLine.LIFE) return; double half = area.width() / 2, reach = area.reach(); boolean still = VisualComfort.reducedMotion(); boolean far = ox * ox + oy * oy + oz * oz > FAR * FAR; float light = far ? 0 : VisualComfort.flash(); int layers = far ? 1 : 2;
         for (int i = 0; i + 1 < middle.length; i++) {
             double a = i * STEP, b = a + STEP, u = a / CrackLine.STRETCH - Math.floor(a / CrackLine.STRETCH);
             double ga = glow(since, a / reach, still), gb = glow(since, b / reach, still); if (ga <= 0 && gb <= 0) continue;
-            piece(a, CrackLine.middle(a, half), middle[i], ga, b, CrackLine.middle(b, half), middle[i + 1], gb, .30, light, ox, oy, oz, m, out);
-            if (u + STEP / CrackLine.STRETCH <= CrackLine.BRANCH) piece(a, CrackLine.branch(a, half), branch[i], ga * (1 - u), b, CrackLine.branch(b, half), branch[i + 1], gb * (1 - u - STEP / CrackLine.STRETCH), .16, light * .5F, ox, oy, oz, m, out);
+            piece(a, CrackLine.middle(a, half), middle[i], ga, b, CrackLine.middle(b, half), middle[i + 1], gb, .30, light, layers, ox, oy, oz, m, out);
+            if (!far && u + STEP / CrackLine.STRETCH <= CrackLine.BRANCH) piece(a, CrackLine.branch(a, half), branch[i], ga * (1 - u), b, CrackLine.branch(b, half), branch[i + 1], gb * (1 - u - STEP / CrackLine.STRETCH), .16, light * .5F, layers, ox, oy, oz, m, out);
         }
     }
     /** Less motion: the whole crack at once, on the tick of the damage. */
     private static double glow(double since, double share, boolean still) { return still ? since < 0 ? 0 : CrackLine.glow(since + CrackLine.passes(.5), .5) : CrackLine.glow(since, share); }
-    private void piece(double a, double sa, double ha, double ga, double b, double sb, double hb, double gb, double wide, float light, double ox, double oy, double oz, Matrix4f m, VertexConsumer out) {
+    private void piece(double a, double sa, double ha, double ga, double b, double sb, double hb, double gb, double wide, float light, int layers, double ox, double oy, double oz, Matrix4f m, VertexConsumer out) {
         if (Double.isNaN(ha) || Double.isNaN(hb)) return; double ax = ox + x(area, a, sa), ay = oy + ha + .03, az = oz + z(area, a, sa), bx = ox + x(area, b, sb), by = oy + hb + .03, bz = oz + z(area, b, sb), dx = bx - ax, dz = bz - az, l = Math.max(.01, Math.hypot(dx, dz)), nx = -dz / l, nz = dx / l;
-        for (int layer = 0; layer < 2; layer++) {
+        for (int layer = 0; layer < layers; layer++) {
             double wa = wide * ga * (layer == 0 ? 1 : .34), wb = wide * gb * (layer == 0 ? 1 : .34), up = layer * .008; int c = layer == 0 ? 0xC20E14 : 0xFF8A5C;
             quad(ax - nx * wa, ay + up, az - nz * wa, ax + nx * wa, ay + up, az + nz * wa, bx + nx * wb, by + up, bz + nz * wb, bx - nx * wb, by + up, bz - nz * wb, c, 235 * Math.min(1, ga * 1.4), 235 * Math.min(1, gb * 1.4), m, out);
         }

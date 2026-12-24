@@ -132,7 +132,7 @@ Fontes: [Neoseeker](https://bleach.neoseeker.com/wiki/Senbonzakura), [Moegirlped
 |---|---|---|
 | **Corte que Racha o Mundo** | Um risco vermelho corre pela mesma rachadura do aviso, com lascas e poeira | 10 |
 | **Costura Final** | Os 24 fios arrebentam no meio, encolhem e soltam faíscas vermelhas | 9 |
-| **Chicote do Renji** | Lâmina de placas farpadas: estica até o fim da faixa no tick do dano e recolhe | 11 |
+| **Chicote do Renji** | Lâmina de placas farpadas, de miolo escuro e fio claro, com um rastro avermelhado: estica até o fim da faixa no tick do dano e recolhe | 11 |
 | **Varredura do Renji** | A mesma lâmina corre o meio círculo, sem nada atrás dele | 11 |
 | **Garra do Grand Fisher** | Quatro riscos paralelos; o braço dá a volta junto | 11 |
 
@@ -145,9 +145,25 @@ Notas minhas, quadro a quadro, a 30 quadros por segundo. Todos têm 1 em Contato
 - **Conforto:** com movimento reduzido, a rachadura acende inteira e apaga por igual, e os fios não voam. Partículas no mínimo cortam as faíscas para uma por fio. Sem clarões, some a luz acima da rachadura.
 - **Testes novos:** cinco cenários de regressão (`BossStrikeRegression`) e um GameTest de custo.
 
-**Não verificado:** placa de vídeo real, shaders, dois jogadores e terreno irregular. Numa vala aberta pelo golpe, o risco fica na altura do chão antigo. A liberação da Bankai e os golpes da Shikai não foram gravados. O tempo de desenho por quadro das peças novas não foi medido.
+**Não verificado:** placa de vídeo real, shaders, dois jogadores e terreno irregular. Numa vala aberta pelo golpe, o risco fica na altura do chão antigo. A liberação da Bankai e os golpes da Shikai não foram gravados.
 
-**Vídeos lado a lado:** [Corte](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-racha-mundo-lado-a-lado.mp4), [Costura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-costura-lado-a-lado.mp4), [chicote](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-lado-a-lado.mp4), [varredura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-varredura-lado-a-lado.mp4), [garra](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-fisher-garra-lado-a-lado.mp4).
+**Correção depois da revisão:** a primeira versão do chicote era cinza sobre pedra cinza e valia 1 em Leitura (10 no total). Com o miolo escuro, o fio claro, placas 9% maiores e o rastro da mesma cor da varredura, passa a 2. O rastro corre com a ponta, por baixo das placas, e some em 6 ticks. Movimento, tempo, dano, área e aviso não mudaram.
+
+**Tempo de desenho**, média / p95, em milissegundos por quadro, no mesmo critério da etapa 2 (nosso cálculo mais o envio dos vértices):
+
+| Peça | Perto (meta 1,0) | 24 blocos (meta 0,5) | 48 blocos (meta 0,1) |
+|---|---|---|---|
+| Chicote, placas | 0,14 / 0,20 | 0,22 / 0,27 | 0,08 / 0,13 |
+| Chicote, rastro | 0,06 / 0,27 | 0,06 / 0,19 | não desenha |
+| Varredura, placas | 0,20 / 0,27 | 0,18 / 0,26 | 0,06 / 0,10 |
+| Varredura, rastro | 0,07 / 0,25 | 0,07 / 0,21 | não desenha |
+| Garra, quatro riscos | 0,15 / 0,50 | 0,21 / 0,50 | não desenha |
+| Rachadura | 0,11 / 0,31 | 0,04 / 0,15 | 0,01 / 0,04 |
+| Fios | 0,02 / 0,13 | 0,01 / 0,12 | 0,01 / 0,12 |
+
+Todas cumprem a meta na média. A 48 blocos, o p95 do chicote e o dos fios passam um pouco. Para chegar lá, além de 32 blocos as placas perdem as bordas e o cordão, e a rachadura fica só com o leito vermelho. Máquina virtual de 4 núcleos com placa simulada por software, depois de aquecer; houve quadros isolados de até 4,5 ms. O rastro inclui cerca de 0,04 ms da espada do próprio jogador. O chicote a 24 blocos foi medido antes da última otimização das placas.
+
+**Vídeos lado a lado:** [Corte](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-racha-mundo-lado-a-lado.mp4), [Costura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-costura-lado-a-lado.mp4), [chicote](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-lado-a-lado.mp4) (e [visto por quem leva o golpe](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-chicote-primeira-pessoa.mp4)), [varredura](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-renji-varredura-lado-a-lado.mp4), [garra](impacto-e-fluidez/rodada-2-bankai-senbonzakura/discos-fisher-garra-lado-a-lado.mp4).
 
 ## 9. Entrega do passo 2: Cinco cortes (24/12/2026)
 
@@ -214,3 +230,131 @@ A média cumpre a meta sempre. O p95 passou um pouco na primeira medição, pert
 - Placa de vídeo real, shaders, dois jogadores, rede lenta e o equilíbrio em luta.
 - Morte e logout durante a técnica não foram gravados. Usam o mesmo cancelamento da troca de forma, que foi.
 - No terceiro, no quarto e no quinto corte, as pétalas passam rente aos pés de alguns alvos laterais que não são feridos. O corte do servidor passa por baixo do chão ali, como antes.
+
+
+## 10. Entrega do passo 3: Jardim floral (24/12/2026)
+
+**Pronto, à espera da revisão.** Nenhum tempo, dano, raio, custo, recarga, limite de alvos ou regra de reativação mudou.
+
+![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/jardim-antes-e-depois.jpg)
+
+| Arquivo | O que mostra |
+|---|---|
+| [Lado a lado](impacto-e-fluidez/rodada-2-bankai-senbonzakura/jardim-lado-a-lado.mp4) | Antes e depois: de longe, em primeira pessoa e de perto |
+| [Preso e muitos alvos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/jardim-preso-e-muitos.mp4) | O que vê quem está preso, e o Jardim com 20 alvos |
+| [Casos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/jardim-casos.jpg) | Terreno irregular, troca de forma, preso que morre ou some, atordoamento, conforto |
+
+### O que se vê
+
+| Momento | Desenho |
+|---|---|
+| **Aviso, 10 ticks** | Oito braços de pétalas correm em espiral rente ao chão, junto com a frente do aviso, até a borda |
+| **Dano de abertura** | Um jorro sobe embaixo de cada ferido e cai em volta dele. Só sai se o servidor confirmou o dano |
+| **Jardim aberto** | Tapete cheio perto do jogador e ralo na borda, com ondulação lenta. Segue o relevo |
+| **Florescer, preparo** | O tapete se ergue, e as pétalas já se juntam em volta de quem seria preso |
+| **Presos** | Esfera giratória que fecha no primeiro dano. Aperta em cada pulso e fica menor depois dele: 100%, 87%, 74% e 62% |
+| **Fim** | As pétalas se soltam, caem e ficam no chão até se fecharem |
+
+- **Os 4 mais próximos do centro do jardim** ganham a esfera completa, com duas correntes. Os outros, até 16, uma simples.
+- **Quem está preso** vê por uma abertura que acompanha o olhar.
+- **Florescer no fim do prazo**, com preparo mais curto: a esfera fecha no primeiro dano do mesmo jeito.
+- O monte de quadrados rosa nos pés, em primeira pessoa, saiu. As pétalas soltas da aura da Bankai continuam.
+
+### Contato, em ticks
+
+Diferença entre o aviso do dano no cliente e o momento em que o efeito responde.
+
+| | Acertos medidos | Maior diferença |
+|---|---|---|
+| Abertura | 51 | 0,34 |
+| Florescer, os quatro danos | 166 | 0,34 |
+
+No tick do dano, as primeiras pétalas do jorro saem do chão sob o alvo, e a esfera está no ponto mais apertado.
+
+### Régua
+
+Notas minhas. Antecipação 2, caminho 2, contato 2, acomodação 2, ritmo 2, **leitura 1**: com alvos colados, uma esfera cobre o vizinho por alguns quadros. **Total: 11 de 12.**
+
+### Desempenho
+
+Cálculo por quadro em ms, média / p95, técnica inteira. Mesma máquina, sem placa de vídeo, medido antes da junção com o passo 4.
+
+| Distância | Meta | 1 preso | 4 presos | 16 presos |
+|---|---|---|---|---|
+| Perto | 1,0 | 0,32 / 0,67 | 0,42 / 0,62 | 0,49 / 0,76 |
+| 24 blocos | 0,5 | 0,20 / 0,44 | 0,19 / 0,34 | 0,35 / 0,50 |
+| 48 blocos | 0,1 | **0,11** / 0,18 | 0,08 / 0,12 | 0,09 / 0,14 |
+
+- **A 48 blocos o p95 passa da meta**, e a média passa por 0,01 com um preso.
+- **A abertura é o trecho mais caro**, porque procura o chão: até 1,01 de média perto, com p95 de 2,57. Há picos soltos de até 5,7 ms.
+- **Rede:** saem os pacotes de pétalas a cada 2 ticks. Agora é um por uso, um quando a lista de presos muda e o aviso curto de cada acerto.
+
+### Cancelamento
+
+Morte do jogador, troca de forma e logout soltam tudo na hora. O preso que morre, some ou sai do alcance perde só a esfera dele. **O atordoamento não encerra o Jardim, porque hoje ele não encerra a técnica:** o dano continua, então as pétalas também.
+
+### Testes
+
+- GameTests: **694 de 694, duas vezes, com o mundo apagado**, já com o passo 4 junto. Quatro são deste passo: cada acerto é avisado e os presos do desenho são os do servidor, nos ticks de antes (10, 62, 82, 102 e 122 com reativação no 46); o Florescer tardio; quem morre ou sai perde a esfera; e o Jardim que não floresce some no fim do prazo.
+- `regressionTest`: **260**, um deste passo: braços na frente do aviso, tapete denso no centro, jorro no tick do dano e esfera que aperta e encolhe em cada pulso.
+- Dois testes gerais de fluxo pulam o Jardim: não há cabeça que vá a um alvo nem volta para a mão. O cenário novo cobre os dois pontos.
+- **Antes das duas rodadas limpas, cada rodada teve uma falha fora deste passo**, em testes diferentes: `missionSixBStartsOnUnevenGroundWithoutAnAnchor` e `convergenceWarnsThenDamagesOnlySixteenTargetsOnce` (este já conhecido). Cada um passou na outra rodada, com o mesmo código. Não achei a causa. O teste da missão agora diz o estado se falhar; a exigência é a mesma.
+- Protocolo de rede: **2.50**. A junção tem o pacote deste passo e o do passo 4, então não combina com 2.48 nem com 2.49.
+
+### Não verificado
+
+- Placa de vídeo real, shaders, dois jogadores e rede lenta.
+- A visão do preso foi gravada com uma câmera dentro do alvo, não com outro jogador.
+- Morte do jogador e logout não foram gravados. Usam o mesmo caminho da troca de forma, que foi.
+
+## 11. Entrega do passo 4: Senkei e Ikka Senjinka (24/12/2026)
+
+A seção 10 fica reservada para o Jardim floral (passo 3), feito em paralelo.
+
+**Pronto, à espera da revisão.** As espadas da Ikka agora vão nos inimigos, com aviso no chão. Tempo, dano, raio, custo, recarga, bônus, janela e regra de parede são os mesmos.
+
+![Antes e depois](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-antes-e-depois.jpg)
+
+| Momento | O que se vê |
+|---|---|
+| **Senkei** | 56 espadas de luz com lâmina, guarda e cabo, em quatro fileiras. Formam-se em onda em 18 ticks e giram devagar, uma fileira contra a outra |
+| **Ikka, preparo** (12 ticks) | O aviso enche a área real, de raio 14. As espadas recuam e viram a ponta para quem seria ferido |
+| **Ikka, golpe** | Mergulham de todos os lados. Até quatro entram em cada alvo no tick do dano; as outras cravam no chão em volta e todas viram pétalas |
+| **Ninguém na área** | Caem no chão à frente e viram pétalas |
+
+- **Alvos:** a mira e o dano usam a mesma conta do servidor, refeita a cada tick. Quem está atrás de parede não é mirado. Se um alvo morre ou outro entra na área, só as espadas necessárias mudam de rumo.
+- **Corpo:** os braços abrem com a onda do Senkei. Na Ikka, o braço sobe na mira e desce no tick do dano.
+- **Rede: 2.49**, com um pacote novo (`SenkeiS2C`). Servidor e cliente precisam da mesma versão.
+- **Hakuteiken e a liberação da Bankai** não foram tocados.
+
+### Régua
+
+Notas minhas: antecipação 2, caminho 2, contato 2, acomodação 2, ritmo 2, **leitura 1**. **Total: 11 de 12.** Em primeira pessoa, as espadas cobrem parte dos alvos laterais por uns três quadros no impacto; o alvo principal continua visível.
+
+**Contato:** as pontas chegam no tick do dano por construção, e um teste exige isso de 1 a 32 alvos, inclusive andando. Nos vídeos, a diferença foi de até um quadro (0,67 tick).
+
+### Desempenho
+
+Cálculo por quadro em ms, média / p95, sem placa de vídeo.
+
+| Distância | Meta | 1 alvo | 16 alvos |
+|---|---|---|---|
+| Perto | 1,0 | 0,65 / 1,09 | 0,58 / 0,96 |
+| 24 blocos | 0,5 | 0,38 / 0,59 | 0,32 / 0,53 |
+| 48 blocos | 0,1 | 0,08 / 0,11 | 0,09 / 0,13 |
+
+A média cumpre a meta sempre. O p95 passa um pouco a 24 e a 48 blocos, e perto com 1 alvo.
+
+### Testes e casos
+
+- **Oito GameTests novos:** aviso igual à área do dano, na horizontal e na altura; espadas só em quem é ferido, com parede, morte e entrada no meio do preparo; ninguém na área; troca de forma, atordoamento, logout, morte e fim da janela. Os dois testes antigos do Senkei e da Ikka não mudaram.
+- **Cinco cenários de regressão novos** (`SenkeiRegression`).
+- **[Casos gravados](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-casos.jpg):** 16 alvos, ninguém na área, atordoamento, troca de forma, terreno irregular e conforto.
+
+**Conforto:** com movimento reduzido, as fileiras não giram, formam-se juntas e soltam metade das pétalas. Sem clarões, o halo fica em um terço do máximo. Com partículas no mínimo, uma pétala por espada.
+
+### Não verificado
+
+Placa de vídeo real, shaders, dois jogadores, rede lenta e lugar fechado: as fileiras têm 11 blocos de altura e entram no teto e nas paredes. Morte e logout têm teste no servidor, sem vídeo. O desenho antigo das fitas (`SenbonConstructGeometry`) ficou no código porque dois testes de regressão ainda o conferem; o jogo não o usa mais no Senkei nem na Ikka.
+
+**Vídeos:** [lado a lado](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-ikka-lado-a-lado.mp4), [primeira pessoa](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-primeira-lado-a-lado.mp4), [quem leva o golpe](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-alvo-lado-a-lado.mp4), [sem inimigos](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-sem-inimigos.mp4), [câmera lenta](impacto-e-fluidez/rodada-2-bankai-senbonzakura/senkei-camera-lenta.mp4).

@@ -73,6 +73,8 @@ public final class ImpactClock {
         if (LEANS.size() >= MAX && !LEANS.containsKey(m.target())) LEANS.remove(LEANS.keySet().iterator().next());
         LEANS.put(m.target(), new Lean(now, m.direction().x, m.direction().z, HitReaction.degrees(false, body.getBbHeight())));
     }
+    /** A weapon that is not a held blade, already on the body when the server confirms it: only the lean, and nothing waits. */
+    public static void struck(LivingEntity body, Vec3 way) { if (LEANS.size() >= MAX && !LEANS.containsKey(body.getId())) LEANS.remove(LEANS.keySet().iterator().next()); LEANS.put(body.getId(), new Lean(arrival(), way.x, way.z, HitReaction.degrees(true, body.getBbHeight()))); }
     /** The drawn blade went from {@code a} to {@code b}, in the world, between these two times. */
     static void swept(AbstractClientPlayer who, double[] a, double[] b, double from, double to) {
         var mc = Minecraft.getInstance(); float partial = mc.getFrameTime(); double real = now(partial);

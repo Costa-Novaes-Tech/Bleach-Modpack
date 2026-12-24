@@ -41,7 +41,7 @@ B6 é grande demais para uma entrega só. Ele deve ser dividido em trechos de 3 
 
 ### B0. Branch de poderes da equipe
 
-`origin/Feature-Poderes-bankais` tem **8 commits do João Pedro Neiva, de 28/11 a 04/12/2026, que não estão nesta branch**. Um teste de junção, sem gravar nada, deu conflito em **18 arquivos**.
+`origin/Feature-Poderes-bankais` tem **8 commits do João Pedro Neiva, de 28/11 a 04/12/2026, que não estão nesta branch**. Um teste de junção, sem gravar nada, deu conflito em **19 arquivos** em 24/12.
 
 O que há nela, segundo os commits e o [plano mestre dele](https://github.com/Costa-Novaes-Tech/Bleach-Modpack/blob/Feature-Poderes-bankais/Docs/poderes/plano-mestre-evolucao-bleach-2026-11-28.md):
 - corpo articulado v7, armas 3D e mira Quincy;
@@ -52,7 +52,9 @@ O que há nela, segundo os commits e o [plano mestre dele](https://github.com/Co
 
 **Sobreposição:** pausa no golpe, fila de comando, rastros e avisos também foram feitos aqui, de outro jeito. É preciso escolher uma versão de cada.
 
-**Primeiro passo:** comparação somente de leitura (o que aproveitar, o que já existe, o que conflita) e uma conversa com ele. Ninguém junta nada antes disso.
+**Comparação feita em 24/12:** [resultado, com imagens](comparacao-branch-joao-pedro-2026-12-24.md). Recomendação: trazer por partes, com o corpo articulado como bloco próprio. Hakuteiken, Ryūjin (menos o Exército e o manto) e Benihime podem deixar de esperar; Quincy espera.
+
+**Falta:** a conversa com ele. Ninguém junta nada antes disso.
 
 **Outras branches com commits fora daqui**, a conferir se ainda interessam: `codex/design-poderes-criaturas` (28), `codex/ryujin-bankai-sol-selamento` (25), `feat/Jigui/classes` (1) e `codex/dimensions` (1). Podem já ter sido superadas.
 

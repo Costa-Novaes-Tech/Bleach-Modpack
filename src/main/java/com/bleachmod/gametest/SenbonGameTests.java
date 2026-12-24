@@ -272,6 +272,56 @@ public final class SenbonGameTests {
             h.assertTrue(outside.getHealth()==1000 && covered.getHealth()==1000,"Ikka ignored radius or solid cover");
         }finally{for(var pos:wall)h.getLevel().removeBlock(pos,false);}done(h,p,front,side,back,outside,covered);});
     }
+    /** Opens the Senkei and starts Ikka 21 ticks later, then runs {@code then}. */
+    private static void ikka(GameTestHelper h,FakePlayer p,Runnable then) {
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3),"Senkei refused");h.assertTrue(SenkeiService.active(p) && !SenkeiService.aiming(p),"No swords stand in the Senkei");
+        h.runAfterDelay(21,()->{h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3),"Ikka refused");h.assertTrue(SenkeiService.aiming(p),"The swords take no aim");then.run();});
+    }
+    @GameTest(template="empty",batch="senbon_ikka_warning",timeoutTicks=65)
+    public static void ikkaWarnsExactlyWhereAndWhenItHurts(GameTestHelper h) {
+        var p=player(h,"bankai");var all=new ArrayList<Zombie>();
+        for(int i=0;i<8;i++)for(double r:new double[]{13.85,14.15})all.add(target(h,p,Math.cos(i*Math.PI/4+.2)*r,Math.sin(i*Math.PI/4+.2)*r));
+        for(double y:new double[]{-2.1,-1.9,3.9,4.1}){var t=target(h,p,6,y);t.setPos(p.getX()+6,p.getY()+y,p.getZ()+y);all.add(t);}
+        ticks(h,p);long[] at={-1};AFTER.put(p.getUUID(),List.of(()->{if(at[0]<0&&all.stream().anyMatch(t->t.getHealth()<1000))at[0]=h.getLevel().getGameTime();}));
+        ikka(h,p,()->{var w=com.bleachmod.common.AreaWarnings.of(p);h.assertTrue(w!=null && w.fill()==com.bleachmod.common.visual.SenkeiFormation.HIT,"No warning, or a wrong time");
+            h.runAfterDelay(15,()->{int inside=0;for(var t:all){var way=t.position().subtract(w.center());boolean in=w.area().contains(way.x,way.y,way.z);if(in)inside++;h.assertTrue(in==t.getHealth()<1000,(in?"Safe inside at ":"Hurt outside at ")+way);}
+                h.assertTrue(inside==10,"Inside: "+inside);h.assertTrue(at[0]>=w.start()+w.fill() && at[0]<=w.start()+w.fill()+1,"Hurt "+(at[0]-w.start())+" ticks after the warning");done(h,p,all.toArray(LivingEntity[]::new));});});
+    }
+    @GameTest(template="empty",batch="senbon_ikka_targets",timeoutTicks=65)
+    public static void ikkaSwordsGoOnlyToWhoIsHurt(GameTestHelper h) {
+        var p=player(h,"bankai");var front=target(h,p,0,6);var dies=target(h,p,-5,-3);var far=target(h,p,0,-20);var covered=target(h,p,6,6);var wall=new ArrayList<BlockPos>();ticks(h,p);
+        for(int x=2;x<=4;x++)for(int y=0;y<3;y++){var pos=p.blockPosition().offset(x,y,3);wall.add(pos);h.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());}
+        ikka(h,p,()->{h.assertTrue(new HashSet<>(SenkeiService.targets(p)).equals(Set.of(front.getId(),dies.getId())),"Wrong targets: "+SenkeiService.targets(p));
+            h.runAfterDelay(4,()->{dies.discard();far.setPos(p.position().add(3,0,-8));});
+            h.runAfterDelay(7,()->h.assertTrue(new HashSet<>(SenkeiService.targets(p)).equals(Set.of(front.getId(),far.getId())),"Did not follow the change: "+SenkeiService.targets(p)));
+            h.runAfterDelay(16,()->{try{h.assertTrue(front.getHealth()<1000 && far.getHealth()<1000 && covered.getHealth()==1000,"Aimed at somebody else than who was hurt");h.assertTrue(!SenkeiService.active(p),"Swords left after the blow");}
+                finally{for(var pos:wall)h.getLevel().removeBlock(pos,false);}done(h,p,front,far,covered);});});
+    }
+    @GameTest(template="empty",batch="senbon_ikka_nobody",timeoutTicks=65)
+    public static void ikkaWithNobodyThereEndsToo(GameTestHelper h) {
+        var p=player(h,"bankai");ticks(h,p);ikka(h,p,()->{h.assertTrue(SenkeiService.targets(p).isEmpty(),"Aims at nobody");h.runAfterDelay(15,()->{h.assertTrue(!SenkeiService.active(p) && !SenbonzakuraTechniqueService.busy(p),"Ikka never ended");done(h,p);});});
+    }
+    private static void ikkaStops(GameTestHelper h,java.util.function.Consumer<FakePlayer> how) {
+        var p=player(h,"bankai");var t=target(h,p,0,6);ticks(h,p);
+        ikka(h,p,()->{int warning=com.bleachmod.common.AreaWarnings.of(p).id();h.runAfterDelay(5,()->how.accept(p));h.runAfterDelay(7,()->h.assertTrue(!SenkeiService.active(p) && com.bleachmod.common.AreaWarnings.open(warning)==null,"Swords or warning stayed"));
+            h.runAfterDelay(18,()->{h.assertTrue(t.getHealth()==1000,"Hurt after it was stopped");done(h,p,t);});});
+    }
+    @GameTest(template="empty",batch="senbon_ikka_form",timeoutTicks=65)
+    public static void leavingTheFormStopsIkka(GameTestHelper h) { ikkaStops(h,p->data(p).getCharacter().setActiveForm("zanpakuto","shikai")); }
+    @GameTest(template="empty",batch="senbon_ikka_stun",timeoutTicks=65)
+    public static void aStunStopsIkka(GameTestHelper h) { ikkaStops(h,p->{var g=data(p).getGuard();g.reset();g.request(h.getLevel().getGameTime());g.absorb(1e6F);h.assertTrue(g.broken(),"Not stunned");}); }
+    @GameTest(template="empty",batch="senbon_ikka_logout",timeoutTicks=65)
+    public static void loggingOutStopsIkka(GameTestHelper h) { ikkaStops(h,p->{p.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(p));}); }
+    @GameTest(template="empty",batch="senbon_ikka_death",timeoutTicks=65)
+    public static void dyingStopsIkka(GameTestHelper h) { ikkaStops(h,p->p.setHealth(0)); }
+    @GameTest(template="empty",batch="senbon_senkei_window",timeoutTicks=200)
+    public static void senkeiSwordsLeaveWithItsWindowOrWithTheWhiteBlade(GameTestHelper h) {
+        var p=player(h,"bankai");ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3),"Senkei refused");
+        h.runAfterDelay(155,()->h.assertTrue(SenkeiService.active(p),"Swords left before the window"));
+        h.runAfterDelay(163,()->{h.assertTrue(!SenkeiService.active(p) && !SenbonzakuraTechniqueService.scene(p),"Swords outlived the window");data(p).getStatus().clearCooldowns();data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu());h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3) && SenkeiService.active(p),"Second Senkei refused");});
+        h.runAfterDelay(170,()->{data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu());h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");});
+        h.runAfterDelay(173,()->{h.assertTrue(!SenkeiService.active(p),"The rows stayed with the white blade");done(h,p);});
+    }
     @GameTest(template="empty",batch="senbon_garden_deadline",timeoutTicks=150)
     public static void lateGardenReactivationStillGivesHalfASecond(GameTestHelper h) {
         var p=player(h,"bankai");var d=data(p);var t=target(h,p,0,8);ticks(h,p);final float[] initial={0};

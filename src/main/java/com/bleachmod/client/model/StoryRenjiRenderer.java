@@ -27,7 +27,9 @@ import java.util.function.DoubleFunction;
 /** Provisional visual: Renji's NPC skin on a player model, holding the sword set by the entity. In the whip and in the sweep the sword opens into Zabimaru's plates. */
 public final class StoryRenjiRenderer extends HumanoidMobRenderer<StoryRenjiEntity, PlayerModel<StoryRenjiEntity>> {
     /** Height of the lash over his feet. */
-    private static final double HEIGHT = 1.1;
+    private static final double HEIGHT = 1.1, UNDER = .14;
+    /** Nanoseconds spent on the plates since the capture last read it. */
+    public static long costNs;
     /** Where the sword really was in this frame, from his feet, along the axes of the world. */
     private Vec3 guard, tip; private final Matrix4f feet = new Matrix4f();
 
@@ -42,14 +44,16 @@ public final class StoryRenjiRenderer extends HumanoidMobRenderer<StoryRenjiEnti
     private static boolean strikes(int attack) { return attack == StoryRenjiEntity.WHIP || attack == StoryRenjiEntity.SWEEP; }
 
     @Override public void render(StoryRenjiEntity boss, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        guard = null; pose.last().pose().get(feet); super.render(boss, yaw, partial, pose, buffers, light);
+        long began; guard = null; pose.last().pose().get(feet); super.render(boss, yaw, partial, pose, buffers, light);
         var now = BossClock.of(boss, partial); if (now == null || guard == null || !strikes(now.attack) || boss.isInvisible()) return;
-        boolean whip = now.attack == StoryRenjiEntity.WHIP; double t = now.tick, hit = whip ? StoryRenjiEntity.WHIP_IMPACT_TICK : StoryRenjiEntity.SWEEP_IMPACT_TICK, total = whip ? StoryRenjiEntity.WHIP_TOTAL_TICKS : StoryRenjiEntity.SWEEP_TOTAL_TICKS;
+        began = System.nanoTime(); boolean whip = now.attack == StoryRenjiEntity.WHIP; double t = now.tick, hit = whip ? StoryRenjiEntity.WHIP_IMPACT_TICK : StoryRenjiEntity.SWEEP_IMPACT_TICK, total = whip ? StoryRenjiEntity.WHIP_TOTAL_TICKS : StoryRenjiEntity.SWEEP_TOTAL_TICKS;
         double size = BossStrike.smooth(t / 5) * BossStrike.smooth((total - t) / 4) * now.shown; if (size <= .02) return; float facing = Mth.rotLerp(partial, boss.yBodyRotO, boss.yBodyRot);
         double length = length(whip, t) * now.shown + BossStrike.CLOSED * (1 - now.shown); var blade = blade(whip, t, length, facing, guard, tip); var camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition(); var at = boss.getPosition(partial);
         SegmentedBlade.draw(pose, buffers, blade, length, size, camera.subtract(at), light);
-        if (whip || now.shown < 1) return; double step = Math.max(.02, Math.min(3, now.step)); int steps = (int) Math.ceil(step / .1); // the edge goes around faster than frames do
-        for (int i = steps - 1; i >= 0; i--) { double back = step * i / steps, was = t - back; if (!BossStrike.cutting(was, hit)) continue; var then = blade(false, was, length(false, was), facing, guard, tip);
+        costNs += System.nanoTime() - began; if (now.shown < 1) return; double step = Math.max(.02, Math.min(3, now.step)); int steps = (int) Math.ceil(step / .1); // the edge goes around faster than frames do
+        for (int i = steps - 1; i >= 0; i--) { double back = step * i / steps, was = t - back; if (!(whip ? BossStrike.lashing(was, hit) : BossStrike.cutting(was, hit))) continue; var then = blade(whip, was, length(whip, was), facing, guard, tip);
+            // The streak of the lash runs just under the plates, so it frames them instead of covering them.
+            if (whip) { Vec3 point = at.add(then.apply(1)).add(0, -UNDER, 0), behind = at.add(then.apply(1 - .9 / length(true, was))).add(0, -UNDER, 0); BladeTrail.boss(boss.getId(), 0, TrailShape.SEGMENTS, behind, point, back, !BossStrike.lashing(was - step / steps, hit)); continue; }
             BladeTrail.boss(boss.getId(), 0, TrailShape.SEGMENTS, at.add(then.apply(.80)), at.add(then.apply(1)), back, !BossStrike.cutting(was - step / steps, hit)); }
     }
     private static double length(boolean whip, double t) { return whip ? BossStrike.whip(t, StoryRenjiEntity.WHIP_IMPACT_TICK, StoryRenjiEntity.WHIP_REACH) : BossStrike.reach(t, StoryRenjiEntity.SWEEP_IMPACT_TICK, StoryRenjiEntity.SWEEP_RADIUS); }
