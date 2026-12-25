@@ -1,6 +1,6 @@
 # Interface: os três conceitos e a recomendação
 
-**Situação (25/12/2026):** à espera da escolha do usuário. Nada foi programado. A proposta anterior (`../interface-2026-12-25.md`) foi recusada por ser só troca de fonte e cor.
+**Situação (25/12/2026): RECUSADOS pelo usuário.** O estilo de HQ foi descartado por poder confundir quem joga, e um HUD por Zanpakutō não é viável. O caminho novo está em [`../interface-esquema/esquema.md`](../interface-esquema/esquema.md). O texto abaixo fica só como histórico. Nada foi programado. A proposta anterior (`../interface-2026-12-25.md`) foi recusada por ser só troca de fonte e cor.
 
 Folha com os três lado a lado: `tres-conceitos.jpg`. Detalhes: `a-conceito.md`, `b-conceito.md`, `c-conceito.md`. O que cada momento precisa responder: `briefing.md`.
 

@@ -48,6 +48,9 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
 ## Modelo de trabalho (economia de tokens)
 - A sessão principal **planeja, orquestra e confere**. Trabalho volumoso vai para subagente com instrução fechada: arquivos, critérios de aceite, comando de teste e relatório de até ~250 palavras, sem diff nem log.
 - Modelos: Sonnet implementa; Haiku busca e faz tarefa repetitiva; a sessão principal fica com desenho e revisão.
+- **Codex é agente de desenvolvimento** junto dos subagentes (pedido do usuário, 25/12/2026): implementa, corrige, configura e cria ou roda testes, na assinatura do usuário. A sessão principal define o escopo, distribui e revisa, como com qualquer subagente. Prefira o Codex para trabalho volumoso de código; desenho e fidelidade à obra ficam com o Claude.
+  - Confira com `codex login status`. Se o comando não existir, siga com os subagentes e avise o usuário. Sem login, peça ao usuário para entrar (`codex login --device-auth`); nunca peça senha, chave ou o `auth.json` no chat. O login vale só para o container atual.
+  - Rode numa cópia de trabalho fora do repositório, no perfil restrito `mod`: `codex exec -C <cópia> -o <relatório>.md "<tarefa fechada>"`. Ele não faz commit nem push. Traga o diff, revise e rode os GameTests aqui.
 - Sempre revise o diff e rode os GameTests antes do commit. Tarefa pequena (uma linha, um JSON) faça direto.
 - Trabalho demorado que dá para dividir vai para vários subagentes **em paralelo**: primeiro a base comum (registros, lang, helpers) por um só, depois uma fatia por subagente, cada um só nos seus arquivos; no fim, uma rodada de GameTests.
 - Uma sessão por bloco de trabalho. Ao trocar, gere um resumo de passagem (skill `compactar`) e atualize a seção de andamento da revisão consolidada.
