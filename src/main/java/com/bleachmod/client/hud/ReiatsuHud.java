@@ -21,13 +21,20 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
  * character exists, so this HUD owns the player's HP visualization.
  */
 public final class ReiatsuHud {
+    /** Side of an emblem in the art of the panel, and how long it takes to settle after a release. */
+    private static final int EMBLEM = 38, EMBLEM_MS = 320;
+
     private static float shownCharge;
+    private static ReleaseMark shownRelease;
+    private static long releasedAt;
     private static long previousRender;
 
     /** Box of the orb in the art of the panel. */
     private static final int ORB_X = 42, ORB_Y = 32, ORB = 52;
     private static final ResourceLocation RELEASE = Reference.id("textures/gui/hud/status_release.png"),
-            ORB_RELEASE = Reference.id("textures/gui/hud/status_orb_release.png"),
+            CROWN = Reference.id("textures/gui/hud/status_crown.png"),
+            ORB_RELEASE = Reference.id("textures/gui/hud/status_orb_mark.png"),
+            ORB_RING = Reference.id("textures/gui/hud/status_orb_ring.png"),
             ORB_CHARGE = Reference.id("textures/gui/hud/status_orb_charge.png"),
             ORB_GLASS = Reference.id("textures/gui/hud/status_orb_glass.png");
 
@@ -61,21 +68,24 @@ public final class ReiatsuHud {
                 .value("reiatsu", resources.getCurrentReiatsu() / Math.max(1f, resources.getMaxReiatsu()))
                 .value("stamina", resources.getStamina() / Math.max(1f, resources.getMaxStamina()))
                 .flag("stamina_exhausted", resources.isStaminaExhausted())
-                .painter("orb", (graphics, w, h) -> orb(graphics, charge, CombatBarHud.releaseColor(data)));
+                .painter("orb", (graphics, w, h) -> orb(graphics, charge, CombatBarHud.release(data)));
         LayoutRenderer.render(g, mc.font, layout, context, screenWidth, screenHeight, null);
     }
 
     /**
-     * The orb of the panel: in a release it is full and, with its flames, takes the colour of the form;
+     * The orb of the panel: in a release it is full, with the colours and the emblem of the Zanpakuto and form;
      * a transformation being charged rises inside it.
      */
-    private static void orb(GuiGraphics g, float charge, int release) {
+    private static void orb(GuiGraphics g, float charge, ReleaseMark release) {
+        if (release != shownRelease) {
+            shownRelease = release;
+            releasedAt = System.currentTimeMillis();
+        }
         RenderSystem.enableBlend();
-        if (release != 0) {
-            g.setColor((release >> 16 & 255) / 255F, (release >> 8 & 255) / 255F, (release & 255) / 255F, 1);
-            g.blit(RELEASE, 0, 0, 0, 0, 112, 118, 112, 118);
-            g.blit(ORB_RELEASE, ORB_X, ORB_Y, 0, 0, ORB, ORB, ORB, ORB);
-            g.setColor(1, 1, 1, 1);
+        if (release != null) {
+            if (release.second() != 0) tinted(g, CROWN, release.second(), 0, 0, 112, 118);
+            tinted(g, RELEASE, release.color(), 0, 0, 112, 118);
+            tinted(g, ORB_RELEASE, release.color(), ORB_X, ORB_Y, ORB, ORB);
         }
         if (charge > 0) {
             boolean still = charge >= 1 || ClientVisualConfig.REDUCE_MOTION.get();
@@ -86,7 +96,28 @@ public final class ReiatsuHud {
                 if (top < ORB) g.blit(ORB_CHARGE, ORB_X + x, ORB_Y + top, x, top, 4, ORB - top, ORB, ORB);
             }
         }
-        if (release != 0 || charge > 0) g.blit(ORB_GLASS, ORB_X, ORB_Y, 0, 0, ORB, ORB, ORB, ORB);
+        if (release != null && release.second() != 0) tinted(g, ORB_RING, release.second(), ORB_X, ORB_Y, ORB, ORB);
+        else if (release != null || charge > 0) g.blit(ORB_GLASS, ORB_X, ORB_Y, 0, 0, ORB, ORB, ORB, ORB);
+        if (release != null) emblem(g, release);
+    }
+
+    /** It lands in the orb when the release starts. */
+    private static void emblem(GuiGraphics g, ReleaseMark release) {
+        float in = ClientVisualConfig.REDUCE_MOTION.get() ? 1 : Math.min(1F, (System.currentTimeMillis() - releasedAt) / (float) EMBLEM_MS);
+        float scale = 1 + (1 - in) * (1 - in) * .5F;
+        g.pose().pushPose();
+        g.pose().translate(ORB_X + ORB / 2F, ORB_Y + ORB / 2F, 0);
+        g.pose().scale(scale, scale, 1);
+        g.setColor(1, 1, 1, in);
+        g.blit(release.emblem(), -EMBLEM / 2, -EMBLEM / 2, 0, 0, EMBLEM, EMBLEM, EMBLEM, EMBLEM);
+        g.setColor(1, 1, 1, 1);
+        g.pose().popPose();
+    }
+
+    private static void tinted(GuiGraphics g, ResourceLocation texture, int color, int x, int y, int w, int h) {
+        g.setColor((color >> 16 & 255) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F, 1);
+        g.blit(texture, x, y, 0, 0, w, h, w, h);
+        g.setColor(1, 1, 1, 1);
     }
 
     private static float computeHealthRatio(Minecraft mc, PlayerData data) {

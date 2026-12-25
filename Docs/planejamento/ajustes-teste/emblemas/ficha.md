@@ -9,13 +9,13 @@ Arte própria, 38x38 px, fundo transparente, contorno de 1 px, luz do alto à es
 |---|---|---|---|---|
 | **Senbonzakura, Shikai** | Flor de cerejeira de **cinco** pétalas, com o corte na ponta. É o nome da espada | Pétalas soltas: [M] 116; [A] 41 | `#FF6FB0` | A obra mostra pétalas soltas; a flor inteira é nossa. O rosa é do anime: no mangá colorido são quase brancas |
 | **Senbonzakura, Bankai** | A mesma flor, com as espadas gigantes subindo atrás. É a chegada da Bankai, não um ataque | [M] 142 e 301; [A] 52 | `#FFC2E4` (`#C93AA6`) | Na obra são duas fileiras retas; aqui abrem em leque, porque retas viram barras |
-| **Benihime, Shikai** | O cabo que só ela tem: gola dourada longa, cordão carmesim em laço, ponta dobrada de bengala com borla | [M] 65 e -99; [A] 20 | `#E0183C` | Laço e borla maiores, para ler pequeno |
-| **Benihime, Bankai** | A princesa: cabelo preso em laçadas, olhos fechados, manto carmesim | [M] 664 e capa do 665; [A] 408 | `#B4124A` (`#6B3FA8`) | Cabelo violeta-escuro (preto sumia no fundo); nó vermelho nosso, que liga à Shikai |
+| **Benihime, Shikai** | O chapéu listrado do Urahara, com o cabelo claro e o rosto na sombra. Só ele porta a espada (escolha do usuário, 25/12/2026) | [M] 65; [A] 20 | `#E0183C` | Só o chapéu e a ponta do rosto; o verde das listras é nosso, entre o cinza-esverdeado do mangá e o cinza do anime |
+| **Benihime, Bankai** | A princesa: cabelo preso em laçadas, olhos fechados, manto carmesim | [M] 664 e capa do 665; [A] 408 | `#B4124A` (`#6B3FA8`) | Cabelo violeta-escuro (preto sumia no fundo); nó vermelho nosso |
 | **Ryūjin Jakka, Shikai** | A espada dentro do próprio fogo; guarda oval e cabo roxo | [M] 155 e 316; [A] animação `RyūjinJakka.gif` | `#FF7A1E` | Lâmina mais larga |
 | **Ryūjin Jakka, Bankai** | O fogo acabou: a mesma espada, queimada, com brasa no fio, na frente do sol | [M] 506 e 507; [A] 372 | `#FFE7A8` (`#F2541B`) | O disco do sol é nosso: vem do que a Bankai diz ser, não de um desenho visto. A fumaça saiu, não lia |
 | **Hyōrinmaru, Shikai** | Cristal de gelo com a estrela de quatro pontas da guarda no meio | Guarda: [M] 101, 131 e 316 | `#45B4FF` | O floco de seis braços é escolha do usuário; não foi visto na obra |
 | **Hyōrinmaru, Bankai** | Dragão de gelo com juba de lascas e olho vermelho | [M] 170; [A] 60, 136 e `Hyōrinmaru.gif` | `#A6F2F0` (`#2C86D8`) | O olho vermelho é do anime. Só a cabeça, sem asas nem flores de gelo |
-| **Nozarashi, Shikai** | O cutelo gigante: fio claro, gola dourada, borla verde, cabo enfaixado | [M] 577; [A] 386 | `#EFC21A` | Lâmina mais curta. O amarelo vem da reiatsu do Kenpachi em [A] 39 |
+| **Nozarashi, Shikai** | O cutelo gigante: chapa larga e preta, dorso reto e grosso, fio claro na barriga, gola dourada, borla verde, cabo enfaixado **em linha com o dorso** | [M] 577 (lâmina, gola, borla) e 669 (cabo em linha, já na Bankai); [A] 386 | `#EFC21A` | Largura medida no 577: cerca de 0,40 do comprimento; aqui 0,58, para pesar como cutelo. No 577 o cabo volta por baixo da lâmina, o que em 38 px lia como foice. Amarelo da reiatsu em [A] 39 |
 | **Nozarashi, Bankai** | O rosto de oni: pele vermelha, duas pontas na testa, marcas pretas, sorriso | [M] 669; [A] 410 | `#9A45E6` (`#E0304A`) | O violeta é da aura do anime |
 | **Quincy, Vollständig** | Cruz de cinco pontas com o anel, entre as asas de luz | Cruz: [M] 242. Asas: [M] 490 e 555; [A] 396 | `#3D5BFF` (`#7FE9FF`) | Cruz e asas não aparecem juntas assim. Azul mais fundo que o da obra, para não virar Hyōrinmaru |
 
@@ -23,7 +23,7 @@ Arte própria, 38x38 px, fundo transparente, contorno de 1 px, luz do alto à es
 **Sim, pelo que vi.** No capítulo 132, na liberação da Shikai, um corpo enorme de gelo dá voltas em torno do Hitsugaya; a cabeça não está clara nesse quadro. No anime, episódios 48 e 136, a cabeça com olhos vermelhos aparece inteira, ainda na Shikai. Na Bankai (170) o gelo passa a fazer parte dele: asas, cauda e a cabeça do dragão no braço. A escolha do usuário foi mantida e continua boa: na Bankai o dragão é o próprio usuário.
 
 ## Segundas opções
-- **Benihime, Shikai: cabo (recomendado) ou chapéu do Urahara** (`opcao_b_benihime_shikai.png`; [M] 65). O chapéu é reconhecido mais depressa e lê melhor pequeno. Recomendo o cabo porque é da espada, só existe na Shikai e o cordão vermelho conversa com a princesa.
+- **Benihime, Shikai:** o usuário escolheu o chapéu. O cabo com laço e borla fica guardado em `opcao_b_benihime_shikai.png` ([M] 65 e -99; [A] 20).
 - **Senbonzakura, Bankai: leque (recomendado) ou lâminas entre as pétalas** (`opcao_b_senbonzakura_bankai.png`). A segunda parece uma estrela de arremesso.
 
 ## Bankai mais limpa
@@ -40,8 +40,9 @@ Arte própria, 38x38 px, fundo transparente, contorno de 1 px, luz do alto à es
 - **Aceite:** captura das 11 formas, de dia e de noite; emblema inteiro dentro do círculo; nenhuma chama nova sobre as barras.
 
 ## Pontos fracos
-- Em 40%, sobram silhueta e cor. O cabo da Benihime e a princesa são os menos legíveis; a cor separa os dois casos.
+- Em 40%, sobram silhueta e cor. A princesa da Benihime é a menos legível.
 - Nozarashi é o par com menos parentesco de forma: cutelo e rosto. Testei pôr o cutelo atrás do rosto e ficou confuso.
+- Variações do cutelo em `nozarashi/`: v1 repete a pose do 577 e ainda lembra foice ou canivete; v3 é legível, mas parece faca. v2 é a usada.
 
 ## Não encontrei
 - Quadro com a flor de cerejeira inteira ligada à Senbonzakura. As cinco pétalas vêm da flor real. A flor da 6ª Divisão, na prancha das divisões, é outra (camélia, segundo o que sei; a imagem não traz o nome).

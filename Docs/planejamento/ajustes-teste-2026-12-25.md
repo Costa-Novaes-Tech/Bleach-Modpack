@@ -121,6 +121,11 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 
 **Fome: feita (opção A, bolinhos de arroz).** Em combate fica em cima dos itens 5 a 9; fora dele, no lugar de sempre, com a mesma arte. Meio bolinho vale meia unidade; com o efeito Fome eles ficam esverdeados; sem saturação tremem, menos com movimento reduzido. A regra de fome não mudou. [Rascunho](ajustes-teste/fome-opcoes.jpg), arte em `hud_fome.py`.
 
-**Círculo: desenho a aprovar, nada programado.** O usuário recusou ícones de ataque ("precisam significar mais, algo que identifique de verdade na obra") e pediu Hyōrinmaru invertida: cristal na Shikai, dragão na Bankai. Feito pelo `bleach-designer` com os quadros abertos: [prancha](ajustes-teste/emblemas/prancha.jpg) e [ficha com fontes, cores e diferenças](ajustes-teste/emblemas/ficha.md), gerador `hud_emblemas.py`. A [primeira ideia](ajustes-teste/circulo-ideia.jpg) fica só como registro. Em aberto: na Shikai da Benihime, cabo da espada ou chapéu do Urahara.
+**Círculo: aprovado e feito.** O usuário recusou ícones de ataque ("precisam significar mais, algo que identifique de verdade na obra") e pediu Hyōrinmaru com cristal na Shikai e dragão na Bankai. Desenho do `bleach-designer` com os quadros abertos: [prancha](ajustes-teste/emblemas/prancha.jpg), [ficha com fontes, cores e diferenças](ajustes-teste/emblemas/ficha.md), gerador `hud_emblemas.py`.
+
+- Escolhas dele: chapéu do Urahara na Shikai da Benihime (pode citar o portador, porque a espada é só dele); Nozarashi redesenhada como cutelo, porque a primeira parecia foice.
+- No código: `ReleaseMark` guarda cor, segunda cor e emblema de cada espada e forma; o emblema pousa no círculo ao liberar (parado com movimento reduzido). GameTest novo exige emblema e cor própria para todas.
+- [As onze formas gravadas no jogo](ajustes-teste/circulo-no-jogo.jpg).
+- A [primeira ideia](ajustes-teste/circulo-ideia.jpg) fica só como registro.
 
 **Teste do chefe:** esqueletos salvos no mundo de teste atiravam no alvo e derrubavam `clearingTargetDuringWindup...`. A arena agora tira monstros que sobraram antes de começar; nenhuma exigência do teste mudou.

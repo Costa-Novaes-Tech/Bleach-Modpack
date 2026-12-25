@@ -2,6 +2,8 @@ package com.bleachmod.client.hud.posture;
 
 import com.bleachmod.mixin.client.GuiMessageAccessor;
 import com.bleachmod.Reference;
+import com.bleachmod.client.hud.FoodHud;
+import com.bleachmod.client.hud.ReleaseMark;
 import com.bleachmod.client.ClientVisualConfig;
 import com.bleachmod.client.gui.layout.LayoutScreen;
 import com.bleachmod.client.input.ModKeybinds;
@@ -105,9 +107,11 @@ public final class CombatBarHud {
         return visible() && new SlotStatus.Layout(screenWidth, false).beltShown();
     }
 
-    /** Colour of the release that is on, 0 without one. */
-    public static int releaseColor(PlayerData data) {
-        return SlotState.released(data) ? SlotState.formTheme(data).color : 0;
+    /** The release that is on, null without one. */
+    public static ReleaseMark release(PlayerData data) {
+        if (!SlotState.released(data)) return null;
+        if (SlotState.quincy(data)) return ReleaseMark.VOLLSTANDIG;
+        return ReleaseMark.of(data.getCharacter().getZanpakutoIdentity(), data.getCharacter().getActiveForm());
     }
 
     @SubscribeEvent
@@ -348,7 +352,7 @@ public final class CombatBarHud {
     /** Rice balls over the belt, in full size: only their place follows the scale of the bar. */
     private static void food(GuiGraphics g, SlotStatus.Layout layout, int width, int height) {
         float scale = layout.scale(), centre = width / 2F, right = layout.beltX() + 5 * layout.beltStep() - 1;
-        com.bleachmod.client.hud.FoodHud.belt(g, centre + (layout.beltX() - centre) * scale, centre + (right - centre) * scale, height - 34 * scale);
+        FoodHud.belt(g, centre + (layout.beltX() - centre) * scale, centre + (right - centre) * scale, height - 34 * scale);
     }
 
     private static void belt(Minecraft mc, GuiGraphics g, SlotStatus.Layout layout, int y, SlotState.Theme theme) {

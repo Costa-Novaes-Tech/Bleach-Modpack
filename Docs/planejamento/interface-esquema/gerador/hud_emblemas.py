@@ -84,8 +84,8 @@ def cord_bow(e,x,y,s=1.,red=('#E3203F','#FF8093','#8E0C26')):
     e.part(M(('e',x,y,2.3*s,2.4*s)),*red)
 def tassel(e,x,y,L,w=2.5,red=('#E3203F','#FF8093','#8E0C26')):
     m=M(('p',[(x-1.2,y),(x+1.2,y),(x+w,y+L),(x-w,y+L)])); e.part(m,*red); e.on(M(('l',[(x,y+3),(x,y+L-1)],1))&m,red[2]); e.on(M(('p',[(x-1.6,y),(x+1.6,y),(x+1.6,y+1.6),(x-1.6,y+1.6)])),'#F2C65A')
-def benihime_shikai():
-    """the hilt nobody else has (chapter 65): long gold collar, crimson cord tied in a bow, bent end with a tassel"""
+def benihime_shikai_b():
+    """second option: the hilt nobody else has (chapter 65): long gold collar, crimson cord tied in a bow, bent end with a tassel"""
     e=E('#1E040C'); K=(17.4,14.4); t=lambda P: at(P,*K,42); R=('#F0284A','#FF9AAA','#A00E2C')
     h=M(('l',t([(0,0),(11.6,0)])+[(31,22.6)],5.2)); e.part(h,'#4A4358','#A79EC0','#2A2234')
     for u in (4.6,8.4,12): e.on(M(('p',t([(u-1.4,-1.4),(u+1.4,-1.4),(u+1.4,1.4),(u-1.4,1.4)]))),'#F4E9D2')
@@ -96,8 +96,8 @@ def benihime_shikai():
     for P,H in ((curve([(16,17.6),(10.4,13.4),(4,13.8),(1.8,18),(4.6,21.4),(11,21)],True,5),[(11,17),(6,15.8),(4.4,17.8),(6.4,19.2)]),(curve([(16.4,18),(9.6,19.8),(5,24.4),(6.6,28.6),(11.4,28.2),(15.6,23)],True,5),[(12.8,21.4),(8.4,24.6),(8.6,26.4),(11,25.8)])):
         e.part(M(('p',P)),*R); e.on(M(('p',H)),'#5C0618')
     e.part(M(('l',t([(1.6,-2.6),(1.6,3.4)]),3)),*R); return e
-def benihime_shikai_b():
-    """second option: the striped hat of the owner, over the fair hair"""
+def benihime_shikai():
+    """the striped hat of the owner, over the fair hair"""
     e=E('#1E040C')
     for f in (0,1):
         P=[(8,22),(6.4,30.6),(9.6,29),(9.8,34),(13.4,30.6),(14.6,34.4),(17,22)]; e.part(M(('p',mir(P) if f else P)),'#E9CF7E','#FFF0B4','#AE8A3C')
@@ -168,17 +168,21 @@ def hyorinmaru_bankai():
     for x,L in ((24.8,3),(28.4,3.2),(32.2,3.8)): e.on(s_([(x-1.3,22.4),(x+1.5,22.4),(x+.4,22.4+L)]),'#FFFFFF')
     e.on(s_([(27,27.2),(29.4,28),(28.4,24.6)]),'#FFFFFF')
     e.on(s_([(20.4,12.6),(28,16),(26.4,18),(21.6,16.6)]),'#08203E'); e.px('#FF2E63',(22,14),(23,14),(23,15),(24,15),(25,15),(25,16),(24,16)); e.px('#FFD0DC',(23,14),(24,15)); e.px('#08203E',(34,18)); return e
+def cleaver(x,y,deg,L=26.,W=12.6,grip=9.5,tip=-.6,shaft=None,tas=(2.6,1.),tl=9.5,flip=1):
+    """the great cleaver, u from the tip to the grip and v from the back to the edge: wide plate, thick straight back, bright edge on the belly,
+    gold collar, green tassel. shaft = (points, width) in the same frame, instead of the grip in line"""
+    e=E('#140C06'); t=lambda P: at([(u,v*flip) for u,v in P],x,y,deg); wrap=('#E6D9BC','#FFFBEA','#A08C64')
+    S,w=shaft or ([(L+2,2.9),(L+4+grip,2.9)],4.2); g=M(('l',t(S),w)); e.part(g,*wrap); (a,b),(c,d)=S; n=math.hypot(c-a,d-b); q=math.degrees(math.atan2(d-b,c-a))
+    for k in range(1,int(n//3)+1): e.on(g&M(('l',t(at([(k*3-1,-3),(k*3+.6,3)],a,b,q)),1)),wrap[2])
+    belly=curve([(L+1,W-.6),(L*.72,W),(L*.42,W*.93),(L*.17,W*.62),(0,tip)],False,8)
+    bl=M(('p',t([(L*.27,.9),(L*.6,.2),(L+1,0)]+belly))); e.part(bl,'#3E3C4C'); e.on(bl&~M(('p',t([(-9,1.5),(L+9,1.3),(L+9,30),(-9,30)]))),'#7C7A94')
+    ed=bl&~M(('p',t([(L*.2,-4),(L+2,-4),(L+2,W*.66),(L*.72,W*.68),(L*.45,W*.56),(L*.27,W*.3)]))); e.on(ed,'#E8ECF4'); e.on(ed&sh(~ed&bl,-1,1),'#A6AEC4'); e.on(ed&~sh(bl,1,0),'#FFFFFF')
+    c=M(('p',t([(L-.6,-1.4),(L+4.4,-1),(L+4.6,W*.62),(L+5,W+.8),(L-.4,W+1.2),(L+.8,W*.62)]))); e.part(c,'#E9BE4A','#FFF0AA','#98701E'); e.on(M(('l',t([(L+2.2,1.6),(L+2.3,W*.62)]),1.2)),'#98701E')
+    X,Y=t([(L+tas[0],tas[1])])[0]; T=M(('p',[(X-1.4,Y),(X+1.4,Y),(X+3,Y+tl*.55),(X+2.8,Y+tl),(X+1.3,Y+tl-1.6),(X+.1,Y+tl+.8),(X-1.3,Y+tl-1.6),(X-2.8,Y+tl-.4),(X-3,Y+tl*.5)])); e.part(T,'#3F8A56','#84CC8E','#1E4E30'); e.on(T&M(('l',[(X,Y+2.4),(X,Y+tl-1.4)],1)),'#1E4E30'); return e
+NOZ=dict(v1=lambda:cleaver(3,27.6,-28,27,13.6,shaft=([(29,-1.6),(3,-8.2)],3),tl=8.6,flip=-1),v2=lambda:cleaver(35.6,5.6,135,24.6,14.2,11.6,tas=(3.2,.4),tl=8.6),v3=lambda:cleaver(6.4,3.6,46,22,15,9.6,tas=(2.4,13.8),tl=5.6))
 def nozarashi_shikai():
-    """the cleaver of chapter 577: black blade with a hammered bright edge, gold collar, green tassel, bandaged shaft"""
-    e=E('#140C06')
-    sf=M(('l',[(8.6,33.6),(28.6,12.6)],3)); e.part(sf,'#E6D9BC','#FFFBEA','#A08C64')
-    for k in range(5): x,y=10.6+k*3.6,31.5-k*3.78; e.on(sf&M(('l',[(x-1.6,y-.8),(x+1.6,y+1.4)],1)),'#A08C64')
-    bl=M(('p',curve([(27.8,3.0),(17,4.6),(8,11.4),(2.8,20),(1.4,26.4)],False,6)+curve([(1.4,26.4),(8,21.6),(16,18.8),(24,17.2),(30.4,14.4)],False,6))); e.part(bl,'#3C3A48',None,'#262430')
-    ed=bl&~M(('p',curve([(30,7.4),(19,9),(11,14),(5.4,21),(1.4,26.4)],False,6)+[(8,21.6),(16,18.8),(24,17.2),(34,15)])); e.on(ed,'#E8ECF4'); e.on(ed&~(sh(ed,1,0)&sh(ed,0,1)),'#FFFFFF')
-    inn=ed&~sh(ed,-1,-1); e.on(inn,'#A6AEC4')
-    e.part(M(('p',curve([(29.8,16),(27.4,21),(27.6,26),(25.8,31.4),(29,29.4),(29.6,32.4),(31.8,29.6),(33.6,31),(34.4,26),(34.6,20),(33.4,15.6)],False,1))),'#3F8A56','#84CC8E','#1E4E30')
-    for x in (30,32): e.on(M(('l',[(x+.5,19),(x+.3,27)],1)),'#1E4E30')
-    e.part(M(('p',[(26,3.2),(31.6,3),(35,15),(29.4,17.4)])),'#E9BE4A','#FFF0AA','#98701E'); e.on(M(('l',[(29.4,6.4),(31.2,13)],1.2)),'#98701E'); return e
+    """the cleaver: blade of chapter 577, grip in line with the back as in chapter 669"""
+    return NOZ['v2']()
 def nozarashi_bankai():
     """the oni: red skin, two crests, black marks, white eyes, the grin"""
     e=E('#160308')
@@ -261,7 +265,7 @@ def prancha():
         T(t,20,y,3); y+=28
         for i,q in enumerate(E_): c.im.alpha_composite(real(orb(q,w=94),k),(14+i*step,y))
         y+=round(118*k)+20
-    return c
+    c.orb,c.real=orb,real; return c
 if __name__=='__main__':
     for k,f in E_.items(): f().img().save(OUTD+('emblema_quincy.png' if k=='quincy' else f'emblema_{k}.png'))
     for k,f in ALT.items(): f().img().save(OUTD+f'opcao_b_{k}.png')
