@@ -189,7 +189,8 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 ## 6. Com a equipe
 
 - **Levar o trabalho para a `main`:** esta branch tem mais de 130 commits à frente dela e nenhum atrás. Quanto mais esperar, mais difícil fica para os outros.
-- **B0:** a conversa com o João Pedro. Entram nela dois avisos: a boneca gigante da Bankai da Benihime **deve perder as mangas**, como na obra (decisão do usuário em 24/12, confirmada junto da aprovação do espírito sem mangas; modelo do João Pedro, não mexer antes de combinar), e as asas do Hakuteiken mudaram.
+- **B0:** a conversa com o João Pedro. Entram nela dois avisos: a boneca gigante da Bankai da Benihime **perdeu as mangas**, como na obra (autorizado pelo usuário e feito em 24/12 na nossa branch, pelo gerador do João Pedro; a versão dele do modelo ainda tem mangas e mechas novas, juntar as duas na conversa. [Antes e depois](b4-questlines/boneca-bankai-sem-mangas.jpg)), e as asas do Hakuteiken mudaram.
+- **Defeito anterior, a corrigir:** quando a boneca da Bankai surge ou reaparece fora da cena de entrada, a cortina preta aparece parada por alguns quadros e esconde a boneca; em um quadro ela some. Visto na captura de 24/12, com e sem as mangas, em cliente lento. Causa ainda não confirmada; a suspeita é a pose de repouso do modelo desenhada antes de a animação começar.
 - **Higiene do repositório:** adiada até o usuário falar com a equipe.
 - **Mapas:** posições definitivas da Soul Society para o B6.
 - **`Docs/README.md`:** descreve o projeto de setembro e outubro. Atualizar junto da higiene.
