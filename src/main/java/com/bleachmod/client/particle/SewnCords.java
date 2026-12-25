@@ -10,5 +10,7 @@ public final class SewnCords {
     /** At most 24 points. */
     public static void point(int i, double x, double y, double z, double half) { CrimsonThread.set(i, x, y, z, half); }
     public static void stroke(int points, double away) { if (points > 1) CrimsonThread.cord(points, away); }
+    /** Flat on the floor: where a thread goes in. */
+    public static void hole(double x, double y, double z, double r) { for (int i = 0; i < 8; i += 2) { double a = i * Math.PI / 4; CrimsonThread.vertex(x, y, z, CrimsonThread.DARK, 255); for (int j = 0; j < 3; j++) CrimsonThread.vertex(x + Math.cos(a + j * Math.PI / 4) * r, y, z + Math.sin(a + j * Math.PI / 4) * r, CrimsonThread.DARK, 255); } }
     public static void hand(VertexConsumer to) { SenkeiSwords.hand(to); }
 }

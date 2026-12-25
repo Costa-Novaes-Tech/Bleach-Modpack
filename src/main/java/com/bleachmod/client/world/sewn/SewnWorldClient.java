@@ -98,10 +98,11 @@ public final class SewnWorldClient {
         boolean solid = e.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES, shine = e.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES; if (!solid && !shine || world == null || world != Minecraft.getInstance().level || !here(world) || bare) return;
         long began = System.nanoTime(); var buffers = Minecraft.getInstance().renderBuffers().bufferSource(); var stack = RenderSystem.getModelViewStack(); stack.pushPose(); stack.mulPoseMatrix(e.getPoseStack().last().pose()); RenderSystem.applyModelViewMatrix();
         float partial = e.getPartialTick(); var eye = e.getCamera().getPosition(); cx = center.getX() + .5 - eye.x; cy = FEET - eye.y; cz = center.getZ() + .5 - eye.z; double t = named(partial); boolean still = VisualComfort.reducedMotion();
+        float fogFrom = RenderSystem.getShaderFogStart(), fogTo = RenderSystem.getShaderFogEnd(); RenderSystem.setShaderFogStart(50); RenderSystem.setShaderFogEnd(190); // steel and thread are seen from further than the floor
         if (solid) { needle(t, still, partial, e.getProjectionMatrix()); cloths(partial, still, buffers); } else pose(t, still, partial);
         if (shine && kind == Kind.ARRIVAL && !still) glow(buffers, age(partial));
-        SewnCords.begin(shine); threads(t, still, partial); steps(world.getGameTime() + partial); var type = solid ? Types.SOLID : Types.SHINE; SewnCords.hand(buffers.getBuffer(type)); buffers.endBatch(type);
-        stack.popPose(); RenderSystem.applyModelViewMatrix(); sceneNs = (solid ? 0 : sceneNs) + System.nanoTime() - began;
+        SewnCords.begin(shine); threads(t, still, partial, shine); steps(world.getGameTime() + partial); var type = solid ? Types.SOLID : Types.SHINE; SewnCords.hand(buffers.getBuffer(type)); buffers.endBatch(type);
+        RenderSystem.setShaderFogStart(fogFrom); RenderSystem.setShaderFogEnd(fogTo); stack.popPose(); RenderSystem.applyModelViewMatrix(); sceneNs = (solid ? 0 : sceneNs) + System.nanoTime() - began;
     }
     /** Middle of the place, from the camera. */
     private static double cx, cy, cz; private static final Matrix4f NEEDLE = new Matrix4f(); private static final Vector3f EYE = new Vector3f();
@@ -134,18 +135,20 @@ public final class SewnWorldClient {
     /** From one place over a second to a third, as much of it as {@code from..to}. */
     private static void line(double[] a, double[] c, double[] b, double from, double to, double half) { int n = 22; double away = 1e9; for (int i = 0; i < n; i++) { var p = bend(a, c, b, from + (to - from) * i / (n - 1)); away = Math.min(away, far(p)); SewnCords.point(i, p[0], p[1], p[2], half * (1 + far(p) * .022)); } SewnCords.stroke(n, away); }
 
-    private static void threads(double t, boolean still, float partial) {
+    private static void threads(double t, boolean still, float partial, boolean shine) {
         double[] top = {EYE.x, EYE.y, EYE.z}; double fade = still && t > 0 && t < NAME ? smooth(Math.abs(t - NAME / 2.0) / 16) : 1;
         // To her hand, once she is at her place, until the name makes her let go.
         var doll = doll(); double held = kind == Kind.ARRIVAL ? smooth((age(partial) - THERE) / 14) : 1, gone = still ? smooth(t / 14) : smooth((t - 14) / 16);
-        if (doll != null && gone < 1 && (kind != Kind.ARRIVAL || age(partial) > THERE)) { var hand = SpiritHands.left(doll); if (hand != null) { double[] h = {hand.x - cx0(), hand.y - cy0(), hand.z - cz0()}, over = {top[0] + (h[0] - top[0]) * .85, top[1] - .5, top[2] + (h[2] - top[2]) * .55}; line(top, over, h, 0, held * (1 - gone), still ? .05 * (1 - gone) : .05); } }
+        if (doll != null && gone < 1 && (kind != Kind.ARRIVAL || age(partial) > THERE)) { var hand = SpiritHands.left(doll); if (hand != null) { double[] h = {hand.x - cx0(), hand.y - cy0(), hand.z - cz0()}, over = {top[0] + (h[0] - top[0]) * .95, top[1] - .4, top[2] + (h[2] - top[2]) * .5}; line(top, over, h, 0, held * (1 - gone), still ? .05 * (1 - gone) : .05); } }
         // From the eye to the stitch it is in: the first one, or the one that is being pulled out.
         double i = still ? 0 : clamp((t - 10) / 40) * (SewnRoom.STITCHES - 1); int n = (int) i; double[] a = SewnRoom.stitch(n), b = SewnRoom.stitch(Math.min(SewnRoom.STITCHES - 1, n + 1)); double f = i - n; double[] end = {cx + a[0] + (b[0] - a[0]) * f, cy + a[1] + (b[1] - a[1]) * f, cz + a[2] + (b[2] - a[2]) * f}; double free = smooth((t - 50) / 24);
         double[] loose = {top[0] + 2.6, top[1] - 13, top[2] + 1.5}; for (int k = 0; k < 3; k++) end[k] += (loose[k] - end[k]) * free; double slack = still ? 1 : 1 - smooth(t / 12) + free; double[] over = {(top[0] + end[0]) / 2 + 2.4 * slack, (top[1] + end[1]) / 2 - 2.0 * slack, (top[2] + end[2]) / 2 + .8 * slack}; if (fade > .02) line(top, over, end, 0, 1, .05 * fade);
+        // What is left of the thread where the needle stood: two ends that stand up out of the seam and sway.
+        double ends = still ? t >= NAME / 2.0 ? fade : 0 : smooth((t - 44) / 26); if (ends > .02) for (int side = -1; side <= 1; side += 2) { double away = 1e9; for (int j = 0; j < 14; j++) { double u = j / 13.0, sway = still ? 0 : Math.sin((world.getGameTime() % 100000 + partial) * .05 + u * 3 + side) * .22 * u, x = cx + side * (.35 + 2.1 * Math.sin(u * 2.2) * (.35 + .65 * u) + .5 * Math.sin(u * 6.5) * u) * ends + sway, y = cy + .1 + 5.2 * u * ends, z = cz + SewnLayout.NEEDLE + .5 * Math.sin(u * 5 + side); away = Math.min(away, Math.sqrt(x * x + y * y + z * z)); SewnCords.point(j, x, y, z, .055 * (1 - .5 * u)); } SewnCords.stroke(14, away); }
         // Large stitches on the floor, past the needle.
         for (int k = 0; k < SewnRoom.FLOOR_STITCHES; k++) {
-            double out = still ? smooth((t - 6) / 60) : loose(k, SewnRoom.STITCHES, t); if (out >= 1) continue; var m = SewnRoom.stitch(k); double lean = (k % 2 == 0 ? .5 : -.4) * (.7 + .6 * SewnMesh.dice(k, 22)); int side = k % 2 == 0 ? 1 : -1, points = 9; double x = cx, y = cy, z = cz + m[2], away = Math.sqrt(x * x + y * y + z * z), run = still ? 0 : out;
-            for (int j = 0; j < points; j++) { double u = -1 + 2 * (1 - run) * j / (points - 1), bow = 1 - u * u; SewnCords.point(j, x + side * u * 2.7, y + .05 + .62 * bow + 1.4 * run * bow, z + lean * u, (j == 0 || j == points - 1 ? .06 : .11) * (still ? 1 - out : 1)); } SewnCords.stroke(points, away);
+            var m = SewnRoom.stitch(k); double lean = (k % 2 == 0 ? .5 : -.4) * (.7 + .6 * SewnMesh.dice(k, 22)); if (!shine) for (int s = -1; s <= 1; s += 2) SewnCords.hole(cx + s * 2.62, cy + .012, cz + m[2] + s * (k % 2 == 0 ? 1 : -1) * lean * .97, .19); double out = still ? smooth((t - 6) / 60) : loose(k, SewnRoom.STITCHES, t); if (out >= 1) continue; int side = k % 2 == 0 ? 1 : -1, points = 9; double x = cx, y = cy, z = cz + m[2], away = Math.sqrt(x * x + y * y + z * z), run = still ? 0 : out;
+            for (int j = 0; j < points; j++) { double u = -1 + 2 * (1 - run) * j / (points - 1), bow = 1 - u * u; SewnCords.point(j, x + side * u * 2.62, y - .03 + .66 * bow + 1.4 * run * bow, z + lean * u, (j == 0 || j == points - 1 ? .06 : .11) * (still ? 1 - out : 1)); } SewnCords.stroke(points, away);
         }
     }
     private static double cx0() { return center.getX() + .5 - cx; } private static double cy0() { return FEET - cy; } private static double cz0() { return center.getZ() + .5 - cz; }

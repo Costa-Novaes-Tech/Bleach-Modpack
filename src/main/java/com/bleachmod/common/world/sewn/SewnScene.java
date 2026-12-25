@@ -11,7 +11,7 @@ public final class SewnScene {
     /** From here on she stands at her place and holds the thread. */
     public static final int THERE = 88;
     /** Where the cloths stand and where she stops, from the middle of the place. */
-    public static final double CLOTH_X = 0, CLOTH_Z = -9.6, SPOT_X = -2.4, SPOT_Z = -6.2;
+    public static final double CLOTH_X = 0, CLOTH_Z = -9.6, SPOT_X = -2.2, SPOT_Z = -5;
     /** How far each half of the sky goes to its side, in radians. */
     public static final double DOOR = .74;
     private SewnScene() { }
@@ -22,10 +22,13 @@ public final class SewnScene {
     // ---- arrival ----
     /** 0..1: how tall the cloths are. They go back into the floor at the end. */
     public static double tall(double t) { return smooth(t / 24) * (1 - smooth((t - 86) / 24)); }
-    /** 0..1: how open they are in front. First a slit, as long as a breath, then all of it. */
-    public static double slit(double t) { return .10 * smooth((t - 32) / 6) + .90 * smooth((t - 42) / 20); }
+    /** How open they are in front, 1 would be a quarter of a turn. First a line of light, as long as a breath, then just enough for her. */
+    public static double slit(double t) { return .07 * smooth((t - 32) / 6) + .45 * smooth((t - 42) / 18); }
     /** 0..1: how far she has come. */
     public static double way(double t) { return smooth((t - 50) / 36); }
+    /** Straight out of the slit first, then to her side of the seam. */
+    public static double x(double way) { return CLOTH_X + (SPOT_X - CLOTH_X) * way * way; }
+    public static double z(double way) { return CLOTH_Z + (SPOT_Z - CLOTH_Z) * way; }
 
     // ---- the name ----
     /** 0..1: how far the needle is out of the floor and up. */

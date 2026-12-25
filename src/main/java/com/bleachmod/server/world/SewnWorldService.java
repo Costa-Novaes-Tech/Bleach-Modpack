@@ -62,7 +62,7 @@ public final class SewnWorldService {
     }
     /** Between the cloths and her place, looking at the middle. */
     private static void settle(Stage s, double way) {
-        double x = Mth.lerp(way, SewnScene.CLOTH_X, SewnScene.SPOT_X), z = Mth.lerp(way, SewnScene.CLOTH_Z, SewnScene.SPOT_Z); var at = s.at(x, z); float yaw = (float) Math.toDegrees(Math.atan2(x * way, -z)); s.spirit.moveTo(at.x, at.y, at.z, yaw, 0); s.spirit.setYBodyRot(yaw); s.spirit.setYHeadRot(yaw); s.spirit.setDeltaMovement(Vec3.ZERO);
+        double x = SewnScene.x(way), z = SewnScene.z(way); var at = s.at(x, z); float yaw = (float) Math.toDegrees(Math.atan2(x, -z)); s.spirit.moveTo(at.x, at.y, at.z, yaw, 0); s.spirit.setYBodyRot(yaw); s.spirit.setYHeadRot(yaw); s.spirit.setDeltaMovement(Vec3.ZERO);
     }
 
     @SubscribeEvent public static void onServerTick(TickEvent.ServerTickEvent e) { if (e.phase == TickEvent.Phase.END) tick(); }
