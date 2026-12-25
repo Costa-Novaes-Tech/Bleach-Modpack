@@ -357,7 +357,7 @@ Entram também os 10 pares, o céu com a lua, a névoa e a luz, e a cena do nome
 
 ## 14. Mundo da Senbonzakura completo (24 e 25/12)
 
-**Estado:** pronto para o usuário ver e aprovar. Sem missão, sem duelo e com a trava da Shikai ainda desligada.
+**Estado:** aprovado pelo usuário em 25/12, com dois ajustes (no fim desta seção). Sem missão, sem duelo e com a trava da Shikai ainda desligada.
 
 ![Desenho aprovado e jogo, lado a lado](mundo-senbonzakura-comparacao.jpg)
 
@@ -443,3 +443,33 @@ O cenário é criação nossa. Só a forma e a posição das lâminas seguem a o
 - A entrada pelo Jinzen num cliente, porque a trava está desligada.
 - As técnicas da Shikai batendo no cenário (critério 9): fica para o duelo.
 - Distância de visão abaixo de 12: a névoa fecha antes, por conta, mas não vi.
+
+### Os dois ajustes depois da aprovação (25/12)
+
+O usuário aprovou o mundo com dois ajustes.
+
+**1. Ondas ao andar: feito.** Vídeos: [terceira pessoa](mundo-senbonzakura-andar-terceira-pessoa.mp4), [de lado](mundo-senbonzakura-andar-de-lado.mp4), [primeira pessoa](mundo-senbonzakura-andar-primeira-pessoa.mp4), [salto](mundo-senbonzakura-andar-salto.mp4), [movimento reduzido](mundo-senbonzakura-andar-reduzido.mp4).
+- Uma onda por passada, no pé que pisa, no mesmo ritmo da animação das pernas. Nasce pequena, cresce, afina e some.
+- Alcance: 0,8 bloco agachado, 1,9 andando, 2,5 correndo. Queda de salto, de 2,4 a 5. Shunpo, uma onda na saída e outra na chegada.
+- Vale para todo jogador e para o espírito. Parado, só a onda lenta. No movimento reduzido, metade das passadas e quase sem crescer.
+- **Em primeira pessoa, olhando para a frente, ninguém vê os próprios pés.** Só para o próprio jogador, a onda nasce 2,7 blocos à frente. Olhando para baixo, ela volta para o pé.
+- O bloco da água deixou de soltar farelos quando alguém corre ou cai nele.
+
+| Custo do quadro (mediana, 854 x 480) | Antes | Depois |
+|---|---|---|
+| Parado | 19,3 ms | 18,8 ms |
+| Andando | 19,6 ms | 19,8 ms |
+| Correndo | 18,7 ms | 19,8 ms |
+
+A diferença está dentro do ruído. O limite de anéis subiu de 36 para 110. Só cliente, sem pacote novo.
+
+**2. Fundo mais escuro: teste, à espera da escolha do usuário.** Vídeos da cena do nome: [B](mundo-senbonzakura-fundo-b-nome.mp4), [C](mundo-senbonzakura-fundo-c-nome.mp4).
+
+![A atual, B um pouco mais escuro, C mais escuro](mundo-senbonzakura-fundo-abc.jpg)
+
+- Mudam só o céu, a névoa, o halo da lua e o reflexo do céu. A lua, as lâminas, as árvores e o samurai não mudam.
+- **O padrão continua A.** No jogo, `/bleachfundo a`, `b` ou `c` troca na hora, até fechar o jogo. Também vale `-Dbleachmod.mirrorBackdrop=B`.
+- Nos quadros, as árvores do fundo continuam rosadas em B e C, e o fio das lâminas aparece mais do que em A.
+- Depois da escolha, tirar o comando e as variantes que sobrarem.
+
+**Não verificado neste ajuste:** ondas de outro jogador real e do samurai andando, Shunpo de verdade (o vídeo usa um salto de posição de 7 blocos), e B e C na chegada com a névoa abrindo.

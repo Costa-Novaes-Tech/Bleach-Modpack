@@ -27,4 +27,7 @@ public final class MirrorBlock extends HalfTransparentBlock {
     @Override public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) { return true; }
     @Override public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) { return 0; }
     @Override public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) { return 1; }
+    /** Whoever runs or lands on water raises waves, which the client draws, and no crumbs of a block. */
+    @Override public boolean addRunningEffects(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) { return true; }
+    @Override public boolean addLandingEffects(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, BlockState under, net.minecraft.world.entity.LivingEntity entity, int count) { return true; }
 }
