@@ -354,3 +354,92 @@ Nada passou do limite, então não proponho corte agora. Se a troca do nome trav
 3. **A água fica azul-acinzentada de dia.** Na dimensão ela é sempre roxo-escura.
 
 Entram também os 10 pares, o céu com a lua, a névoa e a luz, e a cena do nome, medida antes do acabamento. O resultado vai para a seção 14.
+
+## 14. Mundo da Senbonzakura completo (24 e 25/12)
+
+**Estado:** pronto para o usuário ver e aprovar. Sem missão, sem duelo e com a trava da Shikai ainda desligada.
+
+![Desenho aprovado e jogo, lado a lado](mundo-senbonzakura-comparacao.jpg)
+
+| Vídeo | Normal | Movimento reduzido |
+|---|---|---|
+| Chegada | [ver](mundo-senbonzakura-chegada.mp4) | [ver](mundo-senbonzakura-chegada-reduzido.mp4) |
+| Avenida em primeira pessoa | [ver](mundo-senbonzakura-avenida.mp4) | [ver](mundo-senbonzakura-avenida-reduzido.mp4) |
+| Cena do nome | [de trás](mundo-senbonzakura-nome.mp4), [primeira pessoa](mundo-senbonzakura-nome-primeira-pessoa.mp4) | [de trás](mundo-senbonzakura-nome-reduzido.mp4) |
+
+**Como ver no jogo:** `/bleachdev innerworld scene arrival` monta o lugar, leva o jogador e põe o samurai à frente. `scene name` toca a cena do nome, uma vez por visita. `scene trees` volta às árvores. `/bleachdev innerworld leave` sai.
+
+### A cena do nome, medida antes do acabamento
+
+Protótipo: todos os blocos da cena trocados de verdade, em cima e embaixo, de 2,7 a 3,2 mil por par.
+
+| 854 x 480, desenho pelo processador | Mediana | 95% | Pior |
+|---|---|---|---|
+| Quadro parado | 42,1 ms | 50,4 ms | 77,6 ms |
+| Quadro durante a troca | 42,4 ms | 52,2 ms | 74,3 ms |
+| Tick do servidor durante a troca | 3,2 ms | 7,5 ms | 11,2 ms |
+
+**A troca cabia inteira.** Não foi preciso cortar para 5 pares. O caro era a cena parada: só o chão custava 15 ms.
+
+**Solução escolhida:** as árvores de cima são blocos; as lâminas e tudo o que se vê na água são malhas prontas, desenhadas no cliente. Motivos:
+- Uma lâmina de blocos nunca teria fio limpo nem ponta inclinada, que era o primeiro ajuste pedido.
+- A malha sobe sem degraus. Com blocos, ela apareceria de uma vez.
+- O servidor troca só a parte de cima. As árvores se desfazem por cima da troca, que assim não aparece.
+
+### Medida da versão final
+
+| Cena | Mediana | 95% | Pior |
+|---|---|---|---|
+| Parado, 10 pares | 20,7 ms | 26,8 ms | 34,2 ms |
+| Cena do nome | 28,9 ms | 44,3 ms | 59,2 ms |
+| Cena do nome, reduzido | 25,9 ms | 33,7 ms | 40,2 ms |
+| Tick do servidor na cena do nome | 3,2 ms | 7,2 ms | 11,6 ms |
+
+- **Critério 10 (30 quadros por segundo, 33 ms):** a mediana passa. Nesta máquina sem placa de vídeo, parte dos quadros da cena normal passa de 33 ms.
+- **Chão:** é a própria dimensão, até onde a vista alcança, desenhado em placas de 2 x 2. Por isso não tem borda.
+- **Montagem:** 900 blocos por tick, começando na meditação do Jinzen. A fatia mais lenta levou 3,5 ms. Se faltar algo na hora de entrar, o resto é posto de uma vez: de 14 a 95 ms, e perto de 1 s na primeira entrada depois de abrir o mundo, que inclui criar o terreno.
+- **Sem clarão:** a média de brilho nunca muda mais de 1% de um quadro para o outro, nas duas cenas. Nada pisca, então o `FlashBudget` não precisou entrar.
+- **Pétalas:** no máximo 150, e 40 no reduzido. Os quadradinhos em que a árvore se desfaz são a própria árvore e não entram nessa conta.
+
+### As lâminas e a obra
+
+Vi, na galeria da Bleach Wiki, quadros dos eps. 52, 58, 240, 289 e 371 e dos caps. 142, 161 e 301. A comparação lado a lado foi entregue fora do repositório.
+
+| Ponto | Obra | Aqui |
+|---|---|---|
+| Fio e ponta | Fio para fora, ponta caindo para dentro da avenida | Igual |
+| Curva | Corpo quase reto, curva só no alto | Igual |
+| Faixa clara | Acompanha o fio até a ponta | Igual |
+| Pé | Anéis na água (ep. 240) | Igual, ao subir |
+| Proporção | Perto de 1 para 14 | 1 para 7,5, mais larga |
+| Quantidade | Fila cerrada, dezenas por lado | 10 por lado, a 14 blocos |
+| Cor | Aço cinza; rosa só quando se desfazem | Aço azulado com contorno rosa sempre |
+
+O cenário é criação nossa. Só a forma e a posição das lâminas seguem a obra.
+
+### O que ficou diferente do desenho e da ficha
+
+- **Fio:** a seção 13 o punha para dentro da avenida. Ficou para fora, como na obra.
+- **Lâmina:** 2,4 de largura por 18 de altura, no lugar de 3 por 16, para não parecer poste.
+- **Folhas:** bloco próprio (`inner_blossom`), porque o `cherry_leaves` tem salpicos verdes.
+- **Árvores:** a 20 blocos do centro, e não a 19. Com as raízes largas, só assim sobram os 34 livres.
+- **Primeiro par:** fica 15 blocos atrás do jogador, para o mundo não acabar às costas dele.
+- **Cena do nome:** 86 ticks (4,3 s). O último par começa em 3,6 s e precisa de tempo para terminar.
+- **Pétalas:** menos que no desenho, que mostra centenas. Vale o limite de 150.
+- **A espada no reflexo do samurai** não tem o brilho do desenho. É da sessão dos espíritos.
+- **Vista de cima da comparação:** a câmera do jogo está mais alta que a do desenho.
+
+### Entrada, saída e testes
+
+- Cada visita confere o lugar bloco a bloco antes de o jogador entrar, inclusive o emprestado. Cena cortada por saída, morte, queda ou travamento do servidor é consertada aí.
+- Quem já tinha a dimensão num mundo antigo tem o piso de pedra trocado por água quando o trecho carrega.
+- **Testes:** 785 de 785 GameTests, 8 deles deste mundo (área livre, montagem antes da entrada, um par de cada vez, cena cortada por saída, morte, queda ou outra dimensão, travamento, lugar emprestado sujo, dois jogadores, piso antigo). 288 de 288 regressões, 1 nova (a forma da lâmina).
+
+### O que não foi verificado
+
+- Placa de vídeo de verdade, shaders (Oculus) e gráficos rápidos ou fabulosos.
+- Os sons da chegada e do nome: a máquina de teste não tem áudio.
+- Dois clientes reais ao mesmo tempo, morte e queda reais no meio da cena, e um mundo antigo real. Isso foi testado só com jogadores falsos.
+- A entrada pelo Jinzen num cliente, porque a trava está desligada.
+- As técnicas da Shikai batendo no cenário (critério 9): fica para o duelo.
+- Distância de visão abaixo de 12: a névoa fecha antes, por conta, mas não vi.
