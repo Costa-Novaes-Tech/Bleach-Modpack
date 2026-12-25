@@ -29,7 +29,9 @@ record SlotState(SlotStatus.State state, Theme theme, @Nullable ResourceLocation
 
     /** Colours of a slot: frame, fill, highlights, and the key plate with the item frames. */
     record Theme(int color, int dark, int light, int plate) {
-        static final Theme SEALED = new Theme(0x5CAAE8, 0x14345C, 0xBEE2FF, 0x5CAAE8),
+        static final Theme SEALED = new Theme(0xA9B7C8, 0x3A4656, 0xE6EEF8, 0x8E9DB0),
+                /** A Quincy has no seal: out of Vollstandig the bar keeps the blue of the Reishi. */
+                QUINCY = new Theme(0x5CAAE8, 0x14345C, 0xBEE2FF, 0x5CAAE8),
                 HAKUDA = new Theme(0xF09634, 0x60300C, 0xFFDCA8, 0xF09634),
                 GREY = new Theme(0x6E7682, 0x22262E, 0x969CA6, 0x6E7682);
         private static final Map<ReleaseMark, Theme> RELEASES = new HashMap<>();
@@ -62,7 +64,7 @@ record SlotState(SlotStatus.State state, Theme theme, @Nullable ResourceLocation
 
     static Theme formTheme(PlayerData data) {
         var mark = CombatBarHud.release(data);
-        return mark == null ? Theme.SEALED : Theme.of(mark);
+        return mark != null ? Theme.of(mark) : quincy(data) ? Theme.QUINCY : Theme.SEALED;
     }
 
     static SlotState[] read(PlayerData data, CombatPosture posture, SlotStatus.Cooldown[] cooldowns, double now) {
