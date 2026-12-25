@@ -100,6 +100,11 @@ public final class CombatBarHud {
         return replacesHotbar() && !(Minecraft.getInstance().screen instanceof LayoutScreen);
     }
 
+    /** True while the item belt of the bar is on screen. */
+    public static boolean beltVisible(int screenWidth) {
+        return visible() && new SlotStatus.Layout(screenWidth, false).beltShown();
+    }
+
     /** Colour of the release that is on, 0 without one. */
     public static int releaseColor(PlayerData data) {
         return SlotState.released(data) ? SlotState.formTheme(data).color : 0;
@@ -239,6 +244,7 @@ public final class CombatBarHud {
             // Keys 5-9 still pick items.
             if (layout.beltShown()) belt(mc, g, layout, y, theme);
             g.pose().popPose();
+            food(g, layout, width, height);
             message(g, font, width, floor, now);
             return;
         }
@@ -300,6 +306,7 @@ public final class CombatBarHud {
         }
         if (layout.beltShown()) belt(mc, g, layout, y, theme);
         g.pose().popPose();
+        food(g, layout, width, height);
 
         if (!message(g, font, width, floor, now)) names(g, font, data, posture, slots, keys, theme, width, floor, now);
     }
@@ -336,6 +343,12 @@ public final class CombatBarHud {
             int right = layout.right() + 8 - (row - 4) * 6 / 26;
             g.fill(left, y + row, right, y + row + 1, 0x78040810);
         }
+    }
+
+    /** Rice balls over the belt, in full size: only their place follows the scale of the bar. */
+    private static void food(GuiGraphics g, SlotStatus.Layout layout, int width, int height) {
+        float scale = layout.scale(), centre = width / 2F, right = layout.beltX() + 5 * layout.beltStep() - 1;
+        com.bleachmod.client.hud.FoodHud.belt(g, centre + (layout.beltX() - centre) * scale, centre + (right - centre) * scale, height - 34 * scale);
     }
 
     private static void belt(Minecraft mc, GuiGraphics g, SlotStatus.Layout layout, int y, SlotState.Theme theme) {

@@ -89,8 +89,9 @@ public final class HollowBossGameTests {
         int y = h.getLevel().getMaxBuildHeight() - 40;
         GameTestStage.around(h, Vec3.atCenterOf(p.atY(y)), 24);
         var area = new AABB(p.getX() - 12, y - 2, p.getZ() - 12, p.getX() + 18, y + 12, p.getZ() + 24);
+        // Monsters too: skeletons saved with the test world used to shoot the target of a later run.
         h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, area,
-                mob -> mob.getTags().contains("boss_combat_fixture")).forEach(Entity::discard);
+                mob -> mob.getTags().contains("boss_combat_fixture") || mob instanceof net.minecraft.world.entity.monster.Enemy).forEach(Entity::discard);
         var originals = new LinkedHashMap<BlockPos, BlockState>();
         for (int x = -12; x <= 18; x++) for (int z = -12; z <= 24; z++) {
             var floor = new BlockPos(p.getX() + x, y - 1, p.getZ() + z);

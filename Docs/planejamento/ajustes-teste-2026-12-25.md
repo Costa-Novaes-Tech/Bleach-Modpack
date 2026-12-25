@@ -117,9 +117,10 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 - **Conferido forçando o estado no cliente de teste:** carga subindo no círculo e stamina esgotada.
 - **Falta ver em jogo:** ordem do Denreishinki no novo cartão, caminho fixado e Quincy.
 
-## 7. Fome e círculo da transformação (a aprovar)
+## 7. Fome e círculo da transformação
 
-Pedido do usuário depois de ver o HUD no jogo. Rascunhos feitos com `hud_circulo.py`; nada programado.
+**Fome: feita (opção A, bolinhos de arroz).** Em combate fica em cima dos itens 5 a 9; fora dele, no lugar de sempre, com a mesma arte. Meio bolinho vale meia unidade; com o efeito Fome eles ficam esverdeados; sem saturação tremem, menos com movimento reduzido. A regra de fome não mudou. [Rascunho](ajustes-teste/fome-opcoes.jpg), arte em `hud_fome.py`.
 
-- **Fome:** em combate, sobe para cima dos itens 5 a 9. [Duas opções](ajustes-teste/fome-opcoes.jpg): A, dez bolinhos de arroz; B (recomendada), barra no nosso estilo. Só muda o desenho; a fome continua igual.
-- **Círculo:** hoje toda Shikai é rosa e toda Bankai é roxa. [Ideia](ajustes-teste/circulo-ideia.jpg): cor e emblema próprios de cada Zanpakutō; na Bankai, outro emblema, segundo anel e mais chamas. Os emblemas do rascunho são ícones de técnicas que o mod já tem, só para mostrar a ideia. Os definitivos saem de estudo da obra pelo `bleach-designer`, com os quadros abertos.
+**Círculo: desenho a aprovar, nada programado.** O usuário recusou ícones de ataque ("precisam significar mais, algo que identifique de verdade na obra") e pediu Hyōrinmaru invertida: cristal na Shikai, dragão na Bankai. Feito pelo `bleach-designer` com os quadros abertos: [prancha](ajustes-teste/emblemas/prancha.jpg) e [ficha com fontes, cores e diferenças](ajustes-teste/emblemas/ficha.md), gerador `hud_emblemas.py`. A [primeira ideia](ajustes-teste/circulo-ideia.jpg) fica só como registro. Em aberto: na Shikai da Benihime, cabo da espada ou chapéu do Urahara.
+
+**Teste do chefe:** esqueletos salvos no mundo de teste atiravam no alvo e derrubavam `clearingTargetDuringWindup...`. A arena agora tira monstros que sobraram antes de começar; nenhuma exigência do teste mudou.
