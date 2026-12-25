@@ -43,6 +43,9 @@ public final class BenihimeMarionetteAnimatable implements GeoAnimatable {
     private String currentClip = CLIP_IDLE;
     private double currentTick = 0.0;
     private boolean forceRestart = false;
+    /** Ticks one clip takes to blend into the next. */
+    private static final int BLEND = 3;
+    private boolean posed = false;
 
     public void setClip(String clip) {
         String normalized = normalizeClip(clip);
@@ -59,6 +62,14 @@ public final class BenihimeMarionetteAnimatable implements GeoAnimatable {
 
     public void setTick(double tick) {
         this.currentTick = Math.max(0.0, tick);
+    }
+
+    /**
+     * The model at rest has its curtain closed at full size, and the clips of combat only keep it at no size: while a clip blends in, or a bone goes
+     * back to rest, the curtain would be seen shut in front of her. It belongs to the entrance and to the farewell, once this has drawn it open.
+     */
+    public boolean curtainShown() {
+        return CLIP_ENTRANCE.equals(currentClip) || CLIP_DISMISS.equals(currentClip) && currentTick >= BLEND;
     }
 
     public String getClip() {
@@ -104,7 +115,10 @@ public final class BenihimeMarionetteAnimatable implements GeoAnimatable {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "marionette", 3, state -> {
+        controllers.add(new AnimationController<>(this, "marionette", BLEND, state -> {
+            // Nothing to blend from the first time: she is born in her pose, not in the one of the model at rest.
+            state.getController().transitionLength(posed || CLIP_ENTRANCE.equals(currentClip) ? BLEND : 0);
+            posed = true;
             if (forceRestart) {
                 forceRestart = false;
                 state.getController().forceAnimationReset();

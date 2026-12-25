@@ -13,11 +13,11 @@ import java.util.function.Predicate;
 
 import static net.minecraft.commands.Commands.literal;
 
-/** /bleachdev sewn: the scenes of the inner world of Benihime without a quest. Takes the player there first when needed. */
+/** /bleachdev innerworld scene benihime: the scenes of the inner world of Benihime without a quest. Takes the player there first when needed. */
 final class SewnCommands {
     private SewnCommands() { }
     static void attach(LiteralArgumentBuilder<CommandSourceStack> root) {
-        root.then(literal("sewn").executes(DevCommandTree::help).then(literal("arrival").executes(c -> run(c, "arrival", SewnWorldService::arrive))).then(literal("name").executes(c -> run(c, "name", SewnWorldService::name))).then(literal("close").executes(c -> run(c, "close", SewnWorldService::reset))));
+        root.then(literal("innerworld").then(literal("scene").then(literal("benihime").executes(DevCommandTree::help).then(literal("arrival").executes(c -> run(c, "arrival", SewnWorldService::arrive))).then(literal("name").executes(c -> run(c, "name", SewnWorldService::name))).then(literal("close").executes(c -> run(c, "close", SewnWorldService::reset))))));
     }
     private static int run(CommandContext<CommandSourceStack> c, String what, Predicate<ServerPlayer> scene) throws CommandSyntaxException {
         var player = c.getSource().getPlayerOrException(); if (player.level().dimension() != BleachDimensions.INNER_WORLD_BENIHIME) {

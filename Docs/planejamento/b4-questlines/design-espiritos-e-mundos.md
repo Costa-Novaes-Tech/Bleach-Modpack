@@ -444,6 +444,11 @@ O cenário é criação nossa. Só a forma e a posição das lâminas seguem a o
 - As técnicas da Shikai batendo no cenário (critério 9): fica para o duelo.
 - Distância de visão abaixo de 12: a névoa fecha antes, por conta, mas não vi.
 
+### Revisão da sessão principal (25/12)
+
+- Sete vídeos vistos quadro a quadro e comparados com o ep. 240 e o cap. 301: lado do fio, ponta para dentro e fila até o fundo iguais. Diferem a cor (brilho rosa, pedido do usuário) e o tamanho.
+- 786 de 786 GameTests e **287** regressões. O 288 acima contou também a linha do resumo.
+
 ### Os dois ajustes depois da aprovação (25/12)
 
 O usuário aprovou o mundo com dois ajustes.
@@ -472,4 +477,69 @@ A diferença está dentro do ruído. O limite de anéis subiu de 36 para 110. S�
 - Nos quadros, as árvores do fundo continuam rosadas em B e C, e o fio das lâminas aparece mais do que em A.
 - Depois da escolha, tirar o comando e as variantes que sobrarem.
 
+**Testes:** 786 de 786 GameTests e 291 cenários de regressão, 3 novos (ritmo e lado das passadas, queda e Shunpo, forma da onda). `groundSlamRespectsWallsAndElevatedVictims` falhou em duas rodadas com o mundo de teste reaproveitado e passou com ele limpo. Parece sobra de rodada antiga, mas a causa exata não foi achada.
+
 **Não verificado neste ajuste:** ondas de outro jogador real e do samurai andando, Shunpo de verdade (o vídeo usa um salto de posição de 7 blocos), e B e C na chegada com a névoa abrindo.
+
+## 15. O mundo da Benihime no jogo (25/12)
+
+![O desenho aprovado e o jogo, nos mesmos ângulos](mundo-benihime-comparacao.jpg)
+
+Vídeos, sempre da câmera do jogador: [chegada](mundo-benihime-chegada.mp4), [andando](mundo-benihime-andando.mp4), [cena do nome](mundo-benihime-nome.mp4). Com movimento reduzido: [chegada](mundo-benihime-chegada-reduzido.mp4), [cena do nome](mundo-benihime-nome-reduzido.mp4).
+
+**Como ver no jogo:** `/bleachdev innerworld scene benihime arrival`, `name` e `close`. O comando leva o jogador até lá se ele estiver fora. `close` fecha o céu para ver de novo. Nenhuma missão chama as cenas ainda, e `ShikaiTrial.READY` continua vazio.
+
+**O que se vê**
+- **Chão:** porcelana marfim em placas de 13 x 17, com junta de um pixel. É a própria dimensão que o faz, então ele não acaba e nada precisa ser montado antes da visita.
+- **Costura do chão:** pano dobrado para fora dos dois lados, com bainha em relevo, pespontos na borda e linha grossa cruzando de um lado ao outro. O brilho virou um fio fino no meio.
+- **Sala de cortina:** pregas pretas que sobem e se fecham no alto, com a costura do norte até o topo. A malha é feita uma vez e guardada.
+- **Agulha:** 19 blocos, sem colisão, com um fio até a mão dela e outro até o primeiro ponto. Depois dela, a costura já está fechada, com um ponto grande a cada 3,6 blocos.
+- **Passos:** cada passo deixa um ponto cruzado, ligado ao anterior por um fio. Some em 5 s, no máximo 24.
+- **Chegada (5,6 s):** dois panos sobem do chão, fecham, uma fresta acende, ela sai por ela e pega a linha. Os panos descem de volta.
+- **Nome (4 s):** a agulha sai, os pontos se soltam um a um até o alto e o céu abre de baixo para cima, com seda clara e carmesim atrás.
+- **Movimento reduzido:** na chegada, os panos aparecem e somem no lugar, e ela já está lá. No nome, um céu dá lugar ao outro, sem linha correndo.
+
+**Comparado com a obra.** Quadros vistos: cap. 664 e 665, e o trecho da Bankai no ep. 408. Ficaram só na pasta temporária.
+
+| Na obra | Aqui |
+|---|---|
+| Primeiro uma fenda fina no escuro, depois ela na abertura | Mesma ordem |
+| Panos quase pretos, e dentro também é escuro | **Diferente:** panos roxo-escuros e luz rosada dentro, como no desenho aprovado |
+| A mão agarra a borda do pano antes de ela sair | **Não tem:** ela sai deslizando |
+| A costura é uma linha fina com tracinhos cruzando | O ponto dos passos e a linha do chão seguem isso |
+| Linha clara, quase branca, no anime; preta no mangá | Carmesim, como no desenho aprovado e nas técnicas do mod |
+
+O mundo em si é criação nossa: a obra não o mostra.
+
+**Medida** (tempo do quadro inteiro, 854 x 480, desenhado pelo processador). "Sem" é a mesma cena sem céu, agulha, linha e cenas:
+
+| Cena | Sem | Com | 5% piores, com |
+|---|---|---|---|
+| Parado, de fora | 25,2 ms | 29,9 ms | 33,8 ms |
+| Parado, primeira pessoa | não medido | 27,4 ms | 33,4 ms |
+| Chegada | 25,5 ms | 28,8 ms | 32,9 ms |
+| Nome | 27,9 ms | 28,0 ms | 33,5 ms |
+| Nome, movimento reduzido | não medido | 29,1 ms | 32,2 ms |
+
+- São medianas de 60 a 174 quadros, uma rodada só. No protótipo, com a máquina mais livre, a mesma cena parada custou 1,5 ms, e não 4,7. Leia como "de quase nada a 5 ms aqui".
+- As cinco cenas ficam acima de 30 quadros por segundo na mediana. Nos 5% piores encostam no limite (33,3 ms).
+- O que o jogo gasta para montar o desenho, fora a placa: céu 0,6 a 0,8 ms, resto 0,5 a 1,5 ms. Na chegada houve um quadro isolado de 10,8 ms, sem causa achada.
+- Nada precisou ser cortado do desenho.
+
+**O que ficou diferente do desenho**
+- O chão usa dois blocos novos em vez de `calcite`, `smooth_quartz` e `bone_block`: a junta fina não cabe num bloco comum, e a cor do desenho é única.
+- A costura, com pontos e bainha, é bem mais escura que no desenho. É o ajuste pedido.
+- No céu os pontos ficam a 6,8 blocos um do outro, e não a 3,6. De tão longe, 3,6 virava uma escada de linhas.
+- A sala tem 84 blocos de raio, então a cortina parece um pouco mais longe que no desenho.
+- Os dois panos fazem uma volta em torno dela, em vez de duas folhas retas: assim ela não aparece por trás nem de lado.
+
+**O que não foi verificado**
+- Placa de vídeo de verdade, shaders e Embeddium.
+- Servidor dedicado com dois clientes. Dois jogadores ao mesmo tempo só têm GameTest.
+- As técnicas da Shikai lá dentro: ainda são recusadas. O chão livre de 80 x 80 está testado, o alcance não.
+- Som: nenhuma das cenas tem.
+- Se alguém ainda lê a costura como sangue: quem decide é o olho do usuário.
+
+**Testes:** 786 de 786 GameTests, 6 novos (chão livre de 80 x 80, lugar sujo, lugar emprestado sujo, chegada, nome interrompido com dois jogadores ao mesmo tempo, cenas só no mundo certo). 287 de 287 regressões, 5 novas (sala, portas do céu, pontos, passos e panos).
+
+**Um teste antigo falhou uma vez em cinco rodadas:** `clearingTargetDuringWindupCancelsTheOriginalAttack`, do chefe Hollow (o alvo perdeu 4 de vida). Na rodada seguinte, com o mesmo código, passou. A causa não foi achada, e nada deste mundo mexe nesse chefe.

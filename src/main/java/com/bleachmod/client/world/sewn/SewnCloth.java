@@ -25,8 +25,8 @@ public final class SewnCloth extends SewnMesh {
     }
     private void piece(int side, int f, int part, int r) {
         double u0 = (f + ALONG[part]) / FOLDS, v0 = r / (double) ROWS, v1 = (r + 1.0) / ROWS; double[] a = at(side, f, part, v0), b = at(side, f, part + 1, v0), c = at(side, f, part + 1, v1), d = at(side, f, part, v1);
-        // Outside or inside, by where it is seen from.
-        double mx = (a[0] + c[0]) / 2, mz = (a[2] + c[2]) / 2; boolean outside = (eyeX - mx) * mx + (eyeZ - mz) * mz > 0; double low = .75 + .35 * v0, high = .75 + .35 * v1; int c0, c1;
+        // Outside or inside, by where it is seen from; folds at the sides still show their outside.
+        double mx = (a[0] + c[0]) / 2, mz = (a[2] + c[2]) / 2; boolean outside = (eyeX - mx) * mx + (eyeZ - mz) * mz > -.22 * Math.hypot(eyeX - mx, eyeZ - mz) * Math.hypot(mx, mz); double low = .75 + .35 * v0, high = .75 + .35 * v1; int c0, c1;
         if (outside) { int base = part == 0 ? mix(OUT, OUT_LIT, .3 + .4 * dice(f, side + 2)) : part == 1 ? OUT_DARK : mix(OUT, OUT_LIT, .9); c0 = c1 = base; { double warm = Math.exp(-f * .45) * (.10 + .75 * slit) * (1.1 - .7 * v0); c0 = mix(c0, 0x7A1A36, warm); c1 = mix(c1, 0x7A1A36, warm); } if (f == 0) { double glow = clamp(slit * 2); c0 = mix(c0, HEM, part == 0 ? .35 + .5 * glow : .3); c1 = mix(c1, HEM, .25 * glow); } }
         else { double middle = 1 - Math.abs(u0 - .82) * 2.2; int base = mix(IN, IN_LIT, clamp(middle) * .85); c0 = part == 0 ? base : mix(base, IN_DARK, part == 1 ? .5 : .15); c1 = mix(c0, IN_DARK, .15); }
         quad(a, b, c, d, alpha(shade(c0, low), alpha), alpha(shade(c1, low), alpha), alpha(shade(c1, high), alpha), alpha(shade(c0, high), alpha));

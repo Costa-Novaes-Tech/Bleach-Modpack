@@ -217,7 +217,7 @@ public final class InnerWorldService {
         level.getChunk(center);
         var spot = DangaiPassageService.findSafe(center, 0, 6, 2, 8, pos -> CampaignActivities.safeArrival(player, level, pos));
         if (spot.isEmpty()) return Block.UNAVAILABLE;
-        float yaw = MirrorWorldPlaces.receive(player, level, center, player.getYRot()); // The place is whole before anybody is in it.
+        float yaw = SewnWorldService.receive(level, center, MirrorWorldPlaces.receive(player, level, center, player.getYRot())); // The place is whole before anybody is in it.
 
         // Written before the move: from here on the save always knows the way back.
         data.getInnerWorld().begin(snapshot(player, data, level, center));

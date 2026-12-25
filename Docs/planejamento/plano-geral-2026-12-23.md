@@ -120,6 +120,8 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 **Mundo da Senbonzakura (25/12):** completo no jogo, com chegada e cena do nome, **aprovado pelo usuário** com dois ajustes: ondas ao andar (feito) e fundo mais escuro (três opções, à espera da escolha). Medidas, diferenças e pendências na [seção 14 do desenho](b4-questlines/design-espiritos-e-mundos.md).
 
+**Mundo da Benihime (25/12):** completo no jogo, com chegada e cena do nome, **à espera da aprovação do usuário pelos vídeos**. Medidas, diferenças e pendências na [seção 15 do desenho](b4-questlines/design-espiritos-e-mundos.md).
+
 - A Shikai é descoberta com Maestria 20 e não respeita arco nenhum. A regra H6 pede uma janela entre os arcos 02 e 03: **falta o arco exato**.
 - Prova da Shikai pelo Jinzen; a meditação depois da escolha hoje só mostra uma mensagem.
 - As questlines das duas são esboços sem conteúdo.
@@ -192,7 +194,7 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 
 - **Levar o trabalho para a `main`:** esta branch tem mais de 130 commits à frente dela e nenhum atrás. Quanto mais esperar, mais difícil fica para os outros.
 - **B0:** a conversa com o João Pedro. Entram nela dois avisos: a boneca gigante da Bankai da Benihime **perdeu as mangas**, como na obra (autorizado pelo usuário e feito em 24/12 na nossa branch, pelo gerador do João Pedro; a versão dele do modelo ainda tem mangas e mechas novas, juntar as duas na conversa. [Antes e depois](b4-questlines/boneca-bankai-sem-mangas.jpg)), e as asas do Hakuteiken mudaram.
-- **Defeito anterior, a corrigir:** quando a boneca da Bankai surge ou reaparece fora da cena de entrada, a cortina preta aparece parada por alguns quadros e esconde a boneca; em um quadro ela some. Visto na captura de 24/12, com e sem as mangas, em cliente lento. Causa ainda não confirmada; a suspeita é a pose de repouso do modelo desenhada antes de a animação começar.
+- **Cortina que piscava, corrigida em 25/12/2026** ([antes e depois](b4-questlines/boneca-bankai-cortina.jpg)). Eram duas causas. O modelo em repouso tem a cortina fechada, e a boneca nascia dessa pose. E, depois de um engasgo, o cliente dava a boneca por ausente e a fazia nascer de novo. Agora ela nasce na pose certa, a cortina só é desenhada na entrada e na despedida, e um engasgo não conta como partida. Com três engasgos de 0,8 s provocados, a boneca renascia três vezes; agora, nenhuma. A cena de entrada não foi gravada de novo.
 - **Higiene do repositório:** adiada até o usuário falar com a equipe.
 - **Mapas:** posições definitivas da Soul Society para o B6.
 - **`Docs/README.md`:** descreve o projeto de setembro e outubro. Atualizar junto da higiene.

@@ -192,7 +192,7 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 
 ## 9. Missões 1 e 2 (passo 3)
 
-**Feito em 24/12/2026, com a trava ainda desligada.** Textos à espera da aprovação do usuário.
+**Feito em 24/12/2026, com a trava ainda desligada.** Textos aprovados pelo usuário em 25/12/2026; ele pediu que a conversa saia do chat e vire legenda estilizada na tela.
 
 ### 9.1 Como funcionam
 

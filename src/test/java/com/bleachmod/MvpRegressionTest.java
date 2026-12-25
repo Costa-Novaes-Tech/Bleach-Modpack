@@ -88,6 +88,7 @@ public final class MvpRegressionTest {
         test("Event handlers keep unique generated names, so none is silently replaced",com.bleachmod.common.EventSubscriberNamesRegression::uniqueHandlerNames);
         test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
         test("Benihime GeckoLib marionette Pass 6 assets and posture routing stay valid",com.bleachmod.client.model.BenihimeMarionetteRegression::verifyAssetsAndPostureRouting);
+        test("Benihime marionette shows her curtain only in the entrance and the farewell",com.bleachmod.client.model.BenihimeMarionetteRegression::curtainOnlyInEntranceAndFarewell);
         test("Ryujin smoke flow protects sockets, nose and both tooth margins",com.bleachmod.client.model.RyujinSkullFlowRegression::masks);
         test("Ryujin smoke flow is bounded, deterministic and independent of render FPS",com.bleachmod.client.model.RyujinSkullFlowRegression::motion);
         test("Ryujin curved smoke shares joins and follows actor coordinates",com.bleachmod.client.model.RyujinSkullFlowRegression::veil);
