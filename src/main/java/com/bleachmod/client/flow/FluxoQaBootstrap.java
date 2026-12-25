@@ -122,12 +122,12 @@ public final class FluxoQaBootstrap {
         }
         if (pipe == null) {
             mc.player.setYRot(sewn ? 180 : 0); mc.player.setXRot(run.name.contains("olhando") ? -28 : run.name.contains("s4") && run.id.equals("quincy") ? 9 : run.id.equals("quincy") ? 0 : pitch); mc.player.yBodyRot = 0; mc.player.yHeadRot = 0;
-            if (prepared && wait > (mirror.isEmpty() && !sewn ? 70 : 240)) begin(); // stage chunks and the previous case's particles settle
+            if (prepared && wait > (mirror.isEmpty() && !sewn && !inner ? 70 : 240)) begin(); // stage chunks and the previous case's particles settle
             return;
         }
         for (var x : mc.level.entitiesForRendering()) if (x instanceof com.bleachmod.entity.QuestNpcEntity || x instanceof net.minecraft.world.entity.player.Player && x != mc.player && !CROWD.contains(x)) { x.setPos(x.getX(), -300, x.getZ()); x.setInvisible(true); }
         int age = (int) (com.bleachmod.client.impact.ImpactClock.ticks() - startTick); // the world's own time is set again by the server and may skip the tick of an action
-        if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("FLUXO t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), FlowRenderer.buildNs / 1e6, FlowRenderer.vertices / 4); lastTick = age; script(mc, age); if (strolling) stroll(mc, age); if (turn && age >= 6 && age < 36) mc.player.setYRot((float) (32 * Math.sin((age - 6) / 30.0 * Math.PI * 2))); if (walking) server(p -> { if (!TARGETS.isEmpty()) { var t = TARGETS.get(0); double x = origin.x + .5 * Math.sin(age * .25); t.teleportTo(x, t.getY(), t.getZ()); } }); }
+        if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("FLUXO t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), FlowRenderer.buildNs / 1e6, FlowRenderer.vertices / 4); lastTick = age; script(mc, age); if (strolling) stroll(mc, age); if (tour) { mc.options.keyUp.setDown(age > 4 && age < 100); double w = age / 20.0; mc.player.setYRot((float) (42 * Math.sin(w * 1.15) * Math.min(1, w / 1.5))); mc.player.setXRot((float) (8 + 30 * Math.sin(w * .95 + .3))); } if (turn && age >= 6 && age < 36) mc.player.setYRot((float) (32 * Math.sin((age - 6) / 30.0 * Math.PI * 2))); if (walking) server(p -> { if (!TARGETS.isEmpty()) { var t = TARGETS.get(0); double x = origin.x + .5 * Math.sin(age * .25); t.teleportTo(x, t.getY(), t.getZ()); } }); }
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
     }
 
@@ -135,7 +135,7 @@ public final class FluxoQaBootstrap {
     private static void options(String text) {
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
-        mirror = o.getOrDefault("mirror", ""); sewn = Boolean.parseBoolean(o.get("sewn")); com.bleachmod.client.world.sewn.SewnWorldClient.bare = Boolean.parseBoolean(o.get("bare")); aside = Float.parseFloat(o.getOrDefault("aside", "0")); facing = Float.parseFloat(o.getOrDefault("facing", "180")); fast = Boolean.parseBoolean(o.get("fast")); Minecraft.getInstance().options.graphicsMode().set(fast ? GraphicsStatus.FAST : GraphicsStatus.FANCY);
+        mirror = o.getOrDefault("mirror", ""); inner = Boolean.parseBoolean(o.get("inner")); tour = Boolean.parseBoolean(o.get("tour")); sewn = Boolean.parseBoolean(o.get("sewn")); com.bleachmod.client.world.sewn.SewnWorldClient.bare = Boolean.parseBoolean(o.get("bare")); aside = Float.parseFloat(o.getOrDefault("aside", "0")); facing = Float.parseFloat(o.getOrDefault("facing", "180")); fast = Boolean.parseBoolean(o.get("fast")); Minecraft.getInstance().options.graphicsMode().set(fast ? GraphicsStatus.FAST : GraphicsStatus.FANCY);
         var arm = o.getOrDefault("hand", "right").equals("left") ? net.minecraft.world.entity.HumanoidArm.LEFT : net.minecraft.world.entity.HumanoidArm.RIGHT; if (Minecraft.getInstance().options.mainHand().get() != arm) { Minecraft.getInstance().options.mainHand().set(arm); Minecraft.getInstance().options.broadcastOptions(); }
         pitch = Float.parseFloat(o.getOrDefault("pitch", "4")); walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); line = Boolean.parseBoolean(o.get("line")); turn = Boolean.parseBoolean(o.get("turn")); block = o.getOrDefault("block", ""); forms = Boolean.parseBoolean(o.get("forms")); victims = Integer.parseInt(o.getOrDefault("targets", foes < 0 ? "3" : "" + foes)); night = Boolean.parseBoolean(o.get("night")); indoors = Boolean.parseBoolean(o.get("indoors")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
         ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
@@ -162,6 +162,8 @@ public final class FluxoQaBootstrap {
             if (sewn && (what.startsWith("me:") || what.startsWith("she:"))) { var to = what.split(":"); double tx = origin.x + Double.parseDouble(to[1]), tz = origin.z + Double.parseDouble(to[2]); server(p -> { if (to[0].equals("me")) p.teleportTo(p.serverLevel(), tx, origin.y, tz, 180, 4); else { var s = com.bleachmod.server.world.SewnWorldService.spirit(p); float yaw = Float.parseFloat(to[3]); s.moveTo(tx, origin.y, tz, yaw, 0); s.setYBodyRot(yaw); s.setYHeadRot(yaw); } }); continue; } // me:x:z and she:x:z:yaw, from the middle
             if (sewn && List.of("arrival", "name", "close").contains(what)) { server(p -> { if (what.equals("arrival")) com.bleachmod.server.world.SewnWorldService.arrive(p); else if (what.equals("name")) com.bleachmod.server.world.SewnWorldService.name(p); else com.bleachmod.server.world.SewnWorldService.reset(p); }); continue; }
             if (what.startsWith("glyph")) { int k = what.charAt(5) - '0'; com.bleachmod.client.ground.GroundGlyph.warn(new com.bleachmod.common.network.s2c.AreaWarningS2C(9000 + k, what.length() > 6 ? mc.player.getId() : 0, k % 7, com.bleachmod.common.visual.WarningArea.circle(k == 7 ? 35 : 3), origin.add(0, 0, 6), k == 7 ? 1.2F : -1, .9F, 26, 0, 0, what.length() <= 6)); continue; }
+            if (what.equals("name")) { server(p -> LogUtils.getLogger().info("FLUXO name {}", com.bleachmod.server.world.MirrorWorldPlaces.name(p))); continue; }
+            if (what.equals("arrive")) { server(p -> { var d = PlayerCapability.get(p).orElse(null); com.bleachmod.server.world.InnerWorldService.leave(p, d); com.bleachmod.server.world.MirrorWorldPlaces.visit(p); }); continue; }
             if (what.equals("flow")) { var target = mc.level.getEntity(TARGETS.get(0).getId()); FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(mc.player.getId(), 0, target.getId(), target.position().add(0, 1.1, 0), 7, 0)); continue; } // the look alone: no damage
             if (what.equals("screen")) { mc.setScreen(new com.bleachmod.client.comfort.VisualComfortScreen(null)); continue; }
             if (what.equals("screenAccess")) { mc.setScreen(new net.minecraft.client.gui.screens.AccessibilityOptionsScreen(null, mc.options)); continue; }
@@ -244,6 +246,10 @@ public final class FluxoQaBootstrap {
     }
     /** mirror=reflect|plain|ground: the case happens on the avenue, high in the air, or on a floor of stone in its place. The camera may be stage/x/y/z/x/y/z[/blocks per tick ahead], from the middle of the floor: the eye and what it looks at. */
     private static String mirror = ""; private static final int STAGE = 200;
+    /** inner=true: the case happens in the inner world of Senbonzakura. "arrive" comes in again, "name" lets the name be heard. tour=true: our player walks ahead and looks around, up and into the water. */
+    private static boolean inner, tour; private static long tickBegan;
+    @SubscribeEvent public static void serverTick(TickEvent.ServerTickEvent e) { if (!enabled() || !BENCH || run == null || pipe == null) return; if (e.phase == TickEvent.Phase.START) tickBegan = System.nanoTime(); else { long ns = System.nanoTime() - tickBegan; synchronized (SERVER_NS) { SERVER_NS.add(ns); } } }
+    private static final List<Long> SERVER_NS = new ArrayList<>();
     /** sewn=true: the case happens in the inner world of Benihime, looking north; actions arrival, name, close, goN (walk N ticks), me:x:z and she:x:z:yaw. The camera counts from the middle of the place. */
     private static boolean sewn;
     private static float aside, facing; private static boolean fast;
@@ -277,6 +283,7 @@ public final class FluxoQaBootstrap {
     }
     private static final List<LivingEntity> TARGETS = new ArrayList<>();
     private static void prepare(ServerPlayer p, Case c, int i) {
+        PlayerCapability.get(p).ifPresent(d -> { if (d.getInnerWorld().inside()) com.bleachmod.server.world.InnerWorldService.leave(p, d); });
         var l = p.serverLevel();
         TARGETS.forEach(net.minecraft.world.entity.Entity::discard); TARGETS.clear();
         SenbonzakuraTechniqueService.cancel(p); SignatureAnimationService.cancel(p); ReleaseAnimationService.cancel(p);
@@ -340,6 +347,10 @@ public final class FluxoQaBootstrap {
             if (mirror.equals("ground")) for (var part : com.bleachmod.common.world.mirror.MirrorAvenue.build(false)) if (part.at().getY() == 0) l.setBlock(middle.offset(part.at()), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
             double up = STAGE + 1 - y; p.teleportTo(l, x + .5, STAGE + 1, z + .5, 0, 4); for (var t : TARGETS) t.teleportTo(t.getX(), t.getY() + up, t.getZ()); }
         origin = new Vec3(x + .5, mirror.isEmpty() ? y : STAGE + 1, z + .5);
+        if (inner) {
+            long began = System.nanoTime(); d.getStatus().refreshCombat(0); var got = com.bleachmod.server.world.InnerWorldService.enter(p, d, "senbonzakura"); origin = p.position(); LogUtils.getLogger().info("FLUXO inner world {} in {} ms", got, (System.nanoTime() - began) / 1e6);
+            for (var t : TARGETS) t.discard(); TARGETS.clear(); if (spirit) spirits(p.serverLevel(), c, origin.x, origin.y, origin.z);
+        }
         if (sewn) { if (d.getInnerWorld().inside()) com.bleachmod.server.world.InnerWorldService.leave(p, d); LogUtils.getLogger().info("FLUXO sewn {}", com.bleachmod.server.world.InnerWorldService.enter(p, d, "benihime")); origin = Vec3.atBottomCenterOf(com.bleachmod.server.world.InnerWorldService.visitCenter(d.getInnerWorld().session())); }
         prepared = true;
     }
@@ -359,9 +370,10 @@ public final class FluxoQaBootstrap {
     }
     private static void end() {
         clockOff();
-        try { pipe.close(); if (BENCH) { csv.close(); csv = null; } else encoder.waitFor(); } catch (Exception e) { LogUtils.getLogger().error("FLUXO enc", e); }
-        pipe = null; var mc = Minecraft.getInstance(); mc.options.keyAttack.setDown(false); mc.options.keyUse.setDown(false);
+        try { pipe.close(); if (BENCH) { synchronized (SERVER_NS) { SERVER_NS.forEach(ns -> csv.println("tick " + run.name + "," + ns)); SERVER_NS.clear(); } csv.close(); csv = null; } else encoder.waitFor(); } catch (Exception e) { LogUtils.getLogger().error("FLUXO enc", e); }
+        pipe = null; var mc = Minecraft.getInstance(); mc.options.keyAttack.setDown(false); mc.options.keyUse.setDown(false); mc.options.keyUp.setDown(false);
         LogUtils.getLogger().info("FLUXO end {} frames={} lost={}", run.name, frame, TARGETS.stream().map(t -> 2000 - t.getHealth()).toList());
+        if (inner) LogUtils.getLogger().info("FLUXO place {}: slowest slice {} ms, slowest pair {} ms", run.name, com.bleachmod.server.world.MirrorWorldPlaces.slowestSliceNs / 1e6, com.bleachmod.server.world.MirrorWorldPlaces.slowestPairNs / 1e6);
         LogUtils.getLogger().info("FLUXO walked {} blocks={}", run.name, String.format(Locale.ROOT, "%.2f", Math.hypot(mc.player.getX() - origin.x, mc.player.getZ() - origin.z)));
         if (mc.screen != null) mc.setScreen(null);
         run = null; wait = 0;
@@ -376,7 +388,7 @@ public final class FluxoQaBootstrap {
         if (csv != null && sewn) csv.println("costura " + run.name + "," + com.bleachmod.client.world.sewn.SewnWorldClient.skyNs + "," + com.bleachmod.client.world.sewn.SewnWorldClient.sceneNs + "," + com.bleachmod.client.world.sewn.SewnWorldClient.quads);
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
         if (csv != null && com.bleachmod.client.particle.BenihimeArts.drawn > 0) csv.println("beni " + run.name + "," + com.bleachmod.client.particle.BenihimeArts.costNs + "," + com.bleachmod.client.particle.BenihimeArts.drawn);
-        if (csv != null) { if (com.bleachmod.client.particle.HakuteikenLight.quads > 0) csv.println("haku " + run.name + "," + com.bleachmod.client.particle.HakuteikenLight.costNs + "," + com.bleachmod.client.particle.HakuteikenLight.quads); if (com.bleachmod.client.particle.SenkeiSwords.quads > 0) csv.println("senkei " + run.name + "," + com.bleachmod.client.particle.SenkeiSwords.costNs + "," + com.bleachmod.client.particle.SenkeiSwords.quads); com.bleachmod.client.particle.SenkeiSwords.quads = 0; if (com.bleachmod.client.model.StoryRenjiRenderer.costNs > 0) csv.println("placas " + run.name + "," + com.bleachmod.client.model.StoryRenjiRenderer.costNs); if (com.bleachmod.client.ground.GroundGlyph.burstNs > 0) csv.println("fim " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.burstNs); com.bleachmod.client.model.StoryRenjiRenderer.costNs = com.bleachmod.client.ground.GroundGlyph.burstNs = 0; }
+        if (csv != null) { if (com.bleachmod.client.particle.HakuteikenLight.quads > 0) csv.println("haku " + run.name + "," + com.bleachmod.client.particle.HakuteikenLight.costNs + "," + com.bleachmod.client.particle.HakuteikenLight.quads); if (com.bleachmod.client.world.MirrorWorldRenderer.costNs > 0) csv.println("mundo " + run.name + "," + com.bleachmod.client.world.MirrorWorldRenderer.costNs); if (com.bleachmod.client.particle.SenkeiSwords.quads > 0) csv.println("senkei " + run.name + "," + com.bleachmod.client.particle.SenkeiSwords.costNs + "," + com.bleachmod.client.particle.SenkeiSwords.quads); com.bleachmod.client.particle.SenkeiSwords.quads = 0; if (com.bleachmod.client.model.StoryRenjiRenderer.costNs > 0) csv.println("placas " + run.name + "," + com.bleachmod.client.model.StoryRenjiRenderer.costNs); if (com.bleachmod.client.ground.GroundGlyph.burstNs > 0) csv.println("fim " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.burstNs); com.bleachmod.client.model.StoryRenjiRenderer.costNs = com.bleachmod.client.ground.GroundGlyph.burstNs = 0; }
         if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso-calculo " + run.name + "," + (com.bleachmod.client.ground.GroundGlyph.drawNs - com.bleachmod.client.ground.GroundGlyph.sendNs));
         if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.drawNs + "," + com.bleachmod.client.ground.GroundGlyph.warnNs + "," + com.bleachmod.client.ground.GroundGlyph.cells + "," + java.lang.management.ManagementFactory.getGarbageCollectorMXBeans().stream().mapToLong(b -> b.getCollectionTime()).sum());
         if (csv != null && !FlowClient.CASTS.isEmpty()) csv.println(run.name + "," + (com.bleachmod.client.impact.ImpactClock.now(0) - FlowClient.CASTS.get(0).start) + "," + FlowRenderer.buildNs + "," + FlowRenderer.drawNs + "," + FlowRenderer.pieces + "," + FlowRenderer.vertices);

@@ -1517,6 +1517,43 @@
       "rewards": []
     },
     {
+      "id": 2,
+      "sagaId": "zanpakuto_benihime",
+      "line": "MAIN",
+      "type": "SAGA",
+      "title": "bleachmod.story.zan_benihime_02.name",
+      "description": "bleachmod.story.zan_benihime_02.desc",
+      "category": "story",
+      "story": {
+        "id": "MAIN-ZAN-BENIHIME-02",
+        "offer_context": "mundo_interior",
+        "start_mode": "PANEL",
+        "target_npc": "urahara",
+        "target_context": "mundo_interior",
+        "dimension": "minecraft:overworld",
+        "pending_content": "message.bleachmod.story.pending_inner_world"
+      },
+      "parallel_objectives": false,
+      "prerequisites": {
+        "operator": "AND",
+        "conditions": [
+          {
+            "type": "RACE",
+            "race": "shinigami"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "type": "STORY",
+          "action": "BOND",
+          "description": "bleachmod.story.zan_benihime_02.objective",
+          "count": 3
+        }
+      ],
+      "rewards": []
+    },
+    {
       "id": 1,
       "sagaId": "zanpakuto_senbonzakura",
       "line": "MAIN",
@@ -1549,6 +1586,43 @@
           "action": "INTERACT",
           "description": "bleachmod.story.zan_senbonzakura_01.objective",
           "count": 1
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": 2,
+      "sagaId": "zanpakuto_senbonzakura",
+      "line": "MAIN",
+      "type": "SAGA",
+      "title": "bleachmod.story.zan_senbonzakura_02.name",
+      "description": "bleachmod.story.zan_senbonzakura_02.desc",
+      "category": "story",
+      "story": {
+        "id": "MAIN-ZAN-SENBONZAKURA-02",
+        "offer_context": "mundo_interior",
+        "start_mode": "PANEL",
+        "target_npc": "urahara",
+        "target_context": "mundo_interior",
+        "dimension": "minecraft:overworld",
+        "pending_content": "message.bleachmod.story.pending_inner_world"
+      },
+      "parallel_objectives": false,
+      "prerequisites": {
+        "operator": "AND",
+        "conditions": [
+          {
+            "type": "RACE",
+            "race": "shinigami"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "type": "STORY",
+          "action": "BOND",
+          "description": "bleachmod.story.zan_senbonzakura_02.objective",
+          "count": 3
         }
       ],
       "rewards": []

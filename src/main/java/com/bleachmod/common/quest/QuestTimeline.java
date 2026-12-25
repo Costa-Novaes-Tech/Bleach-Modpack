@@ -179,6 +179,9 @@ public final class QuestTimeline {
      * @param waypoint the accepted mission's waypoint, or null
      */
     public static Where where(Quest quest, QuestStatus status, @Nullable QuestWaypoint waypoint, SitesView view) {
+        if (ZanpakutoQuestline.identity(quest.getQuestKey()) != null) // B4: no NPC and no fixed place.
+            return new Where(WhereKind.UNKNOWN, ZanpakutoQuestline.isBond(quest.getQuestKey())
+                    ? "screen.bleachmod.journal.where.hollows" : "screen.bleachmod.journal.where.inner_world", null);
         boolean offering = status != QuestStatus.ACCEPTED && status != QuestStatus.SUCCESS && offeredByNpc(quest);
         String npc = offering && !quest.getQuestGiver().isBlank() ? quest.getQuestGiver()
                 : quest.isStory() ? quest.getStory().targetNpc() : quest.getQuestGiver();

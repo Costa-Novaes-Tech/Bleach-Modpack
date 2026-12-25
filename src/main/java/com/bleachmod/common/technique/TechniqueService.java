@@ -78,7 +78,9 @@ public final class TechniqueService {
         if (!TechniqueProgression.authorize(player, data, slot)) return;
         if (ElementalTechniqueService.elemental(data)) { ElementalTechniqueService.execute(player,data,slot); return; }
         if (com.bleachmod.common.data.CharacterData.BENIHIME.equals(data.getCharacter().getZanpakutoIdentity())) {
-            BenihimeTechniqueService.executeSlot(player,data,slot);return;
+            if (BenihimeTechniqueService.executeSlot(player,data,slot)) // B4: the bond counts techniques used.
+                com.bleachmod.common.quest.BondFights.used(player, data, slot, player.server.overworld().getGameTime());
+            return;
         }
         if (com.bleachmod.common.data.CharacterData.SENBONZAKURA.equals(data.getCharacter().getZanpakutoIdentity())) {
             SenbonzakuraTechniqueService.executeSlot(player, data, slot); return;

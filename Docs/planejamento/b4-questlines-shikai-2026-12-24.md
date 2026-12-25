@@ -189,3 +189,71 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 - A tela da ficha ainda diz que a Shikai vem da Maestria 20; o texto precisa mudar junto.
 - `TransformationReward` e `SkillReward` descobrem a Shikai **por fora** de `ShikaiTrial`. O catálogo embutido não usa nenhum dos dois (as missões `zanpakuto_senbonzakura:1` e `zanpakuto_benihime:1` não têm prêmio). Um catálogo editado pelo dono do servidor poderia usar.
 - Os critérios "do arco à Shikai comprada" dependem das missões.
+
+## 9. Missões 1 e 2 (passo 3)
+
+**Feito em 24/12/2026, com a trava ainda desligada.** Textos à espera da aprovação do usuário.
+
+### 9.1 Como funcionam
+
+- **Missão 1, a voz** (`zanpakuto_<espada>:1`): é a antiga missão vazia, com a mesma definição, então quem já a tinha aceita continua com ela. Dentro do Mundo Interior o espírito aparece à frente; cada clique direito é uma fala, no chat. Na quinta, a missão fecha. O nome não é ouvido e quem fala aparece como `???`.
+- **Missão 2, o vínculo** (`:2`): aceita sozinha ao fim da primeira. Três lutas. Sem SP nem prêmio. Quem já tem a Shikai joga igual.
+- Com a lista `ShikaiTrial.READY` vazia, o diário diz "em preparação" e nada disso é alcançável pelo jogador comum.
+- **Para testar:** `/bleachdev innerworld questline on` (só o servidor) ou `-Dbleachmod.questlines=true` na JVM do cliente e do servidor, fora do jogo empacotado.
+
+### 9.2 O que é uma luta
+
+| Momento | Regra |
+|---|---|
+| Começa | A espada selada, na mão, tira vida de um Hollow, ou um Hollow tira a sua vida |
+| Junta | Todo Hollow que entrar antes do fim é a mesma luta |
+| Termina | Todos mortos e nenhum Hollow a 24 blocos atrás de você. Precisa de ao menos um abate seu |
+| Senbonzakura | Não conta se um inimigo tirou vida. Veneno, fogo, queda e golpe que não tira vida não contam como golpe |
+| Benihime | Pede 2 técnicas seladas diferentes (as usadas até 5 s antes do primeiro golpe valem) |
+| É abandonada | 15 s sem golpe, morte, sair do jogo, trocar de dimensão, liberar a espada ou ferir o Hollow com outra coisa. Nada se perde |
+
+### 9.3 Decisões tomadas aqui
+
+| Decisão | Por quê |
+|---|---|
+| Conversa no chat, sem tela própria | Uma tela de diálogo é visual novo e passaria pelo desenho antes |
+| A missão 2 entra já, mesmo sem 20 de Maestria; as lutas só contam com 20 | O jogador vê a meta desde o começo |
+| Quem é atacado antes de sacar começa a luta já atingido | Senão, levar a emboscada com a espada guardada zeraria o golpe |
+| Missões das Zanpakutōs não travam a troca de dificuldade | Ficam abertas por muito tempo |
+| Jogador em criativo não conta lutas | Não pode ser atingido |
+
+### 9.4 Diálogos (criação nossa, nenhuma fala da obra)
+
+**Senbonzakura** (orgulhoso e contido)
+
+| Quando | PT-BR | English |
+|---|---|---|
+| Missão 1, fala 1 | Você veio. Poucos que me carregam conseguem ficar de pé neste lugar. | You came. Few who carry me can stay standing in this place. |
+| Missão 1, fala 2 | Observei o seu braço. Há força nele. Falta silêncio. | I have watched your arm. There is strength in it. There is no silence. |
+| Missão 1, fala 3 | Ouça, se for capaz. Meu nome é... (o vento leva o resto) | Listen, if you are able. My name is... (the wind takes the rest) |
+| Missão 1, fala 4 | Não ouviu. Não me surpreende. Um nome não se entrega a quem ainda não sabe recebê-lo. | You did not hear it. I am not surprised. A name is not given to one who cannot yet receive it. |
+| Missão 1, fala 5 | Vença três lutas sem que o inimigo toque em você. Então veremos se há algo aí que mereça ouvir. | Win three fights without an enemy laying a touch on you. Then we shall see whether you are worth telling. |
+| Missão 2, sem 20 de Maestria | Antes de pedir mais, aprenda a empunhar a lâmina selada. | Before asking for more, learn to hold the sealed blade. |
+| Missão 2, em andamento | Três lutas, sem um toque. Você tem %s. Não me apresse. | Three fights, untouched. You have %s. Do not hurry me. |
+| Missão 2, concluída | Nenhum deles tocou em você. Quando for a hora, o meu nome virá. | Not one of them touched you. When the time comes, my name will reach you. |
+
+**Benihime** (elegante e nada boazinha)
+
+| Quando | PT-BR | English |
+|---|---|---|
+| Missão 1, fala 1 | Ora. Entrou sem ser chamado. Que falta de modos. | Well. You walked in without being asked. How rude. |
+| Missão 1, fala 2 | Você me carrega por aí como um pedaço de ferro. Que gracinha. | You carry me around like a lump of iron. How sweet. |
+| Missão 1, fala 3 | Quer saber como me chamo? É... (um riso cobre a palavra) | You want to know what I am called? It is... (a laugh covers the word) |
+| Missão 1, fala 4 | Não pegou? Que pena. Não repito o que jogo fora. | Missed it? A pity. I do not repeat what I throw away. |
+| Missão 1, fala 5 | Traga-me três lutas em que você pense: duas técnicas diferentes em cada uma. Força bruta me entedia. | Bring me three fights you had to think through: two different techniques in each. Brute force bores me. |
+| Missão 2, sem 20 de Maestria | Primeiro aprenda o básico. Não brinco com quem tropeça na própria lâmina. | Learn the basics first. I do not play with someone who trips over their own blade. |
+| Missão 2, em andamento | Três lutas, duas técnicas em cada. Até agora: %s. Não tenho pressa. Quem envelhece é você. | Three fights, two techniques each. So far: %s. I am in no hurry. You are the one growing old. |
+| Missão 2, concluída | Então você aprende. Quase fiquei surpresa. Quase. | So you do learn. I was almost surprised. Almost. |
+
+### 9.5 Verificado e não verificado
+
+- **GameTests** em `ZanpakutoQuestGameTests` (9) e a regressão. Dois asserts da regressão passaram a contar as duas missões novas (32 no catálogo: 28 do M13 e 4 das Zanpakutōs).
+- **Cliente e servidor reais**, com a questline ligada: diário, entrada segurando M, espírito à frente, as cinco falas das duas espadas, missão 2 entrando sozinha; Senbonzakura: luta limpa contou e luta com golpe não contou; Benihime: luta com as teclas 1 e 2 contou. Imagens `missoes-12-*` nesta pasta.
+- **Não verificado no cliente:** ordens e isca de verdade (só Hollow invocado), vários Hollows de uma vez, a terceira vitória fechando a missão, mundo em modo um jogador, textos em inglês na tela.
+- **Para a missão 3:** ela chama `ShikaiTrial.pass`; o nome e a ficha (que ainda cita só a Maestria 20) mudam junto.
+- **Para quem constrói os mundos:** o espírito é posto por `ZanpakutoQuestEvents.attend`, uns 4 blocos à frente de quem entra, só para quem tem a missão.

@@ -31,7 +31,8 @@ public class PlayerQuestData {
         for (var entry : quests.entrySet()) {
             if (entry.getValue().getStatus() != QuestStatus.ACCEPTED) continue;
             Quest quest = QuestRegistry.getQuest(entry.getKey());
-            if (quest != null && !quest.isRepeatable()) return true;
+            // B4: a sword's questline stays open for a long time and must not freeze the difficulty.
+            if (quest != null && !quest.isRepeatable() && ZanpakutoQuestline.identity(entry.getKey()) == null) return true;
         }
         return false;
     }
