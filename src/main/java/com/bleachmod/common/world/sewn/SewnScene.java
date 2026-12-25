@@ -27,7 +27,7 @@ public final class SewnScene {
     /** 0..1: how far she has come. */
     public static double way(double t) { return smooth((t - 50) / 36); }
     /** Straight out of the slit first, then to her side of the seam. */
-    public static double x(double way) { return CLOTH_X + (SPOT_X - CLOTH_X) * way * way; }
+    public static double x(double way) { return CLOTH_X + (SPOT_X - CLOTH_X) * way * way * way; }
     public static double z(double way) { return CLOTH_Z + (SPOT_Z - CLOTH_Z) * way; }
 
     // ---- the name ----

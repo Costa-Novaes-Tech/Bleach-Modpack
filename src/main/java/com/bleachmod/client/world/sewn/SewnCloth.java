@@ -16,11 +16,11 @@ public final class SewnCloth extends SewnMesh {
     public SewnCloth(Sink sink, double tall, double slit, double alpha, double time, double eyeX, double eyeZ) { super(sink); this.tall = tall; this.slit = slit; this.alpha = alpha; this.time = time; this.eyeX = eyeX; this.eyeZ = eyeZ; }
 
     /** Half of the opening at a height, 0 floor to 1 top, in radians from the front. */
-    public static double open(double slit, double height) { return .015 + 1.02 * slit * (1 - .93 * Math.pow(height, .9)); }
+    public static double open(double slit, double height) { return -.05 + 1.09 * slit * (1 - .93 * Math.pow(height, .9)); }
     public void build() { if (tall <= .01 || alpha <= .01) return; for (int side = -1; side <= 1; side += 2) for (int f = 0; f < FOLDS; f++) for (int part = 0; part < 3; part++) for (int r = 0; r < ROWS; r++) piece(side, f, part, r); }
 
     private double[] at(int side, int f, int corner, double v) {
-        double u = (f + ALONG[corner]) / FOLDS, open = open(slit, v), a = open + u * (Math.PI - open), deep = DEEP[corner], ragged = v >= 1 ? .07 * dice(f * 3 + corner, 5 + side) - .03 : 0, sway = Math.sin(time * .11 + u * 9 + side) * .05 * v * (1 - u), r = WIDE * (1.05 - .09 * v + .16 * Math.pow(1 - v, 3)) + deep * (1.2 - .5 * v) + (1 - tall) * .35 * (1 - v);
+        double u = (f + ALONG[corner]) / FOLDS, open = open(slit, v), a = open + u * (Math.PI - open), deep = DEEP[corner], ragged = v >= 1 ? .07 * dice(f * 3 + corner, 5 + side) - .03 : 0, sway = Math.sin(time * .11 + u * 9 + side) * .05 * v * (1 - u), r = WIDE * (1.05 - .09 * v + .16 * Math.pow(1 - v, 3)) + deep * (1.2 - .5 * v) + (1 - tall) * .35 * (1 - v) + (side > 0 ? .07 : 0);
         return new double[]{side * Math.sin(a) * r + sway, Math.max(.02, (v + ragged) * TALL * tall), Math.cos(a) * r};
     }
     private void piece(int side, int f, int part, int r) {
