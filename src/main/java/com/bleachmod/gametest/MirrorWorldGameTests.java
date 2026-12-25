@@ -92,6 +92,16 @@ public final class MirrorWorldGameTests {
             h.assertTrue(!p.data().getInnerWorld().inside() && wrong(h, p.floor(), 0, MirrorWorld.Part::tree) != null, "Nothing to mend"); h.assertTrue(p.enter() == InnerWorldService.Block.OK, "Refused"); trees(h, p.floor(), "After a crash"); InnerWorldService.leave(p, p.data()); }); h.succeed();
     }
     @GameTest(batch = BATCH, template = "empty")
+    public static void borrowedPlaceIsMendedForTheNextOne(GameTestHelper h) {
+        var owner = new Visitor(h); var guest = new Visitor(h); var border = inner(h).getWorldBorder(); double size = border.getSize(), x = border.getCenterX(), z = border.getCenterZ();
+        try { moving(() -> { h.assertTrue(owner.enter() == InnerWorldService.Block.OK, "Refused"); MirrorWorldPlaces.name(owner); ticks(MirrorWorld.COVER + 4 * MirrorWorld.BEAT); InnerWorldService.leave(owner, owner.data()); // no time to put anything back
+            h.assertTrue(wrong(h, owner.floor(), 0, MirrorWorld.Part::tree) != null, "Nothing left behind to mend"); border.setCenter(owner.floor().getX() + .5, owner.floor().getZ() + .5); border.setSize(200); // only this place is inside
+            h.assertTrue(guest.enter() == InnerWorldService.Block.OK && guest.floor().equals(owner.floor()), "The place was not lent"); trees(h, guest.floor(), "The borrowed place"); h.assertTrue(MirrorWorldPlaces.nameAge(guest) < 0 && MirrorWorldPlaces.nameAge(owner) < 0, "The name of the other goes on"); ticks(MirrorWorld.SCENE); trees(h, guest.floor(), "Later");
+            h.assertTrue(MirrorWorldPlaces.name(guest), "The guest cannot hear the name"); ticks(MirrorWorld.COVER); h.assertTrue(wrong(h, guest.floor(), 0, MirrorWorld.Part::blade) == null, "The name does nothing in a borrowed place"); InnerWorldService.leave(guest, guest.data()); });
+        } finally { border.setCenter(x, z); border.setSize(size); }
+        ticks(40); trees(h, owner.floor(), "Both gone"); h.succeed();
+    }
+    @GameTest(batch = BATCH, template = "empty")
     public static void twoPlayersHearTheirOwnName(GameTestHelper h) {
         var a = new Visitor(h); var b = new Visitor(h); moving(() -> { h.assertTrue(a.enter() == InnerWorldService.Block.OK && b.enter() == InnerWorldService.Block.OK, "Refused"); var apart = a.floor().subtract(b.floor()); h.assertTrue(Math.max(Math.abs(apart.getX()), Math.abs(apart.getZ())) >= 512, "Too near");
             MirrorWorldPlaces.name(a); ticks(MirrorWorld.COVER + MirrorWorld.BEAT); trees(h, b.floor(), "The other place"); MirrorWorldPlaces.name(b); ticks(MirrorWorld.COVER); h.assertTrue(wrong(h, b.floor(), 0, MirrorWorld.Part::blade) == null && wrong(h, b.floor(), 1, MirrorWorld.Part::tree) == null, "The second name is not on its own time");
