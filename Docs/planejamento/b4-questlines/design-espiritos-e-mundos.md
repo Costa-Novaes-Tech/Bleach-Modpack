@@ -443,3 +443,9 @@ O cenário é criação nossa. Só a forma e a posição das lâminas seguem a o
 - A entrada pelo Jinzen num cliente, porque a trava está desligada.
 - As técnicas da Shikai batendo no cenário (critério 9): fica para o duelo.
 - Distância de visão abaixo de 12: a névoa fecha antes, por conta, mas não vi.
+
+### Revisão da sessão principal (25/12)
+
+- Sete vídeos vistos quadro a quadro e comparados com o ep. 240 e o cap. 301: lado do fio, ponta para dentro e fila até o fundo iguais. Diferem a cor (brilho rosa, pedido do usuário) e o tamanho.
+- 786 de 786 GameTests e **287** regressões. O 288 acima contou também a linha do resumo.
+
