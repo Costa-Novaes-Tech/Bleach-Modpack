@@ -52,7 +52,7 @@ As 18 técnicas seladas existentes, em primeira pessoa e de lado, com o alvo a 5
 
 **Limite do teste:** a gravação esconde a mão e a espada em primeira pessoa. Por isso ela não reproduz o A3, que está no print do usuário. Placa de vídeo e áudio reais também não foram testados.
 
-## 3. Proposta de ordem (a aprovar)
+## 3. Ordem (aprovada pelo usuário em 25/12)
 
 | Etapa | O que entra | Primeiro passo |
 |---|---|---|
@@ -66,8 +66,18 @@ As 18 técnicas seladas existentes, em primeira pessoa e de lado, com o alvo a 5
 
 A etapa 5 vem antes da 6 porque as seladas novas já devem nascer com o dano certo.
 
-**Decisões do usuário, com a recomendação:**
+**Decisões do usuário (aprovadas em 25/12, junto com o fechamento da lista):**
 1. O HUD passa na frente da tela da Zanpakutō. **Sim.**
 2. A Senbonzakura selada deixa de usar pétalas, que são da Shikai, e ganha técnicas de espada. Quem já comprou continua com os espaços. **Sim.**
 3. Do Dragon Mine Z vem a lógica (preço, prêmio e inimigo crescendo juntos), não os números. **Sim.**
 4. Técnica pode cobrir a tela; golpe comum e HUD, não. **Sim.**
+
+## 4. HUD compacto (proposta, a aprovar)
+
+Desenhado em 420×264 pontos, o tamanho da tela do usuário: [antes e depois](ajustes-teste/hud-0-antes-e-depois.jpg), [explorando](ajustes-teste/hud-1-explorando.jpg), [missão nova](ajustes-teste/hud-2-missao-nova.jpg) e [combate](ajustes-teste/hud-3-combate.jpg). Gerador: `interface-esquema/gerador/hud_compacto.py`.
+
+- **Barras:** de 57% para 27% da largura. A arte aprovada é a mesma, com um gomo a menos em cada barra. A terceira barra é a stamina, e a transformação enche o círculo.
+- **Saem os textos da esquerda:** stamina, reiatsu, forma, pontos e "em combate". Os pontos continuam na tela do personagem.
+- **Missão:** cartão de três linhas por 6 segundos quando a missão ou o objetivo muda; depois, uma linha com objetivo, distância e bússola. Em combate, só o objetivo.
+- **Barra de combate:** de 69% para 58% da largura, já com o espaço do Kidō. Nada encosta na barra de vida do chefe.
+- **No código:** o HUD escolhe a própria escala em pixels inteiros da tela, sem depender da escala da interface. Os nomes das barras saem da textura e passam a seguir o idioma.
