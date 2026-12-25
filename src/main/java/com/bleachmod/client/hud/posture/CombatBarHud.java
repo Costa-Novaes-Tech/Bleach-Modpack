@@ -23,7 +23,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
@@ -36,7 +35,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 
-/** Combat hotbar: medal, four technique slots and items 5-9 in place of the vanilla hotbar while in posture. */
+/** Combat hotbar: four technique slots and items 5-9 in place of the vanilla hotbar while in posture. */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class CombatBarHud {
     private static final long NAMES_MS = 3000, MESSAGE_MS = 1500, SHAKE_MS = 200, FLASH_MS = 300;
@@ -52,7 +51,7 @@ public final class CombatBarHud {
 
     // What the last frame that drew the bar showed; null when it was not drawn.
     private static SlotState[] shownSlots;
-    private static String shownKey, shownMedal;
+    private static String shownKey;
     private static CombatPosture shownPosture;
     private static FormTransition transition;
     private static int flipped;
@@ -200,17 +199,9 @@ public final class CombatBarHud {
         } else {
             shownSlots = null;
             transition = null;
-            if (SlotState.released(data)) smallMedal(mc, g, data, width, height);
             message(g, mc.font, width, floor, now);
         }
     };
-
-    private static void smallMedal(Minecraft mc, GuiGraphics g, PlayerData data, int width, int height) {
-        String form = SlotState.formTheme(data).medal;
-        int x = width / 2 - 91 - 4 - SlotPainter.medalWidth(form, 22);
-        if (!mc.player.getOffhandItem().isEmpty() && mc.player.getMainArm() == HumanoidArm.RIGHT) x -= 29;
-        SlotPainter.medal(g, form, x, height - 23, 22);
-    }
 
     /** The refusal line, its bottom at floor. Returns whether it was drawn. */
     private static boolean message(GuiGraphics g, Font font, int width, int floor, long now) {
@@ -237,11 +228,8 @@ public final class CombatBarHud {
         if (posture == CombatPosture.ZANJUTSU && CharacterData.ASAUCHI.equals(identity)) {
             shownSlots = null;
             var text = TechniqueRefusal.text(new TechniqueRefusal.Refusal(TechniqueRefusal.Reason.ASAUCHI, 0), 0);
-            int medal = SlotPainter.medalWidth("sealed", 34);
-            int x = layout.slotsLeft() - 4 - medal;
             shrink(g, layout, width, height);
             background(g, layout, y);
-            SlotPainter.medal(g, "sealed", x, y - 2, 34);
             var lines = font.split(text, 132);
             for (int i = 0; i < lines.size(); i++)
                 g.drawString(font, lines.get(i), layout.slotsLeft() + 2, y + 17 - lines.size() * 5 + i * 10, 0xFFF0F4FA, true);
@@ -268,7 +256,7 @@ public final class CombatBarHud {
                     <= data.getResources().getMaxReiatsu() * (Reference.REVERT_REIATSU_RATIO + .02F);
             var mode = reduced ? FormTransition.Mode.FADE : drained ? FormTransition.Mode.DRAINED
                     : sealing ? FormTransition.Mode.SEAL : FormTransition.Mode.RELEASE;
-            transition = new FormTransition(shownSlots, shownMedal, mode, now);
+            transition = new FormTransition(shownSlots, mode, now);
             flipped = 0;
             // The server's reason line sits where the names would be.
             namesFrom = drained ? 0 : now + transition.length();
@@ -276,19 +264,10 @@ public final class CombatBarHud {
         shownKey = key;
         shownPosture = posture;
         if (transition != null && transition.done(now)) transition = null;
-        if (transition == null) {
-            shownSlots = slots;
-            shownMedal = theme.medal;
-        }
+        if (transition == null) shownSlots = slots;
 
         shrink(g, layout, width, height);
         background(g, layout, y);
-        // Hakuda has no form of its own: the medal only reminds of a release that is still running.
-        if (posture != CombatPosture.HAKUDA || SlotState.released(data)) {
-            String medal = posture == CombatPosture.HAKUDA ? SlotState.formTheme(data).medal : theme.medal;
-            if (transition != null) medal = transition.medal(medal, now);
-            SlotPainter.medal(g, medal, layout.slotsLeft() - 4 - SlotPainter.medalWidth(medal, 34), y - 2, 34);
-        }
 
         KeyMapping[] keys = ModKeybinds.combatSlots();
         for (int i = 0; i < 4; i++) {
@@ -305,7 +284,7 @@ public final class CombatBarHud {
                     flipped |= 1 << i;
                     play(ModSounds.POSTURE_SLOT_FLIP.get());
                 }
-                if (transition.mode == FormTransition.Mode.RELEASE) streak(g, x, y, face.slot().theme().light);
+                if (transition.mode == FormTransition.Mode.RELEASE) streak(g, x, y, face.slot().theme().light());
             }
         }
         if (layout.beltShown()) belt(mc, g, layout, y, theme);
@@ -343,7 +322,7 @@ public final class CombatBarHud {
     private static void background(GuiGraphics g, SlotStatus.Layout layout, int y) {
         int x = layout.slotsLeft();
         for (int row = 4; row <= 30; row++) {
-            int left = row <= 22 ? x - 32 - (row - 4) * 12 / 18 : x - 44 + (row - 22) * 10 / 8;
+            int left = x - 2 - (row - 4) * 6 / 26;
             int right = layout.right() + 8 - (row - 4) * 6 / 26;
             g.fill(left, y + row, right, y + row + 1, 0x78040810);
         }
@@ -362,7 +341,7 @@ public final class CombatBarHud {
             if (layout.beltFramed()) {
                 g.fill(x, top, x + 17, top + 17, 0x96060A12);
                 g.renderOutline(x + 1, top + 1, 15, 15, SlotPainter.argb(165,
-                        (theme.color >> 1) & 0x7F7F7F));
+                        (theme.plate() >> 1) & 0x7F7F7F));
             }
             var stack = inventory.getItem(4 + i);
             if (!stack.isEmpty()) {
@@ -426,6 +405,6 @@ public final class CombatBarHud {
         int brush = Math.max(100, font.width(title) + 44), top = floor - lines * 10 - 19;
         RenderSystem.enableBlend();
         g.blit(Reference.id("textures/gui/ui/title_brush_small.png"), cx - brush / 2, top, brush, 18, 0, 0, 198, 36, 198, 36);
-        SlotPainter.centered(g, font, title, cx - 4, top + 5, SlotPainter.argb(255, theme.light), true);
+        SlotPainter.centered(g, font, title, cx - 4, top + 5, SlotPainter.argb(255, theme.light()), true);
     }
 }

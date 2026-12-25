@@ -68,7 +68,7 @@ public final class SlotStatus {
         return lastSlot == slot && lastReason == reason && ms - lastMs < REPEAT_MS;
     }
 
-    public static final long FLIP_MS = 600, FADE_MS = 150, MEDAL_MS = 450;
+    public static final long FLIP_MS = 600, FADE_MS = 150;
 
     /** showNew: which face is up; width: horizontal squash (1 = flat); turning: this slot is mid-flip. */
     public record Flip(boolean showNew, float width, boolean turning) { }
@@ -83,25 +83,27 @@ public final class SlotStatus {
 
     /** Horizontal geometry in GUI pixels; the F slot only takes room once a spell exists. */
     public record Layout(int screenWidth, boolean kido) {
-        public static final int SLOT = 28, STEP = 34, MEDAL_WIDTH = 47;
+        public static final int SLOT = 28, STEP = 34;
 
-        /** Size of the drawn bar: with room for the Kido slot it takes at most 66% of the screen, never below 80%. */
+        /** Size of the drawn bar: with room for the Kido slot it takes at most 56% of the screen, never below 80%. */
         public float scale() {
-            return Math.max(.8F, Math.min(1F, screenWidth * .66F / (new Layout(screenWidth, true).right() - left())));
+            return Math.max(.8F, Math.min(1F, screenWidth * .56F / (new Layout(screenWidth, true).right() - left())));
         }
 
-        /** Left edge of slot 1. */
-        public int slotsLeft() { return screenWidth / 2 - 67; }
+        /** Left edge of slot 1: slots and items are centred together. */
+        public int slotsLeft() { return (screenWidth - span()) / 2; }
         public int slotX(int index) { return slotsLeft() + index * STEP; }
-        public int left() { return slotsLeft() - MEDAL_WIDTH - 4; }
+        public int left() { return slotsLeft(); }
         public int kidoX() { return slotsLeft() + 143; }
         public boolean beltShown() { return screenWidth >= 340; }
         public boolean beltFramed() { return screenWidth >= 400; }
-        public int beltX() { return slotsLeft() + 143 + (kido ? STEP + 4 : 0); }
+        public int beltX() { return slotsLeft() + beltOffset(); }
+        private int beltOffset() { return 143 + (kido ? STEP + 4 : 0); }
         public int beltStep() { return beltFramed() ? 18 : 14; }
-        public int right() {
-            if (beltShown()) return beltX() + 5 * beltStep() - (beltFramed() ? 1 : 2);
-            return kido ? kidoX() + SLOT : slotX(3) + SLOT;
+        public int right() { return slotsLeft() + span(); }
+        private int span() {
+            if (beltShown()) return beltOffset() + 5 * beltStep() - (beltFramed() ? 1 : 2);
+            return kido ? 143 + SLOT : 3 * STEP + SLOT;
         }
     }
 }

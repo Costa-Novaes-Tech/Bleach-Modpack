@@ -128,4 +128,6 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 - [As onze formas gravadas no jogo](ajustes-teste/circulo-no-jogo.jpg).
 - A [primeira ideia](ajustes-teste/circulo-ideia.jpg) fica só como registro.
 
+**Barra de técnicas: feita.** Pedido do usuário: o símbolo não precisa aparecer em dois lugares, e a cor segue a Zanpakutō. A medalha saiu da barra de combate e do lado da barra de itens; slots e itens ficaram centralizados juntos, com os slots do mesmo tamanho. As cores são as do círculo (na Bankai, a segunda cor vai no fundo e nas teclas). Selada continua azul. [Como ficou](ajustes-teste/barra-por-zanpakuto.jpg). As medalhas continuam na roda de formas e no diário.
+
 **Teste do chefe:** esqueletos salvos no mundo de teste atiravam no alvo e derrubavam `clearingTargetDuringWindup...`. A arena agora tira monstros que sobraram antes de começar; nenhuma exigência do teste mudou.

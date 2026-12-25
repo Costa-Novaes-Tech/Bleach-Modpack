@@ -9,13 +9,11 @@ final class FormTransition {
     record Face(SlotState slot, float width, float alpha, boolean turning) { }
 
     private final SlotState[] old;
-    private final String oldMedal;
     final Mode mode;
     final long start;
 
-    FormTransition(SlotState[] old, String oldMedal, Mode mode, long start) {
+    FormTransition(SlotState[] old, Mode mode, long start) {
         this.old = old;
-        this.oldMedal = oldMedal;
         this.mode = mode;
         this.start = start;
     }
@@ -37,10 +35,5 @@ final class FormTransition {
         // All four go out together, then the new kit comes in.
         float p = Math.min(1, elapsed / (float) length());
         return new Face(p < .5F ? old[index] : next, 1, Math.max(.05F, Math.abs(1 - 2 * p)), false);
-    }
-
-    String medal(String next, long now) {
-        long swap = mode == Mode.RELEASE || mode == Mode.SEAL ? SlotStatus.MEDAL_MS : length() / 2;
-        return now - start < swap ? oldMedal : next;
     }
 }

@@ -1,5 +1,6 @@
 package com.bleachmod.client.hud.posture;
 
+import com.bleachmod.client.hud.ReleaseMark;
 import com.bleachmod.Reference;
 import com.bleachmod.client.cinematic.QuincyVollstandigVisuals;
 import com.bleachmod.common.data.CharacterData;
@@ -15,6 +16,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.HashMap;
+import java.util.Map;
 import javax.annotation.Nullable;
 
 /**
@@ -24,21 +27,26 @@ import javax.annotation.Nullable;
 record SlotState(SlotStatus.State state, Theme theme, @Nullable ResourceLocation icon, @Nullable String label,
                  float fraction, @Nullable Component name) {
 
-    enum Theme {
-        SEALED(0x5CAAE8, 0x14345C, 0xBEE2FF, "sealed"),
-        SHIKAI(0xE83E68, 0x5C102C, 0xFFBED0, "shikai"),
-        BANKAI(0xA860FF, 0x341668, 0xE2C8FF, "bankai"),
-        HAKUDA(0xF09634, 0x60300C, 0xFFDCA8, "sealed"),
-        GREY(0x6E7682, 0x22262E, 0x969CA6, "sealed");
+    /** Colours of a slot: frame, fill, highlights, and the key plate with the item frames. */
+    record Theme(int color, int dark, int light, int plate) {
+        static final Theme SEALED = new Theme(0x5CAAE8, 0x14345C, 0xBEE2FF, 0x5CAAE8),
+                HAKUDA = new Theme(0xF09634, 0x60300C, 0xFFDCA8, 0xF09634),
+                GREY = new Theme(0x6E7682, 0x22262E, 0x969CA6, 0x6E7682);
+        private static final Map<ReleaseMark, Theme> RELEASES = new HashMap<>();
 
-        final int color, dark, light;
-        final String medal;
+        /** The colours of the orb; in Bankai the second one takes the fill and the plates. */
+        static Theme of(ReleaseMark mark) {
+            return RELEASES.computeIfAbsent(mark, m -> {
+                int deep = m.second() != 0 ? m.second() : m.color();
+                return new Theme(m.color(), mix(deep, 0, .62F), mix(m.color(), 0xFFFFFF, .6F), deep);
+            });
+        }
 
-        Theme(int color, int dark, int light, String medal) {
-            this.color = color;
-            this.dark = dark;
-            this.light = light;
-            this.medal = medal;
+        private static int mix(int a, int b, float t) {
+            int out = 0;
+            for (int shift = 0; shift <= 16; shift += 8)
+                out |= Math.round((a >> shift & 255) * (1 - t) + (b >> shift & 255) * t) << shift;
+            return out;
         }
     }
 
@@ -53,12 +61,8 @@ record SlotState(SlotStatus.State state, Theme theme, @Nullable ResourceLocation
     }
 
     static Theme formTheme(PlayerData data) {
-        if (quincy(data)) return data.getQuincy().isVollstandigActive() ? Theme.BANKAI : Theme.SEALED;
-        return switch (data.getCharacter().getActiveForm()) {
-            case "shikai" -> Theme.SHIKAI;
-            case "bankai" -> Theme.BANKAI;
-            default -> Theme.SEALED;
-        };
+        var mark = CombatBarHud.release(data);
+        return mark == null ? Theme.SEALED : Theme.of(mark);
     }
 
     static SlotState[] read(PlayerData data, CombatPosture posture, SlotStatus.Cooldown[] cooldowns, double now) {

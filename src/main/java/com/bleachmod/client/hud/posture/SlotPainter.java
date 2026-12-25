@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Pixel drawing of the bar: slot, key plate, medal and background, in GUI pixels. */
+/** Pixel drawing of the bar: slot and key plate, in GUI pixels. */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 final class SlotPainter {
     private static final ResourceLocation LOCK = Reference.id("textures/gui/forms/lock.png");
@@ -113,20 +113,20 @@ final class SlotPainter {
         var theme = state == SlotStatus.State.LOCKED || state == SlotStatus.State.EMPTY ? SlotState.Theme.GREY : slot.theme();
         boolean window = state == SlotStatus.State.CONTINUATION;
         if (window || state == SlotStatus.State.IN_USE) {
-            int halo = window ? 0xFFD65A : theme.light;
+            int halo = window ? 0xFFD65A : theme.light();
             octagon(g, x - 2, y - 2, 32, 6, argb(70, halo));
             octagon(g, x - 1, y - 1, 30, 6, argb(140, halo));
         }
         octagon(g, x, y, 28, 5, 0xFF060A12);
-        octagon(g, x + 1, y + 1, 26, 4, refused ? RED : window ? GOLD : argb(255, theme.color));
+        octagon(g, x + 1, y + 1, 26, 4, refused ? RED : window ? GOLD : argb(255, theme.color()));
         octagon(g, x + 3, y + 3, 22, 3, 0xFF0A0E18);
-        for (int r = 0; r < 11; r++) g.fill(x + 4, y + 4 + r * 2, x + 24, y + 6 + r * 2, shade(theme.dark, .35F + .065F * r));
+        for (int r = 0; r < 11; r++) g.fill(x + 4, y + 4 + r * 2, x + 24, y + 6 + r * 2, shade(theme.dark(), .35F + .065F * r));
         if (state != SlotStatus.State.EMPTY && slot.icon() != null) icon(g, font, x + 5, y + 5, slot, number);
         switch (state) {
             case COOLDOWN -> {
                 int h = Math.round(20 * slot.fraction());
                 g.fill(x + 4, y + 4, x + 24, y + 4 + h, 0x96040810);
-                g.fill(x + 4, y + 4 + h, x + 24, y + 5 + h, argb(255, theme.light));
+                g.fill(x + 4, y + 4 + h, x + 24, y + 5 + h, argb(255, theme.light()));
             }
             case NO_ENERGY -> {
                 g.fill(x + 5, y + 21, x + 23, y + 24, 0xFF080E22);
@@ -170,7 +170,7 @@ final class SlotPainter {
         String text = font.plainSubstrByWidth(key.getString(), 26);
         int w = Math.max(9, font.width(text) + 4), left = cx - w / 2;
         g.fill(left, y, left + w + 1, y + 11, 0xFF060A12);
-        g.fill(left + 1, y + 1, left + w, y + 10, shade(theme.color, .5F));
+        g.fill(left + 1, y + 1, left + w, y + 10, shade(theme.plate(), .5F));
         centered(g, font, text, cx + 1, y + 2, dim ? 0xFFA0A6B0 : 0xFFFFFFFF, false);
     }
 
@@ -200,31 +200,5 @@ final class SlotPainter {
         g.setColor(light * base[0], light * base[1], light * base[2], base[3]);
         g.blit(texture, x, y, 0, 0, 18, 18, 18, 18);
         g.setColor(base[0], base[1], base[2], base[3]);
-    }
-
-    /** Frame 2 of the four-frame strip (active), without the name plate. Returns the drawn width. */
-    static int medalWidth(String form, int height) {
-        int[] size = medalSize(form);
-        return Math.round(size[0] * height / (float) size[1]);
-    }
-
-    /** Cropped art {width, height, texture height}. */
-    private static int[] medalSize(String form) {
-        return switch (form) {
-            case "shikai" -> new int[]{176, 127, 172};
-            case "bankai" -> new int[]{173, 125, 169};
-            default -> new int[]{176, 159, 215};
-        };
-    }
-
-    static void medal(GuiGraphics g, String form, int x, int y, int height) {
-        int[] size = medalSize(form);
-        var texture = Reference.id("textures/gui/forms/medal_" + form + ".png");
-        var loaded = Minecraft.getInstance().getTextureManager().getTexture(texture);
-        RenderSystem.enableBlend();
-        // Smooth only for this downscale: the form wheel shares the texture.
-        loaded.setFilter(true, false);
-        g.blit(texture, x, y, medalWidth(form, height), height, 352, 0, size[0], size[1], 704, size[2]);
-        loaded.setFilter(false, false);
     }
 }
