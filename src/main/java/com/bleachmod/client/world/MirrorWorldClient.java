@@ -44,13 +44,8 @@ public final class MirrorWorldClient {
     static float change(int pair, float partial) { return Mth.clamp((nameAge(partial) - pair * MirrorWorld.BEAT) / MirrorWorld.CHANGE, 0, 1); }
     /** From 0, when nothing but fog is seen, to 1. */
     static float open(float partial) { if (arrived < 0 || where != Minecraft.getInstance().level) return 1; float k = Mth.clamp((clock - arrived + partial) / OPENING, 0, 1); return k * k * (3 - 2 * k); }
-    static float[] fogColor(float partial) { float k = Mth.clamp(open(partial) * 1.25F, 0, 1); var c = new float[3]; for (int i = 0; i < 3; i++) c[i] = Mth.lerp(k, MirrorSky.DUSK[i], MirrorSky.backdrop().fog[i]); return c; }
+    static float[] fogColor(float partial) { float k = Mth.clamp(open(partial) * 1.25F, 0, 1); var c = new float[3]; for (int i = 0; i < 3; i++) c[i] = Mth.lerp(k, MirrorSky.DUSK[i], MirrorSky.FOG[i]); return c; }
 
-    /** /bleachfundo a|b|c: the three backdrops, on this client only and until the game closes. */
-    @SubscribeEvent public static void command(RegisterClientCommandsEvent e) {
-        var root = net.minecraft.commands.Commands.literal("bleachfundo");
-        for (var b : MirrorSky.Backdrop.values()) root.then(net.minecraft.commands.Commands.literal(b.name().toLowerCase(Locale.ROOT)).executes(c -> { MirrorSky.backdrop(b); c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.translatable("command.bleachmod.backdrop", b.name()), false); return 1; })); e.getDispatcher().register(root);
-    }
     @SubscribeEvent public static void fogColor(ViewportEvent.ComputeFogColor e) { if (!here()) return; var c = fogColor((float) e.getPartialTick()); e.setRed(c[0]); e.setGreen(c[1]); e.setBlue(c[2]); }
     @SubscribeEvent public static void fog(ViewportEvent.RenderFog e) {
         if (!here() || e.getType() != net.minecraft.world.level.material.FogType.NONE || e.getCamera().getEntity() instanceof LivingEntity body && (body.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS) || body.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS))) return;

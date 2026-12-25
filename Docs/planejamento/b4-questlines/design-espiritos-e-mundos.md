@@ -468,14 +468,13 @@ O usuário aprovou o mundo com dois ajustes.
 
 A diferença está dentro do ruído. O limite de anéis subiu de 36 para 110. Só cliente, sem pacote novo.
 
-**2. Fundo mais escuro: teste, à espera da escolha do usuário.** Vídeos da cena do nome: [B](mundo-senbonzakura-fundo-b-nome.mp4), [C](mundo-senbonzakura-fundo-c-nome.mp4).
+**2. Fundo mais escuro: o usuário escolheu o C em 25/12.** Vídeos da cena do nome: [B](mundo-senbonzakura-fundo-b-nome.mp4), [C](mundo-senbonzakura-fundo-c-nome.mp4).
 
 ![A atual, B um pouco mais escuro, C mais escuro](mundo-senbonzakura-fundo-abc.jpg)
 
 - Mudam só o céu, a névoa, o halo da lua e o reflexo do céu. A lua, as lâminas, as árvores e o samurai não mudam.
-- **O padrão continua A.** No jogo, `/bleachfundo a`, `b` ou `c` troca na hora, até fechar o jogo. Também vale `-Dbleachmod.mirrorBackdrop=B`.
+- **O C é o único fundo no código.** As versões A e B, o comando `/bleachfundo` e a opção de teste saíram. Os vídeos do item 1 foram gravados com o fundo A.
 - Nos quadros, as árvores do fundo continuam rosadas em B e C, e o fio das lâminas aparece mais do que em A.
-- Depois da escolha, tirar o comando e as variantes que sobrarem.
 
 **Testes:** 786 de 786 GameTests e 291 cenários de regressão, 3 novos (ritmo e lado das passadas, queda e Shunpo, forma da onda). `groundSlamRespectsWallsAndElevatedVictims` falhou em duas rodadas com o mundo de teste reaproveitado e passou com ele limpo. Parece sobra de rodada antiga, mas a causa exata não foi achada.
 
