@@ -109,7 +109,7 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 | Locais | Casa, loja, subsolo, cemitério e Dangai são provisórios. Basta manter os nomes dos marcadores |
 | Diário | Abas **Caminho**, **Guia** e **Locais** (M14-01B e C, M14-03C). Hoje só há missões e ordens |
 | Orientação | A bússola existe; falta o **símbolo sobre o NPC e o local** (M14-03C) |
-| Organização das telas | Esquema aprovado com ajustes em 25/12; **o visual de hoje fica**. Telas aprovadas com ajustes. **Conversa, Personagem e Missões feitas**; a seguir: Zanpakutō e HUD. Ver [`interface-esquema`](interface-esquema/esquema.md) |
+| Organização das telas | Esquema aprovado com ajustes em 25/12; **o visual de hoje fica**. Telas aprovadas com ajustes. **Conversa e Personagem aprovadas; Missões feita, com ajustes do usuário a receber**; depois: Zanpakutō e HUD. Ver [`interface-esquema`](interface-esquema/esquema.md) |
 | Acessibilidade | Escala do HUD não existe. Conferir fundo dos textos e legendas de perigo (M14-03A) |
 | Mundo Interior | Carrossel das espadas e fundo próprio (M14-04C) |
 | Personalização | Marcas, tatuagens, posturas de meditação e acessórios (M14-04B); animação do Jinzen no lugar da pose agachada |
