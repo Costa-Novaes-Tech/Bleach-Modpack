@@ -1,8 +1,35 @@
 # Interface em esquema
 
-**Situação (25/12/2026):** à espera da aprovação do usuário. Nada foi programado. São caixas cinza de propósito: aqui se decide **onde fica cada coisa**. A aparência de cada raça vem depois, com o `bleach-designer`.
+**Situação (25/12/2026):** esquema aprovado com ajustes. O usuário decidiu que **o visual de hoje fica**: texturas, letras e cores não mudam, só a organização. As imagens de como fica estão em [`design-atual/`](design-atual/) e **esperam a aprovação**. Nada foi programado.
+
+As caixas cinza desta pasta são a primeira versão. Onde elas divergirem da seção 0, vale a seção 0.
 
 Substitui as duas propostas recusadas em 25/12: a [troca de pele](../interface-2026-12-25.md) e os [três conceitos](../interface-conceitos/comparacao.md) em estilo de HQ.
+
+## 0. Como fica, com o visual de hoje
+
+Imagens montadas com as texturas e as letras do próprio mod, na escala do jogo. Os números do jogador são exemplos.
+
+| Imagem | Pedido do usuário aplicado |
+|---|---|
+| `01-explorando`, `01b` | Vida, Reiatsu e Stamina no canto superior esquerdo, como hoje. Itens no lugar de sempre. Missão no **centro da direita, só se o jogador escolher "Acompanhar"** |
+| `02-combate` | Barras no mesmo lugar. Quatro técnicas grandes, Kidō em F, itens de 5 a 9. Vida do chefe no topo. A missão fixada encolhe para uma linha |
+| `03-missoes-historia` | **Arcos à esquerda**, linha no centro, os quatro textos à **direita**. Abre na próxima missão depois da última concluída, ou na primeira |
+| `04-missoes-ramo` | Ikkaku, Yumichika e Jirōbō em qualquer ordem |
+| `05-missoes-senbonzakura` | A linha é a espada: a parte feita é lâmina, a que falta se desfaz em pétalas. Fundo do Mundo Interior dela |
+| `06-missoes-benihime` | A linha é um rasgo: a parte feita está costurada em vermelho, a que falta está aberta. A agulha marca a missão atual |
+| `07-missoes-sem-zanpakuto` | Aba fechada, com o que falta |
+| `08-personagem` | Stamina com linha própria na lista de dados |
+| `09-zanpakuto`, `10-conversa` | Sem mudança em relação ao esquema |
+
+**Regras que saem daqui**
+- O painel da esquerda, em Missões › Zanpakutō, mostra só o espírito e o nome. Com mais de uma espada, entram duas setas para trocar.
+- Cada Zanpakutō ganha quatro peças: cena de fundo, cor da moldura, desenho da linha e desenho do ponto. A posição dos quadros não muda. As outras raças recebem o equivalente do poder delas.
+- A faixa vermelha do título, as abas e o pergaminho são iguais para todos.
+- O texto do canto inferior esquerdo (Reiatsu, Forma, Pontos espirituais) sai do HUD: o Reiatsu já está na barra, e Forma e SP ficam nas telas. **Falta o usuário confirmar.**
+- Arco fechado continua como "???" no jogo. Nas imagens os nomes aparecem só para conferir a ordem.
+- As missões de Zanpakutō e as de Ikkaku, Yumichika e Jirōbō não dão prêmio no catálogo; a tela diz o que elas abrem.
+- Em janela pequena, a barra do chefe encosta no painel de vida. Na produção, o painel encolhe para não cobrir.
 
 ## 1. O que muda e para quem
 
@@ -10,7 +37,7 @@ Substitui as duas propostas recusadas em 25/12: a [troca de pele](../interface-2
 |---|---|---|
 | **Estrutura** | Posição de cada quadro, funções, teclas | **Uma só** |
 | **Raça** | Moldura, cores, ícones, nome das abas e termos | Uma por raça |
-| **Poder** | Só a tela do poder: fundo, cor, emblema e modelo | Uma camada leve por Zanpakutō (e equivalente) |
+| **Poder** | A tela do poder e a aba de missões dele: fundo, cor da moldura, linha e emblema | Uma camada leve por Zanpakutō (e equivalente) |
 
 O HUD **não** muda por Zanpakutō. Só trocam os ícones das quatro técnicas e o nome da forma.
 
@@ -29,12 +56,12 @@ Vitalidade, Resistência, Reserva e Controle são iguais para todos. Os três v�
 
 | Tela | Imagem | Resumo |
 |---|---|---|
-| Explorando | `02a` | Missão, distância e aviso de prêmio. Barras só quando mudam |
-| Combate | `02b` | Uma faixa embaixo: três barras, quatro técnicas (1–4), Kidō (F), itens (5–9). Nada em volta da mira |
-| Missões › História | `03a`, `03b` | Arcos e fillers à direita, linha do tempo no centro, missão escolhida embaixo |
-| Missões › Zanpakutō | `03c` | Bloqueada até ter a espada, dizendo o que falta. Depois, a mesma linha do tempo |
+| Explorando | `02a` | Barras no canto superior esquerdo; missão à direita só se fixada |
+| Combate | `02b` | Barras no mesmo lugar; embaixo, quatro técnicas (1–4), Kidō (F) e itens (5–9). Nada em volta da mira |
+| Missões › História | `03a`, `03b` | Arcos e fillers à esquerda, linha do tempo no centro, missão escolhida à direita |
+| Missões › Zanpakutō | `03c` | Bloqueada até ter a espada, dizendo o que falta. Depois, espírito à esquerda e linha personalizada |
 | Personagem | `04` | Personagem à esquerda, figura de sete vértices no centro, atributos e SP à direita |
-| Zanpakutō | `05` | Formas, técnicas, Maestria e vínculo. A única tela personalizada |
+| Zanpakutō | `05` | Formas, técnicas, Maestria e vínculo. Personalizada por espada |
 | Conversa | `06` | Caixa de fala com o nome na etiqueta. Serve a espíritos e NPCs |
 | Raças | `07` | A mesma estrutura com quatro molduras |
 
@@ -71,16 +98,17 @@ Fonte: [lista de episódios de Bleach](https://en.wikipedia.org/wiki/List_of_Ble
 
 | Antes | Agora |
 |---|---|
-| M14-05A: arcos à esquerda e missão à direita | Arcos à direita e missão embaixo da linha |
 | M14-01C: ficha e caminho juntos | Personagem (atributos) e Zanpakutō (formas e técnicas) em abas separadas |
 | Compra de atributo na hora do clique | O jogador distribui, vê a figura prevista e confirma |
 | Ikkaku, Yumichika e Jirōbō em fila | Ramo aberto, em qualquer ordem |
+| HUD adaptativo: barras só quando mudam | Vida, Reiatsu e Stamina sempre visíveis no canto superior esquerdo |
+| Missão aceita aparece sozinha no HUD | Só aparece a que o jogador escolheu acompanhar |
 
-Continuam valendo: HUD adaptativo, teclas da postura, recompensa recebida no diário, dificuldade de missão, acessibilidade e o "???" do nome da espada.
+Continuam valendo: arcos à esquerda e missão à direita (M14-05A), teclas da postura, recompensa recebida no diário, dificuldade de missão, acessibilidade e o "???" do nome da espada.
 
 ## 7. Depois da aprovação
 
-1. Desenho do Shinigami em cima deste esquema, para aprovação.
+1. Nenhum redesenho: as texturas de hoje são reaproveitadas.
 2. Base comum: componentes, abas, linha do tempo e figura.
 3. Conversa primeiro, porque o B4 precisa dela. Depois Personagem, Missões, Zanpakutō e HUD.
 4. Ramo da principal: dados do catálogo e migração leniente com GameTest, para quem já está no meio da fila.
