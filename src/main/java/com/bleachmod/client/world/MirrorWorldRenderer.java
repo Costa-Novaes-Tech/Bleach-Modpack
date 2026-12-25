@@ -107,12 +107,22 @@ public final class MirrorWorldRenderer {
         shader.safeGetUniform("Cut").set(0F); shader.safeGetUniform("Rise").set(0F); shader.safeGetUniform("Dissolve").set(0F); shader.safeGetUniform("Drift").set(0F); shader.safeGetUniform("Glow").set(glow ? 1F : 0F); RenderSystem.setShaderTexture(0, texture); RenderSystem.setShaderColor(1, 1, 1, 1); RenderSystem.setShader(() -> shader);
         var b = Tesselator.getInstance().getBuilder(); b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX); shape.accept(b); var made = b.endOrDiscardIfEmpty(); if (made == null) return; var view = RenderSystem.getModelViewStack(); view.pushPose(); view.mulPoseMatrix(d.e.getPoseStack().last().pose()); RenderSystem.applyModelViewMatrix(); BufferUploader.drawWithShader(made); view.popPose(); RenderSystem.applyModelViewMatrix();
     }
+    private static final int PARTS = 36; private static final float[] COS = new float[PARTS + 1], SIN = new float[PARTS + 1]; static { for (int i = 0; i <= PARTS; i++) { COS[i] = (float) Math.cos(Math.PI * 2 * i / PARTS); SIN[i] = (float) Math.sin(Math.PI * 2 * i / PARTS); } }
+    /** Each wave is a line of light with a soft slope inside, and a second, weaker one after it. */
     private static void rings(Draw d, float partial) {
         if (MirrorWorldClient.rings.isEmpty()) return; RenderSystem.depthMask(false); RenderSystem.defaultBlendFunc(); boolean calm = VisualComfort.reducedMotion(); float y = (float) (water() + .015 - d.eye.y);
-        batch(d, STEEL, true, b -> { for (var r : MirrorWorldClient.rings) { float t = (r.age + partial) / r.life; if (t >= 1) continue; double far = Math.hypot(r.x - d.eye.x, r.z - d.eye.z);
-            for (int k = 0; k < 2; k++) { float size = r.reach * (calm ? .6F : 1 - (1 - t) * (1 - t)) * (k == 0 ? 1 : .55F), wide = (float) Math.max(.05, far * .0045), a = (1 - t) * (k == 0 ? .75F : .5F) * (calm ? Math.min(1, t * 6) : 1); int parts = 40;
-                for (int i = 0; i < parts; i++) { double p = Math.PI * 2 * i / parts, q = Math.PI * 2 * (i + 1) / parts; dot(b, r.x - d.eye.x + Math.cos(p) * size, y, r.z - d.eye.z + Math.sin(p) * size, a); dot(b, r.x - d.eye.x + Math.cos(q) * size, y, r.z - d.eye.z + Math.sin(q) * size, a); dot(b, r.x - d.eye.x + Math.cos(q) * (size + wide), y, r.z - d.eye.z + Math.sin(q) * (size + wide), a); dot(b, r.x - d.eye.x + Math.cos(p) * (size + wide), y, r.z - d.eye.z + Math.sin(p) * (size + wide), a); } } } });
+        batch(d, STEEL, true, b -> { for (var r : MirrorWorldClient.rings) { float t = (r.age + partial) / r.life; if (t >= 1) continue; float x = (float) (r.x - d.eye.x), z = (float) (r.z - d.eye.z), strong = (float) MirrorSteps.strength(t, calm), line = (float) MirrorSteps.line(t);
+            for (int k = 0; k < 2; k++) { float late = k == 0 ? t : t - .12F; if (late <= 0) continue; float size = r.reach * (float) MirrorSteps.size(late, calm) * (k == 0 ? 1 : .6F), a = Math.min(1, strong * (k == 0 ? 1.15F : .6F)); circle(b, x, y, z, size, .058F * line, a, k == 0 ? Math.min(size * .5F, .55F) : 0); } } });
         RenderSystem.depthMask(true);
+    }
+    /** The line is widened where it is seen nearly edge on, so that it does not vanish at the height of the eyes. */
+    private static void circle(BufferBuilder b, float x, float y, float z, float size, float line, float a, float slope) {
+        float[] in = new float[PARTS + 1], out = new float[PARTS + 1];
+        for (int i = 0; i <= PARTS; i++) { float px = x + COS[i] * size, pz = z + SIN[i] * size, far = (float) Math.sqrt(px * px + pz * pz), along = far < .01F ? 0 : Math.abs(px * COS[i] + pz * SIN[i]) / far, steep = Math.abs(y) / (float) Math.sqrt(far * far + y * y); float wide = Math.max(line, far * .0035F) * (1 + along * Math.min(2.2F, .55F / Math.max(.12F, steep) - .55F)); out[i] = size + wide * .5F; in[i] = Math.max(0, size - wide * .5F); }
+        for (int i = 0; i < PARTS; i++) {
+            dot(b, x + COS[i] * in[i], y, z + SIN[i] * in[i], a); dot(b, x + COS[i + 1] * in[i + 1], y, z + SIN[i + 1] * in[i + 1], a); dot(b, x + COS[i + 1] * out[i + 1], y, z + SIN[i + 1] * out[i + 1], a); dot(b, x + COS[i] * out[i], y, z + SIN[i] * out[i], a);
+            if (slope > 0) { float p = Math.max(0, in[i] - slope), q = Math.max(0, in[i + 1] - slope); dot(b, x + COS[i] * p, y, z + SIN[i] * p, 0); dot(b, x + COS[i + 1] * q, y, z + SIN[i + 1] * q, 0); dot(b, x + COS[i + 1] * in[i + 1], y, z + SIN[i + 1] * in[i + 1], a * .3F); dot(b, x + COS[i] * in[i], y, z + SIN[i] * in[i], a * .3F); }
+        }
     }
     private static void dot(BufferBuilder b, double x, double y, double z, float a) { b.vertex(x, y, z).color(.93F, .88F, 1F, a).uv(62 / 64F, 2 / 288F).endVertex(); }
     /** Petals over the water; and in the water, for each of them, a splinter of steel. */

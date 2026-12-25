@@ -70,6 +70,9 @@ public final class MvpRegressionTest {
         test("Blade contact is where the blade enters the body",com.bleachmod.common.visual.FlowRegression::bladeContactIsWhereTheBladeEnters);
         test("Captions of reduced motion stay clear of the HUD and the crosshair",com.bleachmod.client.comfort.ReducedCaptionRegression::captionClearsHudAndCrosshair);
         test("The great blade reads as a katana: straight body, curved point over the avenue",com.bleachmod.client.world.MirrorBladeRegression::blade);
+        test("Each foot that comes down makes one wave: rhythm, side and size",com.bleachmod.client.world.MirrorStepsRegression::steps);
+        test("Falls and Shunpo make their own waves",com.bleachmod.client.world.MirrorStepsRegression::fallsAndLeaps);
+        test("A wave is born small, grows and thins out to nothing",com.bleachmod.client.world.MirrorStepsRegression::shape);
         test("Spirits keep every bone and texture",com.bleachmod.client.spirit.SpiritModelRegression::bonesAndTexturesExist);
         test("The doll of Benihime shows only face, neck and hands",com.bleachmod.client.spirit.SpiritModelRegression::dollIsDressed);
         test("Hair, sleeves and sash of the spirits stay outside of the body",com.bleachmod.client.spirit.SpiritModelRegression::nothingHangsThroughTheBody);

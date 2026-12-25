@@ -697,6 +697,7 @@
   "entity.bleachmod.spirit_benihime": "Benihime (spirit)",
   "block.bleachmod.inner_blossom": "Inner World Cherry Blossom",
   "block.bleachmod.inner_mirror": "Inner World Mirror",
+  "command.bleachmod.backdrop": "Inner World backdrop: %s",
   "command.bleachmod.mirrorworld.refused": "Entry to the Inner World refused: %s",
   "command.bleachmod.mirror.opened": "Mirror avenue open. Go back with /bleachdev mirror clear.",
   "command.bleachmod.mirror.opened_plain": "Avenue open without the reflection, to compare. Go back with /bleachdev mirror clear.",
