@@ -78,7 +78,7 @@ public final class SewnRoom extends SewnMesh {
     /** Silk behind the curtain, in narrow folds: almost white in the middle, crimson to the sides. */
     private void silk() {
         int n = 46; double span = DOOR + .16; for (int i = 0; i < n; i++) { double a = -span + 2 * span * i / n, b = -span + 2 * span * (i + 1) / n, m = Math.abs((a + b) / 2) / span; int c = m < .10 ? mix(0xFFE6DA, 0xF8B8AE, m / .10) : m < .44 ? mix(0xF8B8AE, 0xF0666A, (m - .10) / .34) : m < .82 ? mix(0xF0666A, 0xC4183A, (m - .44) / .38) : mix(0xC4183A, 0x7A0C24, (m - .82) / .18);
-            for (int r = 0; r + 1 < ROWS.length; r++) { double x = Math.toRadians(ROWS[r]), y = Math.toRadians(ROWS[r + 1]), k = 1.02 - .45 * ROWS[r] / 90, l = 1.02 - .45 * ROWS[r + 1] / 90; quad(at(a, x, -3), at(b, x, -3), at(b, y, -3), at(a, y, -3), shade(c, k * 1.03), shade(c, k * .80), shade(c, l * .80), shade(c, l * 1.03)); } }
+            int fold = mix(c, 0xD0384E, .24 - .1 * m); for (int r = 0; r + 1 < ROWS.length; r++) { double x = Math.toRadians(ROWS[r]), y = Math.toRadians(ROWS[r + 1]), k = 1.02 - .45 * ROWS[r] / 90, l = 1.02 - .45 * ROWS[r + 1] / 90; quad(at(a, x, -3), at(b, x, -3), at(b, y, -3), at(a, y, -3), shade(c, k * 1.03), shade(fold, k * .92), shade(fold, l * .92), shade(c, l * 1.03)); } }
     }
 
     // ---- the large stitches that climb it ----
