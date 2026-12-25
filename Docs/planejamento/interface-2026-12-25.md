@@ -1,5 +1,7 @@
 # Interface: conversa em legenda, HUD, diário, ficha e missões (25/12/2026)
 
+> **RECUSADA pelo usuário em 25/12/2026:** "Não gostei da proposta de hud, de nada [...] apenas mudou as fontes e cores, e algumas coisas, quero algo diferente e muito bem pensado em tudo". Nada daqui vai para produção. Continuam úteis o estudo (seção 2), a auditoria (seção 3) e as regras técnicas da conversa (5.4, 5.5 e 5.6). O recomeço está em [`interface-conceitos/briefing.md`](interface-conceitos/briefing.md).
+
 Estudo, desenho e ficha de produção. **Nada foi programado.** Todas as imagens desta pasta são maquetes: [`interface/`](interface/).
 As falas aprovadas não mudam. Regras de jogo (dano, custo, recarga, alcance) não mudam.
 
