@@ -26,6 +26,26 @@ public final class BenihimeMarionetteRegression {
 
     private BenihimeMarionetteRegression() { }
 
+    /** In the work her robe has no sleeves: everything from the shoulder down uses the porcelain, joint and nail patches of the atlas. */
+    private static void verifyBareArms(JsonObject geom) {
+        int seen = 0;
+        for (JsonElement elem : geom.getAsJsonArray("bones")) {
+            JsonObject bone = elem.getAsJsonObject();
+            String name = bone.get("name").getAsString();
+            if (!name.matches("(clavicle|shoulder|elbow|wrist|hand|thumb|index|middle|ring|pinky)_.*") || !bone.has("cubes")) continue;
+            for (JsonElement cube : bone.getAsJsonArray("cubes")) {
+                for (Map.Entry<String, JsonElement> face : cube.getAsJsonObject().getAsJsonObject("uv").entrySet()) {
+                    var uv = face.getValue().getAsJsonObject().getAsJsonArray("uv");
+                    var size = face.getValue().getAsJsonObject().getAsJsonArray("uv_size");
+                    double u = uv.get(0).getAsDouble() + size.get(0).getAsDouble() / 2, v = uv.get(1).getAsDouble() + size.get(1).getAsDouble() / 2;
+                    check(u > 192 && u < 384 && v < (u < 320 ? 256 : 128), "Cloth on the bare arm: " + name + " " + face.getKey());
+                    seen++;
+                }
+            }
+        }
+        check(seen > 200, "Arms of the marionette not found");
+    }
+
     public static void verifyAssetsAndPostureRouting() {
         try {
             check(Files.isRegularFile(GEO_PATH), "Missing " + GEO_PATH);
@@ -55,7 +75,8 @@ public final class BenihimeMarionetteRegression {
                 }
             }
             check(boneNames.size() == 69, "Expected 69 bones, got " + boneNames.size());
-            check(cubeCount == 222, "Expected 222 cubes, got " + cubeCount);
+            check(cubeCount == 216, "Expected 216 cubes, got " + cubeCount);
+            verifyBareArms(geom);
             check("torso_upper".equals(parents.get("hair_back_flow")),
                     "hair_back_flow must be parented to torso_upper to prevent chest clipping, got " + parents.get("hair_back_flow"));
             for (String required : List.of(
