@@ -20,6 +20,7 @@ public final class LayoutContext {
     private final Map<String, Object> texts = new HashMap<>();
     private final Set<String> flags = new HashSet<>();
     private final Map<String, Float> numbers = new HashMap<>();
+    private final Map<String, Painter> painters = new HashMap<>();
     private final Map<String, net.minecraft.world.entity.LivingEntity> entities = new HashMap<>();
 
     /** A 0..1 ratio for bars. Also exposed as text "{key}" (0-100) for convenience. */
@@ -49,6 +50,21 @@ public final class LayoutContext {
 
     public float number(String key) {
         return numbers.getOrDefault(key, 0F);
+    }
+
+    /** Draws inside a "canvas" element; (0, 0) is its corner and the units are art pixels. */
+    @FunctionalInterface
+    public interface Painter {
+        void paint(net.minecraft.client.gui.GuiGraphics graphics, int width, int height);
+    }
+
+    public LayoutContext painter(String key, Painter painter) {
+        painters.put(key, painter);
+        return this;
+    }
+
+    public Painter painter(String key) {
+        return key == null ? null : painters.get(key);
     }
 
     public LayoutContext entity(String key, net.minecraft.world.entity.LivingEntity entity) {

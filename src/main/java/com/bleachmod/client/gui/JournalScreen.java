@@ -654,7 +654,7 @@ public final class JournalScreen extends LayoutScreen {
             case "order_dismiss" -> { if (order() != null) sendOrder(OrderActionC2S.Action.DISMISS, selectedOrder); }
             case "order_request" -> sendOrder(OrderActionC2S.Action.REQUEST, null);
             case "order_dnd" -> sendOrder(OrderActionC2S.Action.TOGGLE_DND, null);
-            case "character" -> minecraft.setScreen(new StatusScreen());
+            case "character" -> minecraft.setScreen(new CharacterScreen());
             default -> {
             }
         }

@@ -1545,6 +1545,31 @@ public final class MvpRegressionTest {
                 }catch(java.io.IOException e){throw new java.io.UncheckedIOException(e);}
             }
         });
+        test("a cart of attribute levels is paid whole, at the price shown, or not at all",()->{
+            var a=new AttributeData();var r=new ResourcesData();r.addTrainingPoints(1000);
+            yes(a.purchase("reserve",r));eq(900F,r.getTrainingPoints());
+            var cart=new com.bleachmod.common.progression.AttributeCart();
+            cart.add(a,"reserve",2,900);cart.add(a,"hakuda",1,900);
+            eq(600,cart.total(a));eq("hakuda",cart.last());eq(1,a.level("reserve"));eq(900F,r.getTrainingPoints());
+            // 300 left: the next Reserve level costs 400, the next Hakuda level 200 and the one after it 300.
+            yes(!cart.canAdd(a,"reserve",900));cart.add(a,"hakuda",5,900);eq(2,cart.picked("hakuda"));eq(800,cart.total(a));
+            yes(!a.purchase(cart.levels(),799,r));yes(!a.purchase(cart.levels(),801,r));eq(900F,r.getTrainingPoints());eq(0,a.level("hakuda"));
+            yes(a.purchase(cart.levels(),800,r));eq(3,a.level("reserve"));eq(2,a.level("hakuda"));eq(100F,r.getTrainingPoints());
+            yes(!a.purchase(cart.levels(),cart.total(a),r));eq(3,a.level("reserve"));eq(100F,r.getTrainingPoints());
+            cart.remove("hakuda",5);eq(0,cart.picked("hakuda"));eq("reserve",cart.last());cart.clear();yes(cart.isEmpty());
+            yes(!a.purchase(Map.of(),0,r));
+            for(var bad:List.of(Map.of("reserve",0),Map.of("reserve",-3),Map.of("unknown",1),Map.of("reserve",Integer.MAX_VALUE),Map.of("reserve",1,"hakuda",-1))){eq(-1,a.quote(bad));yes(!a.purchase(bad,-1,r));}
+            yes(a.quote(Map.of("control",1_000_000_000))>1_000_000);eq(100F,r.getTrainingPoints());
+        });
+        test("the attribute cart survives the network and refuses a bigger list than there are attributes",()->{
+            var sent=new com.bleachmod.common.network.c2s.PurchaseAttributesC2S(Map.of("reserve",2,"control",7),4200);
+            var buffer=new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+            com.bleachmod.common.network.c2s.PurchaseAttributesC2S.encode(sent,buffer);
+            eq(sent,com.bleachmod.common.network.c2s.PurchaseAttributesC2S.decode(buffer));
+            var flood=new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());flood.writeVarInt(1_000_000);
+            boolean refused=false;try{com.bleachmod.common.network.c2s.PurchaseAttributesC2S.decode(flood);}catch(io.netty.handler.codec.DecoderException e){refused=true;}
+            yes(refused);
+        });
         test("GUI layouts parse and bar fills match their wells pixel for pixel",()->{
             var dir=java.nio.file.Path.of("src/main/resources/assets/bleachmod/gui_layouts");
             try(var files=java.nio.file.Files.list(dir)){
@@ -1570,9 +1595,9 @@ public final class MvpRegressionTest {
             eq(5L,rows);
             var row3=(GuiLayout.Button)journal.elements().stream().filter(e->e.common().id().equals("row3")).findFirst().orElseThrow();
             eq("row:3",row3.action());eq("row3_selected",row3.states().stateIf().get("selected"));
-            var icon=(GuiLayout.Image)layout("character").elements().stream().filter(e->e.common().id().equals("attr5_icon")).findFirst().orElseThrow();
+            var icon=(GuiLayout.Image)layout("character").elements().stream().filter(e->e.common().id().equals("row4_icon")).findFirst().orElseThrow();
             eq(5,icon.states().cell());eq(7,icon.states().count());
-            for(String id:List.of("journal","form_wheel","character")){
+            for(String id:List.of("journal","form_wheel","character","zanpakuto_path")){
                 GuiLayout l=layout(id);
                 for(var e:l.elements()){var c=e.common();
                     if(c.x()<0||c.y()<0||c.x()>l.width()||c.y()>l.height())throw new AssertionError(id+"/"+c.id()+" fora do canvas");}

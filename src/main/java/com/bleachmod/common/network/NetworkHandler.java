@@ -42,9 +42,9 @@ public final class NetworkHandler {
 
     public static void register() {
         // Guard is appended below to preserve the previous discriminators.
-        CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.PurchaseAttributeC2S.class,
-            com.bleachmod.common.network.c2s.PurchaseAttributeC2S::encode, com.bleachmod.common.network.c2s.PurchaseAttributeC2S::decode,
-            com.bleachmod.common.network.c2s.PurchaseAttributeC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.PurchaseAttributesC2S.class,
+            com.bleachmod.common.network.c2s.PurchaseAttributesC2S::encode, com.bleachmod.common.network.c2s.PurchaseAttributesC2S::decode,
+            com.bleachmod.common.network.c2s.PurchaseAttributesC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, QuestActionC2S.class, QuestActionC2S::encode, QuestActionC2S::decode, QuestActionC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, ClaimQuestRewardC2S.class, ClaimQuestRewardC2S::encode, ClaimQuestRewardC2S::decode, ClaimQuestRewardC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, SetTrackedQuestC2S.class, SetTrackedQuestC2S::encode, SetTrackedQuestC2S::decode, SetTrackedQuestC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));

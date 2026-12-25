@@ -104,7 +104,7 @@ public final class GuiLayoutParser {
         String id = o.has("id") ? o.get("id").getAsString() : "elements[" + index + "]";
         String type = str(o, "type", null);
         if (type == null)
-            throw new LayoutException(id + ": falta o campo \"type\" (image, bar, text, rect, button ou entity)");
+            throw new LayoutException(id + ": falta o campo \"type\" (image, bar, text, rect, button, entity ou canvas)");
         int[] pos = ints(o, "pos", new int[]{0, 0}, 2, id);
         Common common = new Common(id, pos[0], pos[1], str(o, "visible_if", null));
         return switch (type) {
@@ -148,8 +148,12 @@ public final class GuiLayoutParser {
                 yield new Entity(common, str(o, "source", "player"), sz[0], sz[1],
                         (int) num(o, "scale", 30, id), str(o, "yaw_value", null));
             }
+            case "canvas" -> {
+                int[] sz = ints(o, "size", null, 2, id);
+                yield new Canvas(common, str(o, "source", null), sz[0], sz[1], str(o, "tooltip", null));
+            }
             default -> throw new LayoutException(id + ": type \"" + type
-                    + "\" desconhecido (use image, bar, text, rect, button ou entity)");
+                    + "\" desconhecido (use image, bar, text, rect, button, entity ou canvas)");
         };
     }
 

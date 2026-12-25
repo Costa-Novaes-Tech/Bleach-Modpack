@@ -75,13 +75,13 @@ public final class InnerWorldQaBootstrap {
         if (ticks > 2400) finish("timeout in phase " + phase);
         switch (phase) {
             case 0 -> { if (ticks == 30) setup(mc); if (ticks > 30 && ticks < 40) mc.setScreen(null); if (ticks == 45) next(); }
-            case 1 -> { if (phaseTicks == 1) mc.setScreen(new StatusScreen()); if (phaseTicks == 20) capture = "01-path-first-zanpakuto"; if (phaseTicks == 30) { mc.setScreen(null); next(); } }
+            case 1 -> { if (phaseTicks == 1) mc.setScreen(new ZanpakutoPathScreen()); if (phaseTicks == 20) capture = "01-path-first-zanpakuto"; if (phaseTicks == 30) { mc.setScreen(null); next(); } }
             case 2 -> { if (phaseTicks == 20) { NetworkHandler.sendToServer(new JinzenInputC2S(JinzenInputC2S.START)); next(); } }
             case 3 -> focusTest(mc);
             case 4 -> choice(mc);
             case 5 -> {
                 if (phaseTicks == 30) capture = "07-sword-in-hand";
-                if (phaseTicks == 40) mc.setScreen(new StatusScreen());
+                if (phaseTicks == 40) mc.setScreen(new ZanpakutoPathScreen());
                 if (phaseTicks == 60) capture = "08-path-after-choice";
                 if (phaseTicks == 70) finish("complete");
             }

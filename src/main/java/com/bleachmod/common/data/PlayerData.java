@@ -31,10 +31,13 @@ public class PlayerData {
 
     public AttributeData getAttributes() { return attributes; }
 
+    /** Maximum Reiatsu each level of Reserve adds. */
+    public static final int REIATSU_PER_RESERVE = 20;
+
     public void refreshDerivedResources() {
         resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
         boolean wasFull = resources.isReiatsuFull();
-        double derived = Reference.BASE_REIATSU + 20.0D * attributes.level(AttributeData.RESERVE);
+        double derived = Reference.BASE_REIATSU + (double) REIATSU_PER_RESERVE * attributes.level(AttributeData.RESERVE);
         resources.setMaxReiatsu((float)Math.min(Float.MAX_VALUE, derived));
         if (wasFull) resources.fillReiatsu();
     }

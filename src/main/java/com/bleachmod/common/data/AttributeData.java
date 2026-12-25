@@ -18,10 +18,23 @@ public final class AttributeData {
         if (!IDS.contains(id) || level(id) == Integer.MAX_VALUE) return -1;
         return (int)Math.min(MAX_PURCHASE_COST, 100L * (level(id) + 1L));
     }
-    public boolean purchase(String id, ResourcesData resources) {
-        int cost=cost(id);
-        if(cost<0||!resources.consumeTrainingPoints(cost)) return false;
-        levels.put(id,level(id)+1); return true;
+    public boolean purchase(String id, ResourcesData resources) { return purchase(Map.of(id, 1), cost(id), resources); }
+    /** Price of several levels at once, each one dearer than the one before. -1 when any of them cannot be bought. */
+    public int quote(Map<String,Integer> added) {
+        long total=0;
+        for (var entry : added.entrySet()) {
+            int level=level(entry.getKey()), amount=entry.getValue();
+            if (!IDS.contains(entry.getKey()) || amount <= 0 || level > Integer.MAX_VALUE - amount) return -1;
+            // Nobody holds more points than this, so a dearer cart needs no exact price.
+            for (int i=0; i<amount && total<=MAX_PURCHASE_COST; i++) total+=Math.min(MAX_PURCHASE_COST, 100L*(level+i+1L));
+        }
+        return (int)Math.min(Integer.MAX_VALUE, total);
+    }
+    /** Buys every level or none. {@code total} is what the player agreed to pay: another price means the levels changed. */
+    public boolean purchase(Map<String,Integer> added, int total, ResourcesData resources) {
+        int price=quote(added);
+        if (added.isEmpty() || price<0 || price!=total || !resources.consumeTrainingPoints(price)) return false;
+        added.forEach((id,amount)->levels.merge(id,amount,Integer::sum)); return true;
     }
     public CompoundTag save() { CompoundTag tag=new CompoundTag(); IDS.forEach(id->tag.putInt(id,level(id))); return tag; }
     public void load(CompoundTag tag) {

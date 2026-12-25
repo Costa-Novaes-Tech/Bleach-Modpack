@@ -37,6 +37,18 @@ Imagens montadas com as texturas e as letras do próprio mod, na escala do jogo.
 - As missões de Zanpakutō e as de Ikkaku, Yumichika e Jirōbō não dão prêmio no catálogo; a tela diz o que elas abrem.
 - Em janela pequena, a barra do chefe encosta no painel de vida. Na produção, o painel encolhe para não cobrir.
 
+### Personagem no jogo (25/12/2026)
+
+Capturas em [`producao/`](producao/) (`personagem-*`). A tecla K abre esta tela.
+
+- **Comprar:** `+` e `-` escolhem níveis (com Shift, de 5 em 5). O preço sobe a cada nível, e a lista mostra a soma. Só **Confirmar** gasta: o servidor recebe a lista inteira e compra tudo pelo total mostrado, ou nada.
+- **Heptágono:** o anel de fora acompanha o maior atributo, em múltiplos de 4 e nunca abaixo de 8, para a figura não sumir no começo nem estourar depois.
+- **Texto do meio:** explica o último atributo mexido, com os números que o combate usa.
+- **Aba Zanpakutō:** por enquanto mostra a lista de formas e técnicas que ficava na ficha, sem perder nada. A tela nova dela entra no lugar.
+- **Guia** aparece apagada, e o Quincy tem a aba de poder fechada, até existirem.
+- O nome da espada segue a regra do "???" quando a questline dela estiver ligada.
+- Os preços em português passam a dizer **SP**; antes diziam PE, a mesma sigla da energia do Quincy.
+
 ## 1. O que muda e para quem
 
 | Camada | O que é | Quantas versões |

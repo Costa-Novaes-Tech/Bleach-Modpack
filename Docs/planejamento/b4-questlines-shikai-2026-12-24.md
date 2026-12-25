@@ -276,7 +276,7 @@ Primeira parte produzida do [esquema de telas](interface-esquema/esquema.md). Im
 - **Controles:** clique, espaço ou Enter completa a fala e depois avança. 1 a 3, setas ou mouse escolhem a resposta. Esc fecha; falar de novo continua da fala seguinte.
 - **Quem manda é o servidor** (`ConversationService`): cada fala tem um número, só é respondida uma vez e só a até 8 blocos de quem fala. Serve para qualquer NPC. Nada é salvo.
 - O desenho fica em `gui_layouts/conversation.json`.
-- **Respostas na fala 4 da missão 1** (textos novos, à espera de aprovação):
+- **Respostas na fala 4 da missão 1** (textos aprovados pelo usuário em 25/12/2026):
 
 | Resposta | O que acontece |
 |---|---|

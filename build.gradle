@@ -123,7 +123,7 @@ minecraft {
             if (providers.gradleProperty('pathScreenQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/path-screen-qa')
                 property 'bleachmod.pathScreenQa', 'true'
-                args '--width', '1280', '--height', '720'
+                args '--width', '1920', '--height', '1080'
             }
             if (providers.gradleProperty('conversationQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/conversation-qa')

@@ -184,6 +184,8 @@ Todos aceitam `id` (nome que aparece no debug e nas mensagens de erro), `pos` (`
 - `slice`: como em `image`. Mantém as bordas no tamanho original quando o botão é maior ou menor que a textura.
 - `tooltip`: texto (ou `{marcador}`) mostrado quando o mouse está em cima.
 
+**`canvas`**: uma área que a própria tela desenha em código (o heptágono da ficha, por exemplo). `source` é o nome do desenho registrado com `LayoutContext.painter`. Com `tooltip` e sem `source`, serve só para mostrar um texto quando o mouse passa por cima.
+
 **`entity`**: o modelo 3D do jogador, com os pés no fundo da caixa definida por `pos`/`size`. Campos: `source` (`player`), `scale` e `yaw_value` (rotação vinda da tela).
 
 **`rect`**: retângulo de cor sólida (`size`, `color`, `color_if`).

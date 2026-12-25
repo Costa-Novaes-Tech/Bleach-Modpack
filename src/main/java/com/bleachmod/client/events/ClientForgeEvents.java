@@ -73,7 +73,7 @@ public class ClientForgeEvents {
             return;
         }
 
-        while (ModKeybinds.STATUS.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.StatusScreen());
+        while (ModKeybinds.STATUS.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.CharacterScreen());
         while (ModKeybinds.WHEEL.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.FormWheelScreen());
         while (ModKeybinds.JOURNAL.consumeClick()) {
             mc.setScreen(new JournalScreen());

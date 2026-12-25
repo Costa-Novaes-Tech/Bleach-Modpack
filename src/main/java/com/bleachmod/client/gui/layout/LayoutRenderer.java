@@ -61,6 +61,7 @@ public final class LayoutRenderer {
             else if (element instanceof Text text) bounds = frame.text(text);
             else if (element instanceof Button button) bounds = frame.button(button);
             else if (element instanceof Entity entity) bounds = frame.entity(entity);
+            else if (element instanceof Canvas canvas) bounds = frame.canvas(canvas);
             else bounds = frame.rect((Rect) element);
             if (layout.debug() && bounds != null) debugBox(g, font, element.common().id(), bounds, layout.density());
         }
@@ -211,13 +212,33 @@ public final class LayoutRenderer {
                     drawAligned(lines.get(i), lx, top + i * step, align, VAlign.MIDDLE, scale, color, button.label().shadow());
             }
             if (interaction != null) {
-                Object tooltip = button.tooltip() == null ? null : context.resolve(button.tooltip());
-                Component tip = tooltip == null ? null : tooltip instanceof Component c ? c : Component.literal(tooltip.toString());
-                if (tip != null && tip.getString().isEmpty()) tip = null;
                 interaction.record(new LayoutInteraction.Hit(button.common().id(), button.action(),
-                        sx0, sy0, sx1, sy1, enabled, tip));
+                        sx0, sy0, sx1, sy1, enabled, tip(button.tooltip())));
             }
             return new int[]{x, y, w, h};
+        }
+
+        private Component tip(String template) {
+            Object tooltip = template == null ? null : context.resolve(template);
+            Component tip = tooltip == null ? null : tooltip instanceof Component c ? c : Component.literal(tooltip.toString());
+            return tip == null || tip.getString().isEmpty() ? null : tip;
+        }
+
+        int[] canvas(Canvas canvas) {
+            int x = canvas.common().x(), y = canvas.common().y();
+            LayoutContext.Painter painter = context.painter(canvas.source());
+            if (painter != null) {
+                g.pose().pushPose();
+                g.pose().translate(x, y, 0);
+                painter.paint(g, canvas.w(), canvas.h());
+                g.pose().popPose();
+            }
+            if (interaction != null && canvas.tooltip() != null) {
+                interaction.record(new LayoutInteraction.Hit(canvas.common().id(), null,
+                        placement.toScreenX(x), placement.toScreenY(y),
+                        placement.toScreenX(x + canvas.w()), placement.toScreenY(y + canvas.h()), true, tip(canvas.tooltip())));
+            }
+            return new int[]{x, y, canvas.w(), canvas.h()};
         }
 
         /** Splits a label into at most {@code maxLines} lines of {@code maxWidth}; the last one gets "..." when cut. */

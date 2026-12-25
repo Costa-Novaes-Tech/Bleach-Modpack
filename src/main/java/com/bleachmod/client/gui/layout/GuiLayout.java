@@ -45,7 +45,7 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
     public record Common(String id, int x, int y, String visibleIf) {
     }
 
-    public sealed interface Element permits Image, Bar, Text, Rect, Button, Entity {
+    public sealed interface Element permits Image, Bar, Text, Rect, Button, Entity, Canvas {
         Common common();
     }
 
@@ -114,5 +114,12 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
 
     /** A living entity (the player) rendered like the inventory preview, feet at pos. */
     public record Entity(Common common, String source, int w, int h, int scale, String yawValue) implements Element {
+    }
+
+    /**
+     * An area the screen paints itself with the painter named {@code source}; without one it only shows its tooltip
+     * while the mouse is over it.
+     */
+    public record Canvas(Common common, String source, int w, int h, String tooltip) implements Element {
     }
 }
