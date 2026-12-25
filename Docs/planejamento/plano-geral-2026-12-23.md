@@ -6,6 +6,8 @@
 
 **Trocando de conversa?** Leia a [passagem de trabalho](passagem-2026-12-25.md).
 
+**Em aberto desde 25/12:** os [ajustes do teste do usuário](ajustes-teste-2026-12-25.md), com as causas encontradas, e a [comparação de balanceamento com o Dragon Mine Z](pesquisa-balanceamento-2026-12-25.md). A ordem entre eles e os blocos abaixo ainda será combinada.
+
 **Fontes:** documentos de `Docs/planejamento` e `Docs/game-design`, conferidos com o código em 23/12/2026. A ordem da seção 2 é **proposta**; o conteúdo marcado como `DECIDIDO` nos documentos de origem continua decidido.
 
 ## 1. Onde estamos

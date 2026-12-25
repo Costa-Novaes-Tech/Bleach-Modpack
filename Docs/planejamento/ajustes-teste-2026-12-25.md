@@ -1,0 +1,41 @@
+# Ajustes do teste do usuário (25/12/2026)
+
+**Situação:** lista aberta. O usuário ainda não disse que terminou, então **nada foi corrigido**. Causas conferidas no código em `ca62907a`. Mudança de desenho volta em imagem antes do código.
+
+## 1. Lista
+
+| # | Pedido | Causa encontrada | Tipo |
+|---|---|---|---|
+| A1 | Tela de missão da Rukia fora do nosso visual | `NpcQuestScreen` usa botões e fundo do Minecraft, sem o sistema de layouts | Desenho |
+| A2 | "Select Transformation" sai da faixa vermelha | `form_wheel.json`: título com `max_width` 330. O vermelho da placa tem cerca de 204, e as outras telas usam 186 | Defeito |
+| A3 | Golpe da Nozarashi toma a tela | Rastro do **golpe comum** (`BladeTrail`, forma `PLATE`): acompanha a lâmina inteira, muito grande e perto da câmera em primeira pessoa | Defeito |
+| A4 | Stamina, círculo da transformação e textos da esquerda | O HUD aprovado em `interface-esquema/design-atual` **nunca foi programado**. Não há versão pronta em outra branch: `HUD-Improvement`, `Life-UI` e `fix/jigui/player-hud` já estão contidas nesta | Pendente |
+| A5 | Agulha e fio da Benihime sem nexo | `SewnWorldClient.threads`: o fio nasce no centro do buraco e sai para o lado (+X), atravessando a parede dele. A agulha sobe sem ninguém puxar, e as duas pontas ficam em pé sozinhas | Defeito e desenho |
+| A6 | Tela da Yoruichi fora do nosso visual | `ShunpoMentorScreen`, mesmo caso da A1 | Desenho |
+| A7 | Pouco espaço com a missão acompanhada | No print, o painel ocupa 57% da largura e o cartão 36% | Desenho |
+| A8 | Seladas não aparecem nem funcionam | Seção 2 | Defeito e desenho |
+| A9 | Melhorar as animações das Zanpakutōs com referências de outros mods | [Pesquisa](pesquisa-balanceamento-2026-12-25.md), parte C | Plano |
+| A10 | Balancear SP, atributos e danos, com o Dragon Mine Z como base | [Pesquisa](pesquisa-balanceamento-2026-12-25.md), partes A e B | Plano |
+
+**Também fora do sistema visual:** `ConfirmRaceScreen`, `CharacterAppearanceScreen`, `FirstZanpakutoScreen` e `VisualComfortScreen`.
+
+**Achados nos prints, não pedidos:**
+- A roda de formas mostra sempre "Técnicas ativas ainda indisponíveis" (`FormWheelScreen`, `no_active_skills`). O aviso é antigo e está errado.
+- "Vida", "Reiatsu" e "Transformação" estão desenhados na textura, em português, mesmo com o jogo em inglês.
+- Com o objetivo "derrote o Hollow", a bússola aponta para a Rukia.
+
+**Tamanho da tela do usuário:** pela barra de itens dos prints, a interface dele tem cerca de 420 × 264 pontos. As imagens aprovadas foram feitas em 640 × 360. Todo desenho e teste de HUD passa a incluir **420 × 264**.
+
+**Leitura de "cobrir a tela não é problema":** vale para técnicas. Golpe comum e HUD ficam na tela o tempo todo e precisam deixar o jogo visível. A confirmar com o usuário.
+
+## 2. Zanpakutōs seladas
+
+Pelo código, a selada executa e cobra Reiatsu, menos Ryūjin 3 e 4, que não existem.
+
+| Espada | O que há hoje | Causa |
+|---|---|---|
+| Ryūjin | 1 e 2 sem efeito visual; 3 e 4 não existem | `RyujinActionVisuals` exclui `sealed_*` |
+| Hyōrinmaru | 1, 2 e 4 quase sem efeito; a 3 mostra a armadura | `ElementalTechniqueService` desvia a selada do serviço que tinha os efeitos de gelo |
+| Senbonzakura | As quatro são as pétalas da Shikai, com a espada selada | `SenbonzakuraTechniqueService.FLOWS` é dividido pelas duas formas |
+| Benihime | Fitas finas da geometria antiga; a arte nova só existe na Shikai e na Bankai. A 3 falha sem alvo na mira | `BenihimeTechniqueService.tickAction` |
+| Nozarashi | Partículas, tremor e crateras | Visível, sem identidade própria |
