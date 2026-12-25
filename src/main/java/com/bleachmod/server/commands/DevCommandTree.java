@@ -104,6 +104,9 @@ public final class DevCommandTree {
                     if (com.bleachmod.server.world.InnerWorldService.leave(p, d) == com.bleachmod.server.world.InnerWorldService.Way.NONE)
                         throw new IllegalArgumentException("Nenhuma estadia no Mundo Interior para encerrar.");
                 }))
+                .then(literal("questline") // Server side only; see ShikaiTrial for the client of a dedicated server.
+                        .then(literal("on").executes(ctx -> questline(ctx, true)))
+                        .then(literal("off").executes(ctx -> questline(ctx, false))))
                 .then(literal("info").executes(ctx -> innerWorldInfo(ctx, ctx.getSource().getPlayerOrException()))
                         .then(argument("targets", EntityArgument.player())
                                 .executes(ctx -> innerWorldInfo(ctx, EntityArgument.getPlayer(ctx, "targets"))))));
@@ -124,6 +127,12 @@ public final class DevCommandTree {
         SewnCommands.attach(root);
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
+    }
+
+    private static int questline(CommandContext<CommandSourceStack> ctx, boolean on) {
+        com.bleachmod.common.technique.ShikaiTrial.useForTest(on ? com.bleachmod.common.technique.ShikaiTrial.WITH_QUESTLINE : null);
+        ctx.getSource().sendSuccess(() -> Component.literal("Questline das Zanpakutōs: " + (on ? "ligada (só neste servidor, até reiniciar)." : "padrão.")), true);
+        return 1;
     }
 
     private static void enterInnerWorld(ServerPlayer player, PlayerData data, String identity) {

@@ -27,6 +27,9 @@ public final class StoryQuestService {
 
     public static Component pendingReason(Quest quest) {
         if (!quest.isStory()) return null;
+        // B4: a sword's missions stay "in preparation" until its questline is switched on (ShikaiTrial).
+        String sword = ZanpakutoQuestline.identity(quest.getQuestKey());
+        if (sword != null && com.bleachmod.common.technique.ShikaiTrial.required(sword)) return null;
         if (!quest.getStory().pendingContent().isBlank())
             return Component.translatable("message.bleachmod.story.pending", Component.translatable(quest.getStory().pendingContent()));
         for (var objective : quest.getObjectives()) {
@@ -115,6 +118,7 @@ public final class StoryQuestService {
         QuestProgress progress = data.getPlayerQuestData().getProgress(key);
         if (progress == null || progress.getStatus() != QuestStatus.ACCEPTED || !progress.matchesDefinition(quest)
                 || progress.isEncounterStarted() || !quest.getPrerequisites().evaluate(data)) return;
+        if (ZanpakutoQuestline.identity(key) != null) return; // B4: the questline runs itself.
         Component pending = pendingReason(quest);
         if (pending != null) { com.bleachmod.common.network.s2c.ActionFeedbackS2C.refuse(player, pending); return; }
         if (MissionDifficultyService.blockedByPeaceful(player, quest)) {

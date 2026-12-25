@@ -24,13 +24,19 @@ public final class ShikaiTrial {
      */
     public static final int ERA_AFTER_SUBSTITUTE_ARC = 2;
 
-    private static volatile Set<String> ready = READY;
+    private static volatile Set<String> ready = initial();
+
+    /** Development only: {@code -Dbleachmod.questlines=true} plays the questlines on a client or server built from source. */
+    private static Set<String> initial() {
+        return !net.minecraftforge.fml.loading.FMLEnvironment.production && Boolean.getBoolean("bleachmod.questlines")
+                ? WITH_QUESTLINE : READY;
+    }
 
     private ShikaiTrial() {}
 
-    /** GameTests only: replaces the ready list, null restores it. Set and restore within one tick. */
+    /** GameTests (set and restore within one tick) and the dev command: replaces the ready list, null restores it. */
     public static void useForTest(Set<String> identities) {
-        ready = identities == null ? READY : Set.copyOf(identities);
+        ready = identities == null ? initial() : Set.copyOf(identities);
     }
 
     /** True when this sword's Shikai comes from the trial instead of from Mastery alone. */

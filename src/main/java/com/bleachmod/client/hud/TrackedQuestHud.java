@@ -196,7 +196,8 @@ public final class TrackedQuestHud {
         Component name = Component.translatable(nameKey);
         boolean sameDimension = waypoint != null && waypoint.dimension().equals(mc.player.level().dimension().location());
         Component text;
-        if (waypoint == null) text = Component.translatable("hud.bleachmod.quests.location_unknown", name);
+        if (com.bleachmod.common.quest.ZanpakutoQuestline.identity(quest.getQuestKey()) != null) text = name; // B4: no place.
+        else if (waypoint == null) text = Component.translatable("hud.bleachmod.quests.location_unknown", name);
         else if (!sameDimension) {
             String id = waypoint.dimension().toString();
             Component dimension = switch (id) {
@@ -262,7 +263,10 @@ public final class TrackedQuestHud {
         if (KonSchoolQuest.isStaged(quest) && !progress.isEncounterStarted()) {
             return mc.font.split(quest.getObjectives().get(0).describe(), width);
         }
-        if (quest.isStory() && !com.bleachmod.common.quest.RukiaOpeningQuest.isStaged(quest) && !progress.isEncounterStarted()) {
+        boolean sword = com.bleachmod.common.quest.ZanpakutoQuestline.identity(quest.getQuestKey()) != null; // B4
+        if (sword && StoryQuestService.pendingReason(quest) != null)
+            return mc.font.split(Component.translatable("hud.bleachmod.quests.content_pending"), width);
+        if (!sword && quest.isStory() && !com.bleachmod.common.quest.RukiaOpeningQuest.isStaged(quest) && !progress.isEncounterStarted()) {
             var pending = com.bleachmod.common.quest.StoryQuestService.pendingReason(quest);
             return mc.font.split(Component.translatable(pending != null ? "hud.bleachmod.quests.content_pending" : "hud.bleachmod.quests.begin"), width);
         }
