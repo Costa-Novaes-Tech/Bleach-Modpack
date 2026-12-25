@@ -21,6 +21,7 @@ public final class BleachCommon {
         ModItems.ITEMS.register(modBus);
         com.bleachmod.init.ModParticles.TYPES.register(modBus);
         com.bleachmod.init.ModBlocks.BLOCKS.register(modBus);
+        com.bleachmod.init.ModChunkGenerators.GENERATORS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         ModEntities.ENTITY_TYPES.register(modBus);
         com.bleachmod.init.ModSounds.SOUND_EVENTS.register(modBus);

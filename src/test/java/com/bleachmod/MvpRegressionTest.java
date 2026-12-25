@@ -76,6 +76,11 @@ public final class MvpRegressionTest {
         test("The fast drawing of the spirits matches their model parts",com.bleachmod.client.spirit.SpiritModelRegression::meshDrawsWhatThePartsWouldDraw);
         test("A late observer sees the same moment of a spirit",com.bleachmod.client.spirit.SpiritModelRegression::lateObserverSeesTheSameMoment);
         test("Spirits move alike at twenty and at many frames",com.bleachmod.client.spirit.SpiritModelRegression::movementDoesNotDependOnFrames);
+        test("The sewn room is whole and far from the player",com.bleachmod.client.world.sewn.SewnWorldRegression::roomIsWholeAndFarAway);
+        test("The sewn sky opens without folding over",com.bleachmod.client.world.sewn.SewnWorldRegression::doorNeverFoldsOver);
+        test("The stitches leave before the sky opens, and nothing jumps",com.bleachmod.client.world.sewn.SewnWorldRegression::stitchesLeaveBeforeTheDoor);
+        test("Stitches of the steps are few and go",com.bleachmod.client.world.sewn.SewnWorldRegression::stepsAreFewAndGo);
+        test("The cloths hide the arrival of Benihime until they open",com.bleachmod.client.world.sewn.SewnWorldRegression::clothsHideHerBirth);
         test("Event handlers keep unique generated names, so none is silently replaced",com.bleachmod.common.EventSubscriberNamesRegression::uniqueHandlerNames);
         test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
         test("Benihime GeckoLib marionette Pass 6 assets and posture routing stay valid",com.bleachmod.client.model.BenihimeMarionetteRegression::verifyAssetsAndPostureRouting);
