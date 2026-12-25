@@ -91,3 +91,15 @@ Desenhado em 420×264 pontos, o tamanho da tela do usuário: [antes e depois](aj
 - **Falta:** o idioma dos nomes das barras, que entra junto com o HUD.
 
 Conferido: 796 GameTests e a regressão passando, e o golpe gravado no cliente. O título e a bússola não foram vistos na tela do jogo.
+
+## 6. HUD, segunda versão (a aprovar)
+
+O usuário achou brusca a queda de 57% para 27% e pediu um meio-termo. Pediu também que os inimigos do mod deixem de usar a barra de chefe do Minecraft. Esta seção vale sobre a seção 4 nos tamanhos.
+
+- **Barras:** 41% da largura, com a arte aprovada inteira. Cartão de missão: cerca de 30%, com letra maior. Barra de combate: 66%, já com o Kidō. [Explorando](ajustes-teste/hud-medio-1-explorando.jpg).
+- **Vida do inimigo, três opções:**
+  - **A. Sobre a cabeça (recomendada):** [barra pequena com nome](ajustes-teste/vida-a-sobre-a-cabeca.jpg), só em quem o jogador mira ou acertou há pouco. O trecho claro é o que o último golpe tirou. Se a cabeça sai da tela, [a barra para no topo](ajustes-teste/vida-a-inimigo-gigante.jpg).
+  - **B. [Painel no canto](ajustes-teste/vida-b-painel.jpg):** um inimigo por vez, no alto à direita.
+  - **C. [Arco na mira](ajustes-teste/vida-c-mira.jpg):** um inimigo por vez, sem nome, perto do centro.
+- **No código:** só `StoryBossEntity` e `AcidwireEntity` usam a barra de chefe. A vida já chega ao cliente, então a troca não muda regra, rede nem save. Chefes do Minecraft e de outros mods continuam com a barra deles.
+- **Ideia para depois:** o próprio corpo do Hollow mostrar o dano. Depende de estudo da obra pelo `bleach-designer`.
