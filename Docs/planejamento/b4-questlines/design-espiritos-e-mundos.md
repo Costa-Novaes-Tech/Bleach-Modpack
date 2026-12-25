@@ -541,7 +541,7 @@ O mundo em si é criação nossa: a obra não o mostra.
 - Som: nenhuma das cenas tem.
 - Se alguém ainda lê a costura como sangue: quem decide é o olho do usuário.
 
-**Testes:** @@T@@
+**Testes:** 786 de 786 GameTests, 6 deste mundo (chão livre de 80 x 80, lugar sujo, lugar emprestado sujo, chegada com a mão na borda, nome interrompido com dois jogadores ao mesmo tempo, cenas só no mundo certo). 292 de 292 regressões, 6 deste mundo (sala, portas do céu, pontos do céu, passos, cortinas sem encostar nela, pontos desiguais do chão). Contagem depois de juntar o trabalho das outras sessões.
 
 **Um teste antigo falhou uma vez em cinco rodadas:** `clearingTargetDuringWindupCancelsTheOriginalAttack`, do chefe Hollow (o alvo perdeu 4 de vida). Na rodada seguinte, com o mesmo código, passou. A causa não foi achada, e nada deste mundo mexe nesse chefe.
 
