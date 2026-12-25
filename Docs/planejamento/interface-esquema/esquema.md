@@ -1,6 +1,6 @@
 # Interface em esquema
 
-**Situação (25/12/2026):** esquema aprovado com ajustes. O usuário decidiu que **o visual de hoje fica**: texturas, letras e cores não mudam, só a organização. As imagens de como fica estão em [`design-atual/`](design-atual/) e **esperam a aprovação**. Nada foi programado.
+**Situação (25/12/2026):** esquema aprovado com ajustes. O usuário decidiu que **o visual de hoje fica**: texturas, letras e cores não mudam, só a organização. As imagens de como fica estão em [`design-atual/`](design-atual/) e foram **aprovadas com ajustes pontuais** no mesmo dia. Os ajustes já estão nas imagens e na seção 0. A produção começa pela Conversa.
 
 As caixas cinza desta pasta são a primeira versão. Onde elas divergirem da seção 0, vale a seção 0.
 
@@ -12,21 +12,27 @@ Imagens montadas com as texturas e as letras do próprio mod, na escala do jogo.
 
 | Imagem | Pedido do usuário aplicado |
 |---|---|
-| `01-explorando`, `01b` | Vida, Reiatsu e Stamina no canto superior esquerdo, como hoje. Itens no lugar de sempre. Missão no **centro da direita, só se o jogador escolher "Acompanhar"** |
+| `01-explorando`, `01b` | Vida, Reiatsu e Stamina no canto superior esquerdo, no mesmo painel. A Stamina ocupa a terceira barra. Itens no lugar de sempre. Missão no **centro da direita, só se o jogador escolher "Acompanhar"** |
+| `01c-circulo-da-transformacao` | O círculo da esquerda enche conforme a transformação avança, no lugar da barra antiga |
 | `02-combate` | Barras no mesmo lugar. Quatro técnicas grandes, Kidō em F, itens de 5 a 9. Vida do chefe no topo. A missão fixada encolhe para uma linha |
-| `03-missoes-historia` | **Arcos à esquerda**, linha no centro, os quatro textos à **direita**. Abre na próxima missão depois da última concluída, ou na primeira |
+| `03-missoes-historia` | **Arcos à esquerda**, linha no centro sem legenda, contador nem barra de progresso, os quatro textos à **direita**. Abre na próxima missão depois da última concluída, ou na primeira |
 | `04-missoes-ramo` | Ikkaku, Yumichika e Jirōbō em qualquer ordem |
 | `05-missoes-senbonzakura` | A linha é a espada: a parte feita é lâmina, a que falta se desfaz em pétalas. Fundo do Mundo Interior dela |
 | `06-missoes-benihime` | A linha é um rasgo: a parte feita está costurada em vermelho, a que falta está aberta. A agulha marca a missão atual |
 | `07-missoes-sem-zanpakuto` | Aba fechada, com o que falta |
-| `08-personagem` | Stamina com linha própria na lista de dados |
+| `08-personagem` | Stamina com linha própria na lista. Só Zanpakutō e Forma têm cor. O nível no heptágono aparece ao passar o mouse |
 | `09-zanpakuto`, `10-conversa` | Sem mudança em relação ao esquema |
 
 **Regras que saem daqui**
+- As abas ocupam a largura toda. Raça e SP saem do topo. Onde há compra, o saldo aparece junto do preço.
+- Todos os arcos usam o mesmo retângulo, com espaço para dois nomes em duas linhas. A lista rola.
+- Missão feita leva o sinal de correto, fechada fica cinza, atual tem a chama. A linha anda arrastando ou com a roda do mouse, como no Dragon Mine Z (referência de organização indicada pelo usuário).
+- A dificuldade fica no canto inferior direito da tela de Missões e abre a troca ao clicar.
+- O círculo mostra o valor que a barra "Transformação" já usava. Proposta: enquanto a forma estiver ativa, ele fica cheio e com a cor dela; ao selar, esvazia.
 - O painel da esquerda, em Missões › Zanpakutō, mostra só o espírito e o nome. Com mais de uma espada, entram duas setas para trocar.
 - Cada Zanpakutō ganha quatro peças: cena de fundo, cor da moldura, desenho da linha e desenho do ponto. A posição dos quadros não muda. As outras raças recebem o equivalente do poder delas.
 - A faixa vermelha do título, as abas e o pergaminho são iguais para todos.
-- O texto do canto inferior esquerdo (Reiatsu, Forma, Pontos espirituais) sai do HUD: o Reiatsu já está na barra, e Forma e SP ficam nas telas. **Falta o usuário confirmar.**
+- O texto do canto inferior esquerdo (Reiatsu, Forma, Pontos espirituais) sai do HUD: o Reiatsu já está na barra, e Forma e SP ficam nas telas.
 - Arco fechado continua como "???" no jogo. Nas imagens os nomes aparecem só para conferir a ordem.
 - As missões de Zanpakutō e as de Ikkaku, Yumichika e Jirōbō não dão prêmio no catálogo; a tela diz o que elas abrem.
 - Em janela pequena, a barra do chefe encosta no painel de vida. Na produção, o painel encolhe para não cobrir.
@@ -102,6 +108,7 @@ Fonte: [lista de episódios de Bleach](https://en.wikipedia.org/wiki/List_of_Ble
 | Compra de atributo na hora do clique | O jogador distribui, vê a figura prevista e confirma |
 | Ikkaku, Yumichika e Jirōbō em fila | Ramo aberto, em qualquer ordem |
 | HUD adaptativo: barras só quando mudam | Vida, Reiatsu e Stamina sempre visíveis no canto superior esquerdo |
+| Barra de Transformação e Stamina solta embaixo | Círculo que enche e Stamina na terceira barra |
 | Missão aceita aparece sozinha no HUD | Só aparece a que o jogador escolheu acompanhar |
 
 Continuam valendo: arcos à esquerda e missão à direita (M14-05A), teclas da postura, recompensa recebida no diário, dificuldade de missão, acessibilidade e o "???" do nome da espada.
