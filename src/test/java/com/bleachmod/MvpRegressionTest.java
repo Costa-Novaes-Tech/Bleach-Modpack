@@ -1595,6 +1595,10 @@ public final class MvpRegressionTest {
             eq(5L,rows);
             var row3=(GuiLayout.Button)journal.elements().stream().filter(e->e.common().id().equals("row3")).findFirst().orElseThrow();
             eq("row:3",row3.action());eq("row3_selected",row3.states().stateIf().get("selected"));
+            // The journal keeps a window of seven arcs, two sword arrows and the three sub-tabs.
+            eq(7L,journal.elements().stream().filter(e->e.common().id().matches("arc[0-9]")).count());
+            for(var action:List.of("sub:0","sub:1","sub:2","sword:-1","sword:1","arc:6"))
+                yes(journal.elements().stream().anyMatch(e->e instanceof GuiLayout.Button b&&action.equals(b.action())));
             var icon=(GuiLayout.Image)layout("character").elements().stream().filter(e->e.common().id().equals("row4_icon")).findFirst().orElseThrow();
             eq(5,icon.states().cell());eq(7,icon.states().count());
             for(String id:List.of("journal","form_wheel","character","zanpakuto_path")){
@@ -1619,6 +1623,30 @@ public final class MvpRegressionTest {
             eq("50%",ctx.resolve("{health}%"));eq(7,ctx.resolve("{tp}"));eq("{nada}",ctx.resolve("{nada}"));
             yes(ctx.test("in_combat"));yes(!ctx.test("!in_combat"));yes(ctx.test(null));
             eq(0xFFFF8855,ctx.color(0xFF77DDAA,Map.of("in_combat",0xFFFF8855)));
+        });
+        test("mission graph lays a queue in one row and keeps a branch together",()->{
+            var queue=com.bleachmod.common.quest.MissionGraph.of(List.of(step("1"),step("2","1"),step("3","2")));
+            eq(3,queue.columns());
+            yes(queue.points().stream().allMatch(p->p.width()==1&&!p.side()));
+            eq(List.of(0,56,112),queue.points().stream().map(p->p.x()).toList());
+            eq(2,queue.links().size());
+            var branch=com.bleachmod.common.quest.MissionGraph.of(List.of(step("3"),step("4","3"),step("5","3"),step("6","3"),step("7","4","5","6")));
+            eq(3,branch.columns());
+            eq(List.of(0,1,1,1,2),branch.points().stream().map(p->p.column()).toList());
+            eq(List.of(0,1,2),branch.points().subList(1,4).stream().map(p->p.branch()).toList());
+            eq(List.of(0,96,96,96,192),branch.points().stream().map(p->p.x()).toList());
+            eq(6,branch.links().size());
+        });
+        test("mission graph puts an optional mission aside and survives broken prerequisites",()->{
+            var side=com.bleachmod.common.quest.MissionGraph.of(List.of(step("1"),
+                    new com.bleachmod.common.quest.MissionGraph.Step("extra",List.of("1"),true),step("2","1")));
+            eq(2,side.columns());
+            eq(List.of("extra"),side.points().stream().filter(p->p.side()).map(p->p.key()).toList());
+            yes(side.links().stream().anyMatch(l->l.side()&&side.points().get(l.from()).key().equals("1")&&side.points().get(l.to()).key().equals("extra")));
+            yes(side.links().stream().anyMatch(l->!l.side()&&side.points().get(l.from()).key().equals("1")&&side.points().get(l.to()).key().equals("2")));
+            var broken=com.bleachmod.common.quest.MissionGraph.of(List.of(step("a","b"),step("b","a"),step("c","missing"),step("d","d")));
+            eq(4,broken.points().size());
+            eq(0,com.bleachmod.common.quest.MissionGraph.of(List.of()).columns());
         });
         test("client form snapshot cannot overwrite logical server snapshot",()->{
             var initial=FormRegistry.parse(forms().toString());FormRegistry.installServer(initial);
@@ -2590,7 +2618,10 @@ public final class MvpRegressionTest {
                 for (int i = 0; i < sequence.size(); i++) {
                     Quest current = sequence.get(i);
                     yes(QuestAvailabilityChecker.isAvailable(first, current.getQuestKey()));
-                    eq(i + 1L, sequence.stream().filter(q -> QuestAvailabilityChecker.isVisible(first, q)).count());
+                    // Soul Society 4, 5 and 6 open together, so the arrival trio shows that many missions ahead.
+                    long ahead = switch (current.getQuestKey()) {
+                        case "shinigami_soul_society:4" -> 2; case "shinigami_soul_society:5" -> 1; default -> 0; };
+                    eq(i + 1L + ahead, sequence.stream().filter(q -> QuestAvailabilityChecker.isVisible(first, q)).count());
                     eq(1L, sequence.stream().filter(q -> QuestAvailabilityChecker.isVisible(second, q)).count());
                     for (Quest stub : stubs) {
                         yes(!QuestAvailabilityChecker.isVisible(first, stub));
@@ -3119,6 +3150,9 @@ public final class MvpRegressionTest {
     private static java.awt.image.BufferedImage texture(net.minecraft.resources.ResourceLocation location){
         try{return javax.imageio.ImageIO.read(java.nio.file.Path.of("src/main/resources/assets",location.getNamespace(),location.getPath()).toFile());}
         catch(java.io.IOException e){throw new AssertionError("missing texture "+location,e);}
+    }
+    private static com.bleachmod.common.quest.MissionGraph.Step step(String key,String... requires){
+        return new com.bleachmod.common.quest.MissionGraph.Step(key,List.of(requires),false);
     }
     private static void test(String name,Runnable action){try{action.run();count++;System.out.println("PASS "+name);}catch(Throwable e){throw new AssertionError(name,e);}}
     private static void yes(boolean value){if(!value)throw new AssertionError("Expected true");}

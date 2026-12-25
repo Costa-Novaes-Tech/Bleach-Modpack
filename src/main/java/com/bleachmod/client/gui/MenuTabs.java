@@ -24,7 +24,7 @@ public final class MenuTabs {
         }
     }
 
-    private static Component name(int tab, PlayerData data) {
+    static Component name(int tab, PlayerData data) {
         String key = "screen.bleachmod.tab." + KEYS[tab];
         String own = data == null ? "" : key + "." + data.getCharacter().getRace();
         return Component.translatable(tab == POWER && net.minecraft.client.resources.language.I18n.exists(own) ? own : key);

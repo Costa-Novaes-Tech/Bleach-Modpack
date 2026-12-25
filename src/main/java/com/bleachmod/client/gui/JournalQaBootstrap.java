@@ -1,21 +1,16 @@
 package com.bleachmod.client.gui;
 
 import com.bleachmod.Reference;
+import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.data.PlayerCapability;
+import com.bleachmod.common.data.PlayerData;
 import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.common.quest.QuestRegistry;
-import com.bleachmod.common.quest.QuestService;
-import com.bleachmod.common.quest.RukiaOpeningQuest;
-import com.bleachmod.registry.ModEntities;
+import com.bleachmod.common.quest.QuestStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -30,18 +25,20 @@ import java.util.List;
 
 /**
  * Opt-in real-client capture of the mission line (M14-05) and the four story bosses. Scripted by client ticks: the
- * journal flow (difficulty, arcs, accept, refusal, reward, full inventory), then the bosses side by side, then
- * one Menos with its AI on. Only creates new development saves.
+ * three sub-tabs at 1920x1080 and GUI scale 4 as in the approved
+ * pictures (difficulty, history, branch, dragged map, reward, "talk to", both swords, no sword, orders), English and
+ * a 1280x720 scale 2 frame. Only creates new development saves.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
 public final class JournalQaBootstrap {
     private static final String PREFIX = "Journal-QA-";
-    private static final double LINE_DISTANCE = 14, LINE_GAP = 4;
     private static boolean created;
     private static int ticks;
+    private static int next = 30;
+    private static int step;
     private static String capture;
+    private static int frames;
     private static File evidence;
-    private static final List<Entity> LINE = new java.util.ArrayList<>();
 
     private JournalQaBootstrap() {}
 
@@ -59,6 +56,9 @@ public final class JournalQaBootstrap {
     private static void server(Minecraft mc, java.util.function.Consumer<ServerPlayer> task) {
         mc.getSingleplayerServer().execute(() -> task.accept(serverPlayer(mc)));
     }
+
+    private record Step(int delay, java.util.function.Consumer<Minecraft> action) {}
+    private static List<Step> steps;
 
     private static void journal(Minecraft mc, String action) {
         if (mc.screen instanceof JournalScreen screen) screen.onAction(action);
@@ -86,84 +86,309 @@ public final class JournalQaBootstrap {
         if (mc.player == null || !mc.hasSingleplayerServer()
                 || !mc.getSingleplayerServer().getWorldData().getLevelName().startsWith(PREFIX)) return;
         ticks++;
-        if (ticks > 1200) finish("timeout");
-        script(mc);
+        if (ticks > 4000) finish("timeout");
+        // A slow renderer runs several ticks per frame: no step runs until the last one was drawn and captured.
+        if (ticks < next || capture != null || frames < 3) return;
+        frames = 0;
+        if (steps == null) steps = steps();
+        if (step >= steps.size()) finish("complete");
+        else {
+            var current = steps.get(step++);
+            next = ticks + current.delay;
+            current.action.accept(mc);
+        }
     }
 
-    private static void script(Minecraft mc) {
-        switch (ticks) {
-            case 30 -> setup(mc);
-            case 31, 32, 33, 34, 35 -> mc.setScreen(null);
-            // 1. First opening: difficulty chooser.
-            case 60 -> mc.setScreen(new JournalScreen());
-            case 80 -> capture = "01-diary-difficulty-choice";
-            // 2. Normal, reopened so the layout starts clean.
-            case 85 -> journal(mc, "diff:1");
-            case 110 -> mc.setScreen(new JournalScreen());
-            case 130 -> capture = "02-diary-three-columns";
-            // 3. Arc column scrolled to the end.
-            case 135 -> { for (int i = 0; i < 12; i++) mc.screen.mouseScrolled(5, 5, -1); }
-            case 150 -> capture = "03-diary-arcs-scrolled";
-            // 4. Accept the first mission (server side: the journal button cannot accept a giver mission at distance).
-            case 155 -> { mc.setScreen(null); server(mc, JournalQaBootstrap::acceptOpening); }
-            case 180 -> mc.setScreen(new JournalScreen());
-            case 200 -> capture = "04-diary-mission-accepted";
-            // 5. Try to change the difficulty with a mission accepted.
-            case 205 -> journal(mc, "diff:2");
-            case 215 -> capture = "05-diary-difficulty-refused";
-            // 6. Complete on the server: reward pending.
-            case 225 -> { mc.setScreen(null); server(mc, JournalQaBootstrap::completeOpening); }
-            case 255 -> mc.setScreen(new JournalScreen());
-            case 275 -> capture = "06-diary-reward-pending";
-            // 7. Full inventory, claim.
-            case 280 -> server(mc, p -> { for (int i = 0; i < 36; i++) p.getInventory().items.set(i, new ItemStack(Items.DIRT, 64)); });
-            case 295 -> journal(mc, "claim");
-            case 312 -> capture = "07-diary-inventory-full";
-            // 8. Free a slot, claim.
-            case 316 -> server(mc, p -> p.getInventory().items.set(35, ItemStack.EMPTY));
-            case 330 -> journal(mc, "claim");
-            case 360 -> capture = "08-diary-reward-claimed";
-            // 8b. A mission an NPC offers (button reads "Fale com ...") and the two always-present empty sections.
-            case 362 -> server(mc, p -> {
-                // Mission 2 done on the server, so mission 3 (offered by Sado) opens and needs its NPC.
-                PlayerCapability.get(p).ifPresent(data -> data.getPlayerQuestData().completeQuest(RukiaOpeningQuest.ORIHIME_KEY));
-                SyncHelper.full(p);
-            });
-            case 368 -> journal(mc, "row:2");
-            case 375 -> capture = "08b-diary-npc-mission";
-            case 380 -> journal(mc, "arc:2");
-            case 390 -> capture = "08c-diary-zanpakuto-empty";
-            case 395 -> journal(mc, "arc:3");
-            case 405 -> capture = "08d-diary-orders-empty";
-            // 9. Bosses side by side.
-            case 415 -> { mc.setScreen(null); mc.options.hideGui = true; server(mc, JournalQaBootstrap::lineUp); }
-            case 470 -> capture = "09-bosses-line";
-            // 10. One Menos with AI on, aiming at the player.
-            case 475 -> { mc.options.hideGui = false; server(mc, JournalQaBootstrap::menosFight); }
-            case 530 -> capture = "10-menos-boss-bar-hud";
-            case 610 -> capture = "10b-menos-later";
-            // 11. Orders tab (Denreishinki): fixtures are fed straight into the client state.
-            case 620 -> server(mc, p -> {
-                p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(80)).forEach(Entity::discard);
-                LINE.clear();
-            });
-            case 650 -> openOrders(mc, orderFixtures(mc, true, 4));
-            case 665 -> capture = "11-orders-all-tags";
-            case 670 -> journal(mc, "row:1");
-            case 680 -> capture = "12-orders-offer";
-            case 682 -> journal(mc, "row:2");
-            case 692 -> capture = "13-orders-claimable";
-            case 700 -> openOrders(mc, orderFixtures(mc, true, -1));
-            case 715 -> capture = "14-orders-plus-rescue-chain";
-            case 720 -> { mc.options.guiScale().set(3); mc.resizeDisplay(); openOrders(mc, orderFixtures(mc, true, -1)); }
-            case 735 -> capture = "15-orders-gui-scale-3";
-            case 740 -> { mc.options.guiScale().set(2); mc.resizeDisplay(); openOrders(mc, orderFixtures(mc, true, 0)); }
-            case 755 -> capture = "16-orders-empty";
-            case 760 -> openOrders(mc, orderFixtures(mc, false, 4));
-            case 775 -> capture = "17-orders-rukia-relay";
-            case 785 -> finish("complete");
-            default -> { }
+    private static List<Step> steps() {
+        List<Step> list = new java.util.ArrayList<>();
+        list.add(new Step(10, JournalQaBootstrap::setup));
+        for (int i = 0; i < 4; i++) list.add(new Step(5, mc -> mc.setScreen(null)));
+        // The first opening asks for the difficulty.
+        open(list);
+        shot(list, "01-difficulty-choice");
+        act(list, mc -> journal(mc, "diff:1"));
+        open(list);
+        shot(list, "02-history-start");
+        // Five done, the sixth accepted with its first objective (picture 03).
+        data(list, d -> {
+            finishAll(d, SUB, 1, 5);
+            accept(d, SUB + ":6");
+            d.getPlayerQuestData().getProgress(SUB + ":6").setObjectiveProgress(0, 1);
+        });
+        open(list);
+        shot(list, "03-history-current");
+        act(list, mc -> hover(mc, 110, 255));
+        shot(list, "03b-closed-arc-tooltip");
+        act(list, mc -> { hover(mc, 0, 0); clickPoint(mc, SUB + ":7"); });
+        shot(list, "03c-click-locked-mission");
+        act(list, mc -> key(mc, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT));
+        shot(list, "03d-arrow-back");
+        wheel(list, "map-wheel", 411, 300, -1, "pan", "03e-wheel-map");
+        wheel(list, "arcs-wheel", 100, 300, -4, "arcFirst", "03f-wheel-arcs");
+        act(list, mc -> mouseWheel(mc, 100, 300, 4));
+        // The arrows of the scroll bar, down to the last arc.
+        for (int i = 0; i < 4; i++) act(list, mc -> click(mc, 228, 472));
+        act(list, mc -> require(mc, "arcFirst=4 "));
+        shot(list, "03g-arcs-scrolled-to-end");
+        for (int i = 0; i < 4; i++) act(list, mc -> click(mc, 228, 138));
+        act(list, mc -> require(mc, "arcFirst=0 "));
+        // The map dragged to the right: it must clip at the canvas and keep the chosen mission.
+        act(list, mc -> drag(mc, MAP_X + 60, MAP_Y + 250, MAP_X + 240, MAP_Y + 250));
+        shot(list, "04-map-dragged");
+        act(list, mc -> drag(mc, MAP_X + 300, MAP_Y + 250, MAP_X + 30, MAP_Y + 250));
+        shot(list, "04b-map-dragged-left");
+        data(list, d -> d.getPlayerQuestData().completeQuest(SUB + ":6"));
+        open(list);
+        shot(list, "05-reward-waiting");
+        act(list, mc -> journal(mc, "claim"));
+        shot(list, "05b-reward-claimed");
+        // An NPC mission still to be taken.
+        data(list, d -> {
+            d.getPlayerQuestData().getProgress(SUB + ":5").claimReward(0);
+            d.getPlayerQuestData().getProgress(SUB + ":6").claimReward(0);
+            finishAll(d, SUB, 7, 8);
+        });
+        open(list);
+        shot(list, "06-talk-to");
+        act(list, mc -> { click(mc, 790, 513); require(mc, "choosing=true"); });
+        shot(list, "06b-footer-difficulty-click");
+        act(list, mc -> { click(mc, 674, 455); require(mc, "choosing=false"); });
+        // Soul Society: three done, Ikkaku accepted, Yumichika and Jirobo open (picture 04).
+        data(list, d -> {
+            finishAll(d, SUB, 9, 10);
+            finishAll(d, SS, 1, 3);
+            accept(d, SS + ":4");
+        });
+        open(list);
+        shot(list, "07-branch");
+        act(list, mc -> clickPoint(mc, SS + ":6"));
+        shot(list, "07a-click-jirobo");
+        act(list, mc -> clickPoint(mc, SS + ":7"));
+        shot(list, "07b-click-join-locked");
+        act(list, mc -> { click(mc, 117, 155); require(mc, "arc=" + SUB + " "); });
+        shot(list, "07d-click-arc");
+        act(list, mc -> { click(mc, 117, 205); require(mc, "arc=" + SS + " "); });
+        act(list, mc -> { click(mc, 460, 113); require(mc, "tab=ZANPAKUTO"); });
+        shot(list, "07e-click-subtab-zanpakuto");
+        act(list, mc -> { click(mc, 757, 113); require(mc, "tab=ORDERS"); });
+        shot(list, "07f-click-subtab-orders");
+        act(list, mc -> { click(mc, 162, 113); require(mc, "tab=HISTORY"); });
+        act(list, mc -> journal(mc, "diff_open"));
+        shot(list, "07c-difficulty-again");
+        act(list, mc -> journal(mc, "diff_close"));
+        // Both swords with the voice heard (pictures 05 and 06).
+        sword(list, CharacterData.SENBONZAKURA, "08-senbonzakura");
+        act(list, mc -> clickPoint(mc, "zanpakuto_senbonzakura:1"));
+        shot(list, "08c-click-sword-mission");
+        sword(list, CharacterData.BENIHIME, "09-benihime");
+        act(list, mc -> { click(mc, 551, 178); require(mc, "tab=ZANPAKUTO"); });
+        shot(list, "09b-other-sword");
+        // A sword without a story, then no sword at all (picture 07).
+        data(list, d -> {
+            d.getPlayerQuestData().getProgress("zanpakuto_senbonzakura:1").setStatus(QuestStatus.NOT_STARTED);
+            d.getCharacter().bindZanpakuto(CharacterData.RYUJIN);
+        });
+        open(list);
+        act(list, mc -> journal(mc, "sub:1"));
+        shot(list, "10-sword-without-story");
+        data(list, d -> {
+            d.getCharacter().initializeShinigami();
+            d.getCharacter().setFirstZanpakutoChosen(false);
+            for (String sword : List.of("senbonzakura", "benihime"))
+                for (int i = 1; i <= 2; i++) if (d.getPlayerQuestData().getProgress("zanpakuto_" + sword + ":" + i) != null)
+                    d.getPlayerQuestData().getProgress("zanpakuto_" + sword + ":" + i).setStatus(QuestStatus.NOT_STARTED);
+        });
+        open(list);
+        act(list, mc -> journal(mc, "sub:1"));
+        shot(list, "11-no-sword");
+        act(list, mc -> journal(mc, "see_mission"));
+        shot(list, "11b-see-mission");
+        // Orders: fixtures are fed straight into the client state.
+        orders(list, true, 0, "12-orders-empty");
+        orders(list, true, 4, "13-orders-cards");
+        act(list, mc -> journal(mc, "row:1"));
+        shot(list, "13b-orders-offer");
+        act(list, mc -> journal(mc, "row:2"));
+        shot(list, "13c-orders-claimable");
+        act(list, mc -> com.bleachmod.client.gui.JournalScreen.postNotice(
+                net.minecraft.network.chat.Component.translatable("message.bleachmod.mission_difficulty.mission_accepted")));
+        shot(list, "13d-orders-notice");
+        orders(list, true, -1, "13e-orders-chain");
+        orders(list, false, 4, "13f-orders-relay");
+        // Before the first story mission there is nobody to send orders.
+        data(list, d -> d.getPlayerQuestData().getProgress(SUB + ":1").setStatus(QuestStatus.NOT_STARTED));
+        orders(list, false, 0, "13g-orders-none");
+        data(list, d -> d.getPlayerQuestData().getProgress(SUB + ":1").setStatus(QuestStatus.SUCCESS));
+        act(list, mc -> { mc.options.guiScale().set(2); mc.getWindow().setWindowed(1280, 720); mc.resizeDisplay(); });
+        list.add(new Step(20, mc -> mc.resizeDisplay()));
+        data(list, d -> d.getCharacter().bindZanpakuto(CharacterData.SENBONZAKURA));
+        open(list);
+        shot(list, "14-1280x720-history");
+        act(list, mc -> { mc.options.guiScale().set(4); mc.getWindow().setWindowed(1920, 1080); mc.resizeDisplay(); });
+        list.add(new Step(20, mc -> mc.resizeDisplay()));
+        // English must fit too.
+        list.add(new Step(200, mc -> {
+            mc.setScreen(null);
+            mc.getLanguageManager().setSelected("en_us");
+            mc.options.languageCode = "en_us";
+            mc.reloadResourcePacks();
+        }));
+        open(list);
+        shot(list, "15-english-history");
+        act(list, mc -> { journal(mc, "sub:1"); });
+        shot(list, "15b-english-no-sword");
+        orders(list, true, -1, "15c-english-orders");
+        list.add(new Step(20, mc -> {
+            mc.options.languageCode = "pt_br";
+            mc.getLanguageManager().setSelected("pt_br");
+            mc.options.save();
+        }));
+        return list;
+    }
+
+    private static final String SUB = "shinigami_substitute", SS = "shinigami_soul_society";
+    private static final int MAP_X = 242, MAP_Y = 130;
+
+    private static void act(List<Step> list, java.util.function.Consumer<Minecraft> action) { list.add(new Step(8, action)); }
+
+    private static void shot(List<Step> list, String name) {
+        list.add(new Step(12, mc -> {}));
+        list.add(new Step(4, mc -> capture = name));
+    }
+
+    private static void open(List<Step> list) { list.add(new Step(10, mc -> mc.setScreen(new JournalScreen()))); }
+
+    /** Changes the server's data and syncs it, with the journal closed. */
+    private static void data(List<Step> list, java.util.function.Consumer<PlayerData> change) {
+        list.add(new Step(20, mc -> {
+            mc.setScreen(null);
+            server(mc, player -> PlayerCapability.get(player).ifPresent(d -> {
+                change.accept(d);
+                SyncHelper.full(player);
+                SyncHelper.progression(player);
+            }));
+        }));
+    }
+
+    private static void sword(List<Step> list, String identity, String name) {
+        data(list, d -> {
+            d.getCharacter().bindZanpakuto(identity);
+            d.getCharacter().setFirstZanpakutoChosen(true);
+            accept(d, "zanpakuto_" + identity + ":1");
+            d.getPlayerQuestData().completeQuest("zanpakuto_" + identity + ":1");
+            accept(d, "zanpakuto_" + identity + ":2");
+            d.getPlayerQuestData().getProgress("zanpakuto_" + identity + ":2").setObjectiveProgress(0, 1);
+        });
+        open(list);
+        act(list, mc -> journal(mc, "sub:1"));
+        shot(list, name);
+    }
+
+    private static void orders(List<Step> list, boolean ownDevice, int count, String name) {
+        list.add(new Step(12, mc -> openOrders(mc, orderFixtures(mc, ownDevice, count))));
+        shot(list, name);
+    }
+
+    private static void accept(PlayerData data, String key) {
+        data.getPlayerQuestData().acceptQuest(key, QuestRegistry.getQuest(key));
+    }
+
+    /** Completes missions first..last of a saga; the rewards of all but the fifth are taken. */
+    private static void finishAll(PlayerData data, String saga, int first, int last) {
+        for (int i = first; i <= last; i++) {
+            String key = saga + ":" + i;
+            accept(data, key);
+            data.getPlayerQuestData().completeQuest(key);
+            var progress = data.getPlayerQuestData().getProgress(key);
+            progress.markStarterAsauchiGranted();
+            for (int reward = 0; reward < QuestRegistry.getQuest(key).getRewards().size(); reward++) progress.claimReward(reward);
         }
+    }
+
+    // ---- input, in the art pixels of the layout ----
+
+    private static JournalScreen open(Minecraft mc) {
+        if (mc.screen instanceof JournalScreen screen) return screen;
+        throw new IllegalStateException("Journal QA: the journal is not open");
+    }
+
+    private static void require(Minecraft mc, String expected) {
+        String state = open(mc).qaState() + " ";
+        com.mojang.logging.LogUtils.getLogger().info("Journal QA check {}: {}", expected, state);
+        if (!state.contains(expected)) throw new IllegalStateException("Journal QA: expected " + expected + " in " + state);
+    }
+
+    /** Clicks a mission point where the screen draws it and requires the choice to move there. */
+    private static void clickPoint(Minecraft mc, String key) {
+        var screen = open(mc);
+        int[] at = screen.qaPoint(key);
+        if (at == null || key.equals(screen.qaSelected()))
+            throw new IllegalStateException("Journal QA: cannot click " + key + " in " + screen.qaState());
+        com.mojang.logging.LogUtils.getLogger().info("Journal QA click {} at {},{} while {}", key, at[0], at[1], screen.qaSelected());
+        click(mc, at[0], at[1]);
+        require(mc, "selected=" + key + " ");
+    }
+
+    private static void mouseWheel(Minecraft mc, int artX, int artY, int notches) {
+        double[] at = screen(mc, artX, artY);
+        var screen = open(mc);
+        for (int i = 0; i < Math.abs(notches); i++) screen.mouseScrolled(at[0], at[1], Math.signum(notches));
+    }
+
+    /** Turns the wheel over a place and requires {@code field} of the screen's state to change. */
+    private static void wheel(List<Step> list, String label, int artX, int artY, int notches, String field, String name) {
+        act(list, mc -> {
+            String before = value(open(mc).qaState(), field);
+            mouseWheel(mc, artX, artY, notches);
+            String after = value(open(mc).qaState(), field);
+            com.mojang.logging.LogUtils.getLogger().info("Journal QA {}: {} {} -> {}", label, field, before, after);
+            if (before.equals(after)) throw new IllegalStateException("Journal QA: the wheel did nothing (" + label + ")");
+        });
+        shot(list, name);
+    }
+
+    private static String value(String state, String field) {
+        int from = state.indexOf(field + "=") + field.length() + 1;
+        return state.substring(from, state.indexOf(' ', from));
+    }
+
+    private static double[] screen(Minecraft mc, int artX, int artY) {
+        var placement = com.bleachmod.client.gui.layout.LayoutGeometry.place(
+                com.bleachmod.client.gui.layout.GuiLayouts.get("journal"),
+                mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+        return new double[] {placement.toScreenX(artX), placement.toScreenY(artY)};
+    }
+
+    private static void click(Minecraft mc, int x, int y) {
+        double[] at = screen(mc, x, y);
+        if (mc.screen == null) return;
+        mc.screen.mouseClicked(at[0], at[1], 0);
+        mc.screen.mouseReleased(at[0], at[1], 0);
+    }
+
+    private static void drag(Minecraft mc, int x, int y, int toX, int toY) {
+        double[] from = screen(mc, x, y), to = screen(mc, toX, toY);
+        if (mc.screen == null) return;
+        mc.screen.mouseClicked(from[0], from[1], 0);
+        mc.screen.mouseDragged(to[0], to[1], 0, to[0] - from[0], to[1] - from[1]);
+        mc.screen.mouseReleased(to[0], to[1], 0);
+    }
+
+    private static void key(Minecraft mc, int key) {
+        if (mc.screen != null) mc.screen.keyPressed(key, 0, 0);
+    }
+
+    /** The window of a virtual display never has focus, so the system cursor cannot be moved. */
+    private static void hover(Minecraft mc, int artX, int artY) {
+        double[] at = screen(mc, artX, artY);
+        double scale = mc.getWindow().getGuiScale();
+        try {
+            for (var axis : java.util.Map.of("xpos", at[0] * scale, "ypos", at[1] * scale).entrySet()) {
+                var field = net.minecraft.client.MouseHandler.class.getDeclaredField(axis.getKey());
+                field.setAccessible(true);
+                field.setDouble(mc.mouseHandler, axis.getValue());
+            }
+        } catch (ReflectiveOperationException error) { throw new IllegalStateException("Journal QA mouse", error); }
     }
 
     private static void openOrders(Minecraft mc, net.minecraft.nbt.CompoundTag fixtures) {
@@ -215,7 +440,7 @@ public final class JournalQaBootstrap {
 
     private static void setup(Minecraft mc) {
         mc.options.pauseOnLostFocus = false;
-        mc.options.guiScale().set(2);
+        mc.options.guiScale().set(4);
         mc.resizeDisplay();
         mc.getTutorial().stop();
         mc.setScreen(null);
@@ -233,75 +458,6 @@ public final class JournalQaBootstrap {
         });
     }
 
-    private static com.bleachmod.entity.QuestNpcEntity rukia;
-
-    private static void acceptOpening(ServerPlayer player) {
-        var level = player.serverLevel();
-        rukia = ModEntities.NPC_RUKIA.get().create(level);
-        rukia.moveTo(player.getX() + 2, player.getY(), player.getZ(), 90, 0);
-        rukia.setQuestContext("karakura_inicio");
-        level.addFreshEntity(rukia);
-        QuestService.startQuest(player, RukiaOpeningQuest.KEY, rukia);
-        SyncHelper.full(player);
-    }
-
-    private static void completeOpening(ServerPlayer player) {
-        var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("capability"));
-        var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
-        var p = data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
-        if (p == null) { com.mojang.logging.LogUtils.getLogger().info("Journal QA: opening quest was not accepted"); return; }
-        p.setStoryTargetUuid(rukia.getUUID());
-        p.setEncounterStarted(true);
-        QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 0, 1);
-        QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 1, 1);
-        RukiaOpeningQuest.dialogue(player, rukia);
-        SyncHelper.full(player);
-        SyncHelper.progression(player);
-    }
-
-    private static Entity spawn(ServerPlayer player, EntityType<?> type, double x, double z, float yaw, boolean noAi) {
-        Entity entity = type.create(player.serverLevel());
-        entity.moveTo(x, player.getY(), z, yaw, 0);
-        entity.setYHeadRot(yaw);
-        entity.setYBodyRot(yaw);
-        if (entity instanceof Mob mob) mob.setNoAi(noAi);
-        boolean added = player.serverLevel().addFreshEntity(entity);
-        com.mojang.logging.LogUtils.getLogger().info("Journal QA spawn {} at {} {} {} added={} player={} {} {}",
-                type, x, entity.getY(), z, added, player.getX(), player.getY(), player.getZ());
-        return entity;
-    }
-
-    private static void clearArea(ServerPlayer player) {
-        if (rukia != null) rukia.discard();
-        player.serverLevel().getEntitiesOfClass(com.bleachmod.entity.QuestNpcEntity.class,
-                player.getBoundingBox().inflate(80)).forEach(Entity::discard);
-        player.getInventory().clearContent();
-        LINE.forEach(Entity::discard);
-        LINE.clear();
-        player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
-                player.getBoundingBox().inflate(40)).forEach(Entity::discard);
-    }
-
-    private static void lineUp(ServerPlayer player) {
-        clearArea(player);
-        double x = player.getX(), z = player.getZ();
-        player.teleportTo(player.serverLevel(), x, player.getY(), z, 0F, 4F);
-        List<EntityType<?>> types = List.of(ModEntities.STORY_SHRIEKER.get(), ModEntities.STORY_GRAND_FISHER.get(),
-                ModEntities.STORY_MENOS.get(), ModEntities.STORY_RENJI_KARAKURA.get(), ModEntities.HOLLOW_BOSS.get());
-        for (int i = 0; i < types.size(); i++)
-            LINE.add(spawn(player, types.get(i), x + (i - 2) * LINE_GAP, z + LINE_DISTANCE, 180F, true));
-    }
-
-    private static void menosFight(ServerPlayer player) {
-        LINE.forEach(Entity::discard);
-        LINE.clear();
-        player.teleportTo(player.serverLevel(), player.getX(), player.getY(), player.getZ(), 0F, 4F);
-        var menos = spawn(player, ModEntities.STORY_MENOS.get(), player.getX(), player.getZ() + 14, 180F, false);
-        menos.getPersistentData().putUUID(Reference.TAG_QUEST_OWNER, player.getUUID());
-        if (menos instanceof Mob mob) mob.setTarget(player);
-        LINE.add(menos);
-    }
-
     private static void finish(String why) {
         com.mojang.logging.LogUtils.getLogger().info("Journal QA {}: {}", why, evidence);
         Minecraft.getInstance().stop();
@@ -309,7 +465,9 @@ public final class JournalQaBootstrap {
 
     @SubscribeEvent
     public static void render(TickEvent.RenderTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !enabled() || capture == null || evidence == null) return;
+        if (event.phase != TickEvent.Phase.END || !enabled()) return;
+        frames++;
+        if (capture == null || evidence == null) return;
         var mc = Minecraft.getInstance();
         String name = capture + ".png";
         capture = null;

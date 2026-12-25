@@ -86,8 +86,18 @@ public final class QuestAvailabilityChecker {
         for (int i = index - 1; i >= 0; i--) {
             Quest previous = QuestRegistry.getQuest(order.get(i));
             if (!filler && previous != null && previous.getLine() == QuestLine.FILLER) continue;
-            return data.getPlayerQuestData().isCompleted(order.get(i));
+            return data.getPlayerQuestData().isCompleted(order.get(i)) || branches(quest, order, i);
         }
         return true;
+    }
+
+    /** A prerequisite on an older quest of the same saga means the author branched: the prerequisites alone decide. */
+    private static boolean branches(Quest quest, List<String> order, int previous) {
+        for (var c : quest.getPrerequisites().getConditions()) {
+            String key = switch (c.type()) { case QUEST -> c.questKey(); case SAGA_QUEST -> c.sagaId() + ":" + c.questId(); default -> null; };
+            int index = key == null ? -1 : order.indexOf(key);
+            if (index >= 0 && index < previous) return true;
+        }
+        return false;
     }
 }

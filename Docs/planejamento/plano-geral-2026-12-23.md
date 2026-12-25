@@ -109,7 +109,7 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 | Locais | Casa, loja, subsolo, cemitério e Dangai são provisórios. Basta manter os nomes dos marcadores |
 | Diário | Abas **Caminho**, **Guia** e **Locais** (M14-01B e C, M14-03C). Hoje só há missões e ordens |
 | Orientação | A bússola existe; falta o **símbolo sobre o NPC e o local** (M14-03C) |
-| Organização das telas | Esquema aprovado com ajustes em 25/12; **o visual de hoje fica**. Telas aprovadas com ajustes. **Conversa e Personagem feitas**; a seguir: Missões, Zanpakutō e HUD. Ver [`interface-esquema`](interface-esquema/esquema.md) |
+| Organização das telas | Esquema aprovado com ajustes em 25/12; **o visual de hoje fica**. Telas aprovadas com ajustes. **Conversa, Personagem e Missões feitas**; a seguir: Zanpakutō e HUD. Ver [`interface-esquema`](interface-esquema/esquema.md) |
 | Acessibilidade | Escala do HUD não existe. Conferir fundo dos textos e legendas de perigo (M14-03A) |
 | Mundo Interior | Carrossel das espadas e fundo próprio (M14-04C) |
 | Personalização | Marcas, tatuagens, posturas de meditação e acessórios (M14-04B); animação do Jinzen no lugar da pose agachada |
@@ -184,6 +184,8 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 - [ ] O preparo e a vida da Ururu e do Urahara não mudam com a dificuldade.
 - [ ] "Onde", no diário, não cobre os casos do Kon, do Shrieker e da campanha.
 - [ ] A loja no Modo História inspeciona até 250 terrenos e pode travar uma vez.
+- [ ] Em alguns mundos normais a loja do Urahara não acha terreno na primeira busca e só tenta de novo depois de 5 minutos de jogo. Acontece na semente 102926, a do `arcQa`, que por isso para no começo; com `-ParcQaWorld=flat` ele termina.
+- [ ] Ikkaku, Yumichika e Jirōbō já abrem em qualquer ordem, mas as lutas esperam os três chefes e os NPCs de Ikkaku e Yumichika.
 - [ ] A casa do Ichigo falhou em 1 de 21 sementes (a 17); o arco usa a posição do jogador.
 - [ ] Missão do Chad: ao morrer, ela falha e precisa ser aceita de novo.
 - [ ] "Ocupado", na barra, não mostra a esquiva antes do aperto.

@@ -131,7 +131,8 @@ public final class CampaignMissionGameTests {
                 + "\"" + circuit + "\":{\"points\":[" + coordinates(first, 1) + "," + coordinates(second, 1) + "],"
                 + "\"finish_block\":" + coordinates(target, 0) + ",\"time_ticks\":5}} ").getAsJsonObject();
         try (var fixture = fixture(helper, config, gallery, circuit)) {
-            var player = player(helper, "shinigami_substitute:10", "shinigami_soul_society:6", "shinigami_soul_society:12");
+            var player = player(helper, "shinigami_substitute:10", "shinigami_soul_society:4", "shinigami_soul_society:5",
+                    "shinigami_soul_society:6", "shinigami_soul_society:12");
             var quests = data(player).getPlayerQuestData();
             var hanataro = npc(helper, ModEntities.NPC_HANATARO.get(), "ss_galerias", 1);
             var yoruichi = npc(helper, ModEntities.questNpcs().get("yoruichi").get(), "ss_treino", 2);

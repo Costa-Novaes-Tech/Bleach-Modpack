@@ -70,6 +70,38 @@ public final class LayoutRenderer {
         return placement;
     }
 
+    /** For canvas painters: a nine-slice of a whole texture, borders native. slice = {left, top, right, bottom}. */
+    public static void drawSlice(GuiGraphics g, net.minecraft.resources.ResourceLocation texture, int x, int y, int w, int h, int... slice) {
+        GuiTextures.Info tex = GuiTextures.get(texture);
+        nineSlice(g, tex, x, y, w, h, new int[]{0, 0, tex.width(), tex.height()}, slice);
+    }
+
+    /**
+     * For canvas painters: one line in a slanted title font, vertically centred on {@code y}, with the letters
+     * {@code spacing} apart and shrunk to fit {@code maxWidth}, as a {@code text} element draws it.
+     */
+    public static void drawTitle(GuiGraphics g, Font font, Component component, float x, float y, float maxWidth,
+                                 float scale, float spacing, boolean centred) {
+        float width = spacedWidth(font, component, scale, spacing);
+        if (width > maxWidth) {
+            float shrink = maxWidth / width;
+            scale *= shrink;
+            spacing *= shrink;
+            width = maxWidth;
+        }
+        float cursor = centred ? x - width / 2F : x;
+        float top = y - (font.lineHeight - 1) * scale / 2F;
+        net.minecraft.network.chat.Style style = component.getStyle();
+        String value = component.getString();
+        for (int i = 0; i < value.length(); ) {
+            int codePoint = value.codePointAt(i);
+            Component glyph = Component.literal(new String(Character.toChars(codePoint))).withStyle(style);
+            drawScaled(g, font, glyph.getVisualOrderText(), cursor, top, scale, 0xFFFFFFFF, false);
+            cursor += font.width(glyph) * scale + gap(codePoint, spacing);
+            i += Character.charCount(codePoint);
+        }
+    }
+
     /** One render pass; each element method returns its bounds {x, y, w, h} in art pixels. */
     private record Frame(GuiGraphics g, Font font, GuiLayout layout, LayoutContext context,
                          LayoutGeometry.Placement placement, LayoutInteraction interaction) {

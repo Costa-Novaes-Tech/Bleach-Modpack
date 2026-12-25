@@ -49,6 +49,18 @@ Capturas em [`producao/`](producao/) (`personagem-*`). A tecla K abre esta tela.
 - O nome da espada segue a regra do "???" quando a questline dela estiver ligada.
 - Os preços em português passam a dizer **SP**; antes diziam PE, a mesma sigla da energia do Quincy.
 
+### Missões no jogo (25/12/2026)
+
+Capturas em [`producao/`](producao/) (`missoes-*`). A tecla J abre esta tela.
+
+- **História:** os 11 arcos ficam à esquerda, todos do mesmo tamanho, com "???" e cadeado nos que não abriram. O mapa do arco se move arrastando ou pela roda do mouse, e clicar num ponto abre a missão no pergaminho.
+- **Ramos:** o mapa sai dos pré-requisitos do catálogo (`MissionGraph`), sem posição escrita à mão. Ikkaku, Yumichika e Jirōbō abrem juntos depois da missão 3 e podem ser feitos em qualquer ordem; a 7 pede os três.
+- **Zanpakutō:** cada espada pronta tem fundo, moldura, retrato e linha próprios (`textures/gui/missions/<espada>`). As setas trocam de espada quando há mais de uma. Sem espada, a aba diz o que falta e leva à missão.
+- **Ordens:** as mesmas funções de antes na casca nova. Quem ainda não recebe ordens vê por quê.
+- **Pergaminho:** o que aconteceu, o que fazer, onde e a recompensa. Quando o texto não cabe, os espaços apertam primeiro e só depois ele rola.
+- A dificuldade fica no rodapé, e o clique nela abre a troca.
+- A aba Formação fica escondida enquanto não houver missão dela.
+
 ## 1. O que muda e para quem
 
 | Camada | O que é | Quantas versões |

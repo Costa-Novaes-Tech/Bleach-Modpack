@@ -31,8 +31,10 @@ public final class StoryQuestDefaults {
                 if (!Files.exists(backup)) Files.copy(path, backup);
                 replaceDefinition(path, json);
             } else if (Files.exists(path) && onlyMissesBundledAdditions(path, json)) {
-                // Updates only untouched copies: SP prizes (phase 1.4 c) and objective checkpoints arrived after worlds copied the catalog.
-                String suffix = missesRewards(path, json) ? ".pre-rewards.bak" : ".pre-checkpoints.bak";
+                // Updates only untouched copies: SP prizes (phase 1.4 c), objective checkpoints and the branched
+                // Soul Society arrival arrived after worlds copied the catalog.
+                String suffix = missesRewards(path, json) ? ".pre-rewards.bak"
+                        : holdsQueuedPrerequisites(path, json) ? ".pre-branch.bak" : ".pre-checkpoints.bak";
                 Path backup = path.resolveSibling(path.getFileName() + suffix);
                 if (!Files.exists(backup)) Files.copy(path, backup);
                 Files.writeString(path, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
@@ -49,15 +51,49 @@ public final class StoryQuestDefaults {
             return false;
         }
     }
+    private static boolean holdsQueuedPrerequisites(Path path, JsonObject bundled) {
+        try {
+            JsonObject old = queued(bundled);
+            return old != null && old.get("prerequisites").equals(
+                    JsonParser.parseString(Files.readString(path)).getAsJsonObject().get("prerequisites"));
+        } catch (Exception malformed) {
+            return false;
+        }
+    }
     /**
-     * True when the world copy differs from the bundled quest only in fields the bundle added later:
-     * an empty reward list and/or missing {@code checkpoint} flags on objectives. Any other edit keeps it untouched.
+     * Soul Society quests 3 to 7 used to be a queue; 5, 6 and 7 now branch. Returns the bundled quest with the
+     * prerequisite it had before (only the quest right before it), or null when it never changed.
+     */
+    private static JsonObject queued(JsonObject bundled) {
+        var story = bundled.getAsJsonObject("story");
+        if (story == null || !java.util.Set.of("MAIN-SS-03B", "MAIN-SS-04", "MAIN-SS-05").contains(story.get("id").getAsString()))
+            return null;
+        JsonObject old = bundled.deepCopy();
+        var conditions = new com.google.gson.JsonArray();
+        for (var entry : old.getAsJsonObject("prerequisites").getAsJsonArray("conditions"))
+            if (!"SAGA_QUEST".equals(entry.getAsJsonObject().get("type").getAsString())) conditions.add(entry);
+        var previous = new JsonObject();
+        previous.addProperty("type", "SAGA_QUEST");
+        previous.addProperty("sagaId", "shinigami_soul_society");
+        previous.addProperty("questId", bundled.get("id").getAsInt() - 1);
+        conditions.add(previous);
+        old.getAsJsonObject("prerequisites").add("conditions", conditions);
+        return old;
+    }
+    /**
+     * True when the world copy differs from the bundled quest only in things the bundle changed later:
+     * an empty reward list, missing {@code checkpoint} flags on objectives and/or the queued prerequisites.
+     * Any other edit keeps it untouched.
      */
     static boolean onlyMissesBundledAdditions(Path path, JsonObject bundled) {
         try {
             JsonObject world = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
             if (world.equals(bundled)) return false;
             boolean changed = false;
+            if (holdsQueuedPrerequisites(path, bundled)) {
+                world.add("prerequisites", bundled.get("prerequisites").deepCopy());
+                changed = true;
+            }
             if (bundled.has("rewards") && !bundled.getAsJsonArray("rewards").isEmpty()
                     && (!world.has("rewards") || world.getAsJsonArray("rewards").isEmpty())) {
                 world.add("rewards", bundled.getAsJsonArray("rewards").deepCopy());
@@ -110,7 +146,12 @@ public final class StoryQuestDefaults {
             var withoutAdditions = expected.deepCopy();
             withoutAdditions.add("rewards", new com.google.gson.JsonArray());
             withoutAdditions.getAsJsonArray("objectives").forEach(o -> o.getAsJsonObject().remove("checkpoint"));
+            var candidates = new java.util.ArrayList<>(java.util.List.of(expected, withoutAdditions));
             for (var candidate : java.util.List.of(expected, withoutAdditions)) {
+                var beforeBranch = queued(candidate);
+                if (beforeBranch != null) candidates.add(beforeBranch);
+            }
+            for (var candidate : candidates) {
                 var old = QuestParser.parseQuest(candidate, sagaId);
                 if (!json.has("title") ? JsonParser.parseString(old.progressDefinition()).equals(json)
                         : old.toJson().equals(QuestParser.parseQuest(json, sagaId).toJson())) return true;

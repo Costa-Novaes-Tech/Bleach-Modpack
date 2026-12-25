@@ -828,7 +828,7 @@
           {
             "type": "SAGA_QUEST",
             "sagaId": "shinigami_soul_society",
-            "questId": 4
+            "questId": 3
           }
         ]
       },
@@ -877,7 +877,7 @@
           {
             "type": "SAGA_QUEST",
             "sagaId": "shinigami_soul_society",
-            "questId": 5
+            "questId": 3
           }
         ]
       },
@@ -923,6 +923,16 @@
           {
             "type": "RACE",
             "race": "shinigami"
+          },
+          {
+            "type": "SAGA_QUEST",
+            "sagaId": "shinigami_soul_society",
+            "questId": 4
+          },
+          {
+            "type": "SAGA_QUEST",
+            "sagaId": "shinigami_soul_society",
+            "questId": 5
           },
           {
             "type": "SAGA_QUEST",

@@ -4,8 +4,6 @@ import com.bleachmod.Reference;
 import com.bleachmod.client.gui.JournalScreen;
 import com.bleachmod.client.gui.NpcQuestScreen;
 import com.bleachmod.client.gui.StoryToastManager;
-import com.bleachmod.client.gui.layout.GuiLayouts;
-import com.bleachmod.client.gui.layout.LayoutGeometry;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.SyncHelper;
@@ -209,9 +207,9 @@ public final class AcidwireQaBootstrap {
         if (ticks == 975) { mc.setScreen(null); StoryToastManager.clear(); }
         if (ticks == 980) capture = "20-kon-school-compass";
         if (ticks == 995) mc.setScreen(new JournalScreen());
-        if (ticks == 1010) require(clickJournal(mc, 140, 246), "Could not select the fourth quest in the Journal");
+        if (ticks == 1010) require(selectJournal(mc, KonSchoolQuest.KEY), "Could not select the fourth quest in the Journal");
         if (ticks == 1018) {
-            require(!clickJournal(mc, 110, 460), "Journal start was enabled at the shop");
+            require(!startJournal(mc), "Journal start was enabled at the shop");
             capture = "21-journal-away-from-school";
         }
         if (ticks == 1030) server(p -> {
@@ -222,7 +220,7 @@ public final class AcidwireQaBootstrap {
         if (ticks == 1050) server(p -> PlayerCapability.get(p).ifPresent(data -> require(
                 !data.getPlayerQuestData().getProgress(key).isEncounterStarted(), "An NPC packet started the school encounter")));
         if (ticks == 1055) capture = "22-journal-at-school";
-        if (ticks == 1065) require(clickJournal(mc, 110, 460), "Journal start was disabled at the school");
+        if (ticks == 1065) require(startJournal(mc), "Journal start was disabled at the school");
         if (ticks == 1090) {
             mc.setScreen(null);
             StoryToastManager.clear();
@@ -358,12 +356,16 @@ public final class AcidwireQaBootstrap {
         return (HollowEntity) actor;
     }
 
-    private static boolean clickJournal(Minecraft mc, int x, int y) {
-        var layout = GuiLayouts.get("journal");
-        var placement = LayoutGeometry.place(layout, mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
-        double screenX = placement.toScreenX(x), screenY = placement.toScreenY(y);
-        return mc.screen instanceof JournalScreen journal && journal.mouseClicked(screenX, screenY, 0)
-                && journal.mouseReleased(screenX, screenY, 0);
+    private static boolean selectJournal(Minecraft mc, String key) {
+        if (!(mc.screen instanceof JournalScreen journal)) return false;
+        journal.qaSelect(key);
+        return true;
+    }
+
+    private static boolean startJournal(Minecraft mc) {
+        if (!(mc.screen instanceof JournalScreen journal) || !journal.qaCanStart()) return false;
+        journal.qaAction("start");
+        return true;
     }
     @SubscribeEvent public static void render(TickEvent.RenderTickEvent event){
         if(event.phase!=TickEvent.Phase.END||!enabled()||capture==null)return;
