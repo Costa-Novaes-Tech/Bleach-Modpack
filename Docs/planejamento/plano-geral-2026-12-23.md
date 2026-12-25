@@ -188,7 +188,7 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 - [ ] Subir de era ao concluir uma saga não tem teste de ponta a ponta.
 - [ ] Trocar "era" por "arco" nos textos.
 - [ ] Dois testes de `HigashiExecutionGameTests` tiram o capacete do zumbi, que pode queimar de dia.
-- [ ] Testes que falharam uma vez, sem causa provada: `convergenceWarnsThenDamagesOnlySixteenTargetsOnce`, `clearingTargetDuringWindupCancelsTheOriginalAttack` e `missionSixBStartsOnUnevenGroundWithoutAnAnchor` (24/12; agora mostra o estado se falhar).
+- [ ] Testes que falharam uma vez, sem causa provada: `convergenceWarnsThenDamagesOnlySixteenTargetsOnce`, `clearingTargetDuringWindupCancelsTheOriginalAttack` e `missionSixBStartsOnUnevenGroundWithoutAnAnchor` (24/12; agora mostra o estado se falhar). Em 25/12 o Codex analisou o do chefe: a suspeita de chunk sem tick não se confirma no código, e a causa segue aberta até uma nova falha mostrar os valores.
 
 ## 6. Com a equipe
 
