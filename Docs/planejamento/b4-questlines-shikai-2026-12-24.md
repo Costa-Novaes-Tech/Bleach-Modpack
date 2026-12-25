@@ -257,3 +257,12 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 - **Não verificado no cliente:** ordens e isca de verdade (só Hollow invocado), vários Hollows de uma vez, a terceira vitória fechando a missão, mundo em modo um jogador, textos em inglês na tela.
 - **Para a missão 3:** ela chama `ShikaiTrial.pass`; o nome e a ficha (que ainda cita só a Maestria 20) mudam junto.
 - **Para quem constrói os mundos:** o espírito é posto por `ZanpakutoQuestEvents.attend`, uns 4 blocos à frente de quem entra, só para quem tem a missão.
+
+### 9.6 Revisão da sessão principal (25/12)
+
+- Código, regra de luta e testes conferidos: 777 GameTests e 286 cenários.
+- Títulos encurtados para "A voz da espada" e "O vínculo": em duas linhas, a borda do botão do diário cortava a de cima, e a coluna já diz de qual espada é. As imagens `missoes-12-diario-*` ainda mostram os títulos antigos.
+- "Nenhum inimigo tirar a sua vida" virou "nenhum inimigo ferir você": o texto antigo parecia falar de morte.
+- **A resolver no duelo:** `SewnWorldService` (cenas) e `ZanpakutoQuestEvents.attend` (conversa) criam cada um o seu espírito. Quem ligar as cenas às missões precisa deixar um só.
+- **Para a B3-2 (telas):** o aviso "Objetivo concluído" cai em cima do texto solto do HUD, e a conversa no chat cobre o espírito. Uma caixa de diálogo própria resolveria os dois.
+- Teste instável anotado pela sessão: `clearingTargetDuringWindupCancelsTheOriginalAttack` falhou uma vez lá e passou nas rodadas daqui.
