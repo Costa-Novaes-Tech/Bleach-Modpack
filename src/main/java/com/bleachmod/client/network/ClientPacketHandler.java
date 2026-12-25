@@ -57,6 +57,10 @@ public final class ClientPacketHandler {
         StoryToastManager.show(msg);
     }
 
+    public static void handleConversation(com.bleachmod.common.network.s2c.ConversationS2C msg) {
+        com.bleachmod.client.gui.ConversationScreen.show(msg);
+    }
+
     public static void handleFeedback(ActionFeedbackS2C msg) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {

@@ -187,7 +187,8 @@ public final class LayoutRenderer {
             boolean hover = interaction != null && interaction.hovering(sx0, sy0, sx1, sy1);
             boolean pressed = hover && interaction.pressedId() != null && interaction.pressedId().equals(button.common().id());
             int index = cellIndex(button.states(), context, new boolean[]{enabled, pressed, hover});
-            g.blit(tex.location(), x, y, w, h, index * cellW, 0, cellW, tex.height(), tex.width(), tex.height());
+            if (button.slice() == null) g.blit(tex.location(), x, y, w, h, index * cellW, 0, cellW, tex.height(), tex.width(), tex.height());
+            else nineSlice(g, tex, x, y, w, h, new int[]{index * cellW, 0, cellW, tex.height()}, button.slice());
 
             if (button.label() != null) {
                 Component component = context.component(button.label());

@@ -137,7 +137,7 @@ public final class GuiLayoutParser {
                 int[] sz = ints(o, "size", new int[]{0, 0}, 2, id);
                 int[] labelPos = ints(o, "label_pos", new int[]{Integer.MIN_VALUE, Integer.MIN_VALUE}, 2, id);
                 boolean hasLabel = o.has("text") || o.has("translate");
-                yield new Button(common, texture(o, id, true), sz[0], sz[1], states(o, id),
+                yield new Button(common, texture(o, id, true), sz[0], sz[1], optionalInts(o, "slice", 4, id), states(o, id),
                         str(o, "enabled_if", null), str(o, "action", id),
                         hasLabel ? label(o, id, false) : null, labelPos[0], labelPos[1],
                         color(o, "disabled_color", 0xFF8A8F99, id), str(o, "tooltip", null),

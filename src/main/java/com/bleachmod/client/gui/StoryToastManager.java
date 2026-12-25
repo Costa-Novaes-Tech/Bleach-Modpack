@@ -83,7 +83,8 @@ public final class StoryToastManager {
     }
 
     private static boolean statusPanelShown(Minecraft mc) {
-        return mc.player != null && com.bleachmod.common.data.PlayerCapability.get(mc.player)
+        // A conversation hides the panel: centred at the top, the notice stays clear of the speaker.
+        return mc.player != null && !(mc.screen instanceof ConversationScreen) && com.bleachmod.common.data.PlayerCapability.get(mc.player)
                 .map(d -> d.isDataLoaded() && d.getStatus().hasCreatedCharacter()).orElse(false);
     }
 }

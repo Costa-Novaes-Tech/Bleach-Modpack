@@ -181,6 +181,7 @@ Todos aceitam `id` (nome que aparece no debug e nas mensagens de erro), `pos` (`
 - Rótulo opcional com `text`/`translate`, com os mesmos campos de texto (`scale`, `color`, `font`...).
   - `label_pos` fixa o rótulo, alinhado à esquerda. Sem ele, o rótulo fica centralizado.
   - `disabled_color` é a cor do rótulo quando o botão está desabilitado.
+- `slice`: como em `image`. Mantém as bordas no tamanho original quando o botão é maior ou menor que a textura.
 - `tooltip`: texto (ou `{marcador}`) mostrado quando o mouse está em cima.
 
 **`entity`**: o modelo 3D do jogador, com os pés no fundo da caixa definida por `pos`/`size`. Campos: `source` (`player`), `scale` e `yaw_value` (rotação vinda da tela).

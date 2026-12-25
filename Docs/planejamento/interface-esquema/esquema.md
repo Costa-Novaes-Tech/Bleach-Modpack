@@ -117,6 +117,6 @@ Continuam valendo: arcos à esquerda e missão à direita (M14-05A), teclas da p
 
 1. Nenhum redesenho: as texturas de hoje são reaproveitadas.
 2. Base comum: componentes, abas, linha do tempo e figura.
-3. Conversa primeiro, porque o B4 precisa dela. Depois Personagem, Missões, Zanpakutō e HUD.
+3. ~~Conversa primeiro, porque o B4 precisa dela~~ **(feita em 25/12, imagens em [`producao/`](producao/))**. Depois Personagem, Missões, Zanpakutō e HUD.
 4. Ramo da principal: dados do catálogo e migração leniente com GameTest, para quem já está no meio da fila.
 5. Quincy, quando o trabalho do João Pedro estiver conciliado. As outras raças, quando existirem.

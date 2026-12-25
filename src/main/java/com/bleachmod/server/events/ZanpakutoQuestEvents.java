@@ -14,10 +14,10 @@ import com.bleachmod.common.technique.TechniqueProgression;
 import com.bleachmod.entity.HollowEntity;
 import com.bleachmod.entity.ZanpakutoSpiritEntity;
 import com.bleachmod.registry.ModEntities;
+import com.bleachmod.server.dialogue.ConversationService;
 import com.bleachmod.server.world.BleachDimensions;
 import com.bleachmod.server.world.DangaiPassageService;
 import com.bleachmod.server.world.InnerWorldService;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -36,18 +36,21 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * B4: the world side of the Zanpakuto questline. The spirit waits for its Shinigami inside the Inner World and speaks in
- * the chat, one line per right click; outside, Hollow blows and deaths feed {@link BondFights}. The spirit is only an
+ * the conversation box, line by line; outside, Hollow blows and deaths feed {@link BondFights}. The spirit is only an
  * entity placed here: the scenery of each world belongs to whoever builds it.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public final class ZanpakutoQuestEvents {
     public static final int VOICE_LINES = 5;
+    /** The line that leaves a silence for the player to answer. */
+    private static final int ASKED_LINE = 4;
     /** A held or doubled click does not skip lines. */
     private static final int CLICK_TICKS = 15;
     private static final double AHEAD = 3.5;
@@ -62,7 +65,10 @@ public final class ZanpakutoQuestEvents {
 
     public static void forget(ServerPlayer player) {
         var spirit = SPIRITS.remove(player.getUUID());
-        if (spirit != null) spirit.discard();
+        if (spirit != null) {
+            spirit.discard();
+            ConversationService.forget(player);
+        }
         LINE.remove(player.getUUID());
         CLICKED.remove(player.getUUID());
     }
@@ -104,7 +110,7 @@ public final class ZanpakutoQuestEvents {
         if (level.addFreshEntity(made)) SPIRITS.put(player.getUUID(), made);
     }
 
-    /** One line of the conversation. False when this spirit has nothing to say to this player. */
+    /** The spirit was spoken to: the next line of the conversation. False when it has nothing to say to this player. */
     public static boolean speak(ServerPlayer player, PlayerData data, String identity, long now) {
         Long last = CLICKED.get(player.getUUID());
         if (last != null && now - last < CLICK_TICKS) return true;
@@ -114,15 +120,7 @@ public final class ZanpakutoQuestEvents {
         if (quests.getStatus(voice) == QuestStatus.NOT_STARTED) return false;
         CLICKED.put(player.getUUID(), now);
         if (quests.isAccepted(voice)) {
-            int line = LINE.merge(player.getUUID(), 1, Integer::sum);
-            say(player, identity, Component.translatable(base + "voice." + line));
-            if (line < VOICE_LINES) {
-                player.displayClientMessage(Component.translatable("dialog.bleachmod.zanpakuto.more"), true);
-                return true;
-            }
-            LINE.remove(player.getUUID());
-            ZanpakutoQuestline.advance(player, data, voice);
-            startNext(player, data);
+            voice(player, data, identity);
             return true;
         }
         if (quests.isCompleted(bond)) say(player, identity, Component.translatable(base + "done"));
@@ -136,11 +134,37 @@ public final class ZanpakutoQuestEvents {
         return true;
     }
 
+    /** The next line of the first conversation. Its last line is the end of the mission. */
+    private static void voice(ServerPlayer player, PlayerData data, String identity) {
+        String voice = ZanpakutoQuestline.voiceKey(identity), base = "dialog.bleachmod.zanpakuto." + identity + ".";
+        if (!data.getPlayerQuestData().isAccepted(voice)) return;
+        int line = LINE.merge(player.getUUID(), 1, Integer::sum);
+        Component text = Component.translatable(base + "voice." + line);
+        Runnable next = () -> voice(player, data, identity);
+        if (line == ASKED_LINE) {
+            say(player, identity, text, List.of(
+                    new ConversationService.Reply(Component.translatable("dialog.bleachmod.zanpakuto.ask.want"), next),
+                    new ConversationService.Reply(Component.translatable("dialog.bleachmod.zanpakuto.ask.name"),
+                            () -> say(player, identity, Component.translatable(base + "voice.name"), List.of(), next))), null);
+            return;
+        }
+        if (line < VOICE_LINES) {
+            say(player, identity, text, List.of(), next);
+            return;
+        }
+        say(player, identity, text);
+        LINE.remove(player.getUUID());
+        ZanpakutoQuestline.advance(player, data, voice);
+        startNext(player, data);
+    }
+
+    private static void say(ServerPlayer player, String identity, Component text) { say(player, identity, text, List.of(), null); }
+
     /** The name has not reached the player yet: the speaker is unnamed. */
-    private static void say(ServerPlayer player, String identity, Component text) {
-        var speaker = Component.translatable("dialog.bleachmod.zanpakuto.unheard")
-                .withStyle("benihime".equals(identity) ? ChatFormatting.RED : ChatFormatting.LIGHT_PURPLE);
-        player.sendSystemMessage(Component.translatable("dialog.bleachmod.zanpakuto.line", speaker, text));
+    private static void say(ServerPlayer player, String identity, Component text, List<ConversationService.Reply> replies, Runnable next) {
+        var spirit = SPIRITS.get(player.getUUID());
+        if (spirit != null) ConversationService.say(player, spirit, Component.translatable("dialog.bleachmod.zanpakuto.unheard"),
+                text, replies, next);
     }
 
     /** Accepts whatever mission of the sword comes next and tells the player. */

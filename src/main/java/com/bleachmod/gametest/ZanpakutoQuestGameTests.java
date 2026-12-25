@@ -9,6 +9,7 @@ import com.bleachmod.common.technique.ShikaiTrial;
 import com.bleachmod.common.technique.TechniqueService;
 import com.bleachmod.entity.HollowEntity;
 import com.bleachmod.registry.ModEntities;
+import com.bleachmod.server.dialogue.ConversationService;
 import com.bleachmod.server.events.ZanpakutoQuestEvents;
 import com.bleachmod.server.world.InnerWorldService;
 import com.mojang.authlib.GameProfile;
@@ -192,6 +193,69 @@ public final class ZanpakutoQuestGameTests {
             InnerWorldService.leave(p, p.data());
             ZanpakutoQuestEvents.attend(p, p.data());
             h.assertTrue(ZanpakutoQuestEvents.spirit(p) == null && spirit.isRemoved(), "The spirit stayed behind");
+        } finally {
+            InnerWorldService.useForTest(null);
+        }
+        h.succeed();
+    }
+
+    /** Inside, with the spirit in front, about to hear its first line. */
+    private static Fighter visitor(GameTestHelper h, String identity) {
+        var floor = new ArrayList<BlockPos>();
+        for (int x = 0; x <= 4; x++) for (int z = 0; z <= 4; z++) floor.add(h.absolutePos(new BlockPos(x, 1, z)));
+        GameTestStage.build(h, floor, Blocks.STONE.defaultBlockState());
+        var p = fighter(h, identity);
+        h.assertTrue(InnerWorldService.enter(p, p.data(), identity) == InnerWorldService.Block.OK, "Did not enter");
+        ZanpakutoQuestEvents.attend(p, p.data());
+        h.assertTrue(ZanpakutoQuestEvents.spirit(p) != null, "No spirit");
+        return p;
+    }
+
+    private static boolean goOn(Fighter p) { return ConversationService.answer(p, ConversationService.waiting(p), ConversationService.CONTINUE); }
+
+    @GameTest(template = "empty", batch = "zanpakuto_quest")
+    public static void bothRepliesLeadToTheEndOfTheVoice(GameTestHelper h) {
+        InnerWorldService.useForTest((player, level, at, yaw) -> ((Fighter) player).relocate(level, at));
+        try {
+            for (String identity : new String[] {SENBON, BENI}) for (int reply = 0; reply < 2; reply++) {
+                var p = visitor(h, identity);
+                String voice = ZanpakutoQuestline.voiceKey(identity), who = identity + ", reply " + reply;
+                ZanpakutoQuestEvents.speak(p, p.data(), identity, 1000);
+                h.assertTrue(goOn(p) && goOn(p) && goOn(p), "The first lines stopped: " + who);
+                h.assertTrue(!goOn(p), "The question was skipped: " + who);
+                h.assertTrue(!ConversationService.answer(p, ConversationService.waiting(p), 2), "A reply that was not offered: " + who);
+                h.assertTrue(ConversationService.answer(p, ConversationService.waiting(p), reply), "The reply was refused: " + who);
+                if (reply == 1) h.assertTrue(p.data().getPlayerQuestData().isAccepted(voice) && goOn(p), "Asking the name led nowhere: " + who);
+                h.assertTrue(p.data().getPlayerQuestData().isCompleted(voice) && ConversationService.waiting(p) == 0, "The voice did not end: " + who);
+                InnerWorldService.leave(p, p.data());
+                ZanpakutoQuestEvents.attend(p, p.data());
+            }
+        } finally {
+            InnerWorldService.useForTest(null);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "zanpakuto_quest")
+    public static void aLineIsAnsweredOnceAndOnlyNearItsSpeaker(GameTestHelper h) {
+        InnerWorldService.useForTest((player, level, at, yaw) -> ((Fighter) player).relocate(level, at));
+        try {
+            var p = visitor(h, SENBON);
+            h.assertTrue(!goOn(p), "Answered before anybody spoke");
+            ZanpakutoQuestEvents.speak(p, p.data(), SENBON, 1000);
+            int first = ConversationService.waiting(p);
+            h.assertTrue(!ConversationService.answer(p, first + 1, ConversationService.CONTINUE)
+                    && !ConversationService.answer(p, first, 0) && ConversationService.waiting(p) == first, "A wrong answer was taken");
+            h.assertTrue(goOn(p) && !ConversationService.answer(p, first, ConversationService.CONTINUE), "The same line was answered twice");
+            p.setPos(p.position().add(ConversationService.REACH + 6, 0, 0));
+            h.assertTrue(!goOn(p) && ConversationService.waiting(p) == 0, "Heard from too far");
+            // Whoever walked away speaks to the spirit again and hears what comes next.
+            p.setPos(ZanpakutoQuestEvents.spirit(p).position().add(2, 0, 0));
+            h.assertTrue(ZanpakutoQuestEvents.speak(p, p.data(), SENBON, 1100) && goOn(p), "Could not take the conversation up again");
+            InnerWorldService.leave(p, p.data());
+            ZanpakutoQuestEvents.attend(p, p.data());
+            h.assertTrue(ConversationService.waiting(p) == 0 && !p.data().getPlayerQuestData().isCompleted(ZanpakutoQuestline.voiceKey(SENBON)),
+                    "Leaving kept the conversation or finished the mission");
         } finally {
             InnerWorldService.useForTest(null);
         }

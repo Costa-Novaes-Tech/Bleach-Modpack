@@ -196,7 +196,7 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 
 ### 9.1 Como funcionam
 
-- **Missão 1, a voz** (`zanpakuto_<espada>:1`): é a antiga missão vazia, com a mesma definição, então quem já a tinha aceita continua com ela. Dentro do Mundo Interior o espírito aparece à frente; cada clique direito é uma fala, no chat. Na quinta, a missão fecha. O nome não é ouvido e quem fala aparece como `???`.
+- **Missão 1, a voz** (`zanpakuto_<espada>:1`): é a antiga missão vazia, com a mesma definição, então quem já a tinha aceita continua com ela. Dentro do Mundo Interior o espírito aparece à frente; o clique direito abre a conversa, fala por fala (9.7). Na quinta, a missão fecha. O nome não é ouvido e quem fala aparece como `???`.
 - **Missão 2, o vínculo** (`:2`): aceita sozinha ao fim da primeira. Três lutas. Sem SP nem prêmio. Quem já tem a Shikai joga igual.
 - Com a lista `ShikaiTrial.READY` vazia, o diário diz "em preparação" e nada disso é alcançável pelo jogador comum.
 - **Para testar:** `/bleachdev innerworld questline on` (só o servidor) ou `-Dbleachmod.questlines=true` na JVM do cliente e do servidor, fora do jogo empacotado.
@@ -216,7 +216,7 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 
 | Decisão | Por quê |
 |---|---|
-| Conversa no chat, sem tela própria | Uma tela de diálogo é visual novo e passaria pelo desenho antes |
+| ~~Conversa no chat, sem tela própria~~ | Trocada em 25/12 pela caixa de conversa (9.7) |
 | A missão 2 entra já, mesmo sem 20 de Maestria; as lutas só contam com 20 | O jogador vê a meta desde o começo |
 | Quem é atacado antes de sacar começa a luta já atingido | Senão, levar a emboscada com a espada guardada zeraria o golpe |
 | Missões das Zanpakutōs não travam a troca de dificuldade | Ficam abertas por muito tempo |
@@ -265,4 +265,24 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 - "Nenhum inimigo tirar a sua vida" virou "nenhum inimigo ferir você": o texto antigo parecia falar de morte.
 - **A resolver no duelo:** `SewnWorldService` (cenas) e `ZanpakutoQuestEvents.attend` (conversa) criam cada um o seu espírito. Quem ligar as cenas às missões precisa deixar um só.
 - **Para a B3-2 (telas):** o aviso "Objetivo concluído" cai em cima do texto solto do HUD, e a conversa no chat cobre o espírito. Uma caixa de diálogo própria resolveria os dois.
+- Os dois pontos de tela acima foram resolvidos em 25/12 (9.7).
 - Teste instável anotado pela sessão: `clearingTargetDuringWindupCancelsTheOriginalAttack` falhou uma vez lá e passou nas rodadas daqui.
+
+### 9.7 Conversa na tela (25/12)
+
+Primeira parte produzida do [esquema de telas](interface-esquema/esquema.md). Imagens do jogo em [`interface-esquema/producao/`](interface-esquema/producao/).
+
+- Clique direito no espírito abre a caixa: nome na faixa ("???"), fala que se escreve sozinha e até três respostas numeradas. O HUD e a mão saem de cena; só o aviso de missão continua, no topo.
+- **Controles:** clique, espaço ou Enter completa a fala e depois avança. 1 a 3, setas ou mouse escolhem a resposta. Esc fecha; falar de novo continua da fala seguinte.
+- **Quem manda é o servidor** (`ConversationService`): cada fala tem um número, só é respondida uma vez e só a até 8 blocos de quem fala. Serve para qualquer NPC. Nada é salvo.
+- O desenho fica em `gui_layouts/conversation.json`.
+- **Respostas na fala 4 da missão 1** (textos novos, à espera de aprovação):
+
+| Resposta | O que acontece |
+|---|---|
+| 1 · O que você quer de mim? | Vai para a fala 5, com o pedido das três lutas |
+| 2 · Diga o seu nome. | Senbonzakura: "Eu disse. Repetir não faria você ouvir." Benihime: "Eu disse. Você é que não estava à altura." Depois, a fala 5 |
+
+- **Conferido:** 788 GameTests (2 novos), 292 cenários de regressão e cliente real com as duas espadas, em português e inglês, do clique direito à missão seguinte.
+- **Não conferido:** servidor separado, janelas muito pequenas e mouse ou teclado de verdade (a gravação chama as mesmas funções dos botões).
+- **Para gravar de novo:** `./gradlew runClient -PconversationQa=true -PconversationQaIdentity=benihime`.

@@ -105,8 +105,9 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
     /**
      * A clickable texture. States usually are normal|hover|pressed|disabled; a disabled
      * button uses "disabled" or, if missing, "locked". The screen receives {@code action}.
+     * {@code slice} keeps the borders native when the button is not the size of its texture.
      */
-    public record Button(Common common, ResourceLocation texture, int w, int h, States states,
+    public record Button(Common common, ResourceLocation texture, int w, int h, int[] slice, States states,
                          String enabledIf, String action, Label label, int labelX, int labelY,
                          int disabledColor, String tooltip, int labelLines) implements Element {
     }
