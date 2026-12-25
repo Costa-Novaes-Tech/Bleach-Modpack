@@ -483,6 +483,7 @@ A diferença está dentro do ruído. O limite de anéis subiu de 36 para 110. S�
 ## 15. O mundo da Benihime no jogo (25/12)
 
 ![O desenho aprovado e o jogo, nos mesmos ângulos](mundo-benihime-comparacao.jpg)
+![A costura do chão, na altura dos olhos e do alto](mundo-benihime-costura.jpg)
 
 Vídeos, sempre da câmera do jogador: [chegada](mundo-benihime-chegada.mp4), [andando](mundo-benihime-andando.mp4), [cena do nome](mundo-benihime-nome.mp4). Com movimento reduzido: [chegada](mundo-benihime-chegada-reduzido.mp4), [cena do nome](mundo-benihime-nome-reduzido.mp4).
 
@@ -490,11 +491,11 @@ Vídeos, sempre da câmera do jogador: [chegada](mundo-benihime-chegada.mp4), [a
 
 **O que se vê**
 - **Chão:** porcelana marfim em placas de 13 x 17, com junta de um pixel. É a própria dimensão que o faz, então ele não acaba e nada precisa ser montado antes da visita.
-- **Costura do chão:** pano dobrado para fora dos dois lados, com bainha em relevo, pespontos na borda e linha grossa cruzando de um lado ao outro. O brilho virou um fio fino no meio.
+- **Costura do chão:** dois panos roxo-escuros puxados um contra o outro. Os pontos são inclinados, de tamanhos e distâncias diferentes, alguns em X, e o pano repuxa em cada furo. A largura varia. A luz só aparece nas frestas entre um ponto e outro.
 - **Sala de cortina:** pregas pretas que sobem e se fecham no alto, com a costura do norte até o topo. A malha é feita uma vez e guardada.
 - **Agulha:** 19 blocos, sem colisão, com um fio até a mão dela e outro até o primeiro ponto. Depois dela, a costura já está fechada, com um ponto grande a cada 3,6 blocos.
 - **Passos:** cada passo deixa um ponto cruzado, ligado ao anterior por um fio. Some em 5 s, no máximo 24.
-- **Chegada (5,6 s):** dois panos sobem do chão, fecham, uma fresta acende, ela sai por ela e pega a linha. Os panos descem de volta.
+- **Chegada (6,2 s):** duas cortinas altas e retas caem do escuro, de 10,6 blocos. Uma fresta acende, a mão dela agarra a borda e puxa o pano, e só então ela sai e pega a linha. As cortinas sobem de volta.
 - **Nome (4 s):** a agulha sai, os pontos se soltam um a um até o alto e o céu abre de baixo para cima, com seda clara e carmesim atrás.
 - **Movimento reduzido:** na chegada, os panos aparecem e somem no lugar, e ela já está lá. No nome, um céu dá lugar ao outro, sem linha correndo.
 
@@ -503,8 +504,8 @@ Vídeos, sempre da câmera do jogador: [chegada](mundo-benihime-chegada.mp4), [a
 | Na obra | Aqui |
 |---|---|
 | Primeiro uma fenda fina no escuro, depois ela na abertura | Mesma ordem |
-| Panos quase pretos, e dentro também é escuro | **Diferente:** panos roxo-escuros e luz rosada dentro, como no desenho aprovado |
-| A mão agarra a borda do pano antes de ela sair | **Não tem:** ela sai deslizando |
+| Panos quase pretos, e dentro também é escuro | Panos quase pretos, com roxo só no brilho das pregas. **Diferente:** há luz rosada dentro, como no desenho aprovado |
+| A mão agarra a borda do pano antes de ela sair | Igual, em tamanho de gente: na obra a mão é gigante e enche o quadro |
 | A costura é uma linha fina com tracinhos cruzando | O ponto dos passos e a linha do chão seguem isso |
 | Linha clara, quase branca, no anime; preta no mangá | Carmesim, como no desenho aprovado e nas técnicas do mod |
 
@@ -514,23 +515,23 @@ O mundo em si é criação nossa: a obra não o mostra.
 
 | Cena | Sem | Com | 5% piores, com |
 |---|---|---|---|
-| Parado, de fora | 25,2 ms | 29,9 ms | 33,8 ms |
-| Parado, primeira pessoa | não medido | 27,4 ms | 33,4 ms |
-| Chegada | 25,5 ms | 28,8 ms | 32,9 ms |
-| Nome | 27,9 ms | 28,0 ms | 33,5 ms |
-| Nome, movimento reduzido | não medido | 29,1 ms | 32,2 ms |
+| Parado, de fora | 23,4 ms | 26,1 ms | 31,3 ms |
+| Parado, primeira pessoa | 21,3 ms | 26,0 ms | 35,3 ms |
+| Chegada | 20,9 ms | 22,5 ms | 28,5 ms |
+| Nome (rodada anterior à revisão) | 27,9 ms | 28,0 ms | 33,5 ms |
+| Nome, movimento reduzido (idem) | não medido | 29,1 ms | 32,2 ms |
 
-- São medianas de 60 a 174 quadros, uma rodada só. No protótipo, com a máquina mais livre, a mesma cena parada custou 1,5 ms, e não 4,7. Leia como "de quase nada a 5 ms aqui".
-- As cinco cenas ficam acima de 30 quadros por segundo na mediana. Nos 5% piores encostam no limite (33,3 ms).
-- O que o jogo gasta para montar o desenho, fora a placa: céu 0,6 a 0,8 ms, resto 0,5 a 1,5 ms. Na chegada houve um quadro isolado de 10,8 ms, sem causa achada.
+- São medianas de 60 a 192 quadros, uma rodada só, e a máquina varia de uma para outra. Leia como "de quase nada a 5 ms aqui".
+- Todas ficam acima de 30 quadros por segundo na mediana. Nos 5% piores, a primeira pessoa e o nome passam um pouco do limite de 33,3 ms.
+- O que o jogo gasta para montar o desenho, fora a placa: céu perto de 0,6 ms, resto 1,2 a 1,8 ms, com picos isolados de até 8,5 ms.
 - Nada precisou ser cortado do desenho.
 
 **O que ficou diferente do desenho**
 - O chão usa dois blocos novos em vez de `calcite`, `smooth_quartz` e `bone_block`: a junta fina não cabe num bloco comum, e a cor do desenho é única.
-- A costura, com pontos e bainha, é bem mais escura que no desenho. É o ajuste pedido.
+- A costura do chão é mais escura que no desenho, sem a linha de luz contínua. É o ajuste pedido.
 - No céu os pontos ficam a 6,8 blocos um do outro, e não a 3,6. De tão longe, 3,6 virava uma escada de linhas.
 - A sala tem 84 blocos de raio, então a cortina parece um pouco mais longe que no desenho.
-- Os dois panos fazem uma volta em torno dela, em vez de duas folhas retas: assim ela não aparece por trás nem de lado.
+- As cortinas da chegada têm laterais e fundo, dobrados em ângulo reto, para ela não aparecer por trás nem de lado. São mais altas que no desenho.
 
 **O que não foi verificado**
 - Placa de vídeo de verdade, shaders e Embeddium.
@@ -539,6 +540,16 @@ O mundo em si é criação nossa: a obra não o mostra.
 - Som: nenhuma das cenas tem.
 - Se alguém ainda lê a costura como sangue: quem decide é o olho do usuário.
 
-**Testes:** 786 de 786 GameTests, 6 novos (chão livre de 80 x 80, lugar sujo, lugar emprestado sujo, chegada, nome interrompido com dois jogadores ao mesmo tempo, cenas só no mundo certo). 287 de 287 regressões, 5 novas (sala, portas do céu, pontos, passos e panos).
+**Testes:** 786 de 786 GameTests, 6 deste mundo (chão livre de 80 x 80, lugar sujo, lugar emprestado sujo, chegada com a mão na borda, nome interrompido com dois jogadores ao mesmo tempo, cenas só no mundo certo). 292 de 292 regressões, 6 deste mundo (sala, portas do céu, pontos do céu, passos, cortinas sem encostar nela, pontos desiguais do chão). Contagem depois de juntar o trabalho das outras sessões.
 
 **Um teste antigo falhou uma vez em cinco rodadas:** `clearingTargetDuringWindupCancelsTheOriginalAttack`, do chefe Hollow (o alvo perdeu 4 de vida). Na rodada seguinte, com o mesmo código, passou. A causa não foi achada, e nada deste mundo mexe nesse chefe.
+
+### Revisão da chegada e da costura (25/12)
+
+A sessão principal viu os vídeos quadro a quadro e pediu três correções, todas feitas:
+
+1. **Os panos pareciam saia ou tenda.** Viraram cortinas de palco, retas, de frente para o jogador, que caem do alto e se abrem no meio.
+2. **A costura do chão parecia trilho de trem.** Ganhou pontos desiguais, pano repuxado e luz só nas frestas. O pano saiu do vinho para o roxo-escuro, para não lembrar ferida.
+3. **A mão na borda do pano.** Coube numa pose nova do espírito (`REACH`), só com quadros-chave: nenhum osso, caixa ou textura mudou.
+
+No movimento reduzido, a cortina aparece fechada na frente do lugar dela e some. Ela não mostra a mão, e o pano ocupa o lado esquerdo da tela por uns 4 segundos.

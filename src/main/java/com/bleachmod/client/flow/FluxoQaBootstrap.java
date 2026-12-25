@@ -111,6 +111,7 @@ public final class FluxoQaBootstrap {
             if (wait > 80) { ready = true; wait = 0; }
             return;
         }
+        if (run != null && ClientVisualConfig.REDUCE_MOTION.get() != reduced) ClientVisualConfig.REDUCE_MOTION.set(reduced); // the watcher of the file may put back an older copy when several options are written at once
         if (mc.screen != null && run != null && !run.cast.startsWith("screen")) mc.setScreen(null);
         if (run == null) {
             if (wait < 5) return;
@@ -138,7 +139,7 @@ public final class FluxoQaBootstrap {
         mirror = o.getOrDefault("mirror", ""); inner = Boolean.parseBoolean(o.get("inner")); tour = Boolean.parseBoolean(o.get("tour")); sewn = Boolean.parseBoolean(o.get("sewn")); com.bleachmod.client.world.sewn.SewnWorldClient.bare = Boolean.parseBoolean(o.get("bare")); aside = Float.parseFloat(o.getOrDefault("aside", "0")); facing = Float.parseFloat(o.getOrDefault("facing", "180")); fast = Boolean.parseBoolean(o.get("fast")); Minecraft.getInstance().options.graphicsMode().set(fast ? GraphicsStatus.FAST : GraphicsStatus.FANCY);
         var arm = o.getOrDefault("hand", "right").equals("left") ? net.minecraft.world.entity.HumanoidArm.LEFT : net.minecraft.world.entity.HumanoidArm.RIGHT; if (Minecraft.getInstance().options.mainHand().get() != arm) { Minecraft.getInstance().options.mainHand().set(arm); Minecraft.getInstance().options.broadcastOptions(); }
         pitch = Float.parseFloat(o.getOrDefault("pitch", "4")); walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); line = Boolean.parseBoolean(o.get("line")); turn = Boolean.parseBoolean(o.get("turn")); block = o.getOrDefault("block", ""); forms = Boolean.parseBoolean(o.get("forms")); victims = Integer.parseInt(o.getOrDefault("targets", foes < 0 ? "3" : "" + foes)); night = Boolean.parseBoolean(o.get("night")); indoors = Boolean.parseBoolean(o.get("indoors")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
-        ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
+        ClientVisualConfig.REDUCE_MOTION.set(Boolean.valueOf(o.get("motion"))); reduced = Boolean.parseBoolean(o.get("motion")); ClientVisualConfig.HIT_PAUSE.set(Boolean.valueOf(o.get("pause"))); ClientVisualConfig.AREA_WARNING.set(VisualComfort.AreaWarning.valueOf(o.get("warning")));
         Minecraft.getInstance().options.hideGui = !Boolean.parseBoolean(o.get("gui")); Minecraft.getInstance().options.particles().set(ParticleStatus.valueOf(o.get("particles")));
     }
 
@@ -256,6 +257,7 @@ public final class FluxoQaBootstrap {
     private static final List<Long> SERVER_NS = new ArrayList<>();
     /** sewn=true: the case happens in the inner world of Benihime, looking north; actions arrival, name, close, goN (walk N ticks), me:x:z and she:x:z:yaw. The camera counts from the middle of the place. */
     private static boolean sewn;
+    private static boolean reduced;
     private static float aside, facing; private static boolean fast;
     private static Vec3[] orbit(String cam, Vec3 o, double t, float partial) {
         var a = cam.split("/"); double angle = Math.toRadians(Double.parseDouble(a[1]) + (a.length > 5 ? Double.parseDouble(a[5]) * t : 0)), r = Double.parseDouble(a[2]); var level = Minecraft.getInstance().level;

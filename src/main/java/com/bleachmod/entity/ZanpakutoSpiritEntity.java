@@ -22,10 +22,10 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class ZanpakutoSpiritEntity extends PathfinderMob {
     /** {@code ticks}: how long it lasts, 0 for as long as it is wanted. {@code next}: the stance that follows it. */
     public enum Stance {
-        IDLE(0), GUARD(0), WALK(0), ATTACK(28), NAME(60);
+        IDLE(0), GUARD(0), WALK(0), ATTACK(28), NAME(60), /** She waits behind a cloth; her hand takes its edge and pulls it aside. */ REACH(47);
         public final int ticks;
         Stance(int ticks) { this.ticks = ticks; }
-        public Stance next() { return this == ATTACK ? GUARD : this == NAME ? IDLE : this; }
+        public Stance next() { return this == ATTACK ? GUARD : this == NAME || this == REACH ? IDLE : this; }
         public String id() { return name().toLowerCase(java.util.Locale.ROOT); }
         public static Stance byId(String id) { for (var s : values()) if (s.id().equals(id)) return s; return null; }
     }

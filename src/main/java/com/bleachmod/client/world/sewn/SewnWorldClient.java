@@ -35,7 +35,7 @@ public final class SewnWorldClient {
     private static final int FEET = SewnLayout.FLOOR + 1;
     private static Kind kind = Kind.CLOSED; private static BlockPos center = BlockPos.ZERO; private static long since; private static int spirit = -1; private static ClientLevel world;
     private static final SewnSteps STEPS = new SewnSteps();
-    private static VertexBuffer closed, open, needle;
+    private static VertexBuffer closed, open, needle, seam;
     /** For whoever measures: what the last sky and the last scene took on the processor. */
     public static long skyNs, sceneNs; public static int quads;
     /** For whoever measures: nothing of this class is drawn. */
@@ -99,6 +99,7 @@ public final class SewnWorldClient {
         long began = System.nanoTime(); var buffers = Minecraft.getInstance().renderBuffers().bufferSource(); var stack = RenderSystem.getModelViewStack(); stack.pushPose(); stack.mulPoseMatrix(e.getPoseStack().last().pose()); RenderSystem.applyModelViewMatrix();
         float partial = e.getPartialTick(); var eye = e.getCamera().getPosition(); cx = center.getX() + .5 - eye.x; cy = FEET - eye.y; cz = center.getZ() + .5 - eye.z; double t = named(partial); boolean still = VisualComfort.reducedMotion();
         float fogFrom = RenderSystem.getShaderFogStart(), fogTo = RenderSystem.getShaderFogEnd(); RenderSystem.setShaderFogStart(50); RenderSystem.setShaderFogEnd(190); // steel and thread are seen from further than the floor
+        if (solid) { if (seam == null) seam = keep(to -> new SewnSeam(to).build()); RenderSystem.disableBlend(); RenderSystem.enableDepthTest(); RenderSystem.depthMask(true); RenderSystem.disableCull(); RenderSystem.setShaderFogStart(SewnEffects.FOG_FROM); RenderSystem.setShaderFogEnd(SewnEffects.FOG_TO); send(seam, new Matrix4f(RenderSystem.getModelViewMatrix()).translate((float) cx, (float) cy, (float) cz), e.getProjectionMatrix(), GameRenderer.getRendertypeLightningShader()); RenderSystem.enableCull(); RenderSystem.setShaderFogStart(50); RenderSystem.setShaderFogEnd(190); }
         if (solid) { needle(t, still, partial, e.getProjectionMatrix()); cloths(partial, still, buffers); } else pose(t, still, partial);
         if (shine && kind == Kind.ARRIVAL && !still) glow(buffers, age(partial));
         SewnCords.begin(shine); threads(t, still, partial, shine); steps(world.getGameTime() + partial); var type = solid ? Types.SOLID : Types.SHINE; SewnCords.hand(buffers.getBuffer(type)); buffers.endBatch(type);
@@ -118,14 +119,14 @@ public final class SewnWorldClient {
     }
 
     private static void cloths(float partial, boolean still, MultiBufferSource.BufferSource buffers) {
-        if (kind != Kind.ARRIVAL) return; double t = age(partial); if (t >= ARRIVAL) return; double x = cx + (still ? SPOT_X : CLOTH_X), z = cz + (still ? SPOT_Z : CLOTH_Z), alpha = still ? smooth(t / 14) * (1 - smooth((t - 90) / 20)) : 1; var to = buffers.getBuffer(Types.VEIL);
-        new SewnCloth((a, b, c, argb) -> to.vertex(x + a, cy + b, z + c).color(argb).endVertex(), still ? 1 : tall(t), still ? 0 : slit(t), alpha, still ? 0 : t, -x, -z).build(); buffers.endBatch(Types.VEIL);
+        if (kind != Kind.ARRIVAL) return; double t = age(partial); if (t >= ARRIVAL) return; double x = cx + (still ? SPOT_X : CLOTH_X), z = cz + (still ? SPOT_Z - .05 : CLOTH_Z), alpha = still ? smooth(t / 14) * (1 - smooth((t - 100) / 20)) : 1; var to = buffers.getBuffer(Types.VEIL);
+        new SewnCloth((a, b, c, argb) -> to.vertex(x + a, cy + b, z + c).color(argb).endVertex(), still ? 1 : tall(t), still ? 0 : slit(t), alpha, still ? 0 : t, still ? .62 : 1, -x, -z).build(); buffers.endBatch(Types.VEIL);
     }
 
     /** Light that falls out of the slit on the floor. */
     private static void glow(MultiBufferSource.BufferSource buffers, double t) {
-        double power = slit(t) * tall(t); if (power <= .02) return; var to = buffers.getBuffer(Types.SHINE); double x = cx + CLOTH_X, z = cz + CLOTH_Z, y = cy + .03; int lit = (int) (95 * power);
-        for (int i = 0; i < 8; i++) { double a = SewnCloth.open(slit(t), 0) * (i / 4.0 - 1) * .95, b = SewnCloth.open(slit(t), 0) * ((i + 1) / 4.0 - 1) * .95; int ca = (int) (lit * (1 - Math.pow(Math.abs(i / 4.0 - 1), 2))), cb = (int) (lit * (1 - Math.pow(Math.abs((i + 1) / 4.0 - 1), 2))); double r = SewnCloth.WIDE * .9, far = r + 3.8; to.vertex(x + Math.sin(a) * r, y, z + Math.cos(a) * r).color(255, 70, 84, ca).endVertex(); to.vertex(x + Math.sin(b) * r, y, z + Math.cos(b) * r).color(255, 70, 84, cb).endVertex(); to.vertex(x + Math.sin(b) * far, y, z + Math.cos(b) * far).color(255, 70, 84, 0).endVertex(); to.vertex(x + Math.sin(a) * far, y, z + Math.cos(a) * far).color(255, 70, 84, 0).endVertex(); }
+        double power = Math.min(1, slit(t)) * tall(t); if (power <= .02) return; var to = buffers.getBuffer(Types.SHINE); double x = cx + CLOTH_X, z = cz + CLOTH_Z + CLOTH_DEEP, y = cy + .03, wide = SewnCloth.open(slit(t), 0); int lit = (int) (95 * power);
+        for (int i = -4; i < 4; i++) { double a = i / 4.0, b = (i + 1) / 4.0, spread = wide + 1.5 * power; int ca = (int) (lit * (1 - a * a)), cb = (int) (lit * (1 - b * b)); to.vertex(x + a * wide, y, z).color(255, 70, 84, ca).endVertex(); to.vertex(x + b * wide, y, z).color(255, 70, 84, cb).endVertex(); to.vertex(x + b * spread, y, z + 4.2).color(255, 70, 84, 0).endVertex(); to.vertex(x + a * spread, y, z + 4.2).color(255, 70, 84, 0).endVertex(); }
         buffers.endBatch(Types.SHINE);
     }
 

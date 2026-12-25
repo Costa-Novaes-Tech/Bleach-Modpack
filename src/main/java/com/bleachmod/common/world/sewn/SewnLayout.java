@@ -36,7 +36,7 @@ public final class SewnLayout {
     /** What the floor is made of there, by world coordinates. */
     public static BlockState floor(int worldX, int worldZ) {
         int x = local(worldX), z = local(worldZ);
-        if (seam(x)) return ModBlocks.SEWN_SEAM.get().defaultBlockState().setValue(SewnSeamBlock.PART, x + 1).setValue(SewnSeamBlock.RUN, Math.floorMod(z, 4));
+        if (seam(x)) return ModBlocks.SEWN_SEAM.get().defaultBlockState().setValue(SewnSeamBlock.PART, x + 1).setValue(SewnSeamBlock.RUN, Math.floorMod(z, 16));
         return ModBlocks.SEWN_FLOOR.get().defaultBlockState().setValue(SewnFloorBlock.JOINT, joint(x, z));
     }
 }

@@ -3,32 +3,38 @@ package com.bleachmod.client.world.sewn;
 import static com.bleachmod.common.world.sewn.SewnScene.*;
 
 /**
- * The two cloths of her arrival. They stand around the place she comes out of, meet in front and open from the slit, narrow at the top and wide at the
- * floor, as the curtain of the Bankai does. Black outside; inside, the light she comes from. Counted from the middle of the cloths, the front to +z.
+ * The two cloths of her arrival: tall stage curtains, straight and flat in front, that fall out of the dark, open in the middle and are drawn up again.
+ * Their sides are folded straight back and close behind her, so she is not seen before she comes out. Almost black outside; inside, the light she comes
+ * from. Counted from the middle of the cloths, the front to +z.
  */
 public final class SewnCloth extends SewnMesh {
-    private static final int FOLDS = 13, ROWS = 7; public static final double TALL = 6.4, WIDE = 2.5;
+    public static final double TALL = 10.6, WIDE = 3.3;
+    /** Folds along the front, the side and the back of each cloth. */
+    private static final int[] FOLDS = {7, 4, 6}; private static final int ROWS = 8;
     /** One fold across: a broad front, in, and out again. */
-    private static final double[] ALONG = {0, .54, .74, 1}, DEEP = {.10, .14, -.16, .10};
-    private static final int OUT = 0x221A29, OUT_LIT = 0x453850, OUT_DARK = 0x0B080F, IN = 0xB4142F, IN_LIT = 0xF6C2BC, IN_DARK = 0x5E0A1C, HEM = 0x74273C;
-    private final double tall, slit, alpha, time, eyeX, eyeZ;
-    /** {@code eyeX, eyeZ}: who looks, from the middle of the cloths, to know which side is seen. */
-    public SewnCloth(Sink sink, double tall, double slit, double alpha, double time, double eyeX, double eyeZ) { super(sink); this.tall = tall; this.slit = slit; this.alpha = alpha; this.time = time; this.eyeX = eyeX; this.eyeZ = eyeZ; }
+    private static final double[] ALONG = {0, .54, .74, 1}, DEPTH = {.04, .10, -.14, .04};
+    private static final int OUT = 0x0D0A11, OUT_LIT = 0x342A3E, OUT_DARK = 0x040305, IN = 0xB4142F, IN_LIT = 0xF6C2BC, IN_DARK = 0x4E0818, HEM = 0x5E1C2E;
+    private final double tall, slit, alpha, time, eyeX, eyeZ, size;
+    /** {@code tall}: how far down they have come. {@code slit}: half of the opening at the floor, in blocks. {@code size}: 1, or less where they stand close to the player. {@code eyeX, eyeZ}: who looks, from the middle of the cloths. */
+    public SewnCloth(Sink sink, double tall, double slit, double alpha, double time, double size, double eyeX, double eyeZ) { super(sink); this.tall = tall; this.slit = slit; this.alpha = alpha; this.time = time; this.size = size; this.eyeX = eyeX; this.eyeZ = eyeZ; }
 
-    /** Half of the opening at a height, 0 floor to 1 top, in radians from the front. */
-    public static double open(double slit, double height) { return -.05 + 1.09 * slit * (1 - .93 * Math.pow(height, .9)); }
-    public void build() { if (tall <= .01 || alpha <= .01) return; for (int side = -1; side <= 1; side += 2) for (int f = 0; f < FOLDS; f++) for (int part = 0; part < 3; part++) for (int r = 0; r < ROWS; r++) piece(side, f, part, r); }
+    /** Half of the opening at a height, 0 floor to 1 top: only the edges in the middle lean aside. Closed, one cloth lies over the other. */
+    public static double open(double slit, double height) { return -.10 * (1 - Math.min(1, slit * 6)) + slit * (1 - .95 * Math.pow(height, .8)); }
+    public void build() { if (tall <= .01 || alpha <= .01) return; for (int side = -1; side <= 1; side += 2) for (int wall = 0; wall < 3; wall++) for (int f = 0; f < FOLDS[wall]; f++) for (int part = 0; part < 3; part++) for (int r = 0; r < ROWS; r++) piece(side, wall, f, part, r); }
 
-    private double[] at(int side, int f, int corner, double v) {
-        double u = (f + ALONG[corner]) / FOLDS, open = open(slit, v), a = open + u * (Math.PI - open), deep = DEEP[corner], ragged = v >= 1 ? .07 * dice(f * 3 + corner, 5 + side) - .03 : 0, sway = Math.sin(time * .11 + u * 9 + side) * .05 * v * (1 - u), r = WIDE * (1.05 - .09 * v + .16 * Math.pow(1 - v, 3)) + deep * (1.2 - .5 * v) + (1 - tall) * .35 * (1 - v) + (side > 0 ? .07 : 0);
-        return new double[]{side * Math.sin(a) * r + sway, Math.max(.02, (v + ragged) * TALL * tall), Math.cos(a) * r};
+    private double[] at(int side, int wall, int f, int corner, double v) {
+        int fold = corner == 3 ? f + 1 : f; double u = (f + ALONG[corner] + (corner % 3 == 0 && fold > 0 && fold < FOLDS[wall] ? .36 * (dice(fold, 31 + side + wall * 5) - .5) : 0)) / FOLDS[wall], deep = DEPTH[corner], w = WIDE * size, d = CLOTH_DEEP, y = 1 - tall * (1 - v), sway = Math.sin(time * .09 + u * 7 + side) * .05 * (1 - y), low = y + (v <= 0 ? .006 * dice(f * 3 + corner, 7 + side + wall) : 0); double x, z;
+        if (wall == 0) { double edge = open(slit, y); x = edge + u * (w - edge); z = d + deep + sway + (side > 0 ? .10 * (1 - u) : 0); } else if (wall == 1) { x = w - .16 + deep; z = d - .20 - 2 * (d - .10) * u; } else { x = w * (1 - u); z = -d - deep; }
+        return new double[]{side * x, Math.max(.02, low * TALL * size), z};
     }
-    private void piece(int side, int f, int part, int r) {
-        double u0 = (f + ALONG[part]) / FOLDS, v0 = r / (double) ROWS, v1 = (r + 1.0) / ROWS; double[] a = at(side, f, part, v0), b = at(side, f, part + 1, v0), c = at(side, f, part + 1, v1), d = at(side, f, part, v1);
-        // Outside or inside, by where it is seen from; folds at the sides still show their outside.
-        double mx = (a[0] + c[0]) / 2, mz = (a[2] + c[2]) / 2; boolean outside = (eyeX - mx) * mx + (eyeZ - mz) * mz > -.22 * Math.hypot(eyeX - mx, eyeZ - mz) * Math.hypot(mx, mz); double low = .75 + .35 * v0, high = .75 + .35 * v1; int c0, c1;
-        if (outside) { int base = part == 0 ? mix(OUT, OUT_LIT, .3 + .4 * dice(f, side + 2)) : part == 1 ? OUT_DARK : mix(OUT, OUT_LIT, .9); c0 = c1 = base; { double warm = Math.exp(-f * .45) * (.10 + .75 * slit) * (1.1 - .7 * v0); c0 = mix(c0, 0x7A1A36, warm); c1 = mix(c1, 0x7A1A36, warm); } if (f == 0) { double glow = clamp(slit * 2); c0 = mix(c0, HEM, part == 0 ? .35 + .5 * glow : .3); c1 = mix(c1, HEM, .25 * glow); } }
-        else { double middle = 1 - Math.abs(u0 - .82) * 2.2; int base = mix(IN, IN_LIT, clamp(middle) * .85); c0 = part == 0 ? base : mix(base, IN_DARK, part == 1 ? .5 : .15); c1 = mix(c0, IN_DARK, .15); }
+    private void piece(int side, int wall, int f, int part, int r) {
+        double v0 = r / (double) ROWS, v1 = (r + 1.0) / ROWS; double[] a = at(side, wall, f, part, v0), b = at(side, wall, f, part + 1, v0), c = at(side, wall, f, part + 1, v1), d = at(side, wall, f, part, v1);
+        // Outside or inside, by the wall it belongs to and where it is seen from.
+        boolean outside = wall == 0 ? eyeZ > CLOTH_DEEP : wall == 1 ? side * eyeX > WIDE * size : eyeZ < -CLOTH_DEEP; double y = a[1] / (TALL * size), top = d[1] / (TALL * size), low = 1 - .45 * y, high = 1 - .45 * top; int c0, c1;
+        if (outside) {
+            int base = part == 0 ? mix(OUT, OUT_LIT, .12 + .22 * dice(f + wall * 11, side + 2)) : part == 1 ? OUT_DARK : OUT_LIT; double warm = wall == 0 ? Math.exp(-f * .8) * Math.min(1, slit) * .55 * (1 - .8 * y) : 0; c0 = mix(base, 0x7A1A36, warm); c1 = mix(part == 0 ? shade(base, .72) : base, 0x7A1A36, warm);
+            if (wall == 0 && f == 0 && part == 0) { c0 = mix(c0, HEM, .35 + .5 * Math.min(1, slit * 1.5)); c1 = mix(c1, HEM, .15); }
+        } else { double middle = wall == 2 ? .35 + .65 * (f + 1.0) / FOLDS[2] : .15; int base = mix(IN, IN_LIT, middle * (1 - .75 * y)); c0 = part == 0 ? base : mix(base, IN_DARK, part == 1 ? .5 : .15); c1 = mix(c0, IN_DARK, .15); double there = Math.min(1, slit * 2.2) * clamp((tall - .55) * 2.4); c0 = mix(OUT_DARK, c0, there); c1 = mix(OUT_DARK, c1, there); } // the light is only there while they are open
         quad(a, b, c, d, alpha(shade(c0, low), alpha), alpha(shade(c1, low), alpha), alpha(shade(c1, high), alpha), alpha(shade(c0, high), alpha));
     }
 }

@@ -49,7 +49,7 @@ public final class SewnWorldService {
     public static boolean arrive(ServerPlayer player) { var s = stage(player); if (s == null) return false; s.dismiss(); s.to(Kind.ARRIVAL); return true; }
     /** The needle leaves and the sky opens. False outside of the sewn world, and while the sky is opening or open. */
     public static boolean name(ServerPlayer player) {
-        var s = stage(player); if (s == null || s.kind == Kind.NAME || s.kind == Kind.OPEN) return false; if (s.spirit == null) s.spirit = call(s, 1); else settle(s, 1); s.spirit.setStance(ZanpakutoSpiritEntity.Stance.NAME); s.to(Kind.NAME); return true;
+        var s = stage(player); if (s == null || s.kind == Kind.NAME || s.kind == Kind.OPEN) return false; if (s.spirit == null) s.spirit = call(s, SewnScene.THERE); else settle(s, SewnScene.THERE); s.spirit.setStance(ZanpakutoSpiritEntity.Stance.NAME); s.to(Kind.NAME); return true;
     }
     /** Closed again, nobody there. */
     public static boolean reset(ServerPlayer player) { var s = stage(player); if (s == null) return false; s.dismiss(); s.to(Kind.CLOSED); return true; }
@@ -57,12 +57,12 @@ public final class SewnWorldService {
     @Nullable public static Kind state(ServerPlayer player) { var s = STAGES.get(player.getUUID()); return s == null ? null : s.kind; }
     @Nullable public static ZanpakutoSpiritEntity spirit(ServerPlayer player) { var s = STAGES.get(player.getUUID()); return s == null ? null : s.spirit; }
 
-    private static ZanpakutoSpiritEntity call(Stage s, double way) {
-        var spirit = Objects.requireNonNull(ModEntities.SPIRIT_BENIHIME.get().create(s.level)); s.spirit = spirit; settle(s, way); spirit.yBodyRotO = spirit.yHeadRotO = spirit.getYRot(); spirit.setStance(way >= 1 ? ZanpakutoSpiritEntity.Stance.GUARD : ZanpakutoSpiritEntity.Stance.IDLE); s.level.addFreshEntity(spirit); return spirit;
+    private static ZanpakutoSpiritEntity call(Stage s, double t) {
+        var spirit = Objects.requireNonNull(ModEntities.SPIRIT_BENIHIME.get().create(s.level)); s.spirit = spirit; settle(s, t); spirit.yBodyRotO = spirit.yHeadRotO = spirit.getYRot(); spirit.setStance(t >= SewnScene.THERE ? ZanpakutoSpiritEntity.Stance.GUARD : ZanpakutoSpiritEntity.Stance.REACH); s.level.addFreshEntity(spirit); return spirit;
     }
     /** Between the cloths and her place, looking at the middle. */
-    private static void settle(Stage s, double way) {
-        double x = SewnScene.x(way), z = SewnScene.z(way); var at = s.at(x, z); float yaw = (float) Math.toDegrees(Math.atan2(x, -z)); s.spirit.moveTo(at.x, at.y, at.z, yaw, 0); s.spirit.setYBodyRot(yaw); s.spirit.setYHeadRot(yaw); s.spirit.setDeltaMovement(Vec3.ZERO);
+    private static void settle(Stage s, double t) {
+        double x = SewnScene.x(t), z = SewnScene.z(t); var at = s.at(x, z); float yaw = (float) Math.toDegrees(Math.atan2(x, -z)); s.spirit.moveTo(at.x, at.y, at.z, yaw, 0); s.spirit.setYBodyRot(yaw); s.spirit.setYHeadRot(yaw); s.spirit.setDeltaMovement(Vec3.ZERO);
     }
 
     @SubscribeEvent public static void onServerTick(TickEvent.ServerTickEvent e) { if (e.phase == TickEvent.Phase.END) tick(); }
@@ -72,8 +72,8 @@ public final class SewnWorldService {
         for (var it = STAGES.values().iterator(); it.hasNext(); ) {
             var s = it.next(); if (!s.valid()) { s.dismiss(); it.remove(); continue; } for (int i = 0; i < SLICE && s.seen < CHUNKS; i++) tidy(s.level, s.center, ORDER[s.seen++]); if (s.spirit != null && s.spirit.isRemoved()) s.spirit = null; long t = s.level.getGameTime() - s.since;
             if (s.kind == Kind.ARRIVAL) {
-                if (s.spirit == null && t >= SewnScene.BORN && t < SewnScene.ARRIVAL) { call(s, SewnScene.way(t)); s.send(); }
-                if (s.spirit != null && t <= SewnScene.THERE) settle(s, SewnScene.way(t)); if (s.spirit != null && t == SewnScene.THERE - 4) s.spirit.setStance(ZanpakutoSpiritEntity.Stance.GUARD);
+                if (s.spirit == null && t >= SewnScene.BORN && t < SewnScene.ARRIVAL) { call(s, t); s.send(); }
+                if (s.spirit != null && t <= SewnScene.THERE) { settle(s, t); } if (s.spirit != null && t == SewnScene.THERE - 4) s.spirit.setStance(ZanpakutoSpiritEntity.Stance.GUARD);
                 if (t >= SewnScene.ARRIVAL) s.to(Kind.CLOSED);
             } else if (s.kind == Kind.NAME && t >= SewnScene.NAME) s.to(Kind.OPEN);
         }
