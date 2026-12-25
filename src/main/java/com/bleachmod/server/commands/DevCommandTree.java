@@ -121,12 +121,17 @@ public final class DevCommandTree {
                     if (!com.bleachmod.server.world.MirrorWorldPlaces.again(p)) throw new IllegalArgumentException("Só dentro do Mundo Interior da Senbonzakura.");
                 }))));
         MirrorCommands.attach(root);
+        SewnCommands.attach(root);
         root.then(literal("reset").executes(DevCommandTree::help)
                 .then(targets(literal("combat"), (ctx, p, d) -> DevKitService.resetCombat(p, d, true))));
     }
 
     private static void enterInnerWorld(ServerPlayer player, PlayerData data, String identity) {
         var block = com.bleachmod.server.world.InnerWorldService.enter(player, data, identity);
+        if (block == com.bleachmod.server.world.InnerWorldService.Block.RELEASED
+                || block == com.bleachmod.server.world.InnerWorldService.Block.BUSY) // The same words the Jinzen uses.
+            player.displayClientMessage(Component.translatable("message.bleachmod.jinzen."
+                    + (block == com.bleachmod.server.world.InnerWorldService.Block.BUSY ? "technique" : "released")), false);
         if (block != com.bleachmod.server.world.InnerWorldService.Block.OK) throw new IllegalArgumentException("Entrada recusada: " + block);
     }
 
@@ -137,7 +142,9 @@ public final class DevCommandTree {
         int slot = com.bleachmod.server.world.InnerWorldSlots.get(player.server).slot(player.getUUID());
         var center = com.bleachmod.server.world.InnerWorldSlots.center(slot);
         var origin = session.getCompound("origin");
+        var visit = data.getInnerWorld().inside() ? com.bleachmod.server.world.InnerWorldService.visitCenter(session) : center;
         String text = player.getGameProfile().getName() + ": lugar " + slot + " (" + center.getX() + ", " + center.getZ() + "), "
+                + (visit.equals(center) ? "" : "nesta visita em (" + visit.getX() + ", " + visit.getZ() + "), ")
                 + (data.getInnerWorld().inside() ? "dentro de " + session.getString("world") + "; origem " + origin.getString("dimension")
                         + String.format(java.util.Locale.ROOT, " %.2f %.2f %.2f", origin.getDouble("x"), origin.getDouble("y"), origin.getDouble("z"))
                         : "fora")

@@ -703,6 +703,13 @@
   "command.bleachmod.mirror.cleared": "Avenida desfeita.",
   "command.bleachmod.mirror.refused": "A avenida não coube: ela precisa de céu livre acima de você, e só uma pode ficar aberta por jogador.",
   "command.bleachmod.mirror.none": "Você não tem avenida aberta.",
+  "block.bleachmod.sewn_floor": "Porcelana do mundo costurado",
+  "block.bleachmod.sewn_seam": "Costura do mundo costurado",
+  "command.bleachmod.sewn.arrival": "A Benihime está chegando.",
+  "command.bleachmod.sewn.name": "A cena do nome começou. Para ver de novo: /bleachdev sewn close.",
+  "command.bleachmod.sewn.close": "O mundo costurado voltou ao começo.",
+  "command.bleachmod.sewn.refused": "Não deu para entrar no mundo da Benihime: %s.",
+  "command.bleachmod.sewn.already": "O céu já está aberto. Feche com /bleachdev sewn close e tente de novo.",
   "command.bleachmod.spirit.summoned": "%s chamado(a). Pose: %s.",
   "command.bleachmod.spirit.posed": "Espíritos por perto: %s. Pose: %s.",
   "command.bleachmod.spirit.cleared": "Espíritos removidos: %s.",
@@ -1063,5 +1070,8 @@
   "message.bleachmod.inner_world.left": "Você despertou onde meditava.",
   "message.bleachmod.inner_world.left_elsewhere": "O lugar onde você meditava não está livre; você despertou em outro ponto.",
   "message.bleachmod.inner_world.limit": "A névoa se fecha e o leva de volta ao centro.",
-  "message.bleachmod.inner_world.expelled": "Este mundo não é seu; você foi mandado embora."
+  "message.bleachmod.inner_world.expelled": "Este mundo não é seu; você foi mandado embora.",
+  "message.bleachmod.jinzen.released": "Sele a sua Zanpakutō antes de meditar.",
+  "message.bleachmod.jinzen.technique": "Espere a técnica terminar antes de meditar.",
+  "message.bleachmod.inner_world.held": "Sua mochila está cheia: %s pilha(s) do Mundo Interior serão entregues quando houver espaço."
 }

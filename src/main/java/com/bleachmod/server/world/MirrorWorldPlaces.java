@@ -45,19 +45,20 @@ public final class MirrorWorldPlaces {
 
     // ---- raising ----
 
-    /** Begins to raise the place of a player, a slice per tick. Harmless when it already stands or is being raised. */
-    public static void prepare(ServerPlayer player) { var level = player.server.getLevel(BleachDimensions.INNER_WORLD_SENBONZAKURA); if (level != null) place(level, InnerWorldSlots.center(InnerWorldSlots.get(player.server).slot(player.getUUID()))); }
-    /** Whether nothing is missing in the place of this player. */
-    public static boolean ready(ServerPlayer player) { var place = PLACES.get(InnerWorldSlots.center(InnerWorldSlots.get(player.server).slot(player.getUUID())).below()); return place != null && place.ready; }
+    /** Begins to raise the place this player would go to now, a slice per tick. Harmless when it already stands or is being raised. */
+    public static void prepare(ServerPlayer player) { var level = player.server.getLevel(BleachDimensions.INNER_WORLD_SENBONZAKURA); if (level != null) InnerWorldService.place(player, level).ifPresent(center -> { var place = place(level, center); COMING.put(player.getUUID(), place); }); }
+    private static final Map<UUID, Place> COMING = new HashMap<>();
+    /** Whether nothing is missing in the place prepared for this player. */
+    public static boolean ready(ServerPlayer player) { var place = COMING.get(player.getUUID()); return place != null && place.ready; }
     /** The player is about to arrive: whatever is still missing is placed at once. Returns where to look: at the moon. */
     static float receive(ServerPlayer player, ServerLevel level, BlockPos center, float yaw) {
-        if (level.dimension() != BleachDimensions.INNER_WORLD_SENBONZAKURA) return yaw; var place = place(level, center); if (place.name >= 0) restart(place); while (!place.ready) raise(place, Integer.MAX_VALUE, Integer.MAX_VALUE); empty(place); place.guest = player; return 0;
+        if (level.dimension() != BleachDimensions.INNER_WORLD_SENBONZAKURA) return yaw; var place = place(level, center); if (place.name >= 0) restart(place); while (!place.ready) raise(place, Integer.MAX_VALUE, Integer.MAX_VALUE); empty(place); COMING.remove(player.getUUID()); place.guest = player; return 0;
     }
     /** For the dev command: raise the place first, a slice per tick, and only then take the player there, with the spirit waiting ahead. */
     public static void visit(ServerPlayer player) { prepare(player); VISITORS.add(player.getUUID()); }
     private static final Set<UUID> VISITORS = new LinkedHashSet<>();
     private static void visits(net.minecraft.server.MinecraftServer server) {
-        for (var it = VISITORS.iterator(); it.hasNext(); ) { var player = server.getPlayerList().getPlayer(it.next()); if (player != null && !ready(player)) continue; it.remove(); if (player == null) continue;
+        for (var it = VISITORS.iterator(); it.hasNext(); ) { var player = server.getPlayerList().getPlayer(it.next()); if (player != null && COMING.containsKey(player.getUUID()) && !ready(player)) continue; it.remove(); if (player == null) continue;
             PlayerCapability.get(player).ifPresent(data -> { var block = InnerWorldService.enter(player, data, com.bleachmod.common.data.CharacterData.SENBONZAKURA); if (block == InnerWorldService.Block.OK) spirit(player.serverLevel(), player.position().add(0, 0, 9)); else player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("command.bleachmod.mirrorworld.refused", block.name())); }); }
     }
     private static void spirit(ServerLevel level, net.minecraft.world.phys.Vec3 at) { var spirit = com.bleachmod.registry.ModEntities.SPIRIT_SENBONZAKURA.get().create(level); if (spirit == null) return; spirit.moveTo(at.x, at.y, at.z, 180, 0); spirit.setYHeadRot(180); spirit.setYBodyRot(180); spirit.yBodyRotO = spirit.yHeadRotO = 180; level.addFreshEntity(spirit); }
@@ -98,7 +99,7 @@ public final class MirrorWorldPlaces {
             if (place.guest != null && gone(place)) release(place);
             if (!place.ready) { if (left > 0) { left -= raise(place, left, LOOK); worked = true; } }
             else if (place.name >= 0) { int age = ++place.name - MirrorWorld.COVER; if (age >= 0 && age % MirrorWorld.BEAT == 0 && age / MirrorWorld.BEAT < MirrorWorld.PAIRS) change(place, age / MirrorWorld.BEAT); }
-            else if (place.guest == null && !waited(place)) it.remove(); // whole, and nobody is coming
+            else if (place.guest == null && !waited(place)) { it.remove(); COMING.values().remove(place); } // whole, and nobody is coming
         }
         if (worked) slowestSliceNs = Math.max(slowestSliceNs, System.nanoTime() - began);
     }
@@ -109,9 +110,9 @@ public final class MirrorWorldPlaces {
     private static boolean gone(Place place) { var p = place.guest; return p.isRemoved() || p.hasDisconnected() || p.level() != place.level || !PlayerCapability.get(p).map(d -> d.getInnerWorld().inside()).orElse(false); }
 
     @SubscribeEvent public static void tick(TickEvent.ServerTickEvent e) { if (e.phase != TickEvent.Phase.END) return; tick(); if (!VISITORS.isEmpty()) visits(e.getServer()); }
-    @SubscribeEvent public static void out(PlayerEvent.PlayerLoggedOutEvent e) { for (var place : PLACES.values()) if (place.guest == e.getEntity()) release(place); }
+    @SubscribeEvent public static void out(PlayerEvent.PlayerLoggedOutEvent e) { for (var place : PLACES.values()) if (place.guest == e.getEntity()) release(place); COMING.remove(e.getEntity().getUUID()); }
     @SubscribeEvent public static void arrived(PlayerEvent.PlayerChangedDimensionEvent e) { if (e.getTo() == BleachDimensions.INNER_WORLD_SENBONZAKURA && e.getEntity() instanceof ServerPlayer player) { var place = of(player); if (place != null) tell(place, MirrorWorldS2C.ARRIVED); } }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent e) { PLACES.clear(); WAITING.clear(); VISITORS.clear(); }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent e) { PLACES.clear(); WAITING.clear(); VISITORS.clear(); COMING.clear(); }
     /**
      * The floor of the dimension is made of single blocks of water; here each stretch learns how to be drawn together. Worlds that knew the
      * dimension before have some of its first floor, of stone, which becomes water too.

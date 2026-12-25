@@ -98,6 +98,8 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 ### B3. Acabamento do arco do Substituto
 
+**Aprovado em 24/12/2026, começa depois do B4:** [a primeira hora com cara de Bleach](b3-visual-2026-12-24.md), com o levantamento de tudo o que o fim do congelamento visual destravou. Começa pelos chefes.
+
 | Item | Detalhe |
 |---|---|
 | Chefes definitivos | Shrieker, Grand Fisher, Menos e Renji usam modelos emprestados. As animações seguem os tempos já aprovados |
@@ -114,7 +116,7 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 ### B4. Shikai e questlines da Benihime e da Senbonzakura
 
-**Aprovado em 24/12/2026, com as cinco recomendações:** [a voz, o vínculo e o nome](b4-questlines-shikai-2026-12-24.md). Espíritos no jogo **aprovados em 24/12/2026** com cinco ajustes de aparência; em seguida, o teste do chão de espelho. É o próximo bloco, antes da Ryūjin (1c) e das sobras (1f).
+**Aprovado em 24/12/2026, com as cinco recomendações:** [a voz, o vínculo e o nome](b4-questlines-shikai-2026-12-24.md). Espíritos no jogo **aprovados em 24/12/2026** com cinco ajustes de aparência; em seguida, o teste do chão de espelho (**aprovado em 24/12**). Base das dimensões **revisada e pronta em 24/12**, com a trava da Shikai ainda desligada; mundo da Senbonzakura em produção. É o próximo bloco, antes da Ryūjin (1c) e das sobras (1f).
 
 - A Shikai é descoberta com Maestria 20 e não respeita arco nenhum. A regra H6 pede uma janela entre os arcos 02 e 03: **falta o arco exato**.
 - Prova da Shikai pelo Jinzen; a meditação depois da escolha hoje só mostra uma mensagem.
@@ -187,7 +189,7 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 ## 6. Com a equipe
 
 - **Levar o trabalho para a `main`:** esta branch tem mais de 130 commits à frente dela e nenhum atrás. Quanto mais esperar, mais difícil fica para os outros.
-- **B0:** a conversa com o João Pedro. Entram nela dois avisos: a boneca gigante da Bankai da Benihime **deve perder as mangas**, como na obra (decisão do usuário em 24/12; modelo do João Pedro, não mexer antes de combinar), e as asas do Hakuteiken mudaram.
+- **B0:** a conversa com o João Pedro. Entram nela dois avisos: a boneca gigante da Bankai da Benihime **deve perder as mangas**, como na obra (decisão do usuário em 24/12, confirmada junto da aprovação do espírito sem mangas; modelo do João Pedro, não mexer antes de combinar), e as asas do Hakuteiken mudaram.
 - **Higiene do repositório:** adiada até o usuário falar com a equipe.
 - **Mapas:** posições definitivas da Soul Society para o B6.
 - **`Docs/README.md`:** descreve o projeto de setembro e outubro. Atualizar junto da higiene.
@@ -199,5 +201,5 @@ Não pedem bloco próprio. Encaixar quando alguém mexer no arquivo ao lado.
 | **D-1** | A segunda rodada espera a conversa sobre a branch de poderes? | **Só em parte:** começar por 1a e 1b sem o Hakuteiken. Ryūjin, Quincy e Benihime esperam |
 | ~~**D-2**~~ | ~~O congelamento visual acabou?~~ | **Decidido em 24/12/2026: acabou, para tudo.** Visual novo começa pelo agente `bleach-designer` |
 | ~~**D-3**~~ | ~~Em qual arco a Shikai abre (H6)?~~ | **Decidido em 24/12/2026:** ao concluir o arco do Substituto |
-| **D-4** | A ordem da seção 2 está boa? | Principal alternativa: adiantar o B4 para antes do B3, com jogo novo antes de acabamento |
+| ~~**D-4**~~ | ~~A ordem da seção 2 está boa?~~ | **Decidido em 24/12/2026:** terminar o B4 inteiro, depois o B3 visual (chefes, rostos e telas, Ryūjin 1c, locais, sobras 1f) |
 | **D-5** | Quando juntar com a `main`? | Depois do B0 e antes do B6 |

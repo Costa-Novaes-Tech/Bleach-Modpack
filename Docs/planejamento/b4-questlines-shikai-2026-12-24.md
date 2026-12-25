@@ -151,7 +151,7 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 ### 8.2 O que mudou (24/12/2026)
 
 - Dimensões `bleachmod:inner_world_senbonzakura` e `inner_world_benihime`: hora fixa, bioma vazio, um piso provisório em y=63. Aparecem em mundos antigos.
-- `InnerWorldService` (entrar, sair, limite), `InnerWorldRules` (proteções), `InnerWorldSlots` (um lugar por jogador, a 1024 blocos).
+- `InnerWorldService` (entrar, sair, limite), `InnerWorldRules` (proteções), `InnerWorldSlots` (um lugar por jogador, a 512 blocos).
 - Save no schema 15, campo `innerWorld` (sessão e itens retidos). Saves antigos leem "fora".
 - `ShikaiTrial` é o único lugar da trava. A lista `READY` está **vazia**: a Shikai continua na Maestria 20 e o Jinzen não leva a lugar nenhum.
   Quando a missão 3 existir, ela chama `ShikaiTrial.pass`; o arco do Substituto concluído é a era pessoal 2, que já existia.
@@ -170,12 +170,22 @@ A sessão fica no `.dat` do jogador, junto de posição e inventário: um arquiv
 | Quem não tem sessão é expulso, inclusive operador | "Quem aparecer sem sessão é mandado embora"; quem for construir o cenário entra pelo comando |
 | Recusa a entrada em combate, com mob caçando, montado, puxando mob, em chamas, com isca ou missão ativa, ou no Dangai | Não se foge de luta |
 | Limite do lugar: 48 blocos do centro, volta com mensagem | O duelo pede 80 x 80 |
+| Lugar fora da borda do mundo, ou ocupado: a visita usa o lugar livre mais perto do centro da borda | Borda pequena não pode tirar a Shikai de ninguém. O lugar fixo não muda |
+| Só entra com a espada selada e sem técnica em andamento (o comando de dev também) | O que a liberação deixa no mundo ficaria para trás |
+| O que não couber na mochila fica no save até haver espaço, com aviso | No chão, sumiria em 5 min ou outro pegaria |
 
 ### 8.4 Verificado e não verificado
 
-- **GameTests:** 756 (28 novos em `InnerWorldGameTests`, no lote `inner_world`). **Regressão:** 280.
+- **GameTests:** 763 (32 em `InnerWorldGameTests`, no lote `inner_world`). **Regressão:** 281 depois do merge.
 - O lote próprio existe porque, no lote comum, os testes novos deslocavam a grade e o teste do Hirenkyaku caía sobre o piso de 7 x 7 deixado por um vizinho. O problema é antigo e continua lá.
-- **Servidor dedicado real com cliente real**, num mundo criado antes das dimensões: entrar; reiniciar o servidor com o jogador dentro; queda do cliente; `kill -9` no servidor. Nos três voltou à origem com posição, olhar, vida, fome, XP, modo, inventário e efeito iguais (a duração do efeito segue correndo depois da volta). Largar um item com Q devolveu o item. Segurar M saiu; um toque não.
-- **Não verificado:** morte real e totem num cliente (só pelos ganchos do Forge); dois clientes ao mesmo tempo; `/tp` real e portais; mundo aberto em modo um jogador; entrada pelo Jinzen num cliente (está desligada); inventário aberto na hora da queda num cliente.
+- **Servidor dedicado real, mundo criado antes das dimensões, com um e com dois clientes reais.** Itens, XP, vida, fome, modo e posição iguais depois de: sair; reiniciar o servidor; queda do cliente; `kill -9` no servidor; `/kill` com mochila cheia e XP; `/kill` com totem na mão (totem mantido); `/tp` para o Nether. Nenhuma tela de morte e nenhuma morte no placar `deathCount`.
+- No mesmo servidor: `/tp` de volta sem sessão manda ao spawn; com a origem tapada o jogador sai em cima dos blocos; mochila cheia, item recebido, pilha largada (Ctrl+Q), pilha no cursor e cliente derrubado não perdem nada; segurar M sai; dois jogadores ficam a 512 blocos e a saída de um não move o outro; borda de 700 empresta o lugar e recusa o segundo visitante.
+- A prova da mochila cheia foi feita antes de o excedente passar a ficar no save; ele caía no chão da origem. O novo caminho está coberto por GameTest, não por cliente real.
+- **Não verificado:** totem gasto por golpe de verdade (o `/kill` ignora totem, e o resto do dano é recusado lá dentro); portais; mundo em modo um jogador; entrada pelo Jinzen num cliente (está desligada).
 - Os jogadores falsos do Forge não trocam de dimensão, não morrem e não sofrem dano: nos testes o teleporte é um modelo.
-- **Para quem ligar a trava:** a tela da ficha ainda diz que a Shikai vem da Maestria 20; o texto precisa mudar junto. E os critérios "do arco à Shikai comprada" dependem das missões.
+
+### 8.5 Para quem ligar a trava
+
+- A tela da ficha ainda diz que a Shikai vem da Maestria 20; o texto precisa mudar junto.
+- `TransformationReward` e `SkillReward` descobrem a Shikai **por fora** de `ShikaiTrial`. O catálogo embutido não usa nenhum dos dois (as missões `zanpakuto_senbonzakura:1` e `zanpakuto_benihime:1` não têm prêmio). Um catálogo editado pelo dono do servidor poderia usar.
+- Os critérios "do arco à Shikai comprada" dependem das missões.

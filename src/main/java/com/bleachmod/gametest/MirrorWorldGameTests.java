@@ -34,13 +34,16 @@ public final class MirrorWorldGameTests {
         }
         void go(ServerLevel level) { setLevel(level); }
         PlayerData data() { return PlayerCapability.get(this).orElseThrow(IllegalStateException::new); }
-        BlockPos floor() { return InnerWorldSlots.center(InnerWorldSlots.get(server).slot(getUUID())).below(); }
+        BlockPos floor = BlockPos.ZERO;
+        BlockPos floor() { return floor; }
+        /** The place of the visit under way: the player's own, or a borrowed one. */
+        void seen() { floor = InnerWorldService.visitCenter(data().getInnerWorld().session()).below(); }
         InnerWorldService.Block enter() { return InnerWorldService.enter(this, data(), SENBON); }
         void turn() { InnerWorldService.tickPlayer(this, data(), server.overworld().getGameTime() + 1); }
     }
     /** Runs with the teleport swapped; {@code before} is called when somebody is about to be moved. */
     private static void moving(Consumer<ServerLevel> before, Runnable body) {
-        InnerWorldService.useForTest((player, level, at, yaw) -> { before.accept(level); ((Visitor) player).go(level); player.setPos(at); player.setYRot(yaw); }); try { body.run(); } finally { InnerWorldService.useForTest(null); }
+        InnerWorldService.useForTest((player, level, at, yaw) -> { if (level.dimension() == BleachDimensions.INNER_WORLD_SENBONZAKURA) ((Visitor) player).seen(); before.accept(level); ((Visitor) player).go(level); player.setPos(at); player.setYRot(yaw); }); try { body.run(); } finally { InnerWorldService.useForTest(null); }
     }
     private static void moving(Runnable body) { moving(level -> { }, body); }
     private static ServerLevel inner(GameTestHelper h) { return h.getLevel().getServer().getLevel(BleachDimensions.INNER_WORLD_SENBONZAKURA); }
@@ -60,7 +63,7 @@ public final class MirrorWorldGameTests {
     public static void placeIsWholeBeforeAnybodyArrives(GameTestHelper h) {
         var slow = new Visitor(h); MirrorWorldPlaces.prepare(slow); ticks(1); h.assertTrue(!MirrorWorldPlaces.ready(slow), "Raised in a single tick"); int n = 1; while (!MirrorWorldPlaces.ready(slow) && n < 200) { ticks(1); n++; } h.assertTrue(MirrorWorldPlaces.ready(slow) && n < 40, "Took " + n + " ticks");
         for (var visitor : List.of(slow, new Visitor(h))) { // the second one comes without any preparation
-            boolean[] moved = {false}; moving(level -> { moved[0] = true; trees(h, visitor.floor(), "On arrival"); }, () -> h.assertTrue(visitor.enter() == InnerWorldService.Block.OK, "Refused")); h.assertTrue(moved[0] && visitor.level() == inner(h) && visitor.getYRot() == 0, "Not taken there, or not looking at the moon");
+            boolean[] moved = {false}; moving(level -> { if (level == inner(h)) { moved[0] = true; trees(h, visitor.floor(), "On arrival"); } }, () -> h.assertTrue(visitor.enter() == InnerWorldService.Block.OK, "Refused")); h.assertTrue(moved[0] && visitor.level() == inner(h) && visitor.getYRot() == 0, "Not taken there, or not looking at the moon");
             var floor = visitor.floor(); for (int x = -17; x <= 17; x++) for (int z = -30; z <= 30; z++) { var at = floor.offset(x, 0, z); h.assertTrue(inner(h).getBlockState(at).is(ModBlocks.INNER_MIRROR.get()), "No water at " + x + " " + z); for (int y = 1; y < 6; y++) h.assertTrue(inner(h).getBlockState(at.above(y)).isAir(), "Something in the way at " + x + " " + y + " " + z); }
             moving(() -> InnerWorldService.leave(visitor, visitor.data())); }
         h.succeed();

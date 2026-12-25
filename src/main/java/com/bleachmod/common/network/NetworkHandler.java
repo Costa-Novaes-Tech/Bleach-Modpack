@@ -108,6 +108,7 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.PetalCaptivesS2C.class, com.bleachmod.common.network.s2c.PetalCaptivesS2C::encode, com.bleachmod.common.network.s2c.PetalCaptivesS2C::decode, com.bleachmod.common.network.s2c.PetalCaptivesS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.HakuteikenS2C.class, com.bleachmod.common.network.s2c.HakuteikenS2C::encode, com.bleachmod.common.network.s2c.HakuteikenS2C::decode, com.bleachmod.common.network.s2c.HakuteikenS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.BenihimeArtS2C.class, com.bleachmod.common.network.s2c.BenihimeArtS2C::encode, com.bleachmod.common.network.s2c.BenihimeArtS2C::decode, com.bleachmod.common.network.s2c.BenihimeArtS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.SewnSceneS2C.class, com.bleachmod.common.network.s2c.SewnSceneS2C::encode, com.bleachmod.common.network.s2c.SewnSceneS2C::decode, com.bleachmod.common.network.s2c.SewnSceneS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendToServer(Object message) {

@@ -29,24 +29,26 @@ public final class SpiritModelRegression {
     public static void bonesAndTexturesExist() {
         for (boolean doll : new boolean[]{false, true}) {
             var motion = actor(doll).motion; for (String bone : doll ? SpiritGeometry.BENIHIME : SpiritGeometry.SENBONZAKURA) check(motion.part(bone.substring(bone.indexOf('/') + 1)) != null, bone);
-            for (String bone : doll ? List.of("lock_r_2", "lock_l_2", "bag_r", "bag_l", "loop_r", "ear_l", "skirt_2", "thread_5", "sword") : List.of("tail_3", "sode_r", "sode_l", "sash_r_1", "sash_l_1", "crest", "sword")) motion.part(bone);
+            for (String bone : doll ? List.of("lock_r_2", "lock_l_2", "cava_r", "cava_l", "loop_r", "ear_l", "skirt_2", "thread_5", "sword") : List.of("tail_3", "sode_r", "sode_l", "sash_r_1", "sash_l_1", "crest", "sword")) motion.part(bone);
             String name = doll ? "benihime" : "senbonzakura"; var sheet = read(name); check(sheet.getWidth() == 128 && sheet.getHeight() == 64, name + " sheet size");
         }
     }
-    /** Only face, neck and hands: nothing on her limbs or below the collar has the color of porcelain. */
-    private static final Set<String> BARE = Set.of("head", "body", "face", "lid_r", "lid_l", "fore_r", "fore_l", "fingers_r", "fingers_l", "tips_r", "tips_l", "thumb_r", "thumb_l");
+    /** Only face, neck, arms and hands, as in the manga: nothing below the collar has the color of porcelain. */
+    private static final Set<String> BARE = Set.of("head", "body", "face", "lid_r", "lid_l", "arm_r", "arm_l", "fore_r", "fore_l", "fingers_r", "fingers_l", "tips_r", "tips_l", "thumb_r", "thumb_l");
     /** White stitches and gold hems, not skin. */
-    private static final Set<String> STITCHED = Set.of("arm_r", "arm_l", "skirt_0", "skirt_1", "skirt_2", "bag_r", "bag_l", "sword", "bow", "bow_r", "bow_l");
+    private static final Set<String> STITCHED = Set.of("skirt_0", "skirt_1", "skirt_2", "sword", "bow", "bow_r", "bow_l");
     public static void dollIsDressed() {
         var sheet = read("benihime"); var boxes = SpiritGeometry.benihimeBoxes(); int seen = 0;
         for (var bone : boxes.entrySet()) { var b = bone.getValue(); for (int o = 0; o < b.length; o += SpiritMesh.STRIDE) {
             // Everything of this box in the sheet, from its first to its last column and row.
             int u0 = Math.round(b[o + 6] * 128), u1 = Math.round(b[o + 11] * 128), v0 = Math.round(b[o + 12] * 64), v1 = Math.round(b[o + 14] * 64); boolean pale = false;
             for (int y = v0; y < v1; y++) for (int x = u0; x < u1; x++) { int p = sheet.getRGB(x, y); int r = p >> 16 & 255, g = p >> 8 & 255, bl = p & 255; pale |= p >>> 24 > 0 && r > 190 && g > 165 && bl > 145 && bl < r; }
+            // The trunk is open only at the throat: its top, and the first two rows of its front.
+            if (bone.getKey().equals("body")) for (int y = Math.round(b[o + 13] * 64) + 2; y < v1; y++) for (int x = u0; x < u1; x++) { int p = sheet.getRGB(x, y); check(p >>> 24 == 0 || (p >> 8 & 255) < 150 || (p & 255) < 145, "the robe is open at " + x + " " + y); }
             if (pale) { seen++; check(BARE.contains(bone.getKey()) || STITCHED.contains(bone.getKey()), "bare skin on " + bone.getKey()); }
         } }
-        check(seen > 8, "face and hands not found"); check(boxes.keySet().stream().noneMatch(n -> n.startsWith("leg")), "she has no legs to show");
-        var a = actor(true); for (var stance : Stance.values()) for (double t = 0; t < 60; t += 1) { at(a, t, stance, 0, 0); for (int i = 0; i < 2; i++) { String s = i == 0 ? "r" : "l"; check(a.motion.part("arm_" + s).visible && a.motion.part("fore_" + s).visible, "sleeve missing"); check(a.motion.elbow[i].distance(a.motion.shoulder[i]) < SpiritMotion.UPPER + .01F && a.motion.elbow[i].distance(a.motion.hand[i]) < SpiritMotion.LOWER + .01F, "arm longer than its sleeve"); } }
+        check(seen > 8, "face and hands not found"); check(boxes.keySet().stream().noneMatch(n -> n.startsWith("leg")), "she has no legs to show"); for (String covered : List.of("body", "cava_r", "cava_l", "skirt_0", "skirt_1", "skirt_2")) check(boxes.get(covered).length > 0, "no " + covered); check(boxes.keySet().stream().noneMatch(n -> n.startsWith("bag")), "a sleeve on her bare arms");
+        var a = actor(true); for (var stance : Stance.values()) for (double t = 0; t < 60; t += 1) { at(a, t, stance, 0, 0); for (int i = 0; i < 2; i++) { String s = i == 0 ? "r" : "l"; check(a.motion.part("arm_" + s).visible && a.motion.part("fore_" + s).visible, "arm missing"); check(a.motion.elbow[i].distance(a.motion.shoulder[i]) < SpiritMotion.UPPER + .01F && a.motion.elbow[i].distance(a.motion.hand[i]) < SpiritMotion.LOWER + .01F, "arm longer than its bones"); } }
     }
     public static void nothingHangsThroughTheBody() {
         for (boolean doll : new boolean[]{false, true}) for (var stance : Stance.values()) for (boolean reduced : new boolean[]{false, true}) {
@@ -58,13 +60,14 @@ public final class SpiritModelRegression {
         }
     }
     private static void cross(Actor a, boolean doll, String when) {
-        var solid = new ArrayList<Box>(); for (String name : doll ? List.of("body", "head", "skirt_0", "arm_r", "arm_l", "fore_r", "fore_l") : List.of("body", "head", "hips", "leg_r", "leg_l", "arm_r", "arm_l", "fore_r", "fore_l")) solid.addAll(boxes(a.motion.part(name), name, doll));
-        for (String name : doll ? List.of("back_0", "back_1", "back_2", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "bag_r", "bag_l") : List.of("tail_0", "tail_1", "tail_2", "tail_3", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "ribbon_r_0", "ribbon_r_1", "ribbon_l_0", "ribbon_l_1", "sash_r_0", "sash_r_1", "sash_l_0", "sash_l_1", "sode_r", "sode_l"))
+        var solid = new ArrayList<Box>(); for (String name : doll ? List.of("body", "head", "back_0", "back_1", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "skirt_0", "arm_r", "arm_l", "fore_r", "fore_l") : List.of("body", "head", "hips", "leg_r", "leg_l", "arm_r", "arm_l", "fore_r", "fore_l")) solid.addAll(boxes(a.motion.part(name), name, doll));
+        for (String name : doll ? List.of("back_0", "back_1", "back_2", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "arm_r", "arm_l", "fore_r", "fore_l") : List.of("tail_0", "tail_1", "tail_2", "tail_3", "lock_r_0", "lock_r_1", "lock_r_2", "lock_l_0", "lock_l_1", "lock_l_2", "ribbon_r_0", "ribbon_r_1", "ribbon_l_0", "ribbon_l_1", "sash_r_0", "sash_r_1", "sash_l_0", "sash_l_1", "sode_r", "sode_l"))
             for (var box : boxes(a.motion.part(name), name, doll)) for (int i = 0; i <= 2; i++) for (int j = 0; j <= 4; j++) for (int k = 0; k <= 2; k++) {
                 var c = box.c; var p = box.model.transformPosition(new Vector3f(c[0] + (c[3] - c[0]) * i / 2, c[1] + (c[4] - c[1]) * j / 4, c[2] + (c[5] - c[2]) * k / 2).div(16));
                 for (var s : solid) {
-                    // Where it is sewn: the roots of the hair, and a sleeve with its own arm.
-                    if (name.equals("tail_0") && s.name.contains("knot") || name.equals("back_0") && s.name.startsWith("head") || name.startsWith("bag") && (s.name.startsWith("fore_" + name.charAt(4)) || s.name.startsWith("arm_" + name.charAt(4)))) continue;
+                    // Where it is sewn: the roots of the hair. Hair is measured against what is solid, bare arms against all but their own shoulder and elbow.
+                    boolean arm = name.startsWith("arm_") || name.startsWith("fore_"), hair = s.name.startsWith("lock_") || s.name.startsWith("back_"), limb = s.name.startsWith("arm_") || s.name.startsWith("fore_"); if (!arm && hair || arm && limb && s.name.charAt(s.name.indexOf('_') + 1) == name.charAt(name.length() - 1) || name.startsWith("arm_") && s.name.startsWith("body/cava_" + name.charAt(4))) continue;
+                    if (name.equals("tail_0") && s.name.contains("knot") || name.equals("back_0") && s.name.startsWith("head")) continue;
                     // The shoulder plates are worn by their own arm.
                     if (name.startsWith("sode") && (s.name.startsWith("arm_" + name.charAt(5)) || s.name.startsWith("fore_" + name.charAt(5)))) continue;
                     var q = s.inverse.transformPosition(new Vector3f(p)).mul(16); float deep = Math.min(Math.min(Math.min(q.x - s.c[0], s.c[3] - q.x), Math.min(q.y - s.c[1], s.c[4] - q.y)), Math.min(q.z - s.c[2], s.c[5] - q.z));
@@ -144,7 +147,7 @@ public final class SpiritModelRegression {
     public static void movementDoesNotDependOnFrames() {
         for (boolean doll : new boolean[]{false, true}) {
             var slow = actor(doll); var fast = actor(doll); for (int i = 0; i <= 80; i++) at(slow, i, i < 40 ? Stance.GUARD : Stance.ATTACK, i < 40 ? 0 : 40, 0); for (int i = 0; i <= 640; i++) at(fast, i / 8.0, i < 320 ? Stance.GUARD : Stance.ATTACK, i < 320 ? 0 : 40, 0);
-            for (String bone : doll ? List.of("lock_r_2", "back_2", "bag_r", "skirt_0", "head") : List.of("tail_3", "sash_r_1", "sode_r", "head")) { var p = slow.motion.part(bone); var q = fast.motion.part(bone); double far = Math.sqrt(Math.pow(p.x - q.x, 2) + Math.pow(p.y - q.y, 2) + Math.pow(p.z - q.z, 2)); check(far < 2 && Double.isFinite(far), bone + " is " + far + " px away at 20 frames per second"); }
+            for (String bone : doll ? List.of("lock_r_2", "back_2", "fore_l", "skirt_0", "head") : List.of("tail_3", "sash_r_1", "sode_r", "head")) { var p = slow.motion.part(bone); var q = fast.motion.part(bone); double far = Math.sqrt(Math.pow(p.x - q.x, 2) + Math.pow(p.y - q.y, 2) + Math.pow(p.z - q.z, 2)); check(far < 2 && Double.isFinite(far), bone + " is " + far + " px away at 20 frames per second"); }
         }
     }
     private static BufferedImage read(String name) { try (var in = SpiritModelRegression.class.getResourceAsStream("/assets/bleachmod/textures/entity/spirit/" + name + ".png")) { check(in != null, name + ".png is missing"); return ImageIO.read(in); } catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); } }

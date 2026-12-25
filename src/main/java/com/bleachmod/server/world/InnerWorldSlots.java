@@ -13,10 +13,11 @@ import java.util.UUID;
 
 /**
  * One place per player in the Inner Worlds, kept in the world save. The same index is used in every Inner World, places
- * are {@link #SPACING} blocks apart and a player never changes place.
+ * are {@link #SPACING} blocks apart and a player never changes place. When the world border leaves a place out, the visit
+ * borrows another one (InnerWorldService); nothing is kept in a place, so only the index is recorded here.
  */
 public final class InnerWorldSlots extends SavedData {
-    public static final int SPACING = 1024;
+    public static final int SPACING = 512;
     public static final int FLOOR_Y = 64;
     private static final String NAME = "bleachmod_inner_world_slots";
 

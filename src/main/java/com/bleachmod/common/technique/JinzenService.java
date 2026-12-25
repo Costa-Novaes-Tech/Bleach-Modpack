@@ -35,7 +35,7 @@ public final class JinzenService {
         /** Already inside an Inner World: the key now holds the way out. */
         LEAVING,
         /** B4, a chosen sword with a ready questline: it must be drawn in hand, and the moment must be a calm one. */
-        NO_SWORD, IN_COMBAT, NOT_SAFE, UNAVAILABLE }
+        NO_SWORD, IN_COMBAT, NOT_SAFE, RELEASED, TECHNIQUE, UNAVAILABLE }
 
     /** What a tick or a click did to the meditation of a player. */
     public enum Outcome { NONE, RUNNING, BROKEN, CANCELLED, AWAKENED, OPENED }
@@ -140,6 +140,8 @@ public final class JinzenService {
             case OK -> StartResult.STARTED;
             case IN_COMBAT -> StartResult.IN_COMBAT;
             case NOT_SAFE, INSIDE -> StartResult.NOT_SAFE;
+            case RELEASED -> StartResult.RELEASED;
+            case BUSY -> StartResult.TECHNIQUE;
             case UNAVAILABLE -> StartResult.UNAVAILABLE;
         };
     }
