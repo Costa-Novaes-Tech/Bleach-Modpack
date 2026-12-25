@@ -10,12 +10,12 @@ import static com.bleachmod.common.world.sewn.SewnScene.*;
 public final class SewnRoom extends SewnMesh {
     static final double WIDE = SewnLayout.ROOM, TALL = 86;
     /** Pleats on each half. */
-    private static final int PLEATS = 38;
+    private static final int PLEATS = 27;
     /** Heights where the cloth is bent, as angles from the floor to the top. */
     private static final double[] ROWS = {0, 7, 15, 24, 33, 42, 51, 60, 69, 78, 85, 89.5};
     /** Stitches that climb the curtain, and those on the floor between it and the needle. */
-    public static final int FLOOR_STITCHES = (int) ((WIDE + SewnLayout.NEEDLE - 2) / SewnLayout.STITCH), SKY_STITCHES = 35, STITCHES = FLOOR_STITCHES + SKY_STITCHES;
-    private static final int CLOTH = 0x15111B, CLOTH_LIT = 0x2C2433, CLOTH_DARK = 0x060408, HEM = 0x3A111D, HEM_LIT = 0x74273C, HEM_DARK = 0x18070D, UNDER_DARK = 0x16060B, UNDER = 0x4A0D1E, UNDER_LIT = 0x8A1230, LINE = 0xD8294A, LINE_LIT = 0xFF9FAE;
+    public static final int FLOOR_STITCHES = (int) ((WIDE + SewnLayout.NEEDLE - 2) / SewnLayout.STITCH), SKY_STITCHES = 19, STITCHES = FLOOR_STITCHES + SKY_STITCHES;
+    private static final int CLOTH = 0x100C14, CLOTH_LIT = 0x231B28, CLOTH_DARK = 0x040305, HEM = 0x3A111D, HEM_LIT = 0x74273C, HEM_DARK = 0x18070D, UNDER_DARK = 0x16060B, UNDER = 0x4A0D1E, UNDER_LIT = 0x8A1230, LINE = 0xD8294A, LINE_LIT = 0xFF9FAE;
     static final int DARK = 0x26040E, DEEP = 0x8E0A2A, BODY = 0xE3143F, CORE = 0xFFD0D8;
 
     /** Ticks into the scene of the name: 0 closed, {@link SewnScene#NAME} open. */
@@ -30,7 +30,7 @@ public final class SewnRoom extends SewnMesh {
     /** {@code turn}: 0 is north, positive to the east. {@code in}: blocks towards the axis. */
     private static double[] at(double turn, double tilt, double in) { double r = Math.max(0, radius(tilt) - in * Math.cos(tilt)), y = height(tilt) - in * Math.sin(tilt); return new double[]{Math.sin(turn) * r, y, -Math.cos(turn) * r}; }
     /** Half of the gap between both hems, in radians. */
-    private static double gap(double tilt) { double d = Math.toDegrees(tilt), w = d < 45 ? 1.7 + 1.9 * d / 45 : 3.6 * (90 - d) / 45; return Math.min(.6, w / Math.max(3, radius(tilt))); }
+    private static double gap(double tilt) { double d = Math.toDegrees(tilt), w = d < 45 ? 2.3 + 3.2 * d / 45 : 5.5 * (90 - d) / 45; return Math.min(.6, w / Math.max(3, radius(tilt))); }
 
     public void build() { floor(); if (t > 28) silk(); under(); curtain(-1); curtain(1); hem(-1); hem(1); if (t < NAME) stitches(); }
 
@@ -77,21 +77,23 @@ public final class SewnRoom extends SewnMesh {
 
     /** Silk behind the curtain, in narrow folds: almost white in the middle, crimson to the sides. */
     private void silk() {
-        int n = 46; double span = DOOR + .16; for (int i = 0; i < n; i++) { double a = -span + 2 * span * i / n, b = -span + 2 * span * (i + 1) / n, m = Math.abs((a + b) / 2) / span; int c = m < .10 ? mix(0xFFE6DA, 0xF8B8AE, m / .10) : m < .38 ? mix(0xF8B8AE, 0xE2505C, (m - .10) / .28) : m < .7 ? mix(0xE2505C, 0xB4142F, (m - .38) / .32) : mix(0xB4142F, 0x5E0A1C, (m - .7) / .3);
+        int n = 46; double span = DOOR + .16; for (int i = 0; i < n; i++) { double a = -span + 2 * span * i / n, b = -span + 2 * span * (i + 1) / n, m = Math.abs((a + b) / 2) / span; int c = m < .10 ? mix(0xFFE6DA, 0xF8B8AE, m / .10) : m < .44 ? mix(0xF8B8AE, 0xF0666A, (m - .10) / .34) : m < .82 ? mix(0xF0666A, 0xC4183A, (m - .44) / .38) : mix(0xC4183A, 0x7A0C24, (m - .82) / .18);
             for (int r = 0; r + 1 < ROWS.length; r++) { double x = Math.toRadians(ROWS[r]), y = Math.toRadians(ROWS[r + 1]), k = 1.02 - .45 * ROWS[r] / 90, l = 1.02 - .45 * ROWS[r + 1] / 90; quad(at(a, x, -3), at(b, x, -3), at(b, y, -3), at(a, y, -3), shade(c, k * 1.03), shade(c, k * .80), shade(c, l * .80), shade(c, l * 1.03)); } }
     }
 
     // ---- the large stitches that climb it ----
-    /** Angle from the floor of each stitch, {@link SewnLayout#STITCH} blocks from the next along the cloth. */
+    /** Blocks between two of them along the cloth: more than on the floor, because they are seen from so far away. */
+    private static final double SKY = 6.8;
+    /** Angle from the floor of each stitch. */
     private static final double[] TILT = new double[SKY_STITCHES];
-    static { double a = Math.toRadians(1.2); for (int i = 0; i < SKY_STITCHES; i++) { TILT[i] = a; double run = 0; while (run < SewnLayout.STITCH && a < Math.PI / 2) { double b = a + .002; run += Math.hypot(radius(b) - radius(a), height(b) - height(a)); a = b; } } }
+    static { double a = Math.toRadians(1.2); for (int i = 0; i < SKY_STITCHES; i++) { TILT[i] = a; double run = 0; while (run < SKY && a < Math.PI / 2) { double b = a + .002; run += Math.hypot(radius(b) - radius(a), height(b) - height(a)); a = b; } } }
     /** Middle of a stitch, from the needle on: the first ones lie on the floor. */
     public static double[] stitch(int i) { if (i < FLOOR_STITCHES) return new double[]{0, .1, SewnLayout.NEEDLE - 2 - i * SewnLayout.STITCH}; return at(0, TILT[Math.min(SKY_STITCHES - 1, i - FLOOR_STITCHES)], 2); }
     private void stitches() {
         for (int i = 0; i < SKY_STITCHES; i++) {
-            double tilt = TILT[i], out = loose(FLOOR_STITCHES + i, STITCHES, t); if (Math.toDegrees(tilt) > 86 || out >= 1) continue; double r = radius(tilt), k = Math.min(1, r / 40), half = gap(tilt) + 2.3 * k / Math.max(6, r), lean = (i % 2 == 0 ? .5 : -.4) * (.7 + .6 * dice(i, 21)), dim = .55 + .45 * (1 - Math.toDegrees(tilt) / 90); int side = i % 2 == 0 ? 1 : -1;
-            for (int pass = 0; pass < 3; pass++) { double w = pass == 0 ? .52 : pass == 1 ? .36 : .10; double[] p0 = null, p1 = null; int before = 0;
-                for (int j = 0; j <= 8; j++) { double u = -1 + 2 * (1 - out) * j / 8, bow = 1 - u * u, ang = tilt + (lean * u - .5 * bow * k) / 86, in = (2.0 + 1.5 * bow + pass * .06 + 2 * out * bow) * k, wide = w * k * (j == 0 || j == 8 ? .55 : 1) / 86; double[] a = at(side * u * half, ang - wide, in), b = at(side * u * half, ang + wide, in); int c = shade(pass == 0 ? DARK : pass == 1 ? mix(BODY, DEEP, .8 * Math.abs(u)) : mix(CORE, BODY, Math.abs(u)), dim); if (p0 != null) quad(p0, a, b, p1, before, c, c, before); p0 = a; p1 = b; before = c; } }
+            double tilt = TILT[i], out = loose(FLOOR_STITCHES + i, STITCHES, t); if (Math.toDegrees(tilt) > 86 || out >= 1) continue; double r = radius(tilt), k = Math.min(1, r / 40), half = gap(tilt) + 3.0 * k / Math.max(6, r), lean = (i % 2 == 0 ? .9 : -.7) * (.7 + .6 * dice(i, 21)), dim = .55 + .45 * (1 - Math.toDegrees(tilt) / 90); int side = i % 2 == 0 ? 1 : -1;
+            for (int pass = 0; pass < 3; pass++) { double w = pass == 0 ? .92 : pass == 1 ? .62 : .18; double[] p0 = null, p1 = null; int before = 0;
+                for (int j = 0; j <= 8; j++) { double u = -1 + 2 * (1 - out) * j / 8, bow = 1 - u * u, ang = tilt + (lean * u - 1.0 * bow * k) / 86, in = (2.0 + 1.5 * bow + pass * .06 + 2 * out * bow) * k, wide = w * k * (j == 0 || j == 8 ? .55 : 1) / 86; double[] a = at(side * u * half, ang - wide, in), b = at(side * u * half, ang + wide, in); int c = shade(pass == 0 ? DARK : pass == 1 ? mix(BODY, DEEP, .8 * Math.abs(u)) : mix(CORE, BODY, Math.abs(u)), dim); if (p0 != null) quad(p0, a, b, p1, before, c, c, before); p0 = a; p1 = b; before = c; } }
         }
     }
 }
