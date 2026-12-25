@@ -2,7 +2,6 @@ package com.bleachmod.entity;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -40,7 +39,7 @@ public final class StoryShriekerEntity extends StoryBossEntity {
     private final Set<UUID> bombVictims = new HashSet<>();
 
     public StoryShriekerEntity(EntityType<? extends StoryShriekerEntity> type, Level level) {
-        super(type, level, BossEvent.BossBarColor.WHITE);
+        super(type, level);
     }
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 200).add(Attributes.ATTACK_DAMAGE, CLAW_DAMAGE)

@@ -17,6 +17,12 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
                         float maxHeightFraction, boolean debug, List<Responsive> responsive,
                         List<Element> elements) {
 
+    /** The same layout {@code factor} times as big, its limits included. */
+    public GuiLayout resized(float factor) {
+        return factor == 1F ? this : new GuiLayout(id, anchor, pivot, offsetX, offsetY, width, height, density, scale * factor,
+                maxWidthFraction * factor, maxHeightFraction * factor, debug, responsive, elements);
+    }
+
     /** Overrides the placement when the scaled GUI is at most {@code maxScreenWidth} wide. */
     public record Responsive(int maxScreenWidth, Anchor anchor, Anchor pivot, int offsetX, int offsetY) {
     }

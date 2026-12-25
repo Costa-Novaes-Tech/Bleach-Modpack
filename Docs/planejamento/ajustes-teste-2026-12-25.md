@@ -105,3 +105,14 @@ O usuário achou brusca a queda de 57% para 27% e pediu um meio-termo. Pediu tam
 - **No código:** só `StoryBossEntity` e `AcidwireEntity` usam a barra de chefe. A vida já chega ao cliente, então a troca não muda regra, rede nem save. Chefes do Minecraft e de outros mods continuam com a barra deles.
 - **Ideia para depois:** o próprio corpo do Hollow mostrar o dano. Depende de estudo da obra pelo `bleach-designer`.
 - **Kidō:** o tamanho da barra de combate já reserva o espaço do slot do Kidō. O slot só aparece quando o Kidō tiver o que lançar por ele.
+
+### Feito no jogo (25/12/2026)
+
+Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-explorando.jpg), [golpe](ajustes-teste/hud-no-jogo-2-golpe.jpg), [Menos de perto](ajustes-teste/hud-no-jogo-3-menos.jpg).
+
+- **Painel:** vida, Reiatsu e stamina (laranja quando esgotada). A transformação sobe dentro do círculo; em Shikai ou Bankai, círculo e chamas ficam na cor da forma. Saíram os textos da esquerda, a linha da stamina e "Em combate".
+- **Tamanho:** 43% da largura, ajustável em Conforto visual, de 30% a 58%. Avisos e cartões seguem o tamanho escolhido.
+- **Missão:** três linhas por 6 segundos quando a missão ou o objetivo muda; depois, uma linha com objetivo, distância e bússola. Em combate, só o objetivo. Se faltar espaço, a distância sai antes do objetivo. Contador só aparece quando há mais de um a fazer (a captura "explorando" é anterior a este ajuste). As outras missões viraram "+N no diário".
+- **Vida do inimigo:** Hollows, Hollow chefe, Acidwire, Shrieker, Grand Fisher, Menos e Renji, ao mirar ou por 4 segundos após o dano (6 nos chefes). Atores de treino e espíritos, só após o dano. Nunca em NPCs, almas, aliados, isca, dragão de gelo e criaturas de fora do mod. Até 6 barras.
+- **Conferido forçando o estado no cliente de teste:** carga subindo no círculo e stamina esgotada.
+- **Falta ver em jogo:** ordem do Denreishinki no novo cartão, caminho fixado e Quincy.

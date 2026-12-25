@@ -1,28 +1,35 @@
 package com.bleachmod.client.hud;
 
-import com.bleachmod.client.gui.layout.GuiLayouts;
+import com.bleachmod.Reference;
+import com.bleachmod.client.ClientVisualConfig;
 import com.bleachmod.client.gui.layout.LayoutContext;
-import com.bleachmod.client.gui.layout.LayoutGeometry;
 import com.bleachmod.client.gui.layout.LayoutRenderer;
 import com.bleachmod.client.hud.posture.CombatBarHud;
 import com.bleachmod.common.CombatBalance;
 import com.bleachmod.common.data.AttributeData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.data.PlayerData;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 /**
- * Renders the compact Bleach HUD: VIDA / REIATSU / TRANSFORMACAO stay in a
- * responsive panel at the upper-left, while the detailed resource information
- * sits beside the hotbar. Vanilla hearts are hidden by VanillaHealthHider once a
+ * Draws the status panel in the upper-left corner: life, Reiatsu and stamina, with the
+ * transformation inside the orb. Vanilla hearts are hidden by VanillaHealthHider once a
  * character exists, so this HUD owns the player's HP visualization.
  */
 public final class ReiatsuHud {
     private static float shownCharge;
     private static long previousRender;
 
-    private static final int INFO_CLEARANCE = 104;
+    /** Box of the orb in the art of the panel. */
+    private static final int ORB_X = 42, ORB_Y = 32, ORB = 52;
+    private static final ResourceLocation RELEASE = Reference.id("textures/gui/hud/status_release.png"),
+            ORB_RELEASE = Reference.id("textures/gui/hud/status_orb_release.png"),
+            ORB_CHARGE = Reference.id("textures/gui/hud/status_orb_charge.png"),
+            ORB_GLASS = Reference.id("textures/gui/hud/status_orb_glass.png");
 
     private ReiatsuHud() {
     }
@@ -41,45 +48,45 @@ public final class ReiatsuHud {
         });
     };
 
-    private static void renderPanel(Minecraft mc, net.minecraft.client.gui.GuiGraphics g,
+    private static void renderPanel(Minecraft mc, GuiGraphics g,
                                     int screenWidth, int screenHeight, PlayerData data) {
-        // Positions, sizes and colors live in assets/bleachmod/gui_layouts/hud_*.json;
+        // Positions, sizes and colors live in assets/bleachmod/gui_layouts/hud_status.json;
         // this method only supplies the live values.
+        var layout = StatusPanel.layout();
+        if (layout == null) return;
         var resources = data.getResources();
+        float charge = computeTransformRatio(data);
         LayoutContext context = new LayoutContext()
                 .value("health", computeHealthRatio(mc, data))
                 .value("reiatsu", resources.getCurrentReiatsu() / Math.max(1f, resources.getMaxReiatsu()))
-                .value("transform", computeTransformRatio(mc, data))
                 .value("stamina", resources.getStamina() / Math.max(1f, resources.getMaxStamina()))
-                .text("stamina_now", (int) Math.ceil(resources.getStamina()))
-                .text("stamina_max", (int) Math.ceil(resources.getMaxStamina()))
-                .text("reiatsu_now", (int) resources.getCurrentReiatsu())
-                .text("reiatsu_max", (int) resources.getMaxReiatsu())
-                .text("active_form", "quincy".equals(data.getCharacter().getRace()) ? net.minecraft.network.chat.Component.literal("Quincy") : com.bleachmod.common.evolution.FormNames.of(data.getCharacter(), data.getCharacter().getActiveForm()))
-                .text("target_form", "quincy".equals(data.getCharacter().getRace()) ? net.minecraft.network.chat.Component.literal("Quincy") : com.bleachmod.common.evolution.FormNames.of(data.getCharacter(), data.getCharacter().getTargetForm()))
-                .flag("form_pending", data.getCharacter().hasPendingTarget())
-                .text("tp", (int) resources.getTrainingPoints())
                 .flag("stamina_exhausted", resources.isStaminaExhausted())
-                .flag("in_combat", data.getStatus().isHudInCombat());
-
-        LayoutRenderer.render(g, mc.font, "hud_status", context, screenWidth, screenHeight);
-        renderInfo(mc, g, context, screenWidth, screenHeight);
+                .painter("orb", (graphics, w, h) -> orb(graphics, charge, CombatBarHud.releaseColor(data)));
+        LayoutRenderer.render(g, mc.font, layout, context, screenWidth, screenHeight, null);
     }
 
-    /** In posture the bar owns the bottom centre: a panel that would reach it moves above the bar and its names. */
-    private static void renderInfo(Minecraft mc, net.minecraft.client.gui.GuiGraphics g, LayoutContext context,
-                                   int screenWidth, int screenHeight) {
-        float lift = 0;
-        var layout = GuiLayouts.get("hud_info");
-        if (layout != null && CombatBarHud.visible()) {
-            var placement = LayoutGeometry.place(layout, screenWidth, screenHeight);
-            if (placement.x() + placement.width(layout) > CombatBarHud.left(screenWidth) - 4)
-                lift = Math.min(0, screenHeight - INFO_CLEARANCE - (placement.y() + placement.height(layout)));
+    /**
+     * The orb of the panel: in a release it is full and, with its flames, takes the colour of the form;
+     * a transformation being charged rises inside it.
+     */
+    private static void orb(GuiGraphics g, float charge, int release) {
+        RenderSystem.enableBlend();
+        if (release != 0) {
+            g.setColor((release >> 16 & 255) / 255F, (release >> 8 & 255) / 255F, (release & 255) / 255F, 1);
+            g.blit(RELEASE, 0, 0, 0, 0, 112, 118, 112, 118);
+            g.blit(ORB_RELEASE, ORB_X, ORB_Y, 0, 0, ORB, ORB, ORB, ORB);
+            g.setColor(1, 1, 1, 1);
         }
-        g.pose().pushPose();
-        g.pose().translate(0, lift, 0);
-        LayoutRenderer.render(g, mc.font, "hud_info", context, screenWidth, screenHeight);
-        g.pose().popPose();
+        if (charge > 0) {
+            boolean still = charge >= 1 || ClientVisualConfig.REDUCE_MOTION.get();
+            double time = System.currentTimeMillis() % 100_000L / 160.0;
+            for (int x = 0; x < ORB; x += 4) {
+                int top = Math.round(ORB * (1 - charge) + (still ? 0 : (float) Math.sin(time + x * .28) * 2));
+                top = Math.max(0, Math.min(ORB, top));
+                if (top < ORB) g.blit(ORB_CHARGE, ORB_X + x, ORB_Y + top, x, top, 4, ORB - top, ORB, ORB);
+            }
+        }
+        if (release != 0 || charge > 0) g.blit(ORB_GLASS, ORB_X, ORB_Y, 0, 0, ORB, ORB, ORB, ORB);
     }
 
     private static float computeHealthRatio(Minecraft mc, PlayerData data) {
@@ -97,7 +104,7 @@ public final class ReiatsuHud {
         return base + vitalityRank * CombatBalance.HEALTH_PER_VITALITY_RANK;
     }
 
-    private static float computeTransformRatio(Minecraft mc, PlayerData data) {
+    private static float computeTransformRatio(PlayerData data) {
         int target = data.getResources().getActionCharge();
         if (data.getStatus().isActionCharging()) {
             long now = System.nanoTime();

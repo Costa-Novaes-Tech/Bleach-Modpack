@@ -7,7 +7,6 @@ import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -41,7 +40,7 @@ public final class StoryMenosEntity extends StoryBossEntity {
     private Vec3 ceroDirection = Vec3.ZERO;
 
     public StoryMenosEntity(EntityType<? extends StoryMenosEntity> type, Level level) {
-        super(type, level, BossEvent.BossBarColor.RED);
+        super(type, level);
     }
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 420).add(Attributes.ATTACK_DAMAGE, STOMP_DAMAGE)

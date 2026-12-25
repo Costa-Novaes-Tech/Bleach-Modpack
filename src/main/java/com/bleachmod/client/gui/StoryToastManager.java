@@ -42,9 +42,6 @@ public final class StoryToastManager {
         untilMs = System.currentTimeMillis() + 3500L;
     }
 
-    /** Bottom of the stamina bar in the hud_status art (stamina bar at y 144, 8 tall), plus a small margin. */
-    private static final int STATUS_ART_BOTTOM = 156;
-
     /** Kept for callers that only know the width: places the toast as if the status panel were absent. */
     public static void render(GuiGraphics graphics, int width) { render(graphics, width, -1); }
 
@@ -58,11 +55,11 @@ public final class StoryToastManager {
         int x = (width - toastW) / 2, y = 8;
         // The status panel (top left) and the quest tracker (top right) share the top band: centred there, the toast
         // covered the bar percentages and the tracker. With the status panel on screen it goes right below it, on the left.
-        var status = height > 0 && statusPanelShown(mc) ? com.bleachmod.client.gui.layout.GuiLayouts.get("hud_status") : null;
+        var status = height > 0 && statusPanelShown(mc) ? com.bleachmod.client.hud.StatusPanel.layout() : null;
         if (status != null) {
             var placement = com.bleachmod.client.gui.layout.LayoutGeometry.place(status, width, height);
             x = Math.max(8, (int) placement.x());
-            y = (int) (placement.y() + STATUS_ART_BOTTOM * placement.scale()) + 4;
+            y = (int) (placement.y() + placement.height(status)) + 4;
             toastW = Math.min(toastW, Math.max(160, width / 2 - x - 12));
         }
         var lines = mc.font.split(subtitle, toastW - 40);

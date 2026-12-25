@@ -35,6 +35,7 @@ public final class BleachClient {
     }
 
     private static void registerOverlays(RegisterGuiOverlaysEvent event) {
+        event.registerAboveAll("bleach_enemy_health", com.bleachmod.client.hud.enemy.EnemyHealthHud.OVERLAY);
         event.registerAboveAll("bleach_player_hud", com.bleachmod.client.hud.ReiatsuHud.OVERLAY);
         event.registerAboveAll("bleach_tracked_quest", com.bleachmod.client.hud.TrackedQuestHud.OVERLAY);
         event.registerAboveAll("bleach_order", com.bleachmod.client.hud.OrderHud.OVERLAY);

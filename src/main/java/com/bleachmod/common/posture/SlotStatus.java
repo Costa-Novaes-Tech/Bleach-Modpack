@@ -85,6 +85,11 @@ public final class SlotStatus {
     public record Layout(int screenWidth, boolean kido) {
         public static final int SLOT = 28, STEP = 34, MEDAL_WIDTH = 47;
 
+        /** Size of the drawn bar: with room for the Kido slot it takes at most 66% of the screen, never below 80%. */
+        public float scale() {
+            return Math.max(.8F, Math.min(1F, screenWidth * .66F / (new Layout(screenWidth, true).right() - left())));
+        }
+
         /** Left edge of slot 1. */
         public int slotsLeft() { return screenWidth / 2 - 67; }
         public int slotX(int index) { return slotsLeft() + index * STEP; }

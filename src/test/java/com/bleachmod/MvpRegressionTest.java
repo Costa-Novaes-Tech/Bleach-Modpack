@@ -1518,19 +1518,55 @@ public final class MvpRegressionTest {
             PlayerProvider replacement=new PlayerProvider();replacement.deserializeNBT(provider.serializeNBT());
             eq(321F,replacement.getData().getResources().getTrainingPoints());
         });
+        test("Enemy health windows, range, damage trail and status panel clearance",()->{
+            var normal=new com.bleachmod.client.hud.enemy.EnemyHealthRules(false);
+            var boss=new com.bleachmod.client.hud.enemy.EnemyHealthRules(true);
+            yes(normal.visible(true,true,-1));yes(!normal.visible(false,true,-1));
+            yes(normal.visible(false,false,3999));yes(!normal.visible(true,false,4000));
+            yes(boss.visible(true,false,5999));yes(!boss.visible(true,false,6000));
+            eq(1F,normal.scale(8));eq(.8F,normal.scale(16));eq(.6F,normal.scale(24));
+            eq(.6F,normal.scale(32));eq(0F,normal.scale(33));eq(.6F,boss.scale(48));eq(0F,boss.scale(49));
+            eq(10F,normal.trail(4,10,350,false));eq(7F,normal.trail(4,10,550,false));
+            eq(4F,normal.trail(4,10,750,false));eq(4F,normal.trail(4,10,0,true));eq(12F,normal.trail(12,10,0,false));
+            var top=boss.place(180,-20,40,12,420,170,45);
+            yes(top.stuck());eq(214F,top.x());eq(12F,top.y());
+            eq(61F,normal.place(70,30,40,12,240,170,45).y());
+            var left=normal.place(130,50,28,10,420,185,48);eq(130F,left.x());eq(62F,left.y());
+            eq(380F,boss.place(410,-1,40,12,420,170,45).x());
+            eq(410F,normal.place(410,80,40,12,420,170,45).x());
+        });
+        test("HUD tracked quest defers changes in combat and keeps counters when shortened",()->{
+            var layout=new com.bleachmod.client.hud.TrackedQuestLayout();
+            var key=new com.bleachmod.client.hud.TrackedQuestLayout.Key("q","Lure","world","world");
+            eq(0F,layout.expansion(key,0,false,false));eq(.5F,layout.expansion(key,100,false,false));
+            eq(1F,layout.expansion(key,5999,false,false));eq(.5F,layout.expansion(key,6100,false,false));
+            eq(0F,layout.expansion(key,6200,false,false));
+            var next=new com.bleachmod.client.hud.TrackedQuestLayout.Key("q","Return","world","world");
+            eq(0F,layout.expansion(next,7000,true,true));eq(1F,layout.expansion(next,15000,false,true));
+            eq(1F,layout.expansion(next,20999,false,true));eq(0F,layout.expansion(next,21000,false,true));
+            eq(1F,layout.expansion(new com.bleachmod.client.hud.TrackedQuestLayout.Key("q","Return","world","end"),21001,false,true));
+            eq(1F,layout.expansion(new com.bleachmod.client.hud.TrackedQuestLayout.Key("other","Return","world","end"),28000,false,true));
+            eq(1F,layout.expansion(key,30000,false,true));eq(0F,layout.expansion(key,36000,false,true));
+            layout.clear();eq(1F,layout.expansion(key,37000,false,true));
+            java.util.function.BiFunction<String,Integer,String> prefix=(s,w)->s.substring(0,Math.min(w,s.length()));
+            eq("Lure… 1/3",com.bleachmod.client.hud.TrackedQuestLayout.fit("Lure Hollows","1/3",9,false,String::length,prefix).first());
+            eq("2/3",com.bleachmod.client.hud.TrackedQuestLayout.fit("Lure Hollows","2/3",3,false,String::length,prefix).first());
+            var lines=com.bleachmod.client.hud.TrackedQuestLayout.fit("Lure Hollows","1/3",11,true,String::length,prefix);
+            eq("Lure",lines.first());eq("Hollows 1/3",lines.second());
+        });
         test("HUD status panel keeps native pixel size and only shrinks on narrow GUIs",()->{
             GuiLayout status=layout("hud_status");
             var narrow=LayoutGeometry.place(status,339,189); var normal=LayoutGeometry.place(status,509,189); var wide=LayoutGeometry.place(status,1017,189);
-            eq(240F,normal.width(status));eq(240F,wide.width(status));
-            yes(narrow.width(status)<normal.width(status));yes(narrow.width(status)<=339*.60F);
+            yes(Math.abs(509*.43F-normal.width(status))<.01F);eq(240F,wide.width(status));
+            yes(narrow.width(status)<normal.width(status));yes(narrow.width(status)<=339*.43F+.01F);
             yes(normal.x()>0);yes(normal.y()>0);
+            GuiLayout bigger=status.resized(1.2F);
+            for(int w:new int[]{339,420,640,1017})yes(Math.abs(LayoutGeometry.place(status,w,189).width(status)*1.2F-LayoutGeometry.place(bigger,w,189).width(bigger))<.01F);
         });
-        test("HUD information sits in the lower-left corner, above the hotbar on narrow GUIs",()->{
-            GuiLayout info=layout("hud_info");
-            var corner=LayoutGeometry.place(info,509,189);
-            eq(6F,corner.x());eq(189F-6,corner.y()+corner.height(info));yes(corner.x()+corner.width(info)<=509/2F-91);
-            var above=LayoutGeometry.place(info,320,180);
-            eq(6F,above.x());yes(above.y()+above.height(info)<=180-22-6);
+        test("combat bar takes at most 66% of the screen, Kido slot included, and stays readable",()->{
+            for(int w:new int[]{320,340,400,420,480,640}){var bar=new com.bleachmod.common.posture.SlotStatus.Layout(w,true);
+                yes((bar.right()-bar.left())*bar.scale()<=w*.66F+.01F||bar.scale()==.8F);yes(bar.scale()>=.8F&&bar.scale()<=1F);}
+            eq(1F,new com.bleachmod.common.posture.SlotStatus.Layout(640,true).scale());eq(.8F,new com.bleachmod.common.posture.SlotStatus.Layout(340,true).scale());
         });
         test("atlas textures keep the full mipmap chain (sides divisible by 16)",()->{
             for(String folder:List.of("item","block")){

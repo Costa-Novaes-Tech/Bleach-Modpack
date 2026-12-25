@@ -100,9 +100,9 @@ public final class CombatBarHud {
         return replacesHotbar() && !(Minecraft.getInstance().screen instanceof LayoutScreen);
     }
 
-    /** Left edge of the bar in GUI pixels. */
-    public static int left(int screenWidth) {
-        return new SlotStatus.Layout(screenWidth, false).left();
+    /** Colour of the release that is on, 0 without one. */
+    public static int releaseColor(PlayerData data) {
+        return SlotState.released(data) ? SlotState.formTheme(data).color : 0;
     }
 
     @SubscribeEvent
@@ -114,7 +114,7 @@ public final class CombatBarHud {
         if (!replacesHotbar()) return;
         event.setCanceled(true);
         if (hotbar && Minecraft.getInstance().gui instanceof ForgeGui gui) {
-            int lift = VANILLA_LIFT + (Minecraft.getInstance().player.jumpableVehicle() != null ? JUMP_ROOM : 0);
+            int lift = (int) Math.ceil(VANILLA_LIFT * new SlotStatus.Layout(event.getWindow().getGuiScaledWidth(), false).scale()) + (Minecraft.getInstance().player.jumpableVehicle() != null ? JUMP_ROOM : 0);
             gui.leftHeight = Math.max(gui.leftHeight, lift);
             gui.rightHeight = Math.max(gui.rightHeight, lift);
         }
@@ -230,6 +230,7 @@ public final class CombatBarHud {
             var text = TechniqueRefusal.text(new TechniqueRefusal.Refusal(TechniqueRefusal.Reason.ASAUCHI, 0), 0);
             int medal = SlotPainter.medalWidth("sealed", 34);
             int x = layout.slotsLeft() - 4 - medal;
+            shrink(g, layout, width, height);
             background(g, layout, y);
             SlotPainter.medal(g, "sealed", x, y - 2, 34);
             var lines = font.split(text, 132);
@@ -237,6 +238,7 @@ public final class CombatBarHud {
                 g.drawString(font, lines.get(i), layout.slotsLeft() + 2, y + 17 - lines.size() * 5 + i * 10, 0xFFF0F4FA, true);
             // Keys 5-9 still pick items.
             if (layout.beltShown()) belt(mc, g, layout, y, theme);
+            g.pose().popPose();
             message(g, font, width, floor, now);
             return;
         }
@@ -269,6 +271,7 @@ public final class CombatBarHud {
             shownMedal = theme.medal;
         }
 
+        shrink(g, layout, width, height);
         background(g, layout, y);
         // Hakuda has no form of its own: the medal only reminds of a release that is still running.
         if (posture != CombatPosture.HAKUDA || SlotState.released(data)) {
@@ -296,8 +299,17 @@ public final class CombatBarHud {
             }
         }
         if (layout.beltShown()) belt(mc, g, layout, y, theme);
+        g.pose().popPose();
 
         if (!message(g, font, width, floor, now)) names(g, font, data, posture, slots, keys, theme, width, floor, now);
+    }
+
+    /** The bar shrinks around the bottom centre; its names and messages keep their size. */
+    private static void shrink(GuiGraphics g, SlotStatus.Layout layout, int width, int height) {
+        g.pose().pushPose();
+        g.pose().translate(width / 2F, height, 0);
+        g.pose().scale(layout.scale(), layout.scale(), 1);
+        g.pose().translate(-width / 2F, -height, 0);
     }
 
     private static void fade(GuiGraphics g, float alpha) {

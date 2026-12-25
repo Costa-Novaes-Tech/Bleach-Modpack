@@ -4,11 +4,8 @@ import com.bleachmod.Reference;
 import com.bleachmod.common.quest.MissionDifficultyService;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
@@ -36,7 +33,6 @@ public final class AcidwireEntity extends Monster implements GeoEntity {
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.acidwire.walk");
     private static final RawAnimation CLAW = RawAnimation.begin().thenPlay("animation.acidwire.attack");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private final ServerBossEvent bossBar = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
     private LivingEntity attackTarget;
     private int cooldown;
     private float attackYaw;
@@ -88,7 +84,6 @@ public final class AcidwireEntity extends Monster implements GeoEntity {
     }
     @Override public void aiStep() {
         if (!level().isClientSide) {
-            bossBar.setName(getDisplayName()); bossBar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
             if (!missionHealthApplied && getPersistentData().hasUUID(Reference.TAG_QUEST_OWNER) && MissionDifficultyService.owner(this) != null) {
                 missionHealthApplied = true;
                 MissionDifficultyService.applyHealth(this);
@@ -147,14 +142,7 @@ public final class AcidwireEntity extends Monster implements GeoEntity {
         if (hurt && source.getEntity() instanceof LivingEntity attacker && canTarget(attacker)) setTarget(attacker);
         return hurt;
     }
-    @Override public void die(DamageSource source) { cancelAttack(); bossBar.removeAllPlayers(); super.die(source); }
-    @Override public void remove(RemovalReason reason) { bossBar.removeAllPlayers(); super.remove(reason); }
-    @Override public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        if (!getPersistentData().hasUUID(Reference.TAG_QUEST_OWNER)
-                || player.getUUID().equals(getPersistentData().getUUID(Reference.TAG_QUEST_OWNER))) bossBar.addPlayer(player);
-    }
-    @Override public void stopSeenByPlayer(ServerPlayer player) { super.stopSeenByPlayer(player); bossBar.removePlayer(player); }
+    @Override public void die(DamageSource source) { cancelAttack(); super.die(source); }
     @Override public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag); tag.putInt("AcidwireCooldown", cooldown);
     }

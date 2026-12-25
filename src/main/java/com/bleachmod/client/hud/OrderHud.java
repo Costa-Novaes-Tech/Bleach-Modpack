@@ -44,13 +44,11 @@ public final class OrderHud {
         // Room left between the status panel (top left) and the quest tracker (top right).
         var status = PlayerCapability.get(mc.player)
                 .map(d -> d.isDataLoaded() && d.getStatus().hasCreatedCharacter()).orElse(false)
-                ? com.bleachmod.client.gui.layout.GuiLayouts.get("hud_status") : null;
+                ? StatusPanel.layout() : null;
         int statusRight = 0, statusBottom = 0, trackerLeft = width;
         if (status != null) {
-            var placement = com.bleachmod.client.gui.layout.LayoutGeometry.place(status, width, height);
-            statusRight = (int) (placement.x() + status.width() * placement.scale());
-            // The stamina bar and combat line hang below the panel art.
-            statusBottom = (int) (placement.y() + 170 * placement.scale());
+            statusRight = StatusPanel.right(width, height);
+            statusBottom = StatusPanel.bottom(width, height);
             trackerLeft = width - Math.min(Math.min(224, width / 2 - 12), width - statusRight - 18) - 6;
         }
         int gap = 2 * Math.min(width / 2 - statusRight - 4, trackerLeft - 4 - width / 2);

@@ -8,11 +8,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -39,7 +37,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.EnumSet;
 
 /**
- * Shared contract of the story bosses that fight a single quest owner: owner-only targeting and boss bar,
+ * Shared contract of the story bosses that fight a single quest owner: owner-only targeting,
  * a server-owned attack clock synced to clients, per-attack cooldowns (counted from attack start), an optional
  * phase, and a retreat-on-defeat body removal. Hit checks belong to the subclasses and run only on impact ticks.
  * Damage figures are provisional early-campaign tuning at Normal difficulty.
@@ -53,7 +51,6 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
     private static final EntityDataAccessor<Integer> ATTACK_TICK = SynchedEntityData.defineId(StoryBossEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PHASE = SynchedEntityData.defineId(StoryBossEntity.class, EntityDataSerializers.INT);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private final ServerBossEvent bossBar;
     private final int[] cooldowns = new int[MAX_ATTACKS];
     private LivingEntity attackTarget;
     private float attackYaw;
@@ -64,11 +61,10 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
     private boolean missionHealthApplied;
     private int warning;
 
-    protected StoryBossEntity(EntityType<? extends StoryBossEntity> type, Level level, BossEvent.BossBarColor color) {
+    protected StoryBossEntity(EntityType<? extends StoryBossEntity> type, Level level) {
         super(type, level);
         xpReward = 0; // Campaign reward belongs to the story, not the kill.
         setPersistenceRequired();
-        bossBar = new ServerBossEvent(getDisplayName(), color, BossEvent.BossBarOverlay.PROGRESS);
     }
 
     // ---- contract for subclasses -------------------------------------------------------------------------------
@@ -188,8 +184,6 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
     }
 
     private void serverTick() {
-        bossBar.setName(getDisplayName());
-        bossBar.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1));
         if (!isAlive()) return;
         applyMissionHealth();
         for (int i = 0; i < MAX_ATTACKS; i++) if (cooldowns[i] > 0) cooldowns[i]--;
@@ -306,8 +300,8 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         return hurt;
     }
 
-    // ---- death, boss bar ---------------------------------------------------------------------------------------
-    @Override public void die(DamageSource source) { cancelAttack(); bossBar.removeAllPlayers(); super.die(source); }
+    // ---- death and removal ---------------------------------------------------------------------------------------
+    @Override public void die(DamageSource source) { cancelAttack(); super.die(source); }
 
     @Override protected void tickDeath() {
         if (!retreatsOnDefeat()) { super.tickDeath(); return; }
@@ -323,13 +317,7 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         }
     }
 
-    @Override public void remove(RemovalReason reason) { com.bleachmod.common.AreaWarnings.end(warning); warning = 0; bossBar.removeAllPlayers(); super.remove(reason); }
-    @Override public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        if (!getPersistentData().hasUUID(Reference.TAG_QUEST_OWNER)
-                || player.getUUID().equals(getPersistentData().getUUID(Reference.TAG_QUEST_OWNER))) bossBar.addPlayer(player);
-    }
-    @Override public void stopSeenByPlayer(ServerPlayer player) { super.stopSeenByPlayer(player); bossBar.removePlayer(player); }
+    @Override public void remove(RemovalReason reason) { com.bleachmod.common.AreaWarnings.end(warning); warning = 0; super.remove(reason); }
 
     // ---- persistence -------------------------------------------------------------------------------------------
     @Override public void addAdditionalSaveData(CompoundTag tag) {

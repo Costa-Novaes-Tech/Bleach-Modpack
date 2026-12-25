@@ -7,7 +7,6 @@ import com.bleachmod.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -47,7 +46,7 @@ public final class StoryGrandFisherEntity extends StoryBossEntity {
     private int stunTicks;
 
     public StoryGrandFisherEntity(EntityType<? extends StoryGrandFisherEntity> type, Level level) {
-        super(type, level, BossEvent.BossBarColor.PURPLE);
+        super(type, level);
     }
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 320).add(Attributes.ATTACK_DAMAGE, SWEEP_DAMAGE)

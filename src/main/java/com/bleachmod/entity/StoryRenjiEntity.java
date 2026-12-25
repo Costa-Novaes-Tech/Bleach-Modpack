@@ -7,7 +7,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -43,7 +42,7 @@ public final class StoryRenjiEntity extends StoryBossEntity {
     private int releaseTicks;
 
     public StoryRenjiEntity(EntityType<? extends StoryRenjiEntity> type, Level level) {
-        super(type, level, BossEvent.BossBarColor.RED);
+        super(type, level);
         if (!level.isClientSide) {
             setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.ASAUCHI.get()));
             setDropChance(EquipmentSlot.MAINHAND, 0F);

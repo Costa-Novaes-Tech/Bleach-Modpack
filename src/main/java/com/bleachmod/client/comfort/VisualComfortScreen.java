@@ -1,6 +1,7 @@
 package com.bleachmod.client.comfort;
 
 import com.bleachmod.client.ClientVisualConfig;
+import com.bleachmod.client.hud.StatusPanel;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
@@ -47,6 +48,9 @@ public final class VisualComfortScreen extends Screen {
                 .withInitialValue(ClientVisualConfig.AREA_WARNING.get())
                 .withTooltip(style -> Tooltip.create(text("area.tooltip")))
                 .create(x, y + 4 * ROW, WIDTH, 20, text("area"), (button, value) -> ClientVisualConfig.AREA_WARNING.set(value)));
+        var size = new HudSizeSlider(x, y + 5 * ROW);
+        size.setTooltip(Tooltip.create(text("hud_size.tooltip")));
+        addRenderableWidget(size);
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> onClose())
                 .bounds(x, height - 28, WIDTH, 20).build());
     }
@@ -62,7 +66,7 @@ public final class VisualComfortScreen extends Screen {
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
         renderBackground(graphics);
         graphics.drawCenteredString(font, title, width / 2, 12, 0xFFFFFF);
-        int y = 30 + 5 * ROW + 4;
+        int y = 30 + 6 * ROW + 4;
         for (String note : new String[]{"note.area", "note.flashes"}) {
             for (FormattedCharSequence line : font.split(text(note), Math.min(width - 20, 320))) {
                 graphics.drawCenteredString(font, line, width / 2, y, 0xA0A0A0);
@@ -86,5 +90,23 @@ public final class VisualComfortScreen extends Screen {
             setMessage(Component.translatable(KEY + "shake", percent()));
         }
         @Override protected void applyValue() { ClientVisualConfig.SHAKE.set(percent()); }
+    }
+
+    /** Shows the share of this screen the panel takes, which is what the player sees. */
+    private final class HudSizeSlider extends AbstractSliderButton {
+        private static final int MIN = ClientVisualConfig.HUD_SIZE_MIN, SPAN = ClientVisualConfig.HUD_SIZE_MAX - MIN;
+
+        HudSizeSlider(int x, int y) {
+            super(x, y, WIDTH, 20, CommonComponents.EMPTY, (ClientVisualConfig.HUD_SIZE.get() - MIN) / (double) SPAN);
+            updateMessage();
+        }
+        @Override protected void updateMessage() {
+            setMessage(Component.translatable(KEY + "hud_size", StatusPanel.widthPercent(VisualComfortScreen.this.width, VisualComfortScreen.this.height)));
+        }
+        // AbstractSliderButton writes the message before the value is applied.
+        @Override protected void applyValue() {
+            ClientVisualConfig.HUD_SIZE.set(MIN + (int) Math.round(value * SPAN));
+            updateMessage();
+        }
     }
 }
