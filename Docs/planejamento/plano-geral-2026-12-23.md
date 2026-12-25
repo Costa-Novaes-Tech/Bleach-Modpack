@@ -120,6 +120,8 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 
 **Mundo da Senbonzakura (25/12):** completo no jogo, com chegada e cena do nome, **à espera da aprovação do usuário pelos vídeos**. Medidas, diferenças e pendências na [seção 14 do desenho](b4-questlines/design-espiritos-e-mundos.md).
 
+**Mundo da Benihime (25/12):** completo no jogo, com chegada e cena do nome, **à espera da aprovação do usuário pelos vídeos**. Medidas, diferenças e pendências na [seção 15 do desenho](b4-questlines/design-espiritos-e-mundos.md).
+
 - A Shikai é descoberta com Maestria 20 e não respeita arco nenhum. A regra H6 pede uma janela entre os arcos 02 e 03: **falta o arco exato**.
 - Prova da Shikai pelo Jinzen; a meditação depois da escolha hoje só mostra uma mensagem.
 - As questlines das duas são esboços sem conteúdo.
