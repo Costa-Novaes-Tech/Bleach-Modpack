@@ -4,6 +4,8 @@
 
 **Como manter:** ao começar um bloco, ligar aqui o documento dele. Ao terminar, mudar o estado e mover o que sobrou para a lista certa. Ideia nova entra aqui antes de virar trabalho.
 
+**Trocando de conversa?** Leia a [passagem de trabalho](passagem-2026-12-25.md).
+
 **Fontes:** documentos de `Docs/planejamento` e `Docs/game-design`, conferidos com o código em 23/12/2026. A ordem da seção 2 é **proposta**; o conteúdo marcado como `DECIDIDO` nos documentos de origem continua decidido.
 
 ## 1. Onde estamos
