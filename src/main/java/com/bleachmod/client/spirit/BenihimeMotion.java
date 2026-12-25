@@ -35,6 +35,11 @@ final class BenihimeMotion extends SpiritMotion {
         new Key(27, IN, limp().left(8.2F, 6.2F, -5.6F).grip(1, .15F).head(12, 0, 4).torso(4, 0, 0)), new Key(33, OUT, limp().left(8.1F, 7.6F, -4.6F).grip(1, .2F).head(15, 0, 6).torso(5, 0, 0)),
         new Key(38, IN, limp().head(15, 0, 6).torso(4, 0, 0)), new Key(47, SOFT, limp().head(14, 0, 5).torso(3, 0, 0)), new Key(60, SOFT, IDLE) };
 
+    /** The hand comes up between the cloths, closes on the edge, pulls it to her side and hangs again. */
+    private static SpiritPose waiting() { return limp().right(-7.0F, 10.6F, .8F).sword(-.05F, .95F, .3F, 0, -.3F, .95F).torso(2, 0, 0); }
+    private static SpiritPose reaching() { return waiting().left(8.7F, 1.0F, -9.2F).poles(-.7F, 0, .8F, 1, -.2F, .3F).torso(5, 5, 0).head(9, -4, 6); }
+    private static final Key[] REACH = { new Key(0, SOFT, waiting()), new Key(13, SOFT, waiting()), new Key(18, OUT, reaching().left(6.6F, .0F, -8.6F).grip(1, .05F)), new Key(20, SOFT, reaching().grip(1, .1F)), new Key(22, IN, reaching().grip(1, .95F)), new Key(25, SOFT, reaching().grip(1, .95F).head(6, -6, 9)), new Key(34, OUT, reaching().left(11.0F, 1.4F, -7.8F).grip(1, .95F).torso(7, -4, 0).head(4, 0, 4)), new Key(37, SOFT, reaching().left(8.6F, 4.2F, -6.4F).grip(1, .3F).torso(5, -3, 0)), new Key(42, SOFT, waiting().torso(4, 0, 0)), new Key(47, SOFT, limp()) };
+
     private final SpiritChain backHair = new SpiritChain(SpiritChain.Side.BACK, .85F, 7.5F, 7.5F, 6.5F), thread = new SpiritChain(SpiritChain.Side.ANY, .1F, 1, 1, 1, 1, 1, 1); private final SpiritChain[] locks = new SpiritChain[2];
     private final Spring nod = spring(), look = spring(), tilt = spring(), hemBack = spring(), hemSide = spring(), hemTurn = spring(), plaits = spring(), plaitsNod = spring(); private final SpiritPose turned = new SpiritPose();
     /** 1 while the thread is held; then it falls and thins out. */
@@ -46,9 +51,9 @@ final class BenihimeMotion extends SpiritMotion {
         for (int i = 0; i < 2; i++) { chains.add(locks[i] = new SpiritChain(SpiritChain.Side.FRONT, .66F, 9.6F, 9.2F, 7.6F)); locks[i].air = .72F; locks[i].breeze = .5F; locks[i].top = 3.6F; locks[i].weight = 1.1F; locks[i].lane = i == 0 ? -1 : 1; }
     }
     @Override void sample(Stance pose, float t, double time, SpiritPose out) {
-        switch (pose) { case GUARD -> SpiritPose.play(GUARD, t, out); case ATTACK -> SpiritPose.play(ATTACK, t, out); case NAME -> SpiritPose.play(NAME, t, out); default -> out.set(IDLE); }
+        switch (pose) { case GUARD -> SpiritPose.play(GUARD, t, out); case ATTACK -> SpiritPose.play(ATTACK, t, out); case NAME -> SpiritPose.play(NAME, t, out); case REACH -> SpiritPose.play(REACH, t, out); default -> out.set(IDLE); }
     }
-    @Override float blend(Stance from, Stance to) { return to == Stance.ATTACK ? 3 : to == Stance.GUARD ? from == Stance.ATTACK ? 2 : 6 : to == Stance.NAME ? from == Stance.GUARD ? 3 : 10 : 12; }
+    @Override float blend(Stance from, Stance to) { return to == Stance.ATTACK || to == Stance.REACH ? 3 : to == Stance.GUARD ? from == Stance.ATTACK ? 2 : 6 : to == Stance.NAME ? from == Stance.GUARD ? 3 : 10 : 12; }
 
     /** A string that is pulled now and then: it jumps to a new height, trembles and stays. -1..1. */
     private float string(int channel, float t, float span) {
@@ -56,7 +61,7 @@ final class BenihimeMotion extends SpiritMotion {
         return 2 * Mth.lerp(1 - (float) Math.exp(-.75F * f) * Mth.cos(1.25F * f), a, b) - 1;
     }
     @Override void alive(Frame f) {
-        var v = now.v; float t = (float) (f.time % 100000), busy = f.pose == Stance.ATTACK || f.pose == Stance.NAME ? 1 : 0; float glide = smooth(Math.max(Math.abs(ahead), Math.abs(aside)) / .7F) * (1 - busy), pull = reduced ? 0 : glide;
+        var v = now.v; float t = (float) (f.time % 100000), busy = f.pose == Stance.ATTACK || f.pose == Stance.NAME || f.pose == Stance.REACH ? 1 : 0; float glide = smooth(Math.max(Math.abs(ahead), Math.abs(aside)) / .7F) * (1 - busy), pull = reduced ? 0 : glide;
         // Gliding: she leans into it; no step, no bounce. Only the strings of the arms work, one after the other.
         v[0] += 5 * glide; v[SpiritPose.HIP + 1] -= .4F * glide; int r = SpiritPose.HAND_R, l = SpiritPose.HAND_L; float free = f.pose == Stance.GUARD ? .25F : 1;
         // Held up by the elbows, hands dangling under them.

@@ -720,6 +720,7 @@
   "command.bleachmod.spirit.pose.guard": "guard",
   "command.bleachmod.spirit.pose.walk": "walk",
   "command.bleachmod.spirit.pose.attack": "attack",
+  "command.bleachmod.spirit.pose.reach": "hand on the cloth",
   "command.bleachmod.spirit.pose.name": "name spoken",
   "entity.bleachmod.story_renji_karakura": "Renji Abarai",
   "message.bleachmod.story.renji_release": "Renji: Hoero, Zabimaru!",

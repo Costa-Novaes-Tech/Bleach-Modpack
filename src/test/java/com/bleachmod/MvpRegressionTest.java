@@ -82,6 +82,7 @@ public final class MvpRegressionTest {
         test("The stitches leave before the sky opens, and nothing jumps",com.bleachmod.client.world.sewn.SewnWorldRegression::stitchesLeaveBeforeTheDoor);
         test("Stitches of the steps are few and go",com.bleachmod.client.world.sewn.SewnWorldRegression::stepsAreFewAndGo);
         test("The cloths hide the arrival of Benihime until they open",com.bleachmod.client.world.sewn.SewnWorldRegression::clothsHideHerBirth);
+        test("The stitches of the sewn floor are uneven",com.bleachmod.client.world.sewn.SewnWorldRegression::stitchesOfTheFloorAreUneven);
         test("Event handlers keep unique generated names, so none is silently replaced",com.bleachmod.common.EventSubscriberNamesRegression::uniqueHandlerNames);
         test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
         test("Benihime GeckoLib marionette Pass 6 assets and posture routing stay valid",com.bleachmod.client.model.BenihimeMarionetteRegression::verifyAssetsAndPostureRouting);
