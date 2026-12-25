@@ -46,6 +46,28 @@ public final class BenihimeMarionetteRegression {
         check(seen > 200, "Arms of the marionette not found");
     }
 
+    /** Only the entrance and the farewell show the curtain; every other clip keeps it at no size, so hiding it takes nothing away. */
+    public static void curtainOnlyInEntranceAndFarewell() {
+        JsonObject clips;
+        try { clips = JsonParser.parseString(Files.readString(ANIM_PATH)).getAsJsonObject().getAsJsonObject("animations"); } catch (IOException e) { throw new AssertionError(e); }
+        int hidden = 0;
+        for (String id : clips.keySet()) {
+            String clip = id.substring("animation.benihime.".length());
+            var doll = new BenihimeMarionetteAnimatable(); doll.setClip(clip); doll.setTick(20);
+            boolean staged = clip.equals(BenihimeMarionetteAnimatable.CLIP_ENTRANCE) || clip.equals(BenihimeMarionetteAnimatable.CLIP_DISMISS);
+            check(doll.getClip().equals(clip) && doll.curtainShown() == staged, "Curtain of " + clip);
+            if (staged) continue;
+            hidden++;
+            for (var key : clips.getAsJsonObject(id).getAsJsonObject("bones").getAsJsonObject("curtain_stage").getAsJsonObject("scale").entrySet())
+                for (JsonElement axis : key.getValue().getAsJsonObject().getAsJsonArray("vector")) check(axis.getAsDouble() == 0, "The curtain is used in " + clip);
+        }
+        check(hidden == 6, "Clips without curtain: " + hidden);
+        var leaving = new BenihimeMarionetteAnimatable(); leaving.triggerClip(BenihimeMarionetteAnimatable.CLIP_DISMISS);
+        leaving.setTick(0); check(!leaving.curtainShown(), "Shut curtain as the farewell begins");
+        leaving.setTick(3); check(leaving.curtainShown(), "No curtain in the farewell");
+        check(com.bleachmod.client.particle.BenihimeRenderer.QUEEN_LIFE > 10 + 2, "A hitch would send her away");
+    }
+
     public static void verifyAssetsAndPostureRouting() {
         try {
             check(Files.isRegularFile(GEO_PATH), "Missing " + GEO_PATH);
