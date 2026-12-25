@@ -109,7 +109,7 @@ public final class SewnWorldClient {
     /** Point in the seam, leaning a little to the west; after the name it hangs over it. */
     private static void pose(double t, boolean still, float partial) {
         double up = still ? t >= NAME / 2.0 ? 1 : 0 : lift(t), hang = up > 0 && !still ? Math.sin((world.getGameTime() % 100000 + partial) * .035) * .18 * up : 0;
-        NEEDLE.translation((float) cx, (float) (cy - SewnNeedle.SUNK + 9.5 * up + hang), (float) (cz + SewnLayout.NEEDLE - 5 * up)).rotateZ((float) Math.toRadians(8.5 - 3 * up)).rotateX((float) Math.toRadians(-3)); NEEDLE.transformPosition(EYE.set(0, (float) SewnNeedle.EYE, 0));
+        NEEDLE.translation((float) cx, (float) (cy - SewnNeedle.SUNK + 6 * up + hang), (float) (cz + SewnLayout.NEEDLE - 11 * up)).rotateZ((float) Math.toRadians(8.5 - 3 * up)).rotateX((float) Math.toRadians(-3)); NEEDLE.transformPosition(EYE.set(0, (float) SewnNeedle.EYE, 0));
     }
     private static void needle(double t, boolean still, float partial, Matrix4f projection) {
         if (needle == null) needle = keep(s -> new SewnNeedle(s).build()); pose(t, still, partial); float there = still && t > 0 && t < NAME ? (float) smooth(Math.abs(t - NAME / 2.0) / 16) : 1; if (there <= .01F) return;
@@ -158,7 +158,7 @@ public final class SewnWorldClient {
         double ox = cx - center.getX() - .5, oz = cz - center.getZ() - .5; for (var s : STEPS.all()) {
             double left = s.left(now), x = s.x() + ox, z = s.z() + oz, away = Math.sqrt(x * x + cy * cy + z * z); if (left <= .02 || away > 40) continue;
             for (int j = 0; j < 5; j++) { double u = (j - 2) / 2.0; SewnCords.point(j, x - s.dz() * u * .34 + s.dx() * u * .06, cy + .02 + .07 * (1 - u * u) * left, z + s.dx() * u * .34 + s.dz() * u * .06, .034 * left * (j == 0 || j == 4 ? .6 : 1)); } SewnCords.stroke(5, away);
-            if (s.joined()) { for (int j = 0; j < 4; j++) { double k = SewnSteps.STRIDE * j / 3; SewnCords.point(j, x - s.dx() * k, cy + .022, z - s.dz() * k, .013 * left); } SewnCords.stroke(4, away); }
+            if (s.joined()) { for (int j = 0; j < 4; j++) { double k = SewnSteps.STRIDE * j / 3; SewnCords.point(j, x - s.dx() * k, cy + .055, z - s.dz() * k, .016 * left); } SewnCords.stroke(4, away); }
         }
     }
 }

@@ -81,6 +81,8 @@ public final class SewnWorldService {
     @SubscribeEvent public static void onServerStopped(ServerStoppedEvent e) { STAGES.clear(); }
 
     // ---- the ground ----
+    /** Somebody is about to arrive: what is near the middle is tidied now, the rest while they look around. Returns where to look: at the needle. */
+    static float receive(ServerLevel level, BlockPos center, float yaw) { if (level.dimension() != BleachDimensions.INNER_WORLD_BENIHIME) return yaw; for (int i = 0; i < 25; i++) tidy(level, center, ORDER[i]); return 180; }
     /** Chunks on each side of the one in the middle: the whole room. */
     private static final int REACH = 6;
     public static final int CHUNKS = (2 * REACH + 1) * (2 * REACH + 1);
