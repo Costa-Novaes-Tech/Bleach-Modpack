@@ -27,7 +27,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public final class SewnWorldService {
     private static final class Stage {
-        final ServerPlayer player; final ServerLevel level; final BlockPos center; Kind kind = Kind.CLOSED; long since; @Nullable ZanpakutoSpiritEntity spirit;
+        final ServerPlayer player; final ServerLevel level; final BlockPos center; Kind kind = Kind.CLOSED; long since; @Nullable ZanpakutoSpiritEntity spirit; /** Chunks of the ground already looked at. */ int seen;
         Stage(ServerPlayer player, BlockPos center) { this.player = player; this.level = player.serverLevel(); this.center = center; }
         boolean valid() { return !player.isRemoved() && player.serverLevel() == level && inside(player, center); }
         Vec3 at(double x, double z) { return new Vec3(center.getX() + .5 + x, center.getY(), center.getZ() + .5 + z); }
@@ -62,14 +62,15 @@ public final class SewnWorldService {
     }
     /** Between the cloths and her place, looking at the middle. */
     private static void settle(Stage s, double way) {
-        double x = Mth.lerp(way, SewnScene.CLOTH_X, SewnScene.SPOT_X), z = Mth.lerp(way, SewnScene.CLOTH_Z, SewnScene.SPOT_Z); var at = s.at(x, z); float yaw = (float) Math.toDegrees(Math.atan2(x * way, -z)); s.spirit.moveTo(at.x, at.y, at.z, yaw, 0); s.spirit.setYBodyRot(yaw); s.spirit.setYHeadRot(yaw); s.spirit.setDeltaMovement(Vec3.ZERO);
+        double x = SewnScene.x(way), z = SewnScene.z(way); var at = s.at(x, z); float yaw = (float) Math.toDegrees(Math.atan2(x, -z)); s.spirit.moveTo(at.x, at.y, at.z, yaw, 0); s.spirit.setYBodyRot(yaw); s.spirit.setYHeadRot(yaw); s.spirit.setDeltaMovement(Vec3.ZERO);
     }
 
     @SubscribeEvent public static void onServerTick(TickEvent.ServerTickEvent e) { if (e.phase == TickEvent.Phase.END) tick(); }
     /** Public for GameTests. */
     public static void tick() {
+        var server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer(); var world = server == null ? null : server.getLevel(BleachDimensions.INNER_WORLD_BENIHIME); if (world != null) for (var p : world.players()) stage(p); // whoever comes in finds the ground tidied, scene or not
         for (var it = STAGES.values().iterator(); it.hasNext(); ) {
-            var s = it.next(); if (!s.valid()) { s.dismiss(); it.remove(); continue; } if (s.spirit != null && s.spirit.isRemoved()) s.spirit = null; long t = s.level.getGameTime() - s.since;
+            var s = it.next(); if (!s.valid()) { s.dismiss(); it.remove(); continue; } for (int i = 0; i < SLICE && s.seen < CHUNKS; i++) tidy(s.level, s.center, ORDER[s.seen++]); if (s.spirit != null && s.spirit.isRemoved()) s.spirit = null; long t = s.level.getGameTime() - s.since;
             if (s.kind == Kind.ARRIVAL) {
                 if (s.spirit == null && t >= SewnScene.BORN && t < SewnScene.ARRIVAL) { call(s, SewnScene.way(t)); s.send(); }
                 if (s.spirit != null && t <= SewnScene.THERE) settle(s, SewnScene.way(t)); if (s.spirit != null && t == SewnScene.THERE - 4) s.spirit.setStance(ZanpakutoSpiritEntity.Stance.GUARD);
@@ -83,6 +84,10 @@ public final class SewnWorldService {
     /** Chunks on each side of the one in the middle: the whole room. */
     private static final int REACH = 6;
     public static final int CHUNKS = (2 * REACH + 1) * (2 * REACH + 1);
+    /** Chunks looked at in one tick. */
+    private static final int SLICE = 6;
+    /** From the middle outwards. */
+    private static final int[] ORDER = java.util.stream.IntStream.range(0, CHUNKS).boxed().sorted(Comparator.comparingDouble(i -> Math.hypot(i % (2 * REACH + 1) - REACH + .5, i / (2 * REACH + 1) - REACH + .5))).mapToInt(i -> i).toArray();
     /**
      * Makes one chunk of a place as it should be: floor where it belongs and nothing above it. The world is made that way, so this only finds work where a
      * chunk is older than this floor or something was left behind. {@code index}: 0 to {@link #CHUNKS}, from any corner. Returns how many blocks were wrong.

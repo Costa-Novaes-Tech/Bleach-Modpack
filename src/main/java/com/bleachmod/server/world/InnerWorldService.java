@@ -166,7 +166,7 @@ public final class InnerWorldService {
      * The place of this visit: the player's own when the world border holds it and nobody else is there, otherwise the free
      * place nearest the middle of the border (borrowed for this visit; the player's own place does not change).
      */
-    private static Optional<BlockPos> place(ServerPlayer player, ServerLevel level) {
+    static Optional<BlockPos> place(ServerPlayer player, ServerLevel level) {
         BlockPos own = InnerWorldSlots.center(InnerWorldSlots.get(player.server).slot(player.getUUID()));
         if (fits(level, own) && !occupied(player, level, own)) return Optional.of(own);
         var border = level.getWorldBorder();
@@ -217,10 +217,11 @@ public final class InnerWorldService {
         level.getChunk(center);
         var spot = DangaiPassageService.findSafe(center, 0, 6, 2, 8, pos -> CampaignActivities.safeArrival(player, level, pos));
         if (spot.isEmpty()) return Block.UNAVAILABLE;
+        float yaw = MirrorWorldPlaces.receive(player, level, center, player.getYRot()); // The place is whole before anybody is in it.
 
         // Written before the move: from here on the save always knows the way back.
         data.getInnerWorld().begin(snapshot(player, data, level, center));
-        mover.teleport(player, level, Vec3.atBottomCenterOf(spot.get()), player.getYRot());
+        mover.teleport(player, level, Vec3.atBottomCenterOf(spot.get()), yaw);
         if (player.serverLevel() != level) {
             data.getInnerWorld().end();
             return Block.UNAVAILABLE;

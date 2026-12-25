@@ -28,7 +28,7 @@ public final class MirrorGameTests {
         for (var p : parts) {
             int x = p.at().getX(), y = p.at().getY(), z = p.at().getZ(); if (y > 0) up++; if (y < 0) down++;
             h.assertTrue(y <= MirrorAvenue.TOP && y >= -MirrorAvenue.DEEP && Math.abs(x) <= MirrorAvenue.HALF, "Outside of its place: " + p.at());
-            if (p.state().is(Blocks.CHERRY_LEAVES)) h.assertTrue(y >= MirrorAvenue.LOWEST_LEAF, "Leaf in the way of a fighter"); if (y > 0 && y < MirrorAvenue.LOWEST_LEAF) h.assertTrue(Math.abs(x) >= 17, "Something solid inside of the 34 free blocks");
+            if (p.state().is(Blocks.CHERRY_LEAVES) || p.state().is(ModBlocks.INNER_BLOSSOM.get())) h.assertTrue(y >= MirrorAvenue.LOWEST_LEAF, "Leaf in the way of a fighter"); if (y > 0 && y < MirrorAvenue.LOWEST_LEAF) h.assertTrue(Math.abs(x) >= 17, "Something solid inside of the 34 free blocks");
         }
         int trees = MirrorAvenue.PAIRS * 2; h.assertTrue(up / trees > 500 && up / trees < 850, "A tree has " + up / trees + " blocks"); h.assertTrue(down / trees >= 40 && down / trees <= 48, "A blade has " + down / trees + " blocks");
         h.assertTrue(plain.stream().noneMatch(p -> p.at().getY() < 0) && plain.size() == parts.size() - down, "The floor without reflection is not the same avenue"); h.succeed();

@@ -1,0 +1,1 @@
+{ "variants": { "": [ { "model": "bleachmod:block/inner_blossom" }, { "model": "bleachmod:block/inner_blossom", "y": 90 }, { "model": "bleachmod:block/inner_blossom", "y": 180 } ] } }

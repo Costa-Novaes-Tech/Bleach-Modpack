@@ -1,1 +1,13 @@
-{ "variants": { "": { "model": "bleachmod:block/inner_mirror" } } }
+{
+  "variants": {
+    "tile=0": {
+      "model": "bleachmod:block/inner_mirror"
+    },
+    "tile=1": {
+      "model": "bleachmod:block/inner_mirror_tile"
+    },
+    "tile=2": {
+      "model": "bleachmod:block/inner_mirror_none"
+    }
+  }
+}

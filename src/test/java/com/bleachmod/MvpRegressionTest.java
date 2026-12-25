@@ -69,6 +69,7 @@ public final class MvpRegressionTest {
         test("Who is hit leans, holds and stands up again",com.bleachmod.common.visual.FlowRegression::reactionHoldsThenSettles);
         test("Blade contact is where the blade enters the body",com.bleachmod.common.visual.FlowRegression::bladeContactIsWhereTheBladeEnters);
         test("Captions of reduced motion stay clear of the HUD and the crosshair",com.bleachmod.client.comfort.ReducedCaptionRegression::captionClearsHudAndCrosshair);
+        test("The great blade reads as a katana: straight body, curved point over the avenue",com.bleachmod.client.world.MirrorBladeRegression::blade);
         test("Spirits keep every bone and texture",com.bleachmod.client.spirit.SpiritModelRegression::bonesAndTexturesExist);
         test("The doll of Benihime shows only face, neck and hands",com.bleachmod.client.spirit.SpiritModelRegression::dollIsDressed);
         test("Hair, sleeves and sash of the spirits stay outside of the body",com.bleachmod.client.spirit.SpiritModelRegression::nothingHangsThroughTheBody);

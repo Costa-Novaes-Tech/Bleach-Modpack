@@ -27,5 +27,7 @@ public final class SewnWorldRegression {
         s.expire(t + 101); check(s.all().isEmpty(), "Still there after five seconds"); s.walk(1, x + 200, 0, true, t + 102); check(s.all().isEmpty(), "Carried away is not walked"); for (int i = 0; i < 20; i++) s.walk(1, x + 200 + i, 0, false, t + 103 + i); check(s.all().isEmpty(), "Stitches in the air");
     }
     /** The cloths are closed when she is put there, and gone at the end. */
-    public static void clothsHideHerBirth() { check(SewnScene.tall(SewnScene.BORN) >= 1 && SewnCloth.open(SewnScene.slit(SewnScene.BORN), 0) < .03, "Open at her birth"); check(SewnScene.way(48) == 0 && SewnCloth.open(SewnScene.slit(56), 0) * SewnCloth.WIDE > .45, "She goes through the cloth"); check(SewnScene.tall(SewnScene.ARRIVAL) == 0 && SewnScene.way(SewnScene.THERE) >= 1, "Not finished"); }
+    public static void clothsHideHerBirth() { check(SewnScene.tall(SewnScene.BORN) >= 1 && SewnCloth.open(SewnScene.slit(SewnScene.BORN), 0) < .03, "Open at her birth"); int[] sides = {0};
+        for (double t = 44; t < 86; t += .5) { double w = SewnScene.way(t), x = SewnScene.x(w) - SewnScene.CLOTH_X, z = SewnScene.z(w) - SewnScene.CLOTH_Z, at = t; double[] near = {9}; new SewnCloth((cx, cy, cz, c) -> { sides[0]++; if (cy < 2 && cz > 0) near[0] = Math.min(near[0], Math.hypot(cx - x, cz - z)); }, SewnScene.tall(t), SewnScene.slit(t), 1, 0, 0, 9).build(); check(near[0] > .36, "She goes through the cloth at " + at + ": " + near[0]); } check(sides[0] > 0, "No cloth"); // every corner of the real cloth against her body
+        check(SewnScene.tall(SewnScene.ARRIVAL) == 0 && SewnScene.way(SewnScene.THERE) >= 1, "Not finished"); }
 }

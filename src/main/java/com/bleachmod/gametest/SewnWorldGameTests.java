@@ -47,6 +47,20 @@ public final class SewnWorldGameTests {
         h.assertTrue(wrong == 71, "Blocks put right: " + wrong); h.assertTrue(again == 0, "A clean place was changed: " + again); h.assertTrue(level.getBlockState(c.offset(-7, 12, 9)).isAir() && level.getBlockState(c.offset(4, -1, 5)) == SewnLayout.floor(c.getX() + 4, c.getZ() + 5) && level.getBlockState(c.offset(3, -1, -30)).is(ModBlocks.SEWN_FLOOR.get()), "Still dirty"); h.succeed();
     }
 
+    /** The only place inside a small border was left dirty by somebody: the visitor who borrows it finds it as new. */
+    @GameTest(template = "empty", batch = "sewn_world") public static void borrowedDirtyPlaceIsTidied(GameTestHelper h) {
+        var level = sewn(h); var slots = InnerWorldSlots.get(level.getServer()); var c = InnerWorldSlots.center(0); var border = level.getWorldBorder(); double size = border.getSize(), bx = border.getCenterX(), bz = border.getCenterZ(); var p = new Visitor(h.getLevel()); while (slots.slot(p.getUUID()) == 0) p = new Visitor(h.getLevel()); p.setPos(h.absoluteVec(new Vec3(1.5, 2, 1.5)));
+        var data = com.bleachmod.common.data.PlayerCapability.get(p).orElseThrow(() -> new IllegalStateException("Missing capability")); data.initializeShinigami();
+        for (int y = 0; y < 9; y++) level.setBlock(c.offset(11, y, -11), Blocks.STONE.defaultBlockState(), 2); level.setBlock(c.offset(-3, -1, 2), Blocks.SMOOTH_BASALT.defaultBlockState(), 2);
+        InnerWorldService.useForTest((who, to, at, yaw) -> ((Visitor) who).go(to, BlockPos.containing(at)));
+        try {
+            border.setCenter(0, 0); border.setSize(200); h.assertTrue(InnerWorldService.enter(p, data, "benihime") == InnerWorldService.Block.OK && InnerWorldService.visitCenter(data.getInnerWorld().session()).equals(c), "Did not borrow the only place"); h.assertTrue(SewnWorldService.arrive(p), "No arrival in a borrowed place"); for (int i = 0; i < 30; i++) SewnWorldService.tick();
+            h.assertTrue(level.getBlockState(c.offset(11, 4, -11)).isAir() && level.getBlockState(c.offset(-3, -1, 2)).is(ModBlocks.SEWN_FLOOR.get()), "The borrowed place is still dirty");
+            h.assertTrue(InnerWorldService.leave(p, data) != InnerWorldService.Way.NONE, "Could not leave"); SewnWorldService.tick(); h.assertTrue(SewnWorldService.state(p) == null, "The visit left something");
+        } finally { border.setCenter(bx, bz); border.setSize(size); InnerWorldService.useForTest(null); p.discard(); }
+        h.succeed();
+    }
+
     /** Outside of the sewn world nothing begins. */
     @GameTest(template = "empty", batch = "sewn_world") public static void scenesNeedTheSewnWorld(GameTestHelper h) { var p = new Visitor(h.getLevel()); h.assertTrue(!SewnWorldService.arrive(p) && !SewnWorldService.name(p) && !SewnWorldService.reset(p) && SewnWorldService.state(p) == null, "A scene began outside"); h.succeed(); }
 

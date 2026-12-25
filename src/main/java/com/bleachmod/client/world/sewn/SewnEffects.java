@@ -16,7 +16,7 @@ import org.joml.*;
 public final class SewnEffects extends DimensionSpecialEffects {
     /** Where the black fog begins and where it is whole. */
     static final float FOG_FROM = 26, FOG_TO = 96;
-    private static final Vector3f LIGHT = new Vector3f(1, .965F, .93F), OPEN = new Vector3f(1, .90F, .87F);
+    private static final Vector3f LIGHT = new Vector3f(1, .95F, .905F), OPEN = new Vector3f(1, .885F, .85F);
     private SewnEffects() { super(Float.NaN, false, SkyType.NONE, false, false); }
 
     @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
