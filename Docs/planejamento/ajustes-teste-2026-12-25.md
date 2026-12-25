@@ -116,3 +116,10 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 - **Vida do inimigo:** Hollows, Hollow chefe, Acidwire, Shrieker, Grand Fisher, Menos e Renji, ao mirar ou por 4 segundos após o dano (6 nos chefes). Atores de treino e espíritos, só após o dano. Nunca em NPCs, almas, aliados, isca, dragão de gelo e criaturas de fora do mod. Até 6 barras.
 - **Conferido forçando o estado no cliente de teste:** carga subindo no círculo e stamina esgotada.
 - **Falta ver em jogo:** ordem do Denreishinki no novo cartão, caminho fixado e Quincy.
+
+## 7. Fome e círculo da transformação (a aprovar)
+
+Pedido do usuário depois de ver o HUD no jogo. Rascunhos feitos com `hud_circulo.py`; nada programado.
+
+- **Fome:** em combate, sobe para cima dos itens 5 a 9. [Duas opções](ajustes-teste/fome-opcoes.jpg): A, dez bolinhos de arroz; B (recomendada), barra no nosso estilo. Só muda o desenho; a fome continua igual.
+- **Círculo:** hoje toda Shikai é rosa e toda Bankai é roxa. [Ideia](ajustes-teste/circulo-ideia.jpg): cor e emblema próprios de cada Zanpakutō; na Bankai, outro emblema, segundo anel e mais chamas. Os emblemas do rascunho são ícones de técnicas que o mod já tem, só para mostrar a ideia. Os definitivos saem de estudo da obra pelo `bleach-designer`, com os quadros abertos.
