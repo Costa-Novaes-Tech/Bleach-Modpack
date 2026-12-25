@@ -142,6 +142,33 @@ public final class StoryQuestGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void openingCompassFollowsTheHollowThenReturnsToRukia(GameTestHelper helper) {
+        var player = player(helper); var npc = rukia(helper, "karakura_inicio"); player.setPos(npc.position());
+        for (int x = 4; x <= 10; x++) for (int z = -2; z <= 4; z++) helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+        String key = RukiaOpeningQuest.KEY;
+        var quest = QuestRegistry.getQuest(key);
+        var quests = PlayerCapability.get(player).orElseThrow(IllegalStateException::new).getPlayerQuestData();
+        var sites = com.bleachmod.common.world.KarakuraSites.get(player.server);
+        QuestService.startQuest(player, key, npc);
+        RukiaOpeningQuest.dialogue(player, npc);
+        var boss = ownedBoss(helper, player);
+        boss.finishEntrance();
+        boss.setPos(boss.position().add(1, 0, 0));
+        com.bleachmod.server.events.QuestNavigationEvents.refresh(player);
+        var enemy = quests.getWaypoint(key);
+        helper.assertTrue(enemy != null && boss.getUUID().equals(enemy.entityId()) && boss.blockPosition().equals(enemy.pos())
+                && "entity.bleachmod.hollow_boss".equals(QuestTimeline.where(quest, QuestStatus.ACCEPTED, enemy, sites).nameKey()),
+                "Compass did not follow and name the opening Hollow");
+        boss.hurt(helper.getLevel().damageSources().playerAttack(player), 100000);
+        var target = quests.getWaypoint(key);
+        helper.assertTrue(RukiaOpeningQuest.stage(quests.getProgress(key)) == 2 && target != null
+                && npc.getUUID().equals(target.entityId()) && npc.blockPosition().equals(target.pos())
+                && "entity.bleachmod.npc_rukia".equals(QuestTimeline.where(quest, QuestStatus.ACCEPTED, target, sites).nameKey()),
+                "Compass did not return to the original Rukia after victory");
+        npc.discard(); player.discard(); helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void realOpeningEncounterIsOwnedUniqueAndCompletes(GameTestHelper helper) {
         var player = player(helper); var npc = rukia(helper, "karakura_inicio"); player.setPos(npc.position());
         helper.assertTrue(player.getInventory().countItem(com.bleachmod.init.ModItems.ASAUCHI.get()) == 0, "Character initialization gave Asauchi");
@@ -331,7 +358,12 @@ public final class StoryQuestGameTests {
         var attempt = p.getAttemptId();
         RukiaOpeningQuest.recoverMissingEncounter(player, npc);
         helper.assertTrue(p.isEncounterStarted() && attempt.equals(p.getAttemptId()), "Talking reset a living boss");
-        ownedBoss(helper, player).discard();
+        var boss = ownedBoss(helper, player);
+        boss.discard();
+        com.bleachmod.server.events.QuestNavigationEvents.refresh(player);
+        var last = data.getPlayerQuestData().getWaypoint(RukiaOpeningQuest.KEY);
+        helper.assertTrue(last != null && boss.getUUID().equals(last.entityId()) && boss.blockPosition().equals(last.pos()),
+                "Compass lost the last known position before the encounter reset");
         npc.mobInteract(player, net.minecraft.world.InteractionHand.MAIN_HAND);
         helper.assertTrue(RukiaOpeningQuest.isRetryPending(p) && p.getObjectiveProgress(0) == 1, "Missing boss remained stuck");
         RukiaOpeningQuest.dialogue(player, npc);

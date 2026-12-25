@@ -222,10 +222,11 @@ public final class QuestTimeline {
         if (waypoint == null) return null;
         if (RukiaOpeningQuest.SHRIEKER_ACTOR.equals(waypoint.npcId()) && RukiaOpeningQuest.isChad(quest))
             return "entity.bleachmod.story_shrieker";
+        if (CampaignMission.ENEMY_MARKER.equals(waypoint.npcId()) && quest.getObjectives().size() > 1
+                && quest.getObjectives().get(1) instanceof KillObjective kill)
+            return "entity." + kill.getEntityId().replace(':', '.');
         if (!CampaignMission.manages(quest)) return null;
         return switch (waypoint.npcId()) {
-            case CampaignMission.ENEMY_MARKER -> quest.getObjectives().size() > 1 && quest.getObjectives().get(1) instanceof KillObjective kill
-                    ? "entity." + kill.getEntityId().replace(':', '.') : null;
             case CampaignMission.CHECKPOINT_MARKER -> "hud.bleachmod.campaign.checkpoint";
             case CampaignMission.FINISH_MARKER -> "hud.bleachmod.campaign.finish";
             case "story_training_ururu", "story_training_urahara" -> "entity.bleachmod." + waypoint.npcId();

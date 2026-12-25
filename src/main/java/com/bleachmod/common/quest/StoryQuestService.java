@@ -56,26 +56,27 @@ public final class StoryQuestService {
     public static QuestWaypoint encounterWaypoint(ServerPlayer player, Quest quest, QuestProgress progress) {
         if (CampaignMission.manages(quest) && progress.isEncounterStarted() && progress.matchesDefinition(quest)) {
             if (!CampaignMission.isEncounter(quest)) return CampaignActivities.waypoint(player, quest, progress);
-            if (quest.getObjectives().get(1) instanceof KillObjective && player.serverLevel() == encounterLevel(player, quest)) {
+            if (CampaignMission.stage(quest, progress) != 1 || !(quest.getObjectives().get(1) instanceof KillObjective)) return null;
+            if (player.serverLevel() == encounterLevel(player, quest)) {
                 var actor = progress.campaignActors().stream().map(player.serverLevel()::getEntity)
                         .filter(entity -> entity != null && entity.isAlive()).min(java.util.Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
                 if (actor != null) return new QuestWaypoint(actor.getUUID(), CampaignMission.ENEMY_MARKER,
                         quest.getStory().dimension(), actor.blockPosition(), quest.getStory().targetContext());
             }
-            return null;
+            var last = PlayerCapability.get(player).map(data -> data.getPlayerQuestData().getWaypoint(quest.getQuestKey())).orElse(null);
+            return last != null && progress.campaignActors().contains(last.entityId()) ? last : null;
         }
         String marker;
         if (KonSchoolQuest.isStaged(quest) && KonSchoolQuest.combatActive(quest, progress)) {
             marker = KonSchoolQuest.HOLLOW_WAYPOINT;
-        } else if (RukiaOpeningQuest.isChad(quest) && RukiaOpeningQuest.isStaged(quest)
+        } else if (RukiaOpeningQuest.isStaged(quest)
                 && progress.matchesDefinition(quest) && progress.isEncounterStarted() && RukiaOpeningQuest.stage(progress) == 1) {
-            marker = RukiaOpeningQuest.SHRIEKER_ACTOR;
+            marker = RukiaOpeningQuest.isChad(quest) ? RukiaOpeningQuest.SHRIEKER_ACTOR : CampaignMission.ENEMY_MARKER;
         } else return null;
         if (progress.getEncounterActor() == null) return null;
         var story = quest.getStory();
         var level = encounterLevel(player, quest);
-        if (level == null) return null;
-        var actor = level.getEntity(progress.getEncounterActor());
+        var actor = level == null ? null : level.getEntity(progress.getEncounterActor());
         if (actor != null && actor.isAlive()) progress.trackEncounter(actor);
         return progress.getEncounterPos() == null ? null : new QuestWaypoint(progress.getEncounterActor(),
                 marker, story.dimension(), progress.getEncounterPos(), story.targetContext());

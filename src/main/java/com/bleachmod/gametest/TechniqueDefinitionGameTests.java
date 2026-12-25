@@ -16,6 +16,15 @@ import java.util.UUID;
 @PrefixGameTestTemplate(false)
 public final class TechniqueDefinitionGameTests {
     @GameTest(template = "empty", batch = "definitions")
+    public static void formWheelChecksTechniquesForTheActiveForm(GameTestHelper h) {
+        h.assertTrue(!TechniqueDefinitions.hasActiveTechniques(CharacterData.ASAUCHI, "sealed"), "Asauchi needs the practice hint");
+        h.assertTrue(!TechniqueDefinitions.hasActiveTechniques(CharacterData.NOZARASHI, "unknown"), "Missing form needs the practice hint");
+        h.assertTrue(TechniqueDefinitions.hasActiveTechniques(CharacterData.RYUJIN, "sealed"), "Unavailable slots must not hide real cuts");
+        h.assertTrue(TechniqueDefinitions.hasActiveTechniques(CharacterData.NOZARASHI, "shikai"), "Shikai has active techniques");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "definitions")
     public static void everyKitCastUsesItsDefinitionAndKeepsTestOverrides(GameTestHelper h) {
         for (var definition : TechniqueDefinitions.all()) {
             // Supported three-charge corridor has its own terrain and cooldown-batch fixtures.

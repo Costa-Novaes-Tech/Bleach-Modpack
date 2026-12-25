@@ -78,6 +78,14 @@ public final class TechniqueDefinitions {
         if (entries.putIfAbsent(key, definition) != null) throw new IllegalStateException("Duplicate technique: " + key);
     }
     public static Optional<Definition> find(String identity, String form, int slot) { return Optional.ofNullable(DEFINITIONS.get(new Key(identity, form, slot))); }
+    public static boolean hasActiveTechniques(String identity, String form) {
+        if (CharacterData.ASAUCHI.equals(identity)) return false;
+        for (int slot = 1; slot <= 4; slot++) {
+            Definition definition = DEFINITIONS.get(new Key(identity, form, slot));
+            if (definition != null && !"unavailable".equals(definition.id())) return true;
+        }
+        return false;
+    }
     public static Definition require(String identity, String form, int slot) {
         return find(identity, form, slot).orElseThrow(() -> new IllegalArgumentException("Unknown technique definition"));
     }

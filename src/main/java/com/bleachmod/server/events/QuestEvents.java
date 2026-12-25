@@ -160,7 +160,10 @@ public class QuestEvents {
                     }
                     int before = progress.getObjectiveProgress(i);
                     QuestService.incrementObjective(killer, data, questKey, quest, i, 1);
-                    if (progress.getObjectiveProgress(i) > before) progress.forgetCampaignActor(killed.getUUID());
+                    if (progress.getObjectiveProgress(i) > before) {
+                        progress.forgetCampaignActor(killed.getUUID());
+                        if (quest.isStory() && progress.getStatus() == QuestStatus.ACCEPTED) QuestNavigationEvents.refresh(killer);
+                    }
                     if (!quest.isParallelObjectives()) break;
                 }
             }

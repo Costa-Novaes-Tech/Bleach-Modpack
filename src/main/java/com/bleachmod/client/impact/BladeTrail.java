@@ -37,6 +37,9 @@ public final class BladeTrail {
     /** The strike begins when the tip comes forward again after the wind-up, from less than BEHIND blocks in front of the body unless it is a thrust (that one is only real if the tip got STRETCHED blocks ahead; before that the arm is just swaying), not before these ticks of the swing, and lasts at most this long or until the arm has been STILL, in blocks per tick at the tip, for STOPPED ticks: after the body the blade goes on much slower than it came. */
     private static final double READY = 1.6, FORWARD = .7, STRIKE = 2.6, BEHIND = 1, STRETCHED = 2.1, STOPPED = .4, STILL = .9, HAMMER_BEFORE = 1.6, HAMMER_AFTER = 3;
 
+    // Scale the local first-person plate around the tip, including its glow and camera-facing edge.
+    private static final double PLATE_VIEW_WIDTH = .23, PLATE_VIEW_LIFE = 1.5, PLATE_VIEW_PIECES = 3;
+
     /** Ring of blade positions of one player. In the vanilla first person hand they are in view space; otherwise in the world. */
     private static final class Track {
         final double[] time = new double[SAMPLES]; final double[][] at = new double[SAMPLES][6]; final boolean[] cut = new boolean[SAMPLES]; int head = -1, count; boolean view, swinging; TrailShape shape; String name;
@@ -80,6 +83,9 @@ public final class BladeTrail {
         TrailShape own = stack.is(ModItems.SENBONZAKURA.get()) ? TrailShape.PETAL : stack.is(ModItems.HYORINMARU.get()) ? TrailShape.ICE : stack.is(ModItems.RYUJIN_JAKKA.get()) ? TrailShape.FIRE : stack.is(ModItems.BENIHIME.get()) ? TrailShape.THREAD : null;
         return own == null ? null : PlayerCapability.get(who instanceof net.minecraft.world.entity.player.Player p ? p : null).map(d -> d.getCharacter().getActiveForm().equals("sealed")).orElse(true) ? TrailShape.KATANA : own;
     }
+    private static boolean localPlate(Minecraft mc, Track t, int key) {
+        return t.shape == TrailShape.PLATE && key >= 0 && mc.player != null && key == mc.player.getId() && mc.options.getCameraType().isFirstPerson();
+    }
     private static double clock(int id, float partial) { return ImpactClock.ticks() + partial - ImpactClock.lag(id, partial); }
 
     public static void capture(LivingEntity who, ItemStack stack, ItemDisplayContext context, boolean left, PoseStack pose) {
@@ -110,7 +116,7 @@ public final class BladeTrail {
         if (big && !hand) ImpactClock.swept(p, b, a, t.time[t.index(1)], now);
         if (t.cut[t.head]) {
             if (!hand) { double l = Math.max(.01, Math.sqrt(dx * dx + dz * dz)); t.sweepX = dx / l; t.sweepZ = dz / l; t.sweepTime = ImpactClock.ticks(); }
-            shed(t, b, a, dt, gone, mc);
+            shed(t, b, a, dt, gone, mc, localPlate(mc, t, p.getId()));
         }
         captureNs += System.nanoTime() - began;
     }
@@ -133,8 +139,10 @@ public final class BladeTrail {
             if (pass == 1 && light <= 0) break; out = null;
             for (var it = TRACKS.entrySet().iterator(); it.hasNext(); ) {
                 var entry = it.next(); var t = entry.getValue(); int id = entity(entry.getKey()); var who = mc.level.getEntity(id); if (who == null) { it.remove(); continue; } if (t.count < 2 || t.shape == null || who.distanceToSqr(camX, camY, camZ) > RANGE * RANGE) continue;
-                if (t.view && !(who == mc.player && mc.options.getCameraType().isFirstPerson())) continue; double now = clock(id, e.getPartialTick()); if (now - t.time[t.head] > t.shape.life + 1) continue;
-                EVEN = t.even; if (pass == 0) t.shaped = arc(t, now) > 0; if (!t.shaped) continue; if (out == null) out = buffers.getBuffer(pass == 0 ? BODY : LIGHT); white = t.shape == TrailShape.PETAL && com.bleachmod.client.particle.HakuteikenLight.phase(id) == com.bleachmod.client.particle.HakuteikenLight.FORM; ribbon(t, view, out, pass == 1 ? light : 0);
+                if (t.view && !(who == mc.player && mc.options.getCameraType().isFirstPerson())) continue;
+                boolean compact = localPlate(mc, t, entry.getKey()); double life = compact ? PLATE_VIEW_LIFE : t.shape.life;
+                double now = clock(id, e.getPartialTick()); if (now - t.time[t.head] > life + 1) continue;
+                EVEN = t.even; if (pass == 0) t.shaped = arc(t, now, life) > 0; if (!t.shaped) continue; if (out == null) out = buffers.getBuffer(pass == 0 ? BODY : LIGHT); white = t.shape == TrailShape.PETAL && com.bleachmod.client.particle.HakuteikenLight.phase(id) == com.bleachmod.client.particle.HakuteikenLight.FORM; ribbon(t, view, out, pass == 1 ? light : 0, life, compact);
             }
             if (pass == 0) out = loose(ImpactClock.ticks() + e.getPartialTick(), view, out, buffers);
             if (out != null) { long t = System.nanoTime(); buffers.endBatch(pass == 0 ? BODY : LIGHT); spent += System.nanoTime() - t; }
@@ -145,11 +153,11 @@ public final class BladeTrail {
 
     // ---- shape: guard, tip, age and distance along the tip; first every sample joined by arcs, then evenly spaced and smoothed ----
     private static final double[][] RAW = new double[FINE][8], NEXT = new double[COLUMNS][8]; private static double[][] EVEN; private static final double[] C = new double[6];
-    private static int arc(Track t, double now) {
+    private static int arc(Track t, double now, double life) {
         if (thrusts(t)) return lance(t, now);
         int n = 0;
         for (int back = 0; back < t.count - 1 && n < FINE - 14; back++) {
-            int a = t.index(back), b = t.index(back + 1); if (!t.cut[a]) { if (n > 0) break; continue; } if (now - t.time[a] > t.shape.life) break;
+            int a = t.index(back), b = t.index(back + 1); if (!t.cut[a]) { if (n > 0) break; continue; } if (now - t.time[a] > life) break;
             double[] A = t.at[a], Z = t.at[b]; double far = Math.sqrt((A[3] - Z[3]) * (A[3] - Z[3]) + (A[4] - Z[4]) * (A[4] - Z[4]) + (A[5] - Z[5]) * (A[5] - Z[5])); int steps = Math.max(1, Math.min(12, (int) Math.ceil(far / .2)));
             for (int k = n == 0 ? 0 : 1; k <= steps; k++) { double f = k / (double) steps; BladeContact.between(A, Z, f, C); double[] c = RAW[n]; System.arraycopy(C, 0, c, 0, 6); c[6] = now - (t.time[a] + (t.time[b] - t.time[a]) * f); double[] p = RAW[Math.max(0, n - 1)]; c[7] = n == 0 ? 0 : p[7] + Math.sqrt((c[3] - p[3]) * (c[3] - p[3]) + (c[4] - p[4]) * (c[4] - p[4]) + (c[5] - p[5]) * (c[5] - p[5])); n++; }
         }
@@ -176,7 +184,7 @@ public final class BladeTrail {
     private static boolean white;
     private static final float[] IN = new float[3], OUT = new float[3], LAST_IN = new float[3], LAST_OUT = new float[3];
     /** {@code light} 0: the body. Otherwise the additive layer at that strength. */
-    private static void ribbon(Track t, Matrix4f view, VertexConsumer out, float light) {
+    private static void ribbon(Track t, Matrix4f view, VertexConsumer out, float light, double life, boolean compact) {
         var shape = t.shape; quads += COLUMNS - 1; float row = (white ? TrailShape.KATANA : shape).row() / (float) ROWS, lastU = 0; int lastColor = 0, lastAlpha = 0; boolean glow = light > 0; double widen = thrusts(t) && !t.view && Minecraft.getInstance().options.getCameraType().isFirstPerson() ? 1.35 : 1;
         for (int i = 0; i < COLUMNS; i++) {
             double[] c = EVEN[i], q = EVEN[Math.min(COLUMNS - 1, i + 1)], p = EVEN[Math.max(0, i - 1)]; double bx = c[3] - c[0], by = c[4] - c[1], bz = c[5] - c[2], length = Math.max(.01, Math.sqrt(bx * bx + by * by + bz * bz)), vx = p[3] - q[3], vy = p[4] - q[4], vz = p[5] - q[5], v = Math.max(1e-6, Math.sqrt(vx * vx + vy * vy + vz * vz));
@@ -184,8 +192,9 @@ public final class BladeTrail {
             double along = Math.abs(bx * vx + by * vy + bz * vz) / (length * v), thrust = smooth((along - .62) / .3); double ex = c[3] - (t.view ? 0 : camX), ey = c[4] - (t.view ? 0 : camY), ez = c[5] - (t.view ? 0 : camZ), sx = vy * ez - vz * ey, sy = vz * ex - vx * ez, sz = vx * ey - vy * ex, s = Math.max(1e-6, Math.sqrt(sx * sx + sy * sy + sz * sz));
             // A flat cut at eye height shows only its edge: it leans towards the camera just enough to be seen.
             double nx = by * vz - bz * vy, ny = bz * vx - bx * vz, nz = bx * vy - by * vx, facing = Math.abs(nx * ex + ny * ey + nz * ez) / Math.max(1e-6, Math.sqrt((nx * nx + ny * ny + nz * nz) * (ex * ex + ey * ey + ez * ez))); if (thrust < 1) thrust = Math.max(thrust, .55 * smooth((.34 - facing) / .26));
-            double u = i / (COLUMNS - 1.0), age = Math.max(0, Math.min(1, c[6] / shape.life)), taper = Math.sqrt(smooth(u / .16)) * Math.pow(Math.max(0, 1 - Math.pow(u, 2.2)), .75); if (i == 0) taper = .12; // u: 0 at the blade, 1 where the strike began; thin at both ends
+            double u = i / (COLUMNS - 1.0), age = Math.max(0, Math.min(1, c[6] / life)), taper = Math.sqrt(smooth(u / .16)) * Math.pow(Math.max(0, 1 - Math.pow(u, 2.2)), .75); if (i == 0) taper = .12; // u: 0 at the blade, 1 where the strike began; thin at both ends
             double outer = 1 + shape.outer * (.35 + .65 * taper), from = outer - (outer - shape.inner) * taper * (1 - .35 * age * age), wide = (.05 + (outer - shape.inner) * length * .2) * taper * (glow ? 1.5 : 1) * widen, rise = shape.rise * age * age; if (glow) { from -= .12 * taper; outer += .14 * taper; }
+            if (compact) { from = lerp(1, from, PLATE_VIEW_WIDTH); outer = lerp(1, outer, PLATE_VIEW_WIDTH); wide *= PLATE_VIEW_WIDTH; }
             sx *= wide / s; sy *= wide / s; sz *= wide / s;
             for (int k = 0; k < 3; k++) { double g = c[k], b = k == 0 ? bx : k == 1 ? by : bz, side = k == 0 ? sx : k == 1 ? sy : sz, tip = c[k + 3], up = k == 1 && !t.view ? rise : 0; IN[k] = (float) (lerp(g + b * from, tip - side, thrust) + up * .5 - origin(t, k)); OUT[k] = (float) (lerp(g + b * outer, tip + side, thrust) + up - origin(t, k)); }
             // The texture's alpha says when each pixel goes: raising the bar with age makes the trail fall apart from its far end.
@@ -200,11 +209,11 @@ public final class BladeTrail {
     // ---- loose pieces: embers, splinters, petals, chips. A fixed pool, always in the world ----
     private static final double[] BORN = new double[LOOSE]; private static final float[][] PIECE = new float[LOOSE][11]; private static int slot; static { Arrays.fill(BORN, -1e9); }
     private static final java.util.Random RANDOM = new java.util.Random();
-    private static void shed(Track t, double[] from, double[] to, double dt, double gone, Minecraft mc) {
+    private static void shed(Track t, double[] from, double[] to, double dt, double gone, Minecraft mc, boolean compact) {
         var s = t.shape; if (s.pieces == 0) return; float share = switch (mc.options.particles().get()) { case ALL -> 1; case DECREASED -> .5F; case MINIMAL -> .15F; } * (VisualComfort.reducedMotion() ? .5F : 1);
-        t.shed += gone / 5 * s.pieces * share; RANDOM.setSeed(t.seed + t.head * 7919L); double[] c = C;
+        t.shed += gone / 5 * (compact ? PLATE_VIEW_PIECES : s.pieces) * share; RANDOM.setSeed(t.seed + t.head * 7919L); double[] c = C;
         while (t.shed >= 1) {
-            t.shed--; double f = RANDOM.nextDouble(), q = .62 + .5 * RANDOM.nextDouble(); BladeContact.between(from, to, f, c); double x = c[0] + (c[3] - c[0]) * q, y = c[1] + (c[4] - c[1]) * q, z = c[2] + (c[5] - c[2]) * q, vx = (to[3] - from[3]) / dt, vy = (to[4] - from[4]) / dt, vz = (to[5] - from[5]) / dt;
+            t.shed--; double f = RANDOM.nextDouble(), q = .62 + .5 * RANDOM.nextDouble(); if (compact) q = lerp(1, q, PLATE_VIEW_WIDTH); BladeContact.between(from, to, f, c); double x = c[0] + (c[3] - c[0]) * q, y = c[1] + (c[4] - c[1]) * q, z = c[2] + (c[5] - c[2]) * q, vx = (to[3] - from[3]) / dt, vy = (to[4] - from[4]) / dt, vz = (to[5] - from[5]) / dt;
             if (t.view) { var a = new Vector3f((float) x, (float) y, (float) z); UNVIEW.transformPosition(a); x = a.x + camX; y = a.y + camY; z = a.z + camZ; a.set((float) vx, (float) vy, (float) vz); UNVIEW.transformDirection(a); vx = a.x; vy = a.y; vz = a.z; }
             float keep = s == TrailShape.ICE ? .055F : s == TrailShape.PLATE ? .05F : .028F, spread = s == TrailShape.FIRE ? .05F : s == TrailShape.PLATE ? .1F : .035F, size = switch (s) { case FIRE -> .032F; case ICE -> .085F; case PETAL -> .085F; case PLATE -> .075F; default -> .05F; };
             float[] p = PIECE[slot]; BORN[slot] = ImpactClock.ticks() + mc.getFrameTime(); slot = (slot + 1) % LOOSE; p[0] = (float) (x - Math.floor(camX)); p[1] = (float) (y - Math.floor(camY)); p[2] = (float) (z - Math.floor(camZ)); p[3] = (float) (vx * keep + (RANDOM.nextDouble() - .5) * spread); p[4] = (float) (vy * keep + (RANDOM.nextDouble() - .3) * spread); p[5] = (float) (vz * keep + (RANDOM.nextDouble() - .5) * spread);

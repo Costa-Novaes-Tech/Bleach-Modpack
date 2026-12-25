@@ -81,3 +81,13 @@ Desenhado em 420×264 pontos, o tamanho da tela do usuário: [antes e depois](aj
 - **Missão:** cartão de três linhas por 6 segundos quando a missão ou o objetivo muda; depois, uma linha com objetivo, distância e bússola. Em combate, só o objetivo.
 - **Barra de combate:** de 69% para 58% da largura, já com o espaço do Kidō. Nada encosta na barra de vida do chefe.
 - **No código:** o HUD escolhe a própria escala em pixels inteiros da tela, sem depender da escala da interface. Os nomes das barras saem da textura e passam a seguir o idioma.
+
+## 5. Defeitos simples (etapa 2, no código desde 25/12)
+
+- **Título da roda de formas:** encolhe para caber na faixa vermelha, com a mesma largura das outras telas.
+- **Rastro da Nozarashi:** em primeira pessoa, vira uma faixa fina na ponta da lâmina: [antes e depois](ajustes-teste/golpe-nozarashi-antes-e-depois.jpg). Terceira pessoa, dano e alcance não mudaram.
+- **Aviso "técnicas ainda não disponíveis":** só aparece quando a forma não tem técnica.
+- **Bússola:** aponta para o inimigo enquanto o objetivo é derrotá-lo e volta para o personagem depois. Vale também para as outras missões da história com inimigo próprio.
+- **Falta:** o idioma dos nomes das barras, que entra junto com o HUD.
+
+Conferido: 796 GameTests e a regressão passando, e o golpe gravado no cliente. O título e a bússola não foram vistos na tela do jogo.
