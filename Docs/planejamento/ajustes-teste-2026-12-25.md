@@ -39,3 +39,35 @@ Pelo código, a selada executa e cobra Reiatsu, menos Ryūjin 3 e 4, que não ex
 | Senbonzakura | As quatro são as pétalas da Shikai, com a espada selada | `SenbonzakuraTechniqueService.FLOWS` é dividido pelas duas formas |
 | Benihime | Fitas finas da geometria antiga; a arte nova só existe na Shikai e na Bankai. A 3 falha sem alvo na mira | `BenihimeTechniqueService.tickAction` |
 | Nozarashi | Partículas, tremor e crateras | Visível, sem identidade própria |
+
+### Gravação no jogo (25/12)
+
+As 18 técnicas seladas existentes, em primeira pessoa e de lado, com o alvo a 5 blocos: [Benihime](ajustes-teste/selada-benihime-antes.jpg), [Senbonzakura](ajustes-teste/selada-senbonzakura-antes.jpg), [Hyōrinmaru](ajustes-teste/selada-hyorinmaru-antes.jpg), [Ryūjin](ajustes-teste/selada-ryujin_jakka-antes.jpg) e [Nozarashi](ajustes-teste/selada-nozarashi-antes.jpg).
+
+- **Ryūjin 1 e 2, Hyōrinmaru 1 e 2:** o alvo pisca em vermelho e nada mais aparece. Causam 3 de dano.
+- **Hyōrinmaru 4:** nada visível. **3:** poucos cristais, e nada em primeira pessoa.
+- **Benihime 1:** uma linha fina aparece no ar, atrás do alvo, e não causou dano. **2, 3 e 4:** faixas chapadas, sem textura.
+- **Senbonzakura:** as pétalas da Shikai, com a espada ainda inteira na mão.
+- **Nozarashi:** muita partícula. A 1 e a 4 não acertaram a 5 blocos, porque o alcance delas é 4,5.
+
+**Limite do teste:** a gravação esconde a mão e a espada em primeira pessoa. Por isso ela não reproduz o A3, que está no print do usuário. Placa de vídeo e áudio reais também não foram testados.
+
+## 3. Proposta de ordem (a aprovar)
+
+| Etapa | O que entra | Primeiro passo |
+|---|---|---|
+| **1. HUD** | A4 e A7, no tamanho da tela do usuário. Passa na frente da tela da Zanpakutō | Imagem para aprovar |
+| **2. Defeitos sem desenho** | A2, A3, aviso antigo da roda, bússola e idioma das barras | Código direto |
+| **3. Telas dos personagens** | A1 e A6; depois raça, aparência, primeira Zanpakutō e conforto visual | Imagem para aprovar |
+| **4. Agulha e fio** | A5: o fio passa por dentro do buraco, e todo movimento tem uma causa visível | Ficha do `bleach-designer` |
+| **5. Regra de balanceamento** | A10, primeiro no papel: dano por forma e técnica, SP, vida dos inimigos, Kidō | Tabela para aprovar |
+| **6. Zanpakutōs seladas** | A8 e A9, uma por vez: Benihime, Senbonzakura, Hyōrinmaru, Ryūjin e Nozarashi | Estudo da obra e ficha de cada uma |
+| **7. Volta ao B4** | Tela da Zanpakutō, duelo do nome e trava da Shikai | Plano atual |
+
+A etapa 5 vem antes da 6 porque as seladas novas já devem nascer com o dano certo.
+
+**Decisões do usuário, com a recomendação:**
+1. O HUD passa na frente da tela da Zanpakutō. **Sim.**
+2. A Senbonzakura selada deixa de usar pétalas, que são da Shikai, e ganha técnicas de espada. Quem já comprou continua com os espaços. **Sim.**
+3. Do Dragon Mine Z vem a lógica (preço, prêmio e inimigo crescendo juntos), não os números. **Sim.**
+4. Técnica pode cobrir a tela; golpe comum e HUD, não. **Sim.**
