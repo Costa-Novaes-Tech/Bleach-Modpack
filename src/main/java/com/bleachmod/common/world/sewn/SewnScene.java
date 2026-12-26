@@ -35,10 +35,10 @@ public final class SewnScene {
     public static double z(double t) { double wait = CLOTH_Z + .3 + (WAIT - .3) * smooth((t - 32) / 9); return wait + (SPOT_Z - wait) * way(t); }
 
     // ---- the name ----
-    /** 0..1: how far the needle is out of the floor and up. */
-    public static double lift(double t) { return smooth(t / 40); }
+    /** 0..1: how far the needle is out of the floor and up. Nothing lifts it before the thread does. */
+    public static double lift(double t) { return smooth((t - 34) / 26); }
     /** 0..1: how much of the stitch {@code i} of {@code n} has been pulled out, one after the other from the needle to the top of the sky. */
-    public static double loose(int i, int n, double t) { return smooth((t - 8 - 38.0 * i / Math.max(1, n)) / 7); }
+    public static double loose(int i, int n, double t) { return smooth((t - 20 - 23.0 * i / Math.max(1, n)) / 2.5); }
     /** 0..1: how open the sky is at that height: 0 at the floor, 1 at the top. It opens from below. */
     public static double door(double height, double t) { return smooth((t - 28 - 16 * height) / 34); }
 }

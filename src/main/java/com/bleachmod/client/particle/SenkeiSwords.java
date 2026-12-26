@@ -207,6 +207,7 @@ public final class SenkeiSwords {
     /** Whatever was gathered is not drawn. */
     static void drop() { used = 0; }
     static void hand(VertexConsumer to) { hand(to, false); }
+    static int pending() { return used / 16; }
     /** {@code keep}: the same corners go once more. */
     static void hand(VertexConsumer to, boolean keep) {
         if (used == 0) return;

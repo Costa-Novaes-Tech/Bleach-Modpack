@@ -86,6 +86,9 @@ public final class MvpRegressionTest {
         test("Stitches of the steps are few and go",com.bleachmod.client.world.sewn.SewnWorldRegression::stepsAreFewAndGo);
         test("The cloths hide the arrival of Benihime until they open",com.bleachmod.client.world.sewn.SewnWorldRegression::clothsHideHerBirth);
         test("The stitches of the sewn floor are uneven",com.bleachmod.client.world.sewn.SewnWorldRegression::stitchesOfTheFloorAreUneven);
+        test("The sewn thread goes through the eye and never through the steel",com.bleachmod.client.world.sewn.SewnWorldRegression::threadGoesThroughTheEyeAndNeverThroughTheSteel);
+        test("The sewn thread stays out of the cloths of the arrival",com.bleachmod.client.world.sewn.SewnWorldRegression::threadStaysOutOfTheCloths);
+        test("The sewn needle waits for the thread and never jumps",com.bleachmod.client.world.sewn.SewnWorldRegression::needleWaitsForTheThread);
         test("Event handlers keep unique generated names, so none is silently replaced",com.bleachmod.common.EventSubscriberNamesRegression::uniqueHandlerNames);
         test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
         test("Benihime GeckoLib marionette Pass 6 assets and posture routing stay valid",com.bleachmod.client.model.BenihimeMarionetteRegression::verifyAssetsAndPostureRouting);

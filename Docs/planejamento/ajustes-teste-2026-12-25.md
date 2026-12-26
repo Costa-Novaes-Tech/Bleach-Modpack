@@ -185,6 +185,10 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 - **Não testado:** narrador com som, outras escalas de interface e dois jogadores reais.
 
 ## 10. Agulha e fio da Benihime (etapa 4)
-- **Desenhado em 26/12.** **Aprovado pelo usuário no mesmo dia**, em programação. [Prancha](ajustes-teste/agulha/prancha-agulha.jpg), [vídeo antes e depois](ajustes-teste/agulha/previa-agulha.mp4) e [ficha](ajustes-teste/agulha/ficha-agulha.md).
+- **Desenhado em 26/12.** **Aprovado pelo usuário e programado no mesmo dia**; falta o usuário ver no jogo. [Desenho × jogo](ajustes-teste/agulha/desenho-x-jogo.jpg), [vídeo do jogo](ajustes-teste/agulha/jogo-agulha.mp4). [Prancha](ajustes-teste/agulha/prancha-agulha.jpg), [vídeo antes e depois](ajustes-teste/agulha/previa-agulha.mp4) e [ficha](ajustes-teste/agulha/ficha-agulha.md).
 - **Ideia:** um fio só fecha o mundo. Uma ponta está no alto do céu; a outra passa por dentro do olho da agulha e fica na mão da boneca. Ela abre a mão e o céu puxa.
 - **Decidido (usuário, 26/12):** o fio continua visível até o céu no fim; os pontos saem a partir do tick 20, em vez do 8 (a cena continua com 80 ticks).
+- **No jogo (26/12):** `SewnThread` calcula fio, nó e agulha a cada quadro, sem guardar estado. GameTests 814/814 e regressão 308 (+3).
+- **Mudou em relação ao desenho:** um furinho fica no pano onde a agulha estava; as cortinas da chegada são desenhadas depois do fio; a boneca é sempre animada no mundo dela, porque o fio sai dos dedos.
+- **Custo** (uma rodada, sem placa de vídeo): cena de 1,59 para 1,48 ms durante o nome; de 1,22 para 1,28 ms em repouso.
+- **Não testado:** placa de vídeo real, segundo jogador real, ver de longe (24 blocos).

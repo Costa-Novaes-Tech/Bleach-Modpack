@@ -7,8 +7,8 @@ public final class SewnNeedle extends SewnMesh {
     public static final double LENGTH = 19, SUNK = 1.3, EYE = 17.3;
     private static final int LIT = 0xF4F6FF, MIDDLE = 0xC3C9DA, SIDE = 0x8D95B0, BACK = 0x5C6483, CHANNEL = 0x747C9A;
     /** Height, half width across the eye, half depth. */
-    private static final double[][] BODY = {{0, .02, .02}, {1.2, .09, .09}, {3.2, .16, .15}, {6, .22, .20}, {10, .27, .23}, {14.2, .30, .23}, {15.4, .40, .22}};
-    private static final double[][] LOOP = {{15.4, 0, .40}, {16.2, .20, .52}, {17.0, .27, .58}, {17.8, .27, .57}, {18.4, .18, .46}, {18.75, 0, .32}}, CAP = {{18.75, .32, .20}, {19, .16, .14}};
+    static final double[][] BODY = {{0, .02, .02}, {1.2, .09, .09}, {3.2, .16, .15}, {6, .22, .20}, {10, .27, .23}, {14.2, .30, .23}, {15.4, .40, .22}};
+    static final double[][] LOOP = {{15.4, 0, .40}, {16.2, .20, .52}, {17.0, .27, .58}, {17.8, .27, .57}, {18.4, .18, .46}, {18.75, 0, .32}}, CAP = {{18.75, .32, .20}, {19, .16, .14}};
     public SewnNeedle(Sink sink) { super(sink); }
 
     public void build() {

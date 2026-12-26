@@ -33,8 +33,9 @@ public final class ZanpakutoSpiritRenderer extends MobRenderer<ZanpakutoSpiritEn
     }
     @Override public ResourceLocation getTextureLocation(ZanpakutoSpiritEntity spirit) { return texture; }
     @Override protected void scale(ZanpakutoSpiritEntity spirit, PoseStack pose, float partial) { pose.scale(size, size, size); }
-    /** Loops, tail and sword reach out of the body that can be hit. */
-    @Override public boolean shouldRender(ZanpakutoSpiritEntity spirit, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) { return super.shouldRender(spirit, frustum, x, y, z) || spirit.shouldRender(x, y, z) && frustum.isVisible(spirit.getBoundingBox().inflate(1.2).expandTowards(0, spirit.isBenihime() ? 0 : -3, 0)); }
+    /** Loops, tail and sword reach out of the body that can be hit. In her own world the thread hangs from her fingers: she is posed even out of view, or they would not be known. */
+    @Override public boolean shouldRender(ZanpakutoSpiritEntity spirit, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
+        return super.shouldRender(spirit, frustum, x, y, z) || spirit.isBenihime() && spirit.level().dimension() == com.bleachmod.server.world.BleachDimensions.INNER_WORLD_BENIHIME || spirit.shouldRender(x, y, z) && frustum.isVisible(spirit.getBoundingBox().inflate(1.2).expandTowards(0, spirit.isBenihime() ? 0 : -3, 0)); }
 
     @Override public void render(ZanpakutoSpiritEntity spirit, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         model.far = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(spirit.position()) > FAR * FAR;

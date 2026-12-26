@@ -93,7 +93,7 @@ public final class SewnRoom extends SewnMesh {
         for (int i = 0; i < SKY_STITCHES; i++) {
             double tilt = TILT[i], out = loose(FLOOR_STITCHES + i, STITCHES, t); if (Math.toDegrees(tilt) > 86 || out >= 1) continue; double r = radius(tilt), k = Math.min(1, r / 40), half = gap(tilt) + 3.0 * k / Math.max(6, r), lean = (i % 2 == 0 ? .9 : -.7) * (.7 + .6 * dice(i, 21)), dim = .55 + .45 * (1 - Math.toDegrees(tilt) / 90); int side = i % 2 == 0 ? 1 : -1;
             for (int pass = 0; pass < 3; pass++) { double w = pass == 0 ? .92 : pass == 1 ? .62 : .18; double[] p0 = null, p1 = null; int before = 0;
-                for (int j = 0; j <= 8; j++) { double u = -1 + 2 * (1 - out) * j / 8, bow = 1 - u * u, ang = tilt + (lean * u - 1.0 * bow * k) / 86, in = (2.0 + 1.5 * bow + pass * .06 + 2 * out * bow) * k, wide = w * k * (j == 0 || j == 8 ? .55 : 1) / 86; double[] a = at(side * u * half, ang - wide, in), b = at(side * u * half, ang + wide, in); int c = shade(pass == 0 ? DARK : pass == 1 ? mix(BODY, DEEP, .8 * Math.abs(u)) : mix(CORE, BODY, Math.abs(u)), dim); if (p0 != null) quad(p0, a, b, p1, before, c, c, before); p0 = a; p1 = b; before = c; } }
+                for (int j = 0; j <= 8; j++) { double u = (-1 + 2.0 * j / 8) * (1 - out), bow = 1 - u * u, ang = tilt + (lean * u - 1.0 * bow * k) / 86, in = (2.0 + 1.5 * bow + pass * .06 + 2 * out * bow) * k, wide = w * k * (j == 0 || j == 8 ? .55 : 1) / 86; double[] a = at(side * u * half, ang - wide, in), b = at(side * u * half, ang + wide, in); int c = shade(pass == 0 ? DARK : pass == 1 ? mix(BODY, DEEP, .8 * Math.abs(u)) : mix(CORE, BODY, Math.abs(u)), dim); if (p0 != null) quad(p0, a, b, p1, before, c, c, before); p0 = a; p1 = b; before = c; } }
         }
     }
 }
