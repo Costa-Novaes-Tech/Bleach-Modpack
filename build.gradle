@@ -139,6 +139,11 @@ minecraft {
                 args '--width', providers.gradleProperty('npcTalkQaWidth').getOrElse('1260'),
                         '--height', providers.gradleProperty('npcTalkQaHeight').getOrElse('792')
             }
+            if (providers.gradleProperty('sphereQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/sphere-qa')
+                property 'bleachmod.sphereQa', 'true'
+                args '--width', '1260', '--height', '792'
+            }
             if (providers.gradleProperty('innerWorldQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/inner-world-qa')
                 property 'bleachmod.innerWorldQa', 'true'

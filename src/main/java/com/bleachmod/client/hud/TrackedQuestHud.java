@@ -332,6 +332,14 @@ public final class TrackedQuestHud {
     }
 
     private static Objective objective(Quest quest, QuestProgress progress) {
+        // The cannon orb, once handed over: practise with it, then take it back to Kukaku.
+        if (CampaignMission.Activity.forQuest(quest) == CampaignMission.Activity.CANNON && progress.getSphereGauge() != null
+                || CampaignMission.Activity.forQuest(quest) == CampaignMission.Activity.CANNON && CampaignMission.stage(quest, progress) == 1) {
+            var player = Minecraft.getInstance().player;
+            boolean practise = CampaignMission.stage(quest, progress) == 0 && player != null
+                    && com.bleachmod.common.quest.CannonSphere.carries(player.getInventory());
+            return new Objective(Component.translatable("hud.bleachmod.campaign." + (practise ? "sphere_train" : "sphere_talk")));
+        }
         if (CampaignMission.manages(quest) && !progress.isEncounterStarted()) {
             if (StoryQuestService.pendingReason(quest) != null)
                 return new Objective(Component.translatable("hud.bleachmod.quests.content_pending"));

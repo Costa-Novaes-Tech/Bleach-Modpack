@@ -40,6 +40,7 @@ public final class BleachClient {
         event.registerAboveAll("bleach_tracked_quest", com.bleachmod.client.hud.TrackedQuestHud.OVERLAY);
         event.registerAboveAll("bleach_order", com.bleachmod.client.hud.OrderHud.OVERLAY);
         event.registerAboveAll("bleach_lure", com.bleachmod.client.hud.LureHud.OVERLAY);
+        event.registerAboveAll("bleach_sphere", com.bleachmod.client.sphere.SphereHud.OVERLAY);
         event.registerAboveAll("bleach_toast", com.bleachmod.client.gui.StoryToastManager.OVERLAY);
         event.registerAboveAll("bleach_damage", com.bleachmod.client.hud.DamageHud.OVERLAY);
         event.registerAboveAll("bleach_zanpakuto_guide", com.bleachmod.client.hud.ZanpakutoHud.OVERLAY);

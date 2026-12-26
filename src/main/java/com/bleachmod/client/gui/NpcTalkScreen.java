@@ -84,11 +84,9 @@ public final class NpcTalkScreen extends LayoutScreen {
         this.entityId = entityId;
     }
 
-    /** Opens the talk with an NPC; a cannon sphere in tuning goes to its own screen. */
+    /** Opens the talk with an NPC. */
     public static void open(String npcId, int entityId) {
-        NpcTalkScreen talk = new NpcTalkScreen(npcId, entityId);
-        Minecraft mc = Minecraft.getInstance();
-        mc.setScreen(talk.sphereRunning(mc) ? new NpcQuestScreen(npcId, entityId) : talk);
+        Minecraft.getInstance().setScreen(new NpcTalkScreen(npcId, entityId));
     }
 
     private PlayerData data() {
@@ -98,12 +96,6 @@ public final class NpcTalkScreen extends LayoutScreen {
     private QuestNpcEntity npc() {
         return minecraft != null && minecraft.level != null && minecraft.level.getEntity(entityId) instanceof QuestNpcEntity npc
                 ? npc : null;
-    }
-
-    private boolean sphereRunning(Minecraft mc) {
-        if (mc.player == null || mc.level == null || !(mc.level.getEntity(entityId) instanceof QuestNpcEntity npc)) return false;
-        PlayerData d = PlayerCapability.get(mc.player).orElse(null);
-        return d != null && NpcTalk.sphereQuest(d, npc) != null;
     }
 
     @Override
@@ -120,7 +112,9 @@ public final class NpcTalkScreen extends LayoutScreen {
         QuestNpcEntity npc = npc();
         if (d == null || npc == null) return new View(null, List.of(), Component.empty(), List.of());
         List<NpcTalk.Topic> topics = new ArrayList<>(NpcTalk.topics(d, npc,
-                OrderProgression.count(minecraft.player.getInventory(), ModItems.MASK_FRAGMENT.get())));
+                new NpcTalk.Pockets(OrderProgression.count(minecraft.player.getInventory(), ModItems.MASK_FRAGMENT.get()),
+                        com.bleachmod.common.quest.CannonSphere.carries(minecraft.player.getInventory()),
+                        minecraft.player.getInventory().getFreeSlot() >= 0)));
         NpcTalk.Topic open = null;
         if (learned) {
             // The line said right after learning, even when another subject is waiting.
@@ -278,10 +272,6 @@ public final class NpcTalkScreen extends LayoutScreen {
         QuestNpcEntity npc = npc();
         if (npc == null || minecraft.player.distanceToSqr(npc) > NpcTalk.REACH_SQR) {
             onClose();
-            return;
-        }
-        if (sphereRunning(minecraft)) {
-            minecraft.setScreen(new NpcQuestScreen(npcId, entityId));
             return;
         }
         PlayerData d = data();

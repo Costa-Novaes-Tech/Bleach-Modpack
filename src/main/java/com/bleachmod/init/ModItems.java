@@ -70,6 +70,8 @@ public final class ModItems {
             com.bleachmod.common.order.item.DenreishinkiItem::new);
     public static final RegistryObject<Item> HOLLOW_LURE = ITEMS.register("hollow_lure",
             com.bleachmod.common.order.item.HollowLureItem::new);
+    public static final RegistryObject<Item> REISHUKAKU = ITEMS.register("reishukaku",
+            com.bleachmod.common.quest.ReishukakuItem::new);
     public static final RegistryObject<Item> MASK_FRAGMENT = ITEMS.register("mask_fragment",
             () -> new Item(new Item.Properties()));
 

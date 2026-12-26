@@ -54,15 +54,21 @@ public final class NpcTalk {
 
     private NpcTalk() {}
 
-    /** @param fragments mask fragments in the player's inventory, for Urahara's trade */
+    /** What the player has on them that changes a talk: mask fragments, the cannon orb and a free slot for it. */
+    public record Pockets(int fragments, boolean sphere, boolean room) {}
+
     public static List<Topic> topics(PlayerData data, QuestNpcEntity npc, int fragments) {
+        return topics(data, npc, new Pockets(fragments, false, true));
+    }
+
+    public static List<Topic> topics(PlayerData data, QuestNpcEntity npc, Pockets pockets) {
         List<Topic> missions = new ArrayList<>();
         for (Quest quest : offered(data, npc)) {
             QuestProgress progress = data.getPlayerQuestData().getProgress(quest.getQuestKey());
             QuestStatus status = data.getPlayerQuestData().getStatus(quest.getQuestKey());
             // Finished missions stay in the journal; a repeatable one that can be taken again comes back.
             if (status == QuestStatus.SUCCESS && !QuestAvailabilityChecker.isAvailable(data, quest.getQuestKey())) continue;
-            missions.add(mission(data, npc, quest, progress));
+            missions.add(mission(data, npc, quest, progress, pockets));
         }
         List<Topic> result = new ArrayList<>();
         if ("yoruichi".equals(npc.getNpcId())) {
@@ -72,7 +78,7 @@ public final class NpcTalk {
         }
         result.addAll(missions);
         if ("urahara".equals(npc.getNpcId()) && Reference.RACE_SHINIGAMI.equals(data.getCharacter().getRace())
-                && data.getPlayerQuestData().isCompleted(OrderEligibility.LURE_UNLOCK_KEY)) result.add(lure(fragments));
+                && data.getPlayerQuestData().isCompleted(OrderEligibility.LURE_UNLOCK_KEY)) result.add(lure(pockets.fragments()));
         result.sort(Comparator.comparing(Topic::state));
         return result;
     }
@@ -83,20 +89,9 @@ public final class NpcTalk {
                 .sorted(Comparator.comparingInt(Quest::getHudPriority)).toList();
     }
 
-    /** The mission whose cannon sphere is being tuned with this NPC right now, or null. */
-    public static Quest sphereQuest(PlayerData data, QuestNpcEntity npc) {
-        for (Quest quest : offered(data, npc)) {
-            QuestProgress progress = data.getPlayerQuestData().getProgress(quest.getQuestKey());
-            if (progress != null && progress.isEncounterStarted() && progress.getSphereGauge() != null
-                    && CampaignMission.manages(quest) && CampaignMission.isBoundGiver(quest, progress, npc)
-                    && CampaignMission.Activity.forQuest(quest) == CampaignMission.Activity.CANNON) return quest;
-        }
-        return null;
-    }
-
     // ---- missions ----
 
-    private static Topic mission(PlayerData data, QuestNpcEntity npc, Quest quest, QuestProgress progress) {
+    private static Topic mission(PlayerData data, QuestNpcEntity npc, Quest quest, QuestProgress progress, Pockets pockets) {
         boolean compatible = progress == null || progress.matchesDefinition(quest);
         boolean accepted = progress != null && progress.getStatus() == QuestStatus.ACCEPTED;
         boolean available = compatible && QuestAvailabilityChecker.isAvailable(data, quest.getQuestKey());
@@ -107,7 +102,7 @@ public final class NpcTalk {
         Action action;
         if (accepted) {
             state = State.ACTIVE;
-            action = compatible ? proceed(npc, quest, progress, pending == null ? null : shortReason("pending"))
+            action = compatible ? proceed(npc, quest, progress, pending == null ? null : shortReason("pending"), pockets)
                     : begin(Component.translatable("screen.bleachmod.journal.start"), shortReason("changed"), false, false);
         } else {
             state = available && pending == null ? State.AVAILABLE : State.LOCKED;
@@ -118,26 +113,38 @@ public final class NpcTalk {
                     reason == null, reason, null, false, false);
         }
 
-        boolean ownLine = RukiaOpeningQuest.isStaged(quest);
-        Component speech = Component.translatable(ownLine
+        boolean cannon = accepted && compatible && pending == null
+                && CampaignMission.Activity.forQuest(quest) == CampaignMission.Activity.CANNON;
+        boolean ownLine = RukiaOpeningQuest.isStaged(quest) || cannon;
+        Component speech = cannon ? kukaku(quest, progress, pockets) : Component.translatable(ownLine
                 ? RukiaOpeningQuest.textPrefix(quest) + "dialogue_" + (accepted ? RukiaOpeningQuest.stage(progress) : 0)
                 : quest.getDescription());
         return new Topic(Kind.MISSION, state, quest, speech, ownLine, notice, action);
     }
 
     /** The next step of an accepted mission that is taken by talking, or null. */
-    private static Action proceed(QuestNpcEntity npc, Quest quest, QuestProgress progress, Component pending) {
+    /** Kukaku's line while the cannon mission runs: handing the orb over, after it was lost, or ready to fire. */
+    private static Component kukaku(Quest quest, QuestProgress progress, Pockets pockets) {
+        int stage = CampaignMission.stage(quest, progress);
+        String line = !pockets.sphere() && (stage > 0 || progress.getSphereGauge() != null) ? "lost" : stage > 0 ? "ready" : "give";
+        return Component.translatable("bleachmod.dialogue.kukaku.sphere." + line);
+    }
+
+    private static Action proceed(QuestNpcEntity npc, Quest quest, QuestProgress progress, Component pending, Pockets pockets) {
         boolean waiting = !progress.isEncounterStarted();
         if (CampaignMission.manages(quest)) {
             if (!waiting || !quest.isStory() || !CampaignMission.startsAtNpc(quest)
                     || !CampaignMission.isBoundGiver(quest, progress, npc)) return null;
-            var activity = CampaignMission.Activity.forQuest(quest);
-            boolean cannon = activity == CampaignMission.Activity.CANNON;
             int stage = CampaignMission.stage(quest, progress);
-            String label = stage != 1 ? "screen.bleachmod.journal.start"
-                    : cannon ? "screen.bleachmod.campaign.launch" : "screen.bleachmod.campaign.duel";
-            // Tuning the sphere keeps the player at the cannon.
-            return begin(Component.translatable(label), pending, !(cannon && stage == 0), false);
+            if (CampaignMission.Activity.forQuest(quest) == CampaignMission.Activity.CANNON) {
+                if (pockets.sphere()) return stage == 0 ? null
+                        : begin(Component.translatable("screen.bleachmod.campaign.launch"), pending, true, false);
+                String take = stage == 0 && progress.getSphereGauge() == null ? "take_sphere" : "take_sphere_again";
+                return begin(Component.translatable("screen.bleachmod.campaign." + take),
+                        pending != null ? pending : pockets.room() ? null : shortReason("no_room"), true, false);
+            }
+            String label = stage != 1 ? "screen.bleachmod.journal.start" : "screen.bleachmod.campaign.duel";
+            return begin(Component.translatable(label), pending, true, false);
         }
         if (RukiaOpeningQuest.isStaged(quest)) {
             if (!RukiaOpeningQuest.canTalk(progress, npc, quest.getQuestKey())) return null;

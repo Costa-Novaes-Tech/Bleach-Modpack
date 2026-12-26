@@ -38,7 +38,14 @@ public final class CampaignSites {
     public record DangaiPassage() implements Site {
         public static final String MODE = "dangai";
     }
-    public record Cannon(int arenaRadius, BlockPos arrival, int low, int high, int step, int holdTicks, int driftTicks) implements Site {}
+    /**
+     * @param holdTicks     ticks in a row inside the band
+     * @param risePerSecond force gained per second of use, in percent
+     * @param fallPerSecond force lost per second without use
+     * @param burstTicks    ticks in a row at full force before the barrier breaks
+     */
+    public record Cannon(int arenaRadius, BlockPos arrival, int low, int high, int holdTicks, double risePerSecond,
+                         double fallPerSecond, int burstTicks) implements Site {}
     public record Trail(List<Point> points, BlockPos finishBlock, int timeTicks) implements Site {}
     public record Point(BlockPos pos, int radius) {}
 
@@ -86,15 +93,24 @@ public final class CampaignSites {
         return new DangaiPassage();
     }
 
+    /** Old files also carry sphere.step and sphere.drift_ticks, from the two buttons; both are ignored. */
     private static Cannon cannon(JsonObject value) {
         var gauge = value.getAsJsonObject("sphere");
-        if (gauge == null) throw new IllegalArgumentException("Missing sphere");
-        int low = integer(gauge.get("low"), "sphere.low", 1, 99);
-        int high = integer(gauge.get("high"), "sphere.high", low, 99);
+        if (gauge == null) gauge = new JsonObject();
+        int low = gauge.has("low") ? integer(gauge.get("low"), "sphere.low", 1, 99) : 50;
+        int high = gauge.has("high") ? integer(gauge.get("high"), "sphere.high", low, 99) : Math.max(low, 70);
         return new Cannon(integer(value.get("arena_radius"), "arena_radius", 3, 6), block(value.getAsJsonArray("arrival"), "arrival"),
-                low, high, integer(gauge.get("step"), "sphere.step", 1, Math.max(1, high - low + 1)),
-                integer(gauge.get("hold_ticks"), "sphere.hold_ticks", 1, 1200),
-                integer(gauge.get("drift_ticks"), "sphere.drift_ticks", 2, 200));
+                low, high, gauge.has("hold_ticks") ? integer(gauge.get("hold_ticks"), "sphere.hold_ticks", 1, 1200) : 200,
+                rate(gauge, "rise_per_second", 25), rate(gauge, "fall_per_second", 15),
+                gauge.has("burst_ticks") ? integer(gauge.get("burst_ticks"), "sphere.burst_ticks", 1, 1200) : 60);
+    }
+
+    private static double rate(JsonObject gauge, String name, double fallback) {
+        if (!gauge.has(name)) return fallback;
+        var value = gauge.get(name);
+        double rate = value.isJsonPrimitive() && value.getAsJsonPrimitive().isNumber() ? value.getAsDouble() : Double.NaN;
+        if (!(rate >= 1 && rate <= 200)) throw new IllegalArgumentException("sphere." + name + " must be 1–200");
+        return rate;
     }
 
     private static List<Point> points(JsonObject value) {

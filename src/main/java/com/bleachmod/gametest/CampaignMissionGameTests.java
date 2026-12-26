@@ -194,14 +194,22 @@ public final class CampaignMissionGameTests {
                 QuestService.startQuest(player, key, kukaku);
                 var progress = quests.getProgress(key);
                 CampaignMission.begin(player, quest, kukaku.getId());
+                helper.assertTrue(CannonSphere.isSphere(player.getMainHandItem()), "Kūkaku did not hand the orb over");
                 for (int i = 0; i < 8; i++) CampaignActivities.tick(player);
                 helper.assertTrue(progress.getObjectiveProgress(0) == 0 && progress.getSphereGauge().value() == 0, "Waiting passed the exercise");
-                CampaignActivities.adjustSphere(player, quest, other.getId(), 1);
-                helper.assertTrue(progress.getSphereGauge().value() == 0, "Wrong Kūkaku UUID adjusted the gauge");
-                for (int i = 0; i < 3; i++) CampaignActivities.adjustSphere(player, quest, kukaku.getId(), 1);
-                for (int i = 0; i < 5; i++) CampaignActivities.tick(player);
+                // The other Kūkaku stays next to the player while the bound one is away: holding the orb there does nothing.
+                var home = kukaku.position();
+                kukaku.setPos(home.x + 10, home.y, home.z);
+                CannonSphereGameTests.use(player, 30);
+                helper.assertTrue(progress.getSphereGauge().value() == 0 && CannonSphere.reading(player).force() == 0
+                        && progress.getObjectiveProgress(0) == 0, "The wrong Kūkaku UUID counted the practice");
+                CannonSphereGameTests.release(player, 1);
+                kukaku.setPos(home.x, home.y, home.z);
+                CannonSphereGameTests.use(player, 20);
                 helper.assertTrue(progress.getObjectiveProgress(0) == 1 && !progress.isEncounterStarted()
                         && !quests.isCompleted(key) && !player.blockPosition().equals(arrival), "Sphere stability skipped the deliberate launch");
+                CannonSphereGameTests.release(player, 40);
+                helper.assertTrue(!quests.isCompleted(key) && !player.blockPosition().equals(arrival), "The stable sphere fired by itself");
                 helper.getLevel().setBlockAndUpdate(arrival, Blocks.STONE.defaultBlockState());
                 CampaignMission.begin(player, quest, kukaku.getId());
                 helper.assertTrue(!quests.isCompleted(key) && !player.blockPosition().equals(arrival) && progress.getObjectiveProgress(0) == 1,
@@ -327,7 +335,7 @@ public final class CampaignMissionGameTests {
         return waypoint != null && helper.getLevel().getEntity(waypoint.entityId()) instanceof CampaignTrainingActor actor ? actor : null;
     }
 
-    private static FakePlayer player(GameTestHelper helper, String... completed) {
+    static FakePlayer player(GameTestHelper helper, String... completed) {
         var player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "CampaignQA"));
         var data = data(player);
         data.initializeShinigami();
@@ -335,11 +343,11 @@ public final class CampaignMissionGameTests {
         return player;
     }
 
-    private static PlayerData data(FakePlayer player) {
+    static PlayerData data(FakePlayer player) {
         return PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
     }
 
-    private static QuestNpcEntity npc(GameTestHelper helper, EntityType<QuestNpcEntity> type, String context, int x) {
+    static QuestNpcEntity npc(GameTestHelper helper, EntityType<QuestNpcEntity> type, String context, int x) {
         var npc = type.create(helper.getLevel());
         var pos = helper.absolutePos(new BlockPos(x, 3, 1));
         npc.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5);
@@ -352,13 +360,13 @@ public final class CampaignMissionGameTests {
         for (int x = -3; x <= 12; x++) for (int z = -3; z <= 5; z++) helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
     }
 
-    private static String coordinates(BlockPos pos, int radius) {
+    static String coordinates(BlockPos pos, int radius) {
         return "[" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + (radius == 0 ? "" : "," + radius) + "]";
     }
 
     private static void at(FakePlayer player, BlockPos pos) { player.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + .5); }
 
-    private static AutoCloseable fixture(GameTestHelper helper, JsonObject config, String... localQuests) throws IOException {
+    static AutoCloseable fixture(GameTestHelper helper, JsonObject config, String... localQuests) throws IOException {
         var restore = QuestRegistry.prepare(helper.getLevel().getServer());
         Path root = Path.of("qa-campaign-sites", UUID.randomUUID().toString());
         Files.createDirectories(root);

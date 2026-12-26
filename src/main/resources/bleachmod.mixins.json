@@ -8,7 +8,8 @@
     "BetterCombatPlayerMixin",
     "BetterCombatRegistryMixin",
     "BetterCombatHandMixin",
-    "PlayerAttackEndMixin"
+    "PlayerAttackEndMixin",
+    "SphereContainerMixin"
   ],
   "client": [
     "client.AbstractClientPlayerMixin",

@@ -286,9 +286,9 @@ public final class AcidwireQaBootstrap {
         if (ticks == 1445) server(AcidwireQaBootstrap::prepareCannonFixture);
         if (ticks == 1480) NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.START, CANNON, cannonId));
         if (ticks == 1495) NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.BEGIN, CANNON, cannonId));
-        if (ticks == 1515 || ticks == 1525 || ticks == 1535)
-            NetworkHandler.sendToServer(new QuestActionC2S(QuestActionC2S.Action.SPHERE_UP, CANNON, cannonId));
-        if (ticks == 1540) capture = "30-kukaku-sphere-controls";
+        if (ticks == 1505) { mc.setScreen(null); mc.options.keyUse.setDown(true); } // Holding use is the whole gesture.
+        if (ticks == 1535) capture = "30-kukaku-sphere-controls";
+        if (ticks == 1537) mc.options.keyUse.setDown(false);
         if (ticks == 1575) capture = "31-kukaku-launch-ready";
         if (ticks == 1585) {
             mc.setScreen(null);

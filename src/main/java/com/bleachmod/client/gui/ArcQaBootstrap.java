@@ -326,7 +326,7 @@ public final class ArcQaBootstrap {
     /** Right-click the NPC until its quest screen opens. */
     private static void talk(String group, String npcId, String context) {
         add(group, "talk " + npcId + "/" + context, 900, false, mc -> {
-            if (mc.screen instanceof NpcTalkScreen || mc.screen instanceof NpcQuestScreen) return true;
+            if (mc.screen instanceof NpcTalkScreen) return true;
             if (mc.screen != null) { mc.setScreen(null); return false; }
             if (st % 15 != 1) return false;
             QuestNpcEntity n = npc(mc, npcId, context, 5.5);
@@ -353,15 +353,7 @@ public final class ArcQaBootstrap {
                 report("PRESS \"" + label + "\" (" + desc + ")");
                 return true;
             }
-            if (!(mc.screen instanceof NpcQuestScreen)) return false;
-            var all = buttons(mc);
-            if (all.isEmpty()) return false;
-            int maxY = all.stream().mapToInt(Button::getY).max().orElse(0);
-            Button main = all.stream().filter(b -> b.getY() == maxY).min(java.util.Comparator.comparingInt(Button::getX)).orElse(null);
-            if (main == null || !main.active) return false;
-            report("PRESS \"" + main.getMessage().getString() + "\" (" + desc + ")");
-            main.onPress();
-            return true;
+            return false;
         });
     }
 

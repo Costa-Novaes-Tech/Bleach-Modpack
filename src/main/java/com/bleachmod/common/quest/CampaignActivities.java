@@ -15,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.sounds.SoundEvents;
@@ -43,7 +42,7 @@ public final class CampaignActivities {
         /** Dangai runs: the placed corridor's route, and whether the player was already sent into it. */
         DangaiPassageService.Route dangai;
         boolean entered;
-        int ticks, elapsed, nextPoint, intensity, held, hidden;
+        int ticks, elapsed, nextPoint, hidden;
         /** Max Health at the start of this stage; the Health limits scale with it, not with later changes. */
         float referenceMaxHealth, healthFloor;
 
@@ -98,8 +97,14 @@ public final class CampaignActivities {
         int stage = CampaignMission.stage(quest, progress);
         if (stage >= quest.getObjectives().size()) return;
         var anchor = new QuestWaypoint(npc.getUUID(), target.npcId(), target.dimension(), npc.blockPosition(), target.context());
+        // Talking only hands the orb over (again, if it was lost); the training is CannonSphere's, the second talk launches.
+        boolean take = site instanceof CampaignSites.Cannon && (stage == 0 || !CannonSphere.carries(player));
         var run = new Run(kind, site, anchor, progress.getAttemptId(), stage);
         if (!prepare(player, data, quest, progress, run)) return;
+        if (take) {
+            CannonSphere.give(player, progress, (CampaignSites.Cannon) site);
+            return;
+        }
 
         progress.setStoryTargetUuid(anchor.entityId());
         progress.setEncounterStarted(true);
@@ -109,12 +114,11 @@ public final class CampaignActivities {
             run.entered = true;
         }
         if (site instanceof CampaignSites.Cannon cannon) {
-            if (stage == 0) updateGauge(player, progress, run, cannon);
-            else {
-                if (moveTo(player, player.serverLevel(), cannon.arrival())) finish(player, data, quest, progress, run);
-                else fail(player, quest, progress, "message.bleachmod.story.unsafe_arrival");
-                return;
-            }
+            if (moveTo(player, player.serverLevel(), cannon.arrival())) {
+                CannonSphere.launched(player);
+                finish(player, data, quest, progress, run);
+            } else fail(player, quest, progress, "message.bleachmod.story.unsafe_arrival");
+            return;
         }
         QuestNavigationEvents.refresh(player);
         SyncHelper.progression(player);
@@ -174,6 +178,7 @@ public final class CampaignActivities {
     }
 
     public static void tick(ServerPlayer player) {
+        CannonSphere.tick(player);
         var run = active(player);
         if (run == null && player.tickCount % 20 != 0) return;
         var data = PlayerCapability.get(player).orElse(null);
@@ -203,7 +208,6 @@ public final class CampaignActivities {
         }
         run.ticks++;
         if (run.site instanceof CampaignSites.Training training) tickTraining(player, data, quest, progress, run, training);
-        else if (run.site instanceof CampaignSites.Cannon cannon) tickSphere(player, data, quest, progress, run, cannon);
         else tickRoute(player, data, quest, progress, run);
     }
 
@@ -318,44 +322,6 @@ public final class CampaignActivities {
         }
     }
 
-    public static void adjustSphere(ServerPlayer player, Quest quest, int npcId, int direction) {
-        if (quest == null || CampaignMission.Activity.forQuest(quest) != CampaignMission.Activity.CANNON) return;
-        var run = active(player);
-        if (run == null || !(run.site instanceof CampaignSites.Cannon cannon) || run.stage != 0
-                || !(player.level().getEntity(npcId) instanceof QuestNpcEntity npc) || !npc.getUUID().equals(run.anchor.entityId())
-                || !QuestAvailabilityChecker.isOfferedBy(quest, npc) || player.distanceToSqr(npc) > 36
-                || !inRadius(player.position(), run.anchor.pos(), cannon.arenaRadius())) return;
-        PlayerCapability.get(player).ifPresent(data -> {
-            var progress = data.getPlayerQuestData().getProgress(quest.getQuestKey());
-            if (!valid(quest, progress, run)) return;
-            run.intensity = Mth.clamp(run.intensity + Integer.signum(direction) * cannon.step(), 0, 100);
-            if (!inBand(run, cannon)) run.held = 0;
-            updateGauge(player, progress, run, cannon);
-        });
-    }
-
-    private static void tickSphere(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, Run run, CampaignSites.Cannon cannon) {
-        if (!inRadius(player.position(), run.anchor.pos(), cannon.arenaRadius())
-                || !(player.serverLevel().getEntity(run.anchor.entityId()) instanceof QuestNpcEntity npc) || !npc.isAlive()) {
-            fail(player, quest, progress, "message.bleachmod.story.activity_retry");
-            return;
-        }
-        if (run.ticks % cannon.driftTicks() == 0) run.intensity = Math.max(0, run.intensity - 1);
-        run.held = inBand(run, cannon) ? run.held + 1 : 0;
-        if (run.held >= cannon.holdTicks()) finish(player, data, quest, progress, run);
-        else if (run.ticks % 5 == 0) updateGauge(player, progress, run, cannon);
-    }
-
-    private static boolean inBand(Run run, CampaignSites.Cannon cannon) { return run.intensity >= cannon.low() && run.intensity <= cannon.high(); }
-
-    private static void updateGauge(ServerPlayer player, QuestProgress progress, Run run, CampaignSites.Cannon cannon) {
-        var gauge = new QuestProgress.SphereGauge(run.intensity, cannon.low(), cannon.high(), run.held, cannon.holdTicks());
-        if (!gauge.equals(progress.getSphereGauge())) {
-            progress.setSphereGauge(gauge);
-            SyncHelper.progression(player);
-        }
-    }
-
     private static void tickRoute(ServerPlayer player, PlayerData data, Quest quest, QuestProgress progress, Run run) {
         if (run.site instanceof CampaignSites.Trail trail && trail.timeTicks() > 0) {
             if (run.ticks > trail.timeTicks()) { fail(player, quest, progress, "message.bleachmod.story.circuit_timeout"); return; }
@@ -431,7 +397,10 @@ public final class CampaignActivities {
         return new QuestWaypoint(run.attempt, id, run.dimension(), pos, run.anchor.context());
     }
 
-    public static void interrupt(ServerPlayer player) { interrupt(player, "message.bleachmod.story.activity_retry"); }
+    public static void interrupt(ServerPlayer player) {
+        CannonSphere.clear(player);
+        interrupt(player, "message.bleachmod.story.activity_retry");
+    }
 
     /** Drops the live run of this quest without failing it; the caller abandons the attempt (Peaceful pause). */
     static void abandonRun(ServerPlayer player, String key) {
