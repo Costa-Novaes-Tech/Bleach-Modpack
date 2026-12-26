@@ -114,7 +114,7 @@ As máquinas de teste não têm placa de vídeo nem áudio, e nunca houve dois j
 | Organização das telas | Esquema aprovado com ajustes em 25/12; **o visual de hoje fica**. Telas aprovadas com ajustes. **Conversa e Personagem aprovadas; Missões feita, com ajustes do usuário a receber**; depois: Zanpakutō e HUD. Ver [`interface-esquema`](interface-esquema/esquema.md) |
 | Acessibilidade | Escala do HUD não existe. Conferir fundo dos textos e legendas de perigo (M14-03A) |
 | Mundo Interior | Carrossel das espadas e fundo próprio (M14-04C) |
-| Personalização | Roupas detalhadas em 3D ou armaduras com o visual dos personagens (pedido de 26/12, a decidir; depende do corpo articulado do B0). Marcas, tatuagens, posturas de meditação e acessórios (M14-04B); animação do Jinzen no lugar da pose agachada |
+| Personalização | Roupas detalhadas em 3D primeiro; armaduras com as mesmas peças depois, junto do balanceamento (decidido em 26/12; depende do corpo articulado do B0). Marcas, tatuagens, posturas de meditação e acessórios (M14-04B); animação do Jinzen no lugar da pose agachada |
 | Sons | Ordens usam sons do Minecraft. Golpes e técnicas precisam de um pedido próprio |
 | Conferir com a obra | Grito do Shrieker, isca do Grand Fisher, sucção do Menos |
 | Prólogo da era 00 | Ainda não existe; 300 SP dele estão na primeira missão |

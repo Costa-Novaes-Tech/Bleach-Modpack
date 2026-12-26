@@ -163,4 +163,4 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 - **Primeira Zanpakutō:** vira uma cena. O jogador medita, chega ao Mundo Interior e encontra um carrossel com as Zanpakutōs que temos e as futuras, com a espada no centro. Em desenho; reaproveita a meditação que já existe (H10) e a especificação M14-04C.
 - **Regras da escolha:** escolher **não custa SP**, e o aviso não fala em SP. A troca **vai existir**, por meios que ainda serão criados (Z-D2); o texto "não dá para trocar depois" sai. Até lá, uma segunda escolha continua recusada.
 - **Correções junto:** Quincy começa de uniforme branco; guarda da Senbonzakura e cabo da Benihime como no mangá; "Hollow" no lugar de "Hollow / Arrancar".
-- **Para depois, a decidir:** roupas detalhadas em 3D, no nível dos espíritos, ou armaduras com o visual dos personagens. Depende da conversa sobre o corpo articulado (B0).
+- **Para depois, decidido em 26/12:** roupas detalhadas em 3D na personalização primeiro (manga larga, hakama que abre na barra, haori solto); armaduras em seguida, com as mesmas peças, junto do balanceamento. As duas esperam a conversa sobre o corpo articulado (B0).
