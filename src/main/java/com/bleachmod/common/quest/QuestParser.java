@@ -63,10 +63,21 @@ public final class QuestParser {
                 throw new IllegalArgumentException("Story requires Shinigami");
         }
         if (json.has("objectives")) {
-            json.getAsJsonArray("objectives").forEach(el -> quest.getObjectives().add(parseObjective(el.getAsJsonObject())));
+            json.getAsJsonArray("objectives").forEach(el -> {
+                JsonObject objective = el.getAsJsonObject();
+                quest.getObjectives().add(parseObjective(objective)
+                        .setCheckpoint(objective.has("checkpoint") && objective.get("checkpoint").getAsBoolean()));
+            });
         }
         if (json.has("rewards")) {
             json.getAsJsonArray("rewards").forEach(el -> quest.getRewards().add(parseReward(el.getAsJsonObject())));
+        }
+        if (json.has("line") && !json.get("line").isJsonNull()) {
+            String lineName = json.get("line").getAsString();
+            QuestLine line = QuestLine.fromName(lineName);
+            if (line == null) throw new IllegalArgumentException("Unknown quest line: " + lineName);
+            if (quest.isRepeatable() && line == QuestLine.MAIN) throw new IllegalArgumentException("Repeatable quest cannot be MAIN line");
+            quest.setLine(line);
         }
         if (quest.isRepeatable() && quest.getType() != QuestType.SIDEQUEST) throw new IllegalArgumentException("Only sidequests can repeat");
         if (quest.getObjectives().isEmpty() || quest.getObjectives().size() > 16 || quest.getRewards().size() > 16)
@@ -81,7 +92,7 @@ public final class QuestParser {
         if ("STORY".equals(json.get("type").getAsString()))
             return new com.bleachmod.common.quest.objectives.StoryObjective(
                     com.bleachmod.common.quest.objectives.StoryObjective.Action.valueOf(json.get("action").getAsString()),
-                    json.get("description").getAsString());
+                    json.get("description").getAsString(), json.get("count").getAsInt());
         String id = json.has("entity")
                 ? json.get("entity").getAsString()
                 : json.get("item").getAsString();
@@ -129,6 +140,7 @@ public final class QuestParser {
             throw new IllegalArgumentException("Invalid item reward");
         String type = json.get("type").getAsString().toUpperCase();
         return switch (type) {
+            case "XP" -> new com.bleachmod.common.quest.rewards.ExperienceReward(json.get("amount").getAsInt());
             case "TPS" -> new TpsReward(json.get("amount").getAsFloat());
             case "SKILL" -> new SkillReward(json.get("skill").getAsString(), json.get("level").getAsInt());
             case "TRANSFORMATION" -> new TransformationReward(

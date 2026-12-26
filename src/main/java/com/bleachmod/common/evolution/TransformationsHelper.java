@@ -24,10 +24,15 @@ public final class TransformationsHelper {
         if (formData == null) {
             return false;
         }
-        String skillName = formGroup.getFormType() == null || formGroup.getFormType().isBlank()
-                ? group : formGroup.getFormType();
-        if (!data.getSkills().isUnlockedAtLevel(skillName, formData.getUnlockOnSkillLevel())) {
-            return false;
+        if (Reference.GROUP_ZANPAKUTO.equals(group)) {
+            // Phase 1.4 a: Shikai and Bankai are bought per Zanpakuto, not once per player.
+            if (!data.getCharacter().isFormPurchased(form.toLowerCase(Locale.ROOT))) return false;
+        } else {
+            String skillName = formGroup.getFormType() == null || formGroup.getFormType().isBlank()
+                    ? group : formGroup.getFormType();
+            if (!data.getSkills().isUnlockedAtLevel(skillName, formData.getUnlockOnSkillLevel())) {
+                return false;
+            }
         }
         return meetsMasteryRequisites(data, formData);
     }

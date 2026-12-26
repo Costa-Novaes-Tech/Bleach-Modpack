@@ -74,7 +74,8 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
             draw(pose,buffers,light,"scabbard",sakura ? .93F : ice ? .12F : fire ? .13F : .2F,sakura ? .92F : ice ? .32F : fire ? .08F : .2F,sakura ? .96F : ice ? .38F : fire ? .07F : .22F);
             draw(pose,buffers,light,"fittings",.65F,.53F,.22F);
             if (motion.previous == 1) {
-                float p = motion.progress(player.tickCount,partial); pose.pushPose(); pose.translate(0,0,-.18 * (1-p));
+                float p = motion.progress(player.tickCount,partial); pose.pushPose(); // Drawn: the grip leaves the mouth with the hand's snap. Sheathed: it seats with a short click.
+                pose.translate(0,0,-.18 * com.bleachmod.common.visual.PostureStance.drawOffset(p));
                 draw(pose,buffers,light,"grip",sakura ? .55F : ice ? .15F : .18F,sakura ? .36F : ice ? .65F : .16F,sakura ? .66F : ice ? .75F : .16F);
                 draw(pose,buffers,light,"wrap",ice ? .88F : .38F,ice ? .94F : .3F,ice ? 1 : .26F);
                 draw(pose,buffers,light,sakura ? "square_guard" : ice ? "cross_guard" : "round_guard",.65F,.53F,.22F); pose.popPose();

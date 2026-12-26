@@ -46,21 +46,37 @@ public final class BenihimeChoreography {
     public static RyujinChoreography.Pose technique(String kind,float age,int duration,float sign){
         Vec3 support=v(-.6,.18,.16),grip=v(-.04,.02,-.07);
         return switch(kind){
-            case "cane_draw","nake","dissection"->curve(age,duration,sign,neutral(0),
-                    k(.22F,kind.equals("nake")?-1.8:-.65,.65,-.30,-.24,support,grip,v(-.35,-.4,-.25)),
+            // Raised and cut on the ticks the crescent leaves.
+            case "nake"->curve(age,duration,sign,neutral(0),
+                    k(.10F,-1.95,.75,-.36,-.24,support,grip,v(-.35,-.4,-.25)),
+                    k(.25F,-.35,-.55,.26,.20,support,v(-.02,-.04,-.18),v(.25,.3,.12)),
+                    k(.60F,-.45,-.48,.14,.16,support,grip,v(.12,.22,.08)),neutral(1));
+            case "cane_draw","dissection"->curve(age,duration,sign,neutral(0),
+                    k(.22F,-.65,.65,-.30,-.24,support,grip,v(-.35,-.4,-.25)),
                     k(.48F,-.35,-.40,.20,.20,support,v(-.02,-.04,-.18),v(.25,.3,.12)),
                     k(.76F,-.45,-.48,.14,.16,support,grip,v(.12,.22,.08)),neutral(1));
             case "shield"->curve(age,duration,sign,neutral(0),
                     k(.25F,-1.15,-.30,-.30,-.12,v(-1.0,.30,.24),v(-.12,.04,-.1),v(-.10,-.15,.4)),
                     k(.72F,-1.12,-.30,-.28,-.10,v(-1.0,.30,.24),v(-.12,.04,-.1),v(-.08,-.15,.36)),neutral(1));
-            case "six_rods","shibari"->curve(age,duration,sign,neutral(0),
+            // The net gathers over the shoulder and is thrown on the fourth tick.
+            case "shibari"->curve(age,duration,sign,neutral(0),
+                    k(.17F,-2.3,.45,-.35,-.18,v(-1.05,-.55,.30),grip,v(-.30,.3,.20)),
+                    k(.36F,-1.0,-.35,.10,.18,v(-1.05,.25,.12),v(-.06,.02,-.17),v(.12,-.22,.05)),
+                    k(.8F,-.75,-.10,-.02,.08,v(-.75,.1,.10),grip,v(.05,-.1,0)),neutral(1));
+            case "six_rods"->curve(age,duration,sign,neutral(0),
                     k(.22F,-1.05,.65,-.35,-.15,v(-1.05,-.55,.30),grip,v(-.12,.3,.20)),
                     k(.55F,-1.05,-.25,-.10,.15,v(-1.05,.25,.12),v(-.06,.02,-.17),v(-.08,-.22,.05)),
                     k(.8F,-.75,-.10,-.08,.08,v(-.75,.1,.10),grip,v(.05,-.1,0)),neutral(1));
-            case "hiasobi"->curve(age,duration,sign,neutral(0),
-                    k(.24F,-1.0,.25,-.20,-.1,v(-1.0,-.25,.20),grip,v(-.12,.2,.12)),
-                    k(.5F,-.42,-.12,-.08,.12,v(-.55,.1,.12),v(-.02,-.06,-.14),v(.20,-.08,-.12)),
-                    k(.78F,-.5,-.1,-.08,.08,support,grip,v(.08,-.06,-.06)),neutral(1));
+            // Over a net the point goes down into it at once.
+            case "hiasobi"->duration<=16?curve(age,duration,sign,neutral(0),
+                    k(.09F,-1.25,.15,-.16,-.08,v(-1.0,-.25,.20),grip,v(-.2,.2,.12)),
+                    k(.20F,-.62,-.12,-.05,.30,v(-.75,.1,.12),v(-.02,-.06,-.22),v(.62,-.08,-.12)),
+                    k(.86F,-.64,-.12,-.05,.28,v(-.75,.1,.12),v(-.02,-.06,-.20),v(.58,-.08,-.10)),neutral(1)):curve(age,duration,sign,neutral(0),
+                    k(.10F,-1.25,.30,-.24,-.12,v(-1.0,-.25,.20),grip,v(-.16,.2,.12)),
+                    k(.24F,-.62,-.14,.02,.16,v(-.55,.1,.12),v(-.02,-.06,-.20),v(.20,-.08,-.12)),
+                    k(.50F,-.78,.10,-.12,.06,v(-.6,.05,.12),grip,v(.02,.06,.02)),
+                    k(.64F,-.60,-.16,.04,.14,v(-.55,.1,.12),v(-.02,-.05,-.17),v(.18,-.08,-.10)),
+                    k(.86F,-.74,.08,-.08,.06,support,grip,v(.04,.04,0)),neutral(1));
             case "reconstruction"->curve(age,duration,sign,neutral(0),
                     k(.22F,-.85,.35,-.20,-.1,v(-1.1,-.25,.25),grip,v(-.12,.22,-.1)),
                     k(.5F,-.75,.12,-.10,0,v(-.95,-.10,.15),v(-.07,.04,-.1),v(-.08,.06,-.16)),

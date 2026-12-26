@@ -68,7 +68,7 @@ public final class IceRefinementGameTests {
     @GameTest(template="empty",batch="dragon_range",timeoutTicks=55)
     public static void legacyProjectileRemainsCompatibleWithTwentyFourBlockRange(GameTestHelper h) {
         var p=player(h); var d=data(p);
-        d.getSkills().get("zanpakuto").setLevel(2); d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai");
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit(); d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto","shikai",100); d.getCharacter().setActiveForm("zanpakuto","bankai");
         var inside=mob(h,p,22); var outside=mob(h,p,26);
         var dragon=new com.bleachmod.entity.IceDragonEntity[1];
@@ -86,13 +86,13 @@ public final class IceRefinementGameTests {
     private static PlayerData data(FakePlayer p) { return PlayerCapability.get(p).orElseThrow(() -> new IllegalStateException("No data")); }
     private static FakePlayer player(GameTestHelper h) {
         var p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "IcePolish")); data(p).initializeShinigami();
-        data(p).getCharacter().bindZanpakuto("hyorinmaru"); data(p).getCharacter().preserveLegacyTechniques(); p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.HYORINMARU.get()));
-        BlockPos pos = h.absolutePos(new BlockPos(1,3,1)); p.setPos(pos.getX()+0.5,h.getLevel().getMaxBuildHeight()-64,pos.getZ()+0.5); p.setYRot(0); return p;
+        data(p).getCharacter().bindZanpakuto("hyorinmaru"); data(p).getCharacter().preserveLegacyTechniques(); data(p).getCharacter().grantOwnedKit(); p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.HYORINMARU.get()));
+        BlockPos pos = h.absolutePos(new BlockPos(1,3,1)); p.setPos(pos.getX()+0.5,h.getLevel().getMaxBuildHeight()-64,pos.getZ()+0.5); p.setYRot(0); GameTestStage.ahead(h,p.position(),40); return p;
     }
     private static Zombie mob(GameTestHelper h, FakePlayer p, int ahead) {
         var z = EntityType.ZOMBIE.create(h.getLevel()); z.setNoAi(true); z.setNoGravity(true);
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
-        z.setPos(p.getX(),p.getY(),p.getZ()+ahead); h.getLevel().getChunkAt(z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
+        z.setPos(p.getX(),p.getY(),p.getZ()+ahead); GameTestStage.at(h, z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
     }
 
     @GameTest(template="empty",timeoutTicks=70)
@@ -194,7 +194,7 @@ public final class IceRefinementGameTests {
     @GameTest(template="empty",batch="zone_radius",timeoutTicks=45)
     public static void bankaiZoneDamagesInteriorAndDistantTargetsButNotOutside(GameTestHelper h) {
         var p=player(h); p.setPos(p.getX(),h.getLevel().getMaxBuildHeight()-24,p.getZ()); var d=data(p);
-        d.getSkills().get("zanpakuto").setLevel(2); d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai");
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit(); d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto","shikai",100); d.getCharacter().setActiveForm("zanpakuto","bankai");
         var center=mob(h,p,2); var far=mob(h,p,28); var outside=mob(h,p,32);
         TechniqueService.executeSlot(p,d,4); h.onEachTick(() -> HyorinmaruTechniqueService.tick(p,d));

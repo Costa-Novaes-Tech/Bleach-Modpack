@@ -20,7 +20,9 @@ public final class GuardVisuals {
         var guard = data.getGuard();
         if (!guard.shownActive() && !guard.shownBroken() && guard.shownPosture() >= GuardPolicy.MAX) return;
         var mc = Minecraft.getInstance();
-        int x = width / 2, y = height / 2 + 22;
+        // Short screens have no room under the crosshair for the shield and the bar messages: it goes beside it.
+        boolean shortScreen = height < 300;
+        int x = width / 2 + (shortScreen ? 60 : 0), y = height / 2 + (shortScreen ? -22 : 22);
         com.bleachmod.common.visual.GuardShield.draw(guard.shownPosture() / GuardPolicy.MAX, guard.shownBroken(),
                 (px, py, w, h, color) -> g.fill(x + px, y + py, x + px + w, y + py + h, color));
         var text = guard.shownBroken() ? Component.translatable("hud.bleachmod.guard_broken")

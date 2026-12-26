@@ -104,7 +104,7 @@ public final class GuiLayoutParser {
         String id = o.has("id") ? o.get("id").getAsString() : "elements[" + index + "]";
         String type = str(o, "type", null);
         if (type == null)
-            throw new LayoutException(id + ": falta o campo \"type\" (image, bar, text, rect, button ou entity)");
+            throw new LayoutException(id + ": falta o campo \"type\" (image, bar, text, rect, button, entity ou canvas)");
         int[] pos = ints(o, "pos", new int[]{0, 0}, 2, id);
         Common common = new Common(id, pos[0], pos[1], str(o, "visible_if", null));
         return switch (type) {
@@ -113,7 +113,7 @@ public final class GuiLayoutParser {
                 yield new Image(common, texture(o, id, true), sz[0], sz[1],
                         optionalInts(o, "uv", 4, id), optionalInts(o, "slice", 4, id), states(o, id),
                         color(o, "tint", 0xFFFFFFFF, id), str(o, "slide_value", null),
-                        (int) num(o, "slide_range", 0, id));
+                        (int) num(o, "slide_range", 0, id), bool(o, "localized", false));
             }
             case "bar" -> {
                 int[] sz = ints(o, "size", null, 2, id);
@@ -137,18 +137,23 @@ public final class GuiLayoutParser {
                 int[] sz = ints(o, "size", new int[]{0, 0}, 2, id);
                 int[] labelPos = ints(o, "label_pos", new int[]{Integer.MIN_VALUE, Integer.MIN_VALUE}, 2, id);
                 boolean hasLabel = o.has("text") || o.has("translate");
-                yield new Button(common, texture(o, id, true), sz[0], sz[1], states(o, id),
+                yield new Button(common, texture(o, id, true), sz[0], sz[1], optionalInts(o, "slice", 4, id), states(o, id),
                         str(o, "enabled_if", null), str(o, "action", id),
                         hasLabel ? label(o, id, false) : null, labelPos[0], labelPos[1],
-                        color(o, "disabled_color", 0xFF8A8F99, id), str(o, "tooltip", null));
+                        color(o, "disabled_color", 0xFF8A8F99, id), str(o, "tooltip", null),
+                        (int) num(o, "label_lines", 0, id));
             }
             case "entity" -> {
                 int[] sz = ints(o, "size", null, 2, id);
                 yield new Entity(common, str(o, "source", "player"), sz[0], sz[1],
                         (int) num(o, "scale", 30, id), str(o, "yaw_value", null));
             }
+            case "canvas" -> {
+                int[] sz = ints(o, "size", null, 2, id);
+                yield new Canvas(common, str(o, "source", null), sz[0], sz[1], str(o, "tooltip", null));
+            }
             default -> throw new LayoutException(id + ": type \"" + type
-                    + "\" desconhecido (use image, bar, text, rect, button ou entity)");
+                    + "\" desconhecido (use image, bar, text, rect, button, entity ou canvas)");
         };
     }
 

@@ -21,12 +21,13 @@ public final class MasteryGameTests {
         var p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "MasteryTest"));
         data(p).initializeShinigami(); p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.ASAUCHI.get()));
         var pos = h.absolutePos(new BlockPos(1, 3, 1)); p.setPos(pos.getX() + .5, h.getLevel().getMaxBuildHeight() - 64, pos.getZ() + .5); p.setYRot(0);
+        GameTestStage.around(h, p.position(), 24);
         return p;
     }
     private static Zombie target(GameTestHelper h, FakePlayer p) {
         var z = EntityType.ZOMBIE.create(h.getLevel()); z.setNoAi(true); z.setNoGravity(true);
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
-        z.setPos(p.getX(), p.getY(), p.getZ() + 2); h.getLevel().getChunkAt(z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
+        z.setPos(p.getX(), p.getY(), p.getZ() + 2); GameTestStage.at(h, z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
     }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void realPracticeCrossesThresholdWithoutPurchasingFormOrDebitingPoints(GameTestHelper h) {
@@ -71,11 +72,11 @@ public final class MasteryGameTests {
     }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void lockedSlotDoesNotConsumeResourcesAndControlTrainsItsOwnTechnique(GameTestHelper h) {
-        var p = player(h); var d = data(p); d.getCharacter().bindZanpakuto("hyorinmaru");
+        var p = player(h); var d = data(p); d.getCharacter().bindZanpakuto("hyorinmaru"); d.getCharacter().grantOwnedKit();
         // Isolate the selected target from nearby mobs created by parallel long-range kit fixtures.
         p.setPos(p.getX(), h.getLevel().getMaxBuildHeight() - 8, p.getZ());
         // The persistent GameTest world may retain earlier fixture mobs in this open-air cell.
-        h.getLevel().getChunkAt(p.blockPosition());
+        GameTestStage.around(h, p.position(), 24);
         h.getLevel().getEntitiesOfClass(Zombie.class, p.getBoundingBox().inflate(5, 2, 5)).forEach(Entity::discard);
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.HYORINMARU.get())); var z = target(h, p);
         h.runAfterDelay(5, () -> {
@@ -103,7 +104,7 @@ public final class MasteryGameTests {
     }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void asauchiReleaseOnlyChangesSwordDamage(GameTestHelper h) {
-        var p = player(h); var d = data(p); d.getSkills().get("zanpakuto").setLevel(2);
+        var p = player(h); var d = data(p); d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai"); d.getCharacter().setMastery("zanpakuto", "shikai", 25);
         for (String form : java.util.List.of("sealed", "shikai", "bankai")) {
             d.getCharacter().setActiveForm("zanpakuto", form);
@@ -120,7 +121,7 @@ public final class MasteryGameTests {
     }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void sealedFireCutTrainsOnlyAtItsAcceptedImpact(GameTestHelper h) {
-        var p = player(h); var d = data(p); d.getCharacter().bindZanpakuto("ryujin_jakka");
+        var p = player(h); var d = data(p); d.getCharacter().bindZanpakuto("ryujin_jakka"); d.getCharacter().grantOwnedKit();
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.RYUJIN_JAKKA.get()));
         var z = target(h, p); TechniqueService.executeSlot(p, d, 1);
         h.assertTrue(!TechniqueService.isIgnitionActive(d) && d.getCharacter().getTechniqueMastery("sealed", 1) == 0, "Preparation awarded practice or ignited the sealed sword");
@@ -136,7 +137,7 @@ public final class MasteryGameTests {
         h.assertTrue(d.getCharacter().getMastery("zanpakuto", "sealed") == 0, "Invulnerable target earned practice");
         z.setInvulnerable(false); d.getCharacter().bindZanpakuto("hyorinmaru");
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.HYORINMARU.get()));
-        d.getSkills().get("zanpakuto").setLevel(2); d.getCharacter().unlockForm("shikai");
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit(); d.getCharacter().unlockForm("shikai");
         d.getCharacter().setMastery("zanpakuto", "shikai", 40); d.getCharacter().setActiveForm("zanpakuto", "shikai");
         // Forge FakePlayer rejects vanilla damage; dispatch the accepted hurt/damage pipeline explicitly.
         var hit = new net.minecraftforge.event.entity.living.LivingHurtEvent(p, p.damageSources().mobAttack(z), 1);

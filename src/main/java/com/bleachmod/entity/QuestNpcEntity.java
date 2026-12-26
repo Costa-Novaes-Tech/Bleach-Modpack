@@ -2,6 +2,7 @@ package com.bleachmod.entity;
 
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.s2c.OpenNpcQuestScreenS2C;
+import com.bleachmod.common.quest.RukiaHouseEncounter;
 import com.bleachmod.registry.ModEntities;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -54,8 +55,10 @@ public final class QuestNpcEntity extends Mob {
 
     @Override public void tick() {
         super.tick();
-        if (level() instanceof net.minecraft.server.level.ServerLevel serverLevel && tickCount % 20 == 0)
+        if (level() instanceof net.minecraft.server.level.ServerLevel serverLevel && tickCount % 20 == 0) {
+            RukiaHouseEncounter.relocateLegacyRukia(this);
             com.bleachmod.common.quest.QuestNpcLocations.get(serverLevel.getServer()).update(this);
+        }
     }
 
     @Override
@@ -105,9 +108,26 @@ public final class QuestNpcEntity extends Mob {
         if (!level().isClientSide && player instanceof ServerPlayer serverPlayer) {
             com.bleachmod.common.quest.RukiaOpeningQuest.recoverMissingEncounter(serverPlayer, this);
             if (com.bleachmod.common.quest.StoryQuestService.interact(serverPlayer, this)) return InteractionResult.CONSUME;
+            if (("tessai".equals(getNpcId()) || "jinta".equals(getNpcId()))
+                    && com.bleachmod.common.quest.QuestRegistry.questsForNpc(getNpcId()).isEmpty()) {
+                serverPlayer.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                        "npc.bleachmod.ambient." + getNpcId()), false);
+                return InteractionResult.CONSUME;
+            }
             NetworkHandler.sendToPlayer(new OpenNpcQuestScreenS2C(getNpcId(), getId()), serverPlayer);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** Minimum gap between a freshly placed quest NPC and any other one, so two NPCs never share a spot. */
+    public static final double MIN_SPACING = 4.0D;
+
+    /** True when another quest NPC stands within {@link #MIN_SPACING} blocks of {@code pos}. */
+    public static boolean crowded(Level level, net.minecraft.core.BlockPos pos) {
+        var center = Vec3.atBottomCenterOf(pos);
+        return !level.getEntitiesOfClass(QuestNpcEntity.class,
+                new net.minecraft.world.phys.AABB(pos).inflate(MIN_SPACING + 1.0D),
+                npc -> npc.position().distanceToSqr(center) < MIN_SPACING * MIN_SPACING).isEmpty();
     }
 
     public static AttributeSupplier.Builder createAttributes() {

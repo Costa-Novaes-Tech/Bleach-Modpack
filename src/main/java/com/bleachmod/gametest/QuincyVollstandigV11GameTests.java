@@ -158,9 +158,12 @@ public final class QuincyVollstandigV11GameTests {
     @GameTest(template = "empty", batch = "quincy_arrow_trajectory_and_release", timeoutTicks = 240)
     public static void quincyArrowTrajectoryContinuityAndCancellation(GameTestHelper helper) {
         var player = new net.minecraftforge.common.util.FakePlayer(helper.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "ArrowQaPlayer"));
-        player.setPos(helper.absoluteVec(new Vec3(2.5, 3.0, 2.5)));
+        // High up: on the ground the arrow flies thirty-six blocks over the scenes of other tests and may meet the blocks they left.
+        Vec3 below = helper.absoluteVec(new Vec3(2.5, 3.0, 2.5));
+        player.setPos(below.x, helper.getLevel().getMaxBuildHeight() - 40, below.z);
         player.setYRot(0.0F);
         player.setXRot(0.0F);
+        GameTestStage.ahead(helper, player.position(), 48); // the arrow flies thirty-six blocks in one go
         var data = com.bleachmod.common.data.PlayerCapability.get(player).resolve().orElseThrow();
         data.initializeQuincy();
         var bow = (com.bleachmod.common.quincy.QuincyBowItem) com.bleachmod.init.ModItems.QUINCY_BOW.get();
@@ -203,7 +206,8 @@ public final class QuincyVollstandigV11GameTests {
             for (int i = 0; i < 10; i++) {
                 central.tick();
             }
-            helper.assertTrue(Math.abs(central.getDeltaMovement().y - initialVy) < 0.001, "Arrow must maintain zero gravity flight (vertical velocity unchanged)");
+            helper.assertTrue(Math.abs(central.getDeltaMovement().y - initialVy) < 0.001, "Arrow must maintain zero gravity flight (vertical velocity unchanged): " + initialVy + " -> " + central.getDeltaMovement().y
+                    + ", pitch " + player.getXRot() + ", at " + central.position() + ", removed " + central.isRemoved() + ", wet " + central.isInWater() + ", pierced " + central.piercedEntityCount() + "/" + central.piercedBlockCount());
 
             spawned.forEach(net.minecraft.world.entity.Entity::discard);
             com.bleachmod.common.quincy.QuincyVollstandigService.stop(player, data);

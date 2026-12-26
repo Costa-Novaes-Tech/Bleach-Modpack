@@ -19,6 +19,10 @@ public final class BleachClient {
 
     public static void init(FMLJavaModLoadingContext context) {
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT,ClientVisualConfig.SPEC,"bleachmod-client.toml");
+        net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(
+                net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory.class,
+                () -> new net.minecraftforge.client.ConfigScreenHandler.ConfigScreenFactory(
+                        (minecraft, parent) -> new com.bleachmod.client.comfort.VisualComfortScreen(parent)));
         IEventBus modBus = context.getModEventBus();
         modBus.addListener(BleachClient::registerKeys);
         modBus.addListener(BleachClient::registerOverlays);
@@ -27,27 +31,21 @@ public final class BleachClient {
     }
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
-        event.register(ModKeybinds.GUARD);
-        event.register(ModKeybinds.DODGE);
-        event.register(ModKeybinds.JOURNAL);
-        event.register(ModKeybinds.STATUS);
-        event.register(ModKeybinds.WHEEL);
-        event.register(ModKeybinds.CHARGE);
-        event.register(ModKeybinds.CYCLE_FORM);
-        event.register(ModKeybinds.DESCEND);
-
-        event.register(ModKeybinds.TECHNIQUE_SLOT_1);
-        event.register(ModKeybinds.TECHNIQUE_SLOT_2);
-        event.register(ModKeybinds.TECHNIQUE_SLOT_3);
-        event.register(ModKeybinds.TECHNIQUE_SLOT_4);
+        ModKeybinds.all().forEach(event::register);
     }
 
     private static void registerOverlays(RegisterGuiOverlaysEvent event) {
+        event.registerAboveAll("bleach_enemy_health", com.bleachmod.client.hud.enemy.EnemyHealthHud.OVERLAY);
         event.registerAboveAll("bleach_player_hud", com.bleachmod.client.hud.ReiatsuHud.OVERLAY);
         event.registerAboveAll("bleach_tracked_quest", com.bleachmod.client.hud.TrackedQuestHud.OVERLAY);
+        event.registerAboveAll("bleach_order", com.bleachmod.client.hud.OrderHud.OVERLAY);
+        event.registerAboveAll("bleach_lure", com.bleachmod.client.hud.LureHud.OVERLAY);
+        event.registerAboveAll("bleach_sphere", com.bleachmod.client.sphere.SphereHud.OVERLAY);
         event.registerAboveAll("bleach_toast", com.bleachmod.client.gui.StoryToastManager.OVERLAY);
         event.registerAboveAll("bleach_damage", com.bleachmod.client.hud.DamageHud.OVERLAY);
         event.registerAboveAll("bleach_zanpakuto_guide", com.bleachmod.client.hud.ZanpakutoHud.OVERLAY);
+        event.registerAboveAll("bleach_jinzen", com.bleachmod.client.hud.JinzenHud.OVERLAY);
+        event.registerAboveAll("bleach_combat_bar", com.bleachmod.client.hud.posture.CombatBarHud.OVERLAY);
     }
 
     private static void registerReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
@@ -60,7 +58,9 @@ public final class BleachClient {
 
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(BleachClient::registerItemProperties);
+        event.enqueueWork(com.bleachmod.client.comfort.VisualComfortEvents::importMinecraftOptions);
         event.enqueueWork(com.bleachmod.client.compat.BetterCombatClientCompat::init);
+        event.enqueueWork(com.bleachmod.client.impact.AnimationPause::init);
         event.enqueueWork(com.bleachmod.client.model.ZanpakutoGuardPose::init);
         event.enqueueWork(com.bleachmod.client.model.ZanpakutoReleaseAnimation::init);
         event.enqueueWork(com.bleachmod.client.model.ElementalActionVisuals::init);
@@ -75,6 +75,9 @@ public final class BleachClient {
         event.enqueueWork(com.bleachmod.client.cinematic.SenbonzakuraCinematicClient::init);
         event.enqueueWork(com.bleachmod.client.cinematic.RyujinBankaiEntranceClient::init);
         event.enqueueWork(com.bleachmod.client.berserk.NozarashiStance::init);
+        event.enqueueWork(com.bleachmod.client.model.PosturePose::init);
+        event.enqueueWork(com.bleachmod.client.model.JinzenSeat::init);
+        event.enqueueWork(com.bleachmod.client.input.PostureInput::init);
     }
 
     private static void registerItemProperties() {
@@ -108,7 +111,7 @@ public final class BleachClient {
                 if (item == ModItems.BENIHIME.get() && !identity.equals(com.bleachmod.common.data.CharacterData.BENIHIME)) return 0.0F;
                 String form=data.getCharacter().getActiveForm();
                 if (item == ModItems.SENBONZAKURA.get() && Reference.FORM_BANKAI.equals(form)
-                        && data.getCharacter().getSenbonBlade() > 0) return data.getCharacter().getSenbonBlade() == 2 ? 4.0F : 3.0F;
+                        && data.getCharacter().getSenbonBlade() > 0 && !(data.getCharacter().getSenbonBlade() == 2 && com.bleachmod.client.particle.HakuteikenLight.lit(player.getId()) < 1)) return data.getCharacter().getSenbonBlade() == 2 ? 4.0F : 3.0F;
                 if (Reference.FORM_BANKAI.equals(form)) {
                     return 2.0F;
                 }

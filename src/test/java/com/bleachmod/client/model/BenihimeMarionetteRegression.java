@@ -26,6 +26,48 @@ public final class BenihimeMarionetteRegression {
 
     private BenihimeMarionetteRegression() { }
 
+    /** In the work her robe has no sleeves: everything from the shoulder down uses the porcelain, joint and nail patches of the atlas. */
+    private static void verifyBareArms(JsonObject geom) {
+        int seen = 0;
+        for (JsonElement elem : geom.getAsJsonArray("bones")) {
+            JsonObject bone = elem.getAsJsonObject();
+            String name = bone.get("name").getAsString();
+            if (!name.matches("(clavicle|shoulder|elbow|wrist|hand|thumb|index|middle|ring|pinky)_.*") || !bone.has("cubes")) continue;
+            for (JsonElement cube : bone.getAsJsonArray("cubes")) {
+                for (Map.Entry<String, JsonElement> face : cube.getAsJsonObject().getAsJsonObject("uv").entrySet()) {
+                    var uv = face.getValue().getAsJsonObject().getAsJsonArray("uv");
+                    var size = face.getValue().getAsJsonObject().getAsJsonArray("uv_size");
+                    double u = uv.get(0).getAsDouble() + size.get(0).getAsDouble() / 2, v = uv.get(1).getAsDouble() + size.get(1).getAsDouble() / 2;
+                    check(u > 192 && u < 384 && v < (u < 320 ? 256 : 128), "Cloth on the bare arm: " + name + " " + face.getKey());
+                    seen++;
+                }
+            }
+        }
+        check(seen > 200, "Arms of the marionette not found");
+    }
+
+    /** Only the entrance and the farewell show the curtain; every other clip keeps it at no size, so hiding it takes nothing away. */
+    public static void curtainOnlyInEntranceAndFarewell() {
+        JsonObject clips;
+        try { clips = JsonParser.parseString(Files.readString(ANIM_PATH)).getAsJsonObject().getAsJsonObject("animations"); } catch (IOException e) { throw new AssertionError(e); }
+        int hidden = 0;
+        for (String id : clips.keySet()) {
+            String clip = id.substring("animation.benihime.".length());
+            var doll = new BenihimeMarionetteAnimatable(); doll.setClip(clip); doll.setTick(20);
+            boolean staged = clip.equals(BenihimeMarionetteAnimatable.CLIP_ENTRANCE) || clip.equals(BenihimeMarionetteAnimatable.CLIP_DISMISS);
+            check(doll.getClip().equals(clip) && doll.curtainShown() == staged, "Curtain of " + clip);
+            if (staged) continue;
+            hidden++;
+            for (var key : clips.getAsJsonObject(id).getAsJsonObject("bones").getAsJsonObject("curtain_stage").getAsJsonObject("scale").entrySet())
+                for (JsonElement axis : key.getValue().getAsJsonObject().getAsJsonArray("vector")) check(axis.getAsDouble() == 0, "The curtain is used in " + clip);
+        }
+        check(hidden == 6, "Clips without curtain: " + hidden);
+        var leaving = new BenihimeMarionetteAnimatable(); leaving.triggerClip(BenihimeMarionetteAnimatable.CLIP_DISMISS);
+        leaving.setTick(0); check(!leaving.curtainShown(), "Shut curtain as the farewell begins");
+        leaving.setTick(3); check(leaving.curtainShown(), "No curtain in the farewell");
+        check(com.bleachmod.client.particle.BenihimeRenderer.QUEEN_LIFE > 10 + 2, "A hitch would send her away");
+    }
+
     public static void verifyAssetsAndPostureRouting() {
         try {
             check(Files.isRegularFile(GEO_PATH), "Missing " + GEO_PATH);
@@ -55,7 +97,8 @@ public final class BenihimeMarionetteRegression {
                 }
             }
             check(boneNames.size() == 69, "Expected 69 bones, got " + boneNames.size());
-            check(cubeCount == 222, "Expected 222 cubes, got " + cubeCount);
+            check(cubeCount == 216, "Expected 216 cubes, got " + cubeCount);
+            verifyBareArms(geom);
             check("torso_upper".equals(parents.get("hair_back_flow")),
                     "hair_back_flow must be parented to torso_upper to prevent chest clipping, got " + parents.get("hair_back_flow"));
             for (String required : List.of(

@@ -19,8 +19,8 @@ import java.util.*;
 public final class ElementalReworkGameTests {
     private static PlayerData d(FakePlayer p){return PlayerCapability.get(p).orElseThrow(()->new IllegalStateException("Missing capability"));}
     private static FakePlayer player(GameTestHelper h,String identity,String form){var p=new FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"ElementalRework"));var pos=h.absolutePos(new BlockPos(2,2,2));
-        p.setPos(pos.getX()+.5,h.getLevel().getMaxBuildHeight()-70,pos.getZ()+.5);p.setYRot(0);p.setXRot(0);p.setNoGravity(true);p.setOnGround(true);h.getLevel().getChunkAt(p.blockPosition());var d=d(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getCharacter().preserveLegacyTechniques();
-        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);d.getCharacter().setActiveForm("zanpakuto",form);
+        p.setPos(pos.getX()+.5,h.getLevel().getMaxBuildHeight()-70,pos.getZ()+.5);p.setYRot(0);p.setXRot(0);p.setNoGravity(true);p.setOnGround(true);GameTestStage.ahead(h,p.position(),40);var d=d(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getCharacter().preserveLegacyTechniques();
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);d.getCharacter().setActiveForm("zanpakuto",form);
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(identity.equals("hyorinmaru")?ModItems.HYORINMARU.get():ModItems.RYUJIN_JAKKA.get()));return p;}
     private static Zombie target(GameTestHelper h,FakePlayer p,double x,double z){var t=EntityType.ZOMBIE.create(h.getLevel());t.setNoAi(true);t.setNoGravity(true);t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));t.setPos(p.position().add(x,0,z));t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(80);t.setHealth(80);h.getLevel().getChunkAt(t.blockPosition());h.getLevel().addFreshEntity(t);return t;}
     private static float expectedHit(FakePlayer p,LivingEntity t,float raw){
@@ -78,7 +78,7 @@ public final class ElementalReworkGameTests {
     @GameTest(template="empty",batch="new_sealed")
     public static void sealedFireStaysDisabledWhileIceArmorUsesItsNewPaidSlot(GameTestHelper h){var p=player(h,"ryujin_jakka","sealed");
         TechniqueService.executeSlot(p,d(p),3);TechniqueService.executeSlot(p,d(p),4);h.assertTrue(d(p).getResources().getCurrentReiatsu()==100 && !ElementalTechniqueService.busy(p),"Sealed fire still casts elemental area/summons");
-        d(p).getCharacter().bindZanpakuto("hyorinmaru");d(p).getCharacter().preserveLegacyTechniques();p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.HYORINMARU.get()));TechniqueService.executeSlot(p,d(p),3);
+        d(p).getCharacter().bindZanpakuto("hyorinmaru");d(p).getCharacter().preserveLegacyTechniques();d(p).getCharacter().grantOwnedKit();p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.HYORINMARU.get()));TechniqueService.executeSlot(p,d(p),3);
         h.assertTrue(IceArmorService.active(p) && d(p).getResources().getCurrentReiatsu()==88 && d(p).getStatus().getTechniqueSlot3CooldownTicks()==240,"Sealed armor did not use its approved cost and cooldown");clean(p);h.succeed();}
     @GameTest(template="empty",batch="new_sealed_cut",timeoutTicks=40)
     public static void sealedCutHasPreparationAndHitsAtFiveBlocks(GameTestHelper h){var p=player(h,"hyorinmaru","sealed");var t=target(h,p,0,5);TechniqueService.executeSlot(p,d(p),1);

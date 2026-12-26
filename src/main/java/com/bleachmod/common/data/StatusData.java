@@ -1,5 +1,7 @@
 package com.bleachmod.common.data;
 
+import com.bleachmod.common.posture.CombatPosture;
+import com.bleachmod.common.technique.TechniqueInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 
@@ -74,8 +76,12 @@ public class StatusData {
         if (values.length != 4) return;
         hudCooldowns = java.util.Arrays.stream(values).map(value -> Math.max(0, value)).toArray();
         hudCooldownsDisabled = tag.getBoolean("disabled");
+        hudInUse = tag.getInt("inUse");
         hudCombatTicks = Math.max(0, Math.min(COMBAT_IDLE_TICKS, tag.getInt("combatTicks")));
     }
+    private int hudInUse;
+    /** Client copy: bit n-1 is slot n kept running (toggle or timed effect). */
+    public boolean isHudInUse(int slot) { return (hudInUse & 1 << slot - 1) != 0; }
     public int[] getHudCooldowns() { return hudCooldowns.clone(); }
     public boolean areHudCooldownsDisabled() { return hudCooldownsDisabled; }
 
@@ -125,6 +131,38 @@ public class StatusData {
         lastUiActionTick = tick;
         return true;
     }
+
+    // Posture: all transient, never saved.
+    private boolean fistsRaised;
+    private CombatPosture shownPosture = CombatPosture.NONE, syncedPosture = CombatPosture.NONE;
+    private long lastPostureTick = Long.MIN_VALUE;
+    private TechniqueInput.Pending pendingTechnique;
+    public boolean isFistsRaised() { return fistsRaised; }
+    public void setFistsRaised(boolean raised) { fistsRaised = raised; }
+    /** Client copy of the server posture. */
+    public CombatPosture getShownPosture() { return shownPosture; }
+    public void setShownPosture(CombatPosture posture) { shownPosture = posture; }
+    public boolean updateSyncedPosture(CombatPosture posture) {
+        boolean changed = syncedPosture != posture;
+        syncedPosture = posture;
+        return changed;
+    }
+    private boolean shownMeditating, syncedMeditating;
+    /** Client copy: Jinzen in progress, so every observer drops the combat pose. */
+    public boolean isShownMeditating() { return shownMeditating; }
+    public void setShownMeditating(boolean meditating) { shownMeditating = meditating; }
+    public boolean updateSyncedMeditating(boolean meditating) {
+        boolean changed = syncedMeditating != meditating;
+        syncedMeditating = meditating;
+        return changed;
+    }
+    public boolean allowPostureAction(long tick) {
+        if (lastPostureTick != Long.MIN_VALUE && tick >= lastPostureTick && tick - lastPostureTick < 4) return false;
+        lastPostureTick = tick;
+        return true;
+    }
+    public TechniqueInput.Pending getPendingTechnique() { return pendingTechnique; }
+    public void setPendingTechnique(TechniqueInput.Pending pending) { pendingTechnique = pending; }
 
     private boolean hasCreatedCharacter;
     private boolean actionCharging;
@@ -185,12 +223,14 @@ public class StatusData {
     public void clearTransformationState() {
         int combat = combatTicks, hudCombat = hudCombatTicks;
         long dodgeCooldown = nextDodgeTick;
+        boolean fists = fistsRaised;
         int slot1 = techniqueSlot1CooldownTicks;
         int slot2 = techniqueSlot2CooldownTicks;
         int slot3 = techniqueSlot3CooldownTicks;
         int slot4 = techniqueSlot4CooldownTicks, pathUses=benihimePathUses, shunpo = shunpoCooldownTicks;
         int charges = shunpoCharges, recharge = shunpoRechargeTicks, rechargeInterval = shunpoRechargeIntervalTicks;
         clearTransientState();
+        fistsRaised = fists;
         nextDodgeTick = dodgeCooldown;
         combatTicks = combat; hudCombatTicks = hudCombat;
         techniqueSlot1CooldownTicks = slot1;
@@ -367,6 +407,9 @@ public class StatusData {
 
     public void clearTransientState() {
         stopDodge();
+        fistsRaised = false;
+        pendingTechnique = null;
+        lastPostureTick = Long.MIN_VALUE;
         nextDodgeTick = Long.MIN_VALUE;
         staminaPosition = null;
         clearCombat();
@@ -386,6 +429,21 @@ public class StatusData {
         ignitionActive = false;
         actionCharging = false;
         flameDashHitEntities.clear();
+    }
+
+    /** The part of this state that other players' clients need. Whoever changes it publishes it with SyncHelper.appearance. */
+    public CompoundTag observerSnapshot() {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("hasCreatedCharacter", hasCreatedCharacter);
+        tag.putBoolean("dodging", dodging);
+        tag.putBoolean("actionCharging", actionCharging);
+        return tag;
+    }
+
+    public void readObserverSnapshot(CompoundTag tag) {
+        hasCreatedCharacter = tag.getBoolean("hasCreatedCharacter");
+        dodging = tag.getBoolean("dodging");
+        actionCharging = tag.getBoolean("actionCharging");
     }
 
     public CompoundTag save() {

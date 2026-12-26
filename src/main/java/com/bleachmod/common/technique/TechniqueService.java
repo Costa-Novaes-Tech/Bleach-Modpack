@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.PlayerData;
 import com.bleachmod.common.network.NetworkHandler;
@@ -77,7 +78,9 @@ public final class TechniqueService {
         if (!TechniqueProgression.authorize(player, data, slot)) return;
         if (ElementalTechniqueService.elemental(data)) { ElementalTechniqueService.execute(player,data,slot); return; }
         if (com.bleachmod.common.data.CharacterData.BENIHIME.equals(data.getCharacter().getZanpakutoIdentity())) {
-            BenihimeTechniqueService.executeSlot(player,data,slot);return;
+            if (BenihimeTechniqueService.executeSlot(player,data,slot)) // B4: the bond counts techniques used.
+                com.bleachmod.common.quest.BondFights.used(player, data, slot, player.server.overworld().getGameTime());
+            return;
         }
         if (com.bleachmod.common.data.CharacterData.SENBONZAKURA.equals(data.getCharacter().getZanpakutoIdentity())) {
             SenbonzakuraTechniqueService.executeSlot(player, data, slot); return;
@@ -135,23 +138,16 @@ public final class TechniqueService {
     private static void executeConcentratedSteamCut(ServerPlayer player, PlayerData data) {
         var definition = TechniqueDefinitions.require(data.getCharacter().getZanpakutoIdentity(), data.getCharacter().getActiveForm(), 4);
         if (!isRyujinJakkaEquipped(player)) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.requires_ryujin_jakka"));
+            TechniqueRefusal.send(player, 4, TechniqueRefusal.Reason.NOT_DRAWN, 0);
             return;
         }
-        if (data.getStatus().getTechniqueSlot4CooldownTicks() > 0) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.cooldown",
-                    formatSeconds(data.getStatus().getTechniqueSlot4CooldownTicks())));
-            return;
-        }
-        if (!data.getResources().consumeReiatsu(definition.cost())) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.no_reiatsu",
-                    (int) definition.cost()));
+        if (TechniqueCost.refuse(player, 4, data.getStatus().getTechniqueSlot4CooldownTicks(), data.getResources(),
+                definition.cost()) || !data.getResources().consumeReiatsu(definition.cost())) {
             return;
         }
 
         data.getStatus().setTechniqueSlot4CooldownTicks(definition.cooldownTicks());
         applyConcentratedSteamCut(player);
-        sendFeedback(player, Component.translatable("message.bleachmod.technique.steam_cut"));
         syncResources(player, data);
     }
 
@@ -256,23 +252,16 @@ public final class TechniqueService {
     private static void executeFlameFan(ServerPlayer player, PlayerData data) {
         var definition = TechniqueDefinitions.require(data.getCharacter().getZanpakutoIdentity(), data.getCharacter().getActiveForm(), 2);
         if (!isRyujinJakkaEquipped(player)) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.requires_ryujin_jakka"));
+            TechniqueRefusal.send(player, 2, TechniqueRefusal.Reason.NOT_DRAWN, 0);
             return;
         }
-        if (data.getStatus().getTechniqueSlot2CooldownTicks() > 0) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.cooldown",
-                    formatSeconds(data.getStatus().getTechniqueSlot2CooldownTicks())));
-            return;
-        }
-        if (!data.getResources().consumeReiatsu(definition.cost())) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.no_reiatsu",
-                    (int) definition.cost()));
+        if (TechniqueCost.refuse(player, 2, data.getStatus().getTechniqueSlot2CooldownTicks(), data.getResources(),
+                definition.cost()) || !data.getResources().consumeReiatsu(definition.cost())) {
             return;
         }
 
         data.getStatus().setTechniqueSlot2CooldownTicks(definition.cooldownTicks());
         applyFlameFan(player, data);
-        sendFeedback(player, Component.translatable("message.bleachmod.technique.flame_fan"));
         syncResources(player, data);
     }
 
@@ -310,23 +299,16 @@ public final class TechniqueService {
     private static void executeFlameBarrage(ServerPlayer player, PlayerData data) {
         var definition = TechniqueDefinitions.require(data.getCharacter().getZanpakutoIdentity(), data.getCharacter().getActiveForm(), 2);
         if (!isRyujinJakkaEquipped(player)) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.requires_ryujin_jakka"));
+            TechniqueRefusal.send(player, 2, TechniqueRefusal.Reason.NOT_DRAWN, 0);
             return;
         }
-        if (data.getStatus().getTechniqueSlot2CooldownTicks() > 0) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.cooldown",
-                    formatSeconds(data.getStatus().getTechniqueSlot2CooldownTicks())));
-            return;
-        }
-        if (!data.getResources().consumeReiatsu(definition.cost())) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.no_reiatsu",
-                    (int) definition.cost()));
+        if (TechniqueCost.refuse(player, 2, data.getStatus().getTechniqueSlot2CooldownTicks(), data.getResources(),
+                definition.cost()) || !data.getResources().consumeReiatsu(definition.cost())) {
             return;
         }
 
         data.getStatus().setTechniqueSlot2CooldownTicks(definition.cooldownTicks());
         applyFlameBarrage(player, data);
-        sendFeedback(player, Component.translatable("message.bleachmod.technique.flame_barrage"));
         syncResources(player, data);
     }
 
@@ -375,17 +357,14 @@ public final class TechniqueService {
     private static void executeIgnition(ServerPlayer player, PlayerData data) {
         if (!isRyujinJakkaEquipped(player)) {
             data.getStatus().setIgnitionActive(false);
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.requires_ryujin_jakka"));
+            TechniqueRefusal.send(player, 1, TechniqueRefusal.Reason.NOT_DRAWN, 0);
             return;
         }
 
         boolean active = !data.getStatus().isIgnitionActive();
         data.getStatus().setIgnitionActive(active);
         if (active) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.ignition.on"));
             spawnIgnitionBurst(player.serverLevel(), player);
-        } else {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.ignition.off"));
         }
         syncResources(player, data);
     }
@@ -393,17 +372,11 @@ public final class TechniqueService {
     public static void executeFlameDash(ServerPlayer player, PlayerData data) {
         var definition = TechniqueDefinitions.require(data.getCharacter().getZanpakutoIdentity(), data.getCharacter().getActiveForm(), 1);
         if (!isRyujinJakkaEquipped(player)) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.requires_ryujin_jakka"));
+            TechniqueRefusal.send(player, 1, TechniqueRefusal.Reason.NOT_DRAWN, 0);
             return;
         }
-        if (data.getStatus().getTechniqueSlot1CooldownTicks() > 0) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.cooldown",
-                    formatSeconds(data.getStatus().getTechniqueSlot1CooldownTicks())));
-            return;
-        }
-        if (!data.getResources().consumeReiatsu(definition.cost())) {
-            sendFeedback(player, Component.translatable("message.bleachmod.technique.no_reiatsu",
-                    (int) definition.cost()));
+        if (TechniqueCost.refuse(player, 1, data.getStatus().getTechniqueSlot1CooldownTicks(), data.getResources(),
+                definition.cost()) || !data.getResources().consumeReiatsu(definition.cost())) {
             return;
         }
 
@@ -413,7 +386,6 @@ public final class TechniqueService {
         data.getStatus().setFlameDashTicks(FLAME_DASH_DURATION_TICKS);
         // Custom dash owns movement/contact; vanilla Riptide would override the authored sword pose.
         spawnDashBurst(player.serverLevel(), player);
-        sendFeedback(player, Component.translatable("message.bleachmod.technique.flame_dash"));
         syncResources(player, data);
     }
 
@@ -549,7 +521,7 @@ public final class TechniqueService {
     }
 
     public static boolean isRyujinJakkaEquipped(ServerPlayer player) {
-        return player.getMainHandItem().is(ModItems.RYUJIN_JAKKA.get()) && com.bleachmod.common.data.PlayerCapability.get(player).map(d -> com.bleachmod.common.data.CharacterData.RYUJIN.equals(d.getCharacter().getZanpakutoIdentity())).orElse(false);
+        return !SheathedWeapon.is(player.getMainHandItem()) && player.getMainHandItem().is(ModItems.RYUJIN_JAKKA.get()) && com.bleachmod.common.data.PlayerCapability.get(player).map(d -> com.bleachmod.common.data.CharacterData.RYUJIN.equals(d.getCharacter().getZanpakutoIdentity())).orElse(false);
     }
 
     public static boolean isIgnitionActive(PlayerData data) {
@@ -605,10 +577,6 @@ public final class TechniqueService {
 
     private static void syncResources(ServerPlayer player, PlayerData data) {
         NetworkHandler.sendToPlayer(new ResourceSyncS2C(player.getId(), data.getResources().save()), player);
-    }
-
-    private static int formatSeconds(int ticks) {
-        return Math.max(1, (int) Math.ceil(ticks / 20.0D));
     }
 
     private static void sendFeedback(ServerPlayer player, Component message) {

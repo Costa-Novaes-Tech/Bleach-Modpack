@@ -1,0 +1,28 @@
+{
+  "anchor": "bottom_center",
+  "offset": [0, -12],
+  "size": [920, 568],
+  "art_density": 2,
+  "max_width_fraction": 0.96,
+  "max_height_fraction": 0.97,
+  "debug": false,
+  "elements": [
+    { "id": "paper", "type": "canvas", "source": "paper", "pos": [0, 0], "size": [920, 568] },
+
+    { "id": "fill", "type": "image", "texture": "ui/window_fill.png", "pos": [157, 450], "size": [606, 112], "slice": [60, 40, 60, 40],
+      "tint": "#EDFFFFFF" },
+    { "id": "frame", "type": "image", "texture": "ui/window_frame.png", "pos": [150, 444], "size": [620, 124], "slice": [200, 40, 190, 40] },
+    { "id": "name_brush", "type": "image", "texture": "ui/title_brush.png", "pos": [168, 416], "size": [288, 48], "slice": [60, 4, 80, 4] },
+    { "id": "name", "type": "text", "text": "{name}", "pos": [280, 440], "align": "center", "valign": "middle", "scale": 1.5,
+      "max_width": 176, "color": "#FFD22E" },
+    { "id": "line", "type": "text", "text": "{line}", "pos": [182, 478], "wrap": true, "max_width": 560, "line_height": 19,
+      "max_lines": 3, "color": "#F2F6FF" },
+
+    { "id": "next_label", "type": "text", "text": "{next_label}", "pos": [714, 546], "align": "right", "valign": "middle", "scale": 0.75,
+      "color": "#A8E6FF", "visible_if": "can_go_on" },
+    { "id": "next", "type": "button", "texture": "journal/page_next.png", "states": ["normal", "hover", "pressed", "disabled"],
+      "pos": [720, 536], "size": [30, 20], "action": "next", "visible_if": "can_go_on" },
+
+    { "id": "replies", "type": "canvas", "source": "replies", "pos": [0, 0], "size": [920, 568] }
+  ]
+}

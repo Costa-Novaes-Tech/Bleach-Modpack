@@ -56,11 +56,13 @@ public final class RyujinGameTests {
     public static void spiritFlameExpiresInWorld(GameTestHelper helper) {
         var level = helper.getLevel();
         BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        GameTestStage.at(helper, pos); // an expired flame waits while its chunk is unloaded, by design
         level.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
         level.removeBlock(pos, false);
         helper.assertTrue(com.bleachmod.common.technique.SpiritFlameService.get(level).place(level, pos, UUID.randomUUID()), "World flame not placed");
         helper.runAfterDelay(125, () -> {
-            helper.assertTrue(level.getBlockState(pos).isAir(), "World tick did not remove expired flame");
+            boolean loaded = level.hasChunkAt(pos);
+            helper.assertTrue(level.getBlockState(pos).isAir(), "World tick did not remove expired flame, chunk loaded: " + loaded);
             helper.succeed();
         });
     }
@@ -98,7 +100,7 @@ public final class RyujinGameTests {
     public static void freeReiatsuMaintainsTransformationsAtZeroBalance(GameTestHelper helper) {
         FakePlayer player = player(helper);
         PlayerData data = data(player);
-        data.getSkills().get("zanpakuto").setLevel(2);
+        data.getSkills().get("zanpakuto").setLevel(2);data.getCharacter().grantOwnedKit();
         data.getCharacter().unlockForm("shikai");
         data.getCharacter().unlockForm("bankai");
         data.getCharacter().setMastery("zanpakuto", "shikai", 100);
@@ -128,13 +130,14 @@ public final class RyujinGameTests {
     private static FakePlayer player(GameTestHelper helper) {
         FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "RyujinTest"));
         data(player).initializeShinigami(); data(player).getCharacter().bindZanpakuto("ryujin_jakka"); data(player).getCharacter().preserveLegacyTechniques();
-        data(player).getSkills().get("zanpakuto").setLevel(2);
+        data(player).getSkills().get("zanpakuto").setLevel(2);data(player).getCharacter().grantOwnedKit();
         data(player).getCharacter().unlockForm("shikai"); data(player).getCharacter().unlockForm("bankai");
         data(player).getCharacter().setMastery("zanpakuto", "shikai", 25);
         player.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.RYUJIN_JAKKA.get()));
         BlockPos pos = helper.absolutePos(new BlockPos(1, 3, 1));
         player.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         player.setYRot(0);
+        GameTestStage.ahead(helper, player.position(), 40);
         return player;
     }
     private static PlayerData data(FakePlayer player) {
@@ -175,8 +178,6 @@ public final class RyujinGameTests {
         var p = player(helper); data(p).getCharacter().setActiveForm("zanpakuto", "shikai");
         // Other fixtures cast long-range skills in open air at maxHeight-64; isolate this negative control vertically.
         p.setPos(p.getX(), helper.getLevel().getMaxBuildHeight() - 24, p.getZ());
-        helper.getLevel().getChunkAt(BlockPos.containing(p.position().add(0, 0, 8)));
-        helper.getLevel().getChunkAt(BlockPos.containing(p.position().add(0, 0, -4)));
         var forward = target(helper, p.position().add(0, 0, 8));
         var behind = target(helper, p.position().add(0, 0, -4));
         var inner = target(helper, p.position().add(0, 0, 1));

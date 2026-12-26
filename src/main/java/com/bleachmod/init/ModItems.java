@@ -65,6 +65,16 @@ public final class ModItems {
                     )
             );
 
+    /** Denreishinki order device, hollow lure and the mask fragments traded for it. */
+    public static final RegistryObject<Item> DENREISHINKI = ITEMS.register("denreishinki",
+            com.bleachmod.common.order.item.DenreishinkiItem::new);
+    public static final RegistryObject<Item> HOLLOW_LURE = ITEMS.register("hollow_lure",
+            com.bleachmod.common.order.item.HollowLureItem::new);
+    public static final RegistryObject<Item> REISHUKAKU = ITEMS.register("reishukaku",
+            com.bleachmod.common.quest.ReishukakuItem::new);
+    public static final RegistryObject<Item> MASK_FRAGMENT = ITEMS.register("mask_fragment",
+            () -> new Item(new Item.Properties()));
+
     public static final RegistryObject<Item> NPC_SADO_YASUTORA_SPAWN_EGG = npcEgg("sado_yasutora", ModEntities.NPC_SADO_YASUTORA, 0x29231F, 0xD2A17C);
     public static final RegistryObject<Item> NPC_ICHIGO_SPAWN_EGG = npcEgg("ichigo", ModEntities.NPC_ICHIGO, 0xE87822, 0x171717);
     public static final RegistryObject<Item> NPC_ORIHIME_SPAWN_EGG = npcEgg("orihime", ModEntities.NPC_ORIHIME, 0xB05B35, 0xE8D4C2);

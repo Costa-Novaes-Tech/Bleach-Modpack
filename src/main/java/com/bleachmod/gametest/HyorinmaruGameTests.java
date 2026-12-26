@@ -25,11 +25,12 @@ public final class HyorinmaruGameTests {
         BlockPos pos = h.absolutePos(new BlockPos(1, 3, 1));
         p.setPos(pos.getX() + 0.5, h.getLevel().getMaxBuildHeight() - 64, pos.getZ() + 0.5); p.setYRot(0);
         p.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.HYORINMARU.get()));
+        GameTestStage.ahead(h, p.position(), 40);
         return p;
     }
     private static void release(FakePlayer p, String form) {
         var d = data(p); d.getCharacter().bindZanpakuto("hyorinmaru"); d.getCharacter().preserveLegacyTechniques();
-        d.getSkills().get("zanpakuto").setLevel(2);
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto", "shikai", 100);
         d.getCharacter().setActiveForm("zanpakuto", form);
@@ -38,7 +39,7 @@ public final class HyorinmaruGameTests {
         var z = EntityType.ZOMBIE.create(h.getLevel()); z.setNoAi(true); z.setNoGravity(true);
         z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
         z.setPos(p.getX(), p.getY(), p.getZ() + ahead);
-        h.getLevel().getChunkAt(z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
+        GameTestStage.at(h, z.blockPosition()); h.getLevel().addFreshEntity(z); return z;
     }
     @GameTest(template = "empty")
     public static void iceRequiresIdentityMatchingItemAndOwnUnlock(GameTestHelper h) {

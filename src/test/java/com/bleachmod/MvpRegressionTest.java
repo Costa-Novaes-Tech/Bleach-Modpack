@@ -1,5 +1,7 @@
 package com.bleachmod;
 
+import com.bleachmod.common.technique.FirstZanpakutoChoice;
+
 import com.bleachmod.common.CombatBalance;
 import com.bleachmod.common.DodgePolicy;
 import com.bleachmod.common.data.*;
@@ -24,8 +26,70 @@ import java.util.*;
 public final class MvpRegressionTest {
     private static int count;
     public static void main(String[] args) {
+        test("Flash budget refuses the fourth flash within a second and accepts after the window",com.bleachmod.client.comfort.VisualComfortRegression::fourthFlashIsRefused);
+        test("Continuous flashes take one place per episode and leak no keys",com.bleachmod.client.comfort.VisualComfortRegression::episodesAskOnce);
+        test("Visual comfort starts from Minecraft's accessibility choices",com.bleachmod.client.comfort.VisualComfortRegression::minecraftOptionsConversion);
+        test("Visual comfort texts exist in both languages",com.bleachmod.client.comfort.VisualComfortRegression::languageKeys);
+        test("Flow timelines give eight ticks of warning and hits vanilla never ignores",com.bleachmod.common.visual.FlowRegression::timelines);
+        test("A flow head is on the target at the tick of every hit",com.bleachmod.common.visual.FlowRegression::headsArriveOnTheHits);
+        test("Flow curves have no jump and do not depend on the frame rate",com.bleachmod.common.visual.FlowRegression::curveIsContinuousAtAnyFrameRate);
+        test("A cancelled flow stops where it is",com.bleachmod.common.visual.FlowRegression::cancelStopsTheHead);
+        test("Flows go home, turn and walk without tearing",com.bleachmod.common.visual.FlowRegression::newTasksDoNotTearTheBody);
+        test("The head of the petal cut follows the damage sweep",com.bleachmod.common.visual.FlowRegression::cutHeadFollowsTheDamageSweep);
+        test("The five cuts follow the damage, never fold and rest on the ground",com.bleachmod.common.visual.FlowRegression::fiveCutsFollowTheDamageAndNeverKink);
+        test("The garden opens with its warning, and the spheres close and shrink on the blows",com.bleachmod.common.visual.FlowRegression::gardenOpensBloomsAndShrinksOnTheBlows);
+        test("The hit pause catches up before the next hit",com.bleachmod.common.visual.FlowRegression::pauseCatchesUp);
+        test("The hydra breaks from the head down and stakes settle",com.bleachmod.common.visual.FlowRegression::iceBreaksAndSettles);
+        test("The area warning is the damage area",com.bleachmod.common.visual.FlowRegression::warningAreaIsTheDamageArea);
+        test("Benihime net is one mesh as wide as its area",com.bleachmod.common.visual.CrimsonNetRegression::meshIsWholeAndAsWideAsTheArea);
+        test("Benihime net falls on the tick that binds",com.bleachmod.common.visual.CrimsonNetRegression::netFallsOnTheTickThatBinds);
+        test("Hiasobi beads light up along the cords before the blast",com.bleachmod.common.visual.CrimsonNetRegression::fireRunsAlongTheCords);
+        test("Nake crescent flies with its damage",com.bleachmod.common.visual.CrimsonNetRegression::crescentFliesWithTheDamage);
+        test("Benihime shield is as wide as its rule",com.bleachmod.common.visual.CrimsonNetRegression::shieldIsAsWideAsItsRule);
+        test("Benihime art packets round trip and refuse bad values",com.bleachmod.common.visual.CrimsonNetRegression::packets);
+        test("Benihime last seam stays inside its area",com.bleachmod.common.visual.CrimsonSeamRegression::lastSeamStaysInsideItsArea);
+        test("Each pulse of the last stitch closes its section",com.bleachmod.common.visual.CrimsonSeamRegression::eachPulseClosesItsSection);
+        test("Benihime sews bodies on the ticks of its rules",com.bleachmod.common.visual.CrimsonSeamRegression::bodiesAreSewnOnTheirTicks);
+        test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
+        test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);
+        test("Ikka swords come from every side",com.bleachmod.common.visual.SenkeiRegression::swordsComeFromEverySide);
+        test("Ikka targets that change move only the swords they must",com.bleachmod.common.visual.SenkeiRegression::changingTargetsMovesOnlyWhatItMust);
+        test("Senkei packets round trip and refuse bad values",com.bleachmod.common.visual.SenkeiRegression::packets);
+        test("Hakuteiken bird hides the swordsman and its beak is on the blade",com.bleachmod.common.visual.HakuteikenRegression::birdHidesTheBody);
+        test("Hakuteiken bird has wings from every side and stays over the ground",com.bleachmod.common.visual.HakuteikenRegression::wingsFromEverySide);
+        test("Hakuteiken wings are loose lances, whole before the dash",com.bleachmod.common.visual.HakuteikenRegression::looseLances);
+        test("Hakuteiken petals come from the ground, take the shape of the wings and end",com.bleachmod.common.visual.HakuteikenRegression::petals);
+        test("Hakuteiken light has a ceiling at each distance",com.bleachmod.common.visual.HakuteikenRegression::ceiling);
+        test("The segmented whip reaches the end of its strip on the damage",com.bleachmod.common.visual.BossStrikeRegression::whipReachesTheEndOnTheHit);
+        test("Boss sweeps cover their arc within a tick and nothing behind",com.bleachmod.common.visual.BossStrikeRegression::sweepsCoverTheirArcAndNothingBehind);
+        test("The boss attack clock is smooth at any frame rate and difficulty",com.bleachmod.common.visual.BossStrikeRegression::bossClockIsSmooth);
+        test("The light in the crack runs with the damage",com.bleachmod.common.visual.BossStrikeRegression::crackLightRunsWithTheDamage);
+        test("No heavy blow or boss strike draws vanilla white discs",com.bleachmod.common.visual.BossStrikeRegression::noWhiteDiscs);
+        test("Flow, impact and warning packets round trip and refuse bad values",com.bleachmod.common.visual.FlowRegression::packets);
+        test("Who is hit leans, holds and stands up again",com.bleachmod.common.visual.FlowRegression::reactionHoldsThenSettles);
+        test("Blade contact is where the blade enters the body",com.bleachmod.common.visual.FlowRegression::bladeContactIsWhereTheBladeEnters);
+        test("Captions of reduced motion stay clear of the HUD and the crosshair",com.bleachmod.client.comfort.ReducedCaptionRegression::captionClearsHudAndCrosshair);
+        test("The great blade reads as a katana: straight body, curved point over the avenue",com.bleachmod.client.world.MirrorBladeRegression::blade);
+        test("Each foot that comes down makes one wave: rhythm, side and size",com.bleachmod.client.world.MirrorStepsRegression::steps);
+        test("Falls and Shunpo make their own waves",com.bleachmod.client.world.MirrorStepsRegression::fallsAndLeaps);
+        test("A wave is born small, grows and thins out to nothing",com.bleachmod.client.world.MirrorStepsRegression::shape);
+        test("Spirits keep every bone and texture",com.bleachmod.client.spirit.SpiritModelRegression::bonesAndTexturesExist);
+        test("The doll of Benihime shows only face, neck and hands",com.bleachmod.client.spirit.SpiritModelRegression::dollIsDressed);
+        test("Hair, sleeves and sash of the spirits stay outside of the body",com.bleachmod.client.spirit.SpiritModelRegression::nothingHangsThroughTheBody);
+        test("No two sides of the spirits lie in the same plane",com.bleachmod.client.spirit.SpiritModelRegression::noTwoSidesShareAPlane);
+        test("The fast drawing of the spirits matches their model parts",com.bleachmod.client.spirit.SpiritModelRegression::meshDrawsWhatThePartsWouldDraw);
+        test("A late observer sees the same moment of a spirit",com.bleachmod.client.spirit.SpiritModelRegression::lateObserverSeesTheSameMoment);
+        test("Spirits move alike at twenty and at many frames",com.bleachmod.client.spirit.SpiritModelRegression::movementDoesNotDependOnFrames);
+        test("The sewn room is whole and far from the player",com.bleachmod.client.world.sewn.SewnWorldRegression::roomIsWholeAndFarAway);
+        test("The sewn sky opens without folding over",com.bleachmod.client.world.sewn.SewnWorldRegression::doorNeverFoldsOver);
+        test("The stitches leave before the sky opens, and nothing jumps",com.bleachmod.client.world.sewn.SewnWorldRegression::stitchesLeaveBeforeTheDoor);
+        test("Stitches of the steps are few and go",com.bleachmod.client.world.sewn.SewnWorldRegression::stepsAreFewAndGo);
+        test("The cloths hide the arrival of Benihime until they open",com.bleachmod.client.world.sewn.SewnWorldRegression::clothsHideHerBirth);
+        test("The stitches of the sewn floor are uneven",com.bleachmod.client.world.sewn.SewnWorldRegression::stitchesOfTheFloorAreUneven);
+        test("Event handlers keep unique generated names, so none is silently replaced",com.bleachmod.common.EventSubscriberNamesRegression::uniqueHandlerNames);
         test("Benihime low entrance keeps right grip, alternating support and face contact",com.bleachmod.common.visual.BenihimeEntrancePoseRegression::lowEntranceAndRightHandGrip);
         test("Benihime GeckoLib marionette Pass 6 assets and posture routing stay valid",com.bleachmod.client.model.BenihimeMarionetteRegression::verifyAssetsAndPostureRouting);
+        test("Benihime marionette shows her curtain only in the entrance and the farewell",com.bleachmod.client.model.BenihimeMarionetteRegression::curtainOnlyInEntranceAndFarewell);
         test("Ryujin smoke flow protects sockets, nose and both tooth margins",com.bleachmod.client.model.RyujinSkullFlowRegression::masks);
         test("Ryujin smoke flow is bounded, deterministic and independent of render FPS",com.bleachmod.client.model.RyujinSkullFlowRegression::motion);
         test("Ryujin curved smoke shares joins and follows actor coordinates",com.bleachmod.client.model.RyujinSkullFlowRegression::veil);
@@ -586,7 +650,7 @@ public final class MvpRegressionTest {
             var d = new PlayerData(); d.initializeShinigami(); d.getResources().spendBasicAttackStamina();
             var old = d.save(); old.putInt("schemaVersion", 7); old.remove("guard");
             var copy = new PlayerData(); copy.load(old); eq(100F, copy.getGuard().posture()); eq(96F, copy.getResources().getStamina());
-            yes(copy.getCharacter().save().equals(d.getCharacter().save())); eq(9, copy.save().getInt("schemaVersion"));
+            yes(copy.getCharacter().save().equals(d.getCharacter().save())); eq(15, copy.save().getInt("schemaVersion"));
         });
         test("Dodge directions rotate with yaw and diagonals have equal length", () -> {
             var p = com.bleachmod.common.DodgePolicy.direction(1, 0, 0);
@@ -669,7 +733,7 @@ public final class MvpRegressionTest {
             var legacy = new PlayerData(); legacy.initializeShinigami(); var saved = legacy.save(); saved.putInt("schemaVersion", 5);
             saved.getCompound("resources").remove("stamina"); saved.getCompound("resources").remove("staminaRestTicks");
             saved.getCompound("resources").remove("staminaExhausted"); var migrated = new PlayerData(); migrated.load(saved);
-            eq(100F, migrated.getResources().getStamina()); eq(9, migrated.save().getInt("schemaVersion"));
+            eq(100F, migrated.getResources().getStamina()); eq(15, migrated.save().getInt("schemaVersion"));
         });
         test("Combat state expires, refreshes and stays absent from persistent saves", () -> {
             var status = new StatusData(); status.refreshCombat(200);
@@ -882,15 +946,36 @@ public final class MvpRegressionTest {
                 yes(Double.isFinite(point.x) && Double.isFinite(point.y) && Double.isFinite(point.z)); yes(point.distanceToSqr(origin) <= 49);
             }
         });
-        test("Fresh Asauchi keeps independent release progress and no special techniques", () -> {
-            PlayerData d = new PlayerData(); d.initializeShinigami();
+        test("Fresh Asauchi cannot release without the Inner World choice; legacy saves keep it", () -> {
+            // Phase 1.4 g: the Asauchi release needs asauchiReleaseLegacy (migration) or the first-Zanpakuto choice.
+            PlayerData fresh = new PlayerData(); fresh.initializeShinigami();
+            eq(CharacterData.ASAUCHI, fresh.getCharacter().getZanpakutoIdentity());
+            yes(!fresh.getCharacter().isAsauchiReleaseLegacy()); yes(!fresh.getCharacter().isFirstZanpakutoChosen());
+            fresh.getResources().addTrainingPoints(1400);
+            fresh.getCharacter().setMastery("zanpakuto", "sealed", 20);
+            com.bleachmod.common.technique.TechniqueProgression.unlockEligible(fresh.getCharacter());
+            yes(!ProgressionService.purchaseSkill(fresh, "zanpakuto"));
+            fresh.getCharacter().setMastery("zanpakuto", "shikai", 25);
+            com.bleachmod.common.technique.TechniqueProgression.unlockEligible(fresh.getCharacter());
+            yes(!ProgressionService.purchaseSkill(fresh, "zanpakuto"));
+            yes(!fresh.getCharacter().isFormPurchased("shikai")); yes(!fresh.getCharacter().isFormPurchased("bankai"));
+
+            // A save from before schema 12 that already discovered the Asauchi Shikai is migrated with the legacy flag.
+            // Written before the Bankai era gate (schema 11, phase 1.4 e): the era is raised only to build that pre-gate save.
+            PlayerData d = new PlayerData(); d.initializeShinigami(); d.getCharacter().migrateEra(9);
+            d.getCharacter().setMastery("zanpakuto", "sealed", 20);
+            d.getCharacter().setMastery("zanpakuto", "shikai", 25);
+            com.bleachmod.common.technique.TechniqueProgression.unlockEligible(d.getCharacter());
+            yes(d.getCharacter().isFormDiscovered("bankai"));
+            CompoundTag old = d.save(); old.putInt("schemaVersion", 10); old.getCompound("character").remove("bankaiExempt");
+            old.getCompound("character").remove("firstZanpakutoChosen"); old.getCompound("character").remove("asauchiReleaseLegacy");
+            PlayerData migrated = new PlayerData(); migrated.load(old); d = migrated;
+            yes(d.getCharacter().isAsauchiReleaseLegacy());
             eq(CharacterData.ASAUCHI, d.getCharacter().getZanpakutoIdentity());
             yes(d.getCharacter().supportsForm("shikai")); yes(d.getCharacter().supportsForm("bankai"));
-            d.getResources().addTrainingPoints(700);
-            yes(!ProgressionService.purchaseSkill(d, "zanpakuto"));
+            d.getResources().addTrainingPoints(1400);
             d.getCharacter().setMastery("zanpakuto", "sealed", 19.5);
-            com.bleachmod.common.technique.TechniqueProgression.unlockEligible(d.getCharacter());
-            yes(!d.getCharacter().isFormDiscovered("shikai"));
+            yes(d.getCharacter().isFormDiscovered("shikai")); // Discovery is permanent: the migrated save keeps it.
             d.getCharacter().setMastery("zanpakuto", "sealed", 20);
             com.bleachmod.common.technique.TechniqueProgression.unlockEligible(d.getCharacter());
             yes(ProgressionService.purchaseSkill(d, "zanpakuto"));
@@ -901,6 +986,7 @@ public final class MvpRegressionTest {
                 yes(!com.bleachmod.common.technique.TechniqueProgression.available(d.getCharacter(), form, slot));
             d.getCharacter().setActiveForm("zanpakuto", "bankai");
             PlayerData loaded = new PlayerData(); loaded.load(d.save());
+            yes(loaded.getCharacter().isAsauchiReleaseLegacy());
             eq("bankai", loaded.getCharacter().getActiveForm());
             loaded.getCharacter().bindZanpakuto("hyorinmaru"); eq(0D, loaded.getCharacter().getMastery("zanpakuto", "shikai"));
             loaded.getCharacter().bindZanpakuto("asauchi"); eq(25D, loaded.getCharacter().getMastery("zanpakuto", "shikai"));
@@ -966,12 +1052,15 @@ public final class MvpRegressionTest {
             CompoundTag legacy = d.save(); legacy.remove("zanpakutoIdentity"); loaded.load(legacy);
             eq("ryujin_jakka", loaded.getZanpakutoIdentity()); eq(75D, loaded.getMastery("zanpakuto", "shikai"));
         });
-        test("Original story reward cannot unlock Hyorinmaru", () -> {
+        test("Story reward targets the bound Zanpakuto and respects the Bankai era gate", () -> {
             PlayerData d = new PlayerData(); d.initializeShinigami();d.getCharacter().bindZanpakuto("ryujin_jakka");d.getCharacter().preserveLegacyTechniques(); d.getCharacter().bindZanpakuto("hyorinmaru");
             new TransformationReward("zanpakuto", "bankai", 40).give(null, d);
-            yes(!d.getCharacter().isFormDiscovered("bankai")); eq(0D, d.getCharacter().getMastery("zanpakuto", "bankai"));
-            d.getCharacter().bindZanpakuto("ryujin_jakka"); yes(d.getCharacter().isFormDiscovered("bankai"));
-            eq(40D, d.getCharacter().getMastery("zanpakuto", "bankai"));
+            // R-1 (phase 1.4 c): the reward now applies to the bound Zanpakuto (not always Ryujin) and only discovers; the Bankai
+            // era gate (phase 1.4 e) keeps it pending at era 1, so nothing is unlocked and nothing is owned.
+            yes(!d.getCharacter().isFormDiscovered("bankai")); eq(40D, d.getCharacter().getMastery("zanpakuto", "bankai"));
+            yes(d.getCharacter().isBankaiDiscoveryPending("hyorinmaru")); yes(!d.getCharacter().isFormPurchased("bankai"));
+            d.getCharacter().bindZanpakuto("ryujin_jakka"); yes(!d.getCharacter().isFormDiscovered("bankai"));
+            eq(0D, d.getCharacter().getMastery("zanpakuto", "bankai"));
         });
         test("Hyorinmaru models load with a single edge and distinct guard", () -> {
             try {
@@ -1399,6 +1488,7 @@ public final class MvpRegressionTest {
             FormRegistry.replaceFromNetwork(forms().toString());
             PlayerData d=player();d.getSkills().setSkillLevel("zanpakuto",2);
             d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
+            d.getCharacter().purchaseForm("shikai");d.getCharacter().purchaseForm("bankai"); // phase 1.4 a: usable forms must be bought
             d.getCharacter().setMastery("zanpakuto","shikai",25);
             d.getCharacter().setActiveForm("zanpakuto","shikai");
             yes(TransformationsHelper.isSelectable(d,"zanpakuto","bankai"));
@@ -1411,7 +1501,7 @@ public final class MvpRegressionTest {
         });
         test("mastery boundary 24/25 controls bankai",()->{
             FormRegistry.replaceFromNetwork(forms().toString());
-            PlayerData d=player();d.getSkills().setSkillLevel("zanpakuto",2);d.getCharacter().unlockForm("bankai");
+            PlayerData d=player();d.getSkills().setSkillLevel("zanpakuto",2);d.getCharacter().unlockForm("bankai");d.getCharacter().purchaseForm("bankai"); // phase 1.4 a: bought per Zanpakuto
             d.getCharacter().setMastery("zanpakuto","shikai",24);yes(!TransformationsHelper.isUnlocked(d,"zanpakuto","bankai"));
             d.getCharacter().setMastery("zanpakuto","shikai",25);yes(TransformationsHelper.isUnlocked(d,"zanpakuto","bankai"));
             FormRegistry.clearClient();
@@ -1428,19 +1518,55 @@ public final class MvpRegressionTest {
             PlayerProvider replacement=new PlayerProvider();replacement.deserializeNBT(provider.serializeNBT());
             eq(321F,replacement.getData().getResources().getTrainingPoints());
         });
+        test("Enemy health windows, range, damage trail and status panel clearance",()->{
+            var normal=new com.bleachmod.client.hud.enemy.EnemyHealthRules(false);
+            var boss=new com.bleachmod.client.hud.enemy.EnemyHealthRules(true);
+            yes(normal.visible(true,true,-1));yes(!normal.visible(false,true,-1));
+            yes(normal.visible(false,false,3999));yes(!normal.visible(true,false,4000));
+            yes(boss.visible(true,false,5999));yes(!boss.visible(true,false,6000));
+            eq(1F,normal.scale(8));eq(.8F,normal.scale(16));eq(.6F,normal.scale(24));
+            eq(.6F,normal.scale(32));eq(0F,normal.scale(33));eq(.6F,boss.scale(48));eq(0F,boss.scale(49));
+            eq(10F,normal.trail(4,10,350,false));eq(7F,normal.trail(4,10,550,false));
+            eq(4F,normal.trail(4,10,750,false));eq(4F,normal.trail(4,10,0,true));eq(12F,normal.trail(12,10,0,false));
+            var top=boss.place(180,-20,40,12,420,170,45);
+            yes(top.stuck());eq(214F,top.x());eq(12F,top.y());
+            eq(61F,normal.place(70,30,40,12,240,170,45).y());
+            var left=normal.place(130,50,28,10,420,185,48);eq(130F,left.x());eq(62F,left.y());
+            eq(380F,boss.place(410,-1,40,12,420,170,45).x());
+            eq(410F,normal.place(410,80,40,12,420,170,45).x());
+        });
+        test("HUD tracked quest defers changes in combat and keeps counters when shortened",()->{
+            var layout=new com.bleachmod.client.hud.TrackedQuestLayout();
+            var key=new com.bleachmod.client.hud.TrackedQuestLayout.Key("q","Lure","world","world");
+            eq(0F,layout.expansion(key,0,false,false));eq(.5F,layout.expansion(key,100,false,false));
+            eq(1F,layout.expansion(key,5999,false,false));eq(.5F,layout.expansion(key,6100,false,false));
+            eq(0F,layout.expansion(key,6200,false,false));
+            var next=new com.bleachmod.client.hud.TrackedQuestLayout.Key("q","Return","world","world");
+            eq(0F,layout.expansion(next,7000,true,true));eq(1F,layout.expansion(next,15000,false,true));
+            eq(1F,layout.expansion(next,20999,false,true));eq(0F,layout.expansion(next,21000,false,true));
+            eq(1F,layout.expansion(new com.bleachmod.client.hud.TrackedQuestLayout.Key("q","Return","world","end"),21001,false,true));
+            eq(1F,layout.expansion(new com.bleachmod.client.hud.TrackedQuestLayout.Key("other","Return","world","end"),28000,false,true));
+            eq(1F,layout.expansion(key,30000,false,true));eq(0F,layout.expansion(key,36000,false,true));
+            layout.clear();eq(1F,layout.expansion(key,37000,false,true));
+            java.util.function.BiFunction<String,Integer,String> prefix=(s,w)->s.substring(0,Math.min(w,s.length()));
+            eq("Lure… 1/3",com.bleachmod.client.hud.TrackedQuestLayout.fit("Lure Hollows","1/3",9,false,String::length,prefix).first());
+            eq("2/3",com.bleachmod.client.hud.TrackedQuestLayout.fit("Lure Hollows","2/3",3,false,String::length,prefix).first());
+            var lines=com.bleachmod.client.hud.TrackedQuestLayout.fit("Lure Hollows","1/3",11,true,String::length,prefix);
+            eq("Lure",lines.first());eq("Hollows 1/3",lines.second());
+        });
         test("HUD status panel keeps native pixel size and only shrinks on narrow GUIs",()->{
             GuiLayout status=layout("hud_status");
             var narrow=LayoutGeometry.place(status,339,189); var normal=LayoutGeometry.place(status,509,189); var wide=LayoutGeometry.place(status,1017,189);
-            eq(240F,normal.width(status));eq(240F,wide.width(status));
-            yes(narrow.width(status)<normal.width(status));yes(narrow.width(status)<=339*.60F);
+            yes(Math.abs(509*.43F-normal.width(status))<.01F);eq(240F,wide.width(status));
+            yes(narrow.width(status)<normal.width(status));yes(narrow.width(status)<=339*.43F+.01F);
             yes(normal.x()>0);yes(normal.y()>0);
+            GuiLayout bigger=status.resized(1.2F);
+            for(int w:new int[]{339,420,640,1017})yes(Math.abs(LayoutGeometry.place(status,w,189).width(status)*1.2F-LayoutGeometry.place(bigger,w,189).width(bigger))<.01F);
         });
-        test("HUD information sits in the lower-left corner, above the hotbar on narrow GUIs",()->{
-            GuiLayout info=layout("hud_info");
-            var corner=LayoutGeometry.place(info,509,189);
-            eq(6F,corner.x());eq(189F-6,corner.y()+corner.height(info));yes(corner.x()+corner.width(info)<=509/2F-91);
-            var above=LayoutGeometry.place(info,320,180);
-            eq(6F,above.x());yes(above.y()+above.height(info)<=180-22-6);
+        test("combat bar takes at most 66% of the screen, Kido slot included, and stays readable",()->{
+            for(int w:new int[]{320,340,400,420,480,640}){var bar=new com.bleachmod.common.posture.SlotStatus.Layout(w,true);
+                yes((bar.right()-bar.left())*bar.scale()<=w*.66F+.01F||bar.scale()==.8F);yes(bar.scale()>=.8F&&bar.scale()<=1F);}
+            eq(1F,new com.bleachmod.common.posture.SlotStatus.Layout(640,true).scale());eq(.8F,new com.bleachmod.common.posture.SlotStatus.Layout(340,true).scale());
         });
         test("atlas textures keep the full mipmap chain (sides divisible by 16)",()->{
             for(String folder:List.of("item","block")){
@@ -1454,6 +1580,31 @@ public final class MvpRegressionTest {
                     }
                 }catch(java.io.IOException e){throw new java.io.UncheckedIOException(e);}
             }
+        });
+        test("a cart of attribute levels is paid whole, at the price shown, or not at all",()->{
+            var a=new AttributeData();var r=new ResourcesData();r.addTrainingPoints(1000);
+            yes(a.purchase("reserve",r));eq(900F,r.getTrainingPoints());
+            var cart=new com.bleachmod.common.progression.AttributeCart();
+            cart.add(a,"reserve",2,900);cart.add(a,"hakuda",1,900);
+            eq(600,cart.total(a));eq("hakuda",cart.last());eq(1,a.level("reserve"));eq(900F,r.getTrainingPoints());
+            // 300 left: the next Reserve level costs 400, the next Hakuda level 200 and the one after it 300.
+            yes(!cart.canAdd(a,"reserve",900));cart.add(a,"hakuda",5,900);eq(2,cart.picked("hakuda"));eq(800,cart.total(a));
+            yes(!a.purchase(cart.levels(),799,r));yes(!a.purchase(cart.levels(),801,r));eq(900F,r.getTrainingPoints());eq(0,a.level("hakuda"));
+            yes(a.purchase(cart.levels(),800,r));eq(3,a.level("reserve"));eq(2,a.level("hakuda"));eq(100F,r.getTrainingPoints());
+            yes(!a.purchase(cart.levels(),cart.total(a),r));eq(3,a.level("reserve"));eq(100F,r.getTrainingPoints());
+            cart.remove("hakuda",5);eq(0,cart.picked("hakuda"));eq("reserve",cart.last());cart.clear();yes(cart.isEmpty());
+            yes(!a.purchase(Map.of(),0,r));
+            for(var bad:List.of(Map.of("reserve",0),Map.of("reserve",-3),Map.of("unknown",1),Map.of("reserve",Integer.MAX_VALUE),Map.of("reserve",1,"hakuda",-1))){eq(-1,a.quote(bad));yes(!a.purchase(bad,-1,r));}
+            yes(a.quote(Map.of("control",1_000_000_000))>1_000_000);eq(100F,r.getTrainingPoints());
+        });
+        test("the attribute cart survives the network and refuses a bigger list than there are attributes",()->{
+            var sent=new com.bleachmod.common.network.c2s.PurchaseAttributesC2S(Map.of("reserve",2,"control",7),4200);
+            var buffer=new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+            com.bleachmod.common.network.c2s.PurchaseAttributesC2S.encode(sent,buffer);
+            eq(sent,com.bleachmod.common.network.c2s.PurchaseAttributesC2S.decode(buffer));
+            var flood=new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());flood.writeVarInt(1_000_000);
+            boolean refused=false;try{com.bleachmod.common.network.c2s.PurchaseAttributesC2S.decode(flood);}catch(io.netty.handler.codec.DecoderException e){refused=true;}
+            yes(refused);
         });
         test("GUI layouts parse and bar fills match their wells pixel for pixel",()->{
             var dir=java.nio.file.Path.of("src/main/resources/assets/bleachmod/gui_layouts");
@@ -1480,9 +1631,13 @@ public final class MvpRegressionTest {
             eq(5L,rows);
             var row3=(GuiLayout.Button)journal.elements().stream().filter(e->e.common().id().equals("row3")).findFirst().orElseThrow();
             eq("row:3",row3.action());eq("row3_selected",row3.states().stateIf().get("selected"));
-            var icon=(GuiLayout.Image)layout("character").elements().stream().filter(e->e.common().id().equals("attr5_icon")).findFirst().orElseThrow();
+            // The journal keeps a window of seven arcs, two sword arrows and the three sub-tabs.
+            eq(7L,journal.elements().stream().filter(e->e.common().id().matches("arc[0-9]")).count());
+            for(var action:List.of("sub:0","sub:1","sub:2","sword:-1","sword:1","arc:6"))
+                yes(journal.elements().stream().anyMatch(e->e instanceof GuiLayout.Button b&&action.equals(b.action())));
+            var icon=(GuiLayout.Image)layout("character").elements().stream().filter(e->e.common().id().equals("row4_icon")).findFirst().orElseThrow();
             eq(5,icon.states().cell());eq(7,icon.states().count());
-            for(String id:List.of("journal","form_wheel","character")){
+            for(String id:List.of("journal","form_wheel","character","zanpakuto_path","npc_talk")){
                 GuiLayout l=layout(id);
                 for(var e:l.elements()){var c=e.common();
                     if(c.x()<0||c.y()<0||c.x()>l.width()||c.y()>l.height())throw new AssertionError(id+"/"+c.id()+" fora do canvas");}
@@ -1490,6 +1645,74 @@ public final class MvpRegressionTest {
             }
             var cells=new GuiLayout.States(List.of("normal","hover","pressed","disabled"),Map.of("pressed","x"),-1);
             yes(GuiLayout.States.NONE.count()==1);eq(4,cells.count());
+        });
+        test("Character creation and comfort layouts keep a swappable title picture per language",()->{
+            for(String id:List.of("race_select","appearance","visual_comfort")){
+                GuiLayout l=layout(id);
+                // Only the title picture may stick out above the canvas, into the margin around the window.
+                for(var e:l.elements()){var c=e.common();
+                    if(c.x()<0||(c.y()<0&&!c.id().equals("title"))||c.x()>l.width()||c.y()>l.height())throw new AssertionError(id+"/"+c.id()+" fora do canvas");}
+                var small=LayoutGeometry.place(l,480,270);yes(small.width(l)<=480&&small.height(l)<=270);
+                var title=(GuiLayout.Image)l.elements().stream().filter(e->e.common().id().equals("title")).findFirst().orElseThrow();
+                yes(title.common().y()>=-6&&title.localized()&&title.texture().getPath().endsWith("title/"+id+"_vazio.png"));
+                for(String language:List.of("pt_br","en_us")){
+                    var picture=texture(new net.minecraft.resources.ResourceLocation("bleachmod",title.texture().getPath().replace("_vazio","_"+language)));
+                    eq(title.w(),picture.getWidth()); eq(title.h(),picture.getHeight());
+                }
+            }
+        });
+        test("First Zanpakuto carousel shows each card exactly once in every phase of a turn",()->{
+            var ids=com.bleachmod.client.gui.ZanpakutoCard.ALL.stream().map(com.bleachmod.client.gui.ZanpakutoCard::id).toList();
+            eq(5,ids.size()); eq(5L,ids.stream().distinct().count());
+            for(int current=0;current<5;current++)for(int step=-100;step<=100;step++){
+                float turn=step/100F;
+                var offsets=new java.util.ArrayList<Float>();
+                for(int card=0;card<5;card++)offsets.add(com.bleachmod.client.gui.ZanpakutoCarousel.offset(card,current,turn,5));
+                java.util.Collections.sort(offsets);
+                yes(offsets.get(0)>=-2.5F&&offsets.get(4)<2.5F);
+                for(int i=1;i<5;i++)yes(Math.abs(offsets.get(i)-offsets.get(i-1)-1)<1e-4F);
+            }
+            var rest=com.bleachmod.client.gui.ZanpakutoCarousel.place(0);
+            yes(rest.x()==630&&rest.height()==486&&rest.dim()==0&&rest.alpha()==1);
+            var side=com.bleachmod.client.gui.ZanpakutoCarousel.place(1); var end=com.bleachmod.client.gui.ZanpakutoCarousel.place(-2);
+            yes(Math.abs(side.x()-941)<.01F&&Math.abs(side.height()-372)<.01F&&Math.abs(end.x()-92)<.01F&&Math.abs(end.height()-276)<.01F&&end.alpha()==1);
+            yes(com.bleachmod.client.gui.ZanpakutoCarousel.place(-2.5F).alpha()==0);
+        });
+        test("First Zanpakuto carousel never sends a card to come and sends the choice once",()->{
+            var cards=com.bleachmod.client.gui.ZanpakutoCard.ALL;
+            var c=new com.bleachmod.client.gui.ZanpakutoCarousel(cards.stream().map(com.bleachmod.client.gui.ZanpakutoCard::id).toList(),
+                    id->FirstZanpakutoChoice.option(id).isPresent());
+            for(int i=0;i<5;i++){
+                yes(c.seal()==null); // nothing is sent without the warning
+                yes(c.available()==cards.get(i).available());
+                if(!c.available())yes(!c.ask()&&!c.asking()&&c.seal()==null);
+                yes(c.turn(1));
+            }
+            eq(0,c.current()); yes(c.turn(-1)); eq(4,c.current()); yes(c.turn(1));
+            yes(c.ask()); yes(!c.turn(1)); c.back(); yes(c.seal()==null); yes(c.ask());
+            eq(c.selected(),c.seal()); yes(c.seal()==null); c.back(); yes(!c.ask()&&c.seal()==null);
+        });
+        test("First Zanpakuto screen has its title pictures, backdrops and the same texts in both languages",()->{
+            GuiLayout l=layout("first_zanpakuto");
+            var title=(GuiLayout.Image)l.elements().stream().filter(e->e.common().id().equals("title")).findFirst().orElseThrow();
+            yes(title.localized()&&title.texture().getPath().endsWith("title/first_zanpakuto_vazio.png"));
+            for(String language:List.of("vazio","pt_br","en_us")){
+                var picture=texture(new net.minecraft.resources.ResourceLocation("bleachmod",title.texture().getPath().replace("vazio",language)));
+                eq(480,picture.getWidth()); eq(72,picture.getHeight());
+            }
+            for(var card:com.bleachmod.client.gui.ZanpakutoCard.ALL){
+                var picture=texture(new net.minecraft.resources.ResourceLocation("bleachmod","textures/gui/zanpakuto/backdrop_"+card.id()+".png"));
+                eq(80,picture.getWidth()); eq(50,picture.getHeight());
+            }
+            try(var a=MvpRegressionTest.class.getResourceAsStream("/assets/bleachmod/lang/pt_br.json");var b=MvpRegressionTest.class.getResourceAsStream("/assets/bleachmod/lang/en_us.json")){
+                String prefix="screen.bleachmod.first_zanpakuto.";
+                var keys=new java.util.ArrayList<java.util.Set<String>>();
+                for(var stream:List.of(a,b))keys.add(com.google.gson.JsonParser.parseString(new String(stream.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8))
+                        .getAsJsonObject().keySet().stream().filter(k->k.startsWith(prefix)).collect(java.util.stream.Collectors.toCollection(java.util.TreeSet::new)));
+                eq(keys.get(0),keys.get(1));
+                for(String key:List.of("title","choose","soon","soon_button","seal.title","seal.heard","seal.mastery","seal.asauchi","seal.later","seal.back","seal.confirm"))yes(keys.get(0).contains(prefix+key));
+                for(String key:List.of("unique","shikai_cost","shikai_free","confirm_hint","pick","confirm"))yes(!keys.get(0).contains(prefix+key));
+            }catch(java.io.IOException e){throw new AssertionError(e);}
         });
         test("GUI layout errors name the element and field",()->{
             String message=null;
@@ -1504,6 +1727,30 @@ public final class MvpRegressionTest {
             eq("50%",ctx.resolve("{health}%"));eq(7,ctx.resolve("{tp}"));eq("{nada}",ctx.resolve("{nada}"));
             yes(ctx.test("in_combat"));yes(!ctx.test("!in_combat"));yes(ctx.test(null));
             eq(0xFFFF8855,ctx.color(0xFF77DDAA,Map.of("in_combat",0xFFFF8855)));
+        });
+        test("mission graph lays a queue in one row and keeps a branch together",()->{
+            var queue=com.bleachmod.common.quest.MissionGraph.of(List.of(step("1"),step("2","1"),step("3","2")));
+            eq(3,queue.columns());
+            yes(queue.points().stream().allMatch(p->p.width()==1&&!p.side()));
+            eq(List.of(0,56,112),queue.points().stream().map(p->p.x()).toList());
+            eq(2,queue.links().size());
+            var branch=com.bleachmod.common.quest.MissionGraph.of(List.of(step("3"),step("4","3"),step("5","3"),step("6","3"),step("7","4","5","6")));
+            eq(3,branch.columns());
+            eq(List.of(0,1,1,1,2),branch.points().stream().map(p->p.column()).toList());
+            eq(List.of(0,1,2),branch.points().subList(1,4).stream().map(p->p.branch()).toList());
+            eq(List.of(0,96,96,96,192),branch.points().stream().map(p->p.x()).toList());
+            eq(6,branch.links().size());
+        });
+        test("mission graph puts an optional mission aside and survives broken prerequisites",()->{
+            var side=com.bleachmod.common.quest.MissionGraph.of(List.of(step("1"),
+                    new com.bleachmod.common.quest.MissionGraph.Step("extra",List.of("1"),true),step("2","1")));
+            eq(2,side.columns());
+            eq(List.of("extra"),side.points().stream().filter(p->p.side()).map(p->p.key()).toList());
+            yes(side.links().stream().anyMatch(l->l.side()&&side.points().get(l.from()).key().equals("1")&&side.points().get(l.to()).key().equals("extra")));
+            yes(side.links().stream().anyMatch(l->!l.side()&&side.points().get(l.from()).key().equals("1")&&side.points().get(l.to()).key().equals("2")));
+            var broken=com.bleachmod.common.quest.MissionGraph.of(List.of(step("a","b"),step("b","a"),step("c","missing"),step("d","d")));
+            eq(4,broken.points().size());
+            eq(0,com.bleachmod.common.quest.MissionGraph.of(List.of()).columns());
         });
         test("client form snapshot cannot overwrite logical server snapshot",()->{
             var initial=FormRegistry.parse(forms().toString());FormRegistry.installServer(initial);
@@ -2047,6 +2294,25 @@ public final class MvpRegressionTest {
             yes(!copy.save().getCompound("pieces").contains("unknown"));
             var other=look.copy(); eq(look.textureKey(),other.textureKey()); other.setSkinColor(0x123456); yes(!look.textureKey().equals(other.textureKey()));
         });
+        test("A new Quincy starts in Uryu's look and Shinigami defaults stay",()->{
+            var catalog=com.bleachmod.common.appearance.AppearanceCatalog.get();
+            var look=new com.bleachmod.common.appearance.AppearanceData(); look.applyDefaults(catalog,"quincy");
+            eq("outfit:uryuu",look.piece("outfit")); eq("hair:uryuu",look.piece("hair")); eq("eyes:uryuu",look.piece("eyes"));
+            eq("base:default",look.piece("base")); eq("",look.piece("mouth")); eq(0xF3D2B5,look.skinColor());
+            var before=look.textureKey(); look.sanitize(catalog,"quincy"); eq(before,look.textureKey());
+            look.applyDefaults(catalog,"shinigami");
+            eq("outfit:rukia",look.piece("outfit")); eq("hair:ichigo",look.piece("hair")); eq("eyes:ichigo",look.piece("eyes"));
+            eq(catalog.defaults("shinigami"),catalog.defaults("unknown"));
+        });
+        test("An existing Quincy keeps the look saved before the new default",()->{
+            var catalog=com.bleachmod.common.appearance.AppearanceCatalog.get();
+            var d=new PlayerData(); d.initializeQuincy();
+            var old=d.getAppearance(); old.applyDefaults(catalog,"shinigami"); old.setUseVanillaSkin(false); old.setSkinColor(0x8D5524);
+            var loaded=new PlayerData(); loaded.load(d.save());
+            var look=loaded.getAppearance(); look.sanitize(catalog,"quincy");
+            eq("outfit:rukia",look.piece("outfit")); eq("hair:ichigo",look.piece("hair")); eq("eyes:ichigo",look.piece("eyes"));
+            eq(0x8D5524,look.skinColor()); yes(!look.usesVanillaSkin());
+        });
         test("Saves before schema 9 keep the Minecraft skin and appearance survives a copy",()->{
             var d=new PlayerData(); d.initializeShinigami();
             var legacy=d.save(); legacy.remove("appearance"); legacy.putInt("schemaVersion",8);
@@ -2054,7 +2320,7 @@ public final class MvpRegressionTest {
             d.getAppearance().applyDefaults(com.bleachmod.common.appearance.AppearanceCatalog.get(),"shinigami"); d.getAppearance().setUseVanillaSkin(false);
             d.getAppearance().setPiece("hair","hair:rukia"); d.getAppearance().setSlim(true);
             var clone=new PlayerData(); clone.copyFrom(d);
-            eq(9,d.save().getInt("schemaVersion")); yes(!clone.getAppearance().usesVanillaSkin());
+            eq(15,d.save().getInt("schemaVersion")); yes(!clone.getAppearance().usesVanillaSkin());
             eq("hair:rukia",clone.getAppearance().piece("hair")); yes(clone.getAppearance().isSlim());
         });
         test("Composed skin blends tinted layers source-over",()->{
@@ -2332,15 +2598,44 @@ public final class MvpRegressionTest {
             try {
                 JsonObject catalog = StoryQuestDefaults.bundled();
                 var snapshot = QuestRegistry.parse(catalog.get("sagas").toString(), catalog.get("quests").toString());
-                eq(28, snapshot.quests().size());
+                // 28 approved M13 missions + missions 1 and 2 of the Senbonzakura and Benihime questlines (B4).
+                eq(32, snapshot.quests().size());
+                eq(2, snapshot.order().get("zanpakuto_benihime").size());
+                eq(2, snapshot.order().get("zanpakuto_senbonzakura").size());
                 eq(10, snapshot.order().get("shinigami_substitute").size());
                 eq(18, snapshot.order().get("shinigami_soul_society").size());
                 String doc = java.nio.file.Files.readString(java.nio.file.Path.of("Docs/game-design/13-campanhas-e-sidequests.md"));
                 doc = doc.substring(doc.indexOf("### 10.32."), doc.indexOf("### 10.33."));
                 var matcher = java.util.regex.Pattern.compile("\\| \\d+ \\| (MAIN-[A-Z0-9-]+) \\|").matcher(doc);
                 List<String> expected = new ArrayList<>(); while (matcher.find()) expected.add(matcher.group(1));
+                expected.addAll(List.of("MAIN-ZAN-BENIHIME-01", "MAIN-ZAN-BENIHIME-02", "MAIN-ZAN-SENBONZAKURA-01", "MAIN-ZAN-SENBONZAKURA-02"));
                 eq(expected, snapshot.quests().values().stream().map(q -> q.getStory().id()).toList());
-                yes(snapshot.quests().values().stream().allMatch(q -> q.getRewards().isEmpty() && !q.isRepeatable()));
+                // Phase 1.4 c: Substitute missions carry SP (TPS) prizes from the SP budget; XP stays only on Orihime. Others have none.
+                yes(snapshot.quests().values().stream().allMatch(q -> !q.isRepeatable()
+                        && (q.getStory().id().startsWith("MAIN-SUB-") || q.getRewards().isEmpty())));
+                yes(snapshot.quests().values().stream().filter(q -> q.getStory().id().startsWith("MAIN-SUB-"))
+                        .allMatch(q -> q.getRewards().stream().anyMatch(r -> "TPS".equals(r.toJson().get("type").getAsString()))));
+                var reward = snapshot.quests().get(RukiaOpeningQuest.ORIHIME_KEY).getRewards();
+                eq(2, reward.size()); eq("TPS", reward.get(0).toJson().get("type").getAsString()); eq(150, reward.get(0).toJson().get("amount").getAsInt());
+                eq("XP", reward.get(1).toJson().get("type").getAsString());
+                eq(100, reward.get(1).toJson().get("amount").getAsInt());
+            } catch (java.io.IOException failure) { throw new AssertionError(failure); }
+        });
+        test("custom Orihime contracts retain generic policy instead of fixed stage indexes", () -> {
+            try {
+                var json = StoryQuestDefaults.bundled().getAsJsonArray("quests").get(1).getAsJsonObject().deepCopy();
+                var canonical = QuestParser.parseQuest(json, "shinigami_substitute");
+                yes(RukiaOpeningQuest.isStaged(canonical));
+                var single = new com.google.gson.JsonArray(); single.add(json.getAsJsonArray("objectives").get(1));
+                single.get(0).getAsJsonObject().addProperty("count", 2); json.add("objectives", single);
+                var customized = QuestParser.parseQuest(json, "shinigami_substitute");
+                yes(!RukiaOpeningQuest.isStaged(customized));
+                var progress = new QuestProgress(customized.getQuestKey()); progress.initializeRequirements(customized);
+                progress.setStatus(QuestStatus.ACCEPTED);
+                yes(!QuestService.isObjectiveActive(customized, progress, 0));
+                progress.setEncounterStarted(true); yes(QuestService.isObjectiveActive(customized, progress, 0));
+                var multi = canonical.toJson(); multi.getAsJsonArray("objectives").get(1).getAsJsonObject().addProperty("count", 2);
+                yes(!RukiaOpeningQuest.isStaged(QuestParser.parseQuest(multi, "shinigami_substitute")));
             } catch (java.io.IOException failure) { throw new AssertionError(failure); }
         });
         test("world catalog excludes obsolete quests and journal follows chronological order", () -> {
@@ -2352,7 +2647,7 @@ public final class MvpRegressionTest {
                 java.nio.file.Files.writeString(root.resolve("sagas/soul_society.json"), "obsolete saga");
                 java.nio.file.Files.writeString(root.resolve("quests/shinigami_substitute/99.json"), "obsolete quest");
                 var snapshot = QuestRegistry.prepare(root);
-                eq(28, snapshot.quests().size()); eq(2, snapshot.sagas().size());
+                eq(32, snapshot.quests().size()); eq(4, snapshot.sagas().size()); // 28 M13 + two missions in each Zanpakuto saga (B4)
                 yes(snapshot.quests().values().stream().allMatch(Quest::isStory));
                 yes(!snapshot.quests().containsKey("rukia_npc_test"));
                 var reversed = new ArrayList<>(snapshot.quests().values());
@@ -2434,14 +2729,36 @@ public final class MvpRegressionTest {
                 var catalog = StoryQuestDefaults.bundled();
                 QuestRegistry.replaceFromNetwork(catalog.get("sagas").toString(), catalog.get("quests").toString());
                 PlayerData first = player(), second = player();
-                var sequence = List.copyOf(QuestRegistry.allQuests());
+                // First-Zanpakuto stubs are not part of the personal order: they open only through the Inner World choice.
+                var stubs = QuestRegistry.allQuests().stream()
+                        .filter(q -> FirstZanpakutoChoice.isStubQuest(q.getQuestKey())).toList();
+                // Mission 1 is accepted by the choice and mission 2 by the questline (B4): neither is ever offered.
+                var hidden = new java.util.HashSet<>(FirstZanpakutoChoice.STUB_QUEST_KEYS);
+                hidden.addAll(List.of("zanpakuto_benihime:2", "zanpakuto_senbonzakura:2"));
+                eq(hidden, stubs.stream().map(Quest::getQuestKey).collect(java.util.stream.Collectors.toSet()));
+                var sequence = QuestRegistry.allQuests().stream()
+                        .filter(q -> !FirstZanpakutoChoice.isStubQuest(q.getQuestKey())).toList();
                 for (int i = 0; i < sequence.size(); i++) {
                     Quest current = sequence.get(i);
                     yes(QuestAvailabilityChecker.isAvailable(first, current.getQuestKey()));
-                    eq(i + 1L, sequence.stream().filter(q -> QuestAvailabilityChecker.isVisible(first, q)).count());
+                    // Soul Society 4, 5 and 6 open together, so the arrival trio shows that many missions ahead.
+                    long ahead = switch (current.getQuestKey()) {
+                        case "shinigami_soul_society:4" -> 2; case "shinigami_soul_society:5" -> 1; default -> 0; };
+                    eq(i + 1L + ahead, sequence.stream().filter(q -> QuestAvailabilityChecker.isVisible(first, q)).count());
                     eq(1L, sequence.stream().filter(q -> QuestAvailabilityChecker.isVisible(second, q)).count());
+                    for (Quest stub : stubs) {
+                        yes(!QuestAvailabilityChecker.isVisible(first, stub));
+                        yes(!QuestAvailabilityChecker.isAvailable(first, stub.getQuestKey()));
+                    }
                     first.getPlayerQuestData().completeQuest(current.getQuestKey());
                 }
+                // Even with the whole campaign done, no stub appears without the choice.
+                for (Quest stub : stubs) yes(!QuestAvailabilityChecker.isVisible(first, stub));
+                // The choice accepts only its bound stub (data effect of FirstZanpakutoChoice.choose, which needs items
+                // outside this plain-JVM runner): that stub becomes visible, the other stays hidden.
+                Quest chosen = stubs.get(0);
+                first.getPlayerQuestData().acceptQuest(chosen.getQuestKey(), chosen);
+                for (Quest stub : stubs) eq(stub == chosen, QuestAvailabilityChecker.isVisible(first, stub));
                 String key = sequence.get(0).getQuestKey();
                 second.getPlayerQuestData().acceptQuest(key, sequence.get(0)); second.getPlayerQuestData().failQuest(key);
                 second.getCharacter().setRace("hollow");
@@ -2956,6 +3273,9 @@ public final class MvpRegressionTest {
     private static java.awt.image.BufferedImage texture(net.minecraft.resources.ResourceLocation location){
         try{return javax.imageio.ImageIO.read(java.nio.file.Path.of("src/main/resources/assets",location.getNamespace(),location.getPath()).toFile());}
         catch(java.io.IOException e){throw new AssertionError("missing texture "+location,e);}
+    }
+    private static com.bleachmod.common.quest.MissionGraph.Step step(String key,String... requires){
+        return new com.bleachmod.common.quest.MissionGraph.Step(key,List.of(requires),false);
     }
     private static void test(String name,Runnable action){try{action.run();count++;System.out.println("PASS "+name);}catch(Throwable e){throw new AssertionError(name,e);}}
     private static void yes(boolean value){if(!value)throw new AssertionError("Expected true");}

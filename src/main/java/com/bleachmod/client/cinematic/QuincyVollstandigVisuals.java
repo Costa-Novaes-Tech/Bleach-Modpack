@@ -57,7 +57,7 @@ public final class QuincyVollstandigVisuals {
         if(e.phase!=TickEvent.Phase.END)return;var mc=Minecraft.getInstance();
         if(mc.level==null||world!=mc.level){clear();return;}
         VIEWS.entrySet().removeIf(v->world.getEntity(v.getKey())==null);
-        var v=local();if(v==null||age(v,0)>=QuincyVollstandigService.ENTRANCE||!mc.player.isAlive())restore();
+        var v=local();if(v==null||age(v,0)>=QuincyVollstandigService.ENTRANCE||!mc.player.isAlive()||com.bleachmod.client.comfort.VisualComfort.reducedMotion())restore();
         else if(previous==null){previous=mc.options.getCameraType();mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);}
     }
     @SubscribeEvent public static void camera(ViewportEvent.ComputeCameraAngles e){
@@ -78,7 +78,14 @@ public final class QuincyVollstandigVisuals {
     private static double smooth(double t){t=Mth.clamp(t,0,1);return t*t*(3-2*t);}
     @SubscribeEvent public static void overlay(RenderGuiOverlayEvent.Pre e){var v=local();if(previous!=null&&v!=null&&world==Minecraft.getInstance().level&&age(v,0)<180)e.setCanceled(true);}
     @SubscribeEvent public static void gui(RenderGuiEvent.Post e){
-        var v=local();if(previous==null||v==null)return;var mc=Minecraft.getInstance();double age=age(v,mc.getFrameTime());
+        var v=local();var mc=Minecraft.getInstance();
+        if(com.bleachmod.client.comfort.VisualComfort.reducedMotion()){
+            if(v==null||world!=mc.level||mc.screen!=null||!mc.player.isAlive())return;
+            double t=age(v,mc.getFrameTime());
+            if(t>55&&t<155)com.bleachmod.client.comfort.ReducedCaption.draw(e.getGuiGraphics(),"Vollständig",1F,0xCCF7FF);
+            return;
+        }
+        if(previous==null||v==null)return;double age=age(v,mc.getFrameTime());
         if(age>=180)return;var g=e.getGuiGraphics();int w=mc.getWindow().getGuiScaledWidth(),h=mc.getWindow().getGuiScaledHeight();
         int band=(int)(h*.07*Math.min(smooth(age/12),1-smooth((age-160)/20)));
         g.fill(0,0,w,band,0xFF081322);g.fill(0,h-band,w,h,0xFF081322);

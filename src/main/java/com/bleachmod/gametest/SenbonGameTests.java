@@ -4,6 +4,7 @@ import com.bleachmod.common.technique.SenbonPolicy;
 
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.technique.*;
+import com.bleachmod.common.visual.FlowTimeline;
 import com.bleachmod.init.ModItems;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
@@ -26,9 +27,9 @@ public final class SenbonGameTests {
         // Each scenario has its own batch: area attacks must not touch concurrent fixtures.
         Vec3 pos=h.absoluteVec(new Vec3(2.5,2,2.5)); p.setPos(pos.x,h.getLevel().getMaxBuildHeight()-30,pos.z);
         p.setYRot(0);p.setXRot(0);p.setOnGround(true);
-        for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) h.getLevel().getChunkAt(p.blockPosition().offset(x*16,0,z*16));
+        GameTestStage.around(h,p.position(),24);
         var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(CharacterData.SENBONZAKURA);
-        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);
         d.getCharacter().setActiveForm("zanpakuto",form);
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.SENBONZAKURA.get()));
@@ -39,11 +40,13 @@ public final class SenbonGameTests {
         t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
         t.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);t.setHealth(1000);h.getLevel().addFreshEntity(t);return t;
     }
+    /** Runs right after the service, in the same task: tasks of one tick have no order between them, and a loose one may see the damage a tick late. */
+    private static final Map<UUID,List<Runnable>> AFTER=new HashMap<>();
     private static void ticks(GameTestHelper h,FakePlayer p) {
-        h.onEachTick(()->{p.tickCount++;data(p).getStatus().tickTransientState();SenbonzakuraTechniqueService.tick(p,data(p));});
+        h.onEachTick(()->{p.tickCount++;data(p).getStatus().tickTransientState();SenbonzakuraTechniqueService.tick(p,data(p));AFTER.getOrDefault(p.getUUID(),List.of()).forEach(Runnable::run);});
     }
     private static void done(GameTestHelper h,FakePlayer p,LivingEntity... targets) {
-        SenbonzakuraTechniqueService.cancel(p);for(var t:targets)t.discard();h.succeed();
+        AFTER.remove(p.getUUID());SenbonzakuraTechniqueService.cancel(p);for(var t:targets)t.discard();h.succeed();
     }
     @GameTest(template="empty",batch="senbon_1")
     public static void sealedHasItsArsenalButUntrainedSlotsCannotSpendEnergy(GameTestHelper h) {
@@ -62,7 +65,7 @@ public final class SenbonGameTests {
         h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Combo refused");
         final int[] hits={0};final float[] previous={1000};
         h.onEachTick(()->{if(front.getHealth()<previous[0])hits[0]++;previous[0]=front.getHealth();});
-        h.runAfterDelay(60,()->{h.assertTrue(hits[0]==5,"Expected five distinct hits, got "+hits[0]);
+        h.runAfterDelay(68,()->{h.assertTrue(hits[0]==5,"Expected five distinct hits, got "+hits[0]);
             h.assertTrue(back.getHealth()==1000,"Combo hit behind owner");
             h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Combo did not finish");done(h,p,front,back);});
     }
@@ -117,7 +120,7 @@ public final class SenbonGameTests {
             h.assertTrue(data(p).getCharacter().getSenbonBlade()==2 && SenbonzakuraTechniqueService.hakuteiken(p),"White blade form did not persist after impact");done(h,p,t,beyond);});
     }
     private static void loadField(GameTestHelper h,FakePlayer p) {
-        for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)h.getLevel().getChunkAt(p.blockPosition().offset(x*16,0,z*16));
+        GameTestStage.around(h,p.position(),48);
     }
     @GameTest(template="empty",batch="senbon_7")
     public static void reachIsTransientUniqueAndRemovedWhenUnequipped(GameTestHelper h) {
@@ -144,10 +147,11 @@ public final class SenbonGameTests {
         var p=player(h,"shikai");var d=data(p);var stream=target(h,p,0,5);var converge=target(h,p,0,9);ticks(h,p);
         final float[] before={1000};
         h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,2),"Stream refused");
-        h.runAfterDelay(28,()->{h.assertTrue(stream.getHealth()<1000,"Stream missed");
+        h.runAfterDelay(FlowTimeline.PETAL_STREAM.hit(0)-1,()->h.assertTrue(stream.getHealth()==1000,"Stream hurt before its petals arrived"));
+        h.runAfterDelay(39,()->{h.assertTrue(stream.getHealth()<1000,"Stream missed");
             before[0]=converge.getHealth();
             h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,3),"Convergence refused");});
-        h.runAfterDelay(44,()->{h.assertTrue(converge.getHealth()<before[0],"Convergence missed");done(h,p,stream,converge);});
+        h.runAfterDelay(55,()->{h.assertTrue(converge.getHealth()<before[0],"Convergence missed");done(h,p,stream,converge);});
     }
     @GameTest(template="empty",batch="senbon_10",timeoutTicks=35)
     public static void shikaiCutCrossesRightTargetBeforeLeftTarget(GameTestHelper h) {
@@ -156,7 +160,7 @@ public final class SenbonGameTests {
         final long[] times={-1,-1};
         h.onEachTick(()->{if(right.getHealth()<1000 && times[0]<0)times[0]=h.getTick();
             if(left.getHealth()<1000 && times[1]<0)times[1]=h.getTick();});
-        h.runAfterDelay(10,()->{h.assertTrue(times[0]>=0 && times[1]>times[0],"Shikai did not sweep right to left");done(h,p,right,left);});
+        h.runAfterDelay(10+FlowTimeline.CUT_SWEEP,()->{h.assertTrue(times[0]>=0 && times[1]>times[0],"Shikai did not sweep right to left");done(h,p,right,left);});
     }
     @GameTest(template="empty",batch="senbon_11")
     public static void lifecycleCancelRemovesAllLeasesAndReach(GameTestHelper h) {
@@ -215,16 +219,16 @@ public final class SenbonGameTests {
         var p=player(h,"sealed");var d=data(p);d.getCharacter().setMastery("zanpakuto","sealed",100);
         var cut=target(h,p,0,7.5);var stream=target(h,p,0,13);ticks(h,p);
         h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,1),"Sealed cut refused");
-        h.runAfterDelay(9,()->{h.assertTrue(cut.getHealth()<1000,"Expanded cut failed at 7.5 blocks");
+        h.runAfterDelay(9+FlowTimeline.CUT_SWEEP,()->{h.assertTrue(cut.getHealth()<1000,"Expanded cut failed at 7.5 blocks");
             h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,2),"Sealed stream refused");});
-        h.runAfterDelay(18,()->{h.assertTrue(stream.getHealth()<1000,"Expanded stream failed at 13 blocks");done(h,p,cut,stream);});
+        h.runAfterDelay(18+FlowTimeline.CUT_SWEEP+FlowTimeline.PETAL_STREAM.hit(0),()->{h.assertTrue(stream.getHealth()<1000,"Expanded stream failed at 13 blocks");done(h,p,cut,stream);});
     }
-    @GameTest(template="empty",batch="senbon_stream_start",timeoutTicks=25)
+    @GameTest(template="empty",batch="senbon_stream_start",timeoutTicks=40)
     public static void streamKeepsFirstPulseWhenInitialTickIsDelayed(GameTestHelper h) {
         var p=player(h,"sealed");data(p).getCharacter().setMastery("zanpakuto","sealed",100);var t=target(h,p,0,13);
         h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Sealed stream refused");
-        // No fixture tick loop: the first actual service tick is deliberately two ticks after the packet.
-        h.runAfterDelay(2,()->{SenbonzakuraTechniqueService.tick(p,data(p));
+        // No fixture tick loop: the first actual service tick is deliberately two ticks after the hit was due.
+        h.runAfterDelay(2+FlowTimeline.PETAL_STREAM.hit(0),()->{SenbonzakuraTechniqueService.tick(p,data(p));
             h.assertTrue(t.getHealth()<1000,"First pulse depended on processing on the activation tick");done(h,p,t);});
     }
     @GameTest(template="empty",batch="senbon_dash_sweep",timeoutTicks=60)
@@ -268,21 +272,73 @@ public final class SenbonGameTests {
             h.assertTrue(outside.getHealth()==1000 && covered.getHealth()==1000,"Ikka ignored radius or solid cover");
         }finally{for(var pos:wall)h.getLevel().removeBlock(pos,false);}done(h,p,front,side,back,outside,covered);});
     }
+    /** Opens the Senkei and starts Ikka 21 ticks later, then runs {@code then}. */
+    private static void ikka(GameTestHelper h,FakePlayer p,Runnable then) {
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3),"Senkei refused");h.assertTrue(SenkeiService.active(p) && !SenkeiService.aiming(p),"No swords stand in the Senkei");
+        h.runAfterDelay(21,()->{h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3),"Ikka refused");h.assertTrue(SenkeiService.aiming(p),"The swords take no aim");then.run();});
+    }
+    @GameTest(template="empty",batch="senbon_ikka_warning",timeoutTicks=65)
+    public static void ikkaWarnsExactlyWhereAndWhenItHurts(GameTestHelper h) {
+        var p=player(h,"bankai");var all=new ArrayList<Zombie>();
+        for(int i=0;i<8;i++)for(double r:new double[]{13.85,14.15})all.add(target(h,p,Math.cos(i*Math.PI/4+.2)*r,Math.sin(i*Math.PI/4+.2)*r));
+        for(double y:new double[]{-2.1,-1.9,3.9,4.1}){var t=target(h,p,6,y);t.setPos(p.getX()+6,p.getY()+y,p.getZ()+y);all.add(t);}
+        ticks(h,p);long[] at={-1};AFTER.put(p.getUUID(),List.of(()->{if(at[0]<0&&all.stream().anyMatch(t->t.getHealth()<1000))at[0]=h.getLevel().getGameTime();}));
+        ikka(h,p,()->{var w=com.bleachmod.common.AreaWarnings.of(p);h.assertTrue(w!=null && w.fill()==com.bleachmod.common.visual.SenkeiFormation.HIT,"No warning, or a wrong time");
+            h.runAfterDelay(15,()->{int inside=0;for(var t:all){var way=t.position().subtract(w.center());boolean in=w.area().contains(way.x,way.y,way.z);if(in)inside++;h.assertTrue(in==t.getHealth()<1000,(in?"Safe inside at ":"Hurt outside at ")+way);}
+                h.assertTrue(inside==10,"Inside: "+inside);h.assertTrue(at[0]>=w.start()+w.fill() && at[0]<=w.start()+w.fill()+1,"Hurt "+(at[0]-w.start())+" ticks after the warning");done(h,p,all.toArray(LivingEntity[]::new));});});
+    }
+    @GameTest(template="empty",batch="senbon_ikka_targets",timeoutTicks=65)
+    public static void ikkaSwordsGoOnlyToWhoIsHurt(GameTestHelper h) {
+        var p=player(h,"bankai");var front=target(h,p,0,6);var dies=target(h,p,-5,-3);var far=target(h,p,0,-20);var covered=target(h,p,6,6);var wall=new ArrayList<BlockPos>();ticks(h,p);
+        for(int x=2;x<=4;x++)for(int y=0;y<3;y++){var pos=p.blockPosition().offset(x,y,3);wall.add(pos);h.getLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());}
+        ikka(h,p,()->{h.assertTrue(new HashSet<>(SenkeiService.targets(p)).equals(Set.of(front.getId(),dies.getId())),"Wrong targets: "+SenkeiService.targets(p));
+            h.runAfterDelay(4,()->{dies.discard();far.setPos(p.position().add(3,0,-8));});
+            h.runAfterDelay(7,()->h.assertTrue(new HashSet<>(SenkeiService.targets(p)).equals(Set.of(front.getId(),far.getId())),"Did not follow the change: "+SenkeiService.targets(p)));
+            h.runAfterDelay(16,()->{try{h.assertTrue(front.getHealth()<1000 && far.getHealth()<1000 && covered.getHealth()==1000,"Aimed at somebody else than who was hurt");h.assertTrue(!SenkeiService.active(p),"Swords left after the blow");}
+                finally{for(var pos:wall)h.getLevel().removeBlock(pos,false);}done(h,p,front,far,covered);});});
+    }
+    @GameTest(template="empty",batch="senbon_ikka_nobody",timeoutTicks=65)
+    public static void ikkaWithNobodyThereEndsToo(GameTestHelper h) {
+        var p=player(h,"bankai");ticks(h,p);ikka(h,p,()->{h.assertTrue(SenkeiService.targets(p).isEmpty(),"Aims at nobody");h.runAfterDelay(15,()->{h.assertTrue(!SenkeiService.active(p) && !SenbonzakuraTechniqueService.busy(p),"Ikka never ended");done(h,p);});});
+    }
+    private static void ikkaStops(GameTestHelper h,java.util.function.Consumer<FakePlayer> how) {
+        var p=player(h,"bankai");var t=target(h,p,0,6);ticks(h,p);
+        ikka(h,p,()->{int warning=com.bleachmod.common.AreaWarnings.of(p).id();h.runAfterDelay(5,()->how.accept(p));h.runAfterDelay(7,()->h.assertTrue(!SenkeiService.active(p) && com.bleachmod.common.AreaWarnings.open(warning)==null,"Swords or warning stayed"));
+            h.runAfterDelay(18,()->{h.assertTrue(t.getHealth()==1000,"Hurt after it was stopped");done(h,p,t);});});
+    }
+    @GameTest(template="empty",batch="senbon_ikka_form",timeoutTicks=65)
+    public static void leavingTheFormStopsIkka(GameTestHelper h) { ikkaStops(h,p->data(p).getCharacter().setActiveForm("zanpakuto","shikai")); }
+    @GameTest(template="empty",batch="senbon_ikka_stun",timeoutTicks=65)
+    public static void aStunStopsIkka(GameTestHelper h) { ikkaStops(h,p->{var g=data(p).getGuard();g.reset();g.request(h.getLevel().getGameTime());g.absorb(1e6F);h.assertTrue(g.broken(),"Not stunned");}); }
+    @GameTest(template="empty",batch="senbon_ikka_logout",timeoutTicks=65)
+    public static void loggingOutStopsIkka(GameTestHelper h) { ikkaStops(h,p->{p.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(p));}); }
+    @GameTest(template="empty",batch="senbon_ikka_death",timeoutTicks=65)
+    public static void dyingStopsIkka(GameTestHelper h) { ikkaStops(h,p->p.setHealth(0)); }
+    @GameTest(template="empty",batch="senbon_senkei_window",timeoutTicks=200)
+    public static void senkeiSwordsLeaveWithItsWindowOrWithTheWhiteBlade(GameTestHelper h) {
+        var p=player(h,"bankai");ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3),"Senkei refused");
+        h.runAfterDelay(155,()->h.assertTrue(SenkeiService.active(p),"Swords left before the window"));
+        h.runAfterDelay(163,()->{h.assertTrue(!SenkeiService.active(p) && !SenbonzakuraTechniqueService.scene(p),"Swords outlived the window");data(p).getStatus().clearCooldowns();data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu());h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3) && SenkeiService.active(p),"Second Senkei refused");});
+        h.runAfterDelay(170,()->{data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu());h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");});
+        h.runAfterDelay(173,()->{h.assertTrue(!SenkeiService.active(p),"The rows stayed with the white blade");done(h,p);});
+    }
     @GameTest(template="empty",batch="senbon_garden_deadline",timeoutTicks=150)
-    public static void lateGardenReactivationFinishesBeforeSixSecondDeadline(GameTestHelper h) {
+    public static void lateGardenReactivationStillGivesHalfASecond(GameTestHelper h) {
         var p=player(h,"bankai");var d=data(p);var t=target(h,p,0,8);ticks(h,p);final float[] initial={0};
         SenbonzakuraTechniqueService.executeSlot(p,d,2);
         h.runAfterDelay(30,()->initial[0]=t.getHealth());
         h.runAfterDelay(118,()->h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,2),"Reactivation inside the six-second window was refused"));
-        h.runAfterDelay(122,()->{h.assertTrue(t.getHealth()<initial[0],"Late reactivation lost its final explosion");
-            h.assertTrue(!SenbonzakuraTechniqueService.hud(p).contains("fieldRemaining"),"Bloom survived six-second deadline");done(h,p,t);});
+        h.runAfterDelay(126,()->h.assertTrue(t.getHealth()==initial[0],"Late reactivation left less than half a second to leave"));
+        h.runAfterDelay(129,()->{h.assertTrue(t.getHealth()<initial[0],"Late reactivation lost its final explosion");
+            h.assertTrue(!SenbonzakuraTechniqueService.hud(p).contains("fieldRemaining"),"Bloom kept the field open");done(h,p,t);});
     }
-    @GameTest(template="empty",batch="senbon_garden_prison_damage",timeoutTicks=180)
+    @GameTest(template="empty",batch="senbon_garden_prison_damage",timeoutTicks=200)
     public static void gardenPrisonDealsFiveBurstPlusThreePulsesForTotalFourteen(GameTestHelper h) {
         var p=player(h,"bankai");var d=data(p);
         loadField(h,p);
         var t=target(h,p,0,8);
-        t.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        // No armor on the head, but still covered: in daylight a bare zombie burns and loses extra health.
+        t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         t.getAttribute(Attributes.ARMOR).setBaseValue(0);
         ticks(h,p);
         final float[] hp={0,0,0,0,0};
@@ -329,12 +385,12 @@ public final class SenbonGameTests {
         List<Zombie> targets=new ArrayList<>();
         for(int i=0;i<20;i++) {
             var t=target(h,p,0,2+i*1.5);
-            t.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+            t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
             t.getAttribute(Attributes.ARMOR).setBaseValue(0);
             targets.add(t);
         }
         var occludedTarget=target(h,p,4,3);
-        occludedTarget.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        occludedTarget.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         occludedTarget.getAttribute(Attributes.ARMOR).setBaseValue(0);
 
         var wall=new ArrayList<BlockPos>();
@@ -384,11 +440,11 @@ public final class SenbonGameTests {
         h.assertTrue(p.isAlliedTo(teamAlly),"Team ally was not allied to caster");
 
         var convertingEnemy=target(h,p,-2,6);
-        convertingEnemy.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        convertingEnemy.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         convertingEnemy.getAttribute(Attributes.ARMOR).setBaseValue(0);
 
         var regularEnemy=target(h,p,0,6);
-        regularEnemy.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        regularEnemy.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         regularEnemy.getAttribute(Attributes.ARMOR).setBaseValue(0);
 
         ticks(h,p);
@@ -550,7 +606,7 @@ public final class SenbonGameTests {
     public static void lateGardenReactivationAtFivePointEightSecondsFinishesFullPrisonPhase(GameTestHelper h) {
         var p=player(h,"bankai");var d=data(p);loadField(h,p);
         var t=target(h,p,0,8);
-        t.setItemSlot(EquipmentSlot.HEAD,ItemStack.EMPTY);
+        t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.CARVED_PUMPKIN));
         t.getAttribute(Attributes.ARMOR).setBaseValue(0);
         ticks(h,p);
 
@@ -567,22 +623,22 @@ public final class SenbonGameTests {
         SenbonzakuraTechniqueService.executeSlot(p,d,2);
         h.runAfterDelay(116,()->h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,2),"Reactivation at 5.8s was refused"));
 
-        h.runAfterDelay(125,()->h.assertTrue(prisonStart[0]>0,"Garden prison failed to start after 5.8s reactivation"));
+        h.runAfterDelay(132,()->h.assertTrue(prisonStart[0]>0,"Garden prison failed to start after 5.8s reactivation"));
 
-        h.runAfterDelay(145,()->{
+        h.runAfterDelay(152,()->{
             hpSamples[1]=t.getHealth();
             float pulse1=hpSamples[0]-hpSamples[1];
             h.assertTrue(Math.abs(pulse1-4.5F)<0.01F,"Late prison pulse 1 was not 4.5 net HP: was "+pulse1);
         });
-        h.runAfterDelay(165,()->{
+        h.runAfterDelay(172,()->{
             hpSamples[2]=t.getHealth();
             float pulse2=hpSamples[1]-hpSamples[2];
             h.assertTrue(Math.abs(pulse2-4.5F)<0.01F,"Late prison pulse 2 was not 4.5 net HP: was "+pulse2);
         });
-        h.runAfterDelay(178,()->{
+        h.runAfterDelay(185,()->{
             h.assertTrue(SenbonzakuraTechniqueService.hud(p).contains("gardenPrison"),"Late prison died before tick 60");
         });
-        h.runAfterDelay(185,()->{
+        h.runAfterDelay(192,()->{
             hpSamples[3]=t.getHealth();
             float pulse3=hpSamples[2]-hpSamples[3];
             h.assertTrue(Math.abs(pulse3-4.5F)<0.01F,"Late prison pulse 3 was not 4.5 net HP: was "+pulse3);
@@ -629,5 +685,197 @@ public final class SenbonGameTests {
             h.assertTrue(t.getHealth()<1000,"Target was dropped when owner turned and walked away");
             done(h,p,t);
         });
+    }
+
+    /** Ticks after the cast on which this one lost health, and how much each time. */
+    private static List<float[]> wounds(GameTestHelper h,FakePlayer p,LivingEntity t) {
+        var out=new ArrayList<float[]>();final float[] health={t.getHealth()};long cast=h.getLevel().getGameTime();
+        AFTER.computeIfAbsent(p.getUUID(),k->new ArrayList<>()).add(()->{if(t.getHealth()<health[0])out.add(new float[]{h.getLevel().getGameTime()-cast,health[0]-t.getHealth()});health[0]=t.getHealth();});return out;
+    }
+    private static String ticksOf(List<float[]> wounds) { return wounds.stream().map(w->String.valueOf((int)w[0])).toList().toString(); }
+    private static void same(GameTestHelper h,List<float[]> wounds,FlowTimeline flow) {
+        h.assertTrue(wounds.size()==flow.hits(),flow+" hurt on ticks "+ticksOf(wounds));
+        for(int i=0;i<flow.hits();i++)h.assertTrue((int)wounds.get(i)[0]==flow.hit(i) && Math.abs(wounds.get(i)[1]-wounds.get(0)[1])<.01F,flow+" hurt on ticks "+ticksOf(wounds));
+    }
+    @GameTest(template="empty",batch="senbon_flow_stream",timeoutTicks=80)
+    public static void streamHurtsOnItsTableAndFollowsWhoIsOnTheLine(GameTestHelper h) {
+        var p=player(h,"shikai");var t=target(h,p,0,6);var behind=target(h,p,0,11);ticks(h,p);int announced=FlowService.hits();
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Stream refused");var wounds=wounds(h,p,t);var other=wounds(h,p,behind);
+        h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_STREAM) && FlowService.target(p,FlowTimeline.PETAL_STREAM)==t.getId(),"Petals do not go to the nearest one");
+        h.runAfterDelay(60,()->{same(h,wounds,FlowTimeline.PETAL_STREAM);same(h,other,FlowTimeline.PETAL_STREAM);
+            h.assertTrue(FlowService.hits()-announced==6,"Announced "+(FlowService.hits()-announced)+" blows of six");h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Stream never let go");done(h,p,t,behind);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_prison",timeoutTicks=100)
+    public static void prisonHurtsOnItsTableAndTheNearestIsTheOneHeld(GameTestHelper h) {
+        var p=player(h,"shikai");var far=target(h,p,3,10);var t=target(h,p,.5,11);ticks(h,p);
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3),"Convergence refused");var wounds=wounds(h,p,t);
+        h.runAfterDelay(14,()->h.assertTrue(FlowService.target(p,FlowTimeline.PETAL_CONVERGENCE)==t.getId(),"Petals hold another one"));
+        h.runAfterDelay(80,()->{same(h,wounds,FlowTimeline.PETAL_CONVERGENCE);done(h,p,t,far);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_prison_empty",timeoutTicks=40)
+    public static void prisonWithNobodyGoesHome(GameTestHelper h) {
+        var p=player(h,"shikai");ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),3),"Convergence refused");
+        h.runAfterDelay(10,()->h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_CONVERGENCE),"Petals never left"));
+        h.runAfterDelay(15,()->{h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_CONVERGENCE),"Empty prison kept turning");done(h,p);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_cut",timeoutTicks=40)
+    public static void cutWindsUpThenHurtsEachOneOnceWhereTheCasterLooks(GameTestHelper h) {
+        var p=player(h,"shikai");var before=target(h,p,0,5);var ahead=target(h,p,-5,0);ticks(h,p);
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Cut refused");var first=wounds(h,p,before);var second=wounds(h,p,ahead);
+        h.runAfterDelay(4,()->p.setYRot(90)); // turned during the wind-up: -X is straight ahead now, and the first target is at the right edge
+        h.runAfterDelay(24,()->{h.assertTrue(second.size()==1 && (int)second.get(0)[0]==FlowTimeline.PETAL_CUT.hit(0),"Straight ahead: "+ticksOf(second));h.assertTrue(first.isEmpty(),"The cut went where the caster looked before");
+            h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Cut never let go");done(h,p,before,ahead);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_stop",timeoutTicks=70)
+    public static void leavingTheFormStopsTheStreamAndItsDamage(GameTestHelper h) {
+        var p=player(h,"shikai");var t=target(h,p,0,6);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Stream refused");var wounds=wounds(h,p,t);
+        h.runAfterDelay(18,()->data(p).getCharacter().setActiveForm("zanpakuto","sealed"));
+        h.runAfterDelay(20,()->h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_STREAM),"Petals survived the form"));
+        h.runAfterDelay(50,()->{h.assertTrue(ticksOf(wounds).equals("[14]"),"Hurt on ticks "+ticksOf(wounds));done(h,p,t);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_dead",timeoutTicks=70)
+    public static void streamGoesOnToTheNextOneWhenTheTargetIsGone(GameTestHelper h) {
+        var p=player(h,"shikai");var t=target(h,p,0,5);var next=target(h,p,0,9);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Stream refused");var wounds=wounds(h,p,next);
+        h.runAfterDelay(15,()->t.discard());
+        h.runAfterDelay(20,()->h.assertTrue(FlowService.target(p,FlowTimeline.PETAL_STREAM)==next.getId(),"Petals kept following who left"));
+        h.runAfterDelay(50,()->{same(h,wounds,FlowTimeline.PETAL_STREAM);done(h,p,next);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_ward",timeoutTicks=90)
+    public static void wardProtectsFromTheFirstTickAndItsWallLastsAsLong(GameTestHelper h) {
+        var p=player(h,"shikai");var t=target(h,p,0,2);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Ward refused");
+        h.assertTrue(SenbonzakuraTechniqueService.protection(p,p.damageSources().mobAttack(t))==.45F && FlowService.active(p,FlowTimeline.PETAL_GUARD),"Ward waits for its petals");
+        h.runAfterDelay(58,()->h.assertTrue(SenbonzakuraTechniqueService.ward(p) && FlowService.active(p,FlowTimeline.PETAL_GUARD),"Wall fell before the ward"));
+        h.runAfterDelay(62,()->{h.assertTrue(!SenbonzakuraTechniqueService.ward(p),"Ward got longer");done(h,p,t);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_five",timeoutTicks=100)
+    public static void fiveCutsWindUpThenHurtOnTheirTableAsMuchAsBefore(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,5);var side=target(h,p,2.4,6.4);var measure=target(h,p,0,-6);ticks(h,p);int announced=FlowService.hits();
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Five cuts refused");var wounds=wounds(h,p,t);var other=wounds(h,p,side);
+        h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_FIVE) && FlowService.target(p,FlowTimeline.PETAL_FIVE)==t.getId(),"Petals do not go to who is ahead");
+        h.runAfterDelay(FlowTimeline.CUT_SWEEP-1,()->h.assertTrue(t.getHealth()==1000 && side.getHealth()==1000,"Hurt during the wind-up"));
+        h.runAfterDelay(68,()->{same(h,wounds,FlowTimeline.PETAL_FIVE);h.assertTrue(ticksOf(other).equals("[11, 21, 35]"),"At the side: "+ticksOf(other));
+            h.assertTrue(FlowService.hits()-announced==8,"Announced "+(FlowService.hits()-announced)+" blows of eight");h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Five cuts never let go");
+            MasteryPracticeService.hurt(p,measure,p.damageSources().playerAttack(p),5,1);h.assertTrue(Math.abs(1000-measure.getHealth()-wounds.get(0)[1])<.05F,"One cut took "+wounds.get(0)[1]+" and five points of damage take "+(1000-measure.getHealth()));done(h,p,t,side,measure);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_five_form",timeoutTicks=60)
+    public static void leavingTheBankaiDuringTheWindUpOfTheFiveCutsHurtsNobody(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,5);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Five cuts refused");
+        h.runAfterDelay(4,()->data(p).getCharacter().setActiveForm("zanpakuto","sealed"));
+        h.runAfterDelay(6,()->h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_FIVE) && !SenbonzakuraTechniqueService.busy(p),"Petals survived the form"));
+        h.runAfterDelay(40,()->{h.assertTrue(t.getHealth()==1000,"Hurt after the cancel");done(h,p,t);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_five_stun",timeoutTicks=100)
+    public static void aStunStopsTheFiveCutsDuringTheWindUpAndBetweenTwoCuts(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,5);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Five cuts refused");Runnable stun=()->{var g=data(p).getGuard();g.reset();g.request(h.getLevel().getGameTime());g.absorb(1e6F);h.assertTrue(g.broken(),"Not stunned");};
+        h.runAfterDelay(4,stun);h.runAfterDelay(6,()->h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_FIVE) && !SenbonzakuraTechniqueService.busy(p),"Petals survived the stun"));
+        h.runAfterDelay(20,()->{h.assertTrue(t.getHealth()==1000,"Hurt after the stun");data(p).getGuard().reset();data(p).getStatus().clearCooldowns();data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu());h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Second use refused");
+            var wounds=wounds(h,p,t);h.runAfterDelay(28,stun);h.runAfterDelay(60,()->{h.assertTrue(ticksOf(wounds).equals("[10, 22]"),"Hurt on ticks "+ticksOf(wounds));done(h,p,t);});});
+    }
+    @GameTest(template="empty",batch="senbon_flow_five_next",timeoutTicks=100)
+    public static void theNextOfTheFiveCutsGoesToWhoIsStillThere(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,4);var next=target(h,p,1.5,6);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),1),"Five cuts refused");
+        h.runAfterDelay(11,()->t.discard());h.runAfterDelay(16,()->h.assertTrue(FlowService.target(p,FlowTimeline.PETAL_FIVE)==next.getId(),"Petals kept following who left"));
+        h.runAfterDelay(68,()->done(h,p,next));
+    }
+    /** Garden and bloom with the reactivation at this tick; the scene ends it. */
+    private static void bloom(GameTestHelper h,FakePlayer p,int at) {
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Garden refused");h.runAfterDelay(at,()->h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Bloom refused"));
+    }
+    private static java.util.Set<Integer> held(FakePlayer p) { return java.util.Arrays.stream(FlowService.captives(p)).boxed().collect(java.util.stream.Collectors.toSet()); }
+    @GameTest(template="empty",batch="senbon_flow_garden",timeoutTicks=200)
+    public static void gardenTellsEveryBlowAndHoldsTheSameOnesAsThePetals(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,6);var side=target(h,p,-5,9);ticks(h,p);loadField(h,p);int announced=FlowService.hits();bloom(h,p,46);var wounds=wounds(h,p,t);var other=wounds(h,p,side);
+        h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_GARDEN),"No petals for the garden");
+        h.runAfterDelay(12,()->h.assertTrue(FlowService.hits()-announced==2,"The opening told "+(FlowService.hits()-announced)+" blows of two"));
+        h.runAfterDelay(48,()->h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_BLOOM) && held(p).equals(java.util.Set.of(t.getId(),side.getId())) && FlowService.captives(p)[0]==t.getId(),"While it winds up the petals gather around "+held(p)));
+        h.runAfterDelay(100,()->h.assertTrue(held(p).size()==2,"Spheres lost: "+held(p)));
+        h.runAfterDelay(130,()->{h.assertTrue(ticksOf(wounds).equals("[10, 62, 82, 102, 122]") && ticksOf(other).equals(ticksOf(wounds)),"Hurt on ticks "+ticksOf(wounds)+" and "+ticksOf(other));
+            for(int i=1;i<5;i++)h.assertTrue((int)wounds.get(i)[0]==46+FlowTimeline.PETAL_BLOOM.hit(i-1),"Blow "+i+" is not in the table of the bloom");
+            h.assertTrue(FlowService.hits()-announced==10,"Told "+(FlowService.hits()-announced)+" blows of ten");h.assertTrue(held(p).isEmpty() && !FlowService.active(p,FlowTimeline.PETAL_GARDEN),"Something stayed on the screen");done(h,p,t,side);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_garden_late",timeoutTicks=200)
+    public static void aLateBloomClosesTheSpheresOnItsFirstBlow(GameTestHelper h) {
+        var p=player(h,"bankai");var t=target(h,p,0,6);ticks(h,p);loadField(h,p);bloom(h,p,115);var wounds=wounds(h,p,t);
+        h.runAfterDelay(117,()->h.assertTrue(held(p).contains(t.getId()),"No petals around the captive"));
+        h.runAfterDelay(130,()->{h.assertTrue(ticksOf(wounds).equals("[10, 125]"),"Hurt on ticks "+ticksOf(wounds));h.assertTrue(held(p).contains(t.getId()),"Sphere lost");});
+        h.runAfterDelay(140,()->{SenbonzakuraTechniqueService.cancel(p);h.assertTrue(held(p).isEmpty() && !FlowService.active(p,FlowTimeline.PETAL_BLOOM) && !FlowService.active(p,FlowTimeline.PETAL_GARDEN),"Petals survived the cancel");done(h,p,t);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_garden_leave",timeoutTicks=200)
+    public static void whoDiesOrLeavesTheBloomLosesTheSphereAtOnce(GameTestHelper h) {
+        var p=player(h,"bankai");var stays=target(h,p,0,6);var dies=target(h,p,4,7);var leaves=target(h,p,-4,7);ticks(h,p);loadField(h,p);bloom(h,p,46);
+        h.runAfterDelay(70,()->{h.assertTrue(held(p).size()==3,"Held "+held(p));dies.setHealth(0);leaves.setPos(leaves.getX(),leaves.getY()+12,leaves.getZ());});
+        h.runAfterDelay(73,()->h.assertTrue(held(p).equals(java.util.Set.of(stays.getId())),"Still held: "+held(p)));
+        h.runAfterDelay(76,()->data(p).getCharacter().setActiveForm("zanpakuto","sealed"));
+        h.runAfterDelay(79,()->{h.assertTrue(held(p).isEmpty() && !FlowService.active(p,FlowTimeline.PETAL_GARDEN),"Petals survived the form");done(h,p,stays,dies,leaves);});
+    }
+    @GameTest(template="empty",batch="senbon_flow_garden_unused",timeoutTicks=170)
+    public static void aGardenThatNeverBloomsGoesAwayWithItsWindow(GameTestHelper h) {
+        var p=player(h,"bankai");ticks(h,p);loadField(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),2),"Garden refused");
+        h.runAfterDelay(110,()->h.assertTrue(FlowService.active(p,FlowTimeline.PETAL_GARDEN),"The carpet left before the garden"));h.runAfterDelay(123,()->{h.assertTrue(!FlowService.active(p,FlowTimeline.PETAL_GARDEN),"The carpet stayed");done(h,p);});
+    }
+    /** Tick of every blow, damage, end of the dash and where it leaves the caster, for bodies straight ahead at 3, 9 and 15 blocks. Presentation work must never move these numbers. */
+    @GameTest(template="empty",batch="senbon_haku_ledger",timeoutTicks=80)
+    public static void hakuteikenKeepsTheTickAndTheDamageOfEveryBlow(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();var bodies=List.of(target(h,p,0,3),target(h,p,0,9),target(h,p,0,15),target(h,p,1.5,6),target(h,p,1.6,12));ticks(h,p);
+        var ledger=new ArrayList<String>();float[] before=new float[5];Arrays.fill(before,1000);long[] cast={-1};boolean[] over={false};
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");cast[0]=h.getLevel().getGameTime();
+        AFTER.computeIfAbsent(p.getUUID(),k->new ArrayList<>()).add(()->{long t=h.getLevel().getGameTime()-cast[0];
+            for(int i=0;i<5;i++){float hp=bodies.get(i).getHealth();if(hp<before[i])ledger.add(i+"@"+t+"="+String.format(Locale.ROOT,"%.2f",before[i]-hp));before[i]=hp;}
+            if(!over[0] && !SenbonzakuraTechniqueService.busy(p)){over[0]=true;var way=p.position().subtract(start);ledger.add(String.format(Locale.ROOT,"end@%d y=%.2f z=%.2f",t,way.y,way.z));}});
+        h.runAfterDelay(60,()->{h.assertTrue(ledger.equals(List.of("0@30=29.04","3@32=29.04","1@34=29.04","2@38=29.04","end@39 y=0.00 z=16.00")),"Ledger changed: "+ledger);done(h,p,bodies.toArray(new LivingEntity[0]));});
+    }
+    /** H-1: half a block over the ground, never more; and the strip on the ground is there from the start and goes away with the technique. */
+    @GameTest(template="empty",batch="senbon_haku_hover",timeoutTicks=70)
+    public static void hakuteikenPreparesHalfABlockOverTheGround(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();ticks(h,p);double[] top={0};h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");
+        AFTER.computeIfAbsent(p.getUUID(),k->new ArrayList<>()).add(()->top[0]=Math.max(top[0],p.getY()-start.y));var warning=com.bleachmod.common.AreaWarnings.of(p);
+        h.assertTrue(warning!=null && warning.area().aimed() && warning.area().reach()==16 && warning.fill()==SenbonPolicy.HAKU_WINDUP,"No strip that follows the aim");
+        h.runAfterDelay(20,()->h.assertTrue(Math.abs(p.getY()-start.y-.5)<.01,"Prepares at "+(p.getY()-start.y)));
+        h.runAfterDelay(45,()->{h.assertTrue(top[0]<=.51,"Rose to "+top[0]);h.assertTrue(Math.abs(p.getY()-start.y)<.01,"Did not come back to the ground");h.assertTrue(com.bleachmod.common.AreaWarnings.open(warning.id())==null,"The strip stayed");done(h,p);});
+    }
+    /** The strip and the damage are the same place, also when the dash goes askew: there the box, square to the world, is wider. The look turns after the cast, and the strip read with the final look still tells the truth. */
+    @GameTest(template="empty",batch="senbon_haku_strip",timeoutTicks=70)
+    public static void hakuteikenHurtsExactlyWhereItsStripSays(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();float yaw=-45;double k=Math.sqrt(.5);var bodies=new ArrayList<LivingEntity>();double[][] at={{8,0},{8,2.1},{8,-2.1},{8,2.35},{12,-2.35},{-.4,.2},{15.8,1},{16.3,0}};
+        for(var a:at)bodies.add(target(h,p,k*a[0]+k*a[1],k*a[0]-k*a[1]));ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");var cast=com.bleachmod.common.AreaWarnings.of(p).area();
+        var strip=com.bleachmod.common.visual.WarningArea.aim(cast.reach(),cast.width(),yaw).between(cast.low(),cast.high());h.runAfterDelay(15,()->p.setYRot(yaw));
+        h.runAfterDelay(45,()->{for(int i=0;i<at.length;i++){var way=bodies.get(i).position().subtract(start);boolean said=strip.contains(way.x,way.y,way.z),hurt=bodies.get(i).getHealth()<1000;h.assertTrue(said==hurt,"Body "+i+": strip "+said+", damage "+hurt);}
+            h.assertTrue(bodies.get(1).getHealth()<1000 && bodies.get(3).getHealth()==1000,"The width changed");done(h,p,bodies.toArray(new LivingEntity[0]));});
+    }
+    /** Minecraft puts a player back where the tick began, and only gives the ground gained back when the client answers. Here the real connection ticks and no answer ever comes, as with a very slow client. */
+    private static void slow(GameTestHelper h,FakePlayer p,Runnable after) {
+        var link=new net.minecraft.server.network.ServerGamePacketListenerImpl(h.getLevel().getServer(),new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND),p);
+        h.onEachTick(()->{p.tickCount++;link.tick();after.run();});
+    }
+    @GameTest(template="empty",batch="senbon_haku_slow",timeoutTicks=80)
+    public static void hakuteikenGoesAllTheWayWithASlowClient(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();var bodies=List.of(target(h,p,0,3),target(h,p,0,9),target(h,p,0,15),target(h,p,0,17.5));var ledger=new ArrayList<String>();float[] before={1000,1000,1000,1000};long[] cast={-1};boolean[] over={false};
+        slow(h,p,()->{if(cast[0]<0)return;long t=h.getLevel().getGameTime()-cast[0];for(int i=0;i<4;i++){float hp=bodies.get(i).getHealth();if(hp<before[i])ledger.add(i+"@"+t);before[i]=hp;}
+            if(!over[0] && !SenbonzakuraTechniqueService.busy(p)){over[0]=true;ledger.add(String.format(Locale.ROOT,"end@%d z=%.2f",t,p.getZ()-start.z));}});
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");cast[0]=h.getLevel().getGameTime();
+        h.runAfterDelay(60,()->{h.assertTrue(ledger.equals(List.of("0@30","1@34","2@38","end@39 z=16.00")),"Slow client: "+ledger);done(h,p,bodies.toArray(new LivingEntity[0]));});
+    }
+    /** What a client says of its own place neither adds to the dash nor takes from it. Being taken far away still ends it. */
+    @GameTest(template="empty",batch="senbon_haku_place",timeoutTicks=100)
+    public static void hakuteikenDoesNotListenToTheClientAndEndsWhenTakenAway(GameTestHelper h) {
+        var p=player(h,"bankai");Vec3 start=p.position();var beyond=target(h,p,0,17.8);var aside=target(h,p,4,8);ticks(h,p);boolean[] taken={false};
+        h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Hakuteiken refused");long cast=h.getLevel().getGameTime();
+        AFTER.computeIfAbsent(p.getUUID(),k->new ArrayList<>()).add(()->{long t=h.getLevel().getGameTime()-cast;if(t>=30 && t<39)p.setPos(p.getX()+(t%2==0?1.5:-1.5),p.getY(),p.getZ()+1.2);});
+        h.runAfterDelay(45,()->{h.assertTrue(Math.abs(p.getZ()-start.z-16)<.01 && Math.abs(p.getX()-start.x)<.01,"Ended at "+p.position().subtract(start));h.assertTrue(beyond.getHealth()==1000 && aside.getHealth()==1000,"The client reached farther");
+            SenbonzakuraTechniqueService.cancel(p);AFTER.remove(p.getUUID());data(p).getStatus().clearCooldowns();data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu());p.setPos(start);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,data(p),4),"Second refused");});
+        h.runAfterDelay(77,()->{h.assertTrue(SenbonzakuraTechniqueService.busy(p),"Not dashing yet");p.setPos(p.getX()+8,p.getY(),p.getZ());});
+        h.runAfterDelay(79,()->{h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Went on after being taken away");done(h,p,beyond,aside);});
+    }
+    /** Interrupted while it is prepared, or sealed during the form: no blow, no strip, no white blade, no flight. */
+    @GameTest(template="empty",batch="senbon_haku_clean",timeoutTicks=110)
+    public static void anInterruptedHakuteikenLeavesNothingBehind(GameTestHelper h) {
+        var p=player(h,"bankai");var d=data(p);var t=target(h,p,0,5);ticks(h,p);h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,4),"Hakuteiken refused");var strip=com.bleachmod.common.AreaWarnings.of(p);
+        h.runAfterDelay(15,()->{var g=d.getGuard();g.reset();g.request(h.getLevel().getGameTime());g.absorb(1e6F);});
+        h.runAfterDelay(18,()->{h.assertTrue(!SenbonzakuraTechniqueService.busy(p) && !SenbonzakuraTechniqueService.hakuteiken(p) && d.getCharacter().getSenbonBlade()==0,"The stun did not end it");h.assertTrue(com.bleachmod.common.AreaWarnings.open(strip.id())==null,"The strip stayed");});
+        h.runAfterDelay(45,()->{h.assertTrue(t.getHealth()==1000,"It hurt after the stun");d.getGuard().reset();d.getStatus().clearCooldowns();d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu());h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,4),"Second refused");});
+        h.runAfterDelay(92,()->{h.assertTrue(SenbonzakuraTechniqueService.hakuteiken(p) && p.getAbilities().mayfly,"No form");
+            // Whoever arrives later is told of the form by the appearance alone.
+            h.assertTrue(d.getCharacter().saveAppearance().getInt("senbonBlade")==2,"A late viewer would not see the white blade");d.getCharacter().setActiveForm("zanpakuto","sealed");});
+        h.runAfterDelay(95,()->{h.assertTrue(!SenbonzakuraTechniqueService.hakuteiken(p) && d.getCharacter().getSenbonBlade()==0 && !p.getAbilities().mayfly,"The form survived the seal");done(h,p,t);});
     }
 }

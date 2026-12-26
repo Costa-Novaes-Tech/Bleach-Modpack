@@ -1,0 +1,17 @@
+{
+  "id": "resolved_01",
+  "type": "resolved",
+  "minEra": 1,
+  "maxEra": 99,
+  "weight": 9,
+  "enemies": [
+
+  ],
+  "sp": 5,
+  "fragments": 0,
+  "offerTicks": 6000,
+  "durationTicks": 0,
+  "areaRadius": 40,
+  "peacefulAllowed": false,
+  "plusChainTicks": 2400
+}

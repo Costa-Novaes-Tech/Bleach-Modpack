@@ -7,15 +7,35 @@
   "mixins": [
     "BetterCombatPlayerMixin",
     "BetterCombatRegistryMixin",
-    "BetterCombatHandMixin"
+    "BetterCombatHandMixin",
+    "PlayerAttackEndMixin",
+    "SphereContainerMixin"
   ],
   "client": [
     "client.AbstractClientPlayerMixin",
+    "client.BetterCombatFistViewMixin",
     "client.HigashiDeathParticleMixin",
     "client.HigashiEntityRenderMixin",
     "client.HeldWeaponQaMixin",
+    "client.SheathedHandMixin",
     "client.MusicManagerMixin",
-    "client.MusicManagerAccess"
+    "client.MusicManagerAccess",
+    "client.CameraPositionAccessor",
+    "client.OpeningBossMouseMixin",
+    "client.OpeningBossCameraMixin",
+    "client.AnimationStackMixin",
+    "client.AnimationProcessorMixin",
+    "client.HeldBladeMixin",
+    "client.BetterCombatSwingMixin",
+    "client.LivingImpactMixin",
+    "client.SwingPauseMixin",
+    "client.HurtOverlayMixin",
+    "client.GuiMessageAccessor",
+    "client.NearParticleMixin",
+    "client.OwnParticleMixin",
+    "client.SeatedOffsetMixin",
+    "client.SeatedArmorMixin",
+    "client.SeatedHandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

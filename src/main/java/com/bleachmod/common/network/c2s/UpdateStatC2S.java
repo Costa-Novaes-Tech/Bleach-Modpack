@@ -35,6 +35,7 @@ public record UpdateStatC2S(StatAction action, boolean value) {
                         data.getResources().setActionCharge(0);
                     }
                     com.bleachmod.common.network.SyncHelper.resources(player);
+                    com.bleachmod.common.network.SyncHelper.appearance(player);
                 }
             });
         });

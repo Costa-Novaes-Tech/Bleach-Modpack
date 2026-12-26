@@ -17,6 +17,12 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
                         float maxHeightFraction, boolean debug, List<Responsive> responsive,
                         List<Element> elements) {
 
+    /** The same layout {@code factor} times as big, its limits included. */
+    public GuiLayout resized(float factor) {
+        return factor == 1F ? this : new GuiLayout(id, anchor, pivot, offsetX, offsetY, width, height, density, scale * factor,
+                maxWidthFraction * factor, maxHeightFraction * factor, debug, responsive, elements);
+    }
+
     /** Overrides the placement when the scaled GUI is at most {@code maxScreenWidth} wide. */
     public record Responsive(int maxScreenWidth, Anchor anchor, Anchor pivot, int offsetX, int offsetY) {
     }
@@ -45,7 +51,7 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
     public record Common(String id, int x, int y, String visibleIf) {
     }
 
-    public sealed interface Element permits Image, Bar, Text, Rect, Button, Entity {
+    public sealed interface Element permits Image, Bar, Text, Rect, Button, Entity, Canvas {
         Common common();
     }
 
@@ -75,10 +81,11 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
      * A texture drawn 1:1 in art pixels. {@code w}/{@code h} of 0 mean "texture (cell) size";
      * {@code uv} selects a region, {@code slice} enables nine-slice, {@code tint} multiplies
      * colors/alpha and {@code slideValue}/{@code slideRange} move it down by value×range
-     * (scroll bar thumbs).
+     * (scroll bar thumbs). {@code localized} marks a picture with words: "x_&lt;language&gt;.png" is drawn when it
+     * exists, else the texture itself (by convention "x_vazio.png", without words).
      */
     public record Image(Common common, ResourceLocation texture, int w, int h, int[] uv, int[] slice,
-                        States states, int tint, String slideValue, int slideRange) implements Element {
+                        States states, int tint, String slideValue, int slideRange, boolean localized) implements Element {
     }
 
     /**
@@ -105,13 +112,21 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
     /**
      * A clickable texture. States usually are normal|hover|pressed|disabled; a disabled
      * button uses "disabled" or, if missing, "locked". The screen receives {@code action}.
+     * {@code slice} keeps the borders native when the button is not the size of its texture.
      */
-    public record Button(Common common, ResourceLocation texture, int w, int h, States states,
+    public record Button(Common common, ResourceLocation texture, int w, int h, int[] slice, States states,
                          String enabledIf, String action, Label label, int labelX, int labelY,
-                         int disabledColor, String tooltip) implements Element {
+                         int disabledColor, String tooltip, int labelLines) implements Element {
     }
 
     /** A living entity (the player) rendered like the inventory preview, feet at pos. */
     public record Entity(Common common, String source, int w, int h, int scale, String yawValue) implements Element {
+    }
+
+    /**
+     * An area the screen paints itself with the painter named {@code source}; without one it only shows its tooltip
+     * while the mouse is over it.
+     */
+    public record Canvas(Common common, String source, int w, int h, String tooltip) implements Element {
     }
 }

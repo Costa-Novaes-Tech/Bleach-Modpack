@@ -12,6 +12,10 @@ public class TpsReward extends QuestReward {
         this.amount = amount;
     }
 
+    public float getAmount() {
+        return amount;
+    }
+
     @Override
     public void give(ServerPlayer player, PlayerData data) {
         data.getResources().addTrainingPoints(amount);

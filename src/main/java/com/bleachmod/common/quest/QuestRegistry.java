@@ -9,8 +9,9 @@ import java.nio.file.*;
 import java.util.*;
 
 public final class QuestRegistry {
-    public record Snapshot(Map<String,Saga> sagas, Map<String,Quest> quests, Map<String,List<String>> order) {}
-    private static final Snapshot EMPTY = new Snapshot(Map.of(),Map.of(),Map.of());
+    public record Snapshot(Map<String,Saga> sagas, Map<String,Quest> quests, Map<String,List<String>> order,
+                           Map<String,CampaignSites.Site> sites) {}
+    private static final Snapshot EMPTY = new Snapshot(Map.of(),Map.of(),Map.of(),Map.of());
     private static volatile Snapshot serverState=EMPTY, clientState=EMPTY;
     private QuestRegistry() {}
     private static Snapshot state() { return EffectiveSide.get().isServer() ? serverState : clientState; }
@@ -24,12 +25,17 @@ public final class QuestRegistry {
         Files.createDirectories(root.resolve("quests"));
         Files.createDirectories(root.resolve("sidequests"));
         QuestDefaults.writeIfMissing(root);
+        var sites = CampaignSites.read(root);
         JsonArray sagas=new JsonArray(), quests=new JsonArray();
         JsonObject catalog = StoryQuestDefaults.bundled();
         for(var entry : catalog.getAsJsonArray("sagas")) {
             String sagaId = entry.getAsJsonObject().get("id").getAsString();
             Path path = root.resolve("sagas").resolve(sagaId + ".json");
             JsonObject json=read(path);
+            // World copies predate the era field: fill it from the bundled catalog unless the administrator set one.
+            if(!json.has("era")&&entry.getAsJsonObject().has("era")) json.add("era",entry.getAsJsonObject().get("era"));
+            for (String field : new String[]{"section", "arc_order"})
+                if (!json.has(field) && entry.getAsJsonObject().has(field)) json.add(field, entry.getAsJsonObject().get(field));
             Saga saga=Saga.fromJson(json);
             if (!sagaId.equals(saga.getId())) throw new IOException("Unexpected campaign saga: " + path);
             Path folder=root.resolve("quests").resolve(saga.getQuestFolder()).normalize();
@@ -42,10 +48,22 @@ public final class QuestRegistry {
                 if (!obj.has("story") || !obj.getAsJsonObject("story").get("id").equals(expected.getAsJsonObject("story").get("id"))
                         || obj.get("id").getAsInt() != expected.get("id").getAsInt())
                     throw new IOException("Unexpected campaign quest: " + expected.get("id"));
-                obj.addProperty("sagaId",sagaId); quests.add(obj);
+                obj.addProperty("sagaId",sagaId);
+                configureCampaignActivity(obj, sagaId, sites);
+                quests.add(obj);
             }
         }
-        return parse(sagas.toString(),quests.toString());
+        var snapshot = parse(sagas.toString(), quests.toString());
+        return new Snapshot(snapshot.sagas(), snapshot.quests(), snapshot.order(), sites);
+    }
+    private static void configureCampaignActivity(JsonObject json, String sagaId, Map<String, CampaignSites.Site> sites) {
+        Quest quest = QuestParser.parseQuest(json, sagaId);
+        var activity = CampaignMission.Activity.forQuest(quest);
+        if (activity == null) return;
+        var story = json.getAsJsonObject("story");
+        String pending = quest.getStory().pendingContent();
+        if (sites.containsKey(activity.key()) && activity.pending().equals(pending)) story.remove("pending_content");
+        else if (!sites.containsKey(activity.key()) && pending.isBlank()) story.addProperty("pending_content", activity.pending());
     }
     private static JsonObject read(Path path) throws IOException {
         try {
@@ -95,6 +113,12 @@ public final class QuestRegistry {
                 &&(key==null||!quests.containsKey(key)||key.equals(q.getQuestKey())))
                 throw new IllegalArgumentException("Invalid prerequisite: "+q.getQuestKey());
         }
+        for (Quest q : quests.values()) if (q.getLine() == QuestLine.MAIN) for (var c : q.getPrerequisites().getConditions()) {
+            String key = switch (c.type()) { case QUEST -> c.questKey(); case SAGA_QUEST -> c.sagaId() + ":" + c.questId(); default -> null; };
+            Quest required = key == null ? null : quests.get(key);
+            if (required != null && required.getLine() == QuestLine.FILLER)
+                throw new IllegalArgumentException("MAIN quest cannot require a FILLER quest: " + q.getQuestKey());
+        }
         order.replaceAll((k,v)->v.stream().sorted(Comparator.comparingInt(id->quests.get(id).getNumericId())).toList());
         Map<String, Set<String>> dependencies = new HashMap<>();
         for (Quest q : quests.values()) {
@@ -117,7 +141,7 @@ public final class QuestRegistry {
         }
         Set<String> done = new HashSet<>();
         for (String key : quests.keySet()) validateDependencies(key, dependencies, new HashSet<>(), done);
-        return new Snapshot(Collections.unmodifiableMap(sagas),Collections.unmodifiableMap(quests),Collections.unmodifiableMap(order));
+        return new Snapshot(Collections.unmodifiableMap(sagas),Collections.unmodifiableMap(quests),Collections.unmodifiableMap(order),Map.of());
     }
     private static void validateDependencies(String key, Map<String, Set<String>> dependencies, Set<String> active, Set<String> done) {
         if (done.contains(key)) return;
@@ -148,12 +172,13 @@ public final class QuestRegistry {
         return array.toString();
     }
     public static Quest getQuest(String key) { return state().quests().get(key); }
+    static CampaignSites.Site campaignSite(String key) { return state().sites().get(key); }
     public static Saga getSaga(String key) { return state().sagas().get(key); }
     public static Collection<Quest> allQuests() { return state().quests().values(); }
     public static List<Quest> questsForNpc(String npcId) {
         if (npcId == null || npcId.isBlank()) return List.of();
         return state().quests().values().stream().filter(q -> npcId.equals(q.getQuestGiver())
-                || ("rukia".equals(npcId) && RukiaOpeningQuest.isOpening(q))).toList();
+                || (q.getQuestGiver().isBlank() && RukiaOpeningQuest.isStaged(q) && npcId.equals(q.getStory().targetNpc()))).toList();
     }
     public static Collection<Saga> allSagas() { return state().sagas().values(); }
     public static List<String> sagaQuestKeys(String id) { return state().order().getOrDefault(id,List.of()); }

@@ -43,7 +43,8 @@ public final class NozarashiStance {
         return PlayerAnimationAccess.getPlayerAssociatedData(player).get(id) instanceof ModifierLayer<?> layer ? (ModifierLayer<IAnimation>) layer : null;
     }
     public static boolean shouldered(AbstractClientPlayer player) {
-        return player.getMainHandItem().is(ModItems.NOZARASHI.get()) && !player.isSleeping() && !player.isSwimming()
+        return player.getMainHandItem().is(ModItems.NOZARASHI.get())
+                && !com.bleachmod.common.posture.SheathedWeapon.is(player.getMainHandItem()) && !player.isSleeping() && !player.isSwimming()
                 && !player.isFallFlying() && !player.isPassenger() && !player.isSpectator() && !player.isUsingItem();
     }
 

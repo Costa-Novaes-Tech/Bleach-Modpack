@@ -40,6 +40,11 @@ public final class ShunpoMentorEvents {
                 || data.getSkills().getLevel("shunpo") >= 1) {
             return;
         }
+        placeMentor(player);
+    }
+
+    /** Places Yoruichi in the 12..24 block ring around the player unless one is near (public for the GameTests). */
+    public static void placeMentor(ServerPlayer player) {
         ServerLevel level = player.serverLevel();
         boolean mentorNearby = !level.getEntitiesOfClass(
                 QuestNpcEntity.class,
@@ -67,7 +72,8 @@ public final class ShunpoMentorEvents {
                 }
                 BlockPos pos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, horizontal);
                 if (!level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP)
-                        || Math.abs(pos.getY() - player.getY()) > 12) {
+                        || Math.abs(pos.getY() - player.getY()) > 12
+                        || QuestNpcEntity.crowded(level, pos)) {
                     continue;
                 }
                 QuestNpcEntity mentor = mentorType.get().create(level);

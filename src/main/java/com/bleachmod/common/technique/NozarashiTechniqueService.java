@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.events.BleachEvents;
@@ -36,7 +37,7 @@ public final class NozarashiTechniqueService {
     private static final class Runtime {
         boolean eyepatch;
         long thirstUntil; float thirst;
-        int leapTicks = -1;
+        int leapTicks = -1, warning;
         int chargeTicks; Vec3 chargeDirection = Vec3.ZERO; final Set<UUID> chargeHits = new HashSet<>();
         int furyHits, furyDelay;
         int cleaverTicks = -1; Vec3 cleaverDirection = Vec3.ZERO;
@@ -49,9 +50,16 @@ public final class NozarashiTechniqueService {
     private static Runtime runtime(ServerPlayer player) { return ACTIVE.computeIfAbsent(player.getUUID(), id -> new Runtime()); }
 
     public static boolean equipped(ServerPlayer p, PlayerData d) {
-        return CharacterData.NOZARASHI.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.NOZARASHI.get());
+        return !SheathedWeapon.is(p.getMainHandItem()) && CharacterData.NOZARASHI.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.NOZARASHI.get());
     }
     public static boolean eyepatchActive(ServerPlayer player) { var r = ACTIVE.get(player.getUUID()); return r != null && r.eyepatch; }
+    /** Slots still running, for the owner's bar: bit n-1 is slot n. */
+    public static int inUse(ServerPlayer player, PlayerData data) {
+        var r = ACTIVE.get(player.getUUID());
+        if (r == null) return 0;
+        String form = data.getCharacter().getActiveForm();
+        return r.eyepatch && "sealed".equals(form) || "shikai".equals(form) && player.level().getGameTime() < r.thirstUntil ? 1 << 2 : 0;
+    }
     public static boolean charging(ServerPlayer player) { var r = ACTIVE.get(player.getUUID()); return r != null && (r.chargeTicks > 0 || r.cleaverTicks >= 0); }
 
     /** Extra zanjutsu multiplier from the eyepatch limiter and Battle Thirst stacks. */
@@ -62,31 +70,34 @@ public final class NozarashiTechniqueService {
     }
 
     public static void executeSlot(ServerPlayer player, PlayerData data, int slot) {
-        if (NozarashiReleaseEffects.inCinematic(player)) return;
+        if (NozarashiReleaseEffects.inCinematic(player)) {
+            TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.BUSY, 0); return;
+        }
         if (!equipped(player, data) || !Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup())) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.requires_nozarashi"), true); return;
+            if (!equipped(player, data)) TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.NOT_DRAWN, 0);
+            else TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.technique.requires_nozarashi"));
+            return;
         }
         String form = data.getCharacter().getActiveForm();
         var definition = TechniqueDefinitions.require(CharacterData.NOZARASHI, form, slot);
         boolean sealed = Reference.FORM_SEALED.equals(form), bankai = Reference.FORM_BANKAI.equals(form);
         Runtime r = runtime(player);
         // The eyepatch is a toggle: removing it costs nothing up front, putting it back is always allowed.
-        if (sealed && slot == 3 && r.eyepatch) { setEyepatch(player, r, false); return; }
-        if (charging(player)) return;
+        if (sealed && slot == 3 && r.eyepatch) { setEyepatch(player, r, false, false); return; }
+        if (charging(player)) { TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.BUSY, 0); return; }
         StatusData status = data.getStatus();
         int cooldown = switch (slot) {
             case 1 -> status.getTechniqueSlot1CooldownTicks(); case 2 -> status.getTechniqueSlot2CooldownTicks();
             case 3 -> status.getTechniqueSlot3CooldownTicks(); default -> status.getTechniqueSlot4CooldownTicks();
         };
         if (cooldown > 0) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.cooldown", (cooldown + 19) / 20), true); return;
+            TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.COOLDOWN, (cooldown + 19) / 20); return;
         }
         if (sealed && slot == 4 && data.getResources().isStaminaExhausted()) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.nozarashi.kendo_exhausted"), true); return;
+            TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.nozarashi.kendo_exhausted")); return;
         }
-        if (!data.getResources().consumeReiatsu(definition.cost())) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.no_reiatsu", (int) definition.cost()), true); return;
-        }
+        if (TechniqueCost.refuse(player, slot, 0, data.getResources(), definition.cost())
+                || !data.getResources().consumeReiatsu(definition.cost())) return;
         switch (slot) {
             case 1 -> status.setTechniqueSlot1CooldownTicks(definition.cooldownTicks());
             case 2 -> status.setTechniqueSlot2CooldownTicks(definition.cooldownTicks());
@@ -97,7 +108,7 @@ public final class NozarashiTechniqueService {
         if (sealed) switch (slot) {
             case 1 -> brutalCut(player, forward);
             case 2 -> spiritualPressure(player, 6, 60, 1, false);
-            case 3 -> setEyepatch(player, r, true);
+            case 3 -> setEyepatch(player, r, true, false);
             default -> kendo(player, data, forward);
         } else if (!bankai) switch (slot) {
             case 1 -> nozarashiCut(player, forward);
@@ -110,9 +121,9 @@ public final class NozarashiTechniqueService {
             case 2 -> { r.furyHits = 3; r.furyDelay = 0; }
             case 3 -> spiritualPressure(player, 10, 100, 2, true);
             default -> { r.cleaverTicks = CLEAVER_WINDUP; r.cleaverDirection = forward;
+                r.warning = com.bleachmod.common.AreaWarnings.technique(player, com.bleachmod.common.network.s2c.AreaWarningS2C.CRACK, com.bleachmod.common.visual.WarningArea.line(CLEAVER_RANGE + .5, 5, player.getYRot()).between(-3.5, 3.5), player.position().subtract(forward.scale(.5)), player.getEyeHeight(), CLEAVER_WINDUP + 1, 0);
                 player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, player.getSoundSource(), 1.2F, .7F); }
         }
-        player.displayClientMessage(Component.translatable(definition.nameKey()), true);
         SyncHelper.resources(player);
     }
 
@@ -136,15 +147,27 @@ public final class NozarashiTechniqueService {
             }
         } finally { IN_TECHNIQUE.set(false); }
     }
+    /** The damage lands on the click, but the blade only reaches the body about three ticks later; the blood, the crash and the crater of the blow wait for it. The crater opens where the target stood when it was hurt, with the size of that moment. */
+    public static final int HAMMER_FALL = 3;
+    private record Hammer(ServerPlayer owner, net.minecraft.server.level.ServerLevel level, LivingEntity target, Vec3 at, String form, float strength, long due) { }
+    private static final List<Hammer> HAMMERS = new java.util.ArrayList<>();
+    public static int fallingHammers(ServerPlayer p) { return (int) HAMMERS.stream().filter(h -> h.owner == p).count(); }
+    private static void landHammers(ServerPlayer p) {
+        if (HAMMERS.isEmpty()) return; long time = p.level().getGameTime();
+        for (var it = HAMMERS.iterator(); it.hasNext(); ) { var h = it.next(); if (h.owner.isRemoved()) { it.remove(); continue; } if (h.owner != p || time < h.due) continue; it.remove(); if (h.level == p.level()) land(p, h); }
+    }
+    private static void land(ServerPlayer p, Hammer h) {
+        BerserkVisuals.hammer(p, h.target.isAlive() && h.target.level() == h.level ? h.target.position() : h.at, h.strength); var at = net.minecraft.core.BlockPos.containing(h.at);
+        BerserkTerrain.crater(p, h.at, BerserkTerrain.hammerRadius(h.form), BerserkTerrain.hammerDepth(h.form));
+        h.level.playSound(null, at, SoundEvents.ANVIL_LAND, p.getSoundSource(), .5F + h.strength * .25F, .5F);
+        if (h.strength > 2) { h.level.playSound(null, at, SoundEvents.GENERIC_EXPLODE, p.getSoundSource(), .6F, .8F); NozarashiReleaseEffects.shake(p, 2); }
+    }
     /** Every plain blow with Nozarashi lands like a hammer: crater, rubble and a dull metallic crash. */
     public static void meleeHammer(ServerPlayer p, PlayerData d, LivingEntity target) {
         if (IN_TECHNIQUE.get() || !equipped(p, d) || !Reference.GROUP_ZANPAKUTO.equals(d.getCharacter().getActiveFormGroup())) return;
         String form = d.getCharacter().getActiveForm();
         float strength = Reference.FORM_BANKAI.equals(form) ? 2.2F : Reference.FORM_SHIKAI.equals(form) ? 1.6F : 1F;
-        BerserkVisuals.impact(p, target.position(), strength);
-        BerserkTerrain.crater(p, target.position(), BerserkTerrain.hammerRadius(form), BerserkTerrain.hammerDepth(form));
-        p.serverLevel().playSound(null, target.blockPosition(), SoundEvents.ANVIL_LAND, p.getSoundSource(), .5F + strength * .25F, .5F);
-        if (strength > 2) { p.serverLevel().playSound(null, target.blockPosition(), SoundEvents.GENERIC_EXPLODE, p.getSoundSource(), .6F, .8F); NozarashiReleaseEffects.shake(p, 2); }
+        HAMMERS.add(new Hammer(p, p.serverLevel(), target, target.position(), form, strength, p.level().getGameTime() + HAMMER_FALL));
     }
 
     // ---- Sealed ----
@@ -170,7 +193,8 @@ public final class NozarashiTechniqueService {
         if (roar) { NozarashiReleaseEffects.roar(p, 2.5F); NozarashiReleaseEffects.shake(p, 7); BerserkVisuals.pillar(p, Vec3.directionFromRotation(0, p.getYRot()), 4); }
         else { p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, p.getSoundSource(), 2, .7F); NozarashiReleaseEffects.shake(p, 2); }
     }
-    private static void setEyepatch(ServerPlayer p, Runtime r, boolean active) {
+    /** notify is for changes the player did not ask for. */
+    private static void setEyepatch(ServerPlayer p, Runtime r, boolean active, boolean notify) {
         r.eyepatch = active;
         if (active) {
             BerserkVisuals.ring(p, p.position(), 2.5, 40, true);
@@ -179,7 +203,7 @@ public final class NozarashiTechniqueService {
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_ANGRY, p.getSoundSource(), 1.5F, .7F);
             NozarashiReleaseEffects.shake(p, 3);
         }
-        p.displayClientMessage(Component.translatable("message.bleachmod.nozarashi.eyepatch." + (active ? "off" : "on")), true);
+        if (notify) p.displayClientMessage(Component.translatable("message.bleachmod.nozarashi.eyepatch." + (active ? "off" : "on")), true);
     }
     private static void kendo(ServerPlayer p, PlayerData d, Vec3 forward) {
         float spent = d.getResources().spendAllStamina();
@@ -265,7 +289,6 @@ public final class NozarashiTechniqueService {
     private static void worldCleaver(ServerPlayer p, Vec3 forward) {
         for (LivingEntity t : targets(p, p.position().add(forward.scale(CLEAVER_RANGE / 2)), CLEAVER_RANGE / 2 + 2))
             if (inCone(p, t, p.position(), forward, CLEAVER_RANGE, 2.5, 0)) hit(p, t, CLEAVER_DAMAGE, 4, forward.scale(1.2), .9);
-        p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         BerserkVisuals.crescent(p, forward, 8, 8, true);
         BerserkVisuals.fissure(p, p.position(), forward, CLEAVER_RANGE, true);
         BerserkVisuals.impact(p, p.position().add(forward.scale(4)), 2.5F);
@@ -286,16 +309,18 @@ public final class NozarashiTechniqueService {
     }
 
     public static void tick(ServerPlayer p, PlayerData d) {
+        landHammers(p);
         Runtime r = ACTIVE.get(p.getUUID());
         if (r == null) return;
         if (!p.isAlive() || p.isSpectator() || !equipped(p, d)) {
-            if (r.eyepatch) setEyepatch(p, r, false);
+            com.bleachmod.common.AreaWarnings.end(r.warning);
+            if (r.eyepatch) setEyepatch(p, r, false, true);
             ACTIVE.remove(p.getUUID()); return;
         }
         long time = p.level().getGameTime();
         if (r.eyepatch) {
             if (!d.getResources().consumeReiatsu(TechniqueDefinitions.require(CharacterData.NOZARASHI, Reference.FORM_SEALED, 3).drainPerTick())) {
-                setEyepatch(p, r, false);
+                setEyepatch(p, r, false, true);
             } else if (p.tickCount % 6 == 0) BerserkVisuals.aura(p, 1);
         }
         if (r.thirstUntil != 0 && time >= r.thirstUntil) { r.thirstUntil = 0; r.thirst = 0; }
@@ -319,6 +344,7 @@ public final class NozarashiTechniqueService {
             p.setDeltaMovement(0, Math.min(p.getDeltaMovement().y, 0), 0); p.hurtMarked = true;
             if (r.cleaverTicks % 2 == 0) BerserkVisuals.ring(p, p.position(), .8 + r.cleaverTicks * .2, 32, true);
             if (r.cleaverTicks % 5 == 0) BerserkVisuals.aura(p, 3);
+            if (r.cleaverTicks == HAMMER_FALL) p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true); // only the arm: the blade takes these ticks to come down, and has to be on the ground when the damage lands
             if (r.cleaverTicks-- == 0) { r.cleaverTicks = -1; worldCleaver(p, r.cleaverDirection); }
         }
         if (r.idle()) ACTIVE.remove(p.getUUID());
@@ -334,7 +360,7 @@ public final class NozarashiTechniqueService {
         if (r != null && p.level().getGameTime() < r.thirstUntil && amount > 0) p.heal(amount * THIRST_LIFESTEAL);
     }
 
-    public static void cancel(ServerPlayer player) { ACTIVE.remove(player.getUUID()); FALL_GRACE.remove(player.getUUID()); }
+    public static void cancel(ServerPlayer player) { var r = ACTIVE.remove(player.getUUID()); if (r != null) com.bleachmod.common.AreaWarnings.end(r.warning); FALL_GRACE.remove(player.getUUID()); }
     @SubscribeEvent public static void fall(LivingFallEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         var r = ACTIVE.get(p.getUUID()); Long grace = FALL_GRACE.remove(p.getUUID());

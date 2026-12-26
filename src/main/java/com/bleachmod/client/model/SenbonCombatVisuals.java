@@ -9,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -179,7 +178,7 @@ public final class SenbonCombatVisuals {
 
             // First-person attenuation (50% reduction for self in first-person to preserve screen clarity)
             boolean isFirstPersonSelf = (player == mc.player && mc.options.getCameraType().isFirstPerson());
-            int targetCount = Math.max(1, (12 / scale) / (isFirstPersonSelf ? 2 : 1));
+            int targetCount = isFirstPersonSelf || scale > 1 ? 1 : 2; // the ribbon is client/impact/BladeTrail; these are the petals that come loose
 
             // Ambient wind drift
             Vec3 wind = new Vec3(0.015 + Math.sin(lastClientTick * 0.05) * 0.008, 0.004, 0.008);
@@ -202,15 +201,14 @@ public final class SenbonCombatVisuals {
                 };
                 velocity = velocity.add(wind);
 
-                // Tip highlight on diagonal, longitudinal contact burst on thrust
+                // Longitudinal contact burst on thrust
                 ParticleOptions particle = ModParticles.SENBON_PETAL.get();
-                if (swing.combo() == 0 && fraction > 0.85 && Math.random() < 0.25) {
-                    particle = ParticleTypes.END_ROD;
-                } else if (swing.combo() == 2 && progress > 0.7F && fraction > 0.90) {
+                if (swing.combo() == 2 && progress > 0.7F && fraction > 0.90) {
                     velocity = velocity.add(forward.scale(0.04));
                 }
 
-                mc.level.addParticle(particle, p.x, p.y, p.z, velocity.x, velocity.y, velocity.z);
+                final Vec3 at = p, go = velocity;
+                com.bleachmod.client.comfort.OwnParticles.of(player == mc.player, () -> mc.level.addParticle(particle, at.x, at.y, at.z, go.x, go.y, go.z));
                 particleBudget--;
             }
 

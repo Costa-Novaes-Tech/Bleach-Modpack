@@ -27,6 +27,10 @@ public final class FormModeHandler {
 
     public static void attemptTransform(ServerPlayer player, PlayerData data) {
         if (data.getGuard().active() || data.getGuard().broken()) return;
+        if (com.bleachmod.server.world.BleachDimensions.isInnerWorld(player.level().dimension())) { // B4: no release inside.
+            data.getResources().setActionCharge(0);
+            return;
+        }
         transform(player, data, false);
         data.getResources().setActionCharge(0);
         data.getStatus().clearTransformationState();
@@ -35,6 +39,7 @@ public final class FormModeHandler {
 
     public static void instantTransform(ServerPlayer player, PlayerData data) {
         if (data.getGuard().active() || data.getGuard().broken()) return;
+        if (com.bleachmod.server.world.BleachDimensions.isInnerWorld(player.level().dimension())) return; // B4
         FormData target = TransformationsHelper.getSelectedFormData(data);
         if (target == null) {
             return;

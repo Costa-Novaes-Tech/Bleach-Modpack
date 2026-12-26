@@ -20,7 +20,7 @@ public final class BenihimeQaWorld {
                 ||!RyujinQaSandbox.packaged(p.getServer().getWorldPath(LevelResource.ROOT))))return;
         if(!p.getServer().getWorldData().getLevelName().startsWith("Benihime-QA-68-"))return;
         PlayerCapability.get(p).ifPresent(d->{
-            d.initializeShinigami();d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);
+            d.initializeShinigami();d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().setPersonalEra(9);d.getCharacter().grantOwnedKit();
             for(String form:java.util.List.of("sealed","shikai","bankai")){d.getCharacter().unlockForm(form);d.getCharacter().setMastery("zanpakuto",form,100);}
             d.getCharacter().setSelectedForm("zanpakuto","bankai");
             p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,new net.minecraft.world.item.ItemStack(com.bleachmod.init.ModItems.BENIHIME.get()));

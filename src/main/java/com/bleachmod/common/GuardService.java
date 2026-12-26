@@ -61,7 +61,8 @@ public final class GuardService {
         PlayerCapability.get(p).ifPresent(d -> {
             if (!eligible(p, d) || !d.getGuard().active()) return;
             float amount = event.getAmount();
-            boolean armed = p.getMainHandItem().getItem() instanceof SwordItem || p.getMainHandItem().is(ItemTags.SWORDS);
+            boolean armed = !com.bleachmod.common.posture.SheathedWeapon.is(p.getMainHandItem())
+                    && (p.getMainHandItem().getItem() instanceof SwordItem || p.getMainHandItem().is(ItemTags.SWORDS));
             boolean broken = d.getGuard().absorb(GuardPolicy.pressure(amount));
             event.setAmount(amount * (1 - (armed ? GuardPolicy.ARMED_REDUCTION : GuardPolicy.UNARMED_REDUCTION)));
             p.serverLevel().playSound(null, p.blockPosition(), broken ? SoundEvents.SHIELD_BREAK : SoundEvents.SHIELD_BLOCK,

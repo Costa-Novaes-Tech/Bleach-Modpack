@@ -1,12 +1,14 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import net.minecraft.core.BlockPos;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.TransformationsHelper;
 import com.bleachmod.common.network.*;
+import com.bleachmod.common.network.s2c.HakuteikenS2C;
 import com.bleachmod.common.network.s2c.SenbonPetalsS2C;
-import com.bleachmod.common.visual.SenbonGeometry;
+import com.bleachmod.common.visual.*;
 import com.bleachmod.init.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -30,7 +32,7 @@ public final class SenbonzakuraTechniqueService {
     private static final class Attack {
         final Kind kind; final int slot; final long start; Vec3 origin, forward;
         final Set<UUID> hits=new HashSet<>(); int cut=-1,pulse=-1;
-        int dashTicks; double travelled, groundY, dashStartY; long movedAt=Long.MIN_VALUE; Vec3 dashOrigin,lastPosition;
+        int dashTicks; boolean told; double travelled, groundY, dashStartY; long movedAt=Long.MIN_VALUE; Vec3 dashOrigin,lastPosition;
         Attack(Kind k,int s,long now,Vec3 o,Vec3 f) { kind=k;slot=s;start=now;origin=o;forward=f;groundY=o.y-1.2;dashStartY=groundY; }
     }
     private static final class Field {
@@ -38,7 +40,7 @@ public final class SenbonzakuraTechniqueService {
         Field(Vec3 c,long now) { center=c;start=now; }
     }
     private static final class Prison {
-        final Vec3 center; final long start; final Set<UUID> targets=new HashSet<>();
+        final Vec3 center; final long start; final Set<UUID> targets=new LinkedHashSet<>();
         Prison(Vec3 center,long start) { this.center=center;this.start=start; }
     }
     private record TargetAnchor(double floorY, double startY) { }
@@ -48,7 +50,7 @@ public final class SenbonzakuraTechniqueService {
     }
     private static final class State {
         final ServerPlayer owner; final ServerLevel level; final String form; final long created;
-        Attack attack; Field field; Prison prison; GardenPrison gardenPrison; long wardUntil,hakuUntil,sceneStart=-1; boolean hakuFlightGranted; int budget; long budgetTick=Long.MIN_VALUE;
+        int warning; Attack attack; Field field; Prison prison; GardenPrison gardenPrison; long wardUntil,hakuUntil,sceneStart=-1; boolean hakuFlightGranted; int budget; long budgetTick=Long.MIN_VALUE;
         State(ServerPlayer p,String form) { owner=p;level=p.serverLevel();this.form=form;created=level.getGameTime(); }
         void draw(int type,Vec3 o,Vec3 f,double radius,double progress,int pattern) {
             long now=level.getGameTime(); if (budgetTick!=now) { budgetTick=now;budget=0; }
@@ -63,7 +65,7 @@ public final class SenbonzakuraTechniqueService {
     }
     private SenbonzakuraTechniqueService() { }
     public static boolean equipped(ServerPlayer p,PlayerData d) {
-        return CharacterData.SENBONZAKURA.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.SENBONZAKURA.get());
+        return !SheathedWeapon.is(p.getMainHandItem()) && CharacterData.SENBONZAKURA.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.SENBONZAKURA.get());
     }
     private static boolean released(ServerPlayer p,PlayerData d) {
         String form=d.getCharacter().getActiveForm();
@@ -112,53 +114,67 @@ public final class SenbonzakuraTechniqueService {
                 ? SenbonPolicy.WARD_REDUCTION : 0;
     }
     public static boolean executeSlot(ServerPlayer p,PlayerData d,int slot) {
-        if (!TechniqueProgression.authorize(p,d,slot) || !released(p,d) || p.isUsingItem() || d.getStatus().isActionCharging()) return false;
+        if (!TechniqueProgression.authorize(p,d,slot)) return false;
+        if (d.getStatus().isActionCharging()) return refuse(p,slot,TechniqueRefusal.Reason.CHARGING);
+        if (p.isUsingItem()) return refuse(p,slot,TechniqueRefusal.Reason.BUSY);
+        if (!released(p,d)) return refuse(p,slot,TechniqueRefusal.Reason.OTHER);
         State s=state(p,d); long now=s.level.getGameTime();
-        if (s.attack!=null) return fail(p,"busy");
+        if (s.attack!=null) return fail(p,slot,"busy");
         boolean bankai=s.form.equals("bankai");
         if (bankai && slot==2 && s.field!=null) {
             Field field=s.field; long age=now-field.start; var def=TechniqueDefinitions.FLORAL_BLOOM;
             if (field.bloom>=0 || age<def.readyTicks() || age>=def.windowTicks()
-                    || !SenbonGeometry.inside(field.center,p.position(),SenbonPolicy.FIELD_RADIUS,4)) return fail(p,"field_wait");
-            if (!d.getResources().consumeReiatsu(def.cost())) return fail(p,"energy");
+                    || !SenbonGeometry.inside(field.center,p.position(),SenbonPolicy.FIELD_RADIUS,4)) return fail(p,slot,"field_wait");
+            if (TechniqueCost.refuse(p,slot,0,d.getResources(),def.cost()) || !d.getResources().consumeReiatsu(def.cost())) return false;
             field.bloom=now;
-            field.bloomTicks=(int)Math.min(SenbonPolicy.BLOOM_WINDUP,Math.max(1,def.windowTicks()-age-1));
-            SignatureAnimationService.play(p,"floral_bloom",Math.max(1,field.bloomTicks));
+            // Late in the window it is shorter, but never too short to be read: the last one may end up to half a second after the window.
+            field.bloomTicks=(int)Math.max(SenbonPolicy.BLOOM_MIN_WINDUP,Math.min(SenbonPolicy.BLOOM_WINDUP,def.windowTicks()-age-1));
+            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.FIELD_RADIUS).between(-SenbonPolicy.FIELD_VERTICAL_REACH,SenbonPolicy.FIELD_VERTICAL_REACH),field.center,1.2F,field.bloomTicks,0);
+            SignatureAnimationService.play(p,"floral_bloom",field.bloomTicks);
+            FlowService.cast(p,FlowTimeline.PETAL_BLOOM,null,field.center,SenbonPolicy.BLOOM_WINDUP-field.bloomTicks);FlowService.captives(p,bloomTargets(s,field.center));
             sync(p); return true;
         }
         if (bankai && slot==3 && scene(p)) {
             var def=TechniqueDefinitions.IKKA;
-            if (now-s.sceneStart<def.readyTicks()) return fail(p,"scene_wait");
-            if (!d.getResources().consumeReiatsu(def.cost())) return fail(p,"energy");
+            if (now-s.sceneStart<def.readyTicks()) return fail(p,slot,"scene_wait");
+            if (TechniqueCost.refuse(p,slot,0,d.getResources(),def.cost()) || !d.getResources().consumeReiatsu(def.cost())) return false;
             s.sceneStart=-1;
             s.attack=new Attack(Kind.IKKA_ATTACK,3,now,p.position().add(0,1,0),SenbonGeometry.forward(p.getYRot()));
             SignatureAnimationService.play(p,"ikka_senjinka");
+            // Same area, height and walls as reached(): measured from two blocks over the feet, in sight of the caster.
+            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.IKKA_RANGE).between(-2,4),p.position(),2,SenkeiFormation.HIT,0);
+            SenkeiService.aim(p,p.position(),now,reached(s,s.attack.origin,SenbonPolicy.IKKA_RANGE));
             sync(p);return true;
         }
         var definition=TechniqueDefinitions.require(CharacterData.SENBONZAKURA,s.form,slot);
         int cooldown=cooldown(d.getStatus(),slot);
-        if (cooldown>0) { p.displayClientMessage(Component.translatable("message.bleachmod.technique.cooldown",(cooldown+19)/20),true);return false; }
-        if ((!bankai && slot==4 && ward(p)) || (bankai && slot==2 && (s.field!=null || s.gardenPrison!=null))) return false;
-        if(bankai && slot==4 && (p.isPassenger() || p.isSleeping() || p.isFallFlying()))return false;
+        if (cooldown>0) { TechniqueRefusal.send(p,slot,TechniqueRefusal.Reason.COOLDOWN,(cooldown+19)/20);return false; }
+        if ((!bankai && slot==4 && ward(p)) || (bankai && slot==2 && (s.field!=null || s.gardenPrison!=null))) return refuse(p,slot,TechniqueRefusal.Reason.BUSY);
+        if(bankai && slot==4 && (p.isPassenger() || p.isSleeping() || p.isFallFlying()))return refuse(p,slot,TechniqueRefusal.Reason.OTHER);
         Vec3 convergence=!bankai && slot==3 ? aim(p,SenbonPolicy.CONVERGENCE_RANGE) : null;
-        if (!bankai && slot==3 && convergence==null) return fail(p,"invalid_target");
-        if (!d.getResources().consumeReiatsu(definition.cost())) {
-            p.displayClientMessage(Component.translatable("message.bleachmod.technique.no_reiatsu",(int)definition.cost()),true);return false;
-        }
+        if (!bankai && slot==3 && convergence==null) return fail(p,slot,"invalid_target");
+        if (TechniqueCost.refuse(p,slot,0,d.getResources(),definition.cost()) || !d.getResources().consumeReiatsu(definition.cost())) return false;
         setCooldown(d.getStatus(),slot,definition.cooldownTicks());
         Vec3 f=SenbonGeometry.forward(p.getYRot()),o=p.position().add(0,1.2,0);
         if (slot==1) s.attack=new Attack(Kind.CUT,slot,now,o,f);
         else if (!bankai && slot==2) s.attack=new Attack(Kind.STREAM_ATTACK,slot,now,o,p.getLookAngle().normalize());
         else if (!bankai && slot==3) s.attack=new Attack(Kind.CONVERGENCE,slot,now,convergence,f);
         else if (!bankai) { s.wardUntil=now+SenbonPolicy.WARD_TICKS;d.getGuard().release(); }
-        else if (slot==2) s.field=new Field(p.position(),now);
-        else if (slot==3) { s.sceneStart=now;s.wardUntil=0; }
-        else { s.sceneStart=-1;s.wardUntil=0;s.attack=new Attack(Kind.HAKU,slot,now,o,f);enableHakuFlight(p,s); }
+        else if (slot==2) { s.field=new Field(p.position(),now);
+            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.FIELD_RADIUS).between(-3,3),s.field.center,1,SenbonPolicy.FIELD_OPEN_TICKS,0); }
+        else if (slot==3) { s.sceneStart=now;s.wardUntil=0;SenkeiService.open(p); }
+        else { s.sceneStart=-1;s.wardUntil=0;s.attack=new Attack(Kind.HAKU,slot,now,o,f);enableHakuFlight(p,s);
+            // The strip follows the look, like the dash does, until it leaves; it stays while the dash runs.
+            s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.aim(SenbonPolicy.HAKU_RANGE,SenbonPolicy.HAKU_WIDTH,net.minecraft.util.Mth.wrapDegrees(p.getYRot())).between(SenbonPolicy.HAKU_LOW,SenbonPolicy.HAKU_HIGH),p.position(),1.3F,SenbonPolicy.HAKU_WINDUP,SenbonPolicy.HAKU_DASH_TICKS); }
         p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,p.getSoundSource(),.6F,bankai?.7F:1.3F);
         SignatureAnimationService.play(p,definition.id());
+        if (!bankai) launch(s,FLOWS[slot-1],convergence); else if (slot==1) launch(s,FlowTimeline.PETAL_FIVE,null); else if (slot==2) FlowService.cast(p,FlowTimeline.PETAL_GARDEN,null,s.field.center);
         sync(p); return true;
     }
-    private static boolean fail(ServerPlayer p,String key) { p.displayClientMessage(Component.translatable("message.bleachmod.senbonzakura."+key),true);return false; }
+    /** Of the slots of the Shikai, which the sealed sword shares. */
+    private static final FlowTimeline[] FLOWS={FlowTimeline.PETAL_CUT,FlowTimeline.PETAL_STREAM,FlowTimeline.PETAL_CONVERGENCE,FlowTimeline.PETAL_GUARD};
+    private static boolean fail(ServerPlayer p,int slot,String key) { TechniqueRefusal.send(p,slot,Component.translatable("message.bleachmod.senbonzakura."+key));return false; }
+    private static boolean refuse(ServerPlayer p,int slot,TechniqueRefusal.Reason reason) { TechniqueRefusal.send(p,slot,reason,0);return false; }
     private static void sync(ServerPlayer p) { SyncHelper.resources(p); }
     private static Vec3 aim(ServerPlayer p,double range) {
         Vec3 eye=p.getEyePosition(),end=eye.add(p.getLookAngle().scale(range));
@@ -198,17 +214,14 @@ public final class SenbonzakuraTechniqueService {
             if (s.form.equals("bankai") && hakuteiken(p) && reach.getModifier(HAKU_REACH_ID)==null) reach.addTransientModifier(new AttributeModifier(HAKU_REACH_ID,"Senbonzakura Hakuteiken reach",SenbonPolicy.HAKU_REACH_BONUS,AttributeModifier.Operation.ADDITION));
             else if (!s.form.equals("bankai") || !hakuteiken(p)) reach.removeModifier(HAKU_REACH_ID);
         }
-        if (d.getGuard().broken())stopAttack(s);
+        if (d.getGuard().broken()) { if (s.attack!=null) switch (s.attack.kind) { case CUT -> FlowService.home(p,s.form.equals("bankai")?FlowTimeline.PETAL_FIVE:FlowTimeline.PETAL_CUT); case STREAM_ATTACK -> FlowService.home(p,FlowTimeline.PETAL_STREAM); case CONVERGENCE -> { FlowService.home(p,FlowTimeline.PETAL_CONVERGENCE);com.bleachmod.common.AreaWarnings.end(s.warning); } case IKKA_ATTACK -> com.bleachmod.common.AreaWarnings.end(s.warning); default -> { } } stopAttack(s); }
         if (s.sceneStart>=0 && !scene(p)) s.sceneStart=-1;
         if (s.attack!=null) tickAttack(s);
         if (s.prison!=null) tickPrison(s);
         if (s.gardenPrison!=null) tickGardenPrison(s);
         if (s.field!=null) tickField(s);
         Vec3 f=SenbonGeometry.forward(p.getYRot());
-        if (ward(p) && p.tickCount%5==0) s.draw(GUARD,p.position(),f,SenbonPolicy.WARD_RADIUS,(now%40)/40.0,0);
-        if (scene(p) && p.tickCount%4==0) s.draw(SWORDS,p.position(),f,SenbonPolicy.SCENE_RADIUS,.2,0);
-        if (hakuteiken(p) && s.attack==null && p.tickCount%3==0) s.draw(WINGS,p.position(),f,4,(now%40)/40.0,2);
-        if (hakuteiken(p) && s.attack==null && p.tickCount%10==0) s.draw(FIELD,p.position(),f,SenbonPolicy.HAKU_IMPACT_RADIUS,1.0,3);
+        if (!scene(p) && (s.attack==null || s.attack.kind!=Kind.IKKA_ATTACK)) SenkeiService.end(p); // the window closed, a stun, or the white blade took its place
         if (!s.form.equals("sealed") && now-s.created<12 && p.tickCount%4==0) s.draw(RADIAL,p.position(),f,3,(now-s.created+1)/12.0,0);
         if (s.form.equals("bankai") && p.tickCount%8==0) s.draw(AURA,p.position(),f,1,(now%80)/80.0,0);
         int blade=(s.attack!=null && s.attack.kind==Kind.HAKU) || hakuteiken(p) ? 2 : scene(p) ? 1 : 0;
@@ -220,6 +233,39 @@ public final class SenbonzakuraTechniqueService {
     }
     private static void hurt(State s,LivingEntity target,float amount,int slot) {
         MasteryPracticeService.hurt(s.owner,target,s.owner.damageSources().playerAttack(s.owner),amount,slot);
+    }
+    private static void hurt(State s,LivingEntity target,float amount,int slot,FlowTimeline flow,Vec3 way) {
+        if (MasteryPracticeService.hurt(s.owner,target,s.owner.damageSources().playerAttack(s.owner),amount,slot)) FlowService.hit(s.owner,target,flow,way);
+    }
+    /** How many ticks before a hit the petals choose their target. */
+    private static final int STREAM_AIM=8;
+    private static Vec3 streamEnd(State s,Vec3 from,Vec3 way) {
+        return s.level.clip(new ClipContext(from,from.add(way.scale(SenbonPolicy.STREAM_RANGE)),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,s.owner)).getLocation();
+    }
+    /** Everybody the stream crosses, nearest first. */
+    private static List<LivingEntity> line(State s,Vec3 from,Vec3 end) {
+        if (from.distanceTo(end)<=.1) return List.of();
+        return targets(s,from,SenbonPolicy.STREAM_RANGE).stream().filter(t->t.getBoundingBox().inflate(.45).clip(from,end).isPresent()).sorted(Comparator.comparingDouble(t->t.distanceToSqr(s.owner))).toList();
+    }
+    /** Everybody the prison would close on, nearest to its center first: the petals turn around that one. */
+    private static List<LivingEntity> captives(State s,Vec3 center) {
+        return targets(s,center,SenbonPolicy.CONVERGENCE_RADIUS+2).stream().filter(t->SenbonGeometry.inside(center,t.position(),SenbonPolicy.CONVERGENCE_RADIUS,3) && clearLine(s,center,t)).sorted(Comparator.comparingDouble(t->t.distanceToSqr(center))).toList();
+    }
+    /** Who stands closest to where the caster looks, inside the range of a cut. */
+    private static LivingEntity ahead(State s) {
+        ServerPlayer p=s.owner;Vec3 f=SenbonGeometry.forward(p.getYRot());
+        return targets(s,p.position().add(0,1.2,0),SenbonPolicy.CUT_RANGE).stream().max(Comparator.comparingDouble(t->{var way=t.position().subtract(p.position()).multiply(1,0,1).normalize();return way.dot(f);})).filter(t->t.position().subtract(p.position()).multiply(1,0,1).normalize().dot(f)>.7).orElse(null);
+    }
+    /** One packet with everything the petals will do. */
+    private static void launch(State s,FlowTimeline flow,Vec3 convergence) {
+        ServerPlayer p=s.owner;Vec3 eye=p.getEyePosition().add(0,-.2,0);
+        switch(flow) {
+            case PETAL_STREAM -> { Vec3 end=streamEnd(s,eye,p.getLookAngle().normalize());var line=line(s,eye,end);FlowService.cast(p,flow,line.isEmpty()?null:line.get(0),end); }
+            case PETAL_CUT, PETAL_FIVE -> FlowService.cast(p,flow,ahead(s),p.position().add(SenbonGeometry.forward(p.getYRot()).scale(5)).add(0,1.1,0));
+            case PETAL_CONVERGENCE -> { FlowService.cast(p,flow,null,convergence.add(0,1,0));
+                s.warning=com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.PETAL,com.bleachmod.common.visual.WarningArea.circle(SenbonPolicy.CONVERGENCE_RADIUS).between(-3,3),convergence,.3F,flow.hit(0),0); }
+            case PETAL_GUARD -> FlowService.cast(p,flow,null,p.position().add(SenbonGeometry.forward(p.getYRot()).scale(4)).add(0,1.1,0));
+        }
     }
     private static boolean intersectsCut(Attack a,LivingEntity target,int pattern,double previous,double progress) {
         AABB box=target.getBoundingBox().inflate(.45);
@@ -233,60 +279,58 @@ public final class SenbonzakuraTechniqueService {
         Attack a=s.attack; int age=(int)(s.level.getGameTime()-a.start); boolean bankai=s.form.equals("bankai");
         switch(a.kind) {
             case CUT -> {
-                int cut=bankai ? age/SenbonGeometry.CUT_SPACING : 0,step=bankai ? age%SenbonGeometry.CUT_SPACING : age;
-                if (cut>=(bankai?5:1)) { s.attack=null;return; }
-                if (step>=SenbonGeometry.CUT_TICKS) { if (!bankai) s.attack=null;return; }
+                if (!bankai) { tickPetalCut(s,a,age-FlowTimeline.CUT_SWEEP);return; }
+                // The same five sweeps as before, after one wind-up. The petals choose who to go through on their way to each one.
+                if (age>STREAM_AIM && FlowTimeline.PETAL_FIVE.hitAt(age+STREAM_AIM)>=0) FlowService.aim(s.owner,FlowTimeline.PETAL_FIVE,ahead(s),s.owner.position().add(SenbonGeometry.forward(s.owner.getYRot()).scale(5)).add(0,1.1,0));
+                age-=FlowTimeline.CUT_SWEEP;if (age<0) return;
+                int cut=age/SenbonGeometry.CUT_SPACING,step=age%SenbonGeometry.CUT_SPACING;
+                if (cut>=5) { s.attack=null;return; }
+                if (step>=SenbonGeometry.CUT_TICKS) return;
                 if (a.cut!=cut) { a.cut=cut;a.hits.clear();a.origin=s.owner.position().add(0,1.2,0);a.forward=SenbonGeometry.forward(s.owner.getYRot());
                     s.level.playSound(null,s.owner.blockPosition(),SoundEvents.PLAYER_ATTACK_SWEEP,s.owner.getSoundSource(),.8F,1.1F-cut*.08F); }
                 double previous=(double)step/SenbonGeometry.CUT_TICKS,progress=(step+1.0)/SenbonGeometry.CUT_TICKS;
-                s.draw(ARC,a.origin,a.forward,SenbonPolicy.CUT_RANGE,progress,cut);
+                Vec3 way=SenbonGeometry.cut(Vec3.ZERO,a.forward,cut,progress,1).subtract(SenbonGeometry.cut(Vec3.ZERO,a.forward,cut,previous,1));
                 for (LivingEntity t:targets(s,a.origin,SenbonPolicy.CUT_RANGE+1))
                     if (!a.hits.contains(t.getUUID()) && intersectsCut(a,t,cut,previous,progress)) {
-                        a.hits.add(t.getUUID());hurt(s,t,bankai?SenbonPolicy.BANKAI_CUT_DAMAGE:SenbonPolicy.CUT_DAMAGE,1);
+                        a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.BANKAI_CUT_DAMAGE,1,FlowTimeline.PETAL_FIVE,way);
                     }
-                if ((!bankai || cut==4) && step==SenbonGeometry.CUT_TICKS-1) s.attack=null;
+                if (cut==4 && step==SenbonGeometry.CUT_TICKS-1) s.attack=null;
             }
             case STREAM_ATTACK -> {
-                if (age>24) { s.attack=null;return; }
+                if (age>FlowTimeline.PETAL_STREAM.lock) { s.attack=null;return; }
                 a.origin=s.owner.getEyePosition().add(0,-.2,0);a.forward=s.owner.getLookAngle().normalize();
-                if (!loadedPath(s.level,a.origin,a.origin.add(a.forward.scale(SenbonPolicy.STREAM_RANGE)))) { s.attack=null;return; }
-                var hit=s.level.clip(new ClipContext(a.origin,a.origin.add(a.forward.scale(SenbonPolicy.STREAM_RANGE)),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,s.owner));
-                double length=hit.getLocation().distanceTo(a.origin);
-                if (length>.1 && age%2==0) s.draw(STREAM,a.origin,a.forward,length,age/24.0,0);
-                // A packet can arrive after this player's tick. The first processed tick still owns pulse zero.
-                int pulse=age/12;
-                if (a.pulse!=pulse) {
-                    a.pulse=pulse;
-                    for (LivingEntity t:targets(s,a.origin,SenbonPolicy.STREAM_RANGE))
-                        if (t.getBoundingBox().inflate(.45).clip(a.origin,a.origin.add(a.forward.scale(length))).isPresent()) hurt(s,t,SenbonPolicy.STREAM_DAMAGE,2);
-                }
+                if (!loadedPath(s.level,a.origin,a.origin.add(a.forward.scale(SenbonPolicy.STREAM_RANGE)))) { s.attack=null;FlowService.home(s.owner,FlowTimeline.PETAL_STREAM);return; }
+                Vec3 end=streamEnd(s,a.origin,a.forward);
+                // The petals need this long to turn: whoever is on the line now is who the next head goes to.
+                if (FlowTimeline.PETAL_STREAM.hitAt(age+STREAM_AIM)>=0) { var line=line(s,a.origin,end); if(!line.isEmpty()) FlowService.aim(s.owner,FlowTimeline.PETAL_STREAM,line.get(0),end); }
+                // A service tick may come late. The first one after a hit still owes it.
+                int pulse=FlowTimeline.PETAL_STREAM.due(age);
+                if (a.pulse!=pulse) { a.pulse=pulse;for (LivingEntity t:line(s,a.origin,end)) hurt(s,t,SenbonPolicy.STREAM_DAMAGE,2,FlowTimeline.PETAL_STREAM,a.forward); }
             }
             case CONVERGENCE -> {
-                if (age%3==0) s.draw(CONVERGE,a.origin,a.forward,SenbonPolicy.CONVERGENCE_RADIUS,Math.min(1,age/12.0),0);
-                if (age>=12) {
-                    Prison prison=new Prison(a.origin,s.level.getGameTime());
-                    for(var t:targets(s,a.origin,SenbonPolicy.CONVERGENCE_RADIUS+2))
-                        if (SenbonGeometry.inside(a.origin,t.position(),SenbonPolicy.CONVERGENCE_RADIUS,3) && clearLine(s,a.origin,t)) prison.targets.add(t.getUUID());
+                int close=FlowTimeline.PETAL_CONVERGENCE.hit(0);
+                if (age==close-STREAM_AIM) { var held=captives(s,a.origin); if(!held.isEmpty()) FlowService.aim(s.owner,FlowTimeline.PETAL_CONVERGENCE,held.get(0),a.origin); }
+                if (age>=close) {
+                    Prison prison=new Prison(a.origin,s.level.getGameTime()); for(var t:captives(s,a.origin)) prison.targets.add(t.getUUID());
                     s.prison=prison;s.attack=null;
                 }
             }
             case IKKA_ATTACK -> {
-                if (age%2==0) s.draw(SWORDS,a.origin,a.forward,SenbonPolicy.IKKA_RANGE,Math.min(1,age/12.0),2);
-                if (age>=12) {
-                    pulse(s,a.origin,SenbonPolicy.IKKA_RANGE,SenbonPolicy.IKKA_DAMAGE,3);
-                    s.draw(RADIAL,a.origin,a.forward,SenbonPolicy.IKKA_RANGE,1,1);s.attack=null;
-                }
+                var reached=reached(s,a.origin,SenbonPolicy.IKKA_RANGE);
+                if (age<SenkeiFormation.HIT) { SenkeiService.aim(s.owner,a.origin.add(0,-1,0),a.start,reached);return; }
+                var hurt=new ArrayList<LivingEntity>();for (LivingEntity t:reached) if (MasteryPracticeService.hurt(s.owner,t,s.owner.damageSources().playerAttack(s.owner),SenbonPolicy.IKKA_DAMAGE,3)) hurt.add(t);
+                SenkeiService.hit(s.owner,a.origin.add(0,-1,0),hurt);s.attack=null;
             }
             case HAKU -> {
                 if(age<SenbonPolicy.HAKU_WINDUP) {
                     ServerPlayer p=s.owner;
                     a.forward=SenbonGeometry.forward(p.getYRot());
                     double targetY;
-                    if (age < SenbonPolicy.HAKU_LEAP_TICKS) {
-                        double leapFrac=Math.sin(((age+1.0)/SenbonPolicy.HAKU_LEAP_TICKS)*(Math.PI/2.0));
-                        targetY=a.groundY+leapFrac*SenbonPolicy.HAKU_LEAP_HEIGHT;
+                    if (age < SenbonPolicy.HAKU_RISE_TICKS) {
+                        double risen=Math.sin(((age+1.0)/SenbonPolicy.HAKU_RISE_TICKS)*(Math.PI/2.0));
+                        targetY=a.groundY+risen*SenbonPolicy.HAKU_HOVER_HEIGHT;
                     } else {
-                        targetY=a.groundY+SenbonPolicy.HAKU_LEAP_HEIGHT;
+                        targetY=a.groundY+SenbonPolicy.HAKU_HOVER_HEIGHT;
                     }
                     double dy=targetY-p.getY();
                     if(Math.abs(dy)>1e-4) {
@@ -298,17 +342,25 @@ public final class SenbonzakuraTechniqueService {
                     p.fallDistance=0;
                     p.setDeltaMovement(0,0,0);
                     p.hurtMarked=true;
-                    if(age < SenbonPolicy.HAKU_LEAP_TICKS || age == SenbonPolicy.HAKU_WINDUP - 1) p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
+                    if(age < SenbonPolicy.HAKU_RISE_TICKS || age == SenbonPolicy.HAKU_WINDUP - 1) { p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());p.connection.resetPosition(); }
                     a.lastPosition=p.position();
                     a.origin=p.position().add(0,1.2,0);
-                    double wingProg = age < SenbonPolicy.HAKU_LEAP_TICKS
-                            ? age / (double) SenbonPolicy.HAKU_LEAP_TICKS
-                            : 1.0;
-                    if(age%2==0)s.draw(WINGS,p.position(),a.forward,5.0,wingProg,0);
-                    if(age%3==0)s.draw(RISE,new Vec3(p.getX(),a.groundY,p.getZ()),a.forward,3.0,wingProg,0);
+                    if(!a.told) { a.told=true;light(s,HakuteikenS2C.PREPARE,age,p.position(),0); }
                 } else tickHakuDash(s,a);
             }
         }
+    }
+    /** The same sweep, damage and range as before, after its wind-up. It leaves from where the caster is and looks when it starts. */
+    private static void tickPetalCut(State s,Attack a,int step) {
+        if (step<0) return;
+        if (step>=SenbonGeometry.CUT_TICKS) { s.attack=null;return; }
+        if (a.cut<0) { a.cut=0;a.forward=SenbonGeometry.forward(s.owner.getYRot());s.level.playSound(null,s.owner.blockPosition(),SoundEvents.PLAYER_ATTACK_SWEEP,s.owner.getSoundSource(),.8F,1.1F); }
+        a.origin=s.owner.position().add(0,1.2,0);
+        double previous=(double)step/SenbonGeometry.CUT_TICKS,progress=(step+1.0)/SenbonGeometry.CUT_TICKS;
+        Vec3 way=SenbonGeometry.cut(Vec3.ZERO,a.forward,0,progress,1).subtract(SenbonGeometry.cut(Vec3.ZERO,a.forward,0,previous,1));
+        for (LivingEntity t:targets(s,a.origin,SenbonPolicy.CUT_RANGE+1))
+            if (!a.hits.contains(t.getUUID()) && intersectsCut(a,t,0,previous,progress)) { a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.CUT_DAMAGE,1,FlowTimeline.PETAL_CUT,way); }
+        if (step==SenbonGeometry.CUT_TICKS-1) s.attack=null;
     }
     private static void tickHakuDash(State s,Attack a) {
         ServerPlayer p=s.owner;long now=s.level.getGameTime();
@@ -316,10 +368,13 @@ public final class SenbonzakuraTechniqueService {
         a.movedAt=now;
         if(p.isPassenger() || p.isSleeping() || p.isFallFlying()
                 || (a.lastPosition!=null && p.position().distanceToSqr(a.lastPosition)>9)) { stopAttack(s);return; }
+        // The dash belongs to the server: it goes on from where its last step ended. Minecraft puts the body back where the tick began until the client answers, and what the client says must neither shorten the way nor lengthen it.
+        if(a.dashOrigin!=null && a.lastPosition!=null)p.setPos(a.lastPosition);
         if(a.dashOrigin==null) {
             a.dashOrigin=new Vec3(p.getX(),a.groundY,p.getZ());
             a.dashStartY=p.getY();
             a.forward=SenbonGeometry.forward(p.getYRot());
+            light(s,HakuteikenS2C.DASH,0,p.position(),0);
             s.level.playSound(null,p.blockPosition(),SoundEvents.PLAYER_ATTACK_STRONG,p.getSoundSource(),1,.6F);
         }
         boolean blocked=false;int steps=(int)Math.ceil(SenbonPolicy.HAKU_STEP/SenbonPolicy.HAKU_SUBSTEP);
@@ -350,10 +405,7 @@ public final class SenbonzakuraTechniqueService {
         p.setSprinting(false);stopHorizontal(p);
         // Vanilla owner correction also updates the connection's accepted position; clients never supply the endpoint.
         p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
-        if(a.travelled>.01) {
-            if(a.dashTicks%2==1)s.draw(WINGS,p.position(),a.forward,4,1,1);
-            s.draw(LANCE,a.dashOrigin.add(0,1.2,0),a.forward,a.travelled,1,0);
-        }
+        p.connection.resetPosition(); // this is where the tick ends, not where it began
         if(blocked || a.dashTicks>=SenbonPolicy.HAKU_DASH_TICKS || a.travelled>=SenbonPolicy.HAKU_RANGE-.001)stopAttack(s);
     }
     private static void dashHits(State s,Attack a,Vec3 from,Vec3 to) {
@@ -362,11 +414,22 @@ public final class SenbonzakuraTechniqueService {
             if(a.hits.size()>=SenbonPolicy.MAX_TARGETS)break;
             double projection=t.position().subtract(a.dashOrigin).dot(a.forward);
             if(projection<0 || projection>SenbonPolicy.HAKU_RANGE || a.hits.contains(t.getUUID()) || !s.owner.hasLineOfSight(t) || !clearLine(s,from,t))continue;
-            var box=t.getBoundingBox().inflate(1.25,.4,1.25);
+            var box=t.getBoundingBox().inflate(SenbonPolicy.HAKU_REACH_ASIDE,.4,SenbonPolicy.HAKU_REACH_ASIDE);
             if(box.contains(from) || box.contains(to) || box.clip(from,to).isPresent()) {
-                a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.HAKU_DAMAGE,4);
+                a.hits.add(t.getUUID());Vec3 stood=t.position();
+                if(MasteryPracticeService.hurt(s.owner,t,s.owner.damageSources().playerAttack(s.owner),SenbonPolicy.HAKU_DAMAGE,4))light(s,HakuteikenS2C.HIT,0,stood,t.getId());
             }
         }
+    }
+    /** One beat of the light of the Hakuteiken, for everybody near. */
+    private static void light(State s,int task,int age,Vec3 at,int target) {
+        var m=new HakuteikenS2C(s.owner.getId(),task,Math.max(0,Math.min(HakuteikenS2C.MAX_AGE,age)),at,net.minecraft.util.Mth.wrapDegrees(s.owner.getYRot()),(float)s.attack.groundY,target);
+        for(ServerPlayer viewer:s.level.players())if(viewer.position().distanceToSqr(s.owner.position())<=96*96)NetworkHandler.sendToPlayer(m,viewer);
+    }
+    /** Who starts to see somebody halfway through the preparation. The form needs nothing: it goes with the synced blade. */
+    public static void seen(ServerPlayer p,ServerPlayer viewer) {
+        State s=current(p);if(s==null || s.attack==null || s.attack.kind!=Kind.HAKU || !s.attack.told || s.attack.dashOrigin!=null)return;
+        NetworkHandler.sendToPlayer(new HakuteikenS2C(p.getId(),HakuteikenS2C.PREPARE,(int)Math.min(SenbonPolicy.HAKU_WINDUP,s.level.getGameTime()-s.attack.start),p.position(),net.minecraft.util.Mth.wrapDegrees(p.getYRot()),(float)s.attack.groundY,0),viewer);
     }
     private static void stopHorizontal(ServerPlayer p) {
         p.setDeltaMovement(0,p.getDeltaMovement().y,0);p.hurtMarked=true;
@@ -395,7 +458,7 @@ public final class SenbonzakuraTechniqueService {
             double drop=s.attack.groundY-p.getY();
             if(drop<-1e-3 && s.level.noCollision(p,p.getBoundingBox().expandTowards(0,drop,0))) {
                 p.move(net.minecraft.world.entity.MoverType.SELF,new Vec3(0,drop,0));
-                p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
+                p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());p.connection.resetPosition();
             }
             p.fallDistance=0;
             p.setDeltaMovement(0,0,0);
@@ -403,16 +466,13 @@ public final class SenbonzakuraTechniqueService {
             if(s.attack.dashOrigin!=null) {
                 stopHorizontal(p);
                 Vec3 impact=p.position();
-                s.draw(RADIAL,impact.add(0,1,0),s.attack.forward,SenbonPolicy.CUT_RANGE,1.0,2);
-                s.draw(FLOWER,impact,s.attack.forward,SenbonPolicy.HAKU_IMPACT_RADIUS,1.0,4);
-                s.draw(FIELD,impact,s.attack.forward,SenbonPolicy.HAKU_IMPACT_RADIUS,1.0,3);
-                s.draw(RISE,impact,s.attack.forward,SenbonPolicy.HAKU_IMPACT_RADIUS,1.0,2);
-                s.draw(WINGS,impact,s.attack.forward,4,1.0,2);
+                light(s,HakuteikenS2C.STOP,0,impact,0);
                 s.level.playSound(null,p.blockPosition(),SoundEvents.GENERIC_EXPLODE,p.getSoundSource(),.85F,1.15F);
                 s.level.playSound(null,p.blockPosition(),SoundEvents.AMETHYST_CLUSTER_BREAK,p.getSoundSource(),1.0F,.75F);
                 s.hakuUntil=s.level.getGameTime()+SenbonPolicy.HAKU_FORM_TICKS;
                 enableHakuFlight(p,s);
-            }
+            } else light(s,HakuteikenS2C.STOP,0,p.position(),0);
+            com.bleachmod.common.AreaWarnings.end(s.warning);
         }
         s.attack=null;
     }
@@ -423,29 +483,34 @@ public final class SenbonzakuraTechniqueService {
     private static void tickPrison(State s) {
         Prison prison=s.prison;int age=(int)(s.level.getGameTime()-prison.start);
         if(age>=SenbonPolicy.PRISON_TICKS) { s.prison=null;return; }
-        int drawn=0;
+        int drawn=0;LivingEntity first=null;
         for(var id:List.copyOf(prison.targets)) {
             var entity=s.level.getEntity(id);
             if(!(entity instanceof LivingEntity t) || !TechniqueTargets.allowed(s.owner,t) || !s.owner.hasLineOfSight(t)
                     || !SenbonGeometry.inside(prison.center,t.position(),SenbonPolicy.CONVERGENCE_RADIUS+1,6) || !clearLine(s,prison.center,t)) { prison.targets.remove(id);continue; }
+            if(first==null) first=t;
             if(age%4==0) {
                 t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LEVITATION,SenbonPolicy.CONTROL_LEASE,0,false,false,true));
                 t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,SenbonPolicy.CONTROL_LEASE,4,false,false,true));
                 Vec3 delta=prison.center.subtract(t.position()).multiply(1,0,1);
                 if(delta.lengthSqr()>.36) { Vec3 pull=delta.normalize().scale(.1);t.setDeltaMovement(pull.x,t.getDeltaMovement().y,pull.z);t.hurtMarked=true; }
-                if(drawn++<3)s.draw(CONVERGE,t.position(),SenbonGeometry.forward(s.owner.getYRot()),1.3,age/(double)SenbonPolicy.PRISON_TICKS,1);
+                if(t!=first && drawn++<3)s.draw(CONVERGE,t.position(),SenbonGeometry.forward(s.owner.getYRot()),1.3,age/(double)SenbonPolicy.PRISON_TICKS,1);
             }
-            if(age%SenbonPolicy.PRISON_PULSE==0)hurt(s,t,SenbonPolicy.CONVERGENCE_DAMAGE,3);
+            if(age%SenbonPolicy.PRISON_PULSE==0)hurt(s,t,SenbonPolicy.CONVERGENCE_DAMAGE,3,FlowTimeline.PETAL_CONVERGENCE,prison.center.subtract(t.position()));
         }
-        if(prison.targets.isEmpty())s.prison=null;
+        if(prison.targets.isEmpty()) { s.prison=null;FlowService.home(s.owner,FlowTimeline.PETAL_CONVERGENCE); }
+        else if(first!=null) FlowService.aim(s.owner,FlowTimeline.PETAL_CONVERGENCE,first,prison.center);
     }
-    private static void pulse(State s,Vec3 center,double radius,float damage,int slot) {
+    /** Everybody a pulse from this center would hurt right now: near enough, in sight of the caster and with no wall between. */
+    private static List<LivingEntity> reached(State s,Vec3 center,double radius) {
+        var out=new ArrayList<LivingEntity>();
         for (LivingEntity t:targets(s,center,radius+2)) {
             if (!SenbonGeometry.inside(center,t.position(),radius,3)) continue;
             Vec3 start=center.add(0,1,0),end=t.getBoundingBox().getCenter();
             if (!loadedPath(s.level,start,end)) continue;
-            if (s.level.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,s.owner)).getType()==HitResult.Type.MISS) hurt(s,t,damage,slot);
+            if (s.level.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,s.owner)).getType()==HitResult.Type.MISS) out.add(t);
         }
+        return out;
     }
     private static List<LivingEntity> gardenTargets(State s,Vec3 center,double radius) {
         AABB box=new AABB(center.x-radius,center.y-radius,center.z-radius,center.x+radius,center.y+radius,center.z+radius);
@@ -457,28 +522,21 @@ public final class SenbonzakuraTechniqueService {
         return s.level.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,s.owner)).getType()==HitResult.Type.MISS;
     }
     private static void tickField(State s) {
-        Field field=s.field;long now=s.level.getGameTime();int age=(int)(now-field.start);Vec3 f=SenbonGeometry.forward(s.owner.getYRot());
+        Field field=s.field;long now=s.level.getGameTime();int age=(int)(now-field.start);
         if (field.bloom>=0) {
             int stage=(int)(now-field.bloom);
             if(stage>=field.bloomTicks) { finishField(s);sync(s.owner);return; }
-            if (stage%2==0) { s.draw(FIELD,field.center,f,SenbonPolicy.FIELD_RADIUS,stage/(double)field.bloomTicks,3);s.draw(FLOWER,field.center,f,SenbonPolicy.FIELD_RADIUS,stage/(double)field.bloomTicks,3); }
+            if (stage%2==0) FlowService.captives(s.owner,bloomTargets(s,field.center)); // the petals already gather around who would be held
             return;
         }
-        if (age>=TechniqueDefinitions.FLORAL_BLOOM.windowTicks()) { s.field=null;sync(s.owner);return; }
-        if (age<6 && age%2==0) s.draw(GUARD,s.owner.position(),f,1.5,age/6.0,0);
-        if (age>=6 && !field.opened) { pulse(s,field.center,SenbonPolicy.FIELD_RADIUS,SenbonPolicy.FIELD_OPEN_DAMAGE,2);field.opened=true; }
-        if (age>=6 && age<18 && age%2==0) s.draw(RADIAL,field.center,f,SenbonPolicy.FIELD_RADIUS,(age-5)/12.0,2);
-        else if (age>=18 && age%2==0) s.draw(FIELD,field.center,f,SenbonPolicy.FIELD_RADIUS,.5,0);
+        if (age>=TechniqueDefinitions.FLORAL_BLOOM.windowTicks()) { s.field=null;FlowService.home(s.owner,FlowTimeline.PETAL_GARDEN);sync(s.owner);return; }
+        int open=SenbonPolicy.FIELD_OPEN_TICKS;
+        if (age>=open && !field.opened) { field.opened=true;for (LivingEntity t:reached(s,field.center,SenbonPolicy.FIELD_RADIUS)) hurt(s,t,SenbonPolicy.FIELD_OPEN_DAMAGE,2,FlowTimeline.PETAL_GARDEN,t.position().subtract(field.center)); }
     }
     private static void tickGardenPrison(State s) {
         GardenPrison prison=s.gardenPrison;
         long now=s.level.getGameTime();
         int age=(int)(now-prison.start);
-        Vec3 f=SenbonGeometry.forward(s.owner.getYRot());
-
-        if(age%6==0) {
-            s.draw(FIELD,prison.center,f,SenbonPolicy.FIELD_RADIUS,1,3);
-        }
 
         var it=prison.targets.entrySet().iterator();
         while(it.hasNext()) {
@@ -502,7 +560,7 @@ public final class SenbonzakuraTechniqueService {
             }
 
             if(age==20 || age==40 || age==60) {
-                hurt(s,t,SenbonPolicy.FIELD_PRISON_PULSE_DAMAGE,2);
+                hurt(s,t,SenbonPolicy.FIELD_PRISON_PULSE_DAMAGE,2,FlowTimeline.PETAL_BLOOM,t.position().subtract(prison.center));
             }
 
             double maxAllowedY=Math.max(anchor.floorY()+SenbonPolicy.FIELD_PRISON_MAX_RISE, anchor.startY());
@@ -544,42 +602,33 @@ public final class SenbonzakuraTechniqueService {
             }
         }
 
-        if(!prison.targets.isEmpty() && age%2==0) {
-            List<UUID> activeIds=new ArrayList<>(prison.targets.keySet());
-            int n=activeIds.size();
-            int startIdx=(age/2)%n;
-            int count=Math.min(4,n);
-            for(int i=0;i<count;i++) {
-                UUID tid=activeIds.get((startIdx+i)%n);
-                var ent=s.level.getEntity(tid);
-                if(ent instanceof LivingEntity targetEnt) {
-                    s.draw(CONVERGE,targetEnt.position(),f,1.4,age/(double)SenbonPolicy.PRISON_TICKS,1);
-                }
-            }
-        }
-
         if(age>=SenbonPolicy.PRISON_TICKS || prison.targets.isEmpty()) {
-            s.gardenPrison=null;
+            s.gardenPrison=null;prison.targets.clear();FlowService.home(s.owner,FlowTimeline.PETAL_GARDEN);
         }
+        tellCaptives(s,prison);
+    }
+    /** Everybody the bloom would hold now, nearest to its middle first. */
+    private static List<LivingEntity> bloomTargets(State s,Vec3 center) {
+        List<LivingEntity> candidates=new ArrayList<>();
+        for(LivingEntity t:gardenTargets(s,center,SenbonPolicy.FIELD_RADIUS+2)) {
+            if(!SenbonGeometry.inside(center,t.position(),SenbonPolicy.FIELD_RADIUS,SenbonPolicy.FIELD_VERTICAL_REACH))continue;
+            if(!clearGardenLine(s,center,t))continue;
+            candidates.add(t);
+        }
+        candidates.sort(Comparator.comparingDouble(t->t.distanceToSqr(center)));
+        return candidates;
+    }
+    private static void tellCaptives(State s,GardenPrison prison) {
+        FlowService.captives(s.owner,prison.targets.keySet().stream().map(s.level::getEntity).filter(Objects::nonNull).toList());
     }
     private static void finishField(State s) {
         Field field=s.field;if(field==null)return;
-        var f=SenbonGeometry.forward(s.owner.getYRot());
-        s.draw(FLOWER,field.center,f,SenbonPolicy.FIELD_RADIUS,1,4);
-        s.draw(RISE,field.center,f,SenbonPolicy.FIELD_RADIUS,1,2);
-
         GardenPrison gp=new GardenPrison(field.center,s.level.getGameTime());
-        List<LivingEntity> candidates=new ArrayList<>();
-        for(LivingEntity t:gardenTargets(s,field.center,SenbonPolicy.FIELD_RADIUS+2)) {
-            if(!SenbonGeometry.inside(field.center,t.position(),SenbonPolicy.FIELD_RADIUS,SenbonPolicy.FIELD_VERTICAL_REACH))continue;
-            if(!clearGardenLine(s,field.center,t))continue;
-            candidates.add(t);
-        }
-        candidates.sort(Comparator.comparingDouble(t->t.distanceToSqr(field.center)));
+        List<LivingEntity> candidates=bloomTargets(s,field.center);
         int count=Math.min(candidates.size(),SenbonPolicy.FIELD_PRISON_MAX_TARGETS);
         for(int i=0;i<count;i++) {
             LivingEntity t=candidates.get(i);
-            hurt(s,t,SenbonPolicy.FIELD_BLOOM_BURST_DAMAGE,2);
+            hurt(s,t,SenbonPolicy.FIELD_BLOOM_BURST_DAMAGE,2,FlowTimeline.PETAL_BLOOM,t.position().subtract(field.center));
             double floorY=t.getY();
             if(loadedPath(s.level,t.position(),t.position().subtract(0,SenbonPolicy.FIELD_VERTICAL_REACH,0))) {
                 var hit=s.level.clip(new ClipContext(t.position().add(0,.2,0),t.position().subtract(0,SenbonPolicy.FIELD_VERTICAL_REACH,0),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,t));
@@ -589,6 +638,7 @@ public final class SenbonzakuraTechniqueService {
         }
         s.gardenPrison=gp;
         s.field=null;
+        tellCaptives(s,gp);
     }
     public static CompoundTag hud(ServerPlayer p) {
         var tag=new CompoundTag();State s=current(p);if(s==null)return tag;long now=s.level.getGameTime();
@@ -601,9 +651,10 @@ public final class SenbonzakuraTechniqueService {
         tag.putInt("ward",(int)Math.max(0,s.wardUntil-now)); return tag;
     }
     public static void cancel(ServerPlayer p) {
-        SignatureAnimationService.cancel(p,CharacterData.SENBONZAKURA);
+        SignatureAnimationService.cancel(p,CharacterData.SENBONZAKURA);FlowService.cancel(p);SenkeiService.end(p);
         State s=ACTIVE.remove(p.getUUID());
         if(s!=null) {
+            com.bleachmod.common.AreaWarnings.end(s.warning);
             if(s.attack!=null && s.attack.kind==Kind.HAKU) s.attack.dashOrigin=null;
             stopAttack(s);
             s.hakuUntil=0;

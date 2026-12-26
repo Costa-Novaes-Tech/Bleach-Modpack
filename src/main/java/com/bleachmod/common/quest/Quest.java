@@ -29,7 +29,12 @@ public class Quest {
             json.add("story", contract);
         }
         JsonArray objectivesJson = new JsonArray(), rewardsJson = new JsonArray();
-        objectives.forEach(o -> objectivesJson.add(o.toJson()));
+        objectives.forEach(o -> {
+            // Checkpoints are policy, not progress identity: saves made before the flag existed must still match.
+            JsonObject objective = o.toJson();
+            objective.remove("checkpoint");
+            objectivesJson.add(objective);
+        });
         rewards.forEach(r -> rewardsJson.add(r.toJson()));
         json.add("objectives", objectivesJson);
         json.add("rewards", rewardsJson);
@@ -48,6 +53,14 @@ public class Quest {
     private QuestPrerequisites prerequisites = new QuestPrerequisites();
     private String sagaId;
     private StoryQuestInfo story;
+    /** Explicit timeline line from the catalog ("line"); null means the lenient default. */
+    private QuestLine line;
+    /** Timeline line (M14-05C). Catalogs without the field: story/saga quests are MAIN, the rest SIDE. */
+    public QuestLine getLine() { return line != null ? line : QuestLine.defaultFor(this); }
+    public QuestLine getExplicitLine() { return line; }
+    public void setLine(QuestLine value) { line = value; }
+    /** Repeatable quests are orders: they stay out of the mission timeline. */
+    public boolean isOrder() { return repeatable; }
     public StoryQuestInfo getStory() { return story; }
     public void setStory(StoryQuestInfo value) { story = value; }
     public boolean isStory() { return story != null; }
@@ -152,6 +165,10 @@ public class Quest {
         return objectives.stream().anyMatch(o -> o.getType() == QuestObjective.ObjectiveType.KILL);
     }
 
+    public boolean hasCheckpoints() {
+        return objectives.stream().anyMatch(QuestObjective::isCheckpoint);
+    }
+
     public JsonObject toJson() {
         JsonObject json = new JsonObject();
         json.addProperty("repeatable", repeatable);
@@ -165,6 +182,7 @@ public class Quest {
         json.addProperty("type", type.name());
         json.addProperty("description", description);
         json.addProperty("category", category);
+        if (line != null) json.addProperty("line", line.name());
         if (story != null) json.add("story", story.toJson());
         if (!questGiver.isBlank()) {
             json.addProperty("quest_giver", questGiver);

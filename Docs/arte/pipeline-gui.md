@@ -71,8 +71,7 @@ Hoje existe a `bleachmod:title`, a fonte amarela dos títulos. Para usá-la num 
 
 Ficam em `src/main/resources/assets/bleachmod/gui_layouts/<id>.json`. Hoje existem:
 
-- `hud_status.json`: painel VIDA/REIATSU/TRANSFORMAÇÃO + stamina, no alto à esquerda.
-- `hud_info.json`: linhas de reiatsu, forma, SP e recargas no canto inferior esquerdo.
+- `hud_status.json`: painel VIDA/REIATSU/STAMINA, com a transformação dentro do círculo (canvas `orb`), no alto à esquerda. Os nomes vêm do idioma, na fonte `bleachmod:status`; as texturas saem de `Docs/planejamento/interface-esquema/gerador/hud_arte.py`.
 - `journal.json`, `form_wheel.json`, `character.json`: as telas do Diário, da roda de formas e do Personagem. As decisões estão em [telas-decisoes.md](telas-decisoes.md).
 
 ### Ver um layout sem abrir o jogo
@@ -111,7 +110,7 @@ Coloque `"debug": true` no layout e salve. Aparece um contorno em cada elemento 
 | `scale` | `1` | Escala extra (padrão 1). |
 | `max_width_fraction` | `0.6` | Se o layout passar dessa fração da largura da tela, ele **encolhe**. Nunca cresce além do tamanho nativo, para não borrar. |
 | `max_height_fraction` | `0.98` | O mesmo, para a altura. |
-| `responsive` | ver `hud_info.json` | Troca `anchor`/`pivot`/`offset` quando a tela tem até `max_screen_width` unidades de largura. |
+| `responsive` | ver `GuiLayoutParser` | Troca `anchor`/`pivot`/`offset` quando a tela tem até `max_screen_width` unidades de largura. |
 | `debug` | `true` | Contornos de depuração. |
 | `elements` | `[...]` | Os elementos, desenhados na ordem da lista (o primeiro fica por baixo). |
 
@@ -181,7 +180,10 @@ Todos aceitam `id` (nome que aparece no debug e nas mensagens de erro), `pos` (`
 - Rótulo opcional com `text`/`translate`, com os mesmos campos de texto (`scale`, `color`, `font`...).
   - `label_pos` fixa o rótulo, alinhado à esquerda. Sem ele, o rótulo fica centralizado.
   - `disabled_color` é a cor do rótulo quando o botão está desabilitado.
+- `slice`: como em `image`. Mantém as bordas no tamanho original quando o botão é maior ou menor que a textura.
 - `tooltip`: texto (ou `{marcador}`) mostrado quando o mouse está em cima.
+
+**`canvas`**: uma área que a própria tela desenha em código (o heptágono da ficha, por exemplo). `source` é o nome do desenho registrado com `LayoutContext.painter`. Com `tooltip` e sem `source`, serve só para mostrar um texto quando o mouse passa por cima.
 
 **`entity`**: o modelo 3D do jogador, com os pés no fundo da caixa definida por `pos`/`size`. Campos: `source` (`player`), `scale` e `yaw_value` (rotação vinda da tela).
 

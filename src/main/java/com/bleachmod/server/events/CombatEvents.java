@@ -1,9 +1,11 @@
 package com.bleachmod.server.events;
+
 import com.bleachmod.Reference;
 import com.bleachmod.common.CombatBalance;
 import com.bleachmod.common.data.AttributeData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.NetworkHandler;
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.common.technique.TechniqueService;
 import com.bleachmod.common.network.s2c.DamageIndicatorS2C;
 import com.bleachmod.init.ModItems;
@@ -25,7 +27,9 @@ public final class CombatEvents {
             float reduction = com.bleachmod.common.technique.IceArmorService.active(armored)
                     ? com.bleachmod.common.technique.IceArmorService.REDUCTION
                     : com.bleachmod.common.technique.ReleasePassives.resistance(armored);
-            reduction = Math.max(reduction, com.bleachmod.common.technique.SenbonzakuraTechniqueService.protection(armored, event.getSource()));
+            float ward = com.bleachmod.common.technique.SenbonzakuraTechniqueService.protection(armored, event.getSource());
+            if (ward > 0) com.bleachmod.common.technique.FlowService.block(armored, event.getSource().getSourcePosition());
+            reduction = Math.max(reduction, ward);
             event.setAmount(event.getAmount() * (1 - reduction));
             com.bleachmod.common.technique.NozarashiTechniqueService.onHurt(armored);
         }
@@ -44,7 +48,7 @@ public final class CombatEvents {
                     event.setAmount(CombatBalance.outgoingDamage(event.getAmount(),
                         data.getAttributes().level(AttributeData.ZANJUTSU),
                         formBonus + ignitionBonus));
-                } else if (player.getMainHandItem().isEmpty()) {
+                } else if (bareHanded(player)) { // Hakuda posture or an ordinary empty hand
                     event.setAmount(CombatBalance.outgoingDamage(event.getAmount(),
                         data.getAttributes().level(AttributeData.HAKUDA), formBonus));
                 }
@@ -65,6 +69,8 @@ public final class CombatEvents {
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
     public static void damageApplied(LivingDamageEvent event) {
+        if (event.getAmount() > 0 && event.getEntity() instanceof ServerPlayer hurt)
+            com.bleachmod.common.technique.JinzenService.onDamage(hurt, hurt.level().getGameTime());
         if (event.getAmount() > 0 && event.getEntity() instanceof ServerPlayer armored
                 && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)
                 && event.getSource().getEntity() instanceof LivingEntity attacker)
@@ -73,6 +79,10 @@ public final class CombatEvents {
         if (!isSupportedMeleeWeapon(player)) return;
         PlayerCapability.get(player).ifPresent(data -> {
             if (data.getStatus().hasCreatedCharacter() && event.getAmount() > 0) {
+                if (SheathedWeapon.is(player.getMainHandItem())) { // a punch: no sword effects
+                    NetworkHandler.sendToPlayer(new DamageIndicatorS2C(event.getAmount()), player);
+                    return;
+                }
                 com.bleachmod.common.technique.BenihimeTechniqueService.damageApplied(player,event.getEntity());
                 com.bleachmod.common.technique.MasteryPracticeService.damage(player, event.getEntity());
                 TechniqueService.applyIgnitionHit(player, data, event.getEntity());
@@ -88,7 +98,12 @@ public final class CombatEvents {
         return source.is(DamageTypes.PLAYER_ATTACK) && source.getDirectEntity() == source.getEntity();
     }
 
+    private static boolean bareHanded(ServerPlayer player) {
+        return player.getMainHandItem().isEmpty() || SheathedWeapon.is(player.getMainHandItem());
+    }
+
     private static boolean isZanjutsuWeapon(ServerPlayer player) {
+        if (SheathedWeapon.is(player.getMainHandItem())) return false;
         return player.getMainHandItem().is(ModItems.ASAUCHI.get())
                 || player.getMainHandItem().is(ModItems.RYUJIN_JAKKA.get())
                 || player.getMainHandItem().is(ModItems.HYORINMARU.get())
@@ -97,6 +112,6 @@ public final class CombatEvents {
     }
 
     private static boolean isSupportedMeleeWeapon(ServerPlayer player) {
-        return player.getMainHandItem().isEmpty() || isZanjutsuWeapon(player);
+        return bareHanded(player) || isZanjutsuWeapon(player);
     }
 }

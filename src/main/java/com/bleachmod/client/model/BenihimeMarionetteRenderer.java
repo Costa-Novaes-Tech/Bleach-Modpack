@@ -47,6 +47,7 @@ public final class BenihimeMarionetteRenderer extends GeoObjectRenderer<Benihime
         // Cancel GeoObjectRenderer's default block-centering translation (+0.5, +0.51, +0.5)
         // so the model's crimson kimono and flat palms rest flush at local Y = 0!
         poseStack.translate(-0.5F, -0.51F, -0.5F);
+        model.getBone("curtain_stage").ifPresent(curtain -> curtain.setHidden(!animatable.curtainShown()));
     }
 
     /**

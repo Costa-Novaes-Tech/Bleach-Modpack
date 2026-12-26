@@ -1,0 +1,16 @@
+{
+  "type": "bleachmod:inner_world_senbonzakura",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:the_void",
+      "lakes": false,
+      "features": false,
+      "structure_overrides": [],
+      "layers": [
+        { "block": "minecraft:air", "height": 63 },
+        { "block": "bleachmod:inner_mirror", "height": 1 }
+      ]
+    }
+  }
+}

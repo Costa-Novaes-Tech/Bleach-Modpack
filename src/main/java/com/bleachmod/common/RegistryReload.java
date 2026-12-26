@@ -9,6 +9,8 @@ public final class RegistryReload {
     public static void reload(MinecraftServer server) throws IOException {
         var forms=FormRegistry.prepare(server);
         var quests=QuestRegistry.prepare(server);
+        var prices=com.bleachmod.common.progression.PriceTable.prepare(server);
+        var orders=com.bleachmod.common.order.OrderTemplateRegistry.prepare(server);
         for (var quest : quests.quests().values()) {
             for (var objective : quest.getObjectives()) {
                 if (objective instanceof com.bleachmod.common.quest.objectives.ItemObjective item) {
@@ -32,5 +34,7 @@ public final class RegistryReload {
         }
         FormRegistry.installServer(forms);
         QuestRegistry.installServer(quests);
+        com.bleachmod.common.progression.PriceTable.installServer(prices);
+        com.bleachmod.common.order.OrderTemplateRegistry.installServer(orders);
     }
 }

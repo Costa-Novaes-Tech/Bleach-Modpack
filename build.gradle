@@ -100,6 +100,17 @@ minecraft {
                 property 'bleachmod.ryujinSolarPosePilot', 'true'
                 property 'bleachmod.ryujinContinuousSolar', 'true'
             }
+            if (providers.gradleProperty('jinzenQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/jinzen-qa')
+                property 'bleachmod.jinzenQa', 'true'
+                property 'bleachmod.jinzenCases', providers.gradleProperty('jinzenCases').getOrElse('false')
+                args '--width', providers.gradleProperty('jinzenWidth').getOrElse('1260'), '--height', providers.gradleProperty('jinzenHeight').getOrElse('792')
+            }
+            if (providers.gradleProperty('acidwireQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/acidwire-qa')
+                property 'bleachmod.acidwireQa', 'true'
+                args '--width', '1280', '--height', '720'
+            }
             if (providers.gradleProperty('storyQuestQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/story-quest-qa')
                 property 'bleachmod.storyQuestQa', 'true'
@@ -115,10 +126,74 @@ minecraft {
                 property 'bleachmod.questHudQa', 'true'
                 args '--width', '1280', '--height', '720'
             }
+            if (providers.gradleProperty('pathScreenQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/path-screen-qa')
+                property 'bleachmod.pathScreenQa', 'true'
+                args '--width', '1920', '--height', '1080'
+            }
+            if (providers.gradleProperty('conversationQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/conversation-qa')
+                property 'bleachmod.conversationQa', 'true'
+                property 'bleachmod.questlines', 'true'
+                property 'bleachmod.conversationQaIdentity', providers.gradleProperty('conversationQaIdentity').getOrElse('senbonzakura')
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('npcTalkQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/npc-talk-qa')
+                property 'bleachmod.npcTalkQa', 'true'
+                property 'bleachmod.npcTalkQaLang', providers.gradleProperty('npcTalkQaLang').getOrElse('pt_br')
+                args '--width', providers.gradleProperty('npcTalkQaWidth').getOrElse('1260'),
+                        '--height', providers.gradleProperty('npcTalkQaHeight').getOrElse('792')
+            }
+            if (providers.gradleProperty('sphereQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/sphere-qa')
+                property 'bleachmod.sphereQa', 'true'
+                args '--width', '1260', '--height', '792'
+            }
+            if (providers.gradleProperty('innerWorldQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/inner-world-qa')
+                property 'bleachmod.innerWorldQa', 'true'
+                property 'bleachmod.innerWorldQaLang', providers.gradleProperty('innerWorldQaLang').getOrElse('pt_br')
+                args '--width', providers.gradleProperty('innerWorldQaWidth').getOrElse('1280'),
+                        '--height', providers.gradleProperty('innerWorldQaHeight').getOrElse('720')
+            }
+            if (providers.gradleProperty('arcQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/arc-qa')
+                property 'bleachmod.arcQa', 'true'
+                property 'bleachmod.arcQaSeed', providers.gradleProperty('arcQaSeed').getOrElse('102926')
+                property 'bleachmod.arcQaNoHouse', providers.gradleProperty('arcQaNoHouse').getOrElse('false')
+                property 'bleachmod.arcQaWorld', providers.gradleProperty('arcQaWorld').getOrElse('normal')
+                property 'bleachmod.arcQaDir', providers.gradleProperty('arcQaDir').getOrElse('arc')
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('journalQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/journal-qa')
+                property 'bleachmod.journalQa', 'true'
+                args '--width', '1920', '--height', '1080'
+            }
+            if (providers.gradleProperty('orderQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/order-qa')
+                property 'bleachmod.orderQa', 'true'
+                args '--width', '1280', '--height', '720'
+            }
+            if (providers.gradleProperty('postureQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/posture-qa')
+                property 'bleachmod.postureQa', 'true'
+                args '--width', providers.gradleProperty('postureQaWidth').getOrElse('1280'),
+                        '--height', providers.gradleProperty('postureQaHeight').getOrElse('720')
+            }
+            if (providers.gradleProperty('fluxoQa').map { it.toBoolean() }.getOrElse(false)) {
+                workingDirectory project.file('run/fluxo-qa')
+                property 'bleachmod.fluxoQa', 'true'
+                for (key in ['Cases','Out','Fps','Bench']) if (providers.gradleProperty('fluxoQa'+key).isPresent()) property 'bleachmod.fluxoQa'+key, providers.gradleProperty('fluxoQa'+key).get()
+                args '--width', providers.gradleProperty('fluxoQaWidth').getOrElse('1280'), '--height', providers.gradleProperty('fluxoQaHeight').getOrElse('720')
+            }
             if (providers.gradleProperty('classSelectionQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/class-selection-qa')
                 property 'bleachmod.classSelectionQa', 'true'
-                args '--width', '1280', '--height', '720'
+                property 'bleachmod.classSelectionQaLang', providers.gradleProperty('classSelectionQaLang').getOrElse('pt_br')
+                args '--width', providers.gradleProperty('classSelectionQaWidth').getOrElse('1260'),
+                        '--height', providers.gradleProperty('classSelectionQaHeight').getOrElse('792')
             }
             if (providers.gradleProperty('bossQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/boss-qa/base')

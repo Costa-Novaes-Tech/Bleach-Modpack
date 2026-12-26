@@ -1,0 +1,46 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "builtin/entity",
+    "textures": {
+      "particle": "bleachmod:item/reishukaku"
+    },
+    "display": {
+      "ground": {
+        "translation": [
+          0,
+          2,
+          0
+        ],
+        "scale": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      "fixed": {
+        "scale": [
+          1.4,
+          1.4,
+          1.4
+        ]
+      },
+      "head": {
+        "translation": [
+          0,
+          12,
+          0
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "bleachmod:item/reishukaku"
+      }
+    }
+  }
+}

@@ -66,7 +66,7 @@ public final class BenihimeCombatQaSequence {
         var d=PlayerCapability.get(p).orElse(null);if(d==null)return;
         int y=p.serverLevel().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,20,0);
         p.teleportTo(p.serverLevel(),20.5,y,.5,0,0);
-        d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);
+        d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         for(String form:List.of("sealed","shikai","bankai")){d.getCharacter().unlockForm(form);d.getCharacter().setMastery("zanpakuto",form,100);}
         d.getCharacter().preserveLegacyTechniques();String form=index==0||index>=13&&index<=16?"sealed":index==2||index>=8&&index<=11?"bankai":"shikai";
         d.getCharacter().setActiveForm("zanpakuto",form);d.getCharacter().setSelectedForm("zanpakuto",form);

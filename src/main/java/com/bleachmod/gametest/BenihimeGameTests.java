@@ -23,8 +23,8 @@ public final class BenihimeGameTests {
     private static FakePlayer player(GameTestHelper h,String form){
         var id=UUID.randomUUID();var p=new FakePlayer(h.getLevel(),new GameProfile(id,"Beni"+id.toString().substring(0,8)));
         Vec3 pos=h.absoluteVec(new Vec3(2.5,2,2.5));p.setPos(pos.x,h.getLevel().getMaxBuildHeight()-34,pos.z);p.setYRot(0);p.setXRot(0);p.setOnGround(true);p.setNoGravity(true);
-        for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)h.getLevel().getChunkAt(p.blockPosition().offset(x*16,0,z*16));
-        var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);
+        GameTestStage.around(h,p.position(),32);
+        var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");d.getCharacter().setMastery("zanpakuto","sealed",100);d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);d.getCharacter().setActiveForm("zanpakuto",form);
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.BENIHIME.get()));return p;
     }

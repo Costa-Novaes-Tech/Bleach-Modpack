@@ -111,8 +111,8 @@ public final class ReleaseAndDragonGameTests {
     private static FakePlayer player(GameTestHelper h,String identity){
         var p=new FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"ReleasePilot"));
         var pos=h.absoluteVec(new Vec3(2.5,2,2.5));p.setPos(pos.x,h.getLevel().getMaxBuildHeight()-90,pos.z);p.setYRot(0);p.setOnGround(true);p.setNoGravity(true);
-        h.getLevel().getChunkAt(p.blockPosition());var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getCharacter().preserveLegacyTechniques();
-        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
+        GameTestStage.ahead(h,p.position(),48);var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getCharacter().preserveLegacyTechniques();
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(identity.equals("hyorinmaru")?ModItems.HYORINMARU.get():ModItems.RYUJIN_JAKKA.get()));return p;
     }
@@ -161,7 +161,7 @@ public final class ReleaseAndDragonGameTests {
         var blocks=new ArrayList<net.minecraft.core.BlockPos>();for(int x=-12;x<=12;x++)for(int y=0;y<5;y++){var pos=p.blockPosition().offset(x,y,8);blocks.add(pos);h.getLevel().setBlock(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);}
         TechniqueService.executeSlot(p,d,2);
         h.runAfterDelay(50,()->{try{
-            h.assertTrue(near.getHealth()<80 && side.getHealth()<80,"Impact did not spread damage around the wall contact");
+            h.assertTrue(near.getHealth()<80 && side.getHealth()<80,"Impact did not spread damage around the wall contact: near "+near.getHealth()+" alive "+near.isAlive()+" age "+near.tickCount+", side "+side.getHealth()+" alive "+side.isAlive()+" age "+side.tickCount+", difficulty "+h.getLevel().getDifficulty()+", hydras "+h.getLevel().getEntitiesOfClass(IceDragonEntity.class,p.getBoundingBox().inflate(40)).stream().map(i->i.impactMask()+"@"+i.tickCount).toList());
             h.assertTrue(blocked.getHealth()==80,"Explosion damaged through wall");
             var hydras=h.getLevel().getEntitiesOfClass(IceDragonEntity.class,p.getBoundingBox().inflate(12),IceDragonEntity::isAssault);
             h.assertTrue(hydras.size()==1 && hydras.get(0).impactMask()==7,"Missing synchronized impact state");

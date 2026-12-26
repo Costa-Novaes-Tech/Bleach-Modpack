@@ -40,7 +40,7 @@ public final class QuestService {
         }
         QuestProgress existing = data.getPlayerQuestData().getProgress(questKey);
         if (existing != null && !existing.bindDefinition(quest)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.quest.changed"), false);
+            ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.changed"));
             return;
         }
         QuestStatus status = data.getPlayerQuestData().getStatus(questKey);
@@ -55,7 +55,11 @@ public final class QuestService {
         if (quest.isStory() && !quest.getQuestGiver().isBlank() && (giver == null
                 || !giver.isAlive() || player.level() != giver.level()
                 || !QuestAvailabilityChecker.isOfferedBy(quest, giver) || player.distanceToSqr(giver) > 36)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.quest.npc_required"), false); return;
+            ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.npc_required")); return;
+        }
+        if (!quest.isStory() && spawnsOnAccept(quest) && MissionDifficultyService.blockedByPeaceful(player, quest)) {
+            // Their acceptance spawns the fight, so on a Peaceful world it is refused instead of leaving no enemies.
+            ActionFeedbackS2C.refuse(player, Component.translatable(MissionDifficultyService.PEACEFUL_BLOCKED)); return;
         }
         if (MinecraftForge.EVENT_BUS.post(new BleachEvents.QuestStartEvent(player, questKey, quest))) {
             return;
@@ -143,6 +147,8 @@ public final class QuestService {
             return;
         }
         data.getPlayerQuestData().completeQuest(questKey);
+        if (com.bleachmod.common.progression.PersonalEra.onQuestCompleted(data, questKey)) SyncHelper.full(player);
+        com.bleachmod.common.technique.FirstZanpakutoChoice.onQuestCompleted(player, data, questKey);
         if (quest.isStory()) {
             StoryQuestService.cleanup(player, questKey);
             if (!quest.getStory().epilogue().isBlank()) player.displayClientMessage(Component.translatable(quest.getStory().epilogue()), false);
@@ -158,10 +164,16 @@ public final class QuestService {
         if (MinecraftForge.EVENT_BUS.post(new BleachEvents.QuestFailEvent(player, questKey))) {
             return;
         }
-        data.getPlayerQuestData().failQuest(questKey);
         Quest failed = QuestRegistry.getQuest(questKey);
+        boolean toCheckpoint = failed != null && failed.hasCheckpoints();
+        // Checkpoint quests return to their last saved milestone and stay ACCEPTED instead of FAILED.
+        if (toCheckpoint) data.getPlayerQuestData().failQuestToCheckpoint(questKey, failed);
+        else data.getPlayerQuestData().failQuest(questKey);
         if (failed != null && failed.isStory()) StoryQuestService.cleanup(player, questKey);
-        NetworkHandler.sendToPlayer(new StoryToastS2C(StoryToastS2C.ToastType.FAIL, questKey, -1, 0, 0), player);
+        if (toCheckpoint) player.displayClientMessage(Component.translatable("message.bleachmod.quest.checkpoint_returned"), false);
+        // A return to a milestone is not a failed quest: the chat message replaces the FAIL toast.
+        if (toCheckpoint) com.bleachmod.server.events.QuestNavigationEvents.refresh(player);
+        else NetworkHandler.sendToPlayer(new StoryToastS2C(StoryToastS2C.ToastType.FAIL, questKey, -1, 0, 0), player);
         SyncHelper.progression(player);
     }
 
@@ -169,6 +181,8 @@ public final class QuestService {
     public static void claimReward(ServerPlayer player, String questKey, int rewardIndex) {
         claimReward(player, questKey, rewardIndex, true);
     }
+
+    private enum ClaimResult { CLAIMED, SKIPPED, FULL }
 
     private static void claimReward(ServerPlayer player, String questKey, int rewardIndex, boolean synchronize) {
         PlayerData data = PlayerCapability.get(player).orElse(null);
@@ -183,12 +197,16 @@ public final class QuestService {
         if (rewardIndex == -1) {
             QuestProgress current = data.getPlayerQuestData().getProgress(questKey);
             if (current == null || !current.bindDefinition(quest)) {
-                player.displayClientMessage(Component.translatable("message.bleachmod.quest.changed"), false);
+                ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.changed"));
                 return;
             }
+            boolean full = false;
             for (int i = 0; i < quest.getRewards().size(); i++) {
-                if (!current.isRewardClaimed(i)) claimReward(player, questKey, i, false);
+                if (!current.isRewardClaimed(i) && claimOne(player, data, questKey, quest, i) == ClaimResult.FULL) full = true;
             }
+            if (RukiaOpeningQuest.hasPendingStarterAsauchi(quest, current) && !deliverStarterAsauchi(player, current)) full = true;
+            // Once per click, however many rewards did not fit.
+            if (full) ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.inventory_full"));
             if (synchronize) SyncHelper.full(player);
             return;
         }
@@ -197,25 +215,50 @@ public final class QuestService {
         }
         QuestProgress progress = data.getPlayerQuestData().getOrCreateProgress(questKey);
         if (!progress.bindDefinition(quest)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.quest.changed"), false);
+            ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.changed"));
             return;
         }
         if (progress.isRewardClaimed(rewardIndex)) {
             NetworkHandler.sendToPlayer(ActionFeedbackS2C.of(Component.translatable("message.bleachmod.quest.already_claimed")), player);
             return;
         }
-        if (MinecraftForge.EVENT_BUS.post(new BleachEvents.QuestRewardClaimEvent(player, questKey, rewardIndex))) {
-            return;
+        if (claimOne(player, data, questKey, quest, rewardIndex) == ClaimResult.FULL) {
+            ActionFeedbackS2C.refuse(player, Component.translatable("message.bleachmod.quest.inventory_full"));
         }
-        try { quest.getRewards().get(rewardIndex).give(player, data); }
-        catch (IllegalArgumentException e) { player.displayClientMessage(Component.literal(e.getMessage()), false); return; }
-        progress.claimReward(rewardIndex);
-        NetworkHandler.sendToPlayer(new StoryToastS2C(StoryToastS2C.ToastType.CLAIM, questKey, rewardIndex, 0, 0), player);
         if (synchronize) SyncHelper.full(player);
     }
 
+    private static ClaimResult claimOne(ServerPlayer player, PlayerData data, String questKey, Quest quest, int rewardIndex) {
+        QuestProgress progress = data.getPlayerQuestData().getOrCreateProgress(questKey);
+        if (progress.isRewardClaimed(rewardIndex)) return ClaimResult.SKIPPED;
+        if (MinecraftForge.EVENT_BUS.post(new BleachEvents.QuestRewardClaimEvent(player, questKey, rewardIndex))) {
+            return ClaimResult.SKIPPED;
+        }
+        var reward = quest.getRewards().get(rewardIndex);
+        try {
+            if (!reward.canGive(player)) return ClaimResult.FULL;
+            reward.give(player, data);
+        } catch (IllegalArgumentException e) { ActionFeedbackS2C.refuse(player, Component.literal(e.getMessage())); return ClaimResult.SKIPPED; }
+        progress.claimReward(rewardIndex);
+        NetworkHandler.sendToPlayer(new StoryToastS2C(StoryToastS2C.ToastType.CLAIM, questKey, rewardIndex, 0, 0), player);
+        return ClaimResult.CLAIMED;
+    }
+
+    /** Delivers the synthetic opening reward; false means it stays pending because the inventory is full. */
+    private static boolean deliverStarterAsauchi(ServerPlayer player, QuestProgress progress) {
+        var asauchi = com.bleachmod.init.ModItems.ASAUCHI.get();
+        if (player.getInventory().countItem(asauchi) == 0 && !player.getOffhandItem().is(asauchi)) {
+            var stack = new net.minecraft.world.item.ItemStack(asauchi);
+            if (!com.bleachmod.common.quest.rewards.ItemReward.fits(player, stack)) return false;
+            player.getInventory().add(stack);
+        }
+        progress.markStarterAsauchiGranted();
+        return true;
+    }
+
     public static boolean isObjectiveActive(Quest quest, QuestProgress progress, int index) {
-        if (quest.isStory() && !progress.isEncounterStarted()) return false;
+        if (quest.isStory() && !progress.isEncounterStarted()
+                && !(index == 0 && RukiaOpeningQuest.isStaged(quest) && !RukiaOpeningQuest.isOpening(quest))) return false;
         if (quest.isParallelObjectives()) {
             return true;
         }
@@ -226,6 +269,10 @@ public final class QuestService {
             }
         }
         return true;
+    }
+
+    private static boolean spawnsOnAccept(Quest quest) {
+        return quest.getObjectives().stream().anyMatch(o -> o instanceof KillObjective kill && kill.getSpawnMode() == KillObjective.SpawnMode.QUEST);
     }
 
     private static void spawnQuestMobs(ServerPlayer player, String questKey, Quest quest) {

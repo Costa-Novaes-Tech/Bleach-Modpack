@@ -67,6 +67,56 @@ public class ModEntities {
                             .build("hollow_boss")
             );
 
+    public static final RegistryObject<EntityType<com.bleachmod.entity.order.PlusSoulEntity>> PLUS_SOUL =
+            ENTITY_TYPES.register("plus_soul", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.order.PlusSoulEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.8F).clientTrackingRange(10).build("plus_soul"));
+
+    public static final RegistryObject<EntityType<com.bleachmod.entity.order.OrderShinigamiEntity>> ORDER_SHINIGAMI =
+            ENTITY_TYPES.register("order_shinigami", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.order.OrderShinigamiEntity::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.8F).clientTrackingRange(10).build("order_shinigami"));
+
+    public static final RegistryObject<EntityType<com.bleachmod.entity.AcidwireEntity>> ACIDWIRE =
+            ENTITY_TYPES.register("story_orihime_brother", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.AcidwireEntity::new, MobCategory.MONSTER)
+                    .sized(1.7F, 2.7F).clientTrackingRange(12).updateInterval(1).build("story_orihime_brother"));
+
+    public static final RegistryObject<EntityType<com.bleachmod.entity.StoryShriekerEntity>> STORY_SHRIEKER =
+            ENTITY_TYPES.register("story_shrieker", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.StoryShriekerEntity::new, MobCategory.MONSTER)
+                    .sized(1.6F, 3.2F).clientTrackingRange(12).updateInterval(1).build("story_shrieker"));
+
+    public static final RegistryObject<EntityType<com.bleachmod.entity.StoryGrandFisherEntity>> STORY_GRAND_FISHER =
+            ENTITY_TYPES.register("story_grand_fisher", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.StoryGrandFisherEntity::new, MobCategory.MONSTER)
+                    .sized(2.6F, 4.2F).clientTrackingRange(12).updateInterval(1).build("story_grand_fisher"));
+
+    public static final RegistryObject<EntityType<com.bleachmod.entity.GrandFisherLureEntity>> GRAND_FISHER_LURE =
+            ENTITY_TYPES.register("story_grand_fisher_lure", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.GrandFisherLureEntity::new, MobCategory.MISC)
+                    .sized(.6F, 1.8F).clientTrackingRange(8).updateInterval(2).noSave().build("story_grand_fisher_lure"));
+
+    public static final RegistryObject<EntityType<com.bleachmod.entity.StoryMenosEntity>> STORY_MENOS =
+            ENTITY_TYPES.register("story_menos", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.StoryMenosEntity::new, MobCategory.MONSTER)
+                    .sized(com.bleachmod.entity.StoryMenosEntity.WIDTH, com.bleachmod.entity.StoryMenosEntity.HEIGHT)
+                    .clientTrackingRange(16).updateInterval(1).build("story_menos"));
+
+    public static final RegistryObject<EntityType<com.bleachmod.entity.StoryRenjiEntity>> STORY_RENJI_KARAKURA =
+            ENTITY_TYPES.register("story_renji_karakura", () -> EntityType.Builder
+                    .of(com.bleachmod.entity.StoryRenjiEntity::new, MobCategory.MONSTER)
+                    .sized(.6F, 1.95F).clientTrackingRange(12).updateInterval(1).build("story_renji_karakura"));
+
+    /** Zanpakuto spirits (B4). Hair, loops and sleeves do not count as the body. Never written into a chunk. */
+    public static final RegistryObject<EntityType<com.bleachmod.entity.ZanpakutoSpiritEntity>> SPIRIT_SENBONZAKURA = registerSpirit("spirit_senbonzakura", .7F, 2.1F);
+    public static final RegistryObject<EntityType<com.bleachmod.entity.ZanpakutoSpiritEntity>> SPIRIT_BENIHIME = registerSpirit("spirit_benihime", .6F, 1.95F);
+
+    private static RegistryObject<EntityType<com.bleachmod.entity.ZanpakutoSpiritEntity>> registerSpirit(String id, float width, float height) {
+        return ENTITY_TYPES.register(id, () -> EntityType.Builder.of(com.bleachmod.entity.ZanpakutoSpiritEntity::new, MobCategory.MISC)
+                .sized(width, height).clientTrackingRange(10).updateInterval(1).noSave().build(id));
+    }
+
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_SADO_YASUTORA = registerNpc("sado_yasutora");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_ICHIGO = registerNpc("ichigo");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_ORIHIME = registerNpc("orihime");
@@ -81,6 +131,15 @@ public class ModEntities {
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_HANATARO = registerNpc("hanataro");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_URURU = registerNpc("ururu");
     public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_KON = registerNpc("kon");
+    public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_TESSAI = registerNpc("tessai");
+    public static final RegistryObject<EntityType<QuestNpcEntity>> NPC_JINTA = registerNpc("jinta");
+    public static final RegistryObject<EntityType<com.bleachmod.entity.CampaignTrainingActor>> TRAINING_URURU = registerTrainingActor("story_training_ururu");
+    public static final RegistryObject<EntityType<com.bleachmod.entity.CampaignTrainingActor>> TRAINING_URAHARA = registerTrainingActor("story_training_urahara");
+
+    private static RegistryObject<EntityType<com.bleachmod.entity.CampaignTrainingActor>> registerTrainingActor(String id) {
+        return ENTITY_TYPES.register(id, () -> EntityType.Builder.of(com.bleachmod.entity.CampaignTrainingActor::new, MobCategory.MISC)
+                .sized(0.6F, 1.8F).clientTrackingRange(8).noSave().build(id));
+    }
 
     static {
         // Skin-only NPCs from the roster; the quest givers above keep their fields for direct references.

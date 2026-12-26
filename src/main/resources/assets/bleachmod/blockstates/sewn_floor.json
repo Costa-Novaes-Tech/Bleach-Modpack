@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "joint=none": {
+      "model": "bleachmod:block/sewn_floor_none"
+    },
+    "joint=north": {
+      "model": "bleachmod:block/sewn_floor_north"
+    },
+    "joint=west": {
+      "model": "bleachmod:block/sewn_floor_west"
+    },
+    "joint=both": {
+      "model": "bleachmod:block/sewn_floor_both"
+    }
+  }
+}

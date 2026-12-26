@@ -1,5 +1,6 @@
 package com.bleachmod.common.technique;
 
+import com.bleachmod.common.posture.SheathedWeapon;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.TransformationsHelper;
@@ -17,18 +18,22 @@ import java.util.*;
 /** Provisional four-slot ice/control kit with bounded, temporary snowy terrain. */
 public final class HyorinmaruTechniqueService {
     private record Field(Vec3 origin, Vec3 forward, boolean barrier, boolean bankai, String form,
-                         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension, long expires) { }
+                         net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension, long start, long expires, int warning) { }
     private static final Map<UUID, Field> FIELDS = new HashMap<>();
     private static final Map<UUID, List<com.bleachmod.entity.IceDragonEntity>> DRAGONS = new HashMap<>();
-    public static final int SHIKAI_ZONE_RADIUS = 10, BANKAI_ZONE_RADIUS = 30;
+    public static final int SHIKAI_ZONE_RADIUS = 10, BANKAI_ZONE_RADIUS = 30, SHIKAI_ZONE_TICKS = 80, BANKAI_ZONE_TICKS = 120;
+    /** Between two wounds of the zone, and from the cast to the first one: counted from the cast, so whoever is inside always has the same time to leave. */
+    public static final int ZONE_PULSE = 10;
     private HyorinmaruTechniqueService() { }
     public static void cancel(ServerPlayer player) {
         ElementalTechniqueService.cancel(player);
-        FIELDS.remove(player.getUUID()); GlacialSnowData.get(player.serverLevel()).release(player.serverLevel(), player.getUUID());
+        drop(player.getUUID()); GlacialSnowData.get(player.serverLevel()).release(player.serverLevel(), player.getUUID());
         IceArmorService.cancel(player); IceControlService.cancel(player); BlizzardWeatherData.cancel(player);
         if (!ReleaseAnimationService.committing(player)) HyorinmaruCinematicService.cancel(player);
         var dragon = DRAGONS.remove(player.getUUID()); if (dragon != null) dragon.forEach(net.minecraft.world.entity.Entity::discard);
     }
+    /** Ends the zone, and its warning with it. */
+    private static void drop(UUID owner) { var f = FIELDS.remove(owner); if (f != null) com.bleachmod.common.AreaWarnings.end(f.warning); }
     public static void clear() { FIELDS.clear(); DRAGONS.values().forEach(list -> list.forEach(net.minecraft.world.entity.Entity::discard)); DRAGONS.clear(); IceArmorService.clear(); IceControlService.clear(); }
     public static void unload(net.minecraft.world.level.Level level) {
         FIELDS.values().removeIf(f -> f.dimension.equals(level.dimension())); IceArmorService.unload(level); IceControlService.unload(level);
@@ -37,35 +42,34 @@ public final class HyorinmaruTechniqueService {
     public static boolean hasBankaiZone(ServerPlayer p) { var f=FIELDS.get(p.getUUID());return f!=null && f.bankai && !f.barrier && p.level().getGameTime()<f.expires; }
     public static boolean isActive(ServerPlayer player) { return FIELDS.containsKey(player.getUUID()); }
     public static boolean equipped(ServerPlayer p, PlayerData d) {
-        return CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.HYORINMARU.get());
+        return !SheathedWeapon.is(p.getMainHandItem()) && CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity()) && p.getMainHandItem().is(ModItems.HYORINMARU.get());
     }
     public static void executeSlot(ServerPlayer player, PlayerData data, int slot) {
         if (!TechniqueProgression.authorize(player, data, slot)) return;
         if (slot < 1 || slot > 4 || !data.getStatus().hasCreatedCharacter() || !player.isAlive() || player.isSpectator()) return;
         if (!equipped(player, data) || !Reference.RACE_SHINIGAMI.equals(data.getCharacter().getRace())
                 || !Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup())) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.requires_hyorinmaru"), true); return;
+            if (!equipped(player, data)) TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.NOT_DRAWN, 0);
+            else TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.technique.requires_hyorinmaru"));
+            return;
         }
         String form = data.getCharacter().getActiveForm();
         boolean released = Reference.FORM_SHIKAI.equals(form) || Reference.FORM_BANKAI.equals(form);
-        if (!Reference.FORM_SEALED.equals(form) && !released) return;
+        if (!Reference.FORM_SEALED.equals(form) && !released) {
+            TechniqueRefusal.send(player, slot, TechniqueRefusal.Reason.FORM_LOCKED, 0); return;
+        }
         if (released && !TransformationsHelper.isUnlocked(data, Reference.GROUP_ZANPAKUTO, form)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.hyorinmaru.locked"), true); return;
+            TechniqueRefusal.send(player, slot, Component.translatable("message.bleachmod.hyorinmaru.locked")); return;
         }
         StatusData status = data.getStatus();
         int cooldown = switch (slot) {
             case 1 -> status.getTechniqueSlot1CooldownTicks(); case 2 -> status.getTechniqueSlot2CooldownTicks();
             case 3 -> status.getTechniqueSlot3CooldownTicks(); default -> status.getTechniqueSlot4CooldownTicks();
         };
-        if (cooldown > 0) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.cooldown", (cooldown + 19) / 20), true); return;
-        }
         boolean bankai = Reference.FORM_BANKAI.equals(form);
         var definition = TechniqueDefinitions.require(CharacterData.HYORINMARU, form, slot);
         float cost = definition.cost();
-        if (!data.getResources().consumeReiatsu(cost)) {
-            player.displayClientMessage(Component.translatable("message.bleachmod.technique.no_reiatsu", (int) cost), true); return;
-        }
+        if (TechniqueCost.refuse(player, slot, cooldown, data.getResources(), cost) || !data.getResources().consumeReiatsu(cost)) return;
         switch (slot) {
             case 1 -> status.setTechniqueSlot1CooldownTicks(definition.cooldownTicks());
             case 2 -> status.setTechniqueSlot2CooldownTicks(definition.cooldownTicks());
@@ -77,10 +81,14 @@ public final class HyorinmaruTechniqueService {
         else if (!released && slot == 3) IceArmorService.begin(player, data);
         else if (!released) duelControl(player, forward);
         else {
+            drop(player.getUUID()); // One field per owner, including free-cast test mode.
+            long now = player.level().getGameTime(); int lasts = slot == 3 ? 60 : bankai ? BANKAI_ZONE_TICKS : SHIKAI_ZONE_TICKS, warning = 0; double radius = bankai ? BANKAI_ZONE_RADIUS : SHIKAI_ZONE_RADIUS;
+            // The zone stays where it was cast, but what stops it is a wall between the target and the owner, who may walk: the outline cannot promise a safe corner.
+            if (slot == 4) warning = com.bleachmod.common.AreaWarnings.technique(player, com.bleachmod.common.network.s2c.AreaWarningS2C.ICE, com.bleachmod.common.visual.WarningArea.circle(radius + com.bleachmod.common.visual.WarningArea.PLAYER / 2).between(-5.8, 4), player.position(), com.bleachmod.common.network.s2c.AreaWarningS2C.NO_WALLS, ZONE_PULSE, lasts - ZONE_PULSE);
             Field field = new Field(slot == 3 ? player.position().add(forward.scale(3)) : player.position(), forward,
-                    slot == 3, bankai, form, player.level().dimension(), player.level().getGameTime() + (slot == 3 ? 60 : bankai ? 120 : 80));
+                    slot == 3, bankai, form, player.level().dimension(), now, now + lasts + 1, warning); // the last wound lands on the last tick
             GlacialSnowData.get(player.serverLevel()).release(player.serverLevel(), player.getUUID());
-            FIELDS.put(player.getUUID(), field); // One field per owner, including free-cast test mode.
+            FIELDS.put(player.getUUID(), field);
             if (slot == 4 && bankai) {
                 var old = DRAGONS.remove(player.getUUID());
                 if (old != null) old.forEach(net.minecraft.world.entity.Entity::discard);
@@ -96,7 +104,6 @@ public final class HyorinmaruTechniqueService {
             }
         }
         player.serverLevel().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.GLASS_BREAK, player.getSoundSource(), 0.7F, bankai ? 0.7F : 1.2F);
-        player.displayClientMessage(Component.translatable("message.bleachmod.hyorinmaru." + (!released && slot >= 3 ? "sealed_" : "slot_") + slot), true);
         SyncHelper.resources(player);
     }
     private static void strike(ServerPlayer p, int slot, boolean released, boolean bankai, Vec3 forward) {
@@ -156,7 +163,7 @@ public final class HyorinmaruTechniqueService {
         long time = p.level().getGameTime();
         if (!p.isAlive() || p.isSpectator() || !equipped(p, d) || !d.getStatus().hasCreatedCharacter()
                 || !f.dimension.equals(p.level().dimension()) || !f.form.equals(d.getCharacter().getActiveForm()) || time >= f.expires) {
-            FIELDS.remove(p.getUUID()); GlacialSnowData.get(p.serverLevel()).release(p.serverLevel(), p.getUUID());
+            drop(p.getUUID()); GlacialSnowData.get(p.serverLevel()).release(p.serverLevel(), p.getUUID());
             return; // Field expiration must not cancel independent Bankai weather or armor.
         }
         if (time % 4 == 0) {
@@ -164,7 +171,7 @@ public final class HyorinmaruTechniqueService {
             IceTechniqueVisuals.field(p, f.origin, f.forward, f.barrier, f.bankai, zoneRadius, time);
             if (!f.barrier) snowPatches(p, f, zoneRadius);
         }
-        if (time % 10 != 0) return;
+        long age = time - f.start; if (age < ZONE_PULSE || age % ZONE_PULSE != 0) return;
         double range = f.barrier ? 4 : f.bankai ? BANKAI_ZONE_RADIUS : SHIKAI_ZONE_RADIUS;
         for (LivingEntity target : p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(f.origin, f.origin).inflate(range, 5, range),
                 e -> TechniqueTargets.allowed(p, e))) {

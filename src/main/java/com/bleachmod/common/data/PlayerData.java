@@ -23,12 +23,21 @@ public class PlayerData {
 
     public com.bleachmod.common.quincy.QuincyData getQuincy() { return quincy; }
 
+    private final com.bleachmod.common.order.OrderData orders = new com.bleachmod.common.order.OrderData();
+
+    public com.bleachmod.common.order.OrderData getOrders() { return orders; }
+    private final InnerWorldData innerWorld = new InnerWorldData();
+    public InnerWorldData getInnerWorld() { return innerWorld; }
+
     public AttributeData getAttributes() { return attributes; }
+
+    /** Maximum Reiatsu each level of Reserve adds. */
+    public static final int REIATSU_PER_RESERVE = 20;
 
     public void refreshDerivedResources() {
         resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
         boolean wasFull = resources.isReiatsuFull();
-        double derived = Reference.BASE_REIATSU + 20.0D * attributes.level(AttributeData.RESERVE);
+        double derived = Reference.BASE_REIATSU + (double) REIATSU_PER_RESERVE * attributes.level(AttributeData.RESERVE);
         resources.setMaxReiatsu((float)Math.min(Float.MAX_VALUE, derived));
         if (wasFull) resources.fillReiatsu();
     }
@@ -118,7 +127,7 @@ public class PlayerData {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schemaVersion", 9);
+        tag.putInt("schemaVersion", 15);
         tag.put("guard", guard.save());
         tag.put("attributes", attributes.save());
         tag.put("quincy", quincy.save());
@@ -128,10 +137,16 @@ public class PlayerData {
         tag.put("skills", skills.save());
         tag.put("status", status.save());
         tag.put("playerQuestData", playerQuestData.save());
+        tag.put("orders", orders.save());
+        tag.put("innerWorld", innerWorld.save());
         return tag;
     }
 
+    /** Marks a network packet that carries only some sections: it is current data, never an old save to migrate. */
+    public static final String PARTIAL_SYNC = "partialSync";
+
     public void load(CompoundTag tag) {
+        boolean partial = tag.getBoolean(PARTIAL_SYNC);
         if (tag.contains("guard")) guard.load(tag.getCompound("guard"));
         else if (tag.contains("schemaVersion")) guard.reset(); // Legacy saves start with full posture.
         if (tag.contains("character")) {
@@ -152,11 +167,13 @@ public class PlayerData {
             playerQuestData.load(tag.getCompound("playerQuestData"));
         }
         if (tag.contains("attributes")) attributes.load(tag.getCompound("attributes"));
+        if (tag.contains("orders")) orders.load(tag.getCompound("orders")); else if (!partial) orders.load(new CompoundTag());
+        if (tag.contains("innerWorld")) innerWorld.load(tag.getCompound("innerWorld")); else if (!partial) innerWorld.load(new CompoundTag());
         if (tag.contains("quincy")) quincy.load(tag.getCompound("quincy"));
         if (tag.contains("attributes") || tag.contains("schemaVersion"))
             resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
         updateTransformationSkillLimits(character.getRace());
-        if (tag.contains("character") && !tag.getCompound("character").contains("unlockedForms")
+        if (!partial && tag.contains("character") && !tag.getCompound("character").contains("unlockedForms")
                 && CharacterData.RYUJIN.equals(character.getZanpakutoIdentity())) {
             character.unlockForm("sealed");
             if (skills.getLevel("zanpakuto") >= 1 || character.getMastery("zanpakuto", "shikai") > 0) character.unlockForm("shikai");
@@ -166,7 +183,19 @@ public class PlayerData {
             status.setIgnitionActive(false); // Retired sealed toggle must not survive the repertory migration.
         }
         dataLoaded = true;
+        if (partial) return;
         if (tag.getInt("schemaVersion") < 5 && tag.contains("character") && status.hasCreatedCharacter()) character.preserveLegacyTechniques();
+        // Schema 10 (phase 1.4 a): Shikai/Bankai bought per Zanpakuto and techniques bought per slot.
+        if (tag.contains("character") && tag.getInt("schemaVersion") < 10) character.migrateLegacyPurchases(skills.getLevel("zanpakuto"));
+        // Schema 11 (phase 1.4 e): personal era from completed sagas; Bankai already discovered or bought stays exempt from the gate.
+        if (tag.contains("character") && tag.getInt("schemaVersion") < 11)
+            character.migrateEra(com.bleachmod.common.progression.PersonalEra.fromCompletedSagas(playerQuestData));
+        // Schema 12 (phase 1.4 g): the Asauchi release is gone for new characters; owners keep it, dev-bound saves count as chosen.
+        if (tag.contains("character") && tag.getInt("schemaVersion") < 12) character.migrateFirstChoice();
+        // Schema 13 (M14-05D): mission difficulty. Older saves need nothing written: PlayerQuestData reads NORMAL and
+        // "not chosen" (the choice shows on the next journal opening) and accepted attempts without one stay on NORMAL.
+        // Schema 14 (Denreishinki orders): the "orders" tag is new; an older save reads an empty OrderData, nothing is taken away.
+        // Schema 15 (B4, Inner Worlds): the "innerWorld" tag is new; an older or damaged one reads "not inside".
     }
 
     public void copyFrom(PlayerData other) {

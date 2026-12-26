@@ -34,6 +34,18 @@ public final class QuincyGameTests {
         return p;
     }
 
+    /** The step crosses 6 blocks each way: a floor and free air of its own, apart from what other tests build. */
+    private static void clearLane(GameTestHelper h) {
+        var floor = new java.util.ArrayList<BlockPos>();
+        var air = new java.util.ArrayList<BlockPos>();
+        for (int x = 1; x <= 4; x++) for (int z = -6; z <= 11; z++) {
+            floor.add(h.absolutePos(new BlockPos(x, 1, z)));
+            for (int y = 2; y <= 4; y++) air.add(h.absolutePos(new BlockPos(x, y, z)));
+        }
+        GameTestStage.build(h, floor, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        GameTestStage.build(h, air, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+    }
+
     private static FakePlayer shinigamiPlayer(GameTestHelper h) {
         var p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "ShinigamiTester"));
         p.setPos(h.absoluteVec(new Vec3(2.5, 2, 2.5)));
@@ -140,8 +152,9 @@ public final class QuincyGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "hirenkyaku")
     public static void hirenkyakuChargesPEAndStaminaAndSetsCooldown(GameTestHelper h) {
+        clearLane(h);
         var p = quincyPlayer(h);
         var d = data(p);
         boolean moved = HirenkyakuService.execute(p, d, 1, 0);
@@ -152,8 +165,9 @@ public final class QuincyGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "hirenkyaku")
     public static void hirenkyakuRetreatsWithoutInputAndBlocksUnderBusyStates(GameTestHelper h) {
+        clearLane(h);
         var p = quincyPlayer(h);
         var d = data(p);
 
@@ -175,8 +189,9 @@ public final class QuincyGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", batch = "hirenkyaku")
     public static void hirenkyakuConsumesStaminaEvenWithReiatsuCostsDisabledCheat(GameTestHelper h) {
+        clearLane(h);
         var p = quincyPlayer(h);
         var d = data(p);
 
@@ -375,6 +390,7 @@ public final class QuincyGameTests {
             // Position zombie behind the wall at X=10
             Vec3 zombiePos = h.absoluteVec(new Vec3(10.5, 2.0, 2.5));
             zombie.setPos(zombiePos);
+            GameTestStage.at(h, zombie.blockPosition());
             h.getLevel().addFreshEntity(zombie);
             float initialZombieHealth = zombie.getHealth();
 

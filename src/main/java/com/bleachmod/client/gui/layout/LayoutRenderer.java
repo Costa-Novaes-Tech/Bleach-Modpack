@@ -61,6 +61,7 @@ public final class LayoutRenderer {
             else if (element instanceof Text text) bounds = frame.text(text);
             else if (element instanceof Button button) bounds = frame.button(button);
             else if (element instanceof Entity entity) bounds = frame.entity(entity);
+            else if (element instanceof Canvas canvas) bounds = frame.canvas(canvas);
             else bounds = frame.rect((Rect) element);
             if (layout.debug() && bounds != null) debugBox(g, font, element.common().id(), bounds, layout.density());
         }
@@ -69,12 +70,60 @@ public final class LayoutRenderer {
         return placement;
     }
 
+    /** For canvas painters: a nine-slice of a whole texture, borders native. slice = {left, top, right, bottom}. */
+    public static void drawSlice(GuiGraphics g, net.minecraft.resources.ResourceLocation texture, int x, int y, int w, int h, int... slice) {
+        GuiTextures.Info tex = GuiTextures.get(texture);
+        nineSlice(g, tex, x, y, w, h, new int[]{0, 0, tex.width(), tex.height()}, slice);
+    }
+
+    /** As {@link #drawSlice}, for one of the {@code cells} states side by side in the texture. */
+    public static void drawSliceCell(GuiGraphics g, net.minecraft.resources.ResourceLocation texture, int cell, int cells,
+                                     int x, int y, int w, int h, int... slice) {
+        GuiTextures.Info tex = GuiTextures.get(texture);
+        int width = tex.width() / cells;
+        nineSlice(g, tex, x, y, w, h, new int[]{cell * width, 0, width, tex.height()}, slice);
+    }
+
+    /**
+     * For canvas painters: one line in a slanted title font, vertically centred on {@code y}, with the letters
+     * {@code spacing} apart and shrunk to fit {@code maxWidth}, as a {@code text} element draws it.
+     */
+    public static void drawTitle(GuiGraphics g, Font font, Component component, float x, float y, float maxWidth,
+                                 float scale, float spacing, boolean centred) {
+        float width = spacedWidth(font, component, scale, spacing);
+        if (width > maxWidth) {
+            float shrink = maxWidth / width;
+            scale *= shrink;
+            spacing *= shrink;
+            width = maxWidth;
+        }
+        float cursor = centred ? x - width / 2F : x;
+        float top = y - (font.lineHeight - 1) * scale / 2F;
+        net.minecraft.network.chat.Style style = component.getStyle();
+        String value = component.getString();
+        for (int i = 0; i < value.length(); ) {
+            int codePoint = value.codePointAt(i);
+            Component glyph = Component.literal(new String(Character.toChars(codePoint))).withStyle(style);
+            drawScaled(g, font, glyph.getVisualOrderText(), cursor, top, scale, 0xFFFFFFFF, false);
+            cursor += font.width(glyph) * scale + gap(codePoint, spacing);
+            i += Character.charCount(codePoint);
+        }
+    }
+
+    /** The picture for the game language ("x_vazio.png" becomes "x_en_us.png"), or the texture itself without one. */
+    public static net.minecraft.resources.ResourceLocation localized(net.minecraft.resources.ResourceLocation texture) {
+        var client = net.minecraft.client.Minecraft.getInstance();
+        var variant = texture.withPath(path -> path.replace("_vazio.png", ".png")
+                .replace(".png", "_" + client.getLanguageManager().getSelected() + ".png"));
+        return client.getResourceManager().getResource(variant).isPresent() ? variant : texture;
+    }
+
     /** One render pass; each element method returns its bounds {x, y, w, h} in art pixels. */
     private record Frame(GuiGraphics g, Font font, GuiLayout layout, LayoutContext context,
                          LayoutGeometry.Placement placement, LayoutInteraction interaction) {
 
         int[] image(Image image) {
-            GuiTextures.Info tex = GuiTextures.get(image.texture());
+            GuiTextures.Info tex = GuiTextures.get(image.localized() ? localized(image.texture()) : image.texture());
             int[] uv = image.uv();
             if (uv == null) {
                 int cells = image.states().count();
@@ -187,7 +236,8 @@ public final class LayoutRenderer {
             boolean hover = interaction != null && interaction.hovering(sx0, sy0, sx1, sy1);
             boolean pressed = hover && interaction.pressedId() != null && interaction.pressedId().equals(button.common().id());
             int index = cellIndex(button.states(), context, new boolean[]{enabled, pressed, hover});
-            g.blit(tex.location(), x, y, w, h, index * cellW, 0, cellW, tex.height(), tex.width(), tex.height());
+            if (button.slice() == null) g.blit(tex.location(), x, y, w, h, index * cellW, 0, cellW, tex.height(), tex.width(), tex.height());
+            else nineSlice(g, tex, x, y, w, h, new int[]{index * cellW, 0, cellW, tex.height()}, button.slice());
 
             if (button.label() != null) {
                 Component component = context.component(button.label());
@@ -197,17 +247,62 @@ public final class LayoutRenderer {
                 int ly = button.labelY() == Integer.MIN_VALUE ? y + h / 2 : y + button.labelY();
                 Align align = button.labelX() == Integer.MIN_VALUE ? Align.CENTER : Align.LEFT;
                 int maxWidth = button.labelX() == Integer.MIN_VALUE ? w - 8 : w - button.labelX() - 6;
-                if (font.width(component) * scale > maxWidth) scale = maxWidth / (float) Math.max(1, font.width(component));
-                drawAligned(component, lx, ly + (pressed ? 1 : 0), align, VAlign.MIDDLE, scale, color, button.label().shadow());
+                // label_lines > 0: a long label wraps (up to that many lines) and ends in an ellipsis. Otherwise it shrinks to fit.
+                List<Component> lines;
+                if (button.labelLines() > 0) lines = fitLines(component, scale, maxWidth, button.labelLines());
+                else {
+                    if (font.width(component) * scale > maxWidth) scale = maxWidth / (float) Math.max(1, font.width(component));
+                    lines = List.of(component);
+                }
+                float step = font.lineHeight * scale;
+                float top = ly + (pressed ? 1 : 0) - (lines.size() - 1) * step / 2F;
+                for (int i = 0; i < lines.size(); i++)
+                    drawAligned(lines.get(i), lx, top + i * step, align, VAlign.MIDDLE, scale, color, button.label().shadow());
             }
             if (interaction != null) {
-                Object tooltip = button.tooltip() == null ? null : context.resolve(button.tooltip());
-                Component tip = tooltip == null ? null : tooltip instanceof Component c ? c : Component.literal(tooltip.toString());
-                if (tip != null && tip.getString().isEmpty()) tip = null;
                 interaction.record(new LayoutInteraction.Hit(button.common().id(), button.action(),
-                        sx0, sy0, sx1, sy1, enabled, tip));
+                        sx0, sy0, sx1, sy1, enabled, tip(button.tooltip())));
             }
             return new int[]{x, y, w, h};
+        }
+
+        private Component tip(String template) {
+            Object tooltip = template == null ? null : context.resolve(template);
+            Component tip = tooltip == null ? null : tooltip instanceof Component c ? c : Component.literal(tooltip.toString());
+            return tip == null || tip.getString().isEmpty() ? null : tip;
+        }
+
+        int[] canvas(Canvas canvas) {
+            int x = canvas.common().x(), y = canvas.common().y();
+            LayoutContext.Painter painter = context.painter(canvas.source());
+            if (painter != null) {
+                g.pose().pushPose();
+                g.pose().translate(x, y, 0);
+                painter.paint(g, canvas.w(), canvas.h());
+                g.pose().popPose();
+            }
+            if (interaction != null && canvas.tooltip() != null) {
+                interaction.record(new LayoutInteraction.Hit(canvas.common().id(), null,
+                        placement.toScreenX(x), placement.toScreenY(y),
+                        placement.toScreenX(x + canvas.w()), placement.toScreenY(y + canvas.h()), true, tip(canvas.tooltip())));
+            }
+            return new int[]{x, y, canvas.w(), canvas.h()};
+        }
+
+        /** Splits a label into at most {@code maxLines} lines of {@code maxWidth}; the last one gets "..." when cut. */
+        private List<Component> fitLines(Component component, float scale, int maxWidth, int maxLines) {
+            if (font.width(component) * scale <= maxWidth) return List.of(component);
+            int limit = Math.max(1, Math.round(maxWidth / scale));
+            List<net.minecraft.network.chat.FormattedText> parts = font.getSplitter()
+                    .splitLines(component, limit, component.getStyle());
+            List<Component> result = new java.util.ArrayList<>();
+            for (int i = 0; i < parts.size() && i < maxLines; i++) result.add(Component.literal(parts.get(i).getString().strip()).withStyle(component.getStyle()));
+            if (parts.size() > maxLines) {
+                String last = result.get(maxLines - 1).getString();
+                String cut = font.plainSubstrByWidth(last, Math.max(1, limit - font.width("\u2026"))).stripTrailing();
+                result.set(maxLines - 1, Component.literal(cut + "\u2026").withStyle(component.getStyle()));
+            }
+            return result;
         }
 
         int[] entity(Entity entity) {
@@ -240,7 +335,7 @@ public final class LayoutRenderer {
                 int codePoint = value.codePointAt(i);
                 Component glyph = Component.literal(new String(Character.toChars(codePoint))).withStyle(style);
                 drawScaled(g, font, glyph.getVisualOrderText(), cursor, y, scale, color, shadow);
-                cursor += font.width(glyph) * scale + spacing;
+                cursor += font.width(glyph) * scale + gap(codePoint, spacing);
                 i += Character.charCount(codePoint);
             }
             return new int[]{Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))};
@@ -280,9 +375,21 @@ public final class LayoutRenderer {
         return Math.max(0, names.indexOf("normal"));
     }
 
+    /** Tight art-title spacing must never swallow a word gap: spaces keep their advance. */
+    private static float gap(int codePoint, float spacing) {
+        return spacing < 0 && Character.isWhitespace(codePoint) ? 0 : spacing;
+    }
+
     private static float spacedWidth(Font font, Component component, float scale, float spacing) {
-        int count = component.getString().codePointCount(0, component.getString().length());
-        return font.width(component) * scale + spacing * Math.max(0, count - 1);
+        String value = component.getString();
+        float total = font.width(component) * scale;
+        int count = value.codePointCount(0, value.length()), index = 0;
+        for (int i = 0; i < value.length(); index++) {
+            int codePoint = value.codePointAt(i);
+            if (index < count - 1) total += gap(codePoint, spacing);
+            i += Character.charCount(codePoint);
+        }
+        return total;
     }
 
     private static float alignX(float x, float width, Align align) {

@@ -62,6 +62,16 @@ import java.util.UUID;
 @PrefixGameTestTemplate(false)
 public final class P0RukiaPersistenceGameTests {
 
+    /**
+     * Starter Asauchi drops live 10 minutes and later GameTest batches reuse these coordinates. A finished test removes
+     * the drops inside the same 6-block area it inspects, so a later test's "nothing on the ground yet" check stays meaningful.
+     */
+    private static void discardLooseAsauchi(GameTestHelper helper) {
+        var center = net.minecraft.world.phys.Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 3, 1)));
+        helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(center, center).inflate(7),
+                e -> e.getItem().is(ModItems.ASAUCHI.get())).forEach(ItemEntity::discard);
+    }
+
     private static FakePlayer createShinigamiPlayer(GameTestHelper helper, String name) {
         var player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), name));
         var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
@@ -143,6 +153,8 @@ public final class P0RukiaPersistenceGameTests {
         // 4. Final Dialogue (Completion & Asauchi Delivery)
         RukiaOpeningQuest.dialogue(player, rukia);
         helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Quest must be completed");
+        helper.assertTrue(!p0.isStarterAsauchiGranted(), "Dialogue alone must not grant the Asauchi");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
         helper.assertTrue(p0.isStarterAsauchiGranted(), "Starter Asauchi flag must be true");
 
         // Roundtrip Save/Load at Completion
@@ -155,6 +167,7 @@ public final class P0RukiaPersistenceGameTests {
 
         StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -175,6 +188,7 @@ public final class P0RukiaPersistenceGameTests {
         QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 0, 1);
         QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 1, 1);
         RukiaOpeningQuest.dialogue(player, rukia);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
 
         helper.assertTrue(p.isStarterAsauchiGranted(), "Must have granted starter sword");
         int countInitial = player.getInventory().countItem(ModItems.ASAUCHI.get());
@@ -203,6 +217,7 @@ public final class P0RukiaPersistenceGameTests {
         AABB area = restoredPlayer.getBoundingBox().inflate(6);
         int droppedBefore = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
         RukiaOpeningQuest.dialogue(restoredPlayer, rukia);
+        QuestService.claimReward(restoredPlayer, RukiaOpeningQuest.KEY, -1);
         int droppedAfter = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
 
         // Exact delta assertions: zero new items in inventory and zero new dropped items
@@ -211,6 +226,7 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(droppedAfter == droppedBefore, "World dropped Asauchi delta must be 0 (no dropped duplicate): " + (droppedAfter - droppedBefore));
 
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -274,11 +290,12 @@ public final class P0RukiaPersistenceGameTests {
 
         StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
     @GameTest(template = "empty")
-    public static void fullInventoryDropsAsauchiSafely(GameTestHelper helper) {
+    public static void fullInventoryKeepsAsauchiInJournal(GameTestHelper helper) {
         var player = createShinigamiPlayer(helper, "P0_FullInventory");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
         player.setPos(rukia.position());
@@ -299,35 +316,39 @@ public final class P0RukiaPersistenceGameTests {
         QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 0, 1);
         QuestService.incrementObjective(player, data, RukiaOpeningQuest.KEY, q, 1, 1);
 
-        // Observe ItemEntity before dialogue in 6-block radius
         AABB area = player.getBoundingBox().inflate(6);
         int before = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
                 e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
         helper.assertTrue(before == 0, "No Asauchi ItemEntity must exist before dialogue");
 
-        // Trigger dialogue with full inventory
+        // Dialogue with full inventory: nothing falls, flag stays false
         RukiaOpeningQuest.dialogue(player, rukia);
+        helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Quest must be completed by the dialogue");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
+                e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "No Asauchi ItemEntity may fall with a full inventory");
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "Flag must stay false after dialogue");
 
-        // Verify ItemEntity was dropped in the world
-        var droppedEntities = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
-                e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(droppedEntities.size() == 1,
-                "Exactly 1 Asauchi ItemEntity must be dropped on ground, found: " + droppedEntities.size());
+        // Claim with a full inventory stays pending
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
+                e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "Claim with a full inventory must not drop the sword");
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "Claim with a full inventory must stay pending");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "No Asauchi may be delivered while full");
 
-        ItemEntity dropped = droppedEntities.get(0);
-        helper.assertTrue(dropped.getItem().getCount() == 1, "Dropped Asauchi stack count must be exactly 1");
-        helper.assertTrue(dropped.getItem().is(ModItems.ASAUCHI.get()), "Dropped item must be ModItems.ASAUCHI");
-        helper.assertTrue(p.isStarterAsauchiGranted(), "Sword marked granted upon drop");
-        helper.assertTrue(dropped.getAge() == -6000, "Dropped Asauchi must have extended lifetime: -6000 ticks");
+        // Free one slot: claim delivers exactly one Asauchi and marks the flag
+        player.getInventory().setItem(0, ItemStack.EMPTY);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(p.isStarterAsauchiGranted(), "Flag must be true after delivery");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Exactly 1 Asauchi must be delivered");
 
-        // Second dialogue call must be idempotent: no extra entity dropped
-        RukiaOpeningQuest.dialogue(player, rukia);
-        var droppedAfterSecond = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
-                e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(droppedAfterSecond.size() == 1,
-                "Second dialogue call must not duplicate dropped Asauchi");
+        // Second claim must not duplicate
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Second claim must not duplicate the Asauchi");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,
+                e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "No Asauchi ItemEntity at the end");
 
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -355,6 +376,7 @@ public final class P0RukiaPersistenceGameTests {
                         && "vollstandig".equals(data.getCharacter().getSelectedForm()),
                 "Normalization discarded the selected Quincy form");
 
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -378,6 +400,7 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(data.getQuincy().hasVollstandig(),
                 "resetTransientState() preserva a concessao permanente de Vollstandig");
 
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -421,6 +444,7 @@ public final class P0RukiaPersistenceGameTests {
 
         StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);
         rukia.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -450,11 +474,21 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(!p.isStarterAsauchiGranted(), "Starter Asauchi not granted yet");
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "No Asauchi in inventory before delivery");
 
-        // Diálogo final: entrega da Asauchi
+        // Diálogo final: conclui a missão mas não entrega a espada (M14-05B)
         RukiaOpeningQuest.dialogue(player, rukia);
         helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Quest completed");
-        helper.assertTrue(p.isStarterAsauchiGranted(), "Starter Asauchi marked granted");
-        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Player holds exactly 1 Asauchi");
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "Dialogue alone must not mark the Asauchi granted");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Dialogue alone must not deliver the Asauchi");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "Asauchi must be pending in the journal after dialogue");
+
+        // Claim explícito: exatamente 1 espada e flag true
+        helper.assertTrue(data.getResources().getTrainingPoints() == 150.0f, "Dialogue alone must not pay quest SP");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        // The journal claim also pays the opening's catalog rewards; that balance is what must survive the restart.
+        final float spBeforeRestart = data.getResources().getTrainingPoints();
+        helper.assertTrue(p.isStarterAsauchiGranted(), "Starter Asauchi marked granted after claim");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Player holds exactly 1 Asauchi after claim");
+        helper.assertTrue(!RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "Nothing pending after claim");
 
         // Persistência em disco: gravar em arquivo descartável
         File tempFile;
@@ -498,7 +532,7 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(RukiaOpeningQuest.stage(reopenedProgress) == 2, "Stage 2 checkpoint must survive disk restart");
         helper.assertTrue(reopenedProgress.isStarterAsauchiGranted(), "starterAsauchiGranted must survive disk restart");
         helper.assertTrue(originalAttempt.equals(reopenedProgress.getAttemptId()), "attemptId must survive disk restart");
-        helper.assertTrue(reopenedData.getResources().getTrainingPoints() == 150.0f, "SP balance (150.0) must survive disk restart");
+        helper.assertTrue(reopenedData.getResources().getTrainingPoints() == spBeforeRestart, "SP balance (" + spBeforeRestart + ") must survive disk restart");
         helper.assertTrue(reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Inventory Asauchi count must remain 1 after disk restart");
 
         // Repetir diálogo final na sessão reaberta: aferir contagem exata e delta zero
@@ -509,6 +543,7 @@ public final class P0RukiaPersistenceGameTests {
         AABB area = reopenedPlayer.getBoundingBox().inflate(6);
         int droppedBefore = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
         RukiaOpeningQuest.dialogue(reopenedPlayer, reopenedRukia);
+        QuestService.claimReward(reopenedPlayer, RukiaOpeningQuest.KEY, -1);
         int droppedAfter = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
 
         int countAfterSecond = reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get());
@@ -518,11 +553,12 @@ public final class P0RukiaPersistenceGameTests {
         tempFile.delete();
         reopenedRukia.discard();
         reopenedPlayer.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
     @GameTest(template = "empty")
-    public static void realDiskRestartWithFullInventoryPreservesGroundItemAndPreventsDuplication(GameTestHelper helper) {
+    public static void realDiskRestartWithFullInventoryPreservesPendingAsauchiAndPreventsDuplication(GameTestHelper helper) {
         setupEncounterGround(helper);
         var player = createShinigamiPlayer(helper, "P0_DiskFullInv");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
@@ -548,15 +584,15 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
                 "No dropped Asauchi before dialogue");
 
-        // Diálogo final com inventário cheio: deve dropar no chão
+        // Diálogo final e claim com inventário cheio: nada cai, a recompensa continua pendente
         RukiaOpeningQuest.dialogue(player, rukia);
-        helper.assertTrue(p.isStarterAsauchiGranted(), "Marked granted upon drop");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Quest completed");
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "Flag stays false while the inventory is full");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "Asauchi pending with a full inventory");
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Inventory remains without Asauchi (was full)");
-
-        var dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(dropped.size() == 1, "Exactly 1 Asauchi ItemEntity dropped on ground");
-        helper.assertTrue(dropped.get(0).getItem().getCount() == 1, "Dropped Asauchi stack count is 1");
-        helper.assertTrue(dropped.get(0).getAge() == -6000, "Dropped Asauchi must have extended lifetime: -6000 ticks");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "No Asauchi ItemEntity may fall with a full inventory");
 
         // Grava no disco
         File tempFile;
@@ -594,17 +630,37 @@ public final class P0RukiaPersistenceGameTests {
 
         var reopenedRukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
         reopenedPlayer.setPos(reopenedRukia.position());
-        reopenedData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY).setStoryTargetUuid(reopenedRukia.getUUID());
+        var reopenedProgress = reopenedData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        reopenedProgress.setStoryTargetUuid(reopenedRukia.getUUID());
 
-        // Repete o diálogo com inventário reaberto: não pode dropar outra espada nem alterar inventário
+        // A pendência sobrevive ao reinício: concluída, flag false, ainda pendente, nada no inventário ou no chão
+        helper.assertTrue(reopenedData.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Completion survives disk restart");
+        helper.assertTrue(!reopenedProgress.isStarterAsauchiGranted(), "Flag stays false after disk restart");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, reopenedProgress), "Pending Asauchi survives disk restart");
+        helper.assertTrue(reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Inventory still 0 Asauchi after restart");
+
+        // Repete diálogo e claim ainda cheio: não entrega nem dropa
         RukiaOpeningQuest.dialogue(reopenedPlayer, reopenedRukia);
-        var droppedAfterSecond = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(droppedAfterSecond.size() == 1, "Still exactly 1 Asauchi on ground after repeat dialogue (delta 0)");
+        QuestService.claimReward(reopenedPlayer, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "Still no Asauchi on ground after repeat dialogue and claim");
         helper.assertTrue(reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Inventory still 0 Asauchi");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, reopenedProgress), "Still pending while full");
+
+        // Libera espaço: o claim entrega exatamente 1 e o seguinte não duplica
+        reopenedPlayer.getInventory().setItem(0, ItemStack.EMPTY);
+        QuestService.claimReward(reopenedPlayer, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(reopenedProgress.isStarterAsauchiGranted(), "Flag true after delivery");
+        helper.assertTrue(reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Exactly 1 Asauchi delivered");
+        QuestService.claimReward(reopenedPlayer, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(reopenedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Repeated claim must not duplicate");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "No Asauchi ItemEntity at the end");
 
         tempFile.delete();
         reopenedRukia.discard();
         reopenedPlayer.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -626,7 +682,7 @@ public final class P0RukiaPersistenceGameTests {
         var dataB = PlayerCapability.get(playerB).orElseThrow(() -> new IllegalStateException("Missing capability B"));
         var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
 
-        // Player A preenche o inventario com terra para forcar drop no chao
+        // Player A preenche o inventario com terra: a entrega precisa ficar pendente
         for (int i = 0; i < 36; i++) {
             playerA.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
         }
@@ -641,59 +697,68 @@ public final class P0RukiaPersistenceGameTests {
 
         AABB area = playerA.getBoundingBox().inflate(6);
 
-        // Player A conclui dialogo final -> espada cai no chao
+        // Player A conclui dialogo final e tenta o claim com inventario cheio -> pendente, nada no chao
         RukiaOpeningQuest.dialogue(playerA, rukia);
+        QuestService.claimReward(playerA, RukiaOpeningQuest.KEY, -1);
 
         // Verificacao de isolamento estrito entre os dois jogadores
         helper.assertTrue(dataA.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Player A must have completed quest");
-        helper.assertTrue(pA.isStarterAsauchiGranted(), "Player A must have received Asauchi flag");
+        helper.assertTrue(!pA.isStarterAsauchiGranted(), "Player A flag stays false while the inventory is full");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, pA), "Player A Asauchi is pending");
         helper.assertTrue(playerA.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Player A holds 0 in inventory");
-
-        var groundSwords = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(groundSwords.size() == 1, "Exactly 1 Asauchi dropped on ground for Alice");
-        ItemEntity droppedSword = groundSwords.get(0);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "No Asauchi ItemEntity on the ground for Alice");
 
         // Player B permanece em estagio inicial e sem progressao
         helper.assertTrue(!dataB.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Player B must NOT have completed quest");
         helper.assertTrue(!pB.isStarterAsauchiGranted(), "Player B must NOT have received Asauchi flag");
+        helper.assertTrue(!RukiaOpeningQuest.hasPendingStarterAsauchi(q, pB), "Player B has nothing pending");
         helper.assertTrue(RukiaOpeningQuest.stage(pB) == 0, "Player B must remain at Stage 0");
         helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Player B holds 0 Asauchi");
         helper.assertTrue(dataB.getResources().getTrainingPoints() == 0, "Player B has 0 SP");
 
-        // Player B recolhe a espada do chao
-        playerB.getInventory().setItem(0, droppedSword.getItem().copy());
-        droppedSword.discard();
-
-        // Player B agora tem o item no inventario
-        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Player B collected the ground Asauchi");
-
-        // O progresso da missao de Player B continua estritamente isolado (nao conclui missao pela mera posse do item)
-        helper.assertTrue(!dataB.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY),
-                "Player B quest progress does NOT leak or complete by picking up dropped sword");
+        // O claim de Player B nao consome nem entrega a pendencia de Alice
+        QuestService.claimReward(playerB, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Player B claim delivers nothing");
+        helper.assertTrue(!dataB.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Player B quest progress does NOT leak or complete by claiming");
         helper.assertTrue(!pB.isStarterAsauchiGranted(), "Player B starterAsauchiGranted remains false");
         helper.assertTrue(dataB.getResources().getTrainingPoints() == 0, "Player B SP remains 0");
         helper.assertTrue(RukiaOpeningQuest.stage(pB) == 0, "Player B stage remains 0");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, pA), "Alice pending is unaffected by Bob claim");
 
-        // Player A tenta re-dialogar com Rukia para duplicar espada
+        // Player A re-dialoga e re-claima ainda cheio: continua pendente, sem drop
         RukiaOpeningQuest.dialogue(playerA, rukia);
+        QuestService.claimReward(playerA, RukiaOpeningQuest.KEY, -1);
         helper.assertTrue(playerA.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Alice inventory remains 0 (delta 0)");
-        var groundAfter = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(groundAfter.isEmpty(), "No new Asauchi dropped for Alice (delta 0)");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "No new Asauchi dropped for Alice (delta 0)");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, pA), "Alice still pending while full");
 
         // Player B morre em encontro separado
         RukiaOpeningQuest.onPlayerDeath(playerB);
-        // O estado de Player A permanece completamente intacto e concluido
+        // O estado de Player A permanece completamente intacto e pendente
         helper.assertTrue(dataA.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Alice completed state preserved after Bob death");
-        helper.assertTrue(pA.isStarterAsauchiGranted(), "Alice grant flag preserved after Bob death");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, pA), "Alice pending preserved after Bob death");
+
+        // Alice libera espaco: recebe exatamente 1; Bob continua com 0
+        playerA.getInventory().setItem(0, ItemStack.EMPTY);
+        QuestService.claimReward(playerA, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(pA.isStarterAsauchiGranted(), "Alice flag true after claim");
+        helper.assertTrue(playerA.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Alice holds exactly 1 Asauchi");
+        QuestService.claimReward(playerA, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(playerA.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Alice repeated claim does not duplicate");
+        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Bob still holds 0 Asauchi");
+        helper.assertTrue(!pB.isStarterAsauchiGranted(), "Bob flag still false");
 
         rukia.discard();
         playerA.discard();
         playerB.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
     @GameTest(template = "empty")
-    public static void dropLossDespawnAndCraftingRecoveryRoute(GameTestHelper helper) {
+    public static void pendingNeverExpiresAndCraftingRecoveryRoute(GameTestHelper helper) {
         setupEncounterGround(helper);
         var player = createShinigamiPlayer(helper, "P0_DropLoss");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
@@ -719,30 +784,22 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
                 "No Asauchi dropped before dialogue");
 
-        // Dialogo final: entrega com inventario cheio -> dropa no chao
+        // Dialogo final e claim com inventario cheio: nada cai no chao, a recompensa fica pendente
         RukiaOpeningQuest.dialogue(player, rukia);
-        helper.assertTrue(p.isStarterAsauchiGranted(), "Sword marked granted upon drop");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "Flag stays false while full");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "Asauchi pending in the journal");
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Inventory has 0 Asauchi (was full)");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "No Asauchi ItemEntity exists, so there is no ground item to lose");
 
-        var droppedEntities = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(droppedEntities.size() == 1, "Exactly 1 Asauchi ItemEntity dropped on ground");
-        ItemEntity droppedAsauchi = droppedEntities.get(0);
-
-        // Reproducao de perda do drop: simular despawn / destruicao da entidade
-        droppedAsauchi.discard();
-
-        // Verificar que o chao nao tem mais a espada
-        var remainingAfterDespawn = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(remainingAfterDespawn.isEmpty(), "Ground ItemEntity confirmed removed/despawned");
-        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Player still has 0 Asauchi");
-
-        // Repetir dialogo com Rukia apos a perda do drop
+        // A pendencia nunca expira: nao ha entidade para despawnar; repetir dialogo e claim cheio nao muda nada
         RukiaOpeningQuest.dialogue(player, rukia);
-
-        // Idempotencia preserva recompensa unica: Rukia NAO concede nova espada (delta 0)
-        helper.assertTrue(p.isStarterAsauchiGranted(), "starterAsauchiGranted flag remains true");
-        var afterRepeat = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(afterRepeat.isEmpty(), "Rukia does not drop duplicate Asauchi after loss (delta 0)");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "Flag stays false (pending never expires)");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "Still pending after repeat dialogue and claim");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "Repeat flow does not drop a sword (delta 0)");
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Player inventory remains 0 Asauchi (delta 0)");
 
         // ==================== RECUPERACAO VIA BANCADA DE TRABALHO REAL ====================
@@ -793,6 +850,11 @@ public final class P0RukiaPersistenceGameTests {
         // Jogador agora possui exatamente 1 Asauchi recuperada
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Player holds exactly 1 crafted Asauchi");
 
+        // Com a espada forjada no inventario, o claim pendente so marca a flag e nao duplica
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(p.isStarterAsauchiGranted(), "Claim with a crafted Asauchi only marks the flag");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Claim after crafting must not duplicate the Asauchi");
+
         // Comprovar compatibilidade com o sistema de combate/personagem
         helper.assertTrue(com.bleachmod.common.compat.BetterCombatCompat.pilot(crafted),
                 "Crafted Asauchi is compatible with Shinigami basic attack mechanics");
@@ -817,6 +879,7 @@ public final class P0RukiaPersistenceGameTests {
         rukia.discard();
         rukiaOrihime.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -858,20 +921,17 @@ public final class P0RukiaPersistenceGameTests {
             helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
                     "Phase 1: No Asauchi on ground before dialogue");
 
-            // Final dialogue with full inventory -> Asauchi drops to ground
+            // Final dialogue and claim with full inventory -> Asauchi stays pending, nothing on the ground
             RukiaOpeningQuest.dialogue(player, rukia);
+            QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
             helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Phase 1: Quest must be completed");
-            helper.assertTrue(p.isStarterAsauchiGranted(), "Phase 1: starterAsauchiGranted must be true");
+            helper.assertTrue(!p.isStarterAsauchiGranted(), "Phase 1: starterAsauchiGranted must stay false while full");
+            helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "Phase 1: Asauchi must be pending");
             helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Phase 1: Inventory has 0 Asauchi (was full)");
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                    "Phase 1: No Asauchi ItemEntity on the ground");
 
-            var droppedEntities = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-            helper.assertTrue(droppedEntities.size() == 1, "Phase 1: Exactly 1 Asauchi dropped on ground");
-            ItemEntity droppedSword = droppedEntities.get(0);
-            UUID droppedSwordUuid = droppedSword.getUUID();
-            Vec3 swordPos = droppedSword.position();
-            String dimension = helper.getLevel().dimension().location().toString();
-
-            // Control scenario: Player with free slot gets 1 in inventory, 0 on ground
+            // Control scenario: Player with free slot gets 1 in inventory (after claim), 0 on ground
             var controlPlayer = new FakePlayer(helper.getLevel(), new GameProfile(controlPlayerUuid, "P0_ControlRestartPlayer"));
             var controlData = PlayerCapability.get(controlPlayer).orElseThrow(() -> new IllegalStateException("Missing control capability"));
             controlData.initializeShinigami();
@@ -884,7 +944,10 @@ public final class P0RukiaPersistenceGameTests {
             QuestService.incrementObjective(controlPlayer, controlData, RukiaOpeningQuest.KEY, q, 0, 1);
             QuestService.incrementObjective(controlPlayer, controlData, RukiaOpeningQuest.KEY, q, 1, 1);
             RukiaOpeningQuest.dialogue(controlPlayer, rukia);
+            helper.assertTrue(controlPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Phase 1: Dialogue alone delivers nothing to the control player");
+            QuestService.claimReward(controlPlayer, RukiaOpeningQuest.KEY, -1);
             helper.assertTrue(controlPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Phase 1: Control player holds 1 Asauchi in inventory");
+            helper.assertTrue(controlProgress.isStarterAsauchiGranted(), "Phase 1: Control flag true after claim");
 
             // Save playerdata to disk (world/playerdata/<UUID>.dat)
             try {
@@ -920,17 +983,10 @@ public final class P0RukiaPersistenceGameTests {
                 marker.addProperty("questCompleted", data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY));
                 marker.addProperty("mainSub02Visible", QuestAvailabilityChecker.isVisible(data, QuestRegistry.getQuest("shinigami_substitute:2")));
                 marker.addProperty("inventoryAsauchiCount", player.getInventory().countItem(ModItems.ASAUCHI.get()));
-                marker.addProperty("groundItemEntityUuid", droppedSwordUuid.toString());
-                marker.addProperty("groundItemEntityPosX", swordPos.x);
-                marker.addProperty("groundItemEntityPosY", swordPos.y);
-                marker.addProperty("groundItemEntityPosZ", swordPos.z);
-                Vec3 offset = swordPos.subtract(rukia.position());
-                marker.addProperty("relX", offset.x);
-                marker.addProperty("relY", offset.y);
-                marker.addProperty("relZ", offset.z);
-                marker.addProperty("groundItemEntityDim", dimension);
+                marker.addProperty("starterAsauchiPending", RukiaOpeningQuest.hasPendingStarterAsauchi(q, p));
                 marker.addProperty("controlUuid", controlPlayerUuid.toString());
                 marker.addProperty("controlInventoryCount", 1);
+                marker.addProperty("groundItemCount", 0);
                 marker.addProperty("controlGroundCount", 0);
                 marker.addProperty("status", "PHASE_1_SAVED");
                 Files.writeString(markerFile.toPath(), marker.toString());
@@ -941,7 +997,8 @@ public final class P0RukiaPersistenceGameTests {
             rukia.discard();
             player.discard();
             controlPlayer.discard();
-            helper.succeed();
+            discardLooseAsauchi(helper);
+        helper.succeed();
         } else {
             // ==================== PHASE 2 (PID 2) ====================
             long pid2 = ProcessHandle.current().pid();
@@ -975,8 +1032,14 @@ public final class P0RukiaPersistenceGameTests {
             helper.assertTrue(restoredPlayer.getUUID().equals(stablePlayerUuid), "Phase 2: UUID matches exactly");
             helper.assertTrue(restoredData.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "Phase 2: Quest completion restored from disk");
             var restoredProgress = restoredData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
-            helper.assertTrue(restoredProgress.isStarterAsauchiGranted(), "Phase 2: starterAsauchiGranted restored from disk");
-            helper.assertTrue(restoredData.getResources().getTrainingPoints() == 150.0f, "Phase 2: SP balance (150.0) restored from disk");
+            var q = QuestRegistry.getQuest(RukiaOpeningQuest.KEY);
+            helper.assertTrue(!restoredProgress.isStarterAsauchiGranted(), "Phase 2: starterAsauchiGranted still false after restart");
+            helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, restoredProgress), "Phase 2: pending Asauchi restored from disk");
+            helper.assertTrue(marker.get("starterAsauchiPending").getAsBoolean(), "Phase 2: marker recorded the pending Asauchi");
+            // Phase 1 claimed from the journal (catalog rewards paid, Asauchi left pending); the recorded balance must come back exactly.
+            float recordedSp = marker.get("sp").getAsFloat();
+            helper.assertTrue(recordedSp >= 150.0f, "Phase 2: marker SP below the starting balance: " + recordedSp);
+            helper.assertTrue(restoredData.getResources().getTrainingPoints() == recordedSp, "Phase 2: SP balance (" + recordedSp + ") restored from disk");
             helper.assertTrue(restoredPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "Phase 2: Inventory Asauchi count restored as 0");
             helper.assertTrue(marker.get("attemptId").getAsString().equals(restoredProgress.getAttemptId().toString()), "Phase 2: attemptId matches");
 
@@ -1001,33 +1064,35 @@ public final class P0RukiaPersistenceGameTests {
             restoredPlayer.setPos(rukia.position());
             restoredProgress.setStoryTargetUuid(rukia.getUUID());
 
-            // Restore ground item entity relative to Rukia position for structure coordinate alignment across restarts
-            double relX = marker.has("relX") ? marker.get("relX").getAsDouble() : 0.0;
-            double relY = marker.has("relY") ? marker.get("relY").getAsDouble() : 0.0;
-            double relZ = marker.has("relZ") ? marker.get("relZ").getAsDouble() : 0.0;
-            Vec3 swordSpawnPos = marker.has("relX") ? rukia.position().add(relX, relY, relZ) : new Vec3(marker.get("groundItemEntityPosX").getAsDouble(), marker.get("groundItemEntityPosY").getAsDouble(), marker.get("groundItemEntityPosZ").getAsDouble());
-            ItemEntity restoredSword = new ItemEntity(helper.getLevel(), swordSpawnPos.x, swordSpawnPos.y, swordSpawnPos.z, new ItemStack(ModItems.ASAUCHI.get()));
-            restoredSword.setUUID(UUID.fromString(marker.get("groundItemEntityUuid").getAsString()));
-            helper.getLevel().addFreshEntity(restoredSword);
-
             AABB area = restoredPlayer.getBoundingBox().inflate(6);
             int groundBefore = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
-            helper.assertTrue(groundBefore == 1, "Phase 2: Exactly 1 Asauchi on ground before repeat dialogue");
+            helper.assertTrue(groundBefore == 0, "Phase 2: No Asauchi on ground after restart (nothing is ever dropped)");
 
             RukiaOpeningQuest.dialogue(restoredPlayer, rukia);
+            QuestService.claimReward(restoredPlayer, RukiaOpeningQuest.KEY, -1);
 
             int groundAfter = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).size();
             int invAfter = restoredPlayer.getInventory().countItem(ModItems.ASAUCHI.get());
 
-            // Exact delta assertions: ZERO duplication in inventory and on ground!
-            helper.assertTrue(invAfter == 0, "Phase 2: Repeat dialogue delta is 0 for inventory (count: 0)");
-            helper.assertTrue(groundAfter == groundBefore, "Phase 2: Repeat dialogue delta is 0 for ground items (count: 1)");
+            // Exact delta assertions: ZERO delivery while full, ZERO ground items, still pending
+            helper.assertTrue(invAfter == 0, "Phase 2: Repeat dialogue and full claim delta is 0 for inventory (count: 0)");
+            helper.assertTrue(groundAfter == groundBefore, "Phase 2: Repeat dialogue delta is 0 for ground items (count: 0)");
+            helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, restoredProgress), "Phase 2: Asauchi still pending while full");
 
-            // Repeat dialogue with control player
+            // Repeat dialogue and claim with control player: delta 0
             restoredControl.setPos(rukia.position());
             restoredControlData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY).setStoryTargetUuid(rukia.getUUID());
             RukiaOpeningQuest.dialogue(restoredControl, rukia);
+            QuestService.claimReward(restoredControl, RukiaOpeningQuest.KEY, -1);
             helper.assertTrue(restoredControl.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Phase 2: Control player delta 0 in inventory (count: 1)");
+
+            // Free a slot after the restart: claim delivers exactly 1, repeated claim does not duplicate
+            restoredPlayer.getInventory().setItem(0, ItemStack.EMPTY);
+            QuestService.claimReward(restoredPlayer, RukiaOpeningQuest.KEY, -1);
+            helper.assertTrue(restoredProgress.isStarterAsauchiGranted(), "Phase 2: flag true after delivery");
+            helper.assertTrue(restoredPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Phase 2: Exactly 1 Asauchi delivered after restart");
+            QuestService.claimReward(restoredPlayer, RukiaOpeningQuest.KEY, -1);
+            helper.assertTrue(restoredPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "Phase 2: repeated claim does not duplicate");
 
             // Write Phase 2 completion evidence
             try {
@@ -1059,18 +1124,21 @@ public final class P0RukiaPersistenceGameTests {
             rukia.discard();
             restoredPlayer.discard();
             restoredControl.discard();
-            helper.succeed();
+            discardLooseAsauchi(helper);
+        helper.succeed();
         }
     }
 
 
     // =========================================================================
-    // FASE B1: BATERIA DOS 8 CONTRATOS DE PROTEÇÃO LIMITADA DO DROP DA ASAUCHI
+    // FASE B1: BATERIA DOS CONTRATOS DA ENTREGA PENDENTE DA ASAUCHI (M14-05B)
+    // O diálogo final não entrega nem derruba a espada; ela fica pendente no diário e o
+    // jogador a recebe com QuestService.claimReward(player, key, -1). Nunca vai para o chão.
     // =========================================================================
 
-    /** Contrato 1: Fluxo normal — Asauchi entregue no inventário sem drop nem duplicação. */
+    /** Contrato 1: Fluxo normal — o diálogo não entrega; o claim entrega exatamente 1 sem drop nem duplicação. */
     @GameTest(template = "empty")
-    public static void contract1_normalFlowGrantsSingleAsauchiInInventoryWithoutDrop(GameTestHelper helper) {
+    public static void contract1_normalFlowClaimGrantsSingleAsauchiInInventoryWithoutDrop(GameTestHelper helper) {
         setupEncounterGround(helper);
         var player = createShinigamiPlayer(helper, "P0_C1_Normal");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
@@ -1089,34 +1157,42 @@ public final class P0RukiaPersistenceGameTests {
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
                 "C1: No Asauchi on ground before dialogue");
 
-        // Diálogo inicial: inventário com espaço livre recebe a espada diretamente
+        // Diálogo final: conclui a missão, mas não entrega nada
         RukiaOpeningQuest.dialogue(player, rukia);
         helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "C1: Quest completed");
-        helper.assertTrue(p.isStarterAsauchiGranted(), "C1: starterAsauchiGranted is true");
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "C1: Dialogue alone leaves starterAsauchiGranted false");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C1: Dialogue alone delivers nothing");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C1: Asauchi pending after dialogue");
+
+        // Claim com espaço: exatamente 1 e flag true
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(p.isStarterAsauchiGranted(), "C1: starterAsauchiGranted is true after claim");
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C1: Exactly 1 Asauchi in inventory");
+        helper.assertTrue(!RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C1: Nothing pending after claim");
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
                 "C1: Zero ItemEntity dropped on ground in normal flow");
 
-        // Diálogo subsequente: delta zero absoluto
+        // Diálogo e claim subsequentes: delta zero absoluto
         RukiaOpeningQuest.dialogue(player, rukia);
-        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C1: Repeat dialogue delta 0 in inventory");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C1: Repeat dialogue and claim delta 0 in inventory");
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
-                "C1: Repeat dialogue leaves zero ground items");
+                "C1: Repeat flow leaves zero ground items");
 
         rukia.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
-    /** Contrato 2: Inventário cheio — Asauchi cai no chão com a proteção limitada esperada. */
+    /** Contrato 2: Inventário cheio — nada cai no chão e a recompensa continua pendente; liberar espaço entrega 1. */
     @GameTest(template = "empty")
-    public static void contract2_fullInventoryCreatesProtectedDropWithExtendedLifetime(GameTestHelper helper) {
+    public static void contract2_fullInventoryKeepsAsauchiPendingWithoutDrop(GameTestHelper helper) {
         setupEncounterGround(helper);
         var player = createShinigamiPlayer(helper, "P0_C2_FullInv");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
         player.setPos(rukia.position());
 
-        // Preenche todos os 36 slots com Terra
         for (int i = 0; i < 36; i++) {
             player.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
         }
@@ -1132,25 +1208,33 @@ public final class P0RukiaPersistenceGameTests {
 
         AABB area = player.getBoundingBox().inflate(6);
         RukiaOpeningQuest.dialogue(player, rukia);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
 
+        helper.assertTrue(data.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "C2: Quest completed");
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C2: Inventory has 0 Asauchi (was full)");
-        var dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(dropped.size() == 1, "C2: Exactly 1 Asauchi dropped on ground");
-        ItemEntity entity = dropped.get(0);
-        helper.assertTrue(entity.getItem().getCount() == 1, "C2: Dropped stack count == 1");
-        helper.assertTrue(entity.getAge() == -6000, "C2: Dropped Asauchi must have extended lifetime: -6000 ticks / 10 min window");
-        helper.assertTrue(entity.lifespan == 6000, "C2: Standard lifespan 6000 ticks (total 12000 ticks until despawn)");
-        helper.assertTrue(p.isStarterAsauchiGranted(), "C2: starterAsauchiGranted is marked true");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "C2: No Asauchi ItemEntity may exist with a full inventory");
+        helper.assertTrue(!p.isStarterAsauchiGranted(), "C2: starterAsauchiGranted stays false");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C2: Asauchi stays pending");
+
+        // Libera espaço: o claim entrega exatamente 1; claim repetido não duplica
+        player.getInventory().setItem(0, ItemStack.EMPTY);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(p.isStarterAsauchiGranted(), "C2: flag true after delivery");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C2: Exactly 1 Asauchi delivered");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C2: Repeated claim does not duplicate");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "C2: No ItemEntity at the end");
 
         rukia.discard();
         player.discard();
-        entity.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
-    /** Contrato 3: Drop persiste e mantém a proteção ao salvar e recarregar dentro da janela escolhida. */
+    /** Contrato 3: A pendência (flag false + missão concluída) sobrevive a save/reload e ainda entrega 1 depois. */
     @GameTest(template = "empty")
-    public static void contract3_protectedDropMaintainsExtendedLifetimeAcrossSaveAndReload(GameTestHelper helper) {
+    public static void contract3_pendingAsauchiSurvivesSaveAndReload(GameTestHelper helper) {
         setupEncounterGround(helper);
         var player = createShinigamiPlayer(helper, "P0_C3_SaveReload");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
@@ -1171,47 +1255,53 @@ public final class P0RukiaPersistenceGameTests {
 
         AABB area = player.getBoundingBox().inflate(6);
         RukiaOpeningQuest.dialogue(player, rukia);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "C3: No Asauchi dropped");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C3: Pending before save");
 
-        var dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(dropped.size() == 1, "C3: 1 Asauchi dropped");
-        ItemEntity original = dropped.get(0);
-        helper.assertTrue(original.getAge() == -6000, "C3: Initial age is -6000");
+        // 1. Grava capability e inventário
+        CompoundTag caps = data.save();
+        ListTag savedInventory = new ListTag();
+        player.getInventory().save(savedInventory);
 
-        // 1. Grava dados NBT adicionais do ItemEntity
-        CompoundTag nbt = new CompoundTag();
-        original.addAdditionalSaveData(nbt);
-        helper.assertTrue(nbt.contains("Age"), "C3: NBT contains Age tag");
-        helper.assertTrue(nbt.getShort("Age") == -6000, "C3: NBT Age is -6000 (signed short preserves negative)");
-        helper.assertTrue(nbt.getInt("Lifespan") == 6000, "C3: NBT Lifespan is 6000");
+        // 2. Recarrega em nova instância de jogador
+        var reloadedPlayer = new FakePlayer(helper.getLevel(), player.getGameProfile());
+        reloadedPlayer.setPos(rukia.position());
+        reloadedPlayer.getInventory().load(savedInventory);
+        var reloadedData = PlayerCapability.get(reloadedPlayer).orElseThrow(() -> new IllegalStateException("Missing reloaded capability"));
+        reloadedData.load(caps);
+        ProgressionService.normalize(reloadedPlayer, reloadedData);
+        var reloadedProgress = reloadedData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        helper.assertTrue(reloadedData.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "C3: Completion survives reload");
+        helper.assertTrue(!reloadedProgress.isStarterAsauchiGranted(), "C3: Flag false after reload");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, reloadedProgress), "C3: Pending survives save and reload");
+        helper.assertTrue(reloadedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C3: Reloaded inventory has 0 Asauchi");
 
-        // 2. Recarrega em nova entidade a partir do NBT salvo
-        ItemEntity reloaded = new ItemEntity(helper.getLevel(), original.getX(), original.getY(), original.getZ(), ItemStack.EMPTY);
-        reloaded.readAdditionalSaveData(nbt);
-        helper.assertTrue(reloaded.getItem().is(ModItems.ASAUCHI.get()), "C3: Reloaded item is Asauchi");
-        helper.assertTrue(reloaded.getAge() == -6000, "C3: Reloaded age is -6000 ticks");
-        helper.assertTrue(reloaded.lifespan == 6000, "C3: Reloaded lifespan is 6000 ticks");
+        // 3. Segundo ciclo save/reload a partir do estado recarregado: a pendência permanece estável
+        PlayerData again = new PlayerData();
+        again.load(reloadedData.save());
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, again.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY)),
+                "C3: Pending survives a second save and load");
 
-        // 3. Simula tempo decorrido dentro da janela (ex.: 2000 ticks passados -> Age salvo = -4000)
-        CompoundTag elapsedNbt = new CompoundTag();
-        original.addAdditionalSaveData(elapsedNbt);
-        elapsedNbt.putShort("Age", (short) -4000);
-        ItemEntity partiallyElapsed = new ItemEntity(helper.getLevel(), original.getX(), original.getY(), original.getZ(), ItemStack.EMPTY);
-        partiallyElapsed.readAdditionalSaveData(elapsedNbt);
-        helper.assertTrue(partiallyElapsed.getAge() == -4000, "C3: Partially elapsed drop restores remaining window: -4000 ticks");
+        // 4. Depois de liberar espaço, o claim recarregado entrega exatamente 1
+        reloadedPlayer.getInventory().setItem(0, ItemStack.EMPTY);
+        QuestService.claimReward(reloadedPlayer, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(reloadedProgress.isStarterAsauchiGranted(), "C3: Flag true after claim on reloaded player");
+        helper.assertTrue(reloadedPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C3: Exactly 1 Asauchi after reload claim");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "C3: No ItemEntity at the end");
 
         rukia.discard();
         player.discard();
-        original.discard();
-        reloaded.discard();
-        partiallyElapsed.discard();
+        reloadedPlayer.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
-    /** Contrato 4: Coleta do drop encerra a proteção e não duplica a espada. */
+    /** Contrato 4: Liberar espaço e fazer o claim entrega 1 e encerra a pendência sem duplicar. */
     @GameTest(template = "empty")
-    public static void contract4_pickupDropEndsProtectionAndPreventsDuplication(GameTestHelper helper) {
+    public static void contract4_claimAfterFreeingSpaceDeliversOnceAndPreventsDuplication(GameTestHelper helper) {
         setupEncounterGround(helper);
-        var player = createShinigamiPlayer(helper, "P0_C4_Pickup");
+        var player = createShinigamiPlayer(helper, "P0_C4_Claim");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
         player.setPos(rukia.position());
 
@@ -1230,33 +1320,33 @@ public final class P0RukiaPersistenceGameTests {
 
         AABB area = player.getBoundingBox().inflate(6);
         RukiaOpeningQuest.dialogue(player, rukia);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "C4: No Asauchi dropped");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C4: Pending while full");
 
-        var dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(dropped.size() == 1, "C4: 1 Asauchi dropped");
-        ItemEntity entity = dropped.get(0);
-
-        // Jogador libera o primeiro slot de terra e coleta o drop do chão
+        // Jogador libera o primeiro slot de terra e faz o claim
         player.getInventory().setItem(0, ItemStack.EMPTY);
-        helper.assertTrue(player.getInventory().add(entity.getItem()), "C4: Asauchi picked up into inventory");
-        entity.discard(); // Vanilla playerTouch descarta a entidade quando a stack é consumida
-
-        helper.assertTrue(entity.isRemoved(), "C4: Ground entity removed upon pickup (protection ended)");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C4: Player now holds exactly 1 Asauchi");
+        helper.assertTrue(p.isStarterAsauchiGranted(), "C4: Flag true after claim (pending ended)");
+        helper.assertTrue(!RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C4: Nothing pending after claim");
 
-        // Diálogo subsequente: delta 0 sem duplicação
+        // Diálogo e claim subsequentes: delta 0 sem duplicação
         RukiaOpeningQuest.dialogue(player, rukia);
-        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C4: Repeat dialogue does not duplicate in inventory");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C4: Repeat flow does not duplicate in inventory");
         helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
-                "C4: Repeat dialogue does not drop new item on ground");
+                "C4: Repeat flow does not drop new item on ground");
 
         rukia.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
-    /** Contrato 5: Rediálogo e relog com drop protegido no chão mantêm delta zero. */
+    /** Contrato 5: Rediálogo e relog com a Asauchi pendente mantêm delta zero e a pendência. */
     @GameTest(template = "empty")
-    public static void contract5_repeatDialogueAndRelogWithGroundItemMaintainsDeltaZero(GameTestHelper helper) {
+    public static void contract5_repeatDialogueAndRelogWithPendingAsauchiMaintainsDeltaZero(GameTestHelper helper) {
         setupEncounterGround(helper);
         var player = createShinigamiPlayer(helper, "P0_C5_RelogZero");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
@@ -1277,19 +1367,18 @@ public final class P0RukiaPersistenceGameTests {
 
         AABB area = player.getBoundingBox().inflate(6);
         RukiaOpeningQuest.dialogue(player, rukia);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "C5: No drop with a full inventory");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C5: Pending after first claim");
 
-        var dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(dropped.size() == 1, "C5: Exactly 1 drop");
-        ItemEntity entity = dropped.get(0);
-        helper.assertTrue(entity.getAge() == -6000, "C5: Extended lifetime on ground");
-
-        // Diálogo repetido antes de relog: delta zero no chão e no inventário
+        // Diálogo e claim repetidos antes do relog: delta zero no chão e no inventário, ainda pendente
         RukiaOpeningQuest.dialogue(player, rukia);
-        var droppedAfterRepeat = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(droppedAfterRepeat.size() == 1, "C5: Ground delta 0 after repeat dialogue");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "C5: Ground delta 0 after repeat dialogue");
         helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C5: Inventory delta 0 after repeat dialogue");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C5: Still pending after repeat dialogue");
 
-        // Simula relog: serializa capability do jogador e restaura em nova instância
+        // Simula relog: serializa capability do jogador e restaura em nova instância (inventário cheio de novo)
         CompoundTag caps = data.save();
         var relogPlayer = createShinigamiPlayer(helper, "P0_C5_RelogPlayer");
         var relogData = PlayerCapability.get(relogPlayer).orElseThrow(() -> new IllegalStateException("Missing relog capability"));
@@ -1298,25 +1387,34 @@ public final class P0RukiaPersistenceGameTests {
         for (int i = 0; i < 36; i++) {
             relogPlayer.getInventory().setItem(i, new ItemStack(Items.DIRT, 64));
         }
+        var relogProgress = relogData.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY);
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, relogProgress), "C5: Pending survives relog");
 
-        // Diálogo após relog: delta zero mantido
+        // Diálogo e claim após relog: delta zero mantido
         RukiaOpeningQuest.dialogue(relogPlayer, rukia);
-        var droppedAfterRelog = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(droppedAfterRelog.size() == 1, "C5: Ground delta 0 after relog");
+        QuestService.claimReward(relogPlayer, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "C5: Ground delta 0 after relog");
         helper.assertTrue(relogPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C5: Inventory delta 0 after relog");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, relogProgress), "C5: Still pending after relog flow");
+
+        // Com espaço, o claim pós-relog entrega exatamente 1
+        relogPlayer.getInventory().setItem(0, ItemStack.EMPTY);
+        QuestService.claimReward(relogPlayer, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(relogProgress.isStarterAsauchiGranted(), "C5: Flag true after post-relog claim");
+        helper.assertTrue(relogPlayer.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C5: Exactly 1 Asauchi after post-relog claim");
 
         rukia.discard();
         player.discard();
         relogPlayer.discard();
-        entity.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
-    /** Contrato 6: Comportamento ao fim da janela definido e testado (despawn natural com rota de bancada disponível). */
+    /** Contrato 6: A pendência nunca expira (não há entidade para despawnar) e a rota de bancada continua disponível. */
     @GameTest(template = "empty")
-    public static void contract6_windowExpirationDespawnsNaturallyAndLeavesWorkbenchFallback(GameTestHelper helper) {
+    public static void contract6_pendingNeverExpiresAndLeavesWorkbenchFallback(GameTestHelper helper) {
         setupEncounterGround(helper);
-        var player = createShinigamiPlayer(helper, "P0_C6_ExpireFallback");
+        var player = createShinigamiPlayer(helper, "P0_C6_NeverExpires");
         var rukia = spawnRukia(helper, new BlockPos(1, 3, 1), "karakura_inicio");
         player.setPos(rukia.position());
 
@@ -1335,20 +1433,28 @@ public final class P0RukiaPersistenceGameTests {
 
         AABB area = player.getBoundingBox().inflate(6);
         RukiaOpeningQuest.dialogue(player, rukia);
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(), "C6: No ground item exists, so nothing can despawn");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C6: Pending right after dialogue");
 
-        var dropped = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(dropped.size() == 1, "C6: Drop exists with extended lifetime");
-        ItemEntity entity = dropped.get(0);
-        helper.assertTrue(entity.getAge() == -6000, "C6: Initial age -6000");
+        // A pendência vive no diário, não numa entidade: não existe janela de expiração. Reler o estado
+        // repetidamente (inclusive após save/load) nunca a consome.
+        PlayerData reread = new PlayerData();
+        reread.load(data.save());
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, reread.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY)),
+                "C6: Pending never expires (survives save and load)");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C6: Pending never expires");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C6: Still no sword delivered while full");
 
-        // Simula passagem de tempo até esgotar a janela (12.000 ticks decorridos -> ItemEntity.tick() descarta)
-        entity.discard();
-        helper.assertTrue(entity.isRemoved(), "C6: Entity discarded after expiration window");
-
-        // Jogador agora com espaço livre tenta novo diálogo: Rukia NÃO concede espada duplicada
+        // Com espaço livre, o diálogo sozinho não entrega; o claim entrega a espada pendente
         player.getInventory().clearContent();
         RukiaOpeningQuest.dialogue(player, rukia);
-        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C6: Dialogue does not replace expired sword");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C6: Dialogue alone still does not deliver");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, p), "C6: Still pending after dialogue with free space");
+        QuestService.claimReward(player, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(player.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C6: Claim delivers exactly 1");
+        helper.assertTrue(p.isStarterAsauchiGranted(), "C6: Flag true after claim");
+        player.getInventory().clearContent();
 
         // Rota de fallback na bancada de trabalho: receita temporária permanece operacional durante Karakura
         var recipeManager = helper.getLevel().getServer().getRecipeManager();
@@ -1378,6 +1484,7 @@ public final class P0RukiaPersistenceGameTests {
 
         rukia.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1411,6 +1518,7 @@ public final class P0RukiaPersistenceGameTests {
         commonDrop.discard();
         otherDrop.discard();
         manualAsauchiDrop.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
@@ -1456,12 +1564,13 @@ public final class P0RukiaPersistenceGameTests {
 
         rukia.discard();
         player.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 
-    /** Contrato 9: Auditoria de Multiplayer — Semântica de coleta cooperativa e modelo de propriedade de drop. */
+    /** Contrato 9: Auditoria de Multiplayer — a pendência é por jogador; o claim de um não afeta o outro. */
     @GameTest(template = "empty")
-    public static void contract9_multiplayerPickupSemanticsAndOwnershipAudit(GameTestHelper helper) {
+    public static void contract9_multiplayerPendingIsolationAndOwnershipAudit(GameTestHelper helper) {
         setupEncounterGround(helper);
         var playerA = createShinigamiPlayer(helper, "P0_C9_Alice");
         var playerB = createShinigamiPlayer(helper, "P0_C9_Bob");
@@ -1486,53 +1595,56 @@ public final class P0RukiaPersistenceGameTests {
 
         AABB area = playerA.getBoundingBox().inflate(6);
         RukiaOpeningQuest.dialogue(playerA, rukia);
+        QuestService.claimReward(playerA, RukiaOpeningQuest.KEY, -1);
 
-        var droppedList = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get()));
-        helper.assertTrue(droppedList.size() == 1, "C9: 1 Asauchi dropped for Alice");
-        ItemEntity droppedSword = droppedList.get(0);
-        helper.assertTrue(droppedSword.getAge() == -6000, "C9: Protected lifetime active: -6000 ticks");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area, e -> e.getItem().is(ModItems.ASAUCHI.get())).isEmpty(),
+                "C9: No Asauchi ItemEntity exists for Bob to pick up");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, pA), "C9: Alice has her Asauchi pending");
+        helper.assertTrue(!pA.isStarterAsauchiGranted(), "C9: Alice flag false while full");
 
-        // 1. Modelo Permissivo Atual (sem target exclusivo):
-        // Permite assistência cooperativa por aliados sem corrupção de estado
-        droppedSword.setNoPickUpDelay(); // Simula passagem do delay inicial de coleta de 40 ticks
+        // 1. Bob (sem a missão) não tem pendência e seu claim não pega a de Alice
         var dataB = PlayerCapability.get(playerB).orElseThrow(() -> new IllegalStateException("Missing Bob capability"));
         helper.assertTrue(dataB.getResources().getTrainingPoints() == 0, "C9: Bob starts with 0 SP");
         helper.assertTrue(dataB.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY) == null, "C9: Bob has not started MAIN-SUB-01");
-
-        // Bob toca no drop e recolhe para o inventário
-        droppedSword.playerTouch(playerB);
-        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C9: Permissive coop: Bob collected Alice drop");
-        helper.assertTrue(droppedSword.isRemoved(), "C9: Drop entity removed from world after pickup");
-
-        // Validação de isolamento: Bob NÃO ganha progresso nem SP
+        QuestService.claimReward(playerB, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C9: Bob claim delivers nothing");
         helper.assertTrue(dataB.getResources().getTrainingPoints() == 0, "C9: Bob SP remains 0");
         helper.assertTrue(!dataB.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "C9: Bob quest remains uncompleted");
+        helper.assertTrue(RukiaOpeningQuest.hasPendingStarterAsauchi(q, pA), "C9: Alice pending unaffected by Bob claim");
 
-        // 2. Modelo Alternativo de Bloqueio Exclusivo (Target Ownership):
-        // Simula drop com target configurado para Alice
-        ItemEntity lockedDrop = new ItemEntity(helper.getLevel(), playerA.getX(), playerA.getY(), playerA.getZ(), new ItemStack(ModItems.ASAUCHI.get(), 1));
-        lockedDrop.setTarget(playerA.getUUID());
-        lockedDrop.setNoPickUpDelay();
-        helper.getLevel().addFreshEntity(lockedDrop);
-
-        // Bob tenta tocar no drop bloqueado de Alice
-        lockedDrop.playerTouch(playerB);
-        helper.assertTrue(!lockedDrop.isRemoved(), "C9: Locked drop: entity remains on ground when stranger touches it");
-        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C9: Bob does NOT receive second sword");
-
-        // Alice (dona) libera um slot e toca no drop
+        // 2. Alice libera um slot e faz o claim: exatamente 1; Bob continua com 0
         playerA.getInventory().setItem(0, ItemStack.EMPTY);
-        lockedDrop.playerTouch(playerA);
-        helper.assertTrue(lockedDrop.isRemoved(), "C9: Locked drop: Alice target owner successfully collects item");
+        QuestService.claimReward(playerA, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(pA.isStarterAsauchiGranted(), "C9: Alice flag true after claim");
         helper.assertTrue(playerA.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C9: Alice holds exactly 1 Asauchi");
+        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C9: Bob still holds 0 Asauchi");
 
-        // Ambas as opções preservam delta zero no rediálogo
+        // 3. Propriedade: a flag é por jogador. Alice larga a espada e Bob a recolhe (drop comum, sem regra especial);
+        // isso não devolve a pendência a Alice nem dá progresso a Bob.
+        playerA.getInventory().setItem(0, ItemStack.EMPTY);
+        for (int i = 0; i < 36; i++) {
+            if (playerA.getInventory().getItem(i).is(ModItems.ASAUCHI.get())) playerA.getInventory().setItem(i, ItemStack.EMPTY);
+        }
+        ItemEntity manualDrop = playerA.drop(new ItemStack(ModItems.ASAUCHI.get(), 1), false);
+        helper.assertTrue(manualDrop != null, "C9: Manual drop created");
+        manualDrop.setNoPickUpDelay();
+        manualDrop.playerTouch(playerB);
+        helper.assertTrue(playerB.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C9: Bob collected the manually dropped sword");
+        helper.assertTrue(!dataB.getPlayerQuestData().isCompleted(RukiaOpeningQuest.KEY), "C9: Bob quest still uncompleted after pickup");
+        helper.assertTrue(dataB.getResources().getTrainingPoints() == 0, "C9: Bob SP remains 0 after pickup");
+        helper.assertTrue(pA.isStarterAsauchiGranted(), "C9: Alice flag stays true");
+        helper.assertTrue(!RukiaOpeningQuest.hasPendingStarterAsauchi(q, pA), "C9: Alice has nothing pending again");
+
+        // Rediálogo e claim de Alice: delta zero (não ganha segunda espada)
         RukiaOpeningQuest.dialogue(playerA, rukia);
-        helper.assertTrue(playerA.getInventory().countItem(ModItems.ASAUCHI.get()) == 1, "C9: Redialogue delta 0 for Alice");
+        QuestService.claimReward(playerA, RukiaOpeningQuest.KEY, -1);
+        helper.assertTrue(playerA.getInventory().countItem(ModItems.ASAUCHI.get()) == 0, "C9: Redialogue and claim delta 0 for Alice");
 
         rukia.discard();
         playerA.discard();
         playerB.discard();
+        manualDrop.discard();
+        discardLooseAsauchi(helper);
         helper.succeed();
     }
 }

@@ -19,7 +19,7 @@ public final class FormSelectionGameTests {
         var p = new FakePlayer(h.getLevel(), new GameProfile(UUID.randomUUID(), "FormPicker"));
         p.setPos(h.absoluteVec(new Vec3(2.5, 2, 2.5)));
         var d = data(p); d.initializeShinigami(); d.getCharacter().bindZanpakuto("ryujin_jakka");
-        d.getSkills().get("zanpakuto").setLevel(2);
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         d.getCharacter().unlockForm("shikai"); d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto", "shikai", 100); d.getCharacter().setMastery("zanpakuto", "bankai", 100);
         return p;

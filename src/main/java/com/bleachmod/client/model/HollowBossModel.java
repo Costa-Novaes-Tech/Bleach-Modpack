@@ -73,8 +73,8 @@ public final class HollowBossModel extends GeoModel<HollowBossEntity> {
     private static void rotation(GeoBone bone,Quaternionf q,float fade) {
         var e=TwoBonePose.eulerZYX(q);bone.setRotX(e.x*fade);bone.setRotY(e.y*fade);bone.setRotZ(e.z*fade);
     }
-    private static Vector3f pivot(GeoBone b) { return new Vector3f(b.getPivotX(),b.getPivotY(),b.getPivotZ()); }
-    private static Matrix4f matrix(GeoBone b) {
+    static Vector3f pivot(GeoBone b) { return new Vector3f(b.getPivotX(),b.getPivotY(),b.getPivotZ()); }
+    static Matrix4f matrix(GeoBone b) {
         if(b==null)return new Matrix4f();
         return matrix(b.getParent()).translate(-b.getPosX(),b.getPosY(),b.getPosZ())
                 .translate(b.getPivotX(),b.getPivotY(),b.getPivotZ())

@@ -7,5 +7,9 @@ public final class BenihimePolicy {
             HADO91_TICKS=24,HADO91_MAX_TARGETS=8,HADO91_SPEARS=6;
     public static final float SHIELD_CAPACITY=24,SHIELD_REDUCTION=.85F,SHOT_DAMAGE=8,BLAST_DAMAGE=14,INCISION_DAMAGE=12,
             SELF_REGEN=1,ALLY_REGEN=1,HEAL_PULSE=2,EXPOSURE=.2F,MELEE_BONUS=.3F,HADO91_DAMAGE=16;
+    /** Blocks the crescent of Nake does per tick. */
+    public static final double SHOT_STEP=1.2;
+    /** Radius of the net, so many ticks after it bound. */
+    public static double netRadius(double age){return Math.max(1.4,NET_RADIUS*(1-age/NET_TICKS));}
     private BenihimePolicy() { }
 }

@@ -6,6 +6,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -22,6 +23,8 @@ import net.minecraft.world.phys.*;
 import software.bernie.geckolib.core.animation.*;
 import java.util.*;
 import com.bleachmod.common.visual.HollowBossEntrance;
+import com.bleachmod.Reference;
+import com.bleachmod.common.quest.MissionDifficultyService;
 
 /** First story boss. All attack timing/damage is authoritative on the server. */
 public class HollowBossEntity extends HollowEntity {
@@ -33,8 +36,13 @@ public class HollowBossEntity extends HollowEntity {
     private static final EntityDataAccessor<Integer> ATTACK_TICK = SynchedEntityData.defineId(HollowBossEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> INTRO_TICK = SynchedEntityData.defineId(HollowBossEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> INTRO_YAW = SynchedEntityData.defineId(HollowBossEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Optional<UUID>> OPENING_VIEWER =
+            SynchedEntityData.defineId(HollowBossEntity.class, EntityDataSerializers.OPTIONAL_UUID);
     private boolean entranceAdded;
     private long introSyncTime;
+    private ServerPlayer openingViewer;
+    private Vec3 openingMark;
+    private float openingYaw;
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.boss.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.boss.walk");
     private static final RawAnimation[] ACTIONS = {IDLE,
@@ -46,6 +54,9 @@ public class HollowBossEntity extends HollowEntity {
     private Vec3 chargeDirection = Vec3.ZERO, previousChargePosition = Vec3.ZERO;
     private Vec3 impactPosition = Vec3.ZERO;
     private final Set<UUID> chargeHits = new HashSet<>();
+    /** Real ticks since the attack began; the synced attack tick is the logical clock (windup scaled by mission difficulty). */
+    private int realAttackAge, windupBase, windupReal;
+    private boolean missionHealthApplied;
 
     public HollowBossEntity(EntityType<? extends HollowBossEntity> type, Level level) { super(type, level); }
 
@@ -55,10 +66,51 @@ public class HollowBossEntity extends HollowEntity {
         entityData.define(ATTACK_TICK, 0);
         entityData.define(INTRO_TICK, 0);
         entityData.define(INTRO_YAW, 0F);
+        entityData.define(OPENING_VIEWER, Optional.empty());
     }
     public boolean isEntering() { return isAlive() && getEntranceTick() < HollowBossEntrance.DURATION; }
     public int getEntranceTick() { return entityData.get(INTRO_TICK); }
     public float getEntranceYaw() { return entityData.get(INTRO_YAW); }
+    public boolean hasOpeningViewer(UUID viewer) {
+        return isEntering() && entityData.get(OPENING_VIEWER).filter(viewer::equals).isPresent();
+    }
+
+    public void stageOpeningViewer(ServerPlayer player, Vec3 mark, float yaw) {
+        openingViewer = player;
+        openingMark = mark;
+        openingYaw = yaw;
+        player.stopRiding();
+        player.stopUsingItem();
+        player.setSprinting(false);
+        holdOpeningViewer();
+        if (openingViewer != null) entityData.set(OPENING_VIEWER, Optional.of(player.getUUID()));
+    }
+
+    private void holdOpeningViewer() {
+        if (openingViewer == null) return;
+        if (!openingViewer.isAlive() || openingViewer.isRemoved() || openingViewer.hasDisconnected()
+                || openingViewer.level() != level()) {
+            clearOpeningViewer();
+            return;
+        }
+        if (openingViewer.position().distanceToSqr(openingMark) > 0.0001
+                || Math.abs(Mth.wrapDegrees(openingViewer.getYRot() - openingYaw)) > 0.1
+                || Math.abs(openingViewer.getXRot()) > 0.1) {
+            if (openingViewer instanceof net.minecraftforge.common.util.FakePlayer) {
+                openingViewer.moveTo(openingMark.x, openingMark.y, openingMark.z, openingYaw, 0);
+            } else {
+                openingViewer.connection.teleport(openingMark.x, openingMark.y, openingMark.z, openingYaw, 0);
+            }
+        }
+        openingViewer.setDeltaMovement(Vec3.ZERO);
+        openingViewer.fallDistance = 0;
+    }
+
+    private void clearOpeningViewer() {
+        openingViewer = null;
+        openingMark = null;
+        entityData.set(OPENING_VIEWER, Optional.empty());
+    }
     public float getEntranceAge(float partial) {
         return Math.min(HollowBossEntrance.DURATION, getEntranceTick()
                 + (level().isClientSide ? Math.min(2, Math.max(0, level().getGameTime() - introSyncTime)) : 0) + partial);
@@ -76,7 +128,10 @@ public class HollowBossEntity extends HollowEntity {
     }
     /** Used by isolated combat fixtures that start after the entrance. Never replays a saved boss. */
     public void finishEntrance() {
-        if (!level().isClientSide) entityData.set(INTRO_TICK, HollowBossEntrance.DURATION);
+        if (!level().isClientSide) {
+            entityData.set(INTRO_TICK, HollowBossEntrance.DURATION);
+            clearOpeningViewer();
+        }
     }
     @Override protected boolean isImmobile() { return isEntering() || super.isImmobile(); }
     @Override public boolean isPushable() { return !isEntering() && super.isPushable(); }
@@ -93,8 +148,10 @@ public class HollowBossEntity extends HollowEntity {
         getNavigation().stop();
         setDeltaMovement(Vec3.ZERO);
         setYRot(getEntranceYaw()); setYBodyRot(getEntranceYaw()); setYHeadRot(getEntranceYaw());
+        holdOpeningViewer();
         int age = getEntranceTick() + 1;
         entityData.set(INTRO_TICK, age);
+        if (age == HollowBossEntrance.DURATION && openingViewer != null) clearOpeningViewer();
         if (age == 1) playSound(SoundEvents.PORTAL_TRIGGER, 1.6F, .55F);
         if (age == 30) playSound(SoundEvents.ENDERMAN_STARE, 1.1F, .6F);
         if (age == HollowBossEntrance.RIGHT_HAND_DOWN || age == HollowBossEntrance.LEFT_HAND_DOWN)
@@ -138,6 +195,9 @@ public class HollowBossEntity extends HollowEntity {
         chargeHits.clear();
         getNavigation().stop();
         setDeltaMovement(0, getDeltaMovement().y, 0);
+        realAttackAge = 0;
+        windupBase = switch (attack) { case MELEE -> MELEE_WINDUP; case CHARGE -> CHARGE_WINDUP; case SLAM -> SLAM_WINDUP; default -> 0; };
+        windupReal = MissionDifficultyService.scaleWindup(this, windupBase);
         entityData.set(ATTACK, attack.ordinal());
         entityData.set(ATTACK_TICK, 0);
         switch (attack) {
@@ -151,6 +211,7 @@ public class HollowBossEntity extends HollowEntity {
     public void cancelBossAttack() {
         if (getAttack() == Attack.IDLE) return;
         entityData.set(ATTACK, 0); entityData.set(ATTACK_TICK, 0);
+        realAttackAge = 0;
         attackTarget = null;
         chargeHits.clear();
         getNavigation().stop();
@@ -166,6 +227,10 @@ public class HollowBossEntity extends HollowEntity {
             return;
         }
         if (!level().isClientSide) {
+            if (!missionHealthApplied && getPersistentData().hasUUID(Reference.TAG_QUEST_OWNER) && MissionDifficultyService.owner(this) != null) {
+                missionHealthApplied = true;
+                MissionDifficultyService.applyHealth(this);
+            }
             if (chargeCooldown > 0) chargeCooldown--;
             if (slamCooldown > 0) slamCooldown--;
             if (basicCooldown > 0) basicCooldown--;
@@ -176,18 +241,29 @@ public class HollowBossEntity extends HollowEntity {
         }
         super.aiStep();
     }
+    private int logicalTick(int real) {
+        if (windupBase <= 0 || windupReal == windupBase) return real;
+        return real <= windupReal ? real * windupBase / windupReal : windupBase + real - windupReal;
+    }
+    /** Real tick: keeps the boss planted and facing, then runs every logical tick that became due (exactly one at NORMAL). */
     private void tickAttack() {
-        int tick = getAttackTick() + 1;
-        entityData.set(ATTACK_TICK, tick);
         getNavigation().stop();
         // Commit the facing at anticipation: players can dodge either special.
         float yaw = (float)Math.toDegrees(Math.atan2(-chargeDirection.x, chargeDirection.z));
         setYRot(yaw); setYBodyRot(yaw); setYHeadRot(yaw);
         setDeltaMovement(0, getDeltaMovement().y, 0);
+        var attack = getAttack();
+        int next = logicalTick(++realAttackAge);
+        for (int tick = getAttackTick() + 1; tick <= next && getAttack() == attack; tick++) {
+            entityData.set(ATTACK_TICK, tick);
+            attackStep(tick);
+        }
+    }
+    private void attackStep(int tick) {
         switch (getAttack()) {
             case MELEE -> {
                 if (tick == MELEE_WINDUP && distanceTo(attackTarget) <= meleeReach(attackTarget) && hasLineOfSight(attackTarget)) {
-                    super.doHurtTarget(attackTarget);
+                    missionMelee(attackTarget);
                     playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.2F, .65F);
                 }
                 if (tick >= 26) cancelBossAttack();
@@ -199,7 +275,7 @@ public class HollowBossEntity extends HollowEntity {
                     var swept = getBoundingBox().minmax(getBoundingBox().move(previousChargePosition.subtract(position()))).inflate(.15, 0, .15);
                     for (var victim : level().getEntitiesOfClass(LivingEntity.class, swept, this::canDamage)) {
                         if (hasLineOfSight(victim) && chargeHits.add(victim.getUUID())) {
-                            victim.hurt(damageSources().mobAttack(this), 10);
+                            MissionDifficultyService.hurt(this, victim, 10);
                             victim.knockback(.9, -chargeDirection.x, -chargeDirection.z);
                         }
                     }
@@ -235,6 +311,18 @@ public class HollowBossEntity extends HollowEntity {
             default -> { }
         }
     }
+    /** Basic melee as a mission attack: same damage attribute as vanilla, but not scaled by the world difficulty. */
+    private boolean missionMelee(LivingEntity target) {
+        boolean hurt = MissionDifficultyService.hurt(this, target, (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
+        if (hurt) {
+            if (getAttributes().hasAttribute(Attributes.ATTACK_KNOCKBACK)) {
+                float knockback = (float) getAttributeValue(Attributes.ATTACK_KNOCKBACK);
+                if (knockback > 0) target.knockback(knockback * .5F, Mth.sin(getYRot() * Mth.DEG_TO_RAD), -Mth.cos(getYRot() * Mth.DEG_TO_RAD));
+            }
+            setLastHurtMob(target);
+        }
+        return hurt;
+    }
     private boolean canDamage(LivingEntity victim) { return victim != this && !(victim instanceof HollowEntity) && !isAlliedTo(victim) && validTarget(victim); }
     public static float calculateSlamDamage(double distance) {
         if (distance < 0 || distance > SLAM_RADIUS) return 0;
@@ -248,11 +336,11 @@ public class HollowBossEntity extends HollowEntity {
             if (distance > SLAM_RADIUS || victim.getY() > getY() + 1.25 || victim.getBoundingBox().maxY < getY() - .5) continue;
             Vec3 from = impactPosition.add(0, .6, 0), to = victim.position().add(0, .6, 0);
             if (level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() != HitResult.Type.MISS) continue;
-            victim.hurt(damageSources().mobAttack(this), calculateSlamDamage(distance));
+            MissionDifficultyService.hurt(this, victim, calculateSlamDamage(distance));
             victim.knockback(.45 + .45 * (1 - distance / SLAM_RADIUS), impactPosition.x - victim.getX(), impactPosition.z - victim.getZ());
         }
         groundParticles(impactPosition, 90);
-        ((ServerLevel)level()).sendParticles(ParticleTypes.EXPLOSION, impactPosition.x, getY() + .15, impactPosition.z, 1, 0, 0, 0, 0);
+        com.bleachmod.common.visual.GroundBurst.raise((ServerLevel)level(), new Vec3(impactPosition.x, getY(), impactPosition.z), 1.4, 45);
         level().playSound(null, impactPosition.x, getY(), impactPosition.z, SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 1.5F, .65F);
     }
     private void groundParticles(Vec3 at, int count) {
