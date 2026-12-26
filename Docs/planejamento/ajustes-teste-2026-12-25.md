@@ -142,7 +142,7 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 
 **Aprovado em 26/12/2026, com o desenho da Rukia, as pegadas e as falas novas. Em produção.** Uma tela só para todo NPC: a caixa de Conversa já aprovada, com o pergaminho da missão ou do treino à esquerda e as respostas à direita. [Prancha](ajustes-teste/telas-npc/prancha.jpg), [ficha com fontes, medidas e falas](ajustes-teste/telas-npc/ficha.md), gerador `telas_npc.py`.
 
-**Canhão (26/12/2026, desenho a aprovar, nada programado):** quem opera é a Kūkaku, em "Entrada pelos céus", não o Urahara. A esfera com a garça vermelha é o medidor. [Prancha](ajustes-teste/telas-npc/canhao/prancha-canhao.jpg), [ficha](ajustes-teste/telas-npc/canhao/ficha-canhao.md). Até a aprovação, essa parte fica na tela antiga.
+**Canhão (26/12/2026, em redesenho):** quem opera é a Kūkaku, em "Entrada pelos céus", não o Urahara. A primeira versão, com a regulagem dentro da tela de conversa, foi **recusada pelo usuário**: a Kūkaku entrega a esfera como **item**, e o jogador começa a mecânica com ela na mão, por um botão de interação. A esfera com a garça vermelha continua sendo o medidor. [Primeira prancha](ajustes-teste/telas-npc/canhao/prancha-canhao.jpg), só como histórico.
 
 - Os valores da regulagem não são definitivos: com os de teste, três cliques e 1,5 s bastam. Decidir no balanceamento.
 - A Kūkaku usa a skin padrão do Minecraft, como Jidanbō, Ganju, Hanatarō, Ururu, Kon, Tessai e Jinta.
