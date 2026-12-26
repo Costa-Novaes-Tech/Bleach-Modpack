@@ -152,3 +152,9 @@ Regras: força entre 50% e 70%, subindo 25% e caindo 15% por segundo; **10 segun
 Achados no código (leitura, a confirmar com GameTest ao programar):
 - **Corrigido:** "Aceitar" com a Rukia ficava desligado em "Um Hollow na área"; ela só era aceita pelo Diário.
 - **Corrigido:** clicar na Yoruichi sempre abria o Shunpo; agora ela mostra o treino e "Ensaio de resgate". A missão ainda está "em preparação" (`pending_circuit`) e a seguinte, contra o Tōsen, depende dela: a campanha para ali até o circuito existir.
+
+## 9. Telas de criação do personagem (raça, aparência, primeira Zanpakutō e conforto)
+
+**Desenhadas em 26/12/2026, a aprovar.** [Prancha](ajustes-teste/telas-criacao/prancha-criacao.jpg) e [ficha](ajustes-teste/telas-criacao/ficha-criacao.md). São montagens; nada foi programado. Todas as funções de hoje continuam.
+
+Decisões do usuário: 1. raça com avatares ou com os retratos atuais; 2. Quincy começar de branco (hoje começa de quimono preto); 3. corrigir a guarda da Senbonzakura e o cabo da Benihime no modelo das espadas; 4. "Hollow" no lugar de "Hollow / Arrancar".
