@@ -20,7 +20,6 @@ import com.bleachmod.common.network.c2s.*;
 import com.bleachmod.common.order.*;
 import com.bleachmod.common.quest.*;
 import com.bleachmod.common.quest.rewards.QuestReward;
-import com.bleachmod.common.quest.rewards.TpsReward;
 import com.bleachmod.common.technique.FirstZanpakutoChoice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -678,13 +677,7 @@ public final class JournalScreen extends LayoutScreen {
         List<MissionPaper.Item> todo = new ArrayList<>();
         for (int i = 0; released && i < q.getObjectives().size(); i++) {
             if (!StoryQuestService.visibleObjective(q, p, i)) continue;
-            var o = q.getObjectives().get(i);
-            int done = p == null ? 0 : p.getObjectiveProgress(i);
-            int required = p == null ? o.getRequired() : p.getRequired(i, o.getRequired());
-            boolean complete = status == QuestStatus.SUCCESS || done >= required;
-            Component text = required > 1 ? o.describe().copy().append(" [" + Math.min(done, required) + "/" + required + "]") : o.describe();
-            todo.add(new MissionPaper.Item(MissionPaper.Kind.OBJECTIVE, text,
-                    complete ? 1 : status == QuestStatus.FAILED && done < required ? 2 : 0));
+            todo.add(MissionRows.objective(q, p, status, i, 0));
         }
         if (!todo.isEmpty()) paper.section(upper("what_to_do"), todo);
         paper.section(upper("where"), List.of(MissionPaper.Item.text(whereText(d, q, status))));
@@ -698,17 +691,9 @@ public final class JournalScreen extends LayoutScreen {
 
     private List<MissionPaper.Item> rewards(QuestTimeline.Entry entry, QuestProgress p) {
         Quest q = entry.quest();
-        List<MissionPaper.Item> items = new ArrayList<>();
-        for (int i = 0; i < q.getRewards().size(); i++) {
-            QuestReward reward = q.getRewards().get(i);
-            boolean sp = reward instanceof TpsReward;
-            Component text = sp ? Component.translatable("screen.bleachmod.character.sp", MenuTabs.number(((TpsReward) reward).getAmount()))
-                    : reward.describe();
-            items.add(new MissionPaper.Item(sp ? MissionPaper.Kind.SP : MissionPaper.Kind.TEXT,
-                    claimed(text, p != null && p.isRewardClaimed(i)), 0));
-        }
+        List<MissionPaper.Item> items = MissionRows.prizes(q, p);
         if (RukiaOpeningQuest.isOpening(q))
-            items.add(MissionPaper.Item.text(claimed(Component.translatable("bleachmod.reward.asauchi"),
+            items.add(MissionPaper.Item.text(MissionRows.claimed(Component.translatable("bleachmod.reward.asauchi"),
                     p != null && p.isStarterAsauchiGranted())));
         if (!items.isEmpty()) return items;
         // Without a prize the mission says what it opens.
@@ -719,11 +704,7 @@ public final class JournalScreen extends LayoutScreen {
                     ? List.of(new MissionPaper.Item(MissionPaper.Kind.MEDAL, key("opens", Component.translatable(list.get(next).quest().getTitle())), 0))
                     : List.of(MissionPaper.Item.text(key("advances_sword")));
         }
-        return List.of(MissionPaper.Item.text(key(q.getLine() == QuestLine.MAIN ? "advances" : "no_reward")));
-    }
-
-    private static Component claimed(Component text, boolean claimed) {
-        return claimed ? text.copy().append(" · ").append(key("claimed")) : text;
+        return List.of(MissionRows.noPrize(q));
     }
 
     // ---- painters ----

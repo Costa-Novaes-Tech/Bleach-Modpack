@@ -1,8 +1,6 @@
 package com.bleachmod.client.gui;
 
 import com.bleachmod.Reference;
-import com.bleachmod.client.gui.layout.GuiLayout;
-import com.bleachmod.client.gui.layout.GuiLayouts;
 import com.bleachmod.client.gui.layout.LayoutContext;
 import com.bleachmod.client.gui.layout.LayoutInteraction;
 import com.bleachmod.client.gui.layout.LayoutScreen;
@@ -10,11 +8,9 @@ import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.c2s.ConversationAnswerC2S;
 import com.bleachmod.common.network.s2c.ConversationS2C;
 import com.bleachmod.server.dialogue.ConversationService;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderHandEvent;
@@ -22,7 +18,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.List;
 
 /**
  * Somebody talking: their name, the line writing itself out and up to three numbered replies. The world stays in full view;
@@ -30,15 +25,13 @@ import java.util.List;
  */
 public final class ConversationScreen extends LayoutScreen {
     private static final String LAYOUT = "conversation";
-    private static final float LETTERS_PER_SECOND = 45;
     /** Ticks without an answer from the server before the box gives up. */
     private static final int PATIENCE = 60;
 
     private ConversationS2C line;
     /** The line, wrapped and cut into boxes of as many rows as the layout shows. */
-    private List<String> pages = List.of();
-    private int page, selected, waited;
-    private long since;
+    private final TypedLine typed = new TypedLine();
+    private int selected, waited;
     private boolean waiting;
 
     private ConversationScreen(ConversationS2C line) {
@@ -55,51 +48,32 @@ public final class ConversationScreen extends LayoutScreen {
 
     private void receive(ConversationS2C next) {
         line = next;
-        page = selected = waited = 0;
+        selected = waited = 0;
         waiting = false;
-        since = Util.getMillis();
+        typed.restart();
         wrap();
     }
 
     @Override
     protected void init() {
-        if (since == 0) since = Util.getMillis();
+        typed.start();
         wrap();
     }
 
-    private void wrap() {
-        int width = 280, rows = 3;
-        var layout = GuiLayouts.get(LAYOUT);
-        if (layout != null) for (var element : layout.elements())
-            if (element instanceof GuiLayout.Text text && "line".equals(text.common().id())) {
-                width = Math.max(40, (int) (text.maxWidth() / (text.label().scale() * layout.density())));
-                rows = Math.max(1, text.maxLines());
-            }
-        var lines = font.getSplitter().splitLines(line.text(), width, Style.EMPTY).stream().map(part -> part.getString().stripTrailing()).toList();
-        var cut = new java.util.ArrayList<String>();
-        for (int i = 0; i < lines.size(); i += rows) cut.add(String.join("\n", lines.subList(i, Math.min(lines.size(), i + rows))));
-        pages = cut.isEmpty() ? List.of("") : cut;
-        page = Math.min(page, pages.size() - 1);
-    }
-
-    private int written() { return Math.min(pages.get(page).length(), (int) ((Util.getMillis() - since) * LETTERS_PER_SECOND / 1000)); }
-
-    private boolean writing() { return written() < pages.get(page).length(); }
-
-    private boolean lastPage() { return page == pages.size() - 1; }
+    private void wrap() { typed.wrap(font, line.text().getString(), LAYOUT, false); }
 
     /** The replies wait for the whole line. */
-    private int replies() { return lastPage() && !writing() && !waiting ? line.replies().size() : 0; }
+    private int replies() { return typed.lastPage() && !typed.writing() && !waiting ? line.replies().size() : 0; }
 
     @Override
     protected LayoutContext context() {
         int replies = replies();
         var context = new LayoutContext()
                 .text("name", line.name())
-                .text("line", pages.get(page).substring(0, written()))
-                .text("next_label", Component.translatable(lastPage() && !line.more() && line.replies().isEmpty()
+                .text("line", typed.visible())
+                .text("next_label", Component.translatable(typed.lastPage() && !line.more() && line.replies().isEmpty()
                         ? "screen.bleachmod.conversation.close" : "screen.bleachmod.conversation.next"))
-                .flag("can_go_on", !writing() && !waiting && (!lastPage() || line.replies().isEmpty()));
+                .flag("can_go_on", !typed.writing() && !waiting && (!typed.lastPage() || line.replies().isEmpty()));
         // They sit right above the box: with fewer than three, the slots on top stay empty.
         int first = ConversationService.MAX_REPLIES - replies;
         for (int i = 0; i < replies; i++) {
@@ -124,8 +98,8 @@ public final class ConversationScreen extends LayoutScreen {
     /** Finishes the line, turns to the rest of it, asks for the next one or closes the box, whichever comes first. */
     private void goOn() {
         if (waiting) return;
-        if (writing()) since = 0;
-        else if (!lastPage()) { page++; since = Util.getMillis(); }
+        if (typed.writing()) typed.finish();
+        else if (!typed.lastPage()) typed.turn();
         else if (!line.replies().isEmpty()) return;
         else if (line.more()) send(ConversationService.CONTINUE);
         else onClose();
@@ -182,7 +156,10 @@ public final class ConversationScreen extends LayoutScreen {
     public static final class Curtain {
         private Curtain() {}
 
-        private static boolean open() { return Minecraft.getInstance().screen instanceof ConversationScreen; }
+        private static boolean open() {
+            var screen = Minecraft.getInstance().screen;
+            return screen instanceof ConversationScreen || screen instanceof NpcTalkScreen;
+        }
 
         /** Mission notices still show: a conversation is where missions begin and end. */
         @SubscribeEvent

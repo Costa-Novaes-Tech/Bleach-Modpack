@@ -10,7 +10,6 @@ import com.bleachmod.common.network.s2c.ResourceSyncS2C;
 import com.bleachmod.common.network.s2c.StoryToastS2C;
 import com.bleachmod.common.network.s2c.SyncQuestRegistryS2C;
 import com.bleachmod.common.network.s2c.OpenNpcQuestScreenS2C;
-import com.bleachmod.client.gui.NpcQuestScreen;
 import com.bleachmod.common.quest.QuestRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
@@ -98,11 +97,7 @@ public final class ClientPacketHandler {
     }
 
     public static void handleOpenNpcQuestScreen(OpenNpcQuestScreenS2C msg) {
-        if ("yoruichi".equals(msg.npcId())) {
-            Minecraft.getInstance().setScreen(new com.bleachmod.client.gui.ShunpoMentorScreen(msg.npcId(), msg.entityId()));
-            return;
-        }
-        Minecraft.getInstance().setScreen(new NpcQuestScreen(msg.npcId(), msg.entityId()));
+        com.bleachmod.client.gui.NpcTalkScreen.open(msg.npcId(), msg.entityId());
     }
 
     private static void apply(int playerId, CompoundTag nbt) {

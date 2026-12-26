@@ -76,6 +76,14 @@ public final class LayoutRenderer {
         nineSlice(g, tex, x, y, w, h, new int[]{0, 0, tex.width(), tex.height()}, slice);
     }
 
+    /** As {@link #drawSlice}, for one of the {@code cells} states side by side in the texture. */
+    public static void drawSliceCell(GuiGraphics g, net.minecraft.resources.ResourceLocation texture, int cell, int cells,
+                                     int x, int y, int w, int h, int... slice) {
+        GuiTextures.Info tex = GuiTextures.get(texture);
+        int width = tex.width() / cells;
+        nineSlice(g, tex, x, y, w, h, new int[]{cell * width, 0, width, tex.height()}, slice);
+    }
+
     /**
      * For canvas painters: one line in a slanted title font, vertically centred on {@code y}, with the letters
      * {@code spacing} apart and shrunk to fit {@code maxWidth}, as a {@code text} element draws it.

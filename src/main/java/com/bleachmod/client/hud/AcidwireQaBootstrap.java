@@ -2,7 +2,7 @@ package com.bleachmod.client.hud;
 
 import com.bleachmod.Reference;
 import com.bleachmod.client.gui.JournalScreen;
-import com.bleachmod.client.gui.NpcQuestScreen;
+import com.bleachmod.client.gui.NpcTalkScreen;
 import com.bleachmod.client.gui.StoryToastManager;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.NetworkHandler;
@@ -81,24 +81,24 @@ public final class AcidwireQaBootstrap {
         if(failure!=null)throw failure; if(busy)return; ticks++;
         var data=PlayerCapability.get(mc.player).orElse(null);
         boolean ready=ticks==250?data!=null&&data.getPlayerQuestData().isAccepted(KEY)
-                :ticks==275||ticks==605||ticks==705?mc.screen instanceof NpcQuestScreen
+                :ticks==275||ticks==605||ticks==705?mc.screen instanceof NpcTalkScreen
                 :ticks==320?data!=null&&data.getPlayerQuestData().getProgress(KEY)!=null&&data.getPlayerQuestData().getProgress(KEY).isEncounterStarted()
                 :ticks==405?mc.player.isAlive()&&data!=null&&RukiaOpeningQuest.isRetryPending(data.getPlayerQuestData().getProgress(KEY))
                 :ticks==470||ticks==540?data!=null&&data.getPlayerQuestData().getProgress(KEY).isEncounterStarted()
                 :ticks==565?data!=null&&RukiaOpeningQuest.stage(data.getPlayerQuestData().getProgress(KEY))==2
                 :ticks==650?data!=null&&data.getPlayerQuestData().isCompleted(KEY)
-                :ticks==755?mc.screen instanceof NpcQuestScreen && chadId>0
+                :ticks==755?mc.screen instanceof NpcTalkScreen && chadId>0
                 :ticks==775?data!=null&&data.getPlayerQuestData().isAccepted(CHAD)
                 :ticks==825?data!=null&&RukiaOpeningQuest.isRetryPending(data.getPlayerQuestData().getProgress(CHAD))
-                :ticks==940?mc.screen instanceof NpcQuestScreen && shopId>0
+                :ticks==940?mc.screen instanceof NpcTalkScreen && shopId>0
                 :ticks==975?data!=null&&data.getPlayerQuestData().isAccepted(KonSchoolQuest.KEY)
                 :ticks==1090?data!=null&&data.getPlayerQuestData().getProgress(KonSchoolQuest.KEY).isEncounterStarted()
                 :ticks==1150?data!=null&&data.getPlayerQuestData().isCompleted(KonSchoolQuest.KEY)
-                :ticks==1260?mc.screen instanceof NpcQuestScreen && baitId>0
+                :ticks==1260?mc.screen instanceof NpcTalkScreen && baitId>0
                 :ticks==1290?data!=null&&data.getPlayerQuestData().isAccepted(BAIT)
                 :ticks==1340?data!=null&&data.getPlayerQuestData().getProgress(BAIT).isEncounterStarted()
                 :ticks==1420?data!=null&&data.getPlayerQuestData().isCompleted(BAIT)
-                :ticks==1470?mc.screen instanceof NpcQuestScreen && cannonId>0
+                :ticks==1470?mc.screen instanceof NpcTalkScreen && cannonId>0
                 :ticks==1510?data!=null&&data.getPlayerQuestData().getProgress(CANNON)!=null
                         &&data.getPlayerQuestData().getProgress(CANNON).getSphereGauge()!=null
                 :ticks==1570?data!=null&&data.getPlayerQuestData().getProgress(CANNON).getObjectiveProgress(0)==1

@@ -1,7 +1,7 @@
 package com.bleachmod.client.hud;
 
 import com.bleachmod.Reference;
-import com.bleachmod.client.gui.NpcQuestScreen;
+import com.bleachmod.client.gui.NpcTalkScreen;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.common.network.NetworkHandler;
@@ -88,11 +88,11 @@ public final class StoryQuestQaBootstrap {
         var data = PlayerCapability.get(mc.player).orElse(null);
         boolean ready = ticks == 50 ? data != null && data.getStatus().hasCreatedCharacter() && mc.level.getEntity(openingId) != null
                 : ticks == 110 ? data != null && data.getPlayerQuestData().isAccepted("shinigami_substitute:1")
-                : ticks == 170 ? mc.screen instanceof NpcQuestScreen
+                : ticks == 170 ? mc.screen instanceof NpcTalkScreen
                 : ticks == 220 ? data != null && RukiaOpeningQuest.stage(data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY)) == 1
                 : ticks == 265 ? mc.player.isAlive() && data != null && RukiaOpeningQuest.isRetryPending(data.getPlayerQuestData().getProgress(RukiaOpeningQuest.KEY))
                 : ticks == 620 ? data != null && data.getPlayerQuestData().isAccepted(RukiaOpeningQuest.ORIHIME_KEY)
-                : ticks == 685 || ticks == 780 ? mc.screen instanceof NpcQuestScreen
+                : ticks == 685 || ticks == 780 ? mc.screen instanceof NpcTalkScreen
                 : ticks == 735 ? data != null && RukiaOpeningQuest.isRetryPending(data.getPlayerQuestData().getProgress(RukiaOpeningQuest.ORIHIME_KEY))
                 : ticks == 885 ? mc.player.isAlive() && data != null && RukiaOpeningQuest.isRetryPending(data.getPlayerQuestData().getProgress(RukiaOpeningQuest.ORIHIME_KEY))
                 : true;

@@ -6,12 +6,12 @@
 
 | # | Pedido | Causa encontrada | Tipo |
 |---|---|---|---|
-| A1 | Tela de missão da Rukia fora do nosso visual | `NpcQuestScreen` usa botões e fundo do Minecraft, sem o sistema de layouts | Desenho |
+| A1 (feito) | Tela de missão da Rukia fora do nosso visual | `NpcQuestScreen` usa botões e fundo do Minecraft, sem o sistema de layouts | Desenho |
 | A2 | "Select Transformation" sai da faixa vermelha | `form_wheel.json`: título com `max_width` 330. O vermelho da placa tem cerca de 204, e as outras telas usam 186 | Defeito |
 | A3 | Golpe da Nozarashi toma a tela | Rastro do **golpe comum** (`BladeTrail`, forma `PLATE`): acompanha a lâmina inteira, muito grande e perto da câmera em primeira pessoa | Defeito |
 | A4 | Stamina, círculo da transformação e textos da esquerda | O HUD aprovado em `interface-esquema/design-atual` **nunca foi programado**. Não há versão pronta em outra branch: `HUD-Improvement`, `Life-UI` e `fix/jigui/player-hud` já estão contidas nesta | Pendente |
 | A5 | Agulha e fio da Benihime sem nexo | `SewnWorldClient.threads`: o fio nasce no centro do buraco e sai para o lado (+X), atravessando a parede dele. A agulha sobe sem ninguém puxar, e as duas pontas ficam em pé sozinhas | Defeito e desenho |
-| A6 | Tela da Yoruichi fora do nosso visual | `ShunpoMentorScreen`, mesmo caso da A1 | Desenho |
+| A6 (feito) | Tela da Yoruichi fora do nosso visual | `ShunpoMentorScreen`, mesmo caso da A1 | Desenho |
 | A7 | Pouco espaço com a missão acompanhada | No print, o painel ocupa 57% da largura e o cartão 36% | Desenho |
 | A8 | Seladas não aparecem nem funcionam | Seção 2 | Defeito e desenho |
 | A9 | Melhorar as animações das Zanpakutōs com referências de outros mods | [Pesquisa](pesquisa-balanceamento-2026-12-25.md), parte C | Plano |
@@ -140,7 +140,7 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 
 ## 8. Telas da Rukia e da Yoruichi (A1 e A6)
 
-**Aprovado em 26/12/2026, com o desenho da Rukia, as pegadas e as falas novas. Em produção.** Uma tela só para todo NPC: a caixa de Conversa já aprovada, com o pergaminho da missão ou do treino à esquerda e as respostas à direita. [Prancha](ajustes-teste/telas-npc/prancha.jpg), [ficha com fontes, medidas e falas](ajustes-teste/telas-npc/ficha.md), gerador `telas_npc.py`.
+**Aprovado em 26/12/2026, com o desenho da Rukia, as pegadas e as falas novas. Programado no mesmo dia e visto no jogo ([capturas](ajustes-teste/telas-npc/no-jogo.jpg)), com teclado, mouse e Esc; a roda foi acionada, mas nenhum pergaminho tinha texto para rolar. Falta o teste do usuário.** Regras em `NpcTalk`, tela em `NpcTalkScreen`; a `ShunpoMentorScreen` saiu e a `NpcQuestScreen` só regula a esfera até ela virar item. Uma tela só para todo NPC: a caixa de Conversa já aprovada, com o pergaminho da missão ou do treino à esquerda e as respostas à direita. [Prancha](ajustes-teste/telas-npc/prancha.jpg), [ficha com fontes, medidas e falas](ajustes-teste/telas-npc/ficha.md), gerador `telas_npc.py`.
 
 **Canhão (26/12/2026, em redesenho):** quem opera é a Kūkaku, em "Entrada pelos céus", não o Urahara. A primeira versão, com a regulagem dentro da tela de conversa, foi **recusada pelo usuário**: a Kūkaku entrega a esfera como **item**, e o jogador começa a mecânica com ela na mão, por um botão de interação. A esfera com a garça vermelha continua sendo o medidor. [Prancha da esfera, a aprovar](ajustes-teste/telas-npc/esfera/prancha-esfera.jpg), [ficha](ajustes-teste/telas-npc/esfera/ficha-esfera.md). [Primeira prancha](ajustes-teste/telas-npc/canhao/prancha-canhao.jpg), só como histórico.
 
@@ -148,5 +148,5 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 - A Kūkaku usa a skin padrão do Minecraft, como Jidanbō, Ganju, Hanatarō, Ururu, Kon, Tessai e Jinta.
 
 Achados no código (leitura, a confirmar com GameTest ao programar):
-- "Aceitar" com a Rukia fica desligado em "Um Hollow na área"; hoje ela só é aceita pelo Diário.
-- Clicar na Yoruichi sempre abre o Shunpo, então "Ensaio de resgate" nunca aparece nela. A missão também está "em preparação" (`pending_circuit`) e a seguinte, contra o Tōsen, depende dela: a campanha para ali até o circuito existir.
+- **Corrigido:** "Aceitar" com a Rukia ficava desligado em "Um Hollow na área"; ela só era aceita pelo Diário.
+- **Corrigido:** clicar na Yoruichi sempre abria o Shunpo; agora ela mostra o treino e "Ensaio de resgate". A missão ainda está "em preparação" (`pending_circuit`) e a seguinte, contra o Tōsen, depende dela: a campanha para ali até o circuito existir.

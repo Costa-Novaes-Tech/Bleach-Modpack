@@ -6,7 +6,7 @@
 
 **Trocando de conversa?** Leia a [passagem de trabalho](passagem-2026-12-25.md).
 
-**Em aberto desde 25/12:** os [ajustes do teste do usuário](ajustes-teste-2026-12-25.md), com as causas encontradas, e a [comparação de balanceamento com o Dragon Mine Z](pesquisa-balanceamento-2026-12-25.md). **Ordem aprovada em 25/12:** 1. HUD compacto, com fome em bolinhos de arroz e emblema por Zanpakutō no círculo (feito em 25/12); 2. defeitos simples (feito em 25/12); 3. telas dos personagens; 4. agulha e fio da Benihime; 5. balanceamento, primeiro no papel; 6. Zanpakutōs seladas; 7. volta ao B4. Detalhes na seção 3 dos ajustes.
+**Em aberto desde 25/12:** os [ajustes do teste do usuário](ajustes-teste-2026-12-25.md), com as causas encontradas, e a [comparação de balanceamento com o Dragon Mine Z](pesquisa-balanceamento-2026-12-25.md). **Ordem aprovada em 25/12:** 1. HUD compacto, com fome em bolinhos de arroz e emblema por Zanpakutō no círculo (feito em 25/12); 2. defeitos simples (feito em 25/12); 3. telas dos personagens (Rukia, Yoruichi e demais NPCs feitos em 26/12, a testar pelo usuário; esfera do canhão desenhada, a aprovar; faltam raça, aparência, primeira Zanpakutō e conforto visual); 4. agulha e fio da Benihime; 5. balanceamento, primeiro no papel; 6. Zanpakutōs seladas; 7. volta ao B4. Detalhes na seção 3 dos ajustes.
 
 **Fontes:** documentos de `Docs/planejamento` e `Docs/game-design`, conferidos com o código em 23/12/2026. A ordem da seção 2 é **proposta**; o conteúdo marcado como `DECIDIDO` nos documentos de origem continua decidido.
 

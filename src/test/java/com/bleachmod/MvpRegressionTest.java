@@ -1637,7 +1637,7 @@ public final class MvpRegressionTest {
                 yes(journal.elements().stream().anyMatch(e->e instanceof GuiLayout.Button b&&action.equals(b.action())));
             var icon=(GuiLayout.Image)layout("character").elements().stream().filter(e->e.common().id().equals("row4_icon")).findFirst().orElseThrow();
             eq(5,icon.states().cell());eq(7,icon.states().count());
-            for(String id:List.of("journal","form_wheel","character","zanpakuto_path")){
+            for(String id:List.of("journal","form_wheel","character","zanpakuto_path","npc_talk")){
                 GuiLayout l=layout(id);
                 for(var e:l.elements()){var c=e.common();
                     if(c.x()<0||c.y()<0||c.x()>l.width()||c.y()>l.height())throw new AssertionError(id+"/"+c.id()+" fora do canvas");}

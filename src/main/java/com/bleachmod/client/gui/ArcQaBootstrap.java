@@ -277,7 +277,7 @@ public final class ArcQaBootstrap {
     /** Server teleports the player next to the NPC (or to its expected site, so the NPC provisioning can run). */
     private static void approach(String group, String npcId, String context) {
         add(group, "approach " + npcId + "/" + context, 1800, false, mc -> {
-            if (mc.screen != null && !(mc.screen instanceof NpcQuestScreen)) mc.setScreen(null);
+            if (mc.screen != null && !(mc.screen instanceof NpcTalkScreen)) mc.setScreen(null);
             QuestNpcEntity near = npc(mc, npcId, context, 4.6);
             if (near != null) { look(mc, near.getEyePosition()); return true; }
             if (st % 60 != 1) return false;
@@ -326,7 +326,7 @@ public final class ArcQaBootstrap {
     /** Right-click the NPC until its quest screen opens. */
     private static void talk(String group, String npcId, String context) {
         add(group, "talk " + npcId + "/" + context, 900, false, mc -> {
-            if (mc.screen instanceof NpcQuestScreen) return true;
+            if (mc.screen instanceof NpcTalkScreen || mc.screen instanceof NpcQuestScreen) return true;
             if (mc.screen != null) { mc.setScreen(null); return false; }
             if (st % 15 != 1) return false;
             QuestNpcEntity n = npc(mc, npcId, context, 5.5);
@@ -347,6 +347,12 @@ public final class ArcQaBootstrap {
     /** Presses the main button of the NPC screen (bottom row, leftmost), waiting until it is active. */
     private static void pressMain(String group, String desc) {
         add(group, "press " + desc, 900, false, mc -> {
+            if (mc.screen instanceof NpcTalkScreen talk) {
+                String label = talk.qaAct();
+                if (label == null) return false;
+                report("PRESS \"" + label + "\" (" + desc + ")");
+                return true;
+            }
             if (!(mc.screen instanceof NpcQuestScreen)) return false;
             var all = buttons(mc);
             if (all.isEmpty()) return false;

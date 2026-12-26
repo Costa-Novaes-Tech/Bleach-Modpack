@@ -300,7 +300,7 @@ public final class OrderQaBootstrap {
         after(30, () -> {
             for (var e : mc().level.entitiesForRendering())
                 if (e instanceof com.bleachmod.entity.QuestNpcEntity npc && "urahara".equals(npc.getNpcId()))
-                    mc().setScreen(new NpcQuestScreen("urahara", npc.getId()));
+                    NpcTalkScreen.open("urahara", npc.getId());
         });
         shot(20, "26-urahara-trade");
         after(5, () -> mc().setScreen(null));

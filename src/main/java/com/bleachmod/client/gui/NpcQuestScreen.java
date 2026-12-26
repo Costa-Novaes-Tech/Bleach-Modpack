@@ -3,11 +3,7 @@ package com.bleachmod.client.gui;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.data.PlayerData;
 import com.bleachmod.common.network.NetworkHandler;
-import com.bleachmod.common.network.c2s.OrderActionC2S;
 import com.bleachmod.common.network.c2s.QuestActionC2S;
-import com.bleachmod.common.order.OrderEligibility;
-import com.bleachmod.common.order.OrderProgression;
-import com.bleachmod.init.ModItems;
 import com.bleachmod.common.quest.Quest;
 import com.bleachmod.common.quest.QuestAvailabilityChecker;
 import com.bleachmod.common.quest.QuestProgress;
@@ -16,6 +12,7 @@ import com.bleachmod.common.quest.QuestStatus;
 import com.bleachmod.common.quest.RukiaOpeningQuest;
 import com.bleachmod.common.quest.KonSchoolQuest;
 import com.bleachmod.common.quest.CampaignMission;
+import com.bleachmod.common.quest.NpcTalk;
 import com.bleachmod.common.quest.StoryQuestService;
 import com.bleachmod.entity.QuestNpcEntity;
 import net.minecraft.client.gui.GuiGraphics;
@@ -28,6 +25,10 @@ import net.minecraft.world.entity.Entity;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The first NPC screen, kept only for tuning the cannon sphere, which has no approved design yet. Everything else is
+ * said in the {@link NpcTalkScreen}, which hands over to this one while a sphere is being tuned.
+ */
 public final class NpcQuestScreen extends Screen {
     private final String npcId;
     private final int entityId;
@@ -46,7 +47,7 @@ public final class NpcQuestScreen extends Screen {
     private Button next;
     private Button sphereDown;
     private Button sphereUp;
-    private Button tradeLure;
+    private boolean tuned;
 
     public NpcQuestScreen(String npcId, int entityId) {
         super(Component.translatable("screen.bleachmod.npc_quests"));
@@ -73,6 +74,10 @@ public final class NpcQuestScreen extends Screen {
     @Override
     protected void init() {
         quests = visibleQuests();
+        if (selected == null && data() != null && minecraft.level.getEntity(entityId) instanceof QuestNpcEntity npc) {
+            Quest sphere = NpcTalk.sphereQuest(data(), npc);
+            if (sphere != null) selected = sphere.getQuestKey();
+        }
         if (selectedQuest() == null && !quests.isEmpty()) {
             selected = quests.get(0).getQuestKey();
         }
@@ -115,18 +120,6 @@ public final class NpcQuestScreen extends Screen {
                 button -> adjustSphere(QuestActionC2S.Action.SPHERE_DOWN)).bounds(left, buttonY, adjustWidth, 20).build());
         sphereUp = addRenderableWidget(Button.builder(Component.translatable("screen.bleachmod.campaign.sphere_up"),
                 button -> adjustSphere(QuestActionC2S.Action.SPHERE_UP)).bounds(left + adjustWidth + 4, buttonY, adjustWidth, 20).build());
-        tradeLure = null;
-        if ("urahara".equals(npcId)) {
-            // Under the page arrows; on short screens it fits between them (the label scrolls).
-            boolean roomy = panelHeight >= 214;
-            Component label = Component.translatable("bleachmod.dialogue.urahara.trade_lure", OrderProgression.LURE_FRAGMENT_COST);
-            Component brief = Component.translatable("bleachmod.dialogue.urahara.trade_lure.short", OrderProgression.LURE_FRAGMENT_COST);
-            tradeLure = addRenderableWidget(Button.builder(brief,
-                    button -> NetworkHandler.sendToServer(new OrderActionC2S(OrderActionC2S.Action.TRADE_LURE, null)))
-                    .bounds(roomy ? left + 8 : left + 42, roomy ? top + 190 : top + 166,
-                            roomy ? split - left - 16 : split - left - 84, 20)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(label)).build());
-        }
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> onClose())
                 .bounds(left + (panelWidth + 4) / 2, buttonY, (panelWidth - 4) / 2, 20).build());
         refresh();
@@ -149,8 +142,15 @@ public final class NpcQuestScreen extends Screen {
             return;
         }
         Entity entity = minecraft.level.getEntity(entityId);
-        if (!(entity instanceof QuestNpcEntity) || minecraft.player.distanceToSqr(entity) > 64.0D) {
+        if (!(entity instanceof QuestNpcEntity npc) || minecraft.player.distanceToSqr(entity) > NpcTalk.REACH_SQR) {
             onClose();
+            return;
+        }
+        // Once the sphere has been tuned (or given up), the talk goes on in the new box.
+        boolean sphereNow = data() != null && NpcTalk.sphereQuest(data(), npc) != null;
+        if (sphereNow) tuned = true;
+        else if (tuned) {
+            NpcTalkScreen.open(npcId, entityId);
             return;
         }
         List<Quest> current = visibleQuests();
@@ -184,12 +184,6 @@ public final class NpcQuestScreen extends Screen {
                 String name = Component.translatable(quest.getTitle()).getString();
                 button.setMessage(Component.literal(marker + font.plainSubstrByWidth(name, button.getWidth() - 20)));
             }
-        }
-        if (tradeLure != null) {
-            tradeLure.visible = playerData != null && com.bleachmod.Reference.RACE_SHINIGAMI.equals(playerData.getCharacter().getRace())
-                    && playerData.getPlayerQuestData().isCompleted(OrderEligibility.LURE_UNLOCK_KEY);
-            tradeLure.active = tradeLure.visible && minecraft.player != null && OrderProgression.count(
-                    minecraft.player.getInventory(), ModItems.MASK_FRAGMENT.get()) >= OrderProgression.LURE_FRAGMENT_COST;
         }
         previous.active = page > 0;
         next.active = (page + 1) * 5 < quests.size();
