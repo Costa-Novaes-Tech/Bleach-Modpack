@@ -126,6 +126,7 @@ public final class BenihimeTechniqueService {
                 .filter(e->line(s,a.origin,e.getBoundingBox().getCenter())).limit(BenihimePolicy.MAX_TARGETS).toList();
     }
     private static void hurt(State s,LivingEntity t,float damage,int slot){MasteryPracticeService.hurt(s.owner,t,s.owner.damageSources().playerAttack(s.owner),damage,slot);}
+    private static void spell(State s,LivingEntity t,float damage,int slot){MasteryPracticeService.spell(s.owner,t,s.owner.damageSources().playerAttack(s.owner),damage,slot);}
     private static int cooldown(StatusData d,int slot){return switch(slot){case 1->d.getTechniqueSlot1CooldownTicks();case 2->d.getTechniqueSlot2CooldownTicks();case 3->d.getTechniqueSlot3CooldownTicks();default->d.getTechniqueSlot4CooldownTicks();};}
     private static void cooldown(StatusData d,int slot,int ticks){switch(slot){case 1->d.setTechniqueSlot1CooldownTicks(ticks);case 2->d.setTechniqueSlot2CooldownTicks(ticks);case 3->d.setTechniqueSlot3CooldownTicks(ticks);default->d.setTechniqueSlot4CooldownTicks(ticks);}}
     private static boolean fail(ServerPlayer p,int slot,String key){TechniqueRefusal.send(p,slot,Component.translatable("message.bleachmod.benihime."+key));return false;}
@@ -249,11 +250,11 @@ public final class BenihimeTechniqueService {
         if(s.form.equals("sealed")){
             switch(a.slot){
                 case 1->{s.draw(INCISION,a.origin,a.end,1.6,age/16.0,0);
-                    if(age==6)for(var t:threadTargets(s,a))hurt(s,t,8,1);
+                    if(age==6)for(var t:threadTargets(s,a))hurt(s,t,BenihimePolicy.CANE_DAMAGE,1);
                     if(age>=16)s.action=null;}
                 case 2->{s.draw(KIDO,a.origin,a.end,.25,age/18.0,0);
                     if(age==8)for(var t:s.level.getEntitiesOfClass(LivingEntity.class,new AABB(a.origin,a.end).inflate(.6),e->TechniqueTargets.allowed(s.owner,e)).stream().sorted(Comparator.comparingDouble(e->e.distanceToSqr(a.origin))).limit(BenihimePolicy.MAX_TARGETS).toList())
-                        if((t.getBoundingBox().inflate(.25).contains(a.origin)||t.getBoundingBox().inflate(.25).clip(a.origin,a.end).isPresent())&&line(s,a.origin,t.getBoundingBox().getCenter())){hurt(s,t,10,2);break;}
+                        if((t.getBoundingBox().inflate(.25).contains(a.origin)||t.getBoundingBox().inflate(.25).clip(a.origin,a.end).isPresent())&&line(s,a.origin,t.getBoundingBox().getCenter())){spell(s,t,BenihimePolicy.BYAKURAI_DAMAGE,2);break;}
                     if(age>=18)s.action=null;}
                 case 3->{if(age>=12){var t=s.level.getEntity(a.recipient);
                     if(t instanceof LivingEntity living&&TechniqueTargets.allowed(s.owner,living)&&s.owner.distanceToSqr(living)<=18*18&&s.owner.hasLineOfSight(living)){
@@ -268,7 +269,7 @@ public final class BenihimeTechniqueService {
                                 .stream().filter(e->SenbonGeometry.inside(a.end,e.position(),BenihimePolicy.HADO91_RADIUS,3.5))
                                 .filter(e->line(s,a.end.add(0,.3,0),e.getBoundingBox().getCenter()))
                                 .limit(BenihimePolicy.HADO91_MAX_TARGETS).toList();
-                        for(var t:targets)hurt(s,t,BenihimePolicy.HADO91_DAMAGE,4);
+                        for(var t:targets)spell(s,t,BenihimePolicy.HADO91_DAMAGE,4);
                     }
                     if(age>=BenihimePolicy.HADO91_TICKS)s.action=null;
                 }
@@ -287,7 +288,7 @@ public final class BenihimeTechniqueService {
             case 3->{if(age>=20){dropNet(s);s.net=new Net(a.end,now,a.art);var bound=netTargets(s,a.end,BenihimePolicy.NET_RADIUS);BenihimeArtService.change(a.art,BenihimeArtS2C.HELD,BenihimePolicy.NET_RADIUS,bound);for(var t:bound){s.net.captured.put(t.getUUID(),t.position());MasteryPracticeService.control(s.owner,t,3);}s.action=null;}}
             case 4->{
                 if(a.detonationNet==null){
-                    if(age==8 || age==18 || age==28){var cut=threadTargets(s,a);for(var t:cut){hurt(s,t,6,4);t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,12,1,false,false,true));}BenihimeArtService.hurt(a.art,BenihimeArtS2C.HIT,a.end,cut);}
+                    if(age==8 || age==18 || age==28){var cut=threadTargets(s,a);for(var t:cut){hurt(s,t,BenihimePolicy.LASH_DAMAGE,4);t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,12,1,false,false,true));}BenihimeArtService.hurt(a.art,BenihimeArtS2C.HIT,a.end,cut);}
                     if(age>=28)dropAction(s);return;
                 }
                 restrainNet(s,a.detonationNet,a.radius,now);
@@ -316,7 +317,7 @@ public final class BenihimeTechniqueService {
                     s.level.playSound(null,BlockPos.containing(a.end),age==BenihimePolicy.FINAL_TICKS?SoundEvents.AMETHYST_CLUSTER_BREAK:SoundEvents.SHEEP_SHEAR,s.owner.getSoundSource(),.7F,age==60?.7F:1.1F);
                     var caught=netTargets(s,a.end,BenihimePolicy.FINAL_RADIUS);
                     for(var t:caught){
-                        hurt(s,t,age==60?12:7,4);
+                        hurt(s,t,age==60?BenihimePolicy.STITCH_BLAST_DAMAGE:BenihimePolicy.STITCH_DAMAGE,4);
                         t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,12,t instanceof ServerPlayer?0:1,false,false,true));
                     }
                     BenihimeArtService.hurt(a.art,age>=BenihimePolicy.FINAL_TICKS?BenihimeArtS2C.BLAST:BenihimeArtS2C.HIT,a.end,caught);

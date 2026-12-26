@@ -73,7 +73,7 @@ public final class HakudaGameTests {
         data(p).getStatus().setIgnitionActive(true);
         h.assertTrue(PostureService.raiseFists(p) && PostureService.of(p, data(p)) == CombatPosture.HAKUDA, "No Hakuda");
         h.assertTrue(SheathedWeapon.is(p.getMainHandItem()), "Sword not marked");
-        h.assertTrue(hit(h, p) == CombatBalance.outgoingDamage(10, HAKUDA, 0), "Punch did not scale with Hakuda only");
+        h.assertTrue(hit(h, p) == CombatBalance.outgoingDamage(10, HAKUDA * CombatBalance.POINTS_PER_LEVEL, 1, 0), "Punch did not scale with Hakuda only");
         h.assertTrue(!burns(h, p), "Punch carried the Ignition");
         h.assertTrue(!TechniqueService.isRyujinJakkaEquipped(p), "Sheathed sword counted as equipped");
         h.succeed();
@@ -84,10 +84,10 @@ public final class HakudaGameTests {
         var p = player(h);
         data(p).getStatus().setIgnitionActive(true);
         float bonus = TechniqueService.ignitionDamageBonus(data(p));
-        h.assertTrue(hit(h, p) == CombatBalance.outgoingDamage(10, ZANJUTSU, bonus), "Drawn sword changed");
+        h.assertTrue(hit(h, p) == CombatBalance.outgoingDamage(10, ZANJUTSU * CombatBalance.POINTS_PER_LEVEL, 1, bonus), "Drawn sword changed");
         h.assertTrue(burns(h, p), "Drawn sword lost the Ignition");
         p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        h.assertTrue(hit(h, p) == CombatBalance.outgoingDamage(10, HAKUDA, 0), "Empty hand changed");
+        h.assertTrue(hit(h, p) == CombatBalance.outgoingDamage(10, HAKUDA * CombatBalance.POINTS_PER_LEVEL, 1, 0), "Empty hand changed");
         h.assertTrue(WeaponRegistry.getAttributes(ItemStack.EMPTY) == null, "Empty hand gained a combo");
         h.succeed();
     }

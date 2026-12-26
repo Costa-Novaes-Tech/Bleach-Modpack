@@ -241,11 +241,11 @@ public final class P0RukiaPersistenceGameTests {
         RukiaOpeningQuest.dialogue(player, rukia); // Stage 1 active
         var data = PlayerCapability.get(player).orElseThrow(() -> new IllegalStateException("Missing capability"));
 
-        // Add exact 250 SP, purchase Zanjutsu level 1 (costs exactly 100 SP)
+        // Add exact 250 SP, purchase one point of Zanjutsu (costs exactly 5 SP)
         data.getResources().addTrainingPoints(250);
         boolean bought = data.getAttributes().purchase(AttributeData.ZANJUTSU, data.getResources());
         helper.assertTrue(bought, "Purchase of Zanjutsu rank 1 must succeed");
-        int expectedSp = 150; // 250 - 100
+        int expectedSp = 245; // 250 - 5
         int expectedZanjutsu = 1;
         double expectedMastery = 15.5;
         data.getCharacter().setZanpakutoMastery(CharacterData.ASAUCHI, "shikai", expectedMastery);
@@ -269,8 +269,8 @@ public final class P0RukiaPersistenceGameTests {
         // Verify EXACT equality without loose inequalities
         helper.assertTrue(respawnedData.getResources().getTrainingPoints() == expectedSp,
                 "SP must be exactly " + expectedSp + " after clone, got: " + respawnedData.getResources().getTrainingPoints());
-        helper.assertTrue(respawnedData.getAttributes().level(AttributeData.ZANJUTSU) == expectedZanjutsu,
-                "Zanjutsu rank must be exactly " + expectedZanjutsu + " after clone, got: " + respawnedData.getAttributes().level(AttributeData.ZANJUTSU));
+        helper.assertTrue(respawnedData.getAttributes().points(AttributeData.ZANJUTSU) == expectedZanjutsu,
+                "Zanjutsu rank must be exactly " + expectedZanjutsu + " after clone, got: " + respawnedData.getAttributes().points(AttributeData.ZANJUTSU));
         helper.assertTrue(respawnedData.getCharacter().getZanpakutoMastery(CharacterData.ASAUCHI, "shikai") == expectedMastery,
                 "Mastery must be exactly " + expectedMastery + " after clone");
 
@@ -285,7 +285,7 @@ public final class P0RukiaPersistenceGameTests {
         omittedTag.remove("attributes");
         PlayerData omittedData = new PlayerData();
         omittedData.load(omittedTag);
-        helper.assertTrue(omittedData.getAttributes().level(AttributeData.ZANJUTSU) == 0,
+        helper.assertTrue(omittedData.getAttributes().points(AttributeData.ZANJUTSU) == 0,
                 "Omitted attributes tag must default safely to 0 without throwing");
 
         StoryQuestService.cleanup(player, RukiaOpeningQuest.KEY);

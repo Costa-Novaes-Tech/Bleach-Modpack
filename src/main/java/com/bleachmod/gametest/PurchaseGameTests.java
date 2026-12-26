@@ -131,8 +131,8 @@ public final class PurchaseGameTests {
     public static void priceTableDefaultsAndValidation(GameTestHelper h) {
         var prices = PriceTable.parse(PriceTable.DEFAULT_JSON);
         h.assertTrue(prices.form(CharacterData.SENBONZAKURA, "shikai") == 200 && prices.form(CharacterData.SENBONZAKURA, "sealed") == 0, "Form defaults");
-        h.assertTrue(prices.form(CharacterData.SENBONZAKURA, "bankai") == 1200 && prices.form(CharacterData.BENIHIME, "bankai") == 2230
-                && prices.form(CharacterData.RYUJIN, "bankai") == 1650, "Bankai must follow its era");
+        h.assertTrue(prices.form(CharacterData.SENBONZAKURA, "bankai") == 1200 && prices.form(CharacterData.BENIHIME, "bankai") == 1200
+                && prices.form(CharacterData.RYUJIN, "bankai") == 1200, "Bankai must follow its era");
         h.assertTrue(prices.slot(CharacterData.HYORINMARU, "sealed", 1) == 40 && prices.slot(CharacterData.HYORINMARU, "shikai", 4) == 200
                 && prices.slot(CharacterData.NOZARASHI, "bankai", 4) == 1340 && prices.slot(CharacterData.NOZARASHI, "sealed", 2) == 60, "Slot prices");
         h.assertTrue(prices.slot(CharacterData.RYUJIN, "sealed", 5) < 0, "Slot 5 priced");
@@ -140,6 +140,7 @@ public final class PurchaseGameTests {
         for (String bad : new String[]{
                 "{\"schema\":1,\"zanpakuto\":{\"default\":{\"forms\":{\"shikai\":200},\"slots\":{}}}}",
                 "{\"schema\":2,\"zanpakuto\":{}}",
+                "{\"schema\":3,\"zanpakuto\":{}}",
                 PriceTable.DEFAULT_JSON.replace("\"shikai\": 200", "\"shikai\": -5"),
                 PriceTable.DEFAULT_JSON.replace("[40, 60, 80, 100]", "[40, 60, 80]"),
                 PriceTable.DEFAULT_JSON.replace("\"benihime\":", "\"zangetsu\":")}) {

@@ -945,7 +945,8 @@ public final class JournalScreen extends LayoutScreen {
             ctx.text("order_signal", fixedSignal(o) ? Component.translatable("bleachmod.order.journal.signal.fixed")
                     : Component.translatable("bleachmod.order.journal.signal.weak").copy().append(": ")
                             .append(Component.translatable("bleachmod.order.area", o.areaRadius)));
-            int[] reward = OrderCards.reward(o, OrderTemplateRegistry::get, OrderTemplateRegistry::byType);
+            int[] reward = OrderCards.reward(o, OrderTemplateRegistry::get, OrderTemplateRegistry::byType,
+                    data() == null ? OrderRewards.BASE_POINT_PRICE : data().getAttributes().typicalCost());
             ctx.text("order_reward_sp", Component.translatable("bleachmod.order.journal.reward_sp", reward[0]));
             ctx.text("order_reward_fragments", reward[1] == 0 ? Component.empty()
                     : Component.translatable("bleachmod.order.journal.reward_fragments", reward[1]));

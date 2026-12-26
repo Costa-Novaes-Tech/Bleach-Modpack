@@ -5,7 +5,7 @@ Bibliotecas: GeckoLib, Better Combat, playerAnimator, Cloth Config. Projeto em e
 Converse e documente em **PT-BR**. Código e comentários de código em inglês, como já está.
 
 ## Mapa do código (`src/main/java/com/bleachmod`)
-- `common/data`: capability do jogador. `PlayerData` (NBT `schemaVersion` 14), `CharacterData` (formas, técnicas, compras por Zanpakutō), `SkillsData`, `ResourcesData` (SP = `trainingPoints`).
+- `common/data`: capability do jogador. `PlayerData` (NBT `schemaVersion` 16), `CharacterData` (formas, técnicas, compras por Zanpakutō), `SkillsData`, `ResourcesData` (SP = `trainingPoints`).
 - `common/ProgressionService`: compras (atributos, Shunpo, Shikai/Bankai por Zanpakutō, técnica por slot) e ofertas da ficha.
 - `common/progression/PriceTable`: preços em `<save>/bleachmod/progression/prices.json`.
 - `common/technique`: `TechniqueDefinitions` (kits por identidade/forma/slot), `TechniqueProgression` (disponível × usável), serviços por Zanpakutō.

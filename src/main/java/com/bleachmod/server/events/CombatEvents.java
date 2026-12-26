@@ -33,24 +33,18 @@ public final class CombatEvents {
             event.setAmount(event.getAmount() * (1 - reduction));
             com.bleachmod.common.technique.NozarashiTechniqueService.onHurt(armored);
         }
-        if(isPlayerMeleeAttack(event.getSource()) && event.getSource().getEntity() instanceof ServerPlayer player) {
+        if((isPlayerMeleeAttack(event.getSource()) || isTechniqueMagic(event.getSource())) && event.getSource().getEntity() instanceof ServerPlayer player) {
             PlayerCapability.get(player).ifPresent(data->{
                 if(!data.getStatus().hasCreatedCharacter())return;
-                float formBonus=com.bleachmod.common.technique.TechniqueProgression.equipped(player, data)
-                        && com.bleachmod.common.evolution.TransformationsHelper.isUnlocked(data, "zanpakuto", data.getCharacter().getActiveForm())
-                        ? CombatBalance.formDamageBonus(data.getCharacter().getActiveForm()) : 0;
-                formBonus += com.bleachmod.common.technique.SenbonzakuraTechniqueService.offensiveBonus(player);
-                formBonus += com.bleachmod.common.technique.BenihimeTechniqueService.damageBonus(player,event.getEntity());
+                String form=releasedForm(player, data);
+                float bonus = com.bleachmod.common.technique.SenbonzakuraTechniqueService.offensiveBonus(player)
+                        + com.bleachmod.common.technique.BenihimeTechniqueService.damageBonus(player,event.getEntity());
                 if (isZanjutsuWeapon(player)) {
-                    float ignitionBonus = TechniqueService.isRyujinJakkaEquipped(player)
-                            ? TechniqueService.ignitionDamageBonus(data) : 0.0F;
-                    ignitionBonus += com.bleachmod.common.technique.NozarashiTechniqueService.damageBonus(player, data);
-                    event.setAmount(CombatBalance.outgoingDamage(event.getAmount(),
-                        data.getAttributes().level(AttributeData.ZANJUTSU),
-                        formBonus + ignitionBonus));
+                    if (TechniqueService.isRyujinJakkaEquipped(player)) bonus += TechniqueService.ignitionDamageBonus(data);
+                    bonus += com.bleachmod.common.technique.NozarashiTechniqueService.damageBonus(player, data);
+                    event.setAmount(grown(data, event.getEntity(), event.getAmount(), swordPoints(data), form, bonus));
                 } else if (bareHanded(player)) { // Hakuda posture or an ordinary empty hand
-                    event.setAmount(CombatBalance.outgoingDamage(event.getAmount(),
-                        data.getAttributes().level(AttributeData.HAKUDA), formBonus));
+                    event.setAmount(grown(data, event.getEntity(), event.getAmount(), data.getAttributes().points(AttributeData.HAKUDA), form, bonus));
                 }
             });
         }
@@ -62,9 +56,64 @@ public final class CombatEvents {
             PlayerCapability.get(target).ifPresent(data->{
                 if(data.getStatus().hasCreatedCharacter())
                     event.setAmount(CombatBalance.incomingPhysicalDamage(event.getAmount(),
-                        data.getAttributes().level(AttributeData.RESISTANCE)));
+                        data.getAttributes().points(AttributeData.RESISTANCE)));
             });
         }
+    }
+
+    /** Sword blows and techniques grow with Zanjutsu; Kido spells with Kido, or half of Zanjutsu when that is more. */
+    private static int swordPoints(com.bleachmod.common.data.PlayerData data) {
+        int zanjutsu = data.getAttributes().points(AttributeData.ZANJUTSU);
+        return com.bleachmod.common.technique.MasteryPracticeService.isSpellDamage()
+                ? CombatBalance.spellPoints(data.getAttributes().points(AttributeData.KIDOU), zanjutsu) : zanjutsu;
+    }
+
+    /** The released form the hit counts with, or sealed. */
+    private static String releasedForm(ServerPlayer player, com.bleachmod.common.data.PlayerData data) {
+        return com.bleachmod.common.technique.TechniqueProgression.equipped(player, data)
+                && com.bleachmod.common.evolution.TransformationsHelper.isUnlocked(data, "zanpakuto", data.getCharacter().getActiveForm())
+                ? data.getCharacter().getActiveForm() : Reference.FORM_SEALED;
+    }
+
+    private static float formMultiplier(com.bleachmod.common.data.PlayerData data, String form) {
+        var character = data.getCharacter();
+        return CombatBalance.formMultiplier(form, character.getMastery(Reference.GROUP_ZANPAKUTO, form), character.getPersonalEra());
+    }
+
+    /**
+     * What attribute and form multiplied a hit by. Whatever is paid back from damage dealt is divided by it, so that it stays what it was
+     * when damage did not grow. Against players damage follows the duel formula and nothing is divided.
+     */
+    private static float growthOf(ServerPlayer player, com.bleachmod.common.data.PlayerData data, LivingEntity target) {
+        if (target instanceof net.minecraft.world.entity.player.Player) return 1;
+        int points = isZanjutsuWeapon(player) ? swordPoints(data) : data.getAttributes().points(AttributeData.HAKUDA);
+        return CombatBalance.growth(points) * Math.max(1, formMultiplier(data, releasedForm(player, data)));
+    }
+
+    /** One plain swing pays once, however many it reaches, and never more often than this. */
+    private static final int REFUND_INTERVAL = 5;
+    private static final java.util.Map<java.util.UUID, Long> REFUNDED = new java.util.HashMap<>();
+
+    private static void refund(ServerPlayer player, com.bleachmod.common.data.PlayerData data, LivingEntity target) {
+        var character = data.getCharacter();
+        String form = character.getActiveForm();
+        if (com.bleachmod.common.technique.MasteryPracticeService.isTechniqueDamage() || !com.bleachmod.common.CombatFoes.fights(target)
+                || !Reference.GROUP_ZANPAKUTO.equals(character.getActiveFormGroup())
+                || !(Reference.FORM_SHIKAI.equals(form) || Reference.FORM_BANKAI.equals(form))) return;
+        long now = player.level().getGameTime();
+        Long last = REFUNDED.get(player.getUUID());
+        if (last != null && now >= last && now - last < REFUND_INTERVAL) return;
+        REFUNDED.put(player.getUUID(), now);
+        data.getResources().addReiatsu(CombatBalance.REIATSU_PER_HIT);
+        com.bleachmod.common.network.SyncHelper.resources(player);
+    }
+
+    @SubscribeEvent
+    public static void stopped(net.minecraftforge.event.server.ServerStoppedEvent event) { REFUNDED.clear(); }
+
+    private static float grown(com.bleachmod.common.data.PlayerData data, LivingEntity target, float amount, int points, String form, float bonus) {
+        if (target instanceof net.minecraft.world.entity.player.Player) return CombatBalance.duelDamage(amount, points, form, bonus);
+        return CombatBalance.outgoingDamage(amount, points, formMultiplier(data, form), bonus);
     }
 
     @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
@@ -79,6 +128,7 @@ public final class CombatEvents {
         if (!isSupportedMeleeWeapon(player)) return;
         PlayerCapability.get(player).ifPresent(data -> {
             if (data.getStatus().hasCreatedCharacter() && event.getAmount() > 0) {
+                refund(player, data, event.getEntity());
                 if (SheathedWeapon.is(player.getMainHandItem())) { // a punch: no sword effects
                     NetworkHandler.sendToPlayer(new DamageIndicatorS2C(event.getAmount()), player);
                     return;
@@ -87,7 +137,7 @@ public final class CombatEvents {
                 com.bleachmod.common.technique.MasteryPracticeService.damage(player, event.getEntity());
                 TechniqueService.applyIgnitionHit(player, data, event.getEntity());
                 com.bleachmod.common.technique.ReleasePassives.flameHit(player, data, event.getEntity());
-                com.bleachmod.common.technique.NozarashiTechniqueService.onDamageDealt(player, event.getAmount());
+                com.bleachmod.common.technique.NozarashiTechniqueService.onDamageDealt(player, event.getAmount() / growthOf(player, data, event.getEntity()));
                 com.bleachmod.common.technique.NozarashiTechniqueService.meleeHammer(player, data, event.getEntity());
                 NetworkHandler.sendToPlayer(new DamageIndicatorS2C(event.getAmount()), player);
             }
@@ -96,6 +146,12 @@ public final class CombatEvents {
 
     private static boolean isPlayerMeleeAttack(DamageSource source) {
         return source.is(DamageTypes.PLAYER_ATTACK) && source.getDirectEntity() == source.getEntity();
+    }
+
+    /** The steam cut goes through armor as indirect magic, but it is still a technique of the sword and grows like one. */
+    private static boolean isTechniqueMagic(DamageSource source) {
+        return com.bleachmod.common.technique.MasteryPracticeService.isTechniqueDamage()
+                && source.is(DamageTypes.INDIRECT_MAGIC) && source.getDirectEntity() == source.getEntity();
     }
 
     private static boolean bareHanded(ServerPlayer player) {

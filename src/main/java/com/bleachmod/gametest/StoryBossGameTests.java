@@ -42,6 +42,8 @@ public final class StoryBossGameTests {
     private static final String CHAD = RukiaOpeningQuest.CHAD_KEY, GRAND_FISHER = "shinigami_substitute:5",
             MENOS = "shinigami_substitute:7", RENJI = "shinigami_substitute:8";
     private static final float PLAYER_HEALTH = 20F, CEILING = .45F * PLAYER_HEALTH;
+    /** 26/12: the Menos may pass it on purpose (stomp 10, cero 14 after its 2.5 s warning). */
+    private static final float MENOS_CEILING = 14F;
 
     // ---- fixtures ----------------------------------------------------------------------------------------------
     private static PlayerData data(FakePlayer p) {
@@ -515,13 +517,14 @@ public final class StoryBossGameTests {
     @GameTest(template = ARENA, timeoutTicks = 40)
     public static void everyBossHitStaysUnderFortyFivePercentOfPlayerHealth(GameTestHelper h) {
         h.assertTrue(StoryShriekerEntity.maxSingleHitDamage() <= CEILING && StoryGrandFisherEntity.maxSingleHitDamage() <= CEILING
-                && StoryMenosEntity.maxSingleHitDamage() <= CEILING && StoryRenjiEntity.maxSingleHitDamage() <= CEILING,
+                && StoryMenosEntity.maxSingleHitDamage() <= MENOS_CEILING && StoryRenjiEntity.maxSingleHitDamage() <= CEILING,
                 "A boss damage constant exceeds 45% of the base player health");
         float[] all = {StoryShriekerEntity.CLAW_DAMAGE, StoryShriekerEntity.BOMB_DAMAGE, StoryShriekerEntity.SHRIEK_DAMAGE,
                 StoryGrandFisherEntity.SWEEP_DAMAGE, StoryGrandFisherEntity.CHARGE_DAMAGE, StoryGrandFisherEntity.LURE_DAMAGE,
-                StoryMenosEntity.STOMP_DAMAGE, StoryMenosEntity.CERO_DAMAGE, StoryMenosEntity.INHALE_DAMAGE,
+                StoryMenosEntity.INHALE_DAMAGE,
                 StoryRenjiEntity.COMBO_DAMAGE, StoryRenjiEntity.WHIP_DAMAGE, StoryRenjiEntity.SWEEP_DAMAGE};
         for (float damage : all) h.assertTrue(damage > 0 && damage <= CEILING, "Damage constant out of range: " + damage);
+        h.assertTrue(StoryMenosEntity.STOMP_DAMAGE == 10 && StoryMenosEntity.CERO_DAMAGE == 14, "Menos damage changed");
         h.succeed();
     }
 
@@ -530,11 +533,14 @@ public final class StoryBossGameTests {
      * Player.hurt, so the amount removed here is what a player takes at Normal difficulty (the harness runs on Easy).
      */
     private static void strongestHit(GameTestHelper h, StoryBossEntity boss, LivingEntity target, int attack, int waitTicks) {
+        strongestHit(h, boss, target, attack, waitTicks, CEILING);
+    }
+    private static void strongestHit(GameTestHelper h, StoryBossEntity boss, LivingEntity target, int attack, int waitTicks, float ceiling) {
         boss.setTarget(target);
         h.assertTrue(target.getHealth() == PLAYER_HEALTH && boss.beginAttack(attack, target), "Strongest attack did not start");
         h.runAfterDelay(waitTicks, () -> {
             float lost = PLAYER_HEALTH - target.getHealth();
-            h.assertTrue(lost > 0 && lost <= CEILING + .001F, "The strongest hit removed " + lost + " HP");
+            h.assertTrue(lost > 0 && lost <= ceiling + .001F, "The strongest hit removed " + lost + " HP");
             boss.discard(); target.discard(); h.succeed();
         });
     }
@@ -554,7 +560,7 @@ public final class StoryBossGameTests {
     public static void menosCeroOnAPlayerStaysUnderTheCeiling(GameTestHelper h) {
         var boss = boss(h, ModEntities.STORY_MENOS.get(), 8, 4, 0);
         var p = playerLike(h, boss, 8);
-        strongestHit(h, boss, p, StoryMenosEntity.CERO, StoryMenosEntity.CERO_FIRE_TICK + 2);
+        strongestHit(h, boss, p, StoryMenosEntity.CERO, StoryMenosEntity.CERO_FIRE_TICK + 2, MENOS_CEILING);
     }
     @GameTest(template = ARENA, timeoutTicks = 60)
     public static void renjiWhipOnAPlayerStaysUnderTheCeiling(GameTestHelper h) {

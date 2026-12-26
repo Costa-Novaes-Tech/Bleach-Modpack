@@ -6,7 +6,7 @@ public final class StaminaPolicy {
     public static final int REST_TICKS = 20;
     public static final float BASIC_SWORD_ATTACK = 4;
     public static float maximum(int resistance) {
-        double rank = Math.max(0, resistance);
+        double rank = CombatBalance.level(resistance);
         return (float) (100 + 100 * rank / (rank + 20));
     }
     private StaminaPolicy() { }

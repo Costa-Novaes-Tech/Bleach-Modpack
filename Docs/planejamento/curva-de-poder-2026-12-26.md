@@ -1,6 +1,6 @@
 # Curva de poder: proposta no papel (26/12/2026)
 
-**Estado:** opção C, Bankai em duas etapas e inimigos de missão aprovados em 26/12, em programação. Ficam para depois, com quadros vistos e aprovação: a diferença de Reiatsu, a regra única de cada Bankai, a prova da segunda etapa e a proteção que a Bankai dá. Responde ao pedido de 26/12: "podemos fazer tudo evoluir mais [...] os personagens de Bleach são absurdos, mexem com conceito das coisas [...] no início para o meio não é assim, mas depois, com as Bankais". A [primeira proposta](balanceamento-proposta-2026-12-26.md) continua valendo como base (dano relativo entre técnicas, energia, Kidō e inimigos do primeiro arco). Este documento troca o crescimento e a vida dos chefes da Soul Society em diante.
+**Estado:** opção C, Bankai em duas etapas e inimigos de missão aprovados e programados em 26/12, a testar jogando. Ficam para depois, com quadros vistos e aprovação: a diferença de Reiatsu, a regra única de cada Bankai, a prova da segunda etapa e a proteção que a Bankai dá. Responde ao pedido de 26/12: "podemos fazer tudo evoluir mais [...] os personagens de Bleach são absurdos, mexem com conceito das coisas [...] no início para o meio não é assim, mas depois, com as Bankais". A [primeira proposta](balanceamento-proposta-2026-12-26.md) continua valendo como base (dano relativo entre técnicas, energia, Kidō e inimigos do primeiro arco). Este documento troca o crescimento e a vida dos chefes da Soul Society em diante.
 
 ![Prancha](ajustes-teste/balanceamento/prancha-curva-de-poder.jpg)
 
@@ -129,3 +129,27 @@ Medida: inimigo comum cai em cerca de 4 golpes; chefe dura de 1 min 50 s a 2 min
 - **Preço da Bankai:** segue a regra O-D2 (preço do arco em que abre). Como todas abrem no 5, forma e técnicas 1 a 3 custam igual para todas; a 4 mantém o preço de hoje.
 - **SP da Soul Society (5.800):** 150 nas cinco missões sem luta; Jidanbō e Ganju 250; Ikkaku, Yumichika e Jirōbō 300; Renji 450; Shunsui, Mayuri, Tōsen, Komamura e Soi Fon 400; Kenpachi 500; Byakuya 700.
 - **Quincy** não tem campanha para subir de arco, então fica sem teto de atributo.
+
+## O que entrou no jogo (26/12)
+| Parte | Onde |
+|---|---|
+| Atributo em pontos, preço novo, teto por arco, tela do personagem | `AttributeData`, `AttributeCart`, `AttributeEffects`, `CharacterScreen` |
+| Curva de dano e multiplicador da forma | `CombatBalance`, `CombatEvents` |
+| Dano das técnicas, Kidō nos feitiços, energia e +3 de Reiatsu por golpe | serviços de técnica, `FormDefaults`, `MasteryPracticeService.spell` |
+| Bankai em duas etapas e preços | `BankaiEraGate`, `PriceTable`, `TechniqueProgression` |
+| SP da Soul Society, por abate e das ordens | `story_catalog.json`, `KillRewards`, `OrderRewards` |
+| Vida e dano dos inimigos de missão | `MissionPower`, `MissionDifficultyService`; teto de vida em `HealthCeiling` |
+
+**Saves antigos:** nível vira pontos (× 10); `prices.json` e o gasto das formas são migrados quando ainda têm o valor antigo, e valor personalizado fica como está; técnica e forma já compradas continuam do jogador. Missão da Soul Society já concluída não paga de novo; a que está em andamento paga.
+
+**Saiu diferente da tabela ou foi completado agora:**
+- Corrente de gelo 10, exército Minami 31, jardim de pétalas 21 e Senbonzakura selada 8 / 11 / 7 seguem a mesma regra; não estavam medidos na proposta.
+- A cura por dano da Nozarashi é dividida pelo crescimento, para continuar igual à de hoje.
+- Ajudante de ordem recebe pelo preço do ponto **dele**. Golpe com mais de 2 minutos não conta para o SP do abate.
+
+**Limites conhecidos:**
+- Nenhum número foi jogado: são contas mais testes automáticos.
+- A Bankai completa da Senbonzakura no arco 8 é suposição, a confirmar na obra.
+- Os inimigos das ordens ainda não acompanham o arco. A decidir com o usuário.
+- Os ataques de dano fixo dos chefes não leem a tabela de dano do arco; cada chefe novo da Soul Society precisa usá-la quando for feito.
+- Filhotes de slime e de cubo de magma saídos de gerador ainda pagam SP.

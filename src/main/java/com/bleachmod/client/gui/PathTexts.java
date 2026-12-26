@@ -4,9 +4,11 @@ import com.bleachmod.client.hud.PathTracker;
 import com.bleachmod.client.hud.ZanpakutoHud;
 import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.evolution.FormNames;
+import com.bleachmod.common.progression.BankaiEraGate;
 import com.bleachmod.common.progression.PathModel;
 import com.bleachmod.common.progression.PathModel.PathEntry;
 import com.bleachmod.common.progression.PathModel.State;
+import com.bleachmod.common.technique.TechniqueProgression;
 import net.minecraft.network.chat.Component;
 
 /** Names and short/long texts of {@link PathEntry} rows, shared by the character screen and the tracker HUD. */
@@ -36,7 +38,7 @@ public final class PathTexts {
         };
         return switch (entry.state()) {
             case AVAILABLE -> Component.translatable("screen.bleachmod.buy", entry.cost());
-            case LOCKED -> Component.translatable("screen.bleachmod.path.short.era", entry.requiresEra());
+            case LOCKED -> BankaiEraGate.opensIn(entry.requiresEra());
             case ACQUIRED -> Component.translatable("screen.bleachmod.path.short.acquired", entry.progress());
             case INCOMPATIBLE -> Component.translatable("screen.bleachmod.path.short.incompatible");
             case REQUIREMENT -> switch (entry.reason()) {
@@ -52,8 +54,9 @@ public final class PathTexts {
     /** Full-width card line for entries without a buy button: the state and what it needs, without repeating words. */
     public static Component stateLine(CharacterData character, PathEntry entry) {
         return switch (entry.state()) {
-            case ACQUIRED, INCOMPATIBLE, AVAILABLE -> shortState(character, entry);
-            case LOCKED, REQUIREMENT -> Component.empty().append(stateWord(entry)).append(" · ").append(shortState(character, entry));
+            // A locked line already says when it opens, so it takes no state word.
+            case ACQUIRED, INCOMPATIBLE, AVAILABLE, LOCKED -> shortState(character, entry);
+            case REQUIREMENT -> Component.empty().append(stateWord(entry)).append(" · ").append(shortState(character, entry));
         };
     }
 
@@ -65,6 +68,16 @@ public final class PathTexts {
             case ACQUIRED -> "acquired";
             case INCOMPATIBLE -> "incompatible";
         });
+    }
+
+    /** The Bankai entry tells both stages while the strongest technique is still to come. */
+    private static Component withBankaiStages(CharacterData character, PathEntry entry, Component tip) {
+        String identity = character.getZanpakutoIdentity();
+        if (entry.section() != PathModel.Section.BANKAI || entry.slot() != 0
+                || !TechniqueProgression.closedByEra(character, "bankai", 4)
+                || BankaiEraGate.slotEra(identity, 4) <= BankaiEraGate.minEra(identity)) return tip;
+        return tip.copy().append("\n").append(Component.translatable("screen.bleachmod.path.tip.bankai_stages",
+                BankaiEraGate.slotEra(identity, 4)));
     }
 
     /** Full reason, the cost line for buyable entries and the right-click hint. */
@@ -84,7 +97,7 @@ public final class PathTexts {
             case AVAILABLE -> Component.translatable("screen.bleachmod.path.tip.available", name, entry.cost()).append("\n")
                     .append(Component.translatable(entry.affordable() ? "screen.bleachmod.purchase_remaining"
                             : "screen.bleachmod.insufficient_points", Math.max(0, points - entry.cost())));
-            case LOCKED -> Component.translatable("screen.bleachmod.path.tip.era", FormNames.of(character, entry.form()), entry.requiresEra());
+            case LOCKED -> Component.translatable("screen.bleachmod.path.tip.era", name, entry.requiresEra(), BankaiEraGate.arcName(entry.requiresEra()));
             case ACQUIRED -> Component.translatable("screen.bleachmod.path.tip.acquired", entry.progress());
             case INCOMPATIBLE -> Component.translatable("screen.bleachmod.path.tip.incompatible",
                     FormNames.of(character, entry.form()), FormNames.of(character, character.getActiveForm()));
@@ -97,6 +110,7 @@ public final class PathTexts {
                 default -> Component.translatable("screen.bleachmod.path.tip.undiscovered", name);
             };
         };
+        reason = withBankaiStages(character, entry, reason);
         boolean pinnable = entry.state() != State.ACQUIRED && entry.state() != State.INCOMPATIBLE;
         if (!pinnable) return reason;
         return reason.copy().append("\n").append(Component.translatable(PathTracker.isTracked(entry.id())

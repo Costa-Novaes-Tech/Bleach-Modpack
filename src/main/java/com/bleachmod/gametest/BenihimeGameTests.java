@@ -155,8 +155,9 @@ public final class BenihimeGameTests {
         ticks(h,p);h.assertTrue(BenihimeTechniqueService.executeSlot(p,d,4),"Ultimate refused");
         h.assertTrue(!BenihimeTechniqueService.executeSlot(p,d,4) && d.getResources().getCurrentReiatsu()==50,"Ultimate charged duplicate");
         h.runAfterDelay(8,()->h.assertTrue(t.getHealth()==1000,"Ultimate skipped telegraph"));
-        h.runAfterDelay(30,()->h.assertTrue(t.getHealth()<1000 && t.getHealth()>970,"Intermediate pulses absent or excessive"));
-        h.runAfterDelay(68,()->{try{h.assertTrue(t.getHealth()<985 && outside.getHealth()==1000 && friend.getHealth()==1000,"Ultimate missed area or hit ally/outside");h.assertTrue(!BenihimeTechniqueService.busy(p),"Ultimate lease retained");}finally{board.removePlayerTeam(group);}done(h,p,t,outside,friend);});
+        float ten=com.bleachmod.common.CombatBalance.formMultiplier("bankai",100,d.getCharacter().getPersonalEra()),threads=4*com.bleachmod.common.technique.BenihimePolicy.STITCH_DAMAGE*ten;
+        h.runAfterDelay(30,()->h.assertTrue(t.getHealth()<1000 && t.getHealth()>1000-threads,"Intermediate pulses absent or excessive"));
+        h.runAfterDelay(68,()->{try{h.assertTrue(t.getHealth()<1000-threads && outside.getHealth()==1000 && friend.getHealth()==1000,"Ultimate missed area or hit ally/outside");h.assertTrue(!BenihimeTechniqueService.busy(p),"Ultimate lease retained");}finally{board.removePlayerTeam(group);}done(h,p,t,outside,friend);});
     }
     @GameTest(template="empty",batch="beni_standalone_threads",timeoutTicks=40)
     public static void standaloneHiasobiCutsAlongThreadsWithoutNet(GameTestHelper h){

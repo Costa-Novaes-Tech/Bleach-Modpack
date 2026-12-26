@@ -52,6 +52,8 @@ public final class ElementalTechniqueService {
         int age(){return (int)(owner.level().getGameTime()-start);}
     }
     private ElementalTechniqueService(){ }
+    /** The army lands at most nine blows on one target; two-blow techniques keep the old 8:6 and 8:16 shares. */
+    private static final float ASH_HIT=31F/9, RYUSENKA_THRUST=27*8/14F, RYUSENKA_RUPTURE=27*6/14F, ERUPTION_WAVE=29/3F;
     public static boolean elemental(PlayerData d){return List.of(CharacterData.RYUJIN,CharacterData.HYORINMARU).contains(d.getCharacter().getZanpakutoIdentity());}
     public static boolean busy(ServerPlayer p){return CASTS.getOrDefault(p.getUUID(),List.of()).stream().anyMatch(c->c.owner==p && c.age()<c.gesture);}
     private static Cast add(ServerPlayer p,PlayerData d,String kind,int slot,int duration,int gesture,Vec3 origin,double radius){
@@ -185,7 +187,7 @@ public final class ElementalTechniqueService {
                             HigashiExecutionService.sendHint(p,t,position,width,height);
                         }
                         try {
-                            boolean dealt=hit(c,t,c.kind.equals("higashi")?16:3,true);
+                            boolean dealt=hit(c,t,switch(c.kind){case "higashi"->27;case "front_cut"->8;case "sealed_sweep"->6;default->7;},true);
                             if(c.kind.equals("higashi")){
                                 boolean finalDead=dealt&&!t.isAlive()&&!cinematicKill&&!t.getPersistentData().getBoolean("bleachmod_death_canceled_transient");
                                 if(finalDead){
@@ -206,16 +208,16 @@ public final class ElementalTechniqueService {
             case "flame_barrage"->{if(age<6 || age>14)break;double step=age-6;
                 Vec3 a=c.origin.add(c.forward.scale(Math.max(0,step-1))),b=c.origin.add(c.forward.scale(step));
                 if(p.level().clip(new ClipContext(a.add(0,.6,0),b.add(0,.6,0),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType()!=HitResult.Type.MISS){c.stopped=true;return;}
-                for(var t:targets(c,b,1.2))if(t.getBoundingBox().intersects(new AABB(a,b).inflate(1,2,1)) && visible(c,t,c.origin))hit(c,t,6,true);
+                for(var t:targets(c,b,1.2))if(t.getBoundingBox().intersects(new AABB(a,b).inflate(1,2,1)) && visible(c,t,c.origin))hit(c,t,15,true);
             }
             case "flame_fan"->{if(age<6 || age>20)break;double angle=-70+(age-6)*10;
                 Vec3 dir=c.forward.yRot((float)Math.toRadians(angle));
                 for(var t:targets(c,c.origin,c.radius)){Vec3 delta=t.position().subtract(c.origin);if(delta.horizontalDistance()>c.radius || Math.abs(delta.y)>3)continue;
-                    if(delta.horizontalDistance()<.8 || delta.normalize().dot(dir)>.975)if(visible(c,t,c.origin))hit(c,t,8,true);}
+                    if(delta.horizontalDistance()<.8 || delta.normalize().dot(dir)>.975)if(visible(c,t,c.origin))hit(c,t,16,true);}
             }
             case "duel_control"->{if(age==6)targets(c,c.origin,5).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.88 && visible(c,t,c.origin)).min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(t->{chill(c,t,60);t.push(c.forward.x*.45,.1,c.forward.z*.45);t.hurtMarked=true;});}
             case "crescent_chain"->{
-                if(age==8)targets(c,c.origin,12).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.92 && visible(c,t,c.origin)).min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(t->{c.hits.add(t.getUUID());chill(c,t,50);MasteryPracticeService.hurt(p,t,p.damageSources().playerAttack(p),3,c.slot);});
+                if(age==8)targets(c,c.origin,12).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.92 && visible(c,t,c.origin)).min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(t->{c.hits.add(t.getUUID());chill(c,t,50);MasteryPracticeService.hurt(p,t,p.damageSources().playerAttack(p),10,c.slot);});
                 if(age>8 && age<42 && age%4==0)for(var t:targets(c,p.position(),12))if(c.hits.contains(t.getUUID()) && p.hasLineOfSight(t)){var delta=p.position().subtract(t.position());if(delta.length()>2){var v=delta.normalize().scale(.16);t.push(v.x,.03,v.z);t.hurtMarked=true;}chain(p,t);}
             }
             case "ryusenka"->{
@@ -224,12 +226,12 @@ public final class ElementalTechniqueService {
                     if(p.position().subtract(c.origin).dot(c.forward)<14 && p.level().hasChunkAt(BlockPos.containing(p.position().add(move))) && p.level().noCollision(p,p.getBoundingBox().expandTowards(move))){
                         p.move(MoverType.SELF,move);p.setDeltaMovement(0,p.getDeltaMovement().y,0);p.hurtMarked=true;
                         p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
-                        for(var t:targets(c,p.position().subtract(move.scale(.5)),2.2))if(p.hasLineOfSight(t) && hit(c,t,8,true)){chill(c,t,50);c.cocoons.put(t.getUUID(),t);c.nextHit.put(t.getUUID(),p.level().getGameTime()+40);iceCross(p,t.position());}
+                        for(var t:targets(c,p.position().subtract(move.scale(.5)),2.2))if(p.hasLineOfSight(t) && hit(c,t,RYUSENKA_THRUST,true)){chill(c,t,50);c.cocoons.put(t.getUUID(),t);c.nextHit.put(t.getUUID(),p.level().getGameTime()+40);iceCross(p,t.position());}
                     }
                     IceTechniqueVisuals.ryusenkaThrustTrail(p, p.position(), c.forward);
                 }
                 if(age==20)SyncHelper.appearance(p);
-                if(age>=46)for(var t:c.cocoons.values())if(t.isAlive() && p.level().getGameTime()>=c.nextHit.getOrDefault(t.getUUID(),Long.MAX_VALUE) && c.ruptured.add(t.getUUID())){hit(c,t,6,false);iceCross(p,t.position());SyncHelper.appearance(p);}
+                if(age>=46)for(var t:c.cocoons.values())if(t.isAlive() && p.level().getGameTime()>=c.nextHit.getOrDefault(t.getUUID(),Long.MAX_VALUE) && c.ruptured.add(t.getUUID())){hit(c,t,RYUSENKA_RUPTURE,false);iceCross(p,t.position());SyncHelper.appearance(p);}
             }
             case "hydra_assault"->{
                 if(age==1){c.hydra=com.bleachmod.registry.ModEntities.ICE_DRAGON.get().create(p.serverLevel());if(c.hydra!=null){c.hydra.configureAssault(p,c.origin,(float)Math.toDegrees(Math.atan2(-c.forward.x,c.forward.z)),32);p.serverLevel().addFreshEntity(c.hydra);}}
@@ -239,18 +241,18 @@ public final class ElementalTechniqueService {
                 if(age>=12 && age<=42)for(var t:cutVictims(c,.577)){
                     double along=t.position().subtract(c.origin).dot(c.forward);
                     if(along>(age-12)*32/30.0 || !groundConnected(c,t))continue;
-                    if(hit(c,t,8,true)){chill(c,t,60);iceCross(p,t.position());}
+                    if(hit(c,t,ERUPTION_WAVE,true)){chill(c,t,60);iceCross(p,t.position());}
                 }
-                if(age==56)for(var t:cutVictims(c,.577))if(c.hits.contains(t.getUUID()) && c.ruptured.add(t.getUUID()) && groundConnected(c,t)){hit(c,t,16,false);iceCross(p,t.position());}
+                if(age==56)for(var t:cutVictims(c,.577))if(c.hits.contains(t.getUUID()) && c.ruptured.add(t.getUUID()) && groundConnected(c,t)){hit(c,t,ERUPTION_WAVE*2,false);iceCross(p,t.position());}
             }
             case "sennen"->{if(age<40 || age>85 || age%10!=0)break;
                 for(var t:targets(c,c.origin,c.radius))if(TechniqueGeometry.intersectsCylinder(c.origin,c.radius,1,12,t.getBoundingBox()) && visible(c,t,c.origin)){
                     chill(c,t,60);var v=c.origin.subtract(t.position());if(v.horizontalDistance()>1){v=v.normalize().scale(.18);t.push(v.x,.03,v.z);t.hurtMarked=true;}
-                    if(age==50 || age==80)hit(c,t,6,false);
+                    if(age==50 || age==80)hit(c,t,7.5F,false);
                 }
             }
             case "jokaku"->{if(age<20 || age%20!=0)break;
-                for(var t:targets(c,c.origin,6))if(TechniqueGeometry.intersectsCylinder(c.origin,6,1,5,t.getBoundingBox()) && visible(c,t,c.origin))hit(c,t,4,false);
+                for(var t:targets(c,c.origin,6))if(TechniqueGeometry.intersectsCylinder(c.origin,6,1,5,t.getBoundingBox()) && visible(c,t,c.origin))hit(c,t,5,false);
             }
             case "steam_cut"->{
                 if(age==10 || age==30)p.serverLevel().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.FIRE_AMBIENT,p.getSoundSource(),.35F,age==10?.65F:.85F);
@@ -290,7 +292,7 @@ public final class ElementalTechniqueService {
             if(delta.horizontalDistance()>.1){float yaw=(float)Math.toDegrees(Math.atan2(-delta.x,delta.z));mob.setYRot(yaw);mob.yBodyRot=yaw;mob.setYHeadRot(yaw);}
             if(delta.horizontalDistance()>1){var step=new Vec3(delta.x,0,delta.z).normalize().scale(.22);if(p.level().hasChunkAt(BlockPos.containing(mob.position().add(step))))mob.move(MoverType.SELF,step);}
             if(t!=null && mob.distanceToSqr(t)<3 && c.nextHit.getOrDefault(t.getUUID(),0L)<=p.level().getGameTime()){
-                c.nextHit.put(t.getUUID(),p.level().getGameTime()+20);hit(c,t,3,false);mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                c.nextHit.put(t.getUUID(),p.level().getGameTime()+20);hit(c,t,ASH_HIT,false);mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             }
             if(age%6==0)p.serverLevel().sendParticles(ParticleTypes.ASH,mob.getX(),mob.getY()+1,mob.getZ(),2,.2,.6,.2,.01);
         }

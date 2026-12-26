@@ -35,7 +35,7 @@ public final class StoryRenjiEntity extends StoryBossEntity {
     public static final float RELEASE_HEALTH_FRACTION = .6F;
     public static final int WHIP_IMPACT_TICK = 16, WHIP_TOTAL_TICKS = 36, WHIP_COOLDOWN = 50;
     public static final double WHIP_REACH = 9, WHIP_WIDTH = 1.2;
-    public static final float WHIP_DAMAGE = 8;
+    public static final float WHIP_DAMAGE = 9;
     public static final int SWEEP_IMPACT_TICK = 22, SWEEP_TOTAL_TICKS = 40, SWEEP_COOLDOWN = 120;
     public static final double SWEEP_RADIUS = 6, SWEEP_ARC_DEGREES = 180;
     public static final float SWEEP_DAMAGE = 7;

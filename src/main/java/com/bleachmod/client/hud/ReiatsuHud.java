@@ -140,8 +140,7 @@ public final class ReiatsuHud {
         // The transient modifier is applied server-side only; mirror it locally so the bar matches
         // the real server HP.
         float base = (float) mc.player.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
-        int vitalityRank = Math.max(0, data.getAttributes().level(AttributeData.VITALITY));
-        return base + vitalityRank * CombatBalance.HEALTH_PER_VITALITY_RANK;
+        return base + CombatBalance.vitalityHealth(data.getAttributes().points(AttributeData.VITALITY));
     }
 
     private static float computeTransformRatio(PlayerData data) {

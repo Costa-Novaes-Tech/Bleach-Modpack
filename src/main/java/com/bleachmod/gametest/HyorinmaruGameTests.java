@@ -28,6 +28,8 @@ public final class HyorinmaruGameTests {
         GameTestStage.ahead(h, p.position(), 40);
         return p;
     }
+    /** Released damage now kills a plain zombie outright; these scenarios need the victim to stay. */
+    private static void sturdy(Zombie z) { z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000); z.setHealth(1000); }
     private static void release(FakePlayer p, String form) {
         var d = data(p); d.getCharacter().bindZanpakuto("hyorinmaru"); d.getCharacter().preserveLegacyTechniques();
         d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
@@ -69,10 +71,10 @@ public final class HyorinmaruGameTests {
 
     @GameTest(template = "empty")
     public static void iceStrikeDamagesSlowsAndCooldownPreventsSecondDebit(GameTestHelper h) {
-        var p = player(h); release(p, "shikai"); var z = zombie(h, p, 3);
+        var p = player(h); release(p, "shikai"); var z = zombie(h, p, 3); sturdy(z);
         h.runAfterDelay(5, () -> TechniqueService.executeSlot(p, data(p), 1));
         h.runAfterDelay(10, () -> { try {
-            h.assertTrue(z.getHealth() < 20 && z.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Traveling ice dragon missed or lacked slow");
+            h.assertTrue(z.getHealth() < 1000 && z.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Traveling ice dragon missed or lacked slow");
             h.assertTrue(data(p).getResources().getCurrentReiatsu() == 85, "Wrong Shikai cost");
             TechniqueService.executeSlot(p, data(p), 1);
             h.assertTrue(data(p).getResources().getCurrentReiatsu() == 85, "Cooldown debited again");
@@ -84,14 +86,14 @@ public final class HyorinmaruGameTests {
 
     @GameTest(template = "empty", batch = "zone_legacy", timeoutTicks = 150)
     public static void iceZoneExpiresAndNeverAffectsAllies(GameTestHelper h) {
-        var p = player(h); release(p, "bankai"); var ally = zombie(h, p, 2); var enemy = zombie(h, p, 3);
+        var p = player(h); release(p, "bankai"); var ally = zombie(h, p, 2); var enemy = zombie(h, p, 3); sturdy(enemy);
         var scoreboard = h.getLevel().getScoreboard(); var team = scoreboard.addPlayerTeam("ice" + UUID.randomUUID().toString().substring(0,8));
         scoreboard.addPlayerToTeam(p.getScoreboardName(), team); scoreboard.addPlayerToTeam(ally.getScoreboardName(), team);
         h.onEachTick(() -> HyorinmaruTechniqueService.tick(p, data(p)));
         h.runAfterDelay(5, () -> TechniqueService.executeSlot(p, data(p), 4));
         h.runAfterDelay(20, () -> { HyorinmaruTechniqueService.tick(p, data(p));
             h.assertTrue(ally.getHealth() == 20 && !ally.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Ice zone affected ally");
-            h.assertTrue(enemy.getHealth() < 20 && enemy.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Ice zone missed enemy");
+            h.assertTrue(enemy.getHealth() < 1000 && enemy.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Ice zone missed enemy");
         });
         h.runAfterDelay(130, () -> { try {
             HyorinmaruTechniqueService.tick(p, data(p));

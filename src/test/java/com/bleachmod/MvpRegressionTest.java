@@ -653,7 +653,7 @@ public final class MvpRegressionTest {
             var d = new PlayerData(); d.initializeShinigami(); d.getResources().spendBasicAttackStamina();
             var old = d.save(); old.putInt("schemaVersion", 7); old.remove("guard");
             var copy = new PlayerData(); copy.load(old); eq(100F, copy.getGuard().posture()); eq(96F, copy.getResources().getStamina());
-            yes(copy.getCharacter().save().equals(d.getCharacter().save())); eq(15, copy.save().getInt("schemaVersion"));
+            yes(copy.getCharacter().save().equals(d.getCharacter().save())); eq(16, copy.save().getInt("schemaVersion"));
         });
         test("Dodge directions rotate with yaw and diagonals have equal length", () -> {
             var p = com.bleachmod.common.DodgePolicy.direction(1, 0, 0);
@@ -688,10 +688,10 @@ public final class MvpRegressionTest {
         });
         test("Resistance stamina curve has diminishing returns without free refills", () -> {
             eq(100F, com.bleachmod.common.StaminaPolicy.maximum(0));
-            eq(150F, com.bleachmod.common.StaminaPolicy.maximum(20));
+            eq(150F, com.bleachmod.common.StaminaPolicy.maximum(200));
             yes(com.bleachmod.common.StaminaPolicy.maximum(Integer.MAX_VALUE) <= 200);
             var d = new PlayerData(); d.initializeShinigami(); d.getResources().spendBasicAttackStamina();
-            var ranks = new CompoundTag(); ranks.putInt(AttributeData.RESISTANCE, 20); d.getAttributes().load(ranks);
+            var ranks = new CompoundTag(); ranks.putInt(AttributeData.RESISTANCE, 20); /* old levels: 200 points */ d.getAttributes().load(ranks);
             d.refreshDerivedResources(); eq(150F, d.getResources().getMaxStamina()); eq(96F, d.getResources().getStamina());
             d.getResources().fillStamina(); var copy = new PlayerData(); copy.load(d.save());
             eq(150F, copy.getResources().getStamina()); eq(150F, copy.getResources().getMaxStamina());
@@ -736,7 +736,7 @@ public final class MvpRegressionTest {
             var legacy = new PlayerData(); legacy.initializeShinigami(); var saved = legacy.save(); saved.putInt("schemaVersion", 5);
             saved.getCompound("resources").remove("stamina"); saved.getCompound("resources").remove("staminaRestTicks");
             saved.getCompound("resources").remove("staminaExhausted"); var migrated = new PlayerData(); migrated.load(saved);
-            eq(100F, migrated.getResources().getStamina()); eq(15, migrated.save().getInt("schemaVersion"));
+            eq(100F, migrated.getResources().getStamina()); eq(16, migrated.save().getInt("schemaVersion"));
         });
         test("Combat state expires, refreshes and stays absent from persistent saves", () -> {
             var status = new StatusData(); status.refreshCombat(200);
@@ -1267,14 +1267,14 @@ public final class MvpRegressionTest {
             eq(null,client.getTrackedQuestId());
         });
         test("exact balance purchases one attribute",()->{
-            ResourcesData r=new ResourcesData();r.addTrainingPoints(100);
+            ResourcesData r=new ResourcesData();r.addTrainingPoints(5);
             AttributeData a=new AttributeData();
-            yes(a.purchase("zanjutsu",r));eq(1,a.level("zanjutsu"));eq(0F,r.getTrainingPoints());
+            yes(a.purchase("zanjutsu",r));eq(1,a.points("zanjutsu"));eq(0F,r.getTrainingPoints());
         });
         test("insufficient balance does not change rank or points",()->{
-            ResourcesData r=new ResourcesData();r.addTrainingPoints(99);
+            ResourcesData r=new ResourcesData();r.addTrainingPoints(4);
             AttributeData a=new AttributeData();
-            yes(!a.purchase("reserve",r));eq(0,a.level("reserve"));eq(99F,r.getTrainingPoints());
+            yes(!a.purchase("reserve",r));eq(0,a.points("reserve"));eq(4F,r.getTrainingPoints());
         });
         test("unknown attribute cannot consume points",()->{
             ResourcesData r=new ResourcesData();r.addTrainingPoints(1000);
@@ -1283,47 +1283,65 @@ public final class MvpRegressionTest {
         test("attributes continue beyond the old level five cap",()->{
             ResourcesData r=new ResourcesData();r.addTrainingPoints(10000);AttributeData a=new AttributeData();
             for(int i=0;i<6;i++)yes(a.purchase("control",r));
-            eq(6,a.level("control"));eq(700,a.cost("control"));
+            eq(6,a.points("control"));eq(8,a.cost("control"));eq(5,a.cost("reserve"));
         });
         test("negative/NaN debit cannot create money or energy",()->{
             ResourcesData r=new ResourcesData();yes(!r.consumeTrainingPoints(-1));yes(!r.consumeReiatsu(Float.NaN));eq(100F,r.getCurrentReiatsu());
         });
         test("attribute NBT rejects negative ranks and preserves high ranks",()->{
             CompoundTag tag=new CompoundTag();tag.putInt("zanjutsu",-50);tag.putInt("reserve",900);
-            AttributeData a=new AttributeData();a.load(tag);eq(0,a.level("zanjutsu"));eq(900,a.level("reserve"));
+            AttributeData a=new AttributeData();a.load(tag);eq(0,a.points("zanjutsu"));eq(9000,a.points("reserve"));
+            AttributeData again=new AttributeData();again.load(a.save());eq(9000,again.points("reserve"));
         });
         test("legacy power migrates to zanjutsu",()->{
             CompoundTag tag=new CompoundTag();tag.putInt("power",4);
-            AttributeData a=new AttributeData();a.load(tag);eq(4,a.level("zanjutsu"));eq(0,a.level("hakuda"));
+            AttributeData a=new AttributeData();a.load(tag);eq(40,a.points("zanjutsu"));eq(0,a.points("hakuda"));
         });
         test("save roundtrip preserves progression",()->{
             PlayerData d=player();d.getResources().addTrainingPoints(750);d.getAttributes().purchase("reserve",d.getResources());d.refreshDerivedResources();
             d.getCharacter().unlockForm("shikai");d.getCharacter().setMastery("zanpakuto","shikai",42);
-            PlayerData copy=new PlayerData();copy.load(d.save());eq(650F,copy.getResources().getTrainingPoints());eq(120F,copy.getResources().getMaxReiatsu());
+            PlayerData copy=new PlayerData();copy.load(d.save());eq(745F,copy.getResources().getTrainingPoints());eq(102F,copy.getResources().getMaxReiatsu());
             eq(42D,copy.getCharacter().getMastery("zanpakuto","shikai"));yes(copy.getCharacter().isFormDiscovered("shikai"));
         });
         test("raising reserve while full also fills the new maximum",()->{
             PlayerData d=player();d.getResources().addTrainingPoints(100);
             yes(d.getResources().isReiatsuFull());yes(d.getAttributes().purchase("reserve",d.getResources()));
-            d.refreshDerivedResources();eq(120F,d.getResources().getCurrentReiatsu());eq(120F,d.getResources().getMaxReiatsu());
+            d.refreshDerivedResources();eq(102F,d.getResources().getCurrentReiatsu());eq(102F,d.getResources().getMaxReiatsu());
         });
         test("raising reserve while depleted preserves current reiatsu",()->{
             PlayerData d=player();d.getResources().setCurrentReiatsu(40);d.getResources().addTrainingPoints(100);
             yes(d.getAttributes().purchase("reserve",d.getResources()));d.refreshDerivedResources();
-            eq(40F,d.getResources().getCurrentReiatsu());eq(120F,d.getResources().getMaxReiatsu());
+            eq(40F,d.getResources().getCurrentReiatsu());eq(102F,d.getResources().getMaxReiatsu());
         });
         test("legacy skills migrate discovered forms without losing mastery",()->{
             PlayerData d=player();d.getSkills().setSkillLevel("zanpakuto",2);d.getCharacter().setMastery("zanpakuto","bankai",100);
             CompoundTag old=d.save();old.remove("attributes");old.remove("schemaVersion");old.getCompound("character").remove("unlockedForms");
-            PlayerData copy=new PlayerData();copy.load(old);yes(copy.getCharacter().isFormDiscovered("bankai"));eq(100D,copy.getCharacter().getMastery("zanpakuto","bankai"));eq(0,copy.getAttributes().level("zanjutsu"));
+            PlayerData copy=new PlayerData();copy.load(old);yes(copy.getCharacter().isFormDiscovered("bankai"));eq(100D,copy.getCharacter().getMastery("zanpakuto","bankai"));eq(0,copy.getAttributes().points("zanjutsu"));
         });
         test("combat attributes use their separate damage paths",()->{
-            eq(12F,CombatBalance.outgoingDamage(10F,2,0));
-            eq(17F,CombatBalance.outgoingDamage(10F,2,.5F));
-            eq(8F,CombatBalance.incomingPhysicalDamage(10F,5));
-            eq(12F,CombatBalance.kidouDamage(10F,2));
-            eq(.2F,CombatBalance.formDamageBonus("shikai"));
-            eq(.5F,CombatBalance.formDamageBonus("bankai"));
+            near(12.32,CombatBalance.outgoingDamage(10F,20,1,0)); near(24.64,CombatBalance.outgoingDamage(10F,20,2,0)); near(18.48,CombatBalance.outgoingDamage(10F,20,1,.5F));
+            near(12,CombatBalance.duelDamage(10F,20,"sealed",0)); near(17,CombatBalance.duelDamage(10F,20,"bankai",0)); near(14,CombatBalance.duelDamage(10F,20,"shikai",0));
+            eq(8F,CombatBalance.incomingPhysicalDamage(10F,50));
+            eq(40,CombatBalance.spellPoints(40,60)); eq(30,CombatBalance.spellPoints(0,60));
+            near(5.012,CombatBalance.growth(170)); eq(1F,CombatBalance.growth(0)); eq(1F,CombatBalance.growth(-5));
+            // No level is worth less than it was when attributes only added up.
+            for(int level=0;level<=40;level++){yes(CombatBalance.growth(level*10)>=1+.1F*level-1e-4F);yes(CombatBalance.vitalityHealth(level*10)>=2F*level-1e-3F);}
+            yes(Float.isFinite(CombatBalance.outgoingDamage(Float.MAX_VALUE,340,20,1)));
+        });
+        test("a released form multiplies by its Mastery, up to what the era allows",()->{
+            eq(1F,CombatBalance.formMultiplier("sealed",100,10));
+            eq(2F,CombatBalance.formMultiplier("shikai",0,2)); eq(2F,CombatBalance.formMultiplier("shikai",100,2)); eq(2.5F,CombatBalance.formMultiplier("shikai",100,3)); eq(3F,CombatBalance.formMultiplier("shikai",100,4)); eq(2F,CombatBalance.formMultiplier("shikai",0,10));
+            float[] bankai={10,12,14,16,18,20}; for(int era=5;era<=10;era++)eq(bankai[era-5],CombatBalance.formMultiplier("bankai",100,era));
+            eq(10F,CombatBalance.formMultiplier("bankai",0,10)); eq(10F,CombatBalance.formMultiplier("bankai",100,1)); eq(20F,CombatBalance.formMultiplier("bankai",100,99)); eq(10F,CombatBalance.formMultiplier("bankai",Double.NaN,10));
+        });
+        test("points cost what levels did when they are spread, and no attribute passes the cap of the era",()->{
+            var a=new AttributeData(); var r=new ResourcesData(); r.addTrainingPoints(100000); var all=new java.util.HashMap<String,Integer>(); for(String id:AttributeData.IDS)all.put(id,20);
+            int price=a.quote(all); yes(price>=2100*.95 && price<=2100*1.05); yes(a.purchase(all,price,AttributeData.cap(1),r)); eq(25,a.typicalCost()); eq(25,a.cost("kidou"));
+            for(String id:AttributeData.IDS)all.put(id,150); int whole=a.quote(all); yes(price+whole>=107100*.95 && price+whole<=107100*1.05);
+            int[] caps={60,80,100,120,160,180,220,260,300,340}; for(int era=1;era<=10;era++)eq(caps[era-1],AttributeData.cap(era)); eq(60,AttributeData.cap(0)); eq(340,AttributeData.cap(50));
+            var forty=Map.of("zanjutsu",40); var more=Map.of("zanjutsu",41); yes(!a.purchase(more,a.quote(more),AttributeData.cap(1),r)); yes(a.purchase(forty,a.quote(forty),AttributeData.cap(1),r)); eq(60,a.points("zanjutsu"));
+            // What an old save has above the cap stays; it only waits to buy more.
+            var tag=new CompoundTag(); tag.putInt("zanjutsu",12); a.load(tag); eq(120,a.points("zanjutsu")); yes(!a.fits(Map.of("zanjutsu",1),AttributeData.cap(1))); yes(a.fits(Map.of("hakuda",1),AttributeData.cap(1)));
         });
         test("control drain has diminishing returns and never becomes regeneration",()->{
             eq(.08F,CombatBalance.formDrain(.08F,0));
@@ -1332,8 +1350,7 @@ public final class MvpRegressionTest {
         });
         test("battle power is the weighted sum of all categories",()->{
             PlayerData d=player();d.getResources().addTrainingPoints(1000);
-            yes(d.getAttributes().purchase("zanjutsu",d.getResources()));
-            yes(d.getAttributes().purchase("hakuda",d.getResources()));
+            for(int i=0;i<10;i++){yes(d.getAttributes().purchase("zanjutsu",d.getResources()));yes(d.getAttributes().purchase("hakuda",d.getResources()));}
             eq(20D,d.getBattlePower());
         });
         test("undiscovered skill purchase cannot consume points",()->{
@@ -1585,20 +1602,21 @@ public final class MvpRegressionTest {
             }
         });
         test("a cart of attribute levels is paid whole, at the price shown, or not at all",()->{
-            var a=new AttributeData();var r=new ResourcesData();r.addTrainingPoints(1000);
-            yes(a.purchase("reserve",r));eq(900F,r.getTrainingPoints());
+            var a=new AttributeData();var r=new ResourcesData();r.addTrainingPoints(50);int none=AttributeData.NO_CAP;
+            yes(a.purchase("reserve",r));eq(45F,r.getTrainingPoints());
             var cart=new com.bleachmod.common.progression.AttributeCart();
-            cart.add(a,"reserve",2,900);cart.add(a,"hakuda",1,900);
-            eq(600,cart.total(a));eq("hakuda",cart.last());eq(1,a.level("reserve"));eq(900F,r.getTrainingPoints());
-            // 300 left: the next Reserve level costs 400, the next Hakuda level 200 and the one after it 300.
-            yes(!cart.canAdd(a,"reserve",900));cart.add(a,"hakuda",5,900);eq(2,cart.picked("hakuda"));eq(800,cart.total(a));
-            yes(!a.purchase(cart.levels(),799,r));yes(!a.purchase(cart.levels(),801,r));eq(900F,r.getTrainingPoints());eq(0,a.level("hakuda"));
-            yes(a.purchase(cart.levels(),800,r));eq(3,a.level("reserve"));eq(2,a.level("hakuda"));eq(100F,r.getTrainingPoints());
-            yes(!a.purchase(cart.levels(),cart.total(a),r));eq(3,a.level("reserve"));eq(100F,r.getTrainingPoints());
-            cart.remove("hakuda",5);eq(0,cart.picked("hakuda"));eq("reserve",cart.last());cart.clear();yes(cart.isEmpty());
-            yes(!a.purchase(Map.of(),0,r));
-            for(var bad:List.of(Map.of("reserve",0),Map.of("reserve",-3),Map.of("unknown",1),Map.of("reserve",Integer.MAX_VALUE),Map.of("reserve",1,"hakuda",-1))){eq(-1,a.quote(bad));yes(!a.purchase(bad,-1,r));}
-            yes(a.quote(Map.of("control",1_000_000_000))>1_000_000);eq(100F,r.getTrainingPoints());
+            cart.add(a,"reserve",2,45,none);cart.add(a,"hakuda",1,45,none);
+            eq(17,cart.total(a));eq("hakuda",cart.last());eq(1,a.points("reserve"));eq(45F,r.getTrainingPoints());
+            // As many as the balance allows, and never past the cap.
+            cart.add(a,"hakuda",99,45,3);eq(3,cart.picked("hakuda"));yes(!cart.canAdd(a,"hakuda",45,3));yes(cart.canAdd(a,"hakuda",45,none));
+            cart.add(a,"hakuda",99,45,none);int total=cart.total(a),picked=cart.picked("hakuda");yes(total<=45);yes(!cart.canAdd(a,"hakuda",45,none));
+            yes(!a.purchase(cart.levels(),total-1,none,r));yes(!a.purchase(cart.levels(),total+1,none,r));yes(!a.purchase(cart.levels(),total,2,r));eq(45F,r.getTrainingPoints());eq(0,a.points("hakuda"));
+            yes(a.purchase(cart.levels(),total,none,r));eq(3,a.points("reserve"));eq(picked,a.points("hakuda"));eq(45F-total,r.getTrainingPoints());
+            yes(!a.purchase(cart.levels(),cart.total(a),none,r));eq(3,a.points("reserve"));
+            float left=r.getTrainingPoints();cart.remove("hakuda",99);eq(0,cart.picked("hakuda"));eq("reserve",cart.last());cart.clear();yes(cart.isEmpty());
+            yes(!a.purchase(Map.of(),0,none,r));
+            for(var bad:List.of(Map.of("reserve",0),Map.of("reserve",-3),Map.of("unknown",1),Map.of("reserve",Integer.MAX_VALUE),Map.of("reserve",1,"hakuda",-1))){eq(-1,a.quote(bad));yes(!a.purchase(bad,-1,none,r));}
+            yes(a.quote(Map.of("control",1_000_000_000))>1_000_000);eq(left,r.getTrainingPoints());
         });
         test("the attribute cart survives the network and refuses a bigger list than there are attributes",()->{
             var sent=new com.bleachmod.common.network.c2s.PurchaseAttributesC2S(Map.of("reserve",2,"control",7),4200);
@@ -1763,7 +1781,7 @@ public final class MvpRegressionTest {
             eq(.2D,FormRegistry.getForm("shinigami","zanpakuto","shikai").getEnergyDrain());
             java.util.concurrent.FutureTask<Double> task=new java.util.concurrent.FutureTask<>(()->FormRegistry.getForm("shinigami","zanpakuto","shikai").getEnergyDrain());
             new Thread(net.minecraftforge.fml.util.thread.SidedThreadGroups.SERVER,task,"registry-regression").start();
-            try { eq(.08D,task.get(5,java.util.concurrent.TimeUnit.SECONDS)); } catch(Exception e) { throw new AssertionError(e); }
+            try { eq(.04D,task.get(5,java.util.concurrent.TimeUnit.SECONDS)); } catch(Exception e) { throw new AssertionError(e); }
             FormRegistry.clearClient();
         });
         test("self and forward form prerequisites are rejected",()->{
@@ -2323,7 +2341,7 @@ public final class MvpRegressionTest {
             d.getAppearance().applyDefaults(com.bleachmod.common.appearance.AppearanceCatalog.get(),"shinigami"); d.getAppearance().setUseVanillaSkin(false);
             d.getAppearance().setPiece("hair","hair:rukia"); d.getAppearance().setSlim(true);
             var clone=new PlayerData(); clone.copyFrom(d);
-            eq(15,d.save().getInt("schemaVersion")); yes(!clone.getAppearance().usesVanillaSkin());
+            eq(16,d.save().getInt("schemaVersion")); yes(!clone.getAppearance().usesVanillaSkin());
             eq("hair:rukia",clone.getAppearance().piece("hair")); yes(clone.getAppearance().isSlim());
         });
         test("Composed skin blends tinted layers source-over",()->{
@@ -2594,7 +2612,7 @@ public final class MvpRegressionTest {
             }
 
             for (String attr : com.bleachmod.common.data.AttributeData.IDS) {
-                eq(0, quincy.getAttributes().level(attr));
+                eq(0, quincy.getAttributes().points(attr));
             }
         });
         test("story catalog follows the 28 approved M13 missions exactly", () -> {
@@ -2613,9 +2631,13 @@ public final class MvpRegressionTest {
                 List<String> expected = new ArrayList<>(); while (matcher.find()) expected.add(matcher.group(1));
                 expected.addAll(List.of("MAIN-ZAN-BENIHIME-01", "MAIN-ZAN-BENIHIME-02", "MAIN-ZAN-SENBONZAKURA-01", "MAIN-ZAN-SENBONZAKURA-02"));
                 eq(expected, snapshot.quests().values().stream().map(q -> q.getStory().id()).toList());
-                // Phase 1.4 c: Substitute missions carry SP (TPS) prizes from the SP budget; XP stays only on Orihime. Others have none.
+                // Phase 1.4 c: Substitute missions carry SP (TPS) prizes from the SP budget; XP stays only on Orihime. Soul Society pays SP too
+                // (26/12, 5,800 in all); the others have none.
                 yes(snapshot.quests().values().stream().allMatch(q -> !q.isRepeatable()
-                        && (q.getStory().id().startsWith("MAIN-SUB-") || q.getRewards().isEmpty())));
+                        && (q.getStory().id().startsWith("MAIN-SUB-") || q.getSagaId().equals("shinigami_soul_society")
+                        || q.getRewards().isEmpty())));
+                eq(5800, snapshot.quests().values().stream().filter(q -> q.getSagaId().equals("shinigami_soul_society"))
+                        .flatMap(q -> q.getRewards().stream()).mapToInt(r -> r.toJson().get("amount").getAsInt()).sum());
                 yes(snapshot.quests().values().stream().filter(q -> q.getStory().id().startsWith("MAIN-SUB-"))
                         .allMatch(q -> q.getRewards().stream().anyMatch(r -> "TPS".equals(r.toJson().get("type").getAsString()))));
                 var reward = snapshot.quests().get(RukiaOpeningQuest.ORIHIME_KEY).getRewards();
@@ -3281,6 +3303,7 @@ public final class MvpRegressionTest {
         return new com.bleachmod.common.quest.MissionGraph.Step(key,List.of(requires),false);
     }
     private static void test(String name,Runnable action){try{action.run();count++;System.out.println("PASS "+name);}catch(Throwable e){throw new AssertionError(name,e);}}
+    private static void near(double wanted, double value){ if(Math.abs(wanted-value)>1e-3*Math.max(1,Math.abs(wanted))) throw new AssertionError("Expected about "+wanted+", got "+value); }
     private static void yes(boolean value){if(!value)throw new AssertionError("Expected true");}
     private static void eq(Object expected,Object actual){if(!Objects.equals(expected,actual))throw new AssertionError("Expected "+expected+" but got "+actual);}
     private static void rejects(Runnable action){try{action.run();}catch(IllegalArgumentException e){return;}throw new AssertionError("Expected validation failure");}

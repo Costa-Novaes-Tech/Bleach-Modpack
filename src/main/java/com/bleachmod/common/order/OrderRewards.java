@@ -23,8 +23,15 @@ public final class OrderRewards {
     /** Lure kills that pay per day (six orders' worth); later ones pay nothing. */
     public static final int LURE_DAILY_KILL_CAP = 48;
     private static final String LURE_TAG = "bleachmod_lure_day";
+    /** Point price the template values were written for: the first arc. */
+    public static final int BASE_POINT_PRICE = 25;
 
     private OrderRewards() {}
+
+    /** Base SP of an order for a player whose next point costs {@code pointPrice}; never below the template value. */
+    public static int scaledBase(int templateSp, int pointPrice) {
+        return (int) Math.round(templateSp * (double) Math.max(BASE_POINT_PRICE, pointPrice) / BASE_POINT_PRICE);
+    }
 
     /** Settles the SP of a finished order and advances the repetition and daily counters. Call once per order. */
     public static int settleSp(OrderData orders, OrderInstance order, int baseSp) {

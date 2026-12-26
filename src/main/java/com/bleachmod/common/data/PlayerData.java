@@ -34,18 +34,21 @@ public class PlayerData {
     /** Maximum Reiatsu each level of Reserve adds. */
     public static final int REIATSU_PER_RESERVE = 20;
 
+    /** Up to where an attribute can be bought now. Quincy have no campaign yet, so nothing would ever raise theirs. */
+    public int attributeCap() {
+        return Reference.RACE_QUINCY.equals(character.getRace()) ? AttributeData.NO_CAP : AttributeData.cap(character.getPersonalEra());
+    }
+
     public void refreshDerivedResources() {
-        resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
+        resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.points(AttributeData.RESISTANCE)));
         boolean wasFull = resources.isReiatsuFull();
-        double derived = Reference.BASE_REIATSU + (double) REIATSU_PER_RESERVE * attributes.level(AttributeData.RESERVE);
+        double derived = Reference.BASE_REIATSU + REIATSU_PER_RESERVE * com.bleachmod.common.CombatBalance.level(attributes.points(AttributeData.RESERVE));
         resources.setMaxReiatsu((float)Math.min(Float.MAX_VALUE, derived));
         if (wasFull) resources.fillReiatsu();
     }
 
     public double getBattlePower() {
-        long totalRanks = 0;
-        for (String id : AttributeData.IDS) totalRanks += attributes.level(id);
-        return totalRanks * (resources.getMaxReiatsu() / 10.0D);
+        return attributes.total() / (double) com.bleachmod.common.CombatBalance.POINTS_PER_LEVEL * (resources.getMaxReiatsu() / 10.0D);
     }
 
     public CharacterData getCharacter() {
@@ -127,7 +130,7 @@ public class PlayerData {
 
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
-        tag.putInt("schemaVersion", 15);
+        tag.putInt("schemaVersion", 16);
         tag.put("guard", guard.save());
         tag.put("attributes", attributes.save());
         tag.put("quincy", quincy.save());
@@ -171,7 +174,7 @@ public class PlayerData {
         if (tag.contains("innerWorld")) innerWorld.load(tag.getCompound("innerWorld")); else if (!partial) innerWorld.load(new CompoundTag());
         if (tag.contains("quincy")) quincy.load(tag.getCompound("quincy"));
         if (tag.contains("attributes") || tag.contains("schemaVersion"))
-            resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.level(AttributeData.RESISTANCE)));
+            resources.setMaxStamina(com.bleachmod.common.StaminaPolicy.maximum(attributes.points(AttributeData.RESISTANCE)));
         updateTransformationSkillLimits(character.getRace());
         if (!partial && tag.contains("character") && !tag.getCompound("character").contains("unlockedForms")
                 && CharacterData.RYUJIN.equals(character.getZanpakutoIdentity())) {

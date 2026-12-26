@@ -343,7 +343,7 @@ public final class SenbonGameTests {
         ticks(h,p);
         final float[] hp={0,0,0,0,0};
         SenbonzakuraTechniqueService.executeSlot(p,d,2);
-        h.runAfterDelay(25,()->h.assertTrue(Math.abs(t.getHealth()-991.0F)<0.01F,"Initial burst was not 6 base / 9 net HP: health was " + t.getHealth()));
+        h.runAfterDelay(25,()->h.assertTrue(Math.abs(t.getHealth()-937.0F)<0.01F,"Initial burst was not 6.3 base / 63 net HP: health was " + t.getHealth()));
         h.runAfterDelay(45,()->{
             hp[0]=t.getHealth();
             h.assertTrue(SenbonzakuraTechniqueService.executeSlot(p,d,2),"Bloom reactivation refused");
@@ -351,26 +351,26 @@ public final class SenbonGameTests {
         h.runAfterDelay(63,()->{
             hp[1]=t.getHealth();
             float burst=hp[0]-hp[1];
-            h.assertTrue(Math.abs(burst-7.5F)<0.01F,"Bloom burst was not 5 base / 7.5 net HP: was "+burst);
+            h.assertTrue(Math.abs(burst-52.5F)<0.01F,"Bloom burst was not 5.25 base / 52.5 net HP: was "+burst);
             h.assertTrue(SenbonzakuraTechniqueService.hud(p).contains("gardenPrison"),"Garden prison state missing in HUD");
         });
         h.runAfterDelay(83,()->{
             hp[2]=t.getHealth();
             float pulse1=hp[1]-hp[2];
-            h.assertTrue(Math.abs(pulse1-4.5F)<0.01F,"Pulse 1 was not 3 base / 4.5 net HP: was "+pulse1);
+            h.assertTrue(Math.abs(pulse1-31.5F)<0.01F,"Pulse 1 was not 3.15 base / 31.5 net HP: was "+pulse1);
         });
         h.runAfterDelay(103,()->{
             hp[3]=t.getHealth();
             float pulse2=hp[2]-hp[3];
-            h.assertTrue(Math.abs(pulse2-4.5F)<0.01F,"Pulse 2 was not 3 base / 4.5 net HP: was "+pulse2);
+            h.assertTrue(Math.abs(pulse2-31.5F)<0.01F,"Pulse 2 was not 3.15 base / 31.5 net HP: was "+pulse2);
         });
         h.runAfterDelay(123,()->{
             hp[4]=t.getHealth();
             float pulse3=hp[3]-hp[4];
             float totalSecondPhase=hp[0]-hp[4];
-            h.assertTrue(Math.abs(pulse3-4.5F)<0.01F,"Pulse 3 was not 3 base / 4.5 net HP: was "+pulse3);
-            h.assertTrue(Math.abs(totalSecondPhase-21.0F)<0.01F,"Total second phase damage was not 14 base / 21 net HP: was "+totalSecondPhase);
-            h.assertTrue(Math.abs(totalSecondPhase/1.5F-14.0F)<0.01F,"Total base second phase damage was not 14 HP");
+            h.assertTrue(Math.abs(pulse3-31.5F)<0.01F,"Pulse 3 was not 3.15 base / 31.5 net HP: was "+pulse3);
+            h.assertTrue(Math.abs(totalSecondPhase-147.0F)<0.01F,"Total second phase damage was not 14.7 base / 147 net HP: was "+totalSecondPhase);
+            h.assertTrue(Math.abs(totalSecondPhase/10F-14.7F)<0.01F,"Total base second phase damage was not 14.7 HP");
         });
         h.runAfterDelay(128,()->{
             h.assertTrue(t.getHealth()==hp[4],"Extra damage dealt after prison expiration");
@@ -411,8 +411,8 @@ public final class SenbonGameTests {
             try {
                 for(int i=0;i<16;i++){
                     float delta=beforeBloom[i]-targets.get(i).getHealth();
-                    h.assertTrue(Math.abs(delta-21.0F)<0.01F,
-                        "Target "+i+" within cap took delta "+delta+", expected exactly 21.0 net HP (14 base * 1.5 Bankai multiplier)");
+                    h.assertTrue(Math.abs(delta-147.0F)<0.01F,
+                        "Target "+i+" within cap took delta "+delta+", expected exactly 147.0 net HP (14.7 base * 10 Bankai multiplier)");
                 }
                 for(int i=16;i<20;i++){
                     float delta=beforeBloom[i]-targets.get(i).getHealth();
@@ -628,12 +628,12 @@ public final class SenbonGameTests {
         h.runAfterDelay(152,()->{
             hpSamples[1]=t.getHealth();
             float pulse1=hpSamples[0]-hpSamples[1];
-            h.assertTrue(Math.abs(pulse1-4.5F)<0.01F,"Late prison pulse 1 was not 4.5 net HP: was "+pulse1);
+            h.assertTrue(Math.abs(pulse1-31.5F)<0.01F,"Late prison pulse 1 was not 31.5 net HP: was "+pulse1);
         });
         h.runAfterDelay(172,()->{
             hpSamples[2]=t.getHealth();
             float pulse2=hpSamples[1]-hpSamples[2];
-            h.assertTrue(Math.abs(pulse2-4.5F)<0.01F,"Late prison pulse 2 was not 4.5 net HP: was "+pulse2);
+            h.assertTrue(Math.abs(pulse2-31.5F)<0.01F,"Late prison pulse 2 was not 31.5 net HP: was "+pulse2);
         });
         h.runAfterDelay(185,()->{
             h.assertTrue(SenbonzakuraTechniqueService.hud(p).contains("gardenPrison"),"Late prison died before tick 60");
@@ -641,7 +641,7 @@ public final class SenbonGameTests {
         h.runAfterDelay(192,()->{
             hpSamples[3]=t.getHealth();
             float pulse3=hpSamples[2]-hpSamples[3];
-            h.assertTrue(Math.abs(pulse3-4.5F)<0.01F,"Late prison pulse 3 was not 4.5 net HP: was "+pulse3);
+            h.assertTrue(Math.abs(pulse3-31.5F)<0.01F,"Late prison pulse 3 was not 31.5 net HP: was "+pulse3);
             h.assertTrue(!SenbonzakuraTechniqueService.hud(p).contains("gardenPrison"),"Late prison did not terminate after tick 60");
             h.assertTrue(t.getHealth()==hpSamples[3],"Late prison dealt extra damage after expiration");
             done(h,p,t);
@@ -755,7 +755,7 @@ public final class SenbonGameTests {
         h.runAfterDelay(FlowTimeline.CUT_SWEEP-1,()->h.assertTrue(t.getHealth()==1000 && side.getHealth()==1000,"Hurt during the wind-up"));
         h.runAfterDelay(68,()->{same(h,wounds,FlowTimeline.PETAL_FIVE);h.assertTrue(ticksOf(other).equals("[11, 21, 35]"),"At the side: "+ticksOf(other));
             h.assertTrue(FlowService.hits()-announced==8,"Announced "+(FlowService.hits()-announced)+" blows of eight");h.assertTrue(!SenbonzakuraTechniqueService.busy(p),"Five cuts never let go");
-            MasteryPracticeService.hurt(p,measure,p.damageSources().playerAttack(p),5,1);h.assertTrue(Math.abs(1000-measure.getHealth()-wounds.get(0)[1])<.05F,"One cut took "+wounds.get(0)[1]+" and five points of damage take "+(1000-measure.getHealth()));done(h,p,t,side,measure);});
+            MasteryPracticeService.hurt(p,measure,p.damageSources().playerAttack(p),SenbonPolicy.BANKAI_CUT_DAMAGE,1);h.assertTrue(Math.abs(1000-measure.getHealth()-wounds.get(0)[1])<.05F,"One cut took "+wounds.get(0)[1]+" and one cut of damage takes "+(1000-measure.getHealth()));done(h,p,t,side,measure);});
     }
     @GameTest(template="empty",batch="senbon_flow_five_form",timeoutTicks=60)
     public static void leavingTheBankaiDuringTheWindUpOfTheFiveCutsHurtsNobody(GameTestHelper h) {
@@ -822,7 +822,7 @@ public final class SenbonGameTests {
         AFTER.computeIfAbsent(p.getUUID(),k->new ArrayList<>()).add(()->{long t=h.getLevel().getGameTime()-cast[0];
             for(int i=0;i<5;i++){float hp=bodies.get(i).getHealth();if(hp<before[i])ledger.add(i+"@"+t+"="+String.format(Locale.ROOT,"%.2f",before[i]-hp));before[i]=hp;}
             if(!over[0] && !SenbonzakuraTechniqueService.busy(p)){over[0]=true;var way=p.position().subtract(start);ledger.add(String.format(Locale.ROOT,"end@%d y=%.2f z=%.2f",t,way.y,way.z));}});
-        h.runAfterDelay(60,()->{h.assertTrue(ledger.equals(List.of("0@30=29.04","3@32=29.04","1@34=29.04","2@38=29.04","end@39 y=0.00 z=16.00")),"Ledger changed: "+ledger);done(h,p,bodies.toArray(new LivingEntity[0]));});
+        h.runAfterDelay(60,()->{h.assertTrue(ledger.equals(List.of("0@30=396.88","3@32=396.88","1@34=396.88","2@38=396.88","end@39 y=0.00 z=16.00")),"Ledger changed: "+ledger);done(h,p,bodies.toArray(new LivingEntity[0]));});
     }
     /** H-1: half a block over the ground, never more; and the strip on the ground is there from the start and goes away with the technique. */
     @GameTest(template="empty",batch="senbon_haku_hover",timeoutTicks=70)

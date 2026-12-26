@@ -4,6 +4,8 @@ Pedido do usuário (D4 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md))
 
 **Estado:** princípios Z1–Z6 e decisões Z-D1 a Z-D8 decididos em 18/12/2026. Nada aqui altera decisões `DECIDIDO`. Depois de aprovado, o conteúdo migra para o GDD (M07 e M13).
 
+> **Revisão de 26/12/2026:** a Bankai agora vem em duas etapas. A forma e as técnicas 1 e 2 abrem no arco 5 para **todas** as Zanpakutōs, a técnica 3 no arco 6, e a técnica máxima no arco em que a obra mostra a forma completa (Ryūjin 7, Senbonzakura 8, as demais 9). Onde este documento manda esperar o arco 7 ou 9 pela Bankai, leia "pela técnica máxima". Fonte: [curva de poder](curva-de-poder-2026-12-26.md).
+
 > **Revisão de 19/12/2026 (híbrido C):** a conquista mudou. Leia a seção [Revisão 19/12](#revisão-1912--conquista-pelo-mundo-interior-híbrido-c) no fim do documento. Ela substitui o Z1 como portão, o Z2 da Shikai, a "Primeira janela" e os itens 1 a 3 das "Consequências para a fatia vertical". Os trechos substituídos estão marcados com ~~riscado~~ ou com uma nota.
 
 ## Regras que este mapa respeita

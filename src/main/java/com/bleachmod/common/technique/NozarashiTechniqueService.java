@@ -30,9 +30,9 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 public final class NozarashiTechniqueService {
     public static final float EYEPATCH_BONUS = .30F, THIRST_STACK = .05F, THIRST_MAX = .40F, THIRST_LIFESTEAL = .15F;
-    public static final int THIRST_TICKS = 200, CHARGE_TICKS = 10, CLEAVER_WINDUP = 20, LEAP_TIMEOUT = 50;
+    public static final int THIRST_TICKS = 200, CHARGE_TICKS = 10, KENDO_DAMAGE = 17, FURY_STRIKE = 12, FURY_LAST = 18, CLEAVER_WINDUP = 20, LEAP_TIMEOUT = 50;
     public static final double CHARGE_SPEED = 1.4, CLEAVER_RANGE = 30;
-    public static final float CLEAVER_DAMAGE = 45, CLEAVER_RECOIL = .15F;
+    public static final float CLEAVER_DAMAGE = 88, CLEAVER_RECOIL = .15F;
 
     private static final class Runtime {
         boolean eyepatch;
@@ -173,7 +173,7 @@ public final class NozarashiTechniqueService {
     // ---- Sealed ----
     private static void brutalCut(ServerPlayer p, Vec3 forward) {
         for (LivingEntity t : targets(p, p.position(), 5)) if (inCone(p, t, p.position(), forward, 4.5, .8, Math.tan(Math.toRadians(45))))
-            hit(p, t, 6, 1, forward.scale(.6), .2);
+            hit(p, t, 8, 1, forward.scale(.6), .2);
         p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         BerserkVisuals.crescent(p, forward, 3, 3, false);
         BerserkVisuals.impact(p, p.position().add(forward.scale(3)), 1.2F);
@@ -186,7 +186,7 @@ public final class NozarashiTechniqueService {
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, amplifier), p);
             t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, amplifier - 1), p);
             Vec3 away = t.position().subtract(p.position()).normalize();
-            if (roar) hit(p, t, 4, 3, away.scale(1.1), .35);
+            if (roar) hit(p, t, 19, 3, away.scale(1.1), .35);
             else { t.push(away.x * .5, .1, away.z * .5); t.hurtMarked = true; MasteryPracticeService.control(p, t, 2); }
         }
         for (int wave = 1; wave <= (roar ? 4 : 2); wave++) BerserkVisuals.ring(p, p.position(), radius * wave / (roar ? 4 : 2), roar ? 64 : 36, true);
@@ -207,7 +207,8 @@ public final class NozarashiTechniqueService {
     }
     private static void kendo(ServerPlayer p, PlayerData d, Vec3 forward) {
         float spent = d.getResources().spendAllStamina();
-        float damage = 6 + spent * .12F;
+        // A full bar lands the whole blow, whatever its size; an empty one a third of it.
+        float damage = KENDO_DAMAGE * (6 + 12 * Math.min(1, spent / d.getResources().getMaxStamina())) / 18;
         LivingEntity target = targets(p, p.position(), 5).stream().filter(t -> inCone(p, t, p.position(), forward, 4.5, .6, Math.tan(Math.toRadians(20))))
                 .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         if (target != null) hit(p, target, damage, 4, forward.scale(1.2), .4);
@@ -224,7 +225,7 @@ public final class NozarashiTechniqueService {
     // ---- Shikai: Nozarashi ----
     private static void nozarashiCut(ServerPlayer p, Vec3 forward) {
         for (LivingEntity t : targets(p, p.position().add(forward.scale(6)), 7)) if (inCone(p, t, p.position(), forward, 12, 1.2, 0))
-            hit(p, t, 10, 1, forward.scale(.3), .45);
+            hit(p, t, 19, 1, forward.scale(.3), .45);
         p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         BerserkVisuals.crescent(p, forward, 2.5, 5, true);
         BerserkVisuals.fissure(p, p.position(), forward, 12, false);
@@ -243,7 +244,7 @@ public final class NozarashiTechniqueService {
         double radius = bankai ? 6 : 4.5;
         for (LivingEntity t : targets(p, p.position(), radius)) {
             if (t.distanceToSqr(p) > radius * radius) continue;
-            hit(p, t, bankai ? 12 : 9, 2, t.position().subtract(p.position()).normalize().scale(.6), .6);
+            hit(p, t, bankai ? 12 : 18, 2, t.position().subtract(p.position()).normalize().scale(.6), .6);
         }
         p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         BerserkVisuals.impact(p, p.position(), 2.5F);
@@ -261,7 +262,7 @@ public final class NozarashiTechniqueService {
     }
     private static void drinkNozarashi(ServerPlayer p, Vec3 forward) {
         for (LivingEntity t : targets(p, p.position().add(forward.scale(5)), 6)) if (inCone(p, t, p.position(), forward, 10, 1.4, Math.tan(Math.toRadians(8))))
-            hit(p, t, 22, 4, forward.scale(.8), .7);
+            hit(p, t, 40, 4, forward.scale(.8), .7);
         p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         BerserkVisuals.crescent(p, forward, 6, 7, true);
         BerserkVisuals.fissure(p, p.position(), forward, 14, true);
@@ -277,7 +278,7 @@ public final class NozarashiTechniqueService {
     private static void furyStrike(ServerPlayer p, int index) {
         Vec3 forward = Vec3.directionFromRotation(0, p.getYRot());
         for (LivingEntity t : targets(p, p.position(), 6)) if (inCone(p, t, p.position(), forward, 5, .8, Math.tan(Math.toRadians(30))))
-            hit(p, t, index == 3 ? 12 : 8, 2, forward.scale(index == 3 ? 1 : .25), index == 3 ? .5 : .1);
+            hit(p, t, index == 3 ? FURY_LAST : FURY_STRIKE, 2, forward.scale(index == 3 ? 1 : .25), index == 3 ? .5 : .1);
         BerserkVisuals.crescent(p, forward, 4, index == 3 ? 5 : 3.5, index == 3);
         BerserkVisuals.impact(p, p.position().add(forward.scale(3.5)), index == 3 ? 2.5F : 1.4F);
         BerserkTerrain.crater(p, p.position().add(forward.scale(3.5)), index == 3 ? 2.5 : 1.5, index == 3 ? 2 : 1);
@@ -335,7 +336,7 @@ public final class NozarashiTechniqueService {
             p.setDeltaMovement(r.chargeDirection.x * CHARGE_SPEED, Math.min(p.getDeltaMovement().y, .1), r.chargeDirection.z * CHARGE_SPEED);
             p.hurtMarked = true;
             for (LivingEntity t : targets(p, p.position(), 1.6)) if (r.chargeHits.add(t.getUUID()))
-                hit(p, t, 10, 1, r.chargeDirection.scale(1.3), .5);
+                hit(p, t, 24, 1, r.chargeDirection.scale(1.3), .5);
             if (p.tickCount % 2 == 0) BerserkVisuals.trail(p);
             if (r.chargeTicks == 0) p.setDeltaMovement(p.getDeltaMovement().multiply(.2, 1, .2));
         }

@@ -110,7 +110,8 @@ public final class MasteryGameTests {
             d.getCharacter().setActiveForm("zanpakuto", form);
             var z = target(h, p); var hit = new net.minecraftforge.event.entity.living.LivingHurtEvent(z, p.damageSources().playerAttack(p), 10);
             com.bleachmod.server.events.CombatEvents.hurt(hit);
-            h.assertTrue(hit.getAmount() == ("bankai".equals(form) ? 15 : "shikai".equals(form) ? 12 : 10), "Asauchi release damage wrong");
+            float expected = 10 * com.bleachmod.common.CombatBalance.formMultiplier(form, d.getCharacter().getMastery("zanpakuto", form), d.getCharacter().getPersonalEra());
+            h.assertTrue(hit.getAmount() == expected, "Asauchi release damage wrong");
             float before = d.getResources().getCurrentReiatsu(); TechniqueService.executeSlot(p, d, 1);
             h.assertTrue(d.getResources().getCurrentReiatsu() == before && !TechniqueService.isIgnitionActive(d), "Asauchi invoked elemental technique");
             double mastery = d.getCharacter().getMastery("zanpakuto", form); p.tickCount = 100;

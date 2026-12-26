@@ -20,7 +20,7 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 /**
- * Character sheet (key K): who the player is, the seven attributes as a figure and as a list, and a cart of levels that is
+ * Character sheet (key K): who the player is, the seven attributes as a figure and as a list, and a cart of points that is
  * only paid on Confirm. Forms and techniques live on the tab of the power. Layout: gui_layouts/character.json, where
  * attribute i follows {@link AttributeData#IDS} (also the order of attribute_icons.png).
  */
@@ -28,7 +28,7 @@ public final class CharacterScreen extends LayoutScreen {
     /** Clockwise around the figure, from the top; the list follows the same order. */
     static final List<String> CORNERS = List.of(AttributeData.ZANJUTSU, AttributeData.HAKUDA, AttributeData.KIDOU, AttributeData.CONTROL,
             AttributeData.RESERVE, AttributeData.RESISTANCE, AttributeData.VITALITY);
-    private static final int MANY = 5;
+    private static final int MANY = 10;
 
     private final AttributeCart cart = new AttributeCart();
     private float previewYaw;
@@ -82,22 +82,25 @@ public final class CharacterScreen extends LayoutScreen {
 
     private void attributes(LayoutContext context, PlayerData data) {
         var attributes = data.getAttributes();
-        int points = points(data), total = cart.total(attributes), pending = PathModel.pendingSp(data);
+        int points = points(data), total = cart.total(attributes), pending = PathModel.pendingSp(data), cap = data.attributeCap();
         int[] now = new int[CORNERS.size()], then = new int[CORNERS.size()];
         for (int i = 0; i < CORNERS.size(); i++) {
             String id = CORNERS.get(i);
-            int level = attributes.level(id), picked = cart.picked(id), cost = attributes.cost(id);
-            now[i] = level;
-            then[i] = level + picked;
+            int owned = attributes.points(id), picked = cart.picked(id), cost = attributes.cost(id);
+            now[i] = owned;
+            then[i] = owned + picked;
+            Component held = cap == AttributeData.NO_CAP ? Component.translatable("screen.bleachmod.character.points", owned)
+                    : Component.translatable("screen.bleachmod.character.points_cap", owned, cap);
             String row = "row" + i + "_";
             context.text(row + "name", name(id))
-                    .text(row + "level", picked > 0 ? change(level, picked) : Integer.toString(level))
+                    .text(row + "level", picked > 0 ? change(owned, picked) : Integer.toString(owned))
                     .text(row + "cost", cost < 0 ? Component.translatable("screen.bleachmod.max")
+                            : picked == 0 && owned >= cap ? Component.translatable("screen.bleachmod.character.phase_limit")
                             : sp("sp", picked > 0 ? attributes.quote(java.util.Map.of(id, picked)) : cost))
-                    .text(row + "tip", Component.translatable("attribute.bleachmod." + id + ".desc"))
-                    .text(row + "level_tip", Component.translatable("screen.bleachmod.character.level", level))
+                    .text(row + "tip", Component.translatable("attribute.bleachmod." + id + ".desc").append("\n").append(held))
+                    .text(row + "level_tip", held)
                     .flag(row + "picked", picked > 0)
-                    .flag(row + "more", cart.canAdd(attributes, id, points));
+                    .flag(row + "more", cart.canAdd(attributes, id, points, cap));
         }
         context.painter("radar", (graphics, width, height) -> AttributeRadar.draw(graphics, width / 2F, 172, 96, now, then));
 
@@ -106,9 +109,9 @@ public final class CharacterScreen extends LayoutScreen {
         context.flag("picking", picking).flag("can_confirm", picking && total >= 0 && total <= points)
                 .text("total", picking ? sp("total", total) : sp("balance", points))
                 .text("left", picking ? sp("left", points - total) : pending > 0 ? sp("pending", pending) : Component.empty())
-                .text("change", picking ? Component.empty().append(name(last)).append(" " + change(attributes.level(last), cart.picked(last)))
+                .text("change", picking ? Component.empty().append(name(last)).append(" " + change(attributes.points(last), cart.picked(last)))
                         : Component.translatable("screen.bleachmod.character.hint"))
-                .text("effect", picking ? AttributeEffects.describe(last, attributes.level(last), attributes.level(last) + cart.picked(last)) : Component.empty());
+                .text("effect", picking ? AttributeEffects.describe(last, attributes.points(last), attributes.points(last) + cart.picked(last)) : Component.empty());
     }
 
     private static String change(int level, int picked) { return level + " › " + (level + picked); }
@@ -118,7 +121,7 @@ public final class CharacterScreen extends LayoutScreen {
         var data = data();
         if (data == null || MenuTabs.open(action, MenuTabs.CHARACTER)) return;
         int amount = hasShiftDown() ? MANY : 1;
-        if (action.startsWith("more:")) cart.add(data.getAttributes(), CORNERS.get(index(action)), amount, points(data));
+        if (action.startsWith("more:")) cart.add(data.getAttributes(), CORNERS.get(index(action)), amount, points(data), data.attributeCap());
         else if (action.startsWith("less:")) cart.remove(CORNERS.get(index(action)), amount);
         else if ("clear".equals(action)) cart.clear();
         else if ("confirm".equals(action) && !cart.isEmpty()) {

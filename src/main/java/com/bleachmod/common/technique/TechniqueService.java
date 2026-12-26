@@ -36,7 +36,7 @@ public final class TechniqueService {
     /** Approximately 20 blocks when the full dash completes without collision. */
     public static final int FLAME_DASH_DURATION_TICKS = 16;
     public static final double FLAME_DASH_SPEED = 1.25D;
-    public static final float FLAME_DASH_CONTACT_DAMAGE = 4.0F;
+    public static final float FLAME_DASH_CONTACT_DAMAGE = 21.0F;
     public static final int FLAME_DASH_CONTACT_FIRE_SECONDS = 2;
 
     public static final float FLAME_BARRAGE_COST = TechniqueDefinitions.require("ryujin_jakka", "sealed", 2).cost();
@@ -65,7 +65,7 @@ public final class TechniqueService {
     public static final double STEAM_CUT_MIN_HALF_WIDTH = 0.65D;
     public static final int STEAM_CUT_BELOW_PLAYER_BLOCKS = 15;
     public static final int STEAM_CUT_ABOVE_PLAYER_BLOCKS = 20;
-    public static final float STEAM_CUT_DAMAGE = 48.0F;
+    public static final float STEAM_CUT_DAMAGE = 78.0F;
 
     private TechniqueService() {
     }

@@ -222,7 +222,7 @@ public final class HollowVariantGameTests {
         var f = strike(h);
         h.runAfterDelay(5, () -> h.assertTrue(f.target.getHealth() == f.target.getMaxHealth(), "Tank hit during windup"));
         h.runAfterDelay(10, () -> {
-            h.assertTrue(Math.abs(f.target.getMaxHealth() - f.target.getHealth() - 12) < .001,
+            h.assertTrue(Math.abs(f.target.getMaxHealth() - f.target.getHealth() - 7) < .001,
                     "Contact failed or dealt damage twice: health=" + f.target.getHealth() + ", target=" + (f.mob.getTarget() == f.target)
                             + ", distance=" + f.mob.distanceToSqr(f.target) + ", sight=" + f.mob.getSensing().hasLineOfSight(f.target)
                             + ", positions=" + f.mob.position() + "/" + f.target.position()

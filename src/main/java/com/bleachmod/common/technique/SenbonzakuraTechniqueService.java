@@ -305,7 +305,7 @@ public final class SenbonzakuraTechniqueService {
                 if (FlowTimeline.PETAL_STREAM.hitAt(age+STREAM_AIM)>=0) { var line=line(s,a.origin,end); if(!line.isEmpty()) FlowService.aim(s.owner,FlowTimeline.PETAL_STREAM,line.get(0),end); }
                 // A service tick may come late. The first one after a hit still owes it.
                 int pulse=FlowTimeline.PETAL_STREAM.due(age);
-                if (a.pulse!=pulse) { a.pulse=pulse;for (LivingEntity t:line(s,a.origin,end)) hurt(s,t,SenbonPolicy.STREAM_DAMAGE,2,FlowTimeline.PETAL_STREAM,a.forward); }
+                if (a.pulse!=pulse) { a.pulse=pulse;for (LivingEntity t:line(s,a.origin,end)) hurt(s,t,s.form.equals("sealed")?SenbonPolicy.SEALED_STREAM_DAMAGE:SenbonPolicy.STREAM_DAMAGE,2,FlowTimeline.PETAL_STREAM,a.forward); }
             }
             case CONVERGENCE -> {
                 int close=FlowTimeline.PETAL_CONVERGENCE.hit(0);
@@ -359,7 +359,7 @@ public final class SenbonzakuraTechniqueService {
         double previous=(double)step/SenbonGeometry.CUT_TICKS,progress=(step+1.0)/SenbonGeometry.CUT_TICKS;
         Vec3 way=SenbonGeometry.cut(Vec3.ZERO,a.forward,0,progress,1).subtract(SenbonGeometry.cut(Vec3.ZERO,a.forward,0,previous,1));
         for (LivingEntity t:targets(s,a.origin,SenbonPolicy.CUT_RANGE+1))
-            if (!a.hits.contains(t.getUUID()) && intersectsCut(a,t,0,previous,progress)) { a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.CUT_DAMAGE,1,FlowTimeline.PETAL_CUT,way); }
+            if (!a.hits.contains(t.getUUID()) && intersectsCut(a,t,0,previous,progress)) { a.hits.add(t.getUUID());hurt(s,t,s.form.equals("sealed")?SenbonPolicy.SEALED_CUT_DAMAGE:SenbonPolicy.CUT_DAMAGE,1,FlowTimeline.PETAL_CUT,way); }
         if (step==SenbonGeometry.CUT_TICKS-1) s.attack=null;
     }
     private static void tickHakuDash(State s,Attack a) {
@@ -496,7 +496,7 @@ public final class SenbonzakuraTechniqueService {
                 if(delta.lengthSqr()>.36) { Vec3 pull=delta.normalize().scale(.1);t.setDeltaMovement(pull.x,t.getDeltaMovement().y,pull.z);t.hurtMarked=true; }
                 if(t!=first && drawn++<3)s.draw(CONVERGE,t.position(),SenbonGeometry.forward(s.owner.getYRot()),1.3,age/(double)SenbonPolicy.PRISON_TICKS,1);
             }
-            if(age%SenbonPolicy.PRISON_PULSE==0)hurt(s,t,SenbonPolicy.CONVERGENCE_DAMAGE,3,FlowTimeline.PETAL_CONVERGENCE,prison.center.subtract(t.position()));
+            if(age%SenbonPolicy.PRISON_PULSE==0)hurt(s,t,s.form.equals("sealed")?SenbonPolicy.SEALED_CONVERGENCE_DAMAGE:SenbonPolicy.CONVERGENCE_DAMAGE,3,FlowTimeline.PETAL_CONVERGENCE,prison.center.subtract(t.position()));
         }
         if(prison.targets.isEmpty()) { s.prison=null;FlowService.home(s.owner,FlowTimeline.PETAL_CONVERGENCE); }
         else if(first!=null) FlowService.aim(s.owner,FlowTimeline.PETAL_CONVERGENCE,first,prison.center);

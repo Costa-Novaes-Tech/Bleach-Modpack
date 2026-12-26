@@ -14,7 +14,7 @@ public final class FormRegistry {
     private static Map<String,Map<String,FormGroup>> state() { return EffectiveSide.get().isServer()?serverState:clientState; }
     public static Map<String,Map<String,FormGroup>> prepare(MinecraftServer server) throws IOException {
         Path root=server.getWorldPath(LevelResource.ROOT).resolve(Reference.MOD_ID).resolve("forms");
-        Files.createDirectories(root); FormDefaults.writeIfMissing(root);
+        Files.createDirectories(root); FormDefaults.writeIfMissing(root); FormDefaults.migrateDrains(root);
         JsonObject all=new JsonObject();
         try(var paths=Files.list(root)) {
             for(Path path:paths.filter(Files::isRegularFile).filter(p->p.toString().endsWith(".json")).sorted().toList()) {

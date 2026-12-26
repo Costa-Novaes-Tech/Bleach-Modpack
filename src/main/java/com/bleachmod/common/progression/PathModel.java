@@ -113,6 +113,8 @@ public final class PathModel {
             return new PathEntry(id, section, compatible ? State.ACQUIRED : State.INCOMPATIBLE, form, slot, cost, false, 0,
                     (int) character.getTechniqueMastery(form, slot), 0, compatible ? Reason.NONE : Reason.WRONG_FORM);
         }
+        if (com.bleachmod.common.technique.TechniqueProgression.closedByEra(character, form, slot))
+            return new PathEntry(id, section, State.LOCKED, form, slot, cost, false, BankaiEraGate.slotEra(identity, slot), 0, 0, Reason.ERA);
         if (ProgressionService.canPurchaseTechnique(data, form, slot))
             return new PathEntry(id, section, State.AVAILABLE, form, slot, cost, cost >= 0 && points >= cost, 0, 0, 0, Reason.NONE);
         if (!character.isFormPurchased(form))

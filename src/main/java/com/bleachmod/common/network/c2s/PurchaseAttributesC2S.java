@@ -33,7 +33,7 @@ public record PurchaseAttributesC2S(Map<String, Integer> levels, int total) {
             if (player == null || !player.isAlive()) return;
             PlayerCapability.get(player).ifPresent(data -> {
                 if (!data.getStatus().allowUiAction(player.level().getGameTime())) return;
-                if (data.getStatus().hasCreatedCharacter() && data.getAttributes().purchase(msg.levels, msg.total, data.getResources()))
+                if (data.getStatus().hasCreatedCharacter() && data.getAttributes().purchase(msg.levels, msg.total, data.attributeCap(), data.getResources()))
                     ProgressionService.sync(player, data);
                 else player.displayClientMessage(Component.translatable("message.bleachmod.skill.cannot_purchase"), false);
             });

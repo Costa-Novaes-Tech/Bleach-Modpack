@@ -183,6 +183,7 @@ public final class StoryQuestService {
                 tagActor(player, quest, progress, i, mob);
                 mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.EVENT, null, null);
                 mob.setPersistenceRequired();
+                MissionDifficultyService.applyStoryPower(mob);
                 prepared.add(mob);
             }
         }

@@ -9,7 +9,9 @@ public final class SenbonPolicy {
     /** Of the strip where the dash hurts whoever stands on the ground, going along an axis of the world: the reach of the box to both sides and half a body. And the lowest and highest feet it still hurts. */
     public static final double HAKU_REACH_ASIDE=1.25, HAKU_WIDTH=2*HAKU_REACH_ASIDE+.6, HAKU_LOW=-1.2, HAKU_HIGH=1.4;
     public static final int PRISON_TICKS=60, PRISON_PULSE=20, CONTROL_LEASE=8;
-    public static final float CUT_DAMAGE=7, BANKAI_CUT_DAMAGE=5, STREAM_DAMAGE=4, CONVERGENCE_DAMAGE=3,
-            FIELD_OPEN_DAMAGE=6, FIELD_BLOOM_DAMAGE=14, FIELD_BLOOM_BURST_DAMAGE=5, FIELD_PRISON_PULSE_DAMAGE=3, IKKA_DAMAGE=18, HAKU_DAMAGE=20, WARD_REDUCTION=.45F, SENKEI_BONUS=.25F, HAKU_OFFENSIVE_BONUS=.35F, HAKU_DRAIN_PER_TICK=.25F;
+    public static final float CUT_DAMAGE=12, BANKAI_CUT_DAMAGE=5.4F, STREAM_DAMAGE=16/3F, CONVERGENCE_DAMAGE=10/3F,
+            FIELD_OPEN_DAMAGE=6.3F, FIELD_BLOOM_BURST_DAMAGE=5.25F, FIELD_PRISON_PULSE_DAMAGE=3.15F, IKKA_DAMAGE=30, HAKU_DAMAGE=41, WARD_REDUCTION=.45F, SENKEI_BONUS=.25F, HAKU_OFFENSIVE_BONUS=.35F, HAKU_DRAIN_PER_TICK=.25F;
+    /** The sealed sword shares the Shikai slots, at the sealed share of the same rule. */
+    public static final float SEALED_CUT_DAMAGE=8, SEALED_STREAM_DAMAGE=11/3F, SEALED_CONVERGENCE_DAMAGE=7/3F;
     private SenbonPolicy() { }
 }

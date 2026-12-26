@@ -50,7 +50,7 @@ public final class RyujinTechniqueService {
     public static final double TORNADO_HEIGHT = 10;
     public static final int TORNADO_DURATION = 200;
     public static final float TORNADO_COST = TechniqueDefinitions.require("ryujin_jakka", "bankai", 3).cost();
-    public static final float TORNADO_DAMAGE = 2;
+    public static final float TORNADO_DAMAGE = 1.8F;
     public static final int TORNADO_COOLDOWN = TechniqueDefinitions.require("ryujin_jakka", "bankai", 3).cooldownTicks();
     public static final int BAT_COUNT = 5;
     public static final int BAT_DURATION = 800;

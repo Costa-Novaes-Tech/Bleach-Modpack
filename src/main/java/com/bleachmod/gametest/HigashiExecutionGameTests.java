@@ -26,7 +26,7 @@ public final class HigashiExecutionGameTests {
         h.assertTrue(t.isAlive(),"Execution happened before impact");h.runAfterDelay(15,()->{try{h.assertTrue(!t.isAlive(),"Threshold victim survived defensive layers");h.assertTrue(t.getLastDamageSource()!=null&&t.getLastDamageSource().is(HigashiExecutionService.damageKey()),"Death did not use the execution source");h.assertTrue(d(p).getResources().getCurrentReiatsu()==75,"Execution added another cost");}finally{RyujinTechniqueService.cancel(p);t.discard();}h.succeed();});}
 
     @GameTest(template="empty",batch="execution_single",timeoutTicks=40)
-    public static void onlyOneLowHealthVictimGetsExecutedPerHigashi(GameTestHelper h){var p=player(h);var center=target(h,p,0,69);var side=target(h,p,.8,69);TechniqueService.executeSlot(p,d(p),2);
+    public static void onlyOneLowHealthVictimGetsExecutedPerHigashi(GameTestHelper h){var p=player(h);var center=target(h,p,0,69);var side=target(h,p,.8,69);center.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,200,255));side.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,200,255));TechniqueService.executeSlot(p,d(p),2);
         h.runAfterDelay(15,()->{try{h.assertTrue(!center.isAlive()&&side.isAlive(),"Execution did not choose the crosshair victim or executed the whole cone");}finally{RyujinTechniqueService.cancel(p);center.discard();side.discard();}h.succeed();});}
 
     @GameTest(template="empty",batch="execution_threshold",timeoutTicks=40)

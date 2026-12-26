@@ -62,7 +62,7 @@ public class TickHandler {
             com.bleachmod.common.quincy.QuincyVollstandigService.tick(player,data);
             FormData active = TransformationsHelper.getActiveFormData(data);
             float drain = active == null ? 0.0F : CombatBalance.formDrain((float) active.getEnergyDrain(),
-                    data.getAttributes().level(AttributeData.CONTROL));
+                    data.getAttributes().points(AttributeData.CONTROL));
             if(com.bleachmod.common.quincy.QuincyVollstandigService.active(player)) {
                 // Quincy maintenance is owned by its form service, without base regeneration.
             } else if (drain > 0.0F) {

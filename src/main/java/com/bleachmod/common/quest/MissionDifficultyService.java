@@ -150,16 +150,56 @@ public final class MissionDifficultyService {
 
     /**
      * Applies (or refreshes) the health multiplier of the owner's attempt, keeping the current health ratio.
+     * Missions of era 2 or later first take the story's base health and damage ({@link MissionPower}).
      * Idempotent; call it once the owner tag is set.
      */
     public static void applyHealth(LivingEntity enemy) {
         AttributeInstance maxHealth = enemy.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth == null) return;
         float ratio = enemy.getMaxHealth() <= 0 ? 1F : enemy.getHealth() / enemy.getMaxHealth();
+        writeStoryPower(enemy);
+        restoreStoryPower(enemy);
         maxHealth.removeModifier(HEALTH_MODIFIER);
         double multiplier = forEnemy(enemy).health();
         if (multiplier != 1.0D) maxHealth.addPermanentModifier(new AttributeModifier(HEALTH_MODIFIER,
                 "bleachmod:mission_difficulty_health", multiplier - 1.0D, AttributeModifier.Operation.MULTIPLY_TOTAL));
         enemy.setHealth(Math.max(1F, ratio * enemy.getMaxHealth()));
+    }
+
+    // ---- story strength (the mission sets it, never the player) ----------------------------------------------------
+
+    private static final String STORY_HEALTH = "blc_story_health", STORY_DAMAGE = "blc_story_damage";
+
+    /** For spawners whose enemies do not call {@link #applyHealth} themselves: acts only on era 2 or later missions. */
+    public static void applyStoryPower(LivingEntity enemy) {
+        if (writeStoryPower(enemy)) applyHealth(enemy);
+    }
+
+    /** Records on the enemy what its mission asks for, once. False when the mission leaves it as it is. */
+    private static boolean writeStoryPower(LivingEntity enemy) {
+        var tag = enemy.getPersistentData();
+        if (tag.contains(STORY_HEALTH)) return true;
+        String key = tag.getString(Reference.TAG_QUEST_KEY);
+        Quest quest = key.isBlank() ? null : QuestRegistry.getQuest(key);
+        Saga saga = quest == null ? null : QuestRegistry.getSaga(quest.getSagaId());
+        if (saga == null) return false;
+        boolean boss = enemy instanceof com.bleachmod.entity.StoryBossEntity || enemy instanceof com.bleachmod.entity.HollowBossEntity
+                || enemy instanceof com.bleachmod.entity.AcidwireEntity;
+        var id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(enemy.getType());
+        MissionPower.Strength strength = MissionPower.of(saga.getEra(), key, String.valueOf(id), boss);
+        if (strength == null) return false;
+        tag.putDouble(STORY_HEALTH, strength.health());
+        tag.putDouble(STORY_DAMAGE, strength.light());
+        return true;
+    }
+
+    /** Puts the recorded base values back, for entities that rewrite their base attributes (Hollow variants). */
+    public static void restoreStoryPower(LivingEntity enemy) {
+        var tag = enemy.getPersistentData();
+        if (!tag.contains(STORY_HEALTH)) return;
+        AttributeInstance health = enemy.getAttribute(Attributes.MAX_HEALTH);
+        if (health != null) health.setBaseValue(tag.getDouble(STORY_HEALTH));
+        AttributeInstance damage = enemy.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (damage != null) damage.setBaseValue(tag.getDouble(STORY_DAMAGE));
     }
 }

@@ -257,10 +257,11 @@ public final class OrderService {
         if (template == null) template = OrderTemplateRegistry.byType(order.type).stream().findFirst().orElse(null);
         order.state = OrderState.CLAIMABLE;
         order.expiresAt = 0;
-        order.spAward = OrderRewards.settleSp(orders, order, template == null ? 0 : template.sp());
+        int price = data.getAttributes().typicalCost();
+        order.spAward = OrderRewards.settleSp(orders, order, template == null ? 0 : OrderRewards.scaledBase(template.sp(), price));
         order.fragmentAward = template == null || order.type == OrderType.RESOLVED ? 0 : template.fragments();
         if (order.arrived) OrderHooks.ARRIVAL.end(player, order);
-        payHelpers(player, order);
+        payHelpers(player, order, price);
         alert(player, order.resolvedByOther ? OrderAlertS2C.Kind.RESOLVED_BY_OTHER : OrderAlertS2C.Kind.COMPLETED, order);
         SyncHelper.orders(player);
     }
@@ -418,7 +419,7 @@ public final class OrderService {
         credit.share += Math.min(amount, mob.getHealth()) / mob.getMaxHealth();
     }
 
-    private static void payHelpers(ServerPlayer owner, OrderInstance order) {
+    private static void payHelpers(ServerPlayer owner, OrderInstance order, int ownerPrice) {
         Map<UUID, Credit> credits = CREDITS.remove(order.id);
         if (credits == null || order.spAward <= 0) return;
         MinecraftServer server = ((ServerLevel) owner.level()).getServer();
@@ -429,10 +430,13 @@ public final class OrderService {
             if (helper == null) helper = credit.player;
             PlayerData data = helper.isRemoved() ? null : data(helper);
             if (data == null) return;
-            data.getResources().addTrainingPoints(order.spAward);
+            // Same order, but at the helper's own price: a strong friend does not inflate a newcomer's share.
+            int sp = Math.round(order.spAward * (float) OrderRewards.scaledBase(100, data.getAttributes().typicalCost())
+                    / OrderRewards.scaledBase(100, ownerPrice));
+            data.getResources().addTrainingPoints(sp);
             SyncHelper.progression(helper);
             SyncHelper.resources(helper);
-            helper.displayClientMessage(Component.translatable("message.bleachmod.order.coop_credit", order.spAward), false);
+            helper.displayClientMessage(Component.translatable("message.bleachmod.order.coop_credit", sp), false);
         });
     }
 

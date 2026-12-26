@@ -12,6 +12,8 @@ public class QuestProgress {
     private String definition = "";
     /** Legacy saves bind to the definitions loaded on their first upgraded login. */
     public boolean bindDefinition(Quest quest) {
+        boolean unpaidBefore = paidNothing(quest);
+        if (unpaidBefore && definition.equals(withoutRewards(quest))) definition = quest.progressDefinition();
         if (!matchesDefinition(quest) && (RukiaOpeningQuest.isStaged(quest) || KonSchoolQuest.isStaged(quest) || CampaignMission.manages(quest))) {
             try {
                 var previous = com.google.gson.JsonParser.parseString(definition).getAsJsonObject();
@@ -33,7 +35,23 @@ public class QuestProgress {
             } catch (RuntimeException ignored) { return false; }
         }
         if (definition.isEmpty()) definition = quest.progressDefinition();
+        // Finished back when the mission paid nothing: it is not paid now.
+        if (unpaidBefore && status == QuestStatus.SUCCESS && definition.equals(quest.progressDefinition()))
+            for (int i = 0; i < quest.getRewards().size(); i++) claimReward(i);
         return definition.equals(quest.progressDefinition());
+    }
+    /** True when this progress was bound to a Soul Society mission from before the saga paid SP. */
+    private boolean paidNothing(Quest quest) {
+        if (definition.isEmpty() || !"shinigami_soul_society".equals(quest.getSagaId()) || quest.getRewards().isEmpty()) return false;
+        try {
+            var rewards = com.google.gson.JsonParser.parseString(definition).getAsJsonObject().getAsJsonArray("rewards");
+            return rewards != null && rewards.isEmpty();
+        } catch (RuntimeException malformed) { return false; }
+    }
+    private static String withoutRewards(Quest quest) {
+        var json = com.google.gson.JsonParser.parseString(quest.progressDefinition()).getAsJsonObject();
+        json.add("rewards", new com.google.gson.JsonArray());
+        return json.toString();
     }
     public boolean matchesDefinition(Quest quest) { return definition.isEmpty() || definition.equals(quest.progressDefinition()); }
     private String questId;

@@ -24,10 +24,10 @@ public final class StoryMenosEntity extends StoryBossEntity {
     public static final int STOMP = 1, CERO = 2, INHALE = 3;
     public static final int STOMP_IMPACT_TICK = 24, STOMP_TOTAL_TICKS = 44, STOMP_COOLDOWN = 60;
     public static final double STOMP_RADIUS = 4.5, STOMP_FORWARD = 2.5;
-    public static final float STOMP_DAMAGE = 8;
+    public static final float STOMP_DAMAGE = 10;
     public static final int CERO_LOCK_TICK = 35, CERO_FIRE_TICK = 50, CERO_TOTAL_TICKS = 80, CERO_COOLDOWN = 200, CERO_COOLDOWN_ENRAGED = 140;
     public static final double CERO_LENGTH = 24, CERO_WIDTH = 1.5;
-    public static final float CERO_DAMAGE = 9;
+    public static final float CERO_DAMAGE = 14;
     public static final int INHALE_WINDUP_TICKS = 20, INHALE_PULL_END_TICK = 60, INHALE_TOTAL_TICKS = 70, INHALE_COOLDOWN = 260, INHALE_DAMAGE_INTERVAL = 10;
     public static final double INHALE_RANGE = 10, INHALE_DAMAGE_RADIUS = 3, INHALE_PULL_FORCE = .10;
     public static final float INHALE_DAMAGE = 1;

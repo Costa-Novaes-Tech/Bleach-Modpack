@@ -69,7 +69,7 @@ public final class PathScreenQaBootstrap {
                     CharacterData character = data.getCharacter();
                     character.bindZanpakuto(CharacterData.SENBONZAKURA);
                     for (var level : java.util.Map.of("zanjutsu", 3, "hakuda", 1, "vitality", 2, "resistance", 1, "reserve", 2, "control", 1).entrySet())
-                        for (int i = 0; i < level.getValue(); i++) {
+                        for (int i = 0; i < level.getValue() * com.bleachmod.common.CombatBalance.POINTS_PER_LEVEL; i++) {
                             data.getResources().addTrainingPoints(data.getAttributes().cost(level.getKey()));
                             data.getAttributes().purchase(level.getKey(), data.getResources());
                         }

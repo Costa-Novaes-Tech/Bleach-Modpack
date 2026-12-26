@@ -119,15 +119,21 @@ public final class OrderCards {
     /**
      * {sp, fragments} to show: the real award once claimable, else the template values. A disguised order shows the
      * purification template so the reward does not give it away.
+     * Template SP follows the viewer's point price, as at settlement (repetition and daily rules apply there).
      */
     public static int[] reward(OrderInstance order, Function<String, OrderTemplate> byId, Function<OrderType, List<OrderTemplate>> byType) {
+        return reward(order, byId, byType, OrderRewards.BASE_POINT_PRICE);
+    }
+
+    public static int[] reward(OrderInstance order, Function<String, OrderTemplate> byId, Function<OrderType, List<OrderTemplate>> byType,
+                               int pointPrice) {
         if (order.state == OrderState.CLAIMABLE) return new int[]{order.spAward, order.fragmentAward};
         OrderTemplate template = byId.apply(order.templateId);
         if (displayType(order) != order.type) {
             List<OrderTemplate> list = byType.apply(displayType(order));
             template = list.isEmpty() ? null : list.get(0);
         }
-        return template == null ? new int[]{order.spAward, order.fragmentAward} : new int[]{template.sp(), template.fragments()};
+        return template == null ? new int[]{order.spAward, order.fragmentAward} : new int[]{OrderRewards.scaledBase(template.sp(), pointPrice), template.fragments()};
     }
 
     /** Completed counts per type, in the enum's order, only the types with at least one. */

@@ -96,20 +96,15 @@ public final class PersonalEraGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void benihimeBankaiNeedsEraNine(GameTestHelper h) {
+    public static void lateBankaiOpenAtEraFiveToo(GameTestHelper h) {
         withDefaultPrices(() -> {
-            PlayerData d = readyForBankai(CharacterData.BENIHIME);
-            d.getCharacter().setPersonalEra(5);
-            h.assertTrue(!ProgressionService.purchaseForm(d, "bankai"), "Benihime Bankai bought at era 5");
-            d.getCharacter().setPersonalEra(8);
-            h.assertTrue(!ProgressionService.purchaseForm(d, "bankai"), "Benihime Bankai bought at era 8");
-            d.getCharacter().raisePersonalEra(9);
-            h.assertTrue(ProgressionService.purchaseForm(d, "bankai"), "Benihime Bankai refused at era 9");
-            PlayerData ryujin = readyForBankai(CharacterData.RYUJIN);
-            ryujin.getCharacter().setPersonalEra(6);
-            h.assertTrue(!ProgressionService.canPurchaseForm(ryujin, "bankai"), "Ryujin Bankai open at era 6");
-            ryujin.getCharacter().setPersonalEra(7);
-            h.assertTrue(ProgressionService.canPurchaseForm(ryujin, "bankai"), "Ryujin Bankai closed at era 7");
+            for (String id : new String[]{CharacterData.BENIHIME, CharacterData.RYUJIN, CharacterData.NOZARASHI}) {
+                PlayerData d = readyForBankai(id);
+                d.getCharacter().setPersonalEra(4);
+                h.assertTrue(!ProgressionService.canPurchaseForm(d, "bankai") && !ProgressionService.purchaseForm(d, "bankai"), id + " Bankai bought at era 4");
+                d.getCharacter().raisePersonalEra(5);
+                h.assertTrue(ProgressionService.purchaseForm(d, "bankai"), id + " Bankai refused at era 5");
+            }
         });
         h.succeed();
     }
@@ -149,10 +144,10 @@ public final class PersonalEraGameTests {
             new SkillReward("zanpakuto", 2).give(player, skill);
             h.assertTrue(skill.getCharacter().isFormDiscovered("shikai") && !skill.getCharacter().isFormDiscovered("bankai"), "SkillReward discovered Bankai at era 1");
             h.assertTrue(skill.getCharacter().isBankaiDiscoveryPending(CharacterData.RYUJIN), "Gated reward left no pending record");
-            skill.getCharacter().raisePersonalEra(5);
-            h.assertTrue(!skill.getCharacter().isFormDiscovered("bankai"), "Ryujin Bankai discovered before era 7");
+            skill.getCharacter().raisePersonalEra(4);
+            h.assertTrue(!skill.getCharacter().isFormDiscovered("bankai"), "Ryujin Bankai discovered before era 5");
             skill = reload(skill, 11);
-            skill.getCharacter().raisePersonalEra(7);
+            skill.getCharacter().raisePersonalEra(5);
             h.assertTrue(skill.getCharacter().isFormDiscovered("bankai") && !skill.getCharacter().isBankaiDiscoveryPending(CharacterData.RYUJIN), "Pending flag lost across a save or not honored");
             PlayerData form = shinigami(CharacterData.SENBONZAKURA);
             new TransformationReward("zanpakuto", "bankai", 0).give(player, form);
@@ -223,7 +218,7 @@ public final class PersonalEraGameTests {
         PlayerData fresh = new PlayerData();
         fresh.getCharacter().raisePersonalEra(6);
         CompoundTag tag = fresh.save();
-        h.assertTrue(tag.getInt("schemaVersion") == 15, "Save schema should be 15");
+        h.assertTrue(tag.getInt("schemaVersion") == 16, "Save schema should be 16");
         PlayerData again = new PlayerData(); again.load(tag);
         h.assertTrue(again.getCharacter().getPersonalEra() == 6, "Schema 11 era must not be recomputed");
         h.succeed();
@@ -252,13 +247,13 @@ public final class PersonalEraGameTests {
     @GameTest(template = "empty")
     public static void pricesWithoutBankaiMinEraKeepShippedEras(GameTestHelper h) {
         JsonObject root = JsonParser.parseString(PriceTable.DEFAULT_JSON).getAsJsonObject();
-        h.assertTrue(PriceTable.parse(root.toString()).bankaiMinEra(CharacterData.BENIHIME) == 9, "Shipped table lost Benihime era 9");
+        h.assertTrue(PriceTable.parse(root.toString()).bankaiMinEra(CharacterData.BENIHIME) == 5, "Shipped table lost Benihime era 5");
         root.remove("bankaiMinEra");
         var legacy = PriceTable.parse(root.toString());
         for (String id : new String[]{"default", CharacterData.SENBONZAKURA, CharacterData.HYORINMARU, CharacterData.ASAUCHI})
             h.assertTrue(legacy.bankaiMinEra(id) == 5, "Missing key must keep shipped era 5 for " + id);
-        h.assertTrue(legacy.bankaiMinEra(CharacterData.RYUJIN) == 7 && legacy.bankaiMinEra(CharacterData.BENIHIME) == 9,
-                "Missing key must keep the shipped late eras (Ryujin 7, Benihime 9)");
+        h.assertTrue(legacy.bankaiMinEra(CharacterData.RYUJIN) == 5 && legacy.bankaiMinEra(CharacterData.BENIHIME) == 5,
+                "Missing key must keep the shipped era 5 (Ryujin, Benihime)");
         JsonObject low = new JsonObject(); low.addProperty("default", 2); low.addProperty("benihime", 1); low.addProperty("ryujin_jakka", 7);
         root.add("bankaiMinEra", low);
         var floored = PriceTable.parse(root.toString());

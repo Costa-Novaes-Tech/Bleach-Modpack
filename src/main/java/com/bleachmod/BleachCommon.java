@@ -35,6 +35,7 @@ public final class BleachCommon {
     private static void commonSetup(FMLCommonSetupEvent event) {
 
         event.enqueueWork(NetworkHandler::register);
+        event.enqueueWork(com.bleachmod.common.HealthCeiling::raise);
 
         BleachMod.LOGGER.info("Bleach Common initialized");
     }

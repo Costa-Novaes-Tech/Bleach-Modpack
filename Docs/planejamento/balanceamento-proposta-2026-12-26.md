@@ -1,6 +1,6 @@
 # Balanceamento: proposta no papel (26/12/2026)
 
-**Estado:** o usuário pediu mais crescimento de poder; ver a [curva de poder](curva-de-poder-2026-12-26.md), que troca o crescimento e os chefes da Soul Society em diante. **Aprovado pelo usuário em 26/12, em programação.** Etapa 5 da ordem aprovada (A10). Base: [pesquisa](pesquisa-balanceamento-2026-12-25.md) e simulação de lutas descrita no fim. Do Dragon Mine Z vem a lógica (a forma vale mais que a anterior, técnica cara é técnica forte, inimigo mede o jogador), não os números.
+**Estado:** o usuário pediu mais crescimento de poder; ver a [curva de poder](curva-de-poder-2026-12-26.md), que troca o crescimento e os chefes da Soul Society em diante. **Aprovado pelo usuário e programado em 26/12, a testar jogando.** O que saiu diferente da tabela está no fim da curva de poder. Etapa 5 da ordem aprovada (A10). Base: [pesquisa](pesquisa-balanceamento-2026-12-25.md) e simulação de lutas descrita no fim. Do Dragon Mine Z vem a lógica (a forma vale mais que a anterior, técnica cara é técnica forte, inimigo mede o jogador), não os números.
 
 ![Prancha](ajustes-teste/balanceamento/prancha-balanceamento.jpg)
 
@@ -122,7 +122,7 @@ Técnicas de defesa, cura, reforço e movimento não entram. Corrente de gelo, e
 | Médio | 700 | 80 a 100 s | 6 / 11 / 15 |
 | Final | 1.000 | 2 min | 6 / 12 / 17 |
 
-O Minecraft limita a vida de uma criatura a 1.024. Dos arcos seguintes em diante, chefe mais resistente se faz com fases ou redução de dano, não com mais vida.
+O Minecraft limita a vida de uma criatura a 1.024. *(26/12: o mod passou a levantar esse teto para 1.000.000; vale a tabela da curva de poder.)*
 
 ## 7. O que não muda
 Preço de atributos, formas e técnicas; prêmios de SP; Vitalidade, Resistência, Reserva e Controle; golpe comum; multiplicadores de dificuldade; saves.

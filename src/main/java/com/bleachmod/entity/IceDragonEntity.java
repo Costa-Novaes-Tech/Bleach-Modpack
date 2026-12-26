@@ -15,7 +15,7 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
     private java.util.Set<UUID> hits=new java.util.HashSet<>();
     private String form;
     private final java.util.Map<UUID,Float> explosionDamage=new java.util.HashMap<>();
-    public static final float HEAD_DAMAGE=8, MAX_EXPLOSION_DAMAGE=18;
+    public static final float HEAD_DAMAGE=8*33/18F, MAX_EXPLOSION_DAMAGE=33;
     public static final double EXPLOSION_RADIUS=6;
     private boolean bankai;
     private UUID owner;
@@ -161,7 +161,7 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
             if(along<0 || along>range+.3)continue;
             if(hits.size()>=64 || hits.contains(target.getUUID()) || !p.hasLineOfSight(target))continue;
             hits.add(target.getUUID());
-            if(com.bleachmod.common.technique.MasteryPracticeService.hurt(p,target,p.damageSources().playerAttack(p),bankai?12:8,1))
+            if(com.bleachmod.common.technique.MasteryPracticeService.hurt(p,target,p.damageSources().playerAttack(p),bankai?12:16,1))
                 com.bleachmod.common.technique.IceControlService.chill(p,target,60,bankai?2:1,1);
         }
         setPos(next); setDeltaMovement(Vec3.ZERO);

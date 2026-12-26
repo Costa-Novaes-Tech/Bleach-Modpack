@@ -5,7 +5,7 @@ import com.bleachmod.common.data.AttributeData;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Levels picked on the character sheet and not paid yet. Nothing is spent until the server takes the whole cart. */
+/** Points picked on the character sheet and not paid yet. Nothing is spent until the server takes the whole cart. */
 public final class AttributeCart {
     /** In the order they were touched; the last one is the one the sheet explains. */
     private final Map<String, Integer> levels = new LinkedHashMap<>();
@@ -18,16 +18,16 @@ public final class AttributeCart {
 
     public int total(AttributeData attributes) { return attributes.quote(levels); }
 
-    public boolean canAdd(AttributeData attributes, String id, int points) {
+    public boolean canAdd(AttributeData attributes, String id, int points, int cap) {
         var more = new LinkedHashMap<>(levels);
         more.merge(id, 1, Integer::sum);
         int total = attributes.quote(more);
-        return total >= 0 && total <= points;
+        return total >= 0 && total <= points && attributes.fits(more, cap);
     }
 
-    /** Adds up to {@code amount} levels, as many as the points allow. */
-    public void add(AttributeData attributes, String id, int amount, int points) {
-        for (int i = 0; i < amount && canAdd(attributes, id, points); i++) put(id, picked(id) + 1);
+    /** Adds up to {@code amount} points, as many as the points allow. */
+    public void add(AttributeData attributes, String id, int amount, int points, int cap) {
+        for (int i = 0; i < amount && canAdd(attributes, id, points, cap); i++) put(id, picked(id) + 1);
     }
 
     public void remove(String id, int amount) { put(id, picked(id) - amount); }

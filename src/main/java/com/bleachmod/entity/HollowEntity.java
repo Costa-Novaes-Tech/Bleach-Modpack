@@ -88,6 +88,7 @@ public class HollowEntity extends Monster implements GeoEntity {
         getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(variant.speed);
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(variant.damage);
         getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(variant.knockbackResistance);
+        com.bleachmod.common.quest.MissionDifficultyService.restoreStoryPower(this); // A mission of a later arc outranks the variant.
         setHealth(Math.min(getHealth(), getMaxHealth()));
         configureMovement();
         refreshDimensions();

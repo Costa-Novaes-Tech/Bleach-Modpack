@@ -160,8 +160,7 @@ public final class ProgressionService {
         if (maxHealth == null) return;
         boolean wasFull = player.getHealth() >= player.getMaxHealth();
         maxHealth.removeModifier(VITALITY_MODIFIER_ID);
-        double amount = Math.min(1004.0D, CombatBalance.HEALTH_PER_VITALITY_RANK
-                * data.getAttributes().level(AttributeData.VITALITY));
+        double amount = Math.min(1004.0D, CombatBalance.vitalityHealth(data.getAttributes().points(AttributeData.VITALITY)));
         if (amount > 0) {
             maxHealth.addTransientModifier(new AttributeModifier(VITALITY_MODIFIER_ID,
                     "bleachmod.vitality", amount, AttributeModifier.Operation.ADDITION));

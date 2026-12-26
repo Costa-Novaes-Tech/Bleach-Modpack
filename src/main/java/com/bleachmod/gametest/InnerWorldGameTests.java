@@ -910,7 +910,7 @@ public final class InnerWorldGameTests {
                     && character.getMastery("zanpakuto", "sealed") == mastery && loaded.getResources().getTrainingPoints() == 150
                     && !loaded.getInnerWorld().inside() && loaded.getInnerWorld().held().isEmpty(), "Schema 14 save changed: " + shikai + " " + mastery);
             h.assertTrue(loaded.getPlayerQuestData().isAccepted("zanpakuto_senbonzakura:1"), "The accepted stub quest was lost");
-            h.assertTrue(loaded.save().getInt("schemaVersion") == 15, "Not rewritten as schema 15");
+            h.assertTrue(loaded.save().getInt("schemaVersion") == 16, "Not rewritten as schema 16");
         }
         h.succeed();
     }

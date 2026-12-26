@@ -15,7 +15,7 @@
 | A7 | Pouco espaço com a missão acompanhada | No print, o painel ocupa 57% da largura e o cartão 36% | Desenho |
 | A8 | Seladas não aparecem nem funcionam | Seção 2 | Defeito e desenho |
 | A9 | Melhorar as animações das Zanpakutōs com referências de outros mods | [Pesquisa](pesquisa-balanceamento-2026-12-25.md), parte C | Plano |
-| A10 | Balancear SP, atributos e danos, com o Dragon Mine Z como base | [Pesquisa](pesquisa-balanceamento-2026-12-25.md), partes A e B | Plano |
+| A10 | Balancear SP, atributos e danos, com o Dragon Mine Z como base | [Pesquisa](pesquisa-balanceamento-2026-12-25.md), partes A e B; [o que entrou](curva-de-poder-2026-12-26.md#o-que-entrou-no-jogo-2612) | No jogo desde 26/12, a testar |
 
 **Também fora do sistema visual:** `ConfirmRaceScreen`, `CharacterAppearanceScreen`, `FirstZanpakutoScreen` e `VisualComfortScreen`.
 

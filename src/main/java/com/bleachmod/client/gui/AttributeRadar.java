@@ -8,19 +8,21 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 
-/** The figure of the character sheet: one corner per attribute, the purchased levels filled in and the picked ones dotted. */
+/** The figure of the character sheet: one corner per attribute, the purchased points filled in and the picked ones dotted. */
 final class AttributeRadar {
     private static final int BACK = 0xAA020A1E, RING = 0xFF1A4478, EDGE = 0xFF2C7FD6, FILL = 0x78148CFF;
     private static final int GLOW = 0xFF38D8FF, LINE = 0xFFE6FCFF, DARK = 0xFF021026, PICKED = 0xFFFFE066;
     private static final int RINGS = 4;
+    /** One ring holds at least two levels of points, and the figure only rescales by whole levels per ring. */
+    private static final int STEP = RINGS * com.bleachmod.common.CombatBalance.POINTS_PER_LEVEL;
 
     private AttributeRadar() {}
 
-    /** The level on the outer ring: the smallest multiple of the rings that holds every corner, never under eight. */
+    /** The points on the outer ring: the smallest multiple of {@link #STEP} that holds every corner, never under 80. */
     static int scale(int[] now, int[] then) {
         int highest = 0;
         for (int i = 0; i < now.length; i++) highest = Math.max(highest, Math.max(now[i], then[i]));
-        return Math.max(2 * RINGS, (highest + RINGS - 1) / RINGS * RINGS);
+        return (int) Math.max(2 * STEP, ((long) highest + STEP - 1) / STEP * STEP);
     }
 
     static void draw(GuiGraphics g, float cx, float cy, float radius, int[] now, int[] then) {

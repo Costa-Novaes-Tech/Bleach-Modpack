@@ -4,6 +4,10 @@ Pedido do usuário (D3 da [auditoria P0](auditoria-p0-progressao-2026-12-18.md))
 
 **Estado:** O-D1, O-D2, Z-D7 e Z-D8 decididos em 18/12/2026. Todos os números continuam provisórios e serão calibrados em playtest. Nenhuma regra `DECIDIDO` do GDD foi alterada.
 
+> **Revisão de 26/12/2026:** a Bankai agora vem em duas etapas. A forma e as técnicas 1 e 2 abrem no arco 5 para **todas** as Zanpakutōs, a técnica 3 no arco 6, e a técnica máxima no arco em que a obra mostra a forma completa (Ryūjin 7, Senbonzakura 8, as demais 9). Onde este documento manda esperar o arco 7 ou 9 pela Bankai, leia "pela técnica máxima". Fonte: [curva de poder](curva-de-poder-2026-12-26.md).
+>
+> Os atributos passaram a ser comprados em pontos, com preço e teto novos: ver o [sistema de SP](sistema-sp-2026-12-26.md).
+
 **Regras de base, já decididas:**
 - **REV-SP-01/02:** o SP compra atributos, skills e transformações.
 - **M05-M01:** Mastery nunca é comprada.

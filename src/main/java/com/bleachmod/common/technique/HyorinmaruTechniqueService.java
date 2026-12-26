@@ -24,6 +24,8 @@ public final class HyorinmaruTechniqueService {
     public static final int SHIKAI_ZONE_RADIUS = 10, BANKAI_ZONE_RADIUS = 30, SHIKAI_ZONE_TICKS = 80, BANKAI_ZONE_TICKS = 120;
     /** Between two wounds of the zone, and from the cast to the first one: counted from the cast, so whoever is inside always has the same time to leave. */
     public static final int ZONE_PULSE = 10;
+    /** A whole stay takes eight wounds of the Shikai zone and twelve of the Bankai one. */
+    public static final float SHIKAI_ZONE_WOUND = 23 / 8F, BANKAI_ZONE_WOUND = 29 / 12F;
     private HyorinmaruTechniqueService() { }
     public static void cancel(ServerPlayer player) {
         ElementalTechniqueService.cancel(player);
@@ -183,7 +185,7 @@ public final class HyorinmaruTechniqueService {
                 IceControlService.chill(p, target, 30, f.bankai ? 2 : 1, f.barrier ? 3 : 4);
                 target.push(f.forward.x * 0.22, 0.04, f.forward.z * 0.22); target.hurtMarked = true;
             } else if (TechniqueGeometry.intersectsCylinder(f.origin, range, 4, 4, target.getBoundingBox())
-                    && MasteryPracticeService.hurt(p, target, p.damageSources().playerAttack(p), f.bankai ? 8 : 2, 4)) {
+                    && MasteryPracticeService.hurt(p, target, p.damageSources().playerAttack(p), f.bankai ? BANKAI_ZONE_WOUND : SHIKAI_ZONE_WOUND, 4)) {
                 IceControlService.chill(p, target, 40, f.bankai ? 3 : 1, f.barrier ? 3 : 4);
             }
         }

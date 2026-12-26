@@ -3,6 +3,7 @@ package com.bleachmod.common.technique;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.evolution.TransformationsHelper;
 import com.bleachmod.common.posture.SheathedWeapon;
+import com.bleachmod.common.progression.BankaiEraGate;
 import com.bleachmod.common.technique.TechniqueRefusal.Reason;
 import com.bleachmod.common.technique.TechniqueRefusal.Refusal;
 import com.bleachmod.init.ModItems;
@@ -14,11 +15,19 @@ public final class TechniqueProgression {
     public static final int SHIKAI_MASTERY = 20, BANKAI_MASTERY = 25;
     private TechniqueProgression() { }
     public static int requirement(int slot) { return TechniqueDefinitions.slotRequirement(slot); }
-    /** Eligible to buy: mastery (or an earlier discovery) has opened the slot. */
+    /**
+     * A Bankai slot whose era has not arrived. Never true for a slot already discovered or bought. Nothing is stored:
+     * a slot whose Mastery was already reached opens by itself when the personal era rises.
+     */
+    public static boolean closedByEra(CharacterData character, String form, int slot) {
+        return "bankai".equals(form) && !character.isTechniqueDiscovered(form, slot) && !character.isTechniquePurchased(form, slot)
+                && !BankaiEraGate.allowsSlot(character, character.getZanpakutoIdentity(), slot);
+    }
+    /** Eligible to buy: mastery (or an earlier discovery) has opened the slot; Bankai slots also wait for their era. */
     public static boolean available(CharacterData character, String form, int slot) {
         var definition = TechniqueDefinitions.find(character.getZanpakutoIdentity(), form, slot);
         return definition.isPresent() && !definition.get().id().equals("unavailable") && character.supportsForm(form) && (character.isTechniqueDiscovered(form, slot)
-                || character.getMastery("zanpakuto", form) >= definition.get().mastery());
+                || character.getMastery("zanpakuto", form) >= definition.get().mastery() && !closedByEra(character, form, slot));
     }
     /** Usable in combat: available and bought with SP (D3). */
     public static boolean usable(CharacterData character, String form, int slot) {
@@ -72,6 +81,7 @@ public final class TechniqueProgression {
         var definition = TechniqueDefinitions.find(identity, form, slot);
         if (definition.isEmpty() || definition.get().id().equals("unavailable")) return no(Reason.NO_TECHNIQUE, slot);
         if (!character.supportsForm(form)) return no(Reason.FORM_LOCKED, 0);
+        if (closedByEra(character, form, slot)) return no(Reason.ERA, BankaiEraGate.slotEra(identity, slot));
         if (!available(character, form, slot)) return no(Reason.MASTERY, definition.get().mastery());
         if (!character.isTechniquePurchased(form, slot))
             return no(Reason.PURCHASE, com.bleachmod.common.progression.PriceTable.slot(identity, form, slot));
@@ -89,7 +99,7 @@ public final class TechniqueProgression {
         if (!ShikaiTrial.required(character.getZanpakutoIdentity())
                 && character.getMastery("zanpakuto", "sealed") >= SHIKAI_MASTERY) character.unlockForm("shikai");
         if (character.isFormDiscovered("shikai") && character.getMastery("zanpakuto", "shikai") >= BANKAI_MASTERY
-                && com.bleachmod.common.progression.BankaiEraGate.allows(character, character.getZanpakutoIdentity())) character.unlockForm("bankai");
+                && BankaiEraGate.allows(character, character.getZanpakutoIdentity())) character.unlockForm("bankai");
         // Before the era the discovery simply waits: CharacterData re-checks Mastery when the personal era rises.
     }
 }

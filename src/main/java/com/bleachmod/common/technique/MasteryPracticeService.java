@@ -19,7 +19,7 @@ import java.util.*;
 public final class MasteryPracticeService {
     public static final double FORM_GAIN = 0.5, TECHNIQUE_GAIN = 1;
     public static final int GLOBAL_INTERVAL = 20, TARGET_INTERVAL = 100, INTENT_DURATION = 100;
-    private record Context(ServerPlayer owner, int slot) { }
+    private record Context(ServerPlayer owner, int slot, boolean spell) { }
     private static final ThreadLocal<Context> CONTEXT = new ThreadLocal<>();
     private static final Map<UUID, Practice> PRACTICE = new HashMap<>();
     private static final class Practice {
@@ -37,7 +37,14 @@ public final class MasteryPracticeService {
     public static void noteIntent(ServerPlayer player) { state(player).intentUntil = player.getServer().getTickCount() + INTENT_DURATION; }
     public static void cancelIntent(ServerPlayer player) { Practice state = PRACTICE.get(player.getUUID()); if (state != null) state.intentUntil = Long.MIN_VALUE; }
     public static boolean hurt(ServerPlayer owner, LivingEntity target, DamageSource source, float damage, int slot) {
-        Context previous = CONTEXT.get(); CONTEXT.set(new Context(owner, slot));
+        return hurt(owner, target, source, damage, slot, false);
+    }
+    /** A Kido spell: it grows with {@link com.bleachmod.common.CombatBalance#spellPoints} instead of Zanjutsu. */
+    public static boolean spell(ServerPlayer owner, LivingEntity target, DamageSource source, float damage, int slot) {
+        return hurt(owner, target, source, damage, slot, true);
+    }
+    private static boolean hurt(ServerPlayer owner, LivingEntity target, DamageSource source, float damage, int slot, boolean spell) {
+        Context previous = CONTEXT.get(); CONTEXT.set(new Context(owner, slot, spell));
         try { return target.hurt(source, damage); }
         finally { if (previous == null) CONTEXT.remove(); else CONTEXT.set(previous); }
     }
@@ -53,6 +60,7 @@ public final class MasteryPracticeService {
     }
     public static void control(ServerPlayer owner, LivingEntity target, int slot) { credit(owner, target, slot); }
     public static boolean isTechniqueDamage() { return CONTEXT.get()!=null; }
+    public static boolean isSpellDamage() { Context context = CONTEXT.get(); return context != null && context.spell; }
     public static void healing(ServerPlayer owner,LivingEntity target,int slot,float restored) {
         if(restored>0 && Float.isFinite(restored))credit(owner,target,slot,true);
     }

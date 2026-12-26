@@ -302,6 +302,7 @@ public final class QuestService {
                 mob.getPersistentData().putInt(Reference.TAG_QUEST_OBJECTIVE_INDEX, i);
                 mob.getPersistentData().putUUID(Reference.TAG_QUEST_OWNER, player.getUUID());
                 mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null, null);
+                MissionDifficultyService.applyStoryPower(mob);
                 level.addFreshEntity(mob);
             }
         }
