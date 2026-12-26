@@ -11,12 +11,14 @@ import java.util.function.Supplier;
 /**
  * Phase 1.4 g2: the server tells the owner how the Jinzen meditation stands, so the HUD can draw the ring.
  * {@code kind} is START (a = duration in ticks, flag = focus test), NOISE (a = noise index, b = window ticks) or an
- * end kind (PASSED, BROKEN, CANCELLED).
+ * end kind (PASSED, BROKEN, CANCELLED). On START, b = 1 marks the meditation that leads to the first Zanpakuto choice.
  */
 public record JinzenStateS2C(byte kind, int a, int b, boolean flag) {
     public static final byte START = 0, NOISE = 1, PASSED = 2, BROKEN = 3, CANCELLED = 4;
 
     public static JinzenStateS2C start(int duration, boolean focusTest) { return new JinzenStateS2C(START, duration, 0, focusTest); }
+    /** The first meditation: passing it plays the scene before the choice. */
+    public static JinzenStateS2C firstChoice(int duration, boolean focusTest) { return new JinzenStateS2C(START, duration, 1, focusTest); }
     public static JinzenStateS2C noise(int index, int windowTicks) { return new JinzenStateS2C(NOISE, index, windowTicks, false); }
     public static JinzenStateS2C end(byte kind) { return new JinzenStateS2C(kind, 0, 0, false); }
 

@@ -167,3 +167,11 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 - **Regras da escolha:** escolher **não custa SP**, e o aviso não fala em SP. A troca **vai existir**, por meios que ainda serão criados (Z-D2); o texto "não dá para trocar depois" sai. Até lá, uma segunda escolha continua recusada.
 - **Correções junto:** Quincy começa de uniforme branco; guarda da Senbonzakura e cabo da Benihime como no mangá; "Hollow" no lugar de "Hollow / Arrancar".
 - **Para depois, decidido em 26/12:** roupas detalhadas em 3D na personalização primeiro (manga larga, hakama que abre na barra, haori solto); armaduras em seguida, com as mesmas peças, junto do balanceamento. As duas esperam a conversa sobre o corpo articulado (B0).
+
+### Cena da primeira Zanpakutō no jogo (26/12)
+- **Integrada:** meditação sentada (também vista pelos outros jogadores), silêncio, fenda, queda de costas para o fundo, chegada e as cinco cartas subindo da água. [Quadros do jogo](ajustes-teste/telas-criacao/cena-no-jogo.jpg).
+- Dura 7,2 s. Da segunda vez em diante, Espaço ou Esc pulam. Com movimento reduzido, a tela só escurece por 1 s.
+- Cabo e guarda da Benihime e da Senbonzakura seladas foram corrigidos pela obra; lâmina, tamanho e alcance são os mesmos.
+- Protocolo de rede 2.58: cliente e servidor precisam da mesma versão.
+- **Ainda em teste no cliente:** pular, dano, morte, troca de dimensão, sair do mundo, parede na frente e ruídos com a câmera fora. O brilho da lâmina está mais largo que o desenho e será ajustado.
+- **Falta:** o carrossel e o aviso "Selar o pacto". Até lá, a cena termina na tela de escolha antiga.

@@ -76,6 +76,7 @@ public final class BleachClient {
         event.enqueueWork(com.bleachmod.client.cinematic.RyujinBankaiEntranceClient::init);
         event.enqueueWork(com.bleachmod.client.berserk.NozarashiStance::init);
         event.enqueueWork(com.bleachmod.client.model.PosturePose::init);
+        event.enqueueWork(com.bleachmod.client.model.JinzenSeat::init);
         event.enqueueWork(com.bleachmod.client.input.PostureInput::init);
     }
 

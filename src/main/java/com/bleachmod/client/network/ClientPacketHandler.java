@@ -93,6 +93,8 @@ public final class ClientPacketHandler {
 
     public static void handleOpenFirstZanpakutoScreen() {
         Minecraft mc = Minecraft.getInstance();
+        // The scene after the first meditation opens the choice itself when it ends.
+        if (mc.screen instanceof com.bleachmod.client.gui.FirstZanpakutoSceneScreen scene) { scene.choiceReady(); return; }
         mc.setScreen(new com.bleachmod.client.gui.FirstZanpakutoScreen(mc.screen));
     }
 

@@ -40,6 +40,7 @@ public final class JinzenHud {
     public static void onState(JinzenStateS2C msg) {
         var mc = Minecraft.getInstance();
         long now = mc.level == null ? 0 : mc.level.getGameTime();
+        com.bleachmod.client.cinematic.FirstZanpakutoSceneClient.onState(msg);
         switch (msg.kind()) {
             case JinzenStateS2C.START -> {
                 active = true; focusTest = msg.flag(); duration = Math.max(1, msg.a()); startGameTime = now;
@@ -86,7 +87,8 @@ public final class JinzenHud {
             progress = Math.min(1.0F, (mc.level.getGameTime() - startGameTime + partialTick) / duration);
             noise = mc.level.getGameTime() <= noiseUntil;
         }
-        int cx = width / 2, cy = height / 2 + 34, radius = 20 + (noise ? 3 : 0);
+        // With the scene camera out, the ring goes to the foot of the screen so it does not cover the hands.
+        int cx = width / 2, cy = com.bleachmod.client.cinematic.FirstZanpakutoSceneClient.cameraOut() ? height - 38 : height / 2 + 34, radius = 20 + (noise ? 3 : 0);
         int filled = Math.round(SEGMENTS * progress);
         int fillColor = ending ? (endKind == JinzenStateS2C.PASSED ? 0xFF9BE8A0 : 0xFFE85C5C) : noise ? 0xFFFFFFFF : 0xFFF4D35E;
         for (int i = 0; i < SEGMENTS; i++) {

@@ -32,7 +32,10 @@
     "client.HurtOverlayMixin",
     "client.GuiMessageAccessor",
     "client.NearParticleMixin",
-    "client.OwnParticleMixin"
+    "client.OwnParticleMixin",
+    "client.SeatedOffsetMixin",
+    "client.SeatedArmorMixin",
+    "client.SeatedHandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

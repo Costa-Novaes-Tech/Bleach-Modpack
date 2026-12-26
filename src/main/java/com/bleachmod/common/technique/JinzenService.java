@@ -87,7 +87,7 @@ public final class JinzenService {
         if (result == StartResult.STARTED) {
             JinzenSession session = new JinzenSession(!character.isInnerWorldAwakened(), now, random);
             ACTIVE.put(player.getUUID(), new Active(session, player.position(), player.getInventory().selected, null));
-            NetworkHandler.sendToPlayer(JinzenStateS2C.start(session.duration(), session.focusTest()), player);
+            NetworkHandler.sendToPlayer(JinzenStateS2C.firstChoice(session.duration(), session.focusTest()), player);
         } else if (result != StartResult.NOT_OPEN) {
             player.displayClientMessage(Component.translatable("message.bleachmod.jinzen." + result.name().toLowerCase(java.util.Locale.ROOT)), true);
         }

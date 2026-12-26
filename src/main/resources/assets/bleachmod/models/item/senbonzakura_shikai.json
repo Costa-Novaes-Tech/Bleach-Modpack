@@ -2,13 +2,13 @@
   "parent": "bleachmod:item/ryujin_katana_handheld",
   "textures": {
     "white": "minecraft:block/quartz_block_side",
-    "gold": "minecraft:block/gold_block",
     "spine": "minecraft:block/light_gray_concrete",
-    "wrap": "minecraft:block/magenta_terracotta",
+    "wrap": "bleachmod:item/zanpakuto/senbonzakura_wrap",
     "blade": "minecraft:block/iron_block",
     "particle": "minecraft:block/pink_concrete",
     "ghost": "minecraft:block/pink_stained_glass",
-    "ghost_edge": "minecraft:block/white_stained_glass"
+    "ghost_edge": "minecraft:block/white_stained_glass",
+    "steel": "bleachmod:item/zanpakuto/sealed_steel"
   },
   "elements": [
     {
@@ -26,8 +26,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            3,
+            15
           ],
           "texture": "#wrap"
         },
@@ -35,8 +35,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            3,
+            15
           ],
           "texture": "#wrap"
         },
@@ -44,8 +44,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            3,
+            15
           ],
           "texture": "#wrap"
         },
@@ -53,8 +53,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            3,
+            15
           ],
           "texture": "#wrap"
         },
@@ -62,8 +62,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            3,
+            15
           ],
           "texture": "#wrap"
         },
@@ -71,8 +71,8 @@
           "uv": [
             0,
             0,
-            16,
-            16
+            3,
+            15
           ],
           "texture": "#wrap"
         }
@@ -82,10 +82,10 @@
         7,
         8.65
       ],
-      "name": "blue_wrapped_handle",
+      "name": "wrapped_handle",
       "from": [
         7.35,
-        0,
+        0.45,
         7.35
       ]
     },
@@ -107,7 +107,7 @@
             16,
             16
           ],
-          "texture": "#gold"
+          "texture": "#steel"
         },
         "east": {
           "uv": [
@@ -116,7 +116,7 @@
             16,
             16
           ],
-          "texture": "#gold"
+          "texture": "#steel"
         },
         "west": {
           "uv": [
@@ -125,7 +125,7 @@
             16,
             16
           ],
-          "texture": "#gold"
+          "texture": "#steel"
         },
         "up": {
           "uv": [
@@ -134,7 +134,7 @@
             16,
             16
           ],
-          "texture": "#gold"
+          "texture": "#steel"
         },
         "down": {
           "uv": [
@@ -143,7 +143,7 @@
             16,
             16
           ],
-          "texture": "#gold"
+          "texture": "#steel"
         },
         "south": {
           "uv": [
@@ -152,15 +152,15 @@
             16,
             16
           ],
-          "texture": "#gold"
+          "texture": "#steel"
         }
       },
       "to": [
         8.8,
-        0.5,
+        0.7,
         8.8
       ],
-      "name": "gold_pommel",
+      "name": "steel_pommel",
       "from": [
         7.2,
         0,
@@ -185,7 +185,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "east": {
           "uv": [
@@ -194,7 +194,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "west": {
           "uv": [
@@ -203,7 +203,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "up": {
           "uv": [
@@ -212,7 +212,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "down": {
           "uv": [
@@ -221,7 +221,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "south": {
           "uv": [
@@ -230,19 +230,19 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         }
       },
       "to": [
-        8.75,
-        1.45,
-        8.75
+        5.4,
+        7.5,
+        10
       ],
-      "name": "white_binding",
+      "name": "window_guard",
       "from": [
-        7.25,
-        1.2,
-        7.25
+        4.9,
+        7,
+        6
       ]
     },
     {
@@ -263,7 +263,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "east": {
           "uv": [
@@ -272,7 +272,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "west": {
           "uv": [
@@ -281,7 +281,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "up": {
           "uv": [
@@ -290,7 +290,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "down": {
           "uv": [
@@ -299,7 +299,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "south": {
           "uv": [
@@ -308,19 +308,19 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         }
       },
       "to": [
-        8.75,
-        2.55,
-        8.75
+        11.1,
+        7.5,
+        10
       ],
-      "name": "white_binding",
+      "name": "window_guard",
       "from": [
-        7.25,
-        2.3,
-        7.25
+        10.6,
+        7,
+        6
       ]
     },
     {
@@ -341,7 +341,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "east": {
           "uv": [
@@ -350,7 +350,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "west": {
           "uv": [
@@ -359,7 +359,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "up": {
           "uv": [
@@ -368,7 +368,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "down": {
           "uv": [
@@ -377,7 +377,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "south": {
           "uv": [
@@ -386,19 +386,19 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         }
       },
       "to": [
-        8.75,
-        3.65,
-        8.75
+        10.6,
+        7.5,
+        6.5
       ],
-      "name": "white_binding",
+      "name": "window_guard",
       "from": [
-        7.25,
-        3.4,
-        7.25
+        5.4,
+        7,
+        6
       ]
     },
     {
@@ -419,7 +419,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "east": {
           "uv": [
@@ -428,7 +428,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "west": {
           "uv": [
@@ -437,7 +437,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "up": {
           "uv": [
@@ -446,7 +446,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "down": {
           "uv": [
@@ -455,7 +455,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "south": {
           "uv": [
@@ -464,19 +464,19 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         }
       },
       "to": [
-        8.75,
-        4.75,
-        8.75
+        10.6,
+        7.5,
+        10
       ],
-      "name": "white_binding",
+      "name": "window_guard",
       "from": [
-        7.25,
-        4.5,
-        7.25
+        5.4,
+        7,
+        9.5
       ]
     },
     {
@@ -497,7 +497,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "east": {
           "uv": [
@@ -506,7 +506,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "west": {
           "uv": [
@@ -515,7 +515,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "up": {
           "uv": [
@@ -524,7 +524,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "down": {
           "uv": [
@@ -533,7 +533,7 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         },
         "south": {
           "uv": [
@@ -542,19 +542,175 @@
             16,
             16
           ],
-          "texture": "#white"
+          "texture": "#steel"
         }
       },
       "to": [
-        8.75,
-        5.85,
-        8.75
+        10.6,
+        7.45,
+        8.22
       ],
-      "name": "white_binding",
+      "name": "window_cross",
       "from": [
-        7.25,
-        5.6,
-        7.25
+        5.4,
+        7.05,
+        7.78
+      ]
+    },
+    {
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "angle": -45,
+        "axis": "z"
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      },
+      "to": [
+        8.22,
+        7.44,
+        9.5
+      ],
+      "name": "window_cross",
+      "from": [
+        7.78,
+        7.06,
+        6.5
+      ]
+    },
+    {
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "angle": -45,
+        "axis": "z"
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#steel"
+        }
+      },
+      "to": [
+        8.8,
+        7.75,
+        8.8
+      ],
+      "name": "guard_washer",
+      "from": [
+        7.2,
+        6.9,
+        7.2
       ]
     },
     {
@@ -1646,318 +1802,6 @@
             16,
             16
           ]
-        }
-      }
-    },
-    {
-      "name": "senbon_square_guard",
-      "from": [
-        5.8,
-        7,
-        5.8
-      ],
-      "to": [
-        6.3,
-        7.55,
-        10.2
-      ],
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "angle": -45,
-        "axis": "z"
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        }
-      }
-    },
-    {
-      "name": "senbon_square_guard",
-      "from": [
-        9.7,
-        7,
-        5.8
-      ],
-      "to": [
-        10.2,
-        7.55,
-        10.2
-      ],
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "angle": -45,
-        "axis": "z"
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        }
-      }
-    },
-    {
-      "name": "senbon_square_guard",
-      "from": [
-        6.3,
-        7,
-        5.8
-      ],
-      "to": [
-        9.7,
-        7.55,
-        6.3
-      ],
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "angle": -45,
-        "axis": "z"
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        }
-      }
-    },
-    {
-      "name": "senbon_square_guard",
-      "from": [
-        6.3,
-        7,
-        9.7
-      ],
-      "to": [
-        9.7,
-        7.55,
-        10.2
-      ],
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "angle": -45,
-        "axis": "z"
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#gold"
         }
       }
     }

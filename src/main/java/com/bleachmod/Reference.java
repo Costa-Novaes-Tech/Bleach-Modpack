@@ -4,7 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class Reference {
     public static final String MOD_ID = "bleachmod";
-    public static final String NETWORK_PROTOCOL = "2.57"; // cannon orb: force packet, sphere buttons removed
+    public static final String NETWORK_PROTOCOL = "2.58"; // first Zanpakuto scene: meditation start marks the first choice
 
     public static final String RACE_SHINIGAMI = "shinigami";
     public static final String RACE_QUINCY = "quincy";
