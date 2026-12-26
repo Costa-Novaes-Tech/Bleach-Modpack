@@ -41,3 +41,19 @@ Por que B: na C, quem ainda não tem Bankai não participa das lutas do fim, e p
    - Quando a Bankai delas abre, já entra forte (perto de ×16 no arco 9), para continuar sendo um salto, e vai até ×20 como as outras.
 2. A diferença de Reiatsu valer nos dois sentidos.
 3. Cada Bankai ter uma regra que só ela quebra.
+4. Quando a Bankai abre (pergunta do usuário em 26/12: esperar até o arco 9 de 10 pode frustrar).
+
+## Quando a Bankai abre: opções (26/12)
+São 10 arcos depois do prólogo. Hoje (Z2 + Z6): Senbonzakura e Hyōrinmaru no 5, Ryūjin no 7, Benihime e Nozarashi no 9.
+
+| Opção | Como fica | A favor | Contra |
+|---|---|---|---|
+| 1. Como está, com Shikai reforçada | Espera até o 7 ou o 9 | Segue a ordem em que a obra mostra | Bankai só nos dois últimos arcos |
+| 2. Todas completas no arco 5 | Igual para todos | Simples e justo | Do 5 ao 10 não há outro grande marco |
+| **3. Bankai em duas etapas (recomendada)** | Todas abrem no 5, incompletas; a forma completa vem entre o 7 e o 9 | Ninguém espera e ainda há um segundo salto | Pede uma prova a mais por espada e um visual que cresça |
+| 4. Abrir antes, no fim da Soul Society | Todas no 3 | Bankai cedo | Encurta a fase da Shikai e afasta mais o fim |
+
+- **Etapa 1 (arco 5):** ×10, com as primeiras técnicas da Bankai. **Etapa 2 (arcos 7 a 9):** até ×20, com a técnica máxima e a regra que só aquela Bankai quebra. A Shikai reforçada deixa de ser necessária.
+- **Base na obra, lida em fontes secundárias, sem quadro nem capítulo conferido:** o Renji usou uma Bankai incompleta, com nome falso, até aprender o nome verdadeiro ([Sportskeeda](https://sportskeeda.com/anime/what-renji-s-true-bankai-bleach-explained)); a do Hitsugaya só amadurece no fim ([FandomWire](https://fandomwire.com/bleach-thousand-year-blood-war-the-calamity-toshiro-hitsugaya-complete-bankai-explained/)); o Urahara conseguiu a dele em três dias, muito antes de mostrá-la ([Sportskeeda](https://sportskeeda.com/anime/bleach-how-captains-learn-bankai-explained)). O Zaraki é a exceção: era capitão sem Bankai.
+- As opções 2, 3 e 4 mudam o Z2 para a Bankai. A 4 muda também o mínimo do arco 5 (Z6).
+- **Lembrete:** hoje só o arco 1 tem a campanha pronta e o 2 está em preparação. Em jogo normal ninguém alcança o arco 5 ainda; testar a Bankai depende dos comandos de desenvolvimento.
