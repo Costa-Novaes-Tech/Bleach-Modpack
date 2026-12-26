@@ -183,7 +183,9 @@ minecraft {
             if (providers.gradleProperty('classSelectionQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/class-selection-qa')
                 property 'bleachmod.classSelectionQa', 'true'
-                args '--width', '1280', '--height', '720'
+                property 'bleachmod.classSelectionQaLang', providers.gradleProperty('classSelectionQaLang').getOrElse('pt_br')
+                args '--width', providers.gradleProperty('classSelectionQaWidth').getOrElse('1260'),
+                        '--height', providers.gradleProperty('classSelectionQaHeight').getOrElse('792')
             }
             if (providers.gradleProperty('bossQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/boss-qa/base')

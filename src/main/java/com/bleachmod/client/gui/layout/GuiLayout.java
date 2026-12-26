@@ -81,10 +81,11 @@ public record GuiLayout(String id, Anchor anchor, Anchor pivot, int offsetX, int
      * A texture drawn 1:1 in art pixels. {@code w}/{@code h} of 0 mean "texture (cell) size";
      * {@code uv} selects a region, {@code slice} enables nine-slice, {@code tint} multiplies
      * colors/alpha and {@code slideValue}/{@code slideRange} move it down by value×range
-     * (scroll bar thumbs).
+     * (scroll bar thumbs). {@code localized} marks a picture with words: "x_&lt;language&gt;.png" is drawn when it
+     * exists, else the texture itself (by convention "x_vazio.png", without words).
      */
     public record Image(Common common, ResourceLocation texture, int w, int h, int[] uv, int[] slice,
-                        States states, int tint, String slideValue, int slideRange) implements Element {
+                        States states, int tint, String slideValue, int slideRange, boolean localized) implements Element {
     }
 
     /**

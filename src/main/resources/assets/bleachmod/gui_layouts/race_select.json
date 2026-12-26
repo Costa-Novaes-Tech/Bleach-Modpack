@@ -1,0 +1,17 @@
+{
+  "anchor": "center",
+  "size": [920, 528],
+  "art_density": 2,
+  "max_width_fraction": 0.98,
+  "max_height_fraction": 0.98,
+  "debug": false,
+  "elements": [
+    {"id": "card{i}", "type": "canvas", "pos": [2, 68], "size": [214, 350], "source": "card{i}", "repeat": {"count": 4, "step": [234, 0]}},
+    {"id": "band_fill", "type": "image", "pos": [107, 430], "size": [706, 76], "texture": "ui/window_fill.png", "slice": [60, 34, 60, 34], "tint": "#EDFFFFFF"},
+    {"id": "band_frame", "type": "image", "pos": [100, 424], "size": [720, 88], "texture": "ui/window_frame.png", "slice": [200, 40, 190, 40]},
+    {"id": "band", "type": "canvas", "pos": [100, 424], "size": [720, 88], "source": "band"},
+    {"id": "footer", "type": "text", "pos": [460, 516], "translate": "screen.bleachmod.class_select.footer", "align": "center", "scale": 0.75, "color": "#A9B8CC", "max_width": 900},
+    {"id": "title", "type": "image", "pos": [220, -4], "size": [480, 72], "texture": "title/race_select_vazio.png", "localized": true},
+    {"id": "title_text", "type": "text", "pos": [460, 34], "text": "{title}", "align": "center", "valign": "middle", "uppercase": true, "scale": 1.5, "max_width": 250, "color": "#FFC21A", "visible_if": "blank_title"}
+  ]
+}

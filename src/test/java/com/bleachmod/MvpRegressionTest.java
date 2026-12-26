@@ -1646,6 +1646,21 @@ public final class MvpRegressionTest {
             var cells=new GuiLayout.States(List.of("normal","hover","pressed","disabled"),Map.of("pressed","x"),-1);
             yes(GuiLayout.States.NONE.count()==1);eq(4,cells.count());
         });
+        test("Character creation and comfort layouts keep a swappable title picture per language",()->{
+            for(String id:List.of("race_select","appearance","visual_comfort")){
+                GuiLayout l=layout(id);
+                // Only the title picture may stick out above the canvas, into the margin around the window.
+                for(var e:l.elements()){var c=e.common();
+                    if(c.x()<0||(c.y()<0&&!c.id().equals("title"))||c.x()>l.width()||c.y()>l.height())throw new AssertionError(id+"/"+c.id()+" fora do canvas");}
+                var small=LayoutGeometry.place(l,480,270);yes(small.width(l)<=480&&small.height(l)<=270);
+                var title=(GuiLayout.Image)l.elements().stream().filter(e->e.common().id().equals("title")).findFirst().orElseThrow();
+                yes(title.common().y()>=-6&&title.localized()&&title.texture().getPath().endsWith("title/"+id+"_vazio.png"));
+                for(String language:List.of("pt_br","en_us")){
+                    var picture=texture(new net.minecraft.resources.ResourceLocation("bleachmod",title.texture().getPath().replace("_vazio","_"+language)));
+                    eq(title.w(),picture.getWidth()); eq(title.h(),picture.getHeight());
+                }
+            }
+        });
         test("GUI layout errors name the element and field",()->{
             String message=null;
             try{GuiLayoutParser.parse("x","{\"size\":[10,10],\"elements\":[{\"id\":\"vida\",\"type\":\"bar\",\"pos\":[0,0]}]}");}
@@ -2225,6 +2240,25 @@ public final class MvpRegressionTest {
             eq(0xFFFFFF,copy.skinColor()); eq(-1,copy.hairColor()); eq(catalog.defaults("shinigami").pieces().get("hair"),copy.piece("hair"));
             yes(!copy.save().getCompound("pieces").contains("unknown"));
             var other=look.copy(); eq(look.textureKey(),other.textureKey()); other.setSkinColor(0x123456); yes(!look.textureKey().equals(other.textureKey()));
+        });
+        test("A new Quincy starts in Uryu's look and Shinigami defaults stay",()->{
+            var catalog=com.bleachmod.common.appearance.AppearanceCatalog.get();
+            var look=new com.bleachmod.common.appearance.AppearanceData(); look.applyDefaults(catalog,"quincy");
+            eq("outfit:uryuu",look.piece("outfit")); eq("hair:uryuu",look.piece("hair")); eq("eyes:uryuu",look.piece("eyes"));
+            eq("base:default",look.piece("base")); eq("",look.piece("mouth")); eq(0xF3D2B5,look.skinColor());
+            var before=look.textureKey(); look.sanitize(catalog,"quincy"); eq(before,look.textureKey());
+            look.applyDefaults(catalog,"shinigami");
+            eq("outfit:rukia",look.piece("outfit")); eq("hair:ichigo",look.piece("hair")); eq("eyes:ichigo",look.piece("eyes"));
+            eq(catalog.defaults("shinigami"),catalog.defaults("unknown"));
+        });
+        test("An existing Quincy keeps the look saved before the new default",()->{
+            var catalog=com.bleachmod.common.appearance.AppearanceCatalog.get();
+            var d=new PlayerData(); d.initializeQuincy();
+            var old=d.getAppearance(); old.applyDefaults(catalog,"shinigami"); old.setUseVanillaSkin(false); old.setSkinColor(0x8D5524);
+            var loaded=new PlayerData(); loaded.load(d.save());
+            var look=loaded.getAppearance(); look.sanitize(catalog,"quincy");
+            eq("outfit:rukia",look.piece("outfit")); eq("hair:ichigo",look.piece("hair")); eq("eyes:ichigo",look.piece("eyes"));
+            eq(0x8D5524,look.skinColor()); yes(!look.usesVanillaSkin());
         });
         test("Saves before schema 9 keep the Minecraft skin and appearance survives a copy",()->{
             var d=new PlayerData(); d.initializeShinigami();

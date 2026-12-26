@@ -110,12 +110,20 @@ public final class LayoutRenderer {
         }
     }
 
+    /** The picture for the game language ("x_vazio.png" becomes "x_en_us.png"), or the texture itself without one. */
+    public static net.minecraft.resources.ResourceLocation localized(net.minecraft.resources.ResourceLocation texture) {
+        var client = net.minecraft.client.Minecraft.getInstance();
+        var variant = texture.withPath(path -> path.replace("_vazio.png", ".png")
+                .replace(".png", "_" + client.getLanguageManager().getSelected() + ".png"));
+        return client.getResourceManager().getResource(variant).isPresent() ? variant : texture;
+    }
+
     /** One render pass; each element method returns its bounds {x, y, w, h} in art pixels. */
     private record Frame(GuiGraphics g, Font font, GuiLayout layout, LayoutContext context,
                          LayoutGeometry.Placement placement, LayoutInteraction interaction) {
 
         int[] image(Image image) {
-            GuiTextures.Info tex = GuiTextures.get(image.texture());
+            GuiTextures.Info tex = GuiTextures.get(image.localized() ? localized(image.texture()) : image.texture());
             int[] uv = image.uv();
             if (uv == null) {
                 int cells = image.states().count();

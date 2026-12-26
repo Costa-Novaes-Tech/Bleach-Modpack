@@ -113,7 +113,7 @@ public final class GuiLayoutParser {
                 yield new Image(common, texture(o, id, true), sz[0], sz[1],
                         optionalInts(o, "uv", 4, id), optionalInts(o, "slice", 4, id), states(o, id),
                         color(o, "tint", 0xFFFFFFFF, id), str(o, "slide_value", null),
-                        (int) num(o, "slide_range", 0, id));
+                        (int) num(o, "slide_range", 0, id), bool(o, "localized", false));
             }
             case "bar" -> {
                 int[] sz = ints(o, "size", null, 2, id);
