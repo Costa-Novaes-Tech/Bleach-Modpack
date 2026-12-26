@@ -1,6 +1,6 @@
 # Curva de poder: proposta no papel (26/12/2026)
 
-**Estado:** proposta, aguardando o usuário. **Nada foi programado.** Responde ao pedido de 26/12: "podemos fazer tudo evoluir mais [...] os personagens de Bleach são absurdos, mexem com conceito das coisas [...] no início para o meio não é assim, mas depois, com as Bankais". A [primeira proposta](balanceamento-proposta-2026-12-26.md) continua valendo como base (dano relativo entre técnicas, energia, Kidō e inimigos do primeiro arco). Este documento troca o crescimento e a vida dos chefes da Soul Society em diante.
+**Estado:** parcialmente decidida em 26/12 (Bankai em duas etapas); o pacote inteiro aguarda a confirmação do usuário. **Nada foi programado.** Responde ao pedido de 26/12: "podemos fazer tudo evoluir mais [...] os personagens de Bleach são absurdos, mexem com conceito das coisas [...] no início para o meio não é assim, mas depois, com as Bankais". A [primeira proposta](balanceamento-proposta-2026-12-26.md) continua valendo como base (dano relativo entre técnicas, energia, Kidō e inimigos do primeiro arco). Este documento troca o crescimento e a vida dos chefes da Soul Society em diante.
 
 ![Prancha](ajustes-teste/balanceamento/prancha-curva-de-poder.jpg)
 
@@ -57,3 +57,26 @@ São 10 arcos depois do prólogo. Hoje (Z2 + Z6): Senbonzakura e Hyōrinmaru no 
 - **Base na obra, lida em fontes secundárias, sem quadro nem capítulo conferido:** o Renji usou uma Bankai incompleta, com nome falso, até aprender o nome verdadeiro ([Sportskeeda](https://sportskeeda.com/anime/what-renji-s-true-bankai-bleach-explained)); a do Hitsugaya só amadurece no fim ([FandomWire](https://fandomwire.com/bleach-thousand-year-blood-war-the-calamity-toshiro-hitsugaya-complete-bankai-explained/)); o Urahara conseguiu a dele em três dias, muito antes de mostrá-la ([Sportskeeda](https://sportskeeda.com/anime/bleach-how-captains-learn-bankai-explained)). O Zaraki é a exceção: era capitão sem Bankai.
 - As opções 2, 3 e 4 mudam o Z2 para a Bankai. A 4 muda também o mínimo do arco 5 (Z6).
 - **Lembrete:** hoje só o arco 1 tem a campanha pronta e o 2 está em preparação. Em jogo normal ninguém alcança o arco 5 ainda; testar a Bankai depende dos comandos de desenvolvimento.
+
+**Decidido pelo usuário em 26/12: opção 3, Bankai em duas etapas.** Motivo: abrir no 3 deixa fácil e tira o objetivo de fortalecer a Zanpakutō; abrir completa no 5 e parar deixa sem evolução até o fim. **Princípio: o jogador tem sempre como evoluir até o fim do jogo.**
+
+## O caminho, do arco 1 ao 10 (opção C)
+![Prancha](ajustes-teste/balanceamento/prancha-caminho.jpg)
+
+| Arco | Forma | Multiplicador | Golpe comum | Salto |
+|---|---|---|---|---|
+| 1 Substituto | Espada comum | ×1 | 7 | |
+| 2 Soul Society | Shikai | ×2 | 18 | +148% |
+| 3 Máscara Rompida | Shikai | ×2,5 | 26 | +39% |
+| 4 Hueco Mundo | Shikai dominada | ×3 | 34 | +33% |
+| 5 Batalha por Karakura | Bankai incompleta | ×10 | 139 | +308% |
+| 6 Agente Perdido | Bankai incompleta | ×12 | 183 | +32% |
+| 7 Guerra de Sangue | Bankai | ×14 | 258 | +40% |
+| 8 A Separação | Bankai | ×16 | 351 | +36% |
+| 9 Queda dos Três Mundos | Bankai | ×18 | 464 | +32% |
+| 10 Pós-guerra | Bankai dominada | ×20 | 601 | +30% |
+
+- O multiplicador vem da Mastery da forma, com teto por arco: treinar sobe, o arco libera o próximo degrau.
+- A força sobe igual para todas as Zanpakutōs. Muda só o arco da técnica máxima: Ryūjin no 7; Senbonzakura no 8 **(a confirmar na obra)**; Hyōrinmaru, Benihime e Nozarashi no 9.
+- Vida do chefe final, na opção C: cerca de 100 mil.
+- Depois do arco 10: desafios repetíveis, para usar o domínio total. Sem desenho ainda.
