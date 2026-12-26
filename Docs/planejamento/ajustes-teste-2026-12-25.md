@@ -132,8 +132,8 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 
 **Círculo com a espada selada: aprovado e feito.** Mostra a peça que só aquela espada tem (guarda, bengala, cajado), em aço, com uma luz pequena na cor dela; chamas e aro também em aço. [No jogo](ajustes-teste/circulo-selado-no-jogo.jpg), [prancha](ajustes-teste/selada/prancha.jpg), [ficha com fontes](ajustes-teste/selada/ficha.md), gerador `hud_selada.py`.
 
-- Sem Zanpakutō escolhida, o jogador está com a Asauchi: katana simples, sem luz, porque ainda não tem nome.
-- O cajado da Ryūjin Jakka e a Asauchi foram redesenhados depois da primeira prancha (pareciam coxa de frango e frigideira).
+- Sem Zanpakutō escolhida (jogador com a Asauchi): distintivo de Shinigami substituto, escolha do usuário no lugar da katana. Combina com a fala da Rukia na primeira missão. Na obra o Ichigo só o recebe no capítulo 182; no mod aparece desde o começo.
+- O cajado da Ryūjin Jakka foi redesenhado depois da primeira prancha.
 - O Quincy não tem selo: mantém as chamas azuis, com a cruz sem asas.
 
 **Teste do chefe:** esqueletos salvos no mundo de teste atiravam no alvo e derrubavam `clearingTargetDuringWindup...`. A arena agora tira monstros que sobraram antes de começar; nenhuma exigência do teste mudou.

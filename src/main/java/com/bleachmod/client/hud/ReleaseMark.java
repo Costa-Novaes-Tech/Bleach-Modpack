@@ -35,7 +35,7 @@ public record ReleaseMark(int color, int second, ResourceLocation emblem) {
         return Reference.id("textures/gui/hud/emblem/" + name + ".png");
     }
 
-    /** With the sword sealed: the piece only that sword has, in steel. The Asauchi stands for a Zanpakuto not chosen yet. */
+    /** With the sword sealed: the piece only that sword has, in steel. The Asauchi, a Zanpakuto not chosen yet, shows the Substitute Shinigami badge. */
     public static ResourceLocation sealed(String zanpakuto) {
         return emblem((CharacterData.knownIdentity(zanpakuto) ? zanpakuto : CharacterData.ASAUCHI) + "_sealed");
     }

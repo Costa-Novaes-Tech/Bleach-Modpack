@@ -114,6 +114,42 @@ def asauchi_b():
 def asauchi_c():
     """closer: broad blade and a small plain round guard, tilted"""
     e=E(INK); t=bent(13,26,c=2.2); katana_(e,t,30,3.2,11,2.5); e.part(M(('p',t([(3.2*math.cos(a),7*math.sin(a)) for a in np.linspace(0,2*math.pi,24,endpoint=False)]))),*ST); e.on(M(('p',t([(.6+1.5*math.cos(a),4.4*math.sin(a)) for a in np.linspace(0,2*math.pi,20,endpoint=False)]))),'#4C5869'); e.part(M(('p',t([(.4,-2.6),(3.6,-2.6),(3.6,2.6),(.4,2.6)]))),*ST); return e
+# ---------- before the first Zanpakuto ----------
+def plate(e):
+    """badge of chapters 182 and 441, set upright: five sides, flat top, point down, a slot for the cord on the top edge, thick border"""
+    e.part(M(P((13,2),(25,2),(26.4,8),(11.6,8))),*ST); e.on(M(P((15,4),(23,4),(23.4,6),(14.6,6))),INK)
+    q=lambda k: [(C+x*k,20.6+y*k) for x,y in ((-11.8,-14),(11.8,-14),(18.2,2.4),(0,16.6),(-18.2,2.4))]
+    e.part(M(('p',q(1))),*ST); m=M(('p',q(.89))); e.on(m,'#5C6A7E'); i=M(('p',q(.85))); e.on(i,'#93A1B2'); return i
+SK=[(12,14.8),(15.4,13.8),(22.6,13.8),(26,14.8),(26.8,21),(25,23.8),(23,24),(22.4,27.6),(19,29.4),(15.6,27.6),(15,24),(13,23.8),(11.2,21)]
+def bands(i,w): return [M(('l',[(C-f*14.5,3.6),(C,20.6),(C+f*15,34)],w))&i for f in (1,-1)]
+def shinigami_s1a():
+    """S1, as in the manga: black skull over two black crossed bands, on the pale plate"""
+    e=E(INK); i=plate(e); K='#10151E'
+    for m,n in zip(bands(i,5.6),bands(i,3.2)): e.on(m,'#3D495A'); e.on(n,'#202835')
+    s_=M(('p',SK)); e.on(grow(s_),'#AEBBCA'); e.on(s_,K)
+    for f in (1,-1): e.on(M(('e',C+f*4.0,18.4,2.1,2.4)),'#C3CEDB'); e.on(M(P((C+f*5,20),(C+f*6,20),(C+f*7,23),(C+f*6,23))),'#C3CEDB')
+    e.on(M(P((15,23),(23,23),(23,24),(15,24))),'#C3CEDB')
+    for x in (17,20): e.on(M(P((x,23),(x+1,23),(x+1,30),(x,30)))&s_,'#C3CEDB')
+    return e
+def shinigami_s1b():
+    """S1, as in the anime (episode 110): skull and bands carved in the same material, dark sockets"""
+    e=E(INK); i=plate(e)
+    for m,n in zip(bands(i,5.4),bands(i,3.4)): e.on(m,'#465265'); e.on(n,'#7D8B9D')
+    s_=M(('p',SK)); e.part(s_,'#B4C0CE','#D3DBE6','#76859A')
+    for f in (1,-1): e.on(M(('e',C+f*4.0,18.4,2.1,2.4)),INK); e.on(M(P((C+f*5,20),(C+f*6,20),(C+f*7,23),(C+f*6,23)))&s_,INK)
+    for x in (17,20): e.on(M(P((x,25),(x+1,25),(x+1,29),(x,29)))&s_,'#333D4B')
+    return e
+def shinigami_s2a():
+    """S2: the skull in the flame of the glove (chapter 2, episode 2) and of the foot of the cane (chapter 53)"""
+    e=E(INK); O=[(19,37),(10.4,34.4),(5.4,28.4),(5.2,24),(1.6,19.6),(1.4,13.8),(3.4,17.2),(7.4,17.4),(8.2,13.4),(5.8,10.4),(10.4,11.4),(13.4,9.4),(16.6,6),(17.4,.6),(21.4,4.6),(21.8,9.6),(25,13.4),(28,12.4),(28.6,8.6),(31.8,12),(31.4,17),(34.6,17.2),(36.6,13.8),(36.8,19.6),(32.8,24),(32.6,28.4),(27.6,34.4)]
+    f=M(('p',curve(O,True,5))); e.part(f,'#8492A4','#C3CEDB','#66748A'); g=sh(f,1,0)&sh(f,-1,0)&sh(f,0,1)&sh(f,0,-1); g=g&sh(g,1,0)&sh(g,-1,0)&sh(g,0,1)&sh(g,0,-1); e.on(g,'#2A3342')
+    s_=M(('p',curve([(19,14.6),(23.4,16.4),(25.6,21),(24.6,26),(22.8,28),(22,32.2),(19,33.2),(16,32.2),(15.2,28),(13.4,26),(12.4,21),(14.6,16.4)],True,4))); e.on(grow(s_),INK); e.on(s_,'#B4C0CE'); e.on(s_&~sh(s_,1,1),'#D3DBE6')
+    for k in (1,-1): e.on(M(P((C+k*1,25.6),(C+k*2.2,20.6),(C+k*4.8,19.2),(C+k*4,25.4))),INK)
+    for x in (17,20): e.on(M(P((x,29),(x+1,29),(x+1,34),(x,34))),INK)
+    return e
+def shinigami_s2b():
+    """S2: the rhombus of the Gotei 13 (episode 60), dark corners and an open eight sided middle"""
+    e=E(INK); e.part(M(P((19,5),(37.4,19),(19,33),(.6,19))),*ST); e.on(M(P((19,8),(33.4,19),(19,30),(4.6,19))),'#2E3848'); e.on(M(P((12.8,11.6),(25.2,11.6),(30.4,15.6),(30.4,22.4),(25.2,26.4),(12.8,26.4),(7.6,22.4),(7.6,15.6))),'#A9B7C8'); return e
 def quincy():
     """the cross of chapter 242 alone: five arms with heavy ends and the ring, no wings; light silver, because it lies on the dark blue orb of the panel"""
     ST=('#BFCEE6','#E8F0FC','#7488B0'); DK=('#8FA6D0','#D3E0F6','#51689A')
@@ -152,9 +188,9 @@ def selada_camada(panel,rel):
         x,y=st.pop()
         if 0<=x<112 and 0<=y<118 and free[y,x] and not keep[y,x]: keep[y,x]=True; st+=[(x+1,y),(x-1,y),(x,y+1),(x,y-1)]
     m=keep|r; o=np.zeros((118,112,4)); o[...,:3]=(R[...,:3]/255*np.array(hx(EDGE)))*w+np.array(hx(STEEL))*(1-w); o[...,3]=m*255; return Image.fromarray(o.astype(np.uint8),'RGBA')
-A=dict(senbonzakura=senbonzakura,benihime=benihime,ryujin_jakka=ryujin_jakka,hyorinmaru=hyorinmaru,nozarashi=nozarashi,asauchi=asauchi,quincy=quincy)
-NM=dict(senbonzakura='Senbonzakura',benihime='Benihime',ryujin_jakka='Ryūjin Jakka',hyorinmaru='Hyōrinmaru',nozarashi='Nozarashi',asauchi='Asauchi',quincy='Quincy')
-SUB=dict(senbonzakura='guarda em janela',benihime='bengala com lâmina',ryujin_jakka='cajado que esconde a espada',hyorinmaru='guarda em estrela',nozarashi='lâmina lascada',asauchi='espada sem nome, sem luz',quincy='cruz, chamas azuis')
+A=dict(senbonzakura=senbonzakura,benihime=benihime,ryujin_jakka=ryujin_jakka,hyorinmaru=hyorinmaru,nozarashi=nozarashi,asauchi=shinigami_s1a,quincy=quincy)
+NM=dict(senbonzakura='Senbonzakura',benihime='Benihime',ryujin_jakka='Ryūjin Jakka',hyorinmaru='Hyōrinmaru',nozarashi='Nozarashi',asauchi='Sem Zanpakutō',quincy='Quincy')
+SUB=dict(senbonzakura='guarda em janela',benihime='bengala com lâmina',ryujin_jakka='cajado que esconde a espada',hyorinmaru='guarda em estrela',nozarashi='lâmina lascada',asauchi='distintivo de substituto',quincy='cruz, chamas azuis')
 def nome(k): return 'emblema_quincy_base.png' if k=='quincy' else f'emblema_{k}_sealed.png'
 def prancha():
     from kit import im,G,C as Cv
@@ -196,4 +232,5 @@ if __name__=='__main__':
     for n,f in (('benihime_pe_da_bengala',benihime_b),('senbonzakura_so_guarda',senbonzakura_b),('hyorinmaru_so_guarda',hyorinmaru_b)): f().img().save(OUTD+f'opcao_{n}.png')
     for n,i in (('b1_senbonzakura',dormindo('senbonzakura')),('b1_hyorinmaru',dormindo('hyorinmaru')),('b2_divisao6',divisao6()),('b2_divisao10',divisao10())): i.save(OUTD+f'opcao_{n}.png')
     for n,f in (('ryujin_jakka_1_cajado',ryujin_jakka_a),('ryujin_jakka_2_mao',ryujin_jakka_b),('ryujin_jakka_3_abrindo',ryujin_jakka),('asauchi_1_katana',asauchi),('asauchi_2_bainha',asauchi_b),('asauchi_3_perto',asauchi_c)): f().img().save(OUTD+f'variacao_{n}.png')
+    for n,f in (('s1a_distintivo_manga',shinigami_s1a),('s1b_distintivo_anime',shinigami_s1b),('s2a_caveira_na_chama',shinigami_s2a),('s2b_losango_gotei13',shinigami_s2b)): f().img().save(OUTD+f'opcao_shinigami_{n}.png')
     prancha().im.convert('RGB').save(OUTD+'prancha.jpg',quality=93,subsampling=0)

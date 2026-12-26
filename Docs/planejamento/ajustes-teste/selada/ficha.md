@@ -4,7 +4,7 @@ Arte própria, 38x38 px, fundo transparente, contorno de 1 px, luz do alto à es
 **[M]** mangá (versão colorida), **[A]** anime. Todas as fontes da tabela foram abertas; o que só foi lido está marcado como **lido**.
 
 ## A ideia (opção A, recomendada)
-Cada espada mostra **a peça que só ela tem**. Tudo em aço, com uma luz pequena na cor da espada: o espírito dormindo no corte da lâmina. A Asauchi não tem nome, então não tem luz. A luz é nossa, não vem da obra.
+Cada espada mostra **a peça que só ela tem**. Tudo em aço, com uma luz pequena na cor da espada: o espírito dormindo no corte da lâmina. Quem ainda não tem Zanpakutō não tem luz. A luz é nossa, não vem da obra.
 Só duas das cinco têm guarda que identifica sozinha. Nas outras três vale o objeto selado de verdade.
 
 | Emblema | O que é | Fonte vista | Luz | O que mudou da obra |
@@ -14,14 +14,22 @@ Só duas das cinco têm guarda que identifica sozinha. Nas outras três vale o o
 | **Ryūjin Jakka** | O cajado comprido se abrindo no topo, com o cabo roxo da espada saindo. É assim que a obra mostra que o cajado esconde a espada | [M] 154 e 337 (cajado inteiro), 155 (a madeira se abre); [A] 55 | `#E0702A` | Madeira acinzentada; haste mais curta. A brasa na boca é nossa: nos quadros não há fogo, só madeira se soltando |
 | **Hyōrinmaru** | Guarda em estrela de quatro pontas, com a espada atrás | [M] 101, 131 e 316; [A] filme 2 | `#46A0DC` | Aço no lugar do bronze. Os vazados são do filme; no mangá são sulcos |
 | **Nozarashi** | A espada de fio lascado, guarda esfiapada e cabo enfaixado, antes do nome | [M] 104; [A] 39 | `#D4AE2A` | Mais curta e com lascas maiores, para aparecerem em 38 px |
-| **Asauchi: ainda sem Zanpakutō escolhida** | Katana simples, inteira, com guarda fina de lado. É o primeiro emblema que o jogador vê | [A] 376 | nenhuma | Mais curta e larga. Lâmina inteira, para não virar a Nozarashi |
+| **Sem Zanpakutō escolhida** (`emblema_asauchi_sealed.png`) | O distintivo de Shinigami substituto: placa de cinco lados, borda grossa, encaixe do cordão em cima, caveira preta sobre duas faixas cruzadas | [M] 182 e 441, 424 (de lado); [A] 110 | nenhuma | Posta de pé; na obra aparece sempre inclinada. Sem o cordão nem as rachaduras |
 | **Quincy, fora do Vollständig** | A cruz de cinco pontas com o anel, sem asas, em prata clara, **com as chamas azuis do painel** | [M] 242; [A] 164 e 269 | `#4CC8FF` | Uma ponta para cima, como em [A] 164 e no emblema já aprovado; no 242 ela pende com uma para baixo |
 
 A Hyōrinmaru ganhou uma progressão boa: a estrela da guarda selada é a mesma que fica no centro do cristal na Shikai.
 
 ## Variações pedidas (`variacoes.jpg`)
 - **Ryūjin Jakka:** 1, cajado inteiro; 2, na mão dele, do 337; **3, a madeira se abre (recomendada)**. A 1 é fiel, mas no tamanho do jogo vira um palito. Na 2, a mão chama mais atenção que o cajado; na obra ela não é enfaixada.
-- **Asauchi:** **1, katana inteira (recomendada)**; 2, na bainha; 3, de perto. A 2 perde a lâmina e fica confusa pequena; a 3 parece facão. A bainha vem de espadas de outros personagens ([A] 128 e 315): não encontrei a da Asauchi.
+- **Asauchi:** **1, katana inteira (era a escolhida; saiu a pedido do usuário)**; 2, na bainha; 3, de perto. A 2 perde a lâmina e fica confusa pequena; a 3 parece facão. A bainha vem de espadas de outros personagens ([A] 128 e 315): não encontrei a da Asauchi. Continuam guardadas em `variacao_asauchi_*.png`.
+
+## Sem Zanpakutō: distintivo ou símbolo (`variacoes_shinigami.jpg`)
+- **S1a, distintivo do mangá (recomendado).** Combina com a fala da Rukia na primeira missão ("atuará como um Shinigami temporário"). A caveira preta, presa na placa, lê como crachá e não como aviso de morte.
+- **S1b, distintivo do anime ([A] 110).** Caveira em relevo, da cor da placa. Mais discreto; perde o contraste que torna a placa reconhecível.
+- **S2a, a caveira na chama.** [M] 2 e 53; [A] 2. É a marca do Gokon Tekkō, a luva que tira a alma do corpo, repetida no pé da bengala do Urahara. Contra: caveira clara no fogo lembra aviso de morte, e é a reserva da Benihime.
+- **S2b, o losango do Gotei 13 ([A] 60).** Contra: pequeno e vazio no círculo, e o jogador ainda não é do Gotei.
+- **O que é "símbolo dos Shinigami":** não encontrei a obra chamando a caveira na chama assim; nos textos lidos (wiki) ela é só a insígnia da luva. Tratar como símbolo dos Shinigami parece costume de fã. A insígnia oficial que confirmei é o losango do Gotei 13.
+- **Ordem da história:** o Ichigo só recebe a placa no 182, depois do arco da Soul Society. No mod ela aparece desde o começo. **Lido:** no 474 se revela que a placa também vigia o substituto.
 
 ## Opção B, para comparar
 - **B1, a Shikai apagada.** A favor: nenhuma arte nova. Contra: entrega a Shikai antes da hora e quase some no fundo escuro. Não recomendo.
@@ -46,11 +54,12 @@ A Hyōrinmaru ganhou uma progressão boa: a estrela da guarda selada é a mesma 
 - Em 1260x792 a janela da Senbonzakura e as lascas da Nozarashi ficam miúdas; sobram silhueta e luz.
 - O cajado aberto pode lembrar um cetro de magia para quem não conhece o Yamamoto; o cabo roxo só se nota de perto.
 - No Quincy, o azul do painel fica perto do azul do Vollständig. O que separa os dois são as asas, o anel e as chamas extras.
+- Bem pequeno, o distintivo mostra placa e caveira; as faixas cruzadas quase somem.
 
 ## Não encontrei
 - A guarda da Nozarashi vista de frente. No 104 ela aparece de lado, como um feixe esfiapado. Por isso o emblema é a espada.
-- A guarda da Asauchi de frente, e um quadro do mangá com ela em forma de espada.
+- Um quadro do distintivo totalmente de frente e de pé: o contorno foi endireitado a partir do 441.
 - O capítulo 130 mostra uma espada comum, com guarda, na cintura do Urahara (a galeria a chama de Zanpakutō dele). Só há vista de lado; não usei.
 
 ## Dúvida
-Shinigami sem Zanpakutō escolhida mostra a Asauchi (decidido). Falta decidir as outras raças que não têm espada nem cruz. Sugestão: círculo de aço vazio.
+Shinigami sem Zanpakutō escolhida mostra o distintivo. Falta decidir as outras raças que não têm espada nem cruz. Sugestão: círculo de aço vazio.
