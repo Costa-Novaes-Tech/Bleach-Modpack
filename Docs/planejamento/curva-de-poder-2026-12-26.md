@@ -8,13 +8,15 @@
 Tudo é somado: atributo +10% do valor inicial, Shikai +20%, Bankai +50%. No nível 17, com Bankai, o golpe vai de 6 para 19. Um Menos ainda levaria 22 golpes.
 
 ## Três camadas
-**1. O número cresce.** Cada nível multiplica por 1,10 (em vez de somar 10% do inicial), e a forma multiplica o total. Do nível 0 ao 2 o resultado é quase igual ao de hoje, e nenhum nível fica pior. A Bankai começa num valor e sobe com a Mastery.
+**1. O número cresce.** A força do atributo no nível n vira `1 + 0,1n + 0,008n²` (hoje é `1 + 0,1n`), e a forma multiplica o total. Do nível 0 ao 2 o resultado é quase igual ao de hoje, e nenhum nível fica pior. A Bankai começa num valor e sobe com a Mastery.
 
 | Opção | Shikai | Bankai, início até Mastery 100 | Golpe no fim | Chefe final |
 |---|---|---|---|---|
-| A. Contida | ×1,5 | ×3 a ×5 | 152 | 26.000 |
-| **B. Forte (recomendada)** | ×2 | ×6 a ×10 | 303 | 52.000 |
-| C. Literal da obra | ×2 | ×10 a ×20 | 607 | 100.000 |
+| A. Contida | ×1,5 | ×3 a ×5 | 150 | 26.000 |
+| **B. Forte (recomendada)** | ×2 | ×6 a ×10 | 301 | 52.000 |
+| C. Literal da obra | ×2 | ×10 a ×20 | 601 | 100.000 |
+
+**Correção de 26/12:** a primeira versão multiplicava por 1,10 a cada nível, sem limite. Quem pusesse todo o SP num só atributo terminaria com ×316 de dano. A fórmula nova chega aos mesmos números no caminho esperado, e o teto por arco ([sistema de SP](sistema-sp-2026-12-26.md)) segura o especialista em ×13,6.
 
 Por que B: na C, quem ainda não tem Bankai não participa das lutas do fim, e perder a forma no meio da luta é derrota certa. Vida do chefe calculada para lutas de cerca de 1 min 50 s na Soul Society e 2 min 30 s da Bankai em diante, jogando sozinho.
 
@@ -24,7 +26,7 @@ Por que B: na C, quem ainda não tem Bankai não participa das lutas do fim, e p
 
 ## O que muda na parte técnica
 - O Minecraft limita a vida a 1.024. Isso corrige o que a primeira proposta dizia: dá para passar disso, aumentando o limite dentro do próprio mod. Precisa de teste com save, rede e barra de vida.
-- Vida do jogador cresce pela mesma regra (nível 17: 54 → 101). A Bankai também precisa proteger, não só bater; o valor sai na ficha.
+- Vida do jogador cresce pela mesma regra (nível 17: 54 → 100). A Bankai também precisa proteger, não só bater; o valor sai na ficha.
 - Criaturas comuns do Minecraft passam a cair num golpe no meio do jogo. É esperado.
 - Luta entre jogadores precisa de regra própria antes de valer com esses números.
 
