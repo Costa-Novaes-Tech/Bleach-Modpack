@@ -46,7 +46,7 @@ Base: corpo deitado, rosto e barriga para a superfície, costas para o fundo, ca
 - X negativo leva o membro para a superfície, como no `xRot` do jogo. Abertura é para fora: `zRot` positivo no lado direito, negativo no esquerdo.
 - Interpolar com curva suave (seno), sem parar no meio. Cada braço e cada perna têm valores próprios: não espelhar.
 - Bolhas: 34 saem da boca e 26 da roupa, sobem reto com leve zigue-zague. Quadrados vazados de 3 a 15 px.
-- Cabelo e faixa subindo são opcionais: 7 mechas e 2 pontas de faixa, em caixinhas de 5 gomos. Sem isso, a pose já lê.
+- Sem fios soltos de cabelo nem pontas de faixa: pareciam gravetos e não serviriam para outras aparências.
 - Olhos fechados o tempo todo. A superfície aparece só até o tick 56.
 
 ## 2. Carrossel

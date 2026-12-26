@@ -12,9 +12,6 @@ def fio(p,l,w,c,ang,n=5,cur=9):
 def corpo(I):
     a=avatar(K.pele(True),ra=(I['bd'][0],0,I['bd'][1]),la=(I['be'][0],0,I['be'][1]),head=(I['cab'],-24,0),rl=(I['pd'][0],0,I['pd'][1]),ll=(I['pe'][0],0,I['pe'][1])); a=mv(a,off=(0,-12,0))
     D=np.array([[0,-1,0],[0,0,1],[-1,0,0]],float); R=rot(I['bal'],0,0)@rot(0,0,-I['raiz'])@D; g=mv(a,R); at=lambda p:R@(np.array(p,float))
-    up=I['raiz']/19 # hair and sash rise more as the body goes down
-    for p,l,w,c,v in (((-3.4,20,-3),4.5,1.1,'#D8641A',16),((-1.6,20.4,-1),6,1.2,'#E8741E',4),((.4,20.4,-3.5),5,1.1,'#C85812',24),((2.2,20.4,0),6.5,1.2,'#F08A2C',10),((3.6,20,-2),4.2,1.,'#D8641A',30),((-2.6,20.2,2.4),4.2,1.1,'#F08A2C',-4),((1.2,20.3,2.8),5,1.1,'#E8741E',2)): g+=fio(at(p),l*(.3+.45*up),w*1.15,c,v+8*up,5,8)
-    for p,l in (((-1.2,1,2.3),7),((1.4,.6,2.3),5.5)): g+=fio(at(p),l*(.4+.7*up),1.1,'#E8EEF4',14)
     return g
 def agua(luzv,desce,w=1260,h=792,seed=8):
     e=3; hh,ww=h//e,w//e; r=np.random.default_rng(seed); y=np.linspace(0,1,hh)[:,None]+desce; x=np.linspace(-1,1,ww)[None]*w/1260; n=r.random((hh,ww)); raio=(np.sin(x*9/(.35+y)+1.2)+np.sin(x*17/(.35+y)))*.5; v=(1-y).clip(0,1)**1.9*(.95-.35*np.abs(x))+.15*(raio>.35)*(1-y).clip(0,1)**1.2; v=np.floor((v*(.55+.45*luzv)+.04*n)*20)/20
