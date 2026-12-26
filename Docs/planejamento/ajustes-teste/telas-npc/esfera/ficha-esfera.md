@@ -81,6 +81,8 @@ Começo `beacon.activate` baixo; contínuo `beacon.ambient`, mais agudo com a fo
 - Perdeu: "Perdeu a minha esfera?! Tome outra. Esta é a última vez que eu sou boazinha."
 - Pronta: "Até que enfim! Entre no canhão com a esfera, antes que eu perca a paciência."
 
+> **Decidido em 26/12/2026:** faixa 50 a 70, sobe 25%/s, cai 15%/s, **10 s** seguidos; perto da Kūkaku; sem gasto de Reiryoku; exagero longo estoura sem dano.
+
 ## Decisões do usuário
 1. Faixa, velocidade de subida e queda, tempo de segurar.
 2. Treinar só perto da Kūkaku (como hoje) ou em qualquer lugar?
