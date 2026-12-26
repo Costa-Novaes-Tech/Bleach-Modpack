@@ -1,6 +1,6 @@
 # Ficha: primeira Zanpakutō (cena, carrossel e aviso)
 
-**Situação (26/12/2026): aprovada pelo usuário com dois ajustes, carrossel de cinco cartas e queda de costas para o fundo; a nova queda está com ele para conferir.** Imagens de comparação com a obra ficam fora do repositório.
+**Situação (26/12/2026): aprovada pelo usuário com dois ajustes, carrossel de cinco cartas e queda de costas para o fundo.** Imagens de comparação com a obra ficam fora do repositório.
 
 Unidades: arte 920x528; tempo em ticks. **Visto** = quadro aberto. **Lido** = só texto. Os números de cena e de tela são proposta de desenho.
 
