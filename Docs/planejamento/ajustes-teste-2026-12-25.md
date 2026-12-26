@@ -183,3 +183,8 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 - Escolher não custa SP. O aviso diz que trocar será possível mais tarde. Dano fecha a tela e a escolha continua pendente.
 - **Diferenças do desenho:** brilho da carta central um pouco mais forte e uma moldura branca no botão com foco do teclado.
 - **Não testado:** narrador com som, outras escalas de interface e dois jogadores reais.
+
+## 10. Agulha e fio da Benihime (etapa 4)
+- **Desenhado em 26/12, aguardando aprovação do usuário.** Nada foi programado. [Prancha](ajustes-teste/agulha/prancha-agulha.jpg), [vídeo antes e depois](ajustes-teste/agulha/previa-agulha.mp4) e [ficha](ajustes-teste/agulha/ficha-agulha.md).
+- **Ideia:** um fio só fecha o mundo. Uma ponta está no alto do céu; a outra passa por dentro do olho da agulha e fica na mão da boneca. Ela abre a mão e o céu puxa.
+- **A decidir:** o fio continua visível até o céu no fim; os pontos saem a partir do tick 20, em vez do 8 (a cena continua com 80 ticks).
