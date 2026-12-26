@@ -137,3 +137,15 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 - O Quincy não tem selo: mantém as chamas azuis, com a cruz sem asas.
 
 **Teste do chefe:** esqueletos salvos no mundo de teste atiravam no alvo e derrubavam `clearingTargetDuringWindup...`. A arena agora tira monstros que sobraram antes de começar; nenhuma exigência do teste mudou.
+
+## 8. Telas da Rukia e da Yoruichi (A1 e A6)
+
+**Desenho a aprovar em 26/12/2026, nada programado.** Uma tela só para todo NPC: a caixa de Conversa já aprovada, com o pergaminho da missão ou do treino à esquerda e as respostas à direita. [Prancha](ajustes-teste/telas-npc/prancha.jpg), [ficha com fontes, medidas e falas](ajustes-teste/telas-npc/ficha.md), gerador `telas_npc.py`.
+
+A decidir: o desenho da Rukia no pergaminho da primeira missão, as pegadas de gato como contador das esquivas e as falas novas.
+
+A regulagem do canhão do Urahara ainda pede imagem própria.
+
+Achados no código (leitura, a confirmar com GameTest ao programar):
+- "Aceitar" com a Rukia fica desligado em "Um Hollow na área"; hoje ela só é aceita pelo Diário.
+- Clicar na Yoruichi sempre abre o Shunpo, então "Ensaio de resgate" nunca aparece nela. A missão também está "em preparação" (`pending_circuit`) e a seguinte, contra o Tōsen, depende dela: a campanha para ali até o circuito existir.
