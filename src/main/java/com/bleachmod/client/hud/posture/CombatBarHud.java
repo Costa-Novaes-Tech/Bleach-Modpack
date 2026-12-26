@@ -16,6 +16,7 @@ import com.bleachmod.common.posture.SlotStatus;
 import com.bleachmod.common.technique.TechniqueRefusal;
 import com.bleachmod.init.ModSounds;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -99,6 +100,12 @@ public final class CombatBarHud {
     /** True while the bar is on screen, so other HUD pieces can step aside. */
     public static boolean visible() {
         return replacesHotbar() && !(Minecraft.getInstance().screen instanceof LayoutScreen);
+    }
+
+    /** The emblem out of a release, null for a race that has none. */
+    public static ResourceLocation restingEmblem(PlayerData data) {
+        if (SlotState.quincy(data)) return ReleaseMark.QUINCY;
+        return "shinigami".equals(data.getCharacter().getRace()) ? ReleaseMark.sealed(data.getCharacter().getZanpakutoIdentity()) : null;
     }
 
     /** True while the item belt of the bar is on screen. */

@@ -15,6 +15,9 @@ public record ReleaseMark(int color, int second, ResourceLocation emblem) {
     private static final Map<String, ReleaseMark> MARKS = new HashMap<>();
     public static final ReleaseMark VOLLSTANDIG = new ReleaseMark(0x3D5BFF, 0x7FE9FF, emblem("vollstandig"));
 
+    /** A Quincy out of Vollstandig: the cross without the wings. */
+    public static final ResourceLocation QUINCY = emblem("quincy");
+
     static {
         add(CharacterData.SENBONZAKURA, 0xFF6FB0, 0xFFC2E4, 0xC93AA6);
         add(CharacterData.BENIHIME, 0xE0183C, 0xB4124A, 0x6B3FA8);
@@ -30,6 +33,11 @@ public record ReleaseMark(int color, int second, ResourceLocation emblem) {
 
     private static ResourceLocation emblem(String name) {
         return Reference.id("textures/gui/hud/emblem/" + name + ".png");
+    }
+
+    /** With the sword sealed: the piece only that sword has, in steel. The Asauchi stands for a Zanpakuto not chosen yet. */
+    public static ResourceLocation sealed(String zanpakuto) {
+        return emblem((CharacterData.knownIdentity(zanpakuto) ? zanpakuto : CharacterData.ASAUCHI) + "_sealed");
     }
 
     /** Null without one: sealed, or an identity that has no release. */

@@ -11,7 +11,7 @@ from hud_emblemas import M,E,curve,at,mir,sh,grow,hx,C,N,E_,COR,fundo,coroa,anel
 INK='#0B1018'; ST=('#8492A4','#C3CEDB','#4C5869'); DK=('#566375','#8492A4','#333D4B'); BR=('#8F8972','#C2BB9E','#575340'); WD=('#8A8278','#B9B0A2','#544D47')
 STEEL='#A9B7C8'; EDGE='#6A7A90'; ORB='#74818F'
 # the colour of each sword, a step darker than its Shikai
-LUZ=dict(senbonzakura='#DE669C',benihime='#C81E3C',ryujin_jakka='#E0702A',hyorinmaru='#46A0DC',nozarashi='#D4AE2A',quincy='#5B78FF')
+LUZ=dict(senbonzakura='#DE669C',benihime='#C81E3C',ryujin_jakka='#E0702A',hyorinmaru='#46A0DC',nozarashi='#D4AE2A',quincy='#4CC8FF')
 P=lambda *p: ('p',list(p))
 def slit(e,c,x=C,y=C,h=5.4,ink=INK):
     """collar and the cut of the blade seen from the front, back up and edge down; the light of the sword sleeps in the cut"""
@@ -62,13 +62,32 @@ def benihime_b():
     e.on(M(('p',curve([(19,30),(13,26),(13.4,19),(19,14.6),(24.6,19),(25,26)],True,6))),LUZ['benihime']); s=M(('e',19,21.4,4.3,4.6),P((16.6,24),(21.4,24),(21,29),(17,29))); e.on(s,'#DCE4EC')
     for x,y in ((16,21),(17,21),(16,22),(17,22),(20,21),(21,21),(20,22),(21,22),(18,24),(19,24),(17,27),(17,28),(19,27),(19,28),(21,27)): e.px(INK,(x,y))
     return e
+WR='#66605A'
+def staff(e,t,head,knot=True):
+    """the staff in its own frame: v grows from the head to the foot; the shaft thins to a point as in chapters 154 and 337"""
+    m=M(('p',t(head+[(2.0,-4),(1.9,6),(1.2,19.6),(.3,22),(-.5,22),(-1.3,19.6),(-1.9,6),(-2.2,-4)]))); e.part(m,*WD)
+    e.on(M(('l',t([(-.2,-6),(.1,8),(0,18)]),.9))&m,WR); return m
+HEAD=curve([(-3.0,-8),(-4.0,-12),(-3.7,-17),(-2.6,-20.6),(-1,-19.8),(.4,-21.8),(2.4,-20.4),(3.8,-17),(3.9,-12.4),(3.2,-8.4)],False,5)
+def ryujin_jakka_a():
+    """the whole staff (chapters 154 and 337): long and straight, uneven head with a knot, thin foot"""
+    e=E(INK); t=lambda q: at(q,19.2,18.8,45); m=staff(e,t,HEAD); e.on(M(('l',t([(-2.4,-18),(-2.6,-11),(-1,-5)]),.9))&m,WR)
+    e.on(M(('p',t(curve([(.8,-17.6),(2.6,-14.6),(2.2,-10.6),(.6,-9),(-.9,-11.4),(-.8,-15)],True,5)))),WD[2]); e.on(M(('p',t([(.8,-15.6),(1.7,-13.6),(1.2,-11),(.2,-12),(.1,-14)]))),LUZ['ryujin_jakka']); return e
+def ryujin_jakka_b():
+    """the same staff in the hand of its owner (chapter 337): bare hand, white sleeve"""
+    e=ryujin_jakka_a(); t=lambda q: at(q,19.2,18.8,45); S=('#B98F78','#D8B49C','#7A5646')
+    e.part(M(('p',t([(-15,-3.4),(-7.4,-2),(-7.4,4.6),(-14,7.6)]))),'#A9B4C2','#CFD8E2','#6A7688'); e.part(M(('p',t(curve([(-8,-1),(-3,-2.8),(2.4,-2.8),(3.6,-1),(3.4,4),(1.6,5),(-3,4.6),(-8,3.8)],True,4)))),*S)
+    for v in (-1,1,3): e.on(M(('l',t([(-1,v),(3.4,v)]),.8)),S[2])
+    return e
 def ryujin_jakka():
-    """top of the wooden staff of chapters 153 and 337: a heavy head with a long knot at one side, a waist, and the shaft"""
-    e=E(INK); t=lambda q: at(q,23.4,12.2,36,.84); D='#66605A'
-    m=M(('p',t(curve([(-4.8,-10),(-1.6,-12.8),(2.4,-12.4),(6,-10.4),(8.6,-4.4),(7.6,2),(6.2,7),(3.0,11.6),(4.2,16),(3.4,22),(3.2,33),(-3.2,33),(-3.0,22),(-3.9,16.6),(-4.4,11.4),(-7.4,5.4),(-7.0,-3)],True,6)))); e.part(m,*WD)
-    for q in ([(-4.4,-8),(-5.0,0),(-2.0,9),(-1,16),(-.6,33)],[(-1.6,-11),(-2.8,-3),(-1.4,6),(1.0,12.4),(1.2,22)]): e.on(M(('l',t(curve(q,False,5)),1.0))&m,D)
-    o=[(0,-1),(.8,-.5),(1,.1),(.6,.8),(0,1),(-.8,.5),(-1,-.1),(-.6,-.8)]; k=lambda a,b,u0=2.7,v0=-2.4: M(('p',t(curve([(u0+u*a,v0+v*b) for u,v in o],True,5))))
-    e.on(k(4.9,8.6,2.9,-2.4)&m,WD[2]); e.on(k(3.9,7.4,2.9,-2.4),WD[1]); e.on(k(2.8,6,2.9,-2.4),WD[2]); e.on(k(1.9,4.7,2.9,-2.4),'#241E1A'); e.on(k(1.15,2.6,2.9,-1.6),LUZ['ryujin_jakka']); return e
+    """the wood opens and the hilt comes out (chapter 155, episode 55): splintered mouth, violet cord, an ember where the wood burns away"""
+    e=E(INK); t=lambda q: at(q,18.4,19.6,45)
+    h=M(('p',t([(-1.9,-9),(-1.9,-22.4),(1.9,-22.4),(1.9,-9)]))); e.part(h,'#5A4C84','#8478B4','#372E54')
+    for v in (-13.4,-16.6): e.on(h&M(('p',t([(-1.2,v),(0,v-1.3),(1.2,v),(0,v+1.3)]))),BR[1])
+    e.on(h&M(('p',t([(-3,-24),(3,-24),(3,-20),(-3,-20)]))),BR[0])
+    H=[(-2.3,-3),(-3.6,-6.4),(-5.0,-10),(-5.6,-14),(-4.8,-17.8),(-3.6,-14.6),(-2.9,-11.6),(-1,-10.4),(1,-10.6),(2.9,-11.8),(3.8,-15),(5.4,-18.6),(5.8,-13.6),(5.0,-9.6),(3.5,-6),(2.3,-3)]
+    m=staff(e,t,H); 
+    for q in ([(-4.2,-13),(-3.2,-8),(-1.2,-3)],[(4.4,-13),(3.2,-8),(1.4,-3.6)]): e.on(M(('l',t(q),.9))&m,WR)
+    e.on(M(('l',t([(-2.5,-10.2),(-.8,-9.2),(.8,-9.4),(2.5,-10.4)]),1.3))&m,LUZ['ryujin_jakka']); return e
 def nozarashi():
     """no front view of the guard was found, so it is the sword itself (chapter 104, episode 39): long and chipped blade, ragged guard, bandaged grip"""
     e=E(INK); a=np.array; W=('#A7A9A6','#CFD1CB','#62666A'); t=lambda q: at([(u,v-(u/30)**2*2.6 if u>0 else v) for u,v in q],13.4,25.6,-45); L=27.4; h=2.2
@@ -77,12 +96,28 @@ def nozarashi():
     g=M(('l',t([(-2,0),(-11.4,0)]),3.9)); e.part(g,*W)
     for u in (-4.6,-7.6,-10.6): e.on(g&M(('l',t([(u-.9,-3),(u+.9,3)]),1.0)),W[2])
     k=M(('p',t([(-2.8,-1.9),(-1,-3.9),(-.2,-3),(1.6,-4.4),(2,-2.8),(3.2,-2.4),(2.8,0),(3.4,2.2),(2,2.8),(1.8,4.2),(-.2,3),(-1.2,3.8),(-2.8,1.9)]))); e.part(k,*BR); e.on(M(('l',t([(.2,-3),(.2,3)]),1.0))&k,BR[2]); e.on(M(('p',t([(2.4,-1.4),(4,-1.4),(4,1.4),(2.4,1.4)]))),LUZ['nozarashi']); return e
+def bent(x,y,deg=-45,c=2.8,L=26): return lambda q: at([(u,v-(u/L)**2*c*(1 if u>0 else .45)) for u,v in q],x,y,deg)
+def katana_(e,t,L,h,G,w,cord=('#7F8894','#B9C2CC','#3C4553')):
+    """plain curved sword seen from the side: back up, edge down, wrapped grip with dark lozenges"""
+    n=[i*L/8 for i in range(8)]; b=M(('p',t([(u,-h) for u in n]+[(L,-h-.2)]+[(L-h*1.7,h)]+[(u,h) for u in n[::-1] if u<L-h*1.7]))); e.part(b,'#C3CEDB'); e.on(b&M(('p',t([(u,-9) for u in n+[L+3]]+[(u,-.1) for u in (n+[L+3])[::-1]]))),'#5F6D80')
+    g=M(('p',t([(0,-w),(-G/2,-w),(-G,-w),(-G,w),(-G/2,w),(0,w)]))); e.part(g,*cord)
+    for i in range(int((G-2)//3.2)+1): e.on(g&M(('p',t([(-3-i*3.2-1.3,0),(-3-i*3.2,-1.2),(-3-i*3.2+1.3,0),(-3-i*3.2,1.2)]))),'#1E2632')
+    e.on(g&M(('p',t([(-G-1,-4),(-G+1.7,-4),(-G+1.7,4),(-G-1,4)]))),'#4C5869'); return b
 def asauchi():
-    """sword without a name: plain round guard, and the cut is empty"""
-    e=E(INK); sword(e,X,Y,-45,0,('#3A4352','#252C38','#66748A'),(3,22.8),(3,20.6),2.5); e.part(M(('e',X,Y,11.8,11.8)),*ST); e.part(M(('e',X,Y,9,9)),*DK); slit(e,None,X,Y,4.4); return e
+    """sword without a name, whole: plain curved blade, thin guard seen from the side as in episode 376, no light"""
+    e=E(INK); t=bent(14.2,25.2,c=4.4); katana_(e,t,29.4,1.75,13.4,1.9); e.part(M(('p',t([(-1.05,-4.6),(1.05,-4.6),(1.05,4.6),(-1.05,4.6)]))),*ST); return e
+def asauchi_b():
+    """the same sword in its sheath, with the cord"""
+    e=E(INK); t=bent(14.8,24.4); n=[i*27/8 for i in range(9)]; s_=M(('p',t([(u,-2.5) for u in n]+[(28.4,-1.4),(28.4,1.4)]+[(u,2.5) for u in n[::-1]]))); e.part(s_,'#414C5C','#7D8B9D','#242C38')
+    e.on(s_&M(('p',t([(24.6,-5),(31,-5),(31,5),(24.6,5)]))),'#8492A4'); katana_(e,t,2,2.1,12.6,2.0)
+    c=M(('l',curve([t([(6.4,2)])[0],(23.6,25.6),(24.4,30),(23.4,34)],False,6),1.5),('l',curve([t([(7.4,2)])[0],(26.6,24.4),(28.4,28),(28,31.4)],False,6),1.5)); e.part(c,'#A9B4C2',None,'#6A7688'); e.part(M(('p',t([(5,-3),(8.6,-3),(8.6,3),(5,3)]))),'#A9B4C2','#CFD8E2','#6A7688'); e.part(M(('p',t([(-1.3,-5.2),(1.3,-5.2),(1.3,5.2),(-1.3,5.2)]))),*ST); return e
+def asauchi_c():
+    """closer: broad blade and a small plain round guard, tilted"""
+    e=E(INK); t=bent(13,26,c=2.2); katana_(e,t,30,3.2,11,2.5); e.part(M(('p',t([(3.2*math.cos(a),7*math.sin(a)) for a in np.linspace(0,2*math.pi,24,endpoint=False)]))),*ST); e.on(M(('p',t([(.6+1.5*math.cos(a),4.4*math.sin(a)) for a in np.linspace(0,2*math.pi,20,endpoint=False)]))),'#4C5869'); e.part(M(('p',t([(.4,-2.6),(3.6,-2.6),(3.6,2.6),(.4,2.6)]))),*ST); return e
 def quincy():
-    """the cross of chapter 242 alone: five arms with heavy ends and the ring, no wings"""
-    e=E(INK); y=C+.6; ring=M(('e',C,y,10.8,10.8),('-e',C,y,8.6,8.6)); e.part(ring,'#66748A','#8492A4','#4C5869')
+    """the cross of chapter 242 alone: five arms with heavy ends and the ring, no wings; light silver, because it lies on the dark blue orb of the panel"""
+    ST=('#BFCEE6','#E8F0FC','#7488B0'); DK=('#8FA6D0','#D3E0F6','#51689A')
+    e=E(INK); y=C+.6; ring=M(('e',C,y,10.8,10.8),('-e',C,y,8.6,8.6)); e.part(ring,'#7F97C6','#B4C8EC','#4A6096')
     arm=[('p',at([(0,-2),(5,-1.2),(12,-1.6),(13.4,-2.7),(16,-2.3),(18.4,0),(16,2.3),(13.4,2.7),(12,1.6),(5,1.2),(0,2)],C,y,-90+72*k)) for k in range(5)]
     m=M(*arm); e.part(m,*ST)
     for k in range(5): e.on(M(('p',at([(12.4,-3),(13.5,-3),(13.5,3),(12.4,3)],C,y,-90+72*k)))&m,ST[2])
@@ -119,7 +154,7 @@ def selada_camada(panel,rel):
     m=keep|r; o=np.zeros((118,112,4)); o[...,:3]=(R[...,:3]/255*np.array(hx(EDGE)))*w+np.array(hx(STEEL))*(1-w); o[...,3]=m*255; return Image.fromarray(o.astype(np.uint8),'RGBA')
 A=dict(senbonzakura=senbonzakura,benihime=benihime,ryujin_jakka=ryujin_jakka,hyorinmaru=hyorinmaru,nozarashi=nozarashi,asauchi=asauchi,quincy=quincy)
 NM=dict(senbonzakura='Senbonzakura',benihime='Benihime',ryujin_jakka='Ryūjin Jakka',hyorinmaru='Hyōrinmaru',nozarashi='Nozarashi',asauchi='Asauchi',quincy='Quincy')
-SUB=dict(senbonzakura='guarda em janela',benihime='bengala com lâmina',ryujin_jakka='cajado de madeira',hyorinmaru='guarda em estrela',nozarashi='lâmina lascada',asauchi='guarda lisa, sem luz',quincy='cruz, sem asas')
+SUB=dict(senbonzakura='guarda em janela',benihime='bengala com lâmina',ryujin_jakka='cajado que esconde a espada',hyorinmaru='guarda em estrela',nozarashi='lâmina lascada',asauchi='espada sem nome, sem luz',quincy='cruz, chamas azuis')
 def nome(k): return 'emblema_quincy_base.png' if k=='quincy' else f'emblema_{k}_sealed.png'
 def prancha():
     from kit import im,G,C as Cv
@@ -142,16 +177,16 @@ def prancha():
     T('Selada, opção A: a peça que só aquela espada tem (recomendada)',20,12,4,q=Y_)
     for i,k in enumerate(('senbonzakura','benihime','ryujin_jakka','hyorinmaru','nozarashi')): place(orb(e(k)),14+i*358,48,3); T(NM[k],200+i*358,404,3,'c'); T(SUB[k],200+i*358,434,2,'c')
     y=474
-    for i,k in enumerate(('asauchi','quincy')): place(orb(e(k)),14+i*358,y,3); T(NM[k],200+i*358,y+356,3,'c'); T(SUB[k],200+i*358,y+386,2,'c')
+    for i,k in enumerate(('asauchi','quincy')): place(orb(e(k),'azul' if k=='quincy' else 'aco'),14+i*358,y,3); T(NM[k],200+i*358,y+356,3,'c'); T(SUB[k],200+i*358,y+386,2,'c')
     T('Chamas: azul, aço claro ou aço apagado?',760,y-8,3,q=Y_)
-    for i,(m,t,u) in enumerate((('azul','Azul de hoje','confunde com o Quincy'),('tinta','Aço por tinta','brilha mais que a Shikai'),('aco','Aço apagado','recomendado'))): place(orb(e('hyorinmaru'),m),740+i*350,y+22,3); T(t,926+i*350,y+376,3,'c'); T(u,926+i*350,y+404,2,'c')
+    for i,(m,t,u) in enumerate((('azul','Azul de hoje','fica só com o Quincy'),('tinta','Aço por tinta','brilha mais que a Shikai'),('aco','Aço apagado','recomendado'))): place(orb(e('hyorinmaru'),m),740+i*350,y+22,3); T(t,926+i*350,y+376,3,'c'); T(u,926+i*350,y+404,2,'c')
     y=916; T('Uma espada do começo ao fim',20,y,4,q=Y_)
     for i,(o,t) in enumerate(((orb(e('hyorinmaru')),'Selada'),(orb(im_('hyorinmaru_shikai'),'hyorinmaru_shikai'),'Shikai'),(orb(im_('hyorinmaru_bankai'),'hyorinmaru_bankai'),'Bankai'))): place(o,14+i*300,y+44,2); T(t,138+i*300,y+286,3,'c')
     for i,(o,t) in enumerate(((orb(e('senbonzakura')),'Selada'),(orb(im_('senbonzakura_shikai'),'senbonzakura_shikai'),'Shikai'),(orb(im_('senbonzakura_bankai'),'senbonzakura_bankai'),'Bankai'))): place(o,914+i*300,y+44,2); T(t,1038+i*300,y+286,3,'c')
     y=1256; T('Opção B1: a Shikai apagada',20,y,3,q=Y_); T('Opção B2: a flor da divisão',620,y,3,q=Y_); T('Benihime, 2ª opção',1220,y,3,q=Y_)
     for x,o,t in ((14,dormindo('senbonzakura'),'entrega a Shikai'),(304,dormindo('hyorinmaru'),'e some no escuro'),(614,divisao6(),'6ª: parece a Shikai'),(904,divisao10(),'10ª Divisão'),(1214,benihime_b().img(),'pé da bengala')): place(orb(o),x,y+28,2); T(t,x+124,y+270,2,'c')
     y=1568; T('No jogo, tela 1260x792',20,y,3,q=Y_); real=lambda o,k:o.resize((round(o.width*k),round(o.height*k)),Image.LANCZOS)
-    for i,k in enumerate(A): c.im.alpha_composite(real(orb(e(k),w=94),1.13),(14+i*150,y+30))
+    for i,k in enumerate(A): c.im.alpha_composite(real(orb(e(k),'azul' if k=='quincy' else 'aco',94),1.13),(14+i*150,y+30))
     c.im.alpha_composite(real(orb(im_('hyorinmaru_shikai'),'hyorinmaru_shikai',94),1.13),(1130,y+30)); c.im.alpha_composite(real(orb(im_('senbonzakura_shikai'),'senbonzakura_shikai',94),1.13),(1280,y+30)); T('Shikai',1190,y+4,2,'c'); T('Shikai',1340,y+4,2,'c')
     y=1748; T('O painel inteiro, no jogo',20,y,3,q=Y_)
     for i,k in enumerate(('senbonzakura','benihime','nozarashi')): c.im.alpha_composite(real(orb(e(k),full=True),1.13),(14+i*580,y+30))
@@ -160,4 +195,5 @@ if __name__=='__main__':
     for k,f in A.items(): f().img().save(OUTD+nome(k))
     for n,f in (('benihime_pe_da_bengala',benihime_b),('senbonzakura_so_guarda',senbonzakura_b),('hyorinmaru_so_guarda',hyorinmaru_b)): f().img().save(OUTD+f'opcao_{n}.png')
     for n,i in (('b1_senbonzakura',dormindo('senbonzakura')),('b1_hyorinmaru',dormindo('hyorinmaru')),('b2_divisao6',divisao6()),('b2_divisao10',divisao10())): i.save(OUTD+f'opcao_{n}.png')
+    for n,f in (('ryujin_jakka_1_cajado',ryujin_jakka_a),('ryujin_jakka_2_mao',ryujin_jakka_b),('ryujin_jakka_3_abrindo',ryujin_jakka),('asauchi_1_katana',asauchi),('asauchi_2_bainha',asauchi_b),('asauchi_3_perto',asauchi_c)): f().img().save(OUTD+f'variacao_{n}.png')
     prancha().im.convert('RGB').save(OUTD+'prancha.jpg',quality=93,subsampling=0)

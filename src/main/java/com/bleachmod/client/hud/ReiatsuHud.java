@@ -24,6 +24,8 @@ public final class ReiatsuHud {
     /** Side of an emblem in the art of the panel, and how long it takes to settle after a release. */
     private static final int EMBLEM = 38, EMBLEM_MS = 320;
 
+    private static final int SEALED_CORE = 0x74818F;
+
     private static float shownCharge;
     private static ReleaseMark shownRelease;
     private static long releasedAt;
@@ -33,6 +35,7 @@ public final class ReiatsuHud {
     private static final int ORB_X = 42, ORB_Y = 32, ORB = 52;
     private static final ResourceLocation RELEASE = Reference.id("textures/gui/hud/status_release.png"),
             CROWN = Reference.id("textures/gui/hud/status_crown.png"),
+            SEALED = Reference.id("textures/gui/hud/status_sealed.png"),
             ORB_RELEASE = Reference.id("textures/gui/hud/status_orb_mark.png"),
             ORB_RING = Reference.id("textures/gui/hud/status_orb_ring.png"),
             ORB_CHARGE = Reference.id("textures/gui/hud/status_orb_charge.png"),
@@ -68,15 +71,15 @@ public final class ReiatsuHud {
                 .value("reiatsu", resources.getCurrentReiatsu() / Math.max(1f, resources.getMaxReiatsu()))
                 .value("stamina", resources.getStamina() / Math.max(1f, resources.getMaxStamina()))
                 .flag("stamina_exhausted", resources.isStaminaExhausted())
-                .painter("orb", (graphics, w, h) -> orb(graphics, charge, CombatBarHud.release(data)));
+                .painter("orb", (graphics, w, h) -> orb(graphics, charge, CombatBarHud.release(data), CombatBarHud.restingEmblem(data)));
         LayoutRenderer.render(g, mc.font, layout, context, screenWidth, screenHeight, null);
     }
 
     /**
      * The orb of the panel: in a release it is full, with the colours and the emblem of the Zanpakuto and form;
-     * a transformation being charged rises inside it.
+     * a transformation being charged rises inside it. Sealed, all of it is steel; a Quincy has no seal and keeps the panel's blue.
      */
-    private static void orb(GuiGraphics g, float charge, ReleaseMark release) {
+    private static void orb(GuiGraphics g, float charge, ReleaseMark release, ResourceLocation resting) {
         if (release != shownRelease) {
             shownRelease = release;
             releasedAt = System.currentTimeMillis();
@@ -86,6 +89,12 @@ public final class ReiatsuHud {
             if (release.second() != 0) tinted(g, CROWN, release.second(), 0, 0, 112, 118);
             tinted(g, RELEASE, release.color(), 0, 0, 112, 118);
             tinted(g, ORB_RELEASE, release.color(), ORB_X, ORB_Y, ORB, ORB);
+        } else if (resting != null) {
+            if (resting != ReleaseMark.QUINCY) {
+                g.blit(SEALED, 0, 0, 0, 0, 112, 118, 112, 118);
+                tinted(g, ORB_RELEASE, SEALED_CORE, ORB_X, ORB_Y, ORB, ORB);
+            }
+            g.blit(resting, ORB_X + (ORB - EMBLEM) / 2, ORB_Y + (ORB - EMBLEM) / 2, 0, 0, EMBLEM, EMBLEM, EMBLEM, EMBLEM);
         }
         if (charge > 0) {
             boolean still = charge >= 1 || ClientVisualConfig.REDUCE_MOTION.get();

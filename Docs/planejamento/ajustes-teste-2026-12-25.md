@@ -130,6 +130,10 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 
 **Barra de técnicas: feita.** Pedido do usuário: o símbolo não precisa aparecer em dois lugares, e a cor segue a Zanpakutō. A medalha saiu da barra de combate e do lado da barra de itens; slots e itens ficaram centralizados juntos, com os slots do mesmo tamanho. As cores são as do círculo (na Bankai, a segunda cor vai no fundo e nas teclas). Selada fica em cinza-aço (pedido do usuário), para a liberação acender a cor; o Quincy fora do Vollständig continua azul. [Como ficou](ajustes-teste/barra-por-zanpakuto.jpg). As medalhas continuam na roda de formas e no diário.
 
-**Círculo com a espada selada: desenho a aprovar, nada programado.** O usuário pediu algo no círculo também na selada. Proposta: a peça que só aquela espada tem (guarda, bengala, cajado), em aço, com uma luz pequena na cor dela. [Prancha](ajustes-teste/selada/prancha.jpg), [ficha com fontes](ajustes-teste/selada/ficha.md), gerador `hud_selada.py`. O Quincy fora do Vollständig ficaria com as chamas azuis, como a barra dele.
+**Círculo com a espada selada: aprovado e feito.** Mostra a peça que só aquela espada tem (guarda, bengala, cajado), em aço, com uma luz pequena na cor dela; chamas e aro também em aço. [No jogo](ajustes-teste/circulo-selado-no-jogo.jpg), [prancha](ajustes-teste/selada/prancha.jpg), [ficha com fontes](ajustes-teste/selada/ficha.md), gerador `hud_selada.py`.
+
+- Sem Zanpakutō escolhida, o jogador está com a Asauchi: katana simples, sem luz, porque ainda não tem nome.
+- O cajado da Ryūjin Jakka e a Asauchi foram redesenhados depois da primeira prancha (pareciam coxa de frango e frigideira).
+- O Quincy não tem selo: mantém as chamas azuis, com a cruz sem asas.
 
 **Teste do chefe:** esqueletos salvos no mundo de teste atiravam no alvo e derrubavam `clearingTargetDuringWindup...`. A arena agora tira monstros que sobraram antes de começar; nenhuma exigência do teste mudou.
