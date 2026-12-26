@@ -1,6 +1,6 @@
 # Sistema de SP: proposta no papel (26/12/2026)
 
-**Estado:** proposta, aguardando o usuário. **Nada foi programado.** Pedido de 26/12: balancear quanto SP se gasta e se ganha, com um sistema parecido com o do Dragon Mine Z. Ajusta o [orçamento de 18/12](orcamento-sp-2026-12-18.md) sem desfazer as decisões dele (O-D1, O-D2, Z-D8) e anda junto com a [curva de poder](curva-de-poder-2026-12-26.md).
+**Estado:** aprovado pelo usuário em 26/12, em programação. Pedido de 26/12: balancear quanto SP se gasta e se ganha, com um sistema parecido com o do Dragon Mine Z. Ajusta o [orçamento de 18/12](orcamento-sp-2026-12-18.md) sem desfazer as decisões dele (O-D1, O-D2, Z-D8) e anda junto com a [curva de poder](curva-de-poder-2026-12-26.md).
 
 ![Prancha](ajustes-teste/balanceamento/prancha-sp.jpg)
 

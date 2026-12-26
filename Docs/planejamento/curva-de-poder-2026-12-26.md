@@ -1,6 +1,6 @@
 # Curva de poder: proposta no papel (26/12/2026)
 
-**Estado:** parcialmente decidida em 26/12 (Bankai em duas etapas); o pacote inteiro aguarda a confirmação do usuário. **Nada foi programado.** Responde ao pedido de 26/12: "podemos fazer tudo evoluir mais [...] os personagens de Bleach são absurdos, mexem com conceito das coisas [...] no início para o meio não é assim, mas depois, com as Bankais". A [primeira proposta](balanceamento-proposta-2026-12-26.md) continua valendo como base (dano relativo entre técnicas, energia, Kidō e inimigos do primeiro arco). Este documento troca o crescimento e a vida dos chefes da Soul Society em diante.
+**Estado:** opção C, Bankai em duas etapas e inimigos de missão aprovados em 26/12, em programação. Ficam para depois, com quadros vistos e aprovação: a diferença de Reiatsu, a regra única de cada Bankai, a prova da segunda etapa e a proteção que a Bankai dá. Responde ao pedido de 26/12: "podemos fazer tudo evoluir mais [...] os personagens de Bleach são absurdos, mexem com conceito das coisas [...] no início para o meio não é assim, mas depois, com as Bankais". A [primeira proposta](balanceamento-proposta-2026-12-26.md) continua valendo como base (dano relativo entre técnicas, energia, Kidō e inimigos do primeiro arco). Este documento troca o crescimento e a vida dos chefes da Soul Society em diante.
 
 ![Prancha](ajustes-teste/balanceamento/prancha-curva-de-poder.jpg)
 
@@ -121,3 +121,11 @@ Medida: inimigo comum cai em cerca de 4 golpes; chefe dura de 1 min 50 s a 2 min
 | 15 | Komamura | 2.300 |
 | 16 | Soi Fon | 2.200 |
 | 18 | Byakuya | 2.800 |
+
+## Como fica na programação (26/12)
+- **Forma:** Shikai ×2 a ×3 e Bankai ×10 a ×20, em linha reta da Mastery 0 à 100, sem passar do teto do arco da tabela acima. Quem já tem a Bankai num save antigo mantém, com ×10.
+- **Entre jogadores** ficam os números antigos (+10% por nível, +20% e +50%) até o duelo ter regra própria.
+- **Bankai em duas etapas:** a forma e as técnicas 1 e 2 abrem no arco 5, a 3 no arco 6 e a 4 no arco da forma completa. Técnica já comprada continua do jogador.
+- **Preço da Bankai:** segue a regra O-D2 (preço do arco em que abre). Como todas abrem no 5, forma e técnicas 1 a 3 custam igual para todas; a 4 mantém o preço de hoje.
+- **SP da Soul Society (5.800):** 150 nas cinco missões sem luta; Jidanbō e Ganju 250; Ikkaku, Yumichika e Jirōbō 300; Renji 450; Shunsui, Mayuri, Tōsen, Komamura e Soi Fon 400; Kenpachi 500; Byakuya 700.
+- **Quincy** não tem campanha para subir de arco, então fica sem teto de atributo.

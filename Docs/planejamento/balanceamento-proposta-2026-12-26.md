@@ -1,6 +1,6 @@
 # Balanceamento: proposta no papel (26/12/2026)
 
-**Estado:** o usuário pediu mais crescimento de poder; ver a [curva de poder](curva-de-poder-2026-12-26.md), que troca o crescimento e os chefes da Soul Society em diante. **Nada foi programado.** Etapa 5 da ordem aprovada (A10). Base: [pesquisa](pesquisa-balanceamento-2026-12-25.md) e simulação de lutas descrita no fim. Do Dragon Mine Z vem a lógica (a forma vale mais que a anterior, técnica cara é técnica forte, inimigo mede o jogador), não os números.
+**Estado:** o usuário pediu mais crescimento de poder; ver a [curva de poder](curva-de-poder-2026-12-26.md), que troca o crescimento e os chefes da Soul Society em diante. **Aprovado pelo usuário em 26/12, em programação.** Etapa 5 da ordem aprovada (A10). Base: [pesquisa](pesquisa-balanceamento-2026-12-25.md) e simulação de lutas descrita no fim. Do Dragon Mine Z vem a lógica (a forma vale mais que a anterior, técnica cara é técnica forte, inimigo mede o jogador), não os números.
 
 ![Prancha](ajustes-teste/balanceamento/prancha-balanceamento.jpg)
 
