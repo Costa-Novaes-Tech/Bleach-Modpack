@@ -36,6 +36,8 @@ Por que B: na C, quem ainda não tem Bankai não participa das lutas do fim, e p
 - Antes de programar as camadas 2 e 3, ver os quadros.
 
 ## Decisões do usuário
-1. O salto da Bankai: A, B ou C.
+1. O salto da Bankai: A, B ou C. **Revisto em 26/12:** o usuário perguntou quem jogaria sem Bankai no fim, e a objeção à C estava errada: no fim, todos têm. O problema real fica nos arcos 5 a 8, porque a Bankai da Ryūjin abre no arco 7 e as da Benihime e da Nozarashi no 9. **Recomendação nova: C, com a compensação já decidida na Z-D8** (valores de partida):
+   - Shikai dessas espadas: ×2 na Soul Society, ×5 no arco 5 e até ×8 no arco 8. Rende cerca de metade da Bankai do amigo (×10 a ×17). Na B sem compensação, renderia um terço ou menos.
+   - Quando a Bankai delas abre, já entra forte (perto de ×16 no arco 9), para continuar sendo um salto, e vai até ×20 como as outras.
 2. A diferença de Reiatsu valer nos dois sentidos.
 3. Cada Bankai ter uma regra que só ela quebra.
