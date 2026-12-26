@@ -83,7 +83,8 @@ Z=dict(
  sogyo_no_kotowari=('Sōgyo no Kotowari','A lei dos peixes gêmeos','#40B0E0','#B8F0FF',mar,2), haineko=('Haineko','A gata de cinza','#B098A8','#F0E0E8',dunas,2), tobiume=('Tobiume','A ameixeira que voa','#F080A0','#FFD0DC',ameixeira,2), wabisuke=('Wabisuke','Quem pede perdão','#6890B0','#C8E0F0',chuva,2), katen_kyokotsu=('Katen Kyōkotsu','Flores sobre os ossos','#E06080','#FFC8D0',torii,2), minazuki=('Minazuki','O mês sem água','#48C080','#C0FFD8',lago,2), nejibana=('Nejibana','A flor em espiral','#4890F0','#C0E0FF',rio,2),
  sakanade=('Sakanade','O mundo ao contrário','#D8A0D0','#FFE0F8',invertido,3), tachikaze=('Tachikaze','O vento que corta','#90C8A8','#E0FFF0',capim,3), kinshara=('Kinshara','A árvore dourada','#F0B840','#FFF0B0',arvore,3), tengumaru=('Tengumaru','O tengu da montanha','#E05038','#FFC0A8',montanha,3), kubikiri_orochi=('Kubikiri Orochi','A serpente gigante','#C84848','#FFB8B0',pilares,3), haguro_tonbo=('Haguro Tonbo','A libélula negra','#5078D0','#C0D0FF',junco,3), kazeshini=('Kazeshini','O vento da morte','#7088A8','#D0E0F0',noite,3), gegetsuburi=('Gegetsuburi','Pesada como ferro','#C89848','#FFE0A8',montanha,3),
  shinso=('Shinsō','A lança divina','#A0C8D8','#F0FCFF',bambu,5), suzumushi=('Suzumushi','O grilo que canta','#70B860','#D8FFC8',noite,5), gonryomaru=('Gonryōmaru','O espírito severo','#D8D050','#FFFFC0',nuvens,5), sanpo_kenju=('Sanpo Kenjū','A fera dos três passos','#F090B8','#FFE0EC',bosque,8), hakkyoken=('Hakkyōken','Os oito espelhos','#E8D060','#FFFFD0',espelhos,8), ichimonji=('Ichimonji','Uma só pincelada','#A8B0C8','#FFFFFF',tinta,8))
-ORD=list(Z); PRONTAS=('benihime','senbonzakura'); _w={}
+TODAS=list(Z) # the other 29 stay in the drawer
+ORD=['benihime','senbonzakura','hyorinmaru','ryujin_jakka','nozarashi']; PRONTAS=('benihime','senbonzakura'); _w={}
 def mundo(n):
     "315x240 art (sleeping) or the mod's own painted world (available)"
     if n not in _w:

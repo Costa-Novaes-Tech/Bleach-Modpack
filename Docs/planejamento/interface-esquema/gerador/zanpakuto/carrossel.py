@@ -14,9 +14,14 @@ def carrossel(n,lista=ORD,desl=0.,titulo=True):
     i0=lista.index(n); N=len(lista); o=fundo(n); P=[(630,486,352),(326,372,352),(98,276,352)]
     def pos(k):
         a=abs(k); q=min(a,2.6); j=int(q); f=q-j; g=lambda t:[(630,486),(319,372),(92,276),(-90,220)][min(t,3)]; u,v=g(j),g(j+1); x=u[0]+(v[0]-u[0])*f; h=u[1]+(v[1]-u[1])*f; return (x if k<=0 else 1260-x),round(h)
-    for k in sorted(range(-2,3),key=lambda k:-abs(k)):
-        if N<5 and abs(k)>N//2: continue
-        m=lista[(i0+k)%N]; x,h=pos(k+desl); c=carta(m,486).resize((round(h*.68),h),Image.LANCZOS) if h!=486 else carta(m); poe(o,c,x,372,min(.62,.30*abs(k+desl)),Z[m][2]+'C0' if False else (Z[m][2] if abs(k+desl)<.5 else None))
+    # each card is drawn ONCE, at its wrapped distance from the centre: with five cards in the list none can show up twice.
+    # The one that changes side fades out at the edge and fades in on the other side.
+    V=[]
+    for q,m in enumerate(lista): k=q-i0+desl; k=(k+N/2)%N-N/2; (abs(k)<2.5) and V.append((k,m))
+    for k,m in sorted(V,key=lambda t:-abs(t[0])):
+        x,h=pos(k); c=carta(m,486).resize((round(h*.68),h),Image.LANCZOS) if h!=486 else carta(m).copy(); al=min(1,(2.5-abs(k))/.5)
+        if al<1: c.putalpha(c.split()[3].point(lambda v:int(v*al)))
+        poe(o,c,x,372,min(.62,.30*abs(k)),Z[m][2] if abs(k)<.5 else None)
     c=C.T(o)
     if titulo: c.put(Image.open(AQUI+'/titulos-2/zanpakuto_pt_br.png'),220,-22)
     on=n in PRONTAS; cor,lig=Z[n][2:4]
@@ -40,9 +45,12 @@ def aviso(n):
     c.btn('Voltar',x+40,y+h-62,200,38,0,C.LINE); c.row('Selar o pacto',x+w-280,y+h-64,240,42,2,C.LINE); return c
 RED_='#F80030'
 def grava(c,n): c.im.convert('RGB').save(f'{AQUI}/{n}.jpg',quality=93,subsampling=0); print(n,c.log or '')
-def todas():
-    F=C.FT; o=Image.new('RGB',(9*232+40,4*346+110),'#0B1020'); d=ImageDraw.Draw(o); d.text((22,20),'As 34 cartas: duas liberadas, três com kit pronto e 29 do mapa por era',font=F(34,True),fill='#F4D35E')
-    for i,n in enumerate(ORD): c=carta(n,336); o.paste(c,(20+i%9*232,86+i//9*346),c)
-    o.save(AQUI+'/cartas-todas.jpg',quality=91)
+def cinco():
+    F=C.FT; o=Image.new('RGB',(5*350+30,600),'#0B1020'); d=ImageDraw.Draw(o); d.text((20,20),'As cinco cartas: duas liberadas e três em breve',font=F(34,True),fill='#F4D35E')
+    for i,n in enumerate(ORD): c=carta(n); o.paste(c,(25+i*350,86),c)
+    o.save(AQUI+'/cartas-cinco.jpg',quality=93)
+def fundos():
+    "blurred backdrop of each world, 80x50, to be stretched over the screen with linear filtering"
+    os.makedirs(AQUI+'/pecas/fundos',exist_ok=True); [fundo(n).convert('RGB').resize((80,50),Image.BOX).save(f'{AQUI}/pecas/fundos/{n}.png') for n in ORD]
 if __name__=='__main__':
-    grava(carrossel('benihime'),'carrossel-1-benihime'); grava(carrossel('senbonzakura'),'carrossel-2-senbonzakura'); grava(carrossel('hyorinmaru'),'carrossel-3-em-breve'); grava(carrossel('benihime',ORD[:5],0.),'carrossel-4-cinco-cartas'); grava(carrossel('senbonzakura',desl=-.45),'carrossel-5-girando'); grava(aviso('senbonzakura'),'carrossel-6-aviso'); todas()
+    grava(carrossel('benihime'),'carrossel-1-benihime'); grava(carrossel('senbonzakura'),'carrossel-2-senbonzakura'); grava(carrossel('hyorinmaru'),'carrossel-3-em-breve'); grava(carrossel('senbonzakura',desl=-.45),'carrossel-5-girando'); grava(aviso('senbonzakura'),'carrossel-6-aviso'); cinco(); fundos()
