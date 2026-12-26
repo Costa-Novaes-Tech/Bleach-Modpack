@@ -174,7 +174,8 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 - Cabo e guarda da Benihime e da Senbonzakura seladas foram corrigidos pela obra; lâmina, tamanho e alcance são os mesmos.
 - Protocolo de rede 2.58: cliente e servidor precisam da mesma versão.
 - **Conferido no cliente (39 casos):** pular, dano, morte, troca de dimensão, sair e voltar ao mundo, ruídos com a câmera fora, paredes e movimento reduzido. O brilho da lâmina foi afinado e segue o desenho.
-- **Em conserto:** o personagem continua sentado depois de trocar de dimensão no meio da cena, e a cena encurta quando se medita colado numa parede.
+- **Consertado (26/12):** o personagem não fica mais sentado depois de trocar de dimensão ou renascer, e a cena aparece inteira mesmo com parede na frente, canto ou fossa. Sem espaço, só a meditação fica na visão dos olhos. O roteiro no cliente passou para 85 casos.
+- **Observação:** uma vez, com a máquina sobrecarregada, a reentrada no mundo caiu na conexão. Pela leitura do código do Forge, é uma falha rara dele (`HandshakeHandler.sentMessages`, lista usada por duas tarefas sem trava), antes de o mod entrar. Não se repetiu.
 
 ### Carrossel e aviso "Selar o pacto" no jogo (26/12)
 - **Integrado**, no lugar da tela de escolha antiga: cinco cartas, setas, A/D, roda do mouse, clique na carta ao lado, Enter e Esc. [Quadros do jogo](ajustes-teste/telas-criacao/carrossel-no-jogo.jpg).

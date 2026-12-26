@@ -26,6 +26,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
@@ -63,7 +64,12 @@ public final class FirstZanpakutoSceneClient {
     private static final Shot SILENCE = new Shot(0, 16 * PX, 46 * PX, 0, 9.8 * PX, 0, 44);
     private static final Shot LAP = new Shot(0, 9.5 * PX, 25 * PX, 0, 6.2 * PX, 4 * PX, 44);
 
+    /** Blocks free in front of the sitter needed to leave the eyes: less, and head and sword do not fit in the picture. */
+    private static final double ROOM = 2;
+
     private static boolean firstChoice, camera;
+    /** No room for the meditation camera: in the scene it only goes out behind a fully opaque veil. */
+    private static boolean cramped;
     private static int duration;
     private static long start;
     private static float bodyYaw, viewYaw, viewPitch;
@@ -87,19 +93,25 @@ public final class FirstZanpakutoSceneClient {
                 release();
                 firstChoice = msg.b() == 1;
                 duration = Math.max(20, msg.a());
-                if (firstChoice && !VisualComfort.reducedMotion()) takeCamera(mc);
+                if (firstChoice) {
+                    frame(mc);
+                    if (!VisualComfort.reducedMotion()) takeCamera(mc);
+                }
             }
             case JinzenStateS2C.NOISE -> { }
             case JinzenStateS2C.PASSED -> {
-                if (firstChoice && mc.screen == null) mc.setScreen(new FirstZanpakutoSceneScreen(VisualComfort.reducedMotion() || !camera));
-                else release();
+                if (firstChoice && mc.screen == null) {
+                    cramped = !camera && !VisualComfort.reducedMotion();
+                    mc.setScreen(new FirstZanpakutoSceneScreen(VisualComfort.reducedMotion()));
+                } else release();
                 firstChoice = false;
             }
             default -> release();
         }
     }
 
-    private static void takeCamera(Minecraft mc) {
+    /** Remembers where the sitter is; every shot is measured from here. */
+    private static void frame(Minecraft mc) {
         LocalPlayer player = mc.player;
         anchor = player.position();
         bodyYaw = player.yBodyRot;
@@ -107,11 +119,18 @@ public final class FirstZanpakutoSceneClient {
         viewPitch = player.getXRot();
         eye = player.getEyePosition().add(Vec3.directionFromRotation(0, viewYaw).scale(.35));
         level = mc.level;
-        // With less than a block free in front of the body, the camera stays where it is.
-        if (reach(SIT) < 1 || reach(BREATHE) < 1) return;
-        camera = true;
+    }
+
+    private static void takeCamera(Minecraft mc) {
+        // Without room along the whole move, the camera stays in the eyes.
+        if (reach(SIT) < ROOM || reach(SIT.to(BREATHE, .5)) < ROOM || reach(BREATHE) < ROOM) return;
         last = BREATHE;
         start = mc.level.getGameTime();
+        leaveEyes(mc);
+    }
+
+    private static void leaveEyes(Minecraft mc) {
+        camera = true;
         previous = mc.options.getCameraType();
         mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
     }
@@ -121,6 +140,7 @@ public final class FirstZanpakutoSceneClient {
         if (previous != null) Minecraft.getInstance().options.setCameraType(previous);
         previous = null;
         camera = false;
+        cramped = false;
     }
 
     private static Vec3 world(double x, double y, double z) {
@@ -144,7 +164,7 @@ public final class FirstZanpakutoSceneClient {
         Shot shot;
         if (mc.screen instanceof FirstZanpakutoSceneScreen scene) {
             float t = scene.time(partial);
-            shot = last.to(SILENCE, FirstZanpakutoTimeline.smooth(t / 12))
+            shot = (cramped ? SILENCE : last).to(SILENCE, FirstZanpakutoTimeline.smooth(t / 12))
                     .to(LAP, FirstZanpakutoTimeline.smooth((t - FirstZanpakutoTimeline.SILENCE_END) / 10));
         } else {
             float t = mc.level.getGameTime() - start + partial;
@@ -154,7 +174,7 @@ public final class FirstZanpakutoSceneClient {
         }
         Vec3 position = world(shot.x, shot.y, shot.z), target = world(shot.tx, shot.ty, shot.tz);
         double wanted = position.distanceTo(target), free = reach(shot);
-        if (free < wanted) position = target.add(position.subtract(target).scale(free / wanted));
+        if (!cramped && free < wanted) position = target.add(position.subtract(target).scale(free / wanted));
         Vec3 look = target.subtract(position);
         float yaw = (float) (Mth.atan2(look.z, look.x) * Mth.RAD_TO_DEG) - 90;
         float pitch = (float) -(Mth.atan2(look.y, look.horizontalDistance()) * Mth.RAD_TO_DEG);
@@ -188,10 +208,25 @@ public final class FirstZanpakutoSceneClient {
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !camera) return;
+        if (event.phase != TickEvent.Phase.END) return;
         var mc = Minecraft.getInstance();
+        if (cramped && mc.screen instanceof FirstZanpakutoSceneScreen scene) {
+            boolean interrupted = scene.alpha(0) < 1;
+            if (!camera && !interrupted && scene.time(0) >= FirstZanpakutoTimeline.DARK) leaveEyes(mc);
+            else if (camera && interrupted) { // The veil is about to thin: back to the eyes first, never a look inside a wall.
+                release();
+                cramped = true;
+            }
+        }
+        if (!camera) return;
         if (mc.level != level || mc.player == null || !mc.player.isAlive()) release();
         else if (mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+    }
+
+    /** The first-person hand is drawn after the veil: it stays out while the cramped scene darkens. */
+    @SubscribeEvent
+    public static void hideHand(RenderHandEvent event) {
+        if (cramped && sceneRunning()) event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -205,7 +240,7 @@ public final class FirstZanpakutoSceneClient {
     @SubscribeEvent
     public static void world(RenderLevelStageEvent event) {
         var mc = Minecraft.getInstance();
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || !camera || mc.player == null
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || !camera && !cramped || mc.player == null
                 || !(mc.screen instanceof FirstZanpakutoSceneScreen scene)) return;
         float partial = event.getPartialTick(), t = scene.time(partial), keep = scene.alpha(partial);
         float dark = FirstZanpakutoTimeline.darkness(t, false) * keep;
@@ -228,7 +263,13 @@ public final class FirstZanpakutoSceneClient {
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
-        veil(projection, dark, close);
+        veil(projection, dark, close, cramped);
+        if (!camera) { // Cramped, still darkening from the eyes: nothing to redraw yet.
+            RenderSystem.depthMask(true);
+            RenderSystem.enableCull();
+            RenderSystem.enableDepthTest();
+            return;
+        }
         if (glow > 0) {
             // Ellipses (center height, half width, half height in model pixels) roughly around head, torso and legs.
             float[][] body = {{18.8F, 6.5F, 7}, {9, 11, 11}, {3, 17, 7}};
@@ -246,7 +287,8 @@ public final class FirstZanpakutoSceneClient {
         Lighting.setupLevel(view);
         dispatcher.setRenderShadow(false);
         Vec3 at = player.getPosition(partial).subtract(eyeAt);
-        float shade = 1 - .3F * close;
+        // Cramped: the body comes out of the opaque veil instead of popping in.
+        float shade = (1 - .3F * close) * (cramped ? FirstZanpakutoTimeline.smooth((t - FirstZanpakutoTimeline.DARK) / 6) : 1);
         RenderSystem.setShaderColor(shade, shade, shade, 1);
         dispatcher.render(player, at.x, at.y, at.z, Mth.lerp(partial, player.yRotO, player.getYRot()), partial,
                 pose, buffers, LightTexture.FULL_BRIGHT);
@@ -285,7 +327,7 @@ public final class FirstZanpakutoSceneClient {
     }
 
     /** Full screen quad at one block, drawn in view space: a purple-grey middle fading to near black, bluer for the slit. */
-    private static void veil(Matrix4f projection, float dark, float close) {
+    private static void veil(Matrix4f projection, float dark, float close, boolean solid) {
         float halfW = 1.05F / projection.m00(), halfH = 1.05F / projection.m11();
         BufferBuilder buffer = Tesselator.getInstance().getBuilder();
         buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
@@ -297,7 +339,7 @@ public final class FirstZanpakutoSceneClient {
                 float edge = FirstZanpakutoTimeline.clamp((float) Math.hypot(x, y * .9F));
                 float r = Mth.lerp(close, Mth.lerp(edge, 50, 4), 8), g = Mth.lerp(close, Mth.lerp(edge, 38, 5), 9),
                         b = Mth.lerp(close, Mth.lerp(edge, 78, 16), 24);
-                float a = Mth.lerp(close, Mth.lerp(edge, .84F, .98F), .74F) * dark;
+                float a = (solid ? 1 : Mth.lerp(close, Mth.lerp(edge, .84F, .98F), .74F)) * dark;
                 buffer.vertex(x * halfW, y * halfH, -1).color((int) r, (int) g, (int) b, (int) (a * 255)).endVertex();
             }
         }

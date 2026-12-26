@@ -33,7 +33,11 @@ public final class JinzenSeat {
             HEAD_X = (float) Math.toRadians(8);
 
     private static final class State {
+        /** The exact instance: entities are equal by id, and a respawn or a return into range makes a new one with the old id. */
+        final java.lang.ref.WeakReference<AbstractClientPlayer> owner;
         float amount, time, yaw;
+
+        State(AbstractClientPlayer owner) { this.owner = new java.lang.ref.WeakReference<>(owner); }
     }
 
     private static final WeakHashMap<AbstractClientPlayer, State> STATES = new WeakHashMap<>();
@@ -60,10 +64,11 @@ public final class JinzenSeat {
     public static float amount(AbstractClientPlayer p, float partial) {
         boolean wanted = meditating(p);
         State state = STATES.get(p);
+        if (state != null && state.owner.get() != p) { STATES.remove(p); state = null; }
         if (!able(p)) { if (state != null) STATES.remove(p); return 0; }
         if (state == null) {
             if (!wanted) return 0;
-            state = new State();
+            state = new State(p);
             state.time = p.tickCount + partial;
             state.yaw = p.yBodyRot;
             STATES.put(p, state);

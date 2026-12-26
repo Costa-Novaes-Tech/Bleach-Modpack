@@ -13,6 +13,13 @@ import com.bleachmod.common.quest.QuestRegistry;
 import com.bleachmod.common.technique.FirstZanpakutoChoice;
 import com.bleachmod.common.visual.FirstZanpakutoTimeline;
 import com.bleachmod.init.ModItems;
+import com.bleachmod.client.model.JinzenSeat;
+import com.bleachmod.common.visual.FirstZanpakutoTimeline.Phase;
+import com.mojang.authlib.GameProfile;
+import net.minecraft.client.player.RemotePlayer;
+import net.minecraft.world.entity.Entity;
+import java.util.EnumSet;
+import java.util.UUID;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
@@ -65,6 +72,9 @@ public final class JinzenCaseQaBootstrap {
     private static File evidence;
     // Camera watch: every rendered frame with the scene camera out.
     private static int cameraFrames, insideFrames;
+    private static final EnumSet<Phase> phases = EnumSet.noneOf(Phase.class);
+    private static int[] limeFound;
+    private static int thinning, leaked;
     // Frame cost.
     private static String timing;
     private static long lastFrame, frameNanos;
@@ -183,6 +193,14 @@ public final class JinzenCaseQaBootstrap {
         return true;
     }
 
+    private static boolean cramped() {
+        try {
+            var f = FirstZanpakutoSceneClient.class.getDeclaredField("cramped");
+            f.setAccessible(true);
+            return f.getBoolean(null);
+        } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+    }
+
     private static long hud(String field) {
         try {
             var f = JinzenHud.class.getDeclaredField(field);
@@ -215,6 +233,12 @@ public final class JinzenCaseQaBootstrap {
         home(player);
     }
 
+    /** After the change the new player entity must be on its feet. */
+    private static void standing(String name) {
+        pause(20);
+        check(name + ": standing", () -> mc().player != null && JinzenSeat.amount(mc().player, 0) == 0);
+    }
+
     private static void home(ServerPlayer player) {
         player.teleportTo(player.server.overworld(), .5, -60, .5, 0F, 8F);
     }
@@ -223,7 +247,7 @@ public final class JinzenCaseQaBootstrap {
 
     private static void fill(ServerPlayer player, int x0, int y0, int z0, int x1, int y1, int z1, boolean stone) {
         for (var pos : BlockPos.betweenClosed(x0, y0, z0, x1, y1, z1))
-            player.server.overworld().setBlockAndUpdate(pos, (stone ? Blocks.STONE : Blocks.AIR).defaultBlockState());
+            player.server.overworld().setBlockAndUpdate(pos, (stone ? Blocks.LIME_CONCRETE : Blocks.AIR).defaultBlockState());
     }
 
     // ---- Cases ----
@@ -239,6 +263,7 @@ public final class JinzenCaseQaBootstrap {
         skipping();
         damage();
         leaving();
+        otherReturns();
         walls();
         noises();
         cost();
@@ -331,6 +356,8 @@ public final class JinzenCaseQaBootstrap {
         pause(20);
         check("c death: after respawn nothing is stuck", () -> restored(CameraType.THIRD_PERSON_FRONT) && mc().screen == null);
         server(p -> { home(p); SyncHelper.full(p); });
+        standing("c respawn");
+        picture("c-renasceu-de-pe");
         pendingAndReopens("c death");
         pause(130);
 
@@ -339,6 +366,7 @@ public final class JinzenCaseQaBootstrap {
         await("nether", () -> mc().level != null && mc().level.dimension() == Level.NETHER && mc().screen == null, 400);
         pause(10);
         check("c dimension change: camera, HUD and controls back", () -> restored(CameraType.THIRD_PERSON_FRONT) && mc().screen == null);
+        standing("c dimension change");
         picture("c-dimensao");
         server(p -> { heal(p); home(p); });
         await("overworld", () -> mc().level != null && mc().level.dimension() == Level.OVERWORLD && mc().screen == null, 400);
@@ -364,47 +392,123 @@ public final class JinzenCaseQaBootstrap {
         run(() -> mc().setScreen(null));
         pause(5);
         check("c rejoin: camera, HUD and controls normal", () -> restored(CameraType.THIRD_PERSON_FRONT) && mc().screen == null);
+        standing("c rejoin");
         picture("c-voltou");
         server(p -> { home(p); SyncHelper.full(p); });
         pendingAndReopens("c rejoin");
         run(() -> mc().options.setCameraType(CameraType.FIRST_PERSON));
     }
 
+    /** Another player leaves the range while seated and comes back standing: a new instance with the same id. */
+    private static void otherReturns() {
+        RemotePlayer[] other = {null};
+        run(() -> other[0] = other(true));
+        pause(20);
+        check("c other player: seated", () -> JinzenSeat.amount(other[0], 0) >= 1);
+        run(() -> {
+            mc().level.removeEntity(other[0].getId(), Entity.RemovalReason.DISCARDED);
+            other[0] = other(false);
+        });
+        pause(20);
+        check("c other player back in range: standing", () -> JinzenSeat.amount(other[0], 0) == 0);
+        run(() -> mc().level.removeEntity(other[0].getId(), Entity.RemovalReason.DISCARDED));
+    }
+
+    private static RemotePlayer other(boolean meditating) {
+        var other = new RemotePlayer(mc().level, new GameProfile(new UUID(7, 7), "Outro"));
+        other.setId(700700);
+        PlayerCapability.get(other).orElseThrow(IllegalStateException::new).getStatus().setShownMeditating(meditating);
+        other.moveTo(.5, -60, 4.5, 180F, 0F);
+        mc().level.addPlayer(other.getId(), other);
+        return other;
+    }
+
+    private record Place(String name, boolean room, int[]... walls) {}
+
     private static void walls() {
-        // {name, z of a wall in front (player at z .5, facing +z), low ceiling}
-        Object[][] places = {{"colada", 1, false}, {"parede-1-bloco", 2, false}, {"parede-2-blocos", 3, false},
-                {"teto-baixo", 0, true}, {"teto-baixo-parede-2", 3, true}};
+        // The player sits at block (0, -60, 0) facing +z.
+        int[] roof = {-5, -58, -5, 5, -58, 6};
+        Place[] places = {
+                new Place("colada", false, new int[]{-4, -60, 1, 4, -57, 1}),
+                new Place("parede-1-bloco", false, new int[]{-4, -60, 2, 4, -57, 2}),
+                new Place("parede-2-blocos", true, new int[]{-4, -60, 3, 4, -57, 3}),
+                new Place("teto-baixo", true, roof),
+                new Place("canto", false, new int[]{-1, -60, 2, 1, -57, 2}, new int[]{-1, -60, -1, -1, -57, 1},
+                        new int[]{1, -60, -1, 1, -57, 1}),
+                new Place("fossa-1x1", false, new int[]{-1, -60, 1, 1, -59, 1}, new int[]{-1, -60, -1, 1, -59, -1},
+                        new int[]{-1, -60, 0, -1, -59, 0}, new int[]{1, -60, 0, 1, -59, 0})};
         for (var place : places) {
-            String name = (String) place[0];
-            int z = (Integer) place[1];
-            boolean roof = (Boolean) place[2];
+            String name = place.name();
             server(p -> {
                 home(p);
-                if (z > 0) fill(p, -4, -60, z, 4, -57, z, true);
-                if (roof) fill(p, -5, -58, -5, 5, -58, 6, true);
+                for (int[] w : place.walls()) fill(p, w[0], w[1], w[2], w[3], w[4], w[5], true);
             });
-            pause(20);
-            run(() -> { mc().setScreen(null); cameraFrames = insideFrames = 0; });
+            pause(30);
+            run(() -> { mc().setScreen(null); cameraFrames = insideFrames = 0; phases.clear(); });
             boolean[] took = {false};
             start();
             pause(30);
             run(() -> took[0] = FirstZanpakutoSceneClient.cameraOut());
+            check("d " + name + ": camera " + (place.room() ? "leaves the eyes" : "stays in the eyes"), () -> took[0] == place.room());
             picture("d-" + name + "-meditando");
-            pause(40);
-            picture("d-" + name + "-fim");
-            await("scene " + name, () -> scene() != null && scene().time(0) >= 14, 200);
-            picture("d-" + name + "-cena");
-            run(() -> log("d " + name + ": camera " + (took[0] ? "out" : "stayed") + ", " + cameraFrames + " frames with camera, "
-                    + insideFrames + " inside a block"));
-            check("d " + name + ": camera never inside a block", () -> insideFrames == 0);
+            if (name.equals("colada")) {
+                lime("d colada meditating (detector control)", true);
+            }
+            await("scene " + name, () -> scene() != null, 200);
+            for (var at : new Object[][]{{12F, "silencio"}, {18F, null}, {32F, "fenda"}, {70F, "queda"}, {110F, null}, {134F, null}}) {
+                float tick = (Float) at[0];
+                await(name + " tick " + tick, () -> scene() == null || scene().time(0) >= tick, 200);
+                if (!place.room()) lime("d " + name + " tick " + (int) tick, false);
+                if (at[1] != null) picture("d-" + name + "-" + at[1]);
+            }
             await("choice " + name, JinzenCaseQaBootstrap::choiceScreen, 300);
+            check("d " + name + ": full scene, silence to cards", () -> phases.containsAll(EnumSet.of(Phase.SILENCE, Phase.SLIT,
+                    Phase.FALL, Phase.ARRIVAL, Phase.CARDS)));
+            run(() -> log("d " + name + ": " + cameraFrames + " camera frames checked, " + insideFrames + " inside a block"));
+            check("d " + name + ": camera never inside a block while the world shows", () -> insideFrames == 0);
             check("d " + name + ": camera back at the end", () -> restored(CameraType.FIRST_PERSON));
             run(() -> mc().setScreen(null));
             server(p -> {
-                if (z > 0) fill(p, -4, -60, z, 4, -57, z, false);
-                if (roof) fill(p, -5, -58, -5, 5, -58, 6, false);
+                for (int[] w : place.walls()) fill(p, w[0], w[1], w[2], w[3], w[4], w[5], false);
             });
             pause(10);
+        }
+        // Damage in a cramped scene: back to the eyes before the veil thins.
+        server(p -> { home(p); fill(p, -4, -60, 1, 4, -57, 1, true); });
+        pause(30);
+        toScene(14);
+        boolean[] out = {false};
+        run(() -> { out[0] = FirstZanpakutoSceneClient.cameraOut(); thinning = leaked = 0; });
+        server(p -> p.hurt(p.damageSources().generic(), 2));
+        await("cramped interruption", () -> scene() == null, 60);
+        check("d interrupted cramped scene: camera was behind the veil, then no thinning frame with it",
+                () -> out[0] && thinning > 0 && leaked == 0);
+        pause(10);
+        check("d interrupted cramped scene: closed, camera and HUD back", () -> restored(CameraType.FIRST_PERSON) && mc().screen == null);
+        server(p -> { heal(p); fill(p, -4, -60, 1, 4, -57, 1, false); });
+        pause(130);
+    }
+
+    /** Looks for the lime of the walls in the frame on screen. */
+    private static void lime(String name, boolean expected) {
+        int[] found = {-1};
+        run(() -> limeFound = found);
+        await("frame of " + name, () -> found[0] >= 0, 40);
+        run(() -> {
+            boolean ok = expected == found[0] > 50;
+            if (ok) passes++; else fails++;
+            log((ok ? "PASS " : "FAIL ") + name + ": " + found[0] + " wall pixels");
+        });
+    }
+
+    private static int countLime() {
+        try (var image = Screenshot.takeScreenshot(mc().getMainRenderTarget())) {
+            int found = 0;
+            for (int x = 0; x < image.getWidth(); x += 3) for (int y = 0; y < image.getHeight(); y += 3) {
+                int c = image.getPixelRGBA(x, y), r = c & 255, g = c >> 8 & 255, b = c >> 16 & 255;
+                if (g > 120 && g > r + 40 && b < g / 2) found++;
+            }
+            return found;
         }
     }
 
@@ -562,7 +666,18 @@ public final class JinzenCaseQaBootstrap {
     public static void render(TickEvent.RenderTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !enabled()) return;
         var mc = mc();
-        if (FirstZanpakutoSceneClient.cameraOut() && mc.level != null) {
+        var running = scene();
+        if (running != null) phases.add(FirstZanpakutoTimeline.phase(running.time(event.renderTickTime), false));
+        if (running != null && running.alpha(event.renderTickTime) < 1) {
+            thinning++;
+            if (FirstZanpakutoSceneClient.cameraOut()) leaked++;
+        }
+        if (limeFound != null) {
+            limeFound[0] = countLime();
+            limeFound = null;
+        }
+        // In a cramped scene the camera may sit in the wall, behind the opaque veil: the lime check covers those frames.
+        if (FirstZanpakutoSceneClient.cameraOut() && mc.level != null && !(running != null && cramped())) {
             Vec3 at = mc.gameRenderer.getMainCamera().getPosition();
             cameraFrames++;
             // The near plane needs a little room around the camera point.
