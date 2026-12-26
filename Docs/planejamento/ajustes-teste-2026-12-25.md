@@ -159,7 +159,7 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 
 **Aprovadas em 26/12/2026, com ajustes do usuário.** [Prancha](ajustes-teste/telas-criacao/prancha-criacao.jpg) e [ficha](ajustes-teste/telas-criacao/ficha-criacao.md) da primeira versão. Todas as funções de hoje continuam.
 
-- **Títulos (decidido em 26/12):** uma família no estilo neon do mod, com base comum (placa azul-escura, contorno ciano, vermelho angular, mesma letra) e pontas próprias por tela, sem os círculos com fogo azul. Só nas telas especiais; Personagem, Missões, roda e Caminho ficam com a placa atual. A primeira tentativa (telhados e placas da obra) foi recusada por destoar do mod. Desenho a aprovar: [prancha](ajustes-teste/telas-criacao/prancha-titulos.jpg).
+- **Títulos (decidido em 26/12):** uma família no estilo neon do mod, com base comum (placa azul-escura, contorno ciano, vermelho angular, mesma letra) e pontas próprias por tela, sem os círculos com fogo azul. Só nas telas especiais; Personagem, Missões, roda e Caminho ficam com a placa atual. A primeira tentativa (telhados e placas da obra) foi recusada por destoar do mod. Desenho aprovado em 26/12: [prancha](ajustes-teste/telas-criacao/prancha-titulos.jpg).
 - **Raça:** opção B, os retratos que o mod já tem.
 - **Aparência e conforto:** aprovadas; só muda o título.
 - **Primeira Zanpakutō:** vira uma cena. O jogador medita, chega ao Mundo Interior e encontra um carrossel com as Zanpakutōs que temos e as futuras, com a espada no centro. Em desenho; reaproveita a meditação que já existe (H10) e a especificação M14-04C.
