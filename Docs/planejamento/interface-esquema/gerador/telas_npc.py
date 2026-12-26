@@ -199,3 +199,6 @@ def prancha():
 if __name__=='__main__':
     print('escala',S,'origem',OX,OY,'px por ponto de fonte',BODY*S,LINE*S)
     tela1(); tela1(True); tela2(); tela3(); tela3(True); tela4(); tela5(); tela6(); prancha()
+def pecas(d):
+    "The two new textures of the game: the paw counter (full, missing) and Rukia's note."
+    i=Image.new('RGBA',(28,12)); i.paste(pata(True),(0,0)); i.paste(pata(False),(14,0)); i.save(d+'/paw.png',optimize=True); coelho().save(d+'/rukia_note.png',optimize=True)

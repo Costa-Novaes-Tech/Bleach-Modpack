@@ -110,7 +110,7 @@ O nome da tecla vem da configuração do jogador, não do texto fixo "Alt Esquer
 Chad, Kon, Uryū, Urahara, Jidanbō, Ganju, Kūkaku e Hanatarō usam a mesma tela sem arte nova. Quem não tem fala própria mostra a descrição da missão na caixa, e o pergaminho não repete "O que aconteceu". Escrever falas para eles é trabalho à parte.
 
 **Urahara, isca:** vira um assunto. "Trocar por uma isca", segunda linha "6 fragmentos · você tem 4". Trancado se faltar. Só aparece quando a troca de hoje já aparece.
-**Urahara, canhão (esfera):** o pergaminho mostra "Intensidade" com uma barra de 0 a 100, a faixa certa em verde, um ponteiro, e "Estabilidade 1,2 / 3,0 s" embaixo (valores de exemplo). Respostas: "Aumentar +", "Diminuir −", "Parar". Também com as setas esquerda e direita. A caixa não se reescreve a cada clique. **Não foi desenhado; pede imagem própria antes de programar.**
+**Correção de 26/12: quem opera o canhão é a Kūkaku; ver [`canhao/ficha-canhao.md`](canhao/ficha-canhao.md).** Texto original: **canhão (esfera):** o pergaminho mostra "Intensidade" com uma barra de 0 a 100, a faixa certa em verde, um ponteiro, e "Estabilidade 1,2 / 3,0 s" embaixo (valores de exemplo). Respostas: "Aumentar +", "Diminuir −", "Parar". Também com as setas esquerda e direita. A caixa não se reescreve a cada clique. **Não foi desenhado; pede imagem própria antes de programar.**
 
 ## 8. Para quem programa
 - Unir `NpcQuestScreen` e `ShunpoMentorScreen` em uma tela filha de `LayoutScreen`; reaproveitar `MissionPaper` (altura livre e uma linha nova para as esquivas) e o texto da `ConversationScreen`.

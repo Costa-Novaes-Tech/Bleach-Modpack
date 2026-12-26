@@ -140,11 +140,12 @@ Capturas do cliente a 420×264 pontos: [explorando](ajustes-teste/hud-no-jogo-1-
 
 ## 8. Telas da Rukia e da Yoruichi (A1 e A6)
 
-**Desenho a aprovar em 26/12/2026, nada programado.** Uma tela só para todo NPC: a caixa de Conversa já aprovada, com o pergaminho da missão ou do treino à esquerda e as respostas à direita. [Prancha](ajustes-teste/telas-npc/prancha.jpg), [ficha com fontes, medidas e falas](ajustes-teste/telas-npc/ficha.md), gerador `telas_npc.py`.
+**Aprovado em 26/12/2026, com o desenho da Rukia, as pegadas e as falas novas. Em produção.** Uma tela só para todo NPC: a caixa de Conversa já aprovada, com o pergaminho da missão ou do treino à esquerda e as respostas à direita. [Prancha](ajustes-teste/telas-npc/prancha.jpg), [ficha com fontes, medidas e falas](ajustes-teste/telas-npc/ficha.md), gerador `telas_npc.py`.
 
-A decidir: o desenho da Rukia no pergaminho da primeira missão, as pegadas de gato como contador das esquivas e as falas novas.
+**Canhão (26/12/2026, desenho a aprovar, nada programado):** quem opera é a Kūkaku, em "Entrada pelos céus", não o Urahara. A esfera com a garça vermelha é o medidor. [Prancha](ajustes-teste/telas-npc/canhao/prancha-canhao.jpg), [ficha](ajustes-teste/telas-npc/canhao/ficha-canhao.md). Até a aprovação, essa parte fica na tela antiga.
 
-A regulagem do canhão do Urahara ainda pede imagem própria.
+- Os valores da regulagem não são definitivos: com os de teste, três cliques e 1,5 s bastam. Decidir no balanceamento.
+- A Kūkaku usa a skin padrão do Minecraft, como Jidanbō, Ganju, Hanatarō, Ururu, Kon, Tessai e Jinta.
 
 Achados no código (leitura, a confirmar com GameTest ao programar):
 - "Aceitar" com a Rukia fica desligado em "Um Hollow na área"; hoje ela só é aceita pelo Diário.
