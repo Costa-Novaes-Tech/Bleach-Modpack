@@ -80,3 +80,44 @@ São 10 arcos depois do prólogo. Hoje (Z2 + Z6): Senbonzakura e Hyōrinmaru no 
 - A força sobe igual para todas as Zanpakutōs. Muda só o arco da técnica máxima: Ryūjin no 7; Senbonzakura no 8 **(a confirmar na obra)**; Hyōrinmaru, Benihime e Nozarashi no 9.
 - Vida do chefe final, na opção C: cerca de 100 mil.
 - Depois do arco 10: desafios repetíveis, para usar o domínio total. Sem desenho ainda.
+
+## Inimigos de missão acompanham (pedido do usuário, 26/12)
+"E os inimigos também devem acompanhar, os das quests no caso."
+
+- **A força vem da missão, não do jogador.** Cada missão tem a vida e o dano da altura da história em que ela está. Quem treina mais sente a diferença; quem volta a uma missão antiga passa por cima dela. Inimigo que sobe junto com cada ponto comprado anularia a evolução.
+- **Mundo aberto não acompanha** (M09-01B, já decidido).
+- **Fácil, Normal e Difícil** continuam multiplicando por cima, como hoje.
+- **Em grupo:** ajuste próprio, a definir com a ficha dos encontros.
+
+| Arco | Vida do inimigo comum de missão | Vida do chefe no fim do arco | Dano leve / forte / especial | Vida esperada do jogador |
+|---|---|---|---|---|
+| 1 | 6 a 20 (como hoje) | 100 a 420 (como hoje) | tabela da seção 6 da primeira proposta | 25 |
+| 2 | 73 | 2.200 | 7 / 12 / 18 | 31 |
+| 3 | 100 | 3.000 | 8 / 14 / 21 | 34 |
+| 4 | 140 | 4.000 | 9 / 16 / 25 | 38 |
+| 5 | 550 | 24.000 | 12 / 21 / 32 | 46 |
+| 6 | 730 | 32.000 | 13 / 24 / 37 | 51 |
+| 7 | 1.000 | 45.000 | 17 / 31 / 48 | 61 |
+| 8 | 1.400 | 61.000 | 22 / 40 / 60 | 73 |
+| 9 | 1.900 | 80.000 | 27 / 50 / 75 | 86 |
+| 10 | 2.400 | 100.000 | 33 / 61 / 93 | 100 |
+
+Medida: inimigo comum cai em cerca de 4 golpes; chefe dura de 1 min 50 s a 2 min 30 s; o jogador aguenta uns 6 golpes leves, 3 fortes ou 2 especiais. Dano calculado antes da Resistência e sem a proteção da Bankai, que ainda será definida.
+
+**Soul Society, chefe por chefe** (do nível 2 ainda selado ao nível 4 com Shikai). Esses inimigos ainda não existem no jogo; a tabela vale para quando forem feitos.
+
+| Missão | Chefe | Vida |
+|---|---|---|
+| 1 | Jidanbō | 550 |
+| 2 | Ganju | 500 |
+| 4 | Ikkaku | 900 |
+| 5 | Yumichika | 850 |
+| 6 | Jirōbō | 800 |
+| 8 | Renji | 1.500 |
+| 9 | Shunsui | 1.700 |
+| 10 | Kenpachi | 2.100 |
+| 12 | Mayuri | 1.900 |
+| 14 | Tōsen | 2.100 |
+| 15 | Komamura | 2.300 |
+| 16 | Soi Fon | 2.200 |
+| 18 | Byakuya | 2.800 |
