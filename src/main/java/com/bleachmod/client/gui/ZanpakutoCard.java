@@ -3,11 +3,13 @@ package com.bleachmod.client.gui;
 import com.bleachmod.Reference;
 import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.technique.FirstZanpakutoChoice;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import org.lwjgl.opengl.GL11;
 
 import java.util.List;
 
@@ -65,6 +67,11 @@ public record ZanpakutoCard(String id, int color, int bright) {
      * @param floor  screen y below which the card is hidden (in the water)
      */
     public void draw(GuiGraphics g, float x, float y, float height, float dim, float alpha, float floor) {
+        draw(g, x, y, height, dim, alpha, floor, 1);
+    }
+
+    /** As above; {@code glow} 0 to 1 scales the light around the frame (the carousel lights only its center card). */
+    public void draw(GuiGraphics g, float x, float y, float height, float dim, float alpha, float floor, float glow) {
         if (alpha <= 0 || y >= floor) return;
         float k = height / HEIGHT, left = x - WIDTH * k / 2;
         boolean on = available();
@@ -74,7 +81,7 @@ public record ZanpakutoCard(String id, int color, int bright) {
         g.flush();
         g.enableScissor(0, 0, g.guiWidth(), (int) Math.min(g.guiHeight(), floor));
         SceneDraw.silhouette(g, texture("frame_on"), left, y, left + WIDTH * k, y + height, 0, 0, 1, 1,
-                20 * k, color, .8F * alpha * keep);
+                20 * k, color, .8F * alpha * keep * glow);
 
         // The world, cut to the frame's chamfered corners.
         float[] corners = {36, 6, 294, 6, 324, 36, 324, 450, 294, 480, 36, 480, 6, 450, 6, 36};
@@ -108,19 +115,17 @@ public record ZanpakutoCard(String id, int color, int bright) {
         y1 = y0 + (y1 - y0) * inside;
         SceneDraw.silhouette(g, sword(), x0, y0, x1, y1, 0, 0, 1, inside, 22 * k, on ? color : mix(color, 0x0A1638, .7F),
                 (on ? .9F : .6F) * alpha * keep);
-        SceneDraw.silhouette(g, sword(), x0, y0, x1, y1, 0, 0, 1, inside, 4 * k, on ? 0x040612 : color, 3 * alpha);
+        SceneDraw.silhouette(g, sword(), x0, y0, x1, y1, 0, 0, 1, inside, 4 * k, on ? 0x040612 : scaled(color, keep), 3 * alpha * alpha);
         float fade = on ? 1 : .88F;
         SceneDraw.texture(g, sword(), x0, y0, x1, y1, 0, 0, 1, inside, a << 24 | grey(keep * fade, keep * fade, keep * fade));
 
-        // Night at the top and the dark foot where the name sits.
+        // Night at the top and the dark foot where the name sits, cut to the same corners as the world.
         int dusk = (int) (alpha * 150) << 24 | NAVY;
-        SceneDraw.gradient(g, left + 36 * k, y + 6 * k, left + 294 * k, y + 36 * k, dusk, (int) (alpha * 100) << 24 | NAVY);
-        SceneDraw.gradient(g, left + 6 * k, y + 36 * k, left + 324 * k, y + 78 * k, (int) (alpha * 100) << 24 | NAVY, NAVY);
-        SceneDraw.gradient(g, left + 6 * k, y + 300 * k, left + 324 * k, y + 368 * k, NAVY, (int) (alpha * 242) << 24 | NAVY);
-        SceneDraw.gradient(g, left + 6 * k, y + 368 * k, left + 324 * k, y + 450 * k,
-                (int) (alpha * 242) << 24 | NAVY, (int) (alpha * 242) << 24 | NAVY);
-        SceneDraw.gradient(g, left + 36 * k, y + 450 * k, left + 294 * k, y + 480 * k,
-                (int) (alpha * 242) << 24 | NAVY, (int) (alpha * 242) << 24 | NAVY);
+        band(g, left, y, k, 6, 36, dusk, (int) (alpha * 100) << 24 | NAVY);
+        band(g, left, y, k, 36, 78, (int) (alpha * 100) << 24 | NAVY, NAVY);
+        band(g, left, y, k, 300, 368, NAVY, (int) (alpha * 242) << 24 | NAVY);
+        band(g, left, y, k, 368, 450, (int) (alpha * 242) << 24 | NAVY, (int) (alpha * 242) << 24 | NAVY);
+        band(g, left, y, k, 450, 480, (int) (alpha * 242) << 24 | NAVY, (int) (alpha * 242) << 24 | NAVY);
 
         int[] size = swordSize();
         float scale = Math.min(34F / size[3], 276F / size[2]);
@@ -141,16 +146,31 @@ public record ZanpakutoCard(String id, int color, int bright) {
         SceneDraw.texture(g, texture("cuts_" + state), left, y, left + WIDTH * k, y + height, 0, 0, 1, 1, a << 24 | grey(keep, keep, keep));
         g.flush();
         g.disableScissor();
+        forgetDepth();
+    }
+
+    /** Game text writes depth in front of the screen; without this it would show through whatever is drawn over it. */
+    static void forgetDepth() {
+        RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
     }
 
     /** Size of the mission paintings used by the available cards. */
     private static final float BACKGROUND_WIDTH = 900, BACKGROUND_HEIGHT = 436;
 
     private static void solid(GuiGraphics g, float left, float y, float k, int argb) {
-        SceneDraw.gradient(g, left + 36 * k, y + 6 * k, left + 294 * k, y + 36 * k, argb, argb);
-        SceneDraw.gradient(g, left + 6 * k, y + 36 * k, left + 324 * k, y + 450 * k, argb, argb);
-        SceneDraw.gradient(g, left + 36 * k, y + 450 * k, left + 294 * k, y + 480 * k, argb, argb);
+        band(g, left, y, k, 6, 36, argb, argb);
+        band(g, left, y, k, 36, 450, argb, argb);
+        band(g, left, y, k, 450, 480, argb, argb);
     }
+
+    /** A horizontal slice of the inside of the frame, between two design rows, its ends following the chamfers. */
+    private static void band(GuiGraphics g, float left, float y, float k, float from, float to, int top, int bottom) {
+        float a = inset(from), b = inset(to);
+        SceneDraw.trapezoid(g, left + a * k, left + (330 - a) * k, y + from * k,
+                left + b * k, left + (330 - b) * k, y + to * k, top, bottom);
+    }
+
+    private static float inset(float row) { return 6 + Math.max(0, Math.max(36 - row, row - 450)); }
 
     /** Centered game text of a given size (screen units per font pixel), shrunk to fit. */
     private static void text(GuiGraphics g, Component text, float x, float y, float size, float maxWidth, int argb) {

@@ -18,6 +18,21 @@ final class SceneDraw {
     }
 
     /** Vertical gradient; colors are ARGB. */
+    /** A vertical gradient between two horizontal edges of different widths. */
+    static void trapezoid(GuiGraphics g, float topLeft, float topRight, float y0,
+                          float bottomLeft, float bottomRight, float y1, int top, int bottom) {
+        blend();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        Matrix4f m = g.pose().last().pose();
+        BufferBuilder b = Tesselator.getInstance().getBuilder();
+        b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        color(b.vertex(m, topLeft, y0, 0), top);
+        color(b.vertex(m, bottomLeft, y1, 0), bottom);
+        color(b.vertex(m, bottomRight, y1, 0), bottom);
+        color(b.vertex(m, topRight, y0, 0), top);
+        BufferUploader.drawWithShader(b.end());
+    }
+
     static void gradient(GuiGraphics g, float x0, float y0, float x1, float y1, int top, int bottom) {
         blend();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);

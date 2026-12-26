@@ -1,6 +1,7 @@
 package com.bleachmod.client.gui;
 
 import com.bleachmod.Reference;
+import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.SyncHelper;
@@ -20,6 +21,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.lwjgl.glfw.GLFW;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -56,7 +58,14 @@ public final class InnerWorldQaBootstrap {
     public static void tick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !enabled()) return;
         var mc = Minecraft.getInstance();
-        if (!created && mc.screen instanceof TitleScreen) {
+        String language = System.getProperty("bleachmod.innerWorldQaLang", "pt_br");
+        if (!created && mc.screen instanceof TitleScreen && mc.getOverlay() == null) {
+            if (!language.equals(mc.getLanguageManager().getSelected())) {
+                mc.getLanguageManager().setSelected(language);
+                mc.options.languageCode = language;
+                mc.reloadResourcePacks();
+                return;
+            }
             created = true;
             String name = PREFIX + System.currentTimeMillis();
             evidence = new File(mc.gameDirectory, "evidence/" + name);
@@ -72,7 +81,7 @@ public final class InnerWorldQaBootstrap {
                 || !mc.getSingleplayerServer().getWorldData().getLevelName().startsWith(PREFIX)) return;
         ticks++;
         phaseTicks++;
-        if (ticks > 2400) finish("timeout in phase " + phase);
+        if (ticks > 2400 && phase < 6) finish("timeout in phase " + phase);
         switch (phase) {
             case 0 -> { if (ticks == 30) setup(mc); if (ticks > 30 && ticks < 40) mc.setScreen(null); if (ticks == 45) next(); }
             case 1 -> { if (phaseTicks == 1) mc.setScreen(new ZanpakutoPathScreen()); if (phaseTicks == 20) capture = "01-path-first-zanpakuto"; if (phaseTicks == 30) { mc.setScreen(null); next(); } }
@@ -91,7 +100,7 @@ public final class InnerWorldQaBootstrap {
 
     private static void setup(Minecraft mc) {
         mc.options.pauseOnLostFocus = false;
-        mc.options.guiScale().set(2);
+        mc.options.guiScale().set(3);
         mc.resizeDisplay();
         mc.getTutorial().stop();
         mc.setScreen(null);
@@ -116,7 +125,11 @@ public final class InnerWorldQaBootstrap {
         if (phaseTicks == 20) capture = "02-jinzen-focus-ring";
         var session = JinzenService.session(serverPlayer(mc));
         if (session == null) {
-            if (phaseTicks > 300) finish("meditation ended without the choice screen");
+            if (mc.screen instanceof FirstZanpakutoSceneScreen scene) {
+                if (scene.time(0) >= 142 && phaseTicks < 10000) { capture = "03b-scene-last"; phaseTicks = 10000; }
+                return;
+            }
+            if (phaseTicks > 600 && phaseTicks < 10000) finish("meditation ended without the choice screen");
             return;
         }
         int window = session.openWindow(mc.getSingleplayerServer().overworld().getGameTime());
@@ -128,17 +141,74 @@ public final class InnerWorldQaBootstrap {
         }
     }
 
+    /** Walks the carousel with real key and mouse events: turns, a card to come, the warning, damage and the seal. */
     private static void choice(Minecraft mc) {
-        if (!(mc.screen instanceof FirstZanpakutoScreen screen)) {
-            if (phaseTicks > 60) next();
-            return;
+        var screen = mc.screen instanceof FirstZanpakutoScreen open ? open : null;
+        if (phaseTicks == 1) check("the carousel opened after the scene", screen != null);
+        if (screen != null) switch (phaseTicks) {
+            case 1 -> capture = "04-join-first";
+            case 2 -> capture = "05-join-middle";
+            case 5 -> capture = "05b-join-late";
+            case 20 -> capture = "06-benihime";
+            case 22, 36, 50, 62, 74, 86 -> screen.keyPressed(GLFW.GLFW_KEY_RIGHT, 0, 0);
+            case 23 -> { screen.hold(true); capture = "07-turning"; }
+            case 30 -> screen.hold(false);
+            case 34 -> capture = "08-senbonzakura";
+            case 46 -> capture = "09-hyorinmaru-soon";
+            case 47 -> screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            case 49 -> check("Enter does nothing on a card to come", !screen.asking());
+            case 60 -> capture = "10-ryujin-jakka";
+            case 72 -> capture = "11-nozarashi";
+            case 100 -> {
+                // The neighbour on the left is one card back.
+                float unit = Math.min(screen.width / 1260F, screen.height / 792F);
+                screen.mouseClicked(screen.width / 2F - 311 * unit, screen.height / 2F - 24 * unit, 0);
+            }
+            case 110 -> {
+                check("a click on the neighbour brings it to the center", CharacterData.BENIHIME.equals(screen.selected()));
+                screen.keyPressed(GLFW.GLFW_KEY_D, 0, 0);
+            }
+            case 118 -> screen.keyPressed(GLFW.GLFW_KEY_TAB, 0, 0);
+            case 122 -> capture = "12-keyboard-focus";
+            case 124 -> screen.keyPressed(GLFW.GLFW_KEY_UP, 0, 0);
+            case 126 -> screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            case 130 -> { check("Enter opens the warning", screen.asking()); capture = "13-warning"; }
+            case 132 -> screen.keyPressed(GLFW.GLFW_KEY_TAB, 0, 0);
+            case 136 -> capture = "14-warning-focus-seal";
+            case 138 -> screen.keyPressed(GLFW.GLFW_KEY_ESCAPE, 0, 0);
+            case 142 -> { check("Esc goes back to the carousel", !screen.asking()); capture = "15-back"; }
+            case 146 -> mc.getSingleplayerServer().execute(() -> serverPlayer(mc).setHealth(12));
+            default -> { }
         }
-        if (phaseTicks == 10) capture = "04-choice-screen";
-        if (phaseTicks == 20) screen.qaSelect(com.bleachmod.common.data.CharacterData.BENIHIME);
-        if (phaseTicks == 30) capture = "05-choice-selected";
-        if (phaseTicks == 35) screen.qaConfirm();
-        if (phaseTicks == 45) capture = "06-choice-confirm-armed";
-        if (phaseTicks == 50) { screen.qaConfirm(); next(); }
+        if (phaseTicks == 156) {
+            check("damage closes the screen", mc.screen == null);
+            check("nothing was chosen", mc.player.getInventory().getSelected().is(ModItems.ASAUCHI.get()));
+        }
+        if (phaseTicks == 190) mc.setScreen(new FirstZanpakutoScreen(null));
+        if (screen != null) switch (phaseTicks) {
+            case 191 -> {
+                com.bleachmod.client.ClientVisualConfig.REDUCE_MOTION.set(true);
+                screen.mouseScrolled(0, 0, -1);
+                check("with reduced motion the wheel turns at once", CharacterData.SENBONZAKURA.equals(screen.selected()) && !screen.moving());
+                com.bleachmod.client.ClientVisualConfig.REDUCE_MOTION.set(false);
+                screen.mouseScrolled(0, 0, 1);
+                check("the wheel turns back", CharacterData.BENIHIME.equals(screen.selected()) && screen.moving());
+            }
+            case 198 -> capture = "16-reopened";
+            case 200 -> screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            case 204 -> screen.keyPressed(GLFW.GLFW_KEY_RIGHT, 0, 0);
+            case 206 -> screen.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            default -> { }
+        }
+        if (phaseTicks == 230) {
+            check("sealing closes the screen", mc.screen == null);
+            check("the sword is in hand", mc.player.getInventory().getSelected().is(ModItems.BENIHIME.get()));
+            next();
+        }
+    }
+
+    private static void check(String what, boolean ok) {
+        com.mojang.logging.LogUtils.getLogger().info("Inner world QA {}: {}", ok ? "PASS" : "FAIL", what);
     }
 
     private static void finish(String why) {

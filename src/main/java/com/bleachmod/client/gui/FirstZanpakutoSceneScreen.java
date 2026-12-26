@@ -74,7 +74,7 @@ public final class FirstZanpakutoSceneScreen extends Screen {
             ClientVisualConfig.ZANPAKUTO_SCENE_SEEN.set(true);
             ClientVisualConfig.ZANPAKUTO_SCENE_SEEN.save();
         }
-        minecraft.setScreen(ready ? new FirstZanpakutoScreen(null) : null);
+        minecraft.setScreen(ready ? FirstZanpakutoScreen.afterScene() : null);
     }
 
     @Override

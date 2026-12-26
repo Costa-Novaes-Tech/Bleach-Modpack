@@ -145,7 +145,7 @@ final class SceneFrames {
 
     /** {card index, center x, height, dim}, ends first so the middle one stays in front. */
     private static final float[][] RISING = {
-            {3, 92, 276, .55F}, {2, 1168, 276, .55F}, {4, 319, 372, .3F}, {1, 941, 372, .3F}, {0, 630, 486, 0}};
+            {3, 92, 276, .6F}, {2, 1168, 276, .6F}, {4, 319, 372, .3F}, {1, 941, 372, .3F}, {0, 630, 486, 0}};
 
     /** Ticks 124-144 (t from 0 to 20): the five cards come up out of the water into the carousel's places. */
     static void cards(GuiGraphics g, int width, int height, float t, float alpha) {

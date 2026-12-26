@@ -103,6 +103,7 @@ minecraft {
             if (providers.gradleProperty('jinzenQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/jinzen-qa')
                 property 'bleachmod.jinzenQa', 'true'
+                property 'bleachmod.jinzenCases', providers.gradleProperty('jinzenCases').getOrElse('false')
                 args '--width', providers.gradleProperty('jinzenWidth').getOrElse('1260'), '--height', providers.gradleProperty('jinzenHeight').getOrElse('792')
             }
             if (providers.gradleProperty('acidwireQa').map { it.toBoolean() }.getOrElse(false)) {
@@ -152,7 +153,9 @@ minecraft {
             if (providers.gradleProperty('innerWorldQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/inner-world-qa')
                 property 'bleachmod.innerWorldQa', 'true'
-                args '--width', '1280', '--height', '720'
+                property 'bleachmod.innerWorldQaLang', providers.gradleProperty('innerWorldQaLang').getOrElse('pt_br')
+                args '--width', providers.gradleProperty('innerWorldQaWidth').getOrElse('1280'),
+                        '--height', providers.gradleProperty('innerWorldQaHeight').getOrElse('720')
             }
             if (providers.gradleProperty('arcQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/arc-qa')

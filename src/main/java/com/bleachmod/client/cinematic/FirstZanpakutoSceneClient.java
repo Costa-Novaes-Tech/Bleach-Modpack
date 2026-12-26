@@ -131,7 +131,7 @@ public final class FirstZanpakutoSceneClient {
     /** Free distance from the target towards the camera of a shot. */
     private static double reach(Shot shot) {
         Vec3 from = world(shot.tx, Math.max(shot.ty, .6), shot.tz), to = world(shot.x, shot.y, shot.z);
-        var hit = level.clip(new ClipContext(from, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, Minecraft.getInstance().player));
+        var hit = level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, Minecraft.getInstance().player));
         return hit.getType() == HitResult.Type.MISS ? from.distanceTo(to) : Math.max(0, from.distanceTo(hit.getLocation()) - .2);
     }
 
@@ -256,19 +256,23 @@ public final class FirstZanpakutoSceneClient {
 
         ItemStack sword = player.getMainHandItem();
         if (glow > 0 && sword.getItem() instanceof SwordItem) {
-            float from = JinzenSeatLayer.SWORD_X + JinzenSeatLayer.SWORD_SCALE * JinzenSeatLayer.BLADE_FROM;
-            float to = JinzenSeatLayer.SWORD_X + JinzenSeatLayer.SWORD_SCALE * JinzenSeatLayer.tip(player, sword);
-            double y = JinzenSeatLayer.SWORD_Y * PX, z = (JinzenSeatLayer.SWORD_Z + .7) * PX;
+            float from = JinzenSeatLayer.SWORD_X + JinzenSeatLayer.SWORD_SCALE * JinzenSeatLayer.BLADE_FROM - .5F;
+            float to = JinzenSeatLayer.SWORD_X + JinzenSeatLayer.SWORD_SCALE * JinzenSeatLayer.tip(player, sword) - .3F;
+            double y = (JinzenSeatLayer.SWORD_Y + .5) * PX, z = (JinzenSeatLayer.SWORD_Z + .7) * PX; // The blade lies behind the hilt axis: raised to sit on it.
             Vector4f a = toView(view, eyeAt, world(from * PX, y, z)), b = toView(view, eyeAt, world(to * PX, y, z));
             RenderSystem.disableDepthTest();
             RenderSystem.depthMask(false);
             RenderSystem.enableBlend();
-            RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
             RenderSystem.disableCull();
             RenderSystem.setShader(GameRenderer::getPositionColorShader);
-            beam(a, b, (float) (2.6 * PX), 48, 200, 255, glow);
-            beam(a, b, (float) (1.1 * PX), 120, 225, 255, glow);
-            beam(a, b, (float) (.45 * PX), 240, 252, 255, glow);
+            // A soft cyan halo added around the blade, then a thin near-white core painted over it (never blown out).
+            RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+            beam(a, b, (float) (1.7 * PX), 30, 170, 230, .5F * glow);
+            beam(a, b, (float) (.8 * PX), 70, 200, 245, .6F * glow);
+            RenderSystem.defaultBlendFunc();
+            beam(a, b, (float) (.55 * PX), 130, 228, 255, glow);
+            beam(a, b, (float) (.4 * PX), 236, 251, 255, glow);
+            beam(a, b, (float) (.28 * PX), 255, 255, 255, glow);
         }
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(true);
@@ -322,20 +326,20 @@ public final class FirstZanpakutoSceneClient {
         BufferUploader.drawWithShader(buffer.end());
     }
 
-    /** Glow along a segment given in view space: bright on the line, fading to each side and past the ends. */
+    /** Glow along a segment given in view space: bright on the line, fading to each side, pointed and ending on its ends. */
     private static void beam(Vector4f a, Vector4f b, float width, int r, int g, int blue, float alpha) {
         float dx = b.x - a.x, dy = b.y - a.y, length = (float) Math.hypot(dx, dy);
         if (length < 1.0E-4F) return;
         dx /= length; dy /= length;
         float px = -dy * width, py = dx * width, ex = dx * width, ey = dy * width;
-        // Columns along the blade (fade, start, end, fade) by rows across it (edge, line, edge).
-        float[][] along = {{a.x - ex, a.y - ey, a.z, 0}, {a.x, a.y, a.z, 1}, {b.x, b.y, b.z, 1}, {b.x + ex, b.y + ey, b.z, 0}};
+        // Columns along the blade (end, shoulder, shoulder, end) by rows across it (edge, line, edge). Nothing past a or b.
+        float[][] along = {{a.x, a.y, a.z, 0}, {a.x + ex, a.y + ey, a.z, 1}, {b.x - ex, b.y - ey, b.z, 1}, {b.x, b.y, b.z, 0}};
         BufferBuilder buffer = Tesselator.getInstance().getBuilder();
         buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         for (int i = 0; i < 3; i++) for (int side = -1; side <= 1; side += 2) {
             float[] p = along[i], q = along[i + 1];
-            float[][] corners = {{p[0], p[1], p[2], p[3]}, {p[0] + px * side, p[1] + py * side, p[2], 0},
-                    {q[0] + px * side, q[1] + py * side, q[2], 0}, {q[0], q[1], q[2], q[3]}};
+            float[][] corners = {{p[0], p[1], p[2], p[3]}, {p[0] + px * side * p[3], p[1] + py * side * p[3], p[2], 0},
+                    {q[0] + px * side * q[3], q[1] + py * side * q[3], q[2], 0}, {q[0], q[1], q[2], q[3]}};
             for (float[] c : corners) buffer.vertex(c[0], c[1], c[2]).color(r, g, blue, (int) (c[3] * alpha * 255)).endVertex();
         }
         BufferUploader.drawWithShader(buffer.end());

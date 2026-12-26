@@ -57,7 +57,7 @@ public final class JinzenQaBootstrap {
 
     private static boolean enabled() {
         return !net.minecraftforge.fml.loading.FMLEnvironment.production
-                && Boolean.getBoolean("bleachmod.jinzenQa")
+                && Boolean.getBoolean("bleachmod.jinzenQa") && !Boolean.getBoolean("bleachmod.jinzenCases")
                 && Minecraft.getInstance().gameDirectory.toPath().toAbsolutePath().normalize()
                 .toString().replace('\\', '/').endsWith("/run/jinzen-qa");
     }

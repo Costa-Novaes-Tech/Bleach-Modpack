@@ -173,5 +173,12 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 - Dura 7,2 s. Da segunda vez em diante, Espaço ou Esc pulam. Com movimento reduzido, a tela só escurece por 1 s.
 - Cabo e guarda da Benihime e da Senbonzakura seladas foram corrigidos pela obra; lâmina, tamanho e alcance são os mesmos.
 - Protocolo de rede 2.58: cliente e servidor precisam da mesma versão.
-- **Ainda em teste no cliente:** pular, dano, morte, troca de dimensão, sair do mundo, parede na frente e ruídos com a câmera fora. O brilho da lâmina está mais largo que o desenho e será ajustado.
-- **Falta:** o carrossel e o aviso "Selar o pacto". Até lá, a cena termina na tela de escolha antiga.
+- **Conferido no cliente (39 casos):** pular, dano, morte, troca de dimensão, sair e voltar ao mundo, ruídos com a câmera fora, paredes e movimento reduzido. O brilho da lâmina foi afinado e segue o desenho.
+- **Em conserto:** o personagem continua sentado depois de trocar de dimensão no meio da cena, e a cena encurta quando se medita colado numa parede.
+
+### Carrossel e aviso "Selar o pacto" no jogo (26/12)
+- **Integrado**, no lugar da tela de escolha antiga: cinco cartas, setas, A/D, roda do mouse, clique na carta ao lado, Enter e Esc. [Quadros do jogo](ajustes-teste/telas-criacao/carrossel-no-jogo.jpg).
+- Só Benihime e Senbonzakura podem ser escolhidas; as outras três mostram "Em breve".
+- Escolher não custa SP. O aviso diz que trocar será possível mais tarde. Dano fecha a tela e a escolha continua pendente.
+- **Diferenças do desenho:** brilho da carta central um pouco mais forte e uma moldura branca no botão com foco do teclado.
+- **Não testado:** narrador com som, outras escalas de interface e dois jogadores reais.

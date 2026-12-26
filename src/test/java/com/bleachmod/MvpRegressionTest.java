@@ -1661,6 +1661,59 @@ public final class MvpRegressionTest {
                 }
             }
         });
+        test("First Zanpakuto carousel shows each card exactly once in every phase of a turn",()->{
+            var ids=com.bleachmod.client.gui.ZanpakutoCard.ALL.stream().map(com.bleachmod.client.gui.ZanpakutoCard::id).toList();
+            eq(5,ids.size()); eq(5L,ids.stream().distinct().count());
+            for(int current=0;current<5;current++)for(int step=-100;step<=100;step++){
+                float turn=step/100F;
+                var offsets=new java.util.ArrayList<Float>();
+                for(int card=0;card<5;card++)offsets.add(com.bleachmod.client.gui.ZanpakutoCarousel.offset(card,current,turn,5));
+                java.util.Collections.sort(offsets);
+                yes(offsets.get(0)>=-2.5F&&offsets.get(4)<2.5F);
+                for(int i=1;i<5;i++)yes(Math.abs(offsets.get(i)-offsets.get(i-1)-1)<1e-4F);
+            }
+            var rest=com.bleachmod.client.gui.ZanpakutoCarousel.place(0);
+            yes(rest.x()==630&&rest.height()==486&&rest.dim()==0&&rest.alpha()==1);
+            var side=com.bleachmod.client.gui.ZanpakutoCarousel.place(1); var end=com.bleachmod.client.gui.ZanpakutoCarousel.place(-2);
+            yes(Math.abs(side.x()-941)<.01F&&Math.abs(side.height()-372)<.01F&&Math.abs(end.x()-92)<.01F&&Math.abs(end.height()-276)<.01F&&end.alpha()==1);
+            yes(com.bleachmod.client.gui.ZanpakutoCarousel.place(-2.5F).alpha()==0);
+        });
+        test("First Zanpakuto carousel never sends a card to come and sends the choice once",()->{
+            var cards=com.bleachmod.client.gui.ZanpakutoCard.ALL;
+            var c=new com.bleachmod.client.gui.ZanpakutoCarousel(cards.stream().map(com.bleachmod.client.gui.ZanpakutoCard::id).toList(),
+                    id->FirstZanpakutoChoice.option(id).isPresent());
+            for(int i=0;i<5;i++){
+                yes(c.seal()==null); // nothing is sent without the warning
+                yes(c.available()==cards.get(i).available());
+                if(!c.available())yes(!c.ask()&&!c.asking()&&c.seal()==null);
+                yes(c.turn(1));
+            }
+            eq(0,c.current()); yes(c.turn(-1)); eq(4,c.current()); yes(c.turn(1));
+            yes(c.ask()); yes(!c.turn(1)); c.back(); yes(c.seal()==null); yes(c.ask());
+            eq(c.selected(),c.seal()); yes(c.seal()==null); c.back(); yes(!c.ask()&&c.seal()==null);
+        });
+        test("First Zanpakuto screen has its title pictures, backdrops and the same texts in both languages",()->{
+            GuiLayout l=layout("first_zanpakuto");
+            var title=(GuiLayout.Image)l.elements().stream().filter(e->e.common().id().equals("title")).findFirst().orElseThrow();
+            yes(title.localized()&&title.texture().getPath().endsWith("title/first_zanpakuto_vazio.png"));
+            for(String language:List.of("vazio","pt_br","en_us")){
+                var picture=texture(new net.minecraft.resources.ResourceLocation("bleachmod",title.texture().getPath().replace("vazio",language)));
+                eq(480,picture.getWidth()); eq(72,picture.getHeight());
+            }
+            for(var card:com.bleachmod.client.gui.ZanpakutoCard.ALL){
+                var picture=texture(new net.minecraft.resources.ResourceLocation("bleachmod","textures/gui/zanpakuto/backdrop_"+card.id()+".png"));
+                eq(80,picture.getWidth()); eq(50,picture.getHeight());
+            }
+            try(var a=MvpRegressionTest.class.getResourceAsStream("/assets/bleachmod/lang/pt_br.json");var b=MvpRegressionTest.class.getResourceAsStream("/assets/bleachmod/lang/en_us.json")){
+                String prefix="screen.bleachmod.first_zanpakuto.";
+                var keys=new java.util.ArrayList<java.util.Set<String>>();
+                for(var stream:List.of(a,b))keys.add(com.google.gson.JsonParser.parseString(new String(stream.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8))
+                        .getAsJsonObject().keySet().stream().filter(k->k.startsWith(prefix)).collect(java.util.stream.Collectors.toCollection(java.util.TreeSet::new)));
+                eq(keys.get(0),keys.get(1));
+                for(String key:List.of("title","choose","soon","soon_button","seal.title","seal.heard","seal.mastery","seal.asauchi","seal.later","seal.back","seal.confirm"))yes(keys.get(0).contains(prefix+key));
+                for(String key:List.of("unique","shikai_cost","shikai_free","confirm_hint","pick","confirm"))yes(!keys.get(0).contains(prefix+key));
+            }catch(java.io.IOException e){throw new AssertionError(e);}
+        });
         test("GUI layout errors name the element and field",()->{
             String message=null;
             try{GuiLayoutParser.parse("x","{\"size\":[10,10],\"elements\":[{\"id\":\"vida\",\"type\":\"bar\",\"pos\":[0,0]}]}");}
