@@ -157,7 +157,7 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 
 **Aprovadas em 26/12/2026, com ajustes do usuário.** [Prancha](ajustes-teste/telas-criacao/prancha-criacao.jpg) e [ficha](ajustes-teste/telas-criacao/ficha-criacao.md) da primeira versão. Todas as funções de hoje continuam.
 
-- **Títulos:** não repetir a placa dos menus. Títulos próprios desenhados em 26/12, a escolher entre A (lugares da obra) e B (letra de capa de capítulo): [prancha](ajustes-teste/telas-criacao/prancha-titulos.jpg).
+- **Títulos:** mesma linguagem da placa dos menus (orbes pretos, fogo azul, faixa vermelha, neon), com uma peça nova e diferente por tela. Os conceitos de 26/12 com telhado, placa e pano, e o de letra de capa, foram **recusados pelo usuário** por destoarem dos menus. Em redesenho.
 - **Raça:** opção B, os retratos que o mod já tem.
 - **Aparência e conforto:** aprovadas; só muda o título.
 - **Primeira Zanpakutō:** vira uma cena. O jogador medita, chega ao Mundo Interior e encontra um carrossel com as Zanpakutōs que temos e as futuras, com a espada no centro. Em desenho; reaproveita a meditação que já existe (H10) e a especificação M14-04C.
