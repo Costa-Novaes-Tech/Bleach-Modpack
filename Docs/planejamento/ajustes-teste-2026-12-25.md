@@ -155,6 +155,12 @@ Achados no código (leitura, a confirmar com GameTest ao programar):
 
 ## 9. Telas de criação do personagem (raça, aparência, primeira Zanpakutō e conforto)
 
-**Desenhadas em 26/12/2026, a aprovar.** [Prancha](ajustes-teste/telas-criacao/prancha-criacao.jpg) e [ficha](ajustes-teste/telas-criacao/ficha-criacao.md). São montagens; nada foi programado. Todas as funções de hoje continuam.
+**Aprovadas em 26/12/2026, com ajustes do usuário.** [Prancha](ajustes-teste/telas-criacao/prancha-criacao.jpg) e [ficha](ajustes-teste/telas-criacao/ficha-criacao.md) da primeira versão. Todas as funções de hoje continuam.
 
-Decisões do usuário: 1. raça com avatares ou com os retratos atuais; 2. Quincy começar de branco (hoje começa de quimono preto); 3. corrigir a guarda da Senbonzakura e o cabo da Benihime no modelo das espadas; 4. "Hollow" no lugar de "Hollow / Arrancar".
+- **Títulos:** não repetir a placa dos menus. Criar títulos próprios para estas telas (em desenho).
+- **Raça:** opção B, os retratos que o mod já tem.
+- **Aparência e conforto:** aprovadas; só muda o título.
+- **Primeira Zanpakutō:** vira uma cena. O jogador medita, chega ao Mundo Interior e encontra um carrossel com as Zanpakutōs que temos e as futuras, com a espada no centro. Em desenho; reaproveita a meditação que já existe (H10) e a especificação M14-04C.
+- **Regras da escolha:** escolher **não custa SP**, e o aviso não fala em SP. A troca **vai existir**, por meios que ainda serão criados (Z-D2); o texto "não dá para trocar depois" sai. Até lá, uma segunda escolha continua recusada.
+- **Correções junto:** Quincy começa de uniforme branco; guarda da Senbonzakura e cabo da Benihime como no mangá; "Hollow" no lugar de "Hollow / Arrancar".
+- **Para depois, a decidir:** roupas detalhadas em 3D, no nível dos espíritos, ou armaduras com o visual dos personagens. Depende da conversa sobre o corpo articulado (B0).
