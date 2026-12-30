@@ -46,7 +46,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Balanceamento, ordens por arco, Gillian | no jogo; o usuário vai testar |
 | Benihime selada | no jogo, a testar: [ficha](ajustes-teste/selada-benihime/ficha.md) |
 | Senbonzakura selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-senbonzakura/ficha.md) |
-| Hyōrinmaru selada | em estudo na nuvem |
+| Hyōrinmaru selada | desenho pronto, **à espera da resposta do usuário**: [ficha](ajustes-teste/selada-hyorinmaru/ficha.md). Ajustes sugeridos ao mostrar: geada do chão sem cara de raio (1), menos pó (2), arco só com o fio (4) |
 | Ryūjin selada (3 e 4 não existem hoje) | em estudo na nuvem |
 | Nozarashi selada | em estudo na nuvem |
 | Visuais antigos que valem refazer | [levantamento](levantamento-visual-2026-12-30.md). Recomendação feita: Grand Fisher e Gillian (hoje dividem o modelo), depois Kidō. **Sem resposta do usuário ainda** |
