@@ -1,0 +1,9 @@
+s2_imagem senbonzakura sealed s2 62 stage/-5.5/2.3/4.6/0/1.1/5 6.5 targets=1
+s1_fp senbonzakura sealed s1 36 first 5.5 targets=3;pitch=4;gui=true
+s1_lado senbonzakura sealed s1 36 stage/-6.5/3.4/-3.2/0/.9/4.4 5.5 targets=3
+s2_fp senbonzakura sealed s2 62 first 6.5 targets=1;pitch=3;gui=true
+s2_lado senbonzakura sealed s2 62 stage/-5.5/2.3/4.6/0/1.1/5 6.5 targets=1
+s3_fp senbonzakura sealed s3 90 first 7.3 targets=3;pitch=9;gui=true
+s3_lado senbonzakura sealed s3 90 stage/-6.6/3.8/1.2/0/.4/4.8 7.3 targets=3
+s4_fp senbonzakura sealed s4@8,blow@32 78 first 2.6 targets=1;pitch=3;gui=true
+s4_lado senbonzakura sealed s4@8,blow@32 78 stage/-3.6/1.8/1.6/0/1.1/1.0 2.6 targets=1

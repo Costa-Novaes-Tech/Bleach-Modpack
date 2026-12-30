@@ -1,6 +1,6 @@
 # Bleach Mod — contexto para o Claude Code
 
-Mod de Bleach para Minecraft **1.20.1 Forge 47.4.10**, Java 17 (o container tem JDK 21). `mod_id` `bleachmod`, GPL-3.0.
+Mod de Bleach para Minecraft **1.20.1 Forge 47.4.10**, Java 17 (o container da nuvem tem JDK 21). `mod_id` `bleachmod`, GPL-3.0.
 Bibliotecas: GeckoLib, Better Combat, playerAnimator, Cloth Config. Projeto em equipe: preserve o trabalho dos outros.
 Converse e documente em **PT-BR**. Código e comentários de código em inglês, como já está.
 
@@ -21,6 +21,8 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
   Resultado bom: `All N required tests passed`. Leia só essas linhas, nunca o log inteiro.
 - O mundo de teste fica em `run-gametest/` (ignorado pelo git). Se um teste de catálogo falhar por cópia velha, apague `run-gametest/base/world/bleachmod`.
 - Comandos no jogo: `/bleachreload quests` (recarrega formas, missões e preços), `/bleachdev ...` (ferramentas de dev).
+
+- **Sessão no Mac** (decisão do usuário, 30/12/2026): leia primeiro `Docs/planejamento/passagem-mac-2026-12-30.md`. Scripts que servem no Mac e na nuvem em `tools/sessao` (`preparar-mac.sh`, `medir.sh`, `gradle.sh`, `gravar.sh`, `folha.sh`, e o gerador de rascunhos no Blender). Rascunho e gravação ficam em `~/bleach-rascunho`, nunca no repositório. Os mundos do usuário estão em `run/`: não apague.
 
 ## Ferramentas de economia de tokens (instaladas pelo script de preparação do ambiente)
 - **CodeGraph** (mapa do código, só `src/`; o `codegraph.json` e o índice `.codegraph/` ficam fora do git): prefira as consultas estreitas.
