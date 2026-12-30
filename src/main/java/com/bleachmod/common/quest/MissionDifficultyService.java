@@ -178,6 +178,7 @@ public final class MissionDifficultyService {
     /**
      * An order enemy takes the arc its owner has reached, never the owner's attributes. The common enemy of that arc is a
      * Brute; the other variants keep their own share of it, so a Swift stays frail and a Flying one stays light.
+     * A rare enemy (Gillian) has its own health for the arc and keeps the damage of its own attacks.
      */
     public static void applyOrderPower(LivingEntity enemy, int era) {
         var tag = enemy.getPersistentData();
@@ -185,7 +186,10 @@ public final class MissionDifficultyService {
         MissionPower.Strength strength = MissionPower.of(era, "", "", boss);
         if (strength == null || tag.contains(STORY_HEALTH)) return;
         double health = strength.health(), damage = strength.light();
-        if (!boss && enemy instanceof com.bleachmod.entity.HollowEntity hollow && hollow.usesVariants()) {
+        if (boss) {
+            health = MissionPower.rareHealth(era);
+            damage = enemy.getAttributeBaseValue(Attributes.ATTACK_DAMAGE);
+        } else if (enemy instanceof com.bleachmod.entity.HollowEntity hollow && hollow.usesVariants()) {
             var brute = com.bleachmod.entity.HollowVariant.BRUTE;
             health *= hollow.getVariant().health / brute.health;
             damage *= hollow.getVariant().damage / brute.damage;

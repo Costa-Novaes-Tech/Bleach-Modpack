@@ -1,6 +1,6 @@
 # Escada de inimigos das ordens: proposta (30/12/2026)
 
-**Estado:** a força das ordens por arco foi decidida pelo usuário em 30/12 e está no jogo. A troca de inimigos por classe é ideia do usuário; a tabela abaixo é **proposta, a aprovar**.
+**Estado:** a força das ordens por arco foi decidida pelo usuário em 30/12 e está no jogo. A troca de inimigos por classe é ideia do usuário; a **escada da seção 2 e o Gillian da seção 5 foram aprovados em 30/12** ("Aprovo escada e Gillian"). O Gillian está no jogo, a testar jogando.
 
 > "As ordens acompanham o arco, mas uma coisa legal que pensei é que os inimigos podem mudar quando fizer sentido, a gente ter os hollows inicialmente e o estágio da raça deles ir subindo e lá para frente dos arcos podemos até incluir quincys e da mesma forma, começando da classe mais baixa até as mais altas."
 
@@ -9,7 +9,7 @@
 - O arco 1 fica como estava. Do arco 2 em diante, o Bruto recebe o valor cheio da tabela; o Ágil e o Voador mantêm a mesma proporção de hoje (30% e 70% da vida do Bruto).
 - A dificuldade (Fácil, Normal, Difícil) continua por cima. A isca não mudou.
 
-## 2. Escada proposta
+## 2. Escada aprovada
 | Arco | Aparece sempre | Aparece às vezes | Raro |
 |---|---|---|---|
 | 1 Substituto | Hollow comum | Bando de Hollows | nenhum |
@@ -43,18 +43,18 @@ Lido em fonte secundária, **sem quadro visto e sem capítulo conferido** (a Ble
 | Inimigo | Situação | Precisa antes de programar |
 |---|---|---|
 | Hollow (bruto, ágil, voador) | pronto | nada |
-| Gillian | modelo e golpes prontos (missão 7 e isca) | número da versão de ordem |
+| Gillian | **no jogo como ordem desde 30/12** | nada |
 | Adjuchas | não existe | estudo dos quadros, 2 ou 3 formas de animal, aprovação |
 | Arrancar comum e Números | não existe | estudo, máscara quebrada e espada, aprovação |
 | Vasto Lorde | não existe | estudo, aprovação |
 | Soldat, elite e Caçadores | não existe | estudo, aprovação; pode reaproveitar as flechas do Quincy jogador |
 
-**Ordem de produção:** o Gillian entra já no arco 2. O Adjuchas vem depois e os demais acompanham a produção do arco de cada um, porque hoje só o arco 1 dá para jogar e o 2 está em preparação.
+**Ordem de produção:** o Gillian já entrou. O Adjuchas vem depois e os demais acompanham a produção do arco de cada um, porque hoje só o arco 1 dá para jogar e o 2 está em preparação.
 
 **Técnica:** os modelos de ordem (`data/bleachmod/orders/*.json`) já aceitam arco mínimo, arco máximo, peso e qualquer criatura. Trocar o inimigo por arco é quase só dado; o trabalho está em criar cada criatura.
 
-## 5. Gillian como ordem do arco 2 (números a aprovar)
-| | Proposta |
+## 5. Gillian como ordem (aprovado e no jogo)
+| | Valor |
 |---|---|
 | Vida | 600, cerca de 30 s de luta (o Hollow comum do arco tem 73, e o chefe, 2.200) |
 | Dano | os golpes que ele já tem: pisão 10, cero 14 |
@@ -62,6 +62,14 @@ Lido em fonte secundária, **sem quadro visto e sem capítulo conferido** (a Ble
 | SP | 40 de base, o mesmo teto das ordens de hoje |
 | Limite | um por dia do jogo; não aparece em lugar fechado |
 
-## 6. Decisões do usuário
+**Como ficou na programação**
+- A oferta mostra o nome "Gillian" e o aviso "Perigo: é um Menos Grande"; no diário, a classe aparece como "Gillian · perigo". Dá para dispensar, como qualquer ordem.
+- Aparece do arco 2 ao 4. A vida acompanha o arco na mesma proporção (600, 822 e 1.151). No arco 3 a escada pede que ele fique mais frequente; isso será ajustado quando houver Adjuchas para ocupar o lugar de raro.
+- Só é sorteado onde há espaço aberto para os 9 blocos de altura. Sem espaço, vem uma ordem comum e a cota do dia não é gasta.
+- Paga também 2 fragmentos de máscara, como a matilha.
+- Um inimigo raro novo é um arquivo em `data/bleachmod/orders` com `foe` (nome no aviso) e `dailyLimit` (quantas por dia), mais o nome no arquivo de idioma.
+- **Para testar em qualquer arco** (personagem Shinigami com a primeira missão feita, em campo aberto): `/bleachdev order here gillian`. Para ver só o aviso, `/bleachdev order offer gillian`.
+
+## 6. Decisões do usuário (30/12: aprovadas)
 1. A escada da seção 2 e as regras dela.
 2. O Gillian como ordem rara do arco 2, com os números da seção 5.

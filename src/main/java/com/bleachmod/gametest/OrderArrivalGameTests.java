@@ -1,7 +1,9 @@
 package com.bleachmod.gametest;
 
 import com.bleachmod.common.data.PlayerCapability;
+import com.bleachmod.common.order.OrderCards;
 import com.bleachmod.common.order.OrderInstance;
+import com.bleachmod.common.order.OrderService;
 import com.bleachmod.common.order.OrderState;
 import com.bleachmod.common.order.OrderType;
 import com.bleachmod.common.order.arrival.KonsoService;
@@ -141,6 +143,58 @@ public final class OrderArrivalGameTests {
     @GameTest(template = "empty", batch = "orderArrivalArcSeven", timeoutTicks = 200)
     public static void orderEnemiesOfALateArcAreStrongEnoughForIt(GameTestHelper h) {
         checkPack(h, scene(h, OrderType.PACK), 7, 1000, 17);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "orderArrivalGillian", timeoutTicks = 200)
+    public static void theGillianOrderWarnsComesOncePerDayAndPays(GameTestHelper h) {
+        Scene s = scene(h, OrderType.PURIFICATION);
+        OrderArrivalDirector.instance().end(s.player, s.order);
+        var data = PlayerCapability.get(s.player).orElseThrow(IllegalStateException::new);
+        var orders = data.getOrders();
+        orders.orders.clear();
+        orders.ownDevice = true;
+        data.getCharacter().setPersonalEra(2);
+        var template = com.bleachmod.common.order.OrderTemplateRegistry.get("gillian_01");
+        long now = com.bleachmod.common.order.OrderData.DAY_TICKS * 1000;
+        OrderInstance order = OrderService.offerTemplate(s.player, template, now, s.floor::above);
+        h.assertTrue(order != null && "gillian".equals(OrderCards.foe(order)), "Open ground must take the Gillian");
+        h.assertTrue(((net.minecraft.network.chat.contents.TranslatableContents) OrderCards.classText(order).getContents()).getKey()
+                .equals("bleachmod.order.danger"), "The sheet must warn");
+
+        // The day's only one is spent, and a save keeps it spent.
+        var saved = new com.bleachmod.common.order.OrderData();
+        saved.load(orders.save());
+        h.assertTrue(saved.limitedToday.getOrDefault("gillian_01", 0) == 1, "Daily limit lost in the save");
+        orders.orders.clear();
+        for (int i = 0; i < 60; i++) {
+            OrderInstance other = OrderService.offer(s.player, OrderType.PURIFICATION, now, s.floor::above);
+            h.assertTrue(other != null && OrderCards.foe(other) == null, "A second Gillian on the same day");
+            orders.orders.clear();
+        }
+        boolean again = false;
+        for (int i = 1; i <= 200 && !again; i++) {
+            again = OrderCards.foe(OrderService.offer(s.player, OrderType.PURIFICATION, now + i * com.bleachmod.common.order.OrderData.DAY_TICKS, s.floor::above)) != null;
+            orders.orders.clear();
+        }
+        h.assertTrue(again, "It must come back on another day");
+
+        orders.add(order);
+        OrderService.accept(s.player, order);
+        order.arrived = true;
+        Scene fight = new Scene(h, s.player, order, s.floor);
+        OrderArrivalDirector.instance().begin(s.player, order);
+        fight.tick(OUT);
+        var giants = fight.hollows();
+        h.assertTrue(giants.size() == 1 && giants.get(0) instanceof com.bleachmod.entity.StoryMenosEntity && order.required == 1, "One Menos");
+        Mob giant = giants.get(0);
+        h.assertTrue(giant.getMaxHealth() == 600 && giant.getHealth() == 600, "Health " + giant.getMaxHealth());
+        h.assertTrue(giant.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
+                == com.bleachmod.entity.StoryMenosEntity.STOMP_DAMAGE, "Its own damage stays");
+        OrderService.onOrderMobDeath(s.player, giant);
+        h.assertTrue(order.state == OrderState.CLAIMABLE && order.spAward == 40 && order.fragmentAward == 2, "Prize " + order.spAward);
+        fight.end();
+        giant.discard();
         h.succeed();
     }
 

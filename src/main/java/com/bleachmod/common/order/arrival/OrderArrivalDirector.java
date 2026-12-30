@@ -286,9 +286,12 @@ public final class OrderArrivalDirector implements OrderHooks.ArrivalDirector {
         }
         slot.spot = spot;
         slot.spawnAt = s.age + EMERGE_TICKS;
-        Vec3 rift = spot.add(0, 3.5, 0);
-        particles(level, ModParticles.RIFT_LINE.get(), rift, 12, .7, .5, .7, 0);
-        sound(level, BlockPos.containing(rift), ModSounds.ORDER_RIFT_CRACK.get(), 2F, 1F);
+        // The rift opens over the head of an ordinary Hollow; a giant needs one of its own size.
+        float height = entityType(slot).getHeight();
+        boolean giant = height > 4;
+        Vec3 rift = spot.add(0, giant ? height * .7 : 3.5, 0);
+        particles(level, ModParticles.RIFT_LINE.get(), rift, giant ? 40 : 12, giant ? 1.8 : .7, giant ? 2 : .5, giant ? 1.8 : .7, 0);
+        sound(level, BlockPos.containing(rift), (giant ? ModSounds.ORDER_GARGANTA_OPEN : ModSounds.ORDER_RIFT_CRACK).get(), 2F, 1F);
     }
 
     private static Vec3 findSpot(ServerPlayer p, Stage s, Stage.Slot slot, BlockPos anchor, int minimum, int maximum) {

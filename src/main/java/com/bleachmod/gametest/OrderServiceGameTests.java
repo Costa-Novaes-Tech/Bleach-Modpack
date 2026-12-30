@@ -232,9 +232,29 @@ public final class OrderServiceGameTests {
                     "Peaceful offers only the rescue, with the same SP");
         }
         helper.assertTrue(OrderService.draw(templates, 1, true, OrderType.PACK, random) == null, "No combat order on Peaceful");
-        int total = templates.stream().mapToInt(OrderTemplate::weight).sum();
+        int total = templates.stream().filter(t -> t.minEra() <= 1).mapToInt(OrderTemplate::weight).sum();
         int resolved = OrderTemplateRegistry.byType(OrderType.RESOLVED).stream().mapToInt(OrderTemplate::weight).sum();
         helper.assertTrue(resolved * 12 == total, "Resolved must be 1 in 12: " + resolved + "/" + total);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void theGillianIsRareAndOnlyOfItsArcs(GameTestHelper helper) {
+        var random = net.minecraft.util.RandomSource.create(11);
+        for (int era : new int[]{1, 2, 4, 5}) {
+            int seen = 0;
+            for (int i = 0; i < 2000; i++) if (OrderService.draw(OrderTemplateRegistry.all(), era, false, null, random).foe() != null) seen++;
+            boolean open = era >= 2 && era <= 4;
+            helper.assertTrue(open ? seen > 130 && seen < 270 : seen == 0, "Era " + era + " drew it " + seen + " times in 2000");
+        }
+        helper.assertTrue(OrderService.draw(OrderTemplateRegistry.all(), 2, true, OrderType.PURIFICATION, random) == null, "Never on Peaceful");
+        // No open air for a giant at this unloaded site: the draw always falls back to an ordinary order.
+        for (int i = 0; i < 40; i++) {
+            FakePlayer player = player(helper);
+            data(player).getCharacter().setPersonalEra(2);
+            OrderInstance order = offer(player, OrderType.PURIFICATION, NOW);
+            helper.assertTrue(order != null && "purification_01".equals(order.templateId), "No room must give the ordinary order");
+        }
         helper.succeed();
     }
 

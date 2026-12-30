@@ -72,13 +72,68 @@ public final class OrderService {
         if (data == null || OrderEligibility.stage(data) == OrderDeviceStage.NONE) return null;
         OrderData orders = data.getOrders();
         if (orders.pending().size() >= MAX_OFFERED || player.level().dimension() != Level.OVERWORLD) return null;
-        OrderTemplate template = draw(OrderTemplateRegistry.all(), data.getCharacter().getPersonalEra(),
-                MissionDifficultyService.isPeaceful(player.level()), type, player.getRandom());
-        if (template == null) return null;
-        BlockPos center = site.get();
-        if (center == null) return null;
+        if (orders.rollDay(now)) SyncHelper.orders(player);
+        List<OrderTemplate> pool = new ArrayList<>(OrderTemplateRegistry.all());
+        pool.removeIf(template -> template.dailyLimit() > 0
+                && orders.limitedToday.getOrDefault(template.id(), 0) >= template.dailyLimit());
+        while (true) {
+            OrderTemplate template = draw(pool, data.getCharacter().getPersonalEra(),
+                    MissionDifficultyService.isPeaceful(player.level()), type, player.getRandom());
+            if (template == null) return null;
+            BlockPos center = siteFor(player, template, site);
+            if (center != null) return offer(player, data, template, center, now);
+            // Nowhere for this one. An ordinary order fits wherever a site exists, so only a tall enemy is worth another draw.
+            if (!isTall(template)) return null;
+            pool.remove(template);
+        }
+    }
 
+    /** One given template, whatever its era, weight and daily limit (developer command). */
+    @Nullable
+    public static OrderInstance offerTemplate(ServerPlayer player, OrderTemplate template, long now, Supplier<BlockPos> site) {
+        PlayerData data = data(player);
+        if (data == null || OrderEligibility.stage(data) == OrderDeviceStage.NONE || data.getOrders().pending().size() >= MAX_OFFERED
+                || player.level().dimension() != Level.OVERWORLD || MissionDifficultyService.isPeaceful(player.level()) && !template.peacefulAllowed()) return null;
+        BlockPos center = siteFor(player, template, site);
+        return center == null ? null : offer(player, data, template, center, now);
+    }
+
+    /** Enemies above this height need a site with that much open air. */
+    private static final float TALL = 4;
+    private static final int TALL_SITE_TRIES = 4;
+
+    private static boolean isTall(OrderTemplate template) {
+        return template.enemies().stream().anyMatch(enemy -> typeOf(enemy).getHeight() > TALL);
+    }
+
+    private static net.minecraft.world.entity.EntityType<?> typeOf(OrderTemplate.EnemySpec enemy) {
+        return net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(net.minecraft.resources.ResourceLocation.tryParse(enemy.entity()));
+    }
+
+    @Nullable
+    private static BlockPos siteFor(ServerPlayer player, OrderTemplate template, Supplier<BlockPos> site) {
+        if (!isTall(template)) return site.get();
+        for (int i = 0; i < TALL_SITE_TRIES; i++) {
+            BlockPos center = site.get();
+            if (center != null && hasRoom(player, template, center)) return center;
+        }
+        return null;
+    }
+
+    private static boolean hasRoom(ServerPlayer player, OrderTemplate template, BlockPos center) {
+        for (OrderTemplate.EnemySpec enemy : template.enemies()) {
+            if (typeOf(enemy).getHeight() <= TALL || !(typeOf(enemy).create(player.serverLevel()) instanceof Mob probe)) continue;
+            boolean room = HollowSpawner.placeActor(player, probe, center, 0, 14, List.of());
+            probe.discard();
+            if (!room) return false;
+        }
+        return true;
+    }
+
+    private static OrderInstance offer(ServerPlayer player, PlayerData data, OrderTemplate template, BlockPos center, long now) {
+        OrderData orders = data.getOrders();
         orders.rollDay(now);
+        if (template.dailyLimit() > 0) orders.limitedToday.merge(template.id(), 1, Integer::sum);
         OrderInstance order = new OrderInstance();
         order.templateId = template.id();
         order.type = template.type();

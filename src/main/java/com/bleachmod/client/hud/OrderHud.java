@@ -88,7 +88,8 @@ public final class OrderHud {
     private static int toast(Minecraft mc, GuiGraphics g, OrderAlertQueue queue, OrderAlertQueue.Alert alert,
                              int x, int y, int w) {
         OrderInstance order = ClientOrderState.get().find(alert.orderId);
-        Component type = Component.translatable("bleachmod.order.type." + shownType(alert, order).id());
+        Component type = order != null ? com.bleachmod.common.order.OrderCards.name(order)
+                : Component.translatable("bleachmod.order.type." + shownType(alert, order).id());
         boolean offer = alert.kind == OrderAlertS2C.Kind.OFFER;
         int accent = switch (alert.kind) {
             case COMPLETED -> GOLD;
@@ -103,6 +104,8 @@ public final class OrderHud {
             if (rukia) add(mc, lines, Component.translatable("bleachmod.order.toast.rukia", mc.player.getGameProfile().getName()), GOLD, textW);
             add(mc, lines, Component.translatable("bleachmod.order.toast.title", type), accent, textW);
             if (order != null) {
+                if (com.bleachmod.common.order.OrderCards.foe(order) != null)
+                    add(mc, lines, Component.translatable("bleachmod.order.toast.danger"), RED, textW);
                 add(mc, lines, place(mc, order), TEXT, textW);
                 if (order.expiresAt > 0) add(mc, lines, Component.translatable("bleachmod.order.journal.field.window")
                         .append(": " + OrderSignal.countdown(order.expiresAt - mc.level.getGameTime())), TEXT, textW);

@@ -168,6 +168,10 @@ public final class OrderQaBootstrap {
         for (int i = 0; i < 30; i++) after(1, () -> mc().setScreen(null));
         until("character", () -> mc().screen == null);
         // 1. Alerts: Rukia's relay, the pill with the weak signal, then the own device.
+        if (Boolean.getBoolean("bleachmod.orderQaGillian")) {
+            gillian();
+            return;
+        }
         offer(OrderType.PURIFICATION, 110);
         shot(30, "01-toast-rukia");
         shot(130, "02-pill-weak-signal");
@@ -336,6 +340,41 @@ public final class OrderQaBootstrap {
             p.teleportTo(p.serverLevel(), menos.getX() + away.x, menos.getY(), menos.getZ() + away.z, 0, 0);
         });
         shot(40, "33-menos");
+        after(20, () -> finish("done"));
+    }
+
+    /** Only the rare Gillian order: the warning, the sheet, the rift and the fight ({@code -PorderQaGillian=true}). */
+    private static void gillian() {
+        after(5, () -> { mc().options.guiScale().set(3); mc().resizeDisplay(); });
+        onServer(5, p -> {
+            data(p).getPlayerQuestData().completeQuest(OrderEligibility.M4_KEY);
+            OrderProgression.unlockIfEarned(p, data(p));
+            data(p).getCharacter().setPersonalEra(2);
+            SyncHelper.full(p);
+        });
+        offer(OrderType.PACK, 60);
+        onServer(5, p -> {
+            OrderService.clear(p);
+            BlockPos center = p.blockPosition().offset(0, 0, 60);
+            order = OrderService.offerTemplate(p, com.bleachmod.common.order.OrderTemplateRegistry.get("gillian_01"), p.level().getGameTime(), () -> center);
+        });
+        until("gillian offer", () -> order != null && ClientOrderState.get().find(order.id) != null);
+        shot(30, "g1-toast");
+        after(10, () -> JournalScreen.openOnOrders());
+        shot(30, "g2-journal");
+        after(5, () -> mc().setScreen(null));
+        hold(new ItemStack(ModItems.ASAUCHI.get()));
+        arrive();
+        after(1, () -> look = look.add(0, 4, 0));
+        until("rift", () -> hollow() != null);
+        shot(0, "g3-rift");
+        hollowOut("gillian");
+        after(1, () -> lookMob = hollow());
+        shot(3, "g4-out");
+        shot(60, "g5-fight");
+        killHollows();
+        until("paid", () -> order.state == OrderState.CLAIMABLE);
+        shot(15, "g6-completed");
         after(20, () -> finish("done"));
     }
 

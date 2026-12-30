@@ -63,7 +63,23 @@ public final class OrderCards {
 
     public static String typeKey(OrderType type) { return "bleachmod.order.type." + type.id(); }
 
-    public static Component name(OrderInstance order) { return Component.translatable(typeKey(displayType(order))); }
+    /** The order's kind, or the name of its rare enemy. */
+    public static Component name(OrderInstance order) {
+        String foe = foe(order);
+        return Component.translatable(foe == null ? typeKey(displayType(order)) : "bleachmod.order.foe." + foe);
+    }
+
+    /** The rare, dangerous enemy this order warns about, or null. */
+    @javax.annotation.Nullable
+    public static String foe(OrderInstance order) {
+        OrderTemplate template = OrderTemplateRegistry.get(order.templateId);
+        return template == null || displayType(order) != order.type ? null : template.foe();
+    }
+
+    /** {@link #name} with the danger spelled out, for the order's sheet. */
+    public static Component classText(OrderInstance order) {
+        return foe(order) == null ? name(order) : Component.translatable("bleachmod.order.danger", name(order));
+    }
 
     /** "m:ss", rounding partial seconds up. */
     public static String countdown(long ticks) {

@@ -140,13 +140,18 @@ public final class OrderBaseGameTests {
         int total = 0, resolvedWeight = 0;
         for (int i = 0; i < types.length; i++) {
             OrderTemplate found = null;
-            for (OrderTemplate t : loaded.templates().values()) if (t.type() == types[i]) found = t;
+            for (OrderTemplate t : loaded.templates().values()) if (t.type() == types[i] && t.foe() == null) found = t;
             helper.assertTrue(found != null, "Missing template for " + types[i]);
             helper.assertTrue(found.sp() == expected[i], types[i] + " SP " + found.sp() + " != " + expected[i]);
             total += found.weight();
             if (types[i] == OrderType.RESOLVED) resolvedWeight = found.weight();
         }
-        helper.assertTrue(loaded.templates().size() == 5, "Expected 5 shipped templates");
+        helper.assertTrue(loaded.templates().size() == 6, "Expected 5 ordinary shipped templates and the Gillian");
+        OrderTemplate gillian = loaded.templates().get("gillian_01");
+        helper.assertTrue(gillian != null && "gillian".equals(gillian.foe()) && gillian.minEra() == 2 && gillian.maxEra() == 4
+                && gillian.dailyLimit() == 1 && gillian.sp() == 40 && !gillian.peacefulAllowed(), "Gillian template wrong");
+        helper.assertTrue(gillian.weight() * 10 == total + gillian.weight(), "The Gillian must be 1 order in 10");
+        helper.assertTrue(OrderTemplateRegistry.byType(OrderType.PURIFICATION).get(0).foe() == null, "The type's own template comes first");
         helper.assertTrue(resolvedWeight * 12 == total, "Resolved must weigh 1/12 of the total");
         OrderTemplate plus = loaded.templates().get("plus_rescue_01");
         helper.assertTrue(plus != null && plus.peacefulAllowed() && plus.offerTicks() == 6000 && plus.plusChainTicks() == 2400, "plus_rescue defaults wrong");

@@ -162,21 +162,29 @@ public final class DevCommandTree {
         return 1;
     }
 
+    /** Order types, plus the rare enemies by name. */
     private static RequiredArgumentBuilder<CommandSourceStack, String> orderType() {
-        return argument("type", StringArgumentType.word()).suggests((ctx, b) -> SharedSuggestionProvider.suggest(
-                java.util.Arrays.stream(com.bleachmod.common.order.OrderType.values()).map(t -> t.id()), b));
+        return argument("type", StringArgumentType.word()).suggests((ctx, b) -> SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(
+                java.util.Arrays.stream(com.bleachmod.common.order.OrderType.values()).map(t -> t.id()),
+                com.bleachmod.common.order.OrderTemplateRegistry.all().stream().map(t -> t.foe()).filter(java.util.Objects::nonNull).distinct()), b));
     }
 
     /** {@code here} places the order about 12 blocks ahead and accepts it, so it stages at once. */
     private static void devOrder(ServerPlayer player, CommandContext<CommandSourceStack> ctx, boolean here) {
-        var type = com.bleachmod.common.order.OrderType.fromId(StringArgumentType.getString(ctx, "type"));
-        if (type == null) throw new IllegalArgumentException("Tipo de ordem desconhecido.");
-        var order = !here ? com.bleachmod.common.order.OrderService.offer(player, type)
-                : com.bleachmod.common.order.OrderService.offer(player, type, player.level().getGameTime(), () -> {
+        String name = StringArgumentType.getString(ctx, "type");
+        var type = com.bleachmod.common.order.OrderType.fromId(name);
+        var rare = com.bleachmod.common.order.OrderTemplateRegistry.all().stream().filter(t -> name.equals(t.foe())).findFirst().orElse(null);
+        if (type == null && rare == null) throw new IllegalArgumentException("Tipo de ordem desconhecido.");
+        java.util.function.Supplier<net.minecraft.core.BlockPos> site = !here
+                ? () -> com.bleachmod.common.order.OrderSitePicker.pick(player, player.getRandom())
+                : () -> {
                     var ahead = player.blockPosition().relative(player.getDirection(), 12);
                     var ground = com.bleachmod.common.order.OrderSitePicker.surface(player.serverLevel(), ahead);
                     return ground != null && Math.abs(ground.getY() - ahead.getY()) <= 8 ? ground : ahead;
-                });
+                };
+        long now = player.level().getGameTime();
+        var order = rare != null ? com.bleachmod.common.order.OrderService.offerTemplate(player, rare, now, site)
+                : com.bleachmod.common.order.OrderService.offer(player, type, now, site);
         if (order == null) throw new IllegalArgumentException("Nenhuma ordem ofertada: exige Denreishinki (M1), Overworld, menos de "
                 + com.bleachmod.common.order.OrderService.MAX_OFFERED + " ofertas pendentes, um modelo permitido e um local válido.");
         if (here) com.bleachmod.common.order.OrderService.accept(player, order);

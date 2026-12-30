@@ -12,10 +12,12 @@ import java.util.List;
  * @param offerTicks    how long an offer waits before it is missed
  * @param durationTicks active time limit, 0 = none
  * @param plusChainTicks PLUS_RESCUE only: ticks before the endangered soul turns Hollow
+ * @param foe           names a rare, dangerous enemy ({@code bleachmod.order.foe.<foe>}) and warns in the offer; null = an ordinary order
+ * @param dailyLimit    offers of this template per server day, 0 = no limit
  */
 public record OrderTemplate(String id, OrderType type, int minEra, int maxEra, int weight, List<EnemySpec> enemies,
                             int sp, int fragments, int offerTicks, int durationTicks, int areaRadius,
-                            boolean peacefulAllowed, int plusChainTicks) {
+                            boolean peacefulAllowed, int plusChainTicks, @Nullable String foe, int dailyLimit) {
     public static final int DEFAULT_OFFER_TICKS = 6000;
     public static final int DEFAULT_AREA_RADIUS = 40;
     public static final int DEFAULT_PLUS_CHAIN_TICKS = 2400;
@@ -49,6 +51,8 @@ public record OrderTemplate(String id, OrderType type, int minEra, int maxEra, i
         json.addProperty("areaRadius", areaRadius);
         json.addProperty("peacefulAllowed", peacefulAllowed);
         json.addProperty("plusChainTicks", plusChainTicks);
+        if (foe != null) json.addProperty("foe", foe);
+        json.addProperty("dailyLimit", dailyLimit);
         return json;
     }
 }

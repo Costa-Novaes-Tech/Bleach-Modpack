@@ -31,7 +31,7 @@ import java.util.Map;
  */
 public final class OrderTemplateRegistry {
     /** Shipped file names (one template each), also the resource names under data/bleachmod/orders. */
-    public static final List<String> SHIPPED = List.of("purification.json", "plus_rescue.json", "pack.json", "fleeing.json", "resolved.json");
+    public static final List<String> SHIPPED = List.of("purification.json", "plus_rescue.json", "pack.json", "fleeing.json", "resolved.json", "gillian.json");
     private static final int MAX_FILE_BYTES = 65536;
 
     /** Parsed templates; {@code json} is the canonical array text sent to clients. */
@@ -64,9 +64,11 @@ public final class OrderTemplateRegistry {
 
     public static Collection<OrderTemplate> all() { return state().templates().values(); }
 
+    /** Ordinary templates first, so whoever wants "the" template of a type never gets a rare one. */
     public static List<OrderTemplate> byType(OrderType type) {
         List<OrderTemplate> list = new ArrayList<>();
         for (OrderTemplate template : all()) if (template.type() == type) list.add(template);
+        list.sort(java.util.Comparator.<OrderTemplate, Boolean>comparing(template -> template.foe() != null).thenComparing(OrderTemplate::id));
         return list;
     }
 
@@ -180,7 +182,8 @@ public final class OrderTemplateRegistry {
                     integer(json, "offerTicks", OrderTemplate.DEFAULT_OFFER_TICKS, 1), integer(json, "durationTicks", 0, 0),
                     integer(json, "areaRadius", OrderTemplate.DEFAULT_AREA_RADIUS, 1),
                     json.has("peacefulAllowed") && json.get("peacefulAllowed").getAsBoolean(),
-                    integer(json, "plusChainTicks", OrderTemplate.DEFAULT_PLUS_CHAIN_TICKS, 0));
+                    integer(json, "plusChainTicks", OrderTemplate.DEFAULT_PLUS_CHAIN_TICKS, 0),
+                    json.has("foe") && !json.get("foe").isJsonNull() ? string(json, "foe") : null, integer(json, "dailyLimit", 0, 0));
         } catch (IOException e) {
             throw e;
         } catch (RuntimeException e) {

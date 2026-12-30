@@ -25,6 +25,11 @@ public final class MissionPower {
             {1_900, 80_000, 27, 50, 75},
             {2_400, 100_000, 33, 61, 93}};
 
+    /** Health of a rare order enemy (Gillian): about eight common enemies of the arc, 600 in era 2. Era 1 keeps the creature's own. */
+    public static double rareHealth(int era) {
+        return era < FIRST_ERA ? 0 : Math.round(ERAS[Math.min(era, LAST_ERA) - FIRST_ERA][0] * 600 / 73.0);
+    }
+
     private record Boss(String entity, int health) {}
     private static final Map<String, Boss> BOSSES = Map.ofEntries(
             boss(1, "story_jidanbo", 550), boss(2, "story_ganju", 500), boss(4, "story_ikkaku", 900),

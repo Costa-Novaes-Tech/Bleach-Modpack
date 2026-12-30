@@ -939,7 +939,7 @@ public final class JournalScreen extends LayoutScreen {
         if (o != null) {
             ctx.text("order_meta", Component.translatable(device ? "bleachmod.order.journal.sender" : "entity.bleachmod.npc_rukia")
                     .copy().append(" · ").append(Component.translatable("bleachmod.order.journal.arrived_at", OrderCards.clock(o.arrivalDayTime))));
-            ctx.text("order_class", OrderCards.name(o));
+            ctx.text("order_class", OrderCards.classText(o));
             ctx.text("order_local", placeText(o));
             ctx.text("order_window", windowText(o));
             ctx.text("order_signal", fixedSignal(o) ? Component.translatable("bleachmod.order.journal.signal.fixed")

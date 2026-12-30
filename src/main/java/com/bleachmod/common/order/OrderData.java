@@ -23,6 +23,8 @@ public final class OrderData {
     /** Server gameTime / 24000 (never dayTime). */
     public long dayIndex;
     public int ordersToday;
+    /** Offers made today of the templates that have a daily limit, per template id. */
+    public final Map<String, Integer> limitedToday = new LinkedHashMap<>();
     public long nextAutoOfferAt;
     public long requestReadyAt;
     public boolean doNotDisturb;
@@ -61,6 +63,7 @@ public final class OrderData {
         if (today != dayIndex) {
             dayIndex = today;
             ordersToday = 0;
+            limitedToday.clear();
             changed = true;
         }
         if (orders.removeIf(order -> order.state == OrderState.MISSED && Math.floorDiv(order.offeredAt, DAY_TICKS) < today)) changed = true;
@@ -81,6 +84,9 @@ public final class OrderData {
         tag.putInt("streak", streak);
         tag.putLong("dayIndex", dayIndex);
         tag.putInt("ordersToday", ordersToday);
+        CompoundTag limited = new CompoundTag();
+        limitedToday.forEach(limited::putInt);
+        tag.put("limitedToday", limited);
         tag.putLong("nextAutoOfferAt", nextAutoOfferAt);
         tag.putLong("requestReadyAt", requestReadyAt);
         tag.putBoolean("doNotDisturb", doNotDisturb);
@@ -104,6 +110,9 @@ public final class OrderData {
         streak = tag.getInt("streak");
         dayIndex = tag.getLong("dayIndex");
         ordersToday = tag.getInt("ordersToday");
+        limitedToday.clear();
+        CompoundTag limited = tag.getCompound("limitedToday");
+        for (String key : limited.getAllKeys()) limitedToday.put(key, limited.getInt(key));
         nextAutoOfferAt = tag.getLong("nextAutoOfferAt");
         requestReadyAt = tag.getLong("requestReadyAt");
         doNotDisturb = tag.getBoolean("doNotDisturb");
