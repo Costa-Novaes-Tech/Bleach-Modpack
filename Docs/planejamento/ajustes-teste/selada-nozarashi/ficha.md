@@ -1,7 +1,7 @@
 # Nozarashi selada: ficha de produção (30/12/2026)
 
 **Estado:** desenho para o usuário aprovar. Nada foi programado.
-[Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade) · Como é hoje: [gravação](../selada-nozarashi-antes.jpg)
+[Prancha](prancha.jpg) · prévia em vídeo **ainda não feita** (o estudo foi parado nesse passo; o gerador está em `gerador/film.py` e `video.py`) · Como é hoje: [gravação](../selada-nozarashi-antes.jpg)
 
 | Espaço | Nome (fica) | O que muda na imagem | Papel, igual ao de hoje |
 |---|---|---|---|

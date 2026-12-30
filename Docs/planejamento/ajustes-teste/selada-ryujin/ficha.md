@@ -108,7 +108,7 @@ O Sōkotsu fica 1 abaixo do Kendō, que cobra a estamina inteira, e 1 acima do S
 **Saves e ficha do personagem**
 - Os espaços 3 e 4 passam a aparecer na ficha, com Mastery selada 40 e 60, como nas outras. O preço padrão já está na tabela: **80 e 100 SP**.
 - Ninguém ganha nem perde nada. Quem já tem Mastery vê os espaços disponíveis e compra. Personagem de desenvolvimento recebe os quatro.
-- Não há migração: a compra é guardada pelo número do espaço.
+- Não há migração, **desde que os ids `sealed_cut` e `sealed_sweep` não mudem**: a compra da Ryūjin é guardada pelo id da técnica (`CharacterData.techniqueKey`). A 3 e a 4 ganham ids novos; ninguém pôde comprar `unavailable`. (Corrigido na revisão.)
 - **Um teste muda de propósito:** `sealedFireStaysDisabledWhileIceArmorUsesItsNewPaidSlot` exige que a 3 e a 4 da Ryūjin não façam nada. Ele passa a exigir o custo novo. Os demais ficam iguais.
 
 ## 4. Medidas (blocos)

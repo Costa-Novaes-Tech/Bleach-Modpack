@@ -1,6 +1,7 @@
 # Hyōrinmaru selada: ficha de produção (30/12/2026)
 
-**Estado:** aprovado pelo usuário em 30/12 com as recomendações (SH-1 A, SH-2 sim, SH-3 geada, SH-4 empurrão, SH-5 sim).
+**Estado:** aprovado pelo usuário em 30/12 com as recomendações (SH-1 só frio, SH-2 nas costas, SH-3 geada, SH-4 empurrão, SH-5 mira no tick 6); falta programar.
+**Três ajustes na aprovação:** na 1, a geada do chão não pode parecer raio (mais larga e suave); na 2, muito menos pó na frente dos alvos; na 4, o arco fica só com o fio, sem miolo branco. O texto e a prancha abaixo são de antes deles.
 **Três ajustes na aprovação:** na 1, a geada do chão fica mais larga e suave, sem cara de raio; na 2, bem menos pó na frente dos inimigos; na 4, o arco fica só com o fio, sem o branco cheio. O texto e a prancha abaixo são de antes desses ajustes.
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade) · Como é hoje: [gravação](../selada-hyorinmaru-antes.jpg)
 

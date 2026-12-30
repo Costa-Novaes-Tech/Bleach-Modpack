@@ -2,7 +2,7 @@
 
 Para o Claude que assume numa sessão **local, no Mac do usuário**. Leia inteiro antes de responder. O `CLAUDE.md` da raiz tem as regras fixas; a [passagem de 25/12](passagem-2026-12-25.md) explica como o trabalho é feito (quem faz o quê, o ciclo de um bloco). Aqui está o que mudou depois dela.
 
-> **Situação:** as três seladas que faltam (Hyōrinmaru, Ryūjin e Nozarashi) estão em estudo na sessão da nuvem. Só comece no Mac quando a tabela da seção 4 disser que elas chegaram.
+> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru aprovada, falta programar.** Ryūjin e Nozarashi esperam a resposta do usuário. A troca para o Mac pode ser feita.
 
 ## 1. Objetivo e decisão
 O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligado. Decidiu em 30/12 trazer **todo** o trabalho para o Mac, onde há placa de vídeo, som e Blender rápido. A nuvem fica de reserva, para quando ele precisar da máquina livre.
@@ -46,9 +46,10 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Balanceamento, ordens por arco, Gillian | no jogo; o usuário vai testar |
 | Benihime selada | no jogo, a testar: [ficha](ajustes-teste/selada-benihime/ficha.md) |
 | Senbonzakura selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-senbonzakura/ficha.md) |
-| Hyōrinmaru selada | desenho pronto, **à espera da resposta do usuário**: [ficha](ajustes-teste/selada-hyorinmaru/ficha.md). Ajustes sugeridos ao mostrar: geada do chão sem cara de raio (1), menos pó (2), arco só com o fio (4) |
-| Ryūjin selada (3 e 4 não existem hoje) | em estudo na nuvem |
-| Nozarashi selada | em estudo na nuvem |
+| Hyōrinmaru selada | **aprovada em 30/12, com três ajustes; é o próximo trabalho**: [ficha](ajustes-teste/selada-hyorinmaru/ficha.md). Prove primeiro a geada em qualquer criatura. Os quatro ids não mudam: a compra é guardada por eles |
+| Ryūjin selada (3 e 4 não existem hoje) | desenho completo, a mostrar e aprovar: [ficha](ajustes-teste/selada-ryujin/ficha.md) |
+| Nozarashi selada | ficha e prancha prontas, **falta o vídeo**; a mostrar e aprovar: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
+| Mais de 4 técnicas por forma | pedido do usuário; [proposta](mais-tecnicas-por-forma-2026-12-30.md) à espera da escolha do jeito de usar |
 | Visuais antigos que valem refazer | [levantamento](levantamento-visual-2026-12-30.md). Recomendação feita: Grand Fisher e Gillian (hoje dividem o modelo), depois Kidō. **Sem resposta do usuário ainda** |
 | Página dos amigos "Novidades do Bleach Mod" | privada; não fala do Gillian nem das seladas novas. Leia a versão atual antes de editar: ele acrescentou coisas |
 
