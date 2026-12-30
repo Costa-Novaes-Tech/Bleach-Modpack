@@ -1,6 +1,7 @@
 package com.bleachmod.common.order.arrival;
 
 import com.bleachmod.Reference;
+import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.common.network.s2c.OrderAlertS2C;
@@ -344,6 +345,8 @@ public final class OrderArrivalDirector implements OrderHooks.ArrivalDirector {
         });
         if (mob == null) return null;
         if (mob instanceof HollowEntity hollow && slot.variant != null) hollow.setVariant(HollowVariant.byId(slot.variant));
+        PlayerCapability.get(p).ifPresent(data ->
+                MissionDifficultyService.applyOrderPower(mob, data.getCharacter().getPersonalEra()));
         if (slot.hard) {
             mob.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(HARD_MODIFIER,
                     "bleachmod:turned_soul", .25, AttributeModifier.Operation.MULTIPLY_TOTAL));

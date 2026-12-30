@@ -150,6 +150,6 @@ Medida: inimigo comum cai em cerca de 4 golpes; chefe dura de 1 min 50 s a 2 min
 **Limites conhecidos:**
 - Nenhum número foi jogado: são contas mais testes automáticos.
 - A Bankai completa da Senbonzakura no arco 8 é suposição, a confirmar na obra.
-- Os inimigos das ordens ainda não acompanham o arco. A decidir com o usuário.
+- *(30/12)* Os inimigos das ordens passaram a acompanhar o arco do dono da ordem; a troca por classes mais altas está na [escada de inimigos](escada-inimigos-2026-12-30.md).
 - Os ataques de dano fixo dos chefes não leem a tabela de dano do arco; cada chefe novo da Soul Society precisa usá-la quando for feito.
 - Filhotes de slime e de cubo de magma saídos de gerador ainda pagam SP.

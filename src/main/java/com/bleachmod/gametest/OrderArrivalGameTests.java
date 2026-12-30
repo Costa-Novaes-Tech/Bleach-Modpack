@@ -101,6 +101,49 @@ public final class OrderArrivalGameTests {
         p.setXRot((float) -Math.toDegrees(Math.atan2(to.y, Math.sqrt(to.x * to.x + to.z * to.z))));
     }
 
+    /** A pack of the given arc, out of the rift. Attributes are raised to show that only the arc counts. */
+    private static List<Mob> packOfEra(Scene s, int era) {
+        var data = PlayerCapability.get(s.player).orElseThrow(IllegalStateException::new);
+        data.getCharacter().setPersonalEra(era);
+        var bought = Map.of(com.bleachmod.common.data.AttributeData.ZANJUTSU, 60);
+        int price = data.getAttributes().quote(bought);
+        data.getResources().addTrainingPoints(price);
+        data.getAttributes().purchase(bought, price, com.bleachmod.common.data.AttributeData.NO_CAP, data.getResources());
+        s.tick(OrderArrivalDirector.RIFT_AT + 200);
+        return s.hollows();
+    }
+
+    private static void checkPack(GameTestHelper h, Scene s, int era, double bruteHealth, double bruteDamage) {
+        var pack = packOfEra(s, era);
+        h.assertTrue(pack.size() >= 3, "Era " + era + " pack: " + pack.size());
+        for (Mob mob : pack) {
+            var variant = ((HollowEntity) mob).getVariant();
+            double health = bruteHealth * variant.health / HollowVariant.BRUTE.health, damage = bruteDamage * variant.damage / HollowVariant.BRUTE.damage;
+            h.assertTrue(Math.abs(mob.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) - health) < .01
+                    && Math.abs(mob.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) - damage) < .01
+                    && mob.getHealth() == mob.getMaxHealth(), "Era " + era + " " + variant.id + ": " + mob.getMaxHealth());
+        }
+        s.end();
+    }
+
+    @GameTest(template = "empty", batch = "orderArrivalArcOne", timeoutTicks = 200)
+    public static void orderEnemiesOfTheFirstArcKeepTheirOwnNumbers(GameTestHelper h) {
+        checkPack(h, scene(h, OrderType.PACK), 1, HollowVariant.BRUTE.health, HollowVariant.BRUTE.damage);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "orderArrivalArcTwo", timeoutTicks = 200)
+    public static void orderEnemiesFollowTheArcTheOwnerReached(GameTestHelper h) {
+        checkPack(h, scene(h, OrderType.PACK), 2, 73, 7);
+        h.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "orderArrivalArcSeven", timeoutTicks = 200)
+    public static void orderEnemiesOfALateArcAreStrongEnoughForIt(GameTestHelper h) {
+        checkPack(h, scene(h, OrderType.PACK), 7, 1000, 17);
+        h.succeed();
+    }
+
     @GameTest(template = "empty", batch = "orderArrivalPurification")
     public static void purificationStagesOneHollowAfterTheRift(GameTestHelper h) {
         Scene s = scene(h, OrderType.PURIFICATION);

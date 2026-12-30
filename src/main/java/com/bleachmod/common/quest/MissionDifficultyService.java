@@ -175,6 +175,31 @@ public final class MissionDifficultyService {
         if (writeStoryPower(enemy)) applyHealth(enemy);
     }
 
+    /**
+     * An order enemy takes the arc its owner has reached, never the owner's attributes. The common enemy of that arc is a
+     * Brute; the other variants keep their own share of it, so a Swift stays frail and a Flying one stays light.
+     */
+    public static void applyOrderPower(LivingEntity enemy, int era) {
+        var tag = enemy.getPersistentData();
+        boolean boss = isBoss(enemy);
+        MissionPower.Strength strength = MissionPower.of(era, "", "", boss);
+        if (strength == null || tag.contains(STORY_HEALTH)) return;
+        double health = strength.health(), damage = strength.light();
+        if (!boss && enemy instanceof com.bleachmod.entity.HollowEntity hollow && hollow.usesVariants()) {
+            var brute = com.bleachmod.entity.HollowVariant.BRUTE;
+            health *= hollow.getVariant().health / brute.health;
+            damage *= hollow.getVariant().damage / brute.damage;
+        }
+        tag.putDouble(STORY_HEALTH, health);
+        tag.putDouble(STORY_DAMAGE, damage);
+        applyHealth(enemy);
+    }
+
+    private static boolean isBoss(LivingEntity enemy) {
+        return enemy instanceof com.bleachmod.entity.StoryBossEntity || enemy instanceof com.bleachmod.entity.HollowBossEntity
+                || enemy instanceof com.bleachmod.entity.AcidwireEntity;
+    }
+
     /** Records on the enemy what its mission asks for, once. False when the mission leaves it as it is. */
     private static boolean writeStoryPower(LivingEntity enemy) {
         var tag = enemy.getPersistentData();
@@ -183,8 +208,7 @@ public final class MissionDifficultyService {
         Quest quest = key.isBlank() ? null : QuestRegistry.getQuest(key);
         Saga saga = quest == null ? null : QuestRegistry.getSaga(quest.getSagaId());
         if (saga == null) return false;
-        boolean boss = enemy instanceof com.bleachmod.entity.StoryBossEntity || enemy instanceof com.bleachmod.entity.HollowBossEntity
-                || enemy instanceof com.bleachmod.entity.AcidwireEntity;
+        boolean boss = isBoss(enemy);
         var id = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(enemy.getType());
         MissionPower.Strength strength = MissionPower.of(saga.getEra(), key, String.valueOf(id), boss);
         if (strength == null) return false;
