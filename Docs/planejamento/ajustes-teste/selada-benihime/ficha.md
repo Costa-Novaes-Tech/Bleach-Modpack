@@ -1,6 +1,8 @@
 # Benihime selada: ficha de produção (30/12/2026)
 
-**Estado:** desenho pronto, esperando a aprovação do usuário. Nada foi programado.
+**Estado:** aprovado pelo usuário em 30/12, em programação. Respostas: BS-1 vermelho, "da forma que é na obra"; BS-2 mantém 4 blocos; BS-3 folga de 1 bloco (quem está bem na mira ganha de quem está só na folga); BS-4 só o primeiro alvo.
+
+**Pedido junto com a aprovação:** subir o nível em relação a este rascunho, com as ferramentas que forem precisas. Escolhidas: Blender sem tela (malhas, texturas e estudo das poses), um material de energia próprio (shader com ruído, faixas de cor, borda de tinta e erosão) e gravação no jogo a cada rodada. Bibliotecas de efeito de terceiros (Photon, AAA Particles) ficaram de fora para não criar dependência nova para a equipe nem risco no Mac.
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade) · Como é hoje: [gravação](../selada-benihime-antes.jpg)
 
 Dano, custo, recarga, alcance, raio e tick do dano ficam como estão. As imagens são desenho nosso, feitas fora do jogo; o jogo real ainda precisa confirmar custo e leitura.
