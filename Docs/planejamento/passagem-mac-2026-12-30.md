@@ -49,7 +49,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Hyōrinmaru selada | **aprovada em 30/12, com três ajustes; é o próximo trabalho**: [ficha](ajustes-teste/selada-hyorinmaru/ficha.md). Prove primeiro a geada em qualquer criatura. Os quatro ids não mudam: a compra é guardada por eles |
 | Ryūjin selada (3 e 4 não existem hoje) | desenho completo, a mostrar e aprovar: [ficha](ajustes-teste/selada-ryujin/ficha.md) |
 | Nozarashi selada | ficha e prancha prontas, **falta o vídeo**; a mostrar e aprovar: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
-| Mais de 4 técnicas por forma | pedido do usuário; [proposta](mais-tecnicas-por-forma-2026-12-30.md) à espera da escolha do jeito de usar |
+| Mais de 4 técnicas por forma | **decidido:** escolher 4 antes da luta e itens em dois espaços rápidos (vida e energia); [proposta e o que falta decidir](mais-tecnicas-por-forma-2026-12-30.md). Entra junto com a tela da Zanpakutō (B4) |
 | Visuais antigos que valem refazer | [levantamento](levantamento-visual-2026-12-30.md). Recomendação feita: Grand Fisher e Gillian (hoje dividem o modelo), depois Kidō. **Sem resposta do usuário ainda** |
 | Página dos amigos "Novidades do Bleach Mod" | privada; não fala do Gillian nem das seladas novas. Leia a versão atual antes de editar: ele acrescentou coisas |
 
