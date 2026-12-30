@@ -27,7 +27,7 @@ public final class GroundGlyph {
     private static final int MAX = 24, SWEEP = 5, FLASH = 2, FADE = 12, MARK = 15; private static final float CELL = .125F; 
     /** Nothing, faint texture, line of the motif, outline. */
     private static final byte NONE = 0, FAINT = 1, LINE = 2, RIM = 3, GONE = -1;
-    private static final int[][] COLORS = {{0xFF8FBF, 0xFFE3EF}, {0x6FC8F2, 0xE6FBFF}, {0xF0661E, 0xFFD36B}, {0xB5122B, 0xFF9AA6}, {0xB9A58A, 0xFFF1D6}, {0x4FA8FF, 0xE0F2FF}, {0x7D2BD6, 0xE3C4FF}};
+    private static final int[][] COLORS = {{0xFF8FBF, 0xFFE3EF}, {0x6FC8F2, 0xE6FBFF}, {0xF0661E, 0xFFD36B}, {0xB5122B, 0xFF9AA6}, {0xB9A58A, 0xFFF1D6}, {0x4FA8FF, 0xE0F2FF}, {0x7D2BD6, 0xE3C4FF}, {0xE0348C, 0xFFD9E6}};
     private static final int CONTRAST = 0xFFFFFF, CONTRAST_INSIDE = 0xFFD400;
     private static final class CellType extends RenderType {
         private CellType() { super("", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 0, false, true, () -> { }, () -> { }); }
@@ -164,6 +164,8 @@ public final class GroundGlyph {
             case AreaWarningS2C.CRACK -> Math.abs((a * 7 / (Math.PI * 2) + .22 * Math.sin(r * 9 + Math.floor(a * 7 / (Math.PI * 2)) * 2)) % 1 - .5) < .05 / Math.max(.15, r);
             case AreaWarningS2C.STAR -> { double s = Math.abs((a + Math.PI / 5) % (Math.PI * 2 / 5) - Math.PI / 5); yield Math.abs(r * Math.cos(s + Math.PI / 5 * 1.0) - .31) < .035; }
             case AreaWarningS2C.CLAW -> Math.abs((r * Math.sin(a) * 3.4 + .4 * r * Math.cos(a) + 10) % 1 - .5) < .1 && Math.abs(r * Math.cos(a)) < .75;
+            case AreaWarningS2C.SENJU -> { // ten bolts that point at the middle
+                double side = Math.abs((turn * 10) % 1 - .5), half = .4 * Math.sqrt(Math.max(0, Math.min(1, (r - .34) / .3))) * Math.min(1, (1.02 - r) / .22); yield r > .34 && Math.abs(side - half) < .055 / r; }
             default -> Math.abs(r - (.52 + .34 * Math.abs(Math.cos(2.5 * a)))) < .04 || Math.abs(Math.sin(2.5 * a)) < .09 && r < .5; };
         return line ? LINE : (i & 3) == 0 ? FAINT : NONE;
     }

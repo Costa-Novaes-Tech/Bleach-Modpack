@@ -47,7 +47,7 @@ public final class BenihimeArts {
 
     public static void accept(BenihimeArtS2C m) {
         var mc = Minecraft.getInstance(); if (mc.level == null) return; double now = ImpactClock.arrival(), began = now - m.age(); var a = ARTS.get(m.id()); int task = m.task();
-        if (BenihimeWard.accept(m, now) || BenihimeSeams.accept(mc, m, now)) return; if (a == null) { if (task > BenihimeArtS2C.LASH) return; if (ARTS.size() >= MAX) ARTS.remove(ARTS.keySet().iterator().next()); a = new Art(m, began); ARTS.put(m.id(), a); if (a.nake()) aim(mc, a); else if (!a.lash()) land(mc, a); }
+        if (com.bleachmod.client.kido.SealedArts.accept(mc, m, now) || BenihimeWard.accept(m, now) || BenihimeSeams.accept(mc, m, now)) return; if (a == null) { if (task > BenihimeArtS2C.LASH) return; if (ARTS.size() >= MAX) ARTS.remove(ARTS.keySet().iterator().next()); a = new Art(m, began); ARTS.put(m.id(), a); if (a.nake()) aim(mc, a); else if (!a.lash()) land(mc, a); }
         switch (task) {
             case BenihimeArtS2C.HELD -> { if (!Double.isNaN(a.held)) return; a.held = began; hold(a, m.targets()); if (QA) log("held age=%.2f", now - a.start); }
             case BenihimeArtS2C.FIRE -> { if (!Double.isNaN(a.fire)) return; if (Double.isNaN(a.held)) hold(a, m.targets()); a.fire = began; a.size = Math.max(1, m.size()); var who = mc.level.getEntity(a.owner); var way = (who == null ? a.from : who.position()).subtract(a.to); a.entry = entry(way.x, way.z); a.lit = lights(a.entry); a.parent = parents(a.lit); }
@@ -277,7 +277,7 @@ public final class BenihimeArts {
         }
         light = aiming = rehearsing = ink = strips = false; quads = 0;
     }
-    private static void clear() { ARTS.clear(); BenihimeWard.clear(); BenihimeSeams.clear(); }
+    private static void clear() { ARTS.clear(); BenihimeWard.clear(); BenihimeSeams.clear(); com.bleachmod.client.kido.SealedArts.clear(); }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut e) { clear(); }
     @SubscribeEvent public static void unload(net.minecraftforge.event.level.LevelEvent.Unload e) { if (e.getLevel().isClientSide()) clear(); }
 }

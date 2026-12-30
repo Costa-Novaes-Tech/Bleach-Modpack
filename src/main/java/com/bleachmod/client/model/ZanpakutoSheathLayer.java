@@ -52,6 +52,7 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
     @Override public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player,
                                  float swing, float amount, float partial, float age, float yaw, float pitch) {
         if (player.isInvisible() || player.isSpectator() || !player.isAlive() || com.bleachmod.client.cinematic.SenbonzakuraCinematicClient.hideHeldWeapon(player.getId(), partial)) return;
+        com.bleachmod.client.kido.KidoHands.body(pose, buffers, light, player, getParentModel(), partial);
         var motion = ZanpakutoMotion.motion(player); if (motion.previous == 0 || motion.previous < 0) return;
         PlayerCapability.get(player).ifPresent(data -> {
             String id = data.getCharacter().getZanpakutoIdentity();
@@ -67,7 +68,8 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
             // Increase the approved curved profile by 15%; negative pitch lowers the positive-Z tip.
             pose.scale(.9775F,.9775F,.9775F);
             if(benihime){
-                draw(pose,buffers,light,"cane_sheath",.55F,.38F,.17F);
+                var art=SignatureActionVisuals.benihime(player); // on the blade or in the free hand, the wood is not at the waist
+                if(art==null||!com.bleachmod.common.visual.BenihimeChoreography.sheathAway(art,SignatureActionVisuals.age(player,partial)))draw(pose,buffers,light,"cane_sheath",.55F,.38F,.17F);
                 if(motion.previous==1)draw(pose,buffers,light,"cane_grip",.78F,.59F,.27F);
                 pose.popPose();return;
             }

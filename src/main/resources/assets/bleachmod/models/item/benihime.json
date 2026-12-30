@@ -1786,6 +1786,12 @@
   "overrides": [
     {
       "predicate": {
+        "bleachmod:cane": 1
+      },
+      "model": "bleachmod:item/benihime_cane_closed"
+    },
+    {
+      "predicate": {
         "bleachmod:form": 1
       },
       "model": "bleachmod:item/benihime_shikai"

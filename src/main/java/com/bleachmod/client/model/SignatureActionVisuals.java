@@ -17,6 +17,7 @@ import net.minecraft.core.particles.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderHandEvent;
@@ -47,9 +48,15 @@ public final class SignatureActionVisuals {
     private static String identity(AbstractClientPlayer p){return p.getMainHandItem().is(ModItems.SENBONZAKURA.get())?"senbonzakura":p.getMainHandItem().is(ModItems.BENIHIME.get())?"benihime":"";}
     private static boolean available(AbstractClientPlayer p){return world==p.level()&&p.isAlive()&&!p.isSpectator()&&!p.isUsingItem()&&!p.isSleeping()&&!p.isFallFlying() && PlayerCapability.get(p).map(d->!d.getGuard().shownActive()&&!d.getGuard().shownBroken()&&!d.getStatus().isDodging()).orElse(false);}
     private static View view(AbstractClientPlayer p){if(!available(p))return null;var v=VIEWS.get(p.getId());if(v==null)v=MELEE.get(p.getId());
+        // The last ticks of the Senju are picture only: he is free from the tick of the damage, and any new action cuts the pose.
+        if(v!=null&&v.kind.equals("senju_koten_taiho")&&p.swinging&&ImpactClock.ticks()-v.start>=com.bleachmod.common.technique.BenihimePolicy.HADO91_TICKS){VIEWS.remove(p.getId());v=MELEE.get(p.getId());}
         final var chosen=v;return chosen!=null&&chosen.identity.equals(identity(p))&&ImpactClock.ticks()-chosen.start<chosen.duration&&PlayerCapability.get(p).map(d->d.getCharacter().getZanpakutoIdentity().equals(chosen.identity)&&d.getCharacter().getActiveForm().equals(chosen.form)).orElse(false)?chosen:null;
     }
     public static boolean active(AbstractClientPlayer p){return view(p)!=null;}
+    /** The sealed art this Benihime is being shown casting, or null. */
+    public static String benihime(AbstractClientPlayer p){if(ZanpakutoReleaseAnimation.active(p))return null;var v=view(p);return v!=null&&v.identity.equals("benihime")&&v.form.equals("sealed")&&com.bleachmod.common.visual.BenihimeChoreography.sealed(v.kind)?v.kind:null;}
+    /** Ticks into the gesture on screen, held by the hit pause as the pose is. */
+    public static float age(AbstractClientPlayer p,float partial){var v=VIEWS.get(p.getId());return v==null?0:(float)(ImpactClock.ticks()-v.start)+partial-ImpactClock.lag(p.getId(),partial);}
     private static RyujinChoreography.Pose pose(AbstractClientPlayer p,View v,float partial){
         float age=(float)(ImpactClock.ticks()-v.start)+partial-ImpactClock.lag(p.getId(),partial),sign=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
         if(v.identity.equals("benihime")){
@@ -63,9 +70,38 @@ public final class SignatureActionVisuals {
         @Override public boolean isActive(){return view(p)!=null&&!ZanpakutoReleaseAnimation.active(p);}
         @Override public void setupAnim(float partial){ }
         @Override public FirstPersonMode getFirstPersonMode(float partial){return FirstPersonMode.VANILLA;}
-        @Override public Vec3f get3DTransform(String part,TransformType type,float partial,Vec3f value){var v=view(p);return v==null?value:RyujinActionVisuals.transform(p,pose(p,v,partial),part,type,value);}
+        @Override public Vec3f get3DTransform(String part,TransformType type,float partial,Vec3f value){var v=view(p);if(v==null)return value;
+            var art=benihime(p);if(art!=null){float at=age(p,partial);double shake=com.bleachmod.client.comfort.VisualComfort.reducedMotion()?0:com.bleachmod.common.visual.BenihimeChoreography.tremor(art,at);
+                return stance(p,com.bleachmod.common.visual.BenihimeChoreography.stance(art,at,v.duration,p.getMainArm()==HumanoidArm.RIGHT?1:-1),(float)shake,part,type,value);}
+            return RyujinActionVisuals.transform(p,pose(p,v,partial),part,type,value);}
     }
-    @SubscribeEvent public static void hand(RenderHandEvent e){var p=Minecraft.getInstance().player;if(p==null||e.getHand()!=InteractionHand.MAIN_HAND||ZanpakutoReleaseAnimation.active(p))return;var v=view(p);if(v!=null)RyujinActionVisuals.hand(e.getPoseStack(),pose(p,v,e.getPartialTick()));}
+    private static Vec3f toward(Vec3f from,double x,double y,double z,float w){return new Vec3f(Mth.lerp(w,from.getX(),(float)x),Mth.lerp(w,from.getY(),(float)y),Mth.lerp(w,from.getZ(),(float)z));}
+    /** A sealed art moves the whole body: two legs apart, the head still on the target and the feet still on the ground. */
+    private static Vec3f stance(AbstractClientPlayer p,com.bleachmod.common.visual.BenihimeChoreography.Stance s,float shake,String part,TransformType type,Vec3f value){
+        boolean right=p.getMainArm()==HumanoidArm.RIGHT;float w=s.weight();
+        boolean arm=part.equals(right?"rightArm":"leftArm"),free=part.equals(right?"leftArm":"rightArm"),item=part.equals(right?"rightItem":"leftItem");
+        if(free&&!p.getOffhandItem().isEmpty())return value;
+        if(type==TransformType.ROTATION){
+            if(arm)return toward(value,s.arm().x+shake*.09,s.arm().y+shake*.04,s.arm().z,w);
+            if(free)return toward(value,s.support().x,s.support().y,s.support().z,w);
+            if(item)return toward(value,s.item().x,s.item().y,s.item().z,w);
+            if(part.equals("body"))return toward(value,s.body().x+shake*.032,s.body().y,0,w);
+            if(part.equals("head"))return new Vec3f(value.getX()+(float)s.body().x*w,value.getY()+(float)s.body().y*w,value.getZ());
+            if(part.equals(right?"rightLeg":"leftLeg"))return toward(value,s.legSword(),0,right?.03:-.03,w);
+            if(part.equals(right?"leftLeg":"rightLeg"))return toward(value,s.legFree(),0,right?-.03:.03,w);
+        }
+        if(type==TransformType.BEND&&(arm||free))return toward(value,0,0,0,w);
+        if(type==TransformType.POSITION){
+            if(item)return toward(value,0,0,0,w);
+            // The shoulder of the pointing arm comes forward and out, so that the arm reads from the side and from behind.
+            if(free&&s.reach()>0)return new Vec3f(value.getX()+(float)((right?-1.3:1.3)*s.reach()),value.getY(),value.getZ()-(float)(2.2*s.reach()));
+            if(part.equals("body"))return new Vec3f(value.getX(),value.getY()-.72F*(float)(1-Math.cos(Math.max(Math.abs(s.legSword()),Math.abs(s.legFree()))))*w,value.getZ());
+        }
+        return value;
+    }
+    @SubscribeEvent public static void hand(RenderHandEvent e){var p=Minecraft.getInstance().player;if(p==null||e.getHand()!=InteractionHand.MAIN_HAND||ZanpakutoReleaseAnimation.active(p))return;
+        var art=benihime(p);if(art!=null){com.bleachmod.client.kido.KidoHands.hands(e,p,art);return;}
+        var v=view(p);if(v!=null)RyujinActionVisuals.hand(e.getPoseStack(),pose(p,v,e.getPartialTick()));}
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
         if(e.phase!=TickEvent.Phase.END)return;var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null){clear();return;}if(world!=mc.level){clear();world=mc.level;}if(mc.isPaused())return;lastTick=ImpactClock.ticks();
         VIEWS.values().removeIf(v->lastTick-v.start>=v.duration);MELEE.values().removeIf(v->lastTick-v.start>=v.duration);COMBOS.keySet().removeIf(id->mc.level.getEntity(id)==null);LAST_SWING.keySet().removeIf(id->mc.level.getEntity(id)==null);

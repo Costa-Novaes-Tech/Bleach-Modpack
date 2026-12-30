@@ -39,6 +39,8 @@ public final class BenihimeArtService {
     static void move(int id, int task, Vec3 from, Vec3 to, double size) { var a = ACTIVE.get(id); if (a == null || a.over) return; a.from = from; a.to = to; change(id, task, size, List.of()); }
     /** A single stitch on that body, and nothing more to tell. */
     static void stitch(ServerPlayer p, LivingEntity on) { int id = open(p, BenihimeArtS2C.MEND, on.position(), on.position(), 0); change(id, BenihimeArtS2C.MEND, 0, List.of(on)); ACTIVE.get(id).over = true; }
+    /** The six rods found nobody: a spark on the finger that goes out, and nothing more to tell. */
+    static void spark(ServerPlayer p) { ACTIVE.get(open(p, BenihimeArtS2C.RODS, p.position(), p.position(), 0)).over = true; }
     /** Of those it holds, only these stay, and its age goes on. With none left it is over, and there is nothing to end on the screen. */
     static void keep(int id, java.util.function.IntPredicate stays) { var a = ACTIVE.get(id); if (a == null || a.over) return; var left = a.targets.stream().filter(stays::test).toList(); if (left.size() == a.targets.size()) return; a.targets = left; a.changed = true; a.over = left.isEmpty(); }
     /** These were hurt on this tick. */

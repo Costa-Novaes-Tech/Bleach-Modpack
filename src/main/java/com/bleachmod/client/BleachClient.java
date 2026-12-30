@@ -84,7 +84,7 @@ public final class BleachClient {
         registerFormProperty(ModItems.ASAUCHI.get());
         registerFormProperty(ModItems.RYUJIN_JAKKA.get());
         registerFormProperty(ModItems.HYORINMARU.get());
-        registerFormProperty(ModItems.SENBONZAKURA.get()); registerFormProperty(ModItems.BENIHIME.get());
+        registerFormProperty(ModItems.SENBONZAKURA.get()); registerFormProperty(ModItems.BENIHIME.get()); registerCaneProperty();
         registerFormProperty(ModItems.NOZARASHI.get());
         ItemProperties.register(ModItems.QUINCY_BOW.get(), new net.minecraft.resources.ResourceLocation("pull"), (stack, level, entity, seed) -> {
             if (entity == null || entity.getUseItem() != stack) return 0.0F;
@@ -92,6 +92,15 @@ public final class BleachClient {
         });
         ItemProperties.register(ModItems.QUINCY_BOW.get(), new net.minecraft.resources.ResourceLocation("pulling"), (stack, level, entity, seed) -> {
             return entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F;
+        });
+    }
+
+    /** The sealed Benihime closed back into its cane: handle and wood, no blade. */
+    private static void registerCaneProperty() {
+        ItemProperties.register(ModItems.BENIHIME.get(), Reference.id("cane"), (stack, level, entity, seed) -> {
+            if (!(entity instanceof net.minecraft.client.player.AbstractClientPlayer p) || stack != p.getMainHandItem()) return 0.0F;
+            String art = com.bleachmod.client.model.SignatureActionVisuals.benihime(p);
+            return art != null && com.bleachmod.common.visual.BenihimeChoreography.caneClosed(art, com.bleachmod.client.model.SignatureActionVisuals.age(p, net.minecraft.client.Minecraft.getInstance().getFrameTime())) ? 1.0F : 0.0F;
         });
     }
 

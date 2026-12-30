@@ -37,7 +37,7 @@ Pelo código, a selada executa e cobra Reiatsu, menos Ryūjin 3 e 4, que não ex
 | Ryūjin | 1 e 2 sem efeito visual; 3 e 4 não existem | `RyujinActionVisuals` exclui `sealed_*` |
 | Hyōrinmaru | 1, 2 e 4 quase sem efeito; a 3 mostra a armadura | `ElementalTechniqueService` desvia a selada do serviço que tinha os efeitos de gelo |
 | Senbonzakura | As quatro são as pétalas da Shikai, com a espada selada | `SenbonzakuraTechniqueService.FLOWS` é dividido pelas duas formas |
-| Benihime | Fitas finas da geometria antiga; a arte nova só existe na Shikai e na Bankai. A 3 falha sem alvo na mira | `BenihimeTechniqueService.tickAction` |
+| Benihime | **Refeita em 30/12:** [como ficou](ajustes-teste/selada-benihime/ficha.md#11-como-ficou-no-jogo-3012). Antes: fitas finas da geometria antiga, e a 3 falhava sem alvo na mira | `client/kido`, `BenihimeTechniqueService` |
 | Nozarashi | Partículas, tremor e crateras | Visível, sem identidade própria |
 
 ### Gravação no jogo (25/12)

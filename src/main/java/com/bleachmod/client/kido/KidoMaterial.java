@@ -1,0 +1,119 @@
+package com.bleachmod.client.kido;
+
+import com.bleachmod.Reference;
+import com.bleachmod.client.model.RyujinSolarShader;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.*;
+import com.mojang.logging.LogUtils;
+import net.minecraft.client.renderer.*;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterShadersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+/**
+ * What the Kido is made of: hard bands of colour by heat, light that runs along the shape, an outline of dry ink around it, and tears where it is born and where it ends; and the halo, in a second pass. One call per pass for everything on screen.
+ * With a shader pack on, or if the program did not load, the same meshes go out in plain colours, worked out here: simpler, never missing.
+ */
+@Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+final class KidoMaterial {
+    /** SOLID any closed shape; BAR and SPINDLE know how far to the side of their own axis each point is; SLAB is flat; INK is the outline, seen from inside; PEN loose strokes; STEEL takes the light of the place; BALL a bar seen from its point; DUST is a soft veil that takes the light of the place too. */
+    static final int SOLID = 0, BAR = 1, SLAB = 2, INK = 3, HALO = 4, FLAT_HALO = 5, PEN = 6, STEEL = 7, SPINDLE = 8, AXIS_HALO = 9, BALL = 10, DUST = 11;
+    static final int WHITE = 0, RED = 1, YELLOW = 2, ROSE = 3, STRUCK = 4;
+    private static ShaderInstance shader;
+    private KidoMaterial() { }
+
+    @SubscribeEvent public static void register(RegisterShadersEvent e) {
+        shader = null; try { e.registerShader(new ShaderInstance(e.getResourceProvider(), Reference.id("kido_energy"), DefaultVertexFormat.NEW_ENTITY), s -> shader = s); } catch (java.io.IOException | RuntimeException error) { LogUtils.getLogger().warn("Kido material unavailable; plain colours instead", error); }
+    }
+    static final boolean PLAIN = Boolean.getBoolean("bleachmod.kidoPlain");
+    static boolean plain() { return PLAIN || shader == null || RyujinSolarShader.shaderPackActive(); }
+
+    private static final class Types extends RenderType {
+        private Types() { super("", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 0, false, false, () -> { }, () -> { }); }
+        private static final EmptyTextureStateShard MAPS = MultiTextureStateShard.builder().add(Reference.id("textures/kido/kido_noise.png"), true, false).add(Reference.id("textures/kido/kido_ramp.png"), true, false).build();
+        /** It stains a bright sky and shines on a dark one: light is added, and a part of what is behind is covered. */
+        private static final TransparencyStateShard STAIN = new TransparencyStateShard("bleachmod_kido_stain", () -> { RenderSystem.enableBlend(); RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE); }, () -> { RenderSystem.disableBlend(); RenderSystem.defaultBlendFunc(); });
+        static final RenderType BODY = create("bleachmod_kido_body", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, false, CompositeState.builder().setShaderState(new ShaderStateShard(() -> shader)).setTextureState(MAPS).setTransparencyState(NO_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_DEPTH_WRITE).createCompositeState(false));
+        static final RenderType GLOW = create("bleachmod_kido_glow", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, false, CompositeState.builder().setShaderState(new ShaderStateShard(() -> shader)).setTextureState(MAPS).setTransparencyState(STAIN).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
+        static final RenderType PLAIN_BODY = create("bleachmod_kido_plain_body", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, false, CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(NO_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_DEPTH_WRITE).createCompositeState(false));
+        static final RenderType PLAIN_GLOW = create("bleachmod_kido_plain_glow", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, false, CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(LIGHTNING_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
+    }
+
+    // ---- one frame ----
+    private static BufferBuilder body, glow; private static boolean plain; static int quads; private static double cx, cy, cz;
+    private static float[] X = {}, Y = {}, Z = {}, NX, NY, NZ, SIDE, /* before the outline or the halo leaves the shape */ BX, BY, BZ, /* how thin the bar is there */ THIN; private static KidoMesh placed; private static boolean sided;
+    static void begin(double camX, double camY, double camZ) {
+        cx = camX; cy = camY; cz = camZ; quads = 0; plain = plain(); if (body == null) { body = new BufferBuilder(1 << 20); glow = new BufferBuilder(1 << 19); } if (X.length < KidoMesh.largest) { int n = KidoMesh.largest; X = new float[n]; Y = new float[n]; Z = new float[n]; NX = new float[n]; NY = new float[n]; NZ = new float[n]; SIDE = new float[n]; BX = new float[n]; BY = new float[n]; BZ = new float[n]; THIN = new float[n]; } placed = null;
+        var format = plain ? DefaultVertexFormat.POSITION_COLOR : DefaultVertexFormat.NEW_ENTITY; body.begin(VertexFormat.Mode.QUADS, format); glow.begin(VertexFormat.Mode.QUADS, format);
+    }
+    static void end() { (plain ? Types.PLAIN_BODY : Types.BODY).end(body, VertexSorting.DISTANCE_TO_ORIGIN); (plain ? Types.PLAIN_GLOW : Types.GLOW).end(glow, VertexSorting.DISTANCE_TO_ORIGIN); }
+
+    // ---- where the next pieces go ----
+    private static double ox, oy, oz, ax, ay, az, bx, by, bz, dx, dy, dz, lx, ly, lz; private static boolean mirrored;
+    /** A bar right by the eyes of who shoots is thin there: full width this far from it, measured from its start. 0: no. */
+    static double pinch, along; /** A flat piece: it has no back to leave out. */ static boolean open; /** How much its middle leaves the straight line, per unit of its own length, squared. */ static double bendX, bendY, bendZ;
+    static void at(double x, double y, double z) { ox = x - cx; oy = y - cy; oz = z - cz; placed = null; }
+    static double away(double x, double y, double z) { x -= cx; y -= cy; z -= cz; return Math.sqrt(x * x + y * y + z * z); }
+    /** x of the mesh goes along the first axis, y along the second, z along the third, each with its own length. */
+    static void axes(double x0, double y0, double z0, double x1, double y1, double z1, double x2, double y2, double z2) { ax = x0; ay = y0; az = z0; bx = x1; by = y1; bz = z1; dx = x2; dy = y2; dz = z2; measure(); }
+    private static void measure() { placed = null; lx = Math.max(1e-9, ax * ax + ay * ay + az * az); ly = Math.max(1e-9, bx * bx + by * by + bz * bz); lz = Math.max(1e-9, dx * dx + dy * dy + dz * dz); mirrored = (ay * bz - az * by) * dx + (az * bx - ax * bz) * dy + (ax * by - ay * bx) * dz < 0; }
+    /** Along a direction (one long), so long and so thick, turned by {@code roll} around it. */
+    static void aim(double fx, double fy, double fz, double length, double thick, double roll) { aim(fx, fy, fz, length, thick, thick, roll); }
+    static void aim(double fx, double fy, double fz, double length, double tall, double wide, double roll) {
+        double rx = -fz, rz = fx, l = Math.sqrt(rx * rx + rz * rz); if (l < 1e-4) { rx = 1; rz = 0; l = 1; } rx /= l; rz /= l; double ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy, c = Math.cos(roll), s = Math.sin(roll);
+        axes(fx * length, fy * length, fz * length, (ux * c + rx * s) * tall, uy * c * tall, (uz * c + rz * s) * tall, (rx * c - ux * s) * wide, -uy * s * wide, (rz * c - uz * s) * wide);
+    }
+    /** Facing whoever looks: x to the right of the screen, y up, turned by {@code roll}. */
+    static void face(double wide, double tall, double roll) {
+        double d = Math.max(.01, Math.sqrt(ox * ox + oy * oy + oz * oz)), nx = -ox / d, ny = -oy / d, nz = -oz / d, rx = nz, rz = -nx, l = Math.max(1e-4, Math.sqrt(rx * rx + rz * rz)); rx /= l; rz /= l; double ux = ny * rz, uy = nz * rx - nx * rz, uz = -ny * rx, c = Math.cos(roll), s = Math.sin(roll);
+        axes((rx * c + ux * s) * wide, uy * s * wide, (rz * c + uz * s) * wide, (ux * c - rx * s) * tall, uy * c * tall, (uz * c - rz * s) * tall, nx * wide, ny * wide, nz * wide);
+    }
+    /** Puts it a little closer to the eyes, along the line of sight. */
+    static void nearer(double by) { double k = 1 - by / Math.max(by + .05, Math.sqrt(ox * ox + oy * oy + oz * oz)); ox *= k; oy *= k; oz *= k; placed = null; }
+
+    /**
+     * {@code torn}: 0 whole, 1.05 nothing left. {@code flow}: how far what is inside has run. {@code grow}: blocks the outline or the halo leaves the shape. {@code heat}: hotter or colder than sculpted. {@code lit}: light of the place for steel, strength for a halo. {@code tremble}: blocks.
+     */
+    static void put(KidoMesh m, int kind, int row, double torn, double flow, double grow, double heat, double lit, double tremble) {
+        if (m.quads == 0 || torn >= 1.02) return; boolean halo = kind == HALO || kind == FLAT_HALO || kind == AXIS_HALO || kind == DUST, axis = kind == BAR || kind == SPINDLE || kind == AXIS_HALO, inside = kind == INK || kind == HALO || kind == AXIS_HALO, both = open || kind == FLAT_HALO || kind == DUST || torn > 0 && !inside; if (halo && lit < .02) return;
+        place(m, axis); float g = (float) grow; if (g <= 0) { System.arraycopy(BX, 0, X, 0, m.vertices); System.arraycopy(BY, 0, Y, 0, m.vertices); System.arraycopy(BZ, 0, Z, 0, m.vertices); }
+        else for (int i = 0, k = 0; i < m.vertices; i++, k += 3) { float o = kind == INK ? g * m.ink[i] : kind == AXIS_HALO ? g * (.25F + .75F * Math.min(1, (float) Math.sqrt(m.at[k + 1] * m.at[k + 1] + m.at[k + 2] * m.at[k + 2]))) : g; o *= Math.max(.16F, THIN[i]); X[i] = BX[i] + NX[i] * o; Y[i] = BY[i] + NY[i] * o; Z[i] = BZ[i] + NZ[i] * o; }
+        var out = halo ? glow : body; int overlay = (int) (Math.max(0, torn) * 1024) | (kind * 8 + row) << 16, light = (int) Math.max(-32000, Math.min(32000, flow * 512)) & 0xFFFF | (int) Math.min(32000, tremble * 4096) << 16; float add = (float) heat, power = (float) lit; int[] c = m.corners;
+        for (int q = 0; q < c.length; q += 4) {
+            int i0 = c[q], i1 = c[q + 1], i2 = c[q + 2], i3 = c[q + 3]; if (!both) { float ex = X[i2] - X[i0], ey = Y[i2] - Y[i0], ez = Z[i2] - Z[i0], hx = X[i3] - X[i1], hy = Y[i3] - Y[i1], hz = Z[i3] - Z[i1], face = (ey * hz - ez * hy) * X[i0] + (ez * hx - ex * hz) * Y[i0] + (ex * hy - ey * hx) * Z[i0]; if (face < 0 == (inside ^ mirrored)) continue; }
+            if (plain) { fade = clamp((float) torn); plain(out, m, i0, i1, i2, i3, kind, row, torn, add, power); continue; }
+            corner(out, m, i0, kind, overlay, light, add, power); corner(out, m, i1, kind, overlay, light, add, power); corner(out, m, i2, kind, overlay, light, add, power); corner(out, m, i3, kind, overlay, light, add, power); quads++;
+        }
+    }
+    /** Every vertex in its place, once for the skin, its outline and its halo. */
+    private static void place(KidoMesh m, boolean axis) {
+        if (placed == m && (sided || !axis)) return; boolean known = placed == m; placed = m; sided = axis; int n = m.vertices;
+        if (!known) { float fox = (float) ox, foy = (float) oy, foz = (float) oz, ux = (float) (ax / lx), uy = (float) (ay / lx), uz = (float) (az / lx), vx = (float) (bx / ly), vy = (float) (by / ly), vz = (float) (bz / ly), wx = (float) (dx / lz), wy = (float) (dy / lz), wz = (float) (dz / lz), fax = (float) ax, fay = (float) ay, faz = (float) az, fbx = (float) bx, fby = (float) by, fbz = (float) bz, fdx = (float) dx, fdy = (float) dy, fdz = (float) dz, len = (float) Math.sqrt(lx), ex = (float) bendX, ey = (float) bendY, ez = (float) bendZ, start = (float) along, room = pinch > 0 ? (float) (1 / pinch) : 0; float[] at = m.at, normal = m.normal;
+            for (int i = 0, k = 0; i < n; i++, k += 3) {
+                float px = at[k], py = at[k + 1], pz = at[k + 2], qx = normal[k], qy = normal[k + 1], qz = normal[k + 2], thin = 1; if (room > 0) { thin = Math.max(.10F, Math.min(1, (start + px * len) * room)); py *= thin; pz *= thin; } THIN[i] = thin;
+                float nx = qx * ux + qy * vx + qz * wx, ny = qx * uy + qy * vy + qz * wy, nz = qx * uz + qy * vz + qz * wz, l = nx * nx + ny * ny + nz * nz; l = l < 1e-12F ? 0 : (float) (1 / Math.sqrt(l)); NX[i] = nx * l; NY[i] = ny * l; NZ[i] = nz * l; float q = px * px;
+                BX[i] = fox + px * fax + py * fbx + pz * fdx + ex * q; BY[i] = foy + px * fay + py * fby + pz * fdy + ey * q; BZ[i] = foz + px * faz + py * fbz + pz * fdz + ez * q;
+            } }
+        if (axis) { float fax = (float) ax, fay = (float) ay, faz = (float) az; for (int i = 0; i < n; i++) { float x = BX[i], y = BY[i], z = BZ[i], sx = fay * z - faz * y, sy = faz * x - fax * z, sz = fax * y - fay * x, s = (float) Math.sqrt(sx * sx + sy * sy + sz * sz); SIDE[i] = s < 1e-6F ? .5F : .5F + .5F * (NX[i] * sx + NY[i] * sy + NZ[i] * sz) / s; } }
+    }
+    private static void corner(BufferBuilder out, KidoMesh m, int i, int kind, int overlay, int light, float add, float power) {
+        float r = clamp(m.heat[i] + add), b = power; if (kind == BAR || kind == SPINDLE) b = SIDE[i]; else if (kind == AXIS_HALO) { r = power * Math.min(1, .10F + m.last[i] * 2.6F) * Math.min(1, .30F + (1 - m.last[i]) * 6); b = SIDE[i]; } out.vertex(X[i], Y[i], Z[i], r, m.last[i], clamp(b), m.flex[i], m.uv[i * 2], m.uv[i * 2 + 1], overlay, light, NX[i], NY[i], NZ[i]);
+    }
+    private static float clamp(float v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+    // ---- without the program ----
+    private static final int[][] TONES = {{0x5E6D85, 0x8494AB, 0xC9D3E2, 0xF6F9FF}, {0x8E0A1E, 0xC4142C, 0xF0384A, 0xFFB3B4}, {0xC99C1C, 0xF4D24A, 0xFFF0A0, 0xFFFCE4}, {0xA01C62, 0xE0348C, 0xF98FBC, 0xFFE9F1}}; private static final float[] STEPS = {0, .24F, .48F, .78F}; private static final int[] INKS = {0x1B2230, 0x3A0610, 0x6E5A18, 0x4A0A2C}, HALOS = {0x9FB0C8, 0xFF2A3C, 0xECF59A, 0xFF2F9C};
+    private static void plain(BufferBuilder out, KidoMesh m, int i0, int i1, int i2, int i3, int kind, int row, double torn, float add, float power) {
+        if (torn > 0 && kind != DUST && .23 + (m.last[i0] + m.last[i2]) * .27 + .16 * Math.sin(i0 * 12.9898 + i2 * 4.1) < torn) return; plain(out, m, i0, kind, row, add, power); plain(out, m, i1, kind, row, add, power); plain(out, m, i2, kind, row, add, power); plain(out, m, i3, kind, row, add, power); quads++;
+    }
+    private static void plain(BufferBuilder out, KidoMesh m, int i, int kind, int row, float add, float power) {
+        int art = row & 3, c; float a = 1; if (kind == INK || kind == PEN) c = INKS[art]; else { float x = X[i], y = Y[i], z = Z[i], facing = Math.abs(NX[i] * x + NY[i] * y + NZ[i] * z) / Math.max(.01F, (float) Math.sqrt(x * x + y * y + z * z)), across = kind == BAR || kind == SPINDLE || kind == AXIS_HALO ? 1 - Math.abs(SIDE[i] * 2 - 1) : 1 - (float) Math.sqrt(Math.max(0, 1 - facing * facing)), heat = m.heat[i] + add;
+            if (kind == HALO || kind == AXIS_HALO) { c = HALOS[art]; a = across * power * .8F; } else if (kind == FLAT_HALO) { c = HALOS[art]; a = m.heat[i] * m.heat[i] * power * .7F; } else if (kind == DUST) { c = 0xB8B2A8; a = m.heat[i] * .22F * (1 - fade); } else { if (kind == BAR || kind == BALL) heat += (across - .42F) * 1.04F; else if (kind == SOLID || kind == SPINDLE) heat *= .3F + .7F * Math.min(1, across * 3); c = tone(art, clamp(heat)); } }
+        float k = art == WHITE && kind != HALO && kind != FLAT_HALO ? power : 1; out.vertex(X[i], Y[i], Z[i]).color((c >> 16 & 255) / 255F * k, (c >> 8 & 255) / 255F * k, (c & 255) / 255F * k, clamp(a)).endVertex();
+    }
+    private static float fade;
+    private static int mix(int a, int b, float f) { int c = 0; for (int s = 0; s <= 16; s += 8) c |= (int) ((a >> s & 255) * (1 - f) + (b >> s & 255) * f) << s; return c; }
+    private static int tone(int art, float heat) { int k = 0; while (k < 3 && heat >= STEPS[k + 1]) k++; if (k == 3) return TONES[art][3]; return mix(TONES[art][k], TONES[art][k + 1], (heat - STEPS[k]) / (STEPS[k + 1] - STEPS[k])); }
+}

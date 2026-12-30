@@ -1,6 +1,6 @@
 # Benihime selada: ficha de produção (30/12/2026)
 
-**Estado:** aprovado pelo usuário em 30/12, em programação. Respostas: BS-1 vermelho, "da forma que é na obra"; BS-2 mantém 4 blocos; BS-3 folga de 1 bloco (quem está bem na mira ganha de quem está só na folga); BS-4 só o primeiro alvo.
+**Estado:** aprovado e no jogo desde 30/12, a testar pelo usuário no Mac. Respostas: BS-1 vermelho, "da forma que é na obra"; BS-2 mantém 4 blocos; BS-3 folga de 1 bloco (quem está bem na mira ganha de quem está só na folga); BS-4 só o primeiro alvo.
 
 **Pedido junto com a aprovação:** subir o nível em relação a este rascunho, com as ferramentas que forem precisas. Escolhidas: Blender sem tela (malhas, texturas e estudo das poses), um material de energia próprio (shader com ruído, faixas de cor, borda de tinta e erosão) e gravação no jogo a cada rodada. Bibliotecas de efeito de terceiros (Photon, AAA Particles) ficaram de fora para não criar dependência nova para a equipe nem risco no Mac.
 
@@ -165,3 +165,25 @@ A 24 blocos: fuso de seis lados e uma casca só, sem riscos de pena nem pedras. 
 - **3:** de lado e longe, as pranchas do fundo ficam finas.
 - **2:** o feixe passa rente ao braço livre em primeira pessoa; a mão precisa ficar baixa e à esquerda.
 - **Não testado:** placa de vídeo, shaders, som, outro jogador, canhoto, teto baixo. Os sons de hoje continuam; som próprio de Kidō é outro pedido.
+
+## 11. Como ficou no jogo (30/12)
+![Antes, rascunho e agora](jogo-antes-rascunho-agora.jpg)
+
+[Sequência em primeira pessoa e de lado](jogo-sequencia.jpg) · Vídeos gravados no jogo: [Saque](jogo-1-saque.mp4), [Byakurai](jogo-2-byakurai.mp4), [Rikujōkōrō](jogo-3-rikujokoro.mp4), [Senju](jogo-4-senju.mp4)
+
+| Parte | Onde |
+|---|---|
+| Efeitos | `client/kido`: `SealedArts` (o que o servidor contou), `SealedShow` (como cada um aparece), `KidoMesh` e `KidoMaterial` |
+| Material de energia | `shaders/core/kido_energy`: faixas de cor por calor, fluxo, rasgo com borda de tinta, contorno de pincel seco e halo. Com pacote do Oculus, ou se o shader falhar, as mesmas malhas saem em cor simples |
+| Peças e texturas | `kido/benihime.kdm`, `textures/kido`. Geradores: `gerador/malhas.py` (rodar com o Python do Blender, `pip install bpy`) e `gerador/texturas.py`, cada um com o arquivo ou a pasta de saída como argumento |
+| Mãos e bengala | `client/kido/KidoHands` (mão livre em primeira pessoa, ponta dos dedos e da bengala), `benihime_cane_closed.json` |
+| Corpo | `BenihimeChoreography`, `SignatureActionVisuals` |
+| Servidor | `BenihimeTechniqueService`: avisos de imagem e folga de 1 bloco na mira da 3. Protocolo 2.59 |
+
+**Diferente da ficha:** o centro da estrela subiu de 1,85 para 2,2 blocos, com a mesma altura total. O Senju usa 2.600 faces, não 1.500.
+
+**Custo medido** (mediana de processador por quadro, sem placa de vídeo): Saque 0,18 ms; Byakurai 0,18; Rikujōkōrō 0,26; Senju 0,39, e 0,45 em primeira pessoa. A 2 e a 3 passam do teto da ficha por 0,03 e 0,01 ms.
+
+**Não testado:** placa de vídeo real, Oculus com pacote de shader, segundo jogador, movimento reduzido em jogo para o tremor do Senju, teto baixo.
+
+**Limites conhecidos:** a 24 blocos, de lado, as pranchas ficam finas; de costas, a cabeça cobre parte do braço que dispara.

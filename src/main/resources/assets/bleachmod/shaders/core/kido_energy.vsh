@@ -1,0 +1,38 @@
+#version 150
+#moj_import <fog.glsl>
+// Solid Kido. Everything arrives relative to the camera, already in its place.
+in vec3 Position;
+in vec4 Color; // heat, what is left last, light of the place or strength, flex
+in vec2 UV0;   // along and across, in blocks
+in ivec2 UV1;  // how much is torn / 1024, kind * 8 + palette
+in ivec2 UV2;  // flow / 512, tremble / 4096 of a block
+in vec3 Normal;
+uniform mat4 ModelViewMat;
+uniform mat4 ProjMat;
+uniform mat3 IViewRotMat;
+uniform int FogShape;
+out float kidoDistance;
+out vec4 kidoChannels;
+out vec2 kidoUV;
+out vec3 kidoNormal;
+out vec3 kidoEye;
+out float kidoTorn;
+out float kidoFlow;
+flat out int kidoKind;
+flat out int kidoPalette;
+void main() {
+    float flow = float(UV2.x) / 512.0;
+    // The outline and the skin share the same wave, or ink would come loose from light.
+    float wave = 0.6 * sin(UV0.x * 5.1 + flow * 7.0 + UV0.y * 12.5664) + 0.4 * sin(UV0.x * 11.7 + flow * 12.0 - UV0.y * 25.1327);
+    vec3 at = Position + Normal * (wave * Color.a * float(UV2.y) / 4096.0);
+    gl_Position = ProjMat * ModelViewMat * vec4(at, 1.0);
+    kidoDistance = fog_distance(ModelViewMat, at, FogShape);
+    kidoChannels = Color;
+    kidoUV = UV0;
+    kidoNormal = Normal;
+    kidoEye = -at;
+    kidoTorn = float(UV1.x) / 1024.0;
+    kidoFlow = flow;
+    kidoKind = UV1.y / 8;
+    kidoPalette = UV1.y - kidoKind * 8;
+}
