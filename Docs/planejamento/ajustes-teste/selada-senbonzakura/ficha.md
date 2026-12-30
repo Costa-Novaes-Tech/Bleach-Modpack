@@ -1,6 +1,7 @@
 # Senbonzakura selada: ficha de produção (30/12/2026)
 
-**Estado:** desenho, à espera da aprovação do usuário. Nada foi programado.
+**Estado:** aprovado pelo usuário em 30/12 com as recomendações (SS-1 A, SS-2 sim, SS-3 tendão, SS-4 em pé, SS-5 sim); em produção.
+**Dois ajustes na aprovação:** no Corte Único fica só o fio do arco, com o miolo quase vazio (cheio, parecia "Shikai branca"); no Corte do Tendão sai o anel com pontas e o destaque vai para os cortes nos tornozelos. O texto e a prancha abaixo são de antes desses ajustes.
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade) · Como é hoje: [gravação](../selada-senbonzakura-antes.jpg)
 
 **Decisão do usuário (25/12):** a selada deixa de usar pétalas e ganha técnicas de espada. Quem já comprou os espaços continua com eles.
