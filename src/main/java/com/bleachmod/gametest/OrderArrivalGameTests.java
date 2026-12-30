@@ -188,6 +188,8 @@ public final class OrderArrivalGameTests {
         var giants = fight.hollows();
         h.assertTrue(giants.size() == 1 && giants.get(0) instanceof com.bleachmod.entity.StoryMenosEntity && order.required == 1, "One Menos");
         Mob giant = giants.get(0);
+        Vec3 facing = Vec3.directionFromRotation(0, giant.yBodyRot), toPlayer = s.player.position().subtract(giant.position()).multiply(1, 0, 1).normalize();
+        h.assertTrue(facing.dot(toPlayer) > .95, "It must come out facing the player");
         h.assertTrue(giant.getMaxHealth() == 600 && giant.getHealth() == 600, "Health " + giant.getMaxHealth());
         h.assertTrue(giant.getAttributeBaseValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
                 == com.bleachmod.entity.StoryMenosEntity.STOMP_DAMAGE, "Its own damage stays");

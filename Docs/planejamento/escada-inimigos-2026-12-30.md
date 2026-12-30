@@ -63,6 +63,9 @@ Lido em fonte secundária, **sem quadro visto e sem capítulo conferido** (a Ble
 | Limite | um por dia do jogo; não aparece em lugar fechado |
 
 **Como ficou na programação**
+
+![O aviso, o diário, a chegada e a luta](ajustes-teste/gillian-no-jogo.jpg)
+
 - A oferta mostra o nome "Gillian" e o aviso "Perigo: é um Menos Grande"; no diário, a classe aparece como "Gillian · perigo". Dá para dispensar, como qualquer ordem.
 - Aparece do arco 2 ao 4. A vida acompanha o arco na mesma proporção (600, 822 e 1.151). No arco 3 a escada pede que ele fique mais frequente; isso será ajustado quando houver Adjuchas para ocupar o lugar de raro.
 - Só é sorteado onde há espaço aberto para os 9 blocos de altura. Sem espaço, vem uma ordem comum e a cota do dia não é gasta.

@@ -343,6 +343,11 @@ public final class OrderArrivalDirector implements OrderHooks.ArrivalDirector {
         Mob mob = HollowSpawner.spawn(p, entityType(slot), anchor, minimum, maximum, others(s), created -> {
             HollowSpawner.tagOrder(created, p, o.id);
             created.getPersistentData().putUUID(TAG_STAGED, s.token);
+            // It comes out facing its hunter. Turned before it enters the level: without AI, clients keep the first yaw they get.
+            float yaw = (float) Math.toDegrees(Math.atan2(created.getX() - p.getX(), p.getZ() - created.getZ()));
+            created.setYRot(yaw);
+            created.setYBodyRot(yaw);
+            created.setYHeadRot(yaw);
             // Listed before the mob enters the level: unlisted order mobs are dropped on join.
             o.actors.add(created.getUUID());
         });
