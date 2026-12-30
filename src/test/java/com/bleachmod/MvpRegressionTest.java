@@ -50,6 +50,8 @@ public final class MvpRegressionTest {
         test("Benihime last seam stays inside its area",com.bleachmod.common.visual.CrimsonSeamRegression::lastSeamStaysInsideItsArea);
         test("Each pulse of the last stitch closes its section",com.bleachmod.common.visual.CrimsonSeamRegression::eachPulseClosesItsSection);
         test("Benihime sews bodies on the ticks of its rules",com.bleachmod.common.visual.CrimsonSeamRegression::bodiesAreSewnOnTheirTicks);
+        test("Sealed Senbonzakura art packets round trip and refuse bad values",com.bleachmod.common.visual.SteelArtRegression::packets);
+        test("Area warnings take the steel motif and nothing past it",com.bleachmod.common.visual.SteelArtRegression::warningMotif);
         test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
         test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);
         test("Ikka swords come from every side",com.bleachmod.common.visual.SenkeiRegression::swordsComeFromEverySide);
@@ -2139,7 +2141,7 @@ public final class MvpRegressionTest {
                 }
                 eq(0F,com.bleachmod.common.visual.SignatureChoreography.sample(entry.getKey(),end,end,1).weight());
             }
-            eq(23,com.bleachmod.common.visual.SignatureChoreography.LENGTHS.size());
+            eq(27,com.bleachmod.common.visual.SignatureChoreography.LENGTHS.size());
         });
         test("Remaining releases recover to neutral and reject invalid time", () -> {
             for(String identity:List.of("senbonzakura","benihime","asauchi"))for(int length:new int[]{24,60}){

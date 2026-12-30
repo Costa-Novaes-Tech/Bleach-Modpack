@@ -222,7 +222,7 @@ public final class KidoHands {
         return new Matrix4f().translate(to).rotate(turn).translate(-grip.x, -grip.y, -grip.z);
     }
 
-    private record Hand(Vector3f at, Vector3f along) { }
+    record Hand(Vector3f at, Vector3f along) { }
     private static Hand free(AbstractClientPlayer p, String kind, float age, float partial) {
         float side = p.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
         var now = BenihimeChoreography.spline(switch (kind) { case "cane_draw" -> CANE_FREE; case "byakurai" -> BYAKURAI_FREE; default -> RODS_FREE; }, age);
@@ -273,7 +273,7 @@ public final class KidoHands {
             for (int i = 0; i < 2; i++) FINGERS[right][i] = box(i == 0 ? -1.45F : .25F, END - .1F, -.6F, 1.2F, FINGER + .1F, 1.2F, right == 1 ? 43 : 35, right == 1 ? 27 : 59, 64, 64);
     }
 
-    private static void arm(PoseStack pose, MultiBufferSource buffers, AbstractClientPlayer player, Hand hand, boolean right, boolean fingers, int light) {
+    static void arm(PoseStack pose, MultiBufferSource buffers, AbstractClientPlayer player, Hand hand, boolean right, boolean fingers, int light) {
         var renderer = (PlayerRenderer) Minecraft.getInstance().getEntityRenderDispatcher().<AbstractClientPlayer>getRenderer(player);
         var model = renderer.getModel();
         Vector3f y = new Vector3f(hand.along).negate();

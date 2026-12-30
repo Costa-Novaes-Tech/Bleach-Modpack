@@ -27,7 +27,7 @@ public final class GroundGlyph {
     private static final int MAX = 24, SWEEP = 5, FLASH = 2, FADE = 12, MARK = 15; private static final float CELL = .125F; 
     /** Nothing, faint texture, line of the motif, outline. */
     private static final byte NONE = 0, FAINT = 1, LINE = 2, RIM = 3, GONE = -1;
-    private static final int[][] COLORS = {{0xFF8FBF, 0xFFE3EF}, {0x6FC8F2, 0xE6FBFF}, {0xF0661E, 0xFFD36B}, {0xB5122B, 0xFF9AA6}, {0xB9A58A, 0xFFF1D6}, {0x4FA8FF, 0xE0F2FF}, {0x7D2BD6, 0xE3C4FF}, {0xE0348C, 0xFFD9E6}};
+    private static final int[][] COLORS = {{0xFF8FBF, 0xFFE3EF}, {0x6FC8F2, 0xE6FBFF}, {0xF0661E, 0xFFD36B}, {0xB5122B, 0xFF9AA6}, {0xB9A58A, 0xFFF1D6}, {0x4FA8FF, 0xE0F2FF}, {0x7D2BD6, 0xE3C4FF}, {0xE0348C, 0xFFD9E6}, {0x9DAABC, 0xFBFCFF}};
     private static final int CONTRAST = 0xFFFFFF, CONTRAST_INSIDE = 0xFFD400;
     private static final class CellType extends RenderType {
         private CellType() { super("", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 0, false, true, () -> { }, () -> { }); }
@@ -55,7 +55,7 @@ public final class GroundGlyph {
         boolean own = m.source() == mc.player.getId(); g.outlineOnly = !m.risk() && !asRival; g.dim = own || m.risk() ? 1 : .5F; // IF-12: complete only for who is at risk
         if (m.area().aimed()) { aimed(mc, m, g); return g; }
         var area = m.area(); double[] box = area.bounds(); double size = (box[2] - box[0]) * (box[3] - box[1]); if (area.shape() >= WarningArea.LINE) size = area.reach() * (area.width() + area.slope() * (area.shape() == WarningArea.CONE ? area.reach() : 0));
-        double cell = size < 170 ? CELL : size < 800 ? CELL * 2 : CELL * 4, thick = Math.max(.2, cell * 1.1); g.cell = (float) cell; g.room(1024); var ground = new Ground(mc, m, cell < .5 ? .5 : 1);
+        double cell = size < 170 ? CELL : size < 800 ? CELL * 2 : CELL * 4, thick = m.motif() == AreaWarningS2C.STEEL ? cell * 1.15 : Math.max(.2, cell * 1.1); g.cell = (float) cell; g.room(1024); var ground = new Ground(mc, m, cell < .5 ? .5 : 1);
         for (int i = (int) Math.floor(box[0] / cell); i <= box[2] / cell; i++) for (int j = (int) Math.floor(box[1] / cell); j <= box[3] / cell; j++) {
             double px = (i + .5) * cell, pz = (j + .5) * cell; if (area.shape() != WarningArea.BEAM && !area.contains(px, Mth.clamp(0, area.low(), area.high()), pz)) continue;
             double py = 0, a = Math.atan2(area.side(px, pz), area.ahead(px, pz)) / (Math.PI * 2) + .5; if (area.shape() == WarningArea.BEAM) { py = ground.height(px, pz); if (Double.isNaN(py) || !area.contains(px, py, pz)) continue; }

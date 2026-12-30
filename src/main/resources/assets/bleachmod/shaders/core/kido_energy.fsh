@@ -13,7 +13,7 @@ in vec3 kidoNormal;
 in vec3 kidoEye;
 in float kidoTorn;
 in float kidoFlow;
-flat in int kidoKind;    // 0 any solid, 1 bar, 2 slab, 3 outline, 4 halo, 5 flat halo, 6 pen, 7 steel, 8 spindle, 9 halo of bar and spindle, 10 ball: a bar seen from its point, 11 dust, a soft veil
+flat in int kidoKind;    // 0 any solid, 1 bar, 2 slab, 3 outline, 4 halo, 5 flat halo, 6 pen, 7 steel, 8 spindle, 9 halo of bar and spindle, 10 ball: a bar seen from its point, 11 dust, a soft veil, 12 spark, hot metal
 flat in int kidoPalette; // 0 steel, 1 red, 2 yellow, 3 rose; 4 more: the frame of the blow, white and ink
 out vec4 fragColor;
 
@@ -55,6 +55,8 @@ void main() {
         color = ink;
     } else if (kidoKind == 6) {
         color = ink;
+    } else if (kidoKind == 12) {
+        color = kidoChannels.r > 0.72 ? vec3(1.0, 0.953, 0.839) : kidoChannels.r > 0.4 ? vec3(1.0, 0.824, 0.478) : vec3(1.0, 0.541, 0.180);
     } else {
         if (kidoKind != 1 && kidoKind != 8) across = 1.0 - sqrt(max(0.0, 1.0 - facing * facing));
         float current = texture(Sampler0, vec2(kidoUV.x * (kidoKind == 1 ? 0.21 : 0.33) + kidoFlow, kidoUV.y * (kidoKind == 1 ? 1.0 : 0.75))).b - 0.5;
@@ -67,6 +69,6 @@ void main() {
         color = tone(max(heat, 0.105), art);
         if (torn > 0.5) color = left < 0.022 ? ink : left < 0.07 ? tone(0.24, art) : left < 0.105 ? tone(0.97, art) : color;
     }
-    if (art == 0) color *= kidoChannels.b; // steel only gives back the light of the place
+    if (art == 0 && kidoKind != 12) color *= kidoChannels.b; // steel only gives back the light of the place
     fragColor = linear_fog(vec4(color * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor);
 }

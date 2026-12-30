@@ -57,6 +57,7 @@ public final class TechniqueDefinitions {
         for (String form : List.of("sealed", "shikai", "bankai")) {
             boolean bankai = form.equals("bankai");
             String[] ids = bankai ? new String[]{"five_cuts", "floral_garden", "senkei", "hakuteiken"}
+                    : form.equals("sealed") ? new String[]{"single_cut", "senka", "tendon_cut", "still_blade"}
                     : new String[]{"petal_cut", "petal_stream", "petal_convergence", "petal_guard"};
             float[] costs = bankai ? new float[]{25,35,25,40} : new float[]{10,15,20,18};
             int[] cooldowns = bankai ? new int[]{160,400,240,300} : new int[]{60,100,140,180};

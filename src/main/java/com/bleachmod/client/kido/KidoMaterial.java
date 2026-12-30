@@ -18,8 +18,8 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 final class KidoMaterial {
-    /** SOLID any closed shape; BAR and SPINDLE know how far to the side of their own axis each point is; SLAB is flat; INK is the outline, seen from inside; PEN loose strokes; STEEL takes the light of the place; BALL a bar seen from its point; DUST is a soft veil that takes the light of the place too. */
-    static final int SOLID = 0, BAR = 1, SLAB = 2, INK = 3, HALO = 4, FLAT_HALO = 5, PEN = 6, STEEL = 7, SPINDLE = 8, AXIS_HALO = 9, BALL = 10, DUST = 11;
+    /** SOLID any closed shape; BAR and SPINDLE know how far to the side of their own axis each point is; SLAB is flat; INK is the outline, seen from inside; PEN loose strokes; STEEL takes the light of the place; BALL a bar seen from its point; DUST is a soft veil that takes the light of the place too; SPARK is hot metal, orange to white, with a light of its own. */
+    static final int SOLID = 0, BAR = 1, SLAB = 2, INK = 3, HALO = 4, FLAT_HALO = 5, PEN = 6, STEEL = 7, SPINDLE = 8, AXIS_HALO = 9, BALL = 10, DUST = 11, SPARK = 12;
     static final int WHITE = 0, RED = 1, YELLOW = 2, ROSE = 3, STRUCK = 4;
     private static ShaderInstance shader;
     private KidoMaterial() { }
@@ -54,7 +54,28 @@ final class KidoMaterial {
     private static double ox, oy, oz, ax, ay, az, bx, by, bz, dx, dy, dz, lx, ly, lz; private static boolean mirrored;
     /** A bar right by the eyes of who shoots is thin there: full width this far from it, measured from its start. 0: no. */
     static double pinch, along; /** A flat piece: it has no back to leave out. */ static boolean open; /** How much its middle leaves the straight line, per unit of its own length, squared. */ static double bendX, bendY, bendZ;
-    static void at(double x, double y, double z) { ox = x - cx; oy = y - cy; oz = z - cz; placed = null; }
+    /**
+     * A way to lay a mesh along instead of three axes: its x, 0 to 1, runs from the first of these places to the last; there, y goes up and z to the side, in blocks times the two sizes. {@code thin}: what is left of the outline.
+     * Places are in the world. The one who fills it may keep it for the next one: it is read at once.
+     */
+    static final class Rail {
+        static final int MOST = 48; int n; final double[][] at = new double[MOST][3]; final float[][] up = new float[MOST][3], side = new float[MOST][3]; final float[] tall = new float[MOST], wide = new float[MOST], thin = new float[MOST];
+        void clear() { n = 0; }
+        /** The next place, how big the mesh is there, up and to the side, and both directions, of length 1. */
+        void add(double x, double y, double z, double tall, double wide, double thin, double ux, double uy, double uz, double sx, double sy, double sz) {
+            if (n >= MOST) return; at[n][0] = x; at[n][1] = y; at[n][2] = z; up[n][0] = (float) ux; up[n][1] = (float) uy; up[n][2] = (float) uz; side[n][0] = (float) sx; side[n][1] = (float) sy; side[n][2] = (float) sz; this.tall[n] = (float) tall; this.wide[n] = (float) wide; this.thin[n++] = (float) thin;
+        }
+    }
+    private static Rail rail;
+    static void along(Rail r) { rail = r; placed = null; double[] a = r.at[0], b = r.at[Math.min(1, r.n - 1)]; float[] u = r.up[0], s = r.side[0]; double x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2]; mirrored = (y * u[2] - z * u[1]) * s[0] + (z * u[0] - x * u[2]) * s[1] + (x * u[1] - y * u[0]) * s[2] < 0; }
+    private static void lay(KidoMesh m, Rail r) {
+        int last = r.n - 1; float[] at = m.at, normal = m.normal; for (int i = 0, k = 0; i < m.vertices; i++, k += 3) {
+            float px = Math.max(0, Math.min(1, at[k])) * last; int a = Math.min(last - 1, (int) px), b = a + 1; float f = px - a, g = 1 - f; double[] pa = r.at[a], pb = r.at[b]; float[] ua = r.up[a], ub = r.up[b], sa = r.side[a], sb = r.side[b]; float tall = r.tall[a] * g + r.tall[b] * f, wide = r.wide[a] * g + r.wide[b] * f, py = at[k + 1] * tall, pz = at[k + 2] * wide, ux = ua[0] * g + ub[0] * f, uy = ua[1] * g + ub[1] * f, uz = ua[2] * g + ub[2] * f, sx = sa[0] * g + sb[0] * f, sy = sa[1] * g + sb[1] * f, sz = sa[2] * g + sb[2] * f;
+            float tx = (float) (pb[0] - pa[0]), ty = (float) (pb[1] - pa[1]), tz = (float) (pb[2] - pa[2]), tl = tx * tx + ty * ty + tz * tz; tl = tl < 1e-9F ? 0 : (float) (normal[k] / (tl * last)); float qy = normal[k + 1] / Math.max(1e-4F, tall), qz = normal[k + 2] / Math.max(1e-4F, wide), nx = tx * tl + ux * qy + sx * qz, ny = ty * tl + uy * qy + sy * qz, nz = tz * tl + uz * qy + sz * qz, l = nx * nx + ny * ny + nz * nz; l = l < 1e-12F ? 0 : (float) (1 / Math.sqrt(l)); NX[i] = nx * l; NY[i] = ny * l; NZ[i] = nz * l; THIN[i] = r.thin[a] * g + r.thin[b] * f;
+            BX[i] = (float) (pa[0] * g + pb[0] * f - cx) + ux * py + sx * pz; BY[i] = (float) (pa[1] * g + pb[1] * f - cy) + uy * py + sy * pz; BZ[i] = (float) (pa[2] * g + pb[2] * f - cz) + uz * py + sz * pz;
+        }
+    }
+    static void at(double x, double y, double z) { rail = null; ox = x - cx; oy = y - cy; oz = z - cz; placed = null; }
     static double away(double x, double y, double z) { x -= cx; y -= cy; z -= cz; return Math.sqrt(x * x + y * y + z * z); }
     /** x of the mesh goes along the first axis, y along the second, z along the third, each with its own length. */
     static void axes(double x0, double y0, double z0, double x1, double y1, double z1, double x2, double y2, double z2) { ax = x0; ay = y0; az = z0; bx = x1; by = y1; bz = z1; dx = x2; dy = y2; dz = z2; measure(); }
@@ -89,7 +110,7 @@ final class KidoMaterial {
     }
     /** Every vertex in its place, once for the skin, its outline and its halo. */
     private static void place(KidoMesh m, boolean axis) {
-        if (placed == m && (sided || !axis)) return; boolean known = placed == m; placed = m; sided = axis; int n = m.vertices;
+        if (placed == m && (sided || !axis)) return; if (rail != null) { placed = m; sided = true; lay(m, rail); return; } boolean known = placed == m; placed = m; sided = axis; int n = m.vertices;
         if (!known) { float fox = (float) ox, foy = (float) oy, foz = (float) oz, ux = (float) (ax / lx), uy = (float) (ay / lx), uz = (float) (az / lx), vx = (float) (bx / ly), vy = (float) (by / ly), vz = (float) (bz / ly), wx = (float) (dx / lz), wy = (float) (dy / lz), wz = (float) (dz / lz), fax = (float) ax, fay = (float) ay, faz = (float) az, fbx = (float) bx, fby = (float) by, fbz = (float) bz, fdx = (float) dx, fdy = (float) dy, fdz = (float) dz, len = (float) Math.sqrt(lx), ex = (float) bendX, ey = (float) bendY, ez = (float) bendZ, start = (float) along, room = pinch > 0 ? (float) (1 / pinch) : 0; float[] at = m.at, normal = m.normal;
             for (int i = 0, k = 0; i < n; i++, k += 3) {
                 float px = at[k], py = at[k + 1], pz = at[k + 2], qx = normal[k], qy = normal[k + 1], qz = normal[k + 2], thin = 1; if (room > 0) { thin = Math.max(.10F, Math.min(1, (start + px * len) * room)); py *= thin; pz *= thin; } THIN[i] = thin;
@@ -110,8 +131,8 @@ final class KidoMaterial {
     }
     private static void plain(BufferBuilder out, KidoMesh m, int i, int kind, int row, float add, float power) {
         int art = row & 3, c; float a = 1; if (kind == INK || kind == PEN) c = INKS[art]; else { float x = X[i], y = Y[i], z = Z[i], facing = Math.abs(NX[i] * x + NY[i] * y + NZ[i] * z) / Math.max(.01F, (float) Math.sqrt(x * x + y * y + z * z)), across = kind == BAR || kind == SPINDLE || kind == AXIS_HALO ? 1 - Math.abs(SIDE[i] * 2 - 1) : 1 - (float) Math.sqrt(Math.max(0, 1 - facing * facing)), heat = m.heat[i] + add;
-            if (kind == HALO || kind == AXIS_HALO) { c = HALOS[art]; a = across * power * .8F; } else if (kind == FLAT_HALO) { c = HALOS[art]; a = m.heat[i] * m.heat[i] * power * .7F; } else if (kind == DUST) { c = 0xB8B2A8; a = m.heat[i] * .22F * (1 - fade); } else { if (kind == BAR || kind == BALL) heat += (across - .42F) * 1.04F; else if (kind == SOLID || kind == SPINDLE) heat *= .3F + .7F * Math.min(1, across * 3); c = tone(art, clamp(heat)); } }
-        float k = art == WHITE && kind != HALO && kind != FLAT_HALO ? power : 1; out.vertex(X[i], Y[i], Z[i]).color((c >> 16 & 255) / 255F * k, (c >> 8 & 255) / 255F * k, (c & 255) / 255F * k, clamp(a)).endVertex();
+            if (kind == HALO || kind == AXIS_HALO) { c = HALOS[art]; a = across * power * .8F; } else if (kind == FLAT_HALO) { c = HALOS[art]; a = m.heat[i] * m.heat[i] * power * .7F; } else if (kind == DUST) { c = 0xB8B2A8; a = m.heat[i] * .22F * (1 - fade); } else if (kind == SPARK) c = heat > .72F ? 0xFFF3D6 : heat > .4F ? 0xFFD27A : 0xFF8A2E; else { if (kind == BAR || kind == BALL) heat += (across - .42F) * 1.04F; else if (kind == SOLID || kind == SPINDLE) heat *= .3F + .7F * Math.min(1, across * 3); c = tone(art, clamp(heat)); } }
+        float k = art == WHITE && kind != SPARK && kind != HALO && kind != FLAT_HALO ? power : 1; out.vertex(X[i], Y[i], Z[i]).color((c >> 16 & 255) / 255F * k, (c >> 8 & 255) / 255F * k, (c & 255) / 255F * k, clamp(a)).endVertex();
     }
     private static float fade;
     private static int mix(int a, int b, float f) { int c = 0; for (int s = 0; s <= 16; s += 8) c |= (int) ((a >> s & 255) * (1 - f) + (b >> s & 255) * f) << s; return c; }

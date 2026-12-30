@@ -7,6 +7,7 @@ import java.util.Map;
 public final class SignatureChoreography {
     public static final Map<String,Integer> LENGTHS=Map.ofEntries(
         Map.entry("petal_cut",FlowTimeline.PETAL_CUT.pose),Map.entry("five_cuts",FlowTimeline.PETAL_FIVE.pose),Map.entry("petal_stream",FlowTimeline.PETAL_STREAM.pose),Map.entry("petal_convergence",FlowTimeline.PETAL_CONVERGENCE.pose),Map.entry("petal_guard",FlowTimeline.PETAL_GUARD.pose),
+        Map.entry("single_cut",28),Map.entry("senka",52),Map.entry("tendon_cut",27),Map.entry("still_blade",65),
         Map.entry("floral_garden",16),Map.entry("floral_bloom",16),Map.entry("senkei",24),Map.entry("ikka_senjinka",26),Map.entry("hakuteiken",26),
         Map.entry("cane_draw",16),Map.entry("byakurai",18),Map.entry("six_rods",20),Map.entry("gigai",12),Map.entry("senju_koten_taiho",34),Map.entry("nake",15),Map.entry("shield",12),Map.entry("shibari",20),Map.entry("hiasobi",28),Map.entry("dissection",24),Map.entry("reconstruction",30),Map.entry("final_stitch",60),Map.entry("path",6));
     /** No gesture is longer; both sides refuse one that is. */

@@ -13,12 +13,13 @@ import java.util.*;
 import java.util.zip.GZIPInputStream;
 
 /**
- * The sculpted pieces of the Kido: one small file, read once, kept as plain arrays. Each vertex has a place, a normal, a texture place and four channels: how hot it is, what of it is left last when it tears, how much it trembles, and how wide its outline is.
+ * The sculpted pieces of the Kido and of the sealed sword arts: small files, read once, kept as plain arrays. Each vertex has a place, a normal, a texture place and four channels: how hot it is, what of it is left last when it tears, how much it trembles, and how wide its outline is.
  * A mesh asked for before the file is read, or that is not in it, is empty: it draws nothing.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class KidoMesh {
-    private static final Map<String, KidoMesh> ALL = new HashMap<>(); static int largest = 1024;
+    /** One for each Zanpakuto; a name belongs to one of them only. */
+    private static final List<String> FILES = List.of("benihime", "senbonzakura"); private static final Map<String, KidoMesh> ALL = new HashMap<>(); static int largest = 1024;
     final String name; int vertices, quads; float[] at = {}, normal = {}, uv = {}, heat = {}, last = {}, flex = {}, ink = {}; int[] corners = {};
     private KidoMesh(String name) { this.name = name; }
 
@@ -27,9 +28,9 @@ public final class KidoMesh {
     static KidoMesh[] of(String name, int many) { var all = new KidoMesh[many]; for (int i = 0; i < many; i++) all[i] = of(name + i); return all; }
 
     @SubscribeEvent public static void listen(RegisterClientReloadListenersEvent e) {
-        e.registerReloadListener(new SimplePreparableReloadListener<byte[]>() {
-            @Override protected byte[] prepare(ResourceManager from, ProfilerFiller p) { try (var in = new GZIPInputStream(from.open(Reference.id("kido/benihime.kdm")))) { return in.readAllBytes(); } catch (IOException error) { LogUtils.getLogger().warn("Kido meshes unavailable", error); return new byte[0]; } }
-            @Override protected void apply(byte[] data, ResourceManager from, ProfilerFiller p) { try { read(data); } catch (IOException | RuntimeException error) { LogUtils.getLogger().warn("Kido meshes unreadable", error); } }
+        e.registerReloadListener(new SimplePreparableReloadListener<List<byte[]>>() {
+            @Override protected List<byte[]> prepare(ResourceManager from, ProfilerFiller p) { var all = new ArrayList<byte[]>(); for (String file : FILES) try (var in = new GZIPInputStream(from.open(Reference.id("kido/" + file + ".kdm")))) { all.add(in.readAllBytes()); } catch (IOException error) { LogUtils.getLogger().warn("Kido meshes of {} unavailable", file, error); } return all; }
+            @Override protected void apply(List<byte[]> all, ResourceManager from, ProfilerFiller p) { for (var data : all) try { read(data); } catch (IOException | RuntimeException error) { LogUtils.getLogger().warn("Kido meshes unreadable", error); } }
         });
     }
     private static void read(byte[] data) throws IOException {

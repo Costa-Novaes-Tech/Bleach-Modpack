@@ -217,7 +217,7 @@ public final class BenihimeChoreography {
      * The shortest turn from one direction to the other, as the Z, Y, X angles the bone takes. Shortest, so that the hook never flips
      * over while the blade sweeps across.
      */
-    private static Vec3 turn(Vec3 from, Vec3 to) {
+    static Vec3 turn(Vec3 from, Vec3 to) {
         Vec3 axis = from.cross(to); double c = from.dot(to), k = 1 / Math.max(1e-4, 1 + c);
         double m00 = c + axis.x * axis.x * k, m10 = axis.x * axis.y * k + axis.z, m20 = axis.x * axis.z * k - axis.y;
         double m21 = axis.y * axis.z * k + axis.x, m22 = c + axis.z * axis.z * k;

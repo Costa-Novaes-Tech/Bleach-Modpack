@@ -73,10 +73,12 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
                 if(motion.previous==1)draw(pose,buffers,light,"cane_grip",.78F,.59F,.27F);
                 pose.popPose();return;
             }
-            draw(pose,buffers,light,"scabbard",sakura ? .93F : ice ? .12F : fire ? .13F : .2F,sakura ? .92F : ice ? .32F : fire ? .08F : .2F,sakura ? .96F : ice ? .38F : fire ? .07F : .22F);
+            draw(pose,buffers,light,"scabbard",sakura ? .353F : ice ? .12F : fire ? .13F : .2F,sakura ? .071F : ice ? .32F : fire ? .08F : .2F,sakura ? .149F : ice ? .38F : fire ? .07F : .22F); // his is dark red, #5A1226
             draw(pose,buffers,light,"fittings",.65F,.53F,.22F);
-            if (motion.previous == 1) {
-                float p = motion.progress(player.tickCount,partial); pose.pushPose(); // Drawn: the grip leaves the mouth with the hand's snap. Sheathed: it seats with a short click.
+            var steel = sakura ? SignatureActionVisuals.steel(player) : null; // in the Senka the sword is at the waist while the slot stays drawn
+            boolean rests = steel != null && com.bleachmod.common.visual.SteelChoreography.sheathed(steel, SignatureActionVisuals.age(player, partial));
+            if (motion.previous == 1 || rests) {
+                float p = rests ? 1 : motion.progress(player.tickCount,partial); pose.pushPose(); // Drawn: the grip leaves the mouth with the hand's snap. Sheathed: it seats with a short click.
                 pose.translate(0,0,-.18 * com.bleachmod.common.visual.PostureStance.drawOffset(p));
                 draw(pose,buffers,light,"grip",sakura ? .55F : ice ? .15F : .18F,sakura ? .36F : ice ? .65F : .16F,sakura ? .66F : ice ? .75F : .16F);
                 draw(pose,buffers,light,"wrap",ice ? .88F : .38F,ice ? .94F : .3F,ice ? 1 : .26F);

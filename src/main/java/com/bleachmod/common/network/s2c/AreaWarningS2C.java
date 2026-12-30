@@ -14,12 +14,12 @@ import java.util.function.Supplier;
  * {@code risk}: it can hurt who receives this packet.
  */
 public record AreaWarningS2C(int id, int source, int motif, WarningArea area, Vec3 center, float eye, float body, int fill, int hold, int age, boolean risk) {
-    public static final int PETAL = 0, ICE = 1, FIRE = 2, STITCH = 3, CRACK = 4, STAR = 5, CLAW = 6, SENJU = 7;
+    public static final int PETAL = 0, ICE = 1, FIRE = 2, STITCH = 3, CRACK = 4, STAR = 5, CLAW = 6, SENJU = 7, STEEL = 8;
     /** Below ten ticks there is no time to react, so the attack must not announce itself (IF-14). */
     public static final int MIN_FILL = 10, MAX_FILL = 200;
     public static final float NO_WALLS = -1;
     public boolean valid() {
-        return id > 0 && source >= 0 && motif >= PETAL && motif <= SENJU && area.valid() && fill >= MIN_FILL && fill <= MAX_FILL && hold >= 0 && hold <= MAX_FILL && age >= 0 && age <= fill
+        return id > 0 && source >= 0 && motif >= PETAL && motif <= STEEL && area.valid() && fill >= MIN_FILL && fill <= MAX_FILL && hold >= 0 && hold <= MAX_FILL && age >= 0 && age <= fill
                 && Float.isFinite(eye) && eye <= 32 && Float.isFinite(body) && body <= 4 && Double.isFinite(center.x) && Double.isFinite(center.y) && Double.isFinite(center.z);
     }
     public static void encode(AreaWarningS2C m, FriendlyByteBuf b) {

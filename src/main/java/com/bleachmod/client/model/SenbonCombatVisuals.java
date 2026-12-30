@@ -105,6 +105,8 @@ public final class SenbonCombatVisuals {
             int ownerId = player.getId();
             var swing = SWINGS.get(ownerId);
             if (swing == null) continue;
+            // The sealed sword sheds no petals.
+            if (PlayerCapability.get(player).map(d -> d.getCharacter().getActiveForm().equals("sealed")).orElse(true)) { SWINGS.remove(ownerId); continue; }
 
             if (mc.player.distanceToSqr(player) > 48 * 48) continue;
             if (!player.isAlive() || player.isSpectator() || player.isSleeping()) {

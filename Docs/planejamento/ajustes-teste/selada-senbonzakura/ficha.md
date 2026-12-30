@@ -1,6 +1,6 @@
 # Senbonzakura selada: ficha de produção (30/12/2026)
 
-**Estado:** aprovado pelo usuário em 30/12 com as recomendações (SS-1 A, SS-2 sim, SS-3 tendão, SS-4 em pé, SS-5 sim); em produção.
+**Estado:** aprovado pelo usuário em 30/12 com as recomendações (SS-1 A, SS-2 sim, SS-3 tendão, SS-4 em pé, SS-5 sim); no jogo desde 30/12, a testar pelo usuário. Como ficou: seção 11.
 **Dois ajustes na aprovação:** no Corte Único fica só o fio do arco, com o miolo quase vazio (cheio, parecia "Shikai branca"); no Corte do Tendão sai o anel com pontas e o destaque vai para os cortes nos tornozelos. O texto e a prancha abaixo são de antes desses ajustes.
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade) · Como é hoje: [gravação](../selada-senbonzakura-antes.jpg)
 
@@ -209,3 +209,31 @@ A chegada nas costas é vantagem real: quem é atravessado perde a mira por um i
 - **4:** de longe quase não aparece. É coerente com ele, mas o inimigo pode não notar que há guarda; a faísca e o arco no chão compensam.
 - **Desenho x jogo:** a luz e as sombras aqui são do Blender. No jogo as sombras são mais simples.
 - **Não testado:** jogo, placa de vídeo, Oculus, outro jogador, canhoto, terreno irregular.
+
+## 11. Como ficou no jogo (30/12)
+![Antes, desenho e agora](jogo-antes-desenho-agora.jpg)
+
+[Sequência em primeira pessoa e de lado](jogo-sequencia.jpg) · Vídeos gravados no jogo: [Corte Único](jogo-1-corte-unico.mp4), [Senka](jogo-2-senka.mp4), [Corte do Tendão](jogo-3-corte-do-tendao.mp4), [Lâmina Imóvel](jogo-4-lamina-imovel.mp4)
+
+| Parte | Onde |
+|---|---|
+| Efeitos | `client/kido`: `SteelArts` (o que o servidor contou) e `SteelShow` (como cada um aparece), no material da Benihime selada |
+| Peças | `kido/senbonzakura.kdm`. Gerador: `gerador/malhas.py`, com o Python do Blender |
+| Corpo | `SteelChoreography`, `SignatureActionVisuals`, `ZanpakutoSheathLayer` (bainha `#5A1226`, cabo e guarda na Senka) |
+| Mãos e câmera | `SteelHands`, `SenkaView`. A câmera obedece à opção "câmera de execução" |
+| Servidor | `SenbonzakuraTechniqueService` (`unsheathe`, `tickSenka`, `behind`, `tickPrison`), `SenbonArtService`, `SenbonArtS2C`. Caminho da Senka: `ShunpoService.walk`, o mesmo do Shunpo. Protocolo 2.60 |
+| Testes | `SenbonSealedGameTests` (33) e `SteelArtRegression` (2) |
+
+**Decidido ao programar**
+- **Senka com vários em fila:** passa por todos e para atrás do último que der. Se só alcançar parte da fila, os três danos ainda valem para a linha toda, como antes.
+- **Senka não gasta** carga de Shunpo nem estamina.
+- **Atordoar** para o Corte Único e a Senka. Quem já está preso continua preso e a Lâmina Imóvel continua de pé, como era antes.
+- **Presos:** lentidão total e velocidade zerada, sem levitar nem puxar. Quem voa para no ar.
+- **Marca até o tick 72:** um risco nos pés de cada preso, sem anel.
+- **Pétalas dos golpes comuns** da espada selada também saíram.
+
+**Custo medido** (mediana de processador por quadro, sem placa de vídeo): Corte Único 0,29 ms; Senka 0,14; Corte do Tendão 0,14; Lâmina Imóvel 0,33. Medido antes dos últimos retoques. A 48 blocos, a 1 e a 3 passam do teto da ficha por 0,02 e 0,01 ms.
+
+**Não testado:** placa de vídeo real, Oculus com pacote de shader, segundo jogador, outro jogador como alvo, terreno irregular, inimigo que salta (slime) preso.
+
+**Limites conhecidos:** quem é cortado pela 1 só vê a linha no próprio peito; a 4 quase some a 24 blocos.

@@ -134,6 +134,7 @@ public final class FluxoQaBootstrap {
 
     /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), targets=N (more than three stand in front), night=true, indoors=true (a closed hall), crowd=N (N more players swing at the same time, to measure the trail), line=true (three targets straight ahead, at 3, 9 and 15 blocks), turn=true (our player looks from side to side while the attack is prepared), hand=left, casts=N with Benihime (N of the crowd use the same art: only its look), block=wall|roof|step|low (low: a ceiling three blocks high; six blocks ahead; right over the head; a step of one block), pitch=N (degrees our player looks down), forms=true (the crowd wears the form of the Hakuteiken). */
     private static void options(String text) {
+        ClientVisualConfig.EXECUTION_CAMERA.set(!text.contains("cine=false")); // cine=false: directed combat cameras off
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
         mirror = o.getOrDefault("mirror", ""); inner = Boolean.parseBoolean(o.get("inner")); tour = Boolean.parseBoolean(o.get("tour")); sewn = Boolean.parseBoolean(o.get("sewn")); com.bleachmod.client.world.sewn.SewnWorldClient.bare = Boolean.parseBoolean(o.get("bare")); aside = Float.parseFloat(o.getOrDefault("aside", "0")); facing = Float.parseFloat(o.getOrDefault("facing", "180")); fast = Boolean.parseBoolean(o.get("fast")); Minecraft.getInstance().options.graphicsMode().set(fast ? GraphicsStatus.FAST : GraphicsStatus.FANCY);
@@ -146,7 +147,9 @@ public final class FluxoQaBootstrap {
     @SubscribeEvent public static void dmg(net.minecraftforge.event.entity.living.LivingDamageEvent e) {
         if (enabled() && run != null && (TARGETS.contains(e.getEntity()) || e.getEntity() instanceof ServerPlayer)) LogUtils.getLogger().info("FLUXODMG {} t={} n={} a={}", run.name, e.getEntity().level().getGameTime() - serverStart - 8, TARGETS.indexOf(e.getEntity()), e.getAmount());
     }
+    private static int LATER_WALK = -1;
     private static void script(Minecraft mc, int age) {
+        if (LATER_WALK >= 0) { mc.options.keyUp.setDown(age < LATER_WALK); if (age >= LATER_WALK) LATER_WALK = -1; }
         LATER.removeIf(l -> { if (l.tick > age) return false; com.bleachmod.client.particle.BenihimeArts.accept(l.message); return true; });
         int at = 8; var c = run;
         for (String part : c.cast.split(",")) {
@@ -169,6 +172,7 @@ public final class FluxoQaBootstrap {
             if (what.startsWith("glyph")) { int k = what.charAt(5) - '0'; com.bleachmod.client.ground.GroundGlyph.warn(new com.bleachmod.common.network.s2c.AreaWarningS2C(9000 + k, what.length() > 6 ? mc.player.getId() : 0, k % 7, com.bleachmod.common.visual.WarningArea.circle(k == 7 ? 35 : 3), origin.add(0, 0, 6), k == 7 ? 1.2F : -1, .9F, 26, 0, 0, what.length() <= 6)); continue; }
             if (what.equals("name")) { server(p -> LogUtils.getLogger().info("FLUXO name {}", com.bleachmod.server.world.MirrorWorldPlaces.name(p))); continue; }
             if (what.equals("arrive")) { server(p -> { var d = PlayerCapability.get(p).orElse(null); com.bleachmod.server.world.InnerWorldService.leave(p, d); com.bleachmod.server.world.MirrorWorldPlaces.visit(p); }); continue; }
+            if (what.equals("walk")) { LATER_WALK = age + 12; continue; } // our player walks off for a moment
             if (what.equals("flow")) { var target = mc.level.getEntity(TARGETS.get(0).getId()); FlowClient.cast(new com.bleachmod.common.network.s2c.FlowCastS2C(mc.player.getId(), 0, target.getId(), target.position().add(0, 1.1, 0), 7, 0)); continue; } // the look alone: no damage
             if (what.equals("screen")) { mc.setScreen(new com.bleachmod.client.comfort.VisualComfortScreen(null)); continue; }
             if (what.equals("screenAccess")) { mc.setScreen(new net.minecraft.client.gui.screens.AccessibilityOptionsScreen(null, mc.options)); continue; }
@@ -324,6 +328,7 @@ public final class FluxoQaBootstrap {
             for (String f : List.of("sealed", "shikai", "bankai")) { d.getCharacter().unlockForm(f); d.getCharacter().setMastery("zanpakuto", f, 100); }
             d.getCharacter().grantOwnedKit(); d.getCharacter().preserveLegacyTechniques();
             d.getCharacter().setActiveForm("zanpakuto", c.form); d.getCharacter().setSelectedForm("zanpakuto", c.form);
+            if (c.id.equals("senbonzakura") && c.form.equals("sealed")) { d.getSkills().registerOrUpdate("shunpo", 5); d.getSkills().setSkillLevel("shunpo", 1); } // the Senka goes through only for who learned it
         }
         cmd(p, "bleachdev reiatsu free"); cmd(p, "bleachdev cooldowns clear");
         d.getStatus().clearCooldowns(); d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu());
@@ -394,6 +399,7 @@ public final class FluxoQaBootstrap {
         if (csv != null && sewn) csv.println("costura " + run.name + "," + com.bleachmod.client.world.sewn.SewnWorldClient.skyNs + "," + com.bleachmod.client.world.sewn.SewnWorldClient.sceneNs + "," + com.bleachmod.client.world.sewn.SewnWorldClient.quads + "," + com.bleachmod.client.world.sewn.SewnWorldClient.faces + "," + com.bleachmod.client.world.sewn.SewnWorldClient.shownKind + " " + com.bleachmod.client.world.sewn.SewnWorldClient.shownAt);
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
         if (csv != null && com.bleachmod.client.kido.SealedArts.drawn > 0) csv.println("kido " + run.name + "," + com.bleachmod.client.kido.SealedArts.costNs + "," + com.bleachmod.client.kido.SealedArts.drawNs + "," + com.bleachmod.client.kido.SealedArts.drawn);
+        if (csv != null && com.bleachmod.client.kido.SteelArts.drawn > 0) csv.println("kido " + run.name + "," + com.bleachmod.client.kido.SteelArts.costNs + "," + com.bleachmod.client.kido.SteelArts.drawNs + "," + com.bleachmod.client.kido.SteelArts.drawn);
         if (csv != null && com.bleachmod.client.particle.BenihimeArts.drawn > 0) csv.println("beni " + run.name + "," + com.bleachmod.client.particle.BenihimeArts.costNs + "," + com.bleachmod.client.particle.BenihimeArts.drawn);
         if (csv != null) { if (com.bleachmod.client.particle.HakuteikenLight.quads > 0) csv.println("haku " + run.name + "," + com.bleachmod.client.particle.HakuteikenLight.costNs + "," + com.bleachmod.client.particle.HakuteikenLight.quads); if (com.bleachmod.client.world.MirrorWorldRenderer.costNs > 0) csv.println("mundo " + run.name + "," + com.bleachmod.client.world.MirrorWorldRenderer.costNs); if (com.bleachmod.client.particle.SenkeiSwords.quads > 0) csv.println("senkei " + run.name + "," + com.bleachmod.client.particle.SenkeiSwords.costNs + "," + com.bleachmod.client.particle.SenkeiSwords.quads); com.bleachmod.client.particle.SenkeiSwords.quads = 0; if (com.bleachmod.client.model.StoryRenjiRenderer.costNs > 0) csv.println("placas " + run.name + "," + com.bleachmod.client.model.StoryRenjiRenderer.costNs); if (com.bleachmod.client.ground.GroundGlyph.burstNs > 0) csv.println("fim " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.burstNs); com.bleachmod.client.model.StoryRenjiRenderer.costNs = com.bleachmod.client.ground.GroundGlyph.burstNs = 0; }
         if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso-calculo " + run.name + "," + (com.bleachmod.client.ground.GroundGlyph.drawNs - com.bleachmod.client.ground.GroundGlyph.sendNs));
