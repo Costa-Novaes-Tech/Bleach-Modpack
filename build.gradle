@@ -189,6 +189,7 @@ minecraft {
                 property 'bleachmod.fluxoQa', 'true'
                 for (key in ['Cases','Out','Fps','Bench']) if (providers.gradleProperty('fluxoQa'+key).isPresent()) property 'bleachmod.fluxoQa'+key, providers.gradleProperty('fluxoQa'+key).get()
                 args '--width', providers.gradleProperty('fluxoQaWidth').getOrElse('1280'), '--height', providers.gradleProperty('fluxoQaHeight').getOrElse('720')
+                args '--mixin.config', "${mod_id}.qa.mixins.json" // sound of the recordings; no other run loads it
             }
             if (providers.gradleProperty('classSelectionQa').map { it.toBoolean() }.getOrElse(false)) {
                 workingDirectory project.file('run/class-selection-qa')
@@ -264,7 +265,7 @@ minecraft {
 
             // Keep the userdev client responsive on 16 GB development machines while the
             // Gradle launcher remains alive. G1 favors short pauses over a large elastic heap.
-            jvmArgs '-Xms512m', '-Xmx2G', '-XX:+UseG1GC', '-XX:MaxGCPauseMillis=50'
+            jvmArgs '-Xms512m', '-Xmx' + providers.gradleProperty('memoria').getOrElse('2G'), '-XX:+UseG1GC', '-XX:MaxGCPauseMillis=50'
         }
 
         server {

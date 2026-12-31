@@ -36,6 +36,7 @@ import java.util.*;
 /**
  * QA capture of flows, impact and comfort: -PfluxoQa=true -PfluxoQaCases=file -PfluxoQaOut=folder, in run/fluxo-qa.
  * The game clock advances exactly 1/fps second per recorded frame, so the video is smooth even on a software renderer.
+ * The sound is the game's own mix, taken in the same steps (see FluxoSound).
  * One case per line: name zanpakuto form action[@tick],... ticks camera distance [option=value;...]
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
@@ -85,7 +86,7 @@ public final class FluxoQaBootstrap {
 
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !enabled()) return;
-        var mc = Minecraft.getInstance();
+        var mc = Minecraft.getInstance(); mc.getMusicManager().stopPlaying(); if (pipe == null) FluxoSound.discard(.05); // only the sound of what is shown
         if (!created && mc.screen instanceof TitleScreen) {
             created = true; load();
             Util.timeSource = () -> virtual ? virtualNanos : System.nanoTime() + offset;
@@ -146,6 +147,10 @@ public final class FluxoQaBootstrap {
 
     @SubscribeEvent public static void dmg(net.minecraftforge.event.entity.living.LivingDamageEvent e) {
         if (enabled() && run != null && (TARGETS.contains(e.getEntity()) || e.getEntity() instanceof ServerPlayer)) LogUtils.getLogger().info("FLUXODMG {} t={} n={} a={}", run.name, e.getEntity().level().getGameTime() - serverStart - 8, TARGETS.indexOf(e.getEntity()), e.getAmount());
+    }
+    /** Every sound of the case, on the same count of ticks as its actions: what hurts without one is mute. */
+    @SubscribeEvent public static void heard(net.minecraftforge.client.event.sound.PlaySoundEvent e) {
+        if (enabled() && run != null && pipe != null && e.getOriginalSound() != null) LogUtils.getLogger().info("FLUXOSOM {} t={} {}", run.name, com.bleachmod.client.impact.ImpactClock.ticks() - startTick, e.getOriginalSound().getLocation());
     }
     private static int LATER_WALK = -1;
     private static void script(Minecraft mc, int age) {
@@ -257,6 +262,8 @@ public final class FluxoQaBootstrap {
     private static String mirror = ""; private static final int STAGE = 200;
     /** inner=true: the case happens in the inner world of Senbonzakura. "arrive" comes in again, "name" lets the name be heard. tour=true: our player walks ahead and looks around, up and into the water. Actions fwdN, runN, sneakN and sideN move our player for N ticks; jump and blink. */
     private static boolean inner, tour; private static long tickBegan;
+    private static volatile int serverTicks;
+    @SubscribeEvent public static void serverTicked(TickEvent.ServerTickEvent e) { if (e.phase == TickEvent.Phase.END) serverTicks++; }
     @SubscribeEvent public static void serverTick(TickEvent.ServerTickEvent e) { if (!enabled() || !BENCH || run == null || pipe == null) return; if (e.phase == TickEvent.Phase.START) tickBegan = System.nanoTime(); else { long ns = System.nanoTime() - tickBegan; synchronized (SERVER_NS) { SERVER_NS.add(ns); } } }
     private static final List<Long> SERVER_NS = new ArrayList<>();
     /** sewn=true: the case happens in the inner world of Benihime, looking north; actions arrival, name, close, goN (walk N ticks), me:x:z and she:x:z:yaw. The camera counts from the middle of the place. */
@@ -374,14 +381,14 @@ public final class FluxoQaBootstrap {
             encoder = new ProcessBuilder("ffmpeg", "-nostdin", "-loglevel", "error", "-f", "rawvideo", "-pixel_format", "rgba", "-video_size", w + "x" + h,
                     "-framerate", "" + FPS, "-i", "pipe:0", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "-y", out.resolve(run.name + ".mp4").toString())
                     .redirectError(out.resolve(run.name + ".log").toFile()).start();
-            pipe = new BufferedOutputStream(encoder.getOutputStream(), 1 << 20); }
+            FluxoSound.begin(out.resolve(run.name + ".pcm")); pipe = new BufferedOutputStream(encoder.getOutputStream(), 1 << 20); }
         } catch (IOException e) { throw new UncheckedIOException(e); }
         server(p -> { for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player) && !TARGETS.contains(e)) e.discard(); });
         serverStart = mc.level.getGameTime(); startTick = com.bleachmod.client.impact.ImpactClock.ticks(); LogUtils.getLogger().info("FLUXO begin {}", startTick); LATER.clear(); Arrays.fill(NETS, 0); crowd(mc); lastTick = -1; frame = 0; clockOn();
     }
     private static void end() {
         clockOff();
-        try { pipe.close(); if (BENCH) { synchronized (SERVER_NS) { SERVER_NS.forEach(ns -> csv.println("tick " + run.name + "," + ns)); SERVER_NS.clear(); } csv.close(); csv = null; } else encoder.waitFor(); } catch (Exception e) { LogUtils.getLogger().error("FLUXO enc", e); }
+        try { pipe.close(); if (BENCH) { synchronized (SERVER_NS) { SERVER_NS.forEach(ns -> csv.println("tick " + run.name + "," + ns)); SERVER_NS.clear(); } csv.close(); csv = null; } else { encoder.waitFor(); FluxoSound.end(Path.of(System.getProperty("bleachmod.fluxoQaOut")).resolve(run.name + ".mp4"), run.name); } } catch (Exception e) { LogUtils.getLogger().error("FLUXO enc", e); }
         pipe = null; var mc = Minecraft.getInstance(); mc.options.keyAttack.setDown(false); mc.options.keyUse.setDown(false); mc.options.keyUp.setDown(false); mc.options.keyLeft.setDown(false); mc.options.keySprint.setDown(false); mc.options.keyShift.setDown(false); mc.options.keyJump.setDown(false);
         LogUtils.getLogger().info("FLUXO end {} frames={} lost={}", run.name, frame, TARGETS.stream().map(t -> 2000 - t.getHealth()).toList());
         if (inner) LogUtils.getLogger().info("FLUXO place {}: slowest slice {} ms, slowest pair {} ms", run.name, com.bleachmod.server.world.MirrorWorldPlaces.slowestSliceNs / 1e6, com.bleachmod.server.world.MirrorWorldPlaces.slowestPairNs / 1e6);
@@ -411,12 +418,13 @@ public final class FluxoQaBootstrap {
             byte[] b = new byte[img.getWidth() * img.getHeight() * 4];
             ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().put(img.getPixelsRGBA()); pipe.write(b); frame++;
         } catch (IOException ex) { LogUtils.getLogger().error("FLUXO pipe", ex); }
-        long before = virtualNanos / 50_000_000L; virtualNanos += 1_000_000_000L / FPS;
+        FluxoSound.frame(1.0 / FPS);
+        int done = serverTicks; long before = virtualNanos / 50_000_000L; virtualNanos += 1_000_000_000L / FPS;
         // Do not outrun the integrated server: it paces itself on the same virtual clock.
         var s = mc.getSingleplayerServer();
         if (s != null && virtualNanos / 50_000_000L != before) {
-            long limit = System.nanoTime() + 400_000_000L; int t = s.getTickCount();
-            while (s.getTickCount() == t && System.nanoTime() < limit) Thread.onSpinWait();
+            long limit = System.nanoTime() + 400_000_000L;
+            while (serverTicks == done && System.nanoTime() < limit) Thread.onSpinWait(); // the server's own count is not volatile: read from here it never changed, and every frame waited until the limit
         }
     }
 

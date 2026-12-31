@@ -51,6 +51,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Nozarashi selada | ficha e prancha prontas, **falta o vídeo**; a mostrar e aprovar: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
 | Barra montável, itens rápidos e teclas novas | **fechado por enquanto em 31/12**: 5 espaços com Kidō incluído, Q esquiva, F bloqueia, X vida, V energia; [detalhes](mais-tecnicas-por-forma-2026-12-30.md). Entra junto com a tela da Zanpakutō (B4), depois das seladas. Os amigos ainda não responderam ao mapa |
 | Visuais antigos que valem refazer | [levantamento](levantamento-visual-2026-12-30.md). Recomendação feita: Grand Fisher e Gillian (hoje dividem o modelo), depois Kidō. **Sem resposta do usuário ainda** |
+| Som em todo o combate | **mapeado e adiado em 31/12**: 22 das 58 técnicas acertam sem som; [levantamento e plano](sons-2026-12-31.md). Só o Corte do Tendão foi feito |
 | Página dos amigos "Novidades do Bleach Mod" | privada; não fala do Gillian nem das seladas novas. Leia a versão atual antes de editar: ele acrescentou coisas |
 
 **Pendências para testar com ele:** placa de vídeo real, Oculus com shader, dois jogadores, som, terreno irregular, a câmera da Senka, a esfera do canhão, a tela de criação.
@@ -70,7 +71,10 @@ O sistema pronto: `client/kido` (`KidoMesh` lê `.kdm`, `KidoMaterial` com o sha
 | Testes do jogo | `tools/sessao/gradle.sh ~/bleach-rascunho/gt.log runGameTestServer` |
 | Regressão | `tools/sessao/gradle.sh ~/bleach-rascunho/reg.log regressionTest` |
 | Gravar no jogo | `tools/sessao/gravar.sh <casos com caminho inteiro> <saída> [quadros por segundo]` |
+| Gravar com o shader do projeto | `SHADER=balanced MEMORIA=4G tools/sessao/gravar.sh ...` (perfis: `ultra`, `light`, `balanced`, `high`) |
 | Olhar um vídeo | `tools/sessao/folha.sh <vídeo> <folha.jpg>` |
+
+Desde 31/12 a gravação sai **com o som do jogo**, misturado direto para o arquivo: nada toca na caixa de som, e o volume ou o mudo do Mac não importam. Mouse e teclado não têm efeito na janela enquanto grava. As classes ficam em `mixin/qa` e só essa execução as carrega.
 
 Cada caso é uma linha: `nome zanpakutō forma técnica duração câmera distância opções`. As opções estão comentadas em `client/flow/FluxoQaBootstrap`.
 
