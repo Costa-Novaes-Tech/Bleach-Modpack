@@ -2,7 +2,7 @@
 
 Para o Claude que assume numa sessão **local, no Mac do usuário**. Leia inteiro antes de responder. O `CLAUDE.md` da raiz tem as regras fixas; a [passagem de 25/12](passagem-2026-12-25.md) explica como o trabalho é feito (quem faz o quê, o ciclo de um bloco). Aqui está o que mudou depois dela.
 
-> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru aprovada, falta programar.** Ryūjin e Nozarashi esperam a resposta do usuário. A troca para o Mac pode ser feita.
+> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru aprovada, falta programar.** A Nozarashi foi aprovada em 31/12. A Ryūjin espera a resposta do usuário. A troca para o Mac pode ser feita.
 
 ## 1. Objetivo e decisão
 O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligado. Decidiu em 30/12 trazer **todo** o trabalho para o Mac, onde há placa de vídeo, som e Blender rápido. A nuvem fica de reserva, para quando ele precisar da máquina livre.
@@ -48,7 +48,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Senbonzakura selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-senbonzakura/ficha.md) |
 | Hyōrinmaru selada | **aprovada em 30/12, com três ajustes; é o próximo trabalho**: [ficha](ajustes-teste/selada-hyorinmaru/ficha.md). Prove primeiro a geada em qualquer criatura. Os quatro ids não mudam: a compra é guardada por eles |
 | Ryūjin selada (3 e 4 não existem hoje) | desenho completo, a mostrar e aprovar: [ficha](ajustes-teste/selada-ryujin/ficha.md) |
-| Nozarashi selada | ficha e prancha prontas, **falta o vídeo**; a mostrar e aprovar: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
+| Nozarashi selada | **aprovada em 31/12, com dois ajustes e duas mudanças de regra** (o dano da 1 e da 4 sai no tick 5 e no 12; sem o tapa-olho o reiatsu não se recupera). Falta programar, depois da Hyōrinmaru: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
 | Barra montável, itens rápidos e teclas novas | **fechado por enquanto em 31/12**: 5 espaços com Kidō incluído, Q esquiva, F bloqueia, X vida, V energia; [detalhes](mais-tecnicas-por-forma-2026-12-30.md). Entra junto com a tela da Zanpakutō (B4), depois das seladas. Os amigos ainda não responderam ao mapa |
 | Visuais antigos que valem refazer | [levantamento](levantamento-visual-2026-12-30.md). Recomendação feita: Grand Fisher e Gillian (hoje dividem o modelo), depois Kidō. **Sem resposta do usuário ainda** |
 | Som em todo o combate | **mapeado e adiado em 31/12**: 22 das 58 técnicas acertam sem som; [levantamento e plano](sons-2026-12-31.md). Só o Corte do Tendão foi feito |

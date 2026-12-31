@@ -1,7 +1,7 @@
 # Nozarashi selada: ficha de produção (30/12/2026)
 
-**Estado:** desenho para o usuário aprovar. Nada foi programado.
-[Prancha](prancha.jpg) · prévia em vídeo **ainda não feita** (o estudo foi parado nesse passo; o gerador está em `gerador/film.py` e `video.py`) · Como é hoje: [gravação](../selada-nozarashi-antes.jpg)
+**Estado: aprovada pelo usuário em 31/12/2026**, com as recomendações das oito perguntas (seção 9) e dois ajustes na primeira pessoa (abaixo). Falta programar.
+[Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4), feita no Mac em 31/12 com o gerador de `gerador/` · Como é hoje: [gravação](../selada-nozarashi-antes.jpg)
 
 | Espaço | Nome (fica) | O que muda na imagem | Papel, igual ao de hoje |
 |---|---|---|---|
@@ -11,6 +11,10 @@
 | 4 | **Kendō a Duas Mãos** | Uma linha reta, de cima a baixo; o chão abre em dois | Um alvo, 4,5 blocos, dano 5,7 a 17 conforme o fôlego |
 
 Os quatro papéis conferem com a obra. O que não confere é a imagem: partículas vermelhas, dois anéis no chão, rosto sem tapa-olho.
+
+**Ajustes aprovados, já no gerador e no vídeo** (a prancha é de antes deles):
+- **2:** as chamas dos dois cantos ficam um terço mais baixas, para não cobrir os alvos das pontas.
+- **4:** no silêncio as mãos sobem até a borda de cima da tela e o alvo fica inteiro à vista. Mão em `(0; 1,06; 0,78)`, ombro em `(1,0; 0,60; 0,74)`, em direita, frente e cima a partir do olho.
 
 ## 1. O que é na obra
 
@@ -170,7 +174,7 @@ A 24 blocos: metade das lascas e línguas, sem pedras. A 48: rastro, caveira, co
 11. Régua de fluidez: 9 de 12, sem zero. Pelo desenho: **11, 9, 10 e 12**. Na 2 e na 3 a antecipação vale 1, porque a regra age no tick 0.
 12. Lado a lado com os quadros da obra antes de chamar de fiel.
 
-## 9. Perguntas
+## 9. Perguntas (respondidas em 31/12: vale a recomendação em todas)
 
 | Nº | Pergunta | Recomendação |
 |---|---|---|

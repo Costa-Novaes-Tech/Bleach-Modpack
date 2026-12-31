@@ -168,7 +168,7 @@ def pressure(fx, t, view, opt='', fine=1., foes=()):
         hh = (1.0 + 1.5 * rnd(i * 5)) * k * big * (1 - e)
         if hh > .06: tongue(fx, (math.sin(a) * r, math.cos(a) * r - (.05 if fp else 0), .02), hh, .10 + .09 * rnd(i * 7), t, i, .92, (math.sin(a) * .55, math.cos(a) * .55), .16)
     if fp: # what of him the player sees: fire that leaves by both lower corners
-        for i in some(12, max(fine, .6)): sg = 1 if i % 2 else -1; x = sg * (.62 + .10 * (i // 2) + .05 * rnd(i)); y = .85 + .16 * (i // 2); hh = (.30 + .32 * rnd(i * 3)) * k * big * (1 - e); hh > .03 and tongue(fx, (x, y, .92 + .02 * (i // 2)), hh * 1.25, .055 + .03 * rnd(i), t, i + 30, .9, (sg * .55, .25), .14)
+        for i in some(12, max(fine, .6)): sg = 1 if i % 2 else -1; x = sg * (.62 + .10 * (i // 2) + .05 * rnd(i)); y = .85 + .16 * (i // 2); hh = (.30 + .32 * rnd(i * 3)) * k * big * (1 - e); hh > .03 and tongue(fx, (x, y, .92 + .02 * (i // 2)), hh * .84, .050 + .026 * rnd(i), t, i + 30, .9, (sg * .55, .25), .14)
     if opt != 'peso':
         cy, sg0, cw = (10.9, 1, 1.45) if fp else (-2.3, 1, 1.)
         for i in some(22, max(.6, fine)): u = (i + .5 * rnd(i)) / 22 * 2 - 1; hh = (2.2 + 3.4 * rnd(i * 3) * (1 - .5 * abs(u))) * cw * k * (1 - e); hh > .1 and tongue(fx, (u * 3.0 * cw, cy - (.6 * abs(u) if not fp else 0), .0 if not fp else .2), hh, (.20 + .16 * rnd(i * 5)) * cw, t * .7, i + 400, .62, (u * .20, 0), .12)
@@ -238,8 +238,8 @@ def kendopose(t):
     hi = dict(armR=(-.58, .10, .82), blade=(.0, -.93, .30), edge=(0, .32, .95), two=1., twist=0., lean=-.13, side=0., legR=(.30, .05), legL=(-.40, .05), z=-.05, head=(0, .02), foot=.05); lo = dict(armR=(-.55, .80, -.46), blade=(0, .74, -.67), edge=(0, -.67, -.74), lean=.42, legR=(.66, .06), legL=(-.72, .06), z=-.22, head=(0, -.16))
     return keys([(0, REST), (3.4, dict(armR=(-.52, .78, -.36), armL=(.5, .7, -.4), blade=(0, .70, .71), edge=(0, .70, -.70), two=1., twist=0., legR=(.22, .05), legL=(-.26, .05), foot=.05)), (7.4, hi), (10.8, dict(hi, lean=-.17)), (11.5, dict(armR=(-.55, .72, .42), blade=(0, .62, .78), edge=(0, .78, -.62), lean=.08), 'i'), (12.5, lo, 'l'), (22, dict(lo, lean=.46, z=-.25)), (25, dict(lean=.40, z=-.22)), (28, dict(lean=.44, z=-.24)), (30, dict(two=0.)), (38, REST)], t)
 def kendofp(t):
-    hi = dict(h=(.0, 1.06, .62), b=(0, -.42, .91), e=(0, .91, .42), two=1., on2=1., sh=(1.0, .60, .34)); lo = dict(h=(.02, .82, -.50), b=(0, .93, -.30), e=(0, -.30, -.95), sh=(.44, -.12, -.56))
-    return keys([(0, FREST), (3.4, dict(h=(.05, .76, -.44), b=(-.02, .42, .90), e=(0, .90, -.42), two=1., on2=1.)), (7.4, hi), (10.8, dict(h=(.0, 1.03, .64))), (11.5, dict(h=(.02, .92, .14), b=(0, .62, .78), e=(0, .78, -.62), sh=(.5, .1, -.45)), 'i'), (12.5, lo, 'l'), (22, dict(h=(.02, .77, -.53))), (25, dict(h=(.02, .77, -.50))), (28, dict(h=(.02, .77, -.53))), (31, dict(two=0., on2=0.)), (37, FREST)], t)
+    hi = dict(h=(.0, 1.06, .78), b=(0, -.42, .91), e=(0, .91, .42), two=1., on2=1., sh=(1.0, .60, .74)); lo = dict(h=(.02, .82, -.50), b=(0, .93, -.30), e=(0, -.30, -.95), sh=(.44, -.12, -.56))
+    return keys([(0, FREST), (3.4, dict(h=(.05, .76, -.44), b=(-.02, .42, .90), e=(0, .90, -.42), two=1., on2=1.)), (7.4, hi), (10.8, dict(h=(.0, 1.03, .80))), (11.5, dict(h=(.02, .92, .14), b=(0, .62, .78), e=(0, .78, -.62), sh=(.5, .1, -.45)), 'i'), (12.5, lo, 'l'), (22, dict(h=(.02, .77, -.53))), (25, dict(h=(.02, .77, -.50))), (28, dict(h=(.02, .77, -.53))), (31, dict(two=0., on2=0.)), (37, FREST)], t)
 def ryodan(fx, t, fine=1., gold=False, power=1., fp=False):
     """One straight line from the sky to the ground. It passes, and what was one is two: the line opens to both sides, and so does the paving."""
     a = t - HIT4; R = 3.35 * (.72 + .28 * power); O = v3(0, .35, 1.25)
