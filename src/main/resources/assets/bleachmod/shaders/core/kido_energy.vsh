@@ -4,7 +4,7 @@
 in vec3 Position;
 in vec4 Color; // heat, what is left last, light of the place or strength, flex
 in vec2 UV0;   // along and across, in blocks
-in ivec2 UV1;  // how much is torn / 1024, kind * 8 + palette
+in ivec2 UV1;  // how much is torn / 1024, tint * 256 + kind * 8 + palette
 in ivec2 UV2;  // flow / 512, tremble / 4096 of a block
 in vec3 Normal;
 uniform mat4 ModelViewMat;
@@ -20,6 +20,7 @@ out float kidoTorn;
 out float kidoFlow;
 flat out int kidoKind;
 flat out int kidoPalette;
+flat out int kidoTint;
 void main() {
     float flow = float(UV2.x) / 512.0;
     // The outline and the skin share the same wave, or ink would come loose from light.
@@ -33,6 +34,8 @@ void main() {
     kidoEye = -at;
     kidoTorn = float(UV1.x) / 1024.0;
     kidoFlow = flow;
-    kidoKind = UV1.y / 8;
-    kidoPalette = UV1.y - kidoKind * 8;
+    kidoTint = UV1.y / 256;
+    int what = UV1.y - kidoTint * 256;
+    kidoKind = what / 8;
+    kidoPalette = what - kidoKind * 8;
 }

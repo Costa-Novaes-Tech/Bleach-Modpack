@@ -39,7 +39,7 @@ public final class PosturePose {
 
     private static boolean scripted(AbstractClientPlayer p) {
         return p == Minecraft.getInstance().player && JinzenHud.active()
-                || ZanpakutoReleaseAnimation.active(p) || ElementalActionVisuals.busy(p) || SignatureActionVisuals.active(p)
+                || ZanpakutoReleaseAnimation.active(p) || ElementalActionVisuals.busy(p) || ElementalActionVisuals.posing(p) || SignatureActionVisuals.active(p)
                 || SenbonHakuteikenVisuals.isActiveFor(p.getId()) || CinematicDirector.progress(p, 0) >= 0
                 || BenihimeEntranceClient.active(p.getId()) || HyorinmaruCinematicClient.active(p.getId())
                 || RyujinBankaiEntranceClient.active(p.getId()) || SenbonzakuraCinematicClient.active(p.getId());

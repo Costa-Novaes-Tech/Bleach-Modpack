@@ -1,6 +1,6 @@
 # Hyōrinmaru selada: ficha de produção (30/12/2026)
 
-**Estado:** aprovado pelo usuário em 30/12 com as recomendações (SH-1 só frio, SH-2 nas costas, SH-3 geada, SH-4 empurrão, SH-5 mira no tick 6); falta programar.
+**Estado:** aprovado pelo usuário em 30/12 com as recomendações (SH-1 só frio, SH-2 nas costas, SH-3 geada, SH-4 empurrão, SH-5 mira no tick 6); programado em 31/12, à espera do teste dele ([seção 11](#11-como-ficou-no-jogo-3112)).
 **Três ajustes na aprovação:** na 1, a geada do chão não pode parecer raio (mais larga e suave); na 2, muito menos pó na frente dos alvos; na 4, o arco fica só com o fio, sem miolo branco. O texto e a prancha abaixo são de antes deles.
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade) · Como é hoje: [gravação](../selada-hyorinmaru-antes.jpg)
 
@@ -229,3 +229,60 @@ A 24 blocos: sem galho fino, sem pelos e um terço do pó. A 48: só o vento, as
 - **4:** o empurrão a 5 blocos sem encostar é nosso. De perto parece choque de lâminas; de longe parece sopro.
 - **Geada em qualquer criatura** é promessa de desenho. Não provei no jogo.
 - **Desenho x jogo:** luz e sombra aqui são do Blender. As poses não têm cotovelo.
+
+## 11. Como ficou no jogo (31/12)
+![Antes, desenho e agora](jogo-antes-desenho-agora.jpg)
+
+[Sequência em primeira pessoa e de lado](jogo-sequencia.jpg), com o shader do projeto · Vídeos com o som do jogo: [Saque das Costas](jogo-1-saque-das-costas.mp4), [Corte Amplo](jogo-2-corte-amplo.mp4), [Revestimento de Geada](jogo-3-revestimento-de-geada.mp4), [Choque Frio](jogo-4-choque-frio.mp4)
+
+| Parte | Onde |
+|---|---|
+| Efeitos | `client/kido`: `FrostArts` (o que o servidor contou), `FrostShow` (como cada um aparece), `FrostGround`, `FrostBlade`, `FrostSheet` |
+| Geada no corpo | `client/frost`: serve em qualquer criatura, inclusive as do GeckoLib. A geada é pintada pelo código, sem textura nova |
+| Peças | `kido/hyorinmaru.kdm`. Gerador: `gerador/malhas.py`, com o Python do Blender |
+| Corpo e mãos | `FrostChoreography`, `ElementalActionVisuals`, `FrostHands`, `ZanpakutoSheathLayer` (nas costas, com a faixa) |
+| Espada | `models/item/hyorinmaru.json` e `hyorinmaru_sealed.png` |
+| Servidor | `ElementalTechniqueService`, `IceArmorService`, `IceControlService`, `BladeArtService` e `BladeArtS2C` (já servem para a Ryūjin e a Nozarashi). Protocolo 2.61 |
+| Testes | `FrostSealedGameTests` (17), `FrostSealedSaveGameTests` (6) e `BladeArtRegression` (1). Rodada completa: 964 no jogo e 312 de regressão |
+
+**Decidido ao programar**
+- **Mira no tick 6 (SH-5):** só o Saque das Costas e o Corte Amplo. Os cortes da Ryūjin continuam no tick 0.
+- **Choque Frio:** a geada do alvo dura o tempo real da lentidão. Se ele ainda se recupera do frio anterior, é empurrado e não ganha geada nova. Trocar de forma não limpa o alvo, porque a lentidão continua.
+- **Interrupção** (morte, troca de forma, espada guardada, outra dimensão): a imagem some em 4 ticks.
+- **As placas de gelo da Shikai** saíram da proteção selada.
+- **Geada varrida do Corte Amplo:** redesenhada no fim, porque a primeira lembrava uma pena.
+- **Alto da cabeça sem pelos de gelo:** pareciam uma coroa.
+
+**Critérios da seção 8**
+
+| Critério | Resultado |
+|---|---|
+| 1. Sem cristal, dragão, corrente ou azul forte | Sim |
+| 2. Dá para apontar de onde a imagem saiu | Sim |
+| 3. Imagem no alvo no tick 6; testes atuais sem mudança | Sim. Os testes antigos passam sem alteração |
+| 4. Saque das Costas | Sim: mão atrás da cabeça no 3, lascas verdes e nenhuma bainha a partir do saque |
+| 5. Corte Amplo | **Em parte.** As rajadas passam até 0,38 da faixa (limite 0,4). A Shikai ganha na cor e no gelo, mas o Corte Amplo ocupa mais espaço que um golpe comum dela |
+| 6. Revestimento | Sim. No 121 ainda caem alguns flocos soltos, sem geada no corpo |
+| 7. Choque Frio | Sim. A geada some cerca de 2 ticks antes do fim da lentidão |
+| 8. Mão acima da barra, mira livre | Sim nos quadros vistos |
+| 9. Capturas | Primeira pessoa, lado e conforto nas quatro; neve e noite na 1 e na 4; pelo alvo na 2, na 3 e na 4; 24 blocos na 2 |
+| 10. Régua de fluidez | Nota minha, a conferir pelo usuário: 10, 10, 9 e 11, como esperado |
+| 11. Compras antigas | Sim, com teste para cada espaço |
+
+**Custo medido** (processador por quadro, neste Mac, na versão final; poucas dezenas de quadros por técnica)
+
+| | Mediana | 5% piores quadros | Teto da ficha |
+|---|---|---|---|
+| Saque das Costas | 0,06 ms | 0,39 | 0,30 |
+| Corte Amplo | 0,09 ms | 0,64 | 0,35 |
+| Revestimento de Geada | 0,09 ms | 0,19 | 0,25 |
+| Revestimento, depois do tick 20 | 0,09 ms de fora, 0,05 em primeira pessoa | 0,11 e 0,06 | 0,05 |
+| Choque Frio | 0,07 ms | 0,35 | 0,30 |
+
+A mediana cabe no teto, menos a do Revestimento visto de fora depois do tick 20. Os 5% piores passam do teto na 1, na 2 e na 4. O pior quadro isolado foi 2,38 ms, na 4. Faces no pico: 2.983, 3.237, 881 e 1.880; a 1 e a 4 passam um pouco do previsto.
+
+**Não testado:** segundo jogador e servidor dedicado de verdade; armadura por cima da geada; capa e élitros com a bainha nas costas (pela medida, atravessam); bloquear ou esquivar no meio do golpe; combate de verdade, fora do gravador.
+
+**Limites conhecidos:** em primeira pessoa, o vento do Saque das Costas parece uma tábua fina por um instante; com o shader, a geada do chão fica mais pontilhada.
+
+**Cor do cabo:** fica o verde `#2F6B66`, do mangá colorido (decisão do usuário, 31/12). No anime o cabo é lilás. [As duas lado a lado](jogo-espada-cabo.jpg).

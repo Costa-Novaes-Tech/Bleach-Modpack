@@ -24,13 +24,16 @@ public final class CombatEvents {
     public static void hurt(LivingHurtEvent event) {
         if (event.getEntity() instanceof ServerPlayer armored
                 && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            float reduction = com.bleachmod.common.technique.IceArmorService.active(armored)
+            boolean iced = com.bleachmod.common.technique.IceArmorService.active(armored);
+            float reduction = iced
                     ? com.bleachmod.common.technique.IceArmorService.REDUCTION
                     : com.bleachmod.common.technique.ReleasePassives.resistance(armored);
             float ward = com.bleachmod.common.technique.SenbonzakuraTechniqueService.protection(armored, event.getSource());
             if (ward > 0) com.bleachmod.common.technique.SenbonzakuraTechniqueService.blocked(armored, event.getSource().getSourcePosition());
             reduction = Math.max(reduction, ward);
             event.setAmount(event.getAmount() * (1 - reduction));
+            if (iced && ward <= com.bleachmod.common.technique.IceArmorService.REDUCTION && event.getAmount() > 0)
+                com.bleachmod.common.technique.IceArmorService.touched(armored, event.getSource().getSourcePosition());
             com.bleachmod.common.technique.NozarashiTechniqueService.onHurt(armored);
         }
         if((isPlayerMeleeAttack(event.getSource()) || isTechniqueMagic(event.getSource())) && event.getSource().getEntity() instanceof ServerPlayer player) {

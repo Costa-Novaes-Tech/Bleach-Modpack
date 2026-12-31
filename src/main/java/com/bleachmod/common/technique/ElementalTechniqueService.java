@@ -4,6 +4,7 @@ import com.bleachmod.Reference;
 import com.bleachmod.common.visual.IceTechniqueVisuals;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.network.SyncHelper;
+import com.bleachmod.common.network.s2c.BladeArtS2C;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.*;
@@ -32,9 +33,11 @@ public final class ElementalTechniqueService {
     private static final Map<UUID,List<Cast>> CASTS=new HashMap<>();
     private static final Map<UUID,Long> CONTROL_RECOVERY=new HashMap<>();
     private static final class Cast {
-        final ServerPlayer owner;final String identity,form,kind;final Vec3 origin,forward;final long start;
+        final ServerPlayer owner;final String identity,form,kind;Vec3 origin,forward;final long start;
         final int slot,duration,gesture;final double radius;final Set<UUID> hits=new HashSet<>(),controlled=new HashSet<>();
         boolean stopped;
+        /** What the clients were told about it; 0 is nothing. */
+        int art;
         com.bleachmod.entity.IceDragonEntity hydra;
         final java.util.Map<UUID,LivingEntity> cocoons=new HashMap<>();
         final Set<UUID> ruptured=new HashSet<>();
@@ -79,7 +82,7 @@ public final class ElementalTechniqueService {
             if(c.kind.equals("minami"))t.putIntArray("soldiers",c.soldiers.stream().filter(Entity::isAlive).limit(10).mapToInt(Entity::getId).toArray());list.add(t);}
         out.put("casts",list);return out;
     }
-    public static void cancel(ServerPlayer p){var list=CASTS.remove(p.getUUID());if(list!=null){list.forEach(c->c.cleanup());SyncHelper.appearance(p);}}
+    public static void cancel(ServerPlayer p){var list=CASTS.remove(p.getUUID());if(list!=null){list.forEach(c->c.cleanup());SyncHelper.appearance(p);}BladeArtService.endAll(p);}
     private static int cooldown(PlayerData d,int slot){var s=d.getStatus();return switch(slot){case 1->s.getTechniqueSlot1CooldownTicks();case 2->s.getTechniqueSlot2CooldownTicks();case 3->s.getTechniqueSlot3CooldownTicks();default->s.getTechniqueSlot4CooldownTicks();};}
     private static void cooldown(PlayerData d,int slot,int value){var s=d.getStatus();switch(slot){case 1->s.setTechniqueSlot1CooldownTicks(value);case 2->s.setTechniqueSlot2CooldownTicks(value);case 3->s.setTechniqueSlot3CooldownTicks(value);default->s.setTechniqueSlot4CooldownTicks(value);}}
     public static void execute(ServerPlayer p,PlayerData d,int slot){
@@ -113,10 +116,18 @@ public final class ElementalTechniqueService {
             case "hydra_assault"->{duration=156;gesture=18;radius=32;}
             case "ice_eruption"->{duration=90;gesture=24;radius=32;}
             case "sennen"->{origin=surfaceAim(p,24);duration=100;gesture=24;radius=10;}
-            case "duel_control"->{duration=14;gesture=14;radius=5;}
+            case "duel_control"->{duration=20;gesture=14;radius=5;}
+            case "front_cut","wide_cut"->{duration=20;gesture=16;radius=6;} // longer than the gesture only for the client to finish the pose
             default->{duration=16;gesture=16;radius=6;}
         }
         var accepted=add(p,d,kind,slot,duration,gesture,origin,radius);
+        boolean frost=ice&&form.equals("sealed");
+        if(frost)accepted.art=switch(kind){
+            case "front_cut"->BladeArtService.open(p,BladeArtS2C.DRAW,46,0,sealedBlade(p));
+            case "wide_cut"->BladeArtService.open(p,BladeArtS2C.SWEEP,43,0,sealedBlade(p));
+            case "duel_control"->BladeArtService.open(p,BladeArtS2C.SHOVE,20,0,sealedBlade(p));
+            default->0;
+        };
         // Those that touch the body reach half a player further than their radius. The rest of the kit hurts too soon, or has no fixed place.
         double touch=com.bleachmod.common.visual.WarningArea.PLAYER/2;
         accepted.warning=switch(kind){
@@ -125,9 +136,25 @@ public final class ElementalTechniqueService {
             case "ice_eruption"->com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.ICE,com.bleachmod.common.visual.WarningArea.cone(radius,1.4,.577,p.getYRot(),12/42.0),origin,1,42,0);
             default->0;
         };
-        p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
+        if(!frost)p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
         SyncHelper.resources(p);
     }
+    /** The sealed sword is still in that hand, in this world. */
+    private static java.util.function.BooleanSupplier sealedBlade(ServerPlayer p){
+        var dimension=p.level().dimension();
+        return ()->p.isAlive() && !p.isRemoved() && !p.isSpectator() && p.level().dimension().equals(dimension)
+                && PlayerCapability.get(p).map(d->HyorinmaruTechniqueService.equipped(p,d) && d.getCharacter().getActiveForm().equals("sealed")).orElse(false);
+    }
+    /** One sound per strike of the sealed Hyorinmaru, whoever it reaches. */
+    private static void frostSound(Cast c,int age){
+        switch(c.kind){
+            case "front_cut"->{if(age==4)sound(c.owner,net.minecraft.sounds.SoundEvents.BAMBOO_WOOD_BREAK,.5F,1.2F);if(age==5)sound(c.owner,net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP,.8F,.75F);}
+            case "wide_cut"->{if(age==4)sound(c.owner,net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP,.35F,.9F);}
+            case "duel_control"->{if(age==4)sound(c.owner,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON,.8F,.7F);if(age==6)sound(c.owner,net.minecraft.sounds.SoundEvents.SNOWBALL_THROW,.6F,.5F);}
+            default->{}
+        }
+    }
+    private static void sound(ServerPlayer p,net.minecraft.sounds.SoundEvent sound,float volume,float pitch){p.serverLevel().playSound(null,p.blockPosition(),sound,p.getSoundSource(),volume,pitch);}
     private static Vec3 surfaceAim(ServerPlayer p,int range){
         Vec3 end=p.getEyePosition().add(p.getLookAngle().scale(range));
         var result=p.level().clip(new ClipContext(p.getEyePosition(),end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p));
@@ -152,14 +179,17 @@ public final class ElementalTechniqueService {
         }
         if(dealt && t.isAlive() && c.identity.equals(CharacterData.RYUJIN) && !c.form.equals("sealed"))t.setSecondsOnFire(c.form.equals("bankai")?4:3);return dealt;
     }
-    private static void chill(Cast c,LivingEntity t,int ticks){
-        if(c.controlled.size()>=64 || CONTROL_RECOVERY.size()>=1024 || c.controlled.contains(t.getUUID()) || CONTROL_RECOVERY.getOrDefault(t.getUUID(),0L)>c.owner.level().getGameTime())return;
+    /** For how many ticks it chilled; 0 when it was refused or the slowness did not take. */
+    private static int chill(Cast c,LivingEntity t,int ticks){
+        if(c.controlled.size()>=64 || CONTROL_RECOVERY.size()>=1024 || c.controlled.contains(t.getUUID()) || CONTROL_RECOVERY.getOrDefault(t.getUUID(),0L)>c.owner.level().getGameTime())return 0;
         c.controlled.add(t.getUUID());CONTROL_RECOVERY.put(t.getUUID(),c.owner.level().getGameTime()+80);
         boolean resistant=t instanceof net.minecraft.world.entity.player.Player || t.getMaxHealth()>=100;
-        IceControlService.chill(c.owner,t,resistant?Math.min(20,ticks):ticks,resistant?1:3,c.slot);
+        int lasts=resistant?Math.min(20,ticks):ticks;
+        return IceControlService.chill(c.owner,t,lasts,resistant?1:3,c.slot)?lasts:0;
     }
     private static void effect(Cast c){
             int age=c.age();var p=c.owner;
+            frostSound(c,age);
             switch(c.kind){
             case "front_cut","wide_cut","sealed_cut","sealed_sweep","higashi"->{
                 if(c.kind.equals("higashi")&&age>=8&&age<=11){
@@ -175,6 +205,10 @@ public final class ElementalTechniqueService {
                     }
                 }
                 if(age!=(c.kind.equals("higashi")?12:6))break;
+                if(c.kind.equals("front_cut")||c.kind.equals("wide_cut")){
+                    // The sealed ice cuts from where its owner stands and looks now, not when the key was pressed.
+                    c.origin=p.position();c.forward=Vec3.directionFromRotation(0,p.getYRot());BladeArtService.strike(c.art);
+                }
                 double angle=c.kind.endsWith("sweep") || c.kind.equals("wide_cut")?.8:.35;
                 var victims=cutVictims(c,angle);
                 LivingEntity execution=c.kind.equals("higashi")?executionTarget(c,victims):null;
@@ -188,6 +222,7 @@ public final class ElementalTechniqueService {
                         }
                         try {
                             boolean dealt=hit(c,t,switch(c.kind){case "higashi"->27;case "front_cut"->8;case "sealed_sweep"->6;default->7;},true);
+                            if(dealt)BladeArtService.hurt(c.art,t);
                             if(c.kind.equals("higashi")){
                                 boolean finalDead=dealt&&!t.isAlive()&&!cinematicKill&&!t.getPersistentData().getBoolean("bleachmod_death_canceled_transient");
                                 if(finalDead){
@@ -215,7 +250,7 @@ public final class ElementalTechniqueService {
                 for(var t:targets(c,c.origin,c.radius)){Vec3 delta=t.position().subtract(c.origin);if(delta.horizontalDistance()>c.radius || Math.abs(delta.y)>3)continue;
                     if(delta.horizontalDistance()<.8 || delta.normalize().dot(dir)>.975)if(visible(c,t,c.origin))hit(c,t,16,true);}
             }
-            case "duel_control"->{if(age==6)targets(c,c.origin,5).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.88 && visible(c,t,c.origin)).min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(t->{chill(c,t,60);t.push(c.forward.x*.45,.1,c.forward.z*.45);t.hurtMarked=true;});}
+            case "duel_control"->{if(age==6)targets(c,c.origin,5).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.88 && visible(c,t,c.origin)).min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(t->{int cold=chill(c,t,60);t.push(c.forward.x*.45,.1,c.forward.z*.45);t.hurtMarked=true;BladeArtService.shoved(c.art,t,cold==0?0:age+cold);});}
             case "crescent_chain"->{
                 if(age==8)targets(c,c.origin,12).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.92 && visible(c,t,c.origin)).min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(t->{c.hits.add(t.getUUID());chill(c,t,50);MasteryPracticeService.hurt(p,t,p.damageSources().playerAttack(p),10,c.slot);});
                 if(age>8 && age<42 && age%4==0)for(var t:targets(c,p.position(),12))if(c.hits.contains(t.getUUID()) && p.hasLineOfSight(t)){var delta=p.position().subtract(t.position());if(delta.length()>2){var v=delta.normalize().scale(.16);t.push(v.x,.03,v.z);t.hurtMarked=true;}chain(p,t);}

@@ -113,6 +113,7 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.ConversationS2C.class, com.bleachmod.common.network.s2c.ConversationS2C::encode, com.bleachmod.common.network.s2c.ConversationS2C::decode, com.bleachmod.common.network.s2c.ConversationS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.ConversationAnswerC2S.class, com.bleachmod.common.network.c2s.ConversationAnswerC2S::encode, com.bleachmod.common.network.c2s.ConversationAnswerC2S::decode, com.bleachmod.common.network.c2s.ConversationAnswerC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.SphereStateS2C.class, com.bleachmod.common.network.s2c.SphereStateS2C::encode, com.bleachmod.common.network.s2c.SphereStateS2C::decode, com.bleachmod.common.network.s2c.SphereStateS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.BladeArtS2C.class, com.bleachmod.common.network.s2c.BladeArtS2C::encode, com.bleachmod.common.network.s2c.BladeArtS2C::decode, com.bleachmod.common.network.s2c.BladeArtS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendToServer(Object message) {

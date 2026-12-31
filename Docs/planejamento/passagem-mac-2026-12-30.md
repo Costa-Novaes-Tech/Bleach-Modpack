@@ -2,7 +2,7 @@
 
 Para o Claude que assume numa sessão **local, no Mac do usuário**. Leia inteiro antes de responder. O `CLAUDE.md` da raiz tem as regras fixas; a [passagem de 25/12](passagem-2026-12-25.md) explica como o trabalho é feito (quem faz o quê, o ciclo de um bloco). Aqui está o que mudou depois dela.
 
-> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru aprovada, falta programar.** A Nozarashi e a Ryūjin foram aprovadas em 31/12. A troca para o Mac pode ser feita.
+> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru selada programada em 31/12, à espera do teste do usuário.** A Nozarashi e a Ryūjin foram aprovadas em 31/12. A troca para o Mac pode ser feita.
 
 ## 1. Objetivo e decisão
 O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligado. Decidiu em 30/12 trazer **todo** o trabalho para o Mac, onde há placa de vídeo, som e Blender rápido. A nuvem fica de reserva, para quando ele precisar da máquina livre.
@@ -32,7 +32,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 - O login do Codex e as ferramentas RTK e CodeGraph valem por máquina. Sem elas, siga sem.
 
 ## 3. Decisões que valem
-- **Ordem aprovada:** seladas (Benihime e Senbonzakura prontas; depois Hyōrinmaru, Ryūjin e Nozarashi) → volta ao B4 (tela da Zanpakutō, duelo do nome, trava da Shikai, aprovação final de Missões) → B3 e B6.
+- **Ordem aprovada:** seladas (Benihime, Senbonzakura e Hyōrinmaru prontas; depois Ryūjin e Nozarashi) → volta ao B4 (tela da Zanpakutō, duelo do nome, trava da Shikai, aprovação final de Missões) → B3 e B6.
 - **Cada selada é aprovada em separado**, pela prancha, pelo vídeo e pelas perguntas. Sem aprovação, nada é programado. O usuário vai testar todas juntas no fim.
 - **Pétalas são da Shikai:** a Senbonzakura selada só tem golpes de espada. A mesma lógica vale para as outras: o que é da liberação não aparece antes dela.
 - **Dano, custo, recarga, alcance e tempo do dano** não mudam sem aprovação. Regra nova vai como pergunta, com risco e recomendação.
@@ -47,9 +47,9 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Balanceamento, ordens por arco, Gillian | no jogo; o usuário vai testar |
 | Benihime selada | no jogo, a testar: [ficha](ajustes-teste/selada-benihime/ficha.md) |
 | Senbonzakura selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-senbonzakura/ficha.md) |
-| Hyōrinmaru selada | **aprovada em 30/12, com três ajustes; é o próximo trabalho**: [ficha](ajustes-teste/selada-hyorinmaru/ficha.md). Prove primeiro a geada em qualquer criatura. Os quatro ids não mudam: a compra é guardada por eles |
+| Hyōrinmaru selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-hyorinmaru/ficha.md). A mensagem `BladeArtS2C` e a geada no corpo (`client/frost`) já servem para a Ryūjin e a Nozarashi. Os quatro ids não mudaram. O cabo fica verde, como no mangá (decisão do usuário, 31/12) |
 | Ryūjin selada (3 e 4 não existem hoje) | **aprovada em 31/12, com dois ajustes no desenho.** A 3 e a 4 são novas (Ikkotsu e Sōkotsu), o Rechaço passa a empurrar 1,5 bloco e a espada ganha as cores da obra, também na Shikai. A bengala vem por último. Falta programar: [ficha](ajustes-teste/selada-ryujin/ficha.md) |
-| Nozarashi selada | **aprovada em 31/12, com dois ajustes e duas mudanças de regra** (o dano da 1 e da 4 sai no tick 5 e no 12; sem o tapa-olho o reiatsu não se recupera). Falta programar, depois da Hyōrinmaru: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
+| Nozarashi selada | **aprovada em 31/12, com dois ajustes e duas mudanças de regra** (o dano da 1 e da 4 sai no tick 5 e no 12; sem o tapa-olho o reiatsu não se recupera). Falta programar: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
 | Barra montável, itens rápidos e teclas novas | **fechado por enquanto em 31/12**: 5 espaços com Kidō incluído, Q esquiva, F bloqueia, X vida, V energia; [detalhes](mais-tecnicas-por-forma-2026-12-30.md). Entra junto com a tela da Zanpakutō (B4), depois das seladas. Os amigos ainda não responderam ao mapa |
 | 19 técnicas novas e a árvore de técnicas | **registradas e aprovadas em 31/12**: [mapa da obra](mapa-da-obra-2026-12-31.md) e [árvore](arvore-de-tecnicas-2026-12-31.md). Nada do que existe sai. Entram com a tela da Zanpakutō (B4); cada técnica ainda passa por desenho e aprovação |
 | Visuais antigos que valem refazer | [levantamento](levantamento-visual-2026-12-30.md). Recomendação feita: Grand Fisher e Gillian (hoje dividem o modelo), depois Kidō. **Sem resposta do usuário ainda** |
@@ -81,4 +81,4 @@ Desde 31/12 a gravação sai **com o som do jogo**, misturado direto para o arqu
 Cada caso é uma linha: `nome zanpakutō forma técnica duração câmera distância opções`. As opções estão comentadas em `client/flow/FluxoQaBootstrap`.
 
 ## 7. Instrução
-Converse em PT-BR, com frases curtas e sem termos internos. Confirme em poucas linhas que leu, rode os passos da seção 2 e mostre os tempos. Depois, nesta ordem: 1. gravar o vídeo que falta da Nozarashi; 2. programar a Hyōrinmaru, já aprovada; 3. mostrar a Ryūjin e a Nozarashi, uma por mensagem, com as perguntas da ficha e a sua opinião.
+Converse em PT-BR, com frases curtas e sem termos internos. Confirme em poucas linhas que leu, rode os passos da seção 2 e mostre os tempos. Depois, nesta ordem: 1. gravar o vídeo que falta da Nozarashi; 2. a Hyōrinmaru selada, programada em 31/12: ouvir o teste do usuário; 3. mostrar a Ryūjin e a Nozarashi, uma por mensagem, com as perguntas da ficha e a sua opinião.

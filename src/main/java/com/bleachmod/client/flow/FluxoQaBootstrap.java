@@ -18,7 +18,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
@@ -133,11 +132,12 @@ public final class FluxoQaBootstrap {
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
     }
 
-    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), targets=N (more than three stand in front), night=true, indoors=true (a closed hall), crowd=N (N more players swing at the same time, to measure the trail), line=true (three targets straight ahead, at 3, 9 and 15 blocks), turn=true (our player looks from side to side while the attack is prepared), hand=left, casts=N with Benihime (N of the crowd use the same art: only its look), block=wall|roof|step|low (low: a ceiling three blocks high; six blocks ahead; right over the head; a step of one block), pitch=N (degrees our player looks down), forms=true (the crowd wears the form of the Hakuteiken). */
+    /** flash=FULL|REDUCED|OFF, shake=0..100, motion=true (reduced), pause=true|false, warning=NORMAL|HIGH_CONTRAST, particles=ALL|DECREASED|MINIMAL, gui=true (screen flashes need it), move=true (the target walks from side to side), foes=N (N targets all around, 0 for none), targets=N (more than three stand in front), night=true, indoors=true (a closed hall), crowd=N (N more players swing at the same time, to measure the trail), line=true (three targets straight ahead, at 3, 9 and 15 blocks), turn=true (our player looks from side to side while the attack is prepared), hand=left, casts=N with Benihime (N of the crowd use the same art: only its look), block=wall|roof|step|low (low: a ceiling three blocks high; six blocks ahead; right over the head; a step of one block), pitch=N (degrees our player looks down), forms=true (the crowd wears the form of the Hakuteiken), life=N (of each target, in place of 2000: a hundred or more shakes off the cold sooner), snow=true (the court is snow, with a thin layer over it on one side), mob=ID (what stands as target, in place of the husk), skin=wide|slim (the model of the crowd). */
     private static void options(String text) {
         ClientVisualConfig.EXECUTION_CAMERA.set(!text.contains("cine=false")); // cine=false: directed combat cameras off
         var o = new HashMap<>(Map.of("flash", "REDUCED", "shake", "50", "motion", "false", "pause", "true", "warning", "NORMAL", "particles", "ALL", "gui", "false", "move", "false", "crowd", "0")); o.putIfAbsent("walk", "false"); o.putIfAbsent("rough", "false"); o.putIfAbsent("casts", "0");
         for (String part : text.split(";")) if (part.contains("=")) o.put(part.substring(0, part.indexOf('=')), part.substring(part.indexOf('=') + 1));
+        snow = Boolean.parseBoolean(o.get("snow")); life = Integer.parseInt(o.getOrDefault("life", "2000")); mob = o.getOrDefault("mob", "minecraft:husk"); skin = o.getOrDefault("skin", "");
         mirror = o.getOrDefault("mirror", ""); inner = Boolean.parseBoolean(o.get("inner")); tour = Boolean.parseBoolean(o.get("tour")); sewn = Boolean.parseBoolean(o.get("sewn")); com.bleachmod.client.world.sewn.SewnWorldClient.bare = Boolean.parseBoolean(o.get("bare")); aside = Float.parseFloat(o.getOrDefault("aside", "0")); facing = Float.parseFloat(o.getOrDefault("facing", "180")); fast = Boolean.parseBoolean(o.get("fast")); Minecraft.getInstance().options.graphicsMode().set(fast ? GraphicsStatus.FAST : GraphicsStatus.FANCY);
         var arm = o.getOrDefault("hand", "right").equals("left") ? net.minecraft.world.entity.HumanoidArm.LEFT : net.minecraft.world.entity.HumanoidArm.RIGHT; if (Minecraft.getInstance().options.mainHand().get() != arm) { Minecraft.getInstance().options.mainHand().set(arm); Minecraft.getInstance().options.broadcastOptions(); }
         pitch = Float.parseFloat(o.getOrDefault("pitch", "4")); walking = Boolean.parseBoolean(o.get("move")); strolling = Boolean.parseBoolean(o.get("walk")); rough = Boolean.parseBoolean(o.get("rough")); casts = Integer.parseInt(o.get("casts")); bosses = Integer.parseInt(o.getOrDefault("bosses", "1")); foes = Integer.parseInt(o.getOrDefault("foes", "-1")); line = Boolean.parseBoolean(o.get("line")); turn = Boolean.parseBoolean(o.get("turn")); block = o.getOrDefault("block", ""); forms = Boolean.parseBoolean(o.get("forms")); victims = Integer.parseInt(o.getOrDefault("targets", foes < 0 ? "3" : "" + foes)); night = Boolean.parseBoolean(o.get("night")); indoors = Boolean.parseBoolean(o.get("indoors")); com.bleachmod.client.ground.GroundGlyph.asRival = Boolean.parseBoolean(o.getOrDefault("rival", "false")); crowd = Integer.parseInt(o.get("crowd")); ClientVisualConfig.FLASHES.set(VisualComfort.FlashMode.valueOf(o.get("flash"))); ClientVisualConfig.SHAKE.set(Integer.parseInt(o.get("shake")));
@@ -270,6 +270,18 @@ public final class FluxoQaBootstrap {
     private static boolean sewn;
     private static boolean reduced;
     private static float aside, facing; private static boolean fast;
+    private static String mob = "minecraft:husk", skin = ""; private static boolean snow; private static int life = 2000;
+    private static net.minecraft.world.entity.Mob target(net.minecraft.server.level.ServerLevel l) {
+        var made = (net.minecraft.world.entity.Mob) EntityType.byString(mob).orElseThrow(() -> new IllegalArgumentException("mob=" + mob)).create(l);
+        if (made instanceof net.minecraft.world.entity.monster.Slime slime) slime.setSize(3, true);
+        return made;
+    }
+    /** A made-up player whose default skin has the model asked for. */
+    private static UUID crowdId(int i) {
+        String model = skin.equals("slim") ? "slim" : "default"; int k = i;
+        while (!skin.isEmpty() && !net.minecraft.client.resources.DefaultPlayerSkin.getSkinModelName(new UUID(77, k)).equals(model)) k += 100;
+        return new UUID(77, k);
+    }
     private static Vec3[] orbit(String cam, Vec3 o, double t, float partial) {
         var a = cam.split("/"); double angle = Math.toRadians(Double.parseDouble(a[1]) + (a.length > 5 ? Double.parseDouble(a[5]) * t : 0)), r = Double.parseDouble(a[2]); var level = Minecraft.getInstance().level;
         var who = TARGETS.isEmpty() ? null : level.getEntity(TARGETS.get(0).getId()); var at = who == null || a.length > 6 ? o.add(aside, 0, run.dist) : who.getPosition(partial);
@@ -290,7 +302,7 @@ public final class FluxoQaBootstrap {
     private static void crowd(Minecraft mc) {
         CROWD.forEach(p -> mc.level.removeEntity(p.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED)); CROWD.clear();
         for (int i = 0; i < crowd; i++) {
-            var p = new net.minecraft.client.player.RemotePlayer(mc.level, new com.mojang.authlib.GameProfile(new UUID(77, i), "Crowd" + i)); int id = 900000 + i; p.setId(id); p.setPos(origin.x + 1.8 * (i + 1), origin.y, origin.z); p.xo = p.xOld = p.getX(); p.yo = p.yOld = p.getY(); p.zo = p.zOld = p.getZ();
+            var p = new net.minecraft.client.player.RemotePlayer(mc.level, new com.mojang.authlib.GameProfile(crowdId(i), "Crowd" + i)); int id = 900000 + i; p.setId(id); p.setPos(origin.x + 1.8 * (i + 1), origin.y, origin.z); p.xo = p.xOld = p.getX(); p.yo = p.yOld = p.getY(); p.zo = p.zOld = p.getZ();
             p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, mc.player.getMainHandItem().copy()); PlayerCapability.get(p).ifPresent(d -> { d.getCharacter().setActiveForm("zanpakuto", run.form); if (forms) { d.getCharacter().bindZanpakuto("senbonzakura"); d.getCharacter().setSenbonBlade(2); } }); mc.level.addPlayer(id, p); CROWD.add(p);
         }
     }
@@ -318,6 +330,7 @@ public final class FluxoQaBootstrap {
         for (int dx = -22; dx <= 22; dx++) for (int h = 0; h < 4; h++) for (int dz : new int[]{34}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dx % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
         for (int dz = -14; dz <= 34; dz++) for (int h = 0; h < 4; h++) for (int dx : new int[]{22}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dz % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
         if (rough) ruin(l, x, z);
+        if (snow) for (int dx = -22; dx < 22; dx++) for (int dz = -14; dz < 34; dz++) { l.setBlock(new BlockPos(x + dx, -61, z + dz), net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState(), 2); if (dx > 0) l.setBlock(new BlockPos(x + dx, -60, z + dz), net.minecraft.world.level.block.Blocks.SNOW.defaultBlockState(), 2); }
         for (int a = -3; a <= 3 && !block.isEmpty() && !block.equals("low"); a++) for (int b = 0; b < 3; b++) l.setBlock(block.equals("wall") ? new BlockPos(x + a, -60 + b, z + 6) : block.equals("roof") ? new BlockPos(x + a, -58, z + b - 1) : new BlockPos(x + a, -60, z + 6 + b), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
         for (int a = -13; a <= 13 && block.equals("low"); a++) for (int b = -4; b <= 24; b++) l.setBlock(new BlockPos(x + a, -57, z + b), net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS.defaultBlockState(), 2);
         cmd(p, "time set " + (night ? 18000 : 1800)); if (indoors) hall(l, x, z);
@@ -351,13 +364,13 @@ public final class FluxoQaBootstrap {
         if (!c.cast.startsWith("release") && !boss && !spirit) {
             double z0 = c.dist;
             for (double[] t : c.cast.startsWith("combo") ? new double[][]{{0, 2.2}} : line ? victims > 3 ? file(victims) : new double[][]{{0, 3}, {0, 9}, {0, 15}} : foes < 0 ? new double[][]{{0, z0}, {-2.6, z0 + 2.2}, {2.4, z0 + 1.4}} : ring(foes, z0)) { if (TARGETS.size() >= victims) break;
-                Husk h = EntityType.HUSK.create(l); int top = y; while (!l.getBlockState(new BlockPos((int) Math.floor(x + .5 + t[0]), top, (int) Math.floor(z + .5 + t[1]))).isAir()) top++; h.setPos(x + .5 + t[0], top, z + .5 + t[1]); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
-                h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(2000); h.setHealth(2000); h.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(.6);
+                var h = target(l); int top = y; while (!l.getBlockState(new BlockPos((int) Math.floor(x + .5 + t[0]), top, (int) Math.floor(z + .5 + t[1]))).isAir()) top++; h.setPos(x + .5 + t[0], top, z + .5 + t[1]); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
+                h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(life); h.setHealth(life); h.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(.6);
                 h.setYRot(180); h.setYHeadRot(180); h.setYBodyRot(180); l.addFreshEntity(h); TARGETS.add(h);
             }
             for (int k = 3; foes < 0 && k < victims; k++) { // a crowd in front, up to twenty blocks away, inside the court
-                Husk h = EntityType.HUSK.create(l); double a = k * 2.399963, far = 5 + 15 * Math.sqrt((k - 2.5) / 24); h.setPos(x + .5 + Math.sin(a) * far * .9, y, z + .5 + 6 + Math.cos(a) * far * .8); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
-                h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(2000); h.setHealth(2000); l.addFreshEntity(h); TARGETS.add(h);
+                var h = target(l); double a = k * 2.399963, far = 5 + 15 * Math.sqrt((k - 2.5) / 24); h.setPos(x + .5 + Math.sin(a) * far * .9, y, z + .5 + 6 + Math.cos(a) * far * .8); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
+                h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(life); h.setHealth(life); l.addFreshEntity(h); TARGETS.add(h);
             }
         }
         SyncHelper.full(p); SyncHelper.appearance(p); SyncHelper.progression(p);
@@ -390,7 +403,7 @@ public final class FluxoQaBootstrap {
         clockOff();
         try { pipe.close(); if (BENCH) { synchronized (SERVER_NS) { SERVER_NS.forEach(ns -> csv.println("tick " + run.name + "," + ns)); SERVER_NS.clear(); } csv.close(); csv = null; } else { encoder.waitFor(); FluxoSound.end(Path.of(System.getProperty("bleachmod.fluxoQaOut")).resolve(run.name + ".mp4"), run.name); } } catch (Exception e) { LogUtils.getLogger().error("FLUXO enc", e); }
         pipe = null; var mc = Minecraft.getInstance(); mc.options.keyAttack.setDown(false); mc.options.keyUse.setDown(false); mc.options.keyUp.setDown(false); mc.options.keyLeft.setDown(false); mc.options.keySprint.setDown(false); mc.options.keyShift.setDown(false); mc.options.keyJump.setDown(false);
-        LogUtils.getLogger().info("FLUXO end {} frames={} lost={}", run.name, frame, TARGETS.stream().map(t -> 2000 - t.getHealth()).toList());
+        LogUtils.getLogger().info("FLUXO end {} frames={} lost={}", run.name, frame, TARGETS.stream().map(t -> life - t.getHealth()).toList());
         if (inner) LogUtils.getLogger().info("FLUXO place {}: slowest slice {} ms, slowest pair {} ms", run.name, com.bleachmod.server.world.MirrorWorldPlaces.slowestSliceNs / 1e6, com.bleachmod.server.world.MirrorWorldPlaces.slowestPairNs / 1e6);
         LogUtils.getLogger().info("FLUXO walked {} blocks={}", run.name, String.format(Locale.ROOT, "%.2f", Math.hypot(mc.player.getX() - origin.x, mc.player.getZ() - origin.z)));
         if (mc.screen != null) mc.setScreen(null);
@@ -407,6 +420,7 @@ public final class FluxoQaBootstrap {
         if (csv != null && com.bleachmod.client.impact.BladeTrail.buildNs > 0) csv.println("trail " + run.name + "," + com.bleachmod.client.impact.BladeTrail.buildNs + "," + com.bleachmod.client.impact.BladeTrail.drawNs + "," + com.bleachmod.client.impact.BladeTrail.quads);
         if (csv != null && com.bleachmod.client.kido.SealedArts.drawn > 0) csv.println("kido " + run.name + "," + com.bleachmod.client.kido.SealedArts.costNs + "," + com.bleachmod.client.kido.SealedArts.drawNs + "," + com.bleachmod.client.kido.SealedArts.drawn);
         if (csv != null && com.bleachmod.client.kido.SteelArts.drawn > 0) csv.println("kido " + run.name + "," + com.bleachmod.client.kido.SteelArts.costNs + "," + com.bleachmod.client.kido.SteelArts.drawNs + "," + com.bleachmod.client.kido.SteelArts.drawn);
+        if (csv != null && com.bleachmod.client.kido.FrostArts.drawn > 0) csv.println("kido " + run.name + "," + com.bleachmod.client.kido.FrostArts.costNs + "," + com.bleachmod.client.kido.FrostArts.drawNs + "," + com.bleachmod.client.kido.FrostArts.drawn);
         if (csv != null && com.bleachmod.client.particle.BenihimeArts.drawn > 0) csv.println("beni " + run.name + "," + com.bleachmod.client.particle.BenihimeArts.costNs + "," + com.bleachmod.client.particle.BenihimeArts.drawn);
         if (csv != null) { if (com.bleachmod.client.particle.HakuteikenLight.quads > 0) csv.println("haku " + run.name + "," + com.bleachmod.client.particle.HakuteikenLight.costNs + "," + com.bleachmod.client.particle.HakuteikenLight.quads); if (com.bleachmod.client.world.MirrorWorldRenderer.costNs > 0) csv.println("mundo " + run.name + "," + com.bleachmod.client.world.MirrorWorldRenderer.costNs); if (com.bleachmod.client.particle.SenkeiSwords.quads > 0) csv.println("senkei " + run.name + "," + com.bleachmod.client.particle.SenkeiSwords.costNs + "," + com.bleachmod.client.particle.SenkeiSwords.quads); com.bleachmod.client.particle.SenkeiSwords.quads = 0; if (com.bleachmod.client.model.StoryRenjiRenderer.costNs > 0) csv.println("placas " + run.name + "," + com.bleachmod.client.model.StoryRenjiRenderer.costNs); if (com.bleachmod.client.ground.GroundGlyph.burstNs > 0) csv.println("fim " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.burstNs); com.bleachmod.client.model.StoryRenjiRenderer.costNs = com.bleachmod.client.ground.GroundGlyph.burstNs = 0; }
         if (csv != null && com.bleachmod.client.ground.GroundGlyph.cells > 0) csv.println("aviso-calculo " + run.name + "," + (com.bleachmod.client.ground.GroundGlyph.drawNs - com.bleachmod.client.ground.GroundGlyph.sendNs));

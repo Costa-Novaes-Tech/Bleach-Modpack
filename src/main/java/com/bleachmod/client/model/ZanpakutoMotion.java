@@ -44,7 +44,7 @@ public final class ZanpakutoMotion {
         // A sheathed weapon is not drawn in the hand, so the arm must not pose as if holding it.
         if (SheathedWeapon.is(player.getMainHandItem())) emptyArm(model, player.getMainArm());
         if (SheathedWeapon.is(player.getOffhandItem())) emptyArm(model, player.getMainArm().getOpposite());
-        if (ZanpakutoReleaseAnimation.active(player) || ElementalActionVisuals.busy(player) || SignatureActionVisuals.active(player)) return;
+        if (ZanpakutoReleaseAnimation.active(player) || ElementalActionVisuals.busy(player) || ElementalActionVisuals.posing(player) || SignatureActionVisuals.active(player)) return;
         if (ZanpakutoGuardPose.engaged(player, event.getPartialTick())) return;
         var motion = motion(player);
         if (motion.progress(player.tickCount, event.getPartialTick()) >= 1 || player.isInvisible() || player.isSpectator()) return;
@@ -57,7 +57,7 @@ public final class ZanpakutoMotion {
     }
     @SubscribeEvent public static void firstPerson(RenderHandEvent event) {
         var player = Minecraft.getInstance().player; if (player == null) return;
-        if (ZanpakutoReleaseAnimation.active(player) || ElementalActionVisuals.busy(player) || SignatureActionVisuals.active(player)) return;
+        if (ZanpakutoReleaseAnimation.active(player) || ElementalActionVisuals.busy(player) || ElementalActionVisuals.posing(player) || SignatureActionVisuals.active(player)) return;
         if (ZanpakutoGuardPose.engaged(player, event.getPartialTick())) return;
         var motion = motion(player); float p = motion.progress(player.tickCount, event.getPartialTick());
         if (p >= 1 || motion.previous == 0 || (motion.hand == 2) != (event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND)) return;

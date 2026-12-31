@@ -292,9 +292,11 @@ public final class KidoHands {
         part(right ? model.rightArm : model.leftArm, pose, buffer, light);
         part(right ? model.rightSleeve : model.leftSleeve, pose, buffer, light);
         if (fingers) {
-            pose.translate(centre / 16, 0, 0);
+            pose.pushPose(); pose.translate(centre / 16, 0, 0);
             for (var finger : FINGERS[right ? 1 : 0]) finger.render(pose, buffer, light, OverlayTexture.NO_OVERLAY);
+            pose.popPose();
         }
+        com.bleachmod.client.frost.BodyFrost.arm(pose, buffers, player, right == (player.getMainArm() == HumanoidArm.RIGHT), frost -> part(right ? model.rightArm : model.leftArm, pose, frost, light)); // the frost coat, for whoever draws an arm
         pose.popPose();
     }
 

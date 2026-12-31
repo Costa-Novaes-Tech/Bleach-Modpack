@@ -23,26 +23,40 @@ public final class SteelHands {
     public static void hands(RenderHandEvent event, LocalPlayer p, String kind) {
         float partial = event.getPartialTick(), age = SignatureActionVisuals.age(p, partial), weight = SignatureActionVisuals.steelWeight(p, partial);
         if (SteelChoreography.sheathed(kind, age)) { event.setCanceled(true); return; }
-        var mc = Minecraft.getInstance(); boolean left = p.getMainArm() == HumanoidArm.LEFT; float side = left ? -1 : 1;
-        var stack = p.getMainHandItem();
-        var rest = new PoseStack(); rest.translate(side * .56F, -.52F - .6F * event.getEquipProgress(), -.72F);
-        mc.getItemRenderer().getModel(stack, p.level(), p, 0).getTransforms().getTransform(left ? ItemDisplayContext.FIRST_PERSON_LEFT_HAND : ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).apply(left, rest);
-        rest.translate(-.5F, -.5F, -.5F);
-        var grip = rest.last().pose().transformPosition(new Vector3f(7.6F / 16, 8.4F / 16, .5F));
-        var blade = rest.last().pose().transformPosition(new Vector3f(21.8F / 16, 21.8F / 16, .5F)).sub(grip).normalize();
+        float side = p.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
+        var held = resting(event, p);
+        var grip = held.grip(); var blade = held.blade();
         var row = SteelChoreography.firstPerson(kind, age, SignatureActionVisuals.sinceTouch(p, partial),
                 new double[]{grip.x * side, grip.y, grip.z, blade.x * side, blade.y, blade.z});
         var at = new Vector3f((float) row[0] * side, (float) row[1], (float) row[2]).lerp(grip, 1 - weight);
         var way = new Vector3f((float) row[3] * side, (float) row[4], (float) row[5]).normalize();
-        var turn = new Quaternionf().rotationTo(blade, way);
+        float shown = Math.max(0, Math.min(1, Math.min(age / 4, (SignatureActionVisuals.steelDuration(p) - age) / 4)));
+        arm(event, p, at, age, SignatureActionVisuals.steelDuration(p), weight, side);
+        place(event, held, at, way, shown, weight);
+    }
+
+    /** Where the game holds the sword: the grip, the way the blade points and the flat of it, all in view space. */
+    record Held(Vector3f grip, Vector3f blade, Vector3f flat) { }
+    static Held resting(RenderHandEvent event, LocalPlayer p) {
+        var mc = Minecraft.getInstance(); boolean left = p.getMainArm() == HumanoidArm.LEFT;
+        var rest = new PoseStack(); rest.translate((left ? -1 : 1) * .56F, -.52F - .6F * event.getEquipProgress(), -.72F);
+        mc.getItemRenderer().getModel(p.getMainHandItem(), p.level(), p, 0).getTransforms().getTransform(left ? ItemDisplayContext.FIRST_PERSON_LEFT_HAND : ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).apply(left, rest);
+        rest.translate(-.5F, -.5F, -.5F);
+        var grip = rest.last().pose().transformPosition(new Vector3f(7.6F / 16, 8.4F / 16, .5F));
+        var blade = rest.last().pose().transformPosition(new Vector3f(21.8F / 16, 21.8F / 16, .5F)).sub(grip).normalize();
+        return new Held(grip, blade, rest.last().pose().transformDirection(new Vector3f(0, 0, 1)).normalize());
+    }
+
+    /** Takes the sword from where the game holds it to {@code at}, pointing along {@code way}. */
+    static void place(RenderHandEvent event, Held held, Vector3f at, Vector3f way, float shown, float weight) {
+        var grip = held.grip();
+        var turn = new Quaternionf().rotationTo(held.blade(), way);
         // Rolled round its own length so that the flat of the blade is what is seen, not its edge; at the ends it is the resting hand again.
-        var flat = turn.transform(rest.last().pose().transformDirection(new Vector3f(0, 0, 1)).normalize(), new Vector3f());
+        var flat = turn.transform(held.flat(), new Vector3f());
         var wanted = new Vector3f(0, .55F, .83F); wanted.sub(new Vector3f(way).mul(wanted.dot(way))).normalize();
         if (flat.dot(wanted) < 0) wanted.negate();
         float angle = (float) Math.atan2(new Vector3f(flat).cross(wanted).dot(way), flat.dot(wanted));
-        float shown = Math.max(0, Math.min(1, Math.min(age / 4, (SignatureActionVisuals.steelDuration(p) - age) / 4)));
         turn = new Quaternionf().slerp(new Quaternionf().rotationAxis(angle * shown, way).mul(turn), weight);
-        arm(event, p, at, age, SignatureActionVisuals.steelDuration(p), weight, side);
         event.getPoseStack().mulPoseMatrix(new Matrix4f().translate(at).rotate(turn).translate(-grip.x, -grip.y, -grip.z));
         event.getPoseStack().last().normal().mul(new Matrix3f().set(turn)); // or the steel is lit as if it still lay on its side
     }
@@ -61,6 +75,7 @@ public final class SteelHands {
     public static boolean hidden(LivingEntity who, ItemStack stack, ItemDisplayContext context) {
         if (!(who instanceof net.minecraft.client.player.AbstractClientPlayer p) || stack != p.getMainHandItem()
                 || context != ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && context != ItemDisplayContext.THIRD_PERSON_LEFT_HAND) return false;
+        if (FrostHands.sheathed(p)) return true; // the sealed Hyorinmaru, still in the scabbard on the back
         var kind = SignatureActionVisuals.steel(p);
         return kind != null && SteelChoreography.sheathed(kind, SignatureActionVisuals.age(p, Minecraft.getInstance().getFrameTime()));
     }

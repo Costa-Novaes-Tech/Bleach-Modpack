@@ -87,7 +87,7 @@ public final class IceArmorLayer extends RenderLayer<AbstractClientPlayer, Playe
         PlayerCapability.get(player).ifPresent(d -> {
             if (!CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())) return;
             String form = d.getCharacter().getActiveForm();
-            int stage = "bankai".equals(form) ? 3 : "shikai".equals(form) ? 2 : d.getCharacter().isIceArmorVisual() ? 1 : 0;
+            int stage = "bankai".equals(form) ? 3 : "shikai".equals(form) ? 2 : 0; // the sealed sword has frost, not plates
             if (stage == 0) return;
 
             float growth=stage==3?ZanpakutoReleaseAnimation.iceGrowth(player,partialTick):1;
@@ -96,11 +96,9 @@ public final class IceArmorLayer extends RenderLayer<AbstractClientPlayer, Playe
             draw(pose, buffers, light, getParentModel().body, root.getChild("body"), 1);
             draw(pose, buffers, light, getParentModel().leftArm, root.getChild("arm"), 1);
 
-            if (stage >= 2) {
-                draw(pose, buffers, light, getParentModel().rightArm, root.getChild("arm"), 1);
-                draw(pose, buffers, light, getParentModel().leftLeg, root.getChild("leg"), 1);
-                draw(pose, buffers, light, getParentModel().rightLeg, root.getChild("leg"), 1);
-            }
+            draw(pose, buffers, light, getParentModel().rightArm, root.getChild("arm"), 1);
+            draw(pose, buffers, light, getParentModel().leftLeg, root.getChild("leg"), 1);
+            draw(pose, buffers, light, getParentModel().rightLeg, root.getChild("leg"), 1);
 
             if (stage == 3) {
                 var joint=root.getChild("tail");

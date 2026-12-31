@@ -18,17 +18,19 @@ public final class IceControlService {
     public static void chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier) {
         chill(owner, target, duration, amplifier, 0);
     }
-    public static void chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier, int slot) {
-        if (!TechniqueTargets.allowed(owner, target)) return;
+    /** True when the slowness took. */
+    public static boolean chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier, int slot) {
+        if (!TechniqueTargets.allowed(owner, target)) return false;
         boolean applied = target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, amplifier));
         if (applied && slot > 0) MasteryPracticeService.control(owner, target, slot);
-        if (!target.canFreeze()) return;
+        if (!target.canFreeze()) return applied;
         if (TARGETS.values().stream().filter(l -> l.owners.containsKey(owner.getUUID())).count() >= 32
-                && !TARGETS.containsKey(target.getUUID())) return;
-        if (TARGETS.size() >= 512 && !TARGETS.containsKey(target.getUUID())) return;
+                && !TARGETS.containsKey(target.getUUID())) return applied;
+        if (TARGETS.size() >= 512 && !TARGETS.containsKey(target.getUUID())) return applied;
         Lease lease = TARGETS.computeIfAbsent(target.getUUID(), id -> new Lease(target, new HashMap<>()));
         lease.owners.put(owner.getUUID(), target.level().getGameTime() + duration);
         target.setTicksFrozen(Math.max(target.getTicksFrozen(), target.getTicksRequiredToFreeze() + 20));
+        return applied;
     }
     @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;

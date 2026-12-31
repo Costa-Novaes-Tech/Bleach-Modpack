@@ -4,7 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class Reference {
     public static final String MOD_ID = "bleachmod";
-    public static final String NETWORK_PROTOCOL = "2.60"; // the arts of the sealed Senbonzakura have their own messages
+    public static final String NETWORK_PROTOCOL = "2.61"; // the arts of the sealed Senbonzakura, and those of the sealed Hyorinmaru, have their own messages
 
     public static final String RACE_SHINIGAMI = "shinigami";
     public static final String RACE_QUINCY = "quincy";

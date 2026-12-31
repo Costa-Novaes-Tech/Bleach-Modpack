@@ -32,7 +32,7 @@ public final class HyorinmaruReleaseEffects {
             if(!d.getStatus().hasCreatedCharacter() || !CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())) return;
             String form=d.getCharacter().getActiveForm();
             boolean bankai=Reference.FORM_BANKAI.equals(form);
-            if(!bankai && !Reference.FORM_SHIKAI.equals(form) && !IceArmorService.active(p)) return;
+            if(!bankai && !Reference.FORM_SHIKAI.equals(form)) return; // the sealed sword gives off no flakes, coated or not
             IceManifestation.aura(p, bankai);
         });
     }

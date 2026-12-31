@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
-/** One scabbard at the waist for the bound identity, with an empty mouth while held. */
+/** One scabbard for the bound identity, at the waist or, for Hyorinmaru, on the back; with an empty mouth while held. */
 public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Reference.id("zanpakuto_sheath"), "main");
     private static final ResourceLocation MATERIAL = new ResourceLocation("minecraft", "textures/block/white_concrete.png");
@@ -47,7 +47,64 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
                 .addBox(-.4F,-.4F,-5,.7F,.8F,.5F).addBox(.15F,-.4F,-5.4F,.7F,.8F,.5F)
                 .addBox(.7F,-.4F,-5.5F,.6F,.8F,.5F).addBox(1.2F,-.4F,-5.2F,.5F,.8F,.6F)
                 .addBox(1.5F,-.4F,-4.7F,.5F,.8F,.6F).addBox(1.45F,-.4F,-4.2F,.5F,.8F,.5F),PartPose.ZERO);
+        back(root);
         return LayerDefinition.create(mesh,16,16);
+    }
+    /** Where the mouth of the scabbard of Hyorinmaru is on the back, in pixels of the trunk, and the way to the tip (right handed). */
+    private static final float MOUTH_X = -3.9F, MOUTH_Y = -1.2F, MOUTH_Z = 3.5F, TIP_X = .56F, TIP_Y = .83F, TIP_Z = .03F;
+    private static void back(PartDefinition root) {
+        // Along +Z from the mouth, 23 pixels with a shallow curve; x is the flat seen from behind, y is out of the back.
+        var scabbard = root.addOrReplaceChild("back_scabbard", CubeListBuilder.create().texOffs(0,0)
+                .addBox(-.77F,-.55F,0,1.54F,1.1F,7).addBox(-.90F,-.55F,7,1.54F,1.1F,6).addBox(-1.13F,-.53F,13,1.5F,1.06F,6).addBox(-1.45F,-.5F,19,1.4F,1,3.4F), PartPose.ZERO);
+        scabbard.addOrReplaceChild("end", CubeListBuilder.create(), PartPose.ZERO);
+        root.addOrReplaceChild("back_fittings", CubeListBuilder.create().texOffs(0,0)
+                .addBox(-.88F,-.66F,0,1.76F,1.32F,.7F).addBox(-1.53F,-.58F,22.4F,1.56F,1.16F,.6F), PartPose.ZERO);
+        root.addOrReplaceChild("back_grip", CubeListBuilder.create().texOffs(0,0).addBox(-.55F,-.55F,-6.6F,1.1F,1.1F,6.1F), PartPose.ZERO);
+        var diamonds = CubeListBuilder.create().texOffs(0,0).addBox(-.66F,-.66F,-7.2F,1.32F,1.32F,.6F);
+        for (int i = 0; i < 3; i++) diamonds.addBox(-.2F,-.6F,-5.6F + 1.9F * i,.4F,1.2F,.8F).addBox(-.4F,-.58F,-5.4F + 1.9F * i,.8F,1.16F,.4F);
+        root.addOrReplaceChild("back_diamonds", diamonds, PartPose.ZERO);
+        // The guard: a star of four sharp rays.
+        root.addOrReplaceChild("back_guard", CubeListBuilder.create().texOffs(0,0)
+                .addBox(-.9F,-.9F,-.55F,1.8F,1.8F,.55F)
+                .addBox(-1.6F,-.45F,-.5F,3.2F,.9F,.45F).addBox(-.45F,-1.6F,-.5F,.9F,3.2F,.45F)
+                .addBox(-2.4F,-.18F,-.45F,4.8F,.36F,.35F).addBox(-.18F,-2.4F,-.45F,.36F,4.8F,.35F), PartPose.ZERO);
+        // The band: over the right shoulder and across to the left hip, on the chest and on the back, with its flower clasp.
+        float lean = (float) -Math.atan2(TIP_X, TIP_Y);
+        root.addOrReplaceChild("band_front", CubeListBuilder.create().texOffs(0,0).addBox(-.7F,0,-.12F,1.4F,13,.24F), PartPose.offsetAndRotation(-3.4F,.2F,-2.35F,0,0,lean));
+        root.addOrReplaceChild("band_back", CubeListBuilder.create().texOffs(0,0).addBox(-.7F,0,-.12F,1.4F,13,.24F), PartPose.offsetAndRotation(-3.4F,.2F,2.35F,0,0,lean));
+        root.addOrReplaceChild("band_top", CubeListBuilder.create().texOffs(0,0).addBox(-4.1F,-.45F,-2.45F,1.4F,.24F,4.9F), PartPose.ZERO);
+        root.addOrReplaceChild("clasp", CubeListBuilder.create().texOffs(0,0)
+                .addBox(-.35F,-1.0F,-.3F,.7F,2,.3F).addBox(-1.0F,-.35F,-.3F,2,.7F,.3F).addBox(-.6F,-.6F,-.4F,1.2F,1.2F,.3F), PartPose.offset(-1.9F,2.4F,-2.45F));
+    }
+    /** Hyorinmaru is carried on the back, higher than he is tall. While the draw breaks the scabbard into chips it is not there. */
+    private void carryBack(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, ZanpakutoMotion.Motion motion, float partial) {
+        float side = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT ? 1 : -1;
+        pose.pushPose(); getParentModel().body.translateAndRotate(pose);
+        if (side < 0) pose.scale(-1, 1, 1);
+        draw(pose,buffers,light,"band_front",.247F,.478F,.361F); draw(pose,buffers,light,"band_back",.247F,.478F,.361F); draw(pose,buffers,light,"band_top",.247F,.478F,.361F);
+        draw(pose,buffers,light,"clasp",.725F,.60F,.353F);
+        double drawn = com.bleachmod.client.kido.FrostArts.draw(player.getId(), partial);
+        if (!(drawn >= 4.5 && drawn < 30)) {
+            // Armour is a pixel thick: the scabbard rides on top of it.
+            float out = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty() ? 0 : .8F;
+            var tip = new org.joml.Vector3f(TIP_X, TIP_Y, TIP_Z).normalize();
+            var back = new org.joml.Vector3f(0, 0, 1).sub(new org.joml.Vector3f(tip).mul(tip.z)).normalize();
+            var flat = new org.joml.Vector3f(back).cross(tip);
+            pose.translate(MOUTH_X / 16, MOUTH_Y / 16, (MOUTH_Z + out) / 16);
+            var basis = new org.joml.Matrix3f(flat, back, tip);
+            pose.mulPoseMatrix(new org.joml.Matrix4f(basis)); pose.last().normal().mul(basis);
+            draw(pose,buffers,light,"back_scabbard",.184F,.416F,.40F);
+            draw(pose,buffers,light,"back_fittings",.725F,.60F,.353F);
+            boolean rests = com.bleachmod.client.kido.FrostHands.sheathed(player);
+            if (motion.previous == 1 || rests) {
+                float p = rests ? 1 : motion.progress(player.tickCount, partial);
+                pose.translate(0, 0, -.18 * com.bleachmod.common.visual.PostureStance.drawOffset(p));
+                draw(pose,buffers,light,"back_grip",.184F,.42F,.40F);
+                draw(pose,buffers,light,"back_diamonds",.725F,.60F,.353F);
+                draw(pose,buffers,light,"back_guard",.725F,.60F,.353F);
+            }
+        }
+        pose.popPose();
     }
     @Override public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player,
                                  float swing, float amount, float partial, float age, float yaw, float pitch) {
@@ -57,7 +114,8 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
         PlayerCapability.get(player).ifPresent(data -> {
             String id = data.getCharacter().getZanpakutoIdentity();
             if (CharacterData.NOZARASHI.equals(id)) { if (motion.previous == 1) carryBare(pose, buffers, light, player, data); return; }
-            boolean ice = CharacterData.HYORINMARU.equals(id), fire = CharacterData.RYUJIN.equals(id);
+            if (CharacterData.HYORINMARU.equals(id)) { carryBack(pose, buffers, light, player, motion, partial); return; }
+            boolean fire = CharacterData.RYUJIN.equals(id);
             boolean sakura = CharacterData.SENBONZAKURA.equals(id);
             boolean benihime=CharacterData.BENIHIME.equals(id);
             pose.pushPose(); getParentModel().body.translateAndRotate(pose);
@@ -73,16 +131,16 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
                 if(motion.previous==1)draw(pose,buffers,light,"cane_grip",.78F,.59F,.27F);
                 pose.popPose();return;
             }
-            draw(pose,buffers,light,"scabbard",sakura ? .353F : ice ? .12F : fire ? .13F : .2F,sakura ? .071F : ice ? .32F : fire ? .08F : .2F,sakura ? .149F : ice ? .38F : fire ? .07F : .22F); // his is dark red, #5A1226
+            draw(pose,buffers,light,"scabbard",sakura ? .353F : fire ? .13F : .2F,sakura ? .071F : fire ? .08F : .2F,sakura ? .149F : fire ? .07F : .22F); // his is dark red, #5A1226
             draw(pose,buffers,light,"fittings",.65F,.53F,.22F);
             var steel = sakura ? SignatureActionVisuals.steel(player) : null; // in the Senka the sword is at the waist while the slot stays drawn
             boolean rests = steel != null && com.bleachmod.common.visual.SteelChoreography.sheathed(steel, SignatureActionVisuals.age(player, partial));
             if (motion.previous == 1 || rests) {
                 float p = rests ? 1 : motion.progress(player.tickCount,partial); pose.pushPose(); // Drawn: the grip leaves the mouth with the hand's snap. Sheathed: it seats with a short click.
                 pose.translate(0,0,-.18 * com.bleachmod.common.visual.PostureStance.drawOffset(p));
-                draw(pose,buffers,light,"grip",sakura ? .55F : ice ? .15F : .18F,sakura ? .36F : ice ? .65F : .16F,sakura ? .66F : ice ? .75F : .16F);
-                draw(pose,buffers,light,"wrap",ice ? .88F : .38F,ice ? .94F : .3F,ice ? 1 : .26F);
-                draw(pose,buffers,light,sakura ? "square_guard" : ice ? "cross_guard" : "round_guard",.65F,.53F,.22F); pose.popPose();
+                draw(pose,buffers,light,"grip",sakura ? .55F : .18F,sakura ? .36F : .16F,sakura ? .66F : .16F);
+                draw(pose,buffers,light,"wrap",.38F,.3F,.26F);
+                draw(pose,buffers,light,sakura ? "square_guard" : "round_guard",.65F,.53F,.22F); pose.popPose();
             }
             pose.popPose();
         });

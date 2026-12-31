@@ -19,12 +19,14 @@ import java.util.zip.GZIPInputStream;
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class KidoMesh {
     /** One for each Zanpakuto; a name belongs to one of them only. */
-    private static final List<String> FILES = List.of("benihime", "senbonzakura"); private static final Map<String, KidoMesh> ALL = new HashMap<>(); static int largest = 1024;
+    private static final List<String> FILES = List.of("benihime", "senbonzakura", "hyorinmaru"); private static final Map<String, KidoMesh> ALL = new HashMap<>(); static int largest = 1024;
     final String name; int vertices, quads; float[] at = {}, normal = {}, uv = {}, heat = {}, last = {}, flex = {}, ink = {}; int[] corners = {};
     private KidoMesh(String name) { this.name = name; }
 
     /** Always the same object for a name, so it may be kept in a constant: a reload of the resources fills it again. */
     public static KidoMesh of(String name) { return ALL.computeIfAbsent(name, KidoMesh::new); }
+    /** A piece of its own, with the same faces, to be moved point by point: for what lies on the ground of one place. */
+    KidoMesh copy() { var m = new KidoMesh(name); m.vertices = vertices; m.quads = quads; m.at = at.clone(); m.normal = normal; m.uv = uv; m.heat = heat; m.last = last.clone(); m.flex = flex; m.ink = ink; m.corners = corners; return m; }
     static KidoMesh[] of(String name, int many) { var all = new KidoMesh[many]; for (int i = 0; i < many; i++) all[i] = of(name + i); return all; }
 
     @SubscribeEvent public static void listen(RegisterClientReloadListenersEvent e) {

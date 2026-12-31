@@ -58,6 +58,7 @@ public final class SignatureActionVisuals {
     public static void interrupt(int owner){var v=VIEWS.get(owner);if(v!=null&&steel(v)&&ImpactClock.ticks()-v.start<v.duration)CUT_SHORT.putIfAbsent(owner,ImpactClock.ticks());}
     /** A swing of this player began, {@code length} ticks long. It ends a Senka that is already free and has the body while it lasts in the guard. */
     public static void attacked(AbstractClientPlayer p,float length){
+        ElementalActionVisuals.attacked(p);
         var v=view(p);if(v==null||!steel(v))return;
         if(v.kind.equals("senka")&&age(p,0)>=SteelChoreography.SENKA_FREE-1){DROPPED.put(p.getId(),v.start);VIEWS.remove(p.getId());}
         else if(v.kind.equals("still_blade"))SWINGING.put(p.getId(),ImpactClock.ticks()+Math.max(8,Mth.ceil(length)));

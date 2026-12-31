@@ -21,6 +21,8 @@ final class KidoMaterial {
     /** SOLID any closed shape; BAR and SPINDLE know how far to the side of their own axis each point is; SLAB is flat; INK is the outline, seen from inside; PEN loose strokes; STEEL takes the light of the place; BALL a bar seen from its point; DUST is a soft veil that takes the light of the place too; SPARK is hot metal, orange to white, with a light of its own. */
     static final int SOLID = 0, BAR = 1, SLAB = 2, INK = 3, HALO = 4, FLAT_HALO = 5, PEN = 6, STEEL = 7, SPINDLE = 8, AXIS_HALO = 9, BALL = 10, DUST = 11, SPARK = 12;
     static final int WHITE = 0, RED = 1, YELLOW = 2, ROSE = 3, STRUCK = 4;
+    /** In place of a row, white steel in other colours: frost and cold air, frost that lies on the ground (its border is lighter than ink), and lacquered wood. They take the light of the place too. */
+    static final int FROST = 1 << 8, FLOOR = 2 << 8, LACQUER = 3 << 8;
     private static ShaderInstance shader;
     private KidoMaterial() { }
 
@@ -130,8 +132,8 @@ final class KidoMaterial {
         if (torn > 0 && kind != DUST && .23 + (m.last[i0] + m.last[i2]) * .27 + .16 * Math.sin(i0 * 12.9898 + i2 * 4.1) < torn) return; plain(out, m, i0, kind, row, add, power); plain(out, m, i1, kind, row, add, power); plain(out, m, i2, kind, row, add, power); plain(out, m, i3, kind, row, add, power); quads++;
     }
     private static void plain(BufferBuilder out, KidoMesh m, int i, int kind, int row, float add, float power) {
-        int art = row & 3, c; float a = 1; if (kind == INK || kind == PEN) c = INKS[art]; else { float x = X[i], y = Y[i], z = Z[i], facing = Math.abs(NX[i] * x + NY[i] * y + NZ[i] * z) / Math.max(.01F, (float) Math.sqrt(x * x + y * y + z * z)), across = kind == BAR || kind == SPINDLE || kind == AXIS_HALO ? 1 - Math.abs(SIDE[i] * 2 - 1) : 1 - (float) Math.sqrt(Math.max(0, 1 - facing * facing)), heat = m.heat[i] + add;
-            if (kind == HALO || kind == AXIS_HALO) { c = HALOS[art]; a = across * power * .8F; } else if (kind == FLAT_HALO) { c = HALOS[art]; a = m.heat[i] * m.heat[i] * power * .7F; } else if (kind == DUST) { c = 0xB8B2A8; a = m.heat[i] * .22F * (1 - fade); } else if (kind == SPARK) c = heat > .72F ? 0xFFF3D6 : heat > .4F ? 0xFFD27A : 0xFF8A2E; else { if (kind == BAR || kind == BALL) heat += (across - .42F) * 1.04F; else if (kind == SOLID || kind == SPINDLE) heat *= .3F + .7F * Math.min(1, across * 3); c = tone(art, clamp(heat)); } }
+        int art = row & 3, tint = row >> 8, c; float a = 1; if (kind == INK || kind == PEN) c = tint == 2 ? 0x2C4862 : tint > 0 ? 0x14202E : INKS[art]; else { float x = X[i], y = Y[i], z = Z[i], facing = Math.abs(NX[i] * x + NY[i] * y + NZ[i] * z) / Math.max(.01F, (float) Math.sqrt(x * x + y * y + z * z)), across = kind == BAR || kind == SPINDLE || kind == AXIS_HALO ? 1 - Math.abs(SIDE[i] * 2 - 1) : 1 - (float) Math.sqrt(Math.max(0, 1 - facing * facing)), heat = m.heat[i] + add;
+            if (kind == HALO || kind == AXIS_HALO) { c = tint > 0 ? 0xBFE4F7 : HALOS[art]; a = across * power * .8F; } else if (kind == FLAT_HALO) { c = HALOS[art]; a = m.heat[i] * m.heat[i] * power * .7F; } else if (kind == DUST) { c = tint > 0 ? 0xD5E6F2 : 0xB8B2A8; a = m.heat[i] * .22F * (1 - fade); } else if (kind == SPARK) c = heat > .72F ? 0xFFF3D6 : heat > .4F ? 0xFFD27A : 0xFF8A2E; else { if (kind == BAR || kind == BALL) heat += (across - .42F) * 1.04F; else if (kind == SOLID || kind == SPINDLE) heat *= .3F + .7F * Math.min(1, across * 3); c = tint == 3 ? heat > .5F ? 0x4B8F84 : 0x26544F : tint > 0 ? heat > .62F ? 0xFBFDFF : heat > .36F ? 0xD5E6F2 : 0x93B0C6 : tone(art, clamp(heat)); } }
         float k = art == WHITE && kind != SPARK && kind != HALO && kind != FLAT_HALO ? power : 1; out.vertex(X[i], Y[i], Z[i]).color((c >> 16 & 255) / 255F * k, (c >> 8 & 255) / 255F * k, (c & 255) / 255F * k, clamp(a)).endVertex();
     }
     private static float fade;
