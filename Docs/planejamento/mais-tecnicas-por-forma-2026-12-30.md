@@ -32,7 +32,7 @@ Recusadas: segunda fileira (segurar uma tecla) e barra única de 1 a 9 (tira o l
 A ideia do usuário é usar teclas mais acessíveis, contando que quem tem Zanpakutō também usa Kidō e outras técnicas. **Cada arte tem a sua tecla, em vez de todas disputarem a barra:**
 - **1 a 4:** o que está na mão. Espada, as 4 escolhidas; punhos (segurar C), as de Hakuda.
 - **F:** Kidō, já decidido em 22/12: tocar lança, segurar recita, F + roda escolhe entre 6 preparados. Não gasta espaço da Zanpakutō.
-- **Q:** esquiva e Shunpo (pedido do usuário, 31/12). **Alt:** guarda, segurada com o polegar sem tirar os dedos do WASD. **X e V:** vida e energia, lado a lado.
+- **Q:** esquiva e Shunpo (pedido do usuário, 31/12). **Alt:** guarda, segurada com o polegar sem tirar os dedos do WASD. **X e V:** vida e energia, uma de cada lado do C.
 - **Soltar item:** Q já é travado com a espada sacada, mas fora do modo de combate ainda joga o item no chão, e a esquiva e o Shunpo também funcionam ali. Para a tecla fazer sempre a mesma coisa, soltar passa a **Shift + Q**; pelo inventário continua Q.
 - **V** hoje é "retornar um estágio". Passa para **segurar G**, que já troca o estágio. Quem personalizou as teclas mantém a escolha; como o jogo grava as teclas antigas mesmo sem personalizar, a troca precisa da mesma migração usada em 22/12 (PC-10).
 - Todas continuam mudáveis nas opções.
