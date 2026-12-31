@@ -2,7 +2,7 @@
 
 Para o Claude que assume numa sessão **local, no Mac do usuário**. Leia inteiro antes de responder. O `CLAUDE.md` da raiz tem as regras fixas; a [passagem de 25/12](passagem-2026-12-25.md) explica como o trabalho é feito (quem faz o quê, o ciclo de um bloco). Aqui está o que mudou depois dela.
 
-> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru aprovada, falta programar.** A Nozarashi foi aprovada em 31/12. A Ryūjin espera a resposta do usuário. A troca para o Mac pode ser feita.
+> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru aprovada, falta programar.** A Nozarashi e a Ryūjin foram aprovadas em 31/12. A troca para o Mac pode ser feita.
 
 ## 1. Objetivo e decisão
 O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligado. Decidiu em 30/12 trazer **todo** o trabalho para o Mac, onde há placa de vídeo, som e Blender rápido. A nuvem fica de reserva, para quando ele precisar da máquina livre.
@@ -36,6 +36,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 - **Cada selada é aprovada em separado**, pela prancha, pelo vídeo e pelas perguntas. Sem aprovação, nada é programado. O usuário vai testar todas juntas no fim.
 - **Pétalas são da Shikai:** a Senbonzakura selada só tem golpes de espada. A mesma lógica vale para as outras: o que é da liberação não aparece antes dela.
 - **Dano, custo, recarga, alcance e tempo do dano** não mudam sem aprovação. Regra nova vai como pergunta, com risco e recomendação.
+- **Ver a cena inteira, e não só quadros da wiki.** O que não foi visto vai na mensagem que pede a aprovação. O método está em [como trabalhamos](como-trabalhamos.md).
 - **Mangá é a base.** Quadros abertos com capítulo ou episódio, visto separado de lido. Imagem da obra nunca entra no repositório.
 - **O que ele já cobrou:** arco cheio parece Shikai; anel no chão parece magia; a mão em primeira pessoa fica acima da barra; dar opinião própria em vez de só concordar; rascunho caprichado, e o jogo melhor que ele.
 - Nada pago nem Higgsfield sem pedido. Nada da branch do João Pedro antes da conversa entre eles.
@@ -47,9 +48,10 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Benihime selada | no jogo, a testar: [ficha](ajustes-teste/selada-benihime/ficha.md) |
 | Senbonzakura selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-senbonzakura/ficha.md) |
 | Hyōrinmaru selada | **aprovada em 30/12, com três ajustes; é o próximo trabalho**: [ficha](ajustes-teste/selada-hyorinmaru/ficha.md). Prove primeiro a geada em qualquer criatura. Os quatro ids não mudam: a compra é guardada por eles |
-| Ryūjin selada (3 e 4 não existem hoje) | desenho completo, a mostrar e aprovar: [ficha](ajustes-teste/selada-ryujin/ficha.md) |
+| Ryūjin selada (3 e 4 não existem hoje) | **aprovada em 31/12, com dois ajustes no desenho.** A 3 e a 4 são novas (Ikkotsu e Sōkotsu), o Rechaço passa a empurrar 1,5 bloco e a espada ganha as cores da obra, também na Shikai. A bengala vem por último. Falta programar: [ficha](ajustes-teste/selada-ryujin/ficha.md) |
 | Nozarashi selada | **aprovada em 31/12, com dois ajustes e duas mudanças de regra** (o dano da 1 e da 4 sai no tick 5 e no 12; sem o tapa-olho o reiatsu não se recupera). Falta programar, depois da Hyōrinmaru: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
 | Barra montável, itens rápidos e teclas novas | **fechado por enquanto em 31/12**: 5 espaços com Kidō incluído, Q esquiva, F bloqueia, X vida, V energia; [detalhes](mais-tecnicas-por-forma-2026-12-30.md). Entra junto com a tela da Zanpakutō (B4), depois das seladas. Os amigos ainda não responderam ao mapa |
+| 19 técnicas novas e a árvore de técnicas | **registradas e aprovadas em 31/12**: [mapa da obra](mapa-da-obra-2026-12-31.md) e [árvore](arvore-de-tecnicas-2026-12-31.md). Nada do que existe sai. Entram com a tela da Zanpakutō (B4); cada técnica ainda passa por desenho e aprovação |
 | Visuais antigos que valem refazer | [levantamento](levantamento-visual-2026-12-30.md). Recomendação feita: Grand Fisher e Gillian (hoje dividem o modelo), depois Kidō. **Sem resposta do usuário ainda** |
 | Som em todo o combate | **mapeado e adiado em 31/12**: 22 das 58 técnicas acertam sem som; [levantamento e plano](sons-2026-12-31.md). Só o Corte do Tendão foi feito |
 | Página dos amigos "Novidades do Bleach Mod" | privada; não fala do Gillian nem das seladas novas. Leia a versão atual antes de editar: ele acrescentou coisas |

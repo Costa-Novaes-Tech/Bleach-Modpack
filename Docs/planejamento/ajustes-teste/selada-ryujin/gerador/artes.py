@@ -33,13 +33,13 @@ def bristle(fx, c, ax, r, age, life, n=26, seed=0, back=.35, A=1.):
 def split(fx, at, age, h=1.86, face=None, seed=0, big=1.):
     """The body opens from head to foot: a black slit with white lips and a few threads across, then it closes. Ep. 226."""
     if not 0 <= age <= 13: return
-    x, y = at; d = v3(x, y, 1.) - fx.cam; d[2] = 0; d /= np.linalg.norm(d); c = v3(x, y, 0) - d * .40; sd = np.cross(d, (0, 0, 1)); g = EASE['o'](cl(age / .8)); o = EASE['o'](cl((age - .6) / 1.8)) * (1 - sm(cl((age - 6) / 6))); n = 20; s = np.linspace(0, 1, n); z = h - (h - .04) * s * g; W = (.010 + .080 * big * o * np.sin(np.linspace(.05, math.pi * .80, n)) ** .8)
+    x, y = at; d = v3(x, y, 1.) - fx.cam; d[2] = 0; d /= np.linalg.norm(d); c = v3(x, y, 0) - d * .40; sd = np.cross(d, (0, 0, 1)); g = EASE['o'](cl(age / .8)); o = EASE['o'](cl((age - .6) / 1.8)) * (1 - sm(cl((age - 6) / 6))); n = 20; s = np.linspace(0, 1, n); z = h - (h - .04) * s * g; W = (.005 + .040 * big * o * np.sin(np.linspace(.05, math.pi * .80, n)) ** .8)
     P = np.column_stack([np.full(n, c[0]), np.full(n, c[1]), z]); fd = 1 - cl((age - 11) / 2); lip = .022 * fd + .006
     fx.strip(P - d * .0, W + lip + .020, sd, INK, fd, .04); fx.strip(P - d * .012, W + lip, sd, CAL, fd, .02); fx.strip(P - d * .024, np.maximum(W - .006, .001), sd, INK, fd, 0)
     for i in range(3):
         q = .22 + .62 * (i + .9 * rnd(i + seed)) / 3; k = int(q * (n - 1)); w = W[k]
-        if w < .03 or age > 5 + 4 * rnd(i + seed): continue
-        e = np.linspace(-1, 1, 6); p = P[k] - d * .036 + sd * (e * w)[:, None]; p[:, 2] += e * w * (.9 if i % 2 else -.7) - .05 * (1 - e ** 2) * age * .4; fx.strip(p, .010 * (1.2 - .8 * np.cos(e * 1.4)), None, CAL if i % 3 else PAR)
+        if w < .015 or age > 5 + 4 * rnd(i + seed): continue
+        e = np.linspace(-1, 1, 6); p = P[k] - d * .036 + sd * (e * w)[:, None]; p[:, 2] += e * w * (.9 if i % 2 else -.7) - .05 * (1 - e ** 2) * age * .4; fx.strip(p, .006 * (1.2 - .8 * np.cos(e * 1.4)), None, CAL if i % 3 else PAR)
 def streaks(fx, x, y, n, r0, r1, a0, a1, k, f, seed=0, w=.018):
     """Pencil lines of the ground that point to the blow."""
     for i in range(n):
@@ -92,11 +92,12 @@ def rec_fx(fx, t, fine=1, fp=False):
     if k > .02 and f < 1:
         Z = lambda th, r: .72 + (.30 + .20 * r) * np.clip((58 - np.degrees(th)) / 136, 0, 1) ** 1.2 * 1.05
         def arc(r, b0, b1, n=30): th = np.radians(np.linspace(b0, b1, n)); return np.column_stack([-np.sin(th) * r, np.cos(th) * r, Z(th, r)]), np.column_stack([-np.sin(th), np.cos(th), np.full(n, .2)])
-        for i in some(46, fine): # the page of the manga: bare pencil lines that follow the blade, none of them whole
+        few, thin = (0.746, .6) if fp else (1, 1) # from the eye: a third fewer (31 of 46) and thinner, so the foes stay in sight
+        for i in some(46, fine * few): # the page of the manga: bare pencil lines that follow the blade, none of them whole
             r = 1.5 + 4.5 * ((i * .618) % 1) ** .85; b1 = a1 + 3 * rnd(i); L = (34 + 66 * rnd(i * 3)) * (1 - .3 * f); b0 = min(58 - 8 * rnd(i), b1 + L + 30 * f); b1 += 46 * f * rnd(i * 5)
             if b0 - b1 < 5: continue
-            P, S = arc(r, b0, b1); thick = i % 7 == 0; fx.strip(P, ((.045 if thick else .012) + .010 * rnd(i * 7)) * np.sin(np.linspace(.08, math.pi - .25, 30)) ** .7 * (1 - .5 * f) + .001, (0, 0, 1), CAL if thick or i % 3 == 0 else INK if i % 3 == 1 else GRA, 1 - f ** 2, (.30 if thick else .05) + .6 * f, uvs=(.8, 8), seed=i)
-            if not thick and i % 3 == 1: fx.strip(P + (0, 0, .03), .008 * np.sin(np.linspace(.08, math.pi - .25, 30)) + .001, (0, 0, 1), CAL, .9 * (1 - f), .1 + .6 * f, uvs=(.8, 8), seed=i + 90)
+            P, S = arc(r, b0, b1); thick = i % 7 == 0; fx.strip(P, thin * ((.045 if thick else .012) + .010 * rnd(i * 7)) * np.sin(np.linspace(.08, math.pi - .25, 30)) ** .7 * (1 - .5 * f) + .001, (0, 0, 1), CAL if thick or i % 3 == 0 else INK if i % 3 == 1 else GRA, 1 - f ** 2, (.30 if thick else .05) + .6 * f, uvs=(.8, 8), seed=i)
+            if not thick and i % 3 == 1: fx.strip(P + (0, 0, .03), thin * .008 * np.sin(np.linspace(.08, math.pi - .25, 30)) + .001, (0, 0, 1), CAL, .9 * (1 - f), .1 + .6 * f, uvs=(.8, 8), seed=i + 90)
         b0 = min(58, a1 + 74); P, S = arc(1.62, b0, a1); u = np.linspace(.02, 1, 30); dry(fx, P, .42 * u ** .6, S, 12, 8, 1 - f, .12 + .6 * f, .5, .42, tail=.4)
         P, S = arc(2.04, b0, a1); inked(fx, P, .055 * u ** .8 * (1 - f) + .002, S, 1 - .4 * f, .5 * f, .022)
     q = ph(t, 5.4, 7.2)

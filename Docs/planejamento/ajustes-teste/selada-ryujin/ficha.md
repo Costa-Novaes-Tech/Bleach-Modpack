@@ -1,7 +1,7 @@
 # Ryūjin Jakka selada: ficha de produção (30/12/2026)
 
-**Estado:** desenho pronto, à espera da sua aprovação. Nada foi programado.
-[Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade) · Como é hoje: [gravação](../selada-ryujin_jakka-antes.jpg)
+**Estado: aprovada pelo usuário em 31/12/2026**, com as recomendações das sete perguntas (seção 11) e dois ajustes (abaixo). Falta programar.
+[Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade), refeita no Mac em 31/12 · Como é hoje: [gravação](../selada-ryujin_jakka-antes.jpg)
 
 **A ideia:** o velho mestre luta sem fogo. Dois cortes com a espada e dois golpes de mãos vazias.
 
@@ -13,6 +13,10 @@
 | 4 | não existe | **Sōkotsu** | Nova (seção 3) |
 
 Custo e recarga da 1 e da 2 não mudam: 8 e 60, 8 e 80. As duas hoje têm a mesma imagem (só o balanço da espada) e tocam som de fogo (`BLAZE_SHOOT`).
+
+**Ajustes aprovados, já no gerador e no vídeo** (a prancha é de antes deles):
+- **1:** a fenda preta no corpo tem metade da largura, para o rosto do alvo continuar à vista. Os fios afinam junto.
+- **2:** em primeira pessoa, um terço menos linhas (31 em vez de 46), com 60% da largura. De fora nada muda.
 
 ## 1. O que é na obra
 
@@ -115,8 +119,8 @@ O Sōkotsu fica 1 abaixo do Kendō, que cobra a estamina inteira, e 1 acima do S
 
 | | Medida |
 |---|---|
-| **1** | Arco da lâmina: plano em pé, raio 2,05, de 118° a -32°. Fenda no chão: 0,10 de largura, de 1,5 a 6. Terra: 0,3 a 1,3 de altura, abrindo com a largura da regra. Fenda no corpo: altura do alvo, até 0,16 de largura, com 3 fios. 15 linhas de ar |
-| **2** | 46 linhas de raio 1,5 a 6, de 0,012 a 0,045, nenhuma inteira; sobem de 0,7 a 2,2. Terra nos pés: 22 pontas de 0,5 a 1,5. Na borda: 30 pontas de 0,35 a 0,9 |
+| **1** | Arco da lâmina: plano em pé, raio 2,05, de 118° a -32°. Fenda no chão: 0,10 de largura, de 1,5 a 6. Terra: 0,3 a 1,3 de altura, abrindo com a largura da regra. Fenda no corpo: altura do alvo, até 0,08 de preto na largura, com 3 fios. 15 linhas de ar |
+| **2** | 46 linhas de raio 1,5 a 6, de 0,012 a 0,045, nenhuma inteira; sobem de 0,7 a 2,2. Em primeira pessoa, 31 linhas com 60% da largura. Terra nos pés: 22 pontas de 0,5 a 1,5. Na borda: 30 pontas de 0,35 a 0,9 |
 | **3** | Estouro no punho: raio 0,6 (0,3 em primeira pessoa), 3,6 ticks. 34 linhas em volta do corpo, raio 0,26 a 0,88. 26 bolas de poeira de 0,2 a 0,6, dos dois lados do caminho |
 | **4** | 34 rachaduras de 0,55 a 1,2, da frente para os lados do corpo. Estouro nos punhos: 0,62 (0,30 em primeira pessoa). 60 lascas de 0,07 a 0,22, até 5 blocos atrás. 30 traços secos de 1,4 a 3,4 |
 
@@ -212,7 +216,7 @@ A 24 blocos: metade das linhas e da terra. A 48: só arco, leque, o corpo que vo
 9. Captura: primeira pessoa, de lado, pelo alvo, a 24 blocos, noite, neve e conforto. Lado a lado com a obra antes de chamar de fiel.
 10. Régua: 9 de 12, sem zero. Notas esperadas: **10, 10, 11 e 11**.
 
-## 11. Perguntas
+## 11. Perguntas (respondidas em 31/12: vale a recomendação em todas)
 
 | Nº | Pergunta | Recomendação |
 |---|---|---|
@@ -228,8 +232,8 @@ A 24 blocos: metade das linhas e da terra. A 48: só arco, leque, o corpo que vo
 
 - **3 e 4 são dois socos.** De perto e em primeira pessoa são bem diferentes; nos primeiros 6 ticks, parecidos. Se incomodar, a RJ-1 B resolve.
 - **1:** o nome vem de um quadro com fogo. Se preferir não usar, "Corte do Mestre" serve.
-- **1:** a fenda preta no corpo é forte. Se parecer zíper no jogo, tirar os fios e afinar.
-- **2:** em primeira pessoa as linhas passam na frente do peito dos alvos por uns 4 ticks.
+- **1:** a fenda já foi afinada. Se ainda parecer zíper no jogo, tirar os fios.
+- **2:** em primeira pessoa as linhas, mesmo reduzidas, passam na frente do peito dos alvos por uns 4 ticks.
 - **3:** o voo depende do teto e do terreno. Em corredor baixo o alvo só escorrega.
 - **O jogador não é o Yamamoto:** sem haori nem barba, parte da cena se perde. O gesto carrega o resto.
 - **Não testado:** jogo (a luz aqui é do Blender), placa de vídeo, Oculus, outro jogador, canhoto, terreno irregular.

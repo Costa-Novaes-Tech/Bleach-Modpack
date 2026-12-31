@@ -255,6 +255,10 @@ Essas ações não ocuparão slots de técnicas.
 > - A substituição visual da hotbar e o inventário intacto continuam valendo.
 > - **Motivo:** comida e poção ficam a uma tecla durante a luta, sem abrir mão das técnicas.
 
+> **REV-CMB-04 — 31/12/2026 — árvore de técnicas da Zanpakutō, por decisão explícita do usuário ("Aprovo a árvore curta por espada com as recomendações").**
+>
+> Cada Zanpakutō tem uma árvore curta, com um andar por forma. Uma técnica se libera por maestria, prática, proeza ou história, e depois é comprada com SP. O jogador monta a barra de 5 espaços com as que quiser. Segue o M06-03E: não há linha rígida, e cada requisito vem da obra. Revê o descarte da skill tree registrado para o M06-07, só para as técnicas da Zanpakutō. A maestria continua sem ser comprada, e a árvore não dá bônus passivo de força. Regras em [árvore de técnicas](../planejamento/arvore-de-tecnicas-2026-12-31.md).
+
 > **REV-CMB-03 — 31/12/2026 — terceira revisão, por decisão explícita do usuário ("Fecha com 5 espaços por enquanto").** Provisória: a equipe ainda não respondeu.
 >
 > - A barra passa a ter **5 espaços (teclas 1–5)**, montados pelo jogador antes da luta com técnicas da forma, **Kidō** ou outras artes aprendidas.

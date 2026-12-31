@@ -2,6 +2,7 @@
 
 **Pedido do usuário:** poder ter mais de 4 técnicas por transformação, para todas as Zanpakutōs, e não há problema em uma ter mais que outra: manda o que a obra mostrou.
 **Estado:** **fechado por enquanto pelo usuário em 31/12**: 5 espaços na barra, montados pelo jogador antes da luta, com Kidō incluído; itens de vida e energia em X e V; mapa de teclas da seção 2. Os outros membros da equipe ainda não responderam ao mapa: se alguém discordar, reabrir. Nada programado.
+**Completado em 31/12:** o levantamento da obra foi feito e deu [19 técnicas novas](mapa-da-obra-2026-12-31.md). Elas se liberam pela [árvore de técnicas](arvore-de-tecnicas-2026-12-31.md), aprovada no mesmo dia. **Nada do que existe sai:** o que é novo soma, o que é antigo melhora.
 
 ## 1. Regra proposta
 - **A quantidade vem da obra.** Cada forma tem quantas técnicas os quadros mostrarem, de 4 em diante, sem teto fixo: a barra mostra só as escolhidas.
@@ -43,12 +44,12 @@ Pedidos do usuário em 31/12: teclas mais acessíveis, **Q para esquiva e Shunpo
 ## 3. O que muda no código
 O número 4 está fixo em cerca de 20 arquivos do jogo, fora os testes: `TechniqueDefinitions`, `TechniqueProgression`, `CharacterData`, `StatusData` (uma recarga por espaço), `TechniqueInput`, `ExecuteTechniqueSlotC2S`, `ProgressionService`, `PriceTable`, `PathModel`, a barra de combate, a ficha e os serviços de cada Zanpakutō. Faz sentido como um bloco só, antes de criar a primeira técnica 5.
 - **Save:** a recarga por espaço vira lista; campos antigos continuam lidos. Precisa de teste de save antigo. A montagem entra no save por Zanpakutō e forma; save sem ela usa as de hoje.
-- **Compra:** hoje a Mastery abre os espaços com 0, 20, 40 e 60. Para 5 a 8, sugestão: 70, 80, 90 e 100.
+- **Compra:** hoje a Mastery abre os espaços com 0, 20, 40 e 60, e as quatro de hoje continuam assim. As novas seguem os caminhos da [árvore](arvore-de-tecnicas-2026-12-31.md).
 - **SP:** mais técnicas são mais gasto. Os preços e o total de SP do arco precisam ser refeitos (`sistema-sp-2026-12-26.md`).
 - **Quincy e Hakuda** usam a mesma barra e ganham o mesmo recurso.
 
 ## 4. Candidatas para o estudo
-**De memória, a confirmar nos quadros antes de qualquer desenho.**
+**Superado em 31/12 pelo [mapa da obra](mapa-da-obra-2026-12-31.md).** A lista abaixo era de memória e fica só como registro.
 - **Benihime, Shikai:** Kirisaki, Kamisori, Tsuppane.
 - **Hyōrinmaru, Bankai:** Guncho Tsurara, Hyōryū Senbi, Zekkū, Zanhyō Ningyō.
 - **Ryūjin, Shikai e Bankai:** Taimatsu, Ennetsu Jigoku; os lados que faltam do Zanka no Tachi.
@@ -58,7 +59,7 @@ O número 4 está fixo em cerca de 20 arquivos do jogo, fora os testes: `Techniq
 1. Terminar as três seladas que faltam, com 4 cada.
 2. Junto com a tela da Zanpakutō (B4): a montagem da barra e o acesso rápido de itens.
 3. Itens de energia: estudo da obra, desenho e equilíbrio.
-4. Levantar na obra as técnicas de todas as formas, uma Zanpakutō por vez, e o usuário escolhe quais entram.
+4. ~~Levantar na obra as técnicas de todas as formas.~~ Feito em 31/12. Falta desenhar cada uma, com aprovação.
 
 ## 6. Decidido em 31/12
 Todas pela recomendação. Os números (recarga dos itens, tempo de beber) saem dos testes de equilíbrio.
