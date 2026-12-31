@@ -20,7 +20,7 @@ Recusadas: segunda fileira (segurar uma tecla) e barra única de 1 a 9 (tira o l
 
 ### Itens de acesso rápido
 - **Hoje:** na postura de combate, 5 a 9 pegam o item da barra e **guardam a espada** (decisão PC-4 de 22/12).
-- **Proposta:** dois espaços, em teclas junto do WASD. **Q, vida** e **V, energia** (Reiatsu e stamina). Cada um guarda até 3 itens escolhidos pelo jogador. Tocar usa; segurar e girar a roda do mouse troca, o mesmo gesto já decidido para o Kidō.
+- **Proposta:** dois espaços, em teclas junto do WASD. **X, vida** e **V, energia** (Reiatsu e stamina). Cada um guarda até 3 itens escolhidos pelo jogador. Tocar usa; segurar e girar a roda do mouse troca, o mesmo gesto já decidido para o Kidō.
 - 5 a 9 saem da barra de combate, mas continuam pegando o item e guardando a espada, como hoje.
 - **A espada não é guardada.** Beber leva o tempo normal do jogo, com o jogador exposto. Não é cura instantânea.
 - Bloco, pérola e o resto: sair da postura (C), como já é.
@@ -32,9 +32,9 @@ Recusadas: segunda fileira (segurar uma tecla) e barra única de 1 a 9 (tira o l
 A ideia do usuário é usar teclas mais acessíveis, contando que quem tem Zanpakutō também usa Kidō e outras técnicas. **Cada arte tem a sua tecla, em vez de todas disputarem a barra:**
 - **1 a 4:** o que está na mão. Espada, as 4 escolhidas; punhos (segurar C), as de Hakuda.
 - **F:** Kidō, já decidido em 22/12: tocar lança, segurar recita, F + roda escolhe entre 6 preparados. Não gasta espaço da Zanpakutō.
-- **Alt:** esquiva e Shunpo. **X:** guarda.
-- **Q** está livre: em postura, soltar item já é travado com a espada sacada.
-- **V** hoje é "retornar um estágio". Passa para **segurar G**, que já troca o estágio. Quem personalizou as teclas mantém a escolha.
+- **Q:** esquiva e Shunpo (pedido do usuário, 31/12). **Alt:** guarda, segurada com o polegar sem tirar os dedos do WASD. **X e V:** vida e energia, lado a lado.
+- **Soltar item:** Q já é travado com a espada sacada, mas fora do modo de combate ainda joga o item no chão, e a esquiva e o Shunpo também funcionam ali. Para a tecla fazer sempre a mesma coisa, soltar passa a **Shift + Q**; pelo inventário continua Q.
+- **V** hoje é "retornar um estágio". Passa para **segurar G**, que já troca o estágio. Quem personalizou as teclas mantém a escolha; como o jogo grava as teclas antigas mesmo sem personalizar, a troca precisa da mesma migração usada em 22/12 (PC-10).
 - Todas continuam mudáveis nas opções.
 
 ## 3. O que muda no código
