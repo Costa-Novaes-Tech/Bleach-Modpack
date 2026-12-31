@@ -9,16 +9,22 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.PlayLevelSoundEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
+import java.util.function.Consumer;
 
 /**
  * Prepares the chunks where a test creates entities: loads them, waits until they tick entities and lets them go when the
@@ -34,7 +40,7 @@ final class GameTestStage {
     private static final Map<GameTestInfo, Stage> OPEN = new HashMap<>();
     private static long nextKey;
 
-    private record Stage(long key, Set<ChunkPos> chunks, Map<BlockPos, BlockState> before) { }
+    private record Stage(long key, Set<ChunkPos> chunks, Map<BlockPos, BlockState> before, List<Object> ears) { }
 
     private GameTestStage() { }
 
@@ -76,12 +82,30 @@ final class GameTestStage {
         }
     }
 
+    /** What the server plays within {@code radius} blocks, as "tick:sound" counted from now, until the test ends. */
+    static List<String> hear(GameTestHelper helper, Vec3 where, double radius) {
+        var heard = new ArrayList<String>();
+        ServerLevel level = helper.getLevel();
+        long start = level.getGameTime();
+        Consumer<PlayLevelSoundEvent.AtPosition> places = e -> note(heard, level, start, e, e.getPosition().distanceTo(where) < radius);
+        Consumer<PlayLevelSoundEvent.AtEntity> bodies = e -> note(heard, level, start, e, e.getEntity().position().distanceTo(where) < radius);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, PlayLevelSoundEvent.AtPosition.class, places);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, PlayLevelSoundEvent.AtEntity.class, bodies);
+        at(helper, BlockPos.containing(where)).ears.addAll(List.of(places, bodies));
+        return heard;
+    }
+
+    private static void note(List<String> heard, ServerLevel level, long start, PlayLevelSoundEvent event, boolean near) {
+        if (near && event.getLevel() == level && event.getSound() != null)
+            heard.add(level.getGameTime() - start + ":" + event.getSound().value().getLocation().getPath());
+    }
+
     private static Stage open(GameTestHelper helper, Set<ChunkPos> chunks) {
         GameTestInfo test = ObfuscationReflectionHelper.getPrivateValue(GameTestHelper.class, helper, "f_127595_");
         if (test == null) throw new IllegalStateException("Test info not found");
         Stage stage = OPEN.get(test);
         if (stage == null) {
-            stage = new Stage(nextKey++, new LinkedHashSet<>(), new LinkedHashMap<>());
+            stage = new Stage(nextKey++, new LinkedHashSet<>(), new LinkedHashMap<>(), new ArrayList<>());
             OPEN.put(test, stage);
             test.addListener(new Release());
         }
@@ -114,6 +138,7 @@ final class GameTestStage {
         private static void release(GameTestInfo test) {
             Stage stage = OPEN.remove(test);
             if (stage == null) return;
+            stage.ears.forEach(MinecraftForge.EVENT_BUS::unregister);
             stage.before.forEach(test.getLevel()::setBlockAndUpdate);
             var source = test.getLevel().getChunkSource();
             for (ChunkPos chunk : stage.chunks) source.removeRegionTicket(TICKET, chunk, ENTITY_TICKING, stage.key);

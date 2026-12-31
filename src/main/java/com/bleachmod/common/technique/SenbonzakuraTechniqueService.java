@@ -579,6 +579,9 @@ public final class SenbonzakuraTechniqueService {
             if(age%SenbonPolicy.PRISON_PULSE==0)hurt(s,t,SenbonPolicy.CONVERGENCE_DAMAGE,3,FlowTimeline.PETAL_CONVERGENCE,prison.center.subtract(t.position()));
         }
         if(s.sealed()) {
+            // One sound for the blow, not one for each body; the first is the sweep that closed the area, the last is the lowest.
+            if(age>0 && age%SenbonPolicy.PRISON_PULSE==0 && first!=null)
+                s.level.playSound(null,net.minecraft.core.BlockPos.containing(prison.center),SoundEvents.PLAYER_ATTACK_STRONG,s.owner.getSoundSource(),.6F,age==SenbonPolicy.PRISON_PULSE?1.45F:1.15F);
             var held=new HashSet<Integer>();for(var id:prison.targets)if(s.level.getEntity(id) instanceof LivingEntity t && t.isAlive())held.add(t.getId());
             SenbonArtService.keep(prison.art,SenbonPolicy.PRISON_TICKS-age,held::contains);
             if(held.isEmpty()) { SenbonArtService.end(prison.art);s.prison=null; }

@@ -228,6 +228,15 @@ public final class SenbonSealedGameTests {
         });
     }
 
+    @GameTest(template = "empty", batch = "steel_tendon_sound", timeoutTicks = 120)
+    public static void eachBlowOfTheTendonCutIsHeardOnce(GameTestHelper h) {
+        var told = new ArrayList<Told>(); var p = player(h, told); floor(h, p, 12); p.setXRot(17); var a = target(h, p, 0, 5); var b = target(h, p, 1.5, 5); a.setSilent(true); b.setSilent(true); var heard = GameTestStage.hear(h, p.position(), 16); cast(h, p, 3);
+        h.runAfterDelay(80, () -> {
+            var blows = heard.stream().filter(s -> s.contains("player.attack")).toList();
+            h.assertTrue(blows.equals(List.of("12:entity.player.attack.sweep", "32:entity.player.attack.strong", "52:entity.player.attack.strong")), "Heard: " + heard); done(h, p, told, a, b);
+        });
+    }
+
     @GameTest(template = "empty", batch = "steel_tendon_nobody", timeoutTicks = 50)
     public static void tendonCutWithNobodyInsideEndsAtOnce(GameTestHelper h) {
         var told = new ArrayList<Told>(); var p = player(h, told); floor(h, p, 14); var t = target(h, p, 0, -8); tendon(h, p);
