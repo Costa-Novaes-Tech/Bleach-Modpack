@@ -20,10 +20,22 @@ Recusadas: segunda fileira (segurar uma tecla) e barra única de 1 a 9 (tira o l
 
 ### Itens de acesso rápido
 - **Hoje:** na postura de combate, 5 a 9 pegam o item da barra e **guardam a espada** (decisão PC-4 de 22/12).
-- **Proposta:** dois espaços no lugar dos cinco. **5, vida** e **6, energia** (Reiatsu e stamina). Cada um guarda até 3 itens escolhidos pelo jogador. Tocar usa; segurar e rolar o mouse troca, como em Dark Souls.
+- **Proposta:** dois espaços, em teclas junto do WASD. **Q, vida** e **V, energia** (Reiatsu e stamina). Cada um guarda até 3 itens escolhidos pelo jogador. Tocar usa; segurar e girar a roda do mouse troca, o mesmo gesto já decidido para o Kidō.
+- 5 a 9 saem da barra de combate, mas continuam pegando o item e guardando a espada, como hoje.
 - **A espada não é guardada.** Beber leva o tempo normal do jogo, com o jogador exposto. Não é cura instantânea.
 - Bloco, pérola e o resto: sair da postura (C), como já é.
 - **O mod não tem nenhum item de cura nem de energia próprio.** A categoria vida pode começar com comida e poções do Minecraft. A de energia precisa de itens novos, que passam pelo estudo da obra.
+
+### Mapa de teclas (31/12, a aprovar)
+![Teclas no modo de combate](ajustes-teste/teclas-combate-proposta.jpg)
+
+A ideia do usuário é usar teclas mais acessíveis, contando que quem tem Zanpakutō também usa Kidō e outras técnicas. **Cada arte tem a sua tecla, em vez de todas disputarem a barra:**
+- **1 a 4:** o que está na mão. Espada, as 4 escolhidas; punhos (segurar C), as de Hakuda.
+- **F:** Kidō, já decidido em 22/12: tocar lança, segurar recita, F + roda escolhe entre 6 preparados. Não gasta espaço da Zanpakutō.
+- **Alt:** esquiva e Shunpo. **X:** guarda.
+- **Q** está livre: em postura, soltar item já é travado com a espada sacada.
+- **V** hoje é "retornar um estágio". Passa para **segurar G**, que já troca o estágio. Quem personalizou as teclas mantém a escolha.
+- Todas continuam mudáveis nas opções.
 
 ## 3. O que muda no código
 O número 4 está fixo em cerca de 20 arquivos do jogo, fora os testes: `TechniqueDefinitions`, `TechniqueProgression`, `CharacterData`, `StatusData` (uma recarga por espaço), `TechniqueInput`, `ExecuteTechniqueSlotC2S`, `ProgressionService`, `PriceTable`, `PathModel`, a barra de combate, a ficha e os serviços de cada Zanpakutō. Faz sentido como um bloco só, antes de criar a primeira técnica 5.
@@ -51,4 +63,5 @@ O número 4 está fixo em cerca de 20 arquivos do jogo, fora os testes: `Techniq
 | **MT-1** | Quantas técnicas na barra? | **4**, para a escolha pesar. Mais espaços podem virar prêmio de fim de jogo depois |
 | **MT-2** | A espada continua na mão ao usar item? Muda a decisão PC-4 | **Sim**, mantendo o tempo de beber |
 | **MT-3** | Beber pode ser interrompido por golpe? | **Sim**, por golpe forte ou atordoamento. Segura a cura infinita entre jogadores |
+| **MT-5** | O mapa de teclas acima serve? | **Sim** |
 | **MT-4** | Limite de uso por luta? | **Recarga por categoria**, para começar. O número sai do teste de equilíbrio |
