@@ -49,7 +49,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Hyōrinmaru selada | **aprovada em 30/12, com três ajustes; é o próximo trabalho**: [ficha](ajustes-teste/selada-hyorinmaru/ficha.md). Prove primeiro a geada em qualquer criatura. Os quatro ids não mudam: a compra é guardada por eles |
 | Ryūjin selada (3 e 4 não existem hoje) | desenho completo, a mostrar e aprovar: [ficha](ajustes-teste/selada-ryujin/ficha.md) |
 | Nozarashi selada | ficha e prancha prontas, **falta o vídeo**; a mostrar e aprovar: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
-| Mais de 4 técnicas por forma | **decidido:** escolher antes da luta o que vai na barra, Kidō incluído, e itens em dois espaços rápidos (vida e energia); [proposta e o que falta decidir](mais-tecnicas-por-forma-2026-12-30.md). Entra junto com a tela da Zanpakutō (B4) |
+| Barra montável, itens rápidos e teclas novas | **fechado por enquanto em 31/12**: 5 espaços com Kidō incluído, Q esquiva, F bloqueia, X vida, V energia; [detalhes](mais-tecnicas-por-forma-2026-12-30.md). Entra junto com a tela da Zanpakutō (B4), depois das seladas. Os amigos ainda não responderam ao mapa |
 | Visuais antigos que valem refazer | [levantamento](levantamento-visual-2026-12-30.md). Recomendação feita: Grand Fisher e Gillian (hoje dividem o modelo), depois Kidō. **Sem resposta do usuário ainda** |
 | Página dos amigos "Novidades do Bleach Mod" | privada; não fala do Gillian nem das seladas novas. Leia a versão atual antes de editar: ele acrescentou coisas |
 
@@ -75,4 +75,4 @@ O sistema pronto: `client/kido` (`KidoMesh` lê `.kdm`, `KidoMaterial` com o sha
 Cada caso é uma linha: `nome zanpakutō forma técnica duração câmera distância opções`. As opções estão comentadas em `client/flow/FluxoQaBootstrap`.
 
 ## 7. Instrução
-Converse em PT-BR, com frases curtas e sem termos internos. Confirme em poucas linhas que leu, rode os passos da seção 2 e mostre os tempos. Depois retome pela primeira selada que estiver esperando aprovação.
+Converse em PT-BR, com frases curtas e sem termos internos. Confirme em poucas linhas que leu, rode os passos da seção 2 e mostre os tempos. Depois, nesta ordem: 1. gravar o vídeo que falta da Nozarashi; 2. programar a Hyōrinmaru, já aprovada; 3. mostrar a Ryūjin e a Nozarashi, uma por mensagem, com as perguntas da ficha e a sua opinião.

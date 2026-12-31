@@ -1,7 +1,7 @@
 # Mais de quatro técnicas por forma (proposta, 30/12/2026)
 
 **Pedido do usuário:** poder ter mais de 4 técnicas por transformação, para todas as Zanpakutōs, e não há problema em uma ter mais que outra: manda o que a obra mostrou.
-**Estado:** decidido em 30/12, depois de o usuário consultar os amigos: **o jogador escolhe antes da luta o que leva na barra** (opção A; quantos espaços, ver MT-1) e os itens viram **acesso rápido em duas categorias**, vida e energia. Nada programado. Faltam as respostas da seção 6.
+**Estado:** **fechado por enquanto pelo usuário em 31/12**: 5 espaços na barra, montados pelo jogador antes da luta, com Kidō incluído; itens de vida e energia em X e V; mapa de teclas da seção 2. Os outros membros da equipe ainda não responderam ao mapa: se alguém discordar, reabrir. Nada programado.
 
 ## 1. Regra proposta
 - **A quantidade vem da obra.** Cada forma tem quantas técnicas os quadros mostrarem, de 4 em diante, sem teto fixo: a barra mostra só as escolhidas.
@@ -26,16 +26,16 @@ Recusadas: segunda fileira (segurar uma tecla) e barra única de 1 a 9 (tira o l
 - Bloco, pérola e o resto: sair da postura (C), como já é.
 - **O mod não tem nenhum item de cura nem de energia próprio.** A categoria vida pode começar com comida e poções do Minecraft. A de energia precisa de itens novos, que passam pelo estudo da obra.
 
-### Mapa de teclas (31/12, a aprovar)
+### Mapa de teclas (fechado por enquanto em 31/12)
 ![Teclas no modo de combate](ajustes-teste/teclas-combate-proposta.jpg)
 
 Pedidos do usuário em 31/12: teclas mais acessíveis, **Q para esquiva e Shunpo**, **F para bloquear** e **os números para Kidō ou qualquer outra técnica**.
-- **1 a 5:** uma montagem só. Em cada número o jogador põe técnica da forma ativa, Kidō ou outra arte que tenha aprendido. São 5 em vez de 4 porque o Kidō passa a disputar o mesmo espaço (a aprovar, MT-1); o 5 ainda se alcança do WASD, o 6 não.
+- **1 a 5:** uma montagem só. Em cada número o jogador põe técnica da forma ativa, Kidō ou outra arte que tenha aprendido. São 5 em vez de 4 porque o Kidō passa a disputar o mesmo espaço (MT-1); o 5 ainda se alcança do WASD, o 6 não.
 - **Uma montagem por forma.** Quem quiser o mesmo Kidō em todas repete na montagem.
-- **Kidō no número:** tocar lança sem encantamento, segurar recita. **Substitui** a tecla própria e a roda de 6 feitiços (REV-CMB-01, PC-7 e PC-8). Registrar a revisão no M06 quando o mapa for aprovado.
+- **Kidō no número:** tocar lança sem encantamento, segurar recita. **Substitui** a tecla própria e a roda de 6 feitiços (REV-CMB-01, PC-7 e PC-8). Registrado no M06 como REV-CMB-03.
 - **Punhos** (segurar C): a montagem de Hakuda, que também aceita Kidō.
 - **Q:** esquiva e Shunpo. **F:** bloquear, segurando. **X e V:** vida e energia, uma de cada lado do C. **Alt:** livre, de reserva.
-- **F fora do modo de combate** continua trocando de mão, como no jogo. Hoje a guarda também funciona sem espada nem punhos; ela passaria a valer só no modo de combate (a aprovar, MT-6).
+- **F fora do modo de combate** continua trocando de mão, como no jogo. Hoje a guarda também funciona sem espada nem punhos; ela passaria a valer só no modo de combate (MT-6).
 - **Soltar item:** Q já é travado com a espada sacada, mas fora do modo de combate ainda joga o item no chão, e a esquiva e o Shunpo também funcionam ali. Para a tecla fazer sempre a mesma coisa, soltar passa a **Shift + Q**; pelo inventário continua Q.
 - **V** hoje é "retornar um estágio". Passa para **segurar G**, que já troca o estágio. Quem personalizou as teclas mantém a escolha; como o jogo grava as teclas antigas mesmo sem personalizar, a troca precisa da mesma migração usada em 22/12 (PC-10).
 - Todas continuam mudáveis nas opções.
@@ -60,8 +60,10 @@ O número 4 está fixo em cerca de 20 arquivos do jogo, fora os testes: `Techniq
 3. Itens de energia: estudo da obra, desenho e equilíbrio.
 4. Levantar na obra as técnicas de todas as formas, uma Zanpakutō por vez, e o usuário escolhe quais entram.
 
-## 6. O que falta decidir
-| | Pergunta | Recomendação |
+## 6. Decidido em 31/12
+Todas pela recomendação. Os números (recarga dos itens, tempo de beber) saem dos testes de equilíbrio.
+
+| | Pergunta | Decisão |
 |---|---|---|
 | **MT-1** | Quantos espaços, agora que o Kidō entra na mesma barra? | **5** (teclas 1 a 5). Com 4, usar Kidō custaria demais da espada |
 | **MT-6** | Bloquear só no modo de combate? Muda regra | **Sim.** Libera o F para trocar de mão fora da luta, e bloqueia-se com a espada ou os punhos |

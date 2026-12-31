@@ -255,6 +255,14 @@ Essas ações não ocuparão slots de técnicas.
 > - A substituição visual da hotbar e o inventário intacto continuam valendo.
 > - **Motivo:** comida e poção ficam a uma tecla durante a luta, sem abrir mão das técnicas.
 
+> **REV-CMB-03 — 31/12/2026 — terceira revisão, por decisão explícita do usuário ("Fecha com 5 espaços por enquanto").** Provisória: a equipe ainda não respondeu.
+>
+> - A barra passa a ter **5 espaços (teclas 1–5)**, montados pelo jogador antes da luta com técnicas da forma, **Kidō** ou outras artes aprendidas.
+> - O Kidō **deixa de ter tecla própria e roda**: vai num dos espaços. Tocar lança sem encantamento, segurar recita.
+> - **Q** esquiva e Shunpo, **F** bloqueia (só em postura), **X** item de vida, **V** item de energia; "retornar um estágio" passa para segurar **G**.
+> - Itens de vida e energia são usados **sem guardar a arma**. As teclas 6–9 continuam como na REV-CMB-02.
+> - **Ainda não está no jogo.** Entra com a tela da Zanpakutō. Detalhes: [proposta fechada](../planejamento/mais-tecnicas-por-forma-2026-12-30.md).
+
 ### M06-01E — DECIDIDO
 
 Ao ativar Combat Mode, a hotbar vanilla será visual e funcionalmente substituída pela **Combat Hotbar**.
