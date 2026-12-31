@@ -1,5 +1,7 @@
 # Referências visuais: Rise of the Fallen e BleachCraft (22/12/2026)
 
+> **31/12/2026:** sete vídeos novos e a régua de acabamento para Shikai e Bankai em [referencias-visuais-2026-12-31.md](referencias-visuais-2026-12-31.md).
+
 Seis vídeos indicados pelo usuário. Complementa as [referências externas](referencias-externas-e-licoes-2026-12-18.md) e a [revisão dos vídeos de novembro](../poderes/historico/qa-stack/bleachcraft-videos-ecossistema-2026-11-05.md). **RV-1, RV-2 e RV-6 foram aprovadas** pelo usuário em 22/12/2026 ("Aprovo o impacto"); as demais propostas da seção 4 aguardam.
 
 **Regra de uso:** estudar princípio, ritmo e direção de cena. Não copiar cena, modelo, textura, som, símbolo nem código. Nenhum quadro dos vídeos entra no repositório.
