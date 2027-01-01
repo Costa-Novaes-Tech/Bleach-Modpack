@@ -27,15 +27,15 @@ public final class FrostChoreography {
     /** How far the trunk gives to a held blow, in radians; {@code since} is in ticks after it, NaN or negative for none. */
     public static double flinch(double since) { return since >= 0 && since < FLINCH_TICKS ? .14 * Math.exp(-Math.pow((since - .7) / 1.3, 2)) * smooth(FLINCH_TICKS - since) : 0; }
 
-    private static double clamp(double t) { return Math.max(0, Math.min(1, t)); }
-    private static double smooth(double t) { t = clamp(t); return t * t * (3 - 2 * t); }
-    private static double phase(double t, double a, double b) { return clamp((t - a) / (b - a)); }
+    static double clamp(double t) { return Math.max(0, Math.min(1, t)); }
+    static double smooth(double t) { t = clamp(t); return t * t * (3 - 2 * t); }
+    static double phase(double t, double a, double b) { return clamp((t - a) / (b - a)); }
 
     /** How one row is reached from the one before. */
-    private static final int SOFT = 0, IN = 1, OUT = 2, LINEAR = 3;
+    static final int SOFT = 0, IN = 1, OUT = 2, LINEAR = 3;
 
     /** Between rows, each with its own way in; holds the ends. */
-    private static double[] keys(double[][] rows, double t) {
+    static double[] keys(double[][] rows, double t) {
         if (t <= rows[0][0]) return rows[0].clone();
         for (int i = 1; i < rows.length; i++) {
             var a = rows[i - 1]; var b = rows[i];
@@ -52,10 +52,10 @@ public final class FrostChoreography {
     // ---- third person ----
 
     // tick, ease | sword arm | free arm | blade | trunk turn, lean | sword leg, splay | free leg, splay | head down | hips down
-    private static double[] row(double tick, int ease, double[] arm, double[] free, double[] blade, double turn, double lean, double legSword, double splaySword, double legFree, double splayFree, double head, double down) {
+    static double[] row(double tick, int ease, double[] arm, double[] free, double[] blade, double turn, double lean, double legSword, double splaySword, double legFree, double splayFree, double head, double down) {
         return new double[]{tick, ease, arm[0], arm[1], arm[2], free[0], free[1], free[2], blade[0], blade[1], blade[2], turn, lean, legSword, splaySword, legFree, splayFree, head, down};
     }
-    private static double[] v(double r, double f, double u) { return new double[]{r, f, u}; }
+    static double[] v(double r, double f, double u) { return new double[]{r, f, u}; }
     private static final double[] ARM = v(.30, .34, -.89), FREE = v(-.16, .10, -1), BLADE = v(-.10, .86, -.36);
     private static double[] rest(double tick) { return row(tick, SOFT, ARM, FREE, BLADE, -.10, .05, -.22, .05, .20, .05, 0, .02); }
 
@@ -161,15 +161,15 @@ public final class FrostChoreography {
         return new Stance(mirror(arm, sign), mirror(free, sign), mirror(new Vec3(-lean, turn, 0), sign), mirror(item(blade, arm.x, arm.y, turn, lean), sign),
                 -now[13] - lean, -now[15] - lean, now[14] * sign, -now[16] * sign, now[17], down, w);
     }
-    private static Vec3 mirror(Vec3 p, float sign) { return p.multiply(1, sign, sign); }
+    static Vec3 mirror(Vec3 p, float sign) { return p.multiply(1, sign, sign); }
     /** The rotation that points an arm of the model along (right, ahead, up), always lifting it forward and over. */
-    private static Vec3 limb(double r, double f, double u) {
+    static Vec3 limb(double r, double f, double u) {
         double length = Math.sqrt(r * r + f * f + u * u);
         return new Vec3(-Math.acos(Math.max(-1, Math.min(1, -u / length))), Math.atan2(r, f), 0);
     }
 
     /** The item bone that points the blade along (right, ahead, up) of the hips; see the same work in BenihimeChoreography. */
-    private static Vec3 item(Vec3 blade, double rx, double ry, double turn, double lean) {
+    static Vec3 item(Vec3 blade, double rx, double ry, double turn, double lean) {
         double az = Math.atan2(blade.x, blade.y) + turn, el = Math.asin(Math.max(-1, Math.min(1, blade.z))) + lean;
         var wanted = new Vec3(-Math.cos(el) * Math.sin(az), -Math.sin(el), -Math.cos(el) * Math.cos(az));
         double x = wanted.x * Math.cos(ry) - wanted.z * Math.sin(ry), z = wanted.x * Math.sin(ry) + wanted.z * Math.cos(ry), y = wanted.y;
@@ -181,10 +181,10 @@ public final class FrostChoreography {
 
     // tick, ease | grip x, y, z | blade x, y, z. A row of NaN is the hand at rest.
     private static final double N = Double.NaN;
-    private static double[] hand(double tick, int ease, double right, double ahead, double up, double r, double f, double u) { return new double[]{tick, ease, right, over(ahead, up), -ahead, r, u, -f}; }
+    static double[] hand(double tick, int ease, double right, double ahead, double up, double r, double f, double u) { return new double[]{tick, ease, right, over(ahead, up), -ahead, r, u, -f}; }
     /** A hand of these arts never sinks behind the bar at the foot of the screen, which is the lower the further away. */
-    private static double over(double ahead, double up) { return Math.max(up, -.38 * ahead); }
-    private static double[] idle(double tick) { return new double[]{tick, SOFT, N, N, N, N, N, N}; }
+    static double over(double ahead, double up) { return Math.max(up, -.38 * ahead); }
+    static double[] idle(double tick) { return new double[]{tick, SOFT, N, N, N, N, N, N}; }
     /** Where the sword waits while the frost is on: higher than the resting hand of the game, so that the sleeve is seen above the bar. */
     public static double[] held() { var out = new double[6]; System.arraycopy(hand(0, SOFT, .60, .80, -.40, -.26, .52, .81), 2, out, 0, 6); return out; }
 
@@ -216,7 +216,7 @@ public final class FrostChoreography {
         hand(12, SOFT, .29, .80, -.42, -.22, .94, .26), idle(18.5)};
     private static double[] sendingHand(double t, double[] rest) { var now = filled(SEND_HAND, t, rest); double k = .012 * shake(t, 5.3); now[2] += k; now[3] += k; return now; }
 
-    private static double[] filled(double[][] rows, double t, double[] rest) {
+    static double[] filled(double[][] rows, double t, double[] rest) {
         var full = new double[rows.length][];
         for (int i = 0; i < rows.length; i++) {
             full[i] = rows[i].clone();

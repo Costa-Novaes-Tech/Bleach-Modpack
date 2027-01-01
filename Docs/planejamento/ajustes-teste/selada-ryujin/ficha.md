@@ -1,6 +1,6 @@
 # Ryūjin Jakka selada: ficha de produção (30/12/2026)
 
-**Estado: aprovada pelo usuário em 31/12/2026**, com as recomendações das sete perguntas (seção 11) e dois ajustes (abaixo). Falta programar.
+**Estado: aprovada pelo usuário em 31/12/2026**, com as recomendações das sete perguntas (seção 11) e dois ajustes (abaixo). **Programada em 31/12, à espera do teste do usuário: veja a seção 13.** A bengala (RJ-4) não entrou.
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real, depois metade da velocidade), refeita no Mac em 31/12 · Como é hoje: [gravação](../selada-ryujin_jakka-antes.jpg)
 
 **A ideia:** o velho mestre luta sem fogo. Dois cortes com a espada e dois golpes de mãos vazias.
@@ -237,3 +237,67 @@ A 24 blocos: metade das linhas e da terra. A 48: só arco, leque, o corpo que vo
 - **3:** o voo depende do teto e do terreno. Em corredor baixo o alvo só escorrega.
 - **O jogador não é o Yamamoto:** sem haori nem barba, parte da cena se perde. O gesto carrega o resto.
 - **Não testado:** jogo (a luz aqui é do Blender), placa de vídeo, Oculus, outro jogador, canhoto, terreno irregular.
+
+## 13. Como ficou no jogo (31/12)
+![Antes, desenho e agora](jogo-antes-desenho-agora.jpg)
+
+[Sequência em primeira pessoa e de lado](jogo-sequencia.jpg), com o shader do projeto · Vídeos com o som do jogo: [Nadegiri](jogo-1-nadegiri.mp4), [Rechaço](jogo-2-rechaco.mp4), [Ikkotsu](jogo-3-ikkotsu.mp4), [Sōkotsu](jogo-4-sokotsu.mp4). Cada um mostra primeira pessoa, de lado, de lado em um terço da velocidade (sem som) e de noite, sem shader.
+
+| Parte | Onde |
+|---|---|
+| Efeitos | `client/kido`: `RyujinArts` (o que o servidor contou e como o alvo inclina), `RyujinShow` (como cada um aparece), `PaperDust` (a poeira, igual com e sem shader) |
+| Cores novas | `KidoMaterial` e o shader `kido_energy`: pincel, terra com 35% da cor do chão e pedra |
+| Peças | `kido/ryujin.kdm`. Gerador: `gerador/malhas.py`, com o Python do Blender |
+| Corpo e mãos | `RyujinSealedChoreography`, `RyujinSealedVisuals`, `RyujinHands` |
+| Espada e bainha | `ryujin_hilt.png` (gerador `gerador/cabo.py`), os modelos da selada e da Shikai, `ZanpakutoSheathLayer` |
+| Servidor | `ElementalTechniqueService` (`fists`, `step`, `rebuff`), `RyujinArtService` e `RyujinArtS2C`. Protocolo 2.63 |
+| Testes | `RyujinSealedGameTests` (16), `RyujinSealedSaveGameTests` (8), mais duas medidas de dano em `BalanceGameTests`; `RyujinArtRegression` (2). Rodada completa do código final: **997 no jogo e 316 de regressão, todos passando** |
+
+**Decidido ao programar**
+- **Mensagem própria** (`RyujinArtS2C`), e não a `BladeArtS2C`: um teste da Hyōrinmaru exige que os cortes da Ryūjin não usem aquela.
+- **Rechaço:** todo golpe do Minecraft já dá um tranco no alvo, e o Nadegiri também. O 1,5 bloco (0,5 em chefe e jogador) é **a mais** do que o Nadegiri empurra. Medido em teste, com folga de 0,15.
+- **Ikkotsu, a força do empurrão:** o número da seção 3 (1,0) dava 7,6 blocos com o alvo saindo do chão na hora. Como o aprovado é "perto de 6", a força ficou em **0,8**, com a mesma subida. O teste exige de 5,3 a 6,8 blocos (a primeira faixa, 4,5 a 7,5, era mais larga). Chefe e jogador: metade da força.
+- **O voo aparece na hora:** o Minecraft mostra outras criaturas com atraso de alguns ticks. Até a posição real chegar, o desenho leva o alvo para onde o empurrão já o pôs, e para na parede.
+- **"1 bloco do alvo"** conta da frente do corpo dele, não do centro. É o que o desenho mostra.
+- **Quem não se move com nada** (resistência total a empurrão, como o Menos) não voa nem é empurrado.
+- **Sōkotsu em chefe e jogador:** não prende, então dá para sair do alcance entre o 10 e o 14, e aí o golpe não fere.
+- **Save muito antigo** (de antes da loja de técnicas): a conversão dava de graça tudo o que a Mastery abria. A 3 e a 4 ficaram de fora, para ninguém ganhar o que nunca teve.
+- **Nadegiri, primeira pessoa:** no fim a lâmina aponta um pouco para a esquerda do desenho. Reta, o braço a escondia inteira.
+- **Linhas de ar do Nadegiri:** só aparecem para quem olha ao longo do corte. De lado, riscavam o alvo deitado.
+
+**Testes antigos que mudaram, por causa da regra aprovada:** `sealedFireStaysDisabledWhileIceArmorUsesItsNewPaidSlot` (previsto na seção 3), e mais dois que fixavam a 3 e a 4 como inexistentes: a ordem da ficha em `pathFollowsSealedShikaiBankaiShunpoOrder` e os custos e recargas em `MvpRegressionTest`. Nos três, o valor antigo deu lugar ao aprovado, com a mesma exigência.
+
+**Critérios da seção 10**
+
+| Critério | Resultado |
+|---|---|
+| 1. Sem fogo, brasa, laranja ou som de fogo | Sim. O som tem teste na 1, na 2 e na 3 sem alvo; na 3 com alvo e na 4, conferi pela lista de sons da gravação |
+| 2. Dá para apontar de onde a imagem saiu | Sim |
+| 3. Imagem no alvo no tick da regra | Sim nos quadros vistos, com até 1 tick |
+| 4. Nadegiri: fenda em pé, mais fina que o corpo; ninguém de fora marcado | Sim |
+| 5. Rechaço: nenhuma linha inteira, não parece faixa | Sim. Com o shader do projeto as linhas afinam em vez de falhar |
+| 6. Ikkotsu: punho parado do 8 ao 18; parede segura o alvo | Sim, os dois com teste |
+| 7. Sōkotsu: do 10 ao 14 só as rachaduras; lascas para trás | **Quase.** O alvo também treme 0,016 bloco, como no desenho. Com movimento reduzido, não treme |
+| 8. Mão sem espada, bainha com cabo e guarda | Sim |
+| 9. Capturas | Primeira pessoa, lado, 24 blocos, noite, neve e conforto nas quatro. Pelos olhos do alvo na 1, na 2 e na 4; na 3, só por trás dele. Também canhoto (menos a 1 e a 2 em primeira pessoa) e a parede. **A comparação do jogo com os quadros da obra não foi refeita:** comparei com o desenho aprovado, que tinha passado por ela |
+| 10. Régua de fluidez | Nota minha, a conferir pelo usuário: 10, 10, 11 e 11, como esperado |
+
+**Custo medido** (processador por quadro, neste Mac, com outras sessões abertas; 14 a 30 quadros por técnica)
+
+| | Mediana | 5% piores | Teto da ficha | Faces no pico (teto) |
+|---|---|---|---|---|
+| Nadegiri | 0,22 a 0,39 ms | 0,41 a 2,36 | 0,30 | 1.454 (1.600) |
+| Rechaço | 0,24 a 0,26 ms | 0,32 a 0,53 | 0,35 | 2.363 (2.200) |
+| Ikkotsu | 0,10 a 0,11 ms | 0,18 a 0,19 | 0,25 | 578 (1.500) |
+| Sōkotsu | 0,17 a 0,26 ms | 0,32 a 0,36 | 0,35 | 1.932 (2.200) |
+
+O 2,36 ms é o primeiro Nadegiri da sessão, quando as peças carregam. O Nadegiri em primeira pessoa passa um pouco do teto na mediana, e o Rechaço passa em 163 faces.
+
+**Não testado:** segundo jogador e servidor dedicado de verdade; ser atingido de verdade por outro jogador; terreno irregular, teto baixo e dentro d'água; criaturas grandes ou do GeckoLib como alvo; bloquear, esquivar ou atacar no meio do golpe; combate fora do gravador.
+
+**O que ainda incomoda**
+- **A lâmina selada é quase preta** e a do desenho é de aço claro. Não mexi: a RJ-4 fala do cabo e da bainha.
+- **A guarda continua quadrada**, agora em bronze. Na obra é oval. Mudar a forma mexeria também na Shikai.
+- **Rechaço de perto:** em primeira pessoa as linhas cruzam o peito dos alvos por uns 4 ticks, como a seção 12 já avisava.
+- **Ikkotsu de perto:** a nuvem de poeira cobre o alvo caído por quase meio segundo.
+- **Falta a bengala**, que mexe no saque e fica para o fim.

@@ -93,7 +93,7 @@ public final class RyujinActionVisuals {
     private static void particles(AbstractClientPlayer p,ElementalActionVisuals.View v,int age,Emitter e){
         Vec3 f=v.forward(),right=new Vec3(-f.z,0,f.x),origin=v.origin();
         var pose=RyujinChoreography.attack(v.kind(),age,p.getMainArm()==HumanoidArm.RIGHT?1:-1);
-        if(!v.kind().startsWith("sealed_") && !v.kind().equals("steam_cut") && !(v.kind().equals("higashi") && HigashiBetterCombatMotion.available()) && age<v.gesture() && pose.weight()>.1)blade(e,p,Vec3.directionFromRotation(0,p.getYRot()),pose,age,v.kind().equals("higashi"));
+        if(!com.bleachmod.common.visual.RyujinSealedChoreography.sealed(v.kind()) && !v.kind().equals("steam_cut") && !(v.kind().equals("higashi") && HigashiBetterCombatMotion.available()) && age<v.gesture() && pose.weight()>.1)blade(e,p,Vec3.directionFromRotation(0,p.getYRot()),pose,age,v.kind().equals("higashi"));
         switch(v.kind()){
             case "flame_barrage"->{if(age<6 || age>14)return;var head=origin.add(f.scale(age-6));
                 for(int i=0;i<65;i++){var local=com.bleachmod.common.visual.RyujinFlamePresentation.crest(i,age);

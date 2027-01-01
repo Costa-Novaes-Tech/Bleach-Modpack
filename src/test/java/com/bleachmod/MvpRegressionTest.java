@@ -53,6 +53,8 @@ public final class MvpRegressionTest {
         test("Sealed Senbonzakura art packets round trip and refuse bad values",com.bleachmod.common.visual.SteelArtRegression::packets);
         test("Area warnings take the steel motif and nothing past it",com.bleachmod.common.visual.SteelArtRegression::warningMotif);
         test("Blade art packets round trip and refuse bad values",com.bleachmod.common.visual.BladeArtRegression::packets);
+        test("Sealed Ryujin art packets round trip and refuse bad values",com.bleachmod.common.visual.RyujinArtRegression::packets);
+        test("The sealed Ryujin keeps its fists still and its hands in sight",com.bleachmod.common.visual.RyujinArtRegression::poses);
         test("The drawn ice dragon is whole on every tick, and stops, whitens and breaks when it should",com.bleachmod.common.visual.IceDragonPathRegression::run);
         test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
         test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);
@@ -826,8 +828,8 @@ public final class MvpRegressionTest {
                     eq(costs[slot - 1], def.cost()); eq(cooldowns[slot - 1], def.cooldownTicks());
                 }
                 boolean bankai = form.equals("bankai");
-                float[] fireCosts = bankai ? new float[]{20,25,40,45} : form.equals("sealed") ? new float[]{8,8,0,0} : new float[]{15,25,40,35};
-                int[] fireCooldowns = bankai ? new int[]{100,160,300,1200} : form.equals("sealed") ? new int[]{60,80,0,0} : new int[]{80,100,300,300};
+                float[] fireCosts = bankai ? new float[]{20,25,40,45} : form.equals("sealed") ? new float[]{8,8,15,25} : new float[]{15,25,40,35};
+                int[] fireCooldowns = bankai ? new int[]{100,160,300,1200} : form.equals("sealed") ? new int[]{60,80,160,280} : new int[]{80,100,300,300};
                 for (int slot = 1; slot <= 4; slot++) {
                     var def = com.bleachmod.common.technique.TechniqueDefinitions.require("ryujin_jakka", form, slot);
                     eq(fireCosts[slot - 1], def.cost()); eq(fireCooldowns[slot - 1], def.cooldownTicks());

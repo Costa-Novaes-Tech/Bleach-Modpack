@@ -19,7 +19,7 @@ import java.util.zip.GZIPInputStream;
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class KidoMesh {
     /** One for each Zanpakuto; a name belongs to one of them only. */
-    private static final List<String> FILES = List.of("benihime", "senbonzakura", "hyorinmaru", "hyorinmaru_shikai"); private static final Map<String, KidoMesh> ALL = new HashMap<>(); static int largest = 1024;
+    private static final List<String> FILES = List.of("benihime", "senbonzakura", "hyorinmaru", "hyorinmaru_shikai", "ryujin"); private static final Map<String, KidoMesh> ALL = new HashMap<>(); static int largest = 1024;
     final String name; int vertices, quads; float[] at = {}, normal = {}, uv = {}, heat = {}, last = {}, flex = {}, ink = {}; int[] corners = {};
     private KidoMesh(String name) { this.name = name; }
 

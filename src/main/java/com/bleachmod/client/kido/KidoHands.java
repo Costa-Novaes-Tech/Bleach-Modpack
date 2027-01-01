@@ -97,7 +97,7 @@ public final class KidoHands {
         var mc = Minecraft.getInstance(); return p == mc.player && mc.getCameraEntity() == p && mc.options.getCameraType().isFirstPerson();
     }
     /** A point of the drawn hand, as the world camera would have to see it: same place on screen, other field of view. */
-    private static boolean world(AbstractClientPlayer p, Vector3f point, float partial, double[] out) {
+    static boolean world(AbstractClientPlayer p, Vector3f point, float partial, double[] out) {
         var me = (LocalPlayer) p;
         // The hand lags a little behind the look, exactly as the game turns it.
         var sway = new Quaternionf().rotationX((float) Math.toRadians((me.getViewXRot(partial) - net.minecraft.util.Mth.lerp(partial, me.xBobO, me.xBob)) * .1F))

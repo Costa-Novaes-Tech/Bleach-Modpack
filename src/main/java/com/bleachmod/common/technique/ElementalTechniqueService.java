@@ -5,6 +5,7 @@ import com.bleachmod.common.visual.IceTechniqueVisuals;
 import com.bleachmod.common.data.*;
 import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.common.network.s2c.BladeArtS2C;
+import com.bleachmod.common.network.s2c.RyujinArtS2C;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.*;
@@ -38,6 +39,8 @@ public final class ElementalTechniqueService {
         boolean stopped;
         /** What the clients were told about it; 0 is nothing. */
         int art;
+        /** The one body a blow of bare hands goes for, and where both fists hold it. */
+        LivingEntity struck;Vec3 held;
         com.bleachmod.entity.IceDragonEntity hydra;
         final java.util.Map<UUID,LivingEntity> cocoons=new HashMap<>();
         final Set<UUID> ruptured=new HashSet<>();
@@ -82,7 +85,7 @@ public final class ElementalTechniqueService {
             if(c.kind.equals("minami"))t.putIntArray("soldiers",c.soldiers.stream().filter(Entity::isAlive).limit(10).mapToInt(Entity::getId).toArray());list.add(t);}
         out.put("casts",list);return out;
     }
-    public static void cancel(ServerPlayer p){var list=CASTS.remove(p.getUUID());if(list!=null){list.forEach(c->c.cleanup());SyncHelper.appearance(p);}BladeArtService.endAll(p);}
+    public static void cancel(ServerPlayer p){var list=CASTS.remove(p.getUUID());if(list!=null){list.forEach(c->c.cleanup());SyncHelper.appearance(p);}BladeArtService.endAll(p);RyujinArtService.endAll(p);}
     private static int cooldown(PlayerData d,int slot){var s=d.getStatus();return switch(slot){case 1->s.getTechniqueSlot1CooldownTicks();case 2->s.getTechniqueSlot2CooldownTicks();case 3->s.getTechniqueSlot3CooldownTicks();default->s.getTechniqueSlot4CooldownTicks();};}
     private static void cooldown(PlayerData d,int slot,int value){var s=d.getStatus();switch(slot){case 1->s.setTechniqueSlot1CooldownTicks(value);case 2->s.setTechniqueSlot2CooldownTicks(value);case 3->s.setTechniqueSlot3CooldownTicks(value);default->s.setTechniqueSlot4CooldownTicks(value);}}
     public static void execute(ServerPlayer p,PlayerData d,int slot){
@@ -118,11 +121,18 @@ public final class ElementalTechniqueService {
             case "sennen"->{origin=surfaceAim(p,24);duration=100;gesture=24;radius=10;}
             case "duel_control"->{duration=20;gesture=14;radius=5;}
             case "front_cut","wide_cut"->{duration=20;gesture=16;radius=6;} // longer than the gesture only for the client to finish the pose
+            case "ikkotsu"->{duration=18;gesture=18;radius=3.5;}
+            case "sokotsu"->{duration=24;gesture=24;radius=3;}
             default->{duration=16;gesture=16;radius=6;}
         }
         var accepted=add(p,d,kind,slot,duration,gesture,origin,radius);
-        boolean frost=ice&&form.equals("sealed");
-        if(frost)accepted.art=switch(kind){
+        boolean sealed=form.equals("sealed");
+        // Every number here is how long the picture lasts; the pose and the technique end before it.
+        if(sealed)accepted.art=switch(kind){
+            case "sealed_cut"->RyujinArtService.open(p,RyujinArtS2C.CUT,26,sealedBlade(p));
+            case "sealed_sweep"->RyujinArtService.open(p,RyujinArtS2C.REBUFF,28,sealedBlade(p));
+            case "ikkotsu"->RyujinArtService.open(p,RyujinArtS2C.FIST,40,freeHands(p));
+            case "sokotsu"->RyujinArtService.open(p,RyujinArtS2C.FISTS,44,freeHands(p));
             case "front_cut"->BladeArtService.open(p,BladeArtS2C.DRAW,46,0,sealedBlade(p));
             case "wide_cut"->BladeArtService.open(p,BladeArtS2C.SWEEP,43,0,sealedBlade(p));
             case "duel_control"->BladeArtService.open(p,BladeArtS2C.SHOVE,20,0,sealedBlade(p));
@@ -136,20 +146,26 @@ public final class ElementalTechniqueService {
             case "ice_eruption"->com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.ICE,com.bleachmod.common.visual.WarningArea.cone(radius,1.4,.577,p.getYRot(),12/42.0),origin,1,42,0);
             default->0;
         };
-        if(!frost)p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
+        if(!sealed)p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
         SyncHelper.resources(p);
     }
     /** The sealed sword is still in that hand, in this world. */
     private static java.util.function.BooleanSupplier sealedBlade(ServerPlayer p){
         var dimension=p.level().dimension();
         return ()->p.isAlive() && !p.isRemoved() && !p.isSpectator() && p.level().dimension().equals(dimension)
-                && PlayerCapability.get(p).map(d->HyorinmaruTechniqueService.equipped(p,d) && d.getCharacter().getActiveForm().equals("sealed")).orElse(false);
+                && PlayerCapability.get(p).map(d->TechniqueProgression.equipped(p,d) && d.getCharacter().getActiveForm().equals("sealed")).orElse(false);
     }
-    /** One sound per strike of the sealed Hyorinmaru, whoever it reaches. */
-    private static void frostSound(Cast c,int age){
+    /** As {@link #sealedBlade}, and nobody broke his guard: who is stunned does not finish a blow of bare hands. */
+    private static java.util.function.BooleanSupplier freeHands(ServerPlayer p){var blade=sealedBlade(p);return ()->blade.getAsBoolean() && !stunned(p);}
+    private static boolean stunned(ServerPlayer p){return PlayerCapability.get(p).map(d->d.getGuard().broken()).orElse(true);}
+    /** One sound per strike of a sealed sword, whoever it reaches. What depends on the blow itself is in {@link #fists}. */
+    private static void strikeSound(Cast c,int age){
         switch(c.kind){
             case "front_cut"->{if(age==4)sound(c.owner,net.minecraft.sounds.SoundEvents.BAMBOO_WOOD_BREAK,.5F,1.2F);if(age==5)sound(c.owner,net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP,.8F,.75F);}
             case "wide_cut"->{if(age==4)sound(c.owner,net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP,.35F,.9F);}
+            case "sealed_cut"->{if(age==5)sound(c.owner,net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP,.8F,.55F);}
+            case "sealed_sweep"->{if(age==4)sound(c.owner,net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP,.4F,.75F);if(age==6)sound(c.owner,net.minecraft.sounds.SoundEvents.STONE_BREAK,.7F,.6F);}
+            case "ikkotsu","sokotsu"->{if(age==2)sound(c.owner,com.bleachmod.init.ModSounds.POSTURE_SHEATHE.get(),.7F,1);}
             case "duel_control"->{if(age==4)sound(c.owner,net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON,.8F,.7F);if(age==6)sound(c.owner,net.minecraft.sounds.SoundEvents.SNOWBALL_THROW,.6F,.5F);}
             default->{}
         }
@@ -183,13 +199,13 @@ public final class ElementalTechniqueService {
     private static int chill(Cast c,LivingEntity t,int ticks){
         if(c.controlled.size()>=64 || CONTROL_RECOVERY.size()>=1024 || c.controlled.contains(t.getUUID()) || CONTROL_RECOVERY.getOrDefault(t.getUUID(),0L)>c.owner.level().getGameTime())return 0;
         c.controlled.add(t.getUUID());CONTROL_RECOVERY.put(t.getUUID(),c.owner.level().getGameTime()+80);
-        boolean resistant=t instanceof net.minecraft.world.entity.player.Player || t.getMaxHealth()>=100;
+        boolean resistant=heavy(t);
         int lasts=resistant?Math.min(20,ticks):ticks;
         return IceControlService.chill(c.owner,t,lasts,resistant?1:3,c.slot)?lasts:0;
     }
     private static void effect(Cast c){
             int age=c.age();var p=c.owner;
-            frostSound(c,age);
+            strikeSound(c,age);
             switch(c.kind){
             case "front_cut","wide_cut","sealed_cut","sealed_sweep","higashi"->{
                 if(c.kind.equals("higashi")&&age>=8&&age<=11){
@@ -222,7 +238,8 @@ public final class ElementalTechniqueService {
                         }
                         try {
                             boolean dealt=hit(c,t,switch(c.kind){case "higashi"->27;case "front_cut"->8;case "sealed_sweep"->6;default->7;},true);
-                            if(dealt)BladeArtService.hurt(c.art,t);
+                            if(dealt&&c.kind.startsWith("sealed_")){RyujinArtService.hurt(c.art,t);if(c.kind.equals("sealed_sweep"))rebuff(c,t);}
+                            else if(dealt)BladeArtService.hurt(c.art,t);
                             if(c.kind.equals("higashi")){
                                 boolean finalDead=dealt&&!t.isAlive()&&!cinematicKill&&!t.getPersistentData().getBoolean("bleachmod_death_canceled_transient");
                                 if(finalDead){
@@ -240,6 +257,7 @@ public final class ElementalTechniqueService {
                     }
                 }
             }
+            case "ikkotsu","sokotsu"->fists(c,age);
             case "flame_barrage"->{if(age<6 || age>14)break;double step=age-6;
                 Vec3 a=c.origin.add(c.forward.scale(Math.max(0,step-1))),b=c.origin.add(c.forward.scale(step));
                 if(p.level().clip(new ClipContext(a.add(0,.6,0),b.add(0,.6,0),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType()!=HitResult.Type.MISS){c.stopped=true;return;}
@@ -296,6 +314,71 @@ public final class ElementalTechniqueService {
             case "minami"->army(c);
         }
     }
+    /** Who is hard to move: players and bosses. */
+    private static boolean heavy(LivingEntity t){return t instanceof net.minecraft.world.entity.player.Player || t.getMaxHealth()>=100;}
+    /** Nothing at all moves who resists every knockback. */
+    private static boolean rooted(LivingEntity t){var a=t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);return a!=null && a.getValue()>=1;}
+    /** On top of the small knock every wound gives: this much more speed is a block and a half further on flat ground, and half a block for who is heavy. */
+    private static final double REBUFF=.32,REBUFF_HEAVY=.107;
+    private static void rebuff(Cast c,LivingEntity t){
+        if(!t.isAlive() || rooted(t))return;Vec3 away=t.position().subtract(c.origin).multiply(1,0,1);away=away.lengthSqr()<1e-4?c.forward:away.normalize();
+        double push=heavy(t)?REBUFF_HEAVY:REBUFF;t.push(away.x*push,0,away.z*push);t.hurtMarked=true;
+    }
+    /** The step goes up to this far and stops this far from the body, in the three ticks that end with the blow. */
+    private static final double FIST_STEP=2,FIST_GAP=1;private static final double[] FIST_PACE={.5,.7,1};
+    /** About six blocks on flat ground, as approved. Measured: with a whole block per tick it is seven and a half. */
+    private static final double FIST_PUSH=.8,FIST_LIFT=.35;
+    /**
+     * The two blows of bare hands of the sealed Ryujin: one body, a short step to it, and the blow when the hands get there. Ikkotsu throws it away; Sokotsu holds it while it cracks and breaks it four ticks later.
+     */
+    private static void fists(Cast c,int age){
+        var p=c.owner;boolean both=c.kind.equals("sokotsu");int arrives=both?RyujinArtS2C.FISTS_ARRIVE:RyujinArtS2C.FIST_ARRIVES;
+        if(age>=arrives-2 && age<=arrives){
+            if(age==arrives-2)c.origin=p.position();
+            if(c.struck==null || !within(c,c.struck)){var found=aimed(c);if(found!=null || c.struck!=null){c.struck=found;RyujinArtService.aim(c.art,found);}}
+            if(c.struck!=null)step(c,FIST_PACE[age-arrives+2]);
+        }
+        if(age==arrives){
+            if(c.struck==null){sound(p,net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_WEAK,.8F,.6F);return;}
+            RyujinArtService.arrived(c.art);
+            if(both){c.held=c.struck.position();sound(p,net.minecraft.sounds.SoundEvents.DEEPSLATE_BREAK,.9F,1.25F);}
+            else {
+                var t=c.struck;sound(p,net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_KNOCKBACK,1,.55F);
+                if(hit(c,t,12,true)){RyujinArtService.hurt(c.art,t);if(t.isAlive() && !rooted(t)){Vec3 way=toward(p,t);double k=heavy(t)?.5:1;t.setDeltaMovement(way.x*FIST_PUSH*k,FIST_LIFT*k,way.z*FIST_PUSH*k);t.setOnGround(false);t.hurtMarked=true;}} // off the ground at once, or the floor would take half of it on the first tick
+            }
+        }
+        if(!both || age<arrives || age>RyujinArtS2C.FISTS_BREAK || c.struck==null)return;
+        var t=c.struck;
+        if(!within(c,t)){c.struck=null;RyujinArtService.aim(c.art,null);return;} // it died, or a heavy one stepped out of reach
+        if(age<RyujinArtS2C.FISTS_BREAK){
+            if(heavy(t) || rooted(t) || t.isPassenger())return;
+            t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,2,6,false,false,false),p);
+            if(t.position().subtract(c.held).horizontalDistanceSqr()>1e-4)t.setPos(c.held.x,t.getY(),c.held.z);
+            t.setDeltaMovement(0,Math.min(0,t.getDeltaMovement().y),0);t.hurtMarked=true;return;
+        }
+        sound(p,net.minecraft.sounds.SoundEvents.SHIELD_BREAK,1,.5F);Vec3 still=t.getDeltaMovement();
+        if(hit(c,t,16,true)){RyujinArtService.hurt(c.art,t);t.setDeltaMovement(still);t.hurtMarked=true;} // it breaks where it stands: not even the small knock of a wound
+    }
+    private static Vec3 toward(ServerPlayer p,LivingEntity t){Vec3 way=t.position().subtract(p.position()).multiply(1,0,1);return way.lengthSqr()<1e-4?Vec3.directionFromRotation(0,p.getYRot()):way.normalize();}
+    /** Still a body he may strike, in reach of where he stands now and with nothing between them. */
+    private static boolean within(Cast c,LivingEntity t){
+        var p=c.owner;Vec3 way=t.position().subtract(p.position());
+        return !t.isRemoved() && t.level()==p.level() && TechniqueTargets.allowed(p,t) && way.horizontalDistance()<=c.radius && Math.abs(way.y)<=2 && visible(c,t,p.position());
+    }
+    /** The one nearest to his aim. */
+    private static LivingEntity aimed(Cast c){
+        var p=c.owner;Vec3 eye=p.getEyePosition(),look=p.getLookAngle(),ahead=Vec3.directionFromRotation(0,p.getYRot());
+        return targets(c,p.position(),c.radius).stream().filter(t->within(c,t) && toward(p,t).dot(ahead)>.88)
+                .min(Comparator.comparingDouble(t->1-look.dot(t.getBoundingBox().getCenter().subtract(eye).normalize()))).orElse(null);
+    }
+    /** The approach of Higashi: on its feet, never through a block and never over an edge. */
+    private static void step(Cast c,double share){
+        var p=c.owner;if(p.isPassenger())return;
+        double gap=c.struck.position().subtract(p.position()).horizontalDistance()-c.struck.getBbWidth()/2-FIST_GAP,left=FIST_STEP-p.position().subtract(c.origin).horizontalDistance(),far=Math.min(gap,left)*share;
+        if(far<.01)return;Vec3 step=toward(p,c.struck).scale(far);var there=p.getBoundingBox().move(step);
+        if(!p.level().hasChunkAt(BlockPos.containing(p.position().add(step))) || !p.level().noCollision(p,p.getBoundingBox().expandTowards(step)) || p.level().noCollision(p,there.expandTowards(0,-1.1,0)))return;
+        p.move(MoverType.SELF,step);p.setDeltaMovement(0,p.getDeltaMovement().y,0);p.hurtMarked=true;p.connection.teleport(p.getX(),p.getY(),p.getZ(),p.getYRot(),p.getXRot());
+    }
     private static boolean groundConnected(Cast c,LivingEntity target){
         Vec3 end=new Vec3(target.getX(),c.origin.y,target.getZ());double distance=end.distanceTo(c.origin);if(distance>36)return false;
         for(int i=0;i<=Math.ceil(distance/2);i++){
@@ -337,6 +420,7 @@ public final class ElementalTechniqueService {
     public static void tick(ServerPlayer p){var list=CASTS.get(p.getUUID());if(list==null)return;var d=PlayerCapability.get(p).orElse(null);boolean changed=false;
         for(var c:new ArrayList<>(list)){
             if(c.stopped || d==null || p.isRemoved() || !p.isAlive() || p.isSpectator() || !TechniqueProgression.equipped(p,d) || !c.identity.equals(d.getCharacter().getZanpakutoIdentity()) || !c.form.equals(d.getCharacter().getActiveForm()) || !c.dimension.equals(p.level().dimension()) || c.age()>=c.duration){c.cleanup();list.remove(c);changed=true;continue;}
+            if((c.kind.equals("ikkotsu")||c.kind.equals("sokotsu"))&&stunned(p)){c.cleanup();list.remove(c);changed=true;continue;}
             if(c.age()<c.gesture)p.setSprinting(false);effect(c);
         }
         CONTROL_RECOVERY.values().removeIf(t->t<=p.level().getGameTime());

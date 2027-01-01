@@ -76,6 +76,7 @@ public final class SteelHands {
         if (!(who instanceof net.minecraft.client.player.AbstractClientPlayer p) || stack != p.getMainHandItem()
                 || context != ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && context != ItemDisplayContext.THIRD_PERSON_LEFT_HAND) return false;
         if (FrostHands.sheathed(p)) return true; // the sealed Hyorinmaru, still in the scabbard on the back
+        if (RyujinHands.sheathed(p)) return true; // the blows of bare hands of the sealed Ryujin Jakka
         var kind = SignatureActionVisuals.steel(p);
         return kind != null && SteelChoreography.sheathed(kind, SignatureActionVisuals.age(p, Minecraft.getInstance().getFrameTime()));
     }

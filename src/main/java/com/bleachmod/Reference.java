@@ -4,7 +4,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class Reference {
     public static final String MOD_ID = "bleachmod";
-    public static final String NETWORK_PROTOCOL = "2.62"; // the arts of the sealed Senbonzakura, those of the sealed Hyorinmaru and the ice dragon of its Shikai are told to the clients: an older one would be hurt by a dragon it does not see
+    public static final String NETWORK_PROTOCOL = "2.63"; // the arts of the sealed Senbonzakura, Hyorinmaru and Ryujin Jakka and the ice dragon of the Shikai are told to the clients: an older one would be hurt by what it does not see
 
     public static final String RACE_SHINIGAMI = "shinigami";
     public static final String RACE_QUINCY = "quincy";

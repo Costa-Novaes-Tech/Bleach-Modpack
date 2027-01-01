@@ -131,16 +131,16 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
                 if(motion.previous==1)draw(pose,buffers,light,"cane_grip",.78F,.59F,.27F);
                 pose.popPose();return;
             }
-            draw(pose,buffers,light,"scabbard",sakura ? .353F : fire ? .13F : .2F,sakura ? .071F : fire ? .08F : .2F,sakura ? .149F : fire ? .07F : .22F); // his is dark red, #5A1226
-            draw(pose,buffers,light,"fittings",.65F,.53F,.22F);
+            draw(pose,buffers,light,"scabbard",sakura ? .353F : fire ? .486F : .2F,sakura ? .071F : fire ? .259F : .2F,sakura ? .149F : fire ? .192F : .22F); // his is dark red, #5A1226
+            draw(pose,buffers,light,"fittings",fire ? .557F : .65F,fire ? .482F : .53F,fire ? .243F : .22F);
             var steel = sakura ? SignatureActionVisuals.steel(player) : null; // in the Senka the sword is at the waist while the slot stays drawn
-            boolean rests = steel != null && com.bleachmod.common.visual.SteelChoreography.sheathed(steel, SignatureActionVisuals.age(player, partial));
+            boolean rests = steel != null && com.bleachmod.common.visual.SteelChoreography.sheathed(steel, SignatureActionVisuals.age(player, partial)) || fire && com.bleachmod.client.kido.RyujinHands.sheathed(player);
             if (motion.previous == 1 || rests) {
                 float p = rests ? 1 : motion.progress(player.tickCount,partial); pose.pushPose(); // Drawn: the grip leaves the mouth with the hand's snap. Sheathed: it seats with a short click.
                 pose.translate(0,0,-.18 * com.bleachmod.common.visual.PostureStance.drawOffset(p));
-                draw(pose,buffers,light,"grip",sakura ? .55F : .18F,sakura ? .36F : .16F,sakura ? .66F : .16F);
-                draw(pose,buffers,light,"wrap",.38F,.3F,.26F);
-                draw(pose,buffers,light,sakura ? "square_guard" : "round_guard",.65F,.53F,.22F); pose.popPose();
+                draw(pose,buffers,light,"grip",sakura ? .55F : fire ? .263F : .18F,sakura ? .36F : fire ? .161F : .16F,sakura ? .66F : fire ? .42F : .16F);
+                draw(pose,buffers,light,"wrap",fire ? .725F : .38F,fire ? .639F : .3F,fire ? .353F : .26F);
+                draw(pose,buffers,light,sakura ? "square_guard" : "round_guard",fire ? .557F : .65F,fire ? .482F : .53F,fire ? .243F : .22F); pose.popPose();
             }
             pose.popPose();
         });

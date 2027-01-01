@@ -78,7 +78,10 @@ public final class ElementalReworkGameTests {
     }
     @GameTest(template="empty",batch="new_sealed")
     public static void sealedFireStaysDisabledWhileIceArmorUsesItsNewPaidSlot(GameTestHelper h){var p=player(h,"ryujin_jakka","sealed");
-        TechniqueService.executeSlot(p,d(p),3);TechniqueService.executeSlot(p,d(p),4);h.assertTrue(d(p).getResources().getCurrentReiatsu()==100 && !ElementalTechniqueService.busy(p),"Sealed fire still casts elemental area/summons");
+        // The third slot of the sealed Ryujin became Ikkotsu and the fourth Sokotsu (approved 31/12/2026): each one charges its own price, and none of them is an area or a summon.
+        TechniqueService.executeSlot(p,d(p),3);h.assertTrue(d(p).getResources().getCurrentReiatsu()==85 && d(p).getStatus().getTechniqueSlot3CooldownTicks()==160 && ElementalTechniqueService.busy(p),"Ikkotsu did not use its approved cost and cooldown");
+        TechniqueService.executeSlot(p,d(p),4);h.assertTrue(d(p).getResources().getCurrentReiatsu()==85 && d(p).getStatus().getTechniqueSlot4CooldownTicks()==0,"Two blows at once");ElementalTechniqueService.cancel(p);
+        TechniqueService.executeSlot(p,d(p),4);h.assertTrue(d(p).getResources().getCurrentReiatsu()==60 && d(p).getStatus().getTechniqueSlot4CooldownTicks()==280,"Sokotsu did not use its approved cost and cooldown");ElementalTechniqueService.cancel(p);d(p).getResources().setCurrentReiatsu(100);d(p).getStatus().clearCooldowns();
         d(p).getCharacter().bindZanpakuto("hyorinmaru");d(p).getCharacter().preserveLegacyTechniques();d(p).getCharacter().grantOwnedKit();p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.HYORINMARU.get()));TechniqueService.executeSlot(p,d(p),3);
         h.assertTrue(IceArmorService.active(p) && d(p).getResources().getCurrentReiatsu()==88 && d(p).getStatus().getTechniqueSlot3CooldownTicks()==240,"Sealed armor did not use its approved cost and cooldown");clean(p);h.succeed();}
     @GameTest(template="empty",batch="new_sealed_cut",timeoutTicks=40)

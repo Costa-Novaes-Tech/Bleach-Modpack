@@ -183,7 +183,7 @@ public final class PathModelGameTests {
     public static void pathFollowsSealedShikaiBankaiShunpoOrder(GameTestHelper h) {
         PlayerData d = shinigami(CharacterData.RYUJIN);
         List<String> ids = PathModel.build(d).stream().map(PathEntry::id).toList();
-        h.assertTrue(ids.equals(List.of("zanpakuto:sealed:1", "zanpakuto:sealed:2",
+        h.assertTrue(ids.equals(List.of("zanpakuto:sealed:1", "zanpakuto:sealed:2", "zanpakuto:sealed:3", "zanpakuto:sealed:4",
                 "zanpakuto:shikai", "zanpakuto:shikai:1", "zanpakuto:shikai:2", "zanpakuto:shikai:3", "zanpakuto:shikai:4",
                 "zanpakuto:bankai", "zanpakuto:bankai:1", "zanpakuto:bankai:2", "zanpakuto:bankai:3", "zanpakuto:bankai:4", "shunpo")),
                 "Ryujin path order was " + ids);

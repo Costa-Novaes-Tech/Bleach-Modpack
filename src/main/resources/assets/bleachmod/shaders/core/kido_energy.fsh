@@ -16,13 +16,17 @@ in float kidoTorn;
 in float kidoFlow;
 flat in int kidoKind;    // 0 any solid, 1 bar, 2 slab, 3 outline, 4 halo, 5 flat halo, 6 pen, 7 steel, 8 spindle, 9 halo of bar and spindle, 10 ball: a bar seen from its point, 11 dust, a soft veil, 12 spark, hot metal, 13 thick ice
 flat in int kidoPalette; // 0 steel, 1 red, 2 yellow, 3 rose; 4 more: the frame of the blow, white and ink
-flat in int kidoTint;    // white steel in other colours: 1 frost and cold air, 2 frost on the ground, 3 lacquered wood, 4 thick ice
+flat in int kidoTint;    // white steel in other colours: 1 frost and cold air, 2 frost on the ground, 3 lacquered wood, 4 thick ice, 5 a dry brush on paper, 6 earth, 7 a bit of the floor
+flat in vec3 kidoGround;
 out vec4 fragColor;
 
 vec3 tone(float heat, int row) { return texture(Sampler1, vec2(clamp(heat, 0.004, 0.996), (float(row) + 0.5) / 8.0)).rgb; }
 
 // Two or three flat bands, as in the drawing: no gradient.
 vec3 tinted(float heat) {
+    if (kidoTint == 5) return heat > 0.62 ? vec3(0.965, 0.949, 0.918) : heat > 0.36 ? vec3(0.851, 0.804, 0.714) : heat > 0.14 ? vec3(0.659, 0.584, 0.478) : vec3(0.290, 0.259, 0.220);
+    if (kidoTint == 6) return mix(heat > 0.62 ? vec3(0.894, 0.867, 0.816) : heat > 0.36 ? vec3(0.741, 0.706, 0.651) : vec3(0.494, 0.463, 0.424), kidoGround * (heat > 0.62 ? 1.0 : heat > 0.36 ? 0.85 : 0.6), 0.35);
+    if (kidoTint == 7) return kidoGround * (heat > 0.62 ? 1.0 : heat > 0.36 ? 0.78 : 0.55);
     if (kidoTint == 3) return heat > 0.5 ? vec3(0.294, 0.561, 0.518) : vec3(0.149, 0.329, 0.310);
     return heat > 0.62 ? vec3(0.984, 0.992, 1.0) : heat > 0.36 ? vec3(0.835, 0.902, 0.949) : vec3(0.576, 0.690, 0.776);
 }
@@ -90,7 +94,7 @@ void main() {
     float left = mix(still.r, brush, fibre) * 0.46 + kidoChannels.g * 0.54 - kidoTorn;
     if (left < 0.0) discard;
     float torn = step(0.001, kidoTorn);
-    vec3 ink = kidoTint == 0 ? tone((float(art) + 0.5) / 4.0, struck ? 7 : 5) : kidoTint == 2 ? vec3(0.173, 0.282, 0.384) : vec3(0.078, 0.125, 0.180);
+    vec3 ink = kidoTint == 0 ? tone((float(art) + 0.5) / 4.0, struck ? 7 : 5) : kidoTint == 2 ? vec3(0.173, 0.282, 0.384) : kidoTint > 4 ? vec3(0.090, 0.075, 0.063) : vec3(0.078, 0.125, 0.180);
     vec3 color;
     if (kidoKind == 3) {
         // A dry brush: solid by the shape, broken in fibres where it leaves it.

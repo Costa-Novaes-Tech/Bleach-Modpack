@@ -124,6 +124,8 @@ public final class BalanceGameTests {
     private static final List<Use> USES = List.of(
             new Use("ryujin_cut", "ryujin_jakka", "sealed", 1, 3, 30, 7),
             new Use("ryujin_sweep", "ryujin_jakka", "sealed", 2, 3, 30, 6),
+            new Use("ryujin_ikkotsu", "ryujin_jakka", "sealed", 3, 3, 30, 12),
+            new Use("ryujin_sokotsu", "ryujin_jakka", "sealed", 4, 2.9, 40, 16),
             new Use("ryujin_barrage", "ryujin_jakka", "shikai", 1, 4, 30, 15),
             new Use("ryujin_fan", "ryujin_jakka", "shikai", 2, 4, 30, 16),
             new Use("ryujin_tornado", "ryujin_jakka", "shikai", 3, 5, 215, 36),

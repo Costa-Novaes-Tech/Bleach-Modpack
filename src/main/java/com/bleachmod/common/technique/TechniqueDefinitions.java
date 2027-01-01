@@ -33,10 +33,10 @@ public final class TechniqueDefinitions {
         Map<Key, Definition> entries = new LinkedHashMap<>();
         for (String form : List.of("sealed", "shikai", "bankai")) {
             boolean bankai = form.equals("bankai"), sealed = form.equals("sealed");
-            String[] fireIds=sealed?new String[]{"sealed_cut","sealed_sweep","unavailable","unavailable"}
+            String[] fireIds=sealed?new String[]{"sealed_cut","sealed_sweep","ikkotsu","sokotsu"}
                 :bankai?new String[]{"flame_dash","higashi","minami","steam_cut"}:new String[]{"flame_barrage","flame_fan","flame_tornado","jokaku"};
-            float[] fireCosts=sealed?new float[]{8,8,0,0}:bankai?new float[]{20,25,40,45}:new float[]{15,25,40,35};
-            int[] fireCds=sealed?new int[]{60,80,0,0}:bankai?new int[]{100,160,300,1200}:new int[]{80,100,300,300};
+            float[] fireCosts=sealed?new float[]{8,8,15,25}:bankai?new float[]{20,25,40,45}:new float[]{15,25,40,35};
+            int[] fireCds=sealed?new int[]{60,80,160,280}:bankai?new int[]{100,160,300,1200}:new int[]{80,100,300,300};
             for(int slot=1;slot<=4;slot++)add(entries,CharacterData.RYUJIN,form,slot,fireIds[slot-1],"ability.bleachmod.ryujin."+fireIds[slot-1],fireCosts[slot-1],fireCds[slot-1],0);
             String[] iceIds=sealed?new String[]{"front_cut","wide_cut","frost_armor","duel_control"}
                 :bankai?new String[]{"ryusenka","hydra_assault","ice_eruption","glacial_zone"}:new String[]{"ice_dragon","crescent_chain","sennen","glacial_zone"};

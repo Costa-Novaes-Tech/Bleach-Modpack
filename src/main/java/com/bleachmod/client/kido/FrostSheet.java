@@ -58,7 +58,7 @@ final class FrostSheet {
         } catch (java.io.IOException error) { LogUtils.getLogger().warn("Frost on the ground unavailable", error); }
         var id = Reference.id("dynamic/ground_frost_" + m.name); Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(image)); return id;
     }
-    private static float look(NativeImage noise, float u, float v, int channel) {
+    static float look(NativeImage noise, float u, float v, int channel) {
         int n = noise.getWidth(); float x = (u - (float) Math.floor(u)) * n, y = (v - (float) Math.floor(v)) * n; int i = (int) x, j = (int) y; float f = x - i, g = y - j; return (dot(noise, i, j, channel) * (1 - f) + dot(noise, i + 1, j, channel) * f) * (1 - g) + (dot(noise, i, j + 1, channel) * (1 - f) + dot(noise, i + 1, j + 1, channel) * f) * g;
     }
     private static float dot(NativeImage noise, int i, int j, int channel) { return (noise.getPixelRGBA(i % noise.getWidth(), j % noise.getHeight()) >> channel & 255) / 255F; }

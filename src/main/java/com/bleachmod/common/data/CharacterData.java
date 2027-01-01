@@ -116,6 +116,8 @@ public class CharacterData {
             if (definition.identity().equals(zanpakutoIdentity) && !definition.id().equals("unavailable"))
                 purchasedTechniques.add(techniqueKey(zanpakutoIdentity, definition.form(), definition.slot()));
     }
+    /** Techniques that did not exist while the old rules opened them for free: nobody had them, so an old save is not given them. */
+    private static final java.util.Set<String> YOUNGER_THAN_SHOP = java.util.Set.of("ikkotsu", "sokotsu");
     /**
      * Save schema 10: Shikai/Bankai were bought once per player (skill "zanpakuto") and techniques were free.
      * Never take access away: every discovered form the old level covered, every discovered technique and every
@@ -130,7 +132,7 @@ public class CharacterData {
             if (legacyZanpakutoLevel >= 1 && unlockedForms.contains(formKey(id, "shikai"))) purchasedForms.add(formKey(id, "shikai"));
             if (legacyZanpakutoLevel >= 2 && unlockedForms.contains(formKey(id, "bankai"))) purchasedForms.add(formKey(id, "bankai"));
             for (var definition : com.bleachmod.common.technique.TechniqueDefinitions.all()) {
-                if (!definition.identity().equals(id) || definition.id().equals("unavailable")) continue;
+                if (!definition.identity().equals(id) || definition.id().equals("unavailable") || YOUNGER_THAN_SHOP.contains(definition.id())) continue;
                 String key = techniqueKey(id, definition.form(), definition.slot());
                 if (unlockedTechniques.contains(key) || getZanpakutoMastery(id, definition.form()) >= definition.mastery()) purchasedTechniques.add(key);
             }

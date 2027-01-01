@@ -74,7 +74,7 @@ public final class FrostHands {
     }
 
     /** An arm from a shoulder below the screen; {@code in} is how much of it has risen into view. */
-    private static void arm(RenderHandEvent event, LocalPlayer p, Vector3f at, float in, float side, boolean right) {
+    static void arm(RenderHandEvent event, LocalPlayer p, Vector3f at, float in, float side, boolean right) {
         if (p.isInvisible() || in <= 0) return;
         var shoulder = new Vector3f(.40F * side, -.62F, .08F);
         var along = new Vector3f(at).sub(shoulder).normalize();

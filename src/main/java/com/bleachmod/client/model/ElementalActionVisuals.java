@@ -6,6 +6,7 @@ import com.bleachmod.client.kido.FrostArts;
 import com.bleachmod.common.data.CharacterData;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.visual.FrostChoreography;
+import com.bleachmod.common.visual.RyujinSealedChoreography;
 import com.bleachmod.init.ModItems;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
@@ -44,12 +45,12 @@ public final class ElementalActionVisuals {
     private static final double EASE_OUT=4;
     private ElementalActionVisuals(){ }
     public static void init(){PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(Reference.id("elemental_action"),3500,Animation::new);}
-    public static void clear(){VIEWS.clear();FROST.clear();world=null;RyujinActionVisuals.clear();}
+    public static void clear(){VIEWS.clear();FROST.clear();world=null;RyujinActionVisuals.clear();RyujinSealedVisuals.clear();}
     public static void accept(int owner,CompoundTag tag){var level=Minecraft.getInstance().level;if(level==null)return;if(world!=level){clear();world=level;}
         var result=new ArrayList<View>();var entries=tag.getList("casts",Tag.TAG_COMPOUND);
         for(int i=0;i<Math.min(4,entries.size());i++){var t=entries.getCompound(i);String kind=t.getString("kind");int duration=t.getInt("duration"),gesture=t.getInt("gesture"),age=t.getInt("age");
             var origin=new Vec3(t.getDouble("x"),t.getDouble("y"),t.getDouble("z"));var forward=new Vec3(t.getDouble("dx"),0,t.getDouble("dz"));double radius=t.getDouble("radius");
-            if(!List.of("front_cut","wide_cut","sealed_cut","sealed_sweep","higashi","flame_barrage","flame_fan","flame_tornado","jokaku","minami","steam_cut","crescent_chain","ryusenka","sennen","duel_control","glacial_zone","ice_dragon","flame_dash","hydra_assault","ice_eruption","frost_armor").contains(kind)
+            if(!List.of("front_cut","wide_cut","sealed_cut","sealed_sweep","higashi","flame_barrage","flame_fan","flame_tornado","jokaku","minami","steam_cut","crescent_chain","ryusenka","sennen","duel_control","glacial_zone","ice_dragon","flame_dash","hydra_assault","ice_eruption","frost_armor","ikkotsu","sokotsu").contains(kind)
                     || duration<1 || duration>200 || age<0 || age>=duration || gesture<0 || gesture>duration || !Double.isFinite(radius) || radius<0 || radius>100
                     || !Double.isFinite(origin.x+origin.y+origin.z) || !Double.isFinite(forward.x+forward.z) || Math.abs(origin.x)>3e7 || Math.abs(origin.z)>3e7 || Math.abs(origin.y)>4096 || forward.lengthSqr()<.9 || forward.lengthSqr()>1.1)continue;
             var crystals=new ArrayList<Vec3>();var points=t.getList("crystals",Tag.TAG_COMPOUND);
@@ -89,9 +90,9 @@ public final class ElementalActionVisuals {
         if(weight<=0||Double.isNaN(pose.cut)&&!holds(p,pose.kind))return null;
         return new Frost(pose.kind,Math.max(0,age),weight);
     }
-    public static boolean posing(AbstractClientPlayer p){return frost(p,Minecraft.getInstance().getFrameTime())!=null;}
+    public static boolean posing(AbstractClientPlayer p){return RyujinSealedVisuals.posing(p)||frost(p,Minecraft.getInstance().getFrameTime())!=null;}
     /** A swing of this player began. */
-    public static void attacked(AbstractClientPlayer p){var pose=FROST.get(p.getId());if(pose!=null)cut(pose);}
+    public static void attacked(AbstractClientPlayer p){RyujinSealedVisuals.attacked(p);var pose=FROST.get(p.getId());if(pose!=null)cut(pose);}
     /** Guarding, dodging or being stunned takes the body back at once; after the gesture of the rule, so does anything else. */
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
         var mc=Minecraft.getInstance();if(e.phase!=TickEvent.Phase.END||mc.level==null||world!=mc.level||mc.isPaused())return;
@@ -105,8 +106,8 @@ public final class ElementalActionVisuals {
     private static float flinch(AbstractClientPlayer p,float partial){return sealedIce(p)?(float)FrostChoreography.flinch(FrostArts.sinceTouch(p.getId(),partial)):0;}
     private static Vec3f toward(Vec3f from,double x,double y,double z,float w){return new Vec3f(Mth.lerp(w,from.getX(),(float)x),Mth.lerp(w,from.getY(),(float)y),Mth.lerp(w,from.getZ(),(float)z));}
     /** The whole body: two legs apart, the head still on the target and the feet still on the ground. */
-    private static Vec3f frostPose(AbstractClientPlayer p,Frost f,String part,TransformType type,Vec3f value){
-        boolean right=p.getMainArm()==HumanoidArm.RIGHT;var s=FrostChoreography.stance(f.kind,f.age,right?1:-1);float w=s.weight()*f.weight;
+    private static Vec3f stance(AbstractClientPlayer p,FrostChoreography.Stance s,float left,String part,TransformType type,Vec3f value){
+        boolean right=p.getMainArm()==HumanoidArm.RIGHT;float w=s.weight()*left;
         boolean arm=part.equals(right?"rightArm":"leftArm"),free=part.equals(right?"leftArm":"rightArm"),item=part.equals(right?"rightItem":"leftItem");
         boolean sword=part.equals(right?"rightLeg":"leftLeg"),off=part.equals(right?"leftLeg":"rightLeg");
         if(free&&!p.getOffhandItem().isEmpty())return value;
@@ -143,8 +144,10 @@ public final class ElementalActionVisuals {
         @Override public void setupAnim(float partial){ }
         @Override public FirstPersonMode getFirstPersonMode(float partial){return FirstPersonMode.VANILLA;}
         @Override public Vec3f get3DTransform(String part,TransformType type,float partial,Vec3f value){
-            var f=frost(p,partial);if(f!=null)return give(p,partial,part,type,frostPose(p,f,part,type,value));
-            var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&holds(p,v.kind))return give(p,partial,part,type,value);
+            float side=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
+            var old=RyujinSealedVisuals.now(p,partial);if(old!=null)return stance(p,RyujinSealedChoreography.stance(old.kind(),old.age(),side),old.weight(),part,type,value);
+            var f=frost(p,partial);if(f!=null)return give(p,partial,part,type,stance(p,FrostChoreography.stance(f.kind,f.age,side),f.weight,part,type,value));
+            var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&holds(p,v.kind)||RyujinSealedChoreography.sealed(v.kind))return give(p,partial,part,type,value);
             if(!v.ice && v.kind.equals("higashi") && HigashiBetterCombatMotion.available())return HigashiBetterCombatMotion.transform(p,age(v,partial),false,v.gesture,part,type,value);
             if(!v.ice && v.kind.equals("steam_cut"))return RyujinActionVisuals.steamTransform(p,com.bleachmod.common.visual.RyujinChoreography.attack(v.kind,age(v,partial),p.getMainArm()==HumanoidArm.RIGHT?1:-1),part,type,value);
             if(!v.ice)return RyujinActionVisuals.transform(p,com.bleachmod.common.visual.RyujinChoreography.attack(v.kind,age(v,partial),p.getMainArm()==HumanoidArm.RIGHT?1:-1),part,type,value);
@@ -223,8 +226,8 @@ public final class ElementalActionVisuals {
         }
     }
     @SubscribeEvent public static void hand(RenderHandEvent e){var p=Minecraft.getInstance().player;if(p==null || e.getHand()!=InteractionHand.MAIN_HAND)return;
-        if(com.bleachmod.client.kido.FrostHands.hands(e,p))return;
-        var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&holds(p,v.kind))return;
+        if(com.bleachmod.client.kido.RyujinHands.hands(e,p)||com.bleachmod.client.kido.FrostHands.hands(e,p))return;
+        var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&holds(p,v.kind)||RyujinSealedChoreography.sealed(v.kind))return;
         if(!v.ice){RyujinActionVisuals.hand(e.getPoseStack(),com.bleachmod.common.visual.RyujinChoreography.attack(v.kind,age(v,e.getPartialTick()),p.getMainArm()==HumanoidArm.RIGHT?1:-1));return;}
         float t=Mth.clamp(age(v,e.getPartialTick())/v.gesture,0,1),w=(float)Math.sin(t*Math.PI),sign=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
         e.getPoseStack().translate(-sign*.18*w,.12*w,-.16*w);e.getPoseStack().mulPose(Axis.ZP.rotationDegrees(sign*(v.kind.equals("flame_fan")?70:-30)*w));
