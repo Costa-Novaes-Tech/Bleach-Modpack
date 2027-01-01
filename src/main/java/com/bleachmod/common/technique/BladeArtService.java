@@ -47,7 +47,7 @@ public final class BladeArtService {
     /** The blade leaves now, from where its owner is and looks. */
     static void strike(int id) { var a = art(id); if (a == null) return; a.from = a.to = a.owner.position(); a.yaw = look(a.owner); a.changed = true; }
     /** This one was hurt on this tick. */
-    static void hurt(int id, LivingEntity target) {
+    public static void hurt(int id, LivingEntity target) {
         var a = art(id); if (a == null) return; var last = a.events.isEmpty() ? null : a.events.get(a.events.size() - 1);
         if (last == null || last.task() != BladeArtS2C.HIT) { a.events.add(a.message(BladeArtS2C.HIT, 0, List.of(target.getId()))); return; }
         if (last.targets().contains(target.getId()) || last.targets().size() >= BladeArtS2C.MAX_TARGETS) return; var all = new ArrayList<>(last.targets()); all.add(target.getId()); a.events.set(a.events.size() - 1, a.message(BladeArtS2C.HIT, 0, List.copyOf(all)));

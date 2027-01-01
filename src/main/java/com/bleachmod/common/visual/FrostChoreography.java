@@ -3,7 +3,7 @@ package com.bleachmod.common.visual;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Body and hands of the four arts of the sealed Hyorinmaru: which they are, how long each one is seen on the body, and the poses on those ticks.
+ * Body and hands of the four arts of the sealed Hyorinmaru, and of who sends the ice dragon of its Shikai: which they are, how long each one is seen on the body, and the poses on those ticks.
  * No damage, reach or movement lives here. Sheets are written for a right hand, with directions as (right, ahead, up): the arms in the trunk, the blade
  * over the hips. Trunk turn positive to the left, lean forward; legs positive forward, splay outward. The left hand is the mirror image.
  */
@@ -13,12 +13,15 @@ public final class FrostChoreography {
     /** How long a blow held by the frost moves the body. */
     public static final double FLINCH_TICKS = 3;
 
+    /** The thrust that sends the ice dragon: the only one here that belongs to the Shikai. */
+    public static final String DRAGON = "ice_dragon";
+
     private FrostChoreography() { }
 
     public static boolean frost(String kind) { return length(kind) > 0; }
     /** Ticks of the picture only; how long the technique holds its owner stays with the server. 0 for what is not one of them. */
     public static int length(String kind) {
-        return switch (kind) { case "front_cut", "wide_cut", "duel_control" -> 18; case "frost_armor" -> 19; default -> 0; };
+        return switch (kind) { case "front_cut", "wide_cut", "duel_control" -> 18; case "frost_armor", DRAGON -> 19; default -> 0; };
     }
     public static boolean sheathed(String kind, double age) { return kind.equals("front_cut") && age < SHEATHED_TO; }
     /** How far the trunk gives to a held blow, in radians; {@code since} is in ticks after it, NaN or negative for none. */
@@ -115,8 +118,23 @@ public final class FrostChoreography {
         row(11.5, SOFT, v(-.08, .97, -.16), v(.26, .96, .22), v(-.86, .16, .48), .16, .32, -.92, .10, .66, .10, 0, .25),
         rest(18)};
 
+    // The thrust: he throws his weight ahead at once, holds it while the body leaves along the blade, and trembles less and less.
+    private static final double[][] SEND;
+    static {
+        double[] arm = v(.50, .86, .03), blade = v(-.10, .99, .05);
+        SEND = new double[][]{rest(0),
+            row(.8, OUT, arm, v(-.66, -.62, -.42), blade, .55, .27, -.70, .10, .80, .10, 0, .24),
+            row(3.2, SOFT, arm, v(-.80, -.52, -.28), blade, .55, .34, -.70, .10, .80, .10, 0, .27),
+            row(9.5, SOFT, arm, v(-.80, -.52, -.28), blade, .55, .31, -.70, .10, .80, .10, 0, .27),
+            row(12, SOFT, arm, v(-.80, -.52, -.28), v(-.06, .97, .22), .55, .26, -.70, .10, .80, .10, 0, .27),
+            rest(18.5)};
+    }
+    private static double shake(double t, double speed) { return t > 0 && t < 9 ? Math.sin(t * speed) * Math.exp(-t / 5) : 0; }
+    private static double[] sending(double t) { var now = keys(SEND, t); now[12] += .018 * shake(t, 5.1); return now; }
+
     private static double[] sheet(String kind, double t) {
         return switch (kind) {
+            case DRAGON -> sending(t);
             case "front_cut" -> drawn(t);
             case "wide_cut" -> t < 3.9 ? keys(WIDE_WIND, t) : t > 12 ? keys(new double[][]{sweeping(12), rest(18)}, t) : sweeping(t);
             case "frost_armor" -> keys(COAT, t);
@@ -193,6 +211,11 @@ public final class FrostChoreography {
         other(0, SOFT, -.45, .50, -1.1), other(3.2, OUT, -.22, .66, -.24), other(4.6, SOFT, -.20, .61, -.23), other(6, IN, -.24, .92, -.30),
         other(11.5, SOFT, -.23, .90, -.33), other(14, SOFT, -.45, .50, -.9), other(18, SOFT, -.45, .50, -1.1)};
 
+    private static final double[][] SEND_HAND = {
+        idle(0), hand(.9, OUT, .27, .86, -.43, -.20, .97, .10), hand(3, SOFT, .29, .78, -.44, -.20, .97, .10), hand(9.5, SOFT, .28, .82, -.43, -.20, .97, .10),
+        hand(12, SOFT, .29, .80, -.42, -.22, .94, .26), idle(18.5)};
+    private static double[] sendingHand(double t, double[] rest) { var now = filled(SEND_HAND, t, rest); double k = .012 * shake(t, 5.3); now[2] += k; now[3] += k; return now; }
+
     private static double[] filled(double[][] rows, double t, double[] rest) {
         var full = new double[rows.length][];
         for (int i = 0; i < rows.length; i++) {
@@ -205,6 +228,7 @@ public final class FrostChoreography {
     /** Grip and blade direction of the sword hand, right handed; {@code rest} is where the hand waits, in the same six numbers. */
     public static double[] firstPerson(String kind, double age, double[] rest) {
         double[] now = switch (kind) {
+            case DRAGON -> sendingHand(age, rest);
             case "front_cut" -> filled(DRAW_HAND, age, rest);
             case "wide_cut" -> age < 3.9 ? filled(WIDE_HAND, age, rest) : age > 12 ? filled(new double[][]{wideHand(12), idle(18)}, age, rest) : wideHand(age);
             case "frost_armor" -> filled(COAT_HAND, age, rest);

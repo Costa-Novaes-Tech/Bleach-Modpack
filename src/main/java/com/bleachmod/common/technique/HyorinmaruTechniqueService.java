@@ -116,7 +116,8 @@ public final class HyorinmaruTechniqueService {
                 var dragon=com.bleachmod.registry.ModEntities.ICE_DRAGON.get().create(p.serverLevel());
                 if(dragon==null)continue;
                 var aim=forward.yRot((float)Math.toRadians(angle));
-                dragon.configure(p,aim,bankai,hits);if(p.serverLevel().addFreshEntity(dragon))group.add(dragon);
+                dragon.configure(p,aim,bankai,hits);if(!p.serverLevel().addFreshEntity(dragon))continue;group.add(dragon);
+                if(!bankai)dragon.art=BladeArtService.open(p,com.bleachmod.common.network.s2c.BladeArtS2C.DRAGON,com.bleachmod.common.visual.IceDragonPath.LIFE-1,0,()->!dragon.isRemoved());
             }
             DRAGONS.put(p.getUUID(),group);return;
         }

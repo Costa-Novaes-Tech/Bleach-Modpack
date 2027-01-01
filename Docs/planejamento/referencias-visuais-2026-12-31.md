@@ -82,4 +82,8 @@ Vale no desenho e na conferência do vídeo. Soma à régua de fluidez (RV-8).
 10. Há contraste no ritmo: um instante de silêncio ou recolhimento antes do estouro, dentro do tempo que a regra permite?
 
 ## 6. Em andamento (aprovado pelo usuário em 31/12)
+**Programada em 31/12**, à espera do teste do usuário: [ficha do dragão, seção 12](ajustes-teste/dragao-hyorinmaru/ficha.md).
+
+**Decisão do usuário (31/12):** o patamar do mod são os sete vídeos da seção 1, não o dragão. O dragão é a primeira prova nesse caminho e volta a receber melhorias depois.
+
 Uma **prova do dragão da Shikai da Hyōrinmaru** nesse patamar, desenhada a partir do mangá e do anime. É a técnica mais conhecida dela e uma das mais distantes. O material criado serve depois para as asas, as estacas, o fogo da Ryūjin e a energia dos Kidō. A técnica não muda de regra. O desenho é aprovado antes de programar. Depois da prova, seguem a Ryūjin e a Nozarashi seladas, já aprovadas.

@@ -1,0 +1,30 @@
+{
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha"
+  },
+  "vertex": "bleachmod:own_sheet",
+  "fragment": "bleachmod:own_glow",
+  "attributes": [
+    "Position"
+  ],
+  "samplers": [
+    {
+      "name": "Scene"
+    },
+    {
+      "name": "Wide0"
+    },
+    {
+      "name": "Wide1"
+    },
+    {
+      "name": "Wide2"
+    },
+    {
+      "name": "Wide3"
+    }
+  ],
+  "uniforms": []
+}

@@ -14,6 +14,7 @@ public final class IceDragonRenderer extends GeoEntityRenderer<IceDragonEntity> 
 
     @Override public void render(IceDragonEntity dragon, float yaw, float partial, com.mojang.blaze3d.vertex.PoseStack pose,
                                  net.minecraft.client.renderer.MultiBufferSource buffers, int light) {
+        if (dragon.isShikai()) return; // drawn whole by client.kido.DragonShow, from the same clock
         pose.pushPose();
         float scale = dragon.isManifestation() ? 1.0F : 0.42F;
         pose.scale(scale, scale, scale);

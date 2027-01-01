@@ -53,6 +53,7 @@ public final class MvpRegressionTest {
         test("Sealed Senbonzakura art packets round trip and refuse bad values",com.bleachmod.common.visual.SteelArtRegression::packets);
         test("Area warnings take the steel motif and nothing past it",com.bleachmod.common.visual.SteelArtRegression::warningMotif);
         test("Blade art packets round trip and refuse bad values",com.bleachmod.common.visual.BladeArtRegression::packets);
+        test("The drawn ice dragon is whole on every tick, and stops, whitens and breaks when it should",com.bleachmod.common.visual.IceDragonPathRegression::run);
         test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
         test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);
         test("Ikka swords come from every side",com.bleachmod.common.visual.SenkeiRegression::swordsComeFromEverySide);

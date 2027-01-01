@@ -75,6 +75,9 @@ public final class ElementalActionVisuals {
     private static void cut(FrostPose pose){if(Double.isNaN(pose.cut))pose.cut=ImpactClock.now(Minecraft.getInstance().getFrameTime());}
     /** The sealed Hyorinmaru in the hand of its owner. */
     private static boolean sealedIce(AbstractClientPlayer p){return PlayerCapability.get(p).map(d->CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())&&Reference.FORM_SEALED.equals(d.getCharacter().getActiveForm())).orElse(false);}
+    /** The sword is in the form this art belongs to. */
+    private static boolean holds(AbstractClientPlayer p,String kind){
+        return !kind.equals(FrostChoreography.DRAGON)?sealedIce(p):PlayerCapability.get(p).map(d->CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())&&Reference.FORM_SHIKAI.equals(d.getCharacter().getActiveForm())).orElse(false);}
     public static Frost frost(AbstractClientPlayer p,float partial){
         var pose=FROST.get(p.getId());
         if(pose==null||world!=p.level()||!p.isAlive()||p.isSpectator()||p.isSleeping()||!p.getMainHandItem().is(ModItems.HYORINMARU.get())||ZanpakutoReleaseAnimation.active(p))return null;
@@ -83,7 +86,7 @@ public final class ElementalActionVisuals {
         if(pose.kind.equals("front_cut")){double drawn=FrostArts.draw(p.getId(),partial);if(Math.abs(drawn-age)<2)age=(float)drawn;}
         if(age>=FrostChoreography.length(pose.kind))return null;
         float weight=Double.isNaN(pose.cut)?1:(float)Mth.clamp(1-(ImpactClock.now(partial)-pose.cut)/EASE_OUT,0,1);
-        if(weight<=0||Double.isNaN(pose.cut)&&!sealedIce(p))return null;
+        if(weight<=0||Double.isNaN(pose.cut)&&!holds(p,pose.kind))return null;
         return new Frost(pose.kind,Math.max(0,age),weight);
     }
     public static boolean posing(AbstractClientPlayer p){return frost(p,Minecraft.getInstance().getFrameTime())!=null;}
@@ -94,7 +97,7 @@ public final class ElementalActionVisuals {
         var mc=Minecraft.getInstance();if(e.phase!=TickEvent.Phase.END||mc.level==null||world!=mc.level||mc.isPaused())return;
         for(var it=FROST.entrySet().iterator();it.hasNext();){var entry=it.next();var pose=entry.getValue();long age=ImpactClock.ticks()-pose.start;
             if(!(mc.level.getEntity(entry.getKey())instanceof AbstractClientPlayer p)||age>=FrostChoreography.length(pose.kind)||!Double.isNaN(pose.cut)&&ImpactClock.ticks()-pose.cut>=EASE_OUT){it.remove();continue;}
-            if(p.isUsingItem()||p.isFallFlying()||!sealedIce(p)||!p.getMainHandItem().is(ModItems.HYORINMARU.get())
+            if(p.isUsingItem()||p.isFallFlying()||!holds(p,pose.kind)||!p.getMainHandItem().is(ModItems.HYORINMARU.get())
                     ||PlayerCapability.get(p).map(d->d.getGuard().shownActive()||d.getGuard().shownBroken()||d.getStatus().isDodging()).orElse(true)
                     ||age>=pose.gesture&&(p.swinging||p.walkAnimation.speed()>.12F||!p.onGround()))cut(pose);
         }
@@ -141,7 +144,7 @@ public final class ElementalActionVisuals {
         @Override public FirstPersonMode getFirstPersonMode(float partial){return FirstPersonMode.VANILLA;}
         @Override public Vec3f get3DTransform(String part,TransformType type,float partial,Vec3f value){
             var f=frost(p,partial);if(f!=null)return give(p,partial,part,type,frostPose(p,f,part,type,value));
-            var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&sealedIce(p))return give(p,partial,part,type,value);
+            var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&holds(p,v.kind))return give(p,partial,part,type,value);
             if(!v.ice && v.kind.equals("higashi") && HigashiBetterCombatMotion.available())return HigashiBetterCombatMotion.transform(p,age(v,partial),false,v.gesture,part,type,value);
             if(!v.ice && v.kind.equals("steam_cut"))return RyujinActionVisuals.steamTransform(p,com.bleachmod.common.visual.RyujinChoreography.attack(v.kind,age(v,partial),p.getMainArm()==HumanoidArm.RIGHT?1:-1),part,type,value);
             if(!v.ice)return RyujinActionVisuals.transform(p,com.bleachmod.common.visual.RyujinChoreography.attack(v.kind,age(v,partial),p.getMainArm()==HumanoidArm.RIGHT?1:-1),part,type,value);
@@ -221,7 +224,7 @@ public final class ElementalActionVisuals {
     }
     @SubscribeEvent public static void hand(RenderHandEvent e){var p=Minecraft.getInstance().player;if(p==null || e.getHand()!=InteractionHand.MAIN_HAND)return;
         if(com.bleachmod.client.kido.FrostHands.hands(e,p))return;
-        var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&sealedIce(p))return;
+        var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&holds(p,v.kind))return;
         if(!v.ice){RyujinActionVisuals.hand(e.getPoseStack(),com.bleachmod.common.visual.RyujinChoreography.attack(v.kind,age(v,e.getPartialTick()),p.getMainArm()==HumanoidArm.RIGHT?1:-1));return;}
         float t=Mth.clamp(age(v,e.getPartialTick())/v.gesture,0,1),w=(float)Math.sin(t*Math.PI),sign=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
         e.getPoseStack().translate(-sign*.18*w,.12*w,-.16*w);e.getPoseStack().mulPose(Axis.ZP.rotationDegrees(sign*(v.kind.equals("flame_fan")?70:-30)*w));

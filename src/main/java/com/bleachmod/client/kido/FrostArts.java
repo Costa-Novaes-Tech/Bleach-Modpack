@@ -45,6 +45,7 @@ public final class FrostArts {
     private FrostArts() { }
 
     public static void accept(BladeArtS2C m) {
+        if (DragonArts.accept(m)) return;
         var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null) return; if (world != mc.level) { clear(); world = mc.level; } double now = ImpactClock.arrival(); var a = ARTS.get(m.id());
         if (m.state()) {
             if (a == null) { ARTS.values().removeIf(old -> !old.alive(now - old.start)); if (ARTS.size() >= MAX) ARTS.remove(ARTS.keySet().iterator().next()); ARTS.put(m.id(), a = new Art(m, now - m.age())); }
@@ -86,7 +87,8 @@ public final class FrostArts {
     public record Coat(float head, float chest, float sword, float arm, float legs, float spread, boolean chill) { }
     private static Art coated(int owner, double now) { return ARTS.isEmpty() ? null : find(BladeArtS2C.COAT, x -> x.owner == owner, now); }
     /** The frost over this body now, or null: its own, or what a shove left on it. */
-    public static Coat on(int entity, float partial) {
+    public static Coat on(int entity, float partial) { var own = own(entity, partial); return own != null ? own : DragonArts.bitten(entity, partial); }
+    private static Coat own(int entity, float partial) {
         if (ARTS.isEmpty()) return null; double now = ImpactClock.now(partial); var a = coated(entity, now);
         if (a != null) {
             double t = now - a.start, all = (1 - .30 * SealedShow.clamp((t - 30) / 82)) * (1 - Math.pow(SealedShow.clamp((t - 113) / 6), 2)) * (1 - a.gone(t)), held = 0; for (var h : a.touches) if (t >= h.t) held = Math.max(held, .45 * Math.exp(-(t - h.t) / 7)); // where a blow fell some of it is gone for a while
@@ -97,7 +99,7 @@ public final class FrostArts {
         return chest <= .01 ? null : new Coat((float) seen(head), (float) seen(chest), (float) seen(arms), (float) (seen(arms) * 1.16), (float) (seen(legs) * 1.35), (float) ((brief ? .45 : 1) * SealedShow.clamp(.25 + .75 * ph(t, 6, 11)) * (1 - .8 * ph(k, .45, 1))), true);
     }
     /** The last of it goes all at once: under four fifths of that amount the texture has little to show, and it must last as long as the cold. */
-    private static double seen(double k) { return (.80 + .20 * k) * Math.min(1, k * 9); }
+    static double seen(double k) { return (.80 + .20 * k) * Math.min(1, k * 9); }
     /** How much of the blade is white, from the guard: the clock of the frost. From 22 to 116 it goes back from the point to the guard. */
     static double rime(int owner, float partial) {
         double now = ImpactClock.now(partial); var a = coated(owner, now); if (a == null) return 0; double t = now - a.start; return ph(t, .6, 5) * (1 - .94 * SealedShow.clamp((t - 22) / 94)) * (t < 117 ? 1 : SealedShow.clamp((119.5 - t) / 2.5)) * (1 - a.gone(t));

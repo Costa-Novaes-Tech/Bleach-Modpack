@@ -1,0 +1,45 @@
+{
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha"
+  },
+  "vertex": "bleachmod:own_sheet",
+  "fragment": "bleachmod:own_spread",
+  "attributes": [
+    "Position"
+  ],
+  "samplers": [
+    {
+      "name": "From"
+    }
+  ],
+  "uniforms": [
+    {
+      "name": "Step",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Size",
+      "type": "float",
+      "count": 2,
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Kind",
+      "type": "int",
+      "count": 1,
+      "values": [
+        0
+      ]
+    }
+  ]
+}
