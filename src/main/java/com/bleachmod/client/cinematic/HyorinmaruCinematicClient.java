@@ -49,6 +49,21 @@ public final class HyorinmaruCinematicClient {
         return world == Minecraft.getInstance().level && SCENES.containsKey(id);
     }
 
+    /** Ticks since the release of this player began, or -1. */
+    public static double elapsed(int id, float partial) {
+        var s = world == Minecraft.getInstance().level ? SCENES.get(id) : null;
+        return s == null ? -1 : age(s, partial);
+    }
+    /** Whose releases are on screen. */
+    public static java.util.Set<Integer> releasing() {
+        return world == Minecraft.getInstance().level ? SCENES.keySet() : java.util.Set.of();
+    }
+    /** Where it happens and where it looks: the feet and the front of who released, when it began. Null when there is none. */
+    public static Vec3[] stage(int id) {
+        var s = world == Minecraft.getInstance().level ? SCENES.get(id) : null;
+        return s == null ? null : new Vec3[]{s.anchor, s.forward};
+    }
+
     public static void accept(int id, CompoundTag tag) {
         var mc = Minecraft.getInstance();
         if (mc.level == null) return;
@@ -217,7 +232,6 @@ public final class HyorinmaruCinematicClient {
         if(e.getStage()!=net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_PARTICLES || world!=Minecraft.getInstance().level)return;
         int count=0;for(var scene:SCENES.values()){
             if(++count>6)break;
-            com.bleachmod.client.model.HyorinmaruBreathVisual.render(e.getPoseStack(),e.getCamera().getPosition(),scene.anchor,scene.forward,com.bleachmod.common.visual.HyorinmaruTimeline.motionAge(age(scene,e.getPartialTick())));
             com.bleachmod.client.model.HyorinmaruFrozenGround.render(e.getPoseStack(),e.getCamera().getPosition(),scene.anchor,scene.forward,age(scene,e.getPartialTick()));
         }
     }

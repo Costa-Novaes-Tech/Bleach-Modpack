@@ -107,6 +107,20 @@
 | **FA-9** | Senbonzakura | Hakuteiken é o quarto ataque, mas muda corpo, voo e golpe por 90 s | As espadas somem e ele ganha asas: é quase uma forma | Continua na barra, como **estado**, com acabamento de transformação |
 | **FA-10** | Todas | As Shikais não têm voz na liberação | O dono fala a ordem de liberação | Entra junto com o trabalho de som, que está adiado |
 
+### O modelo da espada também é forma
+Conferido em 01/01/2027 pelos arquivos de modelo. As cinco **seladas** já seguem a obra. Nas **liberadas**, o modelo entra no redesenho de cada espada (aprovado pelo usuário em 01/01/2027), com o acabamento do anime atual.
+
+| Espada | Hoje | Na obra | Quando |
+|---|---|---|---|
+| Hyōrinmaru, Bankai | Duas barras douradas na guarda | Guarda em estrela | Na entrega em andamento |
+| Hyōrinmaru, Shikai | As mesmas barras | Guarda em estrela, corrente e lâmina crescente | Com o resto da Shikai |
+| Nozarashi, Shikai | Cutelo montado ao contrário | Caixa dourada e borla na ponta, gancho junto do cabo | Com a forma liberada |
+| Nozarashi, Bankai | Cutelo inteiro, pintado | Cutelo quebrado | Com a forma liberada |
+| Senbonzakura, Shikai | Lâmina rosa inteira | Só o cabo | Na vez dela |
+| Senbonzakura, Bankai | A mesma lâmina rosa | Mãos vazias; a espada afunda no chão | Na vez dela |
+| Benihime, Bankai | A bengala da selada | **Conferir** qual espada ele segura | Na vez dela |
+| Ryūjin (as duas) e Benihime, Shikai | Forma próxima | | Só acabamento e textura |
+
 ## 8. Ataques que faltam, com a forma e o arco
 
 O arco é proposta: sai do capítulo da cena e respeita as regras já aprovadas (Bankai nunca antes do 5; nada novo no 10).

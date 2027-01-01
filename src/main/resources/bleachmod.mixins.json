@@ -26,7 +26,7 @@
     "client.OpeningBossCameraMixin",
     "client.AnimationStackMixin",
     "client.AnimationProcessorMixin",
-    "client.HeldBladeMixin",
+    "client.HeldBladeMixin", "client.GloomCloudsMixin",
     "client.BetterCombatSwingMixin",
     "client.LivingImpactMixin",
     "client.SwingPauseMixin",

@@ -1,0 +1,30 @@
+# The Bankai of Hyorinmaru: the release, the body at rest and walking, the blade and then the tail as seen by who uses it and by who is struck, and how the form ends. The third blow of the combo calls the tail; "walk" keeps our player close to who was pushed. "combo3" lets go after the third blow, so that the whole pose of his body is seen; "run44" runs for so many ticks.
+liberacao hyorinmaru shikai release 408 native 4 flash=FULL
+parado hyorinmaru bankai none 130 orbit/-62/5.4/1.5/2.0/1.15/x 0 foes=0;flash=FULL
+parado_noite hyorinmaru bankai none 70 orbit/-35/5.2/1.4/2.0/.5/x 0 foes=0;flash=FULL;night=true
+costas hyorinmaru bankai none 50 stage/2.4/2.6/-7.4/0/2.3/0 4 foes=0;flash=FULL
+lado hyorinmaru bankai none 40 stage/-7.2/2.3/-1/0/2.2/-.6 4 foes=0;flash=FULL
+cima hyorinmaru bankai none 40 stage/1/9/-1.2/0/1.5/-1.1 4 foes=0;flash=FULL
+nativo hyorinmaru bankai none 40 native 4 foes=0;flash=FULL;gui=true
+correndo hyorinmaru bankai run44 84 track 4 foes=0;flash=FULL
+andando hyorinmaru bankai none 100 track 4 foes=0;flash=FULL;tour=true
+andando_costas hyorinmaru bankai none 70 native 4 foes=0;flash=FULL;tour=true;gui=true
+braco hyorinmaru bankai none 40 stage/-1.1/1.6/2.0/-.2/1.35/.2 4 foes=0;flash=FULL
+braco_fora hyorinmaru bankai none 40 stage/-2.2/1.5/.5/0/1.25/.2 4 foes=0;flash=FULL
+# The sword: in the bag and on the ground, where the game shows the sealed one.
+bolsa hyorinmaru bankai bag@2 24 native 4 foes=0;flash=FULL;gui=true
+chao hyorinmaru bankai throw@2 30 stage/-.6/1.2/3.4/-.8/.6/1.2 4 foes=0;flash=FULL
+fp_parado hyorinmaru bankai none 30 first 4 foes=0;gui=true;flash=FULL
+golpe_fp hyorinmaru bankai combo,walk@20 74 first 2.2 targets=1;free=true;gui=true;flash=FULL
+golpe_costas hyorinmaru bankai combo,walk@20 74 native 2.2 targets=1;free=true;gui=true;flash=FULL
+golpe_lado hyorinmaru bankai combo,walk@20 74 stage/-6.4/2.3/3.6/0/1.5/1.6 2.2 targets=1;free=true;flash=FULL
+golpe_frente hyorinmaru bankai combo,walk@20 74 stage/2.4/1.3/7.2/0/1.6/1.2 2.2 targets=1;free=true;flash=FULL
+golpe_alvo hyorinmaru bankai combo 74 stage/.1/1.62/2.35/0/1.5/0 2.2 targets=1;eyes=0;flash=FULL
+corpo_frente hyorinmaru bankai combo3 70 stage/.9/1.5/3.8/0/1.1/0 2.2 foes=0;free=true;flash=FULL
+corpo_lado hyorinmaru bankai combo3 70 stage/-3.6/1.8/2.9/0/1.1/0 2.2 foes=0;free=true;flash=FULL
+golpe_canhoto hyorinmaru bankai combo3 74 stage/3.4/2.6/5.2/0/1.3/0 2.2 targets=1;free=true;flash=FULL;hand=left
+golpe_neve hyorinmaru bankai combo,walk@20 74 stage/-6.4/2.3/3.6/0/1.5/1.6 2.2 targets=1;free=true;flash=FULL;snow=true
+fim hyorinmaru bankai seal@12 50 stage/-1.2/1.5/5.0/0/1.9/0 4 foes=0;flash=FULL
+# Reduced motion, no flashes and the fewest particles.
+reduzido hyorinmaru bankai combo,walk@20 74 stage/-6.4/2.3/3.6/0/1.5/1.6 2.2 targets=1;free=true;flash=OFF;motion=true;particles=MINIMAL
+reduzido_libera hyorinmaru shikai release 300 first 4 flash=OFF;motion=true;particles=MINIMAL;gui=true

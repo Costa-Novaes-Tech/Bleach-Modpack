@@ -4,7 +4,7 @@
 in vec3 Position;
 in vec4 Color; // heat, what is left last, light of the place or strength, flex
 in vec2 UV0;   // along and across, in blocks
-in ivec2 UV1;  // how much is torn / 1024, tint * 256 + kind * 8 + palette
+in ivec2 UV1;  // how much is torn / 1024 in 11 bits and how seen through it is / 15 in 4, tint * 256 + kind * 8 + palette
 in ivec2 UV2;  // flow / 512, tremble / 4096 of a block; for earth and stone the colour of the ground instead, in 5, 6 and 5 bits
 in vec3 Normal;
 uniform mat4 ModelViewMat;
@@ -18,6 +18,7 @@ out vec3 kidoNormal;
 out vec3 kidoEye;
 out float kidoTorn;
 out float kidoFlow;
+out float kidoVeil;
 flat out int kidoKind;
 flat out int kidoPalette;
 flat out int kidoTint;
@@ -36,7 +37,8 @@ void main() {
     kidoUV = UV0;
     kidoNormal = Normal;
     kidoEye = -at;
-    kidoTorn = float(UV1.x) / 1024.0;
+    kidoTorn = float(UV1.x & 2047) / 1024.0;
+    kidoVeil = float((UV1.x >> 11) & 15) / 15.0;
     kidoFlow = flow;
     int what = UV1.y - kidoTint * 256;
     kidoKind = what / 8;

@@ -15,8 +15,8 @@ public final class HyorinmaruFrozenGround {
     private record Tile(AABB box,BlockPos block,boolean blue,double radius,net.minecraft.world.level.block.state.BlockState original) { }
     private static final Map<Vec3,List<Tile>> CACHE=new LinkedHashMap<>();
     private static net.minecraft.client.multiplayer.ClientLevel world;
-    private static final RenderType PACKED=RenderType.entityTranslucent(new ResourceLocation("minecraft","textures/block/packed_ice.png"));
-    private static final RenderType BLUE=RenderType.entityTranslucent(new ResourceLocation("minecraft","textures/block/blue_ice.png"));
+    private static final RenderType PACKED=RenderType.entityTranslucent(new ResourceLocation("minecraft","textures/block/snow.png"));
+    private static final RenderType BLUE=RenderType.entityTranslucent(new ResourceLocation("minecraft","textures/block/ice.png"));
     private HyorinmaruFrozenGround() { }
     public static void clear(){CACHE.clear();world=null;}
     public static void forget(Vec3 anchor){CACHE.remove(anchor);}
@@ -50,12 +50,12 @@ public final class HyorinmaruFrozenGround {
         double spread=(age-32)/48,fade=1-com.bleachmod.common.visual.HydraMotion.smooth((age-176)/24);
         var buffers=mc.renderBuffers().bufferSource();var m=pose.last().pose();
         for(var t:CACHE.get(anchor)){
-            double alpha=com.bleachmod.common.visual.HydraMotion.smooth((spread-t.radius)*6)*fade;
+            double alpha=com.bleachmod.common.visual.HydraMotion.smooth((spread-t.radius)*6)*fade*(t.blue?.55:.80)*com.bleachmod.common.visual.HydraMotion.smooth((1.04-t.radius)*4.5);
             if(alpha<=.001 || mc.level.getBlockState(t.block)!=t.original)continue;
             var b=t.box;var out=buffers.getBuffer(t.blue?BLUE:PACKED);
             double y=b.maxY+.006-camera.y,x0=b.minX-camera.x,x1=b.maxX-camera.x,z0=b.minZ-camera.z,z1=b.maxZ-camera.z;
             double[][] corners={{x0,y,z1,0,1},{x1,y,z1,1,1},{x1,y,z0,1,0},{x0,y,z0,0,0}};
-            for(var p:corners)out.vertex(m,(float)p[0],(float)p[1],(float)p[2]).color(255,255,255,(int)(255*alpha)).uv((float)p[3],(float)p[4])
+            for(var p:corners)out.vertex(m,(float)p[0],(float)p[1],(float)p[2]).color(206,229,242,(int)(255*alpha)).uv((float)p[3],(float)p[4])
                 .overlayCoords(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).uv2(LevelRenderer.getLightColor(mc.level,t.block.above())).normal(0,1,0).endVertex();
         }
         buffers.endBatch(PACKED);buffers.endBatch(BLUE);

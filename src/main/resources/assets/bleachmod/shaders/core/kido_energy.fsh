@@ -14,9 +14,10 @@ in vec3 kidoNormal;
 in vec3 kidoEye;
 in float kidoTorn;
 in float kidoFlow;
+in float kidoVeil;       // seen through, dot by dot of the screen: what stands between the camera and whom he looks at
 flat in int kidoKind;    // 0 any solid, 1 bar, 2 slab, 3 outline, 4 halo, 5 flat halo, 6 pen, 7 steel, 8 spindle, 9 halo of bar and spindle, 10 ball: a bar seen from its point, 11 dust, a soft veil, 12 spark, hot metal, 13 thick ice
 flat in int kidoPalette; // 0 steel, 1 red, 2 yellow, 3 rose; 4 more: the frame of the blow, white and ink
-flat in int kidoTint;    // white steel in other colours: 1 frost and cold air, 2 frost on the ground, 3 lacquered wood, 4 thick ice, 5 a dry brush on paper, 6 earth, 7 a bit of the floor, 8 the reiatsu of Zaraki
+flat in int kidoTint;    // white steel in other colours: 1 frost and cold air, 2 frost on the ground, 3 lacquered wood, 4 thick ice, 5 a dry brush on paper, 6 earth, 7 a bit of the floor, 8 the reiatsu of Zaraki, 9 the flowers of the Bankai of Hyorinmaru, 10 the blades of its wings
 flat in vec3 kidoGround;
 out vec4 fragColor;
 
@@ -32,43 +33,16 @@ vec3 tinted(float heat) {
     return heat > 0.62 ? vec3(0.984, 0.992, 1.0) : heat > 0.36 ? vec3(0.835, 0.902, 0.949) : vec3(0.576, 0.690, 0.776);
 }
 
-// Thick ice (ep. 48 and ch. 132): five flat tones that the light on each cut face chooses, long bands that run inside it, white strokes and veins where the light falls, dry ink in the shade, and a lit border.
-vec3 ice(float h) {
-    vec3 c = mix(vec3(0.141, 0.314, 0.435), vec3(0.226, 0.427, 0.546), smoothstep(0.0, 0.16, h));
-    c = mix(c, vec3(0.282, 0.533, 0.682), smoothstep(0.16, 0.24, h));
-    c = mix(c, vec3(0.316, 0.597, 0.764), smoothstep(0.24, 0.37, h));
-    c = mix(c, vec3(0.525, 0.737, 0.831), smoothstep(0.37, 0.43, h));
-    c = mix(c, vec3(0.546, 0.766, 0.864), smoothstep(0.43, 0.58, h));
-    c = mix(c, vec3(0.733, 0.871, 0.918), smoothstep(0.58, 0.64, h));
-    c = mix(c, vec3(0.755, 0.897, 0.946), smoothstep(0.64, 0.80, h));
-    return mix(c, vec3(0.957, 0.984, 0.996), smoothstep(0.80, 0.86, h));
-}
-vec4 iceNoise(float along, float across, float run) { return (texture(Sampler2, vec2((along - run * kidoFlow * 4.0) / 16.0, across / 3.92699)) - 0.5) / 1.6 + 0.5; }
-void thickIce() {
-    int what = kidoPalette & 3;
-    if (kidoKind == 3) { fragColor = linear_fog(vec4(vec3(0.071, 0.180, 0.278) * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); return; }
-    if (what > 0) { fragColor = linear_fog(vec4(what == 1 ? vec3(1.0, 0.169, 0.345) : what == 2 ? vec3(1.0, 0.835, 0.871) : vec3(0.071, 0.180, 0.278), 1.0), kidoDistance, FogStart, FogEnd, FogColor); return; }
-    float left = texture(Sampler0, kidoUV * 0.31).r * 0.8 + 0.35 - kidoTorn;
-    if (left < 0.0) discard;
-    vec3 eye = normalize(kidoEye), face = normalize(cross(dFdx(kidoEye), dFdy(kidoEye)));
-    if (dot(face, eye) < 0.0) face = -face;
-    float light = 0.5 + 0.5 * dot(face, normalize(vec3(-0.14, 0.95, -0.22)));
-    float band = iceNoise(kidoUV.x, kidoUV.y, 0.154).r, vein = iceNoise(kidoUV.x, kidoUV.y, 0.25).g, stroke = iceNoise(kidoUV.x, kidoUV.y, 0.32).b, dry = iceNoise(kidoUV.x, kidoUV.y, 0.054).a;
-    float soft = fwidth(kidoUV.y); // far away the strokes would be thinner than a dot of the screen
-    vec3 color = ice((kidoChannels.r * 2.0 - 0.6) * 0.62 + light * 0.40 + (band - 0.5) * 0.95 - 0.10);
-    color = mix(color, vec3(0.141, 0.314, 0.435), smoothstep(0.57, 0.63, dry) * (1.0 - smoothstep(0.30, 0.62, light)) * kidoChannels.g * 0.75 * (1.0 - smoothstep(0.02, 0.08, soft)));
-    float off = abs(vein - 0.5);
-    color = mix(color, vec3(0.733, 0.871, 0.918), 0.30 * (1.0 - smoothstep(0.0, 0.085, off)));
-    color = mix(color, vec3(0.957, 0.984, 0.996), 0.45 * (1.0 - smoothstep(0.0, 0.030, off)));
-    color = mix(color, vec3(0.957, 0.984, 0.996), smoothstep(0.60, 0.645, stroke) * smoothstep(0.36, 0.60, light));
-    color = mix(color, vec3(0.886, 0.965, 0.988), 0.80 * smoothstep(0.52, 0.90, 1.0 - abs(dot(normalize(normalize(kidoNormal) * 0.6 + face * 0.4), eye))));
-    color = mix(color, vec3(1.0), kidoChannels.b);
-    if (kidoTorn > 0.001) color = mix(vec3(0.957, 0.984, 0.996), color, smoothstep(0.0, 0.07, left));
-    fragColor = linear_fog(vec4(color * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor);
-}
+#define KIDO_HOLES
+#moj_import <bleachmod:kido_ice.glsl>
+
+// The order in which the dots of a square of four by four leave.
+float sieve() { ivec2 p = ivec2(gl_FragCoord.xy) & 3; int q = (p.x ^ p.y) & 1, r = (p.x ^ p.y) >> 1, s = p.y & 1, t = p.y >> 1; return (float(q * 8 + s * 4 + r * 2 + t) + 0.5) / 16.0; }
 
 void main() {
-    if (kidoTint == 4 && (kidoKind == 13 || kidoKind == 3)) { thickIce(); return; }
+    if (kidoVeil > 0.02 && sieve() < kidoVeil) discard;
+    if ((kidoTint == 4 || kidoTint == 9) && (kidoKind == 13 || kidoKind == 3)) { thickIce(); return; }
+    if (kidoTint == 10 && (kidoKind == 13 || kidoKind == 3)) { crystal(); return; }
     int art = kidoPalette & 3;
     bool struck = kidoPalette > 3;
     float fade = linear_fog_fade(kidoDistance, FogStart, FogEnd);
@@ -78,7 +52,7 @@ void main() {
         float power = kidoKind == 4 ? facing * facing * facing * kidoChannels.b : kidoKind == 5 ? kidoChannels.r * kidoChannels.r * kidoChannels.b : smoothstep(0.0, 0.62, across) * kidoChannels.r;
         power *= fade;
         if (power < 0.004) discard;
-        fragColor = vec4((kidoTint == 4 ? vec3(0.561, 0.816, 0.925) : kidoTint == 8 ? vec3(0.984, 0.914, 0.298) : kidoTint > 0 ? vec3(0.749, 0.894, 0.969) : tone((float(art) + 0.5) / 4.0, 4)) * power, power * 0.62) * ColorModulator;
+        fragColor = vec4((kidoTint == 4 ? vec3(0.561, 0.816, 0.925) : kidoTint == 9 ? vec3(0.549, 0.482, 0.910) : kidoTint == 8 ? vec3(0.984, 0.914, 0.298) : kidoTint > 0 ? vec3(0.749, 0.894, 0.969) : tone((float(art) + 0.5) / 4.0, 4)) * power, power * 0.62) * ColorModulator;
         return;
     }
     if (kidoKind == 11) {

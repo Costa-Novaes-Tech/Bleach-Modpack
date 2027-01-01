@@ -146,7 +146,7 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
             Vec3 pos = origin;
             setPos(pos);
             setDeltaMovement(Vec3.ZERO);
-            if (tickCount % 4 == 0) {
+            if (tickCount % 4 == 0 && getPhantomSize() != MANIFESTATION_SIZE) {
                 IceTechniqueVisuals.dragon(p, pos);
             }
             return;

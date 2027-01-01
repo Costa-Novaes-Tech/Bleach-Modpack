@@ -14,8 +14,8 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Daiguren Hyorinmaru's ice manifestation on the player:
- * Crystal ice wings, segmented ice tail, arm/leg plates and three floating ice lotus flowers in Bankai.
+ * The plates of ice the Shikai of Hyorinmaru leaves on the body, the arms and the legs.
+ * The wings, the tail and the flower baked here are the ones the Bankai had before {@code client.kido.DaigurenBody}: nothing draws them any more.
  */
 public final class IceArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(Reference.id("ice_armor"), "main");
@@ -87,62 +87,14 @@ public final class IceArmorLayer extends RenderLayer<AbstractClientPlayer, Playe
         PlayerCapability.get(player).ifPresent(d -> {
             if (!CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())) return;
             String form = d.getCharacter().getActiveForm();
-            int stage = "bankai".equals(form) ? 3 : "shikai".equals(form) ? 2 : 0; // the sealed sword has frost, not plates
-            if (stage == 0) return;
+            if (!"shikai".equals(form)) return; // the sealed sword has frost, not plates, and the body of the Bankai is drawn by client.kido.DaigurenBody
 
-            float growth=stage==3?ZanpakutoReleaseAnimation.iceGrowth(player,partialTick):1;
-            if(growth<.01F)return;
-            pose.pushPose();pose.scale(growth,growth,growth);
             draw(pose, buffers, light, getParentModel().body, root.getChild("body"), 1);
             draw(pose, buffers, light, getParentModel().leftArm, root.getChild("arm"), 1);
 
             draw(pose, buffers, light, getParentModel().rightArm, root.getChild("arm"), 1);
             draw(pose, buffers, light, getParentModel().leftLeg, root.getChild("leg"), 1);
             draw(pose, buffers, light, getParentModel().rightLeg, root.getChild("leg"), 1);
-
-            if (stage == 3) {
-                var joint=root.getChild("tail");
-                for(int i=0;i<7;i++){joint=joint.getChild("joint_"+i);joint.yRot=(float)Math.sin(age*.07-i*.55)*(.10F+i*.015F);joint.xRot=-.08F+(float)Math.cos(age*.06-i*.4)*.025F;}
-                draw(pose, buffers, light, getParentModel().body, root.getChild("tail"), 1);
-
-                // Wings with dynamic growth and subtle sway
-                ModelPart wing = root.getChild("wing");
-                float unfold = net.minecraft.util.Mth.lerp(ZanpakutoReleaseAnimation.iceGrowth(player, partialTick), -1.4F, -0.15F);
-                wing.zRot = unfold + (float) Math.sin(age * 0.08) * 0.06F;
-                wing.yRot = (float) Math.cos(age * 0.08) * 0.04F;
-                wing.getChild("tip").zRot=-.3F+(float)Math.sin(age*.08-.6)*.08F;
-
-                var g = ElementalActionVisuals.gesture(player);
-                if (g != null && "ryusenka".equals(g.kind())) {
-                    float gAge = ElementalActionVisuals.age(g, partialTick);
-                    if (gAge < 6.0F) {
-                        float prep = net.minecraft.util.Mth.clamp(gAge / 6.0F, 0, 1);
-                        wing.yRot = net.minecraft.util.Mth.lerp(prep, wing.yRot, 0.45F);
-                        wing.zRot = net.minecraft.util.Mth.lerp(prep, wing.zRot, -0.45F);
-                    } else if (gAge <= 20.0F) {
-                        float thrust = net.minecraft.util.Mth.clamp((gAge - 6.0F) / 3.0F, 0, 1);
-                        wing.yRot = net.minecraft.util.Mth.lerp(thrust, 0.45F, 0.85F);
-                        wing.zRot = net.minecraft.util.Mth.lerp(thrust, -0.45F, -0.10F);
-                        wing.getChild("tip").zRot = net.minecraft.util.Mth.lerp(thrust, -0.3F, -0.65F);
-                    }
-                }
-
-                draw(pose, buffers, light, getParentModel().body, wing, 1);
-                draw(pose, buffers, light, getParentModel().body, wing, -1);
-
-                // Three Floating Ice Lotus Flowers in an arch behind the player's head/shoulders
-                ModelPart flower = root.getChild("flower");
-                float rot1 = age * 0.04F;
-                float rot2 = -age * 0.035F;
-
-                // Center Flower (Top)
-                drawFloating(pose, buffers, light, getParentModel().body, flower, 0, -11.0F, 5.0F, rot1, 1.0F);
-                // Left Flower
-                drawFloating(pose, buffers, light, getParentModel().body, flower, -7.5F, -7.0F, 5.5F, rot2, 0.85F);
-                // Right Flower
-                drawFloating(pose, buffers, light, getParentModel().body, flower, 7.5F, -7.0F, 5.5F, rot1 + 1.2F, 0.85F);
-            }
-            pose.popPose();
         });
     }
 
@@ -151,18 +103,6 @@ public final class IceArmorLayer extends RenderLayer<AbstractClientPlayer, Playe
         anchor.translateAndRotate(pose);
         pose.scale(mirror, 1, 1);
         part.render(pose, buffers.getBuffer(RenderType.entityTranslucent(TEXTURE)), light, OverlayTexture.NO_OVERLAY, 0.8F, 0.95F, 1.0F, 0.9F);
-        pose.popPose();
-    }
-
-    private static void drawFloating(PoseStack pose, MultiBufferSource buffers, int light, ModelPart anchor, ModelPart flower,
-                                     float offsetX, float offsetY, float offsetZ, float rotationZ, float scale) {
-        pose.pushPose();
-        anchor.translateAndRotate(pose);
-        // Translate in pixel units (divide by 16 for Minecraft block scale)
-        pose.translate(offsetX / 16.0F, offsetY / 16.0F, offsetZ / 16.0F);
-        pose.mulPose(com.mojang.math.Axis.ZP.rotation(rotationZ));
-        pose.scale(scale, scale, scale);
-        flower.render(pose, buffers.getBuffer(RenderType.entityTranslucent(TEXTURE)), light, OverlayTexture.NO_OVERLAY, 0.85F, 0.95F, 1.0F, 0.92F);
         pose.popPose();
     }
 }

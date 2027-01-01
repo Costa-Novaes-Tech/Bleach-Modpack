@@ -18,7 +18,7 @@ public final class HyorinmaruReleaseEffects {
         PlayerCapability.get(p).ifPresent(d->{
             if (!CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())) return;
             boolean bankai=Reference.FORM_BANKAI.equals(event.getNewForm());
-            IceManifestation.release(p, bankai);
+            if (!bankai) IceManifestation.release(p, false); // the Bankai is born of its own dragon, drawn by the clients
             p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.GLASS_BREAK,p.getSoundSource(),1,bankai?0.6F:1);
             if(bankai) {
                 p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.ENDER_DRAGON_GROWL,p.getSoundSource(),0.3F,1.3F);
@@ -31,9 +31,8 @@ public final class HyorinmaruReleaseEffects {
         PlayerCapability.get(p).ifPresent(d->{
             if(!d.getStatus().hasCreatedCharacter() || !CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())) return;
             String form=d.getCharacter().getActiveForm();
-            boolean bankai=Reference.FORM_BANKAI.equals(form);
-            if(!bankai && !Reference.FORM_SHIKAI.equals(form)) return; // the sealed sword gives off no flakes, coated or not
-            IceManifestation.aura(p, bankai);
+            if(!Reference.FORM_SHIKAI.equals(form)) return; // the sealed sword gives off no flakes, coated or not; the air of the Bankai is drawn with its body
+            IceManifestation.aura(p, false);
         });
     }
 }

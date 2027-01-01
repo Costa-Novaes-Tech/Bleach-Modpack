@@ -154,12 +154,7 @@ public final class HyorinmaruTechniqueService {
     }
     public static void tick(ServerPlayer p, PlayerData d) {
         IceArmorService.tick(p);
-        // Bankai atmosphere is local; never acquire a dimension-wide weather lease.
-        if (CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity()) && equipped(p,d)
-                && p.isAlive() && !p.isSpectator() && Reference.FORM_BANKAI.equals(d.getCharacter().getActiveForm())
-                && !ReleaseAnimationService.busy(p) && p.tickCount % 8 == 0) {
-            IceTechniqueVisuals.blizzardAura(p);
-        }
+        // The air around the Bankai is drawn by the clients, with the body (client.kido.DaigurenBody).
         var dragon = DRAGONS.get(p.getUUID()); if (dragon != null) { dragon.removeIf(net.minecraft.world.entity.Entity::isRemoved); if(dragon.isEmpty())DRAGONS.remove(p.getUUID()); }
         Field f = FIELDS.get(p.getUUID());
         if (f == null) return;

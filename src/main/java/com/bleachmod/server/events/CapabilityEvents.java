@@ -92,8 +92,10 @@ public final class CapabilityEvents {
         }
         @SubscribeEvent
         public static void startTracking(PlayerEvent.StartTracking event) {
-            if (event.getEntity() instanceof ServerPlayer observer && event.getTarget() instanceof ServerPlayer subject)
+            if (event.getEntity() instanceof ServerPlayer observer && event.getTarget() instanceof ServerPlayer subject) {
                 SyncHelper.appearanceTo(subject, observer);
+                com.bleachmod.common.technique.DaigurenTailService.tell(subject, observer);
+            }
         }
 
         @SubscribeEvent

@@ -117,6 +117,7 @@ public final class NetworkHandler {
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.RyujinArtS2C.class, com.bleachmod.common.network.s2c.RyujinArtS2C::encode, com.bleachmod.common.network.s2c.RyujinArtS2C::decode, com.bleachmod.common.network.s2c.RyujinArtS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.NozarashiArtS2C.class, com.bleachmod.common.network.s2c.NozarashiArtS2C::encode, com.bleachmod.common.network.s2c.NozarashiArtS2C::decode, com.bleachmod.common.network.s2c.NozarashiArtS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.EyepatchC2S.class, com.bleachmod.common.network.c2s.EyepatchC2S::encode, com.bleachmod.common.network.c2s.EyepatchC2S::decode, com.bleachmod.common.network.c2s.EyepatchC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.DaigurenS2C.class, com.bleachmod.common.network.s2c.DaigurenS2C::encode, com.bleachmod.common.network.s2c.DaigurenS2C::decode, com.bleachmod.common.network.s2c.DaigurenS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendToServer(Object message) {

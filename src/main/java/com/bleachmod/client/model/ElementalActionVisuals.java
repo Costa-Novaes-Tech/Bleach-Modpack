@@ -106,7 +106,8 @@ public final class ElementalActionVisuals {
     private static float flinch(AbstractClientPlayer p,float partial){return sealedIce(p)?(float)FrostChoreography.flinch(FrostArts.sinceTouch(p.getId(),partial)):0;}
     private static Vec3f toward(Vec3f from,double x,double y,double z,float w){return new Vec3f(Mth.lerp(w,from.getX(),(float)x),Mth.lerp(w,from.getY(),(float)y),Mth.lerp(w,from.getZ(),(float)z));}
     /** The whole body: two legs apart, the head still on the target and the feet still on the ground. */
-    private static Vec3f stance(AbstractClientPlayer p,FrostChoreography.Stance s,float left,String part,TransformType type,Vec3f value){return stance(p,s,left,part,type,value,!p.getOffhandItem().isEmpty());}
+    /** A body written as a sheet, on the bones of this player. {@code left}: how much of it is left, 0 to 1. */
+    public static Vec3f stance(AbstractClientPlayer p,FrostChoreography.Stance s,float left,String part,TransformType type,Vec3f value){return stance(p,s,left,part,type,value,!p.getOffhandItem().isEmpty());}
     /** {@code held}: the other arm is busy with what it holds, and stays as it is. */
     private static Vec3f stance(AbstractClientPlayer p,FrostChoreography.Stance s,float left,String part,TransformType type,Vec3f value,boolean held){
         boolean right=p.getMainArm()==HumanoidArm.RIGHT;float w=s.weight()*left;
@@ -181,7 +182,7 @@ public final class ElementalActionVisuals {
                         if (sword || support) return mix(value, 0.30F, 0.0F, 0.0F, wR);
                     }
                     if (type == TransformType.POSITION) {
-                        if (part.equals("body")) return mix(value, 0.0F, -4.2F, 2.0F, wR);
+                        if (part.equals("body")) return mix(value, 0.0F, -4.2F / 16, 2.0F / 16, wR); // the whole body moves in blocks, its parts in pixels
                         if (part.equals("leftLeg")) return mix(value, -0.5F, -1.0F, 2.4F, wR);
                         if (part.equals("rightLeg")) return mix(value, 0.5F, 0.0F, -2.2F, wR);
                         if (part.equals("rightItem") || part.equals("leftItem")) return mix(value, 0.0F, 0.0F, 0.0F, wR);
@@ -205,7 +206,7 @@ public final class ElementalActionVisuals {
                         if (sword || support) return mix(value, 0.10F, 0.0F, 0.0F, wR);
                     }
                     if (type == TransformType.POSITION) {
-                        if (part.equals("body")) return mix(value, 0.0F, -2.8F, 5.0F * thrust, wR);
+                        if (part.equals("body")) return mix(value, 0.0F, -2.8F / 16, 5.0F / 16 * thrust, wR);
                         if (part.equals("leftLeg")) return mix(value, -0.5F, -0.5F, 3.2F, wR);
                         if (part.equals("rightLeg")) return mix(value, 0.5F, 0.0F, -3.0F, wR);
                         if (part.equals("rightItem") || part.equals("leftItem")) return mix(value, 0.0F, 0.0F, 0.0F, wR);

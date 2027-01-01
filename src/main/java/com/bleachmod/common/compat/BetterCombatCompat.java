@@ -47,6 +47,7 @@ public final class BetterCombatCompat {
     public static void comboChanged(Player player,int combo){
         if(player instanceof ServerPlayer p && combo>=0 && controlled(p.getMainHandItem())){
             CURRENT.set(new Swing(p));
+            DaigurenTailService.swung(p, CURRENT.get().allowed ? combo : -1);
             if(CURRENT.get().allowed && combo>=0 && combo<=2 && p.getMainHandItem().is(ModItems.SENBONZAKURA.get()) && !SheathedWeapon.is(p.getMainHandItem())){
                 Vec3 f=SenbonGeometry.forward(p.getYRot()),o=p.position().add(0,1.2,0);
                 float trailRadius=SenbonzakuraTechniqueService.hakuteiken(p) ? 2.8F : 1.5F;
