@@ -1,0 +1,115 @@
+#version 150
+#moj_import <fog.glsl>
+// The fire of the anime of today (ep. 367, 371 and 372): a heart that burns out into light, then yellow, strong orange and a deep red that is almost black where it ends. The colours run into each other; there is no ink. Its shapes are still drawn by the veins.
+// One number goes from dense (red, lit veins) to full (orange and yellow, red veins). It ends along its own veins, in thin tongues, and only the last of its border is thin enough to be seen through.
+uniform sampler2D Sampler0; // nearest vein, the same twice finer, slow noise, dry strokes
+uniform vec4 ColorModulator;
+uniform float FogStart;
+uniform float FogEnd;
+uniform vec4 FogColor;
+uniform float Time;  // ticks
+uniform float Light; // 1: only the light it gives
+in float flameDistance;
+in vec4 flameLook;
+in vec2 flameAt;
+in vec2 flameBorder;
+in float flameTorn;
+flat in int flameKind;  // 0 a band, with a border on both sides; 1 a shell, whose border is given; 2 a burning leaf; 3 light alone, without drawing; 4 living fire, for what is right before the eyes: its own noise eats it from the border and from its point, in tongues that come loose, and its border is thinner; 5 a curtain: a band with upright veins; 6 the wall: small tongues and upright threads over one closed sheet
+flat in float flameSeed;
+out vec4 fragColor;
+
+const vec3 DEEP = vec3(0.150, 0.018, 0.010), BLOOD = vec3(0.500, 0.060, 0.016), RED = vec3(0.860, 0.215, 0.028), ORANGE = vec3(0.985, 0.490, 0.055), YELLOW = vec3(1.0, 0.840, 0.215), CORE = vec3(1.0, 0.985, 0.770);
+vec3 burning(float h) {
+    vec3 c = mix(DEEP, BLOOD, smoothstep(0.00, 0.12, h)); c = mix(c, RED, smoothstep(0.10, 0.25, h)); c = mix(c, ORANGE, smoothstep(0.26, 0.45, h));
+    c = mix(c, YELLOW, smoothstep(0.46, 0.67, h)); return mix(c, CORE, smoothstep(0.70, 0.90, h));
+}
+// What leaks from it as light: its heart most of all, and the red of its border a little.
+vec4 shining(vec3 c, float h, float there) { return vec4(c * (0.10 + 0.34 * smoothstep(0.20, 0.55, h) + 0.62 * smoothstep(0.55, 0.92, h)) * there, there) * ColorModulator; } // where it is thin the burnt air still reaches what is behind it
+// Its colour over what is behind it; there: how much of it there is.
+vec4 over(vec3 c, float there) { return vec4(linear_fog(vec4(c, 1.0) * ColorModulator, flameDistance, FogStart, FogEnd, FogColor).rgb * there, there); }
+
+float chance(float k) { float q = sin(k * 12.9898 + flameSeed * 78.233) * 43758.5453; return q - floor(q); }
+// Tongues of the border: they rise slowly and come down at once, so the point leans to where the fire goes. Round where they begin.
+float tongue(float u, float period) {
+    float k = floor(u / period), f = u / period - k, h = chance(k);
+    return h * sqrt(h) * (f < 0.78 ? smoothstep(0.0, 1.0, f / 0.78) : sqrt(max(0.0, (1.0 - f) / 0.22)));
+}
+// Small tongues, one over the other in their own columns: round at the foot, thin at the point, each with its own time.
+float licks(vec2 q, float speed) {
+    float k = floor(q.x), u = abs(q.x - k - 0.5), v = fract(q.y - Time * speed * (0.8 + 0.5 * chance(k + 31.0)) + chance(k)), wide = 0.50 * smoothstep(0.0, 0.16, v) * pow(1.0 - v, 0.75);
+    return smoothstep(0.0, 0.20, wide - u) * (1.0 - 0.45 * v);
+}
+void main() {
+    float full = flameLook.g, lead = flameLook.r * 1.5, hot = flameLook.b, inner = flameLook.a * 2.0;
+    float fade = linear_fog_fade(flameDistance, FogStart, FogEnd);
+    if (flameKind == 3) { // a soft body of light behind the drawing
+        float k = (1.0 - abs(flameAt.y)) * hot; k = k * k * fade; if (k < 0.01) discard;
+        fragColor = vec4(mix(mix(RED, ORANGE, k), CORE, k * k), 1.0) * k; return;
+    }
+    if (flameKind == 2) { // a leaf, or an ember: a point of light with a red border
+        float off = flameBorder.x * (1.0 - flameAt.x * flameAt.x) - abs(flameAt.y), there = smoothstep(0.0, 0.45, off); if (there < 0.12) discard;
+        float h = hot * (0.45 + 0.60 * smoothstep(0.0, 0.8, off)); vec3 leaf = burning(h); fragColor = Light > 0.5 ? vec4(leaf * (0.25 + 0.75 * h) * there, there) : over(leaf, there); return;
+    }
+    if (flameKind == 4) {
+        float x = flameAt.y / max(0.001, flameBorder.x + flameBorder.y); vec2 p = vec2(flameAt.x / 16.0, flameAt.y / 5.0) + vec2(flameSeed * 0.37, flameSeed * 0.61);
+        vec4 wind = texture(Sampler0, p * vec2(0.9, 0.35) + vec2(-Time * 0.0045, 0.0)); float far = 1.0 - full; // at its point
+        x += (wind.b - 0.5) * (0.35 + 1.0 * far); p.y += (wind.b - 0.5) * 0.10;
+        vec4 lick = texture(Sampler0, p), small = texture(Sampler0, p * vec2(1.35, 2.6) + vec2(-Time * 0.011, 0.37));
+        float eaten = 0.46 * lick.a + 0.30 * (1.0 - min(1.0, lick.r * 2.2)) + 0.38 * small.a, body = 1.0 - x * x;
+        float fire = body * mix(0.66, 1.18, full) - eaten * mix(1.02, 0.62, full) * (0.46 + 1.45 * x * x) - flameTorn * 0.9 - hot; // the border is eaten first
+        float there = smoothstep(0.0, max(0.085, fwidth(fire) * 1.5), fire); if (there < 0.16) discard;
+        float h = 0.10 + fire * 1.25 + 0.26 * (small.b - 0.5) + 0.15 * (0.5 - lick.a) + lead * 0.14 * body - 0.10 * far; h = clamp(h, 0.02, 1.0);
+        h = mix(h * 0.62, h, smoothstep(0.02, 0.22, fire)); vec3 c = burning(h);
+        fragColor = Light > 0.5 ? shining(c, h, there) : over(c, there); return;
+    }
+    if (flameKind == 6) { // flameAt: up, already run, and along it, in blocks; flameBorder: how far its end is, and 1 for the open layer before the closed one
+        bool before = flameBorder.y > 0.5; vec2 p = vec2(flameAt.x / 16.0, flameAt.y / 5.0) + vec2(flameSeed * 0.37, flameSeed * 0.61);
+        vec4 wind = texture(Sampler0, p * vec2(0.42, 0.24) + vec2(-Time * 0.0030, 0.0)); float bend = wind.b - 0.5; p.y += bend * 0.07;
+        vec4 lick = texture(Sampler0, p * vec2(0.30, 0.95)), mid = texture(Sampler0, p * vec2(0.62, 2.50) + vec2(-Time * 0.010, 0.37));
+        float body = clamp(flameBorder.x / 3.4, 0.0, 1.0), eaten = 0.46 * lick.a + 0.30 * (1.0 - min(1.0, lick.r * 2.2)) + 0.36 * mid.a;
+        float fire = body * (before ? 0.86 : 1.22) - eaten * mix(1.05, before ? 1.02 : 0.52, body) - flameTorn * (0.75 + 1.1 * eaten) - hot;
+        float there = smoothstep(0.0, max(0.090, fwidth(fire) * 1.5), fire); if (there < 0.16) discard;
+        float away = smoothstep(46.0, 18.0, flameDistance), up = flameAt.x * 0.52 + bend * 0.8, across = flameAt.y + bend * 0.7;
+        float small = licks(vec2(across * 1.55, up), 0.016) * 0.6 + licks(vec2(across * 2.9 + 7.3, up * 1.9), 0.026) * 0.5 * away;
+        float thread = smoothstep(0.150, 0.015, lick.r) * 0.55 + smoothstep(0.110, 0.010, mid.r) * 0.45 * (0.4 + 0.6 * away);
+        float heart = exp(-flameAt.y * flameAt.y / 34.0) * (0.35 + 0.65 * full), sides = smoothstep(5.0, 15.0, abs(flameAt.y)); // behind him it burns out into light; to its ends and its top it is orange
+        float h = (before ? 0.70 : 0.60) + 0.62 * bend + 0.24 * (mid.b - 0.5) + 0.27 * small - 0.36 * thread * (1.0 - 0.55 * heart) + 0.24 * heart - 0.10 * sides - 0.20 * (1.0 - full) * (1.0 - full);
+        h = clamp(h * mix(0.46, 1.0, smoothstep(0.02, 0.42, fire)), 0.05, 1.0); vec3 c = burning(h);
+        fragColor = Light > 0.5 ? shining(c, h, there) * vec4(vec3(0.58), 1.0) : over(c, there); return; // it is wide: as bright as the rest it would drown all
+    }
+    bool band = flameKind == 0 || flameKind == 5; // 5: a curtain, whose veins stand upright as in ep. 371
+    vec2 at = vec2(flameAt.x / 16.0, flameAt.y / 5.0) + vec2(flameSeed * 0.37, flameSeed * 0.61);
+    if (flameKind == 5) at = at * vec2(0.50, 0.95) + vec2(0.0, flameSeed * 0.13);
+    vec4 slow = texture(Sampler0, at * vec2(0.62, 0.55) + vec2(-Time * 0.0021, Time * 0.0012));
+    at.y += (slow.b - 0.5) * 0.11; // the veins change shape as they run
+    vec4 near = texture(Sampler0, at);
+    float e = near.r * 0.62, e2 = near.g * 0.62, wide = smoothstep(0.30, 0.70, slow.b), dry = slow.a;
+    bool behind = !gl_FrontFacing && inner > 0.001; // by the order of its corners: a shader pack works the normals out again
+
+    // where it ends
+    float border = flameBorder.x;
+    if (band) {
+        float side = flameAt.y > 0.0 ? 0.0 : 37.0, u = flameAt.x + side;
+        border = flameBorder.x + flameBorder.y * (0.80 * tongue(u, 2.3) + 0.24 * tongue(u + 0.7, 0.74)) - abs(flameAt.y);
+    }
+    border -= 0.07 * smoothstep(0.35, 0.75, slow.b) * min(1.0, flameBorder.x * 2.0);
+    float torn = behind ? max(flameTorn, inner) : flameTorn;
+    if (behind && inner > 1.5) discard;
+    float left = border, keep = 9.0;
+    if (torn > 0.001) { keep = (0.66 - torn * 0.74 - e - (1.0 - wide) * 0.12) * 0.95; left = min(left, keep); }
+    float there = smoothstep(0.0, max(clamp(flameBorder.x * 0.34, 0.006, 0.095), fwidth(left) * 1.5), left); if (there < 0.16) discard;
+
+    // how hot
+    float vein = mix(0.115, 0.25, full) * (0.10 + 1.40 * wide), fine = 1.0 - smoothstep(3.0, 13.0, flameDistance);
+    float h = 0.36 + (vein - e) * mix(2.5, 1.9, full) + full * 0.21 + (slow.b - 0.5) * 0.52 + (dry - 0.5) * 0.16;
+    h += 0.55 * (fine * 0.7 + 0.3) * ((vein - e2) * 2.0 - 0.05) * (1.0 - 0.5 * full); // a second drawing inside of the first: no flat patch
+    if (flameKind == 5) h = mix(h, 0.66, 0.45) + 0.10 * (slow.b - 0.3); // a curtain is mostly light, with strands in it
+    float low = 0.20 + 0.12 * full; h = min(h < low ? low + (h - low) * 0.22 : h, 0.80); // its dark is deep, and never flat
+    h += 0.34 * smoothstep(vein * 0.55, 0.0, e) * smoothstep(0.55, 0.95, wide); // where the veins meet it burns out
+    float edge = lead * (behind ? 0.72 : 1.0) + (slow.b - 0.5) * 0.75 + (dry - 0.5) * 0.35 + hot * 0.5; // the side that goes ahead
+    h = max(h, smoothstep(0.10, 1.05, edge) * 1.02); if (behind) h -= 0.10 * (1.0 - min(1.0, lead));
+    float deep = smoothstep(0.0, 1.0, left / max(0.05, band ? 0.42 * (flameBorder.x + 0.5 * flameBorder.y) : 0.4)); // from its border to its heart
+    h *= mix(0.30 + 0.34 * min(1.0, edge) + 0.5 * min(1.0, hot * 1.6), 1.0, deep); h = clamp(h, 0.02, 1.0);
+    vec3 color = burning(h);
+    fragColor = Light > 0.5 ? shining(color, h, there) : over(color, there);
+}

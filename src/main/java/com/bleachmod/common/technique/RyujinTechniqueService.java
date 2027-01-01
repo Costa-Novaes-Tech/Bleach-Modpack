@@ -79,6 +79,8 @@ public final class RyujinTechniqueService {
         final long expiresAt;
         final Map<UUID, Long> nextDamage = new HashMap<>();
         int age;
+        /** Ticks left before it hurts: 0 unless the preparation of R-1 is being tried. */
+        int ready;
         Area(boolean tornado, Vec3 origin, Vec3 direction, long now) {
             this.tornado = tornado;
             this.origin = origin;
@@ -118,8 +120,9 @@ public final class RyujinTechniqueService {
 
     public static void executePaidTornado(ServerPlayer p,PlayerData d) {
         Runtime runtime=ACTIVE.computeIfAbsent(p.getUUID(),id->new Runtime(p));
-        runtime.area=new Area(true,p.position(),Vec3.directionFromRotation(0,p.getYRot()),p.level().getGameTime());
-        drawArea(runtime,p.position());
+        int ready=FlameArtService.prepares()?FlameArtService.READY:0;
+        runtime.area=new Area(true,p.position(),Vec3.directionFromRotation(0,p.getYRot()),p.level().getGameTime()+ready);
+        runtime.area.ready=ready;FlameArtService.taimatsu(p,ready,TORNADO_DURATION);
     }
 
     public static void executeArea(ServerPlayer player, PlayerData data) {
@@ -211,27 +214,14 @@ public final class RyujinTechniqueService {
                 double sign = target.position().subtract(center).dot(side) < 0 ? -1 : 1;
                 target.knockback(0.25, -side.x * sign, -side.z * sign);
             }
-            if (hurt) target.setSecondsOnFire(fireSeconds);
+            if (hurt) { target.setSecondsOnFire(fireSeconds); if (area.tornado) FlameArtService.burns(runtime.owner, target, fireSeconds); }
         }
         area.nextDamage.entrySet().removeIf(entry -> entry.getValue() < now);
     }
 
     private static void drawArea(Runtime runtime, Vec3 center) {
         Area area = runtime.area;
-        if (area.tornado) {
-            // Two clockwise helices (viewed from above), with actual tangential particle velocity.
-            for (int arm = 0; arm < 2; arm++) for (int i = 0; i < 48; i++) {
-                double height = TORNADO_HEIGHT * i / 47.0;
-                double radius = 3 + (TORNADO_RADIUS - 3) * height / TORNADO_HEIGHT;
-                double angle = TechniqueGeometry.tornadoAngle(area.age, i, arm);
-                double x = center.x + Math.cos(angle) * radius;
-                double z = center.z + Math.sin(angle) * radius;
-                runtime.level.sendParticles(ParticleTypes.FLAME, x, center.y + height, z,
-                        0, -Math.sin(angle), 0.18, Math.cos(angle), 0.14);
-                if (i % 3 == 0) runtime.level.sendParticles(ParticleTypes.FLAME, x, center.y + height,
-                        z, 3, 0.18, 0.15, 0.18, 0.02);
-            }
-        } else {
+        if (!area.tornado) { // the Taimatsu is drawn by each client: see FlameArtService
             // Dense lower wall with a bounded emission budget. Samples never apply damage.
             for (int along = 0; along < WALL_LENGTH; along++) for (int height = 0; height < WALL_HEIGHT; height++) {
                 Vec3 point = center.add(area.direction.scale(along + 0.5));
@@ -307,11 +297,12 @@ public final class RyujinTechniqueService {
             PlayerData data = PlayerCapability.get(owner).orElse(null);
             if (data == null || !validOwner(owner, data) || owner.serverLevel() != runtime.level
                     || !TechniqueService.isRyujinJakkaEquipped(owner)) {
-                clearSwarm(runtime); ACTIVE.remove(owner.getUUID(), runtime); return;
+                clearSwarm(runtime); ACTIVE.remove(owner.getUUID(), runtime); FlameArtService.end(owner); return;
             }
             if (runtime.area != null) {
                 Area area = runtime.area;
-                if (runtime.level.getGameTime() >= area.expiresAt || area.tornado && !data.getCharacter().getActiveForm().equals("shikai")) runtime.area = null;
+                if (runtime.level.getGameTime() >= area.expiresAt || area.tornado && !data.getCharacter().getActiveForm().equals("shikai")) { if (area.tornado && runtime.level.getGameTime() < area.expiresAt) FlameArtService.end(owner); runtime.area = null; }
+                else if (area.ready > 0) area.ready--;
                 else {
                     area.age++;
                     Vec3 center = area.tornado ? owner.position() : area.origin;
@@ -341,6 +332,7 @@ public final class RyujinTechniqueService {
         NozarashiTechniqueService.cancel(player);
         Runtime runtime = ACTIVE.remove(player.getUUID());
         if (runtime != null) clearSwarm(runtime);
+        FlameArtService.end(player);
     }
 
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {

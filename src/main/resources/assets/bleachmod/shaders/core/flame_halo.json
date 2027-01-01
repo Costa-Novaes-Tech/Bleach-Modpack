@@ -1,0 +1,36 @@
+{
+ "blend": {
+  "func": "add",
+  "srcrgb": "srcalpha",
+  "dstrgb": "1-srcalpha"
+ },
+ "vertex": "bleachmod:own_sheet",
+ "fragment": "bleachmod:flame_halo",
+ "attributes": [
+  "Position"
+ ],
+ "samplers": [
+  {
+   "name": "Wide1"
+  },
+  {
+   "name": "Wide2"
+  },
+  {
+   "name": "Wide3"
+  },
+  {
+   "name": "Own"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "Power",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0
+   ]
+  }
+ ]
+}

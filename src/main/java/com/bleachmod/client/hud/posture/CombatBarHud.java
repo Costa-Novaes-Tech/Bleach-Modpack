@@ -291,7 +291,7 @@ public final class CombatBarHud {
                     flipped |= 1 << i;
                     play(ModSounds.POSTURE_SLOT_FLIP.get());
                 }
-                if (transition.mode == FormTransition.Mode.RELEASE) streak(g, x, y, face.slot().theme().light());
+                if (transition.mode == FormTransition.Mode.RELEASE) streak(g, x, y, face.slot().theme().light(), face.width());
             }
         }
         if (layout.beltShown()) belt(mc, g, layout, y, theme);
@@ -314,13 +314,14 @@ public final class CombatBarHud {
         g.setColor(1, 1, 1, alpha);
     }
 
-    /** Slanted light over the turning slot, kept inside the bar. */
-    private static void streak(GuiGraphics g, int x, int y, int color) {
+    /** Slanted light over the turning slot, kept inside the slot, however thin it is at that moment. */
+    private static void streak(GuiGraphics g, int x, int y, int color, float width) {
+        int half = Math.round(14 * width);
         g.pose().pushPose();
         g.pose().translate(0, 0, 20);
         for (int row = 0; row < 36; row++) {
-            int left = x + 19 - row / 4;
-            g.fill(left, y + row, left + 4, y + row + 1, SlotPainter.argb(210, color));
+            int left = Math.max(x + 14 - half, x + 19 - row / 4), right = Math.min(x + 14 + half, x + 23 - row / 4);
+            if (right > left) g.fill(left, y + row, right, y + row + 1, SlotPainter.argb(210, color));
         }
         g.pose().popPose();
     }

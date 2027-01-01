@@ -109,7 +109,7 @@ public final class ElementalActionVisuals {
     /** A body written as a sheet, on the bones of this player. {@code left}: how much of it is left, 0 to 1. */
     public static Vec3f stance(AbstractClientPlayer p,FrostChoreography.Stance s,float left,String part,TransformType type,Vec3f value){return stance(p,s,left,part,type,value,!p.getOffhandItem().isEmpty());}
     /** {@code held}: the other arm is busy with what it holds, and stays as it is. */
-    private static Vec3f stance(AbstractClientPlayer p,FrostChoreography.Stance s,float left,String part,TransformType type,Vec3f value,boolean held){
+    static Vec3f stance(AbstractClientPlayer p,FrostChoreography.Stance s,float left,String part,TransformType type,Vec3f value,boolean held){
         boolean right=p.getMainArm()==HumanoidArm.RIGHT;float w=s.weight()*left;
         boolean arm=part.equals(right?"rightArm":"leftArm"),free=part.equals(right?"leftArm":"rightArm"),item=part.equals(right?"rightItem":"leftItem");
         boolean sword=part.equals(right?"rightLeg":"leftLeg"),off=part.equals(right?"leftLeg":"rightLeg");

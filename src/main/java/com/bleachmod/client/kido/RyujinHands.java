@@ -19,6 +19,7 @@ public final class RyujinHands {
     }
     /** The main hand event. False when these arts have nothing to do with this hand. */
     public static boolean hands(RenderHandEvent event, LocalPlayer p) {
+        if (FlameHands.hands(event, p)) return true;
         if (!event.getItemStack().is(ModItems.RYUJIN_JAKKA.get())) return false;
         var now = RyujinSealedVisuals.now(p, event.getPartialTick());
         if (now == null) return false;

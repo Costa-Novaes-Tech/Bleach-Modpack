@@ -62,6 +62,8 @@ public final class BladeTrail {
         var t = TRACKS.get(id); if (t == null || t.count == 0 || Math.abs(ImpactClock.now(Minecraft.getInstance().getFrameTime()) - t.time[t.head]) > 4) return false; double[] a = t.at[t.head]; var tip = new Vector3f((float) a[3], (float) a[4], (float) a[5]); var guard = new Vector3f((float) a[0], (float) a[1], (float) a[2]);
         if (!t.view) { System.arraycopy(a, 3, out, 0, 3); System.arraycopy(a, 0, out, 3, 3); return true; } UNVIEW.transformPosition(tip); UNVIEW.transformPosition(guard); out[0] = tip.x + camX; out[1] = tip.y + camY; out[2] = tip.z + camZ; out[3] = guard.x + camX; out[4] = guard.y + camY; out[5] = guard.z + camZ; return true;
     }
+    /** The blade was drawn just now on a body in the world, and not in the hand of the first person view. */
+    public static boolean onBody(int id) { var t = TRACKS.get(id); return t != null && t.count > 0 && !t.view && Math.abs(clock(id, Minecraft.getInstance().getFrameTime()) - t.time[t.head]) < .6; }
     /** Was this blade on screen just now? */
     static boolean drawn(int id, double now) { var t = TRACKS.get(id); return t != null && t.count > 1 && t.shape != null && Math.abs(now - t.time[t.head]) < 1.5; }
     /** Walks the strike that already happened when the server answers; true when the blade is past the body, or has stopped. */
@@ -116,7 +118,7 @@ public final class BladeTrail {
         if (big && !hand) ImpactClock.swept(p, b, a, t.time[t.index(1)], now);
         if (t.cut[t.head]) {
             if (!hand) { double l = Math.max(.01, Math.sqrt(dx * dx + dz * dz)); t.sweepX = dx / l; t.sweepZ = dz / l; t.sweepTime = ImpactClock.ticks(); }
-            shed(t, b, a, dt, gone, mc, localPlate(mc, t, p.getId()));
+            if (t.shape != TrailShape.FIRE || !com.bleachmod.client.kido.FlameBlade.burns(p.getId())) shed(t, b, a, dt, gone, mc, localPlate(mc, t, p.getId()));
         }
         captureNs += System.nanoTime() - began;
     }
@@ -142,7 +144,7 @@ public final class BladeTrail {
                 if (t.view && !(who == mc.player && mc.options.getCameraType().isFirstPerson())) continue;
                 boolean compact = localPlate(mc, t, entry.getKey()); double life = compact ? PLATE_VIEW_LIFE : t.shape.life;
                 double now = clock(id, e.getPartialTick()); if (now - t.time[t.head] > life + 1) continue;
-                EVEN = t.even; if (pass == 0) t.shaped = arc(t, now, life) > 0; if (!t.shaped) continue; if (out == null) out = buffers.getBuffer(pass == 0 ? BODY : LIGHT); white = t.shape == TrailShape.PETAL && com.bleachmod.client.particle.HakuteikenLight.phase(id) == com.bleachmod.client.particle.HakuteikenLight.FORM; ribbon(t, view, out, pass == 1 ? light : 0, life, compact);
+                EVEN = t.even; if (pass == 0) t.shaped = arc(t, now, life) > 0; if (!t.shaped) continue; if (t.shape == TrailShape.FIRE && com.bleachmod.client.kido.FlameBlade.burns(id)) { if (pass == 0) com.bleachmod.client.kido.FlameBlade.sweep(id, t.even, life, t.view ? UNVIEW : null, camX, camY, camZ); continue; } if (out == null) out = buffers.getBuffer(pass == 0 ? BODY : LIGHT); white = t.shape == TrailShape.PETAL && com.bleachmod.client.particle.HakuteikenLight.phase(id) == com.bleachmod.client.particle.HakuteikenLight.FORM; ribbon(t, view, out, pass == 1 ? light : 0, life, compact);
             }
             if (pass == 0) out = loose(ImpactClock.ticks() + e.getPartialTick(), view, out, buffers);
             if (out != null) { long t = System.nanoTime(); buffers.endBatch(pass == 0 ? BODY : LIGHT); spent += System.nanoTime() - t; }

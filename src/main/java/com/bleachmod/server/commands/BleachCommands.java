@@ -113,6 +113,8 @@ public final class BleachCommands {
             ctx.getSource().sendSuccess(()->Component.literal("Atalho antigo: use /bleachdev status [jogador].\n"+DevCommandTree.status(p,SyncHelper.require(p))),false);
             return 1;
         })));
+        // R-1, only to compare in the game: the Taimatsu with and without four ticks before its first blow. Off when the server starts.
+        for(boolean on:new boolean[]{true,false})root.then(literal("taimatsu_preparo").executes(DevCommandTree::help).then(literal(on?"on":"off").executes(ctx->{com.bleachmod.common.technique.FlameArtService.prepares(on);ctx.getSource().sendSuccess(()->Component.literal("Taimatsu: preparo de "+(on?com.bleachmod.common.technique.FlameArtService.READY:0)+" ticks."),false);return 1;})));
         event.getDispatcher().register(root);
     }
     private static final java.util.List<String> IDENTITIES=DevKitService.IDENTITIES;

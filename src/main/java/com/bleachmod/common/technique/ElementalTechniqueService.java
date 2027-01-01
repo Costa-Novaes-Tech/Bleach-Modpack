@@ -146,7 +146,7 @@ public final class ElementalTechniqueService {
             case "ice_eruption"->com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.ICE,com.bleachmod.common.visual.WarningArea.cone(radius,1.4,.577,p.getYRot(),12/42.0),origin,1,42,0);
             default->0;
         };
-        if(!sealed)p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
+        if(!sealed&&!kind.equals("flame_tornado"))p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
         SyncHelper.resources(p);
     }
     /** The sealed sword is still in that hand, in this world. */
@@ -193,7 +193,7 @@ public final class ElementalTechniqueService {
             level.sendParticles(ParticleTypes.SMOKE,pos.x,pos.y,pos.z,4,.18,.25,.18,.02);
             level.playSound(null,t.blockPosition(),net.minecraft.sounds.SoundEvents.FIRECHARGE_USE,c.owner.getSoundSource(),.65F,1.35F);
         }
-        if(dealt && t.isAlive() && c.identity.equals(CharacterData.RYUJIN) && !c.form.equals("sealed"))t.setSecondsOnFire(c.form.equals("bankai")?4:3);return dealt;
+        if(dealt && t.isAlive() && c.identity.equals(CharacterData.RYUJIN) && !c.form.equals("sealed")){t.setSecondsOnFire(c.form.equals("bankai")?4:3);if(c.form.equals("shikai"))FlameArtService.burns(c.owner,t,3);}return dealt;
     }
     /** For how many ticks it chilled; 0 when it was refused or the slowness did not take. */
     private static int chill(Cast c,LivingEntity t,int ticks){

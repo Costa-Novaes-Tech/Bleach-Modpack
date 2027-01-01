@@ -103,7 +103,7 @@ public final class FluxoQaBootstrap {
         if (!ready) {
             mc.setScreen(null);
             if (wait == 20) {
-                mc.options.pauseOnLostFocus = false; mc.options.framerateLimit().set(260); mc.options.enableVsync().set(false); LogUtils.getLogger().info("FLUXO GL {} | {} | java {}", org.lwjgl.opengl.GL11.glGetString(org.lwjgl.opengl.GL11.GL_RENDERER), org.lwjgl.opengl.GL11.glGetString(org.lwjgl.opengl.GL11.GL_VERSION), System.getProperty("java.version")); mc.getTutorial().stop(); mc.options.hideGui = true;
+                mc.options.pauseOnLostFocus = false; mc.options.framerateLimit().set(260); mc.options.enableVsync().set(false); LogUtils.getLogger().info("FLUXO GL {} | {} | java {}", org.lwjgl.opengl.GL11.glGetString(org.lwjgl.opengl.GL11.GL_RENDERER), org.lwjgl.opengl.GL11.glGetString(org.lwjgl.opengl.GL11.GL_VERSION), System.getProperty("java.version")); mc.getTutorial().setStep(net.minecraft.client.tutorial.TutorialSteps.NONE); mc.options.hideGui = true;
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
                 server(p -> { p.serverLevel().setDayTime(1800); var d = PlayerCapability.get(p).orElse(null);
                     d.initializeShinigami(); d.getStatus().setHasCreatedCharacter(true); p.setInvulnerable(true); SyncHelper.full(p); SyncHelper.progression(p); });
@@ -128,7 +128,7 @@ public final class FluxoQaBootstrap {
         }
         for (var x : mc.level.entitiesForRendering()) if (x instanceof com.bleachmod.entity.QuestNpcEntity || x instanceof net.minecraft.world.entity.player.Player && x != mc.player && !CROWD.contains(x)) { x.setPos(x.getX(), -300, x.getZ()); x.setInvisible(true); }
         int age = (int) (com.bleachmod.client.impact.ImpactClock.ticks() - startTick); // the world's own time is set again by the server and may skip the tick of an action
-        com.bleachmod.client.kido.DragonArts.through = com.bleachmod.client.kido.DaigurenBody.through = com.bleachmod.client.kido.NozarashiArts.through = com.bleachmod.client.kido.RyujinArts.through = eyes >= 0 && eyes < TARGETS.size() ? TARGETS.get(eyes).getId() : -1;
+        com.bleachmod.client.kido.DragonArts.through = com.bleachmod.client.kido.DaigurenBody.through = com.bleachmod.client.kido.NozarashiArts.through = com.bleachmod.client.kido.RyujinArts.through = com.bleachmod.client.kido.FlameArts.through = eyes >= 0 && eyes < TARGETS.size() ? TARGETS.get(eyes).getId() : -1;
         if (eyes >= 0 && mc.level.getEntity(com.bleachmod.client.kido.DragonArts.through) instanceof LivingEntity seen) { seen.setInvisible(true); mc.particleEngine.setLevel(mc.level); } // the camera stands inside it, and so do the hearts of a blow far stronger than any of the game
         if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("FLUXO t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), FlowRenderer.buildNs / 1e6, FlowRenderer.vertices / 4); lastTick = age; script(mc, age); if (strolling) stroll(mc, age); if (tour) { mc.options.keyUp.setDown(age > 4 && age < 100); double w = age / 20.0; mc.player.setYRot((float) (42 * Math.sin(w * 1.15) * Math.min(1, w / 1.5))); mc.player.setXRot((float) (8 + 30 * Math.sin(w * .95 + .3))); } if (turn && age >= 6 && age < 36) mc.player.setYRot((float) (32 * Math.sin((age - 6) / 30.0 * Math.PI * 2))); if (walking) server(p -> { if (!TARGETS.isEmpty()) { var t = TARGETS.get(0); double x = origin.x + .5 * Math.sin(age * .25); t.teleportTo(x, t.getY(), t.getZ()); } }); }
         if (age >= run.ticks || run.cast.startsWith("screen") && frame >= 30) end(); // a screen pauses the world
@@ -192,6 +192,7 @@ public final class FluxoQaBootstrap {
             if (what.equals("slay")) { server(p -> { TARGETS.get(0).kill(); TARGETS.get(1).discard(); }); continue; } // one dies and another is gone
             if (what.equals("seal")) { server(p -> { PlayerCapability.get(p).orElse(null).getCharacter().setActiveForm("zanpakuto", "sealed"); SyncHelper.appearance(p); }); continue; }
             if (what.equals("trio")) { server(p -> { var d = PlayerCapability.get(p).orElse(null); d.getStatus().clearCooldowns(); d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu()); HyorinmaruTechniqueService.executeSlot(p, d, 1); }); continue; } // the three of the Bankai, which no slot reaches today
+            if (what.equals("preparo")) { server(p -> FlameArtService.prepares(true)); continue; } // R-1: the next Taimatsu gets ready for four ticks before it hurts
             if (what.equals("drain")) { server(p -> PlayerCapability.get(p).orElse(null).getResources().setCurrentReiatsu(0)); continue; }
             if (what.equals("wound")) { server(p -> p.setHealth(6)); continue; } // something to heal
             if (what.equals("die")) { server(p -> { p.setInvulnerable(false); p.kill(); }); continue; }
@@ -324,7 +325,7 @@ public final class FluxoQaBootstrap {
         PlayerCapability.get(p).ifPresent(d -> { if (d.getInnerWorld().inside()) com.bleachmod.server.world.InnerWorldService.leave(p, d); });
         var l = p.serverLevel();
         TARGETS.forEach(net.minecraft.world.entity.Entity::discard); TARGETS.clear();
-        SenbonzakuraTechniqueService.cancel(p); SignatureAnimationService.cancel(p); ReleaseAnimationService.cancel(p);
+        SenbonzakuraTechniqueService.cancel(p); SignatureAnimationService.cancel(p); ReleaseAnimationService.cancel(p); RyujinTechniqueService.cancel(p); FlameArtService.prepares(false);
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
         int x = 200 + i * 160, z = 0; int y = -60;
         p.teleportTo(l, x + .5, y, z + .5, 0, 4); p.setDeltaMovement(Vec3.ZERO);
@@ -340,8 +341,9 @@ public final class FluxoQaBootstrap {
         for (int dz = -14; dz <= 34; dz++) for (int h = 0; h < 4; h++) for (int dx : new int[]{22}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dz % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
         if (rough) ruin(l, x, z);
         if (snow) for (int dx = -22; dx < 22; dx++) for (int dz = -14; dz < 34; dz++) { l.setBlock(new BlockPos(x + dx, -61, z + dz), net.minecraft.world.level.block.Blocks.SNOW_BLOCK.defaultBlockState(), 2); if (dx > 0) l.setBlock(new BlockPos(x + dx, -60, z + dz), net.minecraft.world.level.block.Blocks.SNOW.defaultBlockState(), 2); }
-        for (int a = -3; a <= 3 && !block.isEmpty() && !block.equals("low"); a++) for (int b = 0; b < 3; b++) l.setBlock(block.equals("wall") ? new BlockPos(x + a, -60 + b, z + 6) : block.equals("roof") ? new BlockPos(x + a, -58, z + b - 1) : new BlockPos(x + a, -60, z + 6 + b), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
+        for (int a = -3; a <= 3 && !block.isEmpty() && !block.equals("low") && !block.equals("behind"); a++) for (int b = 0; b < 3; b++) l.setBlock(block.equals("wall") ? new BlockPos(x + a, -60 + b, z + 6) : block.equals("roof") ? new BlockPos(x + a, -58, z + b - 1) : new BlockPos(x + a, -60, z + 6 + b), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
         for (int a = -13; a <= 13 && block.equals("low"); a++) for (int b = -4; b <= 24; b++) l.setBlock(new BlockPos(x + a, -57, z + b), net.minecraft.world.level.block.Blocks.DARK_OAK_PLANKS.defaultBlockState(), 2);
+        for (int a = -5; a <= 5 && block.equals("behind"); a++) for (int b = 0; b < 5; b++) l.setBlock(new BlockPos(x + a, -60 + b, z - 3), net.minecraft.world.level.block.Blocks.STONE_BRICKS.defaultBlockState(), 2);
         if (soil) for (int dx = -14; dx <= 14; dx++) for (int dz = -8; dz <= 20; dz++) for (int dy = 0; dy < 4; dy++) l.setBlock(new BlockPos(x + dx, -61 - dy, z + dz), (dy == 0 ? net.minecraft.world.level.block.Blocks.GRASS_BLOCK : dy == 1 ? net.minecraft.world.level.block.Blocks.DIRT : net.minecraft.world.level.block.Blocks.STONE).defaultBlockState(), 2);
         cmd(p, "time set " + (night ? 18000 : 1800)); if (indoors) hall(l, x, z);
         for (int[] t : new int[][]{{-14, 40}, {-4, 42}, {9, 39}, {18, 41}, {28, 30}, {29, 18}, {27, 5}, {30, -8}})
@@ -397,6 +399,7 @@ public final class FluxoQaBootstrap {
     }
 
     private static void begin() {
+        com.bleachmod.client.kido.FlameArts.reset();
         var mc = Minecraft.getInstance(); int w = mc.getMainRenderTarget().width, h = mc.getMainRenderTarget().height;
         try {
             Path out = Path.of(System.getProperty("bleachmod.fluxoQaOut")); Files.createDirectories(out);
@@ -435,6 +438,7 @@ public final class FluxoQaBootstrap {
         if (csv != null && com.bleachmod.client.kido.RyujinArts.drawn > 0) csv.println("kido " + run.name + "," + com.bleachmod.client.kido.RyujinArts.costNs + "," + com.bleachmod.client.kido.RyujinArts.drawNs + "," + com.bleachmod.client.kido.RyujinArts.drawn);
         if (csv != null && com.bleachmod.client.kido.DragonArts.drawn > 0) csv.println("kido " + run.name + "," + com.bleachmod.client.kido.DragonArts.costNs + "," + com.bleachmod.client.kido.DragonArts.drawNs + "," + com.bleachmod.client.kido.DragonArts.drawn);
         if (csv != null && com.bleachmod.client.kido.DaigurenBody.drawn > 0) csv.println("kido " + run.name + "," + com.bleachmod.client.kido.DaigurenBody.costNs + "," + com.bleachmod.client.kido.DaigurenBody.drawNs + "," + com.bleachmod.client.kido.DaigurenBody.drawn);
+        if (csv != null && com.bleachmod.client.kido.FlameArts.drawn > 0) csv.println("fogo " + run.name + "," + com.bleachmod.client.kido.FlameArts.costNs + "," + com.bleachmod.client.kido.FlameArts.drawNs + "," + com.bleachmod.client.kido.FlameArts.drawn + "," + com.bleachmod.client.light.OwnLight.glowNs + "," + com.bleachmod.client.light.OwnLight.fallNs + "," + com.bleachmod.client.kido.FlameArts.airNs);
         if (csv != null && com.bleachmod.client.kido.DragonArts.drawn > 0) csv.println("luz " + run.name + "," + com.bleachmod.client.light.OwnLight.shineNs + "," + com.bleachmod.client.light.OwnLight.glowNs + "," + com.bleachmod.client.light.OwnLight.fallNs);
         if (csv != null && com.bleachmod.client.particle.BenihimeArts.drawn > 0) csv.println("beni " + run.name + "," + com.bleachmod.client.particle.BenihimeArts.costNs + "," + com.bleachmod.client.particle.BenihimeArts.drawn);
         if (csv != null) { if (com.bleachmod.client.particle.HakuteikenLight.quads > 0) csv.println("haku " + run.name + "," + com.bleachmod.client.particle.HakuteikenLight.costNs + "," + com.bleachmod.client.particle.HakuteikenLight.quads); if (com.bleachmod.client.world.MirrorWorldRenderer.costNs > 0) csv.println("mundo " + run.name + "," + com.bleachmod.client.world.MirrorWorldRenderer.costNs); if (com.bleachmod.client.particle.SenkeiSwords.quads > 0) csv.println("senkei " + run.name + "," + com.bleachmod.client.particle.SenkeiSwords.costNs + "," + com.bleachmod.client.particle.SenkeiSwords.quads); com.bleachmod.client.particle.SenkeiSwords.quads = 0; if (com.bleachmod.client.model.StoryRenjiRenderer.costNs > 0) csv.println("placas " + run.name + "," + com.bleachmod.client.model.StoryRenjiRenderer.costNs); if (com.bleachmod.client.ground.GroundGlyph.burstNs > 0) csv.println("fim " + run.name + "," + com.bleachmod.client.ground.GroundGlyph.burstNs); com.bleachmod.client.model.StoryRenjiRenderer.costNs = com.bleachmod.client.ground.GroundGlyph.burstNs = 0; }

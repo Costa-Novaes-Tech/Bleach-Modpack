@@ -107,6 +107,7 @@ public final class ImpactClock {
         LEANS.put(m.target(), new Lean(at, way.x, way.z, HitReaction.degrees(m.weight() == ImpactS2C.HEAVY, body.getBbHeight())));
         var weapon = who instanceof LivingEntity l ? BladeTrail.shape(l) : null; if (weapon == null) return; // fists leave no mark
         var ground = mc.level.clip(new ClipContext(body.position().add(0, .3, 0), body.position().add(0, -1.6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, body)); if (ground.getType() == HitResult.Type.MISS || ground.getDirection() != net.minecraft.core.Direction.UP) return;
+        if (weapon == TrailShape.FIRE && com.bleachmod.client.kido.FlameBlade.brands(m.attacker(), ground.getLocation())) return; // its fire dries the ground instead
         GroundGlyph.mark(weapon.mark, ground.getLocation(), weapon.markSize, Math.atan2(way.z, way.x), weapon == TrailShape.PLATE && blow.seen ? SLAM + (m.attacker() == attacker && at == start ? hold : 0) : 0, m.attacker() * 31 + (int) ticks);
     }
 

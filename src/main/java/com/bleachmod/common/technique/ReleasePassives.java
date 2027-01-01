@@ -19,7 +19,8 @@ public final class ReleasePassives {
                 ? Reference.FORM_BANKAI.equals(d.getCharacter().getActiveForm()) ? 0.30F : 0.15F : 0F).orElse(0F);
     }
     public static void flameHit(ServerPlayer p, PlayerData d, LivingEntity target) {
-        if (released(d) && TechniqueService.isRyujinJakkaEquipped(p) && TechniqueTargets.allowed(p, target))
-            target.setSecondsOnFire(Reference.FORM_BANKAI.equals(d.getCharacter().getActiveForm()) ? 8 : 4);
+        if (released(d) && TechniqueService.isRyujinJakkaEquipped(p) && TechniqueTargets.allowed(p, target)) {
+            boolean bankai = Reference.FORM_BANKAI.equals(d.getCharacter().getActiveForm()); target.setSecondsOnFire(bankai ? 8 : 4); if (!bankai) FlameArtService.burns(p, target, 4);
+        }
     }
 }

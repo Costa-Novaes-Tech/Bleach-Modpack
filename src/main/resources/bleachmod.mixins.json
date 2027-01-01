@@ -28,6 +28,7 @@
     "client.AnimationProcessorMixin",
     "client.HeldBladeMixin", "client.GloomCloudsMixin",
     "client.BetterCombatSwingMixin",
+    "client.FlameHandMixin", "client.FlameSwingMixin", "client.FlameBodyMixin",
     "client.LivingImpactMixin",
     "client.SwingPauseMixin",
     "client.HurtOverlayMixin",

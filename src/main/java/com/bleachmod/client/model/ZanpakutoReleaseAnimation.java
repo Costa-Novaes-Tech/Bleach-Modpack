@@ -32,6 +32,7 @@ public final class ZanpakutoReleaseAnimation {
     private ZanpakutoReleaseAnimation() { }
     public static void init() {
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(Reference.id("release"),4000,Animation::new);
+        RyujinShikaiPose.init();
     }
     public static void clear() {VIEWS.clear();world=null;}
     public static void accept(int id,CompoundTag tag) {
@@ -52,6 +53,8 @@ public final class ZanpakutoReleaseAnimation {
     public static float manifestationGrowth(AbstractClientPlayer p,float partial){var v=view(p);return v==null?1:Mth.clamp((progress(p,v,partial)-.66F)/.3F,0,1);}
     public static boolean active(AbstractClientPlayer p){return view(p)!=null;}
     public static float iceGrowth(AbstractClientPlayer p,float partial){var v=view(p);return v==null?1:Mth.clamp((progress(p,v,partial)*v.duration-com.bleachmod.common.visual.HyorinmaruTimeline.COMMIT)/92F,0,1);}
+    /** Ticks since the Shikai of Ryujin Jakka began to open in this hand, or -1. */
+    public static double flame(AbstractClientPlayer p,float partial){var v=view(p);return v==null||v.bankai||!v.identity.equals("ryujin_jakka")?-1:progress(p,v,partial)*v.duration;}
     private static float progress(AbstractClientPlayer p,View v,float partial){return Mth.clamp((p.level().getGameTime()-v.start+partial)/v.duration,0,1);}
     private static float weight(float t){return Math.min(1,t*8)*Math.min(1,(1-t)*6);}
     private static Vec3f mix(Vec3f a,float x,float y,float z,float w){return new Vec3f(Mth.lerp(w,a.getX(),x),Mth.lerp(w,a.getY(),y),Mth.lerp(w,a.getZ(),z));}
@@ -69,6 +72,7 @@ public final class ZanpakutoReleaseAnimation {
                 return RyujinActionVisuals.transform(player,com.bleachmod.common.visual.SignatureChoreography.release(v.identity,t*v.duration,v.duration,sign),part,type,value);
             }
             if(v.bankai && v.identity.equals("ryujin_jakka")) return value;
+            if(v.identity.equals("ryujin_jakka"))return value; // RyujinShikaiPose has the body
             boolean sword=part.equals(sign>0?"rightArm":"leftArm"),seal=part.equals(sign>0?"leftArm":"rightArm");
             if(v.bankai && v.identity.equals("hyorinmaru")){
                 // The rings open and throw his arms apart: from there on he stands as the Bankai stands (ch. 170).
@@ -162,6 +166,7 @@ public final class ZanpakutoReleaseAnimation {
                 return;
             }
         }
+        if(v.identity.equals("ryujin_jakka"))return; // and the hand
         float w=weight(progress(p,v,e.getPartialTick())),sign=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
         var pose=e.getPoseStack();
         pose.translate(-sign*.2*w,-.05*w,-.1*w);
