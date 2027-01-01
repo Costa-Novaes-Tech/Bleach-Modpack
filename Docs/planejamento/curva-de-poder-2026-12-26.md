@@ -73,12 +73,14 @@ São 10 arcos depois do prólogo. Hoje (Z2 + Z6): Senbonzakura e Hyōrinmaru no 
 | 6 Agente Perdido | Bankai incompleta | ×12 | 183 | +32% |
 | 7 Guerra de Sangue | Bankai | ×14 | 258 | +40% |
 | 8 A Separação | Bankai | ×16 | 351 | +36% |
-| 9 Queda dos Três Mundos | Bankai | ×18 | 464 | +32% |
-| 10 Pós-guerra | Bankai dominada | ×20 | 601 | +30% |
+| 9 Queda dos Três Mundos | Bankai dominada | ×20 | 516 | +47% |
+| 10 Pós-guerra | Bankai dominada | ×20 | 601 | +17% |
+
+> **Revisão de 01/01/2027, aprovada pelo usuário:** o ×20 passou do arco 10 para o 9. No pós-guerra as missões principais já acabaram, e o jogador faria a batalha final sem a força total. No arco 10 só os atributos sobem; nenhuma forma, técnica ou domínio novo abre ali. A prancha acima ainda mostra os números antigos dos arcos 9 e 10.
 
 - O multiplicador vem da Mastery da forma, com teto por arco: treinar sobe, o arco libera o próximo degrau.
 - A força sobe igual para todas as Zanpakutōs. Muda só o arco da técnica máxima: Ryūjin no 7; Senbonzakura no 8 **(a confirmar na obra)**; Hyōrinmaru, Benihime e Nozarashi no 9.
-- Vida do chefe final, na opção C: cerca de 100 mil.
+- Vida do chefe final, no fim do arco 9: cerca de 89 mil. Os desafios mais fortes do pós-guerra ficam perto de 100 mil.
 - Depois do arco 10: desafios repetíveis, para usar o domínio total. Sem desenho ainda.
 
 ## Inimigos de missão acompanham (pedido do usuário, 26/12)
@@ -99,7 +101,7 @@ São 10 arcos depois do prólogo. Hoje (Z2 + Z6): Senbonzakura e Hyōrinmaru no 
 | 6 | 730 | 32.000 | 13 / 24 / 37 | 51 |
 | 7 | 1.000 | 45.000 | 17 / 31 / 48 | 61 |
 | 8 | 1.400 | 61.000 | 22 / 40 / 60 | 73 |
-| 9 | 1.900 | 80.000 | 27 / 50 / 75 | 86 |
+| 9 | 2.100 | 89.000 | 27 / 50 / 75 | 86 |
 | 10 | 2.400 | 100.000 | 33 / 61 / 93 | 100 |
 
 Medida: inimigo comum cai em cerca de 4 golpes; chefe dura de 1 min 50 s a 2 min 30 s; o jogador aguenta uns 6 golpes leves, 3 fortes ou 2 especiais. Dano calculado antes da Resistência e sem a proteção da Bankai, que ainda será definida.

@@ -1339,7 +1339,7 @@ public final class MvpRegressionTest {
         test("a released form multiplies by its Mastery, up to what the era allows",()->{
             eq(1F,CombatBalance.formMultiplier("sealed",100,10));
             eq(2F,CombatBalance.formMultiplier("shikai",0,2)); eq(2F,CombatBalance.formMultiplier("shikai",100,2)); eq(2.5F,CombatBalance.formMultiplier("shikai",100,3)); eq(3F,CombatBalance.formMultiplier("shikai",100,4)); eq(2F,CombatBalance.formMultiplier("shikai",0,10));
-            float[] bankai={10,12,14,16,18,20}; for(int era=5;era<=10;era++)eq(bankai[era-5],CombatBalance.formMultiplier("bankai",100,era));
+            float[] bankai={10,12,14,16,20,20}; for(int era=5;era<=10;era++)eq(bankai[era-5],CombatBalance.formMultiplier("bankai",100,era));
             eq(10F,CombatBalance.formMultiplier("bankai",0,10)); eq(10F,CombatBalance.formMultiplier("bankai",100,1)); eq(20F,CombatBalance.formMultiplier("bankai",100,99)); eq(10F,CombatBalance.formMultiplier("bankai",Double.NaN,10));
         });
         test("points cost what levels did when they are spread, and no attribute passes the cap of the era",()->{

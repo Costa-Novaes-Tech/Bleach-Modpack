@@ -14,7 +14,8 @@ public final class CombatBalance {
     public static final float DUEL_SHIKAI = 0.20F, DUEL_BANKAI = 0.50F;
     /** Reiatsu a plain hit on a real enemy gives back while the Zanpakuto is released. */
     public static final float REIATSU_PER_HIT = 3.0F;
-    private static final double[] BANKAI_BY_ERA = {10, 12, 14, 16, 18, 20};
+    /** Eras 5 to 10. The ceiling arrives at era 9, in time for the final battle; the post-war era adds no form power. */
+    private static final double[] BANKAI_BY_ERA = {10, 12, 14, 16, 20, 20};
 
     private CombatBalance() {}
 
