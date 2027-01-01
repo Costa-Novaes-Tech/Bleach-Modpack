@@ -55,6 +55,8 @@ public final class MvpRegressionTest {
         test("Blade art packets round trip and refuse bad values",com.bleachmod.common.visual.BladeArtRegression::packets);
         test("Sealed Ryujin art packets round trip and refuse bad values",com.bleachmod.common.visual.RyujinArtRegression::packets);
         test("The sealed Ryujin keeps its fists still and its hands in sight",com.bleachmod.common.visual.RyujinArtRegression::poses);
+        test("Sealed Nozarashi art packets round trip and refuse bad values",com.bleachmod.common.visual.NozarashiArtRegression::packets);
+        test("The sealed Nozarashi keeps both hands on the grip and is still before the Kendo",com.bleachmod.common.visual.NozarashiArtRegression::poses);
         test("The drawn ice dragon is whole on every tick, and stops, whitens and breaks when it should",com.bleachmod.common.visual.IceDragonPathRegression::run);
         test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
         test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);

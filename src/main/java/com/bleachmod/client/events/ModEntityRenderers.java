@@ -79,6 +79,7 @@ public class ModEntityRenderers {
                 playerRenderer.addLayer(new com.bleachmod.client.particle.HakuteikenLight.Anchor(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.berserk.BerserkSkinLayer(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.model.JinzenSeatLayer(playerRenderer));
+                playerRenderer.addLayer(new com.bleachmod.client.model.EyepatchLayer(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.model.ZanpakutoSheathLayer(playerRenderer,
                     event.getEntityModels().bakeLayer(com.bleachmod.client.model.ZanpakutoSheathLayer.LAYER)));
             }

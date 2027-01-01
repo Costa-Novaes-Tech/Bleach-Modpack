@@ -80,7 +80,7 @@ public final class ShunpoService {
         if (data.getGuard().active() || data.getGuard().broken()) {
             return false;
         }
-        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)
+        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player) || NozarashiTechniqueService.winding(player)
                 || BenihimeTechniqueService.busy(player) || SenbonzakuraTechniqueService.busy(player)) {
             return false;
         }

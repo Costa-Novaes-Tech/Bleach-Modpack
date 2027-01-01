@@ -76,7 +76,7 @@ public final class GroundGlyph {
         var area = m.area(); double half = area.width() / 2, thick = .2; g.room(1024); g.aim = new Aim(m); int sides = (int) Math.ceil(half / CELL), n = (int) Math.ceil(area.reach() / CELL);
         for (int i = -sides; i < sides; i++) for (int j = 0; j < n; j++) {
             double side = (i + .5) * CELL, ahead = (j + .5) * CELL; if (Math.abs(side) > half || ahead > area.reach()) continue; boolean rim = Math.abs(side) > half - thick || ahead < thick || ahead > area.reach() - thick; double tip = (ahead - Math.abs(side) * -.9) % 2.75;
-            byte k = rim ? RIM : tip < .3 && Math.abs(side) < half - .45 ? LINE : (i & 3) == 0 ? FAINT : NONE; if (k != RIM && g.outlineOnly) continue; g.put(side - CELL / 2, 0, ahead - CELL / 2, ahead / area.reach(), ahead / area.reach(), hash(i, j), k);
+            byte k = rim ? RIM : m.motif() == AreaWarningS2C.CRACK ? crack(ahead, side, half, j) : tip < .3 && Math.abs(side) < half - .45 ? LINE : (i & 3) == 0 ? FAINT : NONE; if (k != RIM && g.outlineOnly) continue; g.put(side - CELL / 2, 0, ahead - CELL / 2, ahead / area.reach(), ahead / area.reach(), hash(i, j), k);
         }
         g.ready = g.count;
     }

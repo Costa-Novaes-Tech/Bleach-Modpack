@@ -97,7 +97,7 @@ public final class BladeTrail {
         if (big) { if (p.swinging && (!t.swinging || p.swingTime == 0)) { t.swing = ImpactClock.ticks() + (hand ? 1.8 : 3.6); t.seed = (int) t.swing * 31 + p.getId(); t.name = "nozarashi"; } t.swinging = p.swinging; } // vanilla swing: no wind-up in the rules, but the arm has one
         pose.pushPose(); mc.getItemRenderer().getModel(stack, mc.level, p, 0).getTransforms().getTransform(context).apply(left, pose); pose.translate(-.5, -.5, -.5); var m = pose.last().pose();
         boolean cleaver = big && !PlayerCapability.get(p).map(d -> d.getCharacter().getActiveForm().equals("sealed")).orElse(true);
-        Vector3f guard = cleaver ? new Vector3f(3, 4, 8) : new Vector3f(7.6F, 8.4F, 8), tip = cleaver ? new Vector3f(22.3F, 26.7F, 8) : big ? new Vector3f(25.2F, 24, 8) : new Vector3f(22.9F, 21.6F, 8);
+        Vector3f guard = cleaver ? new Vector3f(3, 4, 8) : new Vector3f(7.6F, 8.4F, 8), tip = cleaver ? new Vector3f(22.3F, 26.7F, 8) : big ? new Vector3f(22.7F, 21, 8) : new Vector3f(22.9F, 21.6F, 8);
         m.transformPosition(guard.div(16)); m.transformPosition(tip.div(16)); pose.popPose(); t.head = (t.head + 1) % SAMPLES; t.count = Math.min(SAMPLES, t.count + 1); double[] a = t.at[t.head]; t.time[t.head] = now;
         if (hand) { // the hand has its own field of view: same place on the screen, seen by the camera of the world
             float k = RenderSystem.getProjectionMatrix().m11() / worldScale; a[0] = guard.x * k; a[1] = guard.y * k; a[2] = guard.z; a[3] = tip.x * k; a[4] = tip.y * k; a[5] = tip.z;

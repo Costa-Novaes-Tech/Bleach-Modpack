@@ -1110,6 +1110,8 @@
   "subtitles.bleachmod.posture_slot_flip": "Técnica trocada",
   "subtitles.bleachmod.posture_ready": "Técnica pronta",
   "options.bleachmod.comfort.title": "Conforto visual (Bleach Mod)",
+  "options.bleachmod.eyepatch": "Tapa-olho da Nozarashi",
+  "options.bleachmod.eyepatch.tooltip": "Mostra o tapa-olho no seu personagem. Vale para todos os jogadores.",
   "options.bleachmod.comfort.button": "Bleach Mod",
   "options.bleachmod.comfort.flashes": "Clarões",
   "options.bleachmod.comfort.flashes.full": "Completos",

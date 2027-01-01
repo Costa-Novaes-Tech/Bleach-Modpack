@@ -3,14 +3,12 @@ package com.bleachmod.client.kido;
 import com.bleachmod.Reference;
 import com.bleachmod.client.impact.ImpactClock;
 import com.bleachmod.client.light.OwnLight;
-import com.bleachmod.client.model.RyujinSolarShader;
 import com.bleachmod.common.data.PlayerCapability;
 import com.bleachmod.common.network.s2c.BladeArtS2C;
 import com.bleachmod.common.visual.IceDragonPath;
 import com.bleachmod.common.visual.IceDragonPath.Course;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexSorting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -25,7 +23,6 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.lwjgl.opengl.GL11;
 import java.util.*;
 
 /**
@@ -86,15 +83,10 @@ public final class DragonArts {
     // ---- one frame ----
     /** Cost of the last frame in nanoseconds, building and drawing, and faces sent, for the QA capture. */
     public static long costNs, drawNs; public static int drawn; /** The camera of the QA capture stands where this body has its eyes, or -1. */ public static int through = -1;
-    /** Among the other things of the world; with a shader pack on, after it: the pack would leave one colour for each corner. */
+    /** Among the other things of the world, or after the shader pack: see {@link KidoStage}. */
     @SubscribeEvent public static void render(RenderLevelStageEvent e) {
-        boolean entities = e.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES, end = e.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL; if (!entities && !end) return; if (entities) drawn = 0; if (ALL.isEmpty()) return;
-        boolean late = RyujinSolarShader.compositeAfterLevel(); if (late ? !end : !entities) return; var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null || mc.level != world) { clear(); return; }
-        PoseStack pose = e.getPoseStack(); if (late) { pose = new PoseStack(); pose.mulPoseMatrix(OwnLight.view(e)); } // this stage hands over the stack of the projection
-        float fogFrom = RenderSystem.getShaderFogStart(), fogTo = RenderSystem.getShaderFogEnd();
-        boolean blend = GL11.glIsEnabled(GL11.GL_BLEND), writes = GL11.glGetBoolean(GL11.GL_DEPTH_WRITEMASK);
-        if (late) { mc.getMainRenderTarget().bindWrite(false); RenderSystem.backupProjectionMatrix(); RenderSystem.setProjectionMatrix(e.getProjectionMatrix(), VertexSorting.DISTANCE_TO_ORIGIN); RenderSystem.enableDepthTest(); RenderSystem.depthFunc(515); RenderSystem.depthMask(true); float far = mc.gameRenderer.getRenderDistance(); RenderSystem.setShaderFogStart(far * .8F); RenderSystem.setShaderFogEnd(far); } // the pack leaves the depth closed, and our types only close what they do not use
-        try { draw(mc, pose, e.getCamera().getPosition(), e.getPartialTick(), late); } finally { if (late) { RenderSystem.restoreProjectionMatrix(); RenderSystem.setShaderFogStart(fogFrom); RenderSystem.setShaderFogEnd(fogTo); RenderSystem.depthMask(writes); } if (blend) RenderSystem.enableBlend(); else RenderSystem.disableBlend(); }
+        if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) drawn = 0; if (ALL.isEmpty() || !KidoStage.ours(e)) return; var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null || mc.level != world) { clear(); return; }
+        KidoStage.draw(e, (pose, late) -> draw(mc, pose, e.getCamera().getPosition(), e.getPartialTick(), late));
     }
     private static void draw(Minecraft mc, PoseStack pose, Vec3 cam, float partial, boolean late) {
         long start = OwnLight.time(); double now = ImpactClock.now(partial); ALL.values().removeIf(d -> now - d.start > d.over()); if (ALL.isEmpty()) return;

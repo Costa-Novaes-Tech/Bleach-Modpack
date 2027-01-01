@@ -1110,6 +1110,8 @@
   "subtitles.bleachmod.posture_slot_flip": "Technique swapped",
   "subtitles.bleachmod.posture_ready": "Technique ready",
   "options.bleachmod.comfort.title": "Visual comfort (Bleach Mod)",
+  "options.bleachmod.eyepatch": "Nozarashi's eyepatch",
+  "options.bleachmod.eyepatch.tooltip": "Shows the eyepatch on your character. Every player sees your choice.",
   "options.bleachmod.comfort.button": "Bleach Mod",
   "options.bleachmod.comfort.flashes": "Flashes",
   "options.bleachmod.comfort.flashes.full": "Full",

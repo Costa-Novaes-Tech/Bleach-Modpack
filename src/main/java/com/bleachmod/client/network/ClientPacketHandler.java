@@ -117,6 +117,7 @@ public final class ClientPacketHandler {
         if (nbt.contains("releaseView")) com.bleachmod.client.model.ZanpakutoReleaseAnimation.accept(playerId, nbt.getCompound("releaseView"));
         if (nbt.contains("elementalView")) com.bleachmod.client.model.ElementalActionVisuals.accept(playerId, nbt.getCompound("elementalView"));
         if (nbt.contains("shunpoView")) com.bleachmod.client.model.ShunpoVisuals.accept(playerId, nbt.getCompound("shunpoView"));
+        if (nbt.contains("eyepatch")) com.bleachmod.client.kido.NozarashiArts.eyepatch(playerId, nbt.getInt("eyepatch"));
         if (entity instanceof Player player) {
             PlayerCapability.get(player).ifPresent(data -> {
                 if (!nbt.contains("schemaVersion")) nbt.putBoolean(com.bleachmod.common.data.PlayerData.PARTIAL_SYNC, true);

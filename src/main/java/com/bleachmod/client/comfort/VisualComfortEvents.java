@@ -29,6 +29,16 @@ public final class VisualComfortEvents {
                 .build());
     }
 
+    /** With the cape and the hat, where a player already goes to choose what of his own skin is shown to everybody. */
+    @SubscribeEvent public static void skinButton(ScreenEvent.Init.Post event) {
+        if (!(event.getScreen() instanceof net.minecraft.client.gui.screens.SkinCustomizationScreen screen)) return;
+        event.addListener(net.minecraft.client.gui.components.CycleButton.onOffBuilder(ClientVisualConfig.EYEPATCH.get())
+                .withTooltip(shown -> net.minecraft.client.gui.components.Tooltip.create(Component.translatable("options.bleachmod.eyepatch.tooltip")))
+                .create(screen.width - 154, 6, 150, 20, Component.translatable("options.bleachmod.eyepatch"), (button, shown) -> { ClientVisualConfig.EYEPATCH.set(shown); ClientVisualConfig.SPEC.save(); tellEyepatch(); }));
+    }
+    @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) { if (!ClientVisualConfig.EYEPATCH.get()) tellEyepatch(); }
+    private static void tellEyepatch() { if (Minecraft.getInstance().getConnection() != null) com.bleachmod.common.network.NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.EyepatchC2S(ClientVisualConfig.EYEPATCH.get())); }
+
     /** Client setup: copy Minecraft's accessibility choices once, never again. */
     public static void importMinecraftOptions() {
         if (ClientVisualConfig.COMFORT_IMPORTED.get()) return;

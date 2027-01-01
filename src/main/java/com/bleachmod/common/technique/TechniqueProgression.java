@@ -64,7 +64,7 @@ public final class TechniqueProgression {
     /** Pure: why authorize would say no. */
     public static Optional<Refusal> refusal(ServerPlayer player, PlayerData data, int slot) {
         if (player == null || data == null || silent(player, data, slot)) return no(Reason.OTHER, 0);
-        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)) return no(Reason.BUSY, 0);
+        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player) || NozarashiTechniqueService.winding(player)) return no(Reason.BUSY, 0);
         if (data.getStatus().isDodging()) return no(Reason.DODGING, 0);
         if (data.getGuard().broken()) return no(Reason.GUARD_BROKEN, 0);
         if (data.getGuard().active()) return no(Reason.GUARD, 0);

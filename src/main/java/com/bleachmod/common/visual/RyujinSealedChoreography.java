@@ -129,14 +129,7 @@ public final class RyujinSealedChoreography {
     public static FrostChoreography.Stance stance(String kind, double age, float sign) {
         int duration = length(kind);
         if (!(age > 0) || age >= duration) return new FrostChoreography.Stance(Vec3.ZERO, Vec3.ZERO, Vec3.ZERO, Vec3.ZERO, 0, 0, 0, 0, 0, 0, 0);
-        var now = sheet(kind, age);
-        double turn = now[11], lean = now[12];
-        Vec3 arm = limb(now[2], now[3], now[4]), free = limb(now[5], now[6], now[7]);
-        var blade = new Vec3(now[8], now[9], now[10]).normalize();
-        float w = (float) (smooth(age / 1.25) * smooth((duration - age) / 2));
-        double reach = .72 * (1 - Math.cos(Math.max(Math.abs(now[13]), Math.abs(now[15])))), down = .35 * reach + .65 * now[18];
-        return new FrostChoreography.Stance(mirror(arm, sign), mirror(free, sign), mirror(new Vec3(-lean, turn, 0), sign), mirror(item(blade, arm.x, arm.y, turn, lean), sign),
-                -now[13] - lean, -now[15] - lean, now[14] * sign, -now[16] * sign, now[17], down, w);
+        return FrostChoreography.stance(sheet(kind, age), age, duration, sign);
     }
 
     // ---- first person: view space in blocks (x right, y up, z towards the eye) ----

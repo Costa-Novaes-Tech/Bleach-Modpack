@@ -36,15 +36,17 @@ public final class SteelHands {
     }
 
     /** Where the game holds the sword: the grip, the way the blade points and the flat of it, all in view space. */
-    record Held(Vector3f grip, Vector3f blade, Vector3f flat) { }
-    static Held resting(RenderHandEvent event, LocalPlayer p) {
+    record Held(Vector3f grip, Vector3f blade, Vector3f flat, /* blocks for each sixteenth of the model */ float scale) { }
+    static Held resting(RenderHandEvent event, LocalPlayer p) { return resting(event, p, new Vector3f(7.6F, 8.4F, 8), new Vector3f(21.8F, 21.8F, 8)); }
+    /** With the hand and a place further along the blade where this model has them, in its sixteenths. */
+    static Held resting(RenderHandEvent event, LocalPlayer p, Vector3f hand, Vector3f ahead) {
         var mc = Minecraft.getInstance(); boolean left = p.getMainArm() == HumanoidArm.LEFT;
         var rest = new PoseStack(); rest.translate((left ? -1 : 1) * .56F, -.52F - .6F * event.getEquipProgress(), -.72F);
         mc.getItemRenderer().getModel(p.getMainHandItem(), p.level(), p, 0).getTransforms().getTransform(left ? ItemDisplayContext.FIRST_PERSON_LEFT_HAND : ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).apply(left, rest);
         rest.translate(-.5F, -.5F, -.5F);
-        var grip = rest.last().pose().transformPosition(new Vector3f(7.6F / 16, 8.4F / 16, .5F));
-        var blade = rest.last().pose().transformPosition(new Vector3f(21.8F / 16, 21.8F / 16, .5F)).sub(grip).normalize();
-        return new Held(grip, blade, rest.last().pose().transformDirection(new Vector3f(0, 0, 1)).normalize());
+        var grip = rest.last().pose().transformPosition(new Vector3f(hand).div(16));
+        var blade = rest.last().pose().transformPosition(new Vector3f(ahead).div(16)).sub(grip); float scale = blade.length() / ahead.distance(hand); blade.normalize();
+        return new Held(grip, blade, rest.last().pose().transformDirection(new Vector3f(0, 0, 1)).normalize(), scale);
     }
 
     /** Takes the sword from where the game holds it to {@code at}, pointing along {@code way}. */
@@ -73,6 +75,7 @@ public final class SteelHands {
 
     /** True when the body of this entity must not show this stack in its hand: the sword is at the waist. */
     public static boolean hidden(LivingEntity who, ItemStack stack, ItemDisplayContext context) {
+        if (NozarashiHands.hidden(who, stack, context)) return true; // what the other hand holds, while the sealed Nozarashi needs that hand
         if (!(who instanceof net.minecraft.client.player.AbstractClientPlayer p) || stack != p.getMainHandItem()
                 || context != ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && context != ItemDisplayContext.THIRD_PERSON_LEFT_HAND) return false;
         if (FrostHands.sheathed(p)) return true; // the sealed Hyorinmaru, still in the scabbard on the back

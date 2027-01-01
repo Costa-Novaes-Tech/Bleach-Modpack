@@ -151,7 +151,10 @@ public final class FrostChoreography {
     public static Stance stance(String kind, double age, float sign) {
         int duration = length(kind);
         if (!(age > 0) || age >= duration) return new Stance(Vec3.ZERO, Vec3.ZERO, Vec3.ZERO, Vec3.ZERO, 0, 0, 0, 0, 0, 0, 0);
-        var now = sheet(kind, age);
+        return stance(sheet(kind, age), age, duration, sign);
+    }
+    /** One row of a sheet as a body, for every sealed sword that writes its sheets this way; it comes in and goes out softly. */
+    static Stance stance(double[] now, double age, int duration, float sign) {
         double turn = now[11], lean = now[12];
         Vec3 arm = limb(now[2], now[3], now[4]), free = limb(now[5], now[6], now[7]);
         var blade = new Vec3(now[8], now[9], now[10]).normalize();

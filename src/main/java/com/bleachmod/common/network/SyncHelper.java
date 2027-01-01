@@ -100,6 +100,7 @@ public final class SyncHelper {
         tag.putBoolean("jinzen", com.bleachmod.common.technique.JinzenService.active(player));
         tag.put("statusView", data.getStatus().observerSnapshot());
         tag.put("quincyView", data.getQuincy().observerSnapshot());
+        tag.putInt("eyepatch", com.bleachmod.common.technique.NozarashiTechniqueService.eyepatchView(player));
         return tag;
     }
 

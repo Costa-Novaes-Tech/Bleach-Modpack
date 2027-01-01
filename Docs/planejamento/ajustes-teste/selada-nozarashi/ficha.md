@@ -1,6 +1,6 @@
 # Nozarashi selada: ficha de produção (30/12/2026)
 
-**Estado: aprovada pelo usuário em 31/12/2026**, com as recomendações das oito perguntas (seção 9) e dois ajustes na primeira pessoa (abaixo). Falta programar.
+**Estado: aprovada pelo usuário em 31/12/2026**, com as recomendações das oito perguntas (seção 9) e dois ajustes na primeira pessoa (abaixo). **Programada em 01/01/2027, à espera do teste do usuário:** o que saiu no jogo está na [seção 11](#11-como-ficou-no-jogo-01012027).
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4), feita no Mac em 31/12 com o gerador de `gerador/` · Como é hoje: [gravação](../selada-nozarashi-antes.jpg)
 
 | Espaço | Nome (fica) | O que muda na imagem | Papel, igual ao de hoje |
@@ -15,6 +15,17 @@ Os quatro papéis conferem com a obra. O que não confere é a imagem: partícul
 **Ajustes aprovados, já no gerador e no vídeo** (a prancha é de antes deles):
 - **2:** as chamas dos dois cantos ficam um terço mais baixas, para não cobrir os alvos das pontas.
 - **4:** no silêncio as mãos sobem até a borda de cima da tela e o alvo fica inteiro à vista. Mão em `(0; 1,06; 0,78)`, ombro em `(1,0; 0,60; 0,74)`, em direita, frente e cima a partir do olho.
+
+**Respostas de 01/01/2027** ("Aprovo os sete pontos como recomendado"). Vêm da revisão sem contexto e já estão no texto abaixo:
+
+| Nº | O que vale |
+|---|---|
+| **A-1** | A regra da 1 não muda. A área que fere é 0,8 bloco de cada lado, abrindo 45 graus, até 4,5 à frente. Os dois sulcos de fora abrem até onde o golpe fere; nos cantos, lascas mais curtas |
+| **A-2** | O aviso da 4 acompanha o olhar até o tick 12 e continua estreito: é direção, não área. O golpe acerta **um** alvo, o mais perto |
+| **A-3, regra** | Do uso até o dano sair (tick 5 na 1, 12 na 4), o servidor recusa outra técnica, golpe comum, esquiva e defesa, como o gelo e o fogo já fazem. Andar continua livre. A mesma trava vale para a Nozarashi liberada |
+| **A-4** | A caveira sobe na visão do dono: base a 2,2. Com parede perto, vem para mais perto e encolhe igual |
+| **A-5** | O item da outra mão some durante o golpe. No canhoto espelha tudo, menos o olho: o tapa-olho é no direito |
+| **A-6** | Tapa-olho e bainha aparecem com a espada vinculada, na mão ou guardada. A opção de esconder esconde o do próprio jogador para todos. A bainha vazia aparece também na Shikai e some na Bankai |
 
 ## 1. O que é na obra
 
@@ -55,7 +66,7 @@ São os quadros escolhidos pela wiki, cerca de 100, não os capítulos inteiros.
 
 Diagonal rasgada (1), rosto (2), coluna (3), linha vertical (4). As duas de reiatsu se distinguem pelo sentido: a 2 abre para fora e **pesa para baixo**; a 3 **sobe** e fica nele.
 Byakuya: fio limpo, deitado, imóvel. Zaraki: borda mordida, na diagonal, corpo jogado. Benihime: curto, de baixo para cima. Ryūjin: chama laranja; aqui o amarelo é limão, sem laranja, com tinta escura.
-**Da Shikai:** nada selado passa de 4,5 blocos no chão nem de 4,7 de altura no aço. A Shikai corta 12, com uma arma três vezes maior que a selada no próprio mod (figura de escala na prancha). A caveira é maior, mas é reiatsu, não corte.
+**Da Shikai:** nenhum corte selado passa de 4,7 blocos no chão nem de 4,7 de altura no aço. As rachaduras de 6 blocos são da pressão, não de corte. A Shikai corta 12, com uma arma três vezes maior que a selada no próprio mod (figura de escala na prancha). A caveira é maior, mas é reiatsu, não corte.
 
 ## 2. Linha do tempo
 
@@ -69,7 +80,7 @@ Ticks desde o uso. **Negrito** é o tick da regra. Hoje o dano das quatro sai no
 | **3, recolocar** | 0 a 3,4: a mão volta ao rosto | 2,6 a 6,5: a chama morre | | Pose livre em 9 |
 | **4** | 0 a 3,4: a outra mão vem ao cabo. 3,4 a 7,4: sobe | 7,4 a 10,8: **parado, sem som** | 10,8 a 12,5: desce. **12**: dano. 12,4 a 16: a linha abre em duas | Linhas somem em 20. Duas respiradas, em 20,5 e 26,5. Pose livre em 38. Chão até 58, some em 70 |
 
-- **Nada trava além de hoje:** o jogador anda o tempo todo. Andar solta as pernas da pose.
+- **Trava (A-3):** do uso até o dano, no tick 5 da 1 e no 12 da 4, não dá para usar outra técnica, atacar, esquivar nem defender. Depois do dano, tudo volta. A 2 e a 3 não travam. O jogador anda o tempo todo, e andar solta as pernas da pose.
 - **Atacar** a partir do tick 11 na 1 e do 22 na 4 desfaz a pose na hora.
 - **Ficou sem reiatsu na 3:** toca o "recolocar", e a mensagem de hoje continua.
 - **Tamanho da 4:** o fôlego gasto muda altura, sulco e lascas, de 72% a 100% do raio e de 1,2 a 4,7 blocos de chão. O jogador vê que bateu cansado.
@@ -78,8 +89,8 @@ Ticks desde o uso. **Negrito** é o tick da regra. Hoje o dano das quatro sai no
 
 | | Medida |
 |---|---|
-| **1** | O rastro segue a lâmina real: `ponta × 1,32` a partir do punho. Borda de até 0,45 de largura, mordida por ruído, mais uma linha interna e 6 riscos, um por lasca. Miolo vazio. Sulcos a -39°, -19°, 0°, 21° e 40°; lascas de 0,45 a 1,45; lajes de 0,34 |
-| **2** | Caveira para os outros: 2 blocos atrás dele, 5,2 de largura, 5,5 de altura, base a 0,75. Para quem usa: a 10,6 à frente, 6,6 por 6, base a 1, acima da cabeça dos alvos. Relevo raso, para não sumir de lado. Rachaduras de 3,6 a 6; pedras de até 1,75 de altura |
+| **1** | O rastro segue a lâmina real: `ponta × 1,32` a partir do punho. Borda de até 0,45 de largura, mordida por ruído, mais uma linha interna e 6 riscos, um por lasca. Miolo vazio. Cinco sulcos: os dois de fora seguem a borda da área que fere (de 0,8 ao lado dele a 5,3 no fim), os outros três dividem o meio; lascas de 0,45 a 1,45; lajes de 0,34 |
+| **2** | Caveira para os outros: 2 blocos atrás dele, 5,2 de largura, 5,5 de altura, base a 0,75. Para quem usa: a 10,6 à frente, 6,6 por 6, base a 2,2 (A-4), acima da cabeça dos alvos; com parede perto, mais perto e menor na mesma proporção. Relevo raso, para não sumir de lado. Rachaduras de 3,6 a 6; pedras de até 1,75 de altura |
 | **3** | Coluna de 1,1 de largura, 15 de altura, quatro fios de 0,07 a 0,7 a 1 bloco. O que fica: línguas de 0,6 a 1,4 atrás do contorno do corpo e poucas, baixas, nos pés; nenhuma na frente do rosto |
 | **4** | Arco vertical de raio 3,35, faixa de 0,42 que vira duas de 0,2, afastadas 1,3. Fenda de 0,4 por 4,7 de comprimento, lajes inclinadas de 20° a 37° |
 
@@ -119,7 +130,7 @@ Radianos. Braço x: negativo levanta para a frente. Braço y e giro: positivo é
 - **Rede:** mensagem própria (`NozarashiArtS2C`, no molde de `SenbonArtS2C`): uso, acerto, tapa-olho ligado ou não, fôlego gasto, fim. Quem chega depois precisa receber o tapa-olho ligado. O protocolo sobe.
 - **Servidor:** no ramo selado de `NozarashiTechniqueService` saem `crescent`, `impact`, `ring` e `aura`. Shikai e Bankai não mudam. A cratera real continua só em terreno natural, no tick do dano.
 - **Animação:** hoje `p.swing` dispara o `nozarashi_hammer` do `NozarashiStance`. Nas quatro seladas a pose vem da coreografia; o golpe comum continua como está.
-- **Aviso no chão:** só a 4 tem preparo suficiente (mínimo de 10 ticks). Motivo `CRACK`, linha de 4,5 por 1,2.
+- **Aviso no chão:** só a 4 tem preparo suficiente (mínimo de 10 ticks). Motivo `CRACK`, linha de 4,5 por 1,2, que acompanha o olhar até o dano (A-2).
 - **Interrupção:** atordoar, trocar de forma ou guardar a espada desfaz em 4 ticks. Na 1 e na 4, antes do dano, o golpe não sai e o custo fica gasto.
 - **Som:** 1, metal na pedra; 2, batimento grave de hoje; 3, estalo da tira e sopro; 4, nada até o tick 11, depois um corte seco e a pedra abrindo. Sem voz.
 - **Arquivos:** `NozarashiTechniqueService`, `NozarashiStance`, `SteelChoreography`, `SignatureActionVisuals`, `ZanpakutoSheathLayer` (sai o `carryBare` da selada), `NetworkHandler`, `client/kido` (classes ao lado de `SteelArts` e `SteelShow`), `models/item/nozarashi.json`, camada nova da cabeça, ícones em `textures/gui/technique/nozarashi`.
@@ -163,16 +174,17 @@ A 24 blocos: metade das lascas e línguas, sem pedras. A 48: rastro, caveira, co
 
 1. Nada vermelho e nenhum anel no chão nas quatro.
 2. Em qualquer quadro dá para apontar de onde a imagem saiu: lâmina, corpo ou chão que ele quebrou.
-3. **1:** o arco é vazio por dentro. Os sulcos param em 4,5 blocos e ficam dentro dos 90°.
+3. **1:** o arco é vazio por dentro. Os sulcos cobrem a área que fere (A-1).
 4. **2:** no tick 4 todos os atingidos estão dobrados, e só eles. A caveira não cobre a mira nem o alvo.
 5. **3:** o tapa-olho some do rosto no mesmo tick em que aparece na mão, e volta ao desligar. Outro jogador que chega depois vê certo.
 6. **3:** com 100%, 50% e 20% de reiatsu, três capturas diferentes entre si.
-7. **4:** as duas mãos estão no cabo do tick 4 ao 28, em primeira e terceira pessoa. Do 8 ao 10,8 nada se mexe.
+7. **4:** as duas mãos estão no cabo do tick 4 ao 28, em primeira e terceira pessoa. Do 8 ao 10,8 nada se mexe mais que 0,05: só a respiração.
 8. **4** com fôlego cheio e no fim: tamanhos claramente diferentes.
 9. Lado a lado com a Shikai: a Shikai parece maior em alcance, altura e arma.
 10. Captura de cada uma: primeira pessoa, de lado, pelo alvo, 24 blocos, noite, neve e opções de conforto.
 11. Régua de fluidez: 9 de 12, sem zero. Pelo desenho: **11, 9, 10 e 12**. Na 2 e na 3 a antecipação vale 1, porque a regra age no tick 0.
 12. Lado a lado com os quadros da obra antes de chamar de fiel.
+13. **3 (NZ-7):** sem o tapa-olho, a barra cai 2 por segundo e não recupera sozinha.
 
 ## 9. Perguntas (respondidas em 31/12: vale a recomendação em todas)
 
@@ -203,3 +215,71 @@ A 24 blocos: metade das lascas e línguas, sem pedras. A 48: rastro, caveira, co
 - **1:** com três alvos, as lascas do chão escondem as pernas deles por meio segundo.
 - **Desenho x jogo:** luz e sombra aqui são do Blender. A espada e a Shikai de hoje usam as formas do modelo do mod com cores chapadas, só para comparar.
 - **Não testado:** jogo, placa de vídeo, Oculus, outro jogador, canhoto, terreno irregular, teto baixo com a coluna.
+
+## 11. Como ficou no jogo (01/01/2027)
+![Antes, desenho e agora](jogo-antes-desenho-agora.jpg)
+
+[Sequência em primeira pessoa e de lado](jogo-sequencia.jpg), com o shader do projeto · Vídeos com o som do jogo: [Corte Brutal](jogo-1-corte-brutal.mp4), [Pressão Espiritual](jogo-2-pressao.mp4), [Tapa-olho](jogo-3-tapa-olho.mp4), [Kendō](jogo-4-kendo.mp4). Cada um mostra primeira pessoa, de lado, de lado em um terço da velocidade (sem som) e de noite, sem shader.
+
+| Parte | Onde |
+|---|---|
+| Efeitos | `client/kido`: `NozarashiArts` (o que o servidor contou), `NozarashiShow` (como cada um aparece) |
+| Tirado da Ryūjin e da Hyōrinmaru para servir às três | `Ink` (pincel, risco, sujeira do chão) e `KidoStage` (quando desenhar o que tem luz própria, com e sem shader) |
+| Cor nova | `REIATSU` no shader `kido_energy`; `kido_picture`, para figura pintada com luz própria (a caveira) |
+| Peças e texturas | `kido/nozarashi.kdm`, caveira, tapa-olho, bainha e espada. Geradores em `gerador/` (`malhas.py`, `texturas.py`, `modelo.py`), com o Python do Blender |
+| Corpo e mãos | `NozarashiSealedChoreography`, `NozarashiSealedVisuals`, `NozarashiHands` |
+| Tapa-olho e bainha | `EyepatchLayer`, `ZanpakutoSheathLayer` |
+| Servidor | `NozarashiTechniqueService` (`windUp`, `winding`), `NozarashiArtService`, `NozarashiArtS2C` e `EyepatchC2S`. Protocolo 2.64 |
+| Testes | `NozarashiSealedGameTests` (18) e `NozarashiArtRegression` (2). Rodada completa do código final: **1015 no jogo e 318 de regressão, todos passando** |
+
+**Decidido ao programar**
+- **A trava (A-3) também segura** o Shunpo e a ida ao mundo interior, como o gelo e o fogo já fazem. Ser atordoado, trocar de forma ou guardar a espada antes do dano cancela o golpe, e o custo fica gasto.
+- **A trava serve para a Nozarashi liberada:** é uma chamada só (`windUp`). A Shikai e a Bankai ainda não a usam.
+- **Esconder o tapa-olho:** botão na tela de Personalização da Skin do próprio Minecraft. O servidor avisa todo mundo, e quem entra depois também recebe.
+- **Três alturas de fogo na 3:** acima de dois terços da barra, acima de um terço e abaixo disso.
+- **A caveira gira até 45 graus** para quem olha. De perfil puro ela sumia, como a seção 10 temia.
+- **Na 3 a cabeça vai para trás**, como a seção 5 pede. No desenho ela abaixava.
+- **A espada parada em primeira pessoa mudou de lugar**, porque o modelo é mais curto e mais fino.
+- **Som da 2:** a batida grave de hoje, sem mudança.
+- **O fogo e a caveira são desenhados depois do shader**, como o dragão da Hyōrinmaru. Antes disso o reiatsu saía marrom e a caveira sumia.
+
+**Nenhum teste antigo mudou de valor.**
+
+**Critérios da seção 8**
+
+| Critério | Resultado |
+|---|---|
+| 1. Nada vermelho, nenhum anel no chão | Sim |
+| 2. Dá para apontar de onde a imagem saiu | Sim |
+| 3. Corte Brutal: arco vazio; sulcos na área que fere | Sim. A área tem teste |
+| 4. Pressão: no tick 4 só os atingidos dobrados; caveira não cobre mira nem alvo | Sim. De primeira pessoa, a cabeça do alvo do meio encosta no queixo dela |
+| 5. Tapa-olho some do rosto quando aparece na mão, e volta; quem chega depois vê certo | Sim, com teste no servidor. Falta ver com um segundo jogador de verdade |
+| 6. 100%, 50% e 20% de reiatsu dão três imagens | Sim |
+| 7. Kendō: duas mãos do 4 ao 28; parado do 8 ao 10,8 | Sim, os dois com teste |
+| 8. Kendō cheio e cansado, tamanhos diferentes | Sim |
+| 9. A Shikai parece maior | Sim em alcance, altura e arma. Gravei o corte das duas com a mesma câmera (`e_selada` e `e_shikai`) |
+| 10. Capturas | Primeira pessoa, lado, 24 blocos, noite e conforto nas quatro. Pelos olhos do alvo na 1, na 2 e na 4; na 3, o rosto de frente. Neve na 1, na 2 e na 4. Também canhoto, escudo na outra mão, parede, teto baixo, terra natural e com o shader do projeto |
+| 11. Régua de fluidez | Nota minha, a conferir pelo usuário: 11, 9, 10 e 12, como esperado |
+| 12. Lado a lado com a obra | Comparei com quadros dos capítulos 104, 105, 108, 109, 112, 113, 307 e 310 e dos episódios 39, 202 e 244. Batem: coluna com fios, caveira atrás dele, tapa-olho com bocas e olhos, as duas mãos no alto, cabo enfaixado. **Não bate:** a aura do anime é um clarão sem contorno |
+| 13. Sem o tapa-olho, cai 2 por segundo e não recupera | Sim, com teste |
+
+**Custo medido** (processador por quadro, neste Mac, com outras sessões abertas; 60 a 97 quadros por câmera)
+
+| | Mediana | 5% piores | Teto da ficha | Faces no pico (previsto) |
+|---|---|---|---|---|
+| **1** | 0,11 a 0,15 ms | 0,41 a 0,91 | 0,35 | 4.858 (2.400) |
+| **2** | 0,32 a 0,41 ms | 0,37 a 0,49 | 0,35 | 4.974 (2.000) |
+| **3** | 0,12 a 0,13 ms | 0,31 a 0,36 | 0,30 | 4.633 (1.600) |
+| **4** | 0,05 a 0,07 ms | 0,20 a 0,25 | 0,35 | 2.895 (2.000) |
+
+O tempo cabe no teto na mediana, menos na 2 em primeira pessoa (0,41). **As faces passam do previsto nas quatro**, de 1,4 a 2,9 vezes: cada língua de fogo tem contorno, e o contorno dobra a conta. Medido à parte, esperando a placa de vídeo terminar: mediana de 0,8 a 1,3 ms por quadro, com picos de até 7 ms.
+
+**Não testado:** segundo jogador e servidor dedicado de verdade; sair e voltar ao mundo com o tapa-olho fora; ser atingido de verdade por outro jogador; terreno irregular e dentro d'água; criaturas grandes ou do GeckoLib como alvo; combate fora do gravador.
+
+**O que ainda incomoda**
+- **2, primeira pessoa:** com a base a 2,2, o alto da caveira sai da tela. Os olhos e os dentes ficam.
+- **Fogo com contorno:** no anime a aura é um clarão sem borda. A nossa tem tinta em volta, para combinar com as outras técnicas. Ao lado do quadro, lembra mais chama do que peso.
+- **3, primeira pessoa:** a mão cobre parte da tela enquanto tira o tapa-olho.
+- **4, primeira pessoa:** as mãos cobrem a fenda do chão por uns 10 ticks depois do golpe.
+- **1 e 4:** as lascas do chão são menores e menos brancas que as do desenho.
+- **Ao lado da Shikai:** a Shikai ainda usa as partículas vermelhas antigas. É maior, mas agora parece menos acabada que a selada. Ela não entrava neste trabalho.

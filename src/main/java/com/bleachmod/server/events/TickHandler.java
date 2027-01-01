@@ -71,7 +71,7 @@ public class TickHandler {
                         && data.getResources().getCurrentReiatsu() <= data.getResources().getMaxReiatsu() * Reference.REVERT_REIATSU_RATIO) {
                     FormModeHandler.revertToSealed(player, data, Component.translatable("message.bleachmod.form.drained_reiatsu"));
                 }
-            } else {
+            } else if (!com.bleachmod.common.technique.NozarashiTechniqueService.eyepatchActive(player)) { // without the eyepatch it pours out, and none comes back
                 data.getResources().addReiatsu(Reference.REIATSU_REGEN_PER_TICK);
             }
 

@@ -76,7 +76,10 @@ public final class FrostHands {
     /** An arm from a shoulder below the screen; {@code in} is how much of it has risen into view. */
     static void arm(RenderHandEvent event, LocalPlayer p, Vector3f at, float in, float side, boolean right) {
         if (p.isInvisible() || in <= 0) return;
-        var shoulder = new Vector3f(.40F * side, -.62F, .08F);
+        arm(event, p, at, in, new Vector3f(.40F * side, -.62F, .08F), right);
+    }
+    static void arm(RenderHandEvent event, LocalPlayer p, Vector3f at, float in, Vector3f shoulder, boolean right) {
+        if (p.isInvisible() || in <= 0) return;
         var along = new Vector3f(at).sub(shoulder).normalize();
         var hand = new Vector3f(at).add(0, -.9F * (1 - in) * (1 - in), 0);
         KidoHands.arm(event.getPoseStack(), event.getMultiBufferSource(), p, new KidoHands.Hand(hand, along), right, false, event.getPackedLight());

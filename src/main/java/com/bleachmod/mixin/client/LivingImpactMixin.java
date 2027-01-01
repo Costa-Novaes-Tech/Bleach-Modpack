@@ -15,14 +15,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 
-/** Who was hit leans with the blow and holds the pose during the hit pause; whose tendon was cut bows. The entity itself is never touched. */
+/** Who was hit leans with the blow and holds the pose during the hit pause; whose tendon was cut bows, and who is under the weight of Zaraki. The entity itself is never touched. */
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingImpactMixin {
     @Inject(method = "setupRotations", at = @At("HEAD"))
     private void bleachmod$lean(LivingEntity entity, PoseStack stack, float age, float yaw, float partial, CallbackInfo ci) {
         float[] lean = ImpactClock.lean(entity.getId(), partial); if (lean != null) stack.mulPose(new Quaternionf().rotationAxis((float) Math.toRadians(lean[0]), lean[1], lean[2], lean[3]));
         float[] tilt = RyujinArts.tilt(entity, partial); if (tilt != null) { stack.translate(tilt[5], tilt[4], tilt[6]); stack.mulPose(new Quaternionf().rotationAxis((float) Math.toRadians(tilt[0]), tilt[1], tilt[2], tilt[3])); }
-        float[] bow = SteelArts.bow(entity, partial); if (bow != null) { stack.translate(0, -bow[4], 0); stack.mulPose(new Quaternionf().rotationAxis((float) Math.toRadians(bow[0]), bow[1], bow[2], bow[3])); }
+        float[] bow = SteelArts.bow(entity, partial); if (bow == null) bow = com.bleachmod.client.kido.NozarashiArts.bow(entity, partial); if (bow != null) { stack.translate(0, -bow[4], 0); stack.mulPose(new Quaternionf().rotationAxis((float) Math.toRadians(bow[0]), bow[1], bow[2], bow[3])); }
     }
     // One argument at a time: the holder class of @ModifyArgs is not visible across Forge's modules.
     @ModifyArg(method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",

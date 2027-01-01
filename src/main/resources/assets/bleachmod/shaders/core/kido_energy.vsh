@@ -29,7 +29,7 @@ void main() {
     kidoTint = UV1.y / 256;
     int carried = UV2.y & 0xFFFF;
     kidoGround = vec3(float(carried >> 11), float((carried >> 5) & 63) * 0.5, float(carried & 31)) / 31.0;
-    vec3 at = Position + Normal * (kidoTint > 5 ? 0.0 : wave * Color.a * float(UV2.y) / 4096.0);
+    vec3 at = Position + Normal * (kidoTint == 6 || kidoTint == 7 ? 0.0 : wave * Color.a * float(UV2.y) / 4096.0);
     gl_Position = ProjMat * ModelViewMat * vec4(at, 1.0);
     kidoDistance = fog_distance(ModelViewMat, at, FogShape);
     kidoChannels = Color;

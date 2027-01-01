@@ -47,7 +47,7 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
                 .addBox(-.4F,-.4F,-5,.7F,.8F,.5F).addBox(.15F,-.4F,-5.4F,.7F,.8F,.5F)
                 .addBox(.7F,-.4F,-5.5F,.6F,.8F,.5F).addBox(1.2F,-.4F,-5.2F,.5F,.8F,.6F)
                 .addBox(1.5F,-.4F,-4.7F,.5F,.8F,.6F).addBox(1.45F,-.4F,-4.2F,.5F,.8F,.5F),PartPose.ZERO);
-        back(root);
+        back(root); bandaged(root);
         return LayerDefinition.create(mesh,16,16);
     }
     /** Where the mouth of the scabbard of Hyorinmaru is on the back, in pixels of the trunk, and the way to the tip (right handed). */
@@ -113,7 +113,7 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
         var motion = ZanpakutoMotion.motion(player); if (motion.previous == 0 || motion.previous < 0) return;
         PlayerCapability.get(player).ifPresent(data -> {
             String id = data.getCharacter().getZanpakutoIdentity();
-            if (CharacterData.NOZARASHI.equals(id)) { if (motion.previous == 1) carryBare(pose, buffers, light, player, data); return; }
+            if (CharacterData.NOZARASHI.equals(id)) { carryBrute(pose, buffers, light, player, data, motion, partial); return; }
             if (CharacterData.HYORINMARU.equals(id)) { carryBack(pose, buffers, light, player, motion, partial); return; }
             boolean fire = CharacterData.RYUJIN.equals(id);
             boolean sakura = CharacterData.SENBONZAKURA.equals(id);
@@ -145,31 +145,43 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
             pose.popPose();
         });
     }
-    /** Zaraki carries no scabbard: the bare katana hangs at the hip, the released cleaver rides on the back. */
-    private void carryBare(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, PlayerData data) {
-        boolean cleaver = !Reference.FORM_SEALED.equals(data.getCharacter().getActiveForm())
-                && Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup());
-        boolean left = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT;
-        float side = left ? 1 : -1;
+    private static final ResourceLocation BANDAGE = Reference.id("textures/entity/nozarashi_scabbard.png");
+    /** Where the scabbard of Zaraki is on the left hip, in pixels of the trunk, and the way to its tip (104, 105, 113): nearly flat, far behind him. */
+    private static final float HIP_X = 4.9F, HIP_Y = 11.2F, HIP_Z = -1.6F, END_X = .30F, END_Y = .30F, END_Z = .86F;
+    private static void bandaged(PartDefinition root) {
+        // Along +Z from the mouth; x is the width of the blade. White cloth wound over the wood, and the same cloth on the grip.
+        root.addOrReplaceChild("nozarashi_scabbard", CubeListBuilder.create().texOffs(0,0).addBox(-.87F,-.57F,.7F,1.74F,1.14F,4.9F).addBox(-.76F,-.56F,5.5F,1.74F,1.12F,5.5F).addBox(-.56F,-.54F,10.9F,1.74F,1.08F,5.5F).addBox(-.23F,-.5F,16.3F,1.66F,1,4.7F), PartPose.ZERO);
+        root.addOrReplaceChild("nozarashi_wood", CubeListBuilder.create().texOffs(0,0).addBox(-.96F,-.66F,0,1.92F,1.32F,.8F).addBox(-.16F,-.44F,20.8F,1.5F,.88F,.5F), PartPose.ZERO);
+        root.addOrReplaceChild("nozarashi_grip", CubeListBuilder.create().texOffs(0,0).addBox(-.57F,-.57F,-11,1.14F,1.14F,8).addBox(-.66F,-.66F,-11.5F,1.32F,1.32F,.6F).addBox(-.1F,-.16F,-13,.34F,.32F,1.6F).addBox(.1F,-.15F,-14.6F,.34F,.3F,1.7F), PartPose.ZERO);
+        var guard = CubeListBuilder.create().texOffs(0,0); float[][] fuse = {{-3.1F,.55F,.78F},{-2.55F,.65F,1.15F},{-1.9F,.74F,1.43F},{-1.16F,.64F,1.15F},{-.52F,.52F,.78F}}; for (var f : fuse) guard.addBox(-f[2],-f[2]*.8F,f[0],f[2]*2,f[2]*1.6F,f[1]); root.addOrReplaceChild("nozarashi_guard", guard, PartPose.ZERO);
+    }
+    /** A bandaged scabbard, empty while he fights, also with the Shikai in his hand; the Bankai has none. The released cleaver rides on the back. */
+    private void carryBrute(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player, PlayerData data, ZanpakutoMotion.Motion motion, float partial) {
+        boolean zanpakuto = Reference.GROUP_ZANPAKUTO.equals(data.getCharacter().getActiveFormGroup()), released = zanpakuto && !Reference.FORM_SEALED.equals(data.getCharacter().getActiveForm());
+        if (released && motion.previous == 1) carryBare(pose, buffers, light, player); if (zanpakuto && Reference.FORM_BANKAI.equals(data.getCharacter().getActiveForm())) return;
+        pose.pushPose(); getParentModel().body.translateAndRotate(pose); if (player.getMainArm() != net.minecraft.world.entity.HumanoidArm.RIGHT) pose.scale(-1, 1, 1);
+        var tip = new org.joml.Vector3f(END_X, END_Y, END_Z).normalize(); var wide = new org.joml.Vector3f(0, 1, -.3F); wide.sub(new org.joml.Vector3f(tip).mul(wide.dot(tip))).normalize(); var flat = new org.joml.Vector3f(tip).cross(wide);
+        pose.translate(HIP_X / 16, HIP_Y / 16, HIP_Z / 16); var basis = new org.joml.Matrix3f(wide, flat, tip); pose.mulPoseMatrix(new org.joml.Matrix4f(basis)); pose.last().normal().mul(basis);
+        draw(pose,buffers,light,BANDAGE,"nozarashi_scabbard",1,1,1); draw(pose,buffers,light,"nozarashi_wood",.353F,.227F,.141F);
+        if (motion.previous == 1 && !released) { pose.translate(0, 0, -.18 * com.bleachmod.common.visual.PostureStance.drawOffset(motion.progress(player.tickCount, partial))); draw(pose,buffers,light,BANDAGE,"nozarashi_grip",1,1,1); draw(pose,buffers,light,"nozarashi_guard",.627F,.541F,.314F); }
+        pose.popPose();
+    }
+    private void carryBare(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer player) {
+        float side = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT ? 1 : -1;
         pose.pushPose(); getParentModel().body.translateAndRotate(pose);
-        if (cleaver) {
-            // Diagonal across the back, grip above the main-hand shoulder; body space is Y-down and faces -Z.
-            pose.translate(0, .5, .2);
-            pose.mulPose(Axis.ZP.rotationDegrees(side * 32)); pose.mulPose(Axis.YP.rotationDegrees(180));
-            pose.scale(.95F, .95F, .95F);
-        } else {
-            pose.translate(side * .32, .62, -.04);
-            pose.mulPose(Axis.YP.rotationDegrees(side * 25 + 90)); pose.mulPose(Axis.ZP.rotationDegrees(side * 26));
-            pose.scale(.7F, .7F, .7F);
-        }
+        // Diagonal across the back, grip above the main-hand shoulder; body space is Y-down and faces -Z.
+        pose.translate(0, .5, .2);
+        pose.mulPose(Axis.ZP.rotationDegrees(side * 32)); pose.mulPose(Axis.YP.rotationDegrees(180));
+        pose.scale(.95F, .95F, .95F);
         // Undo the model's -45 degree diagonal and hang the blade below the grip.
-        pose.mulPose(Axis.ZP.rotationDegrees(45)); pose.translate(0, cleaver ? -.15 : .05, 0);
+        pose.mulPose(Axis.ZP.rotationDegrees(45)); pose.translate(0, -.15, 0);
         var stack = new net.minecraft.world.item.ItemStack(com.bleachmod.init.ModItems.NOZARASHI.get());
         net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(player, stack,
                 net.minecraft.world.item.ItemDisplayContext.NONE, false, pose, buffers, player.level(), light, OverlayTexture.NO_OVERLAY, player.getId());
         pose.popPose();
     }
-    private void draw(PoseStack pose, MultiBufferSource buffers, int light, String part, float r, float g, float b) {
-        root.getChild(part).render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(MATERIAL)),light,OverlayTexture.NO_OVERLAY,r,g,b,1);
+    private void draw(PoseStack pose, MultiBufferSource buffers, int light, String part, float r, float g, float b) { draw(pose, buffers, light, MATERIAL, part, r, g, b); }
+    private void draw(PoseStack pose, MultiBufferSource buffers, int light, ResourceLocation material, String part, float r, float g, float b) {
+        root.getChild(part).render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(material)),light,OverlayTexture.NO_OVERLAY,r,g,b,1);
     }
 }

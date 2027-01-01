@@ -2,7 +2,7 @@
 
 Para o Claude que assume numa sessão **local, no Mac do usuário**. Leia inteiro antes de responder. O `CLAUDE.md` da raiz tem as regras fixas; a [passagem de 25/12](passagem-2026-12-25.md) explica como o trabalho é feito (quem faz o quê, o ciclo de um bloco). Aqui está o que mudou depois dela.
 
-> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru selada programada em 31/12, à espera do teste do usuário.** **Ryūjin selada programada em 31/12, também à espera do teste.** A Nozarashi foi aprovada em 31/12 e é a próxima. A troca para o Mac pode ser feita.
+> **Situação:** os três desenhos que faltavam estão guardados. **Hyōrinmaru selada programada em 31/12, à espera do teste do usuário.** **Ryūjin selada programada em 31/12 e Nozarashi selada em 01/01/2027, também à espera do teste.** A troca para o Mac pode ser feita.
 
 ## 1. Objetivo e decisão
 O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligado. Decidiu em 30/12 trazer **todo** o trabalho para o Mac, onde há placa de vídeo, som e Blender rápido. A nuvem fica de reserva, para quando ele precisar da máquina livre.
@@ -32,7 +32,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 - O login do Codex e as ferramentas RTK e CodeGraph valem por máquina. Sem elas, siga sem.
 
 ## 3. Decisões que valem
-- **Ordem aprovada:** seladas (Benihime, Senbonzakura, Hyōrinmaru e Ryūjin prontas; depois Nozarashi) → volta ao B4 (tela da Zanpakutō, duelo do nome, trava da Shikai, aprovação final de Missões) → B3 e B6.
+- **Ordem aprovada:** seladas (Benihime, Senbonzakura, Hyōrinmaru, Ryūjin e Nozarashi prontas) → volta ao B4 (tela da Zanpakutō, duelo do nome, trava da Shikai, aprovação final de Missões) → B3 e B6.
 - **Cada selada é aprovada em separado**, pela prancha, pelo vídeo e pelas perguntas. Sem aprovação, nada é programado. O usuário vai testar todas juntas no fim.
 - **Pétalas são da Shikai:** a Senbonzakura selada só tem golpes de espada. A mesma lógica vale para as outras: o que é da liberação não aparece antes dela.
 - **Dano, custo, recarga, alcance e tempo do dano** não mudam sem aprovação. Regra nova vai como pergunta, com risco e recomendação.
@@ -49,7 +49,7 @@ O usuário tem Claude Max e um Mac com M5, 16 GB e 512 GB, que fica sempre ligad
 | Senbonzakura selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-senbonzakura/ficha.md) |
 | Hyōrinmaru selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-hyorinmaru/ficha.md). A mensagem `BladeArtS2C` e a geada no corpo (`client/frost`) já servem para a Ryūjin e a Nozarashi. Os quatro ids não mudaram. O cabo fica verde, como no mangá (decisão do usuário, 31/12) |
 | Ryūjin selada | no jogo, a testar: [ficha, seção 13](ajustes-teste/selada-ryujin/ficha.md). A 3 e a 4 são novas (Ikkotsu e Sōkotsu) e o Rechaço empurra. Cabo roxo e bainha marrom, também na Shikai. **Falta a bengala**, que mexe no saque. Para a Nozarashi já servem: a poeira (`PaperDust`), as cores de terra e pedra que pegam o tom do chão, o alvo que voa inclinado (`RyujinArts.tilt`) e a opção `free=true` do gravador (alvos com peso) |
-| Nozarashi selada | **aprovada em 31/12, com dois ajustes e duas mudanças de regra** (o dano da 1 e da 4 sai no tick 5 e no 12; sem o tapa-olho o reiatsu não se recupera). Falta programar: [ficha](ajustes-teste/selada-nozarashi/ficha.md) |
+| Nozarashi selada | no jogo, a testar: [ficha, seção 11](ajustes-teste/selada-nozarashi/ficha.md). Duas mudanças de regra: o dano da 1 e da 4 sai no tick 5 e no 12, e sem o tapa-olho o reiatsu não se recupera. Espada, bainha e tapa-olho novos; a bainha vazia aparece também na Shikai. Para as próximas já servem: o pincel (`Ink`), a luz desenhada depois do shader (`KidoStage`), a figura pintada com luz própria (`KidoMaterial.picture`) e a trava de preparo (`windUp`) |
 | Dragão de gelo da Shikai da Hyōrinmaru | **programado em 31/12, à espera do teste do usuário**: [ficha, seção 12](ajustes-teste/dragao-hyorinmaru/ficha.md). O material de gelo e o brilho próprio (`client/light/OwnLight`) servem para as outras Zanpakutōs. Falta decidir o preparo de 3 ticks |
 | Barra montável, itens rápidos e teclas novas | **fechado por enquanto em 31/12**: 5 espaços com Kidō incluído, Q esquiva, F bloqueia, X vida, V energia; [detalhes](mais-tecnicas-por-forma-2026-12-30.md). Entra junto com a tela da Zanpakutō (B4), depois das seladas. Os amigos ainda não responderam ao mapa |
 | 19 técnicas novas e a árvore de técnicas | **registradas e aprovadas em 31/12**: [mapa da obra](mapa-da-obra-2026-12-31.md) e [árvore](arvore-de-tecnicas-2026-12-31.md). Nada do que existe sai. Entram com a tela da Zanpakutō (B4); cada técnica ainda passa por desenho e aprovação |

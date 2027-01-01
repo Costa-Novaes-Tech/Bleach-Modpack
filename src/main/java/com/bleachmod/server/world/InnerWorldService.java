@@ -154,7 +154,7 @@ public final class InnerWorldService {
     /** A technique, release or cinematic still running. Read through the services' own public signals. */
     private static boolean usingTechnique(ServerPlayer player, PlayerData data) {
         return data.getStatus().isActionCharging() || data.getStatus().isDodging() || data.getStatus().getFlameDashTicks() > 0
-                || ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)
+                || ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player) || com.bleachmod.common.technique.NozarashiTechniqueService.winding(player)
                 || SenbonzakuraTechniqueService.busy(player) || SenbonzakuraTechniqueService.ward(player)
                 || SenbonzakuraTechniqueService.hakuteiken(player) || SenbonzakuraTechniqueService.scene(player)
                 || BenihimeTechniqueService.busy(player) || BenihimeTechniqueService.ward(player) || BenihimeArtService.running(player) > 0
