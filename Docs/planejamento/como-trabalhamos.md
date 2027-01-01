@@ -50,6 +50,12 @@ Uma pasta tem um dono por vez. Quem não é o dono trabalha em `~/bleach-rascunh
 
 **Não usamos** PDF ou site com o mangá ou o anime copiado sem licença.
 
+**Qual versão manda** (regra do usuário, 01/01/2027: "levar a melhor animação em prioridade")
+- **Cor, material, luz e acabamento:** o anime atual (*Thousand-Year Blood War*), mesmo quando a cena só existe antes dele.
+- **Forma, gesto e composição:** a cena do anime atual, se existir. Se não, o mangá; depois, o anime antigo.
+- **Anime antigo:** serve para entender o movimento. Não serve de modelo de cor nem de acabamento.
+- A folha de comparação diz de que versão é cada quadro.
+
 **Passo a passo**
 1. Listar capítulo e episódio de cada técnica.
 2. Ver a cena inteira numa folha de quadros, um a cada poucos segundos.
@@ -85,6 +91,7 @@ Serve para conferir do passo 3 em diante, não para ter a ideia.
 - **Conforto:** movimento reduzido, partículas no mínimo, noite, neve e primeira pessoa.
 - **Regra do jogo:** mudança de dano, custo, recarga, alcance ou tick pode ser proposta na criação, mas só entra no jogo com aprovação. Os ids das técnicas não mudam, porque guardam as compras.
 - **Corpo:** as linhas ✅ da [lista de poses](poses.md). A descida fecha com a abertura das pernas: `0,72 x (1 - cosseno)`.
+- **Animação do jogador:** o que o corpo faz ao ativar (mão, espada, pés, olhar) segue a obra e faz parte do desenho da técnica, não só o efeito.
 - **Terreno:** blocos reais abrem por distância, com teto por tick, e nunca centenas de uma vez. Medir o tick do servidor. Vale para o que for novo. O Corte de Vapor foi aprovado em 01/01/2027 para abrir em fatias; isso entra com a programação do fogo.
 - **Testes:** nunca desligar nem afrouxar. Os mundos em `run/` não são tocados.
 

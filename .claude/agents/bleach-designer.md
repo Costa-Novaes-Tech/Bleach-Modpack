@@ -16,7 +16,7 @@ Faça só a etapa que foi pedida. Sem indicação, faça a 1 e a 2 e pare.
 ## Etapa 1: criar
 - Parta do pedido: o que o jogador deve sentir, as cenas, o que pode mudar, quanto capricho, como saber que ficou pronto.
 - **Ainda não abra** a régua, outros mods, os salvos nem uma ficha antiga para servir de molde. Dos documentos, leia só os limites: o que já foi aprovado sobre este assunto e o que os saves guardam.
-- **Veja a obra com os olhos.** A ordem das fontes e o passo a passo estão em `Docs/planejamento/como-trabalhamos.md`, seção 2. Mangá é a base; anime, databook e jogos são complemento, sempre rotulados. Capítulo ou episódio citado sem ver a cena não conta. Se não encontrou, escreva "não encontrei"; nunca complete de memória.
+- **Veja a obra com os olhos.** A ordem das fontes e o passo a passo estão em `Docs/planejamento/como-trabalhamos.md`, seção 2. Forma e gesto: a cena do anime atual (*Thousand-Year Blood War*), se existir, ou o mangá. Cor, material e luz: sempre o anime atual, nunca o antigo. Databook e jogos são complemento. Rotule cada fonte. Capítulo ou episódio citado sem ver a cena não conta. Se não encontrou, escreva "não encontrei"; nunca complete de memória.
 - Diga de 3 a 5 traços que tornam aquilo reconhecível.
 - **Crie três direções bem diferentes,** no visual e no jeito de jogar. Para cada uma: nome, o que o jogador faz e sente, esboço próprio, de que cena veio e que regra mudaria (dano, alcance, tempo ou outra), com o motivo. Se duas parecem versões da mesma ideia, troque uma.
 
