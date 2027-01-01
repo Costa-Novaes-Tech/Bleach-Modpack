@@ -14,6 +14,11 @@ Sete vídeos trazidos pelo usuário: "o objetivo não é copiar, mas entender o 
 | [DhXjI6riX6J](https://www.instagram.com/reel/DhXjI6riX6J/) (33 s) | "Peak mod", sem nome: voo, estrela, espaço e volta | 28 quadros |
 | [DhdJNKdojYG](https://www.instagram.com/reel/DhdJNKdojYG/) (12 s) | Nichigetsu (Demon Slayer): a mesma técnica, original e refeita | 28 quadros |
 | [DhnIzHPAaQm](https://www.instagram.com/reel/DhnIzHPAaQm/) (19 s) | Zenith Modded: "Hollow Purple" (Jujutsu Kaisen), da escolha na roda até a cratera. O usuário chamou de "muito boa" | 32 quadros, e 20 ampliados entre 7 e 17 s |
+| [DhZZkqrIIs5](https://www.instagram.com/reel/DhZZkqrIIs5/) (18 s) | Rokusei Works: dragão da 10ª Forma da Água, original e refeito | Na página, 60 quadros |
+| [Dhd4pgCSuec](https://www.instagram.com/reel/Dhd4pgCSuec/) (30 s) | Hakicraft: dez poderes de One Piece | Na página, 142 quadros |
+| [DhQB_T5R8gs](https://www.instagram.com/reel/DhQB_T5R8gs/) (46 s) | Candletales: um corte de espada em sete camadas, no Unity | Na página, 135 quadros |
+
+Os três últimos entraram em 01/01/2027. A régua de acabamento continua sendo a dos sete primeiros.
 
 **Limites:** áudio não ouvido. São vídeos de divulgação, com shader e edição; não provam desempenho nem controle em jogo. O BleachCraft Rebirth roda em Minecraft mais novo que o nosso.
 
@@ -69,7 +74,7 @@ Ryūjin, Nozarashi e Benihime liberadas não foram gravadas nesta rodada.
 **O que já temos para chegar lá:** peças do Blender no jogo (KDM1), o material `kido_energy`, o corpo de fluxo da Senbonzakura, a geada em qualquer criatura e o gravador. **O que falta:** um material de energia e gelo com veio que corre e borda acesa, um brilho mais largo no shader do projeto (o de hoje alcança poucos pixels) e um jeito comum de quebrar a peça em pedaços no fim.
 
 ## 5. Régua para técnica de Shikai e Bankai
-Vale no desenho e na conferência do vídeo. Soma à régua de fluidez (RV-8).
+Entra na comparação e na conferência do vídeo, não na hora de ter a ideia ([como trabalhamos](como-trabalhamos.md), seção 1). Soma à régua de fluidez (RV-8).
 1. A peça principal tem forma própria, reconhecível parada e em silhueta?
 2. A superfície se mexe por dentro?
 3. Tem miolo claro, cor e borda, e continua legível **sem** shader?
@@ -87,3 +92,17 @@ Vale no desenho e na conferência do vídeo. Soma à régua de fluidez (RV-8).
 **Decisão do usuário (31/12):** o patamar do mod são os sete vídeos da seção 1, não o dragão. O dragão é a primeira prova nesse caminho e volta a receber melhorias depois.
 
 Uma **prova do dragão da Shikai da Hyōrinmaru** nesse patamar, desenhada a partir do mangá e do anime. É a técnica mais conhecida dela e uma das mais distantes. O material criado serve depois para as asas, as estacas, o fogo da Ryūjin e a energia dos Kidō. A técnica não muda de regra. O desenho é aprovado antes de programar. Depois da prova, seguem a Ryūjin e a Nozarashi seladas, já aprovadas.
+
+## 7. O que os três vídeos novos acrescentam (01/01/2027)
+
+| O que se vê | Onde | Para nós |
+|---|---|---|
+| Nasce pela cabeça e morre pelo pescoço; nada surge nem some inteiro | Rokusei, 5,85 a 6,3 s e 9,1 a 9,5 s | Ponto 4 da régua: dizer **em que ordem** a peça se desfaz |
+| Corpo em trança de três ou quatro fitas | Rokusei, 6,65 a 7,35 s | Taimatsu e coluna da Bankai da Nozarashi |
+| Cabeça escura, corpo claro | Rokusei, todo o trecho | A conferir na Bankai da Hyōrinmaru |
+| Rachadura de luz, meio segundo parado, onda, chão que abre, blocos, pó | Hakicraft, 8,4 a 10 s | "Linha, parada, abertura". O pó vem por último |
+| Poucos blocos grandes, com a textura do chão, tombando para fora | Hakicraft, 9,7 e 11,7 s | Ponto 5 da régua: é o melhor exemplo que temos |
+| Disco de gelo claro com teia branca e borda irregular | Hakicraft, 26 a 26,9 s | Chão da Hyōrinmaru |
+| Casca de vento e linha de impacto em volta do corte | Candletales, 22 a 34 s | As duas camadas que faltam no nosso corte |
+
+**Não levar:** estampa ou cor que cobre a tela, círculo vermelho no chão, anéis empilhados, espuma em caracol, placa grande com o nome do golpe.

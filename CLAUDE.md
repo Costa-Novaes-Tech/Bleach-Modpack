@@ -36,7 +36,10 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
 - Nunca remova acesso de saves antigos: mudança de save ganha migração leniente e GameTest.
 - Prêmio de missão de capacidade só **disponibiliza**; quem compra é o jogador com SP (decisões D3, D5, R-1).
 - Todo GameTest existente tem de continuar passando; nunca desative nem afrouxe teste.
-- **Visual novo liberado** (o congelamento acabou em 24/12/2026, por decisão do usuário). Fidelidade à obra em primeiro lugar, adaptação funcional, bonita e com o melhor desempenho possível; cobrir a tela não é problema. Todo visual novo começa pelo agente `bleach-designer` (estudo da obra, desenho e ficha), e a produção vem depois da aprovação do usuário. **Ver os quadros do mangá e do anime citados é obrigatório** (pedido do usuário, 24/12/2026): resumo em texto não basta, e nada é chamado de fiel sem a comparação lado a lado. Não espere o usuário lembrar da obra.
+- **Visual ou mecânica nova: criar, comparar, programar** (decisão do usuário, 01/01/2027; como fazer em `Docs/planejamento/como-trabalhamos.md`, seção 1). Quem cria é o agente `bleach-designer`.
+  1. **Criar** a partir do objetivo e das cenas da obra, **vistas de verdade**: três direções bem diferentes, no visual e no jeito de jogar. Pode propor mudar qualquer regra, dizendo qual e por quê. Sem régua, outros mods, salvos ou ficha antiga como molde.
+  2. **Comparar** com eles só depois, para melhorar as três; renderizar, criticar e refazer. O usuário escolhe.
+  3. **Programar** com ficha detalhada. Mudança de regra só entra no jogo com o OK dele. Nada é chamado de fiel sem a comparação lado a lado com a obra.
 - **Higiene adiada:** não reorganize o repositório, não mova evidências e não mexa em `GEMINI.md` nem em `.agents/` sem o usuário falar com a equipe.
 - Commit e push só na branch de trabalho da sessão. PR só se o usuário pedir.
 
@@ -48,7 +51,7 @@ Converse e documente em **PT-BR**. Código e comentários de código em inglês,
 - Para trabalho de game design, use a skill `bleach-game-design`.
 
 ## Modelo de trabalho (economia de tokens)
-- A sessão principal **planeja, orquestra e confere**. Trabalho volumoso vai para subagente com instrução fechada: arquivos, critérios de aceite, comando de teste e relatório de até ~250 palavras, sem diff nem log.
+- A sessão principal **planeja, orquestra e confere**. Para programar e buscar, o trabalho volumoso vai para subagente com instrução fechada (para criar, o pedido é aberto: diz o resultado, não o passo a passo): arquivos, critérios de aceite, comando de teste e relatório de até ~250 palavras, sem diff nem log.
 - Modelos: Sonnet implementa; Haiku busca e faz tarefa repetitiva; a sessão principal fica com desenho e revisão.
 - **Codex é agente de desenvolvimento** junto dos subagentes (pedido do usuário, 25/12/2026): implementa, corrige, configura e cria ou roda testes, na assinatura do usuário. A sessão principal define o escopo, distribui e revisa, como com qualquer subagente. Prefira o Codex para trabalho volumoso de código; desenho e fidelidade à obra ficam com o Claude.
   - Confira com `codex login status`. Se o comando não existir, siga com os subagentes e avise o usuário. Sem login, peça ao usuário para entrar (`codex login --device-auth`); nunca peça senha, chave ou o `auth.json` no chat. O login vale só para o container atual.
