@@ -89,3 +89,36 @@ void crystal() {
     if (kidoTorn > 0.001) color = mix(vec3(0.925, 0.988, 1.0), color, smoothstep(0.0, 0.07, left));
     fragColor = linear_fog(vec4(color * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor);
 }
+
+// The dragon of the Shikai, painted as the one of the anime of today: two zones with a dry, torn border between them, almost white where light falls and navy under it. The lit one is mottled; the dark one holds cyan patches, pale threads and depth; every edge that is cut takes a thin white line.
+void wyrm() {
+    if (kidoKind == 3) { fragColor = linear_fog(vec4(vec3(0.047, 0.157, 0.400) * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); return; }
+    if (ColorModulator.a < 0.75) { fragColor = vec4(mix(mix(vec3(0.040, 0.180, 0.420), vec3(0.82, 0.94, 1.0), smoothstep(-0.10, 0.42, normalize(kidoNormal).y * 0.62 + (kidoChannels.r * 2.0 - 1.1) * 0.95 - 0.10)), vec3(1.0), kidoChannels.b) * ColorModulator.rgb, 1.0); return; } // only for its light, which is blurred: the shade gives almost none, or it would be washed out
+    float left = 1.0;
+#ifdef KIDO_HOLES
+    if (kidoTorn > 0.001) { left = texture(Sampler0, kidoUV * 0.31).r * 0.8 + 0.35 - kidoTorn; if (left < 0.0) discard; }
+#endif
+    vec3 eye = normalize(kidoEye), face = normalize(cross(dFdx(kidoEye), dFdy(kidoEye))), whole = normalize(kidoNormal);
+    if (dot(face, eye) < 0.0) face = -face;
+    if (dot(whole, face) < 0.0) whole = -whole;
+    vec3 round = normalize(whole * 0.62 + face * 0.38); // the great forms decide the zones, the cut of each face only bends their border
+    float heat = kidoChannels.r * 2.0 - 0.6, light = dot(round, vec3(-0.140, 0.955, -0.221));
+    vec4 run = iceNoise(kidoUV.x, kidoUV.y, 0.154);
+    vec2 inside = kidoUV * 0.27 + eye.xz * 0.17 + vec2(kidoFlow * 0.011, eye.y * 0.12);
+    float near = texture(Sampler0, inside).r, far = texture(Sampler0, inside.yx * 2.1 + eye.zy * 0.24 + 0.37).r, grain = texture(Sampler0, kidoUV * 0.83 + 0.19).r;
+    float fine = 1.0 - smoothstep(0.03, 0.14, fwidth(kidoUV.x) + fwidth(kidoUV.y)); // from far away only the two zones are left
+    float zone = light * 0.62 + (heat - 0.5) * 0.95 + (run.r - 0.5) * 1.35 + (near - 0.45) * 0.30 * fine - 0.17, soft = max(0.018, fwidth(zone) * 0.7), lit = smoothstep(-soft, soft, zone);
+    vec3 dark = mix(vec3(0.016, 0.063, 0.231), vec3(0.039, 0.200, 0.529), smoothstep(-1.05, -0.12, zone));
+    dark = mix(dark, vec3(0.094, 0.451, 0.757), 0.80 * smoothstep(0.50, 0.66, far * 0.72 + run.g * 0.28) * smoothstep(-0.95, -0.25, zone)); // patches of light caught inside
+    dark = mix(dark, vec3(0.557, 0.863, 0.980), 0.60 * fine * (1.0 - smoothstep(0.0, 0.016, abs(run.g - 0.5)))); // threads
+    vec3 pale = mix(vec3(0.243, 0.639, 0.824), vec3(0.620, 0.894, 0.953), smoothstep(0.34, 0.60, mix(0.47, grain * 0.60 + near * 0.40, 0.35 + 0.65 * fine)));
+    pale = mix(pale, vec3(0.937, 0.988, 1.0), smoothstep(0.36, 0.44, zone + (grain - 0.45) * 0.55 * fine)); // where it falls full, torn too
+    pale = mix(pale, vec3(0.965, 0.996, 1.0), 1.0 - smoothstep(0.030, 0.060, zone)); // the border itself is lit
+    vec3 color = mix(dark, pale, lit);
+    float side = 1.0 - abs(dot(round, eye)); color = mix(color, mix(vec3(0.286, 0.706, 0.933), vec3(0.941, 0.992, 1.0), lit), 0.80 * smoothstep(0.62, 0.90, side));
+    float e = kidoChannels.a;
+    if (e > 0.05) { float w = min(e - 0.1, 1.0 - e), thin = fwidth(e); color = mix(color, vec3(0.957, 0.996, 1.0), (0.62 + 0.38 * lit) * (1.0 - smoothstep(0.030, 0.055 + thin * 1.2, w))); } // where it was cut
+    color = mix(color, vec3(1.0), kidoChannels.b);
+    if (kidoTorn > 0.001) color = mix(vec3(0.949, 0.992, 1.0), color, smoothstep(0.0, 0.07, left));
+    fragColor = linear_fog(vec4(color * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor);
+}

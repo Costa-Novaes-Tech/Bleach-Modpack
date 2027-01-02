@@ -44,7 +44,7 @@ As placas de gelo saíram (V-1, FA-3), e os flocos do Minecraft também. Os 15% 
 - **Golpe comum:** o caminho da lâmina vira uma fileira de cristais no ar, que fica cerca de meio segundo, racha e cai (Guerra, contra o Cang Du, 31,4 s). É só imagem.
 
 ## 5. O Dragão de Gelo
-Só a cor e o material: passou para o cristal da Bankai (`SHARD`), um tom mais escuro. Forma, caminho, tempo e dano são os mesmos. Nas duas gravações, os três alvos levam 31,488 nos mesmos ticks.
+Só a cor e o material: passou para o cristal da Bankai (`SHARD`), um tom mais escuro. Forma, caminho, tempo e dano são os mesmos. Nas duas gravações, os três alvos levam 31,488 nos mesmos ticks. **Depois disso o desenho foi refeito:** ver a seção 13 da [ficha do dragão](../dragao-hyorinmaru/ficha.md).
 
 ## 6. Onde está
 
@@ -102,6 +102,7 @@ Os três ajustes não foram medidos de novo, por combinação.
 ## 9. Não visto ou não testado
 - Dois jogadores, servidor dedicado, placa fraca e vários na forma ao mesmo tempo.
 - A geada da tela com outros pacotes de shader, e em telas muito largas ou estreitas.
+- O dragão e as fitas com o shader do projeto foram gravados e saem inteiros.
 - O som foi conferido pelo registro e pelo volume do vídeo, não pelo ouvido.
 
 **Visto inteiro em 01/01/2027** (um quadro por segundo, e de 0,1 a 0,4 s nos trechos usados): `m4cmnq86_ho`, `nuNaup-htto`, `R4gY724j-TY`, `gTpLXhthsk4`, `YYk2-Qlykxw` e `HeefsPEUn1U`, todos da VIZ; `3G18V4j1IlM`, `xeFPm5t-ijc`, `vNaaFhteKkg`, `MXLXAovN2gQ` e `KIuCMWl0-6Y` (este a cada 2 s), de fã.

@@ -1,6 +1,6 @@
 # Dragão de gelo da Hyōrinmaru (Shikai, `ice_dragon`): ficha da prova, terceira versão (31/12/2026)
 
-**Estado:** programado em 31/12, à espera do teste e do OK do Tarso (seção 12).
+**Estado:** desenho refeito em 01/01/2027 pelo anime atual (seção 13), à espera do teste e do OK do Tarso. As seções 1 a 12 contam a versão anterior; onde a seção 13 disser outra coisa, vale a 13.
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4) (tempo real e metade da velocidade, de dia e de noite) · [Geradores](gerador/)
 
 **Decidido:** corpo B; azul mais perto da obra; tamanho da obra, mesmo cobrindo parte da mira; pontas de gelo do fim largas; sem quadro em preto e branco; preparo de 3 ticks só depois de ver no jogo; custo se mede no jogo, sem encolher o desenho antes.
@@ -250,3 +250,58 @@ Sem shader o número sai maior no brilho e na luz. A explicação provável é a
 **Testado também:** morte do dono no meio (teste do jogo e gravação), dois donos ao mesmo tempo (teste do jogo) e oito dragões na tela (gravação; sete eram só imagem).
 
 **Não testado:** dois jogadores de verdade, servidor dedicado, outra placa de vídeo, outros pacotes de shader e gráficos em "Fabuloso". Com outros mods, só imitei um modo de mistura diferente.
+
+## 13. O desenho refeito pelo anime atual (01/01/2027)
+
+**Referência:** canal da VIZ, `m4cmnq86_ho`, 44,9 a 47,1 s. O dragão aparece parado, como espírito, atrás dele. Nos onze vídeos da Guerra vistos inteiros ele não é lançado como ataque. Por isso o movimento continua o do ep. 48, e a aparência passa a ser a da Guerra.
+
+**O que a versão anterior perdia**
+
+| Parte | Obra | Antes | Agora |
+|---|---|---|---|
+| Luz | Duas zonas com corte seco e recortado: quase branca em cima, azul-marinho embaixo | Um azul médio por igual | As duas zonas. A forma grande decide, e um ruído comprido recorta a borda |
+| Profundidade | Manchas ciano e fios claros dentro da sombra; clara com manchas | Nuvem suave | Manchas, fios, rachas e fundo que anda com quem olha |
+| Aresta | Borda que acende, fina | Pouca | Linha branca em cada quina cortada |
+| Contorno | Fino e azul | 0,033 na cabeça, 0,028 no corpo | 0,020 na cabeça, 0,018 no corpo, 0,009 nas folhas |
+| Cabeça | Focinho fino, coroa de lâminas curtas e largas | Focinho de caixa, quase sem placas | Placas que correm para trás, coroa, bochecha rasgada, ponta do focinho em bico |
+| Chifres | Curtos, mais baixos | Altos, abertos em galhada | Mais baixos e mais curtos. Continuam dois |
+| Olho | Estreito, sob a testa | Hexágono grande | Comprido e fino. Continua vermelho |
+| Presas e boca | Curvas (ep. 104) | Finas, com fundo liso | Um pouco maiores; céu e chão da boca com ranhuras, mais escuros para a garganta |
+| Borda do corpo | Rasgada em pontas (ep. 48, 310 s) | As folhas ficavam coladas | A ponta das folhas sai do corpo. Menos folhas na barriga, que fica lisa e escura |
+| Quebra | Pedaços claros com sombra entre eles | Lascas de um tom | Cada lasca tem lado claro, lado escuro e fio branco |
+| Brilho | Só o claro acende | O brilho lavava a sombra | A sombra quase não dá luz |
+
+**Não mudou:** corpo B, a volta em torno do dono, o ombro esquerdo, tamanho, olhos vermelhos, o branco antes de partir, as pontas largas do fim, a linha do tempo, dano, custo, recarga, alcance, velocidade, tempo preso e rede. O preparo de 3 ticks (D-1) continua sem decisão.
+
+**O corpo de quem usa:** conferido quadro a quadro. Estocada com o pé de trás firme, e a corrente balança com o golpe. Não mexi. O corpo ainda está na guarda nos dois primeiros ticks, enquanto o dragão já se forma: é o mesmo assunto do preparo de 3 ticks.
+
+**Onde está**
+
+| Parte | Arquivo |
+|---|---|
+| Material: tinta `WYRM` | `wyrm()` em `shaders/include/kido_ice.glsl`, chamada por `kido_energy` e `kido_whole`; `KidoMaterial` |
+| Malhas `dr_*` | `kido/hyorinmaru_dragon.kdm`, feitas por `gerador/cristal.py` |
+| Desenho | `client/kido/DragonShow` |
+
+As malhas `ice_*` e a tinta `SHARD` da Bankai não mudaram: o dragão da Bankai fica como estava. As pontas do fim e o chão continuam no cristal `SHARD`.
+
+**Gravado:** de lado, de perto, de frente, em volta do dono, pelos olhos de quem usa e de quem apanha, longe, noite, neve, canhoto, movimento reduzido e com o shader do projeto. Os casos estão em `tools/sessao/casos/hyorinmaru-dragao-perto.txt`.
+
+**Custo, quadro inteiro, sem pacote de shader** (Mac M5, 2520×1584, mediana e 95%, uma rodada de cada versão, as duas sobre `5407bc8c`)
+
+| Cena | Antes | Agora |
+|---|---|---|
+| De dia | 14,0 ms (27,2) | 12,3 ms (20,0) |
+| De noite | 12,6 ms (21,5) | 11,8 ms (19,0) |
+
+Sem diferença clara: a distância fica dentro da oscilação da máquina.
+
+**Testes, sobre `5407bc8c`, depois da última edição do código:** 1.027 do jogo e 326 de regressão. Nenhum teste mudou.
+
+**Ainda perde para a obra**
+- Na Guerra as formas são curvas e longas; as nossas são facetas.
+- A cabeça da obra é vista de cima e de longe. Os detalhes do rosto, a boca aberta e as presas vêm do anime antigo.
+- O chão e as pontas do fim têm um azul mais suave que o do dragão.
+- Na neve, as lascas da quebra quase somem no branco.
+
+**Não testado:** dois jogadores, servidor dedicado, outra placa de vídeo e outros pacotes de shader.

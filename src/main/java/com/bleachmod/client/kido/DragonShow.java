@@ -22,8 +22,8 @@ import static com.bleachmod.common.visual.IceDragonPath.*;
  * Numbers are those of the approved drawing: places are blocks from the feet of who cast (x right, y ahead, z up); pieces of the body are measured in units of {@link IceDragonPath#BIG} blocks. {@link Dragon#wx} and {@link Dragon#wz} take them to the world.
  */
 final class DragonShow {
-    private static final KidoMesh BODY = KidoMesh.of("ice_body"), SCUTE = KidoMesh.of("ice_scute"), SKULL = KidoMesh.of("ice_skull"), JAW = KidoMesh.of("ice_jaw"), GULLET = KidoMesh.of("ice_gullet"), EYE = KidoMesh.of("ice_eye"), EYE_HOT = KidoMesh.of("ice_eye_hot"), EYE_INK = KidoMesh.of("ice_eye_ink"), STAIN = KidoMesh.of("ice_stain"), SPARKLE = KidoMesh.of("ice_spark"), CLOUD = KidoMesh.of("cloud"), LINE = KidoMesh.of("line");
-    private static final KidoMesh[] LEAF = KidoMesh.of("ice_leaf", 3), SPLINT = KidoMesh.of("ice_splint", 4), BLADE = KidoMesh.of("ice_blade", 2), CRYSTAL = KidoMesh.of("ice_crystal", 4), STUMP = KidoMesh.of("ice_stump", 2), FLOE = KidoMesh.of("ice_floe", 5);
+    private static final KidoMesh BODY = KidoMesh.of("dr_body"), SCUTE = KidoMesh.of("dr_scute"), SKULL = KidoMesh.of("dr_skull"), JAW = KidoMesh.of("dr_jaw"), GULLET = KidoMesh.of("ice_gullet"), EYE = KidoMesh.of("dr_eye"), EYE_HOT = KidoMesh.of("dr_eye_hot"), EYE_INK = KidoMesh.of("dr_eye_ink"), STAIN = KidoMesh.of("ice_stain"), SPARKLE = KidoMesh.of("ice_spark"), CLOUD = KidoMesh.of("cloud"), LINE = KidoMesh.of("line");
+    private static final KidoMesh[] LEAF = KidoMesh.of("dr_leaf", 3), SPLINT = KidoMesh.of("dr_splint", 4), BLADE = KidoMesh.of("dr_blade", 2), CRYSTAL = KidoMesh.of("ice_crystal", 4), STUMP = KidoMesh.of("ice_stump", 2), FLOE = KidoMesh.of("ice_floe", 5);
     /** Farther than this only half of the small pieces are drawn, and farther than that nothing is. */
     private static final double FAR = 40, NOTHING = 110;
     private static final int RINGS = 48; private static final Rail R = new Rail(); private static final double[] Q = new double[14];
@@ -66,7 +66,7 @@ final class DragonShow {
         // Nothing at all right before the eyes of others, and nothing white for who is in it or was caught by it: he would see only that. Who watches from outside sees it white.
         boolean within = inside && IceDragonPath.inside((-d.fz * ex + d.fx * ez) * d.side, d.fx * ex + d.fz * ez, camY - d.from.y, t, c), caught = inside && d.bites.stream().anyMatch(b -> b.target == eyes);
         near = inside ? 1.2 : 0; white = within || caught || VisualComfort.flash() < 1 ? .42 : 1; sounds(d, t);
-        ground(t); if (t < c.end()) { near = inside && t < 15.6 ? .6 : near; bare = within; dragon(t, own); bare = false; near = inside ? 1.2 : 0; } else { shatter(t); crown(t); }
+        ground(t); if (t < c.end()) { near = inside && t < 15.6 ? .6 : near; bare = within; skin = WYRM; dragon(t, own); skin = SHARD; bare = false; near = inside ? 1.2 : 0; } else { skin = WYRM; shatter(t); skin = SHARD; crown(t); }
         for (int i = 0; i < d.bites.size(); i++) bite(d.bites.get(i), t, 31 + i * 40, d.bites.get(i).target == eyes);
         near = 0; open = false;
     }
@@ -91,9 +91,10 @@ final class DragonShow {
     private static void turn(double ax, double ay, double az, double a, double bx, double by, double bz, double b, double cx, double cy, double cz, double c) { axes(dx(ax, ay) * a, az * a, dz(ax, ay) * a, dx(bx, by) * b, bz * b, dz(bx, by) * b, dx(cx, cy) * c, cz * c, dz(cx, cy) * c); }
     private static double ink(double width, double away, double flash) { return width * Math.min(1, Math.max(.12, (away - .2) / 2.6)) * Math.max(0, 1 - 1.35 * flash) + (away > 6 ? (away - 6) * .0005 : 0) * (1 - flash); }
     /** The crystal of the anime of today is darker than the ice this dragon was sculpted for: all of it goes so much down the scale, and its edges stay white. */ private static final double DEEPER = .30; /** Less for whom it comes at, who sees its shaded side: he would be in the dark; and not at all from inside it. */ private static double deeper() { return bare ? 0 : near > 0 ? .08 : DEEPER; }
+    /** What the next pieces are made of: the dragon and what it breaks into are painted, what stands on the ground is cut crystal. */ private static int skin = SHARD; /** From inside it, and for whom it comes at, its shade is lighter. */ private static double lift() { return bare ? .30 : near > 0 ? .12 : 0; }
     /** {@code phase}: ticks its inside is ahead of the others, so that no two pieces show the same bands. */
     private static void ice(KidoMesh m, double heat, double flash, double torn, double phase, double ink, double away) {
-        flash = Math.min(flash, white); put(m, ICE, SHARD, torn, (time + phase) / 4, 0, (heat * .90 - deeper()) / 2, flash, 0); if (torn < .3 && !far && !bare && (ink = ink(ink, away, flash)) > .001) put(m, INK, SHARD, 0, 0, ink, 0, 1, 0);
+        flash = Math.min(flash, white); put(m, ICE, skin, torn, (time + phase) / 4, 0, skin == WYRM ? (heat + lift()) / 2 : (heat * .90 - deeper()) / 2, flash, 0); if (torn < .3 && !far && !bare && (ink = ink(ink, away, flash)) > .001) put(m, INK, skin, 0, 0, ink, 0, 1, 0);
     }
     private static final double[] W = new double[9];
     /** Two directions across a way: W 0-2 is the way itself, 3-5 and 6-8 the others. */
@@ -117,12 +118,12 @@ final class DragonShow {
         var c = D.course; Vector3d eye = null; if (own) { double x = camX - D.from.x, z = camZ - D.from.z; eye = new Vector3d((-D.fz * x + D.fx * z) * D.side, D.fx * x + D.fz * z, camY - D.from.y); }
         var body = new Body(t, c, eye); double halo = 1 - .5 * night(), dim = dim(t, c), length = body.length; double[] q = Q; R.clear();
         for (int i = 0; i < RINGS; i++) { double b = LENGTH * i / (RINGS - 1); body.at(Math.min(b, length), q); double w = b > length ? .0005 : q[12], lit = Math.min(white, light(t, b, c)); R.add(wx(q[0], q[1]), wy(q[2]), wz(q[0], q[1]), w, w, q[13] * Math.max(.05, 1 - 1.35 * lit), dx(q[6], q[7]), q[8], dz(q[6], q[7]), dx(q[9], q[10]), q[11], dz(q[9], q[10])); R.lit[R.n - 1] = (float) lit; }
-        along(R); put(BODY, ICE, SHARD, 0, t / 4, 0, (dim - deeper()) / 2, 0, 0); if (!far && !bare) put(BODY, INK, SHARD, 0, 0, .028, 0, 1, 0); if (!bare) put(BODY, HALO, ICY, 0, 0, .14, 0, .46 * halo, 0);
+        along(R); put(BODY, ICE, WYRM, 0, t / 4, 0, (dim + lift()) / 2, 0, 0); if (!far && !bare) put(BODY, INK, WYRM, 0, 0, .018, 0, 1, 0); if (!bare) put(BODY, HALO, ICY, 0, 0, .14, 0, .46 * halo, 0);
         double step = far ? .70 : .44, bold = far ? 1.43 : 1;
         for (int k = 0; k < ROWS.length; k++) for (int i = 0, n = (int) (LENGTH / step); i < n; i++) { // leaves, from the head to the tail
-            double b = .10 + (i + SHIFT[k]) * step; int sd = k * 100 + i; if (b > length - .15) break; if (chance(sd * 11L) < .30) continue; body.at(b, q); double r = q[12], g = (.62 + .5 * chance(sd * 3L)) * Math.min(1.06, r / BIG / .46 + .18) * (.30 + .70 * q[13]) * BIG * bold, lift = chance(sd * 5L), a = Math.toRadians(ROWS[k] + 9 * (chance(sd) - .5)), ca = Math.cos(a), sa = Math.sin(a); boolean side = Math.abs(ROWS[k]) > 80;
+            double b = .10 + (i + SHIFT[k]) * step; int sd = k * 100 + i; if (b > length - .15) break; if (chance(sd * 11L) < (Math.abs(ROWS[k]) > 120 ? .70 : .22)) continue; body.at(b, q); double r = q[12], g = (.62 + .5 * chance(sd * 3L)) * Math.min(1.06, r / BIG / .46 + .18) * (.30 + .70 * q[13]) * BIG * bold, lift = chance(sd * 5L), a = Math.toRadians(ROWS[k] + 9 * (chance(sd) - .5)), ca = Math.cos(a), sa = Math.sin(a); boolean side = Math.abs(ROWS[k]) > 80;
             double nx = q[6] * ca + q[9] * sa, ny = q[7] * ca + q[10] * sa, nz = q[8] * ca + q[11] * sa, sx = q[9] * ca - q[6] * sa, sy = q[10] * ca - q[7] * sa, sz = q[11] * ca - q[8] * sa, x = q[0] + nx * r * .9, y = q[1] + ny * r * .9, z = q[2] + nz * r * .9; if (near > 0 && away(wx(x, y), wy(z), wz(x, y)) < near) continue; place(x, y, z);
-            turn(q[3], q[4], q[5], .80 * g, nx, ny, nz, .170 * g, sx, sy, sz, .170 * g); ice(LEAF[lift > .82 ? 2 : sd & 1], (chance(sd * 9L) > .40 ? .93 : .44) - (side ? .14 : 0) + dim, light(t, b, c), 0, chance(sd * 7L) * 60, .012, away(wx(x, y), wy(z), wz(x, y)));
+            turn(q[3], q[4], q[5], .80 * g, nx, ny, nz, .170 * g, sx, sy, sz, .170 * g); ice(LEAF[lift > .82 ? 2 : sd & 1], (chance(sd * 9L) > .40 ? .80 : .50) - (side ? .10 : 0) + dim, light(t, b, c), 0, chance(sd * 7L) * 60, .009, away(wx(x, y), wy(z), wz(x, y)));
         }
         for (int i = 0, n = (int) (LENGTH / step); i < n; i++) { // the crest
             double b = .25 + i * step; if (b > length - .2) break; body.at(b, q); double r = q[12] / BIG, h = (.15 + .10 * Math.pow(chance(i * 7L), 1.5)) * Math.min(1.1, r / .44 + .12) * BIG, lean = .10 * (chance(i) - .5) * q[12], w = .3 * (chance(i * 3L) - .5);
@@ -142,17 +143,17 @@ final class DragonShow {
     private static void set(Matrix4d m) { place(m.m30(), m.m31(), m.m32()); turn(m.m00(), m.m01(), m.m02(), 1, m.m10(), m.m11(), m.m12(), 1, m.m20(), m.m21(), m.m22(), 1); }
     private static void head(Body body, double t, Vector3d eye, double halo, double dim) {
         var c = D.course; var skull = skull(t, c); double open = jaw(t, D.snaps, D.bites.size(), c), flash = light(t, 0, c), size = skull.getScale(V).x, away = Math.max(0, away(wx(skull.m30(), skull.m31()), wy(skull.m32()), wz(skull.m30(), skull.m31())) - 1.2);
-        var up = upper(open).mulLocal(skull); var low = lower(open).mulLocal(skull); set(up); if (bare) { halo = 0; dim += .55; } ice(SKULL, dim, flash, 0, 0, .033, away); put(SKULL, HALO, ICY, 0, 0, .12, 0, .52 * halo, 0); double hide = Math.min(white, flash) * .9;
+        var up = upper(open).mulLocal(skull); var low = lower(open).mulLocal(skull); set(up); if (bare) { halo = 0; dim += .55; } ice(SKULL, dim, flash, 0, 0, .020, away); put(SKULL, HALO, ICY, 0, 0, .12, 0, .52 * halo, 0); double hide = Math.min(white, flash) * .9;
         KidoMaterial.open = true; put(EYE_INK, ICE, ICY_INK, 0, 0, 0, 0, 0, 0); if (hide < .6) { put(EYE, ICE, ICY_EYE, 0, 0, 0, 0, 0, 0); put(EYE_HOT, ICE, ICY_HOT, 0, 0, 0, 0, 0, 0); } KidoMaterial.open = false;
-        set(low); ice(JAW, dim, flash, 0, 9, .033, away); put(JAW, HALO, ICY, 0, 0, .10, 0, .45 * halo, 0);
+        set(low); ice(JAW, dim, flash, 0, 9, .020, away); put(JAW, HALO, ICY, 0, 0, .10, 0, .45 * halo, 0);
         up.transformPosition(V.set(0, -.40, -.12)); low.transformPosition(V2.set(0, -.24, .02)).sub(V); double h = V2.length(); place(V.x, V.y, V.z); var x = up.transformDirection(new Vector3d(1, 0, 0)).normalize(); var n = new Vector3d(x).cross(V2).normalize();
-        KidoMaterial.open = true; turn(x.x, x.y, x.z, .24 * size, V2.x / h, V2.y / h, V2.z / h, h, n.x, n.y, n.z, .1); ice(GULLET, dim, flash * .5, 0, 0, 0, away); KidoMaterial.open = false;
+        KidoMaterial.open = true; turn(x.x, x.y, x.z, .24 * size, V2.x / h, V2.y / h, V2.z / h, h, n.x, n.y, n.z, .1); ice(GULLET, dim - .5, flash * .5, 0, 0, 0, away); KidoMaterial.open = false;
         // The mane is short while it is by the eyes of who sent it, and leaves its middle free: he looks through it.
         double left = eye == null ? 1 : Math.max(.28, Math.min(1, (V.set(skull.m30(), skull.m31(), skull.m32()).distance(eye) - 1.2) / 6.5)), at = Math.min(t, c.stop());
         for (var m : MANE) { if (far && m.seed % 2 != 0) continue; double sway = still ? 0 : .10 * Math.sin(at * .9 + m.seed * .7); skull.transformPosition(V.set(m.x, m.y, m.z)); skull.transformDirection(V2.set(m.dx + sway, m.dy, m.dz + sway * .5)); splinter(BLADE[m.seed & 1], V.x, V.y, V.z, V2.x, V2.y, V2.z, m.length * size * left, m.width * size * (.4 + .6 * left) * (far ? 1.5 : 1), .10, 0, m.heat + dim, flash, 0, m.seed + 200, .014); }
         double by = night(), calm = 1 - Math.min(1, hide * 1.6); for (int s = -1; s < 2; s += 2) { up.transformPosition(V.set(s * .30, .12, .16)); place(V.x, V.y, V.z); nearer(.08); face(.42, .24, 0); KidoMaterial.open = true; put(STAIN, FLAT_HALO, RED, 0, 0, 0, 0, (.45 + .35 * by) * calm, 0); }
         // Light at the bottom of the throat.
-        if (bare) { KidoMaterial.open = false; return; } up.transformPosition(V.set(0, -.12, -.16)); place(V.x, V.y, V.z); face(.62 * size * .85, .62 * size * .85, 0); put(STAIN, FLAT_HALO, ICY, 0, 0, 0, 0, Math.min(1, .45 + .5 * Math.min(white, flash)), 0); KidoMaterial.open = false;
+        if (bare) { KidoMaterial.open = false; return; } up.transformPosition(V.set(0, -.12, -.16)); place(V.x, V.y, V.z); face(.62 * size * .85, .62 * size * .85, 0); put(STAIN, FLAT_HALO, ICY, 0, 0, 0, 0, Math.min(1, .20 + .5 * Math.min(white, flash)), 0); KidoMaterial.open = false;
     }
     /** The two threads of light that leave the muzzle and follow the body (ep. 48). */
     private static void thread(Body body, double t, int side) {

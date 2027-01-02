@@ -12,7 +12,7 @@ in vec2 place;
 out vec4 fragColor;
 vec2 rnd(vec2 c) { return fract(sin(vec2(dot(c, vec2(127.1, 311.7)), dot(c, vec2(269.5, 183.3)))) * 43758.5453); }
 // How far in from the border, in heights of the picture, and how deep the frost may go there.
-float inward(vec2 p) { vec2 d = min(p, 1.0 - p) * Shape; return min(d.x, d.y) - 0.10 * smoothstep(0.34, 0.0, max(d.x, d.y)) * smoothstep(0.0, 0.05, 0.34 - max(d.x, d.y)); }
+float inward(vec2 p) { vec2 d = min(p, 1.0 - p) * Shape; return min(d.x, d.y) - 0.10 * (1.0 - smoothstep(0.0, 0.34, max(d.x, d.y))) * smoothstep(0.0, 0.05, 0.34 - max(d.x, d.y)); }
 float room(vec2 p) {
     float low = (1.0 - smoothstep(0.24, 0.34, abs(p.x - 0.5))) * (1.0 - smoothstep(0.16, 0.30, p.y)); // techniques
     float bars = (1.0 - smoothstep(0.40, 0.52, p.x)) * smoothstep(0.66, 0.80, p.y);                     // life, reiatsu and stamina
