@@ -1,6 +1,6 @@
 # Fogo da Ryūjin Jakka: a Shikai viva e o Taimatsu (01/01/2027)
 
-**Aprovado pelo Tarso em 01/01/2027** (chama, poses, acabamento do anime atual e parede da liberação), depois da folha 4 e do vídeo 13. Feito numa cópia à parte e juntado sobre a Bankai da Hyōrinmaru (`9c992798`). O Leque foi programado depois (última seção) e aprovado em 02/01/2027. Faltam a Rajada e o Jōkaku, que ainda usam as partículas antigas.
+**Aprovado pelo Tarso em 01/01/2027** (chama, poses, acabamento do anime atual e parede da liberação), depois da folha 4 e do vídeo 13. Feito numa cópia à parte e juntado sobre a Bankai da Hyōrinmaru (`9c992798`). O Leque foi programado depois (última seção) e aprovado em 02/01/2027. A Rajada foi programada e aprovada em 02/01/2027 (última seção). Falta o Jōkaku, que ainda usa as partículas antigas.
 
 ## O que o jogador vê
 | Momento | No jogo | De onde vem |
@@ -204,3 +204,41 @@ O controle ficou quase igual, então o custo a mais é do Leque: de 2 a 6 ms no 
 **Para conferir nas partes aprovadas, sem refazer:** no ep. 372 a espada em Shikai luta muitas vezes **sem chama**, só a lâmina lisa com o fio aceso (`maVUOkAYlb0`, 25,0 a 26,0 e 51,8 a 52,1 s), e a nossa queima sempre. Nada contraria a liberação nem o Taimatsu.
 
 **Não testado:** dois jogadores; quebra de guarda no meio do golpe (o fogo que não nasceu deixa de nascer; só lido no código); placa fraca; custo com pacote de shader.
+
+## Rajada de Chamas (aprovada pelo Tarso em 02/01/2027)
+Uma lança de fogo que corre por uma linha e estoura em quem pega. Vem do ep. 372, em Shikai (VIZ `maVUOkAYlb0`, 51,5 a 54,1 s), visto quadro a quadro: a ponta da espada toca o chão, uma linha de luz, a lança, a estrela.
+
+**A regra de hoje não mudou:** custa 15, recarga de 80; do tick 6 ao 14 a frente anda 1 bloco por tick em linha reta, até 8; fere 15 uma vez, a 1 bloco para cada lado; para na parede; o gesto prende por 16.
+
+| Tick | O que se vê | De onde vem |
+|---|---|---|
+| 0 a 5 | Um passo largo, a espada baixa atrás dele, a ponta no chão | ep. 372, 51,5 a 52,1 s |
+| 4 a 6 | O fogo brota da lâmina, e uma linha de luz vai até onde o golpe chega | 52,2 a 53,0 s |
+| 6 a 14 | A **lança**: ponta de agulha, corpo de até 6,6 blocos quase branco, quatro farpas para trás. A ponta está dentro do que a regra fere naquele tick | 53,0 a 53,25 s |
+| no acerto | **Estrela** de nove raios atrás do alvo, que fica escuro. Só abre em quem o servidor confirmou. Sem acerto, uma menor no fim do alcance ou na parede | 53,8 a 54,1 s |
+| 7 a 24 | Ele fica com a espada apontada para o alvo | nosso: a cena corta antes |
+| até 46 | Poucas línguas no chão, nenhuma igual, e a faixa queimada | 52,4 s |
+
+- **O mundo não muda.** Na obra tudo escurece por um instante. Aqui não, por decisão do Tarso: golpe simples, que volta a cada 4 segundos. Só a luz do fogo cai no chão e nos corpos.
+- **De dia** quem separa a lança do céu é o contorno laranja, como no fundo claro da obra (53,2 s).
+- **Quem apanha** não recebe a estrela na tela, e nada queima a menos de 1,3 bloco dos olhos de ninguém.
+- **Som** próprio: a ponta que raspa, o disparo e o estouro. **Luz:** uma na lança e uma em cada estrela.
+
+Peças: `common/visual/LancePath` (medidas), `client/kido/FlameLance`, folha `LANCE` em `RyujinShikaiChoreography`, material `LANCE` em `flame_body`. O servidor só deixou de tocar o som antigo.
+
+**Tempo de quadro** (sem pacote de shader, mediana e 95%, em ms; uma rodada de cada, seguidas, sobre c20cc61f). O Leque serve de controle.
+
+| Cena | Agora | Antes |
+|---|---|---|
+| Primeira pessoa | 5,7 (7,2) | 8,6 (13,2) |
+| De lado | 8,3 (15,3) | 9,0 (13,9) |
+| De lado, de noite | 6,2 (7,1) | 7,7 (13,5) |
+| Leque por fora | 6,7 (9,5) | 8,7 (17,0) |
+
+O controle também ficou mais leve na rodada nova, então não dá para dizer que a Rajada ficou mais barata. Também não há sinal de que ficou mais cara.
+
+**Testes:** 1.027 do jogo e 328 de regressão (um novo, que prende a ponta da lança à regra e à parede). O `PASS` do script mostra 329.
+
+**Ainda perde:** na obra a lança enche o quadro; aqui tem o tamanho da regra. As farpas ficam sempre no plano de quem olha. O modelo não tem a capa que arrasta.
+
+**Não testado:** dois jogadores; quebra de guarda no meio do golpe; placa fraca; custo com pacote de shader.

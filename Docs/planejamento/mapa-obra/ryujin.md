@@ -24,7 +24,8 @@ Tempos em segundos do vídeo. "Visto" é em folha de quadros na página do YouTu
 | [8yKYwepZ5xA](https://www.youtube.com/watch?v=8yKYwepZ5xA) | Kurosaki Cortes BR (fã) | TYBW 5 | só folha geral |
 | [tfcjj96Egaw](https://www.youtube.com/watch?v=tfcjj96Egaw) | **VIZ, oficial** | TYBW 6 (descrição) | **inteiro**; 4-58 |
 | [7gXSaCa53f0](https://www.youtube.com/watch?v=7gXSaCa53f0) | Anime Guru (fã) | TYBW 6 e seguinte | **inteiro**; 33-143 |
-| [maVUOkAYlb0](https://www.youtube.com/watch?v=maVUOkAYlb0) | **VIZ, oficial** | TYBW 6 (372) | **inteiro**; 24-40, 44-59, 68-80. Melhor fonte de cor da Shikai |
+| [maVUOkAYlb0](https://www.youtube.com/watch?v=maVUOkAYlb0) | **VIZ, oficial** | TYBW 6 (372) | **inteiro**; 24-40, 44-59, 68-80; quadro a quadro em 32,7-34 e 51,5-54. Melhor fonte de cor da Shikai |
+| [VsUlCEnk21E](https://www.youtube.com/watch?v=VsUlCEnk21E) | **VIZ, oficial** | TYBW, compilação dele | **inteiro**; só Bankai, nada de Shikai |
 | [mlEptwvjgTw](https://www.youtube.com/watch?v=mlEptwvjgTw) | ANIMEC (fã) | TYBW, mil anos atrás | **inteiro**; 0-8, 34-42, 61-69, 76-81 |
 | [a_WmudrE9tg](https://www.youtube.com/watch?v=a_WmudrE9tg) | TedBuddy (fã) | TYBW (descrição diz 7) | 92-204 |
 | [uz00EAhCZPU](https://www.youtube.com/watch?v=uz00EAhCZPU) | Epic Anime Empire (fã) | TYBW | **inteiro**; 72-118 |

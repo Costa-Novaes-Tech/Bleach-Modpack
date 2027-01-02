@@ -15,7 +15,7 @@ in vec2 flameAt;
 in vec2 flameBorder;
 in float flameTorn;
 in float flameFace;
-flat in int flameKind;  // 0 a band, with a border on both sides; 1 a shell, whose border is given, and how deep its teeth bite into it; 2 a burning leaf; 3 light alone, without drawing; 4 living fire, for what is right before the eyes: its own noise eats it from the border and from its point, in tongues that come loose, and its border is thinner; 5 a curtain: a band with upright veins; 6 the wall: small tongues and upright threads over one closed sheet; 7 the wave of the Leque: a field of yellow with red lenses and pale sickles, lit along its end
+flat in int flameKind;  // 0 a band, with a border on both sides; 1 a shell, whose border is given, and how deep its teeth bite into it; 2 a burning leaf; 3 light alone, without drawing; 4 living fire, for what is right before the eyes: its own noise eats it from the border and from its point, in tongues that come loose, and its border is thinner; 5 a curtain: a band with upright veins; 6 the wall: small tongues and upright threads over one closed sheet; 7 the wave of the Leque: a field of yellow with red lenses and pale sickles, lit along its end; 8 the lance of the Rajada: one body, almost white, with orange only in its folds
 flat in float flameSeed;
 out vec4 fragColor;
 
@@ -100,6 +100,31 @@ void main() {
         float rim = max((1.0 - smoothstep(0.10, 0.34, left)), 0.85 * (1.0 - smoothstep(0.06, 0.24, flameFace))); h = max(h, rim * (0.74 + 0.20 * hurts)); // its end is the brightest of it (ep. 372)
         h *= 0.62 + 0.38 * smoothstep(0.0, 0.10, left); h = clamp(h, 0.05, 1.0); float thin = max(0.30 * red * hurts, full) * (1.0 - moons) * (1.0 - rim); there *= 1.0 - thin; // through the red of it one sees who is inside
         vec3 c = burning(h) * mix(vec3(1.0), vec3(1.10, 0.62, 0.34), min(1.0, thin * 1.9)); fragColor = Light > 0.5 ? shining(c, h, there) * vec4(vec3(0.60), 1.0) : over(c, there); return;
+    }
+    if (flameKind == 8) { // flameAt: along it, already run, and across it, in blocks; flameBorder: half its width there, and how deep it is notched; lead: how white; full: from its point to its tail; hot: a star, and then flameAt is its plane and full how far it reaches in thirds; inner: this is the lance itself, and how long it is in eighths
+        float white = min(1.0, flameLook.r), tail = flameLook.g, along = flameLook.a * 8.0, left; bool whole = flameLook.a > 0.01;
+        if (hot > 0.5) { // what opens where it strikes (ep. 372, 53.8 to 54.1 s): nine rays, wide where they begin and nothing where they end, melted in one shape
+            float far = max(0.05, tail * 3.0), d = length(flameAt), a = atan(flameAt.y, flameAt.x + 1e-5); left = 0.19 * far - d;
+            for (int k = 0; k < 9; k++) { float f = float(k), at = 6.2832 * (f + 0.75 * (chance(f) - 0.5)) / 9.0, reach = far * (0.42 + 0.58 * pow(chance(f + 20.0), 1.4)), ray = cos(a - at) > 0.0 && d < reach ? far * (0.105 + 0.060 * chance(f + 40.0)) * pow(1.0 - d / reach, 0.8) - d * abs(sin(a - at)) * 0.95 : -1.0, near = clamp(0.5 + (left - ray) / (0.12 * far), 0.0, 1.0); left = mix(ray, left, near) + 0.06 * far * near * (1.0 - near); }
+            if (flameTorn > 0.01) left -= flameTorn * 0.24 * far;
+            float there = smoothstep(0.0, max(0.045 * far, fwidth(left) * 1.5), left); if (there < 0.06) discard;
+            float h = (0.57 + 0.40 * smoothstep(0.0, 0.15 * far, left) + 0.10 * white * (1.0 - min(1.0, d / far)) - 0.20 * smoothstep(0.35, 1.0, d / far) + 0.10 * (texture(Sampler0, flameAt * 0.07 + flameSeed * 0.11).b - 0.5)) * (0.62 + 0.38 * smoothstep(0.0, 0.05 * far, left));
+            vec3 c = burning(clamp(h, 0.05, 1.0)); fragColor = Light > 0.5 ? shining(c, h, there) * vec4(vec3(0.62), 1.0) : over(c, there); return;
+        }
+        vec2 p = flameAt + vec2(flameSeed * 3.1, flameSeed * 5.3); vec4 wide = texture(Sampler0, p * vec2(0.055, 0.200)), fine = texture(Sampler0, p * vec2(0.110, 0.420) + vec2(0.37, 0.61));
+        if (whole) { // one shape: its body and its barbs are melted together before anything is coloured, so that no piece has a border of its own over another
+            float q = tail * along, size = min(1.0, along / 4.0), y = flameAt.y - 0.05 * sin(q * 1.3 - Time * 0.5) * smoothstep(0.1, 0.6, tail);
+            left = (tail < 0.40 ? 0.010 + 0.36 * pow(tail / 0.40, 1.7) : 0.370 - 0.27 * pow((tail - 0.40) / 0.60, 1.25)) - abs(y);
+            for (int k = 0; k < 4; k++) { float f = float(k), g = floor(Time / 3.0 + 0.37 * f), side = k == 0 || k == 2 ? 1.0 : -1.0, from = (0.95 + 0.58 * f + 0.18 * chance(f + g * 5.0)) * size, run = (1.30 + 0.60 * chance(f * 3.0 + g)) * size, lean = 0.34 + 0.16 * chance(f * 7.0 + g), e = clamp((q - from) / run, 0.0, 1.0);
+                float line = side * ((0.10 + 0.25 * min(1.0, from * 0.5)) * 0.15 + (q - from) * lean * (1.15 - 0.35 * e)), barb = q > from && q < from + run ? 0.165 * pow(1.0 - e, 0.8) * smoothstep(0.0, 0.55, q - from) - abs(y - line) * 0.93 : -1.0, near = clamp(0.5 + 5.0 * (left - barb), 0.0, 1.0); left = mix(barb, left, near) + 0.10 * near * (1.0 - near); }
+            left = min(left - 0.16 * smoothstep(0.45, 1.0, tail) * smoothstep(0.35, 0.75, fine.a), (along - q) * 0.35);
+        } else left = flameBorder.x - abs(flameAt.y) - flameBorder.y * (0.35 + 0.65 * tail) * smoothstep(0.34, 0.78, 0.55 * wide.a + 0.45 * fine.b);
+        if (flameTorn > 0.01) left = min(left, (1.02 - flameTorn * 1.06 - 0.62 * wide.b - 0.38 * fine.b) * 0.9);
+        float half2 = whole ? 0.12 : flameBorder.x, there = smoothstep(0.0, max(max(0.002, min(0.025, half2 * 0.5)), fwidth(left) * 1.5), left); if (there < 0.12) discard;
+        float deep = smoothstep(0.0, whole ? 0.30 : max(0.02, flameBorder.x), left), fold = smoothstep(0.52, 0.72, 0.62 * wide.b + 0.42 * fine.a) * (1.0 - 0.75 * deep) * (0.45 + 0.55 * smoothstep(0.1, 0.7, tail));
+        float h = 0.60 + 0.36 * deep * max(white, whole ? 1.0 : 0.5) + 0.06 * (fine.b - 0.5) - 0.30 * fold; // almost white in its heart, and orange only in its folds
+        h *= 0.46 + 0.54 * smoothstep(0.15, 1.0, left / max(0.004, min(0.055, half2 * 0.55))); h = clamp(h, 0.05, 1.0); // and then at once a strong orange: by day it is what sets it apart from the sky (ep. 372, 53.2 s)
+        vec3 c = burning(h); fragColor = Light > 0.5 ? shining(c, h, there) * vec4(vec3(0.62), 1.0) : over(c, there); return;
     }
     bool band = flameKind == 0 || flameKind == 5; // 5: a curtain, whose veins stand upright as in ep. 371
     vec2 at = vec2(flameAt.x / 16.0, flameAt.y / 5.0) + vec2(flameSeed * 0.37, flameSeed * 0.61);

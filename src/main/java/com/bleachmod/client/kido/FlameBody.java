@@ -30,12 +30,12 @@ public final class FlameBody {
 
     /** Dark against the fire, for who is in the ring; its light comes from the lamps, on the side they are. */
     public static int light(Entity who, int light) {
-        if (FlameArts.TURNING.isEmpty() && !FlameFan.any() || !(who instanceof LivingEntity)) return light; double k = ring(who, com.bleachmod.client.impact.ImpactClock.ticks()); return k < .01 ? light : LightTexture.pack((int) Mth.lerp(k, LightTexture.block(light), 2), (int) Mth.lerp(k, LightTexture.sky(light), 2));
+        if (FlameArts.TURNING.isEmpty() && !FlameFan.any() && !FlameLance.any() || !(who instanceof LivingEntity)) return light; double k = ring(who, com.bleachmod.client.impact.ImpactClock.ticks()); return k < .01 ? light : LightTexture.pack((int) Mth.lerp(k, LightTexture.block(light), 2), (int) Mth.lerp(k, LightTexture.sky(light), 2));
     }
     /** How much this body stands in the ring of someone else. */
     static double ring(Entity who, double now) {
         double k = 0; for (var t : FlameArts.TURNING.values()) { double age = now - t.start; if (t.owner == who.getId() || age < 0 || age > t.end + 10 || t.ticks < 1) continue; double[] at = t.was[Math.floorMod(t.ticks - 1, t.was.length)]; double r = Math.hypot(who.getX() - at[0], who.getZ() - at[2]); if (who.getY() - at[1] > 10 || who.getY() - at[1] < -2) continue; k = Math.max(k, smooth((r - 2.4) / .8) * (1 - smooth((r - 9.2) / 1.2)) * smooth(age / 4) * (1 - smooth((age - t.end) / 10))); }
-        return Math.max(k, FlameFan.holds(who, now));
+        return Math.max(Math.max(k, FlameFan.holds(who, now)), FlameLance.holds(who, now));
     }
     static Set<Integer> all() { return ALL.keySet(); }
     static double burns(int id, double now) { var b = ALL.get(id); return b == null ? 0 : smooth((now - b.since) / 4) * (1 - smooth((now - b.until) / 6)); }

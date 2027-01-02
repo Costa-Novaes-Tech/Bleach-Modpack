@@ -24,7 +24,7 @@ import org.lwjgl.opengl.GL30;
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 final class FlameMaterial {
-    static final int BAND = 0, SHELL = 1, LEAF = 2, LIGHT = 3, ALIVE = 4, CURTAIN = 5, WALL = 6, WAVE = 7;
+    static final int BAND = 0, SHELL = 1, LEAF = 2, LIGHT = 3, ALIVE = 4, CURTAIN = 5, WALL = 6, WAVE = 7, LANCE = 8;
     static final ResourceLocation VEINS = Reference.id("textures/kido/flame.png");
     private static ShaderInstance body; static ShaderInstance air, halo, shape;
     private FlameMaterial() { }
@@ -98,7 +98,7 @@ final class FlameMaterial {
     private static void plain(int a, int b, int d, int e, int kind, int seed) {
         FOUR[0] = a; FOUR[1] = b; FOUR[2] = d; FOUR[3] = e; if (kind == LIGHT) { for (int k = 0; k < 4; k++) { var l = L[FOUR[k]]; double p = Math.max(0, 1 - Math.abs(V[FOUR[k]])) * l.hot; int i = FOUR[k]; soft.vertex(X[i], Y[i], Z[i]).color((float) p, (float) (p * .62), (float) (p * .30), (float) (p * .7)).endVertex(); } quads++; return; }
         double stay = 1; boolean behind = NX[a] * X[a] + NY[a] * Y[a] + NZ[a] * Z[a] > 0; for (int k = 0; k < 4; k++) {
-            int i = FOUR[k]; var l = L[i]; if (kind == LEAF) { COLOUR[k] = l.hot > .66 ? TONES[4] : l.hot > .4 ? TONES[3] : TONES[1]; continue; } double reach = Math.max(.02, l.half + l.teeth * .5), side = kind == BAND || kind == ALIVE || kind == CURTAIN ? Math.abs(V[i]) / reach : 0, u = U[i] + seed * 3.7, run = .5 + .5 * Math.sin(u * 1.15 + V[i] * 2.1 + 1.3 * Math.sin(u * .41 + seed)), heat = .40 + .42 * l.full + .55 * l.lead * (.5 + .5 * run) + (run - .5) * .55 - side * side * .55;
+            int i = FOUR[k]; var l = L[i]; if (kind == LEAF) { COLOUR[k] = l.hot > .66 ? TONES[4] : l.hot > .4 ? TONES[3] : TONES[1]; continue; } double reach = Math.max(.02, l.half + l.teeth * .5), side = kind == BAND || kind == ALIVE || kind == CURTAIN || kind == LANCE ? Math.abs(V[i]) / reach : 0, u = U[i] + seed * 3.7, run = .5 + .5 * Math.sin(u * 1.15 + V[i] * 2.1 + 1.3 * Math.sin(u * .41 + seed)), heat = .40 + .42 * l.full + .55 * l.lead * (.5 + .5 * run) + (run - .5) * .55 - side * side * .55;
             double torn = behind ? Math.max(l.torn, l.inner) : l.torn; if (behind && l.inner > 1.5) stay = -1; stay = Math.min(stay, 1.02 - torn - (1 - (kind == BAND || kind == CURTAIN ? Math.pow(Math.abs(V[i]) / reach, 2) : run)) * torn * .9 - .25 * torn * run); COLOUR[k] = tone(heat);
         }
         if (stay < 0) return; for (int k = 0; k < 4; k++) { int i = FOUR[k], c = COLOUR[k]; out.vertex(X[i], Y[i], Z[i]).color(c >> 16 & 255, c >> 8 & 255, c & 255, 255).endVertex(); } quads++;

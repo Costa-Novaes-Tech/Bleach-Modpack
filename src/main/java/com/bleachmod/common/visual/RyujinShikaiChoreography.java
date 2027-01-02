@@ -8,14 +8,14 @@ import static com.bleachmod.common.visual.FrostChoreography.*;
  * He is old and heavy: few movements, all of them whole, and then he stands still while the fire does the rest. No damage, reach or time of the rule lives here.
  */
 public final class RyujinShikaiChoreography {
-    public static final String RELEASE = "release", TAIMATSU = "taimatsu", FAN = "fan", /** The same blow with the left hand: the fire goes from his right to his left whoever he is, so that hand comes from across his chest. */ FAN_BACK = "fan_back", DOWN = "down", ACROSS = "across", RISING = "rising";
+    public static final String RELEASE = "release", TAIMATSU = "taimatsu", FAN = "fan", /** The same blow with the left hand: the fire goes from his right to his left whoever he is, so that hand comes from across his chest. */ FAN_BACK = "fan_back", LANCE = "lance", DOWN = "down", ACROSS = "across", RISING = "rising";
     /** In the sheets of the blows the blade arrives on this tick, and they end on that one; the swing of the game is laid over them. */
     public static final double LANDS = 6, BLOW = 16;
     private RyujinShikaiChoreography() { }
 
     /** Ticks of the picture only. The release goes on after the rule gives the body back, and the Taimatsu as long as it turns, while he does nothing else. */
-    public static int length(String kind) { return switch (kind) { case RELEASE -> 46; case TAIMATSU -> TaimatsuPath.LASTS + 14; case FAN, FAN_BACK -> 34; default -> (int) BLOW; }; }
-    /** Ticks the rule keeps him. */ public static int busy(String kind) { return kind.equals(RELEASE) ? RyujinReleasePose.LASTS : kind.equals(TAIMATSU) ? 18 : fan(kind) ? 22 : 0; }
+    public static int length(String kind) { return switch (kind) { case RELEASE -> 46; case TAIMATSU -> TaimatsuPath.LASTS + 14; case FAN, FAN_BACK -> 34; case LANCE -> 26; default -> (int) BLOW; }; }
+    /** Ticks the rule keeps him. */ public static int busy(String kind) { return kind.equals(RELEASE) ? RyujinReleasePose.LASTS : kind.equals(TAIMATSU) ? 18 : fan(kind) ? 22 : kind.equals(LANCE) ? 16 : 0; }
     public static boolean fan(String kind) { return kind.equals(FAN) || kind.equals(FAN_BACK); }
     /** Which of the sheets goes with a swing of Better Combat, or null. */
     public static String blow(String clip) { return clip == null ? null : clip.contains("vertical") || clip.contains("slam") ? DOWN : clip.contains("uppercut") ? RISING : clip.contains("horizontal") || clip.contains("swipe") ? ACROSS : null; }
@@ -83,6 +83,20 @@ public final class RyujinShikaiChoreography {
             rest(34)};
     }
 
+    // Ep. 372, 51.5 to 52.6 s: one heavy step, the sword drawn behind him, its point on the ground; and the fire goes past him. Where his arm ends is not shown there: that it points at whom he burns is ours.
+    private static final double[][] LANCING;
+    static {
+        double[] trail = v(.36, -.46, -.81), free = v(-.44, .66, -.60), drag = v(.16, -.52, -.84), past = v(.34, -.06, -.94), aim = v(.12, .97, -.18), back = v(-.62, -.56, -.55);
+        LANCING = new double[][]{rest(0),
+            row(2.4, OUT, trail, free, drag, -.46, .24, -.40, .08, .46, .10, .02, .24),
+            row(4.6, SOFT, v(.34, -.48, -.81), v(-.40, .70, -.58), v(.14, -.50, -.855), -.58, .30, -.56, .10, .66, .12, .02, .31),
+            row(5.5, IN, past, v(-.60, .20, -.76), v(.14, -.10, -.985), -.18, .34, -.58, .10, .66, .12, 0, .28),
+            row(6.3, LINEAR, v(.26, .74, -.62), v(-.64, -.22, -.73), v(.06, .90, -.43), .18, .32, -.60, .10, .68, .12, -.02, .28),
+            row(7.6, OUT, aim, back, v(0, .985, .17), .40, .24, -.62, .10, .70, .12, -.04, .27),
+            row(14, SOFT, v(.12, .96, -.24), back, v(0, .99, .12), .36, .22, -.60, .10, .68, .12, -.03, .26),
+            rest(26)};
+    }
+
     // Both hands over the head and straight down, with all his weight.
     private static final double[][] FALLING = {rest(0),
         row(3.7, OUT, v(-.44, .22, .87), v(.44, .28, .85), v(.06, -.72, .69), -.06, -.10, -.34, .08, .34, .08, 0, .05),
@@ -108,7 +122,7 @@ public final class RyujinShikaiChoreography {
         row(10.5, SOFT, v(.32, .40, .86), v(-.66, -.38, -.65), v(.17, .02, .98), -.28, -.07, -.30, .10, .38, .12, -.04, .04), rest(BLOW)};
 
     private static double[] sheet(String kind, double t) {
-        var now = keys(switch (kind) { case RELEASE -> RELEASING; case TAIMATSU -> TURNING; case FAN -> FANNING; case FAN_BACK -> FANNING_BACK; case DOWN -> FALLING; case ACROSS -> OPENING; default -> CLIMBING; }, t);
+        var now = keys(switch (kind) { case RELEASE -> RELEASING; case TAIMATSU -> TURNING; case FAN -> FANNING; case FAN_BACK -> FANNING_BACK; case LANCE -> LANCING; case DOWN -> FALLING; case ACROSS -> OPENING; default -> CLIMBING; }, t);
         if (kind.equals(TAIMATSU) && t > STANDS && t < TaimatsuPath.LASTS) { double breath = Math.sin((t - STANDS) * .105); now[12] += .012 * breath; now[4] += .010 * breath; now[7] += .010 * breath; } // he only breathes
         return now;
     }
@@ -135,10 +149,14 @@ public final class RyujinShikaiChoreography {
     private static final double[][] FAN_BACK_HAND = {idle(0),
         hand(2.4, OUT, -.16, .60, -.44, -.86, -.34, .10), hand(4.4, SOFT, -.22, .58, -.44, -.84, -.42, .10), hand(5.8, IN, -.14, .70, -.40, -.94, .30, .02), hand(7.2, LINEAR, .16, .92, -.38, -.46, .88, .02), hand(8.6, LINEAR, .56, .84, -.38, .70, .71, .02), hand(10.2, OUT, .80, .66, -.42, .95, .24, .06),
         low(20, SOFT, .78, .68, -.46, .92, .34, .10), idle(31)};
+    /** Low and behind to the right, along the ground past the foot of the view, and then straight out before him, under the middle: he points, and the view is free. */
+    private static final double[][] LANCE_HAND = {idle(0),
+        hand(2.4, OUT, .74, .46, -.52, .30, -.70, -.62), hand(4.6, SOFT, .78, .42, -.54, .26, -.74, -.60), hand(5.6, IN, .60, .66, -.62, .16, .40, -.90), hand(6.4, LINEAR, .40, .94, -.52, .02, .97, -.22), hand(7.6, OUT, .30, 1.10, -.40, -.06, .985, .12),
+        low(13, SOFT, .32, 1.02, -.46, -.05, .985, .10), idle(24)};
     private static double[] other(double tick, int ease, double right, double ahead, double up) { return new double[]{tick, ease, right, up, -ahead}; }
     private static final double[][] RELEASE_OTHER = {other(11.6, SOFT, -.60, .50, -1.0), other(14, SOFT, -.30, .80, -.55), other(16.4, SOFT, -.30, .80, -.55), other(18.4, OUT, -1.0, .60, -.60), other(20, SOFT, -1.1, .5, -1.1)};
     private static final double[][] TAIMATSU_OTHER = {other(0, SOFT, -.50, .50, -.95), other(1.3, OUT, -.20, .60, -.50), other(1.9, SOFT, -.22, .58, -.50), other(3.4, SOFT, -.70, .50, -.80), other(5, SOFT, -.9, .5, -1.1)};
-    public static double[] firstPerson(String kind, double age, double[] rest) { var now = filled(kind.equals(RELEASE) ? RELEASE_HAND : kind.equals(FAN) ? FAN_HAND : kind.equals(FAN_BACK) ? FAN_BACK_HAND : TAIMATSU_HAND, age, rest); var out = new double[6]; System.arraycopy(now, 2, out, 0, 6); return out; }
+    public static double[] firstPerson(String kind, double age, double[] rest) { var now = filled(kind.equals(RELEASE) ? RELEASE_HAND : kind.equals(FAN) ? FAN_HAND : kind.equals(FAN_BACK) ? FAN_BACK_HAND : kind.equals(LANCE) ? LANCE_HAND : TAIMATSU_HAND, age, rest); var out = new double[6]; System.arraycopy(now, 2, out, 0, 6); return out; }
     /** Where the free hand is, right handed, or null while it is out of the view. */
-    public static double[] otherHand(String kind, double age) { if (fan(kind)) return null; var rows = kind.equals(RELEASE) ? RELEASE_OTHER : TAIMATSU_OTHER; if (!(age > rows[0][0]) || age >= rows[rows.length - 1][0]) return null; var now = keys(rows, age); return new double[]{now[2], now[3], now[4]}; }
+    public static double[] otherHand(String kind, double age) { if (fan(kind) || kind.equals(LANCE)) return null; var rows = kind.equals(RELEASE) ? RELEASE_OTHER : TAIMATSU_OTHER; if (!(age > rows[0][0]) || age >= rows[rows.length - 1][0]) return null; var now = keys(rows, age); return new double[]{now[2], now[3], now[4]}; }
 }
