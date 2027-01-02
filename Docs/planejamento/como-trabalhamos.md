@@ -40,7 +40,7 @@ Uma pasta tem um dono por vez. Quem não é o dono trabalha em `~/bleach-rascunh
 
 ## 2. Como ver a obra
 
-**Regra do usuário:** ver as cenas de verdade. Resumo em texto não conta, e um quadro solto só prova aquele instante.
+**Regra do usuário:** ver as cenas de verdade, e não por cima ("tem que ver mesmo", 01/01/2027). Resumo em texto não conta, um quadro solto só prova aquele instante, e folha geral com poucos quadros serve para achar a cena, não para dizer que ela foi vista. O tempo gasto vendo a obra não é problema.
 
 **Ordem das fontes**
 1. **Canais oficiais**, como o da VIZ no YouTube. Têm quase só a *Thousand-Year Blood War*.
@@ -58,10 +58,11 @@ Uma pasta tem um dono por vez. Quem não é o dono trabalha em `~/bleach-rascunh
 
 **Passo a passo**
 1. Listar capítulo e episódio de cada técnica.
-2. Ver a cena inteira numa folha de quadros, um a cada poucos segundos.
-3. Ampliar o golpe: um quadro a cada 0,2 s, do preparo ao fim.
+2. Ver o vídeo do começo ao fim, com um quadro a cada 1 ou 2 segundos.
+3. Ampliar **todo** trecho que será usado: um quadro a cada 0,2 s, do preparo ao fim, grande o bastante para ler traço, sombra e material.
 4. Anotar corpo, caminho da arma, cor, material, tempo de pausa, reação do alvo e cenário.
-5. Escrever três listas: **visto**, **só lido**, **não encontrado**. "A obra não mostra" só vale depois de ver a cena inteira.
+5. Escrever quatro listas: **visto inteiro**, **visto em parte**, **só lido**, **não encontrado**. "A obra não mostra" só vale para o que foi visto inteiro, dizendo quais vídeos foram.
+   - Vídeo marcado "só folha geral" no [mapa da obra](mapa-obra/) conta como não visto. Quem for usar aquela espada vê o vídeo inteiro antes e atualiza a tabela.
 6. Escolher de 3 a 5 traços que não podem faltar e dizer o que é adaptação nossa.
 7. Comparar lado a lado antes de chamar de fiel.
 
