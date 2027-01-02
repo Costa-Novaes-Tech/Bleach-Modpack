@@ -90,9 +90,10 @@ final class DragonShow {
     /** Three axes of the drawing, each with its length. */
     private static void turn(double ax, double ay, double az, double a, double bx, double by, double bz, double b, double cx, double cy, double cz, double c) { axes(dx(ax, ay) * a, az * a, dz(ax, ay) * a, dx(bx, by) * b, bz * b, dz(bx, by) * b, dx(cx, cy) * c, cz * c, dz(cx, cy) * c); }
     private static double ink(double width, double away, double flash) { return width * Math.min(1, Math.max(.12, (away - .2) / 2.6)) * Math.max(0, 1 - 1.35 * flash) + (away > 6 ? (away - 6) * .0005 : 0) * (1 - flash); }
+    /** The crystal of the anime of today is darker than the ice this dragon was sculpted for: all of it goes so much down the scale, and its edges stay white. */ private static final double DEEPER = .30; /** Less for whom it comes at, who sees its shaded side: he would be in the dark; and not at all from inside it. */ private static double deeper() { return bare ? 0 : near > 0 ? .08 : DEEPER; }
     /** {@code phase}: ticks its inside is ahead of the others, so that no two pieces show the same bands. */
     private static void ice(KidoMesh m, double heat, double flash, double torn, double phase, double ink, double away) {
-        flash = Math.min(flash, white); put(m, ICE, ICY, torn, (time + phase) / 4, 0, heat / 2, flash, 0); if (torn < .3 && !far && !bare && (ink = ink(ink, away, flash)) > .001) put(m, INK, ICY, 0, 0, ink, 0, 1, 0);
+        flash = Math.min(flash, white); put(m, ICE, SHARD, torn, (time + phase) / 4, 0, (heat * .90 - deeper()) / 2, flash, 0); if (torn < .3 && !far && !bare && (ink = ink(ink, away, flash)) > .001) put(m, INK, SHARD, 0, 0, ink, 0, 1, 0);
     }
     private static final double[] W = new double[9];
     /** Two directions across a way: W 0-2 is the way itself, 3-5 and 6-8 the others. */
@@ -116,7 +117,7 @@ final class DragonShow {
         var c = D.course; Vector3d eye = null; if (own) { double x = camX - D.from.x, z = camZ - D.from.z; eye = new Vector3d((-D.fz * x + D.fx * z) * D.side, D.fx * x + D.fz * z, camY - D.from.y); }
         var body = new Body(t, c, eye); double halo = 1 - .5 * night(), dim = dim(t, c), length = body.length; double[] q = Q; R.clear();
         for (int i = 0; i < RINGS; i++) { double b = LENGTH * i / (RINGS - 1); body.at(Math.min(b, length), q); double w = b > length ? .0005 : q[12], lit = Math.min(white, light(t, b, c)); R.add(wx(q[0], q[1]), wy(q[2]), wz(q[0], q[1]), w, w, q[13] * Math.max(.05, 1 - 1.35 * lit), dx(q[6], q[7]), q[8], dz(q[6], q[7]), dx(q[9], q[10]), q[11], dz(q[9], q[10])); R.lit[R.n - 1] = (float) lit; }
-        along(R); put(BODY, ICE, ICY, 0, t / 4, 0, dim / 2, 0, 0); if (!far && !bare) put(BODY, INK, ICY, 0, 0, .028, 0, 1, 0); if (!bare) put(BODY, HALO, ICY, 0, 0, .14, 0, .46 * halo, 0);
+        along(R); put(BODY, ICE, SHARD, 0, t / 4, 0, (dim - deeper()) / 2, 0, 0); if (!far && !bare) put(BODY, INK, SHARD, 0, 0, .028, 0, 1, 0); if (!bare) put(BODY, HALO, ICY, 0, 0, .14, 0, .46 * halo, 0);
         double step = far ? .70 : .44, bold = far ? 1.43 : 1;
         for (int k = 0; k < ROWS.length; k++) for (int i = 0, n = (int) (LENGTH / step); i < n; i++) { // leaves, from the head to the tail
             double b = .10 + (i + SHIFT[k]) * step; int sd = k * 100 + i; if (b > length - .15) break; if (chance(sd * 11L) < .30) continue; body.at(b, q); double r = q[12], g = (.62 + .5 * chance(sd * 3L)) * Math.min(1.06, r / BIG / .46 + .18) * (.30 + .70 * q[13]) * BIG * bold, lift = chance(sd * 5L), a = Math.toRadians(ROWS[k] + 9 * (chance(sd) - .5)), ca = Math.cos(a), sa = Math.sin(a); boolean side = Math.abs(ROWS[k]) > 80;

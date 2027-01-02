@@ -64,6 +64,8 @@ public final class BladeTrail {
     }
     /** The blade was drawn just now on a body in the world, and not in the hand of the first person view. */
     public static boolean onBody(int id) { var t = TRACKS.get(id); return t != null && t.count > 0 && !t.view && Math.abs(clock(id, Minecraft.getInstance().getFrameTime()) - t.time[t.head]) < .6; }
+    /** This blade is in the part of its blow that leaves a trail. */
+    public static boolean cutting(int id) { var t = TRACKS.get(id); return t != null && t.count > 0 && t.cut[t.head]; }
     /** Was this blade on screen just now? */
     static boolean drawn(int id, double now) { var t = TRACKS.get(id); return t != null && t.count > 1 && t.shape != null && Math.abs(now - t.time[t.head]) < 1.5; }
     /** Walks the strike that already happened when the server answers; true when the blade is past the body, or has stopped. */

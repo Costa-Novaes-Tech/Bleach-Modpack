@@ -17,8 +17,10 @@ Sete vídeos trazidos pelo usuário: "o objetivo não é copiar, mas entender o 
 | [DhZZkqrIIs5](https://www.instagram.com/reel/DhZZkqrIIs5/) (18 s) | Rokusei Works: dragão da 10ª Forma da Água, original e refeito | Na página, 60 quadros |
 | [Dhd4pgCSuec](https://www.instagram.com/reel/Dhd4pgCSuec/) (30 s) | Hakicraft: dez poderes de One Piece | Na página, 142 quadros |
 | [DhQB_T5R8gs](https://www.instagram.com/reel/DhQB_T5R8gs/) (46 s) | Candletales: um corte de espada em sete camadas, no Unity | Na página, 135 quadros |
+| [DhplTgyhyNB](https://www.instagram.com/reel/DhplTgyhyNB/) (38 s) | God Wand: aura, coluna de energia e esfera gigante | Inteiro na página, 0,5 s; começo, aura e esfera a 0,2 ou 0,3 s |
+| [DhgqUNBi1qf](https://www.instagram.com/reel/DhgqUNBi1qf/) (39 s) | Mod sem nome (canal cloudgamesid): pressão invisível que arranca o chão | Inteiro na página, 0,5 s; os dois estouros a 0,12 e 0,17 s |
 
-Os três últimos entraram em 01/01/2027. A régua de acabamento continua sendo a dos sete primeiros.
+Os cinco últimos entraram em 01/01/2027. A régua de acabamento continua sendo a dos sete primeiros.
 
 **Limites:** áudio não ouvido. São vídeos de divulgação, com shader e edição; não provam desempenho nem controle em jogo. O BleachCraft Rebirth roda em Minecraft mais novo que o nosso.
 
@@ -106,3 +108,21 @@ Uma **prova do dragão da Shikai da Hyōrinmaru** nesse patamar, desenhada a par
 | Casca de vento e linha de impacto em volta do corte | Candletales, 22 a 34 s | As duas camadas que faltam no nosso corte |
 
 **Não levar:** estampa ou cor que cobre a tela, círculo vermelho no chão, anéis empilhados, espuma em caracol, placa grande com o nome do golpe.
+
+## 8. Dois vídeos para o Reiatsu (01/01/2027)
+Trazidos pelo usuário. Servem ao bloco **Reiatsu e movimento** (hoje só existe a barra, e ninguém "acende" nem pesa sobre os outros), à pressão e ao tapa-olho da Nozarashi e ao Cero. O desenho continua saindo da obra.
+
+| O que se vê | Onde | Para nós |
+|---|---|---|
+| O dia escurece em 0,4 s, antes de qualquer luz | God Wand, 0,1 a 0,5 s | Faz luz clara aparecer de dia. Resolve a caveira e a coluna da Nozarashi |
+| O chão vira placas rachadas em volta dos pés, e a luz corre pelas frestas | God Wand, 0,7 a 2,9 s | O peso do Reiatsu, no lugar de anel no chão |
+| Aura em véus: fitas claras e transparentes que sobem atrás e dos lados, com o corpo livre na frente | God Wand, 9 a 11,6 s | O melhor exemplo de aura que temos: o dono nunca some |
+| Coluna de miolo branco, borda colorida e fios verticais que correm; o corpo fica como silhueta minúscula | God Wand, 3,3 a 8,6 s | Coluna do tapa-olho e das liberações |
+| A coluna sobe e se solta do chão para acabar | God Wand, 8,6 a 8,8 s | Fim com direção, sem apagar por igual |
+| O céu inteiro é puxado para a esfera, e a luz dela pinta o chão | God Wand, 23 a 31 s | Cero do Gillian e dos Hollows grandes |
+| Depois do clarão sobra um corpo de chama com veios, que se desmancha por 3 s | God Wand, 31,6 a 36 s | Fim de explosão |
+| **Pressão sem cor nenhuma:** primeiro a relva e as flores tremem, e os bichos recuam | cloudgamesid, 9 a 20 s | Pressão espiritual: quem conta a força é o mundo |
+| Um piscar de ar torcido no corpo, e 0,2 s depois o chão se solta | cloudgamesid, 22,7 a 23 s; 28,1 a 28,5 s | Aviso curto antes do estouro |
+| O chão sobe em **pedaços grandes e inteiros**, tombando devagar, com migalhas em volta; debaixo dele sobra um pilar de grama | cloudgamesid, 22,9 a 24,2 s; 30 a 35,9 s | Ponto 5 da régua. Pode ser só imagem, com o terreno no lugar |
+
+**Não levar:** anéis claros no chão e no ar repetidos o tempo todo (God Wand), que leem como magia; quadro preto e branco, que o usuário já recusou em outras técnicas; aura ligada sempre, que em Bleach só aparece quando alguém solta o poder; cratera permanente; zoom de vários segundos no rosto.

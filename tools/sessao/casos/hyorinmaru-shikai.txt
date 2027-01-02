@@ -1,0 +1,31 @@
+# The form of the Shikai of Hyorinmaru: the release, the sword with its chain, standing, walking and running, the common blow, the ice dragon in the crystal of today, and how it ends. By day and by night.
+lib_frente hyorinmaru sealed release 76 stage/-1.1/1.55/3.9/0/1.45/0 6 targets=0;flash=FULL
+lib_lado hyorinmaru sealed release 76 stage/-6/2.0/8/0/2.6/0 6 targets=0;flash=FULL
+lib_fp hyorinmaru sealed release 64 first 6 targets=1;gui=true;flash=FULL
+lib_noite hyorinmaru sealed release 70 stage/-1.9/1.5/4.4/0/1.35/0 6 targets=0;flash=FULL;night=true
+lib_ceu hyorinmaru sealed release 50 stage/1.5/.5/-6.5/0/3.9/0 6 targets=0;flash=FULL
+parado hyorinmaru shikai combo@900 90 stage/-1.5/1.25/2.5/0/.95/0 6 targets=0;flash=FULL
+parado_noite hyorinmaru shikai combo@900 50 stage/-1.5/1.25/2.5/0/.95/0 6 targets=0;flash=FULL;night=true
+guarda hyorinmaru shikai combo@900 40 stage/-.5/1.25/1.5/0/1.15/0 6 targets=0;flash=FULL
+anda hyorinmaru shikai combo@900 90 track 2.2 targets=0;tour=true;flash=FULL
+corre hyorinmaru shikai run44 74 track 4 foes=0;flash=FULL
+fp_parado hyorinmaru shikai combo@900 30 first 6 targets=1;gui=true;flash=FULL
+golpe_lado hyorinmaru shikai combo@8 74 stage/-4.2/1.9/2.2/0/1.1/.8 2.2 targets=1;flash=FULL
+golpe_costas hyorinmaru shikai combo@8 74 native 2.2 targets=1;gui=true;flash=FULL
+golpe_fp hyorinmaru shikai combo@8 74 first 2.2 targets=1;gui=true;flash=FULL
+golpe_noite hyorinmaru shikai combo@8 74 stage/-4.2/1.9/2.2/0/1.1/.8 2.2 targets=1;flash=FULL;night=true
+d_lado hyorinmaru shikai s1 84 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;flash=FULL
+d_fp hyorinmaru shikai s1 84 first 9 targets=1;pitch=4;gui=true;flash=FULL
+d_alvo hyorinmaru shikai s1 50 stage/0/1.62/14.9/0/1.45/0 9 targets=3;line=true;eyes=2;flash=FULL
+d_noite hyorinmaru shikai s1 84 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;night=true;flash=FULL
+# Other conditions: a low ceiling, snow, the left hand, reduced motion, the end of the form, and the Bankai released over it.
+lib_teto hyorinmaru sealed release 50 stage/-1.7/1.3/5/0/1.4/0 6 targets=0;flash=FULL;block=low
+lib_degrau hyorinmaru sealed release 50 stage/-3.4/2.0/4.4/0/.9/0 6 targets=0;flash=FULL;block=step
+golpe_neve hyorinmaru shikai combo@8 50 stage/-4.2/1.9/2.2/0/1.1/.8 2.2 targets=1;flash=FULL;snow=true
+canhoto hyorinmaru sealed release 50 stage/1.9/1.5/4.4/0/1.35/0 6 targets=0;flash=FULL;hand=left
+calmo hyorinmaru sealed release 60 stage/-1.9/1.5/4.4/0/1.35/0 6 targets=0;motion=true;particles=MINIMAL;flash=OFF
+fim hyorinmaru shikai seal@12 40 stage/-1.7/1.3/2.9/0/1.0/0 6 targets=0;flash=FULL
+perto hyorinmaru sealed release 40 stage/-1.5/1.6/3.0/0/1.25/0 6 targets=0;flash=FULL
+noite_fp hyorinmaru sealed release 40 first 6 targets=1;gui=true;night=true;flash=FULL
+corta hyorinmaru sealed release,away@19 40 stage/-1.3/1.5/2.6/0/1.2/0 6 targets=0;flash=FULL
+corta_fp hyorinmaru sealed release,away@19 40 first 6 targets=1;gui=true;flash=FULL

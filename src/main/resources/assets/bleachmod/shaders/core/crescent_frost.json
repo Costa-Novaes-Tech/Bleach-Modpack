@@ -1,0 +1,25 @@
+{
+ "blend": {
+  "func": "add",
+  "srcrgb": "one",
+  "dstrgb": "1-srcalpha"
+ },
+ "vertex": "bleachmod:own_sheet",
+ "fragment": "bleachmod:crescent_frost",
+ "attributes": [
+  "Position"
+ ],
+ "samplers": [
+  {
+   "name": "Noise"
+  }
+ ],
+ "uniforms": [
+  { "name": "Shape", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+  { "name": "Closed", "type": "float", "count": 1, "values": [ 0.0 ] },
+  { "name": "Broken", "type": "float", "count": 1, "values": [ -1.0 ] },
+  { "name": "Power", "type": "float", "count": 1, "values": [ 0.0 ] },
+  { "name": "Day", "type": "float", "count": 1, "values": [ 1.0 ] },
+  { "name": "Flash", "type": "float", "count": 1, "values": [ 1.0 ] }
+ ]
+}

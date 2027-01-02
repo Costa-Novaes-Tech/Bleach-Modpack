@@ -69,6 +69,7 @@ public final class BleachClient {
         event.enqueueWork(com.bleachmod.client.model.SenbonHakuteikenVisuals::init);
         event.enqueueWork(com.bleachmod.client.model.ShunpoVisuals::init);
         event.enqueueWork(com.bleachmod.client.kido.DaigurenBody::init);
+        event.enqueueWork(com.bleachmod.client.kido.CrescentBody::init);
         event.enqueueWork(com.bleachmod.client.cinematic.CinematicDirector::init);
         event.enqueueWork(com.bleachmod.client.cinematic.BenihimeEntranceClient::init);
         event.enqueueWork(com.bleachmod.client.cinematic.HyorinmaruCinematicClient::init);

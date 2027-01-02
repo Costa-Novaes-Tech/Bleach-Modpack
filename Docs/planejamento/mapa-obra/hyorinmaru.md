@@ -16,14 +16,19 @@ Só anime, visto na página do YouTube. Os tempos são do vídeo, em segundos. O
 | HAL2 | HVvNHPQt6dA | ArtScifer | fã | Mesma luta | só folha geral |
 | KOGA | pZzCz1gwjDY | Lost Senpai | fã | Contra Koga e Dalk (Bount). Episódio não confirmado; não sei se é o 104 | 60-215 |
 | LUP | EXhvJNR-xJA | Lost Senpai | fã | Contra Luppi e Yammy | 100-137, 228-268 |
-| BAZ | 3G18V4j1IlM | Wavyylays | fã | TYBW, contra Bazz-B | 36-134 |
-| CAN | xeFPm5t-ijc | Ivan Doktora | fã | TYBW, contra Cang Du | 30-52, 92-101 |
-| RET | m4cmnq86_ho | vizmedia | oficial | TYBW, Bankai recuperada | só folha geral |
-| REV | nuNaup-htto | vizmedia | oficial | TYBW, revelação da Bankai completa | só folha geral |
-| NOT | R4gY724j-TY | vizmedia | oficial | TYBW, The Calamity ep. 4 (pela descrição) | só folha geral |
-| ADU | vNaaFhteKkg | Zion VFX | fã | Forma adulta contra Gerard. "Episódio 4", pela descrição | 14-95 |
+| BAZ | 3G18V4j1IlM | Wavyylays | fã | TYBW, contra Bazz-B. Sem a fala de liberação, sem corrente, sem dragão | visto inteiro em 01/01/2027; 18-25, 36-134 |
+| CAN | xeFPm5t-ijc | Ivan Doktora | fã | TYBW, contra Cang Du. Sem a fala de liberação, sem corrente, sem dragão | visto inteiro em 01/01/2027; 15,6-25,4, 30-52, 92-101 |
+| RET | m4cmnq86_ho | vizmedia | oficial | TYBW, Bankai recuperada. **Dragão em 44,9 a 47,1 s, atrás dele**; fita de gelo no braço, 31 a 35 s; gelo que se parte, 63 a 69 s | visto inteiro em 01/01/2027; 0-3,8, 44,2-48,2, 58,8-68,6 |
+| REV | nuNaup-htto | vizmedia | oficial | TYBW, revelação da Bankai completa. Sem dragão | visto inteiro em 01/01/2027 |
+| NOT | R4gY724j-TY | vizmedia | oficial | TYBW, The Calamity ep. 4 (pela descrição). A mesma cena do REV, dublada. Sem dragão | visto inteiro em 01/01/2027; 4,4-5,9 |
+| ADU | vNaaFhteKkg | Zion VFX | fã | Forma adulta contra Gerard. "Episódio 4", pela descrição. Sem dragão | visto inteiro em 01/01/2027; 14-95 |
 | ADU2 | foQ1PYjY0RI | Anime Footage | fã | Mesmas cenas | só folha geral |
 | FIL | K7VqZFGqJBU | SuperBleachHD | fã | Filme, contra Kusaka | 330-430 |
+| MEE | gTpLXhthsk4 | vizmedia | oficial | TYBW, entra contra o Bazz-B já liberado. Guarda em 36-40 | visto inteiro em 01/01/2027 |
+| YYK | YYk2-Qlykxw | vizmedia | oficial | TYBW, versão zumbi. Onda de gelo em 25-26 | visto inteiro em 01/01/2027 |
+| HEE | HeefsPEUn1U | vizmedia | oficial | TYBW, versão zumbi, Bankai. Material do gelo de perto em 33 | visto inteiro em 01/01/2027; 30,8-35,8 |
+| MXL | MXLXAovN2gQ | Anime Epic Moment | fã | TYBW, versão zumbi. Corte que levanta a onda, 4,6-6,6 | visto inteiro em 01/01/2027; 4,4-6,8 |
+| KIU | KIuCMWl0-6Y | suNyfAnime | fã | TYBW, versão zumbi contra o Mayuri | visto inteiro em 01/01/2027, um quadro a cada 2 s |
 
 Descartado: jUWd5a4nL_I (é o jogo *Rebirth of Souls*). Nenhum vídeo bloqueado.
 

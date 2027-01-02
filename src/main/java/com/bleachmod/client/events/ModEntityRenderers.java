@@ -64,7 +64,6 @@ public class ModEntityRenderers {
             EntityRenderersEvent.RegisterLayerDefinitions event
     ) {
         com.bleachmod.client.spirit.ZanpakutoSpiritRenderer.register(event);
-        event.registerLayerDefinition(com.bleachmod.client.model.IceArmorLayer.LAYER, com.bleachmod.client.model.IceArmorLayer::createLayer);
         event.registerLayerDefinition(com.bleachmod.client.model.ZanpakutoSheathLayer.LAYER, com.bleachmod.client.model.ZanpakutoSheathLayer::createLayer);
     }
 
@@ -74,8 +73,6 @@ public class ModEntityRenderers {
         for (String skin : event.getSkins()) {
             var renderer = event.getSkin(skin);
             if (renderer instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer playerRenderer) {
-                playerRenderer.addLayer(new com.bleachmod.client.model.IceArmorLayer(playerRenderer,
-                    event.getEntityModels().bakeLayer(com.bleachmod.client.model.IceArmorLayer.LAYER)));
                 playerRenderer.addLayer(new com.bleachmod.client.particle.HakuteikenLight.Anchor(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.kido.DaigurenBody.Anchor(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.berserk.BerserkSkinLayer(playerRenderer));
