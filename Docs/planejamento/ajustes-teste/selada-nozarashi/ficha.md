@@ -1,6 +1,7 @@
 # Nozarashi selada: ficha de produção (30/12/2026)
 
 **Estado: aprovada pelo usuário em 31/12/2026**, com as recomendações das oito perguntas (seção 9) e dois ajustes na primeira pessoa (abaixo). **Programada em 01/01/2027, à espera do teste do usuário:** o que saiu no jogo está na [seção 11](#11-como-ficou-no-jogo-01012027).
+**Corrigida em 02/01/2027 pela conferência com a obra:** vale a [seção 12](#12-correções-pela-conferência-com-a-obra-02012027). Onde as seções 3, 4, 6, 7, 8 e 11 discordarem dela, vale a 12.
 [Prancha](prancha.jpg) · [Prévia em vídeo](previa.mp4), feita no Mac em 31/12 com o gerador de `gerador/` · Como é hoje: [gravação](../selada-nozarashi-antes.jpg)
 
 | Espaço | Nome (fica) | O que muda na imagem | Papel, igual ao de hoje |
@@ -283,3 +284,68 @@ O tempo cabe no teto na mediana, menos na 2 em primeira pessoa (0,41). **As face
 - **4, primeira pessoa:** as mãos cobrem a fenda do chão por uns 10 ticks depois do golpe.
 - **1 e 4:** as lascas do chão são menores e menos brancas que as do desenho.
 - **Ao lado da Shikai:** a Shikai ainda usa as partículas vermelhas antigas. É maior, mas agora parece menos acabada que a selada. Ela não entrava neste trabalho.
+
+## 12. Correções pela conferência com a obra (02/01/2027)
+![Antes e agora](jogo-antes-agora-2.jpg)
+
+[Noite, canhoto, conforto e longe](jogo-variacoes-2.jpg) · Vídeos novos, com o som do jogo: [Corte Brutal](jogo-1-corte-brutal.mp4), [Pressão Espiritual](jogo-2-pressao.mp4), [Tapa-olho](jogo-3-tapa-olho.mp4), [Kendō](jogo-4-kendo.mp4). Eles tomaram o lugar dos de 01/01. A folha com os quadros da obra ao lado fica fora do repositório, em `~/bleach-rascunho/noza-selada/folha-final.jpg`.
+
+A lista veio da conferência das cenas vistas inteiras, aprovada pelo usuário em 01/01/2027. A sessão diretora reviu as folhas em 02/01 e pediu três ajustes: poeira do Kendō, contraste da caveira e lâmina mais escura. Todos entraram.
+
+| Nº | O que era | O que é agora | Cena |
+|---|---|---|---|
+| **1** | Reiatsu em línguas amarelas com contorno de tinta | Luz: miolo branco, borda limão, nenhum contorno. Clareia o chão e os corpos | ep. 39, 201, 244 |
+| **2** | Caveira desenhada e parada | Nasce nos dentes, fica brava, fica oca e derrete. Escorridos de amarelo fundo entre a testa e os dentes | ep. 39, 201 |
+| **3** | Corte Brutal em 6 ou 7 linhas finas | Um arco só, grosso e liso, do branco ao azul. Fica quase 1 s e afina a partir da cauda | Guerra ep. 20; ep. 289 |
+| **4** | Kendō em linhas finas, poeira baixa, um bloco saltando | Uma faixa de luz e duas paredes de poeira clara, mais altas que ele, com um vão onde estão os dois. Nenhum bloco salta | ep. 202 |
+| **5** | Fios da coluna em curva, soltos | Dois fios em zigue-zague, colados nela. A coluna acaba subindo: o pé se solta do chão | ep. 39 |
+| **6** | Lâmina clara, com degraus; guarda em barril; moldura dourada | Corpo escuro e fio claro, comido, numa curva de 17 pedaços; guarda em fuso com canas ao comprido, latão escuro; moldura cinza. **Comprimento igual** | Guerra eps. 5, 9 e 20 |
+| **RN-1** | No Kendō o alvo era jogado 1,2 para a frente e 0,4 para cima | O alvo fica no lugar e dobra. Nem o empurrão comum do jogo age. **Mesmo dano** | ep. 202; cap. 311 |
+
+**Sem mudança:** dano, custo, recarga, alcance, ticks, ids, protocolo e saves. O buraco que o Kendō abre em terreno natural tem o mesmo tamanho; só não sobe mais bloco dele.
+
+**Decidido nesta rodada**
+- **O mundo não escurece na Pressão.** A lista previa escurecer um pouco. O usuário recusou depois: efeito no mundo inteiro fica para golpe de peso, e a Pressão volta a cada 10 s. A força vem da caveira, da luz que corre nas rachaduras, de placas do chão que se soltam, da relva que se dobra e treme e dos alvos.
+- **Cor dos cortes:** branco e azul com o tapa-olho, branco e limão sem ele. Confirma a NZ-4.
+- **As lascas brancas do chão saíram** da 1 e da 4. Ao lado do arco, viravam outra vez muitos riscos finos. Ficaram os sulcos, as lajes e a poeira.
+- **O risco no corpo do alvo** também é um só, com poucas faíscas.
+- **O peso sobre os alvos** era de 20 riscos por corpo. Agora é um véu de luz atrás de cada um.
+
+**Onde está**
+
+| Parte | Onde |
+|---|---|
+| Luz, caveira, coluna, corte, poeira e véus | `ZarakiLight` e `shaders/include/zaraki_light.glsl`. Cada forma é uma folha com poucos cantos; o desenho é calculado por ponto da tela |
+| Tempo e lugar de cada forma | `NozarashiShow` |
+| Brilho da lâmina em primeira pessoa | `NozarashiHands.blade` |
+| Regra e cratera sem bloco | `NozarashiTechniqueService.cut`, `BerserkTerrain.quietCrater` |
+| Espada, tapa-olho e malhas | `gerador/modelo.py`, `texturas.py`, `malhas.py`. Saíram a figura da caveira e 19 malhas que ninguém mais usava |
+| Testes novos | `whoTheKendoStrikesStaysWhereHeStands` e `theBrutalCutStillPushes` |
+| Cena de teste com plantas | `soil=true;plants=true` no gravador |
+
+**Cuidado para quem mexer:** com pacote de shader, a direção das faces é recalculada. O número da forma vai junto do lugar na figura (`UV0`), e não na direção.
+
+**Custo** (quadro inteiro, esperando a placa, neste Mac, 1260 × 792, sem pacote de shader; uma rodada antiga e uma nova, uma logo depois da outra)
+
+| Cena | Quadro típico, antes | Agora | 5% piores, antes | Agora |
+|---|---|---|---|---|
+| Nada acontecendo | 3,5 ms | 3,5 ms | 4,6 ms | 4,1 ms |
+| 1, por fora / primeira pessoa | 4,3 / 6,5 | 4,7 / 6,0 | 6,2 / 9,2 | 12,1 / 12,7 |
+| 2, por fora / primeira pessoa | 5,8 / 6,0 | 5,8 / 6,2 | 11,2 / 11,7 | 13,7 / 13,2 |
+| 3, por fora / primeira pessoa | 5,6 / 5,9 | 5,8 / 6,0 | 10,5 / 11,3 | 12,3 / 11,8 |
+| 4, por fora / primeira pessoa | 3,8 / 5,7 | 5,1 / 6,1 | 4,8 / 7,7 | 14,0 / 16,4 |
+
+O quadro típico quase não mudou. Os piores subiram na 1 e na 4, que antes não acendiam luz nenhuma e agora acendem. O pior quadro de todos foi de 16,9 ms, na 4 em primeira pessoa: 2 de 150 passaram de 16,7 ms. Montar as peças ficou mais barato, porque as faces caíram a um terço. A medida é de antes de dois retoques pequenos no brilho da lâmina sem o tapa-olho, que não somam peça.
+
+**Testes:** 1.029 no jogo e 327 de regressão, todos passando, com o código final. São 2 a mais no jogo. Nenhum teste antigo mudou.
+
+**Visto em vídeo:** cada uma em primeira pessoa e por fora, com o shader do projeto; de noite, sem ele; com movimento reduzido, clarões desligados e poucas partículas; canhoto na 1, na 3 e na 4 (a 2 não foi gravada); 1 e 4 sem o tapa-olho; 2 e 4 a 24 blocos; e a relva tremendo em terra natural.
+
+**O que ainda perde para a obra**
+- **2, primeira pessoa:** o alto da caveira continua saindo da tela, por trás das barras.
+- **2:** na obra quem está perto se protege do vento com o braço. Aqui os alvos só se dobram.
+- **Relva:** a planta do lugar continua em pé, e uma cópia dela se dobra e treme por cima. De muito perto dá para ver as duas.
+- **4:** a parede de areia da obra é várias vezes maior que ele e dura segundos. A nossa tem perto de 4 blocos e dura 1,2 s.
+- **1:** na obra o corte segue varrendo o chão, longe. O nosso para onde a regra fere.
+
+**Não testado:** segundo jogador e servidor de verdade; outra placa de vídeo; neve, água e teto baixo com o desenho novo; criaturas grandes como alvo.

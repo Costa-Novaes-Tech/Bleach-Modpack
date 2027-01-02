@@ -62,7 +62,7 @@ public final class NozarashiArts {
         if (m.task() == NozarashiArtS2C.END) { if (Double.isNaN(a.end)) a.end = t; return; }
         for (int id : m.targets()) {
             if (a.hits.size() >= MAX_HITS) break; var b = new Body(id, t); follow(mc, b, 1); a.hits.add(b);
-            if (a.task != NozarashiArtS2C.PRESSURE && mc.level.getEntity(id) instanceof LivingEntity who) { double q = Math.toRadians(a.yaw), wx = -Math.sin(q), wz = Math.cos(q); if (a.task == NozarashiArtS2C.CUT) { double s = a.side; wx += Math.cos(q) * .7 * s; wz += Math.sin(q) * .7 * s; } ImpactClock.struck(who, new Vec3(wx, 0, wz).normalize()); } // the diagonal goes to his other side
+            if (a.task == NozarashiArtS2C.CUT && mc.level.getEntity(id) instanceof LivingEntity who) { double q = Math.toRadians(a.yaw), wx = -Math.sin(q), wz = Math.cos(q); double s = a.side; wx += Math.cos(q) * .7 * s; wz += Math.sin(q) * .7 * s; ImpactClock.struck(who, new Vec3(wx, 0, wz).normalize()); } // the diagonal goes to his other side
         }
     }
     /** Its age now; the drawing is never behind the tick the server is on. */
@@ -96,6 +96,7 @@ public final class NozarashiArts {
     public static float[] bow(LivingEntity who, float partial) {
         if (ARTS.isEmpty()) return null; double now = ImpactClock.now(partial), k = 0, t = 0; int seed = 0;
         for (var a : ARTS.values()) { if (a.task != NozarashiArtS2C.PRESSURE) continue; double age = now - a.start; for (var b : a.hits) if (b.id == who.getId() && a.alive(age)) { double held = SteelArts.out((age - b.t) / 4) * (1 - SealedShow.smooth((age - NozarashiArtS2C.PRESSURE_LASTS + 2) / 8)) * (1 - a.gone(age)); if (held > k) { k = held; t = age; seed = b.id; } } }
+        for (var a : ARTS.values()) { if (a.task != NozarashiArtS2C.KENDO) continue; double age = now - a.start; for (var b : a.hits) if (b.id == who.getId() && a.alive(age)) { double held = SteelArts.out((age - b.t) / 2.5) * (1 - SealedShow.smooth((age - b.t - 16) / 12)) * (1 - a.gone(age)); if (held > k) { k = held; t = 60; seed = b.id; } } } // cut where he stands: he folds, and is not thrown (ep. 202)
         if (k <= 0 || who.deathTime > 0) return null; boolean person = who.getBbHeight() > who.getBbWidth() * 1.6; double tremble = VisualComfort.reducedMotion() ? 0 : .03 * Math.sin(t * 1.9 + seed * 2) * (1 - SealedShow.clamp((t - 8) / 32)), lean = (person ? .46 : .20) * k + tremble * k;
         double yaw = Math.toRadians(Mth.rotLerp(partial, who.yBodyRotO, who.yBodyRot)); return new float[]{(float) Math.toDegrees(lean), (float) Math.cos(yaw), 0, (float) Math.sin(yaw), who.onGround() ? (float) (.17 * k * Math.min(1, who.getBbHeight() / 1.8)) : 0};
     }
@@ -115,12 +116,11 @@ public final class NozarashiArts {
         for (var it = BARE.entrySet().iterator(); it.hasNext(); ) { var b = it.next().getValue(); b.level += Mth.clamp(b.told - b.level, -passed * (b.told == 0 ? .25 : .04), passed * .25); if (b.told == 0 && b.level <= 0) it.remove(); }
         if (ARTS.isEmpty()) return; for (var a : ARTS.values()) follow(mc, a, now - a.start, partial);
         NozarashiShow.begin(mc, partial); KidoMaterial.begin(cam.x, cam.y, cam.z); for (var a : ARTS.values()) NozarashiShow.solid(a, now - a.start); long built = System.nanoTime(); var model = world(pose, false); try { KidoMaterial.end(); } finally { model.popPose(); RenderSystem.applyModelViewMatrix(); }
-        drawn += KidoMaterial.quads; fling(mc, pose, cam, now); drawn += PaperDust.flush(pose.last().pose(), cam); costNs += built - start; drawNs += OwnLight.time() - built;
+        drawn += KidoMaterial.quads; fling(mc, pose, cam, now); for (var a : ARTS.values()) NozarashiShow.lifted(a, now - a.start, pose); drawn += PaperDust.flush(pose.last().pose(), cam); costNs += built - start; drawNs += OwnLight.time() - built;
     }
     private static void shining(Minecraft mc, com.mojang.blaze3d.vertex.PoseStack pose, Vec3 cam, double now, float partial, boolean late) {
-        long start = OwnLight.time(); OwnLight.shineNs = 0; NozarashiShow.begin(mc, partial); KidoMaterial.begin(cam.x, cam.y, cam.z, late); for (var a : ARTS.values()) NozarashiShow.shining(a, now - a.start); for (var b : BARE.entrySet()) if (mc.level.getEntity(b.getKey()) instanceof AbstractClientPlayer p && !p.isInvisible() && p.isAlive()) NozarashiShow.aura(p, b.getValue().level * bare(p.getId(), now), now);
-        long built = System.nanoTime(), light = 0; var model = world(pose, late); float glow = .42F * VisualComfort.flash() + .10F; try { if (KidoMaterial.quads > 0) { KidoMaterial.endShining(glow, glow * .88F, glow * .22F); light = OwnLight.shineNs; } else KidoMaterial.end(); } finally { model.popPose(); RenderSystem.applyModelViewMatrix(); }
-        drawn += KidoMaterial.quads; OwnLight.shineNs = 0; model = world(pose, late); try { drawn += NozarashiShow.skulls(); } finally { model.popPose(); RenderSystem.applyModelViewMatrix(); } light += OwnLight.shineNs; costNs += built - start; drawNs += OwnLight.time() - built - light;
+        long start = OwnLight.time(); OwnLight.shineNs = 0; NozarashiShow.begin(mc, partial); ZarakiLight.begin(cam.x, cam.y, cam.z, VisualComfort.reducedMotion() ? 40 : now); for (var a : ARTS.values()) NozarashiShow.shining(a, now - a.start); for (var b : BARE.entrySet()) if (mc.level.getEntity(b.getKey()) instanceof AbstractClientPlayer p && !p.isInvisible() && p.isAlive()) NozarashiShow.aura(p, b.getValue().level * bare(p.getId(), now), now);
+        long built = System.nanoTime(); var model = world(pose, late); try { ZarakiLight.end(); } finally { model.popPose(); RenderSystem.applyModelViewMatrix(); } drawn += ZarakiLight.quads; costNs += built - start; drawNs += OwnLight.time() - built - OwnLight.shineNs;
     }
     /** Everything goes out from the camera: the pose of the world turns it. */
     private static com.mojang.blaze3d.vertex.PoseStack world(com.mojang.blaze3d.vertex.PoseStack pose, boolean late) { var model = RenderSystem.getModelViewStack(); model.pushPose(); if (late) model.setIdentity(); model.mulPoseMatrix(pose.last().pose()); RenderSystem.applyModelViewMatrix(); return model; }

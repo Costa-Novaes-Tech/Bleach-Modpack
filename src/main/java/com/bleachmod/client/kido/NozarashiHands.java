@@ -35,6 +35,15 @@ public final class NozarashiHands {
         return out;
     }
 
+    /** Point and guard of the blade as the hand holds it now, in the world: the point first. False before the hand was ever drawn. */
+    static boolean blade(AbstractClientPlayer p, float partial, double[] out) {
+        if (rest == null) return false; var row = rest.clone(); var now = NozarashiSealedVisuals.now(p, partial);
+        if (now != null && !now.kind().equals(NozarashiSealedChoreography.COVERED)) { var art = NozarashiSealedChoreography.firstPerson(now.kind(), now.age(), rest); double from = now.kind().equals(NozarashiSealedChoreography.BARE) ? 6 : 0, k = Math.max(0, Math.min(1, Math.min((now.age() - from) / 3, (NozarashiSealedChoreography.length(now.kind()) - now.age()) / 4))) * now.weight(); for (int i = 0; i < 6; i++) row[i] += (art[i] - rest[i]) * k; }
+        var way = new Vector3f((float) row[3] * side, (float) row[4], (float) row[5]).normalize(); var found = new double[3];
+        for (int k = 0; k < 2; k++) { float far = (float) (k == 0 ? NozarashiSealedChoreography.POINT : NozarashiSealedChoreography.GUARD) * pixel; if (!KidoHands.world(p, new Vector3f((float) row[0] * side + way.x * far, (float) row[1] + way.y * far, (float) row[2] + way.z * far), partial, found)) return false; System.arraycopy(found, 0, out, k * 3, 3); }
+        return true;
+    }
+
     /** The other hand of the game, while an art needs it. */
     public static boolean other(RenderHandEvent event, LocalPlayer p) {
         if (!p.getMainHandItem().is(ModItems.NOZARASHI.get()) || NozarashiSealedVisuals.now(p, event.getPartialTick()) == null) return false; event.setCanceled(true); return true;

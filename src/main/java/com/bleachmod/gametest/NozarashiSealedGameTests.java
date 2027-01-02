@@ -105,6 +105,18 @@ public final class NozarashiSealedGameTests {
     @GameTest(template = "empty", batch = "nozarashi_numbers_tired", timeoutTicks = 40)
     public static void aTiredKendoKeepsItsNumbers(GameTestHelper h) { numbers(h, 4, .5F, 17 * 12 / 18F); }
 
+    // ---- RN-1: the Kendo cuts who is struck where he stands ----
+    /** How far a body that walks, but has no wish to, ends from where it was, and whether any block was thrown up. */
+    private static void thrown(GameTestHelper h, int slot, int lands, java.util.function.BiConsumer<Double, Integer> told_) {
+        var told = new ArrayList<NozarashiArtS2C>(); var p = player(h, told, Blocks.DIRT); live(h, p); var t = target(h, p, 0, 3); t.setNoAi(false); t.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0); t.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0); var at = t.position(); cast(p, slot); int[] blocks = {0};
+        for (int i = 0; i < 6; i++) h.runAfterDelay(lands + i, () -> blocks[0] = Math.max(blocks[0], h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.FallingBlockEntity.class, p.getBoundingBox().inflate(9)).size()));
+        h.runAfterDelay(lands + 9, () -> { h.assertTrue(hurt(t), "It was not struck"); told_.accept(t.position().distanceTo(at), blocks[0]); done(h, p, told, t); });
+    }
+    @GameTest(template = "empty", batch = "nozarashi_stays_kendo", timeoutTicks = 50)
+    public static void whoTheKendoStrikesStaysWhereHeStands(GameTestHelper h) { thrown(h, 4, 12, (far, blocks) -> { h.assertTrue(far < .1, "Thrown " + far); h.assertTrue(blocks == 0, blocks + " blocks in the air"); }); }
+    @GameTest(template = "empty", batch = "nozarashi_stays_cut", timeoutTicks = 50)
+    public static void theBrutalCutStillPushes(GameTestHelper h) { thrown(h, 1, 5, (far, blocks) -> h.assertTrue(far > .5, "Only " + far)); }
+
     // ---- A-3: what is refused until the blow lands ----
     private static void refused(GameTestHelper h, int slot, int lands) {
         var told = new ArrayList<NozarashiArtS2C>(); var p = player(h, told, Blocks.STONE_BRICKS); live(h, p); var t = target(h, p, 3, -3); var d = data(p); cast(p, slot); int other = slot == 1 ? 2 : 1;

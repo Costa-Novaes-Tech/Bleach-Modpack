@@ -14,6 +14,7 @@ s2_perfil nozarashi sealed s2 40 stage/-9/2.4/0/0/2.4/0 4.0 targets=3
 s2_alvo nozarashi sealed s2 40 stage/0/1.45/4/0/2.35/0 4.0 targets=1;eyes=0
 s2_longe nozarashi sealed s2 40 stage/-12/3.6/20.5/0/2.7/1.6 4.0 targets=3
 s2_noite nozarashi sealed s2 76 stage/-4.9/2.9/7.0/-.3/2.4/.9 4.0 targets=3;night=true
+s2_relva nozarashi sealed s2 70 stage/-3.6/1.5/4.2/0/1.2/.3 4.0 targets=3;soil=true;plants=true
 s2_neve nozarashi sealed s2 40 stage/-4.9/2.9/7.0/-.3/2.4/.9 4.0 targets=3;snow=true
 s2_parede nozarashi sealed s2 40 first 3.4 targets=1;pitch=3;block=wall;gui=true
 s2_conforto nozarashi sealed s2 76 stage/-4.9/2.9/7.0/-.3/2.4/.9 4.0 targets=3;motion=true;flash=OFF;particles=MINIMAL

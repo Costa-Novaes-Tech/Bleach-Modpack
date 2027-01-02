@@ -170,6 +170,15 @@ public final class NozarashiTechniqueService {
             return hurt;
         } finally { IN_TECHNIQUE.set(false); }
     }
+    /** As {@link #hit}, but who is struck stays where he stands: neither the technique nor the plain blow of the game under it throws him (RN-1, ch. 311 and ep. 202). How fast he was falling is kept. */
+    private static boolean cut(ServerPlayer p, LivingEntity target, float damage, int slot) {
+        Vec3 before = target.getDeltaMovement(); IN_TECHNIQUE.set(true);
+        try {
+            boolean hurt = MasteryPracticeService.hurt(p, target, p.damageSources().playerAttack(p), damage, slot);
+            if (hurt) { target.setDeltaMovement(0, Math.min(0, before.y), 0); target.hasImpulse = true; target.hurtMarked = true; }
+            return hurt;
+        } finally { IN_TECHNIQUE.set(false); }
+    }
     /** The damage lands on the click, but the blade only reaches the body about three ticks later; the blood, the crash and the crater of the blow wait for it. The crater opens where the target stood when it was hurt, with the size of that moment. */
     public static final int HAMMER_FALL = 3;
     private record Hammer(ServerPlayer owner, net.minecraft.server.level.ServerLevel level, LivingEntity target, Vec3 at, String form, float strength, long due) { }
@@ -242,8 +251,8 @@ public final class NozarashiTechniqueService {
             Vec3 forward = Vec3.directionFromRotation(0, p.getYRot()); NozarashiArtService.landed(art, r.eyepatch);
             LivingEntity target = targets(p, p.position(), 5).stream().filter(t -> inCone(p, t, p.position(), forward, 4.5, .6, Math.tan(Math.toRadians(20))))
                     .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
-            if (target != null && hit(p, target, damage, 4, forward.scale(1.2), .4)) NozarashiArtService.hurt(art, target);
-            BerserkTerrain.crater(p, p.position().add(forward.scale(3)), 1.5 + spent / 100, 2);
+            if (target != null && cut(p, target, damage, 4)) NozarashiArtService.hurt(art, target);
+            BerserkTerrain.quietCrater(p, p.position().add(forward.scale(3)), 1.5 + spent / 100, 2);
             sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 1, .5F); sound(p, SoundEvents.DEEPSLATE_BREAK, 1.2F, .5F); sound(p, SoundEvents.ANVIL_LAND, .7F, .45F);
             NozarashiReleaseEffects.shake(p, 4);
             p.setSprinting(false);
