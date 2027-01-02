@@ -113,6 +113,15 @@ Isso não remove restrições ligadas ao **poder canônico principal** do person
 
 ---
 
+> **Revisão REV-ATR-01 — DECIDIDO pelo usuário em 18/12/2026.** A Potência única **não será adotada**. Motivo dado pelo usuário: com um só atributo de força, o personagem ficaria forte em tudo ao mesmo tempo, e a escolha de especialização perderia sentido. Modelo vigente:
+>
+> - **Base comum a todas as raças:** Vitalidade, Resistência, Reserva e Controle, como descritos abaixo.
+> - **Estilos próprios de cada raça**, comprados com SP no lugar da Potência. Shinigami: Zanjutsu, Hakuda, Kidō e, depois, Hohō (o Zankensōki). Os estilos de Quincy, Hollow/Arrancar e Fullbringer serão definidos quando cada raça for trabalhada.
+> - O M05-P03 continua valendo: com tempo, o personagem pode desenvolver todos os estilos compatíveis com seu caminho.
+> - O código atual já usa Zanjutsu, Hakuda e Kidō como atributos comprados, então **não há migração** de saves para isso.
+>
+> Esta revisão substitui a Potência do quadro abaixo e qualifica o REV-M02-02 para os estilos. O texto original fica preservado como histórico. Registro: [auditoria P0](../planejamento/auditoria-p0-progressao-2026-12-18.md).
+
 # 3. M05-01 — Atributos Fundamentais
 
 Existem **cinco atributos universais**.

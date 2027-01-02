@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.bleachmod.mixin.qa",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "SilentRecordingLibraryMixin",
+    "DeafMouseMixin",
+    "DeafKeyboardMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

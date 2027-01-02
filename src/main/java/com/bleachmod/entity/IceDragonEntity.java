@@ -15,13 +15,15 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
     private java.util.Set<UUID> hits=new java.util.HashSet<>();
     private String form;
     private final java.util.Map<UUID,Float> explosionDamage=new java.util.HashMap<>();
-    public static final float HEAD_DAMAGE=8, MAX_EXPLOSION_DAMAGE=18;
+    public static final float HEAD_DAMAGE=8*33/18F, MAX_EXPLOSION_DAMAGE=33;
     public static final double EXPLOSION_RADIUS=6;
     private boolean bankai;
     private UUID owner;
     private net.minecraft.server.level.ServerPlayer caster;
     private Vec3 origin = Vec3.ZERO, direction = Vec3.ZERO;
     private int life;
+    /** What the clients were told about the one of the Shikai; 0 is nothing. Picture only. */
+    public int art;
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> SCENE_START = net.minecraft.network.syncher.SynchedEntityData.defineId(IceDragonEntity.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<Float> ASSAULT_RANGE = net.minecraft.network.syncher.SynchedEntityData.defineId(IceDragonEntity.class, net.minecraft.network.syncher.EntityDataSerializers.FLOAT);
     private static final net.minecraft.network.syncher.EntityDataAccessor<net.minecraft.nbt.CompoundTag> IMPACT_POINTS=net.minecraft.network.syncher.SynchedEntityData.defineId(IceDragonEntity.class,net.minecraft.network.syncher.EntityDataSerializers.COMPOUND_TAG);
@@ -89,7 +91,7 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
     private boolean stationary = false;
     public static final double SHIKAI_RANGE=15, SHIKAI_HIT_RADIUS=.7, BANKAI_HIT_RADIUS=2.3;
     public static final float BANKAI_VISUAL_SCALE=5.25F;
-    public static final int MANIFESTATION_SIZE = 13, BANKAI_SIZE = 12, BANKAI_LIFETIME = 30;
+    public static final int SHIKAI_SIZE = 2, MANIFESTATION_SIZE = 13, BANKAI_SIZE = 12, BANKAI_LIFETIME = 30;
     public static final double BANKAI_SPEED = 0.8;
     private double speed = 0.7;
     public IceDragonEntity(EntityType<? extends Phantom> type, Level level) {
@@ -104,7 +106,7 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
         owner = p.getUUID(); caster = p; origin = p.position().add(aim.scale(1.5)).add(0, bankai?3.2:1.2, 0); direction = aim;
         life = bankai ? BANKAI_LIFETIME+2 : 23; speed = bankai ? BANKAI_SPEED : 0.7;
         float yaw=(float)Math.toDegrees(Math.atan2(-aim.x,aim.z));
-        setPhantomSize(bankai ? BANKAI_SIZE : 2); setPos(p.position().add(0,bankai?3.2:1.2,0)); setYRot(yaw); setYBodyRot(yaw);
+        setPhantomSize(bankai ? BANKAI_SIZE : SHIKAI_SIZE); setPos(p.position().add(0,bankai?3.2:1.2,0)); setYRot(yaw); setYBodyRot(yaw);
     }
     public void configureStationary(net.minecraft.server.level.ServerPlayer p, Vec3 anchor, float yaw, int durationTicks) {
         this.stationary = true;
@@ -122,8 +124,11 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
         setYRot(yaw);
         setYBodyRot(yaw);
     }
+    /** The single dragon of the Shikai: the only one whose picture is not its model. */
+    public boolean isShikai() { return getPhantomSize() == SHIKAI_SIZE; }
     public boolean isManifestation() { return getPhantomSize() == MANIFESTATION_SIZE || isAssault() || isRoar(); }
     @Override public void tick() {
+        if (level().isClientSide && isShikai()) return; // on screen the one of the Shikai is only its picture (client.kido): a Phantom would leave dust behind
         super.tick();
         if (level().isClientSide) return;
         var p = caster;
@@ -141,7 +146,7 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
             Vec3 pos = origin;
             setPos(pos);
             setDeltaMovement(Vec3.ZERO);
-            if (tickCount % 4 == 0) {
+            if (tickCount % 4 == 0 && getPhantomSize() != MANIFESTATION_SIZE) {
                 IceTechniqueVisuals.dragon(p, pos);
             }
             return;
@@ -161,10 +166,13 @@ public final class IceDragonEntity extends Phantom implements software.bernie.ge
             if(along<0 || along>range+.3)continue;
             if(hits.size()>=64 || hits.contains(target.getUUID()) || !p.hasLineOfSight(target))continue;
             hits.add(target.getUUID());
-            if(com.bleachmod.common.technique.MasteryPracticeService.hurt(p,target,p.damageSources().playerAttack(p),bankai?12:8,1))
+            if(com.bleachmod.common.technique.MasteryPracticeService.hurt(p,target,p.damageSources().playerAttack(p),bankai?12:16,1)){
                 com.bleachmod.common.technique.IceControlService.chill(p,target,60,bankai?2:1,1);
+                com.bleachmod.common.technique.BladeArtService.hurt(art,target);
+            }
         }
         setPos(next); setDeltaMovement(Vec3.ZERO);
+        if(!bankai)return; // the one of the Shikai is drawn whole by client.kido.DragonShow: no snow around it
         IceTechniqueVisuals.dragon(p, position());
         IceTechniqueVisuals.serpentTrail(p, position(), direction);
     }

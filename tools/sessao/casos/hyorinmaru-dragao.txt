@@ -1,0 +1,7 @@
+# The ice dragon of the Shikai: by day and by night, from the hand, from the side and through the eyes of the third target. They stand 3, 9 and 15 blocks ahead; from the hand there is one, at 9.
+d_fp hyorinmaru shikai s1 104 first 9 targets=1;pitch=4;gui=true;flash=FULL
+d_lado hyorinmaru shikai s1 104 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;flash=FULL
+d_alvo hyorinmaru shikai s1 60 stage/0/1.62/14.9/0/1.45/0 9 targets=3;line=true;eyes=2;flash=FULL
+n_fp hyorinmaru shikai s1 60 first 9 targets=1;pitch=4;gui=true;night=true;flash=FULL
+n_lado hyorinmaru shikai s1 80 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;night=true;flash=FULL
+n_alvo hyorinmaru shikai s1 60 stage/0/1.62/14.9/0/1.45/0 9 targets=3;line=true;eyes=2;night=true;flash=FULL

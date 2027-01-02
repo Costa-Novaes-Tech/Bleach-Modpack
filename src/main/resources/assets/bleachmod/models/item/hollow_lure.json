@@ -1,0 +1,114 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "builtin/entity",
+    "textures": {
+      "particle": "bleachmod:item/hollow_lure"
+    },
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          45,
+          0
+        ],
+        "translation": [
+          0,
+          2,
+          1
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          0,
+          45,
+          0
+        ],
+        "translation": [
+          0,
+          2,
+          1
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          10,
+          40,
+          0
+        ],
+        "translation": [
+          -5,
+          3,
+          0
+        ],
+        "scale": [
+          0.55,
+          0.55,
+          0.55
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          10,
+          40,
+          0
+        ],
+        "translation": [
+          -5,
+          3,
+          0
+        ],
+        "scale": [
+          0.55,
+          0.55,
+          0.55
+        ]
+      },
+      "ground": {
+        "translation": [
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          0.6,
+          0.6,
+          0.6
+        ]
+      },
+      "fixed": {
+        "scale": [
+          1.2,
+          1.2,
+          1.2
+        ]
+      },
+      "head": {
+        "translation": [
+          0,
+          12,
+          0
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "bleachmod:item/hollow_lure"
+      }
+    }
+  }
+}

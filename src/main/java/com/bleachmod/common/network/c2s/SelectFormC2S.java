@@ -46,6 +46,7 @@ public record SelectFormC2S(String group, String form) {
         data.getStatus().setActionCharging(false);
         character.setSelectedForm(group, form);
         SyncHelper.full(player);
+        SyncHelper.appearance(player);
         return true;
     }
 }

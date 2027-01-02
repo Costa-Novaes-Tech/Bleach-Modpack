@@ -1,0 +1,7 @@
+{
+  "type": "bleachmod:inner_world_benihime",
+  "generator": {
+    "type": "bleachmod:sewn_ground",
+    "biome_source": { "type": "minecraft:fixed", "biome": "minecraft:the_void" }
+  }
+}

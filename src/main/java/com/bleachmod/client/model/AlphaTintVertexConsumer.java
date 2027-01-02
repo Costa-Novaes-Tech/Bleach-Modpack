@@ -6,12 +6,12 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
  * Wraps a parent VertexConsumer to apply continuous alpha transparency and charred ash darkening
  * to entity quads without replacing or overriding any layer's texture, shader, or UVs.
  */
-final class AlphaTintVertexConsumer implements VertexConsumer {
+public final class AlphaTintVertexConsumer implements VertexConsumer {
     private final VertexConsumer out;
     private final float alpha;
     private final float tint;
 
-    AlphaTintVertexConsumer(VertexConsumer out, float alpha, float tint) {
+    public AlphaTintVertexConsumer(VertexConsumer out, float alpha, float tint) {
         this.out = out;
         this.alpha = alpha;
         this.tint = tint;

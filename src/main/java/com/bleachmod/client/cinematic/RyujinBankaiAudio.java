@@ -21,6 +21,7 @@ final class RyujinBankaiAudio {
         final boolean newMix = resourceAvailable("ryujin_audio_15s.json");
         double lastAge=-1;
         double bankaiStarted=Double.NaN, nameStarted=Double.NaN;
+        float smoothSpeech=1;
         boolean bankai,name,extinguished,musicStarted,fireStarted,preheatStarted,voiceBurst,exploded,roared,absorbed,sealed,climaxStarted;
         Score score,fire,preheat,roar;
         Score impact,spread,crackle,ash,climax;
@@ -114,7 +115,7 @@ final class RyujinBankaiAudio {
         if(!allowed || raw>=duration){stopSounds(s);s.lastAge=raw;return;}
         if(raw==s.lastAge)return;
         s.playing.removeIf(sound->!mc.getSoundManager().isActive(sound));
-        if(local && !s.musicStarted && raw<10 && ClientVisualConfig.RYUJIN_MUSIC.get()
+        if(local && !s.musicStarted && raw<40 && ClientVisualConfig.RYUJIN_MUSIC.get()
                 && mc.options.getSoundSourceVolume(SoundSource.MUSIC)>0
                 && resourceAvailable("sounds/ryujin_entrance_score.ogg")){
             s.musicStarted=true;
@@ -124,7 +125,7 @@ final class RyujinBankaiAudio {
                 music.stopPlaying();
                 trace("vanilla music interrupted");
             }
-            s.score=playScore(s,"music.ryujin_entrance",SoundSource.MUSIC,p,true,false,0);
+            s.score=playScore(s,"music.ryujin_entrance",SoundSource.MUSIC,p,true,false,.08F);
             if(Boolean.getBoolean("bleachmod.ryujinBankaiQa")){
                 mc.getResourceManager().getResource(Reference.id("sounds/ryujin_entrance_score.ogg"))
                         .ifPresent(resource->com.mojang.logging.LogUtils.getLogger()
@@ -164,8 +165,10 @@ final class RyujinBankaiAudio {
                     voiceRelease(raw,nameAt,s.nameStarted,s.name,NAME_V15_LINE_TICKS));
         }
         double fade=Math.min(1,raw/8)*Math.min(1,(duration-raw)/20.0);
+        s.smoothSpeech+=(speech-s.smoothSpeech)*.2F; // the music steps aside for the voice, it does not cut out
+        double musicEnd=s.newMix?Math.min(duration,300):duration, musicFade=Math.min(1,raw/10)*Math.max(0,Math.min(1,(musicEnd-raw)/24));
         if(s.score!=null){
-            s.score.gain=ClientVisualConfig.RYUJIN_MUSIC.get()?(float)((s.newMix?.42:.55)*fade*(.18+.82*speech)):0;
+            s.score.gain=ClientVisualConfig.RYUJIN_MUSIC.get()?(float)((s.newMix?.56:.58)*musicFade*(.48+.52*s.smoothSpeech)):0;
         }
         if(s.fire!=null)s.fire.gain=(float)((age<RyujinBankaiTimeline.FLAME_BURST?.10:age<RyujinBankaiTimeline.ABSORPTION_END?.45:.14)*fade*(speaking?.3:1));
         if(s.preheat!=null)s.preheat.gain=(float)(.30*fade*(speaking?.18:1));

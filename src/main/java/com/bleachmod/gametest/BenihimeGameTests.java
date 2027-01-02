@@ -23,8 +23,8 @@ public final class BenihimeGameTests {
     private static FakePlayer player(GameTestHelper h,String form){
         var id=UUID.randomUUID();var p=new FakePlayer(h.getLevel(),new GameProfile(id,"Beni"+id.toString().substring(0,8)));
         Vec3 pos=h.absoluteVec(new Vec3(2.5,2,2.5));p.setPos(pos.x,h.getLevel().getMaxBuildHeight()-34,pos.z);p.setYRot(0);p.setXRot(0);p.setOnGround(true);p.setNoGravity(true);
-        for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)h.getLevel().getChunkAt(p.blockPosition().offset(x*16,0,z*16));
-        var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);
+        GameTestStage.around(h,p.position(),32);
+        var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto("benihime");d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();
         d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");d.getCharacter().setMastery("zanpakuto","sealed",100);d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);d.getCharacter().setActiveForm("zanpakuto",form);
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.BENIHIME.get()));return p;
     }
@@ -155,8 +155,9 @@ public final class BenihimeGameTests {
         ticks(h,p);h.assertTrue(BenihimeTechniqueService.executeSlot(p,d,4),"Ultimate refused");
         h.assertTrue(!BenihimeTechniqueService.executeSlot(p,d,4) && d.getResources().getCurrentReiatsu()==50,"Ultimate charged duplicate");
         h.runAfterDelay(8,()->h.assertTrue(t.getHealth()==1000,"Ultimate skipped telegraph"));
-        h.runAfterDelay(30,()->h.assertTrue(t.getHealth()<1000 && t.getHealth()>970,"Intermediate pulses absent or excessive"));
-        h.runAfterDelay(68,()->{try{h.assertTrue(t.getHealth()<985 && outside.getHealth()==1000 && friend.getHealth()==1000,"Ultimate missed area or hit ally/outside");h.assertTrue(!BenihimeTechniqueService.busy(p),"Ultimate lease retained");}finally{board.removePlayerTeam(group);}done(h,p,t,outside,friend);});
+        float ten=com.bleachmod.common.CombatBalance.formMultiplier("bankai",100,d.getCharacter().getPersonalEra()),threads=4*com.bleachmod.common.technique.BenihimePolicy.STITCH_DAMAGE*ten;
+        h.runAfterDelay(30,()->h.assertTrue(t.getHealth()<1000 && t.getHealth()>1000-threads,"Intermediate pulses absent or excessive"));
+        h.runAfterDelay(68,()->{try{h.assertTrue(t.getHealth()<1000-threads && outside.getHealth()==1000 && friend.getHealth()==1000,"Ultimate missed area or hit ally/outside");h.assertTrue(!BenihimeTechniqueService.busy(p),"Ultimate lease retained");}finally{board.removePlayerTeam(group);}done(h,p,t,outside,friend);});
     }
     @GameTest(template="empty",batch="beni_standalone_threads",timeoutTicks=40)
     public static void standaloneHiasobiCutsAlongThreadsWithoutNet(GameTestHelper h){

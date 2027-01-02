@@ -29,4 +29,12 @@ public final class BenihimeAudioGameTests {
         h.assertTrue(BenihimeAudioGameTests.class.getResource("/META-INF/licenses/benihime-user-audio.txt")!=null,"User audio provenance missing");
         h.succeed();
     }
+    @GameTest(template="empty",batch="benihime_audio")
+    public static void captionsFollowTheTrackAndNotTheServer(GameTestHelper h){
+        long tick=50_000_000L,start=7_000_000_000L;
+        h.assertTrue(BenihimeAudioTimeline.trackTick(start,start,0)==0&&BenihimeAudioTimeline.trackTick(start+461*tick,start,0)==461,"The track does not run on real time");
+        h.assertTrue(BenihimeAudioTimeline.trackTick(start+500*tick,start,39*tick)==461,"A pause moves the captions");
+        h.assertTrue(BenihimeAudioTimeline.trackTick(start-tick,start,0)==0,"The track is before its beginning");
+        h.succeed();
+    }
 }

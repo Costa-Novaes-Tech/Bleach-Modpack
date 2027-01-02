@@ -28,6 +28,11 @@ public final class BenihimeRenderer {
         static final RenderType THREAD=create("benihime_threads",DefaultVertexFormat.POSITION_COLOR,VertexFormat.Mode.QUADS,4096,false,true,
                 CompositeState.builder().setShaderState(RENDERTYPE_LIGHTNING_SHADER).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE).setOutputState(PARTICLES_TARGET).createCompositeState(false));
     }
+    /**
+     * Ticks a frame is still drawn after it came. After a hitch the client runs up to ten ticks at once, before it reads new packets: the
+     * marionette has to outlive that, or she would leave and be born again. When she really goes, the server says so.
+     */
+    public static final int EFFECT_LIFE=8,QUEEN_LIFE=24;
     private record Key(int owner,int kind){ }
     private record Frame(BenihimeFrameS2C packet,long until){ }
     private static final class Pose {
@@ -95,7 +100,7 @@ public final class BenihimeRenderer {
             DISMISSING.remove(m.owner());
             if(!FRAMES.containsKey(key) && FRAMES.keySet().stream().filter(k->k.kind==QUEEN).count()>=8)return;
         }
-        FRAMES.put(key,new Frame(m,level.getGameTime()+8));
+        FRAMES.put(key,new Frame(m,level.getGameTime()+(m.kind()==QUEEN?QUEEN_LIFE:EFFECT_LIFE)));
     }
 
     @SubscribeEvent public static void render(RenderLevelStageEvent event){

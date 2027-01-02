@@ -13,6 +13,8 @@ public final class BenihimeAudioTimeline {
         Cue(int tick,String event,boolean voice,float volume,float pitch){this.tick=tick;this.event=event;this.voice=voice;this.volume=volume;this.pitch=pitch;}
     }
     private BenihimeAudioTimeline(){ }
+    /** Tick of a track that began at {@code started} and was held for {@code paused}, all in nanoseconds of real time. */
+    public static double trackTick(long now,long started,long paused){return Math.max(0,(now-started-Math.max(0,paused))/50_000_000.0);}
     /** Never replay past dialogue for a late observer or repeat it on an unchanged tick. */
     public static boolean due(double previous,double age,Cue cue){return Double.isFinite(previous)&&Double.isFinite(age)&&previous<cue.tick&&age>=cue.tick&&age-cue.tick<=8;}
 }

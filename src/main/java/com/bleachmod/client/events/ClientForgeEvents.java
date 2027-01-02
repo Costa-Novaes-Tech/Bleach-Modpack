@@ -9,7 +9,6 @@ import com.bleachmod.common.evolution.TransformationsHelper;
 import com.bleachmod.common.network.NetworkHandler;
 import com.bleachmod.common.network.c2s.ExecuteActionC2S;
 
-import com.bleachmod.common.network.c2s.ExecuteTechniqueSlotC2S;
 import com.bleachmod.common.network.c2s.SelectFormC2S;
 import com.bleachmod.common.network.c2s.UpdateStatC2S;
 import net.minecraft.client.Minecraft;
@@ -59,12 +58,14 @@ public class ClientForgeEvents {
             }
         });
 
+        com.bleachmod.client.input.PostureInput.track();
         boolean guard = mc.screen == null && mc.isWindowActive() && mc.player.isAlive() && ModKeybinds.GUARD.isDown();
         if (guard != guardHeld || (guard && mc.player.tickCount % 5 == 0)) {
             NetworkHandler.sendToServer(new com.bleachmod.common.network.c2s.GuardC2S(guard));
             guardHeld = guard;
         }
         if (mc.screen != null || !mc.isWindowActive()) {
+            com.bleachmod.client.input.PostureInput.suspend();
             if (lastCharging) {
                 NetworkHandler.sendToServer(new UpdateStatC2S(UpdateStatC2S.StatAction.ACTION_CHARGE, false));
                 lastCharging = false;
@@ -72,7 +73,7 @@ public class ClientForgeEvents {
             return;
         }
 
-        while (ModKeybinds.STATUS.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.StatusScreen());
+        while (ModKeybinds.STATUS.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.CharacterScreen());
         while (ModKeybinds.WHEEL.consumeClick()) mc.setScreen(new com.bleachmod.client.gui.FormWheelScreen());
         while (ModKeybinds.JOURNAL.consumeClick()) {
             mc.setScreen(new JournalScreen());
@@ -81,6 +82,7 @@ public class ClientForgeEvents {
             if (lastCharging) NetworkHandler.sendToServer(new UpdateStatC2S(UpdateStatC2S.StatAction.ACTION_CHARGE, false));
             lastCharging = false;
             instantHeld = false;
+            com.bleachmod.client.input.PostureInput.suspend();
             return;
         }
         if (dodgePressed && mc.player.isAlive()) {
@@ -95,20 +97,7 @@ public class ClientForgeEvents {
             NetworkHandler.sendToServer(new ExecuteActionC2S(ExecuteActionC2S.ActionType.FORCE_DESCEND));
         }
 
-        while (ModKeybinds.TECHNIQUE_SLOT_1.consumeClick()) {
-            NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(1));
-        }
-        while (ModKeybinds.TECHNIQUE_SLOT_2.consumeClick()) {
-            NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(2));
-        }
-        while (ModKeybinds.TECHNIQUE_SLOT_3.consumeClick()) {
-            int forward = (mc.options.keyUp.isDown() ? 1 : 0) - (mc.options.keyDown.isDown() ? 1 : 0);
-            int left = (mc.options.keyLeft.isDown() ? 1 : 0) - (mc.options.keyRight.isDown() ? 1 : 0);
-            NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(3, forward, left));
-        }
-        while (ModKeybinds.TECHNIQUE_SLOT_4.consumeClick()) {
-            NetworkHandler.sendToServer(new ExecuteTechniqueSlotC2S(4));
-        }
+        com.bleachmod.client.input.PostureInput.tick(mc);
 
         boolean charging = ModKeybinds.CHARGE.isDown();
         if (charging && mc.player.isShiftKeyDown()) {
@@ -136,6 +125,9 @@ public class ClientForgeEvents {
         com.bleachmod.client.gui.StoryToastManager.clear();
         com.bleachmod.common.quest.QuestRegistry.clearClient();
         com.bleachmod.common.evolution.FormRegistry.clearClient();
+        com.bleachmod.common.progression.PriceTable.clearClient();
+        com.bleachmod.common.order.OrderTemplateRegistry.clearClient();
+        com.bleachmod.client.order.ClientOrderState.clear();
     }
 
     private static void cycleForm(Minecraft mc) {

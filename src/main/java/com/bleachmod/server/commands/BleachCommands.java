@@ -63,8 +63,9 @@ public final class BleachCommands {
             .then(literal("zanpakuto").then(argument("level",IntegerArgumentType.integer(0,2)).executes(ctx->mutate(ctx,(p,d)->{
                 int level=IntegerArgumentType.getInteger(ctx,"level");
                 d.getSkills().get("zanpakuto").setLevel(level);
-                if(level>=1)d.getCharacter().unlockForm("shikai");
-                if(level>=2)d.getCharacter().unlockForm("bankai");
+                // Dev shortcut: discover and buy the forms of the bound Zanpakuto (phase 1.4 a).
+                if(level>=1){d.getCharacter().unlockForm("shikai");d.getCharacter().purchaseForm("shikai");}
+                if(level>=2){d.getCharacter().unlockForm("bankai");d.getCharacter().purchaseForm("bankai");}
             }))))
             .then(literal("shunpo").then(argument("level",IntegerArgumentType.integer(0,1)).executes(ctx->mutate(ctx,(p,d)->{
                 int level=IntegerArgumentType.getInteger(ctx,"level");
@@ -112,6 +113,8 @@ public final class BleachCommands {
             ctx.getSource().sendSuccess(()->Component.literal("Atalho antigo: use /bleachdev status [jogador].\n"+DevCommandTree.status(p,SyncHelper.require(p))),false);
             return 1;
         })));
+        // R-1, only to compare in the game: the Taimatsu with and without four ticks before its first blow. Off when the server starts.
+        for(boolean on:new boolean[]{true,false})root.then(literal("taimatsu_preparo").executes(DevCommandTree::help).then(literal(on?"on":"off").executes(ctx->{com.bleachmod.common.technique.FlameArtService.prepares(on);ctx.getSource().sendSuccess(()->Component.literal("Taimatsu: preparo de "+(on?com.bleachmod.common.technique.FlameArtService.READY:0)+" ticks."),false);return 1;})));
         event.getDispatcher().register(root);
     }
     private static final java.util.List<String> IDENTITIES=DevKitService.IDENTITIES;

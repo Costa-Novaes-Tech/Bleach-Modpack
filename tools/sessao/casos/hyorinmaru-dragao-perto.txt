@@ -1,0 +1,14 @@
+# The ice dragon of the Shikai of Hyorinmaru, near, far, at night, on snow, left handed, with less movement and through the eyes of both.
+d_lado hyorinmaru shikai s1 84 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;flash=FULL
+d_cabeca hyorinmaru shikai s1 44 stage/-3.6/1.9/16.2/0/1.35/14.2 9 targets=0;flash=FULL
+d_rosto hyorinmaru shikai s1 44 stage/-2.3/2.0/18.6/0/1.45/14.6 9 targets=0;flash=FULL
+d_corpo hyorinmaru shikai s1 44 stage/-6.2/2.6/9.5/0/1.2/7.5 9 targets=0;flash=FULL
+d_dono_e hyorinmaru shikai s1 40 stage/-4.6/2.2/4.6/0/1.2/.8 9 targets=0;flash=FULL
+d_fp hyorinmaru shikai s1 84 first 9 targets=1;pitch=4;gui=true;flash=FULL
+d_alvo hyorinmaru shikai s1 50 stage/0/1.62/14.9/0/1.45/0 9 targets=3;line=true;eyes=2;flash=FULL
+d_noite hyorinmaru shikai s1 84 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;night=true;flash=FULL
+d_noite_perto hyorinmaru shikai s1 44 stage/-3.6/1.9/16.2/0/1.35/14.2 9 targets=0;night=true;flash=FULL
+d_longe hyorinmaru shikai s1 60 stage/-22/5/12/0/1.2/8 9 targets=3;line=true;flash=FULL
+d_neve hyorinmaru shikai s1 50 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;snow=true;flash=FULL
+d_calmo hyorinmaru shikai s1 60 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;motion=true;particles=MINIMAL;flash=OFF
+d_canhoto hyorinmaru shikai s1 50 stage/-9.4/2.7/7.6/0/1.4/8.2 9 targets=3;line=true;hand=left;flash=FULL

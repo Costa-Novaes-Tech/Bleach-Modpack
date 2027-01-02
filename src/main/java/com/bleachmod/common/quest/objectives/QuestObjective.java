@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 public abstract class QuestObjective {
     private final ObjectiveType type;
     private final int required;
+    private boolean checkpoint;
 
     protected QuestObjective(ObjectiveType type, int required) {
         this.type = type;
@@ -22,7 +23,19 @@ public abstract class QuestObjective {
 
     public abstract Component describe();
 
-    public abstract JsonObject toJson();
+    /** Objective-specific JSON, without the optional checkpoint flag. */
+    protected abstract JsonObject baseJson();
+
+    public final JsonObject toJson() {
+        JsonObject json = baseJson();
+        if (checkpoint) json.addProperty("checkpoint", true);
+        return json;
+    }
+
+    /** A completed checkpoint objective is kept when the quest fails (saved milestone). */
+    public boolean isCheckpoint() { return checkpoint; }
+
+    public QuestObjective setCheckpoint(boolean value) { checkpoint = value; return this; }
 
     public enum ObjectiveType {
         KILL,

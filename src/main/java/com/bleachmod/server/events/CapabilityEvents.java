@@ -61,6 +61,7 @@ public final class CapabilityEvents {
                 PlayerCapability.get(player).ifPresent(com.bleachmod.common.appearance.AppearanceService::normalize);
                 SyncHelper.questRegistry(player);
                 SyncHelper.full(player);
+                SyncHelper.orders(player);
             }
         }
 
@@ -75,6 +76,7 @@ public final class CapabilityEvents {
                 });
                 SyncHelper.full(player);
                 SyncHelper.appearance(player);
+                SyncHelper.orders(player);
             }
         }
 
@@ -85,18 +87,24 @@ public final class CapabilityEvents {
                 // The client built a brand-new player entity for the new level: resend everything.
                 SyncHelper.full(player);
                 SyncHelper.appearance(player);
+                SyncHelper.orders(player);
             }
         }
         @SubscribeEvent
         public static void startTracking(PlayerEvent.StartTracking event) {
-            if (event.getEntity() instanceof ServerPlayer observer && event.getTarget() instanceof ServerPlayer subject)
+            if (event.getEntity() instanceof ServerPlayer observer && event.getTarget() instanceof ServerPlayer subject) {
                 SyncHelper.appearanceTo(subject, observer);
+                com.bleachmod.common.technique.DaigurenTailService.tell(subject, observer);
+            }
         }
 
         @SubscribeEvent
         public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
             PlayerCapability.get(event.getEntity()).ifPresent(data -> data.resetTransientState());
-            if (event.getEntity() instanceof ServerPlayer player) com.bleachmod.common.appearance.AppearanceService.forget(player);
+            if (event.getEntity() instanceof ServerPlayer player) {
+                com.bleachmod.common.appearance.AppearanceService.forget(player);
+                com.bleachmod.common.technique.JinzenService.forget(player);
+            }
         }
     }
 }

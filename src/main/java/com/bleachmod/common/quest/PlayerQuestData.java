@@ -14,6 +14,28 @@ public class PlayerQuestData {
     private final Map<String, Boolean> sagaUnlocks = new LinkedHashMap<>();
     private String trackedQuestId;
     private final Map<String, QuestWaypoint> waypoints = new LinkedHashMap<>();
+    /** Chosen mission difficulty (M14-05D); saves before schema 13 read NORMAL and not chosen. */
+    private MissionDifficulty missionDifficulty = MissionDifficulty.NORMAL;
+    private boolean difficultyChosen;
+
+    public MissionDifficulty getMissionDifficulty() { return missionDifficulty; }
+    public boolean isDifficultyChosen() { return difficultyChosen; }
+    /** Raw setter; the rules (locked levels, accepted quests) live in MissionDifficultyService. */
+    public void setMissionDifficulty(MissionDifficulty value) {
+        missionDifficulty = value == null ? MissionDifficulty.NORMAL : value;
+        difficultyChosen = true;
+    }
+
+    /** True while a non-repeatable quest is accepted: the difficulty cannot change mid-mission. Orders do not block. */
+    public boolean hasDifficultyLockingQuest() {
+        for (var entry : quests.entrySet()) {
+            if (entry.getValue().getStatus() != QuestStatus.ACCEPTED) continue;
+            Quest quest = QuestRegistry.getQuest(entry.getKey());
+            // B4: a sword's questline stays open for a long time and must not freeze the difficulty.
+            if (quest != null && !quest.isRepeatable() && ZanpakutoQuestline.identity(entry.getKey()) == null) return true;
+        }
+        return false;
+    }
 
     public QuestWaypoint getWaypoint(String key) { return isAccepted(key) ? waypoints.get(key) : null; }
 
@@ -48,11 +70,14 @@ public class PlayerQuestData {
         QuestProgress progress = getOrCreateProgress(questId);
         progress.initializeRequirements(quest);
         progress.setStatus(QuestStatus.ACCEPTED);
+        progress.setAttemptDifficulty(missionDifficulty);
         waypoints.remove(questId);
     }
 
     public void completeQuest(String questId) {
         QuestProgress progress = getOrCreateProgress(questId);
+        // The seal is the attempt's difficulty; attempts from older saves finish on NORMAL.
+        progress.setAttemptDifficulty(progress.getAttemptDifficulty());
         progress.setStatus(QuestStatus.SUCCESS);
         waypoints.remove(questId);
         if (questId.equals(trackedQuestId)) {
@@ -67,6 +92,12 @@ public class PlayerQuestData {
         if (questId.equals(trackedQuestId)) {
             trackedQuestId = null;
         }
+    }
+
+    /** Checkpoint failure: the quest stays accepted and tracked; only the stale waypoint goes. */
+    public void failQuestToCheckpoint(String questId, Quest quest) {
+        getOrCreateProgress(questId).failToCheckpoint(quest);
+        waypoints.remove(questId);
     }
 
     public boolean isAccepted(String questId) {
@@ -129,6 +160,8 @@ public class PlayerQuestData {
         if (trackedQuestId != null) {
             tag.putString("trackedQuestId", trackedQuestId);
         }
+        tag.putString("missionDifficulty", missionDifficulty.serialized());
+        tag.putBoolean("difficultyChosen", difficultyChosen);
         return tag;
     }
 
@@ -154,6 +187,9 @@ public class PlayerQuestData {
                 sagaUnlocks.put(key, unlocks.getBoolean(key));
             }
         }
+        missionDifficulty = MissionDifficulty.fromName(tag.getString("missionDifficulty"));
+        if (missionDifficulty.isLocked()) missionDifficulty = MissionDifficulty.NORMAL;
+        difficultyChosen = tag.getBoolean("difficultyChosen");
         trackedQuestId = null;
         if (tag.contains("trackedQuestId")) {
             trackedQuestId = tag.getString("trackedQuestId");

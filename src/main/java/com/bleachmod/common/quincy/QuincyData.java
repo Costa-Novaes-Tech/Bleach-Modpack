@@ -152,6 +152,17 @@ public class QuincyData {
         vollstandigActive=false;
     }
 
+    /** The part of this state that other players' clients need. */
+    public CompoundTag observerSnapshot() {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("vollstandigActive", vollstandigActive);
+        return tag;
+    }
+
+    public void readObserverSnapshot(CompoundTag tag) {
+        vollstandigActive = tag.getBoolean("vollstandigActive");
+    }
+
     public CompoundTag save() {
         CompoundTag tag = new CompoundTag();
         tag.putDouble("profileMastery",mastery);

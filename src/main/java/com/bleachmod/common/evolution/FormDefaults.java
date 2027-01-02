@@ -13,7 +13,44 @@ import java.nio.file.Path;
 public final class FormDefaults {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
+    /** Reiatsu per tick while released: 0.8 and 2.0 a second. */
+    public static final double SHIKAI_DRAIN = 0.04D, BANKAI_DRAIN = 0.10D;
+    private static final double OLD_SHIKAI_DRAIN = 0.08D, OLD_BANKAI_DRAIN = 0.16D;
+
     private FormDefaults() {
+    }
+
+    /**
+     * A world keeps its own copy of the forms. A drain still equal to the old shipped one moves to the new one; a value someone chose
+     * stays. A file that cannot be read is left as it is, for the loader to report.
+     */
+    public static void migrateDrains(Path folder) throws IOException {
+        java.util.List<Path> files;
+        try (var paths = Files.list(folder)) {
+            files = paths.filter(Files::isRegularFile).filter(p -> p.toString().endsWith(".json")).toList();
+        }
+        for (Path file : files) {
+            if (Files.size(file) > 262144) continue;
+            JsonObject root;
+            boolean changed;
+            try {
+                root = com.google.gson.JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+                if (!Reference.RACE_SHINIGAMI.equals(root.get("race").getAsString())) continue;
+                JsonObject forms = root.getAsJsonObject("groups").getAsJsonObject(Reference.GROUP_ZANPAKUTO).getAsJsonObject("forms");
+                changed = move(forms, Reference.FORM_SHIKAI, OLD_SHIKAI_DRAIN, SHIKAI_DRAIN);
+                changed |= move(forms, Reference.FORM_BANKAI, OLD_BANKAI_DRAIN, BANKAI_DRAIN);
+            } catch (RuntimeException unreadable) {
+                continue;
+            }
+            if (changed) Files.writeString(file, GSON.toJson(root), StandardCharsets.UTF_8);
+        }
+    }
+
+    private static boolean move(JsonObject forms, String form, double old, double value) {
+        JsonObject json = forms.getAsJsonObject(form);
+        if (json == null || !json.has("energyDrain") || json.get("energyDrain").getAsDouble() != old) return false;
+        json.addProperty("energyDrain", value);
+        return true;
     }
 
     public static void writeIfMissing(Path folder) throws IOException {
@@ -45,7 +82,7 @@ public final class FormDefaults {
         shikai.setUnlockOnSkillLevel(1);
         shikai.setFormRequisite("zanpakuto.sealed");
         shikai.setUnlockOnMastery(0.0D);
-        shikai.setEnergyDrain(0.08D);
+        shikai.setEnergyDrain(SHIKAI_DRAIN);
         shikai.setInstantTransformOnMastery(40.0D);
         shikai.setAllowFreeTransformOnMastery(50.0D);
         group.getForms().put(Reference.FORM_SHIKAI, shikai);
@@ -55,7 +92,7 @@ public final class FormDefaults {
         bankai.setUnlockOnSkillLevel(2);
         bankai.setFormRequisite("zanpakuto.shikai");
         bankai.setUnlockOnMastery(25.0D);
-        bankai.setEnergyDrain(0.16D);
+        bankai.setEnergyDrain(BANKAI_DRAIN);
         bankai.setInstantTransformOnMastery(40.0D);
         bankai.setAllowFreeTransformOnMastery(50.0D);
         group.getForms().put(Reference.FORM_BANKAI, bankai);

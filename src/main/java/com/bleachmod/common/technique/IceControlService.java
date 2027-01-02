@@ -18,17 +18,22 @@ public final class IceControlService {
     public static void chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier) {
         chill(owner, target, duration, amplifier, 0);
     }
-    public static void chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier, int slot) {
-        if (!TechniqueTargets.allowed(owner, target)) return;
-        boolean applied = target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, amplifier));
+    /** True when the slowness took. */
+    public static boolean chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier, int slot) { return chill(owner, target, duration, amplifier, slot, true); }
+    /** {@code swirls}: false leaves out the particles of the slowness, for an art that draws its own cold. One which is already seen on the target stays seen, and the effect itself is the same. */
+    public static boolean chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier, int slot, boolean swirls) {
+        if (!TechniqueTargets.allowed(owner, target)) return false;
+        var before = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        boolean applied = target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, amplifier, false, swirls || before != null && before.isVisible(), true));
         if (applied && slot > 0) MasteryPracticeService.control(owner, target, slot);
-        if (!target.canFreeze()) return;
+        if (!target.canFreeze()) return applied;
         if (TARGETS.values().stream().filter(l -> l.owners.containsKey(owner.getUUID())).count() >= 32
-                && !TARGETS.containsKey(target.getUUID())) return;
-        if (TARGETS.size() >= 512 && !TARGETS.containsKey(target.getUUID())) return;
+                && !TARGETS.containsKey(target.getUUID())) return applied;
+        if (TARGETS.size() >= 512 && !TARGETS.containsKey(target.getUUID())) return applied;
         Lease lease = TARGETS.computeIfAbsent(target.getUUID(), id -> new Lease(target, new HashMap<>()));
         lease.owners.put(owner.getUUID(), target.level().getGameTime() + duration);
         target.setTicksFrozen(Math.max(target.getTicksFrozen(), target.getTicksRequiredToFreeze() + 20));
+        return applied;
     }
     @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;

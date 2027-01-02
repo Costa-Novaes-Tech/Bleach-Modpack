@@ -134,6 +134,14 @@ public final class RyujinBankaiEntranceClient {
         return mc.player == null ? null : SCENES.get(mc.player.getId());
     }
 
+    /** Particles closer than this to the camera, in blocks, are not drawn while {@link #keepsEyeClear}. */
+    public static final double CLEAR = 2.5;
+
+    /** Our own entrance with reduced motion: the camera is among the flames instead of in front of them. */
+    public static boolean keepsEyeClear() {
+        return !SCENES.isEmpty() && com.bleachmod.client.comfort.VisualComfort.reducedMotion() && local() != null;
+    }
+
     public static boolean localEntranceActive() {
         return local() != null;
     }
@@ -145,6 +153,11 @@ public final class RyujinBankaiEntranceClient {
     }
 
     private static boolean cameraActive() {
+        return directed() && !com.bleachmod.client.comfort.VisualComfort.reducedMotion();
+    }
+
+    /** The local entrance is still being presented: not cancelled, overridden or covered by a screen. */
+    private static boolean directed() {
         var mc = Minecraft.getInstance();
         return local() != null && cameraEnabled && !CinematicDirector.localActive()
                 && mc.screen == null && mc.getCameraEntity() == mc.player;
@@ -249,7 +262,7 @@ public final class RyujinBankaiEntranceClient {
             var actor = mc.level.getEntity(entry.getKey());
             Vec3 voicePos = actor == null ? scene.anchor.add(0, 1.3, 0) : actor.position().add(0, 1.3, 0);
             RyujinBankaiAudio.update(entry.getKey(), rawAge(scene, 0), scene.viewTicks, voicePos, owner,
-                    !owner || (cameraEnabled && mc.screen == null && !CinematicDirector.localActive()));
+                    !owner || !CinematicDirector.localActive());
         }
 
         var s = local();
@@ -383,6 +396,12 @@ public final class RyujinBankaiEntranceClient {
 
     @SubscribeEvent
     public static void onGuiRender(RenderGuiEvent.Post event) {
+        if (com.bleachmod.client.comfort.VisualComfort.reducedMotion() && directed()) {
+            var scene = local();
+            com.bleachmod.client.comfort.ReducedCaption.draw(event.getGuiGraphics(), "Bankai", RyujinBankaiTimeline.speechAlpha(rawAge(scene,0),scene.viewTicks,12,32), 0xFFF1D5);
+            com.bleachmod.client.comfort.ReducedCaption.draw(event.getGuiGraphics(), "Zanka no Tachi", RyujinBankaiTimeline.speechAlpha(rawAge(scene,0),scene.viewTicks,60,50), 0xFFF1D5);
+            return;
+        }
         if (!cameraActive()) return;
         var s = local();
         if (s == null) return;

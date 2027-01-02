@@ -32,6 +32,7 @@ public final class ZanpakutoReleaseAnimation {
     private ZanpakutoReleaseAnimation() { }
     public static void init() {
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(Reference.id("release"),4000,Animation::new);
+        RyujinShikaiPose.init();
     }
     public static void clear() {VIEWS.clear();world=null;}
     public static void accept(int id,CompoundTag tag) {
@@ -52,6 +53,10 @@ public final class ZanpakutoReleaseAnimation {
     public static float manifestationGrowth(AbstractClientPlayer p,float partial){var v=view(p);return v==null?1:Mth.clamp((progress(p,v,partial)-.66F)/.3F,0,1);}
     public static boolean active(AbstractClientPlayer p){return view(p)!=null;}
     public static float iceGrowth(AbstractClientPlayer p,float partial){var v=view(p);return v==null?1:Mth.clamp((progress(p,v,partial)*v.duration-com.bleachmod.common.visual.HyorinmaruTimeline.COMMIT)/92F,0,1);}
+    /** Ticks since the Shikai of Ryujin Jakka began to open in this hand, or -1. */
+    public static double flame(AbstractClientPlayer p,float partial){var v=view(p);return v==null||v.bankai||!v.identity.equals("ryujin_jakka")?-1:progress(p,v,partial)*v.duration;}
+    /** Ticks since the Shikai of Hyorinmaru began to be released in this hand, or -1. */
+    public static double frost(AbstractClientPlayer p,float partial){var v=view(p);return v==null||v.bankai||!v.identity.equals("hyorinmaru")?-1:progress(p,v,partial)*v.duration;}
     private static float progress(AbstractClientPlayer p,View v,float partial){return Mth.clamp((p.level().getGameTime()-v.start+partial)/v.duration,0,1);}
     private static float weight(float t){return Math.min(1,t*8)*Math.min(1,(1-t)*6);}
     private static Vec3f mix(Vec3f a,float x,float y,float z,float w){return new Vec3f(Mth.lerp(w,a.getX(),x),Mth.lerp(w,a.getY(),y),Mth.lerp(w,a.getZ(),z));}
@@ -69,51 +74,14 @@ public final class ZanpakutoReleaseAnimation {
                 return RyujinActionVisuals.transform(player,com.bleachmod.common.visual.SignatureChoreography.release(v.identity,t*v.duration,v.duration,sign),part,type,value);
             }
             if(v.bankai && v.identity.equals("ryujin_jakka")) return value;
+            if(v.identity.equals("ryujin_jakka"))return value; // RyujinShikaiPose has the body
+            if(!v.bankai && v.identity.equals("hyorinmaru"))return value; // client.kido.CrescentBody has the body
             boolean sword=part.equals(sign>0?"rightArm":"leftArm"),seal=part.equals(sign>0?"leftArm":"rightArm");
             if(v.bankai && v.identity.equals("hyorinmaru")){
-                float age = t * v.duration;
-                float poseW = com.bleachmod.common.visual.HyorinmaruPlayerPose.weight(age, v.duration);
-                if(poseW <= 0.0F) return value;
-                boolean leftMain = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT;
-                boolean item = part.equals(leftMain ? "leftItem" : "rightItem");
-                if(seal && !player.getOffhandItem().isEmpty()) return value;
-
-                if(type == TransformType.POSITION){
-                    if(item){
-                        var target = com.bleachmod.common.visual.HyorinmaruPlayerPose.itemPosition(leftMain);
-                        return mix(value, (float)target.x, (float)target.y, (float)target.z, poseW);
-                    }
-                    if(part.equals("body")) return mix(value, 0, 0, 0, poseW);
-                }
-                if(type == TransformType.BEND){
-                    if(sword || seal || part.equals("rightLeg") || part.equals("leftLeg")) return mix(value, 0, 0, 0, poseW);
-                }
-                if(type == TransformType.ROTATION){
-                    if(sword){
-                        var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.mainArm(leftMain, age).rotation();
-                        return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
-                    }
-                    if(seal){
-                        var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.supportArm(leftMain, age).rotation();
-                        return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
-                    }
-                    if(item){
-                        var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.itemRotation(leftMain);
-                        return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
-                    }
-                    if(part.equals("body")){
-                        var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.body(leftMain, age);
-                        return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
-                    }
-                    if(part.equals("head")){
-                        var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.head(leftMain, age);
-                        return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
-                    }
-                    if(part.equals("rightLeg") || part.equals("leftLeg")){
-                        return mix(value, 0, 0, 0, poseW);
-                    }
-                }
-                return value;
+                // The rings open and throw his arms apart: from there on he stands as the Bankai stands (ch. 170).
+                float age = t * v.duration, opened = com.bleachmod.common.visual.DaigurenPose.open(age);
+                var held = opened < 1 ? grip(part, type, value, age, v.duration, sword, seal) : value;
+                return opened <= 0 ? held : ElementalActionVisuals.stance(player, com.bleachmod.common.visual.DaigurenPose.release(age, sign), 1, part, type, held);
             }
             if(type==TransformType.ROTATION){
                 if(sword){
@@ -125,6 +93,51 @@ public final class ZanpakutoReleaseAnimation {
             }
             if((type==TransformType.POSITION && (part.equals("rightItem") || part.equals("leftItem")))
                     || type==TransformType.BEND && (sword||seal))return mix(value,0,0,0,w);
+            return value;
+        }
+        /** Both hands on the sword and its point down, while the dragon is not his yet. */
+        private Vec3f grip(String part,TransformType type,Vec3f value,float age,float duration,boolean sword,boolean seal){
+            float poseW = com.bleachmod.common.visual.HyorinmaruPlayerPose.weight(age, duration);
+            if(poseW <= 0.0F) return value;
+            boolean leftMain = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT;
+            boolean item = part.equals(leftMain ? "leftItem" : "rightItem");
+            if(seal && !player.getOffhandItem().isEmpty()) return value;
+
+            if(type == TransformType.POSITION){
+                if(item){
+                    var target = com.bleachmod.common.visual.HyorinmaruPlayerPose.itemPosition(leftMain);
+                    return mix(value, (float)target.x, (float)target.y, (float)target.z, poseW);
+                }
+                if(part.equals("body")) return mix(value, 0, 0, 0, poseW);
+            }
+            if(type == TransformType.BEND){
+                if(sword || seal || part.equals("rightLeg") || part.equals("leftLeg")) return mix(value, 0, 0, 0, poseW);
+            }
+            if(type == TransformType.ROTATION){
+                if(sword){
+                    var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.mainArm(leftMain, age).rotation();
+                    return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
+                }
+                if(seal){
+                    var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.supportArm(leftMain, age).rotation();
+                    return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
+                }
+                if(item){
+                    var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.itemRotation(leftMain);
+                    return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
+                }
+                if(part.equals("body")){
+                    var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.body(leftMain, age);
+                    return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
+                }
+                if(part.equals("head")){
+                    var rot = com.bleachmod.common.visual.HyorinmaruPlayerPose.head(leftMain, age);
+                    return mix(value, (float)rot.x, (float)rot.y, (float)rot.z, poseW);
+                }
+                if(part.equals("rightLeg") || part.equals("leftLeg")){
+                    return mix(value, 0, 0, 0, poseW);
+                }
+            }
             return value;
         }
     }
@@ -145,7 +158,7 @@ public final class ZanpakutoReleaseAnimation {
         if(v.bankai && v.identity.equals("ryujin_jakka")){RyujinActionVisuals.hand(e.getPoseStack(),com.bleachmod.common.visual.RyujinChoreography.release(progress(p,v,e.getPartialTick())*v.duration,p.getMainArm()==HumanoidArm.RIGHT?1:-1));return;}
         if(v.bankai && v.identity.equals("hyorinmaru")){
             float age = progress(p, v, e.getPartialTick()) * v.duration;
-            float poseW = com.bleachmod.common.visual.HyorinmaruPlayerPose.weight(age, v.duration);
+            float poseW = com.bleachmod.common.visual.HyorinmaruPlayerPose.weight(age, v.duration) * (1 - com.bleachmod.common.visual.DaigurenPose.open(age));
             if(poseW > 0.0F){
                 float sign = p.getMainArm() == HumanoidArm.RIGHT ? 1.0F : -1.0F;
                 var pose = e.getPoseStack();
@@ -156,6 +169,8 @@ public final class ZanpakutoReleaseAnimation {
                 return;
             }
         }
+        if(v.identity.equals("ryujin_jakka"))return; // and the hand
+        if(!v.bankai && v.identity.equals("hyorinmaru"))return; // and the hand
         float w=weight(progress(p,v,e.getPartialTick())),sign=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
         var pose=e.getPoseStack();
         pose.translate(-sign*.2*w,-.05*w,-.1*w);

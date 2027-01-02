@@ -11,6 +11,17 @@ public final class BleachDimensions {
     public static final ResourceKey<Level> SOUL_SOCIETY = ResourceKey.create(Registries.DIMENSION, Reference.id("soul_society"));
     public static final ResourceKey<Level> HUECO_MUNDO = ResourceKey.create(Registries.DIMENSION, Reference.id("hueco_mundo"));
 
+    /** Datapack dimension for the Dangai corridor; present in every world (it is not part of the History Mode preset). */
+    public static final ResourceKey<Level> DANGAI = ResourceKey.create(Registries.DIMENSION, Reference.id("dangai"));
+
+    /** Inner Worlds (B4): one empty flat datapack dimension per sword that has one, present in every world. */
+    public static final ResourceKey<Level> INNER_WORLD_SENBONZAKURA = ResourceKey.create(Registries.DIMENSION, Reference.id("inner_world_senbonzakura"));
+    public static final ResourceKey<Level> INNER_WORLD_BENIHIME = ResourceKey.create(Registries.DIMENSION, Reference.id("inner_world_benihime"));
+
+    public static boolean isInnerWorld(ResourceKey<Level> dimension) {
+        return dimension == INNER_WORLD_SENBONZAKURA || dimension == INNER_WORLD_BENIHIME;
+    }
+
     private BleachDimensions() {
     }
 

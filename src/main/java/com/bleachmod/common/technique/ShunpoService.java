@@ -80,7 +80,7 @@ public final class ShunpoService {
         if (data.getGuard().active() || data.getGuard().broken()) {
             return false;
         }
-        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player)
+        if (ReleaseAnimationService.busy(player) || ElementalTechniqueService.busy(player) || NozarashiTechniqueService.winding(player)
                 || BenihimeTechniqueService.busy(player) || SenbonzakuraTechniqueService.busy(player)) {
             return false;
         }
@@ -129,39 +129,7 @@ public final class ShunpoService {
         double targetDistance = effectiveDistance(mastery);
         ServerLevel level = player.serverLevel();
         Vec3 start = player.position();
-        Vec3 current = start;
-        AABB currentBox = player.getBoundingBox();
-
-        int maxSteps = (int) Math.round(targetDistance / STEP_SIZE);
-        for (int i = 1; i <= maxSteps; i++) {
-            Vec3 candidate = current.add(dir.scale(STEP_SIZE));
-            AABB candidateBox = currentBox.move(candidate.subtract(current));
-            AABB sweepBox = currentBox.minmax(candidateBox);
-
-            // Swept volume collision check, with 1-block step-up support if headroom and support allow
-            if (!level.noCollision(player, sweepBox) || !level.getWorldBorder().isWithinBounds(candidateBox)) {
-                Vec3 stepCandidate = candidate.add(0.0D, 1.0D, 0.0D);
-                AABB stepBox = currentBox.move(stepCandidate.subtract(current));
-                AABB verticalLift = currentBox.expandTowards(0.0D, 1.0D, 0.0D);
-                AABB elevatedSweep = currentBox.move(0.0D, 1.0D, 0.0D).minmax(stepBox);
-                boolean canStepUp = level.noCollision(player, verticalLift)
-                        && level.noCollision(player, elevatedSweep)
-                        && level.getWorldBorder().isWithinBounds(stepBox)
-                        && (hasGroundSupport(level, stepCandidate) || player.getAbilities().flying);
-                if (!canStepUp) {
-                    break;
-                }
-                candidate = stepCandidate;
-                candidateBox = stepBox;
-            }
-
-            if (!hasGroundSupport(level, candidate) && !player.getAbilities().flying) {
-                break;
-            }
-
-            current = candidate;
-            currentBox = candidateBox;
-        }
+        Vec3 current = walk(player, dir, targetDistance);
 
         if (current.distanceToSqr(start) < 0.25D) {
             return false;
@@ -204,5 +172,45 @@ public final class ShunpoService {
 
         SyncHelper.resources(player);
         return true;
+    }
+
+    /** How far this body gets in that horizontal direction without going through a block or losing the ground. Moves nobody. */
+    static Vec3 walk(ServerPlayer player, Vec3 dir, double distance) {
+        ServerLevel level = player.serverLevel();
+        Vec3 current = player.position();
+        AABB currentBox = player.getBoundingBox();
+
+        int maxSteps = (int) Math.round(distance / STEP_SIZE);
+        for (int i = 1; i <= maxSteps; i++) {
+            Vec3 candidate = current.add(dir.scale(STEP_SIZE));
+            AABB candidateBox = currentBox.move(candidate.subtract(current));
+            AABB sweepBox = currentBox.minmax(candidateBox);
+
+            // Swept volume collision check, with 1-block step-up support if headroom and support allow
+            if (!level.noCollision(player, sweepBox) || !level.getWorldBorder().isWithinBounds(candidateBox)) {
+                Vec3 stepCandidate = candidate.add(0.0D, 1.0D, 0.0D);
+                AABB stepBox = currentBox.move(stepCandidate.subtract(current));
+                AABB verticalLift = currentBox.expandTowards(0.0D, 1.0D, 0.0D);
+                AABB elevatedSweep = currentBox.move(0.0D, 1.0D, 0.0D).minmax(stepBox);
+                boolean canStepUp = level.noCollision(player, verticalLift)
+                        && level.noCollision(player, elevatedSweep)
+                        && level.getWorldBorder().isWithinBounds(stepBox)
+                        && (hasGroundSupport(level, stepCandidate) || player.getAbilities().flying);
+                if (!canStepUp) {
+                    break;
+                }
+                candidate = stepCandidate;
+                candidateBox = stepBox;
+            }
+
+            if (!hasGroundSupport(level, candidate) && !player.getAbilities().flying) {
+                break;
+            }
+
+            current = candidate;
+            currentBox = candidateBox;
+        }
+
+        return current;
     }
 }

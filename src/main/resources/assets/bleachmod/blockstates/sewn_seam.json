@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "part=0,run=0": {
+      "model": "bleachmod:block/sewn_seam_0_0"
+    },
+    "part=0,run=1": {
+      "model": "bleachmod:block/sewn_seam_0_1"
+    },
+    "part=0,run=2": {
+      "model": "bleachmod:block/sewn_seam_0_2"
+    },
+    "part=0,run=3": {
+      "model": "bleachmod:block/sewn_seam_0_3"
+    },
+    "part=0,run=4": {
+      "model": "bleachmod:block/sewn_seam_0_4"
+    },
+    "part=0,run=5": {
+      "model": "bleachmod:block/sewn_seam_0_5"
+    },
+    "part=0,run=6": {
+      "model": "bleachmod:block/sewn_seam_0_6"
+    },
+    "part=0,run=7": {
+      "model": "bleachmod:block/sewn_seam_0_7"
+    },
+    "part=0,run=8": {
+      "model": "bleachmod:block/sewn_seam_0_8"
+    },
+    "part=0,run=9": {
+      "model": "bleachmod:block/sewn_seam_0_9"
+    },
+    "part=0,run=10": {
+      "model": "bleachmod:block/sewn_seam_0_10"
+    },
+    "part=0,run=11": {
+      "model": "bleachmod:block/sewn_seam_0_11"
+    },
+    "part=0,run=12": {
+      "model": "bleachmod:block/sewn_seam_0_12"
+    },
+    "part=0,run=13": {
+      "model": "bleachmod:block/sewn_seam_0_13"
+    },
+    "part=0,run=14": {
+      "model": "bleachmod:block/sewn_seam_0_14"
+    },
+    "part=0,run=15": {
+      "model": "bleachmod:block/sewn_seam_0_15"
+    },
+    "part=1,run=0": {
+      "model": "bleachmod:block/sewn_seam_1_0"
+    },
+    "part=1,run=1": {
+      "model": "bleachmod:block/sewn_seam_1_1"
+    },
+    "part=1,run=2": {
+      "model": "bleachmod:block/sewn_seam_1_2"
+    },
+    "part=1,run=3": {
+      "model": "bleachmod:block/sewn_seam_1_3"
+    },
+    "part=1,run=4": {
+      "model": "bleachmod:block/sewn_seam_1_4"
+    },
+    "part=1,run=5": {
+      "model": "bleachmod:block/sewn_seam_1_5"
+    },
+    "part=1,run=6": {
+      "model": "bleachmod:block/sewn_seam_1_6"
+    },
+    "part=1,run=7": {
+      "model": "bleachmod:block/sewn_seam_1_7"
+    },
+    "part=1,run=8": {
+      "model": "bleachmod:block/sewn_seam_1_8"
+    },
+    "part=1,run=9": {
+      "model": "bleachmod:block/sewn_seam_1_9"
+    },
+    "part=1,run=10": {
+      "model": "bleachmod:block/sewn_seam_1_10"
+    },
+    "part=1,run=11": {
+      "model": "bleachmod:block/sewn_seam_1_11"
+    },
+    "part=1,run=12": {
+      "model": "bleachmod:block/sewn_seam_1_12"
+    },
+    "part=1,run=13": {
+      "model": "bleachmod:block/sewn_seam_1_13"
+    },
+    "part=1,run=14": {
+      "model": "bleachmod:block/sewn_seam_1_14"
+    },
+    "part=1,run=15": {
+      "model": "bleachmod:block/sewn_seam_1_15"
+    },
+    "part=2,run=0": {
+      "model": "bleachmod:block/sewn_seam_2_0"
+    },
+    "part=2,run=1": {
+      "model": "bleachmod:block/sewn_seam_2_1"
+    },
+    "part=2,run=2": {
+      "model": "bleachmod:block/sewn_seam_2_2"
+    },
+    "part=2,run=3": {
+      "model": "bleachmod:block/sewn_seam_2_3"
+    },
+    "part=2,run=4": {
+      "model": "bleachmod:block/sewn_seam_2_4"
+    },
+    "part=2,run=5": {
+      "model": "bleachmod:block/sewn_seam_2_5"
+    },
+    "part=2,run=6": {
+      "model": "bleachmod:block/sewn_seam_2_6"
+    },
+    "part=2,run=7": {
+      "model": "bleachmod:block/sewn_seam_2_7"
+    },
+    "part=2,run=8": {
+      "model": "bleachmod:block/sewn_seam_2_8"
+    },
+    "part=2,run=9": {
+      "model": "bleachmod:block/sewn_seam_2_9"
+    },
+    "part=2,run=10": {
+      "model": "bleachmod:block/sewn_seam_2_10"
+    },
+    "part=2,run=11": {
+      "model": "bleachmod:block/sewn_seam_2_11"
+    },
+    "part=2,run=12": {
+      "model": "bleachmod:block/sewn_seam_2_12"
+    },
+    "part=2,run=13": {
+      "model": "bleachmod:block/sewn_seam_2_13"
+    },
+    "part=2,run=14": {
+      "model": "bleachmod:block/sewn_seam_2_14"
+    },
+    "part=2,run=15": {
+      "model": "bleachmod:block/sewn_seam_2_15"
+    }
+  }
+}

@@ -18,6 +18,8 @@ import net.minecraftforge.fml.common.Mod;
 public final class HollowBossEntranceEffects {
     private HollowBossEntranceEffects() { }
     private static HollowBossEntity visibleBoss() {
+        var opening = RukiaBossCamera.activeBoss();
+        if (opening != null) return opening;
         var mc=Minecraft.getInstance();
         if (mc.player==null || mc.level==null || CinematicDirector.localActive()) return null;
         HollowBossEntity nearest=null;
@@ -32,12 +34,13 @@ public final class HollowBossEntranceEffects {
         return nearest;
     }
     @SubscribeEvent public static void shake(ViewportEvent.ComputeCameraAngles event) {
+        if (RukiaBossCamera.active()) return;
         var boss=visibleBoss();if(boss==null)return;
         float t=boss.getEntranceAge((float)event.getPartialTick());
         float impact=Math.max(0,1-Math.abs(t-HollowBossEntrance.LAND)/8);
         float roar=Math.max(0,1-Math.abs(t-HollowBossEntrance.ROAR)/12)*.4F;
         float attenuation=1-Mth.clamp((float)(boss.distanceTo(Minecraft.getInstance().player)/28),0,1);
-        float amplitude=(impact+roar)*attenuation;
+        float amplitude=(impact+roar)*attenuation*com.bleachmod.client.comfort.VisualComfort.shake();
         event.setPitch(event.getPitch()+(float)Math.sin(t*2.1)*amplitude*.7F);
         event.setRoll(event.getRoll()+(float)Math.sin(t*1.7)*amplitude*.45F);
     }

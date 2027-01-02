@@ -7,12 +7,24 @@
         {
           "sheet": "hud/ui/bleach_title_1.png",
           "grid": 4.0,
-          "rows": ["ABCDEFGHIJKLM", "NOPQRSTUVWXYZ01234", "56789ÁÀÂÃÄÉÈÊËÍÌÎÏ", "ÓÒÔÕÖÚÙÛÜÇ"]
+          "rows": [
+            "ABCDEFGHIJKLM",
+            "NOPQRSTUVWXYZ01234",
+            "56789ÁÀÂÃÄÉÈÊËÍÌÎÏ",
+            "ÓÒÔÕÖÚÙÛÜÇŌ"
+          ],
+          "patch": "hud/ui/bleach_title_1.patch.png"
         },
         {
           "sheet": "hud/ui/bleach_title_2.png",
           "grid": 4.0,
-          "rows": ["abcdefghijklm", "nopqrstuvwxyz", "áàâãäéèêëíìîï", "óòôõöúùûüç"]
+          "rows": [
+            "abcdefghijklm",
+            "nopqrstuvwxyz",
+            "áàâãäéèêëíìîï",
+            "óòôõöúùûüçō"
+          ],
+          "patch": "hud/ui/bleach_title_2.patch.png"
         }
       ]
     }

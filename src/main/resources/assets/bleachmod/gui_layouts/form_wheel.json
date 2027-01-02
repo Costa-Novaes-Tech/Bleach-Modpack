@@ -10,7 +10,7 @@
     {"id": "scene", "type": "image", "texture": "ui/scene_night.png", "pos": [63, 55]},
     {"id": "frame", "type": "image", "texture": "ui/window_frame.png", "pos": [54, 44], "size": [812, 397], "slice": [200, 40, 190, 40]},
     {"id": "header", "type": "image", "texture": "ui/header_plaque.png", "pos": [240, 2]},
-    {"id": "title", "type": "text", "text": "{title}", "font": "bleachmod:title", "uppercase": true, "pos": [460, 39], "align": "center", "valign": "middle", "shadow": false, "letter_spacing": -3, "max_width": 330},
+    {"id": "title", "type": "text", "text": "{title}", "font": "bleachmod:title", "uppercase": true, "pos": [460, 39], "align": "center", "valign": "middle", "shadow": false, "letter_spacing": -3, "max_width": 186},
     {"id": "ring", "type": "image", "texture": "forms/wheel_ring.png", "pos": [198, 119]},
     {"id": "core", "type": "image", "texture": "forms/wheel_core.png", "pos": [308, 229]},
 
@@ -51,7 +51,8 @@
     {"id": "flame_left", "type": "image", "texture": "ui/corner_flame_left.png", "pos": [12, 404]},
     {"id": "flame_right", "type": "image", "texture": "ui/corner_flame_right.png", "pos": [856, 404]},
     {"id": "footer", "type": "image", "texture": "ui/footer_form.png", "pos": [55, 447]},
-    {"id": "hint", "type": "text", "text": "{hint}", "pos": [460, 463], "align": "center", "valign": "middle", "scale": 0.85},
-    {"id": "hint_skills", "type": "text", "text": "{hint_skills}", "pos": [460, 482], "align": "center", "valign": "middle", "scale": 0.85, "color": "#CAB7FF"}
+    {"id": "hint", "type": "text", "text": "{hint}", "pos": [460, 463], "align": "center", "valign": "middle", "scale": 0.85, "visible_if": "has_practice"},
+    {"id": "hint_centered", "type": "text", "text": "{hint}", "pos": [460, 473], "align": "center", "valign": "middle", "scale": 0.85, "visible_if": "!has_practice"},
+    {"id": "hint_skills", "type": "text", "text": "{hint_skills}", "pos": [460, 482], "align": "center", "valign": "middle", "scale": 0.85, "color": "#CAB7FF", "visible_if": "has_practice"}
   ]
 }

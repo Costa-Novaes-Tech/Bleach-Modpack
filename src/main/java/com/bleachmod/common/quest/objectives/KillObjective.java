@@ -76,7 +76,7 @@ public class KillObjective extends QuestObjective {
     }
 
     @Override
-    public JsonObject toJson() {
+    protected JsonObject baseJson() {
         JsonObject json = new JsonObject();
         json.addProperty("type", "KILL");
         json.addProperty("entity", entityId);

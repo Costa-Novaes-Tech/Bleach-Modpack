@@ -26,7 +26,8 @@ public class TickHandler {
             return;
         }
         PlayerCapability.get(player).ifPresent(data -> {
-            if (com.bleachmod.common.ZanpakutoCarry.update(player, data)) SyncHelper.appearance(player);
+            boolean posture = com.bleachmod.common.posture.PostureService.tick(player, data);
+            if (com.bleachmod.common.ZanpakutoCarry.update(player, data) || posture) SyncHelper.appearance(player);
             if (!data.getStatus().hasCreatedCharacter()) {
                 com.bleachmod.common.technique.SenbonzakuraTechniqueService.cancel(player); com.bleachmod.common.technique.BenihimeTechniqueService.cancel(player);
                 return;
@@ -34,6 +35,7 @@ public class TickHandler {
             if (!player.isAlive() || player.isSpectator()) {
                 com.bleachmod.common.technique.SenbonzakuraTechniqueService.cancel(player); com.bleachmod.common.technique.BenihimeTechniqueService.cancel(player);
                 com.bleachmod.common.quincy.QuincyVollstandigService.stop(player,data);
+                com.bleachmod.common.technique.JinzenService.stop(player);
                 data.resetTransientState();
                 com.bleachmod.common.GuardService.publish(player, data);
                 return;
@@ -43,6 +45,8 @@ public class TickHandler {
             com.bleachmod.common.GuardService.tick(player, data);
             com.bleachmod.common.StaminaService.tick(player, data);
             com.bleachmod.common.DodgeService.tick(player, data);
+            com.bleachmod.common.technique.TechniqueInput.tick(player, data);
+            com.bleachmod.common.technique.JinzenService.tick(player, data, player.level().getGameTime());
 
             float previousEnergy = data.getResources().getCurrentReiatsu();
             int previousCharge = data.getResources().getActionCharge();
@@ -58,7 +62,7 @@ public class TickHandler {
             com.bleachmod.common.quincy.QuincyVollstandigService.tick(player,data);
             FormData active = TransformationsHelper.getActiveFormData(data);
             float drain = active == null ? 0.0F : CombatBalance.formDrain((float) active.getEnergyDrain(),
-                    data.getAttributes().level(AttributeData.CONTROL));
+                    data.getAttributes().points(AttributeData.CONTROL));
             if(com.bleachmod.common.quincy.QuincyVollstandigService.active(player)) {
                 // Quincy maintenance is owned by its form service, without base regeneration.
             } else if (drain > 0.0F) {
@@ -67,7 +71,7 @@ public class TickHandler {
                         && data.getResources().getCurrentReiatsu() <= data.getResources().getMaxReiatsu() * Reference.REVERT_REIATSU_RATIO) {
                     FormModeHandler.revertToSealed(player, data, Component.translatable("message.bleachmod.form.drained_reiatsu"));
                 }
-            } else {
+            } else if (!com.bleachmod.common.technique.NozarashiTechniqueService.eyepatchActive(player)) { // without the eyepatch it pours out, and none comes back
                 data.getResources().addReiatsu(Reference.REIATSU_REGEN_PER_TICK);
             }
 

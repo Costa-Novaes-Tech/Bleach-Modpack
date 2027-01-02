@@ -7,7 +7,6 @@ import com.bleachmod.common.network.SyncHelper;
 import com.bleachmod.entity.IceDragonEntity;
 import com.bleachmod.init.ModSounds;
 import com.bleachmod.registry.ModEntities;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -122,16 +121,10 @@ public final class HyorinmaruCinematicService {
         ServerLevel level = p.serverLevel();
         Vec3 pos = s.anchor;
 
-        // Dialogue/music follow the synchronized snapshot on clients; world effects remain server-owned.
-        if (age < 44) {
-            if (elapsed % 6 == 0) {
-                level.sendParticles(ParticleTypes.SNOWFLAKE, pos.x, pos.y + 0.1, pos.z, 20, 1.2, 0.2, 1.2, 0.02);
-            }
-        }
+        // Dialogue, music and everything that is seen follow the synchronized snapshot on clients (client.kido.DaigurenRelease); what hurts is server-owned.
         // Tick88 (4.4s): Ice eruption and slower hydra emergence.
-        else if (elapsed == 88) {
+        if (elapsed == 88) {
             level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.0F, 0.8F);
-            level.sendParticles(ParticleTypes.ITEM_SNOWBALL, pos.x, pos.y + 0.3, pos.z, 60, 2.5, 0.5, 2.5, 0.1);
 
             // Spawn the stationary 3-headed Hydra entity behind the player
             IceDragonEntity hydra = ModEntities.ICE_DRAGON.get().create(level);
@@ -145,13 +138,11 @@ public final class HyorinmaruCinematicService {
         // Tick330 (16.5s): Full name, after the breath clears.
         else if (elapsed == 330) {
             level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 0.12F, 1.3F);
-            level.sendParticles(ParticleTypes.SNOWFLAKE, pos.x, pos.y + 1.2, pos.z, 40, 2.0, 0.8, 2.0, 0.05);
         }
         // Tick216 (10.8s): Preserved hydra roar and extended frost shockwave.
         else if (elapsed == 216) {
             // Roar follows the synchronized client cue: local caster stays audible during the wide camera shot.
             level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.2F, 0.5F);
-            level.sendParticles(ParticleTypes.SNOWFLAKE, pos.x, pos.y + 1.5, pos.z, 120, 3.5, 1.0, 3.5, 0.2);
         }
     }
 
@@ -159,24 +150,6 @@ public final class HyorinmaruCinematicService {
         Vec3 forward=Vec3.directionFromRotation(0,s.yaw),side=new Vec3(forward.z,0,-forward.x);
         double reach=com.bleachmod.common.visual.HyorinmaruTimeline.BREATH_REACH*Math.min(1,(age-105)/24.0);
         var level=p.serverLevel();
-        for(int head=0;head<3;head++){
-            Vec3 local=com.bleachmod.common.visual.HydraMotion.point(false,head,age-44,1,32);
-            Vec3 mouth=s.anchor.subtract(forward.scale(8)).add(side.scale(local.x)).add(0,local.y+.4,0).add(forward.scale(local.z));
-            Vec3 merge=s.anchor.add(forward.scale(7)).add(0,1.3,0);
-            for(int step=0;step<8;step++){Vec3 at=mouth.lerp(merge,step/7.0);level.sendParticles(ParticleTypes.SNOWFLAKE,at.x,at.y,at.z,4,.7,.6,.7,.06);}
-        }
-        // A bounded set of rays forms the three converging streams, then the broad frontal snow fan.
-        for(int i=0;i<13;i++){
-            double offset=(i-6)/6.0;
-            Vec3 end=s.anchor.add(forward.scale(reach)).add(side.scale(offset*reach*.9)).add(0,1.1,0);
-            var hit=level.clip(new net.minecraft.world.level.ClipContext(s.anchor.add(0,1.1,0),end,net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
-            if(hit.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)end=hit.getLocation();
-            for(int step=0;step<5;step++){
-                Vec3 at=s.anchor.add(0,1.1,0).lerp(end,step/4.0);
-                level.sendParticles(ParticleTypes.SNOWFLAKE,at.x,at.y,at.z,3,.6,.7,.6,.08);
-                if(step%2==0)level.sendParticles(ParticleTypes.ITEM_SNOWBALL,at.x,at.y,at.z,1,.3,.4,.3,.03);
-            }
-        }
         if(s.suppressBreath || age<120)return;
         for(var t:level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,new net.minecraft.world.phys.AABB(s.anchor,s.anchor.add(forward.scale(com.bleachmod.common.visual.HyorinmaruTimeline.BREATH_REACH))).inflate(com.bleachmod.common.visual.HyorinmaruTimeline.BREATH_REACH,4,com.bleachmod.common.visual.HyorinmaruTimeline.BREATH_REACH),t->TechniqueTargets.allowed(p,t))){
             Vec3 d=t.getBoundingBox().getCenter().subtract(s.anchor);double along=d.dot(forward),lateral=Math.abs(d.dot(side));

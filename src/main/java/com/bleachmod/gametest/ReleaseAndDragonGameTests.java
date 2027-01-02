@@ -57,14 +57,14 @@ public final class ReleaseAndDragonGameTests {
 
     @GameTest(template="empty",batch="hyorin_breath",timeoutTicks=360)
     public static void transformationBreathHonorsFixedConeWallsAndSingleHit(GameTestHelper h){
-        var p=player(h,"hyorinmaru");var d=data(p);var front=target(h,p,0,12);var back=target(h,p,0,-6);var blocked=target(h,p,6,12);var far=target(h,p,0,32);var outside=target(h,p,0,40);
+        var p=player(h,"hyorinmaru");var d=data(p);var front=sturdy(target(h,p,0,12));var back=sturdy(target(h,p,0,-6));var blocked=sturdy(target(h,p,6,12));var far=sturdy(target(h,p,0,32));var outside=sturdy(target(h,p,0,40));
         var blocks=new ArrayList<net.minecraft.core.BlockPos>();for(int x=2;x<=5;x++)for(int y=0;y<5;y++){var at=p.blockPosition().offset(x,y,6);blocks.add(at);h.getLevel().setBlock(at,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);}
         ReleaseAnimationService.begin(p,d,"zanpakuto","bankai",0);
         h.onEachTick(()->{ReleaseAnimationService.tick(p);HyorinmaruCinematicService.tick(new net.minecraftforge.event.TickEvent.PlayerTickEvent(net.minecraftforge.event.TickEvent.Phase.END,p));});
-        h.runAfterDelay(200,()->h.assertTrue(front.getHealth()==80,"Baforada acertou antes da preparação"));
+        h.runAfterDelay(200,()->h.assertTrue(front.getHealth()==1000,"Baforada acertou antes da preparação"));
         h.runAfterDelay(300,()->{try{
-            h.assertTrue(front.getHealth()<=69 && front.getHealth()>=66 && back.getHealth()==80 && blocked.getHealth()==80,"Baforada repetiu dano ou atravessou o cone/parede");
-            h.assertTrue(far.getHealth()<=69 && far.getHealth()>=66 && outside.getHealth()==80,"Extended breath missed32 blocks, repeated damage or exceeded36");
+            h.assertTrue(once(p,front) && back.getHealth()==1000 && blocked.getHealth()==1000,"Baforada repetiu dano ou atravessou o cone/parede");
+            h.assertTrue(once(p,far) && outside.getHealth()==1000,"Extended breath missed32 blocks, repeated damage or exceeded36");
             h.assertTrue(p.getHealth()==p.getMaxHealth(),"Invocador recebeu sua própria baforada");
         }finally{ReleaseAnimationService.cancel(p);HyorinmaruCinematicService.cancel(p);IceControlService.cancel(p);for(var t:List.of(front,back,blocked,far,outside))t.discard();for(var b:blocks)h.getLevel().setBlock(b,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),3);}h.succeed();});
     }
@@ -111,10 +111,16 @@ public final class ReleaseAndDragonGameTests {
     private static FakePlayer player(GameTestHelper h,String identity){
         var p=new FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"ReleasePilot"));
         var pos=h.absoluteVec(new Vec3(2.5,2,2.5));p.setPos(pos.x,h.getLevel().getMaxBuildHeight()-90,pos.z);p.setYRot(0);p.setOnGround(true);p.setNoGravity(true);
-        h.getLevel().getChunkAt(p.blockPosition());var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getCharacter().preserveLegacyTechniques();
-        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
+        GameTestStage.ahead(h,p.position(),48);var d=data(p);d.initializeShinigami();d.getCharacter().bindZanpakuto(identity);d.getCharacter().preserveLegacyTechniques();
+        d.getSkills().get("zanpakuto").setLevel(2);d.getCharacter().grantOwnedKit();d.getCharacter().unlockForm("shikai");d.getCharacter().unlockForm("bankai");
         d.getCharacter().setMastery("zanpakuto","shikai",100);d.getCharacter().setMastery("zanpakuto","bankai",100);
         p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(identity.equals("hyorinmaru")?ModItems.HYORINMARU.get():ModItems.RYUJIN_JAKKA.get()));return p;
+    }
+    private static Zombie sturdy(Zombie t){t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);t.setHealth(1000);return t;}
+    /** One breath of 8, grown by the form the caster ends in, less what the zombie's armor keeps. */
+    private static boolean once(FakePlayer p,LivingEntity t){
+        float one=8*com.bleachmod.common.CombatBalance.formMultiplier("bankai",100,data(p).getCharacter().getPersonalEra()),taken=1000-t.getHealth();
+        return taken>=one*.75F && taken<=one+.01F;
     }
     private static Zombie target(GameTestHelper h,FakePlayer p,double x,double z){var t=EntityType.ZOMBIE.create(h.getLevel());t.setPos(p.position().add(x,0,z));t.setNoAi(true);t.setNoGravity(true);t.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));
         t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(80);t.setHealth(80);h.getLevel().addFreshEntity(t);return t;}
@@ -140,16 +146,17 @@ public final class ReleaseAndDragonGameTests {
     @GameTest(template="empty",batch="hydra_assault",timeoutTicks=80)
     public static void summonedHydraHitsFarTargetsAndCleansOnUnequip(GameTestHelper h){
         var p=player(h,"hyorinmaru");var d=data(p);d.getCharacter().setActiveForm("zanpakuto","bankai");
-        var center=target(h,p,0,30);var left=target(h,p,5,30);var right=target(h,p,-5,30);var outside=target(h,p,0,40);
+        var center=sturdy(target(h,p,0,30));var left=sturdy(target(h,p,5,30));var right=sturdy(target(h,p,-5,30));var outside=sturdy(target(h,p,0,40));
+        float most=33*com.bleachmod.common.CombatBalance.formMultiplier("bankai",100,d.getCharacter().getPersonalEra());
         TechniqueService.executeSlot(p,d,2);
         h.runAfterDelay(5,()->h.assertTrue(h.getLevel().getEntitiesOfClass(IceDragonEntity.class,p.getBoundingBox().inflate(12),IceDragonEntity::isAssault).size()==1,"Expected one connected three-headed hydra"));
-        h.runAfterDelay(22,()->h.assertTrue(center.getHealth()==80 && left.getHealth()==80 && right.getHealth()==80,"Hydra inflicted contact damage before explosion"));
+        h.runAfterDelay(22,()->h.assertTrue(center.getHealth()==1000 && left.getHealth()==1000 && right.getHealth()==1000,"Hydra inflicted contact damage before explosion"));
         final float[] finalHealth={0};
         h.runAfterDelay(49,()->finalHealth[0]=center.getHealth());
         h.runAfterDelay(52,()->{try{
             h.assertTrue(center.getHealth()==finalHealth[0],"An impact exploded again after its resolution");
-            h.assertTrue(center.getHealth()<80 && left.getHealth()<80 && right.getHealth()<80 && outside.getHealth()==80,"Hydra sweep missed its branches or exceeded reach");
-            h.assertTrue(center.getHealth()>=52 && left.getHealth()>=52 && right.getHealth()>=52,"Hydra exceeded the 18-base overlap budget after Bankai scaling");
+            h.assertTrue(center.getHealth()<1000 && left.getHealth()<1000 && right.getHealth()<1000 && outside.getHealth()==1000,"Hydra sweep missed its branches or exceeded reach");
+            h.assertTrue(center.getHealth()>=1000-most && left.getHealth()>=1000-most && right.getHealth()>=1000-most,"Hydra exceeded the 33-base overlap budget after Bankai scaling");
             p.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);ElementalTechniqueService.tick(p);
             h.assertTrue(h.getLevel().getEntitiesOfClass(IceDragonEntity.class,p.getBoundingBox().inflate(12),IceDragonEntity::isAssault).isEmpty(),"Hydra survived unequip");
         }finally{HyorinmaruTechniqueService.cancel(p);for(var t:List.of(center,left,right,outside))t.discard();}h.succeed();});
@@ -161,7 +168,7 @@ public final class ReleaseAndDragonGameTests {
         var blocks=new ArrayList<net.minecraft.core.BlockPos>();for(int x=-12;x<=12;x++)for(int y=0;y<5;y++){var pos=p.blockPosition().offset(x,y,8);blocks.add(pos);h.getLevel().setBlock(pos,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),3);}
         TechniqueService.executeSlot(p,d,2);
         h.runAfterDelay(50,()->{try{
-            h.assertTrue(near.getHealth()<80 && side.getHealth()<80,"Impact did not spread damage around the wall contact");
+            h.assertTrue(near.getHealth()<80 && side.getHealth()<80,"Impact did not spread damage around the wall contact: near "+near.getHealth()+" alive "+near.isAlive()+" age "+near.tickCount+", side "+side.getHealth()+" alive "+side.isAlive()+" age "+side.tickCount+", difficulty "+h.getLevel().getDifficulty()+", hydras "+h.getLevel().getEntitiesOfClass(IceDragonEntity.class,p.getBoundingBox().inflate(40)).stream().map(i->i.impactMask()+"@"+i.tickCount).toList());
             h.assertTrue(blocked.getHealth()==80,"Explosion damaged through wall");
             var hydras=h.getLevel().getEntitiesOfClass(IceDragonEntity.class,p.getBoundingBox().inflate(12),IceDragonEntity::isAssault);
             h.assertTrue(hydras.size()==1 && hydras.get(0).impactMask()==7,"Missing synchronized impact state");

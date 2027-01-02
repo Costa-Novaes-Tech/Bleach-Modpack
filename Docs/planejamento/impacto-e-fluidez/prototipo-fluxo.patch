@@ -1,0 +1,825 @@
+diff --git a/build.gradle b/build.gradle
+index 64f5e5c..85cc074 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -144,6 +144,12 @@ minecraft {
+                 property 'bleachmod.journalQa', 'true'
+                 args '--width', '1280', '--height', '720'
+             }
++            if (providers.gradleProperty('lab').isPresent()) {
++                workingDirectory project.file(providers.gradleProperty('labDir').getOrElse('run/lab'))
++                property 'lab.on', 'true'
++                ['cases','out','fps','time','proto'].each { k -> if (providers.gradleProperty('lab.'+k).isPresent()) property 'lab.'+k, providers.gradleProperty('lab.'+k).get() }
++                args '--width', providers.gradleProperty('labW').getOrElse('960'), '--height', providers.gradleProperty('labH').getOrElse('540')
++            }
+             if (providers.gradleProperty('orderQa').map { it.toBoolean() }.getOrElse(false)) {
+                 workingDirectory project.file('run/order-qa')
+                 property 'bleachmod.orderQa', 'true'
+diff --git a/src/main/java/com/bleachmod/client/flow/FlowClient.java b/src/main/java/com/bleachmod/client/flow/FlowClient.java
+new file mode 100644
+index 0000000..109e31c
+--- /dev/null
++++ b/src/main/java/com/bleachmod/client/flow/FlowClient.java
+@@ -0,0 +1,189 @@
++package com.bleachmod.client.flow;
++
++import com.bleachmod.Reference;
++import com.bleachmod.common.network.s2c.FlowCastS2C;
++import com.bleachmod.common.visual.*;
++import com.mojang.blaze3d.vertex.*;
++import net.minecraft.client.Minecraft;
++import net.minecraft.client.renderer.*;
++import net.minecraft.client.renderer.texture.OverlayTexture;
++import net.minecraft.resources.ResourceLocation;
++import net.minecraft.util.Mth;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.phys.Vec3;
++import net.minecraftforge.api.distmarker.Dist;
++import net.minecraftforge.client.event.RenderLevelStageEvent;
++import net.minecraftforge.eventbus.api.SubscribeEvent;
++import net.minecraftforge.fml.common.Mod;
++import org.joml.Matrix4f;
++import java.util.*;
++
++/** PROTOTYPE (RV-7). Draws only; the server owns target, damage and time. */
++@Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
++public final class FlowClient {
++    private static final ResourceLocation PETAL = Reference.id("textures/entity/flow/petal.png"), MASS = Reference.id("textures/entity/flow/mass.png"), CUT = Reference.id("textures/entity/flow/cut.png");
++    private static final List<Cast> CASTS = new ArrayList<>();
++    public static double lastCostMs; public static int lastQuads;
++    private FlowClient() { }
++
++    private static final class Petal { float q, ang, rad, slip, spin, phase, size; int sprite; }
++    private static final class Stray { Vec3 p, v; double born; float life, phase, spin, size, tone; int sprite; }
++    private static final class Body {
++        FlowPath path; double radius, length; Petal[] petals; double born; double lastShed; double shedRate;
++    }
++    private static final class Cast {
++        FlowCastS2C m; long start; final List<Body> bodies = new ArrayList<>(); final ArrayList<Stray> strays = new ArrayList<>(); Random r; int hits; double end; Vec3 f, l; Vec3 lastOwner, lastTarget;
++    }
++
++    public static void accept(FlowCastS2C m) {
++        var level = Minecraft.getInstance().level; if (level == null) return;
++        CASTS.removeIf(c -> c.m.owner() == m.owner()); if (m.style() == FlowCastS2C.CANCEL || level.getEntity(m.owner()) == null) return;
++        if (CASTS.size() >= 16) CASTS.remove(0);
++        var c = new Cast(); c.m = m; c.start = level.getGameTime(); c.r = new Random(m.seed()); CASTS.add(c); plan(c);
++    }
++
++    // ---- choreography: knots only; one more style = one more plan() ----
++    private static float partial;
++    private static Vec3 pos(Entity e) { return e.getPosition(partial); }
++    private static Vec3 owner(Cast c) { var e = Minecraft.getInstance().level.getEntity(c.m.owner()); if (e != null) c.lastOwner = pos(e); return c.lastOwner; }
++    private static Vec3 target(Cast c) { var e = c.m.target() < 0 ? null : Minecraft.getInstance().level.getEntity(c.m.target()); if (e != null) c.lastTarget = pos(e).add(0, e.getBbHeight() * .58, 0); return c.lastTarget == null ? c.m.aim() : c.lastTarget; }
++    private static Vec3 rel(Cast c, Vec3 base, double fwd, double left, double up) { return base.add(c.f.scale(fwd)).add(c.l.scale(left)).add(0, up, 0); }
++    private static Vec3 hilt(Cast c) { return rel(c, owner(c), .55, -.36, 1.12); }
++
++    private static void plan(Cast c) {
++        Vec3 o = owner(c), d = c.m.aim().subtract(o).multiply(1, 0, 1); c.f = d.lengthSqr() < 1e-3 ? new Vec3(0, 0, 1) : d.normalize(); c.l = SenbonGeometry.left(c.f);
++        double dist = Math.max(4, d.length()); int[] h = FlowTimeline.STREAM_HITS;
++        // A: right arm, high. Hits first and last.
++        var a = body(c, .6, 10.5, 640, 0); spiral(c, a, 0, -1, 1.55, 9.6);
++        a.path.knot(11.8, () -> rel(c, owner(c), dist * .36, -3.2, 2.3));
++        a.path.knot(h[0], () -> target(c));
++        a.path.knot(17, () -> rel(c, target(c), 2.7, 1.6, .5));
++        a.path.knot(21, () -> rel(c, target(c), 2.6, 4.4, 1.9));
++        a.path.knot(26, () -> rel(c, target(c), -1.0, 4.9, 3.3));
++        a.path.knot(31, () -> rel(c, target(c), -3.6, 1.9, 2.9));
++        a.path.knot(h[2], () -> target(c));
++        a.path.knot(38.8, () -> rel(c, target(c), 1.1, -2.3, -.2));
++        a.path.knot(43, () -> rel(c, target(c), -2.4, -3.6, .8));
++        a.path.knot(48.5, () -> rel(c, owner(c), 2.4, -1.9, 1.7));
++        a.path.knot(53, () -> hilt(c));
++        // B: left arm, low and slower. Hits in the middle.
++        var b = body(c, .52, 9, 500, 1.4); spiral(c, b, Math.PI, -1, 1.3, 10.8);
++        b.path.knot(15, () -> rel(c, owner(c), dist * .2, 3.8, .75));
++        b.path.knot(20, () -> rel(c, owner(c), dist * .64, 3.9, 1.0));
++        b.path.knot(h[1], () -> target(c));
++        b.path.knot(28, () -> rel(c, target(c), 1.8, -2.8, 1.5));
++        b.path.knot(33, () -> rel(c, target(c), .1, -4.2, 3.3));
++        b.path.knot(39, () -> rel(c, target(c), -3.0, -1.2, 3.1));
++        b.path.knot(46, () -> rel(c, owner(c), 3.3, 1.9, 1.9));
++        b.path.knot(54, () -> hilt(c));
++        // C: thin accent with its own beat, over the top.
++        var e = body(c, .24, 6, 170, 3); spiral(c, e, Math.PI * .5, -1, 1.0, 9.2);
++        e.path.knot(12.6, () -> rel(c, owner(c), dist * .3, .5, 3.6));
++        e.path.knot(18, () -> rel(c, target(c), .4, .6, .8));
++        e.path.knot(22, () -> rel(c, target(c), 1.9, -1.7, 1.1));
++        e.path.knot(27, () -> rel(c, target(c), -.8, -1.6, -.2));
++        e.path.knot(31.5, () -> rel(c, target(c), -1.0, 1.8, .9));
++        e.path.knot(39, () -> rel(c, owner(c), dist * .5, .9, 2.5));
++        e.path.knot(48, () -> hilt(c));
++        c.end = 88;
++    }
++    /** Anticipation: from the hilt, tight turns that open and speed up. */
++    private static void spiral(Cast c, Body b, double phase, double dir, double radius, double until) {
++        double t0 = b.born; int n = 7; Vec3 base = owner(c); double lead = Math.atan2(-c.l.z, -c.l.x);
++        b.path = new FlowPath(t0); b.path.knot(t0, () -> hilt(c));
++        for (int i = 1; i <= n; i++) { double s = i / (double) n, t = t0 + (until - t0) * Math.pow(s, .82), ang = lead + phase + dir * (Math.PI * 2 * 1.35 * Math.pow(s, 1.2)), r = .5 + (radius - .5) * s, y = 1.0 - .8 * Math.sin(Math.min(1, s * 1.6) * Math.PI) + 1.15 * s * s;
++            b.path.knot(t, () -> owner(c).add(Math.cos(ang) * r, y, Math.sin(ang) * r)); }
++    }
++    private static Body body(Cast c, double radius, double length, int count, double born) {
++        var b = new Body(); b.radius = radius; b.length = length; b.born = born; b.lastShed = born; b.shedRate = radius * 3.4; b.petals = new Petal[count];
++        for (int i = 0; i < count; i++) { var p = new Petal(); p.q = c.r.nextFloat(); // three braided strands plus loose filling
++            boolean strand = c.r.nextFloat() < .62F; p.ang = strand ? c.r.nextInt(3) * 2.094F + (float) c.r.nextGaussian() * .33F : c.r.nextFloat() * 6.283F;
++            p.rad = strand ? .62F + .38F * c.r.nextFloat() : (float) Math.sqrt(c.r.nextFloat()) * 1.18F; p.slip = .0035F + .006F * c.r.nextFloat(); p.spin = (c.r.nextFloat() - .5F) * .9F; p.phase = c.r.nextFloat() * 6.283F; p.size = .75F + .55F * c.r.nextFloat(); p.sprite = c.r.nextInt(4); b.petals[i] = p; }
++        c.bodies.add(b); return b;
++    }
++
++    /** Pointed bright head, thick shoulder, long thin tail. u: 0 head .. 1 tail. */
++    private static double profile(double u) { return u <= 0 || u >= 1 ? 0 : u < .2 ? Math.pow(Math.sin(u / .2 * Math.PI / 2), .75) : Math.pow(1 - (u - .2) / .8, 1.15) * .94 + .06 * (1 - (u - .2) / .8); }
++    private static double smooth(double t) { t = Mth.clamp(t, 0, 1); return t * t * (3 - 2 * t); }
++
++    @SubscribeEvent public static void render(RenderLevelStageEvent e) {
++        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || CASTS.isEmpty()) return;
++        var mc = Minecraft.getInstance(); if (mc.level == null) { CASTS.clear(); return; }
++        long cost = System.nanoTime(); lastQuads = 0; partial = e.getPartialTick();
++        var cam = e.getCamera().getPosition(); var pose = e.getPoseStack().last(); var buf = mc.renderBuffers().bufferSource();
++        for (var it = CASTS.iterator(); it.hasNext(); ) { var c = it.next(); double raw = mc.level.getGameTime() - c.start + partial, now = FlowTimeline.warp(raw); if (now > c.end || c.lastOwner == null) { it.remove(); continue; } draw(c, now, cam, pose, buf); }
++        buf.endBatch(RenderType.entityCutoutNoCull(PETAL)); buf.endBatch(RenderType.entityTranslucentEmissive(MASS)); buf.endBatch(RenderType.entityTranslucentEmissive(CUT));
++        lastCostMs = (System.nanoTime() - cost) / 1e6;
++    }
++
++    private static void draw(Cast c, double now, Vec3 cam, PoseStack.Pose pose, MultiBufferSource buf) {
++        Matrix4f m = pose.pose(); Vec3 tgt = target(c).subtract(cam), view = tgt.normalize();
++        while (c.hits < FlowTimeline.STREAM_HITS.length && now >= FlowTimeline.STREAM_HITS[c.hits]) { burst(c, FlowTimeline.STREAM_HITS[c.hits], c.hits == 1 ? c.bodies.get(1) : c.bodies.get(0)); c.hits++; }
++        for (var b : c.bodies) {
++            if (now <= b.born) continue; var path = b.path; path.advance(now); if (path.trace.size() < 2) continue;
++            double headS = path.headArc(now), over = Math.max(0, now - path.end()); // once home, the rest of the body keeps flowing into the hilt
++            double endSpeed = (path.headArc(path.end()) - path.headArc(path.end() - 1)) * 1.0, cut = over * Math.max(1.2, endSpeed);
++            double len = b.length * (.55 + .45 * smooth((now - b.born) / 12)); double visible = Math.min(len, headS + cut); if (cut >= visible) continue;
++            double speed = Math.max(.05, path.headArc(now) - path.headArc(now - 1)), squeeze = Mth.clamp(Math.pow(.95 / speed, .15), .88, 1.15), grow = (.2 + .8 * smooth((now - b.born) / 12)) * (1 - .5 * smooth(over / 6)), R = b.radius * squeeze * grow;
++            mass(path, headS + cut, cut, visible, R, now, cam, m, pose, buf.getBuffer(RenderType.entityTranslucentEmissive(MASS)));
++            var out = buf.getBuffer(RenderType.entityCutoutNoCull(PETAL)); double stretch = 1 + Mth.clamp((speed - .4) * .85, 0, 1.7);
++            // The curve is sampled once per frame; petals only interpolate it.
++            int LN = 72; double[] lut = LUT; for (int i = 0; i <= LN; i++) { double abs = headS + cut - i / (double) LN * visible; Vec3 at = path.at(abs), T = path.at(Math.min(headS, abs + .18)).subtract(path.at(abs - .18)); if (T.lengthSqr() < 1e-8) T = new Vec3(0, 0, 1); T = T.normalize(); int o = i * 6; lut[o] = at.x; lut[o + 1] = at.y; lut[o + 2] = at.z; lut[o + 3] = T.x; lut[o + 4] = T.y; lut[o + 5] = T.z; }
++            for (var p : b.petals) {
++                double q = p.q + now * p.slip; q -= Math.floor(q); double u = q, s = u * visible; if (s < cut) continue; double w = profile(u) * R; double abs = headS + cut - s;
++                double li = u * LN; int lo = Math.min(LN - 1, (int) li) * 6; double lf = li - lo / 6; Vec3 at = lut3(lut, lo, lf), T = lut3(lut, lo + 3, lf).normalize();
++                Vec3 N = T.cross(new Vec3(.13, 1, .07)); N = N.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : N.normalize(); Vec3 B = T.cross(N);
++                double a = p.ang + abs * .95 - now * .16, breathe = 1 + .13 * Math.sin(abs * 1.7 - now * .55 + p.phase * .3), rr = p.rad * w * breathe;
++                Vec3 rad = N.scale(Math.cos(a)).add(B.scale(Math.sin(a))); Vec3 c0 = at.add(rad.scale(rr)).subtract(cam);
++                if (c0.lengthSqr() < 2.6) continue; // never in the viewer's face (first person)
++                // The target must stay readable: petals between it and the camera part to the sides, and most of them go behind.
++                Vec3 g = tgt; double along = c0.dot(view), miss2 = c0.subtract(view.scale(along)).subtract(g.subtract(view.scale(g.dot(view)))).length();
++                if (along < g.length() + .3 && along > g.length() - 5 && miss2 < .75 && (p.phase * 7.7F) % 1 < .8F) continue;
++                double flutter = .3 * Math.sin(now * .8 + p.phase); Vec3 L = T.add(rad.scale(flutter * .6)).add(N.cross(T).scale(-.18 * Math.sin(a))).normalize(), side = L.cross(rad); if (side.lengthSqr() < 1e-6) continue; side = side.normalize(); Vec3 up = side.cross(L);
++                double roll = p.phase + now * p.spin; Vec3 W = side.scale(Math.cos(roll)).add(up.scale(Math.sin(roll))), nrm = L.cross(W);
++                double edge = Math.min(1, Math.min(u * 16, (1 - u) * 8)), size = p.size * .092 * (.45 + .55 * edge) * (.8 + .2 * grow);
++                petal(out, m, pose, c0, L.scale(size * stretch), W.scale(size * .74), p.sprite, tone(u, p.rad, nrm, p.phase, now), 255);
++            }
++            // shedding: a few petals lose the body and fall behind it
++            if (over == 0) while (b.lastShed < now) { b.lastShed += 1 / (b.shedRate * (.6 + speed)); double q = .12 + .8 * c.r.nextDouble(), abs = headS - q * visible; if (abs < .3) continue; Vec3 at = path.at(abs), T = path.at(abs + .2).subtract(path.at(abs - .2)).normalize(); stray(c, at.add(rnd(c.r, profile(q) * R)), T.scale(.16 + .2 * speed * c.r.nextDouble()).add(rnd(c.r, .05)), now, 13 + c.r.nextFloat() * 16, (float) q); }
++        }
++        var out = buf.getBuffer(RenderType.entityCutoutNoCull(PETAL));
++        for (var it = c.strays.iterator(); it.hasNext(); ) { var s = it.next(); double a = now - s.born; if (a > s.life) { it.remove(); continue; } if (a < 0) continue;
++            double k = .16, g = (1 - Math.exp(-k * a)) / k; Vec3 at = s.p.add(s.v.scale(g)).add(Math.sin(a * .33 + s.phase) * .012 * a, -.0016 * a * a, Math.cos(a * .27 + s.phase) * .012 * a).subtract(cam);
++            double sp = Math.exp(-k * a); Vec3 dir = s.v.scale(sp).add(Math.cos(a * .33 + s.phase) * .02, -.02, Math.sin(a * .29 + s.phase) * .02).normalize(); Vec3 side = dir.cross(new Vec3(.2, 1, .1)).normalize(), up = side.cross(dir); double roll = s.phase + a * s.spin; Vec3 W = side.scale(Math.cos(roll)).add(up.scale(Math.sin(roll)));
++            double size = s.size * .088 * Math.min(1, (s.life - a) / (s.life * .35)); petal(out, m, pose, at, dir.scale(size * (1 + sp * .8)), W.scale(size * .74), s.sprite, tone(s.tone, .8, dir.cross(W), s.phase, now), 255); }
++        cuts(c, now, cam, m, pose, buf.getBuffer(RenderType.entityTranslucentEmissive(CUT)));
++    }
++    private static final double[] LUT = new double[73 * 6];
++    private static Vec3 lut3(double[] l, int o, double f) { return new Vec3(l[o] + (l[o + 6] - l[o]) * f, l[o + 1] + (l[o + 7] - l[o + 1]) * f, l[o + 2] + (l[o + 8] - l[o + 2]) * f); }
++    private static Vec3 rnd(Random r, double s) { return new Vec3(r.nextGaussian() * s * .6, r.nextGaussian() * s * .6, r.nextGaussian() * s * .6); }
++    private static void stray(Cast c, Vec3 p, Vec3 v, double born, float life, float tone) { if (c.strays.size() > 220) return; var s = new Stray(); s.p = p; s.v = v; s.born = born; s.life = life; s.phase = c.r.nextFloat() * 6.28F; s.spin = (c.r.nextFloat() - .5F) * .9F; s.size = .7F + c.r.nextFloat() * .5F; s.tone = tone; s.sprite = c.r.nextInt(4); c.strays.add(s); }
++    /** The blow leaves in the direction the head was going: that is what reads as a cut, not a pop. */
++    private static void burst(Cast c, double t, Body b) {
++        b.path.advance(t); double s = b.path.headArc(t); Vec3 dir = b.path.at(s).subtract(b.path.at(s - .5)).normalize(), at = target(c);
++        GroundGlyph.add(GroundGlyph.CUT, new Vec3(at.x, c.lastOwner.y, at.z), 1.1, 0, c.hits * 1.1 + .5);
++        for (int i = 0; i < 30; i++) stray(c, at.add(rnd(c.r, .35)), dir.scale(.35 + .75 * c.r.nextDouble()).add(rnd(c.r, .26)), t, 9 + c.r.nextFloat() * 14, .1F + .4F * c.r.nextFloat());
++    }
++    /** Hit cue: a thin crossing cut, 4 ticks, at the target's edge; never a disc over the target. */
++    private static void cuts(Cast c, double now, Vec3 cam, Matrix4f m, PoseStack.Pose pose, VertexConsumer out) {
++        for (int i = 0; i < FlowTimeline.STREAM_HITS.length; i++) { double a = now - FlowTimeline.STREAM_HITS[i]; if (a < 0 || a > 4) continue; Body b = i == 1 ? c.bodies.get(1) : c.bodies.get(0); double s = b.path.headArc(FlowTimeline.STREAM_HITS[i]); Vec3 dir = b.path.at(s + .3).subtract(b.path.at(s - .5)).normalize();
++            Vec3 at = target(c).subtract(cam); Vec3 view = at.normalize(); dir = dir.subtract(view.scale(dir.dot(view))); if (dir.lengthSqr() < .02) dir = new Vec3(0, 1, 0); dir = dir.normalize(); Vec3 side = dir.cross(view).normalize();
++            for (int k = 0; k < 1; k++) { double tilt = k == 0 ? 0 : (i % 2 == 0 ? 1.05 : -1.05); Vec3 d = dir.scale(Math.cos(tilt)).add(side.scale(Math.sin(tilt))), w = d.cross(view).normalize(); double open = smooth(a / 1.1), close = smooth((a - 1.2) / 2.8), len = 1.25 * open, wid = .11 * (1 - close); Vec3 mid = at.subtract(view.scale(.7)).add(d.scale(close * .7));
++                quad(out, m, pose, mid.subtract(d.scale(len * (1 - close * .6))), mid.add(d.scale(len)), w.scale(wid), w.scale(wid), 0, 1, 0, 1, 0xFFE9F2, 235); } }
++    }
++    /** Under the petals: a soft strip that closes the gaps, so the body reads as one mass from afar. */
++    private static void mass(FlowPath path, double headS, double cut, double visible, double R, double now, Vec3 cam, Matrix4f m, PoseStack.Pose pose, VertexConsumer out) {
++        int n = 44; Vec3 pp = null, pw = null; float pu = 0; int pc = 0, pa = 0;
++        for (int i = 0; i <= n; i++) { double u = i / (double) n, s = cut + u * (visible - cut), un = s / visible, abs = headS - s; Vec3 p = path.at(abs), T = path.at(abs + .15).subtract(path.at(abs - .15)); Vec3 q = p.subtract(cam); Vec3 w = T.cross(q); w = w.lengthSqr() < 1e-8 ? new Vec3(0, 1, 0) : w.normalize(); w = w.scale(profile(un) * R * 1.02);
++            float tu = (float) (abs * .34 - now * .015); int col = mix(un < .3 ? mix(0xFFD6E6, 0xF087B4, un / .3) : mix(0xF087B4, 0x9C3A78, (un - .3) / .7), 0xFFFFFF, 0); int al = (int) (150 * Math.min(1, Math.min(un * 14, (1 - un) * 3.2)));
++            if (pp != null) { v(out, m, pose, pp.add(pw), pu, 0, pc, pa); v(out, m, pose, q.add(w), tu, 0, col, al); v(out, m, pose, q.subtract(w), tu, 1, col, al); v(out, m, pose, pp.subtract(pw), pu, 1, pc, pa); lastQuads++; }
++            pp = q; pw = w; pu = tu; pc = col; pa = al; }
++    }
++    private static int mix(int a, int b, double t) { t = Mth.clamp(t, 0, 1); int r = 0; for (int s = 0; s <= 16; s += 8) r |= (int) (((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t) << s; return r; }
++    /** Bright head, rose body, plum tail; turning petals catch the light like steel. */
++    private static int tone(double u, double rad, Vec3 n, double phase, double now) {
++        int base = u < .22 ? mix(0xFFF3F8, 0xFFB7D3, u / .22) : mix(0xFFB0CF, 0xB4508E, (u - .22) / .78); double lit = Math.abs(n.x * .38 + n.y * .8 + n.z * -.46); base = mix(base, 0x7E2C62, (1 - lit) * .42 * (1.15 - .5 * rad)); return lit > .985 ? mix(base, 0xFFFFFF, .7) : base; }
++    private static void petal(VertexConsumer out, Matrix4f m, PoseStack.Pose pose, Vec3 c, Vec3 l, Vec3 w, int sprite, int col, int a) { quad(out, m, pose, c.subtract(l), c.add(l), w, w, sprite * .25F, sprite * .25F + .25F, 0, 1, col, a); }
++    private static void quad(VertexConsumer out, Matrix4f m, PoseStack.Pose pose, Vec3 a, Vec3 b, Vec3 wa, Vec3 wb, float v0, float v1, float u0, float u1, int col, int al) { v(out, m, pose, a.add(wa), v0, 1, col, al); v(out, m, pose, a.subtract(wa), v1, 1, col, al); v(out, m, pose, b.subtract(wb), v1, 0, col, al); v(out, m, pose, b.add(wb), v0, 0, col, al); lastQuads++; }
++    private static void v(VertexConsumer o, Matrix4f m, PoseStack.Pose pose, Vec3 p, float u, float v, int c, int a) { o.vertex(m, (float) p.x, (float) p.y, (float) p.z).color((c >> 16) & 255, (c >> 8) & 255, c & 255, a).uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(pose.normal(), 0, 1, 0).endVertex(); }
++}
+diff --git a/src/main/java/com/bleachmod/client/flow/FlowPath.java b/src/main/java/com/bleachmod/client/flow/FlowPath.java
+new file mode 100644
+index 0000000..36d448d
+--- /dev/null
++++ b/src/main/java/com/bleachmod/client/flow/FlowPath.java
+@@ -0,0 +1,52 @@
++package com.bleachmod.client.flow;
++
++import net.minecraft.world.phys.Vec3;
++import java.util.*;
++
++/**
++ * One body. The head follows timed knots (C1 cubic); every other point of the body is a place where the head already was.
++ * Changing the task only appends knots, so the body never restarts.
++ */
++final class FlowPath {
++    record Knot(double t, java.util.function.Supplier<Vec3> at) { }
++    static final double STEP = .2;
++    final List<Knot> knots = new ArrayList<>();
++    // trace: fixed-step head samples and running arc length
++    final ArrayList<Vec3> trace = new ArrayList<>(); final ArrayList<Double> arc = new ArrayList<>();
++    final double t0; double now;
++    FlowPath(double t0) { this.t0 = t0; }
++    void knot(double t, java.util.function.Supplier<Vec3> p) { knots.add(new Knot(t, p)); }
++    double end() { return knots.get(knots.size() - 1).t; }
++
++    private Vec3 head(double t) {
++        int n = knots.size(), i = 0; t = Math.min(t, end()); while (i < n - 2 && t > knots.get(i + 1).t) i++;
++        var a = knots.get(i); var b = knots.get(i + 1); double d = b.t - a.t, s = Math.max(0, Math.min(1, (t - a.t) / d));
++        Vec3 p0 = a.at.get(), p1 = b.at.get(), m0 = tangent(i).scale(d), m1 = tangent(i + 1).scale(d);
++        double s2 = s * s, s3 = s2 * s;
++        return p0.scale(2 * s3 - 3 * s2 + 1).add(m0.scale(s3 - 2 * s2 + s)).add(p1.scale(-2 * s3 + 3 * s2)).add(m1.scale(s3 - s2));
++    }
++    private Vec3 tangent(int i) {
++        int n = knots.size(); if (i == 0 || i == n - 1) { int j = i == 0 ? 0 : n - 2; return knots.get(j + 1).at.get().subtract(knots.get(j).at.get()).scale(1 / (knots.get(j + 1).t - knots.get(j).t)); }
++        var a = knots.get(i - 1); var b = knots.get(i); var c = knots.get(i + 1); double h0 = b.t - a.t, h1 = c.t - b.t;
++        Vec3 v0 = b.at.get().subtract(a.at.get()).scale(1 / h0), v1 = c.at.get().subtract(b.at.get()).scale(1 / h1);
++        return v0.scale(h1 / (h0 + h1)).add(v1.scale(h0 / (h0 + h1)));
++    }
++    /** Extends the trace; independent of the frame rate because it always walks in STEP. */
++    void advance(double t) {
++        now = Math.max(now, t);
++        while (t0 + trace.size() * STEP <= Math.min(t, end()) + STEP) {
++            Vec3 p = head(t0 + trace.size() * STEP);
++            arc.add(trace.isEmpty() ? 0 : arc.get(arc.size() - 1) + p.distanceTo(trace.get(trace.size() - 1))); trace.add(p);
++        }
++    }
++    double headArc(double t) { double x = Math.max(0, (Math.min(t, end()) - t0) / STEP); int i = Math.min(arc.size() - 2, (int) x); if (i < 0) return 0; double f = Math.min(1, x - i); return arc.get(i) + (arc.get(i + 1) - arc.get(i)) * f; }
++    /** Catmull-Rom on the trace at an absolute arc length. */
++    Vec3 at(double s) {
++        int n = arc.size(); if (n < 2) return trace.get(0);
++        int lo = 0, hi = n - 1; while (hi - lo > 1) { int m = (lo + hi) >>> 1; if (arc.get(m) <= s) lo = m; else hi = m; }
++        double d = arc.get(hi) - arc.get(lo), f = d < 1e-6 ? 0 : Math.max(0, Math.min(1, (s - arc.get(lo)) / d));
++        Vec3 a = trace.get(Math.max(0, lo - 1)), b = trace.get(lo), c = trace.get(hi), e = trace.get(Math.min(n - 1, hi + 1)); double f2 = f * f, f3 = f2 * f;
++        return new Vec3(cr(a.x, b.x, c.x, e.x, f, f2, f3), cr(a.y, b.y, c.y, e.y, f, f2, f3), cr(a.z, b.z, c.z, e.z, f, f2, f3));
++    }
++    private static double cr(double a, double b, double c, double d, double f, double f2, double f3) { return .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f2 + (3 * b - a - 3 * c + d) * f3); }
++}
+diff --git a/src/main/java/com/bleachmod/client/flow/GroundGlyph.java b/src/main/java/com/bleachmod/client/flow/GroundGlyph.java
+new file mode 100644
+index 0000000..f983fd5
+--- /dev/null
++++ b/src/main/java/com/bleachmod/client/flow/GroundGlyph.java
+@@ -0,0 +1,56 @@
++package com.bleachmod.client.flow;
++
++import com.bleachmod.Reference;
++import com.mojang.blaze3d.vertex.*;
++import net.minecraft.client.Minecraft;
++import net.minecraft.client.renderer.*;
++import net.minecraft.world.phys.Vec3;
++import net.minecraftforge.api.distmarker.Dist;
++import net.minecraftforge.client.event.RenderLevelStageEvent;
++import net.minecraftforge.eventbus.api.SubscribeEvent;
++import net.minecraftforge.fml.common.Mod;
++import java.util.*;
++
++/** PROTOTYPE (RV-1 ground mark, RV-2 area warning). Cells of 1/8 block on the ground: shape first, color second. */
++@Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
++public final class GroundGlyph {
++    public static final int PETAL = 0, ICE = 1, FIRE = 2, CUT = 3;
++    private record G(int kind, Vec3 at, double radius, double start, double fill, double yaw) { }
++    private static final List<G> ALL = new ArrayList<>();
++    private static final class Types extends RenderType {
++        private Types() { super("x", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 4096, false, true, () -> { }, () -> { }); }
++        static final RenderType CELL = create("bleach_glyph", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 65536, false, true, CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL).setLayeringState(VIEW_OFFSET_Z_LAYERING).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
++    }
++    private GroundGlyph() { }
++    public static void add(int kind, Vec3 at, double radius, double fill, double yaw) { if (ALL.size() > 24) ALL.remove(0); ALL.add(new G(kind, at, radius, Minecraft.getInstance().level.getGameTime(), fill, yaw)); }
++    private static double hash(int x, int y) { long h = x * 374761393L + y * 668265263L; h = (h ^ (h >> 13)) * 1274126177L; return ((h ^ (h >> 16)) & 1023) / 1023.0; }
++    /** Outline radius by direction (0..1): five lobes, a hexagon, or flame tongues. */
++    private static double edge(int kind, double a, double t) {
++        return switch (kind) { case PETAL -> .60 + .40 * Math.pow(Math.abs(Math.cos(2.5 * a)), .7) - .09 * Math.pow(Math.abs(Math.cos(2.5 * a)), 30);
++            case ICE -> .87 / Math.cos(((a % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3) - Math.PI / 6);
++            default -> .80 + .20 * Math.abs(((a * 11 / (2 * Math.PI) + 100 + .06 * Math.sin(t * .4)) % 1) * 2 - 1); }; }
++    private static int inner(int kind, double r, double a, int x, int y, double t) {
++        return switch (kind) { case PETAL -> Math.abs(Math.sin(2.5 * a)) < .09 + .05 / Math.max(.1, r) * .3 ? 2 : (x + y) % 4 == 0 ? 1 : 0;
++            case ICE -> { double s = ((a % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3); double off = Math.min(s, Math.PI / 3 - s) * r; boolean branch = Math.abs(((r * 4) % 1) - off * 3.2) < .14 && off < .22; yield off < .028 || branch ? 2 : 0; }
++            default -> { double k = Math.sin(r * 16 - t * .5 + 1.6 * Math.sin(a * 3)); yield k > .62 ? 2 : k > .25 && (x + y) % 2 == 0 ? 1 : 0; } }; }
++    private static final int[][] COL = {{0xFF8FBF, 0xFFE3EF}, {0x6FC8F2, 0xE6FBFF}, {0xF0661E, 0xFFD36B}, {0xC9507F, 0xFFE9F2}};
++
++    @SubscribeEvent public static void render(RenderLevelStageEvent e) {
++        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ALL.isEmpty()) return; var mc = Minecraft.getInstance(); if (mc.level == null) { ALL.clear(); return; }
++        double now = mc.level.getGameTime() + e.getPartialTick(); var cam = e.getCamera().getPosition(); var m = e.getPoseStack().last().pose(); var buf = mc.renderBuffers().bufferSource(); var out = buf.getBuffer(Types.CELL);
++        ALL.removeIf(g -> now - g.start > g.fill + 16);
++        for (var g : ALL) { double t = now - g.start, c = .125; int n = (int) Math.ceil(g.radius * 1.05 / c);
++            for (int x = -n; x < n; x++) for (int y = -n; y < n; y++) {
++                double px = (x + .5) * c, py = (y + .5) * c, r = Math.hypot(px, py) / g.radius, a = Math.atan2(py, px) + g.yaw; int al = 0, col = 0; double h = hash(x, y);
++                if (g.kind == CUT) { // two crossing gashes that break apart cell by cell
++                    double cx = px * Math.cos(g.yaw) + py * Math.sin(g.yaw), cy = -px * Math.sin(g.yaw) + py * Math.cos(g.yaw), len = g.radius * Math.min(1, t / 1.5); double w = .16 * (1 - Math.abs(cx) / g.radius);
++                    if (Math.abs(cx) < len && Math.abs(cy + .12 * Math.sin(cx * 2)) < w && h > (t - 5) / 10) { col = t < 2.5 ? COL[3][1] : COL[3][0]; al = 215; }
++                } else { double ed = edge(g.kind, a, t), f = Math.min(1, t / g.fill), after = t - g.fill; double sweep = ((a / (2 * Math.PI)) % 1 + 1) % 1; double k = r / ed;
++                    if (after < 0) { if (k <= 1 && k > 1 - .16 / g.radius * 1.35 && sweep < t / 5) { col = COL[g.kind][1]; al = 230; }       // 1 appears: outline runs around
++                        else if (k <= f && k > .02) { int i = inner(g.kind, r, a, x, y, t); boolean front = k > f - .2 / g.radius; col = i == 2 || front ? COL[g.kind][1] : COL[g.kind][0]; al = front ? 235 : i == 2 ? 200 : i == 1 ? 130 : 62; } } // 2 fills: front reaches the edge on the hit
++                    else if (k <= 1 && h > (after - 1.5) / 12) { int i = inner(g.kind, r, a, x, y, t); boolean rim = k > 1 - .3 / g.radius; col = after < 2 && (rim || i > 0) ? 0xFFFFFF : COL[g.kind][0]; al = after < 2 ? (rim ? 245 : i > 0 ? 220 : 110) : rim ? 190 : i > 0 ? 150 : 50; } } // 3 hits: pattern lights once, then breaks into cells
++                if (al == 0) continue; float X = (float) (g.at.x + x * c - cam.x), Y = (float) (g.at.y + .015 - cam.y), Z = (float) (g.at.z + y * c - cam.z), C = (float) c; int R = col >> 16 & 255, Gc = col >> 8 & 255, B = col & 255;
++                out.vertex(m, X, Y, Z).color(R, Gc, B, al).endVertex(); out.vertex(m, X, Y, Z + C).color(R, Gc, B, al).endVertex(); out.vertex(m, X + C, Y, Z + C).color(R, Gc, B, al).endVertex(); out.vertex(m, X + C, Y, Z).color(R, Gc, B, al).endVertex(); } }
++        buf.endBatch(Types.CELL);
++    }
++}
+diff --git a/src/main/java/com/bleachmod/client/lab/FlowLab.java b/src/main/java/com/bleachmod/client/lab/FlowLab.java
+new file mode 100644
+index 0000000..cfcfc15
+--- /dev/null
++++ b/src/main/java/com/bleachmod/client/lab/FlowLab.java
+@@ -0,0 +1,261 @@
++package com.bleachmod.client.lab;
++
++import com.bleachmod.Reference;
++import com.bleachmod.common.data.PlayerCapability;
++import com.bleachmod.common.data.PlayerData;
++import com.bleachmod.common.network.SyncHelper;
++import com.bleachmod.common.quincy.*;
++import com.bleachmod.common.technique.*;
++import com.bleachmod.mixin.client.CameraPositionAccessor;
++import com.mojang.logging.LogUtils;
++import net.minecraft.Util;
++import net.minecraft.client.*;
++import net.minecraft.client.gui.screens.TitleScreen;
++import net.minecraft.core.BlockPos;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.world.entity.EntityType;
++import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.entity.ai.attributes.Attributes;
++import net.minecraft.world.entity.monster.Husk;
++import net.minecraft.world.level.*;
++import net.minecraft.world.level.levelgen.WorldOptions;
++import net.minecraft.world.level.levelgen.presets.WorldPresets;
++import net.minecraft.world.phys.Vec3;
++import net.minecraftforge.api.distmarker.Dist;
++import net.minecraftforge.client.event.ViewportEvent;
++import net.minecraftforge.event.TickEvent;
++import net.minecraftforge.eventbus.api.*;
++import net.minecraftforge.fml.common.Mod;
++import java.io.*;
++import java.nio.*;
++import java.nio.file.*;
++import java.util.*;
++
++/** DISPOSABLE. Offline (virtual clock) recorder: every rendered frame advances the game by exactly 1/FPS s. */
++@Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT)
++public final class FlowLab {
++    static final int FPS = Integer.getInteger("lab.fps", 30);
++    /** cast: s1..s4, combo, release, s2+s2 etc ("+N" = again after N ticks). */
++    record Case(String name, String id, String form, String cast, int ticks, String cam, double dist) { }
++    private static final List<Case> CASES = new ArrayList<>();
++    private static boolean created, ready;
++    private static int index = -1, wait, lastTick;
++    private static Case run;
++    private static volatile Vec3 origin;
++    private static volatile boolean prepared;
++    private static long startTick;
++    private static Process encoder; private static OutputStream pipe; private static int frame;
++    // virtual clock
++    private static volatile boolean virtual; private static volatile long virtualNanos; private static long offset;
++
++    static boolean enabled() { return Boolean.getBoolean("lab.on"); }
++    public static boolean recording() { return pipe != null; }
++    private FlowLab() { }
++
++    private static void load() {
++        try { for (String l : Files.readAllLines(Path.of(System.getProperty("lab.cases")))) {
++            l = l.strip(); if (l.isEmpty() || l.startsWith("#")) continue;
++            var a = l.split("\\s+");
++            CASES.add(new Case(a[0], a[1], a[2], a[3], Integer.parseInt(a[4]), a[5], Double.parseDouble(a[6])));
++        } } catch (IOException e) { throw new UncheckedIOException(e); }
++    }
++    private static void clockOn() {
++        long now = System.nanoTime() + offset; virtualNanos = now; virtual = true;
++    }
++    private static void clockOff() { offset = virtualNanos - System.nanoTime(); virtual = false; }
++
++    private static void server(java.util.function.Consumer<ServerPlayer> t) {
++        var mc = Minecraft.getInstance(); var s = mc.getSingleplayerServer(); var id = mc.player.getUUID();
++        s.execute(() -> { try { t.accept(s.getPlayerList().getPlayer(id)); } catch (Throwable e) { LogUtils.getLogger().error("LAB server task", e); } });
++    }
++    private static void cmd(ServerPlayer p, String c) {
++        p.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4).withSuppressedOutput(), c);
++    }
++
++    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e) {
++        if (e.phase != TickEvent.Phase.END || !enabled()) return;
++        var mc = Minecraft.getInstance();
++        if (!created && mc.screen instanceof TitleScreen) {
++            created = true; load();
++            Util.timeSource = () -> virtual ? virtualNanos : System.nanoTime() + offset;
++            var rules = new GameRules();
++            rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null); rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
++            rules.getRule(GameRules.RULE_WEATHER_CYCLE).set(false, null);
++            String n = "Lab-" + System.currentTimeMillis();
++            var settings = new LevelSettings(n, GameType.SURVIVAL, false, net.minecraft.world.Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
++            mc.createWorldOpenFlows().createFreshLevel(n, settings, new WorldOptions(102926, false, false),
++                    r -> r.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
++            return;
++        }
++        if (mc.player == null || !mc.hasSingleplayerServer()) return;
++        wait++;
++        if (!ready) {
++            mc.setScreen(null);
++            if (wait == 20) {
++                mc.options.pauseOnLostFocus = false; mc.getTutorial().stop(); mc.options.hideGui = true;
++                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
++                server(p -> { p.serverLevel().setDayTime(Integer.getInteger("lab.time", 1800)); var d = PlayerCapability.get(p).orElse(null);
++                    d.initializeShinigami(); d.getStatus().setHasCreatedCharacter(true); p.setInvulnerable(true); SyncHelper.full(p); SyncHelper.progression(p); });
++            }
++            if (wait > 80) { ready = true; wait = 0; }
++            return;
++        }
++        if (mc.screen != null && run != null) mc.setScreen(null);
++        if (run == null) {
++            if (wait < 5) return;
++            if (++index >= CASES.size()) { LogUtils.getLogger().info("LAB DONE"); Runtime.getRuntime().halt(0); }
++            run = CASES.get(index); prepared = false; wait = 0; mc.options.setCameraType(run.cam.equals("first") ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK); var c = run; int i = index;
++            LogUtils.getLogger().info("LAB case {}", c.name);
++            server(p -> prepare(p, c, i));
++            return;
++        }
++        if (pipe == null) {
++            mc.player.setYRot(0); mc.player.setXRot(run.name.contains("s4") && run.id.equals("quincy") ? 9 : run.id.equals("quincy") ? 0 : 4); mc.player.yBodyRot = 0; mc.player.yHeadRot = 0;
++            if (prepared && wait > 70) begin(); // stage chunks and the previous case's particles settle
++            return;
++        }
++        for (var x : mc.level.entitiesForRendering()) if (x instanceof com.bleachmod.entity.QuestNpcEntity || x instanceof net.minecraft.world.entity.player.Player && x != mc.player) { x.setPos(x.getX(), -300, x.getZ()); x.setInvisible(true); }
++        int age = (int) (mc.level.getGameTime() - startTick);
++        if (age != lastTick) { if (age % 4 == 0) LogUtils.getLogger().info("LAB t={} particles={} flowMs={} quads={}", age, mc.particleEngine.countParticles(), com.bleachmod.client.flow.FlowClient.lastCostMs, com.bleachmod.client.flow.FlowClient.lastQuads); lastTick = age; script(mc, age); }
++        if (age >= run.ticks) end();
++    }
++
++    @SubscribeEvent public static void dmg(net.minecraftforge.event.entity.living.LivingDamageEvent e) {
++        if (enabled() && run != null && TARGETS.contains(e.getEntity())) LogUtils.getLogger().info("LABDMG {} t={} n={} a={}", run.name, e.getEntity().level().getGameTime() - startTick - 8, TARGETS.indexOf(e.getEntity()), e.getAmount());
++    }
++    private static void script(Minecraft mc, int age) {
++        int at = 8; var c = run;
++        for (String part : c.cast.split(",")) {
++            String[] x = part.split("@"); int t = x.length > 1 ? Integer.parseInt(x[1]) : at; String what = x[0];
++            if (what.equals("combo")) { mc.options.keyAttack.setDown(age >= t && age < t + 60); if (c.id.equals("nozarashi") && age >= t && age < t + 60 && (age - t) % 20 == 0) net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey()); continue; }
++            if (what.equals("draw")) {
++                if (age == t) mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
++                mc.options.keyUse.setDown(age >= t && age < t + 24);
++                if (age == t + 24 && mc.player.isUsingItem()) mc.gameMode.releaseUsingItem(mc.player);
++                continue;
++            }
++            if (age != t) continue;
++            if (what.equals("glyph")) { for (int k = 0; k < 3; k++) com.bleachmod.client.flow.GroundGlyph.add(k, origin.add(new double[]{5.4, 0, -5.4}[k], 0, 6), 2.5, 26, 0); continue; }
++            server(p -> { var d = PlayerCapability.get(p).orElse(null);
++                if (what.startsWith("s")) { int slot = what.charAt(1) - '0';
++                    d.getStatus().clearCooldowns(); d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu());
++                    boolean q = QuincyTechniqueService.isQuincy(d);
++                    if (q) QuincyTechniqueService.executeSlot(p, d, slot, 1, 0); else {
++                        float r0 = d.getResources().getCurrentReiatsu(); TechniqueService.executeSlot(p, d, slot); String ok = SignatureAnimationService.snapshot(p).toString();
++                        LogUtils.getLogger().info("LAB cast {} slot {} -> {}", c.name, slot, ok); }
++                } else if (what.equals("release")) {
++                    if (QuincyTechniqueService.isQuincy(d)) QuincyVollstandigService.toggle(p, d);
++                    else { d.getCharacter().setSelectedForm("zanpakuto", c.form.equals("sealed") ? "shikai" : "bankai");
++                        com.bleachmod.server.events.FormModeHandler.instantTransform(p, d); }
++                } });
++        }
++    }
++
++    private static final List<LivingEntity> TARGETS = new ArrayList<>();
++    private static void prepare(ServerPlayer p, Case c, int i) {
++        var l = p.serverLevel();
++        TARGETS.forEach(net.minecraft.world.entity.Entity::discard); TARGETS.clear();
++        SenbonzakuraTechniqueService.cancel(p); SignatureAnimationService.cancel(p); ReleaseAnimationService.cancel(p);
++        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
++        int x = 200 + i * 160, z = 0; int y = -60;
++        p.teleportTo(l, x + .5, y, z + .5, 0, 4); p.setDeltaMovement(Vec3.ZERO);
++        for (int cx = -3; cx <= 3; cx++) for (int cz = -3; cz <= 3; cz++) l.getChunk((x >> 4) + cx, cz);
++        // Stage: stone court, a low wall and trees, for scale and parallax.
++        var r = new Random(7);
++        for (int dx = -22; dx <= 22; dx++) for (int dz = -14; dz <= 34; dz++) {
++            double k = r.nextDouble();
++            var b = Math.abs(dx) % 11 == 0 || (dz + 14) % 12 == 0 ? net.minecraft.world.level.block.Blocks.POLISHED_ANDESITE : k < .75 ? net.minecraft.world.level.block.Blocks.STONE_BRICKS : k < .9 ? net.minecraft.world.level.block.Blocks.CRACKED_STONE_BRICKS : net.minecraft.world.level.block.Blocks.ANDESITE;
++            l.setBlock(new BlockPos(x + dx, -61, z + dz), b.defaultBlockState(), 2);
++        }
++        for (int dx = -22; dx <= 22; dx++) for (int h = 0; h < 4; h++) for (int dz : new int[]{34}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dx % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
++        for (int dz = -14; dz <= 34; dz++) for (int h = 0; h < 4; h++) for (int dx : new int[]{22}) l.setBlock(new BlockPos(x + dx, -60 + h, z + dz), (h == 3 ? net.minecraft.world.level.block.Blocks.DARK_OAK_SLAB : dz % 5 == 0 ? net.minecraft.world.level.block.Blocks.DARK_OAK_LOG : net.minecraft.world.level.block.Blocks.WHITE_TERRACOTTA).defaultBlockState(), 2);
++        cmd(p, "time set " + System.getProperty("lab.time", "1800"));
++        for (int[] t : new int[][]{{-14, 40}, {-4, 42}, {9, 39}, {18, 41}, {28, 30}, {29, 18}, {27, 5}, {30, -8}})
++            cmd(p, "place feature minecraft:" + (t[0] % 2 == 0 ? "spruce" : "oak") + " " + (x + t[0]) + " -60 " + (z + t[1]));
++        for (var e : l.getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player)) e.discard();
++        var d = PlayerCapability.get(p).orElse(null);
++        String who = p.getGameProfile().getName();
++        if (c.id.equals("quincy")) {
++            cmd(p, "bleachdev kit quincy");
++            QuincyVollstandigService.stop(p, d); d.getQuincy().grantVollstandig();
++        } else {
++            if (QuincyTechniqueService.isQuincy(d)) cmd(p, "bleachdev kit shinigami " + c.id);
++            cmd(p, "bleachdev bankai " + who + " " + c.id);
++            for (String f : List.of("sealed", "shikai", "bankai")) { d.getCharacter().unlockForm(f); d.getCharacter().setMastery("zanpakuto", f, 100); }
++            d.getCharacter().grantOwnedKit(); d.getCharacter().preserveLegacyTechniques();
++            d.getCharacter().setActiveForm("zanpakuto", c.form); d.getCharacter().setSelectedForm("zanpakuto", c.form);
++        }
++        cmd(p, "bleachdev reiatsu free"); cmd(p, "bleachdev cooldowns clear");
++        d.getStatus().clearCooldowns(); d.getResources().setCurrentReiatsu(d.getResources().getMaxReiatsu());
++        p.setHealth(p.getMaxHealth()); p.removeAllEffects();
++        if (!c.cast.startsWith("release")) {
++            double z0 = c.dist;
++            for (double[] t : c.cast.startsWith("combo") ? new double[][]{{0, 2.2}} : new double[][]{{0, z0}, {-2.6, z0 + 2.2}, {2.4, z0 + 1.4}}) {
++                Husk h = EntityType.HUSK.create(l); h.setPos(x + .5 + t[0], y, z + .5 + t[1]); h.setNoAi(true); h.setPersistenceRequired(); h.setSilent(true);
++                h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(2000); h.setHealth(2000); h.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(.6);
++                h.setYRot(180); h.setYHeadRot(180); h.setYBodyRot(180); l.addFreshEntity(h); TARGETS.add(h);
++            }
++        }
++        SyncHelper.full(p); SyncHelper.appearance(p); SyncHelper.progression(p);
++        origin = new Vec3(x + .5, y, z + .5); prepared = true;
++    }
++
++    private static void begin() {
++        var mc = Minecraft.getInstance(); int w = mc.getMainRenderTarget().width, h = mc.getMainRenderTarget().height;
++        try {
++            Path out = Path.of(System.getProperty("lab.out")); Files.createDirectories(out);
++            encoder = new ProcessBuilder("ffmpeg", "-nostdin", "-loglevel", "error", "-f", "rawvideo", "-pixel_format", "rgba", "-video_size", w + "x" + h,
++                    "-framerate", "" + FPS, "-i", "pipe:0", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "-y", out.resolve(run.name + ".mp4").toString())
++                    .redirectError(out.resolve(run.name + ".log").toFile()).start();
++            pipe = new BufferedOutputStream(encoder.getOutputStream(), 1 << 20);
++        } catch (IOException e) { throw new UncheckedIOException(e); }
++        server(p -> { for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(70))) if (!(e instanceof net.minecraft.world.entity.player.Player) && !TARGETS.contains(e)) e.discard(); });
++        startTick = mc.level.getGameTime(); lastTick = -1; frame = 0; clockOn();
++    }
++    private static void end() {
++        clockOff();
++        try { pipe.close(); encoder.waitFor(); } catch (Exception e) { LogUtils.getLogger().error("LAB enc", e); }
++        pipe = null; var mc = Minecraft.getInstance(); mc.options.keyAttack.setDown(false); mc.options.keyUse.setDown(false);
++        LogUtils.getLogger().info("LAB end {} frames={} lost={}", run.name, frame, TARGETS.stream().map(t -> 2000 - t.getHealth()).toList());
++        run = null; wait = 0;
++    }
++
++    private static long cost; private static int servTick;
++    @SubscribeEvent public static void frame(TickEvent.RenderTickEvent e) {
++        if (!enabled() || pipe == null) return;
++        if (e.phase == TickEvent.Phase.START) { cost = System.nanoTime(); return; }
++        var mc = Minecraft.getInstance();
++        try (var img = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
++            byte[] b = new byte[img.getWidth() * img.getHeight() * 4];
++            ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer().put(img.getPixelsRGBA()); pipe.write(b); frame++;
++        } catch (IOException ex) { LogUtils.getLogger().error("LAB pipe", ex); }
++        long before = virtualNanos / 50_000_000L; virtualNanos += 1_000_000_000L / FPS;
++        // Do not outrun the integrated server: it paces itself on the same virtual clock.
++        var s = mc.getSingleplayerServer();
++        if (s != null && virtualNanos / 50_000_000L != before) {
++            long limit = System.nanoTime() + 400_000_000L; int t = s.getTickCount();
++            while (s.getTickCount() == t && System.nanoTime() < limit) Thread.onSpinWait();
++        }
++    }
++
++    @SubscribeEvent(priority = EventPriority.LOWEST) public static void camera(ViewportEvent.ComputeCameraAngles e) {
++        if (!enabled() || run == null || origin == null || (run.cam.equals("native") || run.cam.equals("first"))) return;
++        var mc = Minecraft.getInstance(); Vec3 o = origin; Vec3 eye, at;
++        double t = pipe == null ? 0 : mc.level.getGameTime() - startTick + e.getPartialTick();
++        switch (run.cam) {
++            case "side" -> { eye = o.add(-9.5, 3.2, run.dist * .5 - 1); at = o.add(0, 1.3, run.dist * .5 + .5); }
++            case "wide" -> { eye = o.add(-11, 6.5, -7); at = o.add(0, 1, run.dist * .6); }
++            case "far" -> { eye = o.add(-17, 11, -15); at = o.add(0, 2, 4); }
++            case "hero" -> { eye = o.add(-6.0, 3.0, -1.6); at = o.add(-.1, 1.25, run.dist * .5); }
++            case "duel" -> { eye = o.add(-3.4, 1.7, 1.6); at = o.add(0, 1.15, 1.5); }
++            case "top" -> { eye = o.add(-.5, 6.2, -2.6); at = o.add(0, 0, 5.0); }
++            case "close" -> { eye = o.add(-4.6, 2.2, 1.0); at = o.add(0, 1.2, 3.4); }
++            case "body" -> { eye = o.add(-3.2, 1.9, 3.0); at = o.add(0, 1.05, .6); }
++            case "front" -> { eye = o.add(-2.6, 1.8, 5.2); at = o.add(0, 1.4, 0); }
++            default -> { eye = o.add(-4.2, 3.0, -5.2); at = o.add(.4, 1.2, run.dist * .7); } // "back"
++        }
++        ((CameraPositionAccessor) e.getCamera()).bleachmod$setPosition(eye);
++        Vec3 v = at.subtract(eye).normalize();
++        e.setYaw((float) Math.toDegrees(Math.atan2(-v.x, v.z))); e.setPitch((float) -Math.toDegrees(Math.asin(v.y))); e.setRoll(0);
++    }
++}
+diff --git a/src/main/java/com/bleachmod/client/model/SignatureActionVisuals.java b/src/main/java/com/bleachmod/client/model/SignatureActionVisuals.java
+index 16b06e0..415590a 100644
+--- a/src/main/java/com/bleachmod/client/model/SignatureActionVisuals.java
++++ b/src/main/java/com/bleachmod/client/model/SignatureActionVisuals.java
+@@ -88,6 +88,7 @@ public final class SignatureActionVisuals {
+                 }
+                 continue;
+             }
++            if(com.bleachmod.common.visual.FlowTimeline.PROTO&&v.kind.equals("petal_stream"))continue;
+             boolean petal=id.equals("senbonzakura");int age=(int)(lastTick-v.start);var f=Vec3.directionFromRotation(0,p.getYRot());var side=new Vec3(-f.z,0,f.x);
+             for(int i=0;i<12/scale && budget>0;i++){
+                 double a=i*Math.PI*2/(12/scale)+age*.18;Vec3 at;
+diff --git a/src/main/java/com/bleachmod/common/network/NetworkHandler.java b/src/main/java/com/bleachmod/common/network/NetworkHandler.java
+index e014666..28e71d9 100644
+--- a/src/main/java/com/bleachmod/common/network/NetworkHandler.java
++++ b/src/main/java/com/bleachmod/common/network/NetworkHandler.java
+@@ -70,6 +70,7 @@ public final class NetworkHandler {
+         CHANNEL.registerMessage(id++, com.bleachmod.common.network.c2s.GuardC2S.class,
+                 com.bleachmod.common.network.c2s.GuardC2S::encode, com.bleachmod.common.network.c2s.GuardC2S::decode,
+                 com.bleachmod.common.network.c2s.GuardC2S::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
++        if (com.bleachmod.common.visual.FlowTimeline.PROTO) CHANNEL.registerMessage(120, com.bleachmod.common.network.s2c.FlowCastS2C.class, com.bleachmod.common.network.s2c.FlowCastS2C::encode, com.bleachmod.common.network.s2c.FlowCastS2C::decode, com.bleachmod.common.network.s2c.FlowCastS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+         CHANNEL.registerMessage(id++, com.bleachmod.common.network.s2c.SenbonPetalsS2C.class,
+                 com.bleachmod.common.network.s2c.SenbonPetalsS2C::encode, com.bleachmod.common.network.s2c.SenbonPetalsS2C::decode,
+                 com.bleachmod.common.network.s2c.SenbonPetalsS2C::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+diff --git a/src/main/java/com/bleachmod/common/network/s2c/FlowCastS2C.java b/src/main/java/com/bleachmod/common/network/s2c/FlowCastS2C.java
+new file mode 100644
+index 0000000..ac808a3
+--- /dev/null
++++ b/src/main/java/com/bleachmod/common/network/s2c/FlowCastS2C.java
+@@ -0,0 +1,18 @@
++package com.bleachmod.common.network.s2c;
++
++import net.minecraft.network.FriendlyByteBuf;
++import net.minecraft.world.phys.Vec3;
++import net.minecraftforge.api.distmarker.Dist;
++import net.minecraftforge.fml.DistExecutor;
++import net.minecraftforge.network.NetworkEvent;
++import java.util.function.Supplier;
++
++/** One packet per cast: who, what style, where the server aimed. Beats come from the shared FlowTimeline. ~35 bytes. */
++public record FlowCastS2C(int owner, int style, int target, Vec3 aim, int seed) {
++    public static final int STREAM = 0, CANCEL = 127;
++    public static void encode(FlowCastS2C m, FriendlyByteBuf b) { b.writeVarInt(m.owner); b.writeByte(m.style); b.writeVarInt(m.target + 1); b.writeFloat((float) m.aim.x); b.writeFloat((float) m.aim.y); b.writeFloat((float) m.aim.z); b.writeInt(m.seed); }
++    public static FlowCastS2C decode(FriendlyByteBuf b) { return new FlowCastS2C(b.readVarInt(), b.readByte(), b.readVarInt() - 1, new Vec3(b.readFloat(), b.readFloat(), b.readFloat()), b.readInt()); }
++    public static void handle(FlowCastS2C m, Supplier<NetworkEvent.Context> s) {
++        var c = s.get(); c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.bleachmod.client.flow.FlowClient.accept(m))); c.setPacketHandled(true);
++    }
++}
+diff --git a/src/main/java/com/bleachmod/common/technique/SenbonzakuraTechniqueService.java b/src/main/java/com/bleachmod/common/technique/SenbonzakuraTechniqueService.java
+index 2e4398e..6b8d68c 100644
+--- a/src/main/java/com/bleachmod/common/technique/SenbonzakuraTechniqueService.java
++++ b/src/main/java/com/bleachmod/common/technique/SenbonzakuraTechniqueService.java
+@@ -247,6 +247,7 @@ public final class SenbonzakuraTechniqueService {
+                 if ((!bankai || cut==4) && step==SenbonGeometry.CUT_TICKS-1) s.attack=null;
+             }
+             case STREAM_ATTACK -> {
++                if (com.bleachmod.common.visual.FlowTimeline.PROTO) { flowStream(s,a,age);return; }
+                 if (age>24) { s.attack=null;return; }
+                 a.origin=s.owner.getEyePosition().add(0,-.2,0);a.forward=s.owner.getLookAngle().normalize();
+                 if (!loadedPath(s.level,a.origin,a.origin.add(a.forward.scale(SenbonPolicy.STREAM_RANGE)))) { s.attack=null;return; }
+@@ -310,6 +311,19 @@ public final class SenbonzakuraTechniqueService {
+             }
+         }
+     }
++    /** RV-7 prototype: same line, same three pulses and damage; they land when the petals arrive instead of at tick 0. */
++    private static void flowStream(State s,Attack a,int age) {
++        if (age>com.bleachmod.common.visual.FlowTimeline.STREAM_LOCK) { s.attack=null;return; }
++        a.origin=s.owner.getEyePosition().add(0,-.2,0);a.forward=s.owner.getLookAngle().normalize();
++        if (!loadedPath(s.level,a.origin,a.origin.add(a.forward.scale(SenbonPolicy.STREAM_RANGE)))) { s.attack=null;return; }
++        var hit=s.level.clip(new ClipContext(a.origin,a.origin.add(a.forward.scale(SenbonPolicy.STREAM_RANGE)),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,s.owner));
++        Vec3 end=hit.getLocation();
++        var line=targets(s,a.origin,SenbonPolicy.STREAM_RANGE).stream().filter(t->t.getBoundingBox().inflate(.45).clip(a.origin,end).isPresent()).sorted(Comparator.comparingDouble(t->t.distanceToSqr(s.owner))).toList();
++        if (a.pulse<0) { a.pulse=0; var first=line.isEmpty()?null:line.get(0);
++            var packet=new com.bleachmod.common.network.s2c.FlowCastS2C(s.owner.getId(),0,first==null?-1:first.getId(),first==null?end:first.position().add(0,first.getBbHeight()*.58,0),(int)s.level.getGameTime());
++            for (ServerPlayer r:s.level.players()) if (r.position().distanceToSqr(a.origin)<=96*96) NetworkHandler.sendToPlayer(packet,r); }
++        for (int t:com.bleachmod.common.visual.FlowTimeline.STREAM_HITS) if (age==t) for (LivingEntity e:line) hurt(s,e,SenbonPolicy.STREAM_DAMAGE,2);
++    }
+     private static void tickHakuDash(State s,Attack a) {
+         ServerPlayer p=s.owner;long now=s.level.getGameTime();
+         if(a.movedAt==now)return;
+diff --git a/src/main/java/com/bleachmod/common/visual/FlowTimeline.java b/src/main/java/com/bleachmod/common/visual/FlowTimeline.java
+new file mode 100644
+index 0000000..a04bee7
+--- /dev/null
++++ b/src/main/java/com/bleachmod/common/visual/FlowTimeline.java
+@@ -0,0 +1,11 @@
++package com.bleachmod.common.visual;
++
++/** Hits stay 11 ticks apart: vanilla ignores equal damage inside 10 ticks. Shared beats (ticks from the cast). The server deals damage on HITS; the client makes a head arrive on HITS. */
++public final class FlowTimeline {
++    public static final boolean PROTO = Boolean.getBoolean("lab.proto");
++    public static final int[] STREAM_HITS = {14, 25, 36};
++    public static final int RELEASE = 9, STREAM_LOCK = 37, STREAM_BODY = 57;
++    /** RV-1 hit pause, presentation only: hold 1.3 ticks on each hit, then catch up before the next beat. */
++    public static double warp(double t) { for (int h : STREAM_HITS) { if (t >= h && t < h + 1.3) return h; if (t >= h + 1.3 && t < h + 4) { double k = (t - h - 1.3) / 2.7; return h + 4 * (k * k * (2 - k) * .35 + k * .65); } } return t; }
++    private FlowTimeline() { }
++}
+diff --git a/src/main/java/com/bleachmod/common/visual/SignatureChoreography.java b/src/main/java/com/bleachmod/common/visual/SignatureChoreography.java
+index 6264138..6346460 100644
+--- a/src/main/java/com/bleachmod/common/visual/SignatureChoreography.java
++++ b/src/main/java/com/bleachmod/common/visual/SignatureChoreography.java
+@@ -10,12 +10,13 @@ public final class SignatureChoreography {
+         Map.entry("floral_garden",16),Map.entry("floral_bloom",16),Map.entry("senkei",20),Map.entry("ikka_senjinka",12),Map.entry("hakuteiken",26),
+         Map.entry("cane_draw",16),Map.entry("byakurai",18),Map.entry("six_rods",20),Map.entry("gigai",12),Map.entry("senju_koten_taiho",24),Map.entry("nake",15),Map.entry("shield",12),Map.entry("shibari",20),Map.entry("hiasobi",28),Map.entry("dissection",24),Map.entry("reconstruction",30),Map.entry("final_stitch",60),Map.entry("path",6));
+     private SignatureChoreography(){ }
+-    public static int duration(String kind){return LENGTHS.getOrDefault(kind,0);}
++    public static int duration(String kind){if(FlowTimeline.PROTO&&kind.equals("petal_stream"))return FlowTimeline.STREAM_BODY;return LENGTHS.getOrDefault(kind,0);}
+     private static RyujinChoreography.Pose empty(){return new RyujinChoreography.Pose(Vec3.ZERO,Vec3.ZERO,Vec3.ZERO,Vec3.ZERO,Vec3.ZERO,Vec3.ZERO,Vec3.ZERO,0);}
+     private static Vec3 v(double x,double y,double z){return new Vec3(x,y,z);}
+     private static double smooth(double t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+     public static RyujinChoreography.Pose sample(String kind,float age,int duration,float sign){
+         if(!Float.isFinite(age)||duration<=0||age<=0||age>=duration)return empty();
++        if(FlowTimeline.PROTO&&kind.equals("petal_stream"))return stream(age,duration,sign);
+         double t=duration<=0?1:Math.max(0,Math.min(1,age/duration));
+         float w=Float.isFinite(age) && age>0 && age<duration?(float)(smooth(age/1.5)*smooth((duration-age)/2)):0;
+         double a=t*Math.PI,roll=Math.sin(a);Vec3 arm=v(-1.2,-.2,-.15),support=v(-.8,.25,.25),body=Vec3.ZERO,leg=Vec3.ZERO,hand=v(-.05,.04,-.08),handRot=Vec3.ZERO;
+@@ -37,6 +38,28 @@ public final class SignatureChoreography {
+         }
+         return pose(arm,support,body,leg,hand,handRot,w,sign);
+     }
++    /** RV-8 prototype: wind up low, strike with overshoot, conduct each return, receive the petals, settle. t, arm, support, body, leg, blade. */
++    private static final double[][] STREAM={
++        {0,  0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0},
++        {4, -.35,.75,.35,     -.55,.35,.2,     .10,-.42,0,     .22,0,.04,  .35,.2,.1},
++        {9, -.55,.95,.45,     -.75,.45,.25,    .14,-.55,0,     .30,0,.05,  .5,.3,.15},
++        {12,-1.95,-.30,-.10, .35,.15,.25,    .24,.34,0,     -.28,0,.04, -.35,0,-.1},
++        {14.5,-1.62,-.18,-.05,   .25,.12,.22,    .20,.22,0,     -.22,0,.04, -.15,0,0},
++        {19,-1.70,.40,-.10,    .15,.12,.24,    .15,.02,0,     -.18,0,.04, -.1,.25,0},
++        {25,-1.55,-.50,.05,  .25,.12,.24,    .17,.28,0,     -.2,0,.04,  -.05,-.3,0},
++        {30,-1.95,.35,-.15,    .10,.15,.24,    .08,-.10,0,    -.15,0,.03, -.3,.2,0},
++        {36,-1.40,-.35,.10,    .30,.12,.24,    .22,.30,0,     -.22,0,.04,  .1,-.2,0},
++        {43,-1.25,.05,-.05,   -.05,.1,.12,     .07,.05,0,     -.08,0,.02, -.25,0,0},
++        {51,-1.05,.0,-.05,    -.10,.05,.08,    .02,-.03,0,     0,0,0,     -.35,0,0},
++        {57, 0,0,0,            0,0,0,          0,0,0,          0,0,0,      0,0,0}};
++    private static RyujinChoreography.Pose stream(float raw,int duration,float sign){
++        float age=(float)FlowTimeline.warp(raw);int i=0;while(i<STREAM.length-2&&age>STREAM[i+1][0])i++;
++        double h=STREAM[i+1][0]-STREAM[i][0],s=Math.max(0,Math.min(1,(age-STREAM[i][0])/h));double[] o=new double[16];
++        for(int k=1;k<16;k++){double m0=slope(i,k)*h,m1=slope(i+1,k)*h,s2=s*s,s3=s2*s;o[k]=(2*s3-3*s2+1)*STREAM[i][k]+(s3-2*s2+s)*m0+(-2*s3+3*s2)*STREAM[i+1][k]+(s3-s2)*m1;}
++        float w=(float)(smooth(age/3.0)*smooth((duration-age)/6.0));
++        return pose(v(o[1],o[2],o[3]),v(o[4],o[5],o[6]),v(o[7],o[8],o[9]),v(o[10],o[11],o[12]),v(-.03,.03,-.05),v(o[13],o[14],o[15]),w,sign);
++    }
++    private static double slope(int i,int k){return i==0||i==STREAM.length-1?0:(STREAM[i+1][k]-STREAM[i-1][k])/(STREAM[i+1][0]-STREAM[i-1][0]);}
+     private static RyujinChoreography.Pose pose(Vec3 a,Vec3 s,Vec3 b,Vec3 l,Vec3 h,Vec3 r,float w,float sign){
+         return new RyujinChoreography.Pose(mirror(a,sign),mirror(s,sign),mirror(b,sign),mirror(l,sign),Vec3.ZERO,h.multiply(sign,1,1),mirror(r,sign),w);
+     }
+diff --git a/src/main/resources/assets/bleachmod/textures/entity/flow/cut.png b/src/main/resources/assets/bleachmod/textures/entity/flow/cut.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..4e905a24631cc5240456eb936906210d56ab0966
+GIT binary patch
+literal 149
+zcmeAS@N?(olHy`uVBq!ia0vp^96+qV!3HGtKUiJ>QZb$`jv*Cu_D=HVYcSw&nR)E;
+zH;0Nl&yTULoOo@Ck#=2TTmQ{42EK|g28W)lk=MUAosfOoE28=Cr+dZ3wrOwWK5+3)
+z`V}1%w0>9X&Bt<2{|l7-`S9)dgZcAKbRRNB=KETF**RMdXb*#@tDnm{r-UW|>03L5
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/main/resources/assets/bleachmod/textures/entity/flow/mass.png b/src/main/resources/assets/bleachmod/textures/entity/flow/mass.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..f0385dc3e1d3627c3c380d517d75ee8a26978d88
+GIT binary patch
+literal 2297
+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
+BW1av2
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/main/resources/assets/bleachmod/textures/entity/flow/petal.png b/src/main/resources/assets/bleachmod/textures/entity/flow/petal.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..3a20083dea1e0764a95b159038c2ca34cfa553ea
+GIT binary patch
+literal 251
+zcmV<X00jSuP)<h;3K|Lk000e1NJLTq001BW000OG1^@s6n1%hX0002ONkl<Zc$}S*
+zF|NcQ3`8GasZyq<rRC_HA!kTSOPiFT^fv32h460lEg^<^9*e^8E)kKLwx#~a$LuU`
+zeai#DecuAGu4_=OZ`IZx`HVf~3qbE3fb%>>wJp#8#h&n`wf1Sat_y%|+W=^-NsKXg
+z+<xB6f8zj)ZBVUuN-5M@W%Tu~wMvXJ)LO;MYu}6mEGeaM9EaQB@tpH#KV~0%%Krdz
+z&Y|~?J$AszE&C65ccPRcrIhK$D)-pF?_aatj2FL`4fz5^Q!M}h002ovPDHLkV1nI}
+BbkG0*
+
+literal 0
+HcmV?d00001
+

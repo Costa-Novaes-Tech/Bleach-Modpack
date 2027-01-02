@@ -65,7 +65,7 @@ public final class FormWheelScreen extends LayoutScreen {
         ctx.text("progress_text", MasteryFeedback.value(mastery) + " / 100");
         ctx.value("progress", (float) (mastery / 100.0));
         for (String form : FORMS) ctx.flag("progress_" + form, form.equals(active));
-        boolean practice = CharacterData.ASAUCHI.equals(identity) || TechniqueDefinitions.find(identity, active, 1).isEmpty();
+        boolean practice = !TechniqueDefinitions.hasActiveTechniques(identity, active);
         ctx.flag("has_practice", practice);
         ctx.text("practice", Component.translatable("hud.bleachmod.asauchi.practice"));
         Component next = ZanpakutoHud.nextUnlock(d);

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "bleachmod:block/sewn_seam_0_0"
+  }
+}

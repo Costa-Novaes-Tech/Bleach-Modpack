@@ -16,15 +16,23 @@ public final class HyorinmaruCameraPath {
             // Keep the face readable through the entire first voice; no premature wide shot.
             key(0, .25,1.75,3.1, 0,1.55,0, 46),
             key(25, 0,1.68,1.9, 0,1.55,0, 42),
-            // Pull out before emergence (real tick 88), with room above all three heads.
-            key(44, 11,5.5,24, 0,5,-3, 60),
-            key(82, 14,8,26, 0,8,-4, 62),
-            key(108, -16,7,23, 0,7,-3, 62),
-            // Side view keeps caster and breath in frame instead of burying the camera in snow.
-            key(144, -27,9,18, 0,5,8, 64),
-            key(160, -10,3.4,9, 0,2,0, 54),
-            // Return to the transformed caster for the full-name voice at real tick 330.
-            key(176, -1.5,1.95,4.3, 0,1.55,0, 46),
+            // Back and low while the ground freezes: the dragon comes out behind him (real tick 86) and stands over him.
+            key(42, 3.2,1.15,8.6, 0,3.2,-3, 58),
+            key(54, 4.2,1.1,10.4, .6,6.2,-4, 64),
+            // It flies around him, in front of the camera too.
+            key(70, 2.6,1.2,13.2, 1,6.4,-1, 65),
+            key(88, -2.6,1.3,13.4, -.5,5.4,-1, 65),
+            // It stops above him, turns to the front and roars (real tick 216).
+            key(102, -3.6,1.4,10.6, 0,4.9,-1, 62),
+            key(109, -5.4,1.7,9.2, 0,4.4,-.8, 62),
+            // Aside from the wave: the rings close on him and open as wings (real tick 240).
+            key(116, -5.0,1.7,7.4, 0,2.3,0, 58),
+            key(121, -4.2,1.6,7.0, 0,2.1,0, 58),
+            key(130, -2.8,1.35,7.9, 0,2.3,0, 60),
+            key(150, -.9,1.25,7.6, 0,2.35,0, 60),
+            // The whole body for the full-name voice at real tick 330.
+            key(166, .7,1.3,6.9, 0,2.2,0, 60),
+            key(176, -.3,1.7,5.2, 0,1.75,0, 50),
             key(RETURN_START, -.8,1.85,4, 0,1.55,0, 46)
     };
     private HyorinmaruCameraPath() { }

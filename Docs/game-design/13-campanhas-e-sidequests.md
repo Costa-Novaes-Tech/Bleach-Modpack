@@ -1,5 +1,7 @@
 # M13 — Campanhas e sidequests
 
+> **Acidwire adicionado — 03/11/2026:** modelo fornecido pelo usuário importado com textura e clipes idle/walk/attack; entidade própria registrada como `bleachmod:story_orihime_brother`. Isso substitui o bloqueio anterior por ausência do boss. MAIN-SUB-02 passa a criar o Acidwire após a conversa com a segunda Rukia, mantendo checkpoints, retorno, 100 XP provisórios e liberação de Chad. Não usa o Hollow Boss da abertura. Atributos e ataque físico são parâmetros provisórios de gameplay; validação e limites no [QA do Acidwire](../qa/boss/2026-11-03-acidwire/README.md).
+
 > **Alvo da abertura morto sem vitória válida — 30/10/2026:** em MAIN-SUB-01, se o Fishbone morrer sem validar a vitória do jogador proprietário, reiniciar somente a etapa do confronto. Preservar a introdução e permitir nova tentativa com Rukia/Journal. Não conceder conclusão por lava, morte por outro jogador ou ausência do alvo. Interagir com a mesma Rukia também permite recuperar uma tentativa antiga sem boss vivo carregado. A vitória legítima mantém a etapa de retorno.
 
 > **Retomada de MAIN-SUB-01 após morte — 30/10/2026:** preservar as etapas já concluídas dessa missão. Morte no boss reinicia somente o confronto; morte no retorno mantém a vitória. Não exigir novo aceite ou repetir a introdução. Esta política é exclusiva da primeira quest da Rukia; as demais missões conservam suas próprias regras de falha.
@@ -347,6 +349,8 @@ Não tratar essas entradas como quests raciais ou filler. Os demais arcos e o re
 
 ### 10.4. MAIN-SUB-02 — Laços além da morte
 
+> **Revisão aprovada em 03/11/2026:** conclusão da primeira missão libera esta no Journal. Aceite aponta para outra Rukia, no contexto `karakura_orihime`, junto da Orihime. Conversar com esta instância libera a etapa de combate. Vitória deve ser preservada até o retorno à mesma Rukia; somente o diálogo final conclui, entrega a recompensa uma vez e libera Chad (MAIN-SUB-03). Morte preserva aceite/introdução; combate perdido permite nova tentativa e retorno pós-vitória não repete o boss. Morte ambiental ou desaparecimento do alvo não concede vitória: libera retomada sem apagar etapas concluídas. Não há prêmio específico anterior; autorizado XP provisório de teste (100 pontos vanilla). Usuário escolheu expressamente manter combate bloqueado até criar o boss próprio, sem Hollow substituto. Esta revisão substitui a conclusão local sem retorno descrita no histórico abaixo.
+
 **Estrutura aprovada — M13-04A/B, 28/10/2026.** Respostas: “Concordo” e “Prefiro vencer o Hollow”; Rukia encaminha e vencer o adversário é o objetivo, sem defesa de Orihime. Segunda atividade após MAIN-SUB-01. CAMP-S01/03 sustentam a ameaça do irmão Hollow contra Orihime e o desfecho do conflito. A oferta e o papel do jogador são adaptações declaradas.
 
 | Campo | Estrutura aprovada e pendências |
@@ -375,6 +379,8 @@ Não tratar essas entradas como quests raciais ou filler. Os demais arcos e o re
 
 ### 10.5. MAIN-SUB-03 — A alma no periquito
 
+> **Implementação inicial em 10/11/2026.** Chad (`sado_yasutora`, contexto `karakura_periquito`) oferece a missão depois de Orihime. O aceite fixa a instância na bússola. Confirmar o diálogo registra a introdução e solicita o combate. Quando disponível, a bússola segue o ator da tentativa e a vitória exibe o desfecho e libera Kon. O encontro aguarda o registro de `bleachmod:story_shrieker` e seu perfil de combate.
+
 **Estrutura aprovada — M13-05A, 28/10/2026.** Resposta conjunta “Concordo com as recomendações”: Chad apresenta e jogador enfrenta Shrieker diretamente, sem etapa de investigação obrigatória. Próximo caso após Orihime. CAMP-S01 (sinopses 4–5) confirma Chad, o periquito e Shrieker; CAMP-S03 contextualiza a alma do menino e o destino do Hollow. Fonte, posição e execução pelo jogador são adaptações propostas.
 
 | Campo | Estrutura aprovada e pendências |
@@ -392,11 +398,13 @@ Não tratar essas entradas como quests raciais ou filler. Os demais arcos e o re
 | Limite narrativo | O destino narrativo do Hollow não abre uma dimensão explorável, portal utilizável, nova campanha ou recurso de purificação universal. A resolução da alma do menino não depende de escolher uma raça para o personagem |
 | Conclusão | Contrato 03B: registro após vitória e desfecho breve, sem retorno administrativo. Disponibilizar o próximo caso escolhido, sem início involuntário |
 | Falha/recompensa | Herança M09-06B/07B; participação M12/M15. Ganhos adicionais/replay pendentes, sem recompensa de periquito, alma, poder ou domínio presumida |
-| Pendências | Acesso/motivação por caminho, mapa, estado do alvo/capacidades, atores de contexto, participação e recompensas. Proposta documental, sem implementação/teste |
+| Pendências | Acesso/motivação por caminho, mapa definitivo, entidade e capacidades de Shrieker, atores de contexto, participação e recompensas |
 
 **Ritmo aprovado:** Chad explica o caso → início → confronto com Shrieker → desfecho breve. A alternativa de investigação foi preterida nesta escolha; pergunta original preservada em 12.8.
 
 ### 10.6. MAIN-SUB-04 — Uma alma fora do lugar
+
+> **Implementação em 10/11/2026.** Urahara (`urahara` / `karakura_loja`) oferece a missão após Chad. O aceite aponta a bússola para Kon (`kon` / `karakura_escola`). O diário inicia o confronto na área indicada, e a bússola passa a acompanhar o Hollow criado para a tentativa. Vitória libera Grand Fisher após o epílogo, sem retorno à loja. Perder a tentativa conserva o aceite e permite reiniciar na escola.
 
 **Estrutura aprovada — M13-05B, 28/10/2026.** Resposta conjunta “Concordo com as recomendações”: incluir a missão curta do incidente da alma modificada, encaminhada por Urahara, com início pelo painel na área da escola, antes de Grand Fisher. CAMP-S01 (6–7) e CAMP-S03 confirmam o contexto de Urahara, a alma artificial no corpo de Ichigo, o perigo perto da escola e a posterior identidade de Kon. A conexão entre oferta, localização e luta abaixo é adaptação; não reencenar toda a perseguição da obra.
 
@@ -413,7 +421,7 @@ Não tratar essas entradas como quests raciais ou filler. Os demais arcos e o re
 | Conclusão | Contrato 03B: vitória e desfecho local validam conclusão; disponibilizar Grand Fisher. Não obrigar retorno à loja somente para clicar em concluir |
 | Recompensa | Marco de campanha; não conceder Kon como pet, item, aliado ou alma utilizável. Ganhos adicionais, participação e replay ainda por ficha |
 | Falha/retomada | M09-06B/07B; área, ocupação, contexto de carregamento e participação exigem M09/M12/M15. Início no painel não cria alvo em outro lugar, teleporte, múltiplas cópias ou instância privada |
-| Pendências | Mapa/posição, perfil do alvo, acesso por caminho, participação/recompensas e diálogo final. Inclusão e fluxo aprovados em 05B; sem implementação/teste |
+| Pendências | Mapa definitivo, perfil próprio do Hollow, acesso por caminho e participação/recompensas adicionais |
 
 **Escolha de cobertura aprovada:** incluir a missão curta, com confronto da ocorrência e continuidade de Kon no contexto. A alternativa de manter o caso apenas em texto foi preterida; preservada em 12.9. Não reclassificar o caso como filler ou conceder poderes/itens por sua inclusão.
 
@@ -927,6 +935,8 @@ A recomendação inicial aplicava a convenção de vitória dos bosses a essa ap
 [Proposta anterior e explicação integral — NÃO ADOTADA](historico/2026-10-28-proposta-m13-19b-aizen-vencivel-nao-adotada.md). Preservar como evidência histórica, sem executar a ficha antiga nem reenviar sua pergunta.
 
 ### 10.32. Sequência consolidada dos dois primeiros arcos
+
+> **Integração de 10/11/2026.** O catálogo executa os fluxos de início e navegação. A isca Quincy usa sua onda de Hollows e as duas ocorrências de Rukia usam instâncias contextuais diferentes. As atividades próprias dependem de áreas autoradas. O usuário escolheu manter bloqueados os chefes sem ficha ou modelo. [Implantação e estado das missões](../planejamento/implantacao-missoes-shinigami-m13.md).
 
 **Fechamento da seleção/estrutura do roteiro em 28/10/2026.** Tabela organiza decisões 01A–19B; não adiciona missões, novos requisitos, recompensas ou implantação. Cada início/conclusão conserva 01A/02A/03B e os limites de acesso/participação das fichas. São **10 missões no arco Substituto e 18 na Soul Society**, incluindo preparações; fases de treino/luta não contam como missões adicionais.
 

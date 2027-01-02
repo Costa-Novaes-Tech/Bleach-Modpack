@@ -240,6 +240,33 @@ Ataque, defesa, esquiva e outras ações fundamentais possuirão controles próp
 
 Essas ações não ocuparão slots de técnicas.
 
+> **REV-CMB-01 — 18/12/2026 — revisão de M06-01E/F por decisão explícita do usuário ("Adotar a postura", M14-01A).**
+>
+> - **Não existe tecla só para ligar o Modo Combate.** A postura de combate começa com o gesto: sacar a arma (Zanjutsu), erguer os punhos (Hakuda), materializar o arco (Quincy), ativar o objeto (Fullbringer) ou a postura de caça (Hollow). Guardar tudo volta à hotbar comum.
+> - **A Combat Hotbar tem 4 slots por postura e forma, nas teclas 1–4.** Com a espada, são as técnicas da forma ativa, que trocam sozinhas na Shikai e na Bankai. Nas mãos livres, são as técnicas de Hakuda.
+> - **O Kidō ganha tecla própria:** tocar lança sem encantamento (mais fraco), segurar recita (mais forte), e uma roda curta escolhe entre os feitiços preparados.
+> - **Continuam valendo:** M06-01D (ações fundamentais fora dos slots), a hotbar comum substituída só visualmente, com o inventário intacto (M06-01E), M06-01G (mobilidade com controle próprio) e M06-01H (formas fora dos slots).
+> - **Motivo:** as teclas 6–9 não se alcançam com a mão no WASD durante a luta; o protótipo já trabalha com 4 técnicas por forma; e na obra a liberação muda o repertório inteiro.
+> - **Fonte:** [M14, seção 12, M14-01A](14-interface-e-feedback.md#m14-01a--modo-combate-e-técnicas). O texto original abaixo fica como registro histórico.
+
+> **REV-CMB-02 — 22/12/2026 — segunda revisão do M06-01E, por decisão explícita do usuário ("Aprovar o pacote", PC-4 da [postura de combate](../planejamento/postura-combate-2026-12-22.md)).**
+>
+> - Em postura, só as teclas **1–4** deixam de ser itens. As teclas **5–9 continuam pegando o item da hotbar** e guardam a arma no mesmo gesto. A barra mostra esses itens em tamanho menor.
+> - A substituição visual da hotbar e o inventário intacto continuam valendo.
+> - **Motivo:** comida e poção ficam a uma tecla durante a luta, sem abrir mão das técnicas.
+
+> **REV-CMB-04 — 31/12/2026 — árvore de técnicas da Zanpakutō, por decisão explícita do usuário ("Aprovo a árvore curta por espada com as recomendações").**
+>
+> Cada Zanpakutō tem uma árvore curta, com um andar por forma. Uma técnica se libera por maestria, prática, proeza ou história, e depois é comprada com SP. O jogador monta a barra de 5 espaços com as que quiser. Segue o M06-03E: não há linha rígida, e cada requisito vem da obra. Revê o descarte da skill tree registrado para o M06-07, só para as técnicas da Zanpakutō. A maestria continua sem ser comprada, e a árvore não dá bônus passivo de força. Regras em [árvore de técnicas](../planejamento/arvore-de-tecnicas-2026-12-31.md).
+
+> **REV-CMB-03 — 31/12/2026 — terceira revisão, por decisão explícita do usuário ("Fecha com 5 espaços por enquanto").** Provisória: a equipe ainda não respondeu.
+>
+> - A barra passa a ter **5 espaços (teclas 1–5)**, montados pelo jogador antes da luta com técnicas da forma, **Kidō** ou outras artes aprendidas.
+> - O Kidō **deixa de ter tecla própria e roda**: vai num dos espaços. Tocar lança sem encantamento, segurar recita.
+> - **Q** esquiva e Shunpo, **F** bloqueia (só em postura), **X** item de vida, **V** item de energia; "retornar um estágio" passa para segurar **G**.
+> - Itens de vida e energia são usados **sem guardar a arma**. As teclas 6–9 continuam como na REV-CMB-02.
+> - **Ainda não está no jogo.** Entra com a tela da Zanpakutō. Detalhes: [proposta fechada](../planejamento/mais-tecnicas-por-forma-2026-12-30.md).
+
 ### M06-01E — DECIDIDO
 
 Ao ativar Combat Mode, a hotbar vanilla será visual e funcionalmente substituída pela **Combat Hotbar**.

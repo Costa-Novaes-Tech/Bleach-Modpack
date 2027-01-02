@@ -13,7 +13,7 @@ import org.joml.Vector3f;
 
 /**
  * Zaraki's crimson reiatsu (cycle 37 overdrive budget, cycle 38 density cut so the wielder can see):
- * blood-red dust, embers fading to black, smoke, explosions and debris. Particles only; real terrain
+ * blood-red dust, embers fading to black, smoke, dust and debris. Particles only; real terrain
  * destruction lives in BerserkTerrain.
  */
 public final class BerserkVisuals {
@@ -21,6 +21,8 @@ public final class BerserkVisuals {
     public static final ParticleOptions BLOOD_LARGE = new DustParticleOptions(new Vector3f(1F, .08F, .05F), 2.4F);
     public static final ParticleOptions BLOOD_DARK = new DustParticleOptions(new Vector3f(.35F, 0, 0), 2.0F);
     public static final ParticleOptions EMBER = new DustColorTransitionOptions(new Vector3f(1F, .25F, .05F), new Vector3f(.12F, 0, 0), 1.2F);
+    /** The torn air of Nozarashi's trail: pale dust, and smaller darker chips. */
+    private static final ParticleOptions DUST = new DustParticleOptions(new Vector3f(.80F, .77F, .72F), 1.7F), CHIP = new DustParticleOptions(new Vector3f(.45F, .42F, .39F), .8F);
     /** 11x9 skull silhouette for the release pillar; '#' emits, '.' is empty. Row 0 is the top. */
     private static final String[] SKULL = {
             "...#####...", ".#########.", "###########", "##..###..##", "##..###..##",
@@ -51,15 +53,18 @@ public final class BerserkVisuals {
         return frame.requested();
     }
 
-    /** Hammer blow landing on a target: crater ring, rubble and a burst of blood-red reiatsu. */
-    public static int impact(ServerPlayer owner, Vec3 point, float strength) {
+    /** Hammer blow of a technique: crater ring, rubble, a burst of blood-red reiatsu and the torn ground of the trail's own colors. No Minecraft explosion anywhere here: up close it is a flat white disc. */
+    public static int impact(ServerPlayer owner, Vec3 point, float strength) { return impact(owner, point, strength, true); }
+    /** A plain blow has more dust, since nothing else rises with it. */
+    public static int hammer(ServerPlayer owner, Vec3 point, float strength) { return impact(owner, point, strength, false); }
+    private static int impact(ServerPlayer owner, Vec3 point, float strength, boolean technique) {
         VisualFrame frame = VisualFrame.overdrive(owner, point, 400);
         int n = (int) (20 * strength);
-        dense(frame, BLOOD_LARGE, point.add(0, .4, 0), n, .5, .3, .5, .08);
+        dense(frame, BLOOD_LARGE, point.add(0, .4, 0), technique ? n / 2 : n, .5, .3, .5, .08);
         dense(frame, debris(owner, point), point.add(0, .2, 0), n, .7, .2, .7, .3);
         dense(frame, EMBER, point.add(0, .5, 0), n / 2, .6, .4, .6, .12);
-        dense(frame, ParticleTypes.LARGE_SMOKE, point.add(0, .2, 0), Math.max(1, n / 4), .5, .1, .5, .03);
-        if (strength >= 1.5F) dense(frame, ParticleTypes.EXPLOSION, point.add(0, .3, 0), 1, 0, 0, 0, 0);
+        if (technique) { dense(frame, DUST, point.add(0, .25, 0), n * 2 / 5, .8, .15, .8, .02); dense(frame, CHIP, point.add(0, .4, 0), n / 5, .6, .3, .6, .1); }
+        else { dense(frame, ParticleTypes.LARGE_SMOKE, point.add(0, .2, 0), Math.max(1, n / 4), .5, .1, .5, .03); dense(frame, DUST, point.add(0, .25, 0), n, .8, .15, .8, .02); dense(frame, CHIP, point.add(0, .4, 0), n / 2, .6, .3, .6, .1); }
         for (int i = 0; i < 16; i++) {
             double angle = i * Math.PI / 8;
             dense(frame, BLOOD, point.add(Math.cos(angle) * 1.4 * strength, .15, Math.sin(angle) * 1.4 * strength), 2, .1, .05, .1, .02);
@@ -80,8 +85,8 @@ public final class BerserkVisuals {
             dense(frame, BLOOD_DARK, point.add(forward.scale(-.6)), 3, .2, .2, .2, .01);
         }
         Vec3 ground = owner.position().add(forward.scale(reach));
-        dense(frame, debris(owner, ground), ground.add(0, .2, 0), 30, .8, .2, .8, .35);
-        if (heavy) dense(frame, ParticleTypes.EXPLOSION, ground.add(0, .4, 0), 2, .4, .1, .4, 0);
+        dense(frame, debris(owner, ground), ground.add(0, .2, 0), heavy ? 18 : 30, .8, .2, .8, .35);
+        if (heavy) { dense(frame, DUST, ground.add(0, .3, 0), 10, .9, .15, .9, .02); dense(frame, CHIP, ground.add(0, .5, 0), 5, .6, .3, .6, .12); }
         return frame.requested();
     }
 
@@ -101,18 +106,18 @@ public final class BerserkVisuals {
         return frame.requested();
     }
 
-    /** Fissure torn through the ground: rubble, lava sparks and explosions along the cut. Blocks stay intact. */
+    /** Fissure torn through the ground: a tight red line down the cut, chips of the ground and dust to both sides, lava sparks. Blocks stay intact. The light that runs along it is drawn by the client from the warning (GroundBurst). */
     public static int fissure(ServerPlayer owner, Vec3 origin, Vec3 forward, double length, boolean bankai) {
         int samples = (int) (length * 2), per = bankai ? 12 : 8;
         VisualFrame frame = VisualFrame.overdrive(owner, origin, samples * (per * 2 + 12));
         for (int i = 1; i <= samples; i++) {
             Vec3 point = origin.add(forward.scale(i * .5)).add(0, .15, 0);
-            dense(frame, BLOOD_LARGE, point, per, .2, .08, .2, .03);
+            dense(frame, BLOOD_LARGE, point, per * 2 / 3, .08, .05, .08, .02);
             dense(frame, debris(owner, point), point.add(0, .3, 0), per, .45, .2, .45, .35);
+            dense(frame, DUST, point.add(0, .15, 0), per / 3, .7, .12, .7, .02);
+            dense(frame, CHIP, point.add(0, .4, 0), 2, .4, .3, .4, .12);
             dense(frame, ParticleTypes.LAVA, point, 2, .25, .1, .25, .02);
-            dense(frame, ParticleTypes.LARGE_SMOKE, point, 3, .3, .2, .3, .03);
             dense(frame, EMBER, point.add(0, .8, 0), 4, .15, .8, .15, .06);
-            if (i % (bankai ? 3 : 5) == 0) dense(frame, ParticleTypes.EXPLOSION, point.add(0, .4, 0), 1, .2, .1, .2, 0);
         }
         return frame.requested();
     }
@@ -153,7 +158,7 @@ public final class BerserkVisuals {
             dense(frame, BLOOD_LARGE, point, 8, .2, .2, .2, .005);
             dense(frame, EMBER, point, 2, .2, .2, .2, .01);
         }
-        dense(frame, ParticleTypes.EXPLOSION_EMITTER, base.add(0, .5, 0), 1, 0, 0, 0, 0);
+        dense(frame, DUST, base.add(0, .4, 0), 80, 3, .3, 3, .04); dense(frame, CHIP, base.add(0, .8, 0), 40, 2.2, .6, 2.2, .15); // fewer than the explosions one emitter spawns
         dense(frame, debris(owner, base), base.add(0, .3, 0), 160, 3, .4, 3, .5);
         dense(frame, ParticleTypes.LARGE_SMOKE, base.add(0, .5, 0), 60, 3, .5, 3, .08);
         return frame.requested();

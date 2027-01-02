@@ -75,33 +75,4 @@ public final class IceTechniqueVisuals {
         frame.emit(dust, back, 6, 0.35, 0.35, 0.35, 0.02);
         return frame.requested();
     }
-
-    /**
-     * Authorial Daiguren Blizzard Storm:
-     * Custom spiraling snowflakes, subzero mist and drifting frosty crystals around the Shinigami,
-     * completely independent of Minecraft's vanilla global weather engine.
-     */
-    public static void blizzardAura(ServerPlayer owner) {
-        var level = owner.serverLevel();
-        var pos = owner.position();
-        double time = owner.tickCount * 0.18;
-
-        // Swirling vortex of snow crystals in twin spirals around the player
-        for (int i = 0; i < 4; i++) {
-            double angle = time + i * (Math.PI / 2.0);
-            double dist = 1.8 + Math.sin(time * 0.5 + i) * 0.6;
-            double px = pos.x + Math.cos(angle) * dist;
-            double pz = pos.z + Math.sin(angle) * dist;
-            double py = pos.y + 0.3 + (i * 0.5);
-            level.sendParticles(ParticleTypes.SNOWFLAKE, px, py, pz, 3, 0.15, 0.25, 0.15, 0.02);
-        }
-
-        // Drifting high-altitude blizzard snowflakes in 16m radius
-        for (int i = 0; i < 6; i++) {
-            double rx = pos.x + (owner.getRandom().nextDouble() - 0.5) * 20.0;
-            double rz = pos.z + (owner.getRandom().nextDouble() - 0.5) * 20.0;
-            double ry = pos.y + 2.5 + owner.getRandom().nextDouble() * 3.5;
-            level.sendParticles(ParticleTypes.SNOWFLAKE, rx, ry, rz, 2, 0.4, 0.8, 0.4, 0.03);
-        }
-    }
 }

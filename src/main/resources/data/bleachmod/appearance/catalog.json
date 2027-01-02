@@ -34,6 +34,14 @@
       "eyes": "eyes:ichigo",
       "mouth": "",
       "skinColor": "#F3D2B5"
+    },
+    "quincy": {
+      "base": "base:default",
+      "outfit": "outfit:uryuu",
+      "hair": "hair:uryuu",
+      "eyes": "eyes:uryuu",
+      "mouth": "",
+      "skinColor": "#F3D2B5"
     }
   },
   "pieces": [

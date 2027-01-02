@@ -1,0 +1,142 @@
+diff -ruN src/main/java/com/bleachmod/client/flow/FlowCast.java src/main/java/com/bleachmod/client/flow/FlowCast.java
+--- src/main/java/com/bleachmod/client/flow/FlowCast.java	2026-12-23 07:38:51.000000000 +0000
++++ src/main/java/com/bleachmod/client/flow/FlowCast.java	2026-12-23 23:12:29.590984265 +0000
+@@ -34,7 +34,7 @@
+     }
+ 
+     /** The cut follows the look until it starts to sweep, and the wall for as long as it stands. The others go where the target is. */
+-    private boolean follows(double now) { return timeline == FlowTimeline.PETAL_GUARD || timeline == FlowTimeline.PETAL_CUT && now <= FlowTimeline.CUT_SWEEP; }
++    private boolean follows(double now) { return timeline == FlowTimeline.PETAL_GUARD || timeline == FlowTimeline.PETAL_FIVE && now <= timeline.lock || timeline == FlowTimeline.PETAL_CUT && now <= FlowTimeline.CUT_SWEEP; }
+     private void look(Entity o, float partial) { var way = Vec3.directionFromRotation(0, o.getViewYRot(partial)); stage.face(way.x, way.z); }
+ 
+     /** Where both ends are now. An entity that left keeps its last place, so the flow still finishes. */
+@@ -47,7 +47,7 @@
+         else if (target < 0) { x = place.x; y = place.y; z = place.z; }
+         double k = FlowStyle.smooth((now - switched) / 5); if (k < 1) { x = hx + (x - hx) * k; y = hy + (y - hy) * k; z = hz + (z - hz) * k; } // a new target is reached in five ticks, not in one frame
+         anchor[3] = x; anchor[4] = y; anchor[5] = z; double dx = x - anchor[0], dz = z - anchor[2], flat = Math.sqrt(dx * dx + dz * dz);
+-        if (o != null && follows(now)) look(o, partial); else if (timeline != FlowTimeline.PETAL_CUT && timeline != FlowTimeline.PETAL_GUARD && flat > 1) stage.face(dx, dz);
++        if (o != null && follows(now)) look(o, partial); else if (timeline != FlowTimeline.PETAL_FIVE && timeline != FlowTimeline.PETAL_CUT && timeline != FlowTimeline.PETAL_GUARD && flat > 1) stage.face(dx, dz);
+         if (now < timeline.lock) stage.reach(flat); stage.hilt();
+     }
+     /** Another target, or a place. */
+diff -ruN src/main/java/com/bleachmod/common/technique/SenbonzakuraTechniqueService.java src/main/java/com/bleachmod/common/technique/SenbonzakuraTechniqueService.java
+--- src/main/java/com/bleachmod/common/technique/SenbonzakuraTechniqueService.java	2026-12-23 14:37:23.000000000 +0000
++++ src/main/java/com/bleachmod/common/technique/SenbonzakuraTechniqueService.java	2026-12-23 23:12:29.593155612 +0000
+@@ -161,7 +161,7 @@
+         else { s.sceneStart=-1;s.wardUntil=0;s.attack=new Attack(Kind.HAKU,slot,now,o,f);enableHakuFlight(p,s); }
+         p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,p.getSoundSource(),.6F,bankai?.7F:1.3F);
+         SignatureAnimationService.play(p,definition.id());
+-        if (!bankai) launch(s,FLOWS[slot-1],convergence);
++        if (!bankai) launch(s,FLOWS[slot-1],convergence); else if (slot==1) launch(s,FlowTimeline.PETAL_FIVE,null);
+         sync(p); return true;
+     }
+     /** Of the slots of the Shikai, which the sealed sword shares. */
+@@ -251,7 +251,7 @@
+         ServerPlayer p=s.owner;Vec3 eye=p.getEyePosition().add(0,-.2,0);
+         switch(flow) {
+             case PETAL_STREAM -> { Vec3 end=streamEnd(s,eye,p.getLookAngle().normalize());var line=line(s,eye,end);FlowService.cast(p,flow,line.isEmpty()?null:line.get(0),end); }
+-            case PETAL_CUT -> { Vec3 f=SenbonGeometry.forward(p.getYRot());
++            case PETAL_CUT, PETAL_FIVE -> { Vec3 f=SenbonGeometry.forward(p.getYRot());
+                 var front=targets(s,p.position().add(0,1.2,0),SenbonPolicy.CUT_RANGE).stream().max(Comparator.comparingDouble(t->{var way=t.position().subtract(p.position()).multiply(1,0,1).normalize();return way.dot(f);})).filter(t->t.position().subtract(p.position()).multiply(1,0,1).normalize().dot(f)>.7).orElse(null);
+                 FlowService.cast(p,flow,front,p.position().add(f.scale(5)).add(0,1.1,0)); }
+             case PETAL_CONVERGENCE -> { FlowService.cast(p,flow,null,convergence.add(0,1,0));
+@@ -272,16 +272,15 @@
+         switch(a.kind) {
+             case CUT -> {
+                 if (!bankai) { tickPetalCut(s,a,age-FlowTimeline.CUT_SWEEP);return; }
+-                int cut=age/SenbonGeometry.CUT_SPACING,step=age%SenbonGeometry.CUT_SPACING;
++                age-=FlowTimeline.CUT_SWEEP;if(age<0)return;int cut=age/SenbonGeometry.CUT_SPACING,step=age%SenbonGeometry.CUT_SPACING;
+                 if (cut>=5) { s.attack=null;return; }
+                 if (step>=SenbonGeometry.CUT_TICKS) return;
+                 if (a.cut!=cut) { a.cut=cut;a.hits.clear();a.origin=s.owner.position().add(0,1.2,0);a.forward=SenbonGeometry.forward(s.owner.getYRot());
+                     s.level.playSound(null,s.owner.blockPosition(),SoundEvents.PLAYER_ATTACK_SWEEP,s.owner.getSoundSource(),.8F,1.1F-cut*.08F); }
+                 double previous=(double)step/SenbonGeometry.CUT_TICKS,progress=(step+1.0)/SenbonGeometry.CUT_TICKS;
+-                s.draw(ARC,a.origin,a.forward,SenbonPolicy.CUT_RANGE,progress,cut);
+                 for (LivingEntity t:targets(s,a.origin,SenbonPolicy.CUT_RANGE+1))
+                     if (!a.hits.contains(t.getUUID()) && intersectsCut(a,t,cut,previous,progress)) {
+-                        a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.BANKAI_CUT_DAMAGE,1);
++                        a.hits.add(t.getUUID());hurt(s,t,SenbonPolicy.BANKAI_CUT_DAMAGE,1,FlowTimeline.PETAL_FIVE,SenbonGeometry.cut(a.origin,a.forward,cut,Math.min(1,progress+.1),3).subtract(SenbonGeometry.cut(a.origin,a.forward,cut,progress,3)));
+                     }
+                 if (cut==4 && step==SenbonGeometry.CUT_TICKS-1) s.attack=null;
+             }
+diff -ruN src/main/java/com/bleachmod/common/visual/FlowTimeline.java src/main/java/com/bleachmod/common/visual/FlowTimeline.java
+--- src/main/java/com/bleachmod/common/visual/FlowTimeline.java	2026-12-23 07:38:51.000000000 +0000
++++ src/main/java/com/bleachmod/common/visual/FlowTimeline.java	2026-12-23 23:12:29.589986255 +0000
+@@ -10,7 +10,9 @@
+     PETAL_CUT(14, 28, 50, 10),
+     PETAL_CONVERGENCE(12, 26, 98, 12, 32, 52),
+     /** No hit: it protects from the first tick, and the petals close the wall as fast as they can. */
+-    PETAL_GUARD(0, 20, 84);
++    PETAL_GUARD(0, 20, 84),
++    /** Five sweeps of six ticks, twelve apart, after one wind-up; the hits are the ones straight ahead. */
++    PETAL_FIVE(62, 74, 108, 10, 22, 34, 46, 58);
+ 
+     /** Tick when the cut starts to sweep, after its wind-up. Up to here it follows the look of the caster. */
+     public static final int CUT_SWEEP = 8;
+diff -ruN src/main/java/com/bleachmod/common/visual/PetalChoreography.java src/main/java/com/bleachmod/common/visual/PetalChoreography.java
+--- src/main/java/com/bleachmod/common/visual/PetalChoreography.java	2026-12-23 07:38:51.000000000 +0000
++++ src/main/java/com/bleachmod/common/visual/PetalChoreography.java	2026-12-23 23:12:29.590382285 +0000
+@@ -9,8 +9,8 @@
+     private PetalChoreography() { }
+ 
+     /** Which body lands this hit. */
+-    public static int striker(FlowTimeline flow, int hit) { return switch (flow) { case PETAL_STREAM, PETAL_CONVERGENCE -> hit == 1 ? 1 : 0; case PETAL_CUT, PETAL_GUARD -> 0; }; }
+-    public static void plan(FlowTimeline flow, FlowStage s) { switch (flow) { case PETAL_STREAM -> stream(flow, s); case PETAL_CUT -> cut(s); case PETAL_CONVERGENCE -> convergence(flow, s); case PETAL_GUARD -> guard(s); } }
++    public static int striker(FlowTimeline flow, int hit) { return switch (flow) { case PETAL_STREAM, PETAL_CONVERGENCE -> hit == 1 ? 1 : 0; case PETAL_CUT, PETAL_GUARD, PETAL_FIVE -> 0; }; }
++    public static void plan(FlowTimeline flow, FlowStage s) { switch (flow) { case PETAL_STREAM -> stream(flow, s); case PETAL_CUT -> cut(s); case PETAL_CONVERGENCE -> convergence(flow, s); case PETAL_GUARD -> guard(s); case PETAL_FIVE -> five(s); } }
+ 
+     /** Three bodies with their own beats: a high right arm, a low left one, and a thin accent over the top. */
+     private static void stream(FlowTimeline t, FlowStage s) {
+@@ -43,6 +43,31 @@
+         var b = s.body(.4, 7, 330, .8); s.hilt(b, .8); s.owner(b, 3.2, first ? 2.2 : .9, -1.3, .45); s.owner(b, 5.4, first ? 1.9 : -.2, -2.4, .6); sweep(s, b, from + .35, true);
+         s.sweep(b, from + 7.6, true, 98, .75, .9); s.owner(b, from + 11, 2.2, 3.2, .8); s.owner(b, from + 14.5, 2.0, 1.7, .4); s.hilt(b, from + 18.5);
+     }
++    /** Bankai: the petals rise from the ground at both sides, join, and never stop between the five cuts: each one throws the mass round to where the next begins. */
++    private static void five(FlowStage s) {
++        boolean first = s.firstPerson;
++        five(s, s.body(.66, 13, 620, 0), 0, false, first); five(s, s.body(.54, 11, 480, .7), .45, true, first); five(s, s.body(.2, 6, 120, 1.6), -.7, true, first);
++    }
++    private static void five(FlowStage s, FlowPath p, double late, boolean far, boolean first) {
++        double side = far ? 1 : -1, born = p.t0;
++        s.owner(p, born, first ? 1.6 : -.6, side * 2.6, -1.0 + 1.1); s.owner(p, born + 2.4, first ? 2.2 : -.2, side * 2.9, first ? .5 : 1.5); s.owner(p, born + 4.4, first ? 2.4 : -.9, side * 1.4 - 1.2, first ? .9 : 2.6);
++        for (int c = 0; c < 5; c++) {
++            double from = FlowTimeline.CUT_SWEEP + 12 * c - LEAD + late;
++            for (int i = 0; i <= 4; i++) five(p, from + 6 * i / 4.0, c, i / 4.0, far, 1);
++            if (c < 4) { five(p, from + 7.6, c, 1.17, far, .82); // past the mark, back over the caster's side of the arc, and in again
++                double[] a = at(c, 1.1), b = at(c + 1, -.1); p.knot(from + 9.6, far ? FlowPath.FAR : FlowPath.REACH, .1 + .16 * (a[0] + b[0]), .42 * (a[1] + b[1]) + (Math.abs(a[1] + b[1]) < .3 ? .3 * side : 0), 1.5 + .28 * s.distance * (a[2] + b[2]) + .5); }
++        }
++        double done = FlowTimeline.CUT_SWEEP + 48 + 6 + late; // the last one falls as rain in front of the caster and settles on the ground
++        s.owner(p, done + 3, s.distance * .8, side * 1.2, 4.6); s.owner(p, done + 8, s.distance * .62, side * 2.4, 2.4); s.owner(p, done + 14, s.distance * .5, side * 2.9, .45); s.owner(p, done + 22, s.distance * .3, side * 1.6, .25);
++    }
++    /** The curve of {@link SenbonGeometry#cut}: ahead, left and up, as parts of the reach. */
++    private static double[] at(int pattern, double t) {
++        if (pattern == 1 || pattern == 3) t = 1 - t; double a = Math.toRadians(SenbonGeometry.CUT_FROM + (SenbonGeometry.CUT_TO - SenbonGeometry.CUT_FROM) * t), side = Math.sin(a), up = 0;
++        if (pattern == 2) { up = -side * .65; side *= .76; } if (pattern == 3) { up = side * .65; side *= .76; } if (pattern == 4) { up = side; side = 0; } return new double[]{Math.cos(a), side, up};
++    }
++    private static void five(FlowPath p, double t, int pattern, double part, boolean far, double size) {
++        var a = at(pattern, part); p.knot(t, far ? FlowPath.FAR : FlowPath.REACH, a[0] * size, a[1] * size, 1.15 + a[2] * size * 5);
++    }
+     private static void sweep(FlowStage s, FlowPath p, double from, boolean far) {
+         for (int i = 0; i <= 4; i++) s.sweep(p, from + 6 * i / 4.0, far, SenbonGeometry.CUT_FROM + (SenbonGeometry.CUT_TO - SenbonGeometry.CUT_FROM) * i / 4.0, 1, far ? .95 + .1 * i : .9 + .1 * i);
+     }
+diff -ruN src/main/java/com/bleachmod/common/visual/SignatureChoreography.java src/main/java/com/bleachmod/common/visual/SignatureChoreography.java
+--- src/main/java/com/bleachmod/common/visual/SignatureChoreography.java	2026-12-23 07:38:51.000000000 +0000
++++ src/main/java/com/bleachmod/common/visual/SignatureChoreography.java	2026-12-23 23:12:29.591375392 +0000
+@@ -6,7 +6,7 @@
+ /** Presentation-only timelines for the remaining existing kits; never moves an entity. */
+ public final class SignatureChoreography {
+     public static final Map<String,Integer> LENGTHS=Map.ofEntries(
+-        Map.entry("petal_cut",FlowTimeline.PETAL_CUT.pose),Map.entry("five_cuts",54),Map.entry("petal_stream",FlowTimeline.PETAL_STREAM.pose),Map.entry("petal_convergence",FlowTimeline.PETAL_CONVERGENCE.pose),Map.entry("petal_guard",FlowTimeline.PETAL_GUARD.pose),
++        Map.entry("petal_cut",FlowTimeline.PETAL_CUT.pose),Map.entry("five_cuts",74),Map.entry("petal_stream",FlowTimeline.PETAL_STREAM.pose),Map.entry("petal_convergence",FlowTimeline.PETAL_CONVERGENCE.pose),Map.entry("petal_guard",FlowTimeline.PETAL_GUARD.pose),
+         Map.entry("floral_garden",16),Map.entry("floral_bloom",16),Map.entry("senkei",20),Map.entry("ikka_senjinka",12),Map.entry("hakuteiken",26),
+         Map.entry("cane_draw",16),Map.entry("byakurai",18),Map.entry("six_rods",20),Map.entry("gigai",12),Map.entry("senju_koten_taiho",24),Map.entry("nake",15),Map.entry("shield",12),Map.entry("shibari",20),Map.entry("hiasobi",28),Map.entry("dissection",24),Map.entry("reconstruction",30),Map.entry("final_stitch",60),Map.entry("path",6));
+     private SignatureChoreography(){ }
+@@ -21,7 +21,7 @@
+         float w=Float.isFinite(age) && age>0 && age<duration?(float)(smooth(age/1.5)*smooth((duration-age)/2)):0;
+         double a=t*Math.PI,roll=Math.sin(a);Vec3 arm=v(-1.2,-.2,-.15),support=v(-.8,.25,.25),body=Vec3.ZERO,leg=Vec3.ZERO,hand=v(-.05,.04,-.08),handRot=Vec3.ZERO;
+         switch(kind){
+-            case "petal_cut","five_cuts"->{double step=kind.equals("five_cuts")?age%12/6.0:t;double sweep=Math.max(0,Math.min(1,step));int cut=kind.equals("five_cuts")?(int)(age/12):0;
++            case "petal_cut","five_cuts"->{double step=kind.equals("five_cuts")?(age<8?0:(age-8)%12/6.0):t;double sweep=Math.max(0,Math.min(1,step));int cut=kind.equals("five_cuts")?Math.min(4,(int)(Math.max(0,age-8)/12)):0;
+                 double side=cut%2==0?1:-1;arm=v(-1.25+(cut==4?.65*sweep:0),side*(.9-1.8*sweep),cut==2?-.5:cut==3?.4:-.12);body=v(.04,side*(-.3+.6*sweep),0);leg=v(.16*roll,0,.04);handRot=v(.08,side*(-.6+1.2*sweep),side*(.4-.8*sweep));}
+             case "petal_stream","nake"->{double cut=smooth(t/.4);arm=v(-2.1+1.1*cut,.1-.35*cut,-.18);body=v(.14*cut,.2*cut,0);handRot=v(-.55+1.0*cut,0,-.12);}
+             case "petal_convergence","shibari"->{arm=v(-1.25,.5-.8*t,-.25);support=v(-1.15,-.45+.7*t,.3);body=v(.06,.2*roll,0);handRot=v(-.1,.3-.6*t,.2);}

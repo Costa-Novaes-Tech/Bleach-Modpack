@@ -14,6 +14,8 @@ public final class IceDragonRenderer extends GeoEntityRenderer<IceDragonEntity> 
 
     @Override public void render(IceDragonEntity dragon, float yaw, float partial, com.mojang.blaze3d.vertex.PoseStack pose,
                                  net.minecraft.client.renderer.MultiBufferSource buffers, int light) {
+        if (dragon.isShikai()) return; // drawn whole by client.kido.DragonShow, from the same clock
+        if (dragon.getPhantomSize() == IceDragonEntity.MANIFESTATION_SIZE) return; // the one of the release, by client.kido.DaigurenRelease
         pose.pushPose();
         float scale = dragon.isManifestation() ? 1.0F : 0.42F;
         pose.scale(scale, scale, scale);
@@ -110,16 +112,18 @@ public final class IceDragonRenderer extends GeoEntityRenderer<IceDragonEntity> 
                 String name = HydraMotion.NECKS[head];
                 var root = getAnimationProcessor().getBone("root_" + name);
                 if (root != null) {
-                    root.setHidden(mode == HydraMotion.MODE_ASSAULT && age >= HydraMotion.impactTick(head) + 12);
+                    root.setHidden(mode == HydraMotion.MODE_ASSAULT && age >= HydraMotion.breakAge(head, 0));
                 }
-                double growth = HydraMotion.growth(mode, head, age);
+                boolean breaking = mode == HydraMotion.MODE_ASSAULT && age >= HydraMotion.impactTick(head);
+                double growth = breaking ? 1 : HydraMotion.growth(mode, head, age);
                 for (int link = 0; link < HydraMotion.LINKS; link++) {
                     var bone = getAnimationProcessor().getBone("neck_" + name + "_" + (link + 1));
                     if (bone == null) continue;
                     double a = (double) link / HydraMotion.LINKS;
                     double b = (double) (link + 1) / HydraMotion.LINKS;
-                    bone.setHidden(a >= growth);
-                    if (a >= growth) continue;
+                    double fallen = breaking ? age - HydraMotion.breakAge(head, link) : 0;
+                    bone.setHidden(a >= growth || fallen >= HydraMotion.FALL);
+                    if (a >= growth || fallen >= HydraMotion.FALL) continue;
                     var from = d.curvePoint(head, age, a);
                     var to = d.curvePoint(head, age, Math.min(b, growth));
                     var delta = to.subtract(from);
@@ -134,6 +138,7 @@ public final class IceDragonRenderer extends GeoEntityRenderer<IceDragonEntity> 
                     float neckThick = (mode == HydraMotion.MODE_ROAR) ? 1.35F : 1.0F;
                     bone.setScaleX(neckThick);
                     bone.setScaleZ(neckThick);
+                    if (fallen > 0) shatter(bone, head, link, fallen, length);
                 }
                 var bone = getAnimationProcessor().getBone("head_" + name);
                 if (bone == null) continue;
@@ -168,6 +173,14 @@ public final class IceDragonRenderer extends GeoEntityRenderer<IceDragonEntity> 
                     jaw.setRotZ(0);
                 }
             }
+        }
+
+        /** A broken link comes loose, is thrown a little to its own side, tumbles and melts away. */
+        private static void shatter(software.bernie.geckolib.core.animatable.model.CoreGeoBone bone, int head, int link, double t, double length) {
+            boolean calm = com.bleachmod.client.comfort.VisualComfort.reducedMotion(); double side = ((link * 7 + head * 3) % 5 - 2) * .11, along = ((link * 5 + head) % 3 - 1) * .08, left = 1 - HydraMotion.smooth(t / HydraMotion.FALL);
+            bone.setPosX(bone.getPosX() + (float) (side * t * 16)); bone.setPosY(bone.getPosY() + (float) ((.10 * t - .032 * t * t) * 16)); bone.setPosZ(bone.getPosZ() + (float) (along * t * 16));
+            if (!calm) { bone.setRotX(bone.getRotX() + (float) (t * .13 * (link % 2 == 0 ? 1 : -1))); bone.setRotY((float) (t * .09 * (head - 1 + link % 3))); bone.setRotZ(bone.getRotZ() + (float) (side * t * 1.3)); }
+            float gap = (float) (.86 * left); bone.setScaleX(gap); bone.setScaleZ(gap); bone.setScaleY((float) (length * gap));
         }
 
         private static final ResourceLocation HYDRA_GEO = Reference.id("geo/ice_hydra.geo.json");

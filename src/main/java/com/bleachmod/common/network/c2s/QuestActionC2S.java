@@ -1,5 +1,7 @@
 package com.bleachmod.common.network.c2s;
 
+import com.bleachmod.common.quest.KonSchoolQuest;
+import com.bleachmod.common.quest.CampaignMission;
 import com.bleachmod.common.quest.QuestService;
 import com.bleachmod.common.quest.Quest;
 import com.bleachmod.common.quest.QuestRegistry;
@@ -50,10 +52,14 @@ public record QuestActionC2S(Action action, String questId, int npcEntityId) {
                 QuestService.startQuest(player, msg.questId, giver);
             }
             if (msg.action == Action.BEGIN) {
-                if (com.bleachmod.common.quest.RukiaOpeningQuest.isOpening(QuestRegistry.getQuest(msg.questId))) {
+                Quest quest = QuestRegistry.getQuest(msg.questId);
+                if (KonSchoolQuest.isStaged(quest) && msg.npcEntityId != -1) return;
+                if (CampaignMission.manages(quest)) {
+                    CampaignMission.begin(player, quest, msg.npcEntityId);
+                } else if (com.bleachmod.common.quest.RukiaOpeningQuest.isStaged(quest)) {
                     if (player.level().getEntity(msg.npcEntityId) instanceof QuestNpcEntity npc)
-                        com.bleachmod.common.quest.RukiaOpeningQuest.dialogue(player, npc);
-                    else if (msg.npcEntityId == -1) com.bleachmod.common.quest.RukiaOpeningQuest.retry(player);
+                        com.bleachmod.common.quest.RukiaOpeningQuest.dialogue(player, npc, msg.questId);
+                    else if (msg.npcEntityId == -1) com.bleachmod.common.quest.RukiaOpeningQuest.retry(player, msg.questId);
                 } else com.bleachmod.common.quest.StoryQuestService.begin(player, msg.questId);
             }
         });

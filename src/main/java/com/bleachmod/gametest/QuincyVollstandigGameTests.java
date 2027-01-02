@@ -21,7 +21,7 @@ public final class QuincyVollstandigGameTests {
     private static FakePlayer player(GameTestHelper h){var p=new FakePlayer(h.getLevel(),new GameProfile(UUID.randomUUID(),"ReishiTest"));p.setPos(h.absoluteVec(new Vec3(2.5,3,2.5)));p.setYRot(0);p.setXRot(0);data(p).initializeQuincy();p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.QUINCY_BOW.get()));return p;}
     private static PlayerData data(FakePlayer p){return PlayerCapability.get(p).orElseThrow(()->new IllegalStateException("capability"));}
     private static QuincyArrowEntity arrow(GameTestHelper h,FakePlayer p,Vec3 start){var a=new QuincyArrowEntity(h.getLevel(),p);a.setPos(start);a.configureVollstandig(1);a.shoot(1,0,0,3.6F,0);return a;}
-    private static Zombie target(GameTestHelper h,Vec3 pos){var z=EntityType.ZOMBIE.create(h.getLevel());z.setPos(pos);z.setNoAi(true);z.setNoGravity(true);h.getLevel().addFreshEntity(z);return z;}
+    private static Zombie target(GameTestHelper h,Vec3 pos){var z=EntityType.ZOMBIE.create(h.getLevel());z.setPos(pos);z.setNoAi(true);GameTestStage.at(h,z.blockPosition());z.setNoGravity(true);h.getLevel().addFreshEntity(z);return z;}
     @GameTest(template="empty",timeoutTicks=240)
     public static void activationCommitsOnceAndFiveArrowsCostOnce(GameTestHelper h){
         var p=player(h);var d=data(p);d.getQuincy().grantVollstandig();QuincyVollstandigService.toggle(p,d);
@@ -88,7 +88,7 @@ public final class QuincyVollstandigGameTests {
             h.assertTrue(victims.stream().allMatch(z->z.getHealth()==20),"Warning does not deal immediate damage");
             h.runAfterDelay(30,()->{try{
                 QuincyVollstandigService.tick(p,d);
-                h.assertTrue(victims.stream().filter(z->z.getHealth()<20).count()==16,"Detonation applies to at most sixteen targets");
+                h.assertTrue(victims.stream().filter(z->z.getHealth()<20).count()==16,"Detonation applies to at most sixteen targets: "+victims.stream().filter(z->z.getHealth()<20).count()+" hurt, "+h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,new net.minecraft.world.phys.AABB(center,center).inflate(12)).size()+" living around");
                 var health=victims.stream().map(z->z.getHealth()).toList();QuincyVollstandigService.tick(p,d);
                 h.assertTrue(health.equals(victims.stream().map(z->z.getHealth()).toList()),"Convergence cannot detonate twice");
                 h.succeed();

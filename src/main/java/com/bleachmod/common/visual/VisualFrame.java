@@ -71,10 +71,10 @@ public final class VisualFrame {
                 || viewer.serverLevel() != level || !viewer.isAlive() || viewer.isSpectator() || (anchor == null ? viewer.position() : anchor).distanceToSqr(point) > 32 * 32
                 || !level.hasChunkAt(BlockPos.containing(point))) return false;
         if (audience == Audience.OWNER) {
-            level.sendParticles(viewer, particle, false, point.x, point.y, point.z, count, dx, dy, dz, speed);
+            OwnerParticles.to(viewer, viewer, particle, point.x, point.y, point.z, count, dx, dy, dz, speed);
         } else {
             for (ServerPlayer receiver : level.players()) if (includes(receiver, point))
-                level.sendParticles(receiver, particle, false, point.x, point.y, point.z, count, dx, dy, dz, speed);
+                OwnerParticles.to(receiver, viewer, particle, point.x, point.y, point.z, count, dx, dy, dz, speed);
         }
         requested += count; return true;
     }

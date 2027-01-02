@@ -29,7 +29,7 @@ public final class DodgeService {
     }
 
     public static boolean request(ServerPlayer p, PlayerData data, int forward, int left) {
-        if (com.bleachmod.common.technique.ReleaseAnimationService.busy(p) || com.bleachmod.common.technique.ElementalTechniqueService.busy(p)) return false;
+        if (com.bleachmod.common.technique.ReleaseAnimationService.busy(p) || com.bleachmod.common.technique.ElementalTechniqueService.busy(p) || com.bleachmod.common.technique.NozarashiTechniqueService.winding(p)) return false;
         var state = data.getStatus();
         if (com.bleachmod.common.technique.BenihimeTechniqueService.busy(p) || com.bleachmod.common.technique.SenbonzakuraTechniqueService.busy(p)
                 || data.getGuard().active() || data.getGuard().broken() || !DodgePolicy.validInput(forward, left)
@@ -48,6 +48,7 @@ public final class DodgeService {
         } else {
             SyncHelper.resources(p);
         }
+        SyncHelper.appearance(p);
         return true;
     }
 
@@ -79,5 +80,6 @@ public final class DodgeService {
         Vec3 velocity = p.getDeltaMovement();
         p.setDeltaMovement(0, velocity.y, 0);
         p.hurtMarked = true;
+        SyncHelper.appearance(p);
     }
 }

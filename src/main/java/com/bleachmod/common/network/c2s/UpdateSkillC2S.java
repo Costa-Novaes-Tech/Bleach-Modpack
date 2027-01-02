@@ -41,7 +41,12 @@ public record UpdateSkillC2S(String skill, SkillAction action, int mentorEntityI
                 if (msg.action == SkillAction.PURCHASE && com.bleachmod.common.ProgressionService.purchaseSkill(player, data, msg.skill, msg.mentorEntityId)) {
                     SyncHelper.full(player);
                 } else {
-                    NetworkHandler.sendToPlayer(ActionFeedbackS2C.of(Component.translatable("message.bleachmod.skill.cannot_purchase")), player);
+                    // A purchase refused by the era says when it opens.
+                    var entry = com.bleachmod.common.progression.PathModel.find(com.bleachmod.common.progression.PathModel.build(data), msg.skill);
+                    Component why = entry != null && entry.state() == com.bleachmod.common.progression.PathModel.State.LOCKED
+                            ? com.bleachmod.common.progression.BankaiEraGate.opensIn(entry.requiresEra())
+                            : Component.translatable("message.bleachmod.skill.cannot_purchase");
+                    NetworkHandler.sendToPlayer(ActionFeedbackS2C.of(why), player);
                 }
             });
         });

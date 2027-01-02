@@ -37,6 +37,7 @@ public final class MvpGameTests {
         data.getResources().addTrainingPoints(350);
         data.getCharacter().unlockForm("shikai");
         data.getSkills().setSkillLevel("zanpakuto",1);
+        data.getCharacter().purchaseForm("shikai"); data.getCharacter().purchaseTechnique("sealed",1);
         data.getCharacter().setMastery("zanpakuto","shikai",37);
         data.getCharacter().setActiveForm("zanpakuto","shikai");
         data.getStatus().setActionCharging(true);
@@ -46,6 +47,7 @@ public final class MvpGameTests {
         PlayerData restored=data(replacement);
         helper.assertTrue(restored.getResources().getTrainingPoints()==350,"Points lost during clone");
         helper.assertTrue(restored.getCharacter().getMastery("zanpakuto","shikai")==37,"Mastery lost during clone");
+        helper.assertTrue(restored.getCharacter().isFormPurchased("shikai") && restored.getCharacter().isTechniquePurchased("sealed",1),"Purchases lost during clone");
         helper.assertTrue(restored.getCharacter().getActiveForm().equals("sealed"),"Respawn must be sealed");
         helper.assertTrue(!restored.getStatus().isActionCharging()&&restored.getResources().getActionCharge()==0,"Charge persisted after clone");
         helper.succeed();

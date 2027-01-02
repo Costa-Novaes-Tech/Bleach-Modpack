@@ -1,0 +1,19 @@
+{
+  "id": "gillian_01",
+  "type": "purification",
+  "foe": "gillian",
+  "minEra": 2,
+  "maxEra": 4,
+  "weight": 12,
+  "dailyLimit": 1,
+  "enemies": [
+    { "entity": "bleachmod:story_menos", "min": 1, "max": 1 }
+  ],
+  "sp": 40,
+  "fragments": 2,
+  "offerTicks": 6000,
+  "durationTicks": 0,
+  "areaRadius": 40,
+  "peacefulAllowed": false,
+  "plusChainTicks": 2400
+}

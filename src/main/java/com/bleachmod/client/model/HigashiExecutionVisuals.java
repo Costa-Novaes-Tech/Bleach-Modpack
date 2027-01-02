@@ -138,6 +138,7 @@ public final class HigashiExecutionVisuals {
                 BURNS.put(m.target(),new Burn(m,now,clientSilhouette));
             }
             if(mc.player!=null&&mc.player.getId()==m.owner()&&!com.bleachmod.client.cinematic.CinematicDirector.localActive()&&ClientVisualConfig.EXECUTION_CAMERA.get()&&mc.screen==null&&mc.getCameraEntity()==mc.player&&now>=dismissedUntil){
+              if(!com.bleachmod.client.comfort.VisualComfort.reducedMotion()){
                 if(cinematic==null){previousType=mc.options.getCameraType();mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);}
                 cinematic=pose;
                 var shotR=HigashiCinematicPath.sample(m.attacker(),m.victim(),m.height(),0,1.0F);
@@ -147,6 +148,7 @@ public final class HigashiExecutionVisuals {
                 double dR=(hitR.getType()==HitResult.Type.MISS)?shotR.eye().distanceToSqr(shotR.focus()):hitR.getLocation().distanceToSqr(shotR.focus());
                 double dL=(hitL.getType()==HitResult.Type.MISS)?shotL.eye().distanceToSqr(shotL.focus()):hitL.getLocation().distanceToSqr(shotL.focus());
                 sideSign=(dR>=dL)?1.0F:-1.0F;
+              }
                 if(mc instanceof net.bettercombat.api.MinecraftClient_BetterCombat bc)bc.cancelUpswing();
             }
         }finally{
@@ -254,7 +256,7 @@ public final class HigashiExecutionVisuals {
         if(mc.level==null||world!=mc.level){reset();world=mc.level;return;}
         long now=now();BURNS.values().removeIf(b->now-b.start>=HigashiCinematicPath.END);POSES.values().removeIf(p->age(p,0)>=HigashiCinematicPath.END);
         int currentWorld=System.identityHashCode(mc.level);PENDING_TARGETS.entrySet().removeIf(entry->entry.getValue().worldHash!=currentWorld||now>entry.getValue().expiryGameTime);
-        if(cinematic!=null&&age(cinematic,0)>=HigashiCinematicPath.END)restore();
+        if(cinematic!=null&&(age(cinematic,0)>=HigashiCinematicPath.END||com.bleachmod.client.comfort.VisualComfort.reducedMotion()))restore();
         if(cinematic!=null&&(mc.player==null||!mc.player.isAlive()||mc.player.hurtTime>0||mc.screen!=null||(age(cinematic,0)>4&&(mc.options.keyAttack.isDown()||mc.options.keyUse.isDown()||mc.options.keyUp.isDown()||mc.options.keyDown.isDown()||mc.options.keyLeft.isDown()||mc.options.keyRight.isDown()||mc.options.keyJump.isDown()))||mc.getCameraEntity()!=mc.player||mc.options.getCameraType()!=CameraType.THIRD_PERSON_BACK||!ClientVisualConfig.EXECUTION_CAMERA.get()||mc.player.distanceToSqr(cinematic.packet.attacker())>9||pose(mc.player)==null))dismiss();
         if(!HigashiBetterCombatMotion.available()&&cinematic!=null&&mc.player!=null&&mc.level!=null&&age(cinematic,0)>=10&&age(cinematic,0)<=16){
             float cAge=age(cinematic,0);float sign=mc.player.getMainArm()==HumanoidArm.RIGHT?1:-1;

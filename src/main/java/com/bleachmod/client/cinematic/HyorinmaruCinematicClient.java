@@ -37,6 +37,8 @@ public final class HyorinmaruCinematicClient {
     private static net.minecraft.client.multiplayer.ClientLevel world;
     private static CameraType previousCameraType;
     private static boolean cameraActive = false;
+    /** Local entrance not yet cancelled; outlives the camera so reduced motion keeps the caption. */
+    private static boolean captionLive = false;
     private static java.lang.reflect.Method cameraPositionMethod;
 
     private HyorinmaruCinematicClient() { }
@@ -45,6 +47,21 @@ public final class HyorinmaruCinematicClient {
 
     public static boolean active(int id) {
         return world == Minecraft.getInstance().level && SCENES.containsKey(id);
+    }
+
+    /** Ticks since the release of this player began, or -1. */
+    public static double elapsed(int id, float partial) {
+        var s = world == Minecraft.getInstance().level ? SCENES.get(id) : null;
+        return s == null ? -1 : age(s, partial);
+    }
+    /** Whose releases are on screen. */
+    public static java.util.Set<Integer> releasing() {
+        return world == Minecraft.getInstance().level ? SCENES.keySet() : java.util.Set.of();
+    }
+    /** Where it happens and where it looks: the feet and the front of who released, when it began. Null when there is none. */
+    public static Vec3[] stage(int id) {
+        var s = world == Minecraft.getInstance().level ? SCENES.get(id) : null;
+        return s == null ? null : new Vec3[]{s.anchor, s.forward};
     }
 
     public static void accept(int id, CompoundTag tag) {
@@ -78,11 +95,14 @@ public final class HyorinmaruCinematicClient {
         SCENES.put(id, new Scene(mc.level.getGameTime() - elapsed, anchor, Vec3.directionFromRotation(0, yaw), yaw));
 
         if (fresh && mc.player != null && mc.player.getId() == id) {
-            if (previousCameraType == null) {
-                previousCameraType = mc.options.getCameraType();
+            captionLive = true;
+            if (!com.bleachmod.client.comfort.VisualComfort.reducedMotion()) {
+                if (previousCameraType == null) {
+                    previousCameraType = mc.options.getCameraType();
+                }
+                cameraActive = true;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             }
-            cameraActive = true;
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         }
     }
 
@@ -92,12 +112,14 @@ public final class HyorinmaruCinematicClient {
         HyorinmaruEntranceAudio.stop(id);
         var mc = Minecraft.getInstance();
         if (mc.player != null && mc.player.getId() == id) {
+            captionLive = false;
             restoreCamera();
         }
     }
 
     private static void clear() {
         SCENES.clear();
+        captionLive = false;
         HyorinmaruEntranceAudio.clear();
         com.bleachmod.client.model.HyorinmaruFrozenGround.clear();
         restoreCamera();
@@ -210,7 +232,6 @@ public final class HyorinmaruCinematicClient {
         if(e.getStage()!=net.minecraftforge.client.event.RenderLevelStageEvent.Stage.AFTER_PARTICLES || world!=Minecraft.getInstance().level)return;
         int count=0;for(var scene:SCENES.values()){
             if(++count>6)break;
-            com.bleachmod.client.model.HyorinmaruBreathVisual.render(e.getPoseStack(),e.getCamera().getPosition(),scene.anchor,scene.forward,com.bleachmod.common.visual.HyorinmaruTimeline.motionAge(age(scene,e.getPartialTick())));
             com.bleachmod.client.model.HyorinmaruFrozenGround.render(e.getPoseStack(),e.getCamera().getPosition(),scene.anchor,scene.forward,age(scene,e.getPartialTick()));
         }
     }
@@ -235,6 +256,15 @@ public final class HyorinmaruCinematicClient {
 
     @SubscribeEvent
     public static void onGuiRender(RenderGuiEvent.Post event) {
+        if (com.bleachmod.client.comfort.VisualComfort.reducedMotion() && captionLive) {
+            var mc = Minecraft.getInstance();
+            var scene = local();
+            if (scene == null || mc.screen != null || !mc.player.isAlive()) return;
+            double t = age(scene, event.getPartialTick());
+            if (t >= 20 && t < 100) com.bleachmod.client.comfort.ReducedCaption.draw(event.getGuiGraphics(), "Bankai", 1F, 0xCEF0FF);
+            else if (t >= 330 && t < 390) com.bleachmod.client.comfort.ReducedCaption.draw(event.getGuiGraphics(), "Daiguren Hyōrinmaru", 1F, 0x8BE0FF);
+            return;
+        }
         if (!cameraActive) return;
         var s = local();
         if (s == null) return;
@@ -272,8 +302,10 @@ public final class HyorinmaruCinematicClient {
             return;
         }
 
+        if (cameraActive && com.bleachmod.client.comfort.VisualComfort.reducedMotion()) restoreCamera();
+
         // Se o jogador pressionar qualquer tecla de movimento, ataque, pulo ou uso, restaura a câmera imediatamente!
-        if (cameraActive && mc.player != null && (mc.player.hurtTime > 0
+        if ((cameraActive || captionLive) && mc.player != null && (mc.player.hurtTime > 0
                 || mc.options.keyUp.isDown()
                 || mc.options.keyDown.isDown()
                 || mc.options.keyLeft.isDown()
@@ -282,6 +314,7 @@ public final class HyorinmaruCinematicClient {
                 || mc.options.keyUse.isDown()
                 || mc.options.keyJump.isDown()
                 || CinematicDirector.localActive())) {
+            captionLive = false;
             restoreCamera();
         }
 
@@ -289,6 +322,7 @@ public final class HyorinmaruCinematicClient {
         SCENES.entrySet().removeIf(e -> {
             boolean done = (world.getGameTime() - e.getValue().start) >= DURATION;
             if (done && mc.player != null && mc.player.getId() == e.getKey()) {
+                captionLive = false;
                 restoreCamera();
             }
             if(done){HyorinmaruEntranceAudio.stop(e.getKey());com.bleachmod.client.model.HyorinmaruFrozenGround.forget(e.getValue().anchor);}

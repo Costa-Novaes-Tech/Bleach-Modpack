@@ -1,0 +1,24 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "bleachmod:font/status.png",
+      "height": 12,
+      "ascent": 10,
+      "chars": [
+        "ABCDEFGHIJKLM",
+        "NOPQRSTUVWXYZ"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        " ": 4
+      }
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/default"
+    }
+  ]
+}

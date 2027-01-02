@@ -26,7 +26,8 @@ public class QuestPrerequisites {
             return switch (type) {
                 case SAGA_QUEST -> data.getPlayerQuestData().isCompleted(sagaId + ":" + questId);
                 case QUEST -> data.getPlayerQuestData().isCompleted(questKey);
-                case SKILL -> data.getSkills().isUnlockedAtLevel(skill, minLevel);
+                case SKILL -> "zanpakuto".equals(skill) ? com.bleachmod.common.ProgressionService.zanpakutoTier(data) >= minLevel
+                        : data.getSkills().isUnlockedAtLevel(skill, minLevel);
                 case RACE -> race == null || race.isBlank() || race.equalsIgnoreCase(data.getCharacter().getRace());
             };
         }

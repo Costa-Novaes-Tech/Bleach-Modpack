@@ -1,0 +1,24 @@
+{
+  "anchor": "center",
+  "size": [920, 528],
+  "art_density": 2,
+  "scale": 100,
+  "max_width_fraction": 0.98,
+  "max_height_fraction": 0.8948,
+  "debug": false,
+  "elements": [
+    {"id": "title", "type": "image", "pos": [220, -22], "size": [480, 72], "texture": "title/first_zanpakuto_vazio.png", "localized": true, "visible_if": "shown"},
+    {"id": "title_text", "type": "text", "pos": [460, 16], "text": "{title}", "align": "center", "valign": "middle", "uppercase": true, "scale": 1.5, "max_width": 250, "color": "#FFC21A", "visible_if": "blank_title"},
+    {"id": "prev", "type": "canvas", "pos": [304, 232], "size": [26, 40], "source": "prev", "visible_if": "shown"},
+    {"id": "next", "type": "canvas", "pos": [590, 232], "size": [26, 40], "source": "next", "visible_if": "shown"},
+    {"id": "choose", "type": "button", "pos": [350, 446], "size": [220, 40], "texture": "journal/quest_row.png", "slice": [14, 10, 30, 10], "states": ["normal", "hover", "selected", "completed", "locked"], "state_if": {"selected": "selected"}, "action": "choose", "translate": "screen.bleachmod.first_zanpakuto.choose", "visible_if": "can_choose"},
+    {"id": "soon", "type": "button", "pos": [350, 447], "size": [220, 38], "texture": "ui/button_wide.png", "slice": [24, 10, 40, 10], "states": ["normal", "hover", "pressed", "disabled"], "enabled_if": "never", "disabled_color": "#8C93A0", "translate": "screen.bleachmod.first_zanpakuto.soon_button", "visible_if": "coming"},
+    {"id": "under", "type": "canvas", "pos": [0, 420], "size": [920, 100], "source": "under"},
+    {"id": "shade", "type": "canvas", "pos": [0, 0], "size": [920, 528], "source": "shade", "visible_if": "asking"},
+    {"id": "fill", "type": "image", "pos": [329, 91], "size": [534, 314], "texture": "ui/window_fill.png", "slice": [60, 40, 60, 40], "tint": "#F7FFFFFF", "visible_if": "asking"},
+    {"id": "window", "type": "image", "pos": [316, 78], "size": [560, 340], "texture": "ui/window_frame.png", "slice": [200, 60, 190, 60], "visible_if": "asking"},
+    {"id": "warning", "type": "canvas", "pos": [316, 78], "size": [560, 340], "source": "warning", "visible_if": "asking"},
+    {"id": "back", "type": "button", "pos": [356, 356], "size": [200, 38], "texture": "ui/button_wide.png", "slice": [24, 10, 40, 10], "states": ["normal", "hover", "pressed", "disabled"], "action": "back", "translate": "screen.bleachmod.first_zanpakuto.seal.back", "visible_if": "asking"},
+    {"id": "seal", "type": "button", "pos": [596, 354], "size": [240, 42], "texture": "journal/quest_row.png", "slice": [14, 10, 30, 10], "states": ["normal", "hover", "selected", "completed", "locked"], "state_if": {"selected": "selected"}, "action": "seal", "translate": "screen.bleachmod.first_zanpakuto.seal.confirm", "visible_if": "asking"}
+  ]
+}

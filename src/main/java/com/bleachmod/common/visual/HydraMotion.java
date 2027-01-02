@@ -27,6 +27,16 @@ public final class HydraMotion {
         return growth(assault ? MODE_ASSAULT : MODE_TRANSFORMATION, head, age);
     }
 
+    /** Ticks after the impact on which this link of the neck breaks: the first one next to the head, the last one at the base. */
+    public static double breakAge(int head, int link) { return impactTick(head) + (LINKS - 1 - link) * 12.0 / LINKS; }
+    /** How long a broken link takes to fall and melt. */
+    public static final double FALL = 11;
+    /**
+     * Height of a stake that comes out of the ground, {@code t} ticks after it breaks through: it goes past its size, comes back a little under it and rests.
+     * It is full size in under five ticks: its damage comes when it breaks through.
+     */
+    public static double stake(double t) { return t <= 0 ? 0 : t < 5 ? 1.22 * Math.sin(t / 5 * Math.PI / 2) : t < 9 ? 1.22 - .28 * smooth((t - 5) / 4) : t < 13 ? .94 + .06 * smooth((t - 9) / 4) : 1; }
+
     public static double strike(int head,double age){
         return smooth((age-(8+head*10))/16);
     }

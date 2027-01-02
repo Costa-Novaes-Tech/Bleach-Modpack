@@ -559,8 +559,8 @@ def build_model():
     for side, sgn in (("right", 1), ("left", -1)):
         b.add_cube(
             f"shoulder_drape_{side}",
-            [sgn * 4.5 if sgn > 0 else -18.8, 67.2, -7.8],
-            [18.8 if sgn > 0 else sgn * 4.5, 75.4, 7.6],
+            [sgn * 4.5 if sgn > 0 else -14.2, 67.2, -7.8],
+            [14.2 if sgn > 0 else sgn * 4.5, 75.4, 7.6],
             "torso_upper", "robe",
             origin=[sgn * 11.0, 73.5, 0.0], rotation=[0, 0, sgn * 13],
         )
@@ -626,11 +626,12 @@ def build_model():
         ax = sgn * 18.2
         nail_face = "east" if sgn > 0 else "west"
 
-        b.add_bjd_sphere(f"j_sh_{side}", sx, 69.5, 0.0, 3.0, f"shoulder_{side}", "joint")
-        b.add_smooth_segment(f"uarm_{side}", ax, 46.8, 68.4, 0.0, 2.52, 2.52, f"shoulder_{side}", "porcelain", y_inset=0.20)
-        b.add_smooth_segment(f"sleeve_{side}", ax, 52.0, 73.6, 0.0, 5.5, 5.5, f"shoulder_{side}", "robe_gold", y_inset=0.24)
-        b.add_cube(f"sleeve_cap_{side}", [ax - 5.2, 69.0, -5.2], [ax + 5.2, 74.6, 5.2], f"shoulder_{side}", "robe", origin=[ax, 71.8, 0.0], rotation=[0, 0, -sgn * 8])
-        b.add_cube(f"furisode_{side}", [ax - 4.1, 41.2, 2.2], [ax + 4.1, 60.2, 9.8], f"shoulder_{side}", "robe_gold", origin=[ax, 60, 4.5], rotation=[14, 0, 0])
+        # No sleeves: in the manga and the anime her arms are bare porcelain from the shoulder down.
+        b.add_bjd_sphere(f"j_sh_{side}", sx, 69.5, 0.0, 3.6, f"shoulder_{side}", "porcelain")
+        # Two caps round the shoulder off above and outside.
+        b.add_cube(f"j_sh_cap_top_{side}", [sx - 2.1, 72.5, -2.1], [sx + 2.1, 74.0, 2.1], f"shoulder_{side}", "porcelain")
+        b.add_cube(f"j_sh_cap_out_{side}", [min(sx + sgn * 3.0, sx + sgn * 4.4), 67.4, -2.1], [max(sx + sgn * 3.0, sx + sgn * 4.4), 71.6, 2.1], f"shoulder_{side}", "porcelain")
+        b.add_smooth_segment(f"uarm_{side}", ax, 46.8, 68.4, 0.0, 3.1, 3.1, f"shoulder_{side}", "porcelain", y_inset=0.20)
 
         b.add_bjd_sphere(f"j_el_{side}", ax, 44.5, 0.0, 2.9, f"elbow_{side}", "joint")
         b.add_smooth_segment(f"farm_hi_{side}", ax, 32.8, 43.2, 0.0, 2.30, 2.30, f"elbow_{side}", "porcelain", y_inset=0.18)

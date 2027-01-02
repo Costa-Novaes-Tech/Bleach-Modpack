@@ -1,6 +1,8 @@
 package com.bleachmod.client.cinematic;
 
 import com.bleachmod.Reference;
+import com.bleachmod.client.comfort.FlashBudget;
+import com.bleachmod.client.comfort.VisualComfort;
 import com.bleachmod.common.technique.NozarashiReleaseEffects;
 import dev.kosmx.playerAnim.api.layered.IAnimation;
 import dev.kosmx.playerAnim.api.layered.KeyframeAnimationPlayer;
@@ -39,6 +41,8 @@ public final class CinematicDirector {
     private static CameraType previousCamera;
     private static net.minecraft.client.multiplayer.ClientLevel world;
     private static Method setPosition;
+    /** Peak of the eruption flash with full flashes: 60% opacity. */
+    private static final int ERUPTION_PEAK_ALPHA = 153;
     private CinematicDirector() { }
 
     /** Client setup: give every player an animation layer above vanilla poses. */
@@ -61,8 +65,10 @@ public final class CinematicDirector {
         animate(player, kind);
         if (player == mc.player) {
             com.bleachmod.client.model.HigashiExecutionVisuals.yieldToRelease();
-            if (previousCamera == null) previousCamera = mc.options.getCameraType();
-            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            if (!VisualComfort.reducedMotion()) { // the player keeps their own view
+                if (previousCamera == null) previousCamera = mc.options.getCameraType();
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            }
         }
     }
     private static void finish(int entityId, AbstractClientPlayer player) {
@@ -109,6 +115,7 @@ public final class CinematicDirector {
         if (event.phase != TickEvent.Phase.END) return;
         if (mc.level == null || world!=mc.level) { clear(); return; }
         if (shakeTicks > 0) shakeTicks--;
+        if (previousCamera != null && VisualComfort.reducedMotion()) { mc.options.setCameraType(previousCamera); previousCamera = null; }
         RUNNING.entrySet().removeIf(entry -> {
             var running = entry.getValue();
             var entity = mc.level.getEntity(entry.getKey());
@@ -128,7 +135,7 @@ public final class CinematicDirector {
         final int erupt = NozarashiReleaseEffects.ERUPTION, grab = NozarashiReleaseEffects.GRAB, slam = NozarashiReleaseEffects.SLAM;
         Vec3 s = r.anchor, f = r.forward, right = new Vec3(-f.z, 0, f.x), up = new Vec3(0, 1, 0);
         // Rage builds as a constant tremor until the eruption; impacts add their own shakes on top.
-        float rumble = t < erupt ? .15F + t / erupt * .55F : Math.max(0, .5F - (t - erupt) / 60F);
+        float rumble = (t < erupt ? .15F + t / erupt * .55F : Math.max(0, .5F - (t - erupt) / 60F)) * VisualComfort.shake();
         Vec3 jitter = new Vec3(Math.sin(t * 2.7) * .05, Math.cos(t * 3.1) * .04, Math.sin(t * 1.9) * .05).scale(rumble);
         float roll = (float) Math.sin(t * 2.3) * 3 * rumble;
         if (t < 20) { // A: extreme close-up on the face, trembling with rage, slowly pushing in
@@ -173,8 +180,9 @@ public final class CinematicDirector {
         }
     }
     private static Vec3 shakeOffset(float partial, float[] roll) {
-        if (shakeTicks <= 0) { roll[0] = 0; return Vec3.ZERO; }
-        float decay = (shakeTicks - partial) / shakeLength, a = shakeAmplitude * decay * decay;
+        float comfort = VisualComfort.shake();
+        if (shakeTicks <= 0 || comfort <= 0) { roll[0] = 0; return Vec3.ZERO; }
+        float decay = (shakeTicks - partial) / shakeLength, a = shakeAmplitude * decay * decay * comfort;
         float time = (Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getGameTime()) + partial;
         roll[0] = (float) Math.sin(time * 4.1) * a * 25;
         return new Vec3(Math.sin(time * 5.3), Math.cos(time * 6.7) * .7, Math.sin(time * 4.4 + 1)).scale(a);
@@ -185,9 +193,10 @@ public final class CinematicDirector {
         float partial = (float) event.getPartialTick();
         float[] shakeRoll = {0};
         Vec3 offset = shakeOffset(partial, shakeRoll);
-        if ((r == null || mc.player == null) && offset == Vec3.ZERO) return;
+        boolean directed = r != null && mc.player != null && !VisualComfort.reducedMotion();
+        if (!directed && offset == Vec3.ZERO) return;
         Vec3 eye;
-        if (r != null && mc.player != null) {
+        if (directed) {
             Shot shot = shot(r, progress(mc.player, partial));
             Vec3 look = shot.target.subtract(shot.eye);
             event.setYaw((float) (Mth.atan2(look.z, look.x) * Mth.RAD_TO_DEG) - 90);
@@ -205,7 +214,7 @@ public final class CinematicDirector {
     }
     @SubscribeEvent public static void fov(ViewportEvent.ComputeFov event) {
         var mc = Minecraft.getInstance(); Running r = local();
-        if (r != null && mc.player != null && event.usedConfiguredFov())
+        if (r != null && mc.player != null && !VisualComfort.reducedMotion() && event.usedConfiguredFov())
             event.setFOV(shot(r, progress(mc.player, (float) event.getPartialTick())).fov);
     }
 
@@ -229,16 +238,20 @@ public final class CinematicDirector {
         // Letterbox in and out.
         float bars = (float) smooth(Math.min(t / 8, (r.duration - t) / 8)) * h * .12F;
         g.fill(0, 0, w, (int) bars, 0xFF000000); g.fill(0, h - (int) bars, w, h, 0xFF000000);
-        // Crimson pulse while the pressure builds, white-red flash at the eruption hiding the skin change.
-        if (t < NozarashiReleaseEffects.ERUPTION) g.fill(0, 0, w, h, ((int) ((.08 + .08 * Math.sin(t * .6)) * t / NozarashiReleaseEffects.ERUPTION * 255) << 24) | 0x900000);
+        // Crimson pulse while the pressure builds, red flash at the eruption hiding the skin change.
+        // Screen flashes share the budget of three per second; tints follow the flash option.
+        if (t < NozarashiReleaseEffects.ERUPTION) g.fill(0, 0, w, h, ((int) ((.08 + .08 * Math.sin(t * .6)) * t / NozarashiReleaseEffects.ERUPTION * VisualComfort.flash() * 255) << 24) | 0x900000);
         float flash = (float) Math.max(0, 1 - Math.abs(t - (NozarashiReleaseEffects.ERUPTION + 1)) / 5.0);
-        if (flash > 0) g.fill(0, 0, w, h, ((int) (flash * 235) << 24) | (flash > .6F ? 0xFFE0E0 : 0xD01010));
-        if (t > NozarashiReleaseEffects.ERUPTION) g.fill(0, 0, w, h, (int) (Math.max(0, 1 - (t - NozarashiReleaseEffects.ERUPTION) / 50) * 80) << 24 | 0x500000);
-        for (int pound : NozarashiReleaseEffects.POUNDS) { // red pulse on every fist blow
-            float hit = (float) Math.max(0, 1 - Math.abs(t - pound) / 3.0);
-            if (hit > 0) g.fill(0, 0, w, h, ((int) (hit * 110) << 24) | 0xB00000);
+        float eruption = FlashBudget.level("berserk.eruption", flash);
+        if (eruption > 0) g.fill(0, 0, w, h, ((int) (eruption * ERUPTION_PEAK_ALPHA) << 24) | (flash > .6F ? 0xE89090 : 0xD01010));
+        if (t > NozarashiReleaseEffects.ERUPTION) g.fill(0, 0, w, h, (int) (Math.max(0, 1 - (t - NozarashiReleaseEffects.ERUPTION) / 50) * 80 * VisualComfort.flash()) << 24 | 0x500000);
+        // Red flash on the first two fist blows; the third stays without one so the sequence keeps within three flashes.
+        for (int i = 0; i < NozarashiReleaseEffects.POUNDS.length - 1; i++) {
+            float hit = (float) Math.max(0, 1 - Math.abs(t - NozarashiReleaseEffects.POUNDS[i]) / 3.0);
+            float level = FlashBudget.level("berserk.pound" + i, hit);
+            if (level > 0) g.fill(0, 0, w, h, ((int) (level * 110) << 24) | 0xB00000);
         }
-        float slamFlash = (float) Math.max(0, 1 - Math.abs(t - NozarashiReleaseEffects.SLAM) / 4.0);
+        float slamFlash = FlashBudget.level("berserk.slam", (float) Math.max(0, 1 - Math.abs(t - NozarashiReleaseEffects.SLAM) / 4.0));
         if (slamFlash > 0) g.fill(0, 0, w, h, ((int) (slamFlash * 160) << 24) | 0xE02020);
         if (t > NozarashiReleaseEffects.SLAM - 2) { // Form title
             float alpha = (float) Math.min(1, (t - NozarashiReleaseEffects.SLAM + 2) / 5) * (float) Math.min(1, (r.duration - t) / 4);

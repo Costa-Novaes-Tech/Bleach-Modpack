@@ -33,10 +33,10 @@ public final class TechniqueDefinitions {
         Map<Key, Definition> entries = new LinkedHashMap<>();
         for (String form : List.of("sealed", "shikai", "bankai")) {
             boolean bankai = form.equals("bankai"), sealed = form.equals("sealed");
-            String[] fireIds=sealed?new String[]{"sealed_cut","sealed_sweep","unavailable","unavailable"}
+            String[] fireIds=sealed?new String[]{"sealed_cut","sealed_sweep","ikkotsu","sokotsu"}
                 :bankai?new String[]{"flame_dash","higashi","minami","steam_cut"}:new String[]{"flame_barrage","flame_fan","flame_tornado","jokaku"};
-            float[] fireCosts=sealed?new float[]{8,8,0,0}:bankai?new float[]{20,25,40,45}:new float[]{15,25,40,35};
-            int[] fireCds=sealed?new int[]{60,80,0,0}:bankai?new int[]{100,160,300,1200}:new int[]{80,100,300,300};
+            float[] fireCosts=sealed?new float[]{8,8,15,25}:bankai?new float[]{20,25,40,45}:new float[]{15,25,40,35};
+            int[] fireCds=sealed?new int[]{60,80,160,280}:bankai?new int[]{100,160,300,1200}:new int[]{80,100,300,300};
             for(int slot=1;slot<=4;slot++)add(entries,CharacterData.RYUJIN,form,slot,fireIds[slot-1],"ability.bleachmod.ryujin."+fireIds[slot-1],fireCosts[slot-1],fireCds[slot-1],0);
             String[] iceIds=sealed?new String[]{"front_cut","wide_cut","frost_armor","duel_control"}
                 :bankai?new String[]{"ryusenka","hydra_assault","ice_eruption","glacial_zone"}:new String[]{"ice_dragon","crescent_chain","sennen","glacial_zone"};
@@ -57,6 +57,7 @@ public final class TechniqueDefinitions {
         for (String form : List.of("sealed", "shikai", "bankai")) {
             boolean bankai = form.equals("bankai");
             String[] ids = bankai ? new String[]{"five_cuts", "floral_garden", "senkei", "hakuteiken"}
+                    : form.equals("sealed") ? new String[]{"single_cut", "senka", "tendon_cut", "still_blade"}
                     : new String[]{"petal_cut", "petal_stream", "petal_convergence", "petal_guard"};
             float[] costs = bankai ? new float[]{25,35,25,40} : new float[]{10,15,20,18};
             int[] cooldowns = bankai ? new int[]{160,400,240,300} : new int[]{60,100,140,180};
@@ -78,6 +79,14 @@ public final class TechniqueDefinitions {
         if (entries.putIfAbsent(key, definition) != null) throw new IllegalStateException("Duplicate technique: " + key);
     }
     public static Optional<Definition> find(String identity, String form, int slot) { return Optional.ofNullable(DEFINITIONS.get(new Key(identity, form, slot))); }
+    public static boolean hasActiveTechniques(String identity, String form) {
+        if (CharacterData.ASAUCHI.equals(identity)) return false;
+        for (int slot = 1; slot <= 4; slot++) {
+            Definition definition = DEFINITIONS.get(new Key(identity, form, slot));
+            if (definition != null && !"unavailable".equals(definition.id())) return true;
+        }
+        return false;
+    }
     public static Definition require(String identity, String form, int slot) {
         return find(identity, form, slot).orElseThrow(() -> new IllegalArgumentException("Unknown technique definition"));
     }

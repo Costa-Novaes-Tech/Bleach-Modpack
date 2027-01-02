@@ -114,7 +114,7 @@ public final class AppearanceCatalog {
 
     public RaceDefaults defaults(String race) {
         RaceDefaults d = defaults.get(race);
-        return d != null ? d : defaults.values().iterator().next();
+        return d != null ? d : defaults.get("shinigami");
     }
 
     public List<Integer> palette(String name) { return palettes.getOrDefault(name, List.of()); }

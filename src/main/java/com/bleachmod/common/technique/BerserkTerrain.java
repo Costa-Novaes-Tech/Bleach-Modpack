@@ -50,7 +50,12 @@ public final class BerserkTerrain {
     public static int crater(ServerPlayer owner, Vec3 center, double radius, int depth, double spare) {
         Map<BlockPos, Integer> columns = new LinkedHashMap<>();
         addDisk(columns, center, radius, depth, spare);
-        return carve(owner, columns, (int) Math.floor(center.y));
+        return carve(owner, columns, (int) Math.floor(center.y), MAX_RUBBLE);
+    }
+    /** The same crater without any block thrown up: what it breaks is gone, and the picture of the blow does the rest. */
+    public static int quietCrater(ServerPlayer owner, Vec3 center, double radius, int depth) {
+        Map<BlockPos, Integer> columns = new LinkedHashMap<>(); addDisk(columns, center, radius, depth, 0);
+        return carve(owner, columns, (int) Math.floor(center.y), 0);
     }
     /** Trench along the ground, tapering at both ends. */
     public static int trench(ServerPlayer owner, Vec3 origin, Vec3 forward, double length, double halfWidth, int depth) {
@@ -60,7 +65,7 @@ public final class BerserkTerrain {
             double tail = Math.min(1, (length - d) / 3 + .34); // shallower over the last three blocks
             addDisk(columns, origin.add(dir.scale(d)), halfWidth, Math.max(1, (int) Math.round(depth * tail)), 0);
         }
-        return carve(owner, columns, (int) Math.floor(origin.y));
+        return carve(owner, columns, (int) Math.floor(origin.y), MAX_RUBBLE);
     }
     /** Bulldozes natural terrain in the way of a charge at body height. */
     public static int bulldoze(ServerPlayer owner, Vec3 forward) {
@@ -83,7 +88,7 @@ public final class BerserkTerrain {
         }
     }
 
-    private static int carve(ServerPlayer owner, Map<BlockPos, Integer> columns, int y) {
+    private static int carve(ServerPlayer owner, Map<BlockPos, Integer> columns, int y, int most) {
         ServerLevel level = owner.serverLevel();
         int broken = 0, rubble = 0;
         for (var entry : columns.entrySet()) {
@@ -97,7 +102,7 @@ public final class BerserkTerrain {
                 var state = level.getBlockState(pos);
                 // Plants and snow layers are cleared too but do not count toward the crater depth.
                 boolean cover = state.is(BlockTags.REPLACEABLE_BY_TREES) || state.is(Blocks.SNOW);
-                boolean hurl = !cover && rubble < MAX_RUBBLE && level.random.nextFloat() < .12F;
+                boolean hurl = !cover && rubble < most && level.random.nextFloat() < .12F;
                 if (!breakOne(owner, pos, broken < NOISY_BREAKS, hurl)) break; // stop at the first protected/unnatural block
                 broken++;
                 if (hurl) rubble++;
