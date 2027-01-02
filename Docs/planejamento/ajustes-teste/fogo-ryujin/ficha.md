@@ -1,6 +1,6 @@
 # Fogo da Ryūjin Jakka: a Shikai viva e o Taimatsu (01/01/2027)
 
-**Aprovado pelo Tarso em 01/01/2027** (chama, poses, acabamento do anime atual e parede da liberação), depois da folha 4 e do vídeo 13. Feito numa cópia à parte e juntado sobre a Bankai da Hyōrinmaru (`9c992798`). Faltam o Leque, a Rajada e o Jōkaku, que ainda usam as partículas antigas.
+**Aprovado pelo Tarso em 01/01/2027** (chama, poses, acabamento do anime atual e parede da liberação), depois da folha 4 e do vídeo 13. Feito numa cópia à parte e juntado sobre a Bankai da Hyōrinmaru (`9c992798`). O Leque foi programado depois (última seção) e aprovado em 02/01/2027. Faltam a Rajada e o Jōkaku, que ainda usam as partículas antigas.
 
 ## O que o jogador vê
 | Momento | No jogo | De onde vem |
@@ -145,3 +145,62 @@ O fogo também muda `OwnLight`, `BladeTrail`, `ImpactClock` e `CombatBarHud`, qu
 | Taimatsu por dentro | 9,5 (18,6) e 9,4 ms (10,4) | |
 
 **Testes:** 1.027 do jogo (1.023 da Bankai e 4 do fogo) e 324 de regressão (320 e 4), depois da última edição de código. O `PASS` do script mostra 325, porque conta a linha do resumo.
+
+## Leque de Fogo (01/01/2027, aprovado pelo Tarso em 02/01/2027)
+Um corte só, e o fogo faz o resto. Vem do ep. 372 (VIZ `maVUOkAYlb0`, 44,8 a 46,2 s: um corte abre uma onda de borda branca; 57,3 a 58,6 s: o rio que passa por cima do alvo) e do ep. 367 (35,2 a 37,8 s: a onda que toma o salão). O gesto é do ep. 371 (351,7 s), e o giro do corpo, das cenas extras (NRIL 125 s, só para forma).
+
+**A regra de hoje não mudou:** custa 25, recarga de 100; do tick 6 ao 20 uma frente varre 140 graus, da direita para a esquerda dele, até 14 blocos e 3 para cima e para baixo; fere 16 uma vez; parede protege; o gesto prende por 22.
+
+| Tick | O que se vê |
+|---|---|
+| 0 a 5 | Ele recolhe a espada à direita e o fogo corre para trás do ombro dele |
+| 5 a 6 | A pisada, com fogo baixo em volta do pé |
+| 6 a 10 | O corte, de um lado ao outro. Depois ele para, com o braço onde o golpe o deixou |
+| 6 a 20 | A **crista**: uma onda que enrola e varre. A borda da frente está no primeiro ângulo ferido naquele tick. De 2,9 blocos perto dele a 9,8 na ponta |
+| logo atrás dela | Três **paredes em arco**, a 6,4, 10,2 e 14,2 blocos, de 1,0, 1,9 e 10 de altura: as de perto são baixas para o dono ver por cima |
+| 20 a 28 | A ponta fecha à esquerda e rasga |
+| 21 a 62 | As paredes caem, sobe fumaça escura, e o chão queimado mostra só o setor atingido |
+
+**Onde fere e onde é sobra:** fere da frente da crista para trás, até 14 blocos e 3 de altura, e ali o fogo é mais claro. Acima de 3 blocos, e atrás do ombro dele antes do tick 6, é só chama. Um teste de regressão confere a frente com a regra em cada ângulo.
+
+- **Miolo da onda** (material `WAVE`): campo amarelo e laranja, manchas vermelhas em lente, foices claras que giram, borda branca acesa. Some em lóbulos, e não em fios.
+- **Corte:** fios finos em volta dele. Nada largo passa na frente do corpo.
+- **Pé da parede:** irregular, com línguas brancas baixas dos dois lados e o chão aceso embaixo.
+- **Aos olhos do dono** a onda é 32% mais fina, para o alvo aparecer através dela.
+- **Parede e teto:** ele mede o lugar enquanto recolhe; o fogo para onde a regra para, e nenhum pedaço sobra atrás de um muro.
+- **Canhoto:** a regra varre sempre da direita para a esquerda, e por isso a mão esquerda corta de revés.
+- **Quem apanha** vira silhueta com fio aceso, e vê o túnel da onda passar por cima. Nada queima a menos de 1 bloco dos olhos de ninguém.
+- **Som** próprio: fôlego, pisada, e a onda que passa de um ouvido ao outro.
+- **Luz:** duas, na crista.
+
+Peças: `common/visual/FanPath` (medidas), `client/kido/FlameFan`, folhas `FAN` e `FAN_BACK` em `RyujinShikaiChoreography`. O chão em setor é `Arc` em `flame_air`. O servidor só deixou de tocar o som antigo. Protocolo igual (2.66).
+
+**Tempo de quadro** (sem pacote de shader, mediana e 95%, em ms; uma rodada de cada, seguidas, em 02/01, sobre 5407bc8c). "Antes" é o Leque de partículas. O Taimatsu serve de controle, porque o desenho dele não mudou.
+
+| Cena | Agora | Antes |
+|---|---|---|
+| Primeira pessoa | 14,7 (20,6) | 8,8 (11,4) |
+| Por fora | 14,4 (20,2) | 9,6 (12,3) |
+| Por fora, de noite | 14,4 (21,2) | 12,4 (16,5) |
+| Taimatsu por fora | 17,9 (24,0) | 17,2 (25,9) |
+
+O controle ficou quase igual, então o custo a mais é do Leque: de 2 a 6 ms no quadro típico, enquanto há fogo. O quadro típico fica abaixo de 16,7 ms, e os piores 5% passam. Se pesar em placa fraca, o primeiro corte é a camada de foices pequenas, e depois os pontos da onda vista de perto.
+
+**Mira** em primeira pessoa, alvo a 6 blocos, enquanto há fogo: metade do tempo o alvo está mais de 60% livre; no pior quadro, 27%; menos da metade livre por cerca de 7 ticks. O fogo no corpo do próprio alvo conta como tapado. Em volta da mira: 60%, pior 25%, menos da metade por 16 ticks. Igual à versão anterior, com a onda bem maior.
+
+**Som:** não mudou no ajuste. Na pisada o pico encosta no máximo (até 7 amostras seguidas, 0,15 ms), como no Taimatsu visto por quem apanha.
+
+**Testes:** 1.027 do jogo e 327 de regressão (326 da base 5407bc8c e um novo, do Leque), depois da junção. O `PASS` do script mostra 328. A liberação e o golpe da Shikai de gelo foram gravados na mesma cópia e seguem inteiros.
+
+**O que foi visto da obra** (em quadros, sem som; segundos do vídeo)
+- *Visto inteiro, e o fogo da Shikai de 0,2 em 0,2 s ou menos:* ep. 367 `kgZrejYc1L4`; ep. 371 `NEoiEAloJtc`; ep. 372 `maVUOkAYlb0` (VIZ) e `7gXSaCa53f0` (cor mexida pelo fã, só forma); mil anos atrás `mlEptwvjgTw`; extras `NRILc9mvK08` (ampliado em 73 a 87 e 102 a 130 s) e `gfA9FcRBw48` (44 a 62, de 0,25 em 0,25 s, e 122 a 136 s).
+- *Visto inteiro, sem ampliar, porque é Bankai:* `tfcjj96Egaw` (VIZ) e `uz00EAhCZPU`.
+- *Visto em parte:* `a_WmudrE9tg`, 0 a 178 de 355 s. É Bankai.
+- *Achado e não aberto:* `4ExN-vzD4D4`, `04dx4YpZ8Mw` e `jALC_h9ELiA`, da cena de mil anos atrás.
+- *Não encontrado:* outra cena da Guerra com a Ryūjin em Shikai, em duas buscas.
+
+**Ainda perde:** lá o fogo é um volume cheio, e aqui uma casca que enrola; a fumaça de lá sobe em bolas, e a nossa é borrada; o modelo não tem a roupa solta. Onde a onda fina passa diante do alvo escuro sobra um tom esverdeado por instantes.
+
+**Para conferir nas partes aprovadas, sem refazer:** no ep. 372 a espada em Shikai luta muitas vezes **sem chama**, só a lâmina lisa com o fio aceso (`maVUOkAYlb0`, 25,0 a 26,0 e 51,8 a 52,1 s), e a nossa queima sempre. Nada contraria a liberação nem o Taimatsu.
+
+**Não testado:** dois jogadores; quebra de guarda no meio do golpe (o fogo que não nasceu deixa de nascer; só lido no código); placa fraca; custo com pacote de shader.

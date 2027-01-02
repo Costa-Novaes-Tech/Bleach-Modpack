@@ -24,7 +24,7 @@ import org.lwjgl.opengl.GL30;
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 final class FlameMaterial {
-    static final int BAND = 0, SHELL = 1, LEAF = 2, LIGHT = 3, ALIVE = 4, CURTAIN = 5, WALL = 6;
+    static final int BAND = 0, SHELL = 1, LEAF = 2, LIGHT = 3, ALIVE = 4, CURTAIN = 5, WALL = 6, WAVE = 7;
     static final ResourceLocation VEINS = Reference.id("textures/kido/flame.png");
     private static ShaderInstance body; static ShaderInstance air, halo, shape;
     private FlameMaterial() { }

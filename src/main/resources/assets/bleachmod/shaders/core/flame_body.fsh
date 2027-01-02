@@ -14,7 +14,8 @@ in vec4 flameLook;
 in vec2 flameAt;
 in vec2 flameBorder;
 in float flameTorn;
-flat in int flameKind;  // 0 a band, with a border on both sides; 1 a shell, whose border is given; 2 a burning leaf; 3 light alone, without drawing; 4 living fire, for what is right before the eyes: its own noise eats it from the border and from its point, in tongues that come loose, and its border is thinner; 5 a curtain: a band with upright veins; 6 the wall: small tongues and upright threads over one closed sheet
+in float flameFace;
+flat in int flameKind;  // 0 a band, with a border on both sides; 1 a shell, whose border is given, and how deep its teeth bite into it; 2 a burning leaf; 3 light alone, without drawing; 4 living fire, for what is right before the eyes: its own noise eats it from the border and from its point, in tongues that come loose, and its border is thinner; 5 a curtain: a band with upright veins; 6 the wall: small tongues and upright threads over one closed sheet; 7 the wave of the Leque: a field of yellow with red lenses and pale sickles, lit along its end
 flat in float flameSeed;
 out vec4 fragColor;
 
@@ -38,6 +39,13 @@ float tongue(float u, float period) {
 float licks(vec2 q, float speed) {
     float k = floor(q.x), u = abs(q.x - k - 0.5), v = fract(q.y - Time * speed * (0.8 + 0.5 * chance(k + 31.0)) + chance(k)), wide = 0.50 * smoothstep(0.0, 0.16, v) * pow(1.0 - v, 0.75);
     return smoothstep(0.0, 0.20, wide - u) * (1.0 - 0.45 * v);
+}
+// Pale sickles that turn with the wave (ep. 367, 35.4 to 36.7 s): one in most cells, each with its own turn, size and time.
+float sickle(vec2 q, float speed, float lean) {
+    vec2 k = floor(q); float id = k.x * 7.0 + k.y * 57.0, r = 0.27 + 0.17 * chance(id), life = fract(Time * speed * (0.7 + 0.6 * chance(id + 3.0)) + chance(id + 9.0)), turn = lean + (chance(id + 5.0) - 0.5) * 1.9;
+    vec2 p = q - k - 0.5 - 0.16 * (vec2(chance(id + 11.0), chance(id + 17.0)) - 0.5); p = vec2(cos(turn) * p.x + sin(turn) * p.y, (cos(turn) * p.y - sin(turn) * p.x) * 0.80);
+    float moon = min(r - length(p), length(p + vec2(r * (0.42 + 0.26 * chance(id + 23.0)), 0.0)) - r * 0.97); // one round taken out of another
+    return smoothstep(0.0, max(0.05, fwidth(q.x) * 1.5), moon) * smoothstep(0.0, 0.22, life) * (1.0 - smoothstep(0.62, 1.0, life)) * step(0.22, chance(id + 29.0));
 }
 void main() {
     float full = flameLook.g, lead = flameLook.r * 1.5, hot = flameLook.b, inner = flameLook.a * 2.0;
@@ -68,14 +76,30 @@ void main() {
         vec4 lick = texture(Sampler0, p * vec2(0.30, 0.95)), mid = texture(Sampler0, p * vec2(0.62, 2.50) + vec2(-Time * 0.010, 0.37));
         float body = clamp(flameBorder.x / 3.4, 0.0, 1.0), eaten = 0.46 * lick.a + 0.30 * (1.0 - min(1.0, lick.r * 2.2)) + 0.36 * mid.a;
         float fire = body * (before ? 0.86 : 1.22) - eaten * mix(1.05, before ? 1.02 : 0.52, body) - flameTorn * (0.75 + 1.1 * eaten) - hot;
+        float foot = flameLook.a, ground = (1.0 - foot) * 1.7; if (foot > 0.0) fire = min(fire, (ground - 0.34 * tongue(flameAt.y, 0.83) - 0.16 * tongue(flameAt.y + 0.4, 0.31)) * 3.0 + 0.25); // its foot is not a line
         float there = smoothstep(0.0, max(0.090, fwidth(fire) * 1.5), fire); if (there < 0.16) discard;
-        float away = smoothstep(46.0, 18.0, flameDistance), up = flameAt.x * 0.52 + bend * 0.8, across = flameAt.y + bend * 0.7;
+        float away = (1.0 - smoothstep(18.0, 46.0, flameDistance)), up = flameAt.x * 0.52 + bend * 0.8, across = flameAt.y + bend * 0.7;
         float small = licks(vec2(across * 1.55, up), 0.016) * 0.6 + licks(vec2(across * 2.9 + 7.3, up * 1.9), 0.026) * 0.5 * away;
-        float thread = smoothstep(0.150, 0.015, lick.r) * 0.55 + smoothstep(0.110, 0.010, mid.r) * 0.45 * (0.4 + 0.6 * away);
+        float thread = (1.0 - smoothstep(0.015, 0.150, lick.r)) * 0.55 + (1.0 - smoothstep(0.010, 0.110, mid.r)) * 0.45 * (0.4 + 0.6 * away);
         float heart = exp(-flameAt.y * flameAt.y / 34.0) * (0.35 + 0.65 * full), sides = smoothstep(5.0, 15.0, abs(flameAt.y)); // behind him it burns out into light; to its ends and its top it is orange
-        float h = (before ? 0.70 : 0.60) + 0.62 * bend + 0.24 * (mid.b - 0.5) + 0.27 * small - 0.36 * thread * (1.0 - 0.55 * heart) + 0.24 * heart - 0.10 * sides - 0.20 * (1.0 - full) * (1.0 - full);
+        float h = (before ? 0.70 : 0.60) + 0.62 * bend + 0.24 * (mid.b - 0.5) + 0.27 * small - 0.36 * thread * (1.0 - 0.55 * heart) + 0.24 * heart - 0.10 * sides - 0.20 * (1.0 - full) * (1.0 - full) + 0.30 * foot * foot * (0.35 + small);
         h = clamp(h * mix(0.46, 1.0, smoothstep(0.02, 0.42, fire)), 0.05, 1.0); vec3 c = burning(h);
         fragColor = Light > 0.5 ? shining(c, h, there) * vec4(vec3(0.58), 1.0) : over(c, there); return; // it is wide: as bright as the rest it would drown all
+    }
+    if (flameKind == 7) { // flameAt: round the roll, already run, and along it, in blocks; lead: how much it hurts there; full: how thin it is to the eyes of its owner; inner: how open it is there
+        float hurts = min(1.0, flameLook.r), open = flameLook.a; vec2 p = flameAt + vec2(flameSeed * 3.7, flameSeed * 6.1);
+        vec4 wind = texture(Sampler0, p * vec2(0.017, 0.019) + vec2(-Time * 0.0016, Time * 0.0009)); vec2 q = p + (wind.ba - 0.5) * vec2(1.5, 1.0);
+        vec4 wide = texture(Sampler0, q * vec2(0.052, 0.105)), fine = texture(Sampler0, q * vec2(0.115, 0.190) + vec2(0.31, 0.57 + Time * 0.0012));
+        float lobes = 0.62 * wind.b + 0.38 * wide.a, left = min(flameBorder.x - 0.55 * flameBorder.y * lobes, 9.0); // it ends in lobes, and is never cut straight
+        if (open > 0.01) left = min(left, (0.94 - open * 0.62 - lobes) * 2.6);
+        if (flameTorn > 0.01) left = min(left, (1.02 - flameTorn * 1.06 - lobes) * 2.6); // and it goes in lobes too, not vein by vein
+        float there = smoothstep(0.0, max(0.05, fwidth(left) * 1.5), left); if (there < 0.16) discard;
+        float close = (1.0 - smoothstep(12.0, 34.0, flameDistance)), field = 0.60 * (wide.b - 0.5) + 0.34 * (fine.a - 0.5), red = smoothstep(0.0, 0.20, -field - 0.02), thread = (1.0 - smoothstep(0.02, 0.13, fine.r));
+        float moons = max(max(sickle(q * vec2(0.62, 0.50), 0.018, 0.3), sickle(q * vec2(1.05, 0.90) + vec2(3.1, 1.7), 0.024, -0.2)), 0.84 * sickle(q * vec2(1.9, 1.7) + vec2(7.7, 4.3), 0.034, 0.4) * close);
+        float h = 0.45 + 0.07 * hurts + 0.66 * field - 0.10 * red + 0.15 * thread * (0.5 + 0.5 * close); h = max(h, moons * (0.84 + 0.14 * hurts));
+        float rim = max((1.0 - smoothstep(0.10, 0.34, left)), 0.85 * (1.0 - smoothstep(0.06, 0.24, flameFace))); h = max(h, rim * (0.74 + 0.20 * hurts)); // its end is the brightest of it (ep. 372)
+        h *= 0.62 + 0.38 * smoothstep(0.0, 0.10, left); h = clamp(h, 0.05, 1.0); float thin = max(0.30 * red * hurts, full) * (1.0 - moons) * (1.0 - rim); there *= 1.0 - thin; // through the red of it one sees who is inside
+        vec3 c = burning(h) * mix(vec3(1.0), vec3(1.10, 0.62, 0.34), min(1.0, thin * 1.9)); fragColor = Light > 0.5 ? shining(c, h, there) * vec4(vec3(0.60), 1.0) : over(c, there); return;
     }
     bool band = flameKind == 0 || flameKind == 5; // 5: a curtain, whose veins stand upright as in ep. 371
     vec2 at = vec2(flameAt.x / 16.0, flameAt.y / 5.0) + vec2(flameSeed * 0.37, flameSeed * 0.61);
@@ -92,6 +116,7 @@ void main() {
         float side = flameAt.y > 0.0 ? 0.0 : 37.0, u = flameAt.x + side;
         border = flameBorder.x + flameBorder.y * (0.80 * tongue(u, 2.3) + 0.24 * tongue(u + 0.7, 0.74)) - abs(flameAt.y);
     }
+    if (!band && flameBorder.y > 0.0) border -= flameBorder.y * (0.62 * near.a + 0.38 * (1.0 - min(1.0, near.r * 2.4)) + 0.5 * (slow.b - 0.5)); // a shell with teeth: its end is torn by its own veins, and never cut straight
     border -= 0.07 * smoothstep(0.35, 0.75, slow.b) * min(1.0, flameBorder.x * 2.0);
     float torn = behind ? max(flameTorn, inner) : flameTorn;
     if (behind && inner > 1.5) discard;
@@ -105,7 +130,7 @@ void main() {
     h += 0.55 * (fine * 0.7 + 0.3) * ((vein - e2) * 2.0 - 0.05) * (1.0 - 0.5 * full); // a second drawing inside of the first: no flat patch
     if (flameKind == 5) h = mix(h, 0.66, 0.45) + 0.10 * (slow.b - 0.3); // a curtain is mostly light, with strands in it
     float low = 0.20 + 0.12 * full; h = min(h < low ? low + (h - low) * 0.22 : h, 0.80); // its dark is deep, and never flat
-    h += 0.34 * smoothstep(vein * 0.55, 0.0, e) * smoothstep(0.55, 0.95, wide); // where the veins meet it burns out
+    h += 0.34 * (1.0 - smoothstep(0.0, vein * 0.55, e)) * smoothstep(0.55, 0.95, wide); // where the veins meet it burns out
     float edge = lead * (behind ? 0.72 : 1.0) + (slow.b - 0.5) * 0.75 + (dry - 0.5) * 0.35 + hot * 0.5; // the side that goes ahead
     h = max(h, smoothstep(0.10, 1.05, edge) * 1.02); if (behind) h -= 0.10 * (1.0 - min(1.0, lead));
     float deep = smoothstep(0.0, 1.0, left / max(0.05, band ? 0.42 * (flameBorder.x + 0.5 * flameBorder.y) : 0.4)); // from its border to its heart

@@ -146,7 +146,7 @@ public final class ElementalTechniqueService {
             case "ice_eruption"->com.bleachmod.common.AreaWarnings.technique(p,com.bleachmod.common.network.s2c.AreaWarningS2C.ICE,com.bleachmod.common.visual.WarningArea.cone(radius,1.4,.577,p.getYRot(),12/42.0),origin,1,42,0);
             default->0;
         };
-        if(!sealed&&!kind.equals("flame_tornado"))p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
+        if(!sealed&&!kind.equals("flame_tornado")&&!kind.equals("flame_fan"))p.serverLevel().playSound(null,p.blockPosition(),ice?net.minecraft.sounds.SoundEvents.GLASS_BREAK:net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,p.getSoundSource(),.65F,bankai?.7F:1.1F);
         SyncHelper.resources(p);
     }
     /** The sealed sword is still in that hand, in this world. */

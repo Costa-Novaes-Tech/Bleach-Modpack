@@ -15,12 +15,13 @@ out vec4 flameLook;
 out vec2 flameAt;
 out vec2 flameBorder;
 out float flameTorn;
+out float flameFace; // 1 seen from the front, 0 from its side
 flat out int flameKind;
 flat out float flameSeed;
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
     flameDistance = fog_distance(ModelViewMat, Position, FogShape);
-    flameLook = Color;
+    flameLook = Color; flameFace = abs(dot(normalize(Normal + vec3(0.0, 1e-5, 0.0)), normalize(Position + vec3(0.0, 0.0, 1e-5))));
     flameAt = UV0;
     flameBorder = vec2(UV2) / 1024.0;
     flameTorn = float(UV1.x) / 1024.0;

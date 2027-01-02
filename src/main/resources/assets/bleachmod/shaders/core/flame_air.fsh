@@ -15,6 +15,7 @@ uniform float Night;     // 1 in the dark: there a great fire lights all that is
 uniform vec4 Heat0; uniform vec4 Heat1; uniform vec4 Heat2; // a column of hot air: where its foot is and how wide it is
 uniform vec4 Mark0; uniform vec4 Mark1; uniform vec4 Mark2; uniform vec4 Mark3; uniform vec4 Mark4; uniform vec4 Mark5; uniform vec4 Mark6; uniform vec4 Mark7; uniform vec4 Mark8; uniform vec4 Mark9; uniform vec4 Mark10; uniform vec4 Mark11; // burnt ground: its middle and its radius
 uniform vec4 Glow0; uniform vec4 Glow1; uniform vec4 Glow2; uniform vec4 Glow3; uniform vec4 Glow4; uniform vec4 Glow5; uniform vec4 Glow6; uniform vec4 Glow7; uniform vec4 Glow8; uniform vec4 Glow9; uniform vec4 Glow10; uniform vec4 Glow11; // what is clean in its middle, how black, how lit its cracks, seed
+uniform vec4 Arc0; uniform vec4 Arc1; // a mark that is only a sector: where its middle looks, how far its front has gone from there in degrees, and which mark it is
 in vec2 place;
 out vec4 fragColor;
 float small = 0.0; // which copy of the picture: these reads are inside of branches, where the card cannot tell by itself
@@ -24,13 +25,17 @@ float heat(vec3 way, float far, vec4 from) {
     if (from.w <= 0.0) return 0.0;
     float flat2 = max(1e-4, dot(way.xz, way.xz)), t = clamp(dot(from.xz, way.xz) / flat2, 0.0, far); // where this line of sight passes closest
     float off = length(from.xz - way.xz * t), up = way.y * t - from.y;
-    return smoothstep(from.w * 1.5, from.w * 0.6, off) * smoothstep(-1.0, 0.5, up) * smoothstep(from.w * 2.6 + 3.0, from.w * 0.8, up);
+    return (1.0 - smoothstep(from.w * 0.6, from.w * 1.5, off)) * smoothstep(-1.0, 0.5, up) * (1.0 - smoothstep(from.w * 0.8, from.w * 2.6 + 3.0, up));
 }
 float lights(vec3 at, vec4 from) { if (from.w < 2.0) return 0.0; float d = length(at - from.xyz - vec3(0.0, from.w * 0.5, 0.0)) / (from.w * 4.4); d = max(0.0, 1.0 - d); return d * d; }
-vec2 burn(vec3 at, vec4 mark, vec4 glow) {
+float sector(vec2 off, vec4 arc, float jag) { // its right border is where it began, 70 degrees from the middle, and the other where the front is now
+    float a = degrees(atan(off.x * arc.y - off.y * arc.x, dot(off, arc.xy))) + jag; return smoothstep(-77.0, -69.0, a) * (1.0 - smoothstep(arc.z - 5.0, arc.z + 1.0, a));
+}
+vec2 burn(vec3 at, vec4 mark, vec4 glow, int which) {
     vec3 off = at - mark.xyz; if (abs(off.y) > min(2.2, 0.35 + mark.w * 0.3)) return vec2(0.0); float r = length(off.xz);
     vec4 n = vein( (at.xz + Cam.xz) / (mark.w > 2.0 ? 21.333333 : 5.333333) + glow.w); r += (n.b - 0.5) * mark.w * 0.55;
-    float k = smoothstep(mark.w, mark.w * 0.72, r) * (glow.x > 0.0 ? smoothstep(glow.x * 0.75, glow.x * 1.15, r) : 1.0);
+    float k = (1.0 - smoothstep(mark.w * 0.72, mark.w, r)) * (glow.x > 0.0 ? smoothstep(glow.x * 0.75, glow.x * 1.15, r) : 1.0);
+    if (which == int(Arc0.w) - 1) k *= sector(off.xz, Arc0, (n.b - 0.5) * 22.0); else if (which == int(Arc1.w) - 1) k *= sector(off.xz, Arc1, (n.b - 0.5) * 22.0);
     return vec2(k * glow.y, k * glow.z);
 }
 void main() {
@@ -44,10 +49,10 @@ void main() {
     float still = 1.0 - smoothstep(0.50, 1.0, own); // the thin border of the fire burns with the air behind it
     // the ground
     if (Scorches > 0 && depth < 1.0) {
-        vec2 b = burn(at, Mark0, Glow0);
-            if (Scorches > 1) b = max(b, burn(at, Mark1, Glow1)); if (Scorches > 2) b = max(b, burn(at, Mark2, Glow2)); if (Scorches > 3) b = max(b, burn(at, Mark3, Glow3));
-            if (Scorches > 4) b = max(b, burn(at, Mark4, Glow4)); if (Scorches > 5) b = max(b, burn(at, Mark5, Glow5)); if (Scorches > 6) b = max(b, burn(at, Mark6, Glow6)); if (Scorches > 7) b = max(b, burn(at, Mark7, Glow7));
-            if (Scorches > 8) b = max(b, burn(at, Mark8, Glow8)); if (Scorches > 9) b = max(b, burn(at, Mark9, Glow9)); if (Scorches > 10) b = max(b, burn(at, Mark10, Glow10)); if (Scorches > 11) b = max(b, burn(at, Mark11, Glow11));
+        vec2 b = burn(at, Mark0, Glow0, 0);
+            if (Scorches > 1) b = max(b, burn(at, Mark1, Glow1, 1)); if (Scorches > 2) b = max(b, burn(at, Mark2, Glow2, 2)); if (Scorches > 3) b = max(b, burn(at, Mark3, Glow3, 3));
+            if (Scorches > 4) b = max(b, burn(at, Mark4, Glow4, 4)); if (Scorches > 5) b = max(b, burn(at, Mark5, Glow5, 5)); if (Scorches > 6) b = max(b, burn(at, Mark6, Glow6, 6)); if (Scorches > 7) b = max(b, burn(at, Mark7, Glow7, 7));
+            if (Scorches > 8) b = max(b, burn(at, Mark8, Glow8, 8)); if (Scorches > 9) b = max(b, burn(at, Mark9, Glow9, 9)); if (Scorches > 10) b = max(b, burn(at, Mark10, Glow10, 10)); if (Scorches > 11) b = max(b, burn(at, Mark11, Glow11, 11));
         if (b.x > 0.01) { vec2 dot1 = 1.0 / vec2(textureSize(Depth, 0)); vec3 r = found(place + vec2(dot1.x, 0.0)) - at, l = at - found(place - vec2(dot1.x, 0.0)), u = found(place + vec2(0.0, dot1.y)) - at, d = at - found(place - vec2(0.0, dot1.y));
         vec3 face = normalize(cross(dot(r, r) < dot(l, l) ? r : l, dot(u, u) < dot(d, d) ? u : d));
         if (abs(face.y) > 0.8) {

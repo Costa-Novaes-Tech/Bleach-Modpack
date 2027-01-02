@@ -59,6 +59,7 @@ public final class MvpRegressionTest {
         test("The Taimatsu stays in its ring, under the ceiling, and opens a window",com.bleachmod.common.visual.FlameRegression::ring);
         test("The body of the Shikai of Ryujin does what the work shows and is given back",com.bleachmod.common.visual.FlameRegression::release);
         test("The wall of the release of Ryujin is closed, large and behind him",com.bleachmod.common.visual.FlameRegression::wall);
+        test("The fire of the Leque is where and when its rule hurts, and he cuts once",com.bleachmod.common.visual.FlameRegression::fan);
         test("Sealed Nozarashi art packets round trip and refuse bad values",com.bleachmod.common.visual.NozarashiArtRegression::packets);
         test("The sealed Nozarashi keeps both hands on the grip and is still before the Kendo",com.bleachmod.common.visual.NozarashiArtRegression::poses);
         test("Bankai of Hyorinmaru packets round trip and refuse bad values",com.bleachmod.common.visual.DaigurenRegression::packets);

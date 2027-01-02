@@ -31,6 +31,9 @@ public final class RyujinActionVisuals {
     private static final Map<Integer,Trail> TRAILS=new HashMap<>();
     /** Of the Shikai: the blade already burns by itself, in client.kido.FlameBlade. */
     private static final Set<String> SHIKAI=Set.of("flame_barrage","flame_fan","flame_tornado","jokaku");
+    /** The Leque of this body as the server told it, or null: client.kido.FlameFan draws it. */
+    public static ElementalActionVisuals.View fan(int owner){for(var v:ElementalActionVisuals.VIEWS.getOrDefault(owner,List.of()))if(v.kind().equals("flame_fan"))return v;return null;}
+    public static Set<Integer> casters(){return ElementalActionVisuals.VIEWS.keySet();}
     private static long budgetTick=Long.MIN_VALUE;
     private static int budget;
     private static final Map<Integer,Long> RELEASE_TICKS=new HashMap<>();
@@ -103,9 +106,6 @@ public final class RyujinActionVisuals {
                     e.particle(i%4==0?ParticleTypes.FLAME:ParticleTypes.SMALL_FLAME,q,f.scale(.04).add(0,.025+(i%4)*.012,0));}
                 if(age%2==0)for(int i=0;i<6;i++)e.particle(ParticleTypes.ASH,head.add(right.scale((i-2.5)*.28)).add(0,.3,0),new Vec3(0,.018,0));
                 e.smoke(head.add(right.scale(1.1)).add(0,.4,0));e.smoke(head.add(right.scale(-1.1)).add(0,.4,0));
-            }
-            case "flame_fan"->{if(age<6 || age>20)return;double a=Math.toRadians(-70+(age-6)*10);
-                for(int i=0;i<92;i++){double r=.8+(i%23)*.6;var dir=f.yRot((float)(a-(i/23)*.04));var q=origin.add(dir.scale(r)).add(0,.7+(i%4)*.17,0);e.particle(i%3==0?ParticleTypes.FLAME:ParticleTypes.SMALL_FLAME,q,dir.scale(.035).add(0,.025,0));}
             }
             case "jokaku"->{double grow=Mth.clamp(age/20.0,0,1);
                 for(int i=0;i<104;i++){double a=(i%26)*Math.PI*2/26+Math.sin(age*.06)*.02,y=((i/26)*1.65+(age%4)*.3)*grow,r=6*Math.sqrt(Math.max(0,1-y*y/49));var q=origin.add(Math.cos(a)*r,y+.1,Math.sin(a)*r);e.fire(q,i);}
