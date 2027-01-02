@@ -14,7 +14,15 @@ void main() {
                 : (texture(From, place + a).rgb + texture(From, place - a).rgb + texture(From, place + b).rgb + texture(From, place - b).rgb) * 0.25, 1.0);
         return;
     }
-    vec3 sum = texture(From, place).rgb; float all = 1.0;
-    for (int i = 1; i <= 9; i++) { float w = exp(-float(i * i) / 24.0); sum += (texture(From, place + Step * float(i)).rgb + texture(From, place - Step * float(i)).rgb) * w; all += 2.0 * w; }
-    fragColor = vec4(sum / all, 1.0);
+    // Nineteen dots, each weighing exp(-i * i / 24), in ten readings: one between two dots gives both of them, each with its share.
+    fragColor = vec4(texture(From, place + Step * -9.000000).rgb * 0.0039642
+        + texture(From, place + Step * -7.348645).rgb * 0.0230886
+        + texture(From, place + Step * -5.387381).rgb * 0.0667298
+        + texture(From, place + Step * -3.427596).rgb * 0.1391031
+        + texture(From, place + Step * -1.468791).rgb * 0.2091889
+        + texture(From, place + Step * 0.489585).rgb * 0.2269741
+        + texture(From, place + Step * 2.448104).rgb * 0.1776889
+        + texture(From, place + Step * 4.407333).rgb * 0.1003598
+        + texture(From, place + Step * 6.367800).rgb * 0.0408887
+        + texture(From, place + Step * 8.329967).rgb * 0.0120139, 1.0);
 }

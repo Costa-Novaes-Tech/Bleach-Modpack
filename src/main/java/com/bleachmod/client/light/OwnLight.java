@@ -33,10 +33,10 @@ public final class OwnLight {
     private static final List<Runnable> AFTER = new ArrayList<>(); public static void afterGlow(Runnable what) { AFTER.add(what); }
     /** The light of what shines, blurred: each width is half the size of the one before. And what shines itself, whole. */
     public static int wide(int i) { return small[i].getColorTextureId(); } public static int own() { return mask == null || !shining ? 0 : mask.getColorTextureId(); }
-    private static ShaderInstance spread, glow, fall; private static boolean glowFailed, fallFailed;
+    private static ShaderInstance spread, glow, fall, /** Both in one pass, for when there are both: one copy of the picture instead of two. Without it they go one after the other. */ both; private static boolean glowFailed, fallFailed, bothFailed;
     private static TextureTarget mask, copy; private static final TextureTarget[] small = new TextureTarget[WIDTHS], other = new TextureTarget[WIDTHS]; private static VertexBuffer sheet;
     private static boolean shining; private static final List<float[]> lamps = new ArrayList<>();
-    /** What the last frame took, in nanoseconds of this thread, for the QA capture. */ public static long glowNs, fallNs;
+    /** What the last frame took, in nanoseconds of this thread, for the QA capture. Where both halves go in one pass all of it is in the first. */ public static long glowNs, fallNs;
     /** In the measuring run the card is waited for on both sides, so that the time is the whole of it; elsewhere it costs nothing. Every wait adds its own time to the frame: with fluxoQaWhole only the whole frame is waited for. */
     private static final boolean TIMED = Boolean.getBoolean("bleachmod.fluxoQaBench") && !Boolean.getBoolean("bleachmod.fluxoQaWhole");
     public static long time() { if (TIMED) GL30.glFinish(); return System.nanoTime(); }
@@ -48,6 +48,14 @@ public final class OwnLight {
 
     /** Draws once more, only for its light: {@code draw} sends the same faces from the same place as it has just done, on any stage of the level. What stands before them still hides them. */
     public static void shine(Runnable draw) { bright = true; open(draw); }
+    /** What {@link #shine} does, in the same drawing that puts it in the picture: {@code draw} uses programs that write the picture in their first colour and what shines in their second. False, with nothing drawn, when it cannot be done: then it is for who asks to draw it and to call {@link #shine}. */
+    public static boolean shineToo(Runnable draw) {
+        if (pairFailed || !glows() && !lights()) return false; var main = Minecraft.getInstance().getMainRenderTarget(); if (!main.useDepth) return false; lampsAlone(); if (!shining) return false; bright = true;
+        try { boolean first = pair == 0; if (first) pair = GlStateManager.glGenFramebuffers(); GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, pair); GlStateManager._glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL30.GL_TEXTURE_2D, main.getColorTextureId(), 0); GlStateManager._glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT1, GL30.GL_TEXTURE_2D, mask.getColorTextureId(), 0); GlStateManager._glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_DEPTH_ATTACHMENT, GL30.GL_TEXTURE_2D, main.getDepthTextureId(), 0);
+            if (first) { GL30.glDrawBuffers(new int[]{GL30.GL_COLOR_ATTACHMENT0, GL30.GL_COLOR_ATTACHMENT1}); if (GL30.glCheckFramebufferStatus(GL30.GL_FRAMEBUFFER) != GL30.GL_FRAMEBUFFER_COMPLETE) { pairFailed = true; return false; } } GlStateManager._viewport(0, 0, main.width, main.height); draw.run(); return true;
+        } catch (RuntimeException error) { pairFailed = true; LogUtils.getLogger().warn("Drawing and light in one unavailable; in two instead", error); return false; } finally { main.bindWrite(true); }
+    }
+    /** The picture and what shines, drawn on at the same time. */ private static int pair; private static boolean pairFailed;
     /** Lamps alone, without anything that shines on screen: there is no glow to work out. */
     public static void lampsAlone() { open(() -> { }); }
     private static boolean bright;
@@ -75,21 +83,27 @@ public final class OwnLight {
         boolean blend = GL30.glIsEnabled(GL30.GL_BLEND), deep = GL30.glIsEnabled(GL30.GL_DEPTH_TEST), cull = GL30.glIsEnabled(GL30.GL_CULL_FACE), writes = GL30.glGetBoolean(GL30.GL_DEPTH_WRITEMASK); // what comes after, the hand and the screen, counts on finding all as it was
         RenderSystem.disableDepthTest(); RenderSystem.depthMask(false); RenderSystem.disableCull(); RenderSystem.colorMask(true, true, true, false);
         try {
-            if (shining && !lamps.isEmpty() && lights()) { long t = time(); try { fall(main, e); } catch (RuntimeException error) { fallFailed = true; LogUtils.getLogger().warn("Light on the surroundings unavailable", error); } fallNs = time() - t; }
-            if (shining && bright && glows()) { long t = time(); try { glow(main); } catch (RuntimeException error) { glowFailed = true; LogUtils.getLogger().warn("Own glow unavailable", error); } if (!glowFailed) AFTER.forEach(Runnable::run); glowNs = time() - t; }
+            draw(main, e);
         } finally { shining = looked = bright = false; lamps.clear(); AFTER.clear(); RenderSystem.colorMask(true, true, true, true); RenderSystem.defaultBlendFunc(); if (blend) RenderSystem.enableBlend(); else RenderSystem.disableBlend(); if (cull) RenderSystem.enableCull(); else RenderSystem.disableCull(); RenderSystem.depthMask(writes); if (deep) RenderSystem.enableDepthTest(); else RenderSystem.disableDepthTest(); main.bindWrite(true); }
     }
-    private static void fall(RenderTarget main, RenderLevelStageEvent e) {
-        choose(); copy(main); var back = new Matrix4f(e.getProjectionMatrix()).mul(view(e)).invert();
-        float[] at = new float[LAMPS * 4], colour = new float[LAMPS * 4]; for (int i = 0; i < lamps.size(); i++) { var l = lamps.get(i); System.arraycopy(l, 0, at, i * 4, 4); System.arraycopy(l, 4, colour, i * 4, 3); }
-        fall.setSampler("Scene", copy.getColorTextureId()); fall.setSampler("Depth", main.getDepthTextureId()); fall.setSampler("Own", mask.getColorTextureId()); fall.safeGetUniform("Back").set(back); fall.safeGetUniform("Many").set(lamps.size()); for (int k = 0; k < LAMPS; k++) { fall.safeGetUniform("Lamp" + k).set(at[k * 4], at[k * 4 + 1], at[k * 4 + 2], Math.max(.01F, at[k * 4 + 3])); fall.safeGetUniform("Tint" + k).set(colour[k * 4], colour[k * 4 + 1], colour[k * 4 + 2], 0F); }
-        main.bindWrite(true); sheet(fall, true);
+    private static void draw(RenderTarget main, RenderLevelStageEvent e) {
+        boolean falls = shining && !lamps.isEmpty() && lights(), shines = shining && bright && glows();
+        boolean done = false; if (falls && shines && both != null && !bothFailed) { long t = time(); try { widths(); copy(main); lamps(both, main, e); wide(both); picture(main); sheet(both, true); done = true; } catch (RuntimeException error) { bothFailed = true; LogUtils.getLogger().warn("Own light in one pass unavailable; in two instead", error); } glowNs = time() - t; }
+        if (falls && !done) { long t = time(); try { copy(main); lamps(fall, main, e); picture(main); sheet(fall, true); } catch (RuntimeException error) { fallFailed = true; LogUtils.getLogger().warn("Light on the surroundings unavailable", error); } fallNs = time() - t; }
+        if (shines && !done) { long t = time(); try { widths(); copy(main); wide(glow); picture(main); sheet(glow, true); } catch (RuntimeException error) { glowFailed = true; LogUtils.getLogger().warn("Own glow unavailable", error); } glowNs = time() - t; }
+        if (shines && !glowFailed) { long t = time(); main.bindWrite(true); AFTER.forEach(Runnable::run); glowNs += time() - t; }
     }
-    private static void glow(RenderTarget main) {
+    /** The picture alone, without its depth: the passes at the end read that depth, and a card may give back old pieces of what is still held by the target it draws on (dark squares on the lit ground, on a Mac). */
+    private static void picture(RenderTarget main) { if (picture == 0) picture = GlStateManager.glGenFramebuffers(); GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, picture); GlStateManager._glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL30.GL_TEXTURE_2D, main.getColorTextureId(), 0); GlStateManager._viewport(0, 0, main.width, main.height); } private static int picture;
+    private static void lamps(ShaderInstance with, RenderTarget main, RenderLevelStageEvent e) {
+        choose(); var back = new Matrix4f(e.getProjectionMatrix()).mul(view(e)).invert(); with.setSampler("Scene", copy.getColorTextureId()); with.setSampler("Depth", main.getDepthTextureId()); with.setSampler("Own", mask.getColorTextureId()); with.safeGetUniform("Back").set(back); with.safeGetUniform("Many").set(lamps.size());
+        for (int k = 0; k < lamps.size(); k++) { var l = lamps.get(k); with.safeGetUniform("Lamp" + k).set(l[0], l[1], l[2], Math.max(.01F, l[3])); with.safeGetUniform("Tint" + k).set(l[4], l[5], l[6], 0F); }
+    }
+    private static void widths() {
         RenderTarget from = mask; for (int i = 0; i < WIDTHS; i++) { pass(from, small[i], i == 0 ? 2 : 1, 0, 0); from = small[i]; } // each one is half of the one before, all made before any is blurred
         for (int i = 0; i < WIDTHS; i++) { pass(small[i], other[i], 0, 1, 0); pass(other[i], small[i], 0, 0, 1); }
-        copy(main); glow.setSampler("Scene", copy.getColorTextureId()); for (int i = 0; i < WIDTHS; i++) glow.setSampler("Wide" + i, small[i].getColorTextureId()); main.bindWrite(true); sheet(glow, true);
     }
+    private static void wide(ShaderInstance with) { with.setSampler("Scene", copy.getColorTextureId()); for (int i = 0; i < WIDTHS; i++) with.setSampler("Wide" + i, small[i].getColorTextureId()); }
     private static void pass(RenderTarget from, RenderTarget to, int kind, float x, float y) { RenderSystem.colorMask(true, true, true, true); to.bindWrite(true); spread.setSampler("From", from.getColorTextureId()); spread.safeGetUniform("Step").set(x / from.width, y / from.height); spread.safeGetUniform("Size").set(1F / from.width, 1F / from.height); spread.safeGetUniform("Kind").set(kind); sheet(spread, false); RenderSystem.colorMask(true, true, true, false); }
     /**
      * The whole picture through one program, added to what is there or in its place. The game remembers the last blend a program's file named, whoever's it was, and sets the one of the next program over what was chosen by hand if it is another:
@@ -110,7 +124,7 @@ public final class OwnLight {
 
     @Mod.EventBusSubscriber(modid = Reference.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
     static final class Programs {
-        @SubscribeEvent public static void register(RegisterShadersEvent e) { spread = glow = fall = null; glowFailed = fallFailed = false; one(e, "own_spread", s -> spread = s); one(e, "own_glow", s -> glow = s); one(e, "own_fall", s -> fall = s); }
+        @SubscribeEvent public static void register(RegisterShadersEvent e) { spread = glow = fall = both = null; glowFailed = fallFailed = bothFailed = pairFailed = false; one(e, "own_spread", s -> spread = s); one(e, "own_glow", s -> glow = s); one(e, "own_fall", s -> fall = s); one(e, "own_both", s -> both = s); }
         private static void one(RegisterShadersEvent e, String name, java.util.function.Consumer<ShaderInstance> to) { try { e.registerShader(new ShaderInstance(e.getResourceProvider(), Reference.id(name), DefaultVertexFormat.POSITION), to); } catch (java.io.IOException | RuntimeException error) { LogUtils.getLogger().warn("Own light: {} unavailable", name, error); } }
     }
 }

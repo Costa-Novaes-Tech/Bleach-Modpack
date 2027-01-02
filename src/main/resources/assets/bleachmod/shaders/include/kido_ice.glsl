@@ -24,8 +24,8 @@ vec4 iceNoise(float along, float across, float run) { return (texture(Sampler2, 
 void thickIce() {
     int what = kidoPalette & 3;
     bool flower = kidoTint == 9;
-    if (kidoKind == 3) { fragColor = linear_fog(vec4((flower ? vec3(0.129, 0.078, 0.298) : vec3(0.071, 0.180, 0.278)) * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); return; }
-    if (what > 0) { fragColor = linear_fog(vec4(what == 1 ? vec3(1.0, 0.169, 0.345) : what == 2 ? vec3(1.0, 0.835, 0.871) : vec3(0.071, 0.180, 0.278), 1.0), kidoDistance, FogStart, FogEnd, FogColor); return; }
+    if (kidoKind == 3) { fragColor = linear_fog(vec4((flower ? vec3(0.129, 0.078, 0.298) : vec3(0.071, 0.180, 0.278)) * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); SHINES(linear_fog(vec4((flower ? vec3(0.129, 0.078, 0.298) : vec3(0.071, 0.180, 0.278)) * LightTint.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor)); return; }
+    if (what > 0) { fragColor = linear_fog(vec4(what == 1 ? vec3(1.0, 0.169, 0.345) : what == 2 ? vec3(1.0, 0.835, 0.871) : vec3(0.071, 0.180, 0.278), 1.0), kidoDistance, FogStart, FogEnd, FogColor); SHINES(linear_fog(vec4(what == 1 ? vec3(1.0, 0.169, 0.345) : what == 2 ? vec3(1.0, 0.835, 0.871) : vec3(0.071, 0.180, 0.278), 1.0), kidoDistance, FogStart, FogEnd, FogColor)); return; }
     float left = 1.0;
 #ifdef KIDO_HOLES
     if (kidoTorn > 0.001) { left = texture(Sampler0, kidoUV * 0.31).r * 0.8 + 0.35 - kidoTorn; if (left < 0.0) discard; }
@@ -42,7 +42,7 @@ void thickIce() {
         cut = mix(cut, vec3(0.890, 0.875, 1.0), 0.65 * smoothstep(0.55, 0.92, 1.0 - abs(dot(face, eye))));
         cut = mix(cut, vec3(1.0), kidoChannels.b);
         if (kidoTorn > 0.001) cut = mix(vec3(0.914, 0.902, 1.0), cut, smoothstep(0.0, 0.09, left));
-        fragColor = linear_fog(vec4(cut * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor);
+        fragColor = linear_fog(vec4(cut * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); SHINES(linear_fog(vec4(cut * LightTint.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor));
         return;
     }
     vec3 color = ice(shade);
@@ -54,7 +54,7 @@ void thickIce() {
     color = mix(color, vec3(0.886, 0.965, 0.988), 0.80 * smoothstep(0.52, 0.90, 1.0 - abs(dot(normalize(normalize(kidoNormal) * 0.6 + face * 0.4), eye))));
     color = mix(color, vec3(1.0), kidoChannels.b);
     if (kidoTorn > 0.001) color = mix(vec3(0.957, 0.984, 0.996), color, smoothstep(0.0, 0.07, left));
-    fragColor = linear_fog(vec4(color * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor);
+    fragColor = linear_fog(vec4(color * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); SHINES(linear_fog(vec4(color * LightTint.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor));
 }
 
 // The crystal of the Bankai, as in the anime of today: deep blue in the shade, cyan in the middle, almost white where an edge takes the light. Each face has its own tone; cracks and stains lie behind it and move with who looks, so that it has a depth.
@@ -65,8 +65,10 @@ vec3 depth(float h) {
     return mix(c, vec3(0.925, 0.988, 1.0), smoothstep(0.62, 0.88, h));
 }
 void crystal() {
-    if (kidoKind == 3) { fragColor = linear_fog(vec4(vec3(0.043, 0.133, 0.345) * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); return; }
-    if (ColorModulator.a < 0.75) { fragColor = vec4(mix(mix(vec3(0.20, 0.50, 0.80), vec3(0.88, 0.96, 1.0), smoothstep(0.30, 0.66, kidoChannels.r)), vec3(1.0), kidoChannels.b) * ColorModulator.rgb, 1.0); return; } // only for its light, which is blurred: no need of what is inside
+    if (kidoKind == 3) { fragColor = linear_fog(vec4(vec3(0.043, 0.133, 0.345) * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); SHINES(linear_fog(vec4(vec3(0.043, 0.133, 0.345) * LightTint.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor)); return; }
+    vec3 alight = mix(mix(vec3(0.20, 0.50, 0.80), vec3(0.88, 0.96, 1.0), smoothstep(0.30, 0.66, kidoChannels.r)), vec3(1.0), kidoChannels.b); // only for its light, which is blurred: no need of what is inside
+    if (ColorModulator.a < 0.75) { fragColor = vec4(alight * ColorModulator.rgb, 1.0); return; }
+    SHINES(vec4(alight * LightTint.rgb, 1.0));
     float left = 1.0;
 #ifdef KIDO_HOLES
     if (kidoTorn > 0.001) { left = texture(Sampler0, kidoUV * 0.31).r * 0.8 + 0.35 - kidoTorn; if (left < 0.0) discard; }
@@ -92,8 +94,10 @@ void crystal() {
 
 // The dragon of the Shikai, painted as the one of the anime of today: two zones with a dry, torn border between them, almost white where light falls and navy under it. The lit one is mottled; the dark one holds cyan patches, pale threads and depth; every edge that is cut takes a thin white line.
 void wyrm() {
-    if (kidoKind == 3) { fragColor = linear_fog(vec4(vec3(0.047, 0.157, 0.400) * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); return; }
-    if (ColorModulator.a < 0.75) { fragColor = vec4(mix(mix(vec3(0.040, 0.180, 0.420), vec3(0.82, 0.94, 1.0), smoothstep(-0.10, 0.42, normalize(kidoNormal).y * 0.62 + (kidoChannels.r * 2.0 - 1.1) * 0.95 - 0.10)), vec3(1.0), kidoChannels.b) * ColorModulator.rgb, 1.0); return; } // only for its light, which is blurred: the shade gives almost none, or it would be washed out
+    if (kidoKind == 3) { fragColor = linear_fog(vec4(vec3(0.047, 0.157, 0.400) * ColorModulator.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor); SHINES(linear_fog(vec4(vec3(0.047, 0.157, 0.400) * LightTint.rgb, 1.0), kidoDistance, FogStart, FogEnd, FogColor)); return; }
+    vec3 alight = mix(mix(vec3(0.040, 0.180, 0.420), vec3(0.82, 0.94, 1.0), smoothstep(-0.10, 0.42, normalize(kidoNormal).y * 0.62 + (kidoChannels.r * 2.0 - 1.1) * 0.95 - 0.10)), vec3(1.0), kidoChannels.b); // only for its light, which is blurred: the shade gives almost none, or it would be washed out
+    if (ColorModulator.a < 0.75) { fragColor = vec4(alight * ColorModulator.rgb, 1.0); return; }
+    SHINES(vec4(alight * LightTint.rgb, 1.0));
     float left = 1.0;
 #ifdef KIDO_HOLES
     if (kidoTorn > 0.001) { left = texture(Sampler0, kidoUV * 0.31).r * 0.8 + 0.35 - kidoTorn; if (left < 0.0) discard; }
