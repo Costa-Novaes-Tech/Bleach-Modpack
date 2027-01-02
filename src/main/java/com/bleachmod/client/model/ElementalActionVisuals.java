@@ -78,13 +78,14 @@ public final class ElementalActionVisuals {
     private static boolean sealedIce(AbstractClientPlayer p){return PlayerCapability.get(p).map(d->CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())&&Reference.FORM_SEALED.equals(d.getCharacter().getActiveForm())).orElse(false);}
     /** The sword is in the form this art belongs to. */
     private static boolean holds(AbstractClientPlayer p,String kind){
-        return !kind.equals(FrostChoreography.DRAGON)?sealedIce(p):PlayerCapability.get(p).map(d->CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())&&Reference.FORM_SHIKAI.equals(d.getCharacter().getActiveForm())).orElse(false);}
+        return !kind.equals(FrostChoreography.DRAGON)&&!kind.equals(FrostChoreography.CHAIN)?sealedIce(p):PlayerCapability.get(p).map(d->CharacterData.HYORINMARU.equals(d.getCharacter().getZanpakutoIdentity())&&Reference.FORM_SHIKAI.equals(d.getCharacter().getActiveForm())).orElse(false);}
     public static Frost frost(AbstractClientPlayer p,float partial){
         var pose=FROST.get(p.getId());
         if(pose==null||world!=p.level()||!p.isAlive()||p.isSpectator()||p.isSleeping()||!p.getMainHandItem().is(ModItems.HYORINMARU.get())||ZanpakutoReleaseAnimation.active(p))return null;
         float age=(float)(ImpactClock.ticks()-pose.start)+partial;
         // The draw shares its clock with the scabbard and its chips.
         if(pose.kind.equals("front_cut")){double drawn=FrostArts.draw(p.getId(),partial);if(Math.abs(drawn-age)<2)age=(float)drawn;}
+        if(pose.kind.equals(FrostChoreography.CHAIN))age=com.bleachmod.client.kido.CrescentThrow.age(p.getId(),age,partial); // the body goes with the chain, which may come loose before its time
         if(age>=FrostChoreography.length(pose.kind))return null;
         float weight=Double.isNaN(pose.cut)?1:(float)Mth.clamp(1-(ImpactClock.now(partial)-pose.cut)/EASE_OUT,0,1);
         if(weight<=0||Double.isNaN(pose.cut)&&!holds(p,pose.kind))return null;
@@ -150,7 +151,7 @@ public final class ElementalActionVisuals {
             float side=p.getMainArm()==HumanoidArm.RIGHT?1:-1;
             var old=RyujinSealedVisuals.now(p,partial);if(old!=null)return stance(p,RyujinSealedChoreography.stance(old.kind(),old.age(),side),old.weight(),part,type,value);
             var brute=NozarashiSealedVisuals.now(p,partial);if(brute!=null)return NozarashiSealedVisuals.shrug(p,brute,part,type,stance(p,com.bleachmod.common.visual.NozarashiSealedChoreography.stance(brute.kind(),brute.age(),side),brute.weight(),part,type,value,false));
-            var f=frost(p,partial);if(f!=null)return give(p,partial,part,type,stance(p,FrostChoreography.stance(f.kind,f.age,side),f.weight,part,type,value));
+            var f=frost(p,partial);if(f!=null)return give(p,partial,part,type,stance(p,f.kind.equals(FrostChoreography.CHAIN)?FrostChoreography.chain(f.age,com.bleachmod.client.kido.CrescentThrow.tug(p.getId(),partial),side):FrostChoreography.stance(f.kind,f.age,side),f.weight,part,type,value));
             var v=gesture(p);if(v==null||v.ice&&FrostChoreography.frost(v.kind)&&holds(p,v.kind)||RyujinSealedChoreography.sealed(v.kind))return give(p,partial,part,type,value);
             if(!v.ice && v.kind.equals("higashi") && HigashiBetterCombatMotion.available())return HigashiBetterCombatMotion.transform(p,age(v,partial),false,v.gesture,part,type,value);
             if(!v.ice && v.kind.equals("steam_cut"))return RyujinActionVisuals.steamTransform(p,com.bleachmod.common.visual.RyujinChoreography.attack(v.kind,age(v,partial),p.getMainArm()==HumanoidArm.RIGHT?1:-1),part,type,value);

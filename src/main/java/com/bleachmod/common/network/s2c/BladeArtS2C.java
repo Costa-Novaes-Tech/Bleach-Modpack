@@ -15,15 +15,17 @@ import java.util.function.Supplier;
  * COAT: the frost over the body of its owner, good until {@code size}.
  * SHOVE: a blow on one body. Once it holds, {@code targets} is that body and it stays cold until {@code size}.
  * DRAGON: the ice dragon of the Shikai, sent from {@code from} along {@code yaw}; its entity is what hurts, and END is that it stopped before its time.
+ * CHAIN: the crescent chain of the Shikai. {@code targets} is whom it goes for, and from the tick of the catch whom it holds, cold until {@code size}; without anybody, {@code to} is where it stops.
  * The others happen on their own tick. HIT: this blow reached {@code targets}; on a SHOVE, {@code size} is as above and 0 means it pushed and did not chill. TOUCH: the frost held a blow that came from {@code to}.
+ * PULL: the chain pulled {@code targets} on this tick.
  * END: it was cut short; an art that runs to its end says nothing.
  */
 public record BladeArtS2C(int id, int owner, int task, int age, Vec3 from, Vec3 to, float yaw, float size, List<Integer> targets) {
-    public static final int DRAW = 0, SWEEP = 1, COAT = 2, SHOVE = 3, DRAGON = 8, HIT = 32, TOUCH = 33, END = 34, MAX_AGE = 200, MAX_TARGETS = 32;
+    public static final int DRAW = 0, SWEEP = 1, COAT = 2, SHOVE = 3, DRAGON = 8, CHAIN = 16, HIT = 32, TOUCH = 33, END = 34, PULL = 48, MAX_AGE = 200, MAX_TARGETS = 32;
     /** What it is, and not something that happened. */
     public boolean state() { return task < 32; }
     public boolean valid() {
-        return id > 0 && owner >= 0 && (task >= DRAW && task <= SHOVE || task == DRAGON || task >= HIT && task <= END) && age >= 0 && age <= MAX_AGE && finite(from) && finite(to) && from.distanceToSqr(to) <= 64 * 64 && Float.isFinite(yaw) && Float.isFinite(size) && size >= 0 && size <= 200
+        return id > 0 && owner >= 0 && (task >= DRAW && task <= SHOVE || task == DRAGON || task == CHAIN || task == PULL || task >= HIT && task <= END) && age >= 0 && age <= MAX_AGE && finite(from) && finite(to) && from.distanceToSqr(to) <= 64 * 64 && Float.isFinite(yaw) && Float.isFinite(size) && size >= 0 && size <= 200
                 && targets.size() <= MAX_TARGETS && targets.stream().allMatch(t -> t >= 0) && new HashSet<>(targets).size() == targets.size();
     }
     private static boolean finite(Vec3 p) { return Double.isFinite(p.x) && Double.isFinite(p.y) && Double.isFinite(p.z); }

@@ -45,7 +45,7 @@ public final class FrostArts {
     private FrostArts() { }
 
     public static void accept(BladeArtS2C m) {
-        if (DragonArts.accept(m)) return;
+        if (DragonArts.accept(m) || CrescentThrow.accept(m)) return;
         var mc = Minecraft.getInstance(); if (mc.level == null || mc.player == null) return; if (world != mc.level) { clear(); world = mc.level; } double now = ImpactClock.arrival(); var a = ARTS.get(m.id());
         if (m.state()) {
             if (a == null) { ARTS.values().removeIf(old -> !old.alive(now - old.start)); if (ARTS.size() >= MAX) ARTS.remove(ARTS.keySet().iterator().next()); ARTS.put(m.id(), a = new Art(m, now - m.age())); }
@@ -87,7 +87,7 @@ public final class FrostArts {
     public record Coat(float head, float chest, float sword, float arm, float legs, float spread, boolean chill) { }
     private static Art coated(int owner, double now) { return ARTS.isEmpty() ? null : find(BladeArtS2C.COAT, x -> x.owner == owner, now); }
     /** The frost over this body now, or null: its own, or what a shove left on it. */
-    public static Coat on(int entity, float partial) { var own = own(entity, partial); return own != null ? own : DragonArts.bitten(entity, partial); }
+    public static Coat on(int entity, float partial) { var own = own(entity, partial); if (own != null) return own; var bound = CrescentThrow.bound(entity, partial); return bound != null ? bound : DragonArts.bitten(entity, partial); }
     private static Coat own(int entity, float partial) {
         if (ARTS.isEmpty()) return null; double now = ImpactClock.now(partial); var a = coated(entity, now);
         if (a != null) {

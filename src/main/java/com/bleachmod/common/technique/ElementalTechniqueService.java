@@ -138,6 +138,7 @@ public final class ElementalTechniqueService {
             case "duel_control"->BladeArtService.open(p,BladeArtS2C.SHOVE,20,0,sealedBlade(p));
             default->0;
         };
+        else if(kind.equals("crescent_chain"))accepted.art=BladeArtService.open(p,BladeArtS2C.CHAIN,60,0,bladeIn(p,"shikai"));
         // Those that touch the body reach half a player further than their radius. The rest of the kit hurts too soon, or has no fixed place.
         double touch=com.bleachmod.common.visual.WarningArea.PLAYER/2;
         accepted.warning=switch(kind){
@@ -150,10 +151,11 @@ public final class ElementalTechniqueService {
         SyncHelper.resources(p);
     }
     /** The sealed sword is still in that hand, in this world. */
-    private static java.util.function.BooleanSupplier sealedBlade(ServerPlayer p){
+    private static java.util.function.BooleanSupplier sealedBlade(ServerPlayer p){return bladeIn(p,"sealed");}
+    private static java.util.function.BooleanSupplier bladeIn(ServerPlayer p,String form){
         var dimension=p.level().dimension();
         return ()->p.isAlive() && !p.isRemoved() && !p.isSpectator() && p.level().dimension().equals(dimension)
-                && PlayerCapability.get(p).map(d->TechniqueProgression.equipped(p,d) && d.getCharacter().getActiveForm().equals("sealed")).orElse(false);
+                && PlayerCapability.get(p).map(d->TechniqueProgression.equipped(p,d) && d.getCharacter().getActiveForm().equals(form)).orElse(false);
     }
     /** As {@link #sealedBlade}, and nobody broke his guard: who is stunned does not finish a blow of bare hands. */
     private static java.util.function.BooleanSupplier freeHands(ServerPlayer p){var blade=sealedBlade(p);return ()->blade.getAsBoolean() && !stunned(p);}
@@ -201,7 +203,7 @@ public final class ElementalTechniqueService {
         c.controlled.add(t.getUUID());CONTROL_RECOVERY.put(t.getUUID(),c.owner.level().getGameTime()+80);
         boolean resistant=heavy(t);
         int lasts=resistant?Math.min(20,ticks):ticks;
-        return IceControlService.chill(c.owner,t,lasts,resistant?1:3,c.slot)?lasts:0;
+        return IceControlService.chill(c.owner,t,lasts,resistant?1:3,c.slot,!c.kind.equals("crescent_chain"))?lasts:0;
     }
     private static void effect(Cast c){
             int age=c.age();var p=c.owner;
@@ -270,8 +272,9 @@ public final class ElementalTechniqueService {
             }
             case "duel_control"->{if(age==6)targets(c,c.origin,5).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.88 && visible(c,t,c.origin)).min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(t->{int cold=chill(c,t,60);t.push(c.forward.x*.45,.1,c.forward.z*.45);t.hurtMarked=true;BladeArtService.shoved(c.art,t,cold==0?0:age+cold);});}
             case "crescent_chain"->{
-                if(age==8)targets(c,c.origin,12).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.92 && visible(c,t,c.origin)).min(Comparator.comparingDouble(p::distanceToSqr)).ifPresent(t->{c.hits.add(t.getUUID());chill(c,t,50);MasteryPracticeService.hurt(p,t,p.damageSources().playerAttack(p),10,c.slot);});
-                if(age>8 && age<42 && age%4==0)for(var t:targets(c,p.position(),12))if(c.hits.contains(t.getUUID()) && p.hasLineOfSight(t)){var delta=p.position().subtract(t.position());if(delta.length()>2){var v=delta.normalize().scale(.16);t.push(v.x,.03,v.z);t.hurtMarked=true;}chain(p,t);}
+                if(age==4)BladeArtService.aim(c.art,chained(c),chainEnd(c)); // only so that the picture knows where to fly: whom it takes is decided on the 8
+                if(age==8){var found=chained(c);if(found==null)BladeArtService.aim(c.art,null,chainEnd(c));else{c.hits.add(found.getUUID());int cold=chill(c,found,50);MasteryPracticeService.hurt(p,found,p.damageSources().playerAttack(p),10,c.slot);BladeArtService.caught(c.art,found,cold==0?0:age+cold);}}
+                if(age>8 && age<42 && age%4==0)for(var t:targets(c,p.position(),12))if(c.hits.contains(t.getUUID()) && p.hasLineOfSight(t)){var delta=p.position().subtract(t.position());if(delta.length()>2){var v=delta.normalize().scale(.16);t.push(v.x,.03,v.z);t.hurtMarked=true;}BladeArtService.pulled(c.art,t);}
             }
             case "ryusenka"->{
                 if(age>=6 && age<=19){
@@ -415,7 +418,10 @@ public final class ElementalTechniqueService {
             if(age%6==0)p.serverLevel().sendParticles(ParticleTypes.ASH,mob.getX(),mob.getY()+1,mob.getZ(),2,.2,.6,.2,.01);
         }
     }
-    private static void chain(ServerPlayer p,LivingEntity target){var a=p.getEyePosition();var b=target.getBoundingBox().getCenter();for(int i=0;i<=12;i++){var q=a.lerp(b,i/12.0);p.serverLevel().sendParticles(ParticleTypes.END_ROD,q.x,q.y,q.z,1,0,0,0,0);}}
+    /** The one the chain takes: the nearest ahead of where he threw it, with no wall between. */
+    private static LivingEntity chained(Cast c){return targets(c,c.origin,12).stream().filter(t->t.position().subtract(c.origin).normalize().dot(c.forward)>.92 && visible(c,t,c.origin)).min(Comparator.comparingDouble(c.owner::distanceToSqr)).orElse(null);}
+    /** Where it stops when there is nobody: a wall, or the end of its reach. */
+    private static Vec3 chainEnd(Cast c){Vec3 a=c.origin.add(0,1,0);return c.owner.level().clip(new ClipContext(a,a.add(c.forward.scale(12)),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,c.owner)).getLocation();}
     private static void iceCross(ServerPlayer p,Vec3 at){for(int i=-4;i<=4;i++){p.serverLevel().sendParticles(ParticleTypes.SNOWFLAKE,at.x+i*.25,at.y+1,at.z,3,.1,.1,.1,.02);p.serverLevel().sendParticles(ParticleTypes.END_ROD,at.x,at.y+1+i*.3,at.z,1,0,0,0,0);}}
     public static void tick(ServerPlayer p){var list=CASTS.get(p.getUUID());if(list==null)return;var d=PlayerCapability.get(p).orElse(null);boolean changed=false;
         for(var c:new ArrayList<>(list)){

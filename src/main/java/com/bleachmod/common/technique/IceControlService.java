@@ -19,9 +19,12 @@ public final class IceControlService {
         chill(owner, target, duration, amplifier, 0);
     }
     /** True when the slowness took. */
-    public static boolean chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier, int slot) {
+    public static boolean chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier, int slot) { return chill(owner, target, duration, amplifier, slot, true); }
+    /** {@code swirls}: false leaves out the particles of the slowness, for an art that draws its own cold. One which is already seen on the target stays seen, and the effect itself is the same. */
+    public static boolean chill(ServerPlayer owner, LivingEntity target, int duration, int amplifier, int slot, boolean swirls) {
         if (!TechniqueTargets.allowed(owner, target)) return false;
-        boolean applied = target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, amplifier));
+        var before = target.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        boolean applied = target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, amplifier, false, swirls || before != null && before.isVisible(), true));
         if (applied && slot > 0) MasteryPracticeService.control(owner, target, slot);
         if (!target.canFreeze()) return applied;
         if (TARGETS.values().stream().filter(l -> l.owners.containsKey(owner.getUUID())).count() >= 32

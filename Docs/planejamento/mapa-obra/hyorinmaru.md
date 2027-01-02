@@ -8,14 +8,15 @@ Só anime, visto na página do YouTube. Os tempos são do vídeo, em segundos. O
 
 | Código | Link (youtube.com/watch?v=) | Canal | Tipo | Cena e episódio | Trechos ampliados |
 |---|---|---|---|---|---|
-| GIN | P-EHB8ADbww | Anime Universe | fã | Contra Ichimaru. Ep. 48 (indicado no pedido), com cortes | 146-246, 266-344 |
+| GIN | P-EHB8ADbww | Anime Universe | fã | Contra Ichimaru. Ep. 48 (indicado no pedido), com cortes | 146-246, 266-344; visto inteiro em 02/01/2027, a cada 2,2 a 2,7 s; corrente em 275,7-300 |
 | SHA | nMZ6r2eit_0 | Lost Senpai | fã | Contra Shawlong. Episódio não confirmado | 30-75, 222-290, 318-348, 398-431 |
 | SHA2 | Q3Q_7ITwhjs | Dichi Zanpakutō | fã | Contra Shawlong | só folha geral |
 | AIZ | 0AlUUpYUtzI | ASLawliet | fã | Contra Aizen, na Central 46. Episódio não confirmado | 170-270 |
-| HAL | eB5pKhS9Ggs | Snowbaws Music | fã | Contra Halibel. Episódio não confirmado | 50-122, 146-200, 200-310, 330-510 |
+| HAL | eB5pKhS9Ggs | Snowbaws Music | fã | Contra Halibel. Episódio não confirmado | 50-122, 146-200, 200-310, 330-510; visto inteiro em 02/01/2027, a cada 2,2 s; Sennen em 361,5-376,5 |
 | HAL2 | HVvNHPQt6dA | ArtScifer | fã | Mesma luta | só folha geral |
-| KOGA | pZzCz1gwjDY | Lost Senpai | fã | Contra Koga e Dalk (Bount). Episódio não confirmado; não sei se é o 104 | 60-215 |
-| LUP | EXhvJNR-xJA | Lost Senpai | fã | Contra Luppi e Yammy | 100-137, 228-268 |
+| KOGA | pZzCz1gwjDY | Lost Senpai | fã | Contra Koga e Dalk (Bount). As fichas chamam de ep. 104, pelo nome de uma imagem da wiki; o vídeo não diz o número | 60-215; visto inteiro em 02/01/2027, a cada 1,5 a 2,1 s; corrente em 90,6-98,3 |
+| KAR | l5UcTkUbkLU | não anotado | fã | Ep. 132, pela comparação com quadros da wiki; 27,6 s. A corrente prende o braço, o gelo nasce nas voltas e ele puxa | visto inteiro em 02/01/2027, a cada 0,5 s; 7,1-8,7 |
+| LUP | EXhvJNR-xJA | Lost Senpai | fã | Contra Luppi e Yammy | 100-137, 228-268; visto inteiro em 02/01/2027, a cada 1,7 s; Sennen em 251,7-264 |
 | BAZ | 3G18V4j1IlM | Wavyylays | fã | TYBW, contra Bazz-B. Sem a fala de liberação, sem corrente, sem dragão | visto inteiro em 01/01/2027; 18-25, 36-134 |
 | CAN | xeFPm5t-ijc | Ivan Doktora | fã | TYBW, contra Cang Du. Sem a fala de liberação, sem corrente, sem dragão | visto inteiro em 01/01/2027; 15,6-25,4, 30-52, 92-101 |
 | RET | m4cmnq86_ho | vizmedia | oficial | TYBW, Bankai recuperada. **Dragão em 44,9 a 47,1 s, atrás dele**; fita de gelo no braço, 31 a 35 s; gelo que se parte, 63 a 69 s | visto inteiro em 01/01/2027; 0-3,8, 44,2-48,2, 58,8-68,6 |

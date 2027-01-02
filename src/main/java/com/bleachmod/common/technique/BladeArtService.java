@@ -58,6 +58,12 @@ public final class BladeArtService {
         if (until > 0) { a.held = target; a.size = until; a.targets = one; a.changed = true; }
         a.events.add(a.message(BladeArtS2C.HIT, until, one));
     }
+    /** The chain is on its way to that body, or to that place when there is nobody. */
+    static void aim(int id, LivingEntity target, Vec3 to) { var a = art(id); if (a == null) return; a.to = target == null ? to : target.position(); a.targets = target == null ? List.of() : List.of(target.getId()); a.changed = true; }
+    /** It holds that body, which is cold until that age; 0 when it was not chilled. */
+    static void caught(int id, LivingEntity target, int until) { var a = art(id); if (a == null) return; a.size = until; aim(id, target, null); a.events.add(a.message(BladeArtS2C.HIT, 0, a.targets)); }
+    /** It pulled that body on this tick. */
+    static void pulled(int id, LivingEntity target) { var a = art(id); if (a != null) a.events.add(a.message(BladeArtS2C.PULL, 0, List.of(target.getId()))); }
     /** The frost held a blow from there; null is from the owner's own feet. */
     static void touched(int id, Vec3 from) {
         var a = art(id); if (a == null || a.touched == a.level.getGameTime()) return; a.touched = a.level.getGameTime(); var feet = a.owner.position(); if (from == null) from = feet; var way = from.subtract(feet); if (way.lengthSqr() > 30 * 30) from = feet.add(way.normalize().scale(30));

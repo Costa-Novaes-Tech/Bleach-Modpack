@@ -65,8 +65,9 @@ public final class FrostHands {
         var way = new Vector3f((float) row[3] * side, (float) row[4], (float) row[5]).normalize();
         arm(event, p, at, in, side, p.getMainArm() == HumanoidArm.RIGHT);
         if (f != null && p.getOffhandItem().isEmpty()) {
-            var other = FrostChoreography.otherHand(f.kind(), f.age());
-            if (other != null) arm(event, p, new Vector3f((float) other[0] * side, (float) other[1] - (1 - f.weight()) * .6F, (float) other[2]), 1, -side, p.getMainArm() != HumanoidArm.RIGHT);
+            boolean chain = f.kind().equals(FrostChoreography.CHAIN);
+            var other = chain && FrostChoreography.otherHand(f.kind(), f.age()) != null ? FrostChoreography.chainHand(f.age(), CrescentThrow.tug(p.getId(), partial)) : FrostChoreography.otherHand(f.kind(), f.age());
+            if (other != null) { var hand = new Vector3f((float) other[0] * side, (float) other[1] - (1 - f.weight()) * .6F, (float) other[2]); arm(event, p, hand, 1, -side, p.getMainArm() != HumanoidArm.RIGHT); if (chain) CrescentThrow.seen(p, hand, partial); }
         }
         if (f != null && f.weight() >= 1 && FrostChoreography.sheathed(f.kind(), f.age())) { event.setCanceled(true); return true; }
         SteelHands.place(event, held, at, way, shown, 1);

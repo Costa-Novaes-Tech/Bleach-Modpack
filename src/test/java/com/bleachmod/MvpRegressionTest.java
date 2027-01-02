@@ -67,6 +67,8 @@ public final class MvpRegressionTest {
         test("The tail of the Bankai of Hyorinmaru passes behind its wings and never through them",com.bleachmod.common.visual.DaigurenRegression::behindTheWings);
         test("The chain of the Shikai of Hyorinmaru never stretches, sinks or stays behind",com.bleachmod.common.visual.CrescentRegression::chain);
         test("The release of the Shikai of Hyorinmaru raises the sword and gives the body back",com.bleachmod.common.visual.CrescentRegression::pose);
+        test("The crescent chain of the Shikai is the one of its grip, holds whom it takes and is straight only when it pulls",com.bleachmod.common.visual.CrescentRegression::thrown);
+        test("What is told about the crescent chain goes there and back whole",com.bleachmod.common.visual.CrescentRegression::told);
         test("The drawn ice dragon is whole on every tick, and stops, whitens and breaks when it should",com.bleachmod.common.visual.IceDragonPathRegression::run);
         test("Senkei forms four rows in a wave before Ikka is allowed",com.bleachmod.common.visual.SenkeiRegression::rowsFormInAWave);
         test("Ikka swords are in every target on the tick of the damage",com.bleachmod.common.visual.SenkeiRegression::everyTargetIsReachedOnTheHit);

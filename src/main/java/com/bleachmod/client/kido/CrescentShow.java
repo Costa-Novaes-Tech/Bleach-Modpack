@@ -28,12 +28,14 @@ final class CrescentShow {
     static boolean few() { return mc.options.particles().get() == ParticleStatus.MINIMAL; }
 
     static void draw(Body b, double now, boolean eyes) {
-        double off = away(b.stand[0], b.stand[1] + 1, b.stand[2]); if (off > NOTHING) return; far = off > FAR; near = 0; if (now - b.held < 1.6) { chain(b, now, eyes); if (!far && Double.isNaN(b.ended) && now - b.born > 4) cold(b, now, eyes); } marks(b, now, eyes); near = 0;
+        double off = away(b.stand[0], b.stand[1] + 1, b.stand[2]); if (off > NOTHING) return; far = off > FAR; near = 0; if (now - b.held < 1.6) { if (!CrescentThrow.thrown(b.id, now)) chain(b, now, eyes); if (!far && Double.isNaN(b.ended) && now - b.born > 4) cold(b, now, eyes); } marks(b, now, eyes); near = 0;
     }
 
     // ---- steel ----
     private static final double[] D = new double[3], U = new double[3];
     private static void steel(KidoMesh m, double heat, double lit, double ink, double off) { put(m, STEEL, KidoMaterial.WHITE, 0, 0, 0, heat, lit, 0); if (!far) put(m, INK, KidoMaterial.WHITE, 0, 0, ink(ink, off, 0), 0, .25 + .75 * lit, 0); }
+    /** How much of the sun the flat side of the crescent gives back to who looks. */
+    static double glint(double[] p, double[] n) { double ex = cx - p[0], ey = cy - p[1], ez = cz - p[2], el = Math.max(1e-6, Math.sqrt(ex * ex + ey * ey + ez * ez)), t = 2 * (ex * n[0] + ey * n[1] + ez * n[2]) / el, g = Math.max(0, (n[0] * t - ex / el) * sun.x + (n[1] * t - ey / el) * sun.y + (n[2] * t - ez / el) * sun.z); return beam * Math.pow(g, 18); }
     private static void chain(Body b, double now, boolean eyes) {
         var c = b.chain; var at = c.at; if (c.out < .05 || Double.isNaN(b.born)) return; double lit = Math.max(.28, SealedArts.light(mc, at[4][0], at[4][1] + .3, at[4][2])); int last = CrescentChain.NODES - 2;
         for (int i = 0; i < last; i++) { double shown = clamp(c.out - i); if (shown < .2) continue; double[] p = at[i], q = at[i + 1]; double x = (p[0] + q[0]) / 2, y = (p[1] + q[1]) / 2, z = (p[2] + q[2]) / 2, off = away(x, y, z); if (off < (eyes ? .22 : .12)) continue; double l = CrescentChain.PITCH * 1.46 * c.size;
@@ -41,7 +43,7 @@ final class CrescentShow {
         double[] p = at[last], q = at[last + 1]; double shown = clamp(c.out / 2), off = away(p[0], p[1], p[2]); if (off < (eyes ? .35 : .15)) return; double dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2], l = Math.max(1e-6, Math.sqrt(dx * dx + dy * dy + dz * dz)); dx /= l; dy /= l; dz /= l;
         // Its flat side is to the front and turns a little, as what hangs from a chain does; on the ground it lies on it.
         double flat = 1 - Math.abs(dy), turn = still ? .35 : .35 + .55 * Math.sin(now * .027 + b.id), fx = b.stand[5] * Math.cos(turn) + b.stand[3] * Math.sin(turn), fz = b.stand[6] * Math.cos(turn) + b.stand[4] * Math.sin(turn); double nx = fx * (1 - flat), ny = flat, nz = fz * (1 - flat), d = nx * dx + ny * dy + nz * dz; nx -= dx * d; ny -= dy * d; nz -= dz * d; d = Math.sqrt(nx * nx + ny * ny + nz * nz); if (d < 1e-3) { nx = b.stand[3]; ny = 0; nz = b.stand[4]; d = 1; } nx /= d; ny /= d; nz /= d;
-        double w = CrescentChain.WIDE * shown * c.size, ex = cx - p[0], ey = cy - p[1], ez = cz - p[2], el = Math.max(1e-6, Math.sqrt(ex * ex + ey * ey + ez * ez)), t = 2 * (ex * nx + ey * ny + ez * nz) / el, g = Math.max(0, (nx * t - ex / el) * sun.x + (ny * t - ey / el) * sun.y + (nz * t - ez / el) * sun.z), shine = beam * Math.pow(g, 18);
+        double w = CrescentChain.WIDE * shown * c.size, shine = glint(p, new double[]{nx, ny, nz});
         at(p[0], p[1], p[2]); axes(dx * w, dy * w, dz * w, nx * w, ny * w, nz * w, (dy * nz - dz * ny) * w, (dz * nx - dx * nz) * w, (dx * ny - dy * nx) * w); steel(MOON, .45 * shine, Math.min(1, lit + .25 * shine), .0085, off); if (shine > .5 && !still && !far) sparkle(p[0] + dx * w * .3, p[1] + dy * w * .3, p[2] + dz * w * .3, .30, (shine - .5) * 1.2);
     }
 

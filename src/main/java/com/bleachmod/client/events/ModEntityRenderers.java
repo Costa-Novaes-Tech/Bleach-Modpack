@@ -75,6 +75,7 @@ public class ModEntityRenderers {
             if (renderer instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer playerRenderer) {
                 playerRenderer.addLayer(new com.bleachmod.client.particle.HakuteikenLight.Anchor(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.kido.DaigurenBody.Anchor(playerRenderer));
+                playerRenderer.addLayer(new com.bleachmod.client.kido.CrescentThrow.Anchor(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.berserk.BerserkSkinLayer(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.model.JinzenSeatLayer(playerRenderer));
                 playerRenderer.addLayer(new com.bleachmod.client.model.EyepatchLayer(playerRenderer));

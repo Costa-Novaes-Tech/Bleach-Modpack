@@ -15,13 +15,15 @@ public final class FrostChoreography {
 
     /** The thrust that sends the ice dragon: the only one here that belongs to the Shikai. */
     public static final String DRAGON = "ice_dragon";
+    /** The chain of the Shikai: taken, swung, thrown, pulled and taken back. */
+    public static final String CHAIN = "crescent_chain";
 
     private FrostChoreography() { }
 
     public static boolean frost(String kind) { return length(kind) > 0; }
     /** Ticks of the picture only; how long the technique holds its owner stays with the server. 0 for what is not one of them. */
     public static int length(String kind) {
-        return switch (kind) { case "front_cut", "wide_cut", "duel_control" -> 18; case "frost_armor", DRAGON -> 19; default -> 0; };
+        return switch (kind) { case "front_cut", "wide_cut", "duel_control" -> 18; case "frost_armor", DRAGON -> 19; case CHAIN -> 60; default -> 0; };
     }
     public static boolean sheathed(String kind, double age) { return kind.equals("front_cut") && age < SHEATHED_TO; }
     /** How far the trunk gives to a held blow, in radians; {@code since} is in ticks after it, NaN or negative for none. */
@@ -132,9 +134,33 @@ public final class FrostChoreography {
     private static double shake(double t, double speed) { return t > 0 && t < 9 ? Math.sin(t * speed) * Math.exp(-t / 5) : 0; }
     private static double[] sending(double t) { var now = keys(SEND, t); now[12] += .018 * shake(t, 5.1); return now; }
 
+    // The chain (ep. 104, 90.7 to 92.3 s; ep. 132, 7.3 to 8.6 s): the free hand holds it up before his chest, goes over his head with it and lets it go with his whole weight; then he stands wide and low, and pulls with that arm.
+    private static final double LOOSE = CrescentPath.LOOSE;
+    private static final double[][] CAST;
+    static {
+        double[] arm = v(.52, -.42, -.66), blade = v(.52, -.46, -.62);
+        CAST = new double[][]{rest(0),
+            row(1.7, OUT, v(.48, -.10, -.80), v(-.16, .80, -.10), v(.40, .10, -.80), -.22, .04, -.34, .12, .36, .12, .10, .07),
+            row(3.5, SOFT, arm, v(-.34, -.16, .96), blade, -.52, -.08, -.56, .14, .34, .14, 0, .12),
+            row(5.2, IN, arm, v(.06, .98, .14), blade, .46, .26, -.74, .14, .78, .12, 0, .24),
+            row(7.4, OUT, arm, v(.10, .97, -.18), blade, .40, .22, -.74, .16, .80, .14, 0, .25),
+            row(11, SOFT, arm, v(-.16, .88, -.34), blade, .02, -.04, -.68, .24, .82, .20, 0, .27),
+            row(LOOSE, SOFT, arm, v(-.16, .88, -.34), blade, .02, -.06, -.68, .24, .82, .20, 0, .27),
+            row(LOOSE + 3, SOFT, v(.46, -.10, -.80), v(-.30, .84, .10), v(.40, .20, -.72), .06, .02, -.46, .14, .52, .14, 0, .13),
+            row(LOOSE + 10, SOFT, v(.40, .16, -.86), v(-.22, .84, -.14), v(.14, .60, -.60), -.02, .06, -.30, .08, .30, .08, .06, .06),
+            rest(60)};
+    }
+    /** {@code tug}: how hard he pulls: the arm comes back and the trunk goes with it. */
+    private static double[] casting(double t, double tug) { var now = keys(CAST, t); double[] back = v(-.62, .18, -.52); for (int i = 0; i < 3; i++) now[5 + i] += (back[i] - now[5 + i]) * .85 * tug; now[11] += .34 * tug; now[12] -= .14 * tug; now[13] -= .10 * tug; now[18] += .05 * tug; return now; }
+    /** His body while he throws and pulls. */
+    public static Stance chain(double age, double tug, float sign) { return !(age > 0) || age >= length(CHAIN) ? stance(CHAIN, -1, sign) : stance(casting(age, tug), age, length(CHAIN), sign); }
+    /** The rotation of the free arm alone, along (right, ahead, up) of his body for who holds the sword in the right hand. */
+    public static Vec3 reach(double right, double ahead, double up, float sign) { return mirror(limb(right, ahead, up), sign); }
+
     private static double[] sheet(String kind, double t) {
         return switch (kind) {
             case DRAGON -> sending(t);
+            case CHAIN -> casting(t, 0);
             case "front_cut" -> drawn(t);
             case "wide_cut" -> t < 3.9 ? keys(WIDE_WIND, t) : t > 12 ? keys(new double[][]{sweeping(12), rest(18)}, t) : sweeping(t);
             case "frost_armor" -> keys(COAT, t);
@@ -219,6 +245,15 @@ public final class FrostChoreography {
         hand(12, SOFT, .29, .80, -.42, -.22, .94, .26), idle(18.5)};
     private static double[] sendingHand(double t, double[] rest) { var now = filled(SEND_HAND, t, rest); double k = .012 * shake(t, 5.3); now[2] += k; now[3] += k; return now; }
 
+    private static final double[][] CAST_HAND = {
+        idle(0), hand(1.7, OUT, .62, .78, -.42, .22, .74, .46), hand(3.5, SOFT, .68, .70, -.40, .46, .60, .50), hand(5.2, IN, .66, .74, -.44, .50, .58, .46),
+        hand(LOOSE, SOFT, .64, .76, -.42, .40, .66, .48), idle(56)};
+    private static final double[][] CAST_OTHER = {
+        other(0, SOFT, -.45, .50, -1.1), other(1.7, OUT, -.36, 1.0, -.36), other(3.5, SOFT, -.62, .86, .20), other(5.2, IN, -.20, .94, 0), other(7.2, OUT, -.22, .92, -.26), other(11, SOFT, -.34, .86, -.33),
+        other(LOOSE, SOFT, -.34, .86, -.33), other(LOOSE + 3, SOFT, -.34, .84, -.22), other(LOOSE + 9, SOFT, -.32, .76, -.30), other(LOOSE + 12.5, SOFT, -.45, .50, -1.1)};
+    /** His free hand with the chain in it, through his own eyes. */
+    public static double[] chainHand(double age, double tug) { var now = keys(CAST_OTHER, age); return new double[]{now[2] - .05 * tug, now[3] - .05 * tug, now[4] + .17 * tug}; }
+
     static double[] filled(double[][] rows, double t, double[] rest) {
         var full = new double[rows.length][];
         for (int i = 0; i < rows.length; i++) {
@@ -232,6 +267,7 @@ public final class FrostChoreography {
     public static double[] firstPerson(String kind, double age, double[] rest) {
         double[] now = switch (kind) {
             case DRAGON -> sendingHand(age, rest);
+            case CHAIN -> filled(CAST_HAND, age, rest);
             case "front_cut" -> filled(DRAW_HAND, age, rest);
             case "wide_cut" -> age < 3.9 ? filled(WIDE_HAND, age, rest) : age > 12 ? filled(new double[][]{wideHand(12), idle(18)}, age, rest) : wideHand(age);
             case "frost_armor" -> filled(COAT_HAND, age, rest);
@@ -241,6 +277,7 @@ public final class FrostChoreography {
     }
     /** Where the free hand is, right handed, or null when this art does not use it. */
     public static double[] otherHand(String kind, double age) {
+        if (kind.equals(CHAIN)) return age < .3 || age > LOOSE + 12.5 ? null : chainHand(age, 0);
         if (!kind.equals("duel_control") || !(age > 1) || age >= 15) return null;
         var now = keys(SHOVE_OTHER, age); return new double[]{now[2], now[3], now[4]};
     }

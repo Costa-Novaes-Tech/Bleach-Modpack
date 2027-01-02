@@ -27,15 +27,16 @@ def keep(name, V, F, heat, P, ink=1., last=.5, flat=False, edge=None):
 steel = lambda k: 2 * k - .6  # the steel reads the channel as it is: from 0, dark, to 1, white
 
 # ---- one link: an oval ring, 1 long and .64 wide; x along the chain, z across it ----
-def link(k=12, m=6, half=(.5, .32), thick=.088):
+def link(k=12, m=6, half=(.5, .32), thick=.088, name='cr_link'):
     V, F, H, P = [], [], [], []
     for i in range(k):
         a = 2 * math.pi * i / k; c, s = math.cos(a), math.sin(a); p = np.array((half[0] * math.copysign(abs(c) ** .72, c), 0, half[1] * math.copysign(abs(s) ** .72, s))) * (1 - thick / .5); n = nrm((c * half[1], 0, s * half[0]))
         for j in range(m): b = 2 * math.pi * (j + .5) / m; V.append(p + n * math.cos(b) * thick + np.array((0, math.sin(b) * thick, 0))); P.append((i * .3, j * .5))
     for i in range(k):
         for j in range(m): w, q = (i + 1) % k, (j + 1) % m; F.append((i * m + j, i * m + q, w * m + q, w * m + j)); up = abs(math.sin(2 * math.pi * (j + 1) / m)); H.append(steel(.14 + .34 * up + .26 * (i % 6 in (1, 2))))
-    keep('cr_link', V, F, H, P, last=.8, flat=True)
+    keep(name, V, F, H, P, last=.8, flat=True)
 link()
+link(8, 4, thick=.098, name='cr_loop')  # the same link for the long chain, from a few blocks on
 
 # ---- the crescent: 1 wide from point to point; the ring of the chain is at the origin and it hangs towards x; y is its thickness, z goes from point to point ----
 def crescent(n=24):
