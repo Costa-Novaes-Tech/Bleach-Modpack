@@ -1,4 +1,6 @@
-# Senbonzakura selada: ficha de produção (30/12/2026)
+# Senbonzakura selada: ficha de produção (30/12/2026, corrigida em 02/01/2027)
+
+> **O que vale hoje está na seção 12.** Ela corrige as cores, a guarda, os quatro golpes e a Lâmina Imóvel, depois da conferência com a obra vista inteira. As seções 1 a 11 ficam como registro de 30/12.
 
 **Estado:** aprovado pelo usuário em 30/12 com as recomendações (SS-1 A, SS-2 sim, SS-3 tendão, SS-4 em pé, SS-5 sim); no jogo desde 30/12, a testar pelo usuário. Como ficou: seção 11.
 **Dois ajustes na aprovação:** no Corte Único fica só o fio do arco, com o miolo quase vazio (cheio, parecia "Shikai branca"); no Corte do Tendão sai o anel com pontas e o destaque vai para os cortes nos tornozelos. O texto e a prancha abaixo são de antes desses ajustes.
@@ -213,7 +215,7 @@ A chegada nas costas é vantagem real: quem é atravessado perde a mira por um i
 ## 11. Como ficou no jogo (30/12)
 ![Antes, desenho e agora](jogo-antes-desenho-agora.jpg)
 
-[Sequência em primeira pessoa e de lado](jogo-sequencia.jpg) · Vídeos gravados no jogo: [Corte Único](jogo-1-corte-unico.mp4), [Senka](jogo-2-senka.mp4), [Corte do Tendão](jogo-3-corte-do-tendao.mp4), [Lâmina Imóvel](jogo-4-lamina-imovel.mp4)
+As duas imagens desta seção são de 30/12, antes das correções da seção 12. [Sequência em primeira pessoa e de lado](jogo-sequencia.jpg) · Vídeos, já com as correções: [Corte Único](jogo-1-corte-unico.mp4), [Senka](jogo-2-senka.mp4), [Corte do Tendão](jogo-3-corte-do-tendao.mp4), [Lâmina Imóvel](jogo-4-lamina-imovel.mp4)
 
 | Parte | Onde |
 |---|---|
@@ -237,3 +239,61 @@ A chegada nas costas é vantagem real: quem é atravessado perde a mira por um i
 **Não testado:** placa de vídeo real, Oculus com pacote de shader, segundo jogador, outro jogador como alvo, terreno irregular, inimigo que salta (slime) preso.
 
 **Limites conhecidos:** quem é cortado pela 1 só vê a linha no próprio peito; a 4 quase some a 24 blocos.
+
+## 12. Correções de 02/01/2027, depois da conferência com a obra
+Aprovadas pelo usuário em 01/01 (lista da conferência) e em 02/01 (sem luz do mundo, Tendão em corrida, clique mais cedo e R-3). Nenhum dano, custo, recarga, alcance ou tick de dano mudou. Regras novas: **R-1** e **R-3**, as duas na Lâmina Imóvel.
+
+[Antes e agora, no jogo](jogo-correcoes-antes-agora.jpg) · Vídeos já desta versão: [Corte Único](jogo-1-corte-unico.mp4), [Senka](jogo-2-senka.mp4), [Corte do Tendão](jogo-3-corte-do-tendao.mp4), [Lâmina Imóvel](jogo-4-lamina-imovel.mp4), [espada, soco e flecha na guarda](jogo-4-lamina-imovel-r3.mp4)
+
+### A espada
+| Parte | Como ficou | Cena |
+|---|---|---|
+| Cabo | Fita lilás cruzada sobre losangos dourados | Guerra ep. 4, 97 s |
+| Guarda | Dourado pálido. Moldura comprida, barra da lâmina até cada ponta e dentes que quebram as quatro janelas; gola alta na lâmina | Guerra ep. 23, 21,2 a 21,6 s; eps. 5 e 198 |
+| Lâmina | Metade do dorso quase preta, têmpera azul-aço, fio claro. Uma curva em 18 partes no lugar dos quatro degraus; mesmo comprimento e largura | Guerra eps. 4 e 23 |
+| Bainha | Lilás, com boca branca. Igual em todas as formas | eps. 197 e 198 |
+
+O cabo é o mesmo nas três formas: na Shikai só a lâmina se desfaz (Guerra, Äs Nödt), e a espada que ele solta na Bankai e a que ele pega no Senkei têm o mesmo cabo lilás e a guarda dourada (eps. 54 a 59). Shikai, Bankai e Senkei ganharam cabo e guarda novos; a do Senkei, também a lâmina. As lâminas rosa da Shikai e da Bankai ficam para a vez delas. A Hakuteiken não mudou.
+
+### Os golpes
+| | Corpo | Imagem | Ticks |
+|---|---|---|---|
+| **Corte Único** | Corta, e o fim do movimento já é a boca da bainha: guarda a espada com a mão livre nela e fica de pé sem olhar. Saca de novo no fim | Leque claro só do tamanho da lâmina; linha fina a 8 blocos; no alvo, só um risco e o vermelho do dano. No **clique da bainha** todos abrem juntos, com um traço fino de tinta para cima | Dano de 8 a 14, como antes. Clique no 16, ainda dentro do vermelho do dano, para ler como um golpe só. Espada na bainha até o 28. O jogador ataca a partir do 28, como antes |
+| **Senka** | Igual | Passagem: **um borrão largo**, preto com a faixa branca do cachecol, da altura do corpo, que se apaga para trás. Acerto final: **anel de pincel** em três traços, junto com o X | Iguais |
+| **Corte do Tendão** | Lâmina em pé à frente, com o **brilho em cruz** correndo da guarda à ponta. Ele **some** e corre de alvo em alvo, em zigue-zague. Em cada corte aparece **o corpo dele**, agachado numa passada longa, com a lâmina rente ao chão na altura do tornozelo; volta ao mesmo lugar com a lâmina alta, na altura do rosto | Nada é arremessado. Um borrão escuro liga um corpo ao outro, grosso no caminho e fino onde ele está. Um corte curto em cada tornozelo, um depois do outro; até seis passagens, e os demais são marcados no dano. Com um alvo só, os dois tornozelos. Sem alvo, cruza a área e volta | Brilho de 1,8 a 6,2. Some do 6,6 ao 12,7 (0,3 s). Cada corpo aparece 0,35 tick antes do corte, fica inteiro até 1,3 depois e some até 2,5. O último corte é no 12, o tick do dano, como antes |
+| **Lâmina Imóvel** | Igual | Ar limpo na espera. No choque, **estrela de quatro pontas** e um estouro branco de ar atrás da lâmina, com som de aço. O arco no chão continua, porque diz a área | Iguais. Regra R-3, abaixo |
+
+- **R-1:** golpe segurado pela Lâmina Imóvel não empurra nem levanta quem segura, nem flecha com Soco. Golpe pelas costas, explosão e o que passa da guarda empurram como antes. A Guarda de pétalas da Shikai não mudou.
+- **O corpo na corrida é o modelo do próprio jogador**, com roupa, bainha e espada, desenhado em outro lugar. Sem ele, o borrão parecia uma mancha e não se sabia quem passava.
+- **A corrida do Tendão é só imagem.** No servidor ele não sai do lugar, não fica invulnerável e pode ser atingido. O servidor avisa no tick 4 quem está na área, para a imagem saber por onde passar; quem é ferido continua sendo decidido no 12. Com movimento reduzido ele não some: o corte é feito no lugar e os tornozelos abrem em sequência.
+- **R-3 (02/01/2027), só na selada.** De frente, lâmina, arma ou mão nua **não passa**: sem dano, sem vermelho, sem tremor, sem empurrão e sem o que o golpe carrega (veneno, fogo, lentidão, prisão do Tendão). De frente, o que viaja (flecha, tiro, Kidō, Cero, fogo, gelo, pétalas) continua segurando 45%. Pelas costas, explosão e o que ignora escudo, como antes. Duração, custo e recarga iguais. A Guarda de pétalas da Shikai fica em 45%.
+  - A fonte de dano não diz se é espada ou fogo, então cada técnica é julgada pelo nome, em `Contact`. Técnica que ninguém julgou conta como 45%, e um teste falha até alguém decidir.
+  - Golpes de missão (chefes e Hollows de missão) usam uma fonte própria, que nenhuma guarda reconhecia. A Lâmina Imóvel passou a reconhecer; a guarda comum e a da Shikai, não.
+  - Golpe parado não conta como ferida para o vínculo.
+- **Não entrou a R-2** (dano no clique).
+- **Sem luz do mundo.** O usuário viu a Senka com o cenário clareando e decidiu que um golpe simples não leva isso. A força vem do corpo, da lâmina e do tempo entre cortar e abrir.
+
+### Onde mora
+| Parte | Onde |
+|---|---|
+| Espada | `gerador/espada.py` gera `senbonzakura_sealed.png` e os quatro modelos |
+| Formas novas | `gerador/formas.py` acrescenta `sb_blur`, `sb_brush`, `sb_fan`, `sb_star`, `sb_cross` e `sb_gust` a `kido/senbonzakura.kdm`, sem tocar nas de `malhas.py` |
+| Golpes | `SteelShow`, `SteelArts` (clique e abertura), `SteelChoreography` (poses, `CLICK`, `free`), `SignatureActionVisuals` |
+| Corrida do Tendão | `SteelArts.route` e `away`, `SteelShow.run`, `SteelGhost` (o corpo em cada corte), `SteelChoreography.crouched`, `SenbonArtService.aim`. Protocolo de rede **2.68**: o aviso do tick 4 é novo para o cliente |
+| R-1 e R-3 | `SenbonzakuraTechniqueService` (`standsFirm`, `parries`, `parried`), `CombatEvents` (`knocked`, `parried`), `Contact` |
+
+### Conferido em 02/01/2027, sobre `c20cc61f`
+- **Testes:** 1.032 de jogo e 328 de regressão, todos passando, depois da última edição do código.
+- **No jogo:** cada golpe de lado, em primeira pessoa, de noite, com o shader do projeto, com movimento reduzido e canhoto; o Tendão também de cima, com um alvo e sem nenhum.
+- **Custo** (uma rodada de cada versão, em 60 quadros por segundo, tempo do quadro em ms):
+
+| Cena | Típico, antes → agora | Pior, antes → agora |
+|---|---|---|
+| Corte Único, 1ª pessoa | 5,31 → 5,32 | 7,09 → 7,92 |
+| Corte Único, de lado | 3,41 → 3,42 | 4,72 → 4,52 |
+| Senka | 3,35 → 3,44 | 5,23 → 5,03 |
+| Corte do Tendão | 3,47 → 3,58 | 5,54 → 5,55 |
+| Lâmina Imóvel, 1ª pessoa | 5,34 → 5,35 | 7,31 → 7,13 |
+| Lâmina Imóvel, de lado | 3,57 → 3,45 | 5,05 → 5,12 |
+
+- **Não testado:** dois jogadores de verdade em rede, golpe pelas costas visto em vídeo (o teste automático cobre), outros pacotes de shader e o custo com shader.

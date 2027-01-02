@@ -30,8 +30,13 @@ import java.util.*;
 public final class SenbonSealedGameTests {
     private record Told(int tick, SenbonArtS2C message) { }
     private static PlayerData data(FakePlayer p) { return PlayerCapability.get(p).orElseThrow(() -> new IllegalStateException("Missing capability")); }
-    private static FakePlayer player(GameTestHelper h, List<Told> told) {
-        var id = UUID.randomUUID(); var p = new FakePlayer(h.getLevel(), new GameProfile(id, "Steel" + id.toString().substring(0, 8))); var at = h.absolutePos(new BlockPos(2, 2, 2));
+    private static FakePlayer player(GameTestHelper h, List<Told> told) { var id = UUID.randomUUID(); return player(h, told, new FakePlayer(h.getLevel(), new GameProfile(id, "Steel" + id.toString().substring(0, 8)))); }
+    /** Forge makes its fake player invulnerable, and no blow would ever ask the guard: this one is struck as any player is, and says whether the blow got in. */
+    private static FakePlayer struck(GameTestHelper h, List<Told> told) {
+        var id = UUID.randomUUID(); return player(h, told, new FakePlayer(h.getLevel(), new GameProfile(id, "Steel" + id.toString().substring(0, 8))) { @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource by, float amount) { return ForgeHooks.onPlayerAttack(this, by, amount); } });
+    }
+    private static FakePlayer player(GameTestHelper h, List<Told> told, FakePlayer p) {
+        var at = h.absolutePos(new BlockPos(2, 2, 2));
         p.setPos(at.getX() + .5, h.getLevel().getMaxBuildHeight() - 90, at.getZ() + .5); p.setYRot(0); p.setXRot(0); p.setNoGravity(true); p.setOnGround(true); GameTestStage.around(h, p.position(), 32);
         var d = data(p); d.initializeShinigami(); d.getCharacter().bindZanpakuto("senbonzakura"); d.getSkills().get("zanpakuto").setLevel(2); d.getCharacter().grantOwnedKit();
         d.getCharacter().unlockForm("shikai"); for (String f : List.of("sealed", "shikai")) d.getCharacter().setMastery("zanpakuto", f, 100); d.getCharacter().setActiveForm("zanpakuto", "sealed");
@@ -228,6 +233,17 @@ public final class SenbonSealedGameTests {
         });
     }
 
+    @GameTest(template = "empty", batch = "steel_tendon_run", timeoutTicks = 50)
+    public static void tendonCutTellsWhomHeRunsThroughBeforeItHurtsAndHeNeverMoves(GameTestHelper h) {
+        var told = new ArrayList<Told>(); var p = player(h, told); floor(h, p, 14); var near = target(h, p, 0, 5); var side = target(h, p, 2, 6); var outside = target(h, p, 0, 13); tendon(h, p); var from = p.position();
+        h.onEachTick(() -> h.assertTrue(p.position().equals(from) && !p.isInvulnerable() && !p.isInvisible(), "Only his image may go"));
+        h.runAfterDelay(11, () -> h.assertTrue(wound(near) == 0 && wound(side) == 0, "Hurt before its tick"));
+        h.runAfterDelay(16, () -> {
+            var aimed = of(told, SenbonArtS2C.TENDON).stream().filter(m -> m.message().size() == 0 && !m.message().targets().isEmpty()).toList();
+            h.assertTrue(!aimed.isEmpty() && aimed.get(0).message().age() == 4 && new HashSet<>(aimed.get(0).message().targets()).equals(Set.of(near.getId(), side.getId())), "AIMED: " + aimed);
+            h.assertTrue(near(wound(near), 7 / 3F) && near(wound(side), 7 / 3F) && wound(outside) == 0, "Damage: " + wound(near) + " " + wound(side) + " " + wound(outside)); done(h, p, told, near, side, outside);
+        });
+    }
     @GameTest(template = "empty", batch = "steel_tendon_sound", timeoutTicks = 120)
     public static void eachBlowOfTheTendonCutIsHeardOnce(GameTestHelper h) {
         var told = new ArrayList<Told>(); var p = player(h, told); floor(h, p, 12); p.setXRot(17); var a = target(h, p, 0, 5); var b = target(h, p, 1.5, 5); a.setSilent(true); b.setSilent(true); var heard = GameTestStage.hear(h, p.position(), 16); cast(h, p, 3);
@@ -277,6 +293,67 @@ public final class SenbonSealedGameTests {
             h.assertTrue(SenbonzakuraTechniqueService.protection(p, p.damageSources().mobAttack(front)) == 0 && !SenbonzakuraTechniqueService.ward(p) && SenbonArtService.running(p) == 0 && of(told, SenbonArtS2C.END).isEmpty(), "The guard outlived its ticks");
             h.assertTrue(of(told, SenbonArtS2C.STILL).get(0).message().size() == 60, "STILL does not last sixty"); done(h, p, told, front, back);
         });
+    }
+
+    /** One blow as the game gives it: the hurt first, and the push after it on the same tick. */
+    private static Vec3 pushed(FakePlayer p, LivingEntity by) {
+        p.setDeltaMovement(Vec3.ZERO); ForgeHooks.onLivingHurt(p, p.damageSources().mobAttack(by), 10); p.knockback(.4, by.getX() - p.getX(), by.getZ() - p.getZ()); return p.getDeltaMovement();
+    }
+    @GameTest(template = "empty", batch = "steel_still_firm", timeoutTicks = 100)
+    public static void stillBladeIsNotPushedNorLiftedByABlowItHeld(GameTestHelper h) {
+        var told = new ArrayList<Told>(); var p = player(h, told); var front = target(h, p, 0, 3); var back = target(h, p, 0, -3);
+        h.assertTrue(pushed(p, front).length() > .1, "The blow of this test pushes nobody"); cast(h, p, 4);
+        h.runAfterDelay(10, () -> h.assertTrue(pushed(p, front).equals(Vec3.ZERO), "A held blow moved its owner: " + p.getDeltaMovement()));
+        h.runAfterDelay(20, () -> h.assertTrue(pushed(p, back).length() > .1, "A blow from behind must still push"));
+        h.runAfterDelay(30, () -> { // an arrow with Punch pushes without asking
+            p.setDeltaMovement(.02, 0, .01); SenbonzakuraTechniqueService.tick(p, data(p)); ForgeHooks.onLivingHurt(p, p.damageSources().mobAttack(front), 10); p.push(0, .1, -1.2); p.hurtMarked = true; SenbonzakuraTechniqueService.tick(p, data(p));
+            h.assertTrue(p.getDeltaMovement().distanceTo(new Vec3(.02, 0, .01)) < 1e-9 && !p.hurtMarked, "A held arrow moved its owner: " + p.getDeltaMovement());
+        });
+        h.runAfterDelay(70, () -> { h.assertTrue(!SenbonzakuraTechniqueService.ward(p) && pushed(p, front).length() > .1, "It stands firm after the guard"); done(h, p, told, front, back); });
+    }
+
+    /** Whether the blow was stopped whole before it became a wound. */
+    private static boolean stopped(FakePlayer p, net.minecraft.world.damagesource.DamageSource by) { return MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingAttackEvent(p, by, 10)); }
+    private static float taken(FakePlayer p, net.minecraft.world.damagesource.DamageSource by) { var e = new LivingHurtEvent(p, by, 10); MinecraftForge.EVENT_BUS.post(e); return e.getAmount(); }
+    /** Somebody else with a sword of his own, who looks at the guard from there. */
+    private static FakePlayer rival(GameTestHelper h, FakePlayer p, String identity, String form, double z) {
+        var id = UUID.randomUUID(); var q = new FakePlayer(h.getLevel(), new GameProfile(id, "Rival" + id.toString().substring(0, 8))); q.setPos(p.getX(), p.getY(), p.getZ() + z); q.setYRot(z > 0 ? 180 : 0); q.setNoGravity(true); q.setOnGround(true);
+        var d = data(q); d.initializeShinigami(); d.getCharacter().bindZanpakuto(identity); d.getCharacter().unlockForm(form); d.getCharacter().setActiveForm("zanpakuto", form); return q;
+    }
+    /** The same damage source, dealt by that technique. */
+    private static boolean technique(FakePlayer p, FakePlayer by, int slot) { Boolean[] stopped = {null}; java.util.function.Consumer<net.minecraftforge.event.entity.living.LivingAttackEvent> seen = e -> { if (e.getEntity() == p) stopped[0] = e.isCanceled(); };
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, true, net.minecraftforge.event.entity.living.LivingAttackEvent.class, seen); try { MasteryPracticeService.hurt(by, p, by.damageSources().playerAttack(by), 10, slot); } finally { MinecraftForge.EVENT_BUS.unregister(seen); } if (stopped[0] == null) throw new GameTestAssertException("The blow never reached the guard"); return stopped[0]; }
+    @GameTest(template = "empty", batch = "steel_still_whole", timeoutTicks = 100)
+    public static void stillBladeStopsSteelAndHandsWholeAndHoldsAPartOfTheRest(GameTestHelper h) {
+        var told = new ArrayList<Told>(); var p = struck(h, told); var front = target(h, p, 0, 2); var back = target(h, p, 0, -2);
+        var blade = rival(h, p, "ryujin_jakka", "sealed", 2); var fire = rival(h, p, "ryujin_jakka", "shikai", 2); var behind = rival(h, p, "ryujin_jakka", "sealed", -2); cast(h, p, 4);
+        h.runAfterDelay(10, () -> {
+            p.setDeltaMovement(Vec3.ZERO); SenbonzakuraTechniqueService.tick(p, data(p));
+            h.assertTrue(stopped(p, p.damageSources().mobAttack(front)), "A bare hand went through"); front.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_SWORD)); h.assertTrue(stopped(p, p.damageSources().mobAttack(front)), "A sword went through");
+            p.knockback(.4, 0, 2); h.assertTrue(p.getDeltaMovement().equals(Vec3.ZERO), "A stopped blow pushed: " + p.getDeltaMovement());
+            h.assertTrue(stopped(p, com.bleachmod.common.quest.MissionDifficultyService.missionAttack(front)) && stopped(p, blade.damageSources().playerAttack(blade)), "A blow of a mission or of a player went through");
+            h.assertTrue(technique(p, blade, 1) && technique(p, blade, 3) && !technique(p, fire, 1) && !technique(p, fire, 2), "Steel and a fist stop, fire does not: " + technique(p, blade, 1) + technique(p, blade, 3) + technique(p, fire, 1) + technique(p, fire, 2));
+            h.assertTrue(!front.doHurtTarget(p) && p.getActiveEffects().isEmpty() && !p.isOnFire(), "Something of the blow came through");
+        });
+        h.runAfterDelay(20, () -> { // what only travels: as it always was
+            var arrow = new net.minecraft.world.entity.projectile.Arrow(h.getLevel(), front); var shot = p.damageSources().arrow(arrow, front); h.assertTrue(!stopped(p, shot) && near(taken(p, shot), 5.5F), "Arrow: " + taken(p, shot));
+            boolean[] through = {false}; com.bleachmod.common.technique.Contact.power(() -> through[0] = !stopped(p, com.bleachmod.common.quest.MissionDifficultyService.missionAttack(front))); h.assertTrue(through[0] && near(taken(p, com.bleachmod.common.quest.MissionDifficultyService.missionAttack(front)), 5.5F), "A beam of a creature must be held in part");
+            h.assertTrue(near(taken(p, fire.damageSources().playerAttack(fire)), 5.5F), "Fire must be held in part");
+        });
+        h.runAfterDelay(30, () -> h.assertTrue(!stopped(p, p.damageSources().mobAttack(back)) && near(taken(p, p.damageSources().mobAttack(back)), 10) && !technique(p, behind, 1) && !stopped(p, p.damageSources().explosion(front, front)) && near(taken(p, p.damageSources().explosion(front, front)), 10), "From behind, or an explosion, nothing is held"));
+        h.runAfterDelay(70, () -> { h.assertTrue(!stopped(p, p.damageSources().mobAttack(front)) && near(taken(p, p.damageSources().mobAttack(front)), 10) && !technique(p, blade, 1), "It guards after its three seconds"); done(h, p, told, front, back); });
+    }
+    @GameTest(template = "empty", batch = "steel_still_told", timeoutTicks = 60)
+    public static void aStoppedBlowIsSeenOnceAndThePetalGuardStaysAsItWas(GameTestHelper h) {
+        var told = new ArrayList<Told>(); var p = player(h, told); var front = target(h, p, 0, 2); cast(h, p, 4);
+        h.runAfterDelay(10, () -> { stopped(p, p.damageSources().mobAttack(front)); stopped(p, p.damageSources().mobAttack(front)); });
+        h.runAfterDelay(14, () -> h.assertTrue(of(told, SenbonArtS2C.TOUCH).size() == 1, "TOUCH: " + of(told, SenbonArtS2C.TOUCH)));
+        h.runAfterDelay(20, () -> { SenbonzakuraTechniqueService.cancel(p); data(p).getCharacter().setActiveForm("zanpakuto", "shikai"); data(p).getStatus().clearCooldowns(); data(p).getResources().setCurrentReiatsu(data(p).getResources().getMaxReiatsu()); cast(h, p, 4); });
+        h.runAfterDelay(25, () -> { h.assertTrue(SenbonzakuraTechniqueService.ward(p) && !stopped(p, p.damageSources().mobAttack(front)) && near(taken(p, p.damageSources().mobAttack(front)), 5.5F), "The petals changed: " + taken(p, p.damageSources().mobAttack(front))); done(h, p, told, front); });
+    }
+    @GameTest(template = "empty", batch = "steel_contact_list", timeoutTicks = 20)
+    public static void everyTechniqueIsJudgedAsTouchOrPower(GameTestHelper h) {
+        for (var t : TechniqueDefinitions.all()) { int lists = (Contact.TOUCH.contains(t.id()) ? 1 : 0) + (Contact.POWER.contains(t.id()) ? 1 : 0) + (Contact.HARMLESS.contains(t.id()) ? 1 : 0); h.assertTrue(t.id().equals("unavailable") || lists == 1, t.id() + " is in " + lists + " lists"); } h.succeed();
     }
 
     private enum Cut { STUN, FORM, SWORD }

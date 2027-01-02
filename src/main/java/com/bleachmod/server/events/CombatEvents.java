@@ -64,6 +64,20 @@ public final class CombatEvents {
         }
     }
 
+    /** Steel and hands stop at the still blade (R-3): before the wound, so that nothing of the blow is left, not even what it carries. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOW)
+    public static void parried(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+        if (event.getAmount() > 0 && event.getEntity() instanceof ServerPlayer player && com.bleachmod.common.technique.SenbonzakuraTechniqueService.parries(player, event.getSource())) {
+            event.setCanceled(true); com.bleachmod.common.technique.SenbonzakuraTechniqueService.parried(player, event.getSource());
+        }
+    }
+
+    /** A blow the still blade held does not move its owner (R-1). */
+    @SubscribeEvent
+    public static void knocked(net.minecraftforge.event.entity.living.LivingKnockBackEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && com.bleachmod.common.technique.SenbonzakuraTechniqueService.standsFirm(player)) event.setCanceled(true);
+    }
+
     /** Sword blows and techniques grow with Zanjutsu; Kido spells with Kido, or half of Zanjutsu when that is more. */
     private static int swordPoints(com.bleachmod.common.data.PlayerData data) {
         int zanjutsu = data.getAttributes().points(AttributeData.ZANJUTSU);

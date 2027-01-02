@@ -53,7 +53,7 @@ public final class SenbonzakuraTechniqueService {
     }
     private static final class State {
         final ServerPlayer owner; final ServerLevel level; final String form; final long created;
-        int warning,still; Attack attack; Field field; Prison prison; GardenPrison gardenPrison; long wardUntil,hakuUntil,sceneStart=-1; boolean hakuFlightGranted; int budget; long budgetTick=Long.MIN_VALUE;
+        int warning,still; /** The tick the still blade last held a blow and the last one it stopped whole, how its owner moved then, and how he moved before anything touched him. */ long firmAt=Long.MIN_VALUE,parriedAt=Long.MIN_VALUE; Vec3 firm,calm=Vec3.ZERO; Attack attack; Field field; Prison prison; GardenPrison gardenPrison; long wardUntil,hakuUntil,sceneStart=-1; boolean hakuFlightGranted; int budget; long budgetTick=Long.MIN_VALUE;
         boolean sealed() { return form.equals("sealed"); }
         State(ServerPlayer p,String form) { owner=p;level=p.serverLevel();this.form=form;created=level.getGameTime(); }
         void draw(int type,Vec3 o,Vec3 f,double radius,double progress,int pattern) {
@@ -112,7 +112,8 @@ public final class SenbonzakuraTechniqueService {
         if (!ward(p) || p.isUsingItem() || !PlayerCapability.get(p).map(d->released(p,d)).orElse(false)
                 || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)
                 || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD) || source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)) return 0;
-        boolean physical=com.bleachmod.common.GuardService.blockable(source) || source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE);
+        boolean physical=com.bleachmod.common.GuardService.blockable(source) || source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)
+                || current(p).sealed() && source.is(com.bleachmod.common.quest.MissionDifficultyService.MISSION_ATTACK); // the blows of a mission have a source of their own
         Vec3 point=source.getSourcePosition();
         return physical && point!=null && com.bleachmod.common.GuardPolicy.inFront(p.getYRot(),point.subtract(p.position()))
                 ? SenbonPolicy.WARD_REDUCTION : 0;
@@ -189,8 +190,26 @@ public final class SenbonzakuraTechniqueService {
     /** The guard held a blow that came from there. */
     public static void blocked(ServerPlayer p,Vec3 from) {
         State s=current(p);if(s==null || !s.sealed()) { FlowService.block(p,from);return; }
+        s.firmAt=s.level.getGameTime();s.firm=s.calm;
         SenbonArtService.touched(s.still,from);s.level.playSound(null,p.blockPosition(),SoundEvents.SHIELD_BLOCK,p.getSoundSource(),.5F,1.7F);
     }
+    /** R-3: from the front, steel, a weapon or a bare hand does not get past the still blade: no wound, no push, and nothing of what such a blow carries. What only travels is held in part, as it was. */
+    public static boolean parries(ServerPlayer p,DamageSource source) { State s=current(p);return s!=null && s.sealed() && protection(p,source)>0 && Contact.touches(source); }
+    /** Steel on steel. Who attacks learns nothing new: to the game the blow did not hurt. */
+    public static void parried(ServerPlayer p,DamageSource source) {
+        State s=current(p);if(s==null)return;long now=s.level.getGameTime();boolean again=s.parriedAt>now-4;s.parriedAt=s.firmAt=now;s.firm=s.calm;
+        if(source.getEntity() instanceof LivingEntity attacker){com.bleachmod.common.CombatStateService.clashed(p,attacker);MasteryPracticeService.defense(p,attacker,source);}
+        if(again)return; // a body that leans on the blade is not a blow on every tick
+        SenbonArtService.touched(s.still,source.getSourcePosition());
+        s.level.playSound(null,p.blockPosition(),SoundEvents.TRIDENT_HIT_GROUND,p.getSoundSource(),.9F,1.45F);s.level.playSound(null,p.blockPosition(),SoundEvents.ANVIL_LAND,p.getSoundSource(),.22F,1.9F);
+    }
+    /** This one stopped, on this tick, the blow that was meant to hold him. */
+    private static boolean stopped(LivingEntity t) { if(!(t instanceof ServerPlayer p))return false;State s=current(p);return s!=null && s.parriedAt==s.level.getGameTime(); }
+    /** R-1: the still blade held the blow of this tick, and whoever holds it is not moved by it. Blows it did not hold push as always. */
+    public static boolean standsFirm(ServerPlayer p) { State s=current(p);return s!=null && s.sealed() && s.firm!=null && s.firmAt==s.level.getGameTime(); }
+    /** What pushes without asking, such as an arrow with Punch, is taken back before the client hears of it. */
+    private static void standFirm(State s) { if (s.firm==null) return;if (s.level.getGameTime()-s.firmAt<=1) { s.owner.setDeltaMovement(s.firm);s.owner.hurtMarked=false; } s.firm=null; }
+    private static void rest(State s) { s.calm=s.owner.getDeltaMovement(); }
     /** Of the slots of the Shikai. */
     private static final FlowTimeline[] FLOWS={FlowTimeline.PETAL_CUT,FlowTimeline.PETAL_STREAM,FlowTimeline.PETAL_CONVERGENCE,FlowTimeline.PETAL_GUARD};
     private static boolean fail(ServerPlayer p,int slot,String key) { TechniqueRefusal.send(p,slot,Component.translatable("message.bleachmod.senbonzakura."+key));return false; }
@@ -211,6 +230,7 @@ public final class SenbonzakuraTechniqueService {
     public static void tick(ServerPlayer p,PlayerData d) {
         if (!released(p,d)) { cancel(p);return; }
         State s=state(p,d); long now=s.level.getGameTime();
+        standFirm(s);rest(s);
         if (s.hakuUntil>now) {
             if (!d.getResources().areCostsDisabled()) {
                 if (d.getResources().getCurrentReiatsu()<SenbonPolicy.HAKU_DRAIN_PER_TICK) {
@@ -338,6 +358,7 @@ public final class SenbonzakuraTechniqueService {
             case CONVERGENCE -> {
                 int close=FlowTimeline.PETAL_CONVERGENCE.hit(0);
                 if (age==close-STREAM_AIM && !s.sealed()) { var held=captives(s,a.origin); if(!held.isEmpty()) FlowService.aim(s.owner,FlowTimeline.PETAL_CONVERGENCE,held.get(0),a.origin); }
+                if (s.sealed() && !a.told && age>=SteelChoreography.AIM && age<close) { a.told=true;SenbonArtService.aim(a.art,captives(s,a.origin)); }
                 if (age>=close) {
                     Prison prison=new Prison(a.origin,s.level.getGameTime()); for(var t:captives(s,a.origin)) prison.targets.add(t.getUUID());
                     s.prison=prison;s.attack=null;prison.art=a.art;
@@ -562,9 +583,10 @@ public final class SenbonzakuraTechniqueService {
                     || !SenbonGeometry.inside(prison.center,t.position(),SenbonPolicy.CONVERGENCE_RADIUS+1,6) || !clearLine(s,prison.center,t)) { prison.targets.remove(id);continue; }
             if(first==null) first=t;
             if(s.sealed()) { // cut at the ankle: nobody rises and nobody is dragged, they stay where they were
-                if(age%4==0) t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,SenbonPolicy.CONTROL_LEASE,6,false,false,true));
                 Vec3 v=t.getDeltaMovement();
                 if(age%SenbonPolicy.PRISON_PULSE==0)strike(s,prison.art,age/SenbonPolicy.PRISON_PULSE,t,SenbonPolicy.SEALED_CONVERGENCE_DAMAGE,3);
+                if(stopped(t)) { prison.targets.remove(id);continue; } // the blade never reached his leg
+                if(age%4==0) t.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,SenbonPolicy.CONTROL_LEASE,6,false,false,true));
                 // After the blow: its knockback must not carry away who is held.
                 if(!(t instanceof net.minecraft.world.entity.player.Player))t.setDeltaMovement(0,t.isNoGravity() || t instanceof net.minecraft.world.entity.FlyingMob ? 0 : Math.min(v.y,0),0);
                 continue;

@@ -28,6 +28,8 @@ public final class CombatStateService {
         if (attacker instanceof ServerPlayer player) enter(player);
         if (target instanceof ServerPlayer player) enter(player);
     }
+    /** A blow that was stopped whole hurts nobody, but it is a fight all the same. */
+    public static void clashed(ServerPlayer held, LivingEntity attacker) { if (attacker == held) return; enter(held); if (attacker instanceof ServerPlayer player) enter(player); }
     private static void enter(ServerPlayer player) {
         if (!player.isAlive() || player.isSpectator()) return;
         PlayerCapability.get(player).ifPresent(data -> {

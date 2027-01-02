@@ -12,7 +12,7 @@ import java.util.function.Supplier;
  * One sword art of the sealed Senbonzakura, told when it changes and never while it only moves. The first four are what it is, with the {@code age} since it began, and are enough for who arrives in the middle. Presentation only.
  * CUT: one flat cut around {@code yaw}, from the feet {@code from}. It is told again when the blade leaves, with where its owner looks then.
  * SENKA: a step {@code from} there {@code to} there, feet both. After the step, {@code size} is 1 when its owner went and 0 when only the image did, and {@code targets} are those it went through.
- * TENDON: a low cut that closes around {@code to}. {@code size} is for how many more ticks it holds {@code targets}; 0 before it closes.
+ * TENDON: a low cut that closes around {@code to}. {@code size} is for how many more ticks it holds {@code targets}; 0 before it closes, when {@code targets} are those inside, for the image of who cuts them.
  * STILL: the standing blade, for {@code size} ticks.
  * The others happen on their own tick. STEP: the step was just made, with the same places, size and targets. HIT: blow number {@code size} of the art, counted from 0, really hurt {@code targets}.
  * TOUCH: the blade held a blow that came from {@code to}. END: it was cut short, or there was nobody to hold; an art that runs to its end says nothing.

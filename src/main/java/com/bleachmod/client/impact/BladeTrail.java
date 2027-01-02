@@ -93,6 +93,7 @@ public final class BladeTrail {
     private static double clock(int id, float partial) { return ImpactClock.ticks() + partial - ImpactClock.lag(id, partial); }
 
     public static void capture(LivingEntity who, ItemStack stack, ItemDisplayContext context, boolean left, PoseStack pose) {
+        if (com.bleachmod.client.kido.SteelGhost.drawing()) return; // an image of him, somewhere else
         var mc = Minecraft.getInstance(); if (!(who instanceof AbstractClientPlayer p) || mc.level == null || stack != p.getMainHandItem()) return; boolean hand = context.firstPerson(); if (!hand && !level) return; // the inventory draws players too
         if (!hand && context != ItemDisplayContext.THIRD_PERSON_RIGHT_HAND && context != ItemDisplayContext.THIRD_PERSON_LEFT_HAND) return;
         var shape = shape(p); if (shape == null) { TRACKS.remove(p.getId()); return; } long began = System.nanoTime();

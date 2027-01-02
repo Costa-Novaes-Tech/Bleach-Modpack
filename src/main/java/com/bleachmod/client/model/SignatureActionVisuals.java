@@ -56,16 +56,16 @@ public final class SignatureActionVisuals {
     private static boolean steel(View v){return v.identity.equals("senbonzakura")&&v.form.equals("sealed")&&SteelChoreography.steel(v.kind);}
     /** A steel art of this owner stops here: the body comes back over a few ticks. */
     public static void interrupt(int owner){var v=VIEWS.get(owner);if(v!=null&&steel(v)&&ImpactClock.ticks()-v.start<v.duration)CUT_SHORT.putIfAbsent(owner,ImpactClock.ticks());}
-    /** A swing of this player began, {@code length} ticks long. It ends a Senka that is already free and has the body while it lasts in the guard. */
+    /** A swing of this player began, {@code length} ticks long. It ends a Senka or a flat cut that is already free and has the body while it lasts in the guard. */
     public static void attacked(AbstractClientPlayer p,float length){
         ElementalActionVisuals.attacked(p);
         var v=view(p);if(v==null||!steel(v))return;
-        if(v.kind.equals("senka")&&age(p,0)>=SteelChoreography.SENKA_FREE-1){DROPPED.put(p.getId(),v.start);VIEWS.remove(p.getId());}
+        if(!v.kind.equals("still_blade")&&SteelChoreography.free(v.kind,age(p,0)+1)){DROPPED.put(p.getId(),v.start);VIEWS.remove(p.getId());}
         else if(v.kind.equals("still_blade"))SWINGING.put(p.getId(),ImpactClock.ticks()+Math.max(8,Mth.ceil(length)));
     }
-    /** Whether the gesture on screen holds the swing back. The guard never does, nor the Senka once the server frees its owner. */
+    /** Whether the gesture on screen holds the swing back. The guard never does, nor the Senka once the server frees its owner, nor the flat cut once the sword is home. */
     public static boolean blocksAttack(AbstractClientPlayer p){
-        var v=view(p);return v!=null&&!(steel(v)&&(CUT_SHORT.containsKey(p.getId())||v.kind.equals("still_blade")||v.kind.equals("senka")&&age(p,0)>=SteelChoreography.SENKA_FREE));
+        var v=view(p);return v!=null&&!(steel(v)&&(CUT_SHORT.containsKey(p.getId())||SteelChoreography.free(v.kind,age(p,0))));
     }
     /** The steel art on the body of this player, or null: not while a swing or a release has it. */
     public static String steel(AbstractClientPlayer p){var v=view(p);return v!=null&&steel(v)&&!ZanpakutoReleaseAnimation.active(p)&&steelWeight(p,v,Minecraft.getInstance().getFrameTime())>0?v.kind:null;}
@@ -145,6 +145,7 @@ public final class SignatureActionVisuals {
         var s=SteelChoreography.stance(v.kind,at,v.duration,sign,sinceTouch(p,partial));
         float w=s.weight()*steelWeight(p,v,partial);
         s=new com.bleachmod.common.visual.BenihimeChoreography.Stance(s.arm(),s.support(),s.body(),s.legSword(),s.legFree(),s.item(),0,w);
+        var image=com.bleachmod.client.kido.SteelGhost.stance(sign);if(image!=null){s=image;w=1;}
         var out=stance(p,s,0,part,type,value);
         double standing=v.kind.equals("senka")?com.bleachmod.client.kido.SenkaView.standing(p.getId(),partial):1;
         boolean leg=part.equals("rightLeg")||part.equals("leftLeg");

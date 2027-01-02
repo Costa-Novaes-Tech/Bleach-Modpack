@@ -51,6 +51,7 @@ public final class MvpRegressionTest {
         test("Each pulse of the last stitch closes its section",com.bleachmod.common.visual.CrimsonSeamRegression::eachPulseClosesItsSection);
         test("Benihime sews bodies on the ticks of its rules",com.bleachmod.common.visual.CrimsonSeamRegression::bodiesAreSewnOnTheirTicks);
         test("Sealed Senbonzakura art packets round trip and refuse bad values",com.bleachmod.common.visual.SteelArtRegression::packets);
+        test("No sculpted piece has the name of another",com.bleachmod.common.visual.SteelArtRegression::meshNames);
         test("Area warnings take the steel motif and nothing past it",com.bleachmod.common.visual.SteelArtRegression::warningMotif);
         test("Blade art packets round trip and refuse bad values",com.bleachmod.common.visual.BladeArtRegression::packets);
         test("Sealed Ryujin art packets round trip and refuse bad values",com.bleachmod.common.visual.RyujinArtRegression::packets);

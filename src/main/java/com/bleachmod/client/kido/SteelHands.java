@@ -22,7 +22,7 @@ public final class SteelHands {
     /** The main hand event of a steel art. While the sword is in the scabbard nothing is drawn. */
     public static void hands(RenderHandEvent event, LocalPlayer p, String kind) {
         float partial = event.getPartialTick(), age = SignatureActionVisuals.age(p, partial), weight = SignatureActionVisuals.steelWeight(p, partial);
-        if (SteelChoreography.sheathed(kind, age)) { event.setCanceled(true); return; }
+        if (SteelChoreography.sheathed(kind, age) || SteelArts.away(p, partial)) { event.setCanceled(true); return; } // in the scabbard, or gone to cut
         float side = p.getMainArm() == HumanoidArm.LEFT ? -1 : 1;
         var held = resting(event, p);
         var grip = held.grip(); var blade = held.blade();

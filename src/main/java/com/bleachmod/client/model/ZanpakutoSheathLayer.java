@@ -33,15 +33,20 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
                 .addBox(-.73F,-.57F,0,1.46F,1.14F,.55F), PartPose.ZERO);
         fittings.addOrReplaceChild("tip_cap", CubeListBuilder.create().texOffs(0,0)
                 .addBox(-.54F,-.47F,0,1.08F,.94F,.45F), PartPose.offsetAndRotation(0,-.77F,15.06F,.12217F,0,0));
+        // Of the Senbonzakura: a long white mouth with a ridge, and a plain end of the same wood as the rest.
+        root.addOrReplaceChild("white_mouth", CubeListBuilder.create().texOffs(0,0)
+                .addBox(-.74F,-.58F,0,1.48F,1.16F,1.5F).addBox(-.80F,-.64F,1.5F,1.6F,1.28F,.35F), PartPose.ZERO);
         root.addOrReplaceChild("grip", CubeListBuilder.create().texOffs(0,0).addBox(-.48F,-.48F,-4.6F,.96F,.96F,4.6F), PartPose.ZERO);
         root.addOrReplaceChild("wrap", CubeListBuilder.create().texOffs(0,0).addBox(-.53F,-.53F,-3.9F,1.06F,1.06F,.4F)
                 .addBox(-.53F,-.53F,-2.7F,1.06F,1.06F,.4F).addBox(-.53F,-.53F,-1.5F,1.06F,1.06F,.4F), PartPose.ZERO);
         root.addOrReplaceChild("round_guard", CubeListBuilder.create().texOffs(0,0).addBox(-1.25F,-1.25F,-.35F,2.5F,2.5F,.35F), PartPose.ZERO);
         root.addOrReplaceChild("cross_guard", CubeListBuilder.create().texOffs(0,0).addBox(-1.4F,-.35F,-.35F,2.8F,.7F,.35F)
                 .addBox(-.35F,-1.4F,-.35F,.7F,2.8F,.35F), PartPose.ZERO);
+        // The long frame of the Senbonzakura, with the bar from the blade to each end and a tooth in two of its four windows, as in the hand.
         root.addOrReplaceChild("square_guard", CubeListBuilder.create().texOffs(0,0)
-                .addBox(-1.3F,-1.3F,-.35F,.35F,2.6F,.35F).addBox(.95F,-1.3F,-.35F,.35F,2.6F,.35F)
-                .addBox(-.95F,-1.3F,-.35F,1.9F,.35F,.35F).addBox(-.95F,.95F,-.35F,1.9F,.35F,.35F), PartPose.ZERO);
+                .addBox(-1F,-1.55F,-.35F,.26F,3.1F,.35F).addBox(.74F,-1.55F,-.35F,.26F,3.1F,.35F).addBox(-.74F,-1.55F,-.35F,1.48F,.26F,.35F).addBox(-.74F,1.29F,-.35F,1.48F,.26F,.35F)
+                .addBox(-.5F,-.5F,-.34F,1,1,.33F).addBox(-.12F,-1.29F,-.33F,.24F,.79F,.31F).addBox(-.12F,.5F,-.33F,.24F,.79F,.31F)
+                .addBox(-.74F,-.14F,-.33F,.24F,.28F,.31F).addBox(.5F,-.14F,-.33F,.24F,.28F,.31F).addBox(-.74F,-1.02F,-.33F,.36F,.22F,.31F).addBox(.38F,.8F,-.33F,.36F,.22F,.31F), PartPose.ZERO);
         root.addOrReplaceChild("cane_sheath",CubeListBuilder.create().texOffs(0,0).addBox(-.45F,-.45F,0,.9F,.9F,15),PartPose.ZERO);
         root.addOrReplaceChild("cane_grip",CubeListBuilder.create().texOffs(0,0).addBox(-.4F,-.4F,-4.6F,.8F,.8F,4.6F)
                 .addBox(-.4F,-.4F,-5,.7F,.8F,.5F).addBox(.15F,-.4F,-5.4F,.7F,.8F,.5F)
@@ -131,16 +136,18 @@ public final class ZanpakutoSheathLayer extends RenderLayer<AbstractClientPlayer
                 if(motion.previous==1)draw(pose,buffers,light,"cane_grip",.78F,.59F,.27F);
                 pose.popPose();return;
             }
-            draw(pose,buffers,light,"scabbard",sakura ? .353F : fire ? .486F : .2F,sakura ? .071F : fire ? .259F : .2F,sakura ? .149F : fire ? .192F : .22F); // his is dark red, #5A1226
-            draw(pose,buffers,light,"fittings",fire ? .557F : .65F,fire ? .482F : .53F,fire ? .243F : .22F);
+            // His are lilac with a white mouth, pale gold and lilac cloth, as in the hand.
+            draw(pose,buffers,light,"scabbard",sakura ? .82F : fire ? .486F : .2F,sakura ? .73F : fire ? .259F : .2F,sakura ? .96F : fire ? .192F : .22F);
+            if (sakura) draw(pose,buffers,light,"white_mouth",.95F,.95F,.97F);
+            else draw(pose,buffers,light,"fittings",fire ? .557F : .65F,fire ? .482F : .53F,fire ? .243F : .22F);
             var steel = sakura ? SignatureActionVisuals.steel(player) : null; // in the Senka the sword is at the waist while the slot stays drawn
             boolean rests = steel != null && com.bleachmod.common.visual.SteelChoreography.sheathed(steel, SignatureActionVisuals.age(player, partial)) || fire && com.bleachmod.client.kido.RyujinHands.sheathed(player);
             if (motion.previous == 1 || rests) {
                 float p = rests ? 1 : motion.progress(player.tickCount,partial); pose.pushPose(); // Drawn: the grip leaves the mouth with the hand's snap. Sheathed: it seats with a short click.
                 pose.translate(0,0,-.18 * com.bleachmod.common.visual.PostureStance.drawOffset(p));
-                draw(pose,buffers,light,"grip",sakura ? .55F : fire ? .263F : .18F,sakura ? .36F : fire ? .161F : .16F,sakura ? .66F : fire ? .42F : .16F);
-                draw(pose,buffers,light,"wrap",fire ? .725F : .38F,fire ? .639F : .3F,fire ? .353F : .26F);
-                draw(pose,buffers,light,sakura ? "square_guard" : "round_guard",fire ? .557F : .65F,fire ? .482F : .53F,fire ? .243F : .22F); pose.popPose();
+                draw(pose,buffers,light,"grip",sakura ? .82F : fire ? .263F : .18F,sakura ? .74F : fire ? .161F : .16F,sakura ? .95F : fire ? .42F : .16F);
+                draw(pose,buffers,light,"wrap",sakura ? .76F : fire ? .725F : .38F,sakura ? .71F : fire ? .639F : .3F,sakura ? .50F : fire ? .353F : .26F);
+                draw(pose,buffers,light,sakura ? "square_guard" : "round_guard",sakura ? .80F : fire ? .557F : .65F,sakura ? .75F : fire ? .482F : .53F,sakura ? .54F : fire ? .243F : .22F); pose.popPose();
             }
             pose.popPose();
         });

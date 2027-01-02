@@ -118,7 +118,7 @@ public final class StoryMenosEntity extends StoryBossEntity {
             if (Math.hypot(victim.getX() - point.x, victim.getZ() - point.z) > STOMP_RADIUS || victim.getY() > getY() + 2
                     || victim.getBoundingBox().maxY < getY() - .5
                     || blocked(point.add(0, .6, 0), victim.position().add(0, .6, 0))) continue;
-            strike(victim, STOMP_DAMAGE, .9);
+            blast(victim, STOMP_DAMAGE, .9, false);
         }
         if (level() instanceof ServerLevel server) com.bleachmod.common.visual.GroundBurst.raise(server, new Vec3(point.x, getY(), point.z), 1.6, 70);
         playSound(SoundEvents.GENERIC_EXPLODE, 2F, .55F);
@@ -142,7 +142,7 @@ public final class StoryMenosEntity extends StoryBossEntity {
         for (var victim : level().getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(CERO_WIDTH + 2), this::canTarget)) {
             Vec3 center = victim.position().add(0, victim.getBbHeight() / 2, 0);
             if (distanceToSegment(center, start, end) > CERO_WIDTH / 2 + victim.getBbWidth() / 2 || blocked(start, center)) continue;
-            strike(victim, CERO_DAMAGE, 1.2);
+            blast(victim, CERO_DAMAGE, 1.2, false);
         }
         // Beam particles stop short of each target player's eyes so the hit does not blind the screen (damage unchanged).
         var eyes = new java.util.ArrayList<Vec3>();
@@ -184,7 +184,7 @@ public final class StoryMenosEntity extends StoryBossEntity {
                 victim.setDeltaMovement(victim.getDeltaMovement().add(pull));
                 victim.hurtMarked = true;
             }
-            if (damageTick && distance <= INHALE_DAMAGE_RADIUS) strike(victim, INHALE_DAMAGE, 0, true);
+            if (damageTick && distance <= INHALE_DAMAGE_RADIUS) blast(victim, INHALE_DAMAGE, 0, true);
         }
         if (tick % 5 == 0) particles(ParticleTypes.CLOUD, getX(), getY() + getBbHeight() * .85, getZ(), 4, 1, .5, 1, -.1);
     }

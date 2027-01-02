@@ -10,6 +10,11 @@ import net.minecraft.world.phys.Vec3;
 public final class SteelChoreography {
     /** Ticks of the Senka on which the sword rests in the scabbard: the hand shows nothing and the waist shows the hilt. */
     public static final double SHEATHED_FROM = 14, SHEATHED_TO = 42;
+    /** The flat cut: the guard meets the scabbard on this tick, right after the blade has crossed, and only then what it cut opens. The sword rests there until the other, and its owner may strike again from the third, when the old gesture ended. */
+    public static final double CLICK = 16, CUT_DRAWN = 28, CUT_FREE = 28;
+    /** The tendon cut: on this tick the server tells whom he will run through; then he is gone from the second to the third, and the last of them is cut when the damage falls. Only his image goes: for the game he never left. */
+    public static final double AIM = 4, GONE = 6.6, BACK = 12.7, LAST = 12;
+    public static boolean gone(String kind, double age) { return kind.equals("tendon_cut") && age >= GONE && age < BACK; }
     /** The body stands with its back to who was crossed until this tick, and has turned round by the other. */
     public static final double BACK_UNTIL = 39, BACK_GONE = 44;
     /** From this tick of the Senka the server lets its owner strike again. */
@@ -20,7 +25,9 @@ public final class SteelChoreography {
     private SteelChoreography() { }
 
     public static boolean steel(String kind) { return kind.equals("single_cut") || kind.equals("senka") || kind.equals("tendon_cut") || kind.equals("still_blade"); }
-    public static boolean sheathed(String kind, double age) { return kind.equals("senka") && age >= SHEATHED_FROM && age < SHEATHED_TO; }
+    public static boolean sheathed(String kind, double age) { return kind.equals("senka") ? age >= SHEATHED_FROM && age < SHEATHED_TO : kind.equals("single_cut") && age >= CLICK && age < CUT_DRAWN; }
+    /** The gesture goes on, but a swing may take its place from this age on. */
+    public static boolean free(String kind, double age) { return kind.equals("still_blade") || kind.equals("senka") && age >= SENKA_FREE || kind.equals("single_cut") && age >= CUT_FREE; }
     /** How much of the turn of the back is left, 0 to 1. */
     public static double back(double age) { return age < SHEATHED_FROM || age >= BACK_GONE ? 0 : 1 - smooth((age - BACK_UNTIL) / (BACK_GONE - BACK_UNTIL)); }
     /** 0 at rest, 1 at the deepest of the recoil; {@code since} is in ticks after the blow was held. */
@@ -70,7 +77,15 @@ public final class SteelChoreography {
         row(6.6, SOFT, -1.06, -2.01, .55, -.80, -.26, -.56, .05, -.24, 1.14, .42, -.46),
         sweeping(8)};
     static { CUT_WIND[3][1] = IN; }
-    private static final double[][] CUT_HOME = {sweeping(21), rest(28)};
+    private static final double[][] CUT_HOME = {
+        sweeping(14),
+        row(15.1, LINEAR, -.86, .84, -.32, -.76, -.42, .30, .05, -.46, -.52, .30, -.32), // the swing does not stop: its end is the mouth of the scabbard, and the free hand holds it
+        row(16, IN, -.60, .74, -.30, -.78, -.42, .12, .02, -.46, -.52, .14, -.16),
+        row(18.5, SOFT, -.14, -.10, .10, .85, -.50, 0, -.02, -.14, .20, .03, -.03), // home: he stands, and looks no more
+        row(25, SOFT, -.14, -.16, .10, .85, -.50, 0, -.02, -.14, .20, .03, -.03),
+        row(28, SOFT, -.80, .69, -.55, .80, -.20, .05, 0, -.14, .20, .05, -.05),
+        row(31, SOFT, -.93, .59, -.55, .80, .10, .05, 0, -.10, .18, .03, -.03),
+        rest(36)};
     private static final double[][] SENKA = {
         rest(0),
         row(4, SOFT, -.73, -2.25, .18, .93, -.30, -.34, .10, -.32, .90, .24, -.28),
@@ -83,11 +98,12 @@ public final class SteelChoreography {
         rest(52)};
     private static final double[][] TENDON = {
         rest(0),
-        row(4.6, SOFT, -2.46, -1.73, .62, -.55, .56, -.55, -.06, -.40, .94, .30, -.34),
-        row(6.4, SOFT, -2.46, -1.73, .70, -.60, .40, -.55, -.06, -.40, .94, .30, -.34),
-        row(9, IN, -1.41, .10, -.10, .84, -.54, .30, .20, -1.09, 2.06, -.62, .70),
-        row(10, SOFT, -1.32, .18, -.22, .80, -.58, .30, .20, -1.09, 2.06, -.62, .70),
-        row(17, SOFT, -1.34, .16, -.22, .79, -.57, .30, .20, -1.09, 2.06, -.62, .70),
+        row(2.6, OUT, -1.50, .30, .22, .34, .92, -.12, -.03, -.30, .70, .16, -.20), // the blade stands before him while the light runs along it
+        row(6.2, SOFT, -1.56, .26, .26, .26, .93, -.16, -.04, -.30, .70, .18, -.22),
+        row(8.2, IN, -.78, .95, -.82, .40, -.42, .42, .20, -.60, 1.30, -.40, .46), // down across him
+        row(9.5, LINEAR, -.84, .18, -.10, .78, -.62, .12, .27, -.90, 1.80, -.62, .70), // along the ground, at the height of an ankle
+        row(11.8, OUT, -2.02, -.42, .88, .40, .20, -.34, .04, -1.09, 2.06, -.62, .70), // and it ends high, at the height of his face (ep. 197, ch. 300)
+        row(19, SOFT, -2.04, -.44, .88, .40, .22, -.34, .04, -1.09, 2.06, -.62, .70),
         rest(27)};
     private static final double[][] STILL = {
         rest(0),
@@ -97,7 +113,7 @@ public final class SteelChoreography {
 
     private static double[] sheet(String kind, double t) {
         return switch (kind) {
-            case "single_cut" -> t < 8 ? keys(CUT_WIND, t) : t > 21 ? keys(CUT_HOME, t) : sweeping(t);
+            case "single_cut" -> t < 8 ? keys(CUT_WIND, t) : t > 14 ? keys(CUT_HOME, t) : sweeping(t);
             case "senka" -> keys(SENKA, t);
             case "tendon_cut" -> keys(TENDON, t);
             default -> keys(STILL, t);
@@ -120,6 +136,11 @@ public final class SteelChoreography {
         return new BenihimeChoreography.Stance(mirror(new Vec3(armX, -armY, 0), sign), mirror(new Vec3(now[9], -now[10], -.08), sign),
                 mirror(new Vec3(-lean, turn, 0), sign), now[11] - lean, now[12] - lean, mirror(item(blade, armX, -armY, turn, lean), sign), 0, w);
     }
+    /** As he is seen for an instant at each ankle of the tendon cut: a long low step, the trunk over the knee and the blade flat above the ground. {@code side}: on which hand of his the ankle is, 1 to the left. */
+    public static BenihimeChoreography.Stance crouched(int side, float sign) {
+        double to = side * sign, turn = .34 * to, lean = .50, armX = -.66, armY = to > 0 ? .80 : -.62; var blade = new Vec3(-.95 * to, .30, -.10).normalize();
+        return new BenihimeChoreography.Stance(mirror(new Vec3(armX, -armY, 0), sign), mirror(new Vec3(.95, -.55, -.08), sign), mirror(new Vec3(-lean, turn, 0), sign), -.84 - lean, .88 - lean, mirror(item(blade, armX, -armY, turn, lean), sign), 0, 1);
+    }
     /** Turn of the legs that takes back the turn of the whole body. */
     public static double legTurn(BenihimeChoreography.Stance s) { return s.body().y; }
     private static Vec3 mirror(Vec3 p, float sign) { return p.multiply(1, sign, sign); }
@@ -140,17 +161,18 @@ public final class SteelChoreography {
     private static double[] hand(double tick, int ease, double right, double ahead, double up, double r, double f, double u) { return new double[]{tick, ease, right, up, -ahead, r, u, -f}; }
     private static double[] idle(double tick) { return new double[]{tick, SOFT, N, N, N, N, N, N}; }
 
-    /** Across at chest height, under the aim: from the right edge to the left corner between ticks 8 and 14, and there it stays until tick 21. */
+    /** Across at chest height, under the aim: from the right edge to the left corner between ticks 8 and 14, then home into the scabbard, and drawn again when nobody is left to look at. */
     private static final double[][] CUT_HAND = {
         idle(0), hand(3.6, SOFT, .72, .66, -.44, .60, .62, .20), hand(8, IN, .66, .80, -.27, .80, .58, .14), hand(9.5, LINEAR, .46, .84, -.22, .20, .97, .07),
         hand(11, LINEAR, .20, .84, -.20, -.92, .39, .05), hand(12.5, LINEAR, -.14, .82, -.21, -.97, .22, .08), hand(14, OUT, -.48, .76, -.25, -.62, .55, .55),
-        hand(21, SOFT, -.48, .76, -.25, -.62, .55, .55), hand(24, SOFT, .10, .62, -.54, -.15, .95, -.25), idle(27)}; // home under the view, not across it
+        hand(15, LINEAR, -.44, .60, -.46, -.76, .10, -.62), hand(16, IN, -.46, .50, -.70, -.74, .06, -.66), // into the scabbard, under the left edge of the view
+        hand(28, SOFT, -.42, .50, -.62, .50, .80, .20), hand(31, OUT, .10, .80, -.42, -.30, .90, .40), idle(35.5)};
     private static final double[][] SENKA_HAND = {
         idle(0), hand(4, SOFT, .62, .60, -.54, -.10, .86, .16), hand(11, SOFT, .60, .58, -.55, -.10, .86, .16), hand(12.4, IN, .34, .86, -.40, -.22, .97, .10),
         hand(14, SOFT, .34, .86, -.40, -.22, .97, .10), hand(42, SOFT, -.42, .50, -.62, .50, .80, .20), hand(45, OUT, .10, .80, -.42, -.30, .90, .40), idle(50)};
     private static final double[][] TENDON_HAND = {
-        idle(0), hand(4.6, SOFT, .56, .80, -.10, .16, .22, .95), hand(6.4, SOFT, .60, .78, -.06, .30, .10, .93), hand(9, IN, .28, .85, -.20, -.34, .80, -.50),
-        hand(10, SOFT, .25, .85, -.22, -.52, .66, -.55), hand(17, SOFT, .25, .85, -.22, -.52, .66, -.55), hand(21.5, SOFT, .40, .66, -.62, -.40, .84, .08), idle(26)};
+        idle(0), hand(2.6, OUT, .36, .80, -.42, -.10, .22, .97), hand(6.2, SOFT, .36, .80, -.40, -.06, .16, .98), hand(8.2, IN, -.26, .76, -.46, -.80, .46, -.38),
+        hand(9.5, LINEAR, .04, .86, -.50, -.20, .84, -.50), hand(11.8, OUT, .56, .80, -.04, .60, .66, .45), hand(19, SOFT, .57, .80, -.03, .60, .66, .46), hand(22.5, SOFT, .50, .68, -.60, -.10, .90, .10), idle(26)};
     private static final double[][] STILL_HAND = {idle(0), hand(2.4, OUT, .30, .74, -.46, -.03, .12, 1), hand(58, SOFT, .30, .74, -.46, -.03, .12, 1), idle(65)};
 
     /** Grip and blade direction of the sword hand, right handed; {@code rest} is where the game holds it, in the same six numbers. */

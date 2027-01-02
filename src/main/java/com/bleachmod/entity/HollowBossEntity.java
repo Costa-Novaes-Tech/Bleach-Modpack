@@ -336,7 +336,7 @@ public class HollowBossEntity extends HollowEntity {
             if (distance > SLAM_RADIUS || victim.getY() > getY() + 1.25 || victim.getBoundingBox().maxY < getY() - .5) continue;
             Vec3 from = impactPosition.add(0, .6, 0), to = victim.position().add(0, .6, 0);
             if (level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() != HitResult.Type.MISS) continue;
-            MissionDifficultyService.hurt(this, victim, calculateSlamDamage(distance));
+            com.bleachmod.common.technique.Contact.power(() -> MissionDifficultyService.hurt(this, victim, calculateSlamDamage(distance)));
             victim.knockback(.45 + .45 * (1 - distance / SLAM_RADIUS), impactPosition.x - victim.getX(), impactPosition.z - victim.getZ());
         }
         groundParticles(impactPosition, 90);

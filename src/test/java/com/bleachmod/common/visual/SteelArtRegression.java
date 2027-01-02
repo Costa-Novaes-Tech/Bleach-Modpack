@@ -35,6 +35,18 @@ public final class SteelArtRegression {
         } finally { tooMany.release(); }
     }
 
+    /** All the sculpted pieces share one list: a name used twice would put the piece of one sword in the art of another. */
+    public static void meshNames() {
+        var seen = new java.util.HashMap<String, String>(); var folder = java.nio.file.Path.of("src/main/resources/assets/bleachmod/kido");
+        try (var files = java.nio.file.Files.list(folder)) {
+            for (var file : files.filter(f -> f.toString().endsWith(".kdm")).sorted().toList()) try (var in = new java.io.DataInputStream(new java.io.ByteArrayInputStream(new java.util.zip.GZIPInputStream(java.nio.file.Files.newInputStream(file)).readAllBytes()))) {
+                yes(in.readInt() == 0x4B444D31, "Not a mesh file: " + file);
+                for (int k = in.readUnsignedShort(); k > 0; k--) { var name = new String(in.readNBytes(in.readUnsignedByte()), java.nio.charset.StandardCharsets.US_ASCII); int points = in.readUnsignedShort(), faces = in.readUnsignedShort(); in.skipNBytes(24 + points * 17L + faces * 8L); var other = seen.put(name, file.getFileName().toString()); yes(other == null, name + " is in " + other + " and in " + file.getFileName()); }
+            }
+        } catch (java.io.IOException e) { throw new IllegalStateException(e); }
+        yes(seen.size() > 50 && seen.containsKey("sb_fan"), "The pieces were not read: " + seen.size());
+    }
+
     public static void warningMotif() {
         var circle = WarningArea.circle(5).between(-3, 3); var at = new Vec3(1.5, 64, -3);
         var steel = new AreaWarningS2C(7, 3, 8, circle, at, .3F, 0, 12, 0, 0, true); yes(AreaWarningS2C.STEEL == 8 && steel.valid(), "Refused the steel warning");

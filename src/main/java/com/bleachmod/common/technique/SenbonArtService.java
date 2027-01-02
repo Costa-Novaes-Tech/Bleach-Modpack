@@ -42,6 +42,8 @@ public final class SenbonArtService {
     static void step(int id, Vec3 from, Vec3 to, boolean went, Collection<? extends LivingEntity> through) {
         var a = art(id); if (a == null) return; a.from = from; a.to = to; a.size = went ? 1 : 0; a.targets = ids(through); a.events.add(a.message(SenbonArtS2C.STEP, to, a.size, a.targets));
     }
+    /** Before it closes: those who are inside now, whom its owner is seen going to. Only an image: who is hurt is decided when it closes. */
+    static void aim(int id, Collection<? extends LivingEntity> targets) { var a = art(id); if (a == null) return; a.targets = ids(targets); a.changed = true; }
     /** It closed, and holds those for so long. */
     static void held(int id, int ticks, Collection<? extends LivingEntity> targets) { var a = art(id); if (a == null) return; a.size = ticks; a.targets = ids(targets); a.changed = true; }
     /** Of those it holds, only these stay. */

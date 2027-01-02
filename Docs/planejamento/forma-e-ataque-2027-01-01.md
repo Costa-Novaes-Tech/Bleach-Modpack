@@ -65,7 +65,7 @@
 | **Efeito constante** | Nenhum | Nenhum | O alcance acima |
 | **Fim** | | Volta à selada | Volta à selada |
 | **Ataques** | 1 Corte Único · 2 Senka · 3 Corte do Tendão | 1 Corte horizontal de pétalas · 2 Corrente concentrada · 3 Prisão de pétalas | 1 Sequência de cinco cortes · 2 Jardim |
-| **Estados** | 4 Lâmina Imóvel (guarda, 3 s) | 4 Guarda de pétalas (3 s) | 3 Senkei (8 s, mais dano) · 4 Hakuteiken (90 s: asas, voo, mais dano e alcance) |
+| **Estados** | 4 Lâmina Imóvel (guarda, 3 s: de frente, lâmina e mão não passam; o que viaja, 45%) | 4 Guarda de pétalas (3 s) | 3 Senkei (8 s, mais dano) · 4 Hakuteiken (90 s: asas, voo, mais dano e alcance) |
 | **Continuações** | | | Jardim → Florescer · Senkei → Ikka Senjinka |
 
 ## 5. Nozarashi
@@ -116,8 +116,8 @@ Conferido em 01/01/2027 pelos arquivos de modelo. As cinco **seladas** já segue
 | Hyōrinmaru, Shikai | As mesmas barras | Guarda em estrela, corrente e lâmina crescente | Com o resto da Shikai |
 | Nozarashi, Shikai | Cutelo montado ao contrário | Caixa dourada e borla na ponta, gancho junto do cabo | Com a forma liberada |
 | Nozarashi, Bankai | Cutelo inteiro, pintado | Cutelo quebrado | Com a forma liberada |
-| Senbonzakura, Shikai | Lâmina rosa inteira | Só o cabo | Na vez dela |
-| Senbonzakura, Bankai | A mesma lâmina rosa | Mãos vazias; a espada afunda no chão | Na vez dela |
+| Senbonzakura, Shikai | Cabo lilás e guarda dourada desde 02/01/2027; a lâmina rosa inteira continua | Só o cabo | A lâmina, na vez dela |
+| Senbonzakura, Bankai | Cabo e guarda novos, com a mesma lâmina rosa; no Senkei, a espada de aço | Mãos vazias; a espada afunda no chão. No Senkei ele pega uma espada de aço, de cabo lilás | Na vez dela |
 | Benihime, Bankai | A bengala da selada | **Conferir** qual espada ele segura | Na vez dela |
 | Ryūjin (as duas) e Benihime, Shikai | Forma próxima | | Só acabamento e textura |
 

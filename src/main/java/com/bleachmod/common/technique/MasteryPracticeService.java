@@ -60,6 +60,8 @@ public final class MasteryPracticeService {
     }
     public static void control(ServerPlayer owner, LivingEntity target, int slot) { credit(owner, target, slot); }
     public static boolean isTechniqueDamage() { return CONTEXT.get()!=null; }
+    /** Of the technique whose damage is being dealt, or 0. */
+    public static int techniqueSlot() { Context context = CONTEXT.get(); return context == null ? 0 : context.slot; }
     public static boolean isSpellDamage() { Context context = CONTEXT.get(); return context != null && context.spell; }
     public static void healing(ServerPlayer owner,LivingEntity target,int slot,float restored) {
         if(restored>0 && Float.isFinite(restored))credit(owner,target,slot,true);

@@ -253,6 +253,8 @@ public abstract class StoryBossEntity extends Monster implements GeoEntity {
         return hurt;
     }
 
+    /** A beam, a cry, a bomb or the ground that jumps: no steel and no hand can be stopped there (see {@link com.bleachmod.common.technique.Contact}). */
+    protected boolean blast(LivingEntity victim, float amount, double knockback, boolean ignoreInvulnerability) { return com.bleachmod.common.technique.Contact.power(() -> strike(victim, amount, knockback, ignoreInvulnerability)); }
     /** Moves a victim without relying on its tick (players need the connection to accept the position). */
     protected static void forceMove(LivingEntity victim, Vec3 to) {
         if (victim instanceof ServerPlayer player && !(player instanceof net.minecraftforge.common.util.FakePlayer) && player.connection != null)

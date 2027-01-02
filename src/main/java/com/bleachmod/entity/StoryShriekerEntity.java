@@ -112,7 +112,7 @@ public final class StoryShriekerEntity extends StoryBossEntity {
                 if (Math.hypot(victim.getX() - point.x, victim.getZ() - point.z) > BOMB_RADIUS || bombVictims.contains(victim.getUUID())
                         || blocked(point.add(0, .5, 0), victim.position().add(0, victim.getBbHeight() / 2, 0))) continue;
                 bombVictims.add(victim.getUUID());
-                strike(victim, BOMB_DAMAGE, 0);
+                blast(victim, BOMB_DAMAGE, 0, false);
             }
             if (level() instanceof net.minecraft.server.level.ServerLevel server) com.bleachmod.common.visual.GroundBurst.raise(server, point, .7, 26);
         }
@@ -121,7 +121,7 @@ public final class StoryShriekerEntity extends StoryBossEntity {
     private void shriek() {
         for (var victim : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(SHRIEK_RADIUS, 2, SHRIEK_RADIUS), this::canTarget)) {
             if (flatDistance(victim) > SHRIEK_RADIUS || !verticalOverlap(victim) || !hasLineOfSight(victim)) continue;
-            if (strike(victim, SHRIEK_DAMAGE, .9)) victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SHRIEK_SLOW_TICKS, 0));
+            if (blast(victim, SHRIEK_DAMAGE, .9, false)) victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SHRIEK_SLOW_TICKS, 0));
         }
         particles(ParticleTypes.SONIC_BOOM, getX(), getY() + getBbHeight() * .6, getZ(), 1, 0, 0, 0, 0);
         playSound(SoundEvents.WARDEN_SONIC_BOOM, .8F, 1.4F);
